@@ -20,7 +20,7 @@ namespace Bloomlings.Client.UI.Design
         public const int Ground = -2;
 
         /// <summary>The part of the world the sun looks at: well past the page's sides, from the ground to over the tallest stack.</summary>
-        private const float X0 = PhysicsView.Mid - 5.4f, X1 = PhysicsView.Mid + 5.4f, Y0 = PhysicsView.FloorY - 0.2f, Y1 = 5.8f, Z0 = -4.4f, Z1 = 4.4f;
+        private const float X0 = PhysicsView.Mid - 5.4f, X1 = PhysicsView.Mid + 5.4f, Y0 = PhysicsView.FloorY - 0.2f, Y1 = 5.8f, Z0 = -4.4f, Z1 = 5.4f;
 
         // Across the sun's picture and up it, and toward the sun.
         private static readonly float Ax, Az, Bx, By, Bz, Lx = SlingshotPhysicsVolume.LightX, Ly = SlingshotPhysicsVolume.LightY, Lz = SlingshotPhysicsVolume.LightZ;
@@ -374,8 +374,11 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
-            return found == 0 ? 0f : Shade(a, b, h, Ground, Math.Min(Wide, 1.8f + (1.7f * gap / found)), 0.02f);
+            return found == 0 ? 0f : Shade(a, b, h, Ground, Math.Min(Wide, 2.7f + (1.5f * gap / found)), 0.02f);
         }
+
+        /// <summary><see cref="Seen"/>'s number for a thing nothing stands before.</summary>
+        public const int Unshaded = 17;
 
         /// <summary>
         /// A number for what stands between the sun and thing <paramref name="own"/> (its solids' box on the picture, its farthest
@@ -383,7 +386,7 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public int Seen(float a0, float a1, float b0, float b1, float low, int own)
         {
-            int i0 = Math.Max(0, (int)a0 - 2), i1 = Math.Min(W - 1, (int)a1 + 3), j0 = Math.Max(0, (int)b0 - 2), j1 = Math.Min(H - 1, (int)b1 + 3), key = 17;
+            int i0 = Math.Max(0, (int)a0 - 4), i1 = Math.Min(W - 1, (int)a1 + 5), j0 = Math.Max(0, (int)b0 - 4), j1 = Math.Min(H - 1, (int)b1 + 5), key = Unshaded;
             unchecked
             {
                 for (int j = j0; j <= j1; j++)

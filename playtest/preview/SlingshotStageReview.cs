@@ -187,6 +187,12 @@ namespace Bloomlings.Playtest.Preview
 
             foreach (string scene in only?.Split(',') ?? Scenes)
             {
+                if (scene == "shadows")
+                {
+                    Shadows(Path.Combine(folder, "shadows.png"));
+                    continue;
+                }
+
                 for (int k = 0; k < Shapes.Length; k++)
                 {
                     if (k != 1 && scene != "full" && scene != "pair")
@@ -204,6 +210,41 @@ namespace Bloomlings.Playtest.Preview
             }
 
             return 0;
+        }
+
+        /// <summary>
+        /// Sixteen moments 1/30 of a second apart of shadows on their way (the scene <c>shadows</c>): an acorn flying at a slab, a tin falling off
+        /// the front edge and rolling on, a crate off the right end, a ball rolling under the top behind the leg.
+        /// </summary>
+        private static void Shadows(string output)
+        {
+            const int Across = 4, Down = 4, W = 620;
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            SlingshotRegions r = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
+            VolumeViewport view = SlingshotPhysicsLook.View(r);
+            int top = (int)view.Y(1.9f), h = (int)view.Y(-2.5f) - top, high = h * W / 1080;
+            using SKSurface sheet = SKSurface.Create(new SKImageInfo(W * Across, high * Down));
+            VolumeRenderer renderer = SlingshotPhysicsVolumeArt.NewRenderer();
+            for (int k = 0; k < Across * Down; k++)
+            {
+                float t = k / 30f, fall = Math.Min(t, 0.33f), drop = 0.5f * 33f * fall * fall, on = Math.Max(0f, t - 0.33f);
+                var items = new List<VolumeItem>
+                {
+                    On(PhysicsItemKind.Slab, 1.5f, 0f, 0f, span: 1.4f, id: 600), On(PhysicsItemKind.Slab, 1.5f, 0f, 0.42f, span: 1.4f, id: 601), On(PhysicsItemKind.Can, 2.9f, 0.2f, 0f, id: 602),
+                    new VolumeItem(PhysicsItemKind.Can, 3.4f, Math.Max(PhysicsView.FloorY + 0.25f, 0.05f - drop), -1.35f - (0.9f * t), PhysicsRotation.About(1f, 0f, 0f, -5f * t).After(PhysicsRotation.About(0f, 0f, 1f, 1.57f)), id: 603, moving: true),
+                    new VolumeItem(PhysicsItemKind.Crate, 5.9f, Math.Max(PhysicsView.FloorY + 0.4f, 0.3f - drop), 0.1f, PhysicsRotation.About(0f, 0f, 1f, -2.4f * fall), id: 604, moving: true),
+                    new VolumeItem(PhysicsItemKind.Ball, 1.4f + (3.2f * t), PhysicsView.FloorY + 0.24f, 0.9f, PhysicsRotation.About(0f, 0f, 1f, -13f * t), id: 605, moving: true),
+                };
+                p.BeginFrame();
+                Still(p, r, renderer, PhysicsBoard.One, items, 0, (1.35f, 0.35f + (0.9f * t) - (0.6f * on), Math.Min(-0.75f, -5f + (12f * t)) - (1.2f * on)));
+                using SKImage page = p.Snapshot();
+                sheet.Canvas.DrawImage(page, new SKRect(0, top, 1080, top + h), SKRect.Create((k % Across) * W, (k / Across) * high, W - 3, high - 3), new SKSamplingOptions(SKCubicResampler.Mitchell));
+            }
+
+            using SKImage film = sheet.Snapshot();
+            using SKData data = film.Encode(SKEncodedImageFormat.Png, 90);
+            File.WriteAllBytes(output, data.ToArray());
+            Console.WriteLine(output);
         }
 
         /// <summary>The tables alone, twice the game's size: every paint, the wide one and the small ones, straight and turned.</summary>

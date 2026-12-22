@@ -18,7 +18,7 @@ namespace Bloomlings.Playtest.Design
     {
         private const float Pi = (float)Math.PI;
 
-        /// <summary>The paint's colours: leaf green, lotus pink, sky blue.</summary>
+        /// <summary>The paint's colours: poppy red, lotus pink, sky blue (never the lawn's own green).</summary>
         public const int Looks = 3;
 
         /// <summary>The paint of a stage's tables (from 0).</summary>
@@ -58,6 +58,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Whether an item is one of a table's forms.</summary>
         public static bool Draws(in VolumeItem item) => item.Kind == VolumeItem.NoKind && item.Design >= Flag;
+
+        /// <summary>Whether it is a table's top, not its leg or foot.</summary>
+        internal static bool IsTop(in VolumeItem item) => Draws(item) && (item.Design & 3) == TopPart;
 
         /// <summary>A form's key: above every kind's (the things that are no item are at bit 56).</summary>
         public static long Key(in VolumeItem item) => (1L << 57) | (long)item.Design;
@@ -113,9 +116,10 @@ namespace Bloomlings.Playtest.Design
             m.Push().At(0f, top - Deck - (Band / 2f), 0f);
             // Never to the very edge of its strip of the sheet: another paint's is beside it.
             VolumeRegion strip = Bands[look].Part(0f, 0.05f, 1f, 0.95f);
-            VolumePaint paint = VolumePaint.Of(VolumeFamily.Lacquer, Mid(strip, width), 0.6f), side = VolumePaint.Of(VolumeFamily.Lacquer, Mid(strip, depth), 0.6f);
+            // Of a glaze: set in as it is between two noses, its daisies stay white.
+            VolumePaint paint = VolumePaint.Of(VolumeFamily.Porcelain, Mid(strip, width), 0f), side = VolumePaint.Of(VolumeFamily.Porcelain, Mid(strip, depth), 0f);
             // Sunk a hair into the wood over and under it, so its own edges never show.
-            m.Box(width - 0.09f, Band + 0.03f, depth - 0.09f, 0.01f, new VolumeFaces { Top = paint, Bottom = paint, Front = paint, Back = paint, Left = side, Right = side }, 0.3f, across: 0.5f);
+            m.Box(width - 0.07f, Band + 0.03f, depth - 0.07f, 0.01f, new VolumeFaces { Top = paint, Bottom = paint, Front = paint, Back = paint, Left = side, Right = side }, 0.3f, across: 0.5f);
             m.Pop();
 
             m.Push().At(0f, top - (Deck / 2f), 0f);
@@ -198,7 +202,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly Rgba[] Paints =
         {
-            C.GardenLeaf1.Mix(C.LawnDark, 0.35f), C.LotusFill.Mix(C.BadgeHard, 0.18f), C.ButtonBlue.Mix(C.GardenLeaf1, 0.12f),
+            C.BadgeHard.Mix(C.ButtonOrange, 0.12f), C.LotusFill.Mix(C.BadgeHard, 0.1f), C.ButtonBlue.Mix(C.GardenLeaf1, 0.12f),
         };
 
         /// <summary>The honey of its wood.</summary>
@@ -260,7 +264,7 @@ namespace Bloomlings.Playtest.Design
 
                     px.Mix(row == 0 ? back : leaf, cover);
                     px.Light(0.28f * cover * SheetPainter.Smooth(0.085f, 0.03f, inside));
-                    px.Light(-0.2f * cover * SheetPainter.Smooth(0.6f, 1f, px.T));
+                    px.Light(-0.08f * cover * SheetPainter.Smooth(0.6f, 1f, px.T));
                     px.Mix(rib, 0.75f * cover * SheetPainter.Smooth(0.09f, 0.05f, off) * SheetPainter.Smooth(0.02f, 0.12f, inside));
                 }
             });
@@ -275,7 +279,7 @@ namespace Bloomlings.Playtest.Design
         private static void Garland(SheetPainter s, VolumeRegion band, Rgba paint, int steps, int look)
         {
             float high = band.Height / (float)VolumeSheet.TexelsPerCell;
-            Rgba leaf = look == 0 ? C.LawnLight.Mix(C.CreamTop, 0.4f) : C.GardenLeaf1.Mix(C.CreamTop, 0.15f);
+            Rgba leaf = C.GardenLeaf1.Mix(C.LawnLight, 0.35f).Mix(C.CreamTop, 0.12f);
             s.Each(band, (ref Texel px) =>
             {
                 px.Set(paint);
@@ -317,7 +321,10 @@ namespace Bloomlings.Playtest.Design
         // ---- The ground ----
 
         /// <summary>The patch's picture: so many texels, seen flat on, so fewer up than across.</summary>
-        private const int EarthWidth = 760, EarthHeight = 240;
+        private const int EarthWidth = 900, EarthHeight = 250;
+
+        /// <summary>How big it shows on the page (cells across and up) under the widest table: its rim is drawn in the page's measures, so its tufts stand up as the lawn's do.</summary>
+        private const float EarthAcross = 5.6f, EarthUp = 1.12f;
 
         private static int s_earth = -1;
 
@@ -338,36 +345,34 @@ namespace Bloomlings.Playtest.Design
                 z1 = Math.Max(z1, b.Z);
             }
 
-            const float Rim = 0.45f, Before = 3.4f, Behind = 2.1f;
-            return new VolumeGround(floor, PhysicsView.Mid - 4.6f, PhysicsView.Mid + 4.6f, -4.1f, 4.1f, Earth, x0 - Rim, x1 + Rim, z0 - Before, z1 + Behind, C.LawnDark.Mix(C.MinigameShadow, 0.45f).Darken(0.5f).WithAlpha(0.46f));
+            // More of it behind than before: there the sun throws the tables' shadows, and on earth they read best.
+            const float Rim = 0.45f, Before = 3.3f, Behind = 3.2f;
+            return new VolumeGround(floor, PhysicsView.Mid - 4.6f, PhysicsView.Mid + 4.6f, -4f, 5f, Earth, x0 - Rim, x1 + Rim, z0 - Before, z1 + Behind, C.LawnDark.Mix(C.MinigameShadow, 0.62f).Darken(0.55f).WithAlpha(0.6f));
         }
 
         private static byte[] EarthPixels(int w, int h)
         {
             var bytes = new byte[w * h * 4];
-            Rgba soil = C.StoneLip.Mix(C.ButtonOrange, 0.2f), light = C.WoodMid.Mix(C.ButtonOrange, 0.1f), deep = C.WoodDarkTop.Mix(C.StoneLip, 0.3f), grass = C.LawnLight, rim = C.LawnDark.Mix(C.LawnLight, 0.35f);
+            Rgba soil = C.StoneLip.Mix(C.ButtonOrange, 0.24f), light = C.WoodMid.Mix(C.ButtonOrange, 0.12f), deep = C.WoodDarkTop.Mix(C.StoneLip, 0.3f), grass = C.LawnLight.Mix(C.ButtonOrange, 0.17f), dark = C.LawnDark.Mix(C.LawnLight, 0.5f);
+            const float A = EarthAcross * 0.47f, B = EarthUp * 0.405f, Blade = 0.055f, Room = 0.1f;
             UiRaster.Rows(w, h, y =>
             {
                 float v = ((y + 0.5f) / h * 2f) - 1f;
                 for (int x = 0; x < w; x++)
                 {
-                    float u = ((x + 0.5f) / w * 2f) - 1f, d = MathF.Sqrt((u * u) + (v * v)), a = MathF.Atan2(v, u), ca = MathF.Cos(a), sa = MathF.Sin(a);
-
-                    // The lawn's edge runs in and out, in tufts.
-                    float edge = 0.88f + (0.05f * Noise.Fbm(ca * 3f, sa * 3f, 1f, 11, 2)) + (0.035f * Noise.Value(ca * 19f, sa * 19f, 3f, 12));
-                    float px = u * 4f, pz = v * 2.6f, inside = edge - d;
+                    float u = ((x + 0.5f) / w * 2f) - 1f, mx = u * EarthAcross / 2f, my = v * EarthUp / 2f, inside = Within(mx, my);
                     int at = ((y * w) + x) * 4;
-                    if (inside < -0.09f)
+                    if (inside < -0.16f)
                     {
-                        // Clear, in the rim's own colour: no dark fringe where the picture is drawn smaller.
-                        (bytes[at], bytes[at + 1], bytes[at + 2]) = (rim.R, rim.G, rim.B);
+                        // Clear, in the lawn's own colour: no dark fringe where the picture is drawn smaller.
+                        (bytes[at], bytes[at + 1], bytes[at + 2]) = (grass.R, grass.G, grass.B);
                         continue;
                     }
 
-                    float broad = Noise.Fbm(px * 0.9f, pz * 1.3f, 4f, 21, 3), fine = Noise.Fbm(px * 9f, pz * 12f, 5f, 22, 2);
+                    float px = u * 4f, pz = v * 2.6f, broad = Noise.Fbm(px * 0.9f, pz * 1.3f, 4f, 21, 3), fine = Noise.Fbm(px * 9f, pz * 12f, 5f, 22, 2);
                     Texel t = default;
                     t.Set(soil);
-                    t.Mix(light, SheetPainter.Smooth(-0.2f, 0.7f, broad + (0.5f * (1f - d))));
+                    t.Mix(light, SheetPainter.Smooth(-0.2f, 0.7f, broad + (0.5f * (1f - MathF.Sqrt((u * u) + (v * v))))));
                     t.Light((0.07f * fine) + (0.05f * broad));
 
                     // Pebbles and dents, few.
@@ -375,13 +380,49 @@ namespace Bloomlings.Playtest.Design
                     float stone = id > 0.72f ? SheetPainter.Smooth(0.13f, 0.09f, near) : 0f, under = id > 0.72f ? SheetPainter.Smooth(0.2f, 0.12f, near) : 0f;
                     t.Mix(deep, 0.5f * under * (1f - stone));
                     t.Mix(C.StoneFace.Mix(light, 0.35f), stone * 0.85f);
-                    t.Mix(deep, 0.42f * SheetPainter.Smooth(0.16f, 0.02f, inside + (0.03f * fine)));
 
-                    // The grass laps over its rim: blades, the darker ones under.
-                    float blade = Noise.Value(ca * 46f, sa * 46f, 7f, 24), lap = 0.05f + (0.05f * blade);
-                    float over = SheetPainter.Smooth(lap, lap - 0.02f, inside);
-                    t.Mix(rim.Mix(grass, 0.5f + (0.5f * blade)), over);
-                    float alpha = SheetPainter.Smooth(-0.085f, -0.01f, inside);
+                    // Worn less toward its rim, and in the shade of the lawn's edge there.
+                    t.Mix(deep, 0.3f * SheetPainter.Smooth(0.11f, 0.01f, inside + (0.02f * fine)));
+                    float alpha = SheetPainter.Smooth(-0.012f, 0.008f, inside);
+
+                    // The lawn's tufts stand up at its rim: over the earth at its near side, away from it at its far one. A blade grows where the rim is, tapering.
+                    for (int row = 0; row < 3; row++)
+                    {
+                        float step = Blade * (1f + (0.13f * row)), column = (mx / step) + (0.37f * row);
+                        for (int k = -1; k <= 1; k++)
+                        {
+                            int i = (int)MathF.Floor(column) + k + 400;
+                            float r = VolumeModelBuilder.Rand(61 + row, i), foot = (i - 400 + 0.5f + (0.5f * (VolumeModelBuilder.Rand(64 + row, i) - 0.5f)) - (0.37f * row)) * step;
+                            float half = MathF.Sqrt(Math.Max(0f, 1f - (foot * foot / (A * A)))) * B;
+                            if (half <= 0f)
+                            {
+                                continue;
+                            }
+
+                            for (int side = -1; side <= 1; side += 2)
+                            {
+                                // The rim under this blade, found again from the ellipse with its bumps.
+                                float rimY = side * half, off = Within(foot, rimY);
+                                rimY += side * off;
+                                float tall = Room * (0.45f + (0.55f * r)) * (side < 0 ? 0.55f : 1f), up = (rimY + (0.018f * (1f + row)) - my) / tall;
+                                if (up is < -0.5f or > 1f)
+                                {
+                                    continue;
+                                }
+
+                                float lean = (VolumeModelBuilder.Rand(67 + row, i) - 0.5f) * 0.09f, wide = step * 0.62f * (1f - Math.Max(0f, up)) * (up < 0f ? 1f + (2f * up) : 1f), off2 = Math.Abs(mx - foot - (lean * up * up));
+                                float cover = SheetPainter.Smooth(wide, wide - 0.012f, off2);
+                                if (cover <= 0f)
+                                {
+                                    continue;
+                                }
+
+                                t.Mix(dark.Mix(grass, Math.Min(1f, 0.45f + (0.5f * Math.Max(0f, up)) + (0.35f * VolumeModelBuilder.Rand(70 + row, i)))), cover);
+                                alpha = Math.Max(alpha, cover * SheetPainter.Smooth(-0.5f, 0f, up));
+                            }
+                        }
+                    }
+
                     bytes[at] = SlingshotPhysicsMatcaps.B8(t.R);
                     bytes[at + 1] = SlingshotPhysicsMatcaps.B8(t.G);
                     bytes[at + 2] = SlingshotPhysicsMatcaps.B8(t.B);
@@ -389,6 +430,14 @@ namespace Bloomlings.Playtest.Design
                 }
             });
             return bytes;
+
+            // How far within the earth's rim a place is (cells of the page), its rim running a little in and out.
+            static float Within(float px, float py)
+            {
+                float a = px / A, b = py / B, d = MathF.Sqrt((a * a) + (b * b)), slope = MathF.Sqrt((a * a / (A * A)) + (b * b / (B * B))) / Math.Max(1e-3f, d);
+                float rx = px / Math.Max(0.05f, d), ry = py / Math.Max(0.05f, d);
+                return ((1f - d) / Math.Max(1e-3f, slope)) + (0.05f * Noise.Fbm(rx * 1.7f, ry * 1.7f, 1f, 11, 2)) + (0.02f * Noise.Value(rx * 7f, ry * 7f, 3f, 12));
+            }
         }
     }
 }

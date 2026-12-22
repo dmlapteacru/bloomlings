@@ -925,7 +925,7 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public readonly struct VolumeGround : IEquatable<VolumeGround>
     {
-        public VolumeGround(float y, float x0, float x1, float z0, float z1, int texture, float patchX0, float patchX1, float patchZ0, float patchZ1, Rgba shade, float step = 0.14f)
+        public VolumeGround(float y, float x0, float x1, float z0, float z1, int texture, float patchX0, float patchX1, float patchZ0, float patchZ1, Rgba shade, float step = 0.12f)
         {
             Y = y;
             X0 = x0;
@@ -1066,7 +1066,10 @@ namespace Bloomlings.Client.UI.Design
         }
 
         // The sun (VolumeSun) and the ground under everything.
-        private readonly VolumeSun _sun = new VolumeSun();
+        private VolumeSun? _sunMade;
+
+        /// <summary>Made with the first scene drawn (a megabyte): one that only asks for forms ahead has none.</summary>
+        private VolumeSun _sun => _sunMade ??= new VolumeSun();
         private VolumeGround? _ground, _groundBefore;
         private bool _sunBefore;
         private float _cameraBefore;
@@ -1445,8 +1448,8 @@ namespace Bloomlings.Client.UI.Design
             float away = j / (_groundDeep - 1f);
             for (int i = j * _groundAcross; i < (j + 1) * _groundAcross; i++)
             {
-                // A tall stack's shadow melts into the lawn far behind it.
-                float shade = away >= 1f ? 0f : _sun.Softly(_groundSun[i * 3], _groundSun[(i * 3) + 1], _groundSun[(i * 3) + 2]) * Math.Min(1f, (1f - away) * 2.6f);
+                // A tall stack's shadow melts into the lawn far behind it, past the tables' own.
+                float shade = away >= 1f ? 0f : _sun.Softly(_groundSun[i * 3], _groundSun[(i * 3) + 1], _groundSun[(i * 3) + 2]) * Math.Min(1f, (1f - away) * 4.5f);
                 _groundShade[i] = (byte)(shade * 255f);
             }
         }
@@ -1671,6 +1674,9 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
+        /// <summary>The thing added as number <paramref name="item"/> (the checks').</summary>
+        internal VolumeItem ItemAt(int item) => _items[item];
+
         /// <summary>The form an item was last drawn as, or null when it was drawn from its solids (the review tools').</summary>
         internal VolumeFormEntry? FormAt(int item)
         {
@@ -1730,7 +1736,7 @@ namespace Bloomlings.Client.UI.Design
                 Neighbours(index, bench.Near);
             }
 
-            int sun = 0;
+            int sun = VolumeSun.Unshaded;
             bool shaded = Sun && (node.Shadow & VolumeShadow.Lit) == 0;
             if (shaded)
             {
@@ -1746,7 +1752,8 @@ namespace Bloomlings.Client.UI.Design
             if (!held || moved || entry.Near != bench.Near.Key || entry.Sun != sun)
             {
                 entry.Sun = sun;
-                VolumeFormDrawer.Light(entry, bench.Near, shaded ? _sun : null, node.Whole);
+                // Nothing between the sun and it: it need not ask.
+                VolumeFormDrawer.Light(entry, bench.Near, shaded && sun != VolumeSun.Unshaded ? _sun : null, node.Whole);
                 if (held)
                 {
                     System.Threading.Interlocked.Increment(ref _relit);

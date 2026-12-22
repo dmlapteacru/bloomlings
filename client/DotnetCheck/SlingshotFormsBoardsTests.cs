@@ -251,6 +251,40 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void AShadow_NeverFallsBetweenTwoVertices_OfWhatAShotStrikes()
+        {
+            // An acorn's shadow is asked at the vertices alone (a crate of 28 slats is left coarser, for its weight).
+            foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Brick, PhysicsItemKind.Keg, PhysicsItemKind.Slab })
+            {
+                VolumeItem item = VolumeItem.Resting(kind, PhysicsPose.Upright, PhysicsView.Mid, 0f, span: PhysicsVolumes.Spans(kind) ? 0.8f : 0f, id: 3);
+                VolumeModel m = Scene(PhysicsBoard.One, items: item).FormAt(3)!.Model!;
+                float front = float.MaxValue, longest = 0f;
+                for (int i = 0; i < m.VertexCount; i++)
+                {
+                    front = Math.Min(front, m.Vertex(i).Z);
+                }
+
+                for (int t = 0; t < m.TriangleCount; t++)
+                {
+                    (int a, int b, int c) = m.Triangle(t);
+                    if (m.Face(t).Z < -0.7f && Math.Max(m.Vertex(a).Z, Math.Max(m.Vertex(b).Z, m.Vertex(c).Z)) < front + 0.06f)
+                    {
+                        longest = Math.Max(longest, Math.Max(Away(a, b), Math.Max(Away(b, c), Away(c, a))));
+                    }
+                }
+
+                Assert.That(longest, Is.LessThan(0.24f), $"{kind}'s front");
+                Assert.That(m.TriangleCount, Is.LessThan(3000), $"{kind} stays light");
+
+                float Away(int a, int b)
+                {
+                    (float X, float Y, float Z) p = m.Vertex(a), q = m.Vertex(b);
+                    return MathF.Sqrt(((p.X - q.X) * (p.X - q.X)) + ((p.Y - q.Y) * (p.Y - q.Y)) + ((p.Z - q.Z) * (p.Z - q.Z)));
+                }
+            }
+        }
+
+        [Test]
         public void TheScene_IsTheSame_KeptOrMadeAgain()
         {
             var r = new VolumeRenderer(Look);

@@ -602,9 +602,7 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.acorns");
             if (p.HasSprite(AcornSackPicture))
             {
-                Box shadow = new Box(box.Left + (box.Width * 0.22f), box.Bottom - (box.Height * 0.05f), box.Right - (box.Width * 0.06f), box.Bottom + (box.Height * 0.04f));
-                p.FillRound(shadow, shadow.Height / 2f, C.GardenShadow.WithAlpha(0.18f));
-                p.FillRound(shadow.Inset(shadow.Width * 0.08f, shadow.Height * 0.2f), shadow.Height * 0.3f, C.GardenShadow.WithAlpha(0.16f));
+                SlingshotPhysicsArt.SunShadow(p, box.Left + (box.Width * 0.6f), box.Bottom - (box.Height * 0.02f), box.Width * 0.4f);
                 if (acorns <= 0 && count)
                 {
                     p.PushAlpha(0.45f);
@@ -1206,6 +1204,8 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 s.TwigShown = frame;
+                float stand = r.Cell * SlingshotPhysicsLook.PageScale;
+                SlingshotPhysicsArt.SunShadow(p, r.Sling.CenterX - (0.65f * stand), SlingshotPhysicsLook.Floor(r), 0.62f * stand);
                 p.Sprite(SlingshotPhysicsSession.TwigSlingFrame(frame), SlingshotPhysicsLook.TwigFrameBox(r, twig, twig.Still ? windUp.Draw(now) : 0f));
                 if (!twig.Still)
                 {

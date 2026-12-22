@@ -1774,8 +1774,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// The longest a triangle's side may be (cells): the sun's shadows are asked at the vertices (<see cref="VolumeSun"/>), so a tin's
         /// long side or a slab's front needs some between its ends, or an acorn's shadow would fall through. A form of
-        /// many long thin parts (a crate of slats) is cut in longer steps, so that it has no more than about <see cref="Enough"/>
-        /// triangles (or as many as it was made of).
+        /// many long thin parts (a crate of slats) is cut only on its outside, where shadows fall, and in longer steps if that is
+        /// still too much, so that it has no more than about <see cref="Enough"/> triangles (or a few more than it was made of).
         /// </summary>
         private const float Longest = 0.18f;
 
@@ -1789,7 +1789,10 @@ namespace Bloomlings.Client.UI.Design
         {
             VolumeModel m = _m;
             float longest = Longest;
-            while (longest < 4f && Cut(longest) > Math.Max(Enough, m.Triangles))
+            bool shell = false;
+            (float X0, float X1, float Y0, float Y1, float Z0, float Z1) box = Bounds();
+            shell = Cut(longest) > Math.Max(Enough, m.Triangles);
+            while (longest < 4f && Cut(longest) > Math.Max(Enough, m.Triangles + 300))
             {
                 longest *= 1.25f;
             }
@@ -1892,6 +1895,11 @@ namespace Bloomlings.Client.UI.Design
 
             float Halves(int a, int b, float most)
             {
+                if (shell && !Outside(a, b))
+                {
+                    return 1f;
+                }
+
                 float l = MathF.Sqrt(Sq(m.X[a] - m.X[b]) + Sq(m.Y[a] - m.Y[b]) + Sq(m.Z[a] - m.Z[b])), n = 1f;
                 for (; l > most; l /= 2f)
                 {
@@ -1901,7 +1909,28 @@ namespace Bloomlings.Client.UI.Design
                 return n;
             }
 
-            bool Long(int a, int b) => Sq(m.X[a] - m.X[b]) + Sq(m.Y[a] - m.Y[b]) + Sq(m.Z[a] - m.Z[b]) > longest * longest;
+            (float, float, float, float, float, float) Bounds()
+            {
+                float x0 = float.MaxValue, x1 = float.MinValue, y0 = float.MaxValue, y1 = float.MinValue, z0 = float.MaxValue, z1 = float.MinValue;
+                for (int i = 0; i < m.Vertices; i++)
+                {
+                    (x0, x1) = (Math.Min(x0, m.X[i]), Math.Max(x1, m.X[i]));
+                    (y0, y1) = (Math.Min(y0, m.Y[i]), Math.Max(y1, m.Y[i]));
+                    (z0, z1) = (Math.Min(z0, m.Z[i]), Math.Max(z1, m.Z[i]));
+                }
+
+                return (x0, x1, y0, y1, z0, z1);
+            }
+
+            // Whether a side lies on one of its box's six sides: what the sun and other things' shadows reach.
+            bool Outside(int a, int b)
+            {
+                const float Near = 0.06f;
+                return Math.Max(m.X[a], m.X[b]) < box.X0 + Near || Math.Min(m.X[a], m.X[b]) > box.X1 - Near || Math.Max(m.Y[a], m.Y[b]) < box.Y0 + Near || Math.Min(m.Y[a], m.Y[b]) > box.Y1 - Near
+                    || Math.Max(m.Z[a], m.Z[b]) < box.Z0 + Near || Math.Min(m.Z[a], m.Z[b]) > box.Z1 - Near;
+            }
+
+            bool Long(int a, int b) => (!shell || Outside(a, b)) && Sq(m.X[a] - m.X[b]) + Sq(m.Y[a] - m.Y[b]) + Sq(m.Z[a] - m.Z[b]) > longest * longest;
 
             int Middle(int a, int b)
             {

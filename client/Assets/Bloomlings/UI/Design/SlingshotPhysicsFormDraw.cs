@@ -1031,8 +1031,8 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>How far round it a vertex asks for the sun (texels of its picture), and how much of each colour the sun's shade takes.</summary>
-        private const float SunSoft = 2.2f, SunR = 0.46f, SunG = 0.44f, SunB = 0.33f;
+        /// <summary>How far round it a vertex asks for the sun (texels of its picture: as far as the next vertex, <see cref="VolumeModelBuilder"/>'s longest side, so a shadow glides from one to the next and never falls between them), and how much of each colour the sun's shade takes.</summary>
+        private const float SunSoft = 4f, SunR = 0.46f, SunG = 0.44f, SunB = 0.33f;
 
         private static uint Byte(float x) => x >= 255f ? 255u : x <= 0f ? 0u : (uint)(x + 0.5f);
     }

@@ -155,6 +155,11 @@ for (int i = 0; i < args.Length; i++)
         string? scenesAsked = i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) && args[i + 2] != "all" ? args[i + 2] : null;
         return SlingshotStageReview.Run(args[i + 1], scenesAsked, i + 3 < args.Length && float.TryParse(args[i + 3], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float degrees) ? degrees : 0f);
     }
+    else if (args[i] == "--slingshot-scene")
+    {
+        // --slingshot-scene [degrees]: the tables and what stands, falls and lies round them, drawn in the renderer's order against a true depth picture (SlingshotSceneCheck)
+        return SlingshotSceneCheck.Run(i + 1 < args.Length && float.TryParse(args[i + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float seen) ? seen : 0f);
+    }
     else if (args[i] == "--slingshot-view" && i + 1 < args.Length)
     {
         // --slingshot-view <out.png>: three moments of Slingshot+ without perspective and through a gentle camera, for the owner (SlingshotStageReview)

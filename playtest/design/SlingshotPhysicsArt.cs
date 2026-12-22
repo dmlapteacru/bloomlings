@@ -403,6 +403,17 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
+        /// The shadow on the lawn of a picture that stands on the page's bottom (Twig, his sack), <paramref name="half"/> wide each way about
+        /// its foot: dark under it, and a longer, softer one away from the scene's one sun, to the right and into the scene, as the tables' fall.
+        /// </summary>
+        internal static void SunShadow(IPainter p, float x, float y, float half)
+        {
+            Rgba shade = C.LawnDark.Mix(C.MinigameShadow, 0.62f).Darken(0.55f);
+            SoftBlob(p, x + (half * 0.75f), y - (half * 0.2f), half * 1.55f, half * 0.34f, shade, 0.5f);
+            SoftBlob(p, x, y - (half * 0.04f), half * 1.12f, half * 0.2f, shade, 0.6f);
+        }
+
+        /// <summary>
         /// The shadow blob's soft picture, an ellipse in a colour (dust, a glow). The one white picture, made before the first shot
         /// (<see cref="SlingshotPhysicsVolumeArt.Warm"/>), its colour in its vertices: a picture of its own for each shade of a trail or of a
         /// thing's dust would hold a phone's frame at the very moment of the shot until each is made.
