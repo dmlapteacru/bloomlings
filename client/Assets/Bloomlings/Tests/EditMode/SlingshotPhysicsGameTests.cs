@@ -1333,7 +1333,7 @@ namespace Bloomlings.Client.Tests
         {
             // The acorn budget (product/plans/minigames-and-hero-rewards-2026-12-13.md §4.4, §4.8): a simple bot, a casual one
             // with a shaky aim, and a greedy one; none out of reach, and none clears a table in three acorns or fewer (the owner's
-            // word of 2026-12-14: "so they cannot be knocked off with 3 acorns"; one of the old tables falls to the greedy bot in
+            // word of 2026-12-14: "so they cannot be knocked off with 3 acorns"; an old table may fall to the greedy bot in
             // three since the acorn goes on through what breaks); the last table takes the simple bot more than the first.
             var simple = new List<int>();
             var casual = new List<double>();
@@ -1378,7 +1378,7 @@ namespace Bloomlings.Client.Tests
         /// how much harder the last table is than the first for it, and the casual bot's mean total over the test's four seeds.
         /// Since things roll out sooner and nothing is frozen half way over (2026-12-21) more stays on these tables: simple 5, 5,
         /// 7, 8, 9, 10 = 44, greedy 40, casual 73 over the four seeds. With the acorn a body (the same day) that goes on through
-        /// what breaks: simple 8, 6, 8, 9, 9, 11 = 51, greedy 5, 3, 4, 5, 6, 5 = 28, casual about 60; these six tables are the old ones
+        /// what breaks: simple 8, 6, 9, 11, 11, 11 = 56, greedy 4, 5, 4, 6, 6, 5 = 30, casual about 65; these six tables are the old ones
         /// (one row deep), so the bounds only keep them playable until the packed ones take their place. Physics is chaotic, so the bounds leave room; <see cref="RunAcorns"/> carry a new player through all six tables with a
         /// fifth to spare (the game starts with two since the owner's word of 2026-12-15, the rest to come from levels).
         /// </summary>

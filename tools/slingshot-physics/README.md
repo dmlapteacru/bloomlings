@@ -83,7 +83,7 @@ keeps 0.15 of its grip for half a second, else a crate under forty things would 
 or goes faster than 9 cells a second. The acorn vanishes once it lies still, lands on the ground, flies off, or after 4 s,
 and the shot ends only after that.
 
-What it does to a packed table (casual bot, six seeds, tables of 25 to 80 things): 1.5 to 3.4 things a shot, 9 to 23 in the
+What it does to a packed table (casual bot, six seeds, tables of 25 to 80 things): 1.5 to 3.2 things a shot, 8 to 34 in the
 best, no table cleared by a chain; a shot's length after the strike 1.2 to 1.6 s in the middle, 3 s at the ninetieth
 percentile. What to know when building tables: the page looks along the depth, so a row shoved back shows little until
 the back row goes over the edge: a pack that stands near the back edge answers a blow best. Two rows of glass let the
