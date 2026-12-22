@@ -211,7 +211,11 @@ Slingshot+'s things have review tools of their own (`playtest/preview/SlingshotR
 `--slingshot-lineup <out.png> [Kind,Kind]` every kind large and at the game's size in seven turns, with each form's numbers;
 `--slingshot-check <samples|game> <out dir> [Kind,Kind]` each form in hundreds of turns against a true depth picture: what
 is drawn in a wrong order, whether the page shows through it or a turn looks into an open surface, how much its picture jumps
-between two frames nearly alike, with the turns to look at (`<Kind>-turns.png`, `-order.png`, `-jumps.png`);
+between two frames nearly alike, with the turns to look at (`<Kind>-turns.png`, `-order.png`, `-jumps.png`;
+a kind may name its look, its damage and its span, `Crate:2:1`, or be the `Acorn`);
+`--slingshot-looks <out.png> [Kind,Kind]` every look of the yard's kinds (`playtest/design/SlingshotFormsYard.cs`), whole and
+struck; `--slingshot-pack <out.png>` two packed tables of them, large, at the game's size and on the page (`-page1.png`,
+`-page2.png`);
 `--slingshot-forms <out.png>` the sample forms, a table of them (`-table.png`) and every painted material (`-materials.png`);
 `--slingshot-film <table 1-6> <u> <v> <out.png>` twelve moments of one shot as the page draws them;
 `--slingshot-time [frames]` the time a table takes to draw, also a packed one of 44 things.

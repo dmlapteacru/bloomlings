@@ -193,8 +193,8 @@ namespace Bloomlings.Playtest.Design
                 {
                     VolumeItem item = items[i];
                     float x = 0.5f + (i % 6);
-                    r.Add(new VolumeItem(item.Kind, x, 0.6f, -1f, item.Rotation, item.Span, design: item.Design));
-                    r.Add(new VolumeItem(item.Kind, x, 0.6f, 1f, PhysicsRotation.Of(PhysicsPose.LyingZ), item.Span, 1, 1, 0f, 1f, item.Design));
+                    r.Add(new VolumeItem(item.Kind, x, 0.6f, -1f, item.Rotation, item.Span, design: item.Design, id: item.Id));
+                    r.Add(new VolumeItem(item.Kind, x, 0.6f, 1f, PhysicsRotation.Of(PhysicsPose.LyingZ), item.Span, 1, 1, 0f, 1f, item.Design, item.Id));
                     jar = item.Kind == PhysicsItemKind.Jar ? item : jar;
                 }
 

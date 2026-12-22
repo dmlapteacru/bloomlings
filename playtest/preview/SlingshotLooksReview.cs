@@ -202,6 +202,35 @@ namespace Bloomlings.Playtest.Preview
 
             File.WriteAllBytes(output, p.Png());
             Console.WriteLine(output);
+
+            // The same two on the page: the owner's fair behind them, on the owner's tables.
+            for (int which = 0; which < 2; which++)
+            {
+                using var page = new SkiaPainter(1080, 2340, new Insets(110, 63));
+                page.BeginFrame();
+                SlingshotRegions regions = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(page.Width, page.Height, page.Insets), page.U(1f));
+                SlingshotPhysicsArt.Garden(page, regions, page.Width, page.Height);
+                VolumeRenderer r = SlingshotPhysicsVolumeArt.NewRenderer();
+                r.Begin();
+                SlingshotPhysicsVolumeArt.TablePicture? table = SlingshotPhysicsScreen.TablePicture(page, which);
+                if (table is { } picture)
+                {
+                    SlingshotPhysicsVolumeArt.AddTablePicture(r, picture.Table);
+                }
+
+                foreach (VolumeItem item in Table(which))
+                {
+                    r.Add(item);
+                }
+
+                SlingshotPhysicsVolumeArt.AddAcorn(r, 5.4f, 2.9f, -1f, SlingshotPhysicsLook.AcornCells * 1.6f, PhysicsRotation.About(0f, 0f, 1f, 0.7f));
+                r.Build();
+                SlingshotPhysicsVolumeArt.PaintKept(page, r, SlingshotPhysicsLook.View(regions), null, table);
+                string path = Path.ChangeExtension(output, null) + "-page" + (which + 1) + ".png";
+                File.WriteAllBytes(path, page.Png());
+                Console.WriteLine(path);
+            }
+
             return 0;
         }
     }

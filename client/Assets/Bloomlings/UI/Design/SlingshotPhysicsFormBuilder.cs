@@ -1170,15 +1170,16 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>A rounded box in one paint on every face.</summary>
-        public void Box(float width, float height, float depth, float round, VolumePaint paint, float grid = 0.24f, float rough = 0f, int seed = 0) =>
-            Box(width, height, depth, round, VolumeFaces.All(paint), grid, rough, seed);
+        public void Box(float width, float height, float depth, float round, VolumePaint paint, float grid = 0.24f, float rough = 0f, int seed = 0, float across = 0f) =>
+            Box(width, height, depth, round, VolumeFaces.All(paint), grid, rough, seed, across);
 
         /// <summary>
         /// A box round the frame's middle with rounded edges, each face showing its own region whole; its faces divided every
         /// <paramref name="grid"/> cells (they carry the shade of what stands on them), its surface worn inward by up to
-        /// <paramref name="rough"/> cells, more at its edges (a hewn stone, an old brick).
+        /// <paramref name="rough"/> cells, more at its edges (a hewn stone, an old brick). Up and in depth its steps may be shorter
+        /// (<paramref name="across"/>): a long slab's front with no vertex between its top and its foot would take the shade of both.
         /// </summary>
-        public void Box(float width, float height, float depth, float round, in VolumeFaces faces, float grid = 0.24f, float rough = 0f, int seed = 0)
+        public void Box(float width, float height, float depth, float round, in VolumeFaces faces, float grid = 0.24f, float rough = 0f, int seed = 0, float across = 0f)
         {
             float hx = width / 2f, hy = height / 2f, hz = depth / 2f, rho = Math.Max(1e-3f, Math.Min(round, 0.96f * Math.Min(hx, Math.Min(hy, hz))));
             VolumePaint keep = _paint;
@@ -1188,7 +1189,8 @@ namespace Bloomlings.Client.UI.Design
                 _paint = faces[f];
                 int a = f / 2, b = (a + 1) % 3, c = (a + 2) % 3;
                 float sign = (f & 1) == 0 ? -1f : 1f;
-                float[] us = Stops(b == 0 ? hx : b == 1 ? hy : hz, rho, grid), vs = Stops(c == 0 ? hx : c == 1 ? hy : hz, rho, grid);
+                float side = across > 0f ? across : grid;
+                float[] us = Stops(b == 0 ? hx : b == 1 ? hy : hz, rho, b == 0 ? grid : side), vs = Stops(c == 0 ? hx : c == 1 ? hy : hz, rho, c == 0 ? grid : side);
                 int start = _m.Vertices;
                 for (int i = 0; i < us.Length; i++)
                 {

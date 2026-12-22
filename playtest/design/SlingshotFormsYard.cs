@@ -120,10 +120,10 @@ namespace Bloomlings.Playtest.Design
         // ---- Colours ----
 
         /// <summary>Fresh sawn pine: the wood tokens' honey, a little more orange.</summary>
-        private static readonly Rgba Pine = C.WoodMid.Mix(C.ButtonOrange, 0.36f).Lighten(0.12f);
+        private static readonly Rgba Pine = C.WoodMid.Mix(C.ButtonOrange, 0.66f).Lighten(0.12f);
 
         /// <summary>Old oak: a keg's staves.</summary>
-        private static readonly Rgba Oak = C.WoodGrain.Mix(C.ButtonOrange, 0.2f).Mix(C.WoodDarkTop, 0.3f);
+        private static readonly Rgba Oak = C.WoodGrain.Mix(C.ButtonOrange, 0.42f).Mix(C.WoodDarkTop, 0.36f);
 
         /// <summary>The pale inside of wood just broken.</summary>
         private static readonly Rgba Fresh = C.WoodLight.Mix(C.MedalGold, 0.2f).Lighten(0.12f);
@@ -206,7 +206,7 @@ namespace Bloomlings.Playtest.Design
             for (int i = 0; i < Boards + 6; i++)
             {
                 VolumeRegion r = i < Boards ? CrateFront[i] : i < Boards + 3 ? CrateMark[i - Boards] : CrateSide[i - Boards - 3];
-                s.Wood(r, Pine, 41 + (i * 7), i is >= Boards and < Boards + 3 ? 0f : 1.3f, 1.05f, 1.25f);
+                Wood(s, r, Pine, 41 + (i * 7), i is >= Boards and < Boards + 3 ? 0f : 1.3f, 1.05f, 1.25f);
                 float inset = i < Boards + 3 ? 0.05f : 0.06f;
                 foreach (float x in new[] { inset, 1f - inset })
                 {
@@ -248,7 +248,7 @@ namespace Bloomlings.Playtest.Design
                 s.Each(r, (ref Texel px) => px.Mix(Pine, 0.55f * Smooth(0.25f, 0.6f, Noise.Fbm(px.X * 9f, px.Y * 60f, 3f, 5, 3)) * Smooth(0.2f, 0.12f, MathF.Abs(px.X))));
             }
 
-            s.Wood(CrateBoard, Pine, 21, 1.2f, 1f, 0f);
+            Wood(s, CrateBoard, Pine, 21, 1.2f, 1f, 0f);
             s.EndGrain(CrateEnds, Pine, 4);
             s.Apple(CrateApple, C.BadgeHard, C.MedalGold, C.StoneMoss.Lighten(0.2f), 8);
             Heap(s, CrateApples, C.BadgeHard, C.WoodDarkLine, 3);
@@ -277,7 +277,7 @@ namespace Bloomlings.Playtest.Design
             // A side nailed shut: five upright boards.
             for (int i = 0; i < 5; i++)
             {
-                s.Wood(CratePanel.Part(i / 5f, 0f, (i + 1) / 5f, 1f), SlingshotPhysicsMatcaps.Tone(Pine, 0.9f + (0.12f * Rand(7, i)), 0.03f), 60 + (i * 5), 1f, 1.1f, 0.6f);
+                Wood(s, CratePanel.Part(i / 5f, 0f, (i + 1) / 5f, 1f), SlingshotPhysicsMatcaps.Tone(Pine, 0.9f + (0.12f * Rand(7, i)), 0.03f), 60 + (i * 5), 1f, 1.1f, 0.6f);
             }
 
             for (int i = 1; i < 5; i++)
@@ -301,7 +301,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Straw: stalks lying every way over one another, each lit along its back, dark between them.</summary>
         private static void Straw(SheetPainter s, VolumeRegion r, int seed)
         {
-            Rgba straw = C.MedalGold.Mix(C.WoodMid, 0.55f), deep = C.WoodDarkTop.Mix(C.ButtonOrange, 0.25f), pale = C.CreamTop.Mix(C.MedalGold, 0.25f);
+            Rgba straw = C.MedalGold.Mix(C.WoodMid, 0.2f).Lighten(0.1f), deep = C.WoodDarkTop.Mix(C.ButtonOrange, 0.5f), pale = C.CreamTop.Mix(C.MedalGold, 0.45f);
             s.Each(r, (ref Texel px) =>
             {
                 px.Set(deep);
@@ -334,17 +334,17 @@ namespace Bloomlings.Playtest.Design
             VolumePaint Of(VolumeRegion r, Rgba tone) => VolumePaint.Of(VolumeFamily.Wood, r).With(tone);
 
             // Each crate its own age: fresh, honey, a little grey; and two of them painted, one mint for its eggs, one blue nailed shut.
-            Rgba age = (look % 3) switch { 0 => Rgba.White, 1 => C.WoodMid.Mix(Rgba.White, 0.62f), _ => C.MedalSilver.Mix(Rgba.White, 0.5f).Mix(C.WoodMid, 0.16f) };
+            Rgba age = (look % 3) switch { 0 => Rgba.White, 1 => C.WoodMid.Mix(Rgba.White, 0.55f), _ => C.CreamFace.Mix(Rgba.White, 0.3f) };
             bool painted = look is 1 or 7;
             if (painted)
             {
-                age = look == 1 ? C.StateLink.Mix(Rgba.White, 0.34f) : C.StateLink2.Mix(Rgba.White, 0.24f);
+                age = look == 1 ? C.StateLink.Mix(C.StateLink2, 0.12f).Mix(Rgba.White, 0.16f) : C.StateLink2.Mix(C.ButtonBlue, 0.2f).Mix(Rgba.White, 0.1f);
             }
 
             VolumeRegion Front(int i) => painted ? CratePale[i % 2] : CrateFront[i % Boards];
             VolumeRegion Side(int i) => painted ? CratePaleSide[i % 2] : CrateSide[i % 3];
             int seed = 1 + (look * 40);
-            Rgba Tone(float shade) => SlingshotPhysicsMatcaps.Tone(age, shade * (0.9f + (0.1f * Rand(seed, 3))));
+            Rgba Tone(float shade) => SlingshotPhysicsMatcaps.Tone(age, shade * (0.95f + (0.05f * Rand(seed, 3))));
             void Board(float x, float y, float z, float w, float h, float d, VolumeRegion region, float shade = 1f, float tilt = 0f, bool bare = false)
             {
                 m.Push().At(x, y, z).Turn(0f, 0f, 1f, tilt);
@@ -537,13 +537,13 @@ namespace Bloomlings.Playtest.Design
                 Torn(s, PlankTornSide[k], 17 + k);
             }
 
-            s.Wood(PlankBreak, SlingshotPhysicsMatcaps.Tone(Fresh, 0.8f, 0.1f), 4, 0f, 1.4f, 0f);
+            Wood(s, PlankBreak, SlingshotPhysicsMatcaps.Tone(Fresh, 0.8f, 0.1f), 4, 0f, 1.4f, 0f);
 
             static void Board(SheetPainter s, VolumeRegion top, VolumeRegion side, int k)
             {
-                Rgba wood = k == 0 ? Pine : k == 1 ? C.WoodEdge.Mix(C.ButtonOrange, 0.1f) : C.WoodMid.Mix(C.TileStone, 0.36f);
-                s.Wood(top, wood, 5 + (k * 9), 0.75f, 1.15f, 1.3f);
-                s.Wood(side, SlingshotPhysicsMatcaps.Tone(wood, 0.93f, 0.04f), 8 + (k * 9), 0.9f, 1.2f, 1.5f);
+                Rgba wood = k == 0 ? Pine : k == 1 ? C.WoodEdge.Mix(C.ButtonOrange, 0.42f) : C.WoodMid.Mix(C.TileStone, 0.36f);
+                Wood(s, top, wood, 5 + (k * 9), 0.75f, 1.15f, 1.3f);
+                Wood(s, side, SlingshotPhysicsMatcaps.Tone(wood, 0.93f, 0.04f), 8 + (k * 9), 0.9f, 1.2f, 1.5f);
                 if (k == 2)
                 {
                     // An old stall's board: most of its paint still on it, rubbed off along the grain and at its edges.
@@ -659,7 +659,7 @@ namespace Bloomlings.Playtest.Design
                 }
                 else
                 {
-                    s.Wood(r, Pine, 7, 0.8f, 1f, 0.6f);
+                    Wood(s, r, Pine, 7, 0.8f, 1f, 0.6f);
                 }
 
                 foreach (float x in new[] { 0.34f, 0.67f })
@@ -681,7 +681,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             Painted(s, HousePaleBoard, white, 12);
-            s.Wood(HouseBoard, Pine, 12, 1f, 1f, 0.5f);
+            Wood(s, HouseBoard, Pine, 12, 1f, 1f, 0.5f);
             s.EndGrain(HouseEnds, Pine, 5);
 
             // Shingles in courses, each its own tone, their lower edges lit and shading the next (their paint is laid over them).
@@ -719,10 +719,23 @@ namespace Bloomlings.Playtest.Design
             });
         });
 
+        /// <summary>A sawn board (<see cref="SheetPainter.Wood"/>), as bright as its colour: its rings and pores take a sixth of its light, given back here (the fair's own wood behind it glows).</summary>
+        private static void Wood(SheetPainter s, VolumeRegion r, Rgba color, int seed, float knots = 1f, float contrast = 1f, float worn = 1f)
+        {
+            s.Wood(r, color, seed, knots, contrast * 1.35f, worn);
+            s.Each(r, (ref Texel px) =>
+            {
+                float gain = Math.Min(1.17f, 1f / Math.Max(1e-3f, Math.Max(px.R, Math.Max(px.G, px.B))));
+                px.R *= gain;
+                px.G *= gain;
+                px.B *= gain;
+            });
+        }
+
         /// <summary>A board painted over: its grain faint under the paint, the paint rubbed thin at its edges.</summary>
         private static void Painted(SheetPainter s, VolumeRegion r, Rgba paint, int seed)
         {
-            s.Wood(r, Pine, seed, 0.8f, 1f, 0f);
+            Wood(s, r, Pine, seed, 0.8f, 1f, 0f);
             float w = r.Width / (float)VolumeSheet.TexelsPerCell, h = r.Height / (float)VolumeSheet.TexelsPerCell;
             bool upright = h > w;
             s.Each(r, (ref Texel px) =>
@@ -743,8 +756,8 @@ namespace Bloomlings.Playtest.Design
 
             // Bare wood under a red roof; mint walls; a cream house under a blue one.
             bool bare = look == 0;
-            Rgba wall = look switch { 1 => C.StateLink.Mix(Rgba.White, 0.4f), 2 => C.LotusTip.Mix(C.LotusFill, 0.14f).Mix(C.WoodMid, 0.12f), _ => Rgba.White };
-            Rgba tiles = look switch { 1 => C.ButtonOrange.Mix(C.BadgeHard, 0.5f), 2 => C.ButtonBlue.Mix(C.MinigameStoneCool, 0.35f), _ => C.BadgeHard.Mix(C.WoodDark, 0.18f) };
+            Rgba wall = look switch { 1 => C.StateLink.Mix(Rgba.White, 0.26f), 2 => C.LotusTip.Mix(C.LotusFill, 0.24f).Mix(C.WoodMid, 0.06f), _ => Rgba.White };
+            Rgba tiles = look switch { 1 => C.ButtonOrange.Mix(C.BadgeHard, 0.5f), 2 => C.ButtonBlue.Mix(C.MinigameStoneCool, 0.35f), _ => C.BadgeHard.Mix(C.WoodDark, 0.05f) };
             VolumePaint front = VolumePaint.Of(VolumeFamily.Wood, bare ? (cracked ? HouseBroken : HouseFront) : cracked ? HousePaleBroken : HousePale).With(wall), back = VolumePaint.Of(VolumeFamily.Wood, bare ? HouseFront : HousePale).With(wall);
             VolumePaint board = VolumePaint.Of(VolumeFamily.Wood, bare ? HouseBoard : HousePaleBoard).With(wall), ends = bare ? VolumePaint.Of(VolumeFamily.Wood, HouseEnds) : new VolumePaint(VolumeFamily.Wood, wall.Mix(C.CreamTop, 0.2f));
             float peak = (h / 2f) - 0.12f;
@@ -804,7 +817,7 @@ namespace Bloomlings.Playtest.Design
             {
                 for (int i = 0; i < Staves; i++)
                 {
-                    s.Wood(r.Part(i / (float)Staves, 0f, (i + 1f) / Staves, 1f), SlingshotPhysicsMatcaps.Tone(Oak, 0.9f + (0.2f * Rand(3, i)), 0.05f * (Rand(4, i) - 0.5f)), 30 + (i * 3), i % 4 == 1 ? 0.7f : 0f, 1.1f, 0.5f);
+                    Wood(s, r.Part(i / (float)Staves, 0f, (i + 1f) / Staves, 1f), SlingshotPhysicsMatcaps.Tone(Oak, 0.9f + (0.2f * Rand(3, i)), 0.05f * (Rand(4, i) - 0.5f)), 30 + (i * 3), i % 4 == 1 ? 0.7f : 0f, 1.1f, 0.5f);
                 }
 
                 for (int i = 0; i <= Staves; i++)
@@ -850,7 +863,7 @@ namespace Bloomlings.Playtest.Design
             });
 
             // The head: boards across, an acorn burnt into them.
-            s.Wood(KegHead, Oak.Lighten(0.12f), 8, 0.5f, 1.1f, 0f);
+            Wood(s, KegHead, Oak.Lighten(0.12f), 8, 0.5f, 1.1f, 0f);
             foreach (float y in new[] { 0.2f, 0.4f, 0.6f, 0.8f })
             {
                 s.Groove(KegHead, 0f, y, 1f, y, 0.012f);
@@ -1015,12 +1028,14 @@ namespace Bloomlings.Playtest.Design
         {
             s.Wool(YarnBall, Rgba.White, 12, 13, 13f);
             s.Rope(YarnCord, Rgba.White, 3, 17f);
+            s.Ball(YarnBall, (ref Texel px) => px.Light(0.4f));
+            s.Each(YarnCord, (ref Texel px) => px.Light(0.36f));
         });
 
         private static void Yarn(VolumeModelBuilder m, float r, int look)
         {
             m.Sheet(YarnSheet);
-            Rgba dye = look switch { 1 => C.BadgeSuperHard.Mix(Rgba.White, 0.46f), 2 => C.StateLink.Mix(C.StateLink2, 0.3f).Lighten(0.2f), 3 => C.ButtonOrange.Lighten(0.2f), _ => C.LotusFill.Lighten(0.16f) };
+            Rgba dye = look switch { 1 => C.BadgeSuperHard.Mix(Rgba.White, 0.34f), 2 => C.StateLink.Mix(C.StateLink2, 0.3f).Lighten(0.08f), 3 => C.ButtonOrange.Lighten(0.1f), _ => C.LotusFill.Lighten(0.06f) };
             const float Cord = 0.02f;
             float core = r - Cord - 0.016f;
             m.Ball(core, core, core, VolumePaint.Of(VolumeFamily.Wool, YarnBall).With(dye), null, 7);
@@ -1199,7 +1214,7 @@ namespace Bloomlings.Playtest.Design
 
         // ================= Hewn stone: the slab and the post =================
 
-        private static readonly Rgba Sand = C.StoneFace.Mix(C.MedalGold, 0.16f).Mix(C.CreamTop, 0.24f);
+        private static readonly Rgba Sand = C.StoneTop.Mix(C.MedalGold, 0.32f);
         private static readonly Rgba Moss = C.StoneMoss.Mix(C.WoodGrain, 0.14f).Mix(C.LawnLight, 0.25f);
         private static readonly SheetLayout HewnL = new SheetLayout(1024);
         private static readonly VolumeRegion HewnTop = HewnL.Take(1000, 165), HewnFront = HewnL.Take(1000, 100), HewnPlain = HewnL.Take(1000, 100), HewnFoot = HewnL.Take(500, 165);
@@ -1256,6 +1271,7 @@ namespace Bloomlings.Playtest.Design
                 px.Light(-0.09f * Smooth(0.7f, 1f, px.T));
 
                 // Honey in its shade, not mauve.
+                px.Light(0.2f);
                 px.R = Math.Min(1f, px.R * 1.04f);
                 px.G = Math.Min(1f, px.G * 1.018f);
                 px.B *= 0.93f;
@@ -1335,7 +1351,7 @@ namespace Bloomlings.Playtest.Design
             {
                 Front = P(look == 0 ? Middle(HewnFront, w) : VolumeModelBuilder.Cut(HewnPlain, w, 9f, seed)), Back = P(VolumeModelBuilder.Cut(HewnPlain, w, 9f, seed + 1)),
                 Top = P(VolumeModelBuilder.Cut(HewnTop, w, 9f, seed + 2), VolumeFamily.Moss), Bottom = P(HewnFoot), Left = P(HewnEnd[0]), Right = P(HewnEnd[1]),
-            }, Math.Max(0.2f, w / 11f), 0.042f, seed);
+            }, Math.Max(0.2f, w / 11f), 0.042f, seed, 0.22f);
         }
 
         private static void Post(VolumeModelBuilder m, float w, float h, float d, int look)
@@ -1426,7 +1442,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly VolumeSheet RockSheet = RockL.Sheet("yard/rock", s =>
         {
-            Rgba stone = C.TileStone.Lighten(0.2f), grey = stone.Mix(C.MinigameStoneWarm, 0.18f), warm = stone.Mix(C.WoodEdge, 0.36f), blue = stone.Mix(C.MinigameStoneCool, 0.2f);
+            Rgba stone = C.TileStone.Lighten(0.45f), grey = stone.Mix(C.MinigameStoneWarm, 0.18f), warm = stone.Mix(C.WoodEdge, 0.36f), blue = stone.Mix(C.MinigameStoneCool, 0.2f);
             Rgba[] colors = { grey, warm, blue.Lighten(0.06f), stone.Mix(C.CreamLip, 0.42f), grey, warm.Mix(grey, 0.5f) };
             float[] moss = { 2f, 0.62f, 2f, 0.86f, 0.42f, 0.5f };
             Rgba lichen = C.MedalGold.Mix(C.CreamTop, 0.42f), pale = C.CreamTop.Mix(C.StoneMoss, 0.22f);
@@ -1508,7 +1524,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly VolumeSheet BrickSheet = BrickL.Sheet("yard/brick", s =>
         {
-            Rgba red = C.BadgeHard.Mix(C.WoodDark, 0.38f).Mix(C.ButtonOrange, 0.24f);
+            Rgba red = C.BadgeHard.Mix(C.WoodDark, 0.2f).Mix(C.ButtonOrange, 0.3f).Lighten(0.03f);
             for (int i = 0; i < 3; i++)
             {
                 s.Brick(BrickLong[i], red, 3 + (i * 4));
