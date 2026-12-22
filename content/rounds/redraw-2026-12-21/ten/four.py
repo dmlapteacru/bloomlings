@@ -81,10 +81,10 @@ def snail():           # L60: the approved snail with its house; its bridges fro
     for y in range(p.H):
         for x in range(p.W):
             if (x,y) in far: continue
-            if y>=29 and abs(x-19)<=1.6+(y-29)*.8: g[y][x]='X'
-            if x>=38 and ((x-40)/2.4)**2+((y-16)/3.4)**2<=1: g[y][x]='R'
-            elif x>=38 and 11<=y<=12: g[y][x]='G'
-    return close(p,far,[('bottom',19),('right',16)])
+            if 29<=y<=32 and abs(x-19)<=2+(y-29)*1.3: g[y][x]='X'
+            if x>=36 and ((x-39.4)/2.6)**2+((y-22.6)/3)**2<=1: g[y][x]='R'
+            elif x>=37 and 18<=y<=20 and (x+y)%4: g[y][x]='G'
+    return close(p,far,[('bottom',19),('right',22)])
 if __name__=='__main__':
     o={}
     for k,f in {'23':fountain,'43':dino,'50':rose,'60':snail}.items():
