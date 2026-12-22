@@ -128,6 +128,11 @@ for (int i = 0; i < args.Length; i++)
         // --slingshot-table <out.png>: every look of the laid table's things, and three trial tables packed with them (SlingshotFormsGallery)
         return SlingshotFormsGallery.Run(args[i + 1]);
     }
+    else if (args[i] == "--slingshot-ahead")
+    {
+        // --slingshot-ahead: whether a shot asks for a picture not made before it, which would hold a phone's frame (SlingshotPhysicsTiming)
+        return SlingshotPhysicsTiming.Ahead();
+    }
     else if (args[i] == "--slingshot-breaks" && i + 1 < args.Length)
     {
         // --slingshot-breaks <out.png> [Kind:look[:shut],..]: how things break, eight moments each, at twice the game's size and at it (SlingshotFormsGallery)

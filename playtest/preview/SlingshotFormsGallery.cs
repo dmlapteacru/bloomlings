@@ -240,10 +240,32 @@ namespace Bloomlings.Playtest.Preview
         private static bool Bounds()
         {
             bool kept = true;
+
+            // The laid table's forms, the yard's and what tumbles out of a crate are kept in one store: no two may share a key.
+            var keys = new Dictionary<long, string>();
+            for (int design = 1; SlingshotFormsYard.Key(new VolumeItem(VolumeItem.NoKind, 0f, 0f, 0f, PhysicsRotation.Identity, design: design)) is long own and >= 0L; design++)
+            {
+                keys.Add(own, "thing " + design);
+            }
+
+            foreach (PhysicsItemKind kind in Enum.GetValues<PhysicsItemKind>().Where(k => SlingshotFormsYard.Looks(k) > 1))
+            {
+                for (int design = 1; design <= 2 * SlingshotFormsYard.Looks(kind); design++)
+                {
+                    keys.TryAdd(SlingshotFormsYard.Key(new VolumeItem(kind, 0f, 0f, 0f, PhysicsRotation.Identity, design: design)), kind + " design " + design);
+                }
+            }
+
             foreach (PhysicsItemKind kind in Kinds)
             {
                 foreach (VolumeItem item in Every(kind))
                 {
+                    if (!keys.TryAdd(SlingshotFormsTable.Key(item), kind + " design " + item.Design))
+                    {
+                        kept = false;
+                        Console.WriteLine($"  WRONG: {kind} design {item.Design} has the key of {keys[SlingshotFormsTable.Key(item)]}");
+                    }
+
                     if (VolumeForms.Of(SlingshotPhysicsVolumeArt.Look, item) is not { } form)
                     {
                         continue;

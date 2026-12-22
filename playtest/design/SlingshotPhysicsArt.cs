@@ -371,6 +371,16 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>The crumbs' shape, which a heavy landing asks for in the middle of a shot (<see cref="SlingshotPhysicsVolumeArt.Warm"/>), in the sizes it comes in.</summary>
+        internal static void WarmCrumbs(IPainter p)
+        {
+            foreach (float size in new[] { 12f, 20f, 40f })
+            {
+                p.ShapeOf("ui.minigame.debris/chunk", ChunkSdf, new Box(0f, 0f, size, size), C.StoneLip);
+                p.ShapeOf("ui.minigame.debris/chunk_face", ChunkFaceSdf, new Box(0f, 0f, size, size), C.StoneLip);
+            }
+        }
+
         private const int BlobEdge = 16;
 
         [ThreadStatic]

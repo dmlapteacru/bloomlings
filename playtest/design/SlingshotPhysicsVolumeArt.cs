@@ -231,6 +231,7 @@ namespace Bloomlings.Playtest.Design
                 Ask(SlingshotFormsYard.SheetOf(VolumeItem.NoKind).Texture);
                 Ask(VolumeSheet.White.Texture);
                 Ask(SlingshotPhysicsMatcaps.Blob(Rgba.White));
+                SlingshotPhysicsArt.WarmCrumbs(p);
             });
         }
 

@@ -148,6 +148,60 @@ namespace Bloomlings.Playtest.Preview
             static bool SlingshotFormsBreaks(VolumeItem item) => PhysicsItems.Of(item.Kind).Hits is 1 or 2;
         }
 
+        /// <summary>
+        /// What a shot asks for that was not made before it (<c>--slingshot-ahead</c>): a phone holds the whole frame until a missing picture is
+        /// made, so at the release or the strike the page would freeze. Each table is warmed as the page does and drawn at rest, then played
+        /// by the casual bot, every picture asked for noted. The exit code is 1 when a shot met one for the first time.
+        /// </summary>
+        public static int Ahead()
+        {
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            SlingshotRegions r = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
+            var ahead = new HashSet<string>(StringComparer.Ordinal);
+            var late = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            SkiaPainter.Warms = true;
+            for (int s = 0; s < PhysicsItems.Stages.Count; s++)
+            {
+                var session = new SlingshotPhysicsSession();
+                session.Show(s);
+                var random = new Random(5 + s);
+                float now = 0f;
+                session.Update(now);
+                p.Asked = ahead;
+                SlingshotPhysicsVolumeArt.Warm(p, Table(s));
+                p.BeginFrame();
+                SlingshotPhysicsScreen.Moment(p, r, session);
+                int shots = 0, asked = ahead.Count;
+                for (; shots < 20 && session.Game.Items.Count > 0; shots++)
+                {
+                    session.Game.AddAcorns(1);
+                    (float u, float v) = SlingshotPhysicsBot.Casual(session.Game, random);
+                    bool taken = session.FireAt(u, v);
+                    for (int f = 0; f < 200 && taken && (session.Game.Busy || f < 30); f++)
+                    {
+                        session.Update(now += 1f / 30f);
+                        p.BeginFrame();
+                        p.Asked = new HashSet<string>(StringComparer.Ordinal);
+                        SlingshotPhysicsScreen.Moment(p, r, session);
+                        foreach (string key in p.Asked.Where(k => ahead.Add(k)))
+                        {
+                            late[key] = $"table {s + 1}, shot {shots + 1}, {session.Game.Time - (session.Game.Strike?.FiredAt ?? 0f):0.00} s after it left";
+                        }
+                    }
+                }
+
+                Console.WriteLine($"slingshot+ table {s + 1}: {asked} pictures so far made before its shots, {shots} shots played, {session.Game.Items.Count} things left");
+            }
+
+            foreach (KeyValuePair<string, string> one in late)
+            {
+                Console.WriteLine("WRONG: " + one.Key + " first asked for in play: " + one.Value);
+            }
+
+            Console.WriteLine(late.Count == 0 ? "slingshot+: every picture of a shot is made before it" : $"slingshot+: {late.Count} pictures would hold a phone's frame in the middle of a shot");
+            return late.Count == 0 ? 0 : 1;
+        }
+
         /// <summary>What the pictures and the forms of all six tables hold: the sheets and light pictures as bitmaps, the forms' arrays.</summary>
         private static void Memory()
         {

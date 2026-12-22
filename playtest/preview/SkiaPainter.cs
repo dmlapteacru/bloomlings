@@ -103,6 +103,9 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>Sprite names drawn by the screen, for routing regressions (legacy versus modular heroes).</summary>
         public HashSet<string> DrawnSprites { get; } = new HashSet<string>(StringComparer.Ordinal);
 
+        /// <summary>When set, every picture asked for (a made one's key, an owner's name, a mask's id and size) is noted in it: what a phone's frame would wait for.</summary>
+        public HashSet<string>? Asked { get; set; }
+
         /// <summary>Every touch target of the frame, in screen pixels.</summary>
         public List<Box> Targets { get; } = new List<Box>();
 
@@ -480,6 +483,7 @@ namespace Bloomlings.Playtest.Preview
 
         private void RecordMade(MeshTexture texture)
         {
+            Asked?.Add(texture.Key ?? "sprite/" + texture.SpriteName);
             if (texture.Key == null || texture.Render == null || texture.Width <= 0 || texture.Height <= 0)
             {
                 return;
@@ -514,6 +518,7 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>A mesh's picture: the owner's (decoded once) or a made one (made once at its size, kept with the pictures).</summary>
         private SKImage? MeshImage(MeshTexture texture)
         {
+            Asked?.Add(texture.Key ?? "sprite/" + texture.SpriteName);
             if (texture.SpriteName != null)
             {
                 DrawnSprites.Add(texture.SpriteName);
@@ -590,6 +595,7 @@ namespace Bloomlings.Playtest.Preview
         private void DrawMask(MaskKind kind, string key, Func<float, float, float>? sdf, Box box, Rgba color)
         {
             int size = ShapeRaster.Quantize(Math.Max(box.Width, box.Height));
+            Asked?.Add("mask/" + key + "/" + size);
             if (!Masks.TryGetValue((kind, key, size), out SKImage? image))
             {
                 Func<float, float, float> shape = kind switch
