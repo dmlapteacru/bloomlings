@@ -176,6 +176,15 @@ namespace Bloomlings.Playtest.Preview
         public static int Run(string folder, string? only, float degrees)
         {
             Directory.CreateDirectory(folder);
+            if (only == null || only == "tables")
+            {
+                Tables(Path.Combine(folder, "tables.png"));
+                if (only != null)
+                {
+                    return 0;
+                }
+            }
+
             foreach (string scene in only?.Split(',') ?? Scenes)
             {
                 for (int k = 0; k < Shapes.Length; k++)
@@ -194,6 +203,26 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
+            return 0;
+        }
+
+        /// <summary>The tables alone, twice the game's size: every paint, the wide one and the small ones, straight and turned.</summary>
+        public static int Tables(string output)
+        {
+            using var p = new SkiaPainter(2200, 2700, new Insets(0, 0));
+            p.BeginFrame();
+            p.FillRoundGradient(new Box(0f, 0f, p.Width, p.Height), 0f, DesignTokens.Colors.LawnLight.Mix(Rgba.White, 0.3f), DesignTokens.Colors.LawnLight);
+            VolumeRenderer r = SlingshotPhysicsVolumeArt.NewRenderer();
+            IReadOnlyList<PhysicsBoard>[] rows = { PhysicsBoard.One, Pair, Narrow };
+            for (int k = 0; k < rows.Length; k++)
+            {
+                r.Begin();
+                SlingshotPhysicsScreen.AddTables(r, rows[k], k);
+                SlingshotPhysicsVolumeArt.Paint(p, r.Build(), new VolumeViewport(1100f - (344f * PhysicsView.Mid), 160f + (900f * k), 344f));
+            }
+
+            File.WriteAllBytes(output, p.Png());
+            Console.WriteLine(output);
             return 0;
         }
 

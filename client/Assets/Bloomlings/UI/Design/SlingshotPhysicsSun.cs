@@ -92,7 +92,7 @@ namespace Bloomlings.Client.UI.Design
         // ---- What casts ----
 
         /// <summary>One solid of thing <paramref name="id"/>, which shows by <paramref name="shown"/> (a fading thing's shadow fades with it).</summary>
-        public void Cast(in VolumeRenderer.Node node, int id, float shown)
+        public void Cast(ref VolumeRenderer.Node node, int id, float shown)
         {
             if (id >= _shown.Length)
             {
@@ -151,12 +151,12 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 default:
-                    Turned(node, ca, cb, ch, a, b, h, id);
+                    Turned(ref node, ca, cb, ch, a, b, h, id);
                     break;
             }
         }
 
-        private void Turned(in VolumeRenderer.Node node, float ca, float cb, float ch, Span<float> a, Span<float> b, Span<float> h, int id)
+        private void Turned(ref VolumeRenderer.Node node, float ca, float cb, float ch, Span<float> a, Span<float> b, Span<float> h, int id)
         {
             int rings = node.Profile?.Count ?? 2;
             for (int i = 0; i < rings; i++)
@@ -314,12 +314,14 @@ namespace Bloomlings.Client.UI.Design
                 return 0f;
             }
 
+            // A wide patch is asked at every other texel: its weights are as smooth.
             float sum = 0f, all = 0f, over = h + bias;
-            for (int j = b0; j <= b1; j++)
+            int step = soft > 3.2f ? 2 : 1;
+            for (int j = b0; j <= b1; j += step)
             {
                 float wb = soft - Math.Abs(j - b);
                 int row = j * W;
-                for (int i = a0; i <= a1; i++)
+                for (int i = a0; i <= a1; i += step)
                 {
                     float w = wb * (soft - Math.Abs(i - a));
                     all += w;
@@ -358,10 +360,10 @@ namespace Bloomlings.Client.UI.Design
 
             float gap = 0f;
             int found = 0;
-            for (int j = -Wide; j <= Wide; j += 2)
+            for (int j = -Wide; j <= Wide; j += 3)
             {
                 int row = (ib + j) * W;
-                for (int i = -Wide; i <= Wide; i += 2)
+                for (int i = -Wide; i <= Wide; i += 3)
                 {
                     int at = row + ia + i;
                     if (_who[at] >= 0 && _near[at] > h + 0.02f)
@@ -414,7 +416,7 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>A thing's box on the picture: its solids' extents along the picture's axes (cells) as texels.</summary>
-        public static void Box(in VolumeRenderer.Node node, ref float a0, ref float a1, ref float b0, ref float b1, ref float low)
+        public static void Box(ref VolumeRenderer.Node node, ref float a0, ref float a1, ref float b0, ref float b1, ref float low)
         {
             node.Extent(Ax, 0f, Az, out float l, out float h);
             a0 = Math.Min(a0, (l - A0) / Texel);

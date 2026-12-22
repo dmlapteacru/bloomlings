@@ -1352,7 +1352,7 @@ namespace Bloomlings.Client.UI.Design
                 ref Node node = ref _nodes[i];
                 if (node.Item >= 0 && !node.Ghost && node.Alpha > 0.03f)
                 {
-                    _sun.Cast(node, node.Whole, node.Alpha);
+                    _sun.Cast(ref node, node.Whole, node.Alpha);
                 }
             }
         }
@@ -1401,18 +1401,15 @@ namespace Bloomlings.Client.UI.Design
             }
 
             GroundFeet(g);
-            bool any = false;
+            // Row by row on several cores (each its own).
+            System.Threading.Tasks.Parallel.For(0, deep, _groundRow ??= GroundRow);
+            int any = 0;
             for (int i = 0; i < count; i++)
             {
-                float away = (i / across) / (deep - 1f), shade = away >= 1f ? 0f : _sun.Softly(_groundSun[i * 3], _groundSun[(i * 3) + 1], _groundSun[(i * 3) + 2]);
-
-                // A tall stack's shadow melts into the lawn far behind it.
-                shade *= Math.Min(1f, (1f - away) * 2.6f);
-                any |= shade > 0f;
-                _groundShade[i] = (byte)(shade * 255f);
+                any |= _groundShade[i];
             }
 
-            if (!any)
+            if (any == 0)
             {
                 return;
             }
@@ -1441,6 +1438,19 @@ namespace Bloomlings.Client.UI.Design
             _list.Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Shadow, -1, -1, -1, GroundTag, first, count, 0f, 0f, Rgba.White, VolumeSheet.White.Texture, indices, _list.IndexTotal - indices, false, true));
         }
 
+        private Action<int>? _groundRow;
+
+        private void GroundRow(int j)
+        {
+            float away = j / (_groundDeep - 1f);
+            for (int i = j * _groundAcross; i < (j + 1) * _groundAcross; i++)
+            {
+                // A tall stack's shadow melts into the lawn far behind it.
+                float shade = away >= 1f ? 0f : _sun.Softly(_groundSun[i * 3], _groundSun[(i * 3) + 1], _groundSun[(i * 3) + 2]) * Math.Min(1f, (1f - away) * 2.6f);
+                _groundShade[i] = (byte)(shade * 255f);
+            }
+        }
+
         /// <summary>What lies on the ground or is about to darkens it all round its foot, as it does a table's top (<see cref="Shadows"/>).</summary>
         private void GroundFeet(in VolumeGround g)
         {
@@ -1455,7 +1465,7 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 float x0 = _itemBounds[at], x1 = _itemBounds[at + 1], z0 = _itemBounds[at + 4], z1 = _itemBounds[at + 5], near = 1f - (Math.Max(0f, _itemBounds[at + 2] - g.Y) / GroundNear);
-                Blob((x0 + x1) / 2f, g.Y, (z0 + z1) / 2f, (x1 - x0) * 0.56f, (z1 - z0) * 0.56f, plane, VolumeRole.Shadow, -1, -1, GroundTag, _look.Shadow.WithAlpha(_look.Shadow.A / 255f * near * near * node.Alpha));
+                Blob((x0 + x1) / 2f, g.Y, (z0 + z1) / 2f, (x1 - x0) * 0.56f, (z1 - z0) * 0.56f, ref plane, VolumeRole.Shadow, -1, -1, GroundTag, _look.Shadow.WithAlpha(_look.Shadow.A / 255f * near * near * node.Alpha));
             }
         }
 
@@ -1727,7 +1737,7 @@ namespace Bloomlings.Client.UI.Design
                 float a0 = float.MaxValue, a1 = float.MinValue, b0 = float.MaxValue, b1 = float.MinValue, low = float.MaxValue;
                 for (int i = index; i < index + Group(index); i++)
                 {
-                    VolumeSun.Box(_nodes[i], ref a0, ref a1, ref b0, ref b1, ref low);
+                    VolumeSun.Box(ref _nodes[i], ref a0, ref a1, ref b0, ref b1, ref low);
                 }
 
                 sun = _sun.Seen(a0, a1, b0, b1, low, node.Whole);
@@ -2277,12 +2287,12 @@ namespace Bloomlings.Client.UI.Design
 
                 float grow = 1.15f + (0.3f * (1f - fade));
                 float rx = (x1 - x0) * 0.5f * grow, rz = (z1 - z0) * 0.5f * grow;
-                Blob(cx, top, cz, rx, rz, catcher, VolumeRole.Shadow, order, node.Item, node.Part, color.WithAlpha(color.A / 255f * fade * alpha * (Sun ? 0.8f : 1f)));
+                Blob(cx, top, cz, rx, rz, ref catcher, VolumeRole.Shadow, order, node.Item, node.Part, color.WithAlpha(color.A / 255f * fade * alpha * (Sun ? 0.8f : 1f)));
             }
         }
 
         /// <summary>A soft shadow ellipse on the plane y = <paramref name="y"/> (an indexed fan over the blob picture), cut off at a level box's edges.</summary>
-        private void Blob(float cx, float y, float cz, float rx, float rz, in Node on, VolumeRole role, int order, int item, int part, Rgba color)
+        private void Blob(float cx, float y, float cz, float rx, float rz, ref Node on, VolumeRole role, int order, int item, int part, Rgba color)
         {
             const int points = 24;
             int texture = SlingshotPhysicsMatcaps.Blob(Rgba.White);

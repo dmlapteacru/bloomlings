@@ -111,7 +111,9 @@ namespace Bloomlings.Playtest.Design
             m.Pop();
 
             m.Push().At(0f, top - Deck - (Band / 2f), 0f);
-            VolumePaint paint = VolumePaint.Of(VolumeFamily.Lacquer, Mid(Bands[look], width), 0.6f), side = VolumePaint.Of(VolumeFamily.Lacquer, Mid(Bands[look], depth), 0.6f);
+            // Never to the very edge of its strip of the sheet: another paint's is beside it.
+            VolumeRegion strip = Bands[look].Part(0f, 0.05f, 1f, 0.95f);
+            VolumePaint paint = VolumePaint.Of(VolumeFamily.Lacquer, Mid(strip, width), 0.6f), side = VolumePaint.Of(VolumeFamily.Lacquer, Mid(strip, depth), 0.6f);
             // Sunk a hair into the wood over and under it, so its own edges never show.
             m.Box(width - 0.09f, Band + 0.03f, depth - 0.09f, 0.01f, new VolumeFaces { Top = paint, Bottom = paint, Front = paint, Back = paint, Left = side, Right = side }, 0.3f, across: 0.5f);
             m.Pop();

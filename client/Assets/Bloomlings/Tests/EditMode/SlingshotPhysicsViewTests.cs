@@ -205,7 +205,7 @@ namespace Bloomlings.Client.Tests
                 {
                     var node = default(VolumeRenderer.Node);
                     node.Set(part.Shape, item.X + part.X, item.Y + part.Y, item.Z + part.Z, part.Width, part.Height, part.Depth, part.Foot, PhysicsRotation.Identity, part.Profile);
-                    sun.Cast(node, id, shown);
+                    sun.Cast(ref node, id, shown);
                 }
             }
 

@@ -364,7 +364,8 @@ namespace Bloomlings.Playtest.Preview
             VolumeViewport view = SlingshotPhysicsLook.View(r);
             foreach (bool moving in new[] { false, true })
             {
-                var renderer = new VolumeRenderer(look);
+                VolumeRenderer renderer = new VolumeRenderer(look), dark = new VolumeRenderer(look) { Sun = false };
+                var bare = new List<double>();
                 var build = new List<double>();
                 var paint = new List<double>();
                 var raster = new List<double>();
@@ -372,27 +373,41 @@ namespace Bloomlings.Playtest.Preview
                 var random = new Random(3);
                 (float X, float Y, float Z, float Speed)[] spins = items.Select(_ => ((float)random.NextDouble() - 0.5f, (float)random.NextDouble() - 0.5f, (float)random.NextDouble() - 0.5f, 0.04f + (0.08f * (float)random.NextDouble()))).ToArray();
                 VolumeDrawList list = renderer.List;
-                for (int f = -30; f < frames; f++)
+                void Fill(VolumeRenderer r, int f)
                 {
-                    p.BeginFrame();
-                    long t0 = Stopwatch.GetTimestamp();
-                    renderer.Begin();
+                    r.Begin();
                     if (ReferenceEquals(look, SlingshotPhysicsVolumeArt.Look))
                     {
-                        SlingshotPhysicsScreen.AddTables(renderer, PhysicsBoard.One, 0);
+                        SlingshotPhysicsScreen.AddTables(r, PhysicsBoard.One, 0);
                     }
                     else
                     {
-                        SlingshotPhysicsVolumeArt.AddTable(renderer);
+                        SlingshotPhysicsVolumeArt.AddTable(r);
                     }
 
                     for (int i = 0; i < items.Count; i++)
                     {
                         VolumeItem item = items[i];
                         (float x, float y, float z, float speed) = spins[i];
-                        renderer.Add(moving ? new VolumeItem(item.Kind, item.X + (((i % 5) - 2) * 0.001f * Math.Max(0, f)), item.Y, item.Z, PhysicsRotation.About(x, y, z, (f + 30) * speed).After(item.Rotation), item.Span, design: item.Design, id: item.Id, moving: true) : item);
+                        r.Add(moving ? new VolumeItem(item.Kind, item.X + (((i % 5) - 2) * 0.001f * Math.Max(0, f)), item.Y, item.Z, PhysicsRotation.About(x, y, z, (f + 30) * speed).After(item.Rotation), item.Span, design: item.Design, id: item.Id, moving: true) : item);
                     }
 
+                }
+
+                for (int f = -30; f < frames; f++)
+                {
+                    p.BeginFrame();
+                    if (moving && f >= 0)
+                    {
+                        // The same frame without the sun's shadows, by turns with it: what they cost.
+                        long d0 = Stopwatch.GetTimestamp();
+                        Fill(dark, f);
+                        dark.Build();
+                        bare.Add(Ms(Stopwatch.GetTimestamp() - d0));
+                    }
+
+                    long t0 = Stopwatch.GetTimestamp();
+                    Fill(renderer, f);
                     list = renderer.Build();
                     long t1 = Stopwatch.GetTimestamp();
                     SlingshotPhysicsVolumeArt.PaintKept(p, renderer, view);
@@ -429,7 +444,7 @@ namespace Bloomlings.Playtest.Preview
 
                 int jni = Jni(list);
                 Console.WriteLine($"slingshot+ {name} ({(moving ? "every item tumbling" : "at rest")}): {items.Count} items, {list.Count} commands, {calls} mesh calls ({roles}; {vertices} vertices, {indices} indices), {paths} paths ({pathPoints} points), {renderer.Reused} solids reused, {renderer.Turned} forms turned");
-                Console.WriteLine($"  renderer  median {Median(build):0.000} ms  mean {build.Average():0.000} ms  p95 {High(build):0.000} ms  (first frame {first:0.0} ms)");
+                Console.WriteLine($"  renderer  median {Median(build):0.000} ms  mean {build.Average():0.000} ms  p95 {High(build):0.000} ms  (first frame {first:0.0} ms{(moving ? $"; without the sun's shadows median {Median(bare):0.000} ms" : string.Empty)})");
                 Console.WriteLine($"  painting  median {Median(paint):0.000} ms  mean {paint.Average():0.000} ms (recording the draw calls; at rest the kept drawing)");
                 Console.WriteLine($"  raster    median {Median(raster):0.000} ms (the recording into 1080 x 2340 pixels)");
                 Console.WriteLine($"  together  median {Median(build.Zip(paint, (a, b) => a + b).ToList()):0.000} ms  p95 {High(build.Zip(paint, (a, b) => a + b).ToList()):0.000} ms renderer + painting");
