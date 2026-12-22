@@ -28,7 +28,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         private const float U = PhysicsSet.Unit;
 
         /// <summary>What each table is, in order.</summary>
-        public static readonly IReadOnlyList<string> Names = new[] { "the jam shop", "the stepped pyramid", "the two stands", "the bridge", "the arcade", "the castle" };
+        public static readonly IReadOnlyList<string> Names = new[] { "the jam shop", "the pyramid", "the two stands", "the bridge", "the arcade", "the castle" };
 
         private static IReadOnlyList<PhysicsStage>? _stages;
 
@@ -94,29 +94,27 @@ namespace Bloomlings.Client.Meta.MiniGames
         // gable resting on them. Small and all light: nearly every shot takes a file of it.
         private static PhysicsStage JamShop()
         {
-            var board = new PhysicsBoard(PhysicsView.Mid, 0f, 0f, 4.5f * U, 2.4f * U);
+            var board = new PhysicsBoard(PhysicsView.Mid, 0f, 0f, 5f * U, 2.6f * U);
             return Stage(1, new[] { board }, new Layout(PhysicsSetPalette.Fair, PhysicsSetEmblem.Flower, board)
                 .Up(0.6f, Block, -1.5f, 1.5f).Up(0.6f, Barrel, -0.5f, 0.5f).Up(0.6f, Barrel, -1.5f, 1.5f).Up(0.6f, Jar, -0.5f, 0.5f)
                 .Up(-0.65f, Block, -1.5f, 1.5f).Up(-0.65f, Barrel, -0.5f, 0.5f).Up(-0.65f, Pot, -1.5f, 1.5f).Up(-0.75f, Jar, -0.5f, 0.5f)
                 .Up(0.6f, Jar, -0.5f, 0.5f).Up(-0.85f, Jar, -0.5f, 0.5f).Up(-1f, Gable, 0f));
         }
 
-        // 2. The stepped pyramid, 28: three steps of blocks and barrels lying with their lids to the viewer, each a little before the one
-        // under it; behind it a lower wall whose joints are half a unit to the side, so what is shoved into it strikes two things.
+        // 2. The pyramid, 28: four courses, each piece over the joint of two, barrels lying with their lids to the viewer held between
+        // blocks (one that had to carry alone would roll), each course a little before the one under it; behind it a low wall whose joints
+        // are half a unit to the side, so what is shoved into it strikes two things.
         private static PhysicsStage Pyramid()
         {
-            var board = new PhysicsBoard(PhysicsView.Mid, 0f, 0f, 7.3f * U, 2.6f * U);
+            var board = new PhysicsBoard(PhysicsView.Mid, 0f, 0f, 6.4f * U, 2.6f * U);
             return Stage(2, new[] { board }, new Layout(PhysicsSetPalette.Sky, PhysicsSetEmblem.Drop, board)
-            .Up(0.65f, Barrel, -2.5f, -1.5f, -0.5f, 0.5f, 1.5f, 2.5f)
-            .Up(0.65f, Block, -1.5f, -0.5f, 0.5f, 1.5f).Up(0.65f, Jar, -0.5f, 0.5f)
-            .Up(-0.65f, Block, -3f, -1f, 1f, 3f).Toward(-0.65f, Barrel, -2f, 0f, 2f)
-            .Up(-0.75f, Block, -2f, 0f, 2f).Toward(-0.75f, Barrel, -1f, 1f)
-            .Up(-0.85f, Block, -1f, 1f).Toward(-0.85f, Barrel, 0f)
-            .Up(-0.95f, Pot, 0f));
+                .Up(0.65f, Barrel, -2f, -1f, 0f, 1f, 2f).Up(0.65f, Block, -1.5f, -0.5f, 0.5f, 1.5f)
+                .Up(-0.65f, Block, -2.5f, -0.5f, 0.5f, 2.5f).Toward(-0.65f, Barrel, -1.5f, 1.5f)
+                .Up(-0.72f, Block, -2f, 0f, 2f).Toward(-0.72f, Barrel, -1f, 1f)
+                .Up(-0.79f, Block, -1.5f, 1.5f).Toward(-0.79f, Barrel, -0.5f, 0.5f)
+                .Up(-0.86f, Block, -1f, 0f, 1f).Up(-0.93f, Pot, 0f));
         }
 
-        // 3. Two stands, 30: a tower two by two on a small table, higher and turned a quarter of a right angle, and a little temple on a
-        // lower one: enamel churns for pillars, a lintel and a gable jutting out over them, the same in stone behind.
         private static PhysicsStage TwoStands()
         {
             var high = new PhysicsBoard(PhysicsView.Mid - 1.42f, 0.42f, 0f, 1.95f, 1.6f, 0.42f);

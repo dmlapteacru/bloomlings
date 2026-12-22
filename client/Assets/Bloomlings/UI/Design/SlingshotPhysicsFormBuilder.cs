@@ -1779,10 +1779,10 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         private const float Longest = 0.18f;
 
-        private const int Enough = 2100;
+        private const int Enough = 1700;
 
         /// <summary>
-        /// Cuts every triangle with a longer side than <see cref="Longest"/> at the middles of its long sides, until none is left. A side is
+        /// Cuts every triangle with a longer side than <see cref="Longest"/> at the middles of its long sides, until none is left (but an emblem's, which has points enough round it). A side is
         /// cut the same in both the triangles it belongs to, so nothing opens; the pieces stay in their triangles' order.
         /// </summary>
         private void Divide()
@@ -1801,10 +1801,13 @@ namespace Bloomlings.Client.UI.Design
             for (int pass = 0; pass < 5; pass++)
             {
                 bool any = false;
-                for (int k = 0; k < m.Triangles * 3 && !any; k++)
+                for (int p = 0; p < m.PieceCount && !any; p++)
                 {
-                    int t = k / 3 * 3;
-                    any = Long(m.Tri[k], m.Tri[t + ((k + 1) % 3)]);
+                    VolumeModel.Piece piece = m.Pieces[p];
+                    for (int k = piece.First * 3; k < (piece.First + piece.Count) * 3 && !any && !piece.Whole; k++)
+                    {
+                        any = Long(m.Tri[k], m.Tri[(k / 3 * 3) + ((k + 1) % 3)]);
+                    }
                 }
 
                 if (!any)
@@ -1814,6 +1817,7 @@ namespace Bloomlings.Client.UI.Design
 
                 int count = m.Triangles, was = 0;
                 int[] tri = m.Tri, picture = m.Picture;
+                float[] fx = m.Fx, fy = m.Fy, fz = m.Fz;
                 m.Tri = new int[tri.Length * 2];
                 m.Fx = new float[tri.Length];
                 m.Fy = new float[tri.Length];
@@ -1828,8 +1832,8 @@ namespace Bloomlings.Client.UI.Design
                     for (int t = piece.First; t < piece.First + piece.Count; t++)
                     {
                         _picture = picture[t];
-                        int a = tri[t * 3], b = tri[(t * 3) + 1], c = tri[(t * 3) + 2];
-                        int ab = Long(a, b) ? Middle(a, b) : -1, bc = Long(b, c) ? Middle(b, c) : -1, ca = Long(c, a) ? Middle(c, a) : -1;
+                        int a = tri[t * 3], b = tri[(t * 3) + 1], c = tri[(t * 3) + 2], made = m.Triangles;
+                        int ab = !piece.Whole && Long(a, b) ? Middle(a, b) : -1, bc = !piece.Whole && Long(b, c) ? Middle(b, c) : -1, ca = !piece.Whole && Long(c, a) ? Middle(c, a) : -1;
                         if (ab < 0 && bc >= 0)
                         {
                             // Turned so the first cut side comes first.
@@ -1866,6 +1870,12 @@ namespace Bloomlings.Client.UI.Design
                             Tri(a, ab, ca);
                             Quad(ab, b, c, ca);
                         }
+
+                        // Its pieces look where it was made to look: a part of a recess, or of an emblem, is seen with the side it is on.
+                        for (; made < m.Triangles; made++)
+                        {
+                            (m.Fx[made], m.Fy[made], m.Fz[made]) = (fx[t], fy[t], fz[t]);
+                        }
                     }
 
                     piece.First = first;
@@ -1884,7 +1894,18 @@ namespace Bloomlings.Client.UI.Design
             float Cut(float most)
             {
                 float sum = 0f;
-                for (int t = 0; t < m.Triangles; t++)
+                for (int p = 0; p < m.PieceCount; p++)
+                {
+                    sum += m.Pieces[p].Whole ? m.Pieces[p].Count : Pieces(m.Pieces[p], most);
+                }
+
+                return sum;
+            }
+
+            float Pieces(in VolumeModel.Piece piece, float most)
+            {
+                float sum = 0f;
+                for (int t = piece.First; t < piece.First + piece.Count; t++)
                 {
                     float p = Halves(m.Tri[t * 3], m.Tri[(t * 3) + 1], most), q = Halves(m.Tri[(t * 3) + 1], m.Tri[(t * 3) + 2], most), r = Halves(m.Tri[(t * 3) + 2], m.Tri[t * 3], most), least = Math.Min(p, Math.Min(q, r)), long1 = Math.Max(p, Math.Max(q, r)), long2 = p + q + r - least - long1;
                     sum += least < 1.5f ? long1 + long2 - 1f : long1 * long2;

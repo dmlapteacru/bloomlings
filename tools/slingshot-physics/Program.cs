@@ -36,6 +36,12 @@ if (play >= 0)
     return;
 }
 
+if (args.Contains("--knock"))
+{
+    PlayReport.Knock(stages);
+    return;
+}
+
 int spots = Array.IndexOf(args, "--spots");
 if (spots >= 0)
 {

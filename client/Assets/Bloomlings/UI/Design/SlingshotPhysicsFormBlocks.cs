@@ -209,6 +209,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             End();
+            _m.Pieces[_m.PieceCount - 1].Whole = true;
             _paint = keep;
 
             int Put(float x, float y, float lift, float nx, float ny, float nz)

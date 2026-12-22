@@ -92,6 +92,39 @@ namespace Bloomlings.Tools.SlingshotPhysics
             }
         }
 
+        /// <summary>
+        /// How firmly each table stands (<c>--knock</c>, the measure of the tests): how far its things stray in four seconds awake, then
+        /// knocked along it and away from the viewer, and leaned by five degrees four ways, with the one that strays most.
+        /// </summary>
+        public static void Knock(IReadOnlyList<PhysicsStage> stages)
+        {
+            for (int s = 0; s < stages.Count; s++)
+            {
+                using var game = new SlingshotPhysicsGame(stages, s);
+                var line = new List<string> { (game.Items.Count == stages[s].Placements.Count ? string.Empty : "LOST SOME; ") + "awake " + Worst(game) };
+                game.DropWhenWoken(4f);
+                line.Add("4 s " + Worst(game));
+                game.Nudge(0.3f, 0f, 1.5f);
+                line.Add("knocked along " + Worst(game));
+                game.Nudge(0f, 0.3f, 1.5f);
+                line.Add("then away " + Worst(game));
+                foreach ((float x, float z) in new[] { (1f, 0f), (-1f, 0f), (0f, 1f), (0f, -1f) })
+                {
+                    using var leaned = new SlingshotPhysicsGame(stages, s);
+                    leaned.Lean(5f, x, z);
+                    line.Add($"leaned ({x}, {z}) " + Worst(leaned));
+                }
+
+                Console.WriteLine($"{s + 1}: {string.Join("; ", line)}; caught at a side: {PhysicsItems.Lifted(stages[s].Placements, stages[s].Boards).Count}");
+            }
+        }
+
+        private static string Worst(SlingshotPhysicsGame game)
+        {
+            (float Far, PhysicsItem Item) worst = game.Items.Select(i => ((float)Math.Sqrt(Math.Pow(i.X - i.Placed.X, 2) + Math.Pow(i.Y - i.Placed.Y, 2) + Math.Pow(i.Z - i.Placed.Z, 2)), i)).MaxBy(w => w.Item1);
+            return $"{worst.Far:0.000} ({worst.Item.Kind} {(worst.Item.Placed.X - PhysicsView.Mid) / PhysicsVolumes.Unit:0.0} {worst.Item.Placed.Y / PhysicsVolumes.Unit:0.0} {worst.Item.Placed.Z / PhysicsVolumes.Unit:0.0})";
+        }
+
         private static (float U, float V) At(SlingshotPhysicsGame game, int id, Random random)
         {
             PhysicsItem item = game.Items.First(i => i.Id == id);

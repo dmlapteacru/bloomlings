@@ -22,6 +22,9 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>The tables timed: the game's, or the building set's drafts (<c>draft</c> after the switch).</summary>
         public static IReadOnlyList<PhysicsStage> Stages { get; set; } = PhysicsItems.Stages;
 
+        /// <summary>Whether the trial pack of the old kinds is timed too (<c>packs</c> after the switch).</summary>
+        public static bool Packs { get; set; }
+
         public static int Run(int frames)
         {
             int biggest = 0;
@@ -42,14 +45,24 @@ namespace Bloomlings.Playtest.Preview
 
             FirstFrames();
             List<VolumeItem> items = Table(biggest);
-            Time("stage " + (biggest + 1), items, SlingshotPhysicsVolumeArt.Look, frames);
-            Breaks("stage " + (biggest + 1), items, frames);
-            List<VolumeItem> packed = Packed();
-            Time("packed, as the page draws the kinds", packed, SlingshotPhysicsVolumeArt.Look, frames);
-            Time("packed, the sample forms", packed, new SlingshotFormsDemo(), frames);
+            string seen = PhysicsView.CameraDegrees > 0f ? $", a camera of {PhysicsView.CameraDegrees:0} degrees" : string.Empty;
+            Time("stage " + (biggest + 1) + seen, items, SlingshotPhysicsVolumeArt.Look, frames, biggest);
+            Time("stage " + (biggest + 1) + seen + ", a dozen of them on the ground", Fallen(items, 12), SlingshotPhysicsVolumeArt.Look, frames, biggest);
+            Breaks("stage " + (biggest + 1) + seen, items, frames, biggest);
+            if (Packs)
+            {
+                List<VolumeItem> packed = Packed();
+                Time("packed, as the page draws the kinds", packed, SlingshotPhysicsVolumeArt.Look, frames);
+                Time("packed, the sample forms", packed, new SlingshotFormsDemo(), frames);
+            }
+
             Memory();
             return 0;
         }
+
+        /// <summary>The same things with the first <paramref name="count"/> of them on the ground before and behind the table, as after a collapse.</summary>
+        private static List<VolumeItem> Fallen(List<VolumeItem> items, int count) => items.Select((item, i) => i >= count ? item
+            : new VolumeItem(item.Kind, 0.5f + (i % 6 * 0.85f), PhysicsView.FloorY + 0.34f, i < 6 ? -1.8f : 1.9f, PhysicsRotation.About(0.3f, 1f, 0.2f * i, 0.5f * i), item.Span, item.Damage, item.Struck, design: item.Design, id: item.Id)).ToList();
 
         /// <summary>A table's things as its game sets them, in the looks they wear.</summary>
         private static List<VolumeItem> Table(int stage)
@@ -85,7 +98,7 @@ namespace Bloomlings.Playtest.Preview
         /// The dearest moment of a shot: six things break in one frame while everything else tumbles. The frame that cuts them, then
         /// the frames their pieces show.
         /// </summary>
-        private static void Breaks(string name, List<VolumeItem> items, int frames)
+        private static void Breaks(string name, List<VolumeItem> items, int frames, int stage)
         {
             using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
             VolumeViewport view = SlingshotPhysicsLook.View(SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f)));
@@ -116,7 +129,7 @@ namespace Bloomlings.Playtest.Preview
             int most = 0;
             for (int f = 0; f < Math.Max(240, frames); f++)
             {
-                float since = f % 40 / 60f;
+                float since = f % 40 / 24f;
                 p.BeginFrame();
                 long t0 = Stopwatch.GetTimestamp();
                 if (f % 40 == 0)
@@ -126,7 +139,7 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 renderer.Begin();
-                SlingshotPhysicsScreen.AddTables(renderer, PhysicsBoard.One, 0);
+                SlingshotPhysicsScreen.AddTables(renderer, Stages[stage].Boards, stage);
                 for (int i = 0; i < rest.Count; i++)
                 {
                     VolumeItem item = rest[i];
@@ -142,7 +155,7 @@ namespace Bloomlings.Playtest.Preview
                 int calls = Jni(list);
                 SlingshotPhysicsVolumeArt.Paint(p, list, view, tag =>
                 {
-                    VolumeDrawList pieces = shards[tag - 64].At(since);
+                    VolumeDrawList pieces = shards[tag - 64].At(since, 0f, 0f, 0.4f);
                     calls += Jni(pieces);
                     SlingshotPhysicsVolumeArt.Paint(p, pieces, view);
                 });
@@ -360,7 +373,7 @@ namespace Bloomlings.Playtest.Preview
             return items;
         }
 
-        private static void Time(string name, List<VolumeItem> items, IVolumeLook look, int frames)
+        private static void Time(string name, List<VolumeItem> items, IVolumeLook look, int frames, int stage = 0)
         {
             using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
             SlingshotRegions r = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
@@ -381,7 +394,7 @@ namespace Bloomlings.Playtest.Preview
                     r.Begin();
                     if (ReferenceEquals(look, SlingshotPhysicsVolumeArt.Look))
                     {
-                        SlingshotPhysicsScreen.AddTables(r, PhysicsBoard.One, 0);
+                        SlingshotPhysicsScreen.AddTables(r, Stages[stage].Boards, stage);
                     }
                     else
                     {

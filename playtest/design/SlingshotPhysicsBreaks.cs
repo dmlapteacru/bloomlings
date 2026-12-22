@@ -35,7 +35,7 @@ namespace Bloomlings.Playtest.Design
         private struct Shown
         {
             public int Id;
-            public float At, Vu, Vv;
+            public float At, Vu, Vv, Floor;
             public VolumeItem Item;
             public VolumeShards Shards;
             public bool Seen;
@@ -102,8 +102,8 @@ namespace Bloomlings.Playtest.Design
             for (int h = 0; h < hits.Count + ground.Count; h++)
             {
                 PhysicsHit hit = h < hits.Count ? hits[h] : ground[h - hits.Count];
-                float since = game.Time - hit.At;
-                if (!Cuts(hit) || since < 0f || since > VolumeShards.Seconds)
+                float since = game.Time - hit.At, floor = FloorUnder(game, hit);
+                if (!Cuts(hit) || since < 0f || since > (float.IsInfinity(floor) ? VolumeShards.Seconds : VolumeShards.LyingSeconds))
                 {
                     continue;
                 }
@@ -116,7 +116,7 @@ namespace Bloomlings.Playtest.Design
                     VolumeShards shards = _spare.Count > 0 ? _spare.Pop() : new VolumeShards(SlingshotPhysicsVolumeArt.Look);
                     _toCut.Add((shards, item));
                     float vv = (hit.Vy * PitchCos) + (hit.Vz * PitchSin);
-                    _shown.Add(new Shown { Id = hit.Id, At = hit.At, Vu = hit.Vx, Vv = vv, Item = item, Shards = shards });
+                    _shown.Add(new Shown { Id = hit.Id, At = hit.At, Vu = hit.Vx, Vv = vv, Floor = floor, Item = item, Shards = shards });
                     at = _shown.Count - 1;
                 }
 
@@ -154,6 +154,32 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>
+        /// How far under a broken thing's middle (V, down) its pieces come to lie: on the ground, or on the table's top when it broke low over it;
+        /// infinity: what breaks high up in a building falls in among it and fades.
+        /// </summary>
+        private static float FloorUnder(SlingshotPhysicsGame game, in PhysicsHit hit)
+        {
+            float v = PhysicsView.Project(hit.X, hit.Y, hit.Z).V;
+            if (hit.Cause == PhysicsBreakCause.Ground)
+            {
+                return v - PhysicsView.Project(hit.X, PhysicsView.FloorY, hit.Z).V;
+            }
+
+            foreach (PhysicsBoard board in game.Boards)
+            {
+                if (board.Over(hit.X, hit.Z) && hit.Y > board.Y && hit.Y < board.Y + LowOnTable)
+                {
+                    return v - PhysicsView.Project(hit.X, board.Y, hit.Z).V;
+                }
+            }
+
+            return float.PositiveInfinity;
+        }
+
+        /// <summary>How high over its table a thing may break (cells) for its pieces to be followed down to the top.</summary>
+        private const float LowOnTable = 0.7f;
+
         /// <summary>Where the pieces are painted this frame: the page's painter and view, and the game's clock.</summary>
         public void Begin(IPainter p, VolumeViewport view, float now)
         {
@@ -184,7 +210,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             Shown shown = _shown[at];
-            VolumeDrawList pieces = shown.Shards.At(_now - shown.At, shown.Vu, shown.Vv);
+            VolumeDrawList pieces = shown.Shards.At(_now - shown.At, shown.Vu, shown.Vv, shown.Floor);
             if (pieces.Count > 0)
             {
                 _painter.Mark("ui.minigame.debris");

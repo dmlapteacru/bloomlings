@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Playtest.Design;
@@ -86,11 +87,62 @@ namespace Bloomlings.Client.Tests
             foreach (VolumeItem item in Items())
             {
                 VolumeModel m = Build(item);
-                
-                // A pot in bloom, a table's crown or two, may be richer.
-                Assert.That(m.VertexCount, Is.LessThanOrEqualTo(item.Kind == PhysicsItemKind.Planter && (item.Design & 1) == 0 ? 1300 : 1100), Name(item));
+
+                // As it is drawn, its sides cut for the sun's shadows (VolumeModelBuilder.Divide). What walls and pillars are built of is the
+                // lightest; a jar, a gable and a pot in bloom, a few to a table, may be richer.
+                bool many = item.Kind is PhysicsItemKind.Block or PhysicsItemKind.Beam or PhysicsItemKind.Barrel or PhysicsItemKind.Churn;
+                Assert.That(m.VertexCount, Is.LessThanOrEqualTo(many ? 1100 : item.Kind == PhysicsItemKind.Planter && (item.Design & 1) == 0 ? 1300 : 1200), Name(item));
                 Assert.That(m.FlatOnSheet, Is.Zero, Name(item));
                 Assert.That(keys.TryAdd(SlingshotFormsSet.Key(item), Name(item)), Is.True, Name(item) + " has the key of " + keys[SlingshotFormsSet.Key(item)]);
+            }
+        }
+
+        /// <summary>The set alone, as the page draws it.</summary>
+        private sealed class SetLook : IVolumeLook, IVolumeForms, IVolumeBreaks
+        {
+            public VolumeBreak Break(in VolumeItem item) => SlingshotFormsSet.Break(item);
+
+            public Rgba Shadow => DesignTokens.Colors.GardenShadow;
+
+            public VolumeSkin Skin(in VolumeItem item, int part) => default;
+
+            public void Decorate(VolumeBrush brush, in VolumeItem item, int part, VolumeLayer layer)
+            {
+            }
+
+            public void DecorateSolid(VolumeBrush brush, int tag, VolumeLayer layer)
+            {
+            }
+
+            public long FormKey(in VolumeItem item) => SlingshotFormsSet.Key(item);
+
+            public void Form(VolumeModelBuilder m, in VolumeItem item) => SlingshotFormsSet.Build(m, item);
+        }
+
+        [Test]
+        public void WhatBreaksOnTheGround_ComesDownToIt_AndLiesThere()
+        {
+            // The recordings of 2026-12-22: what lands breaks in view and its pieces lie; they used to go out in the air over the ground.
+            const float Floor = 0.36f;
+            foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Block, PhysicsItemKind.Barrel, PhysicsItemKind.Preserve, PhysicsItemKind.Planter, PhysicsItemKind.Toadstool, PhysicsItemKind.Gable })
+            {
+                var shards = new VolumeShards(new SetLook());
+                int damage = PhysicsItems.Of(kind).Hits - 1;
+                var item = new VolumeItem(kind, 2.7f, PhysicsView.FloorY + Floor, -1.6f, PhysicsRotation.About(0.3f, 1f, 0.2f, 0.7f), 0f, damage, damage, design: 1, id: 5);
+                shards.Cut(item, 5);
+                float middle = PhysicsView.Project(item.X, item.Y, item.Z).V;
+                (float low, float high) = Span(shards.At(0.9f, 0f, 0f, Floor));
+                Assert.That(low, Is.GreaterThan(middle - Floor - 0.42f), kind + ": nothing sinks into the ground");
+                Assert.That(high, Is.LessThan(middle - Floor + 0.42f), kind + ": all of it lies there");
+                Assert.That(shards.At(0.9f).Count, Is.Zero, kind + ": without a floor it is long gone");
+                Assert.That(shards.At(VolumeShards.LyingSeconds + 0.01f, 0f, 0f, Floor).Count, Is.Zero, kind + ": and it goes");
+            }
+
+            static (float, float) Span(VolumeDrawList list)
+            {
+                Assert.That(list.Count, Is.GreaterThan(0));
+                IEnumerable<float> v = Enumerable.Range(0, list.PointCount).Select(i => list.Points[(i * 2) + 1]);
+                return (v.Min(), v.Max());
             }
         }
 
@@ -115,9 +167,15 @@ namespace Bloomlings.Client.Tests
 
             Assert.That(near, Is.EqualTo(-0.03f).Within(1e-4f));
 
-            // Round a body it lies on it all over.
+            // Round a body it lies on it all over, between its points too (an outline of as many as the set's).
+            var round = new float[48];
+            for (int i = 0; i < 24; i++)
+            {
+                (round[i * 2], round[(i * 2) + 1]) = (MathF.Cos(i * MathF.PI / 12f), MathF.Sin(i * MathF.PI / 12f));
+            }
+
             var bent = new VolumeModelBuilder();
-            bent.Emblem(square, 0.2f, 0.03f, 0.04f, new VolumePaint(VolumeFamily.Matte, Rgba.White), _ => 0.3f);
+            bent.Emblem(round, 0.2f, 0.03f, 0.04f, new VolumePaint(VolumeFamily.Matte, Rgba.White), _ => 0.3f);
             VolumeModel b = bent.Build();
             for (int i = 0; i < b.VertexCount; i++)
             {

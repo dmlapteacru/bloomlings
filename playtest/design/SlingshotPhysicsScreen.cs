@@ -1128,37 +1128,37 @@ namespace Bloomlings.Playtest.Design
             SlingshotPhysicsArt.Blow(p, game, x, y, acorn, t);
         }
 
-        /// <summary>Three or more breaks in one shot: "Combo ×N" pops over the table where the last one broke, growing with each.</summary>
+        /// <summary>Three or more gone in one shot: "Combo ×N" pops up in the sky over where the acorn struck and stays there, counting on.</summary>
         private static void Combo(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game)
         {
             int broken = 0;
-            PhysicsHit last = default;
+            float third = 0f, last = 0f;
             IReadOnlyList<PhysicsHit> hits = game.Hits;
             for (int i = 0; i < hits.Count; i++)
             {
                 if (hits[i].Took)
                 {
                     broken++;
-                    last = hits[i];
+                    last = hits[i].At;
+                    third = broken == SlingshotPhysicsLook.ComboFrom ? last : third;
                 }
             }
 
-            if (broken < SlingshotPhysicsLook.ComboFrom)
+            if (broken < SlingshotPhysicsLook.ComboFrom || game.Strike is not { } strike)
             {
                 return;
             }
 
-            (float scale, float alpha, float rise) = SlingshotPhysicsLook.Combo(game.Time - last.At);
+            (float scale, float alpha) = SlingshotPhysicsLook.Combo(game.Time - third, game.Time - last);
             if (alpha <= 0f)
             {
                 return;
             }
 
             p.Mark("ui.minigame.combo");
-            (float lu, float lv, _) = PhysicsView.Project(last.X, Math.Max(0f, last.Y), last.Z);
-            (float x, float y) = SlingshotPhysicsLook.ToScreen(r, Math.Max(1.4f, Math.Min(SlingshotPhysicsLook.TableWidth - 1.4f, lu)), Math.Min(SlingshotPhysicsLook.SkyTop - 0.6f, Math.Max(lv + 1.2f, 1.6f) + rise));
+            (float x, float y) = SlingshotPhysicsLook.ToScreen(r, Math.Max(1.7f, Math.Min(SlingshotPhysicsLook.TableWidth - 1.7f, strike.U)), SlingshotPhysicsLook.ComboV);
             p.PushAlpha(alpha);
-            p.Text(PlaytestText.F("minigame.slingshot_physics.combo", broken), x, y, T.Reward, C.InkBrown, r.Shelves.Width * 0.8f, scale * (1f + (0.06f * Math.Min(6, broken - SlingshotPhysicsLook.ComboFrom))), TextLook.Headline);
+            p.Text(PlaytestText.F("minigame.slingshot_physics.combo", broken), x, y, T.Reward, C.InkBrown, r.Shelves.Width * 0.8f, scale * (1f + (0.05f * Math.Min(6, broken - SlingshotPhysicsLook.ComboFrom))), TextLook.Headline);
             p.PopAlpha();
         }
 

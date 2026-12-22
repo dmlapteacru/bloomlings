@@ -558,22 +558,23 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// The combo's pop <paramref name="since"/> seconds after the break that made it: its scale (a quick overshoot to 1),
-        /// its alpha (fading at the end) and how far it has risen (cells).
+        /// The combo's caption <paramref name="up"/> seconds after the third thing went, <paramref name="since"/> after the last one: its scale (it
+        /// pops up once, then swells a little with each thing more, never starting over: ten may go in a second) and its alpha, whole
+        /// while the count goes on and for a moment after.
         /// </summary>
-        public static (float Scale, float Alpha, float Rise) Combo(float since)
+        public static (float Scale, float Alpha) Combo(float up, float since)
         {
-            if (since < 0f || since > ComboSeconds)
+            if (up < 0f || since < 0f || since > ComboSeconds)
             {
-                return (0f, 0f, 0f);
+                return (0f, 0f);
             }
 
-            float t = since / ComboSeconds;
-            float grow = Math.Min(1f, since / 0.16f);
-            float scale = grow < 1f ? 0.4f + (0.8f * grow) : 1f + (0.2f * (float)Math.Exp(-(since - 0.16f) * 14f));
-            float alpha = t < 0.7f ? 1f : 1f - ((t - 0.7f) / 0.3f);
-            return (scale, alpha, 0.5f * t);
+            float grown = Math.Min(1f, up / 0.14f), swell = 0.16f * (float)Math.Exp(-since * 11f);
+            return ((0.4f + (0.6f * grown * (2f - grown))) * (1f + swell), Math.Min(1f, (ComboSeconds - since) / 0.3f));
         }
+
+        /// <summary>How high over the tables the caption stands (V): in the sky, over what is built and what comes down.</summary>
+        public const float ComboV = SkyTop - 0.62f;
     }
 
     /// <summary>

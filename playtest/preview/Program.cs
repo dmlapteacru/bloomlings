@@ -97,8 +97,9 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--slingshot-time")
     {
-        // --slingshot-time [frames] [draft|fair]: the biggest Slingshot+ table's renderer, painting and raster times (SlingshotPhysicsTiming)
+        // --slingshot-time [frames] [draft|fair] [packs]: the biggest Slingshot+ table's renderer, painting and raster times (SlingshotPhysicsTiming)
         SlingshotPhysicsTiming.Stages = SlingshotReview.Named(args.Contains("draft") ? "draft" : args.Contains("fair") ? "fair" : "");
+        SlingshotPhysicsTiming.Packs = args.Contains("packs");
         bool counted = i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal);
         return SlingshotPhysicsTiming.Run(counted ? int.Parse(args[i + 1], System.Globalization.CultureInfo.InvariantCulture) : 200);
     }

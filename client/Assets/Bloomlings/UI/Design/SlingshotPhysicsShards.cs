@@ -221,6 +221,12 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The longest a piece shows.</summary>
         public const float Seconds = 0.82f;
 
+        /// <summary>The longest one that lies on the ground shows: its fall, a hop and about a second.</summary>
+        public const float LyingSeconds = 1.9f;
+
+        /// <summary>How long a fallen piece lies whole (and up to a half longer), and how thin it shows lying: the ground is seen from low down.</summary>
+        private const float Lies = 0.62f, LyingFlat = 0.34f;
+
         /// <summary>How long what was in a thing shows from behind its pieces before it is out among them.</summary>
         private const float Inside = 0.09f;
 
@@ -705,12 +711,15 @@ namespace Bloomlings.Client.UI.Design
         /// The pieces <paramref name="since"/> seconds after the break, as a draw list in view-plane cells (cleared and refilled:
         /// keep the result only until the next call), the item moving at (<paramref name="vu"/>, <paramref name="vv"/>) view-plane
         /// cells a second as it broke (V up). Empty before the break and once every piece has gone. One mesh for each of the item's
-        /// meshes (its pieces' alphas in their vertices) and a glint for each piece.
+        /// meshes (its pieces' alphas in their vertices) and a glint for each piece. With a <paramref name="floor"/> (how far under the
+        /// item's middle, V down) nothing goes out in the air: each piece falls to it, hops once, tips over flat and lies there for a moment
+        /// before it fades (up to <see cref="LyingSeconds"/> after the break).
         /// </summary>
-        public VolumeDrawList At(float since, float vu = 0f, float vv = 0f)
+        public VolumeDrawList At(float since, float vu = 0f, float vv = 0f, float floor = float.PositiveInfinity)
         {
             _list.Clear();
-            if (since < 0f || since > Seconds || float.IsNaN(since) || Count == 0)
+            bool grounded = !float.IsInfinity(floor);
+            if (since < 0f || since > (grounded ? LyingSeconds : Seconds) || float.IsNaN(since) || Count == 0)
             {
                 return _list;
             }
@@ -730,7 +739,7 @@ namespace Bloomlings.Client.UI.Design
                 alpha[i] = (byte)Math.Round(a * 255f);
 
                 // Out from the item's middle a little, up a little, then falling; spinning about its own middle.
-                float du = piece.Cu - _cu, dv = piece.Cv - _cv, length = (float)Math.Sqrt((du * du) + (dv * dv));
+                float du = piece.Cu - _cu, dv = piece.Cv - _cv, dv0 = dv, length = (float)Math.Sqrt((du * du) + (dv * dv));
                 if (length < 1e-4f)
                 {
                     du = 0f;
@@ -741,19 +750,45 @@ namespace Bloomlings.Client.UI.Design
                 float burst = (0.25f + (Hash(i, 1) * 0.45f)) * (board ? 0.75f : piece.Loose ? 1.5f : 1f);
                 float startU = (du / length * burst) + ((Hash(i, 2) - 0.5f) * 0.3f) + iu;
                 float startV = (dv / length * burst * 0.6f) + 0.15f + (Hash(i, 4) * (piece.Loose ? 1.1f : 0.55f)) + iv;
-                float slow = (1f - (float)Math.Exp(-Drag * since)) / Drag, terminal = Gravity / Drag;
-                ou[i] = startU * slow;
-                ov[i] = (startV * slow) - ((terminal * since) - (terminal * slow));
-                float turn = ((Hash(i, 8) < 0.5f ? -1f : 1f) * (piece.Loose ? 70f + (60f * Hash(i, 9)) : board ? 40f + (Hash(i, 9) * 130f) : 160f + (Hash(i, 9) * 220f)) * since) * (float)Math.PI / 180f;
+                // Until it lands: where its fall takes it to its own place on the ground, a little nearer or farther than the next piece's.
+                float drop = grounded ? Math.Min(-0.02f, (Hash(i, 13) * 0.3f) - 0.16f - floor - dv0) : float.NegativeInfinity, fall = grounded ? Landing(startV, drop, since) : since, lain = since - fall;
+                (float wentU, float wentV, float speed) = Fall(startU, startV, fall);
+                (ou[i], ov[i]) = (wentU, wentV);
+                float spin = (Hash(i, 8) < 0.5f ? -1f : 1f) * (piece.Loose ? 70f + (60f * Hash(i, 9)) : board ? 40f + (Hash(i, 9) * 130f) : 160f + (Hash(i, 9) * 220f)) * (float)Math.PI / 180f;
+                float turn = spin * (fall + (0.07f * (1f - (float)Math.Exp(-12f * lain))));
                 cos[i] = (float)Math.Cos(turn);
                 sin[i] = (float)Math.Sin(turn);
 
                 // A piece with a wall turns over about a line across it.
-                float flip = _break.Thick > 0f && !piece.Loose ? (3.2f + (Hash(i, 11) * 4.2f)) * (_break.Thick > 0.1f ? 0.4f : 1f) * since : 0f, axis = board ? _along + ((Hash(i, 12) - 0.5f) * 0.7f) : Hash(i, 12) * (float)Math.PI * 2f;
+                float flip = _break.Thick > 0f && !piece.Loose ? (3.2f + (Hash(i, 11) * 4.2f)) * (_break.Thick > 0.1f ? 0.4f : 1f) * fall : 0f, axis = board ? _along + ((Hash(i, 12) - 0.5f) * 0.7f) : Hash(i, 12) * (float)Math.PI * 2f;
+                if (lain > 0f)
+                {
+                    // A small hop, a short slide, and over onto a flat side, seen from low over the ground.
+                    float hop = 0.2f * speed;
+                    ov[i] = drop + Math.Max(0f, (hop * lain) - (Gravity / 2f * lain * lain));
+                    ou[i] += startU * 0.12f * (1f - (float)Math.Exp(-8f * lain));
+                    a = Math.Max(0f, Math.Min(1f, (Lies + (0.3f * Hash(i, 14)) - lain) / 0.3f));
+                    float down = Math.Min(1f, lain / 0.1f), level = -turn;
+                    level += (float)Math.Round((axis - level) / Math.PI) * (float)Math.PI;
+                    axis += (level - axis) * down;
+                    float lying = _break.Thick > 0.1f ? 0.6f : LyingFlat;
+                    flip = piece.Loose ? flip : flip + ((((float)Math.Round(flip / Math.PI) * (float)Math.PI) + (float)Math.Acos(lying) - flip) * down);
+                    alpha[i] = (byte)Math.Round(a * 255f);
+                }
+                else if (grounded)
+                {
+                    alpha[i] = 255;
+                }
+
                 over[i] = (float)Math.Cos(flip);
                 tip[i] = (float)Math.Sin(flip);
                 axisCos[i] = (float)Math.Cos(axis);
                 axisSin[i] = (float)Math.Sin(axis);
+                if (lain > 0f && a > 0f && piece.CellCount >= 3)
+                {
+                    Under(piece, ou[i], ov[i], Math.Min(1f, lain / 0.1f) * a);
+                }
+
                 glint[i] = (float)Math.Pow(Math.Abs(Math.Sin((turn * 2f) + (Hash(i, 7) * 3f))), 10.0);
             }
 
@@ -839,20 +874,61 @@ namespace Bloomlings.Client.UI.Design
             }
 
             Things(since, true, alpha, cos, sin, ou, ov);
-            Spill(since, iu, iv);
+            Spill(since, iu, iv, floor);
             return _list;
+        }
+
+        /// <summary>How far a piece that left at (<paramref name="u"/>, <paramref name="v"/>) cells a second has gone after so many seconds, and how fast it then falls.</summary>
+        private static (float U, float V, float Speed) Fall(float u, float v, float after)
+        {
+            float left = (float)Math.Exp(-Drag * after), slow = (1f - left) / Drag, terminal = Gravity / Drag;
+            return (u * slow, (v * slow) - (terminal * (after - slow)), Math.Max(0f, terminal - ((v + terminal) * left)));
+        }
+
+        /// <summary>When a piece thrown up at <paramref name="v"/> comes down to <paramref name="drop"/> (under where it was), or <paramref name="since"/> while it is still in the air.</summary>
+        private static float Landing(float v, float drop, float since)
+        {
+            if (Fall(0f, v, since).V > drop)
+            {
+                return since;
+            }
+
+            float before = 0f, after = since;
+            for (int k = 0; k < 14; k++)
+            {
+                float middle = (before + after) / 2f;
+                (before, after) = Fall(0f, v, middle).V > drop ? (middle, after) : (before, middle);
+            }
+
+            return after;
+        }
+
+        /// <summary>The dark a piece lying on the ground makes under itself: without it, it would seem to float.</summary>
+        private void Under(in Piece piece, float ou, float ov, float shown)
+        {
+            float half = Math.Min(0.26f, (piece.U1 - piece.U0) * 0.55f);
+            int first = -1;
+            for (int k = 0; k < 8; k++)
+            {
+                double a = k * Math.PI / 4.0;
+                int index = _list.Point(piece.Cu + ou + 0.02f + (half * (float)Math.Cos(a)), piece.Cv + ov - 0.025f + (half * 0.24f * (float)Math.Sin(a)));
+                first = first < 0 ? index : first;
+            }
+
+            _list.Add(new VolumeCommand(VolumeOp.Fill, VolumeRole.Shadow, -1, 0, 0, 0, first, 8, 0f, 0f, C.InkBrown.WithAlpha(0.24f * shown)));
         }
 
         /// <summary>Whether its pieces glint along their edges (glass and glaze; never clay or fruit).</summary>
         private bool Shiny => _kind == PhysicsItemKind.Jar || _kind == PhysicsItemKind.Bottle || _kind == PhysicsItemKind.Cup || _kind == PhysicsItemKind.Plate || _kind == PhysicsItemKind.Vase || _kind == PhysicsItemKind.Preserve;
 
         /// <summary>What was in it: round drops with a light on each, or crumbs, dropping from among the pieces.</summary>
-        private void Spill(float since, float iu, float iv)
+        private void Spill(float since, float iu, float iv, float floor)
         {
             for (int k = 0; k < _break.Drops && Count > 0; k++)
             {
                 int s = 100 + k;
-                float life = 0.4f + (Hash(s, 3) * 0.26f), a = since > life ? 0f : Math.Min(1f, (life - since) / 0.18f);
+                bool grounded = !float.IsInfinity(floor);
+                float life = (grounded ? 1f : 0.4f) + (Hash(s, 3) * 0.26f), a = since > life ? 0f : Math.Min(1f, (life - since) / 0.18f);
                 ref Piece from = ref _pieces[k % Count];
                 if (a <= 0f || from.CellCount == 0)
                 {
@@ -861,7 +937,7 @@ namespace Bloomlings.Client.UI.Design
 
                 float slow = (1f - (float)Math.Exp(-Drag * since)) / Drag, terminal = Gravity / Drag, angle = Hash(s, 5) * (float)Math.PI * 2f, speed = 0.25f + (0.5f * Hash(s, 1));
                 float su = ((float)Math.Cos(angle) * speed) + iu, sv = ((float)Math.Sin(angle) * speed * 0.6f) + 0.2f + (Hash(s, 4) * 0.4f) + iv;
-                float u = from.Cu + (su * slow), v = from.Cv + (sv * slow) - ((terminal * since) - (terminal * slow));
+                float u = from.Cu + (su * slow), v = Math.Max(from.Cv + (sv * slow) - ((terminal * since) - (terminal * slow)), grounded ? _cv - floor - 0.2f + (0.34f * Hash(s, 13)) : float.NegativeInfinity);
                 float size = (_break.Wet ? 0.018f + (0.03f * Hash(s, 6)) : 0.014f + (0.026f * Hash(s, 6))) * Math.Min(1f, since / 0.05f);
                 if (size < 0.002f)
                 {

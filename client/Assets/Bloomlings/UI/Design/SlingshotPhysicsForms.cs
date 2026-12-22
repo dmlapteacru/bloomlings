@@ -322,6 +322,9 @@ namespace Bloomlings.Client.UI.Design
 
             /// <summary>Whether anything of it glints.</summary>
             public bool Glossy;
+
+            /// <summary>Whether it keeps its triangles as they were made: a small raised thing with points enough, no side of it is cut.</summary>
+            public bool Whole;
         }
 
         internal Piece[] Pieces = new Piece[16];

@@ -124,9 +124,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             /// <summary>In one row only (−1: before the two).</summary>
             public Layout In(int row, PhysicsItemKind kind, params float[] at) => Rows(kind, PhysicsPose.Upright, row, 1, at);
 
-            /// <summary>Lying with their lids to the viewer, on both rows.</summary>
-            public Layout Ends(PhysicsItemKind kind, params float[] at) => Rows(kind, PhysicsPose.LyingZ, 0, 2, at);
-
             private Layout Rows(PhysicsItemKind kind, PhysicsPose pose, float from, int count, float[] at)
             {
                 for (float row = from + count - 1; row >= from; row--)
@@ -148,11 +145,11 @@ namespace Bloomlings.Client.Meta.MiniGames
             .Both(Block, -2f, 2f).Laid(Beam, 0f)
             .In(1, Jar, -2f, 2f).In(0, Pot, -2f, 2f).Both(Jar, -1f, 0f, 1f);
 
-        // 2. Four steps, blocks and barrels turn about.
+        // 2. Four steps, blocks and barrels turn about. (The barrels lay with their lids to the viewer; what stands on lying ones alone rolls.)
         private static Layout Pyramid() => new Layout(PhysicsSetPalette.Sky, PhysicsSetEmblem.Drop)
-            .Both(Block, -3f, -1f, 1f, 3f).Ends(Barrel, -2f, 0f, 2f)
-            .Both(Block, -2f, 0f, 2f).Ends(Barrel, -1f, 1f)
-            .Both(Block, -1f, 1f).Ends(Barrel, 0f)
+            .Both(Block, -3f, -1f, 1f, 3f).Both(Barrel, -2f, 0f, 2f)
+            .Both(Block, -2f, 0f, 2f).Both(Barrel, -1f, 1f)
+            .Both(Block, -1f, 1f).Both(Barrel, 0f)
             .Crown(Pot, 0f);
 
         // 3. A door under a gable, a tower at each side.
