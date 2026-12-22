@@ -120,10 +120,10 @@ namespace Bloomlings.Playtest.Design
         // ---- Colours ----
 
         /// <summary>Fresh sawn pine: the wood tokens' honey, a little more orange.</summary>
-        private static readonly Rgba Pine = C.WoodMid.Mix(C.ButtonOrange, 0.66f).Lighten(0.12f);
+        private static readonly Rgba Pine = C.WoodMid.Mix(C.ButtonOrange, 0.6f).Mix(C.BadgeHard, 0.07f).Lighten(0.16f);
 
         /// <summary>Old oak: a keg's staves.</summary>
-        private static readonly Rgba Oak = C.WoodGrain.Mix(C.ButtonOrange, 0.42f).Mix(C.WoodDarkTop, 0.36f);
+        private static readonly Rgba Oak = C.WoodGrain.Mix(C.ButtonOrange, 0.5f).Mix(C.BadgeHard, 0.12f);
 
         /// <summary>The pale inside of wood just broken.</summary>
         private static readonly Rgba Fresh = C.WoodLight.Mix(C.MedalGold, 0.2f).Lighten(0.12f);
@@ -138,6 +138,7 @@ namespace Bloomlings.Playtest.Design
         private static readonly float[] Round = Make(24, _ => 1f);
         private static readonly float[] Star = Make(10, a => 1f, (i, r) => (i & 1) == 0 ? 1f : 0.46f, Pi / 2f);
         private static readonly float[] LeafShape = { -1f, 0f, -0.6f, 0.26f, 0f, 0.4f, 0.6f, 0.26f, 1f, 0f, 0.6f, -0.26f, 0f, -0.4f, -0.6f, -0.26f };
+        private static readonly float[] IvyShape = { -1f, 0f, -0.75f, 0.42f, -0.35f, 0.62f, 0.05f, 0.5f, 0.55f, 0.26f, 1f, 0f, 0.55f, -0.26f, 0.05f, -0.5f, -0.35f, -0.62f, -0.75f, -0.42f };
         private static readonly float[] AppleShape = Make(28, a => 0.86f - (0.24f * MathF.Exp(-Sq(MathF.Sin(a) - 1f) * 9f)) - (0.08f * MathF.Exp(-Sq(MathF.Sin(a) + 1f) * 30f)));
         private static readonly float[] CarrotShape = { -1f, 0f, -0.3f, 0.16f, 0.35f, 0.26f, 0.55f, 0.2f, 0.6f, 0f, 0.55f, -0.2f, 0.35f, -0.26f, -0.3f, -0.16f };
         private static readonly float[] EggShape = Make(24, a => 0.78f + (0.1f * -MathF.Sin(a)) + (0.16f * MathF.Abs(MathF.Sin(a))));
@@ -218,7 +219,7 @@ namespace Bloomlings.Playtest.Design
             // Boards painted white (a crate's colour is laid over them), one with an egg.
             foreach (VolumeRegion r in new[] { CratePale[0], CratePale[1], CratePale[2], CratePaleSide[0], CratePaleSide[1] })
             {
-                Painted(s, r, Rgba.White.Mix(C.CreamTop, 0.4f).Darken(0.03f), 70 + r.X + r.Y);
+                Painted(s, r, Rgba.White.Mix(C.CreamTop, 0.3f), 70 + r.X + r.Y);
                 foreach (float x in new[] { 0.055f, 0.945f })
                 {
                     s.Nail(r, x, 0.27f, 0.014f);
@@ -338,7 +339,7 @@ namespace Bloomlings.Playtest.Design
             bool painted = look is 1 or 7;
             if (painted)
             {
-                age = look == 1 ? C.StateLink.Mix(C.StateLink2, 0.12f).Mix(Rgba.White, 0.16f) : C.StateLink2.Mix(C.ButtonBlue, 0.2f).Mix(Rgba.White, 0.1f);
+                age = look == 1 ? SlingshotPhysicsMatcaps.Tone(C.StateLink, 1.16f, -0.02f) : C.StateLink2.Mix(C.ButtonBlue, 0.2f).Mix(Rgba.White, 0.1f);
             }
 
             VolumeRegion Front(int i) => painted ? CratePale[i % 2] : CrateFront[i % Boards];
@@ -579,16 +580,16 @@ namespace Bloomlings.Playtest.Design
                 float gap = 9f, pale = 0f;
                 foreach (float side in new[] { -1f, 1f })
                 {
-                    float k = (px.Y * 30f) + (side * 0.4f), row = MathF.Floor(k), f = MathF.Abs(k - row - 0.5f) * 2f, end = 0.012f + (0.075f * Rand(seed, (int)(row * 2f) + (side > 0f ? 901 : 400))) * (0.45f + (0.55f * f));
+                    float k = (px.Y * 19f) + (side * 0.4f), row = MathF.Floor(k), f = MathF.Abs(k - row - 0.5f) * 2f, end = 0.012f + (0.075f * Rand(seed, (int)(row * 2f) + (side > 0f ? 901 : 400))) * (0.45f + (0.55f * f));
                     float into = end - (side * (px.X - bend));
                     gap = Math.Min(gap, into);
-                    float strip = 0.03f + (0.07f * Rand(seed + 1, (int)(row * 2f) + (side > 0f ? 901 : 400)));
+                    float strip = 0.05f + (0.09f * Rand(seed + 1, (int)(row * 2f) + (side > 0f ? 901 : 400)));
                     pale = Math.Max(pale, side * (px.X - bend) > 0f ? Smooth(strip, strip * 0.45f, -into) : 0f);
                 }
 
                 px.Mix(Fresh, 0.85f * pale);
                 px.Light(0.12f * pale * Noise.Value(px.X * 10f, px.Y * 90f, 1f, seed));
-                px.Mix(Dark.Darken(0.25f), Smooth(-0.003f, 0.004f, gap));
+                px.Mix(C.WoodDark.Mix(C.WoodDarkLine, 0.45f), Smooth(-0.003f, 0.004f, gap));
             });
         }
 
@@ -644,24 +645,15 @@ namespace Bloomlings.Playtest.Design
         // ================= A birdhouse =================
 
         private static readonly SheetLayout HouseL = new SheetLayout(512);
-        private static readonly VolumeRegion HouseFront = HouseL.Take(160, 230), HouseBroken = HouseL.Take(160, 230), HouseBoard = HouseL.Take(300, 200), HouseShingle = HouseL.Take(200, 160), HousePale = HouseL.Take(160, 230), HousePaleBroken = HouseL.Take(160, 230), HousePaleBoard = HouseL.Take(170, 150), HouseEnds = HouseL.Take(70, 40), HouseBird = HouseL.Take(120, 80);
+        private static readonly VolumeRegion HouseShingle = HouseL.Take(200, 160), HouseFront = HouseL.Take(160, 230), HouseBroken = HouseL.Take(160, 230), HouseBoard = HouseL.Take(170, 150), HouseBird = HouseL.Take(120, 80);
 
         private static readonly VolumeSheet HouseSheet = HouseL.Sheet("yard/birdhouse", s =>
         {
-            // Bare boards, and boards painted white (each house's colour is laid over them), the wood showing where they are worn.
-            Rgba white = Rgba.White.Mix(C.CreamTop, 0.4f).Darken(0.03f);
-            foreach (VolumeRegion r in new[] { HouseFront, HouseBroken, HousePale, HousePaleBroken })
+            // Boards painted white (each house's colour is laid over them), the wood showing where they are worn.
+            Rgba white = Rgba.White.Mix(C.CreamTop, 0.3f);
+            foreach (VolumeRegion r in new[] { HouseFront, HouseBroken })
             {
-                bool pale = r.X == HousePale.X && r.Y == HousePale.Y || r.X == HousePaleBroken.X && r.Y == HousePaleBroken.Y;
-                if (pale)
-                {
-                    Painted(s, r, white, 7);
-                }
-                else
-                {
-                    Wood(s, r, Pine, 7, 0.8f, 1f, 0.6f);
-                }
-
+                Painted(s, r, white, 7);
                 foreach (float x in new[] { 0.34f, 0.67f })
                 {
                     s.Groove(r, x, 0f, x, 1f, 0.012f);
@@ -674,15 +666,10 @@ namespace Bloomlings.Playtest.Design
             }
 
             // Split from its foot up into the hole and from the hole to its eaves.
-            foreach (VolumeRegion r in new[] { HouseBroken, HousePaleBroken })
-            {
-                s.Crack(r, 0.36f, 1f, 0.46f, 0.6f, 5, 0.06f, 2);
-                s.Crack(r, 0.62f, 0.5f, 0.95f, 0.3f, 8, 0.05f, 1);
-            }
+            s.Crack(HouseBroken, 0.36f, 1f, 0.46f, 0.6f, 5, 0.06f, 2);
+            s.Crack(HouseBroken, 0.62f, 0.5f, 0.95f, 0.3f, 8, 0.05f, 1);
 
-            Painted(s, HousePaleBoard, white, 12);
-            Wood(s, HouseBoard, Pine, 12, 1f, 1f, 0.5f);
-            s.EndGrain(HouseEnds, Pine, 5);
+            Painted(s, HouseBoard, white, 12);
 
             // Shingles in courses, each its own tone, their lower edges lit and shading the next (their paint is laid over them).
             s.Each(HouseShingle, (ref Texel px) =>
@@ -722,7 +709,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A sawn board (<see cref="SheetPainter.Wood"/>), as bright as its colour: its rings and pores take a sixth of its light, given back here (the fair's own wood behind it glows).</summary>
         private static void Wood(SheetPainter s, VolumeRegion r, Rgba color, int seed, float knots = 1f, float contrast = 1f, float worn = 1f)
         {
-            s.Wood(r, color, seed, knots, contrast * 1.35f, worn);
+            s.Wood(r, color, seed, knots, contrast * 1.05f, worn);
             s.Each(r, (ref Texel px) =>
             {
                 float gain = Math.Min(1.17f, 1f / Math.Max(1e-3f, Math.Max(px.R, Math.Max(px.G, px.B))));
@@ -742,7 +729,8 @@ namespace Bloomlings.Playtest.Design
             {
                 float edge = Math.Min(Math.Min(px.S, 1f - px.S) * w, Math.Min(px.T, 1f - px.T) * h), along = upright ? px.Y : px.X, across = upright ? px.X : px.Y;
                 float worn = Noise.Fbm(along * 3f, across * 24f, 2f, seed + 3, 4) - 0.36f + (0.5f * Smooth(0.03f, 0f, edge));
-                px.Mix(paint, 0.9f * Smooth(0.03f, -0.03f, worn));
+                float grain = 0.05f * Noise.Fbm(along * 3f, across * 60f, 5f, seed + 9, 3);
+                px.Mix(SlingshotPhysicsMatcaps.Tone(paint, 1f + grain), 0.97f * Smooth(0.03f, -0.03f, worn));
             });
         }
 
@@ -754,12 +742,11 @@ namespace Bloomlings.Playtest.Design
             float roof = h * PhysicsVolumes.RoofShare, eaves = (h / 2f) - roof, bottom = -h / 2f, wide = w * 0.39f, deep = d * 0.43f;
             const float T = 0.05f, HoleY = -0.1f, Hole = 0.13f;
 
-            // Bare wood under a red roof; mint walls; a cream house under a blue one.
-            bool bare = look == 0;
-            Rgba wall = look switch { 1 => C.StateLink.Mix(Rgba.White, 0.26f), 2 => C.LotusTip.Mix(C.LotusFill, 0.24f).Mix(C.WoodMid, 0.06f), _ => Rgba.White };
+            // A cream house under a red roof, a mint one under an orange one, a pink one under a blue one.
+            Rgba wall = look switch { 1 => SlingshotPhysicsMatcaps.Tone(C.StateLink, 1.18f, 0.02f), 2 => C.LotusTip.Mix(C.LotusFill, 0.3f), _ => C.CreamTop.Mix(C.MedalGold, 0.24f) };
             Rgba tiles = look switch { 1 => C.ButtonOrange.Mix(C.BadgeHard, 0.5f), 2 => C.ButtonBlue.Mix(C.MinigameStoneCool, 0.35f), _ => C.BadgeHard.Mix(C.WoodDark, 0.05f) };
-            VolumePaint front = VolumePaint.Of(VolumeFamily.Wood, bare ? (cracked ? HouseBroken : HouseFront) : cracked ? HousePaleBroken : HousePale).With(wall), back = VolumePaint.Of(VolumeFamily.Wood, bare ? HouseFront : HousePale).With(wall);
-            VolumePaint board = VolumePaint.Of(VolumeFamily.Wood, bare ? HouseBoard : HousePaleBoard).With(wall), ends = bare ? VolumePaint.Of(VolumeFamily.Wood, HouseEnds) : new VolumePaint(VolumeFamily.Wood, wall.Mix(C.CreamTop, 0.2f));
+            VolumePaint front = VolumePaint.Of(VolumeFamily.Wood, cracked ? HouseBroken : HouseFront).With(wall), back = VolumePaint.Of(VolumeFamily.Wood, HouseFront).With(wall);
+            VolumePaint board = VolumePaint.Of(VolumeFamily.Wood, HouseBoard).With(wall), ends = new VolumePaint(VolumeFamily.Wood, wall.Mix(C.CreamTop, 0.2f));
             float peak = (h / 2f) - 0.12f;
             float[] gable = { -wide, bottom, wide, bottom, wide, eaves + 0.02f, 0f, peak, -wide, eaves + 0.02f };
             m.Push().At(0f, 0f, -deep + (T / 2f)).Panel(gable, T, 0.008f, front, ends, 0f, HoleY);
@@ -779,7 +766,7 @@ namespace Bloomlings.Playtest.Design
             // other from the wall out, so every turn knows which is in front.
             m.Push().At(0f, HoleY, -deep - 0.004f).Turn(1f, 0f, 0f, -Pi / 2f);
             m.Disc(Hole + 0.004f, 0f, new VolumePaint(VolumeFamily.Matte, Dark), segments: 20);
-            m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Wood, bare ? C.WoodLight : C.CreamTop.Mix(C.MedalGold, 0.08f))).To(Hole + 0.034f, 0f).Curve(Hole + 0.034f, 0.034f, Hole + 0.012f, 0.034f, 2).Curve(Hole - 0.004f, 0.034f, Hole - 0.004f, 0.002f, 2), 24);
+            m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Wood, C.CreamTop)).To(Hole + 0.034f, 0f).Curve(Hole + 0.034f, 0.034f, Hole + 0.012f, 0.034f, 2).Curve(Hole - 0.004f, 0.034f, Hole - 0.004f, 0.002f, 2), 24);
             if (!cracked)
             {
                 m.Push().At(0f, 0.005f, -0.012f).Floor(0f);
@@ -808,6 +795,10 @@ namespace Bloomlings.Playtest.Design
         // ================= A keg =================
 
         private const int Staves = 15;
+        private const float KegHigh = 0.96f;
+
+        /// <summary>Its hoops, from its foot up: each one's lower and upper edge.</summary>
+        private static readonly (float Low, float High)[] KegHoops = { (-0.455f, -0.385f), (-0.25f, -0.18f), (0.18f, 0.25f), (0.385f, 0.455f) };
         private static readonly SheetLayout KegL = new SheetLayout(512);
         private static readonly VolumeRegion KegSide = KegL.Take(495, 184), KegBroken = KegL.Take(495, 184), KegHead = KegL.Take(130, 130), KegHoop = KegL.Take(300, 16), KegChime = KegL.Take(300, 16);
 
@@ -829,36 +820,77 @@ namespace Bloomlings.Playtest.Design
                 s.Shade(r, 2, 0.12f, 0.2f);
             }
 
-            // A stave stove in on each side of it, and what was in it running down.
-            Rgba juice = C.BadgeHard.Mix(C.LotusLine, 0.3f).Mix(C.WoodDark, 0.2f);
+            // The hoops' shade on the staves, so a hoop's edge never stands bright against the wood.
+            foreach (VolumeRegion r in new[] { KegSide, KegBroken })
+            {
+                s.Each(r, (ref Texel px) =>
+                {
+                    float y = 0.5f - px.T, near = 9f;
+                    for (int i = 0; i < KegHoops.Length; i++)
+                    {
+                        // The third has sprung off a struck one: its pale mark is left.
+                        bool gone = r.Y == KegBroken.Y && i == 2;
+                        float low = KegHoops[i].Low / KegHigh, high = KegHoops[i].High / KegHigh;
+                        near = gone ? near : Math.Min(near, (Math.Max(low - y, y - high)) * KegHigh);
+                        px.Light(gone ? 0.16f * Smooth(0.004f, -0.006f, Math.Max(low - y, y - high) * KegHigh) : 0f);
+                    }
+
+                    px.Light(-0.42f * Smooth(0.042f, 0.004f, near));
+                });
+            }
+
+            // Stove in on each side of it: three staves broken through, dark behind them with the far staves faint
+            // in it, the wood's pale thickness along its lower and its right edges; what was in it runs out over the hoop.
+            Rgba juice = C.BadgeHard.Mix(C.LotusLine, 0.55f), inner = C.WoodDarkLine.Mix(C.WoodDark, 0.4f);
             s.Each(KegBroken, (ref Texel px) =>
             {
-                float at = px.S * Staves, near = 9f;
+                float at = px.S * Staves, near = 99f;
                 int which = 0;
-                foreach (float place in new[] { 7f, 3f, 11f, 0f })
+                foreach (int place in new[] { 7, 3, 11, 0 })
                 {
                     float off = at - place - 0.5f;
                     off = off > Staves / 2f ? off - Staves : off;
                     if (MathF.Abs(off) < MathF.Abs(near))
                     {
-                        (near, which) = (off, (int)place);
+                        (near, which) = (off, place);
                     }
                 }
 
-                float x = near / Staves * (px.Dx == 0f && px.Dz == 0f ? 0f : 2.58f), y = px.T;
-
-                // One stave and a piece of the next broken out, torn along the grain at both ends.
-                float k = (x + 0.12f + (which * 0.05f)) * 34f, tooth = MathF.Abs((k - MathF.Floor(k)) - 0.5f) * 2f, long1 = Rand(which + 3, (int)MathF.Floor(k)), long2 = Rand(which + 9, (int)MathF.Floor(k + 0.5f));
-                float up = 0.33f - (0.09f * long1 * tooth) + (x > 0.03f ? 0.07f : 0f), down = 0.6f + (0.09f * long2 * tooth) - (x > 0.03f ? 0.05f : 0f), high = Math.Min(y - up, down - y) * 0.95f, half = 0.092f + (0.006f * Noise.Value(y * 20f, which, 1f, 5));
-                float hole = Math.Min(high, half - MathF.Abs(x));
-                float run = 0.03f - MathF.Abs(x - 0.02f + (0.012f * MathF.Sin(y * 14f))), wet = Smooth(-0.004f, 0.004f, run) * Smooth(0.6f, 0.66f, y) * Smooth(1f, 0.985f, y);
-                px.Mix(juice, 0.9f * wet);
-                px.Light(0.45f * wet * Smooth(0.018f, 0.005f, MathF.Abs(x - 0.012f)));
-                if (hole > -0.05f)
+                // Across it in staves, down it in cells.
+                const float Wide = 2.58f / Staves;
+                float x = near, y = px.T * KegHigh, hole = Hole(x, y);
+                float middle = 0.12f + (0.1f * MathF.Sin(which)), run = 0.034f - (MathF.Abs(x - middle + (0.05f * MathF.Sin(y * 16f))) * Wide), second = 0.02f - (MathF.Abs(x + 0.62f) * Wide);
+                run = Math.Max(run, y < 0.86f ? second : -1f);
+                float wet = Smooth(-0.003f, 0.003f, run) * Smooth(0.6f, 0.64f, y);
+                px.Mix(juice, 0.95f * wet * Smooth(0.01f, -0.01f, hole));
+                px.Light(0.5f * wet * Smooth(0.012f, 0.004f, MathF.Abs(run - 0.022f)) * Smooth(0.01f, -0.01f, hole));
+                if (hole > -0.03f)
                 {
-                    px.Mix(Fresh, 0.9f * Smooth(-0.024f, -0.006f, hole + (0.012f * Noise.Value(y * 60f, x * 30f, 2f, 8))));
-                    px.Mix(Dark, Smooth(-0.004f, 0.006f, hole));
-                    px.Light(-0.35f * Smooth(0.0f, 0.03f, hole));
+                    float thick = Math.Min(hole, Math.Min(Hole(x + (0.028f / Wide), y) + 0.004f, Hole(x, y + 0.036f) + 0.004f)), far = MathF.Abs(((x * 1.4f) + 7.3f) - MathF.Round((x * 1.4f) + 7.3f));
+                    px.Mix(Fresh, Smooth(-0.012f, 0f, hole));
+                    px.Light(-0.14f * Smooth(0f, 0.012f, hole) + (0.1f * Noise.Value(x * 9f, y * 8f, 2f, 8)));
+                    var deep = new Texel();
+                    deep.Set(inner);
+                    deep.Mix(C.WoodDark, 0.75f * Smooth(0.34f, 0.62f, y) * Smooth(0.03f, 0.1f, far));
+                    float cover = Smooth(0.002f, 0.01f, thick);
+                    px.R += (deep.R - px.R) * cover;
+                    px.G += (deep.G - px.G) * cover;
+                    px.B += (deep.B - px.B) * cover;
+                }
+
+                // How far inside the break a place is (cells, below 0 on the wood): an oval across three staves, its two ends splintered long along the grain.
+                float Hole(float sx, float sy)
+                {
+                    const float Half = 1.35f;
+                    if (MathF.Abs(sx) >= Half)
+                    {
+                        return (Half - MathF.Abs(sx)) * Wide;
+                    }
+
+                    float k = (sx + 9f) * 3.1f, f = k - MathF.Floor(k), peak = 1f - MathF.Abs((2f * f) - 1f), open = MathF.Sqrt(1f - Sq(sx / Half));
+                    float up = 0.455f + (0.035f * sx) - (0.2f * open) + (0.13f * peak * open * Rand(which + 3, (int)MathF.Floor(k)));
+                    float down = 0.455f + (0.035f * sx) + (0.2f * open) - (0.13f * peak * open * Rand(which + 13, (int)MathF.Floor(k)));
+                    return Math.Min(sy - up, down - sy) * 0.55f;
                 }
             });
 
@@ -877,7 +909,12 @@ namespace Bloomlings.Playtest.Design
             s.Stamp(KegHead, new[] { -0.15f, 0f, 0.15f, 0f, 0.3f, 1f, 0f, 1f }, 0.5f, 0.31f, 0.075f, 0f, burnt.WithAlpha(0.8f));
 
             // Hammered iron, a rivet where its ends meet.
-            s.Tin(KegHoop, C.TileStoneEdge.Mix(C.WoodDark, 0.34f), 5, 0.6f);
+            s.Tin(KegHoop, C.TileStoneEdge.Mix(C.MinigameStoneCool, 0.4f), 5, 0.5f, 0f);
+            s.Each(KegHoop, (ref Texel px) =>
+            {
+                float edge = Math.Min(px.T, 1f - px.T);
+                px.Light((-0.5f * Smooth(0.26f, 0.04f, edge)) + (0.2f * Smooth(0.2f, 0.06f, MathF.Abs(px.T - 0.4f))));
+            });
             s.Nail(KegHoop, 0.56f, 0.3f, 0.01f);
             s.Nail(KegHoop, 0.56f, 0.7f, 0.01f);
             for (int i = 0; i < Staves; i++)
@@ -908,7 +945,7 @@ namespace Bloomlings.Playtest.Design
             VolumeProfile p = new VolumeProfile().Paint(head).To(0f, -half + Deep).To(R(half) - Wall, -half + Deep).Paint(chime).To(R(half) - Wall, -half).To(R(half) - 0.004f, -half);
 
             // From its foot up: staves, a hoop, staves...
-            (float Low, float High)[] hoops = { (-0.455f, -0.385f), (-0.25f, -0.18f), (0.18f, 0.25f), (0.385f, 0.455f) };
+            (float Low, float High)[] hoops = KegHoops;
             float from = -half;
             for (int i = 0; i <= hoops.Length; i++)
             {
@@ -1214,8 +1251,8 @@ namespace Bloomlings.Playtest.Design
 
         // ================= Hewn stone: the slab and the post =================
 
-        private static readonly Rgba Sand = C.StoneTop.Mix(C.MedalGold, 0.32f);
-        private static readonly Rgba Moss = C.StoneMoss.Mix(C.WoodGrain, 0.14f).Mix(C.LawnLight, 0.25f);
+        private static readonly Rgba Sand = C.StoneTop.Mix(C.MedalGold, 0.24f).Mix(C.LotusTip, 0.1f).Lighten(0.08f);
+        private static readonly Rgba Moss = C.LawnLight.Mix(C.StoneMoss, 0.4f);
         private static readonly SheetLayout HewnL = new SheetLayout(1024);
         private static readonly VolumeRegion HewnTop = HewnL.Take(1000, 165), HewnFront = HewnL.Take(1000, 100), HewnPlain = HewnL.Take(1000, 100), HewnFoot = HewnL.Take(500, 165);
         private static readonly VolumeRegion[] HewnEnd = Take(HewnL, 2, 165, 100);
@@ -1234,7 +1271,7 @@ namespace Bloomlings.Playtest.Design
             Carve(s, HewnFront);
             foreach (VolumeRegion r in new[] { HewnFront, HewnPlain, HewnEnd[0], HewnEnd[1] })
             {
-                s.MossFringe(r, Moss, 7 + r.X, 0.06f);
+                Fringe(s, r, 7 + r.X + r.Y, 0.1f);
             }
 
             s.Masonry(HewnFoot, SlingshotPhysicsMatcaps.Tone(Sand, 0.9f), 9);
@@ -1250,7 +1287,15 @@ namespace Bloomlings.Playtest.Design
                 Hewn(s, r, SlingshotPhysicsMatcaps.Tone(Sand, 1.02f), 3 + r.X);
             }
 
-            s.MossFringe(PostBlock[1], Moss, 5, 0.07f);
+            Fringe(s, PostBlock[1], 5, 0.09f);
+
+            // Ivy: up a pillar's side, and trailing along a plain slab.
+            Ivy(s, PostSide[1], 0.3f, 1f, 0.62f, 0.02f, 0.05f, 3, 2);
+            for (int i = 0; i < 5; i++)
+            {
+                Ivy(s, HewnPlain, 0.02f + (i * 0.2f), 0.2f, 0.17f + (i * 0.2f), 0.42f + (0.2f * Rand(6, i)), 0.05f, 11 + (i * 7), 1 + (i & 1));
+            }
+
             s.Masonry(PostTop, Sand, 6);
             Mossy(s, PostTop, 17, 0.14f);
         });
@@ -1266,7 +1311,7 @@ namespace Bloomlings.Playtest.Design
                 float within = Smooth(0.05f, 0.062f, edge);
                 float k = ((px.X * 0.8f) + px.Y + (0.03f * Noise.Fbm(px.X * 5f, px.Y * 5f, 2f, seed, 2))) * 26f, f = k - MathF.Floor(k);
                 float mark = Smooth(-0.15f, 0.3f, Noise.Value(px.X * 9f, MathF.Floor(k) * 3.3f, 4f, seed + 3));
-                px.Light(within * mark * ((-0.17f * Smooth(0.5f, 0.1f, f)) + (0.13f * Smooth(0.55f, 0.95f, f))));
+                px.Light(within * mark * ((-0.1f * Smooth(0.5f, 0.1f, f)) + (0.09f * Smooth(0.55f, 0.95f, f))));
                 px.Light(-0.2f * Smooth(0.045f, 0.054f, edge) * Smooth(0.066f, 0.056f, edge));
                 px.Light(-0.09f * Smooth(0.7f, 1f, px.T));
 
@@ -1278,6 +1323,103 @@ namespace Bloomlings.Playtest.Design
             });
         }
 
+        /// <summary>
+        /// Moss: little round cushions, each lit on its upper left and deeper where it sinks to the next, small leaves on them. Big enough
+        /// (about a tenth of a cell) to be cushions at the game's size, where blades would be a flicker.
+        /// </summary>
+        private static void MossTexel(ref Texel px, float x, float y, float z, int seed)
+        {
+            const float Cushions = 9f, Leaves = 26f;
+            float broad = Noise.Fbm(x * 3f, y * 3f, z * 3f, seed + 9, 2);
+            x += 0.035f * Noise.Value(x * 11f, y * 11f, z * 11f, seed + 5);
+            y += 0.03f * Noise.Value(x * 11f, y * 11f, z * 11f, seed + 6);
+            Noise.Cells(x * Cushions, y * Cushions, z * Cushions, seed, out float near, out _, out float id);
+            Noise.Cells((x - 0.02f) * Cushions, (y + 0.03f) * Cushions, (z - 0.01f) * Cushions, seed, out float toward, out _, out _);
+            Noise.Cells(x * Leaves, y * Leaves, z * Leaves, seed + 3, out float leaf, out float beside, out float which);
+            float lit = toward - near + (0.16f * (which - 0.5f)), leaves = Smooth(0.5f, 0.1f, leaf);
+            px.Set(Moss);
+            px.A = 1f;
+            px.Mix(C.Foliage.Mix(C.StoneMoss, 0.55f), (0.4f * Smooth(0.45f, 1f, id)) + (0.3f * Smooth(0f, 0.5f, -broad)));
+            px.Mix(C.IvyLeaf.Mix(C.MedalGold, 0.22f), Math.Min(1f, 0.95f * Smooth(-0.02f, 0.3f, lit) * (0.6f + (0.4f * leaves))));
+            px.Mix(C.Foliage, 0.6f * Smooth(0.02f, 0.3f, -lit));
+            px.Mix(C.Foliage, 0.4f * Smooth(0.62f, 0.86f, near));
+            px.Light(-0.16f * Smooth(0.14f, 0.02f, beside - leaf));
+        }
+
+        /// <summary>Moss hanging over a face's upper edge in tongues, its shade under it.</summary>
+        private static void Fringe(SheetPainter s, VolumeRegion r, int seed, float reach)
+        {
+            float high = r.Height / (float)VolumeSheet.TexelsPerCell;
+            s.Each(r, (ref Texel px) =>
+            {
+                float down = px.T * high, tongue = 0.5f + (0.5f * Noise.Fbm(px.X * 2.6f, 1f, seed, seed, 2)), small = MathF.Abs(MathF.Sin((px.X * 22f) + (2f * Noise.Value(px.X * 5f, 2f, 1f, seed))));
+                float line = (reach * ((0.3f + (1.1f * tongue)) * (0.55f + (0.45f * small)))) - down;
+                px.Light(-0.3f * Smooth(-0.04f, 0f, line));
+                float cover = Smooth(-0.003f, 0.004f, line);
+                if (cover > 0f)
+                {
+                    var moss = new Texel();
+                    MossTexel(ref moss, px.X, -px.Y, 0f, seed);
+                    moss.Light(-0.25f * Smooth(0.022f, 0f, line));
+                    px.R += (moss.R - px.R) * cover;
+                    px.G += (moss.G - px.G) * cover;
+                    px.B += (moss.B - px.B) * cover;
+                }
+            });
+        }
+
+        /// <summary>
+        /// Ivy over a face: a stem from one place to another (shares of the region) winding by <paramref name="wind"/> cells, its
+        /// leaves by turns on its two sides, a pink flower here and there.
+        /// </summary>
+        private static void Ivy(SheetPainter s, VolumeRegion r, float s0, float t0, float s1, float t1, float wind, int seed, int flowers)
+        {
+            float w = r.Width / (float)VolumeSheet.TexelsPerCell, h = r.Height / (float)VolumeSheet.TexelsPerCell, dx = (s1 - s0) * w, dy = (t1 - t0) * h, length = MathF.Sqrt((dx * dx) + (dy * dy));
+            int count = Math.Max(3, (int)(length / 0.085f));
+            (float X, float Y) At(float k)
+            {
+                float off = wind * MathF.Sin((k * length * 9f) + seed);
+                return (((s0 - 0.5f) * w) + (dx * k) - (dy / length * off), ((t0 - 0.5f) * h) + (dy * k) + (dx / length * off));
+            }
+
+            Rgba stem = C.Foliage.Mix(C.WoodDark, 0.45f), leaf = C.Foliage.Mix(C.StoneMoss, 0.5f), light = C.IvyLeaf.Mix(C.StoneMoss, 0.3f);
+            s.Each(r, (ref Texel px) =>
+            {
+                float near = 9f;
+                for (int i = 0; i < 24; i++)
+                {
+                    (float ax, float ay) = At(i / 24f);
+                    (float bx, float by) = At((i + 1) / 24f);
+                    float ex = bx - ax, ey = by - ay, k = Math.Max(0f, Math.Min(1f, (((px.X - ax) * ex) + ((px.Y - ay) * ey)) / Math.Max(1e-6f, (ex * ex) + (ey * ey))));
+                    near = Math.Min(near, MathF.Sqrt(Sq(px.X - ax - (ex * k)) + Sq(px.Y - ay - (ey * k))));
+                }
+
+                px.Light(-0.2f * Smooth(0.03f, 0.006f, near));
+                px.Mix(stem, Smooth(0.0095f, 0.006f, near));
+            });
+            float run = MathF.Atan2(-dy, dx);
+            for (int i = 0; i < count; i++)
+            {
+                float k = (i + 0.5f) / count, side = (i & 1) == 0 ? 1f : -1f, size = 0.05f + (0.018f * Rand(seed, i));
+                (float x, float y) = At(k);
+                float turn = run + (side * (1f + (0.4f * Rand(seed, 40 + i)))), cx = x + (MathF.Cos(turn) * size * 0.95f), cy = y - (MathF.Sin(turn) * size * 0.95f);
+                float ls = 0.5f + (cx / w), lt = 0.5f + (cy / h);
+                s.Stamp(r, IvyShape, ls + (0.012f / w), lt + (0.016f / h), size, turn, C.WoodDark.WithAlpha(0.35f), soft: 0.012f);
+                s.Stamp(r, IvyShape, ls, lt, size, turn, Rand(seed, 80 + i) > 0.45f ? leaf : light);
+                s.Stamp(r, new[] { -0.8f, 0.05f, 0.7f, 0.05f, 0.7f, -0.05f, -0.8f, -0.05f }, ls, lt, size, turn, C.IvyLeaf.Lighten(0.3f).WithAlpha(0.8f));
+            }
+
+            float[] petals = Make(40, a => 0.62f + (0.38f * MathF.Abs(MathF.Cos(2.5f * a))));
+            for (int i = 0; i < flowers; i++)
+            {
+                (float x, float y) = At((i + 0.5f + (0.3f * (Rand(seed, 120 + i) - 0.5f))) / flowers);
+                float ls = 0.5f + (x / w), lt = 0.5f + (y / h), turn = Rand(seed, 130 + i) * 6f;
+                s.Stamp(r, petals, ls + (0.008f / w), lt + (0.012f / h), 0.06f, turn, C.WoodDark.WithAlpha(0.35f), soft: 0.012f);
+                s.Stamp(r, petals, ls, lt, 0.058f, turn, (i & 1) == 0 ? C.LotusFill.Lighten(0.2f) : C.CreamTop);
+                s.Stamp(r, Round, ls, lt, 0.02f, 0f, C.MedalGold);
+            }
+        }
+
         /// <summary>Moss in patches over a level face, thicker toward its edges, stone showing between them.</summary>
         private static void Mossy(SheetPainter s, VolumeRegion r, int seed, float bare)
         {
@@ -1285,7 +1427,7 @@ namespace Bloomlings.Playtest.Design
             float w = r.Width / (float)VolumeSheet.TexelsPerCell, h = r.Height / (float)VolumeSheet.TexelsPerCell;
             var stone = new Dictionary<(int, int), (float, float, float)>();
             s.Each(r, (ref Texel px) => stone[Place(px)] = (px.R, px.G, px.B));
-            s.Moss(r, Moss, seed);
+            s.Each(r, (ref Texel px) => MossTexel(ref px, px.X, -px.Y * 0.6f, 0f, seed));
             s.Each(r, (ref Texel px) =>
             {
                 float edge = Math.Min(Math.Min(px.S, 1f - px.S) * w, Math.Min(px.T, 1f - px.T) * h);
@@ -1442,8 +1584,9 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly VolumeSheet RockSheet = RockL.Sheet("yard/rock", s =>
         {
-            Rgba stone = C.TileStone.Lighten(0.36f), grey = stone.Mix(C.MinigameStoneWarm, 0.18f), warm = stone.Mix(C.WoodEdge, 0.36f), blue = stone.Mix(C.MinigameStoneCool, 0.2f);
-            Rgba[] colors = { grey, warm, blue.Lighten(0.06f), stone.Mix(C.CreamLip, 0.42f), grey, warm.Mix(grey, 0.5f) };
+            // The fair's own pebbles: warm pinkish greys and lavender ones, light.
+            Rgba stone = C.MedalSilver.Mix(C.CreamLip, 0.3f), warm = C.CreamFace.Mix(C.MedalSilver, 0.4f).Mix(C.LotusTip, 0.3f), blue = C.MedalSilver.Mix(C.BadgeSuperHard, 0.09f).Mix(C.StateLink2, 0.14f);
+            Rgba[] colors = { stone, warm, blue, C.CreamLip.Mix(C.MedalSilver, 0.3f).Lighten(0.12f), stone.Mix(blue, 0.4f), warm };
             float[] moss = { 2f, 0.62f, 2f, 0.86f, 0.42f, 0.5f };
             Rgba lichen = C.MedalGold.Mix(C.CreamTop, 0.42f), pale = C.CreamTop.Mix(C.StoneMoss, 0.22f);
             for (int k = 0; k < Rocks.Length; k++)
@@ -1457,20 +1600,19 @@ namespace Bloomlings.Playtest.Design
                     shape.At(px.Dx, px.Dy, px.Dz, out int plane, out float edge);
                     float rough = 0.012f * Noise.Fbm(px.Dx * 14f, px.Dy * 14f, px.Dz * 14f, 9, 3);
 
-                    // Each face its own tone, its edges worn pale with a dark hair beside them, chips along them.
-                    px.Light(0.13f * (Rand(shape.Seed, 200 + plane) - 0.5f));
-                    float sharp = which == 2 ? 0.3f : 1f, wear = Smooth(-0.25f, 0.45f, Noise.Fbm(px.Dx * 5f, px.Dy * 5f, px.Dz * 5f, shape.Seed + 21, 3));
-                    px.Light(sharp * 0.22f * wear * Smooth(0.034f, 0.004f, edge + rough));
-                    px.Light(-sharp * 0.1f * Smooth(0.1f, 0.05f, edge + rough) * Smooth(0.02f, 0.05f, edge + rough));
+                    // Each face its own tone, its edges worn pale here and there (all round, they would be a football's seams).
+                    px.Light(0.24f * (Rand(shape.Seed, 200 + plane) - 0.5f));
+                    float sharp = which == 2 ? 0.3f : 1f, wear = Smooth(0.02f, 0.4f, Noise.Fbm(px.Dx * 5f, px.Dy * 5f, px.Dz * 5f, shape.Seed + 21, 3));
+                    px.Light(sharp * 0.16f * wear * Smooth(0.075f, 0.01f, edge + rough));
 
                     // Broken away along its layers: short steps, each lit on its upper lip.
                     float layer = (px.Dy * 7.5f * size) + (1.5f * px.Dx) + (0.9f * Noise.Fbm(px.Dx * 2f, px.Dy * 2f, px.Dz * 2f, shape.Seed + 31, 3)), step = layer - MathF.Floor(layer);
                     float there = sharp * Smooth(0.02f, 0.35f, Noise.Fbm(px.Dx * 3.2f, px.Dy * 5f, px.Dz * 3.2f, shape.Seed + 33, 3));
-                    px.Light(there * ((-0.24f * Smooth(0.3f, 0.02f, step)) + (0.17f * Smooth(0.8f, 0.98f, step))));
+                    px.Light(there * ((-0.13f * Smooth(0.34f, 0.02f, step)) + (0.12f * Smooth(0.7f, 0.98f, step))));
 
                     // Cracks and layers.
                     float v = MathF.Abs(Noise.Fbm((px.Dx * 1.1f * size) + 3f, (px.Dy * 2.4f * size) + (0.6f * px.Dx), px.Dz * 1.1f * size, shape.Seed + 5, 3));
-                    px.Light(-0.42f * sharp * Smooth(0.022f, 0.004f, v) * Smooth(0.0f, 0.3f, Noise.Fbm(px.Dx * 2f, px.Dy * 2f, px.Dz * 2f, shape.Seed + 6, 2)));
+                    px.Light(-0.34f * sharp * Smooth(0.026f, 0.006f, v) * Smooth(0.12f, 0.36f, Noise.Fbm(px.Dx * 2f, px.Dy * 2f, px.Dz * 2f, shape.Seed + 6, 2)));
 
                     // Lichen: round crusts, gold ones and pale green ones, each with a lighter rim.
                     Noise.Cells(px.Dx * 2.6f * size, px.Dy * 2.6f * size, px.Dz * 2.6f * size, shape.Seed + 9, out float near, out _, out float id);
@@ -1494,7 +1636,7 @@ namespace Bloomlings.Playtest.Design
         {
             var stone = new List<(float, float, float)>();
             s.Ball(r, (ref Texel px) => stone.Add((px.R, px.G, px.B)));
-            s.Stone(r, Moss, seed, 0f, -2f, Moss);
+            s.Ball(r, (ref Texel px) => MossTexel(ref px, px.Dx * 0.5f, px.Dy * 0.5f, px.Dz * 0.5f, seed));
             int at = 0;
             s.Ball(r, (ref Texel px) =>
             {
@@ -1524,7 +1666,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly VolumeSheet BrickSheet = BrickL.Sheet("yard/brick", s =>
         {
-            Rgba red = C.BadgeHard.Mix(C.WoodDark, 0.2f).Mix(C.ButtonOrange, 0.3f).Lighten(0.03f);
+            Rgba red = C.BadgeHard.Mix(C.WoodDark, 0.12f).Mix(C.ButtonOrange, 0.34f).Lighten(0.08f);
             for (int i = 0; i < 3; i++)
             {
                 s.Brick(BrickLong[i], red, 3 + (i * 4));
@@ -1598,7 +1740,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly VolumeSheet AcornSheet = AcornL.Sheet("yard/acorn", s =>
         {
-            Rgba nut = C.ButtonOrange.Mix(C.WoodDarkTop, 0.6f), deep = C.WoodDark, cap = C.WoodDarkTop.Mix(C.WoodDark, 0.5f);
+            Rgba nut = C.ButtonOrange.Mix(C.WoodDarkTop, 0.4f), deep = C.WoodDark, cap = C.WoodDarkTop.Mix(C.WoodDark, 0.6f);
             s.Each(AcornNut, (ref Texel px) =>
             {
                 // Fine streaks from its cap to its tip, paler under the cap, deeper at the tip.
@@ -1613,7 +1755,7 @@ namespace Bloomlings.Playtest.Design
             // Scales lapping one another in rows, their tips toward the rim.
             s.Each(AcornCap, (ref Texel px) =>
             {
-                const float Rows = 6f, Along = 15f;
+                const float Rows = 5f, Along = 12f;
                 float y = px.T * Rows, row = MathF.Floor(y), f = y - row, x = (px.S * Along) + (((int)row & 1) * 0.5f), column = MathF.Floor(x), g = (2f * (x - column)) - 1f;
                 float tip = f - (1.02f - (0.62f * MathF.Pow(MathF.Abs(g), 1.5f))), tone = Rand(5, (int)(row * 31f) + ((int)column % (int)Along));
                 if (tip > 0f)
@@ -1625,7 +1767,7 @@ namespace Bloomlings.Playtest.Design
                 px.Set(cap);
                 px.A = 1f;
                 px.Light(0.3f * (tone - 0.45f));
-                px.Light(tip > 0f ? -0.5f * Smooth(0.35f, 0f, tip) : 0.42f * Smooth(-0.3f, -0.04f, tip));
+                px.Light(tip > 0f ? -0.46f * Smooth(0.45f, 0f, tip) : 0.26f * Smooth(-0.4f, -0.04f, tip));
                 px.Light(tip > 0f ? 0f : -0.24f * Smooth(0.45f, 0f, f));
                 px.Light(0.08f * Noise.Fbm(px.X * 40f, px.Y * 40f, 1f, 6, 2));
             });
