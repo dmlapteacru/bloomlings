@@ -83,6 +83,12 @@ keeps 0.15 of its grip for half a second, else a crate under forty things would 
 or goes faster than 9 cells a second. The acorn vanishes once it lies still, lands on the ground, flies off, or after 4 s,
 and the shot ends only after that.
 
+Its flight ends on the viewer's line through the point tapped, where the acorn first touches anything (at most 0.75 cells
+before the thing tapped), so it never starts inside a neighbour. Only its own way into a thing makes a blow: what falls on
+it or carries it along is an ordinary contact, and over a thing's top it goes on with the speed it has left. A contact side on
+between two things of storeys one over the other (their heights overlapping by less than 0.03 cells) is dropped
+(`Snags`): the next crate's top edge used to stop a shoved upper crate dead.
+
 What it does to a packed table (casual bot, six seeds, tables of 25 to 80 things): 1.5 to 3.2 things a shot, 8 to 34 in the
 best, no table cleared by a chain; a shot's length after the strike 1.2 to 1.6 s in the middle, 3 s at the ninetieth
 percentile. What to know when building tables: the page looks along the depth, so a row shoved back shows little until
