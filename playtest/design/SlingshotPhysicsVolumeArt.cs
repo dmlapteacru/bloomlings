@@ -138,17 +138,11 @@ namespace Bloomlings.Playtest.Design
             p.SpritePart(table.Name, source, SlingshotScenePictures.Place(table.Table, slice, view));
         }
 
-        /// <summary>The acorn as a small volume: its nut (casting a blob shadow on the table), its scaly cap and its stem, <paramref name="size"/> cells across, turned.</summary>
+        /// <summary>The acorn (<see cref="SlingshotFormsYard"/>), <paramref name="size"/> cells across, turned; it casts a blob shadow on the table.</summary>
         public static void AddAcorn(VolumeRenderer r, float x, float y, float z, float size, PhysicsRotation turn, float alpha = 1f)
         {
-            VolumeSkin nut = VolumeSkin.Of(VolumeFamily.Glaze, AcornBrown);
-            r.AddSolid(new VolumeSolid(PhysicsPartShape.Sphere, x, y - (size * 0.08f), z, size * 0.86f, size * 0.86f, size * 0.86f, turn, nut, AcornNut, shadow: VolumeShadow.Casts, alpha: alpha));
-            (float cx, float cy, float cz) = turn.Rotate(0f, size * 0.28f, 0f);
-            VolumeSkin cap = VolumeSkin.Of(VolumeFamily.Wood, C.WoodDark, detail: "pits", upper: C.WoodDarkTop, upperFrom: 0.55f);
-            r.AddSolid(new VolumeSolid(PhysicsPartShape.Ellipsoid, x + cx, y + cy, z + cz, size * 1.02f, size * 0.46f, size * 1.02f, turn, cap, AcornCap, alpha: alpha));
-            (float sx, float sy, float sz) = turn.Rotate(0f, size * 0.58f, 0f);
-            VolumeSkin stem = VolumeSkin.Of(VolumeFamily.Wood, C.WoodDarkLine, C.WoodDark);
-            r.AddSolid(new VolumeSolid(PhysicsPartShape.Cylinder, x + sx, y + sy, z + sz, size * 0.12f, size * 0.22f, size * 0.12f, turn, stem, AcornStem, alpha: alpha));
+            var thing = new VolumeItem(VolumeItem.NoKind, x, y, z, turn, alpha: alpha, design: SlingshotFormsYard.Acorn, moving: true);
+            r.AddForm(thing, new PhysicsPart(PhysicsPartShape.Sphere, 0f, 0f, 0f, size, size, size), size, AcornNut);
         }
 
         /// <summary>
@@ -630,7 +624,7 @@ namespace Bloomlings.Playtest.Design
             return points;
         }
 
-        private sealed class Recipes : IVolumeLook, IVolumePictures
+        private sealed class Recipes : IVolumeLook, IVolumePictures, IVolumeForms
         {
             private readonly float[] _path = new float[96];
             private readonly float[] _fringe = new float[256];
@@ -638,6 +632,32 @@ namespace Bloomlings.Playtest.Design
 
             // The soft shadows: a warm, saturated darkening (the owner's reference), at most 0.38 dark.
             public Rgba Shadow => C.MinigameShadow.WithAlpha(0.38f);
+
+            /// <summary>Which kinds are whole forms, each artist's in a file of his own; a kind in neither is drawn from its solids below.</summary>
+            public long FormKey(in VolumeItem item)
+            {
+                // The table's things (SlingshotFormsTable).
+
+                // The yard's things and the acorn (SlingshotFormsYard).
+                long yard = SlingshotFormsYard.Key(item);
+                if (yard >= 0)
+                {
+                    return yard;
+                }
+
+                return -1;
+            }
+
+            public void Form(VolumeModelBuilder m, in VolumeItem item)
+            {
+                // The table's things (SlingshotFormsTable).
+
+                // The yard's things and the acorn (SlingshotFormsYard).
+                if (SlingshotFormsYard.Key(item) >= 0)
+                {
+                    SlingshotFormsYard.Form(m, item);
+                }
+            }
 
             public VolumePictures Pictures(in VolumeItem item, int part)
             {

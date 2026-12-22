@@ -107,6 +107,17 @@ for (int i = 0; i < args.Length; i++)
         PhysicsItemKind[]? kindsAsked = i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? Array.ConvertAll(args[i + 2].Split(','), k => Enum.Parse<PhysicsItemKind>(k, true)) : null;
         return SlingshotReview.Lineup(args[i + 1], kindsAsked);
     }
+    else if (args[i] == "--slingshot-looks" && i + 1 < args.Length)
+    {
+        // --slingshot-looks <out.png> [kind,kind…]: every look of the yard's kinds, whole and struck, and the acorn (SlingshotLooksReview)
+        PhysicsItemKind[]? looksAsked = i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? Array.ConvertAll(args[i + 2].Split(','), k => k == "Acorn" ? VolumeItem.NoKind : Enum.Parse<PhysicsItemKind>(k, true)) : null;
+        return SlingshotLooksReview.Looks(args[i + 1], looksAsked);
+    }
+    else if (args[i] == "--slingshot-pack" && i + 1 < args.Length)
+    {
+        // --slingshot-pack <out.png>: two packed tables of the yard's things, large and at the game's size (SlingshotLooksReview)
+        return SlingshotLooksReview.Pack(args[i + 1]);
+    }
     else if (args[i] == "--slingshot-check" && i + 2 < args.Length)
     {
         // --slingshot-check <samples|game> <out dir> [kind,kind…]: the forms in many turns against a true depth picture (SlingshotFormCheck)

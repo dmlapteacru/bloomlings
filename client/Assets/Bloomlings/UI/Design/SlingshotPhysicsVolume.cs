@@ -15,6 +15,9 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public readonly struct VolumeItem
     {
+        /// <summary>The kind of a thing that is none of the table's items (the flying acorn, <see cref="VolumeRenderer.AddForm"/>).</summary>
+        public const PhysicsItemKind NoKind = (PhysicsItemKind)(-1);
+
         public VolumeItem(PhysicsItemKind kind, float x, float y, float z, PhysicsRotation rotation, float span = 0f, int damage = 0, int struck = 0, float flash = 0f, float alpha = 1f, int design = 0, int id = -1, bool moving = false)
         {
             Id = id;
@@ -1016,6 +1019,47 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
+        /// Adds a thing that is no item of the table but has a form of its own (the flying acorn): the look's form for
+        /// <paramref name="thing"/> (its <see cref="IVolumeForms.FormKey"/>; <see cref="VolumeItem.NoKind"/>, its
+        /// <see cref="VolumeItem.Design"/> says which), drawn <paramref name="size"/> times as big as it was built, in the order as
+        /// the solid <paramref name="body"/> (already that big) would be; a tap goes through it. False, and nothing added, when the
+        /// look has no such form.
+        /// </summary>
+        public bool AddForm(in VolumeItem thing, in PhysicsPart body, float size, int tag, VolumeShadow shadow = VolumeShadow.Casts)
+        {
+            long form = _forms?.FormKey(thing) ?? -1;
+            if (form < 0)
+            {
+                return false;
+            }
+
+            if (ItemCount == _items.Length)
+            {
+                Array.Resize(ref _items, _items.Length * 2);
+                Array.Resize(ref _itemBounds, _items.Length * 6);
+            }
+
+            _items[ItemCount] = thing;
+            ref Node node = ref NewNode();
+            Place(ref node, body, thing.X, thing.Y, thing.Z, thing.Rotation);
+            node.Size = size;
+            node.Model = VolumeModels.Get(_forms!, form, thing);
+            node.Follows = 0;
+            node.Item = ItemCount;
+            node.Seed = thing.Id;
+            node.Part = 0;
+            node.Tag = tag;
+            node.Shadow = shadow;
+            node.Alpha = thing.Alpha;
+            node.Flash = thing.Flash;
+            node.Skin = default;
+            node.Pictures = default;
+            node.Ghost = false;
+            ItemCount++;
+            return true;
+        }
+
+        /// <summary>
         /// Adds a place in the drawing order with no drawing of its own (<see cref="VolumeOp.Anchor"/>, its tag
         /// <paramref name="tag"/>): ordered as the item's first solid would be where it stands, so what the page draws there
         /// (the pieces of a broken jar) stays behind what stood in front of it (the slab it held up) and over what it stood on.
@@ -1146,13 +1190,14 @@ namespace Bloomlings.Client.UI.Design
                     continue;
                 }
 
-                _list.Note(node.Item, node.Item >= 0 ? (int)_items[node.Item].Kind : 0, node.Tag);
+                int whose = node.Tag >= 0 ? -1 : node.Item;
+                _list.Note(whose, whose >= 0 ? (int)_items[whose].Kind : 0, node.Tag);
                 if (node.Model != null)
                 {
                     if (_formOf[index] is { } form)
                     {
                         VolumeItem item = _items[node.Item];
-                        _list.Append(form, k, node.Item, form.Cx, (form.Cy * SlingshotPhysicsVolume.Cos) + (form.Cz * SlingshotPhysicsVolume.Sin), item.Alpha, item.Flash);
+                        _list.Append(form, k, whose, form.Cx, (form.Cy * SlingshotPhysicsVolume.Cos) + (form.Cz * SlingshotPhysicsVolume.Sin), item.Alpha, item.Flash);
                     }
                 }
                 else if (Caches && _cache.Replay(index, ref node, node.Item >= 0 ? _items[node.Item] : default, _list, k))
@@ -2329,6 +2374,9 @@ namespace Bloomlings.Client.UI.Design
             public VolumeModel? Model;
             public int Follows;
 
+            /// <summary>How many times as big as it was built its form is drawn.</summary>
+            public float Size;
+
             public void Set(PhysicsPartShape shape, float x, float y, float z, float width, float height, float depth, float foot, PhysicsRotation turn, PhysicsProfile? profile = null)
             {
                 Shape = shape;
@@ -2349,6 +2397,7 @@ namespace Bloomlings.Client.UI.Design
                 Profile = profile;
                 Foot = profile != null ? profile.Foot : shape == PhysicsPartShape.Frustum || shape == PhysicsPartShape.Ellipsoid ? foot : 1f;
                 Head = profile != null ? profile.Top : 1f;
+                Size = 1f;
             }
 
             public void Axis(int index, out float x, out float y, out float z)

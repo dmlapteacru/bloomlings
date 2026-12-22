@@ -18,7 +18,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The build it was last used in.</summary>
         public int Frame = -1;
         public VolumeModel? Model;
-        public float Cx, Cy, Cz, Ax, Ay, Az, Bx, By, Bz, Wx, Wy, Wz;
+        public float Cx, Cy, Cz, Ax, Ay, Az, Bx, By, Bz, Wx, Wy, Wz, Size = 1f;
         public int Near;
 
         /// <summary>How much it has been moving of late (0 at rest, 1 in full motion): its shadow on the ground follows, never jumping when a pack stirs.</summary>
@@ -114,7 +114,7 @@ namespace Bloomlings.Client.UI.Design
         public static bool Holds(VolumeFormEntry e, VolumeModel model, in VolumeRenderer.Node node)
         {
             const float Turn = 5e-4f;
-            return e.Valid && ReferenceEquals(e.Model, model)
+            return e.Valid && ReferenceEquals(e.Model, model) && Math.Abs(e.Size - node.Size) < Turn
                 && Math.Abs(e.Ax - node.Ax) < Turn && Math.Abs(e.Ay - node.Ay) < Turn && Math.Abs(e.Az - node.Az) < Turn
                 && Math.Abs(e.Bx - node.Bx) < Turn && Math.Abs(e.By - node.By) < Turn && Math.Abs(e.Bz - node.Bz) < Turn;
         }
@@ -125,6 +125,7 @@ namespace Bloomlings.Client.UI.Design
             e.Model = m;
             e.Valid = true;
             (e.Cx, e.Cy, e.Cz) = (x, y, z);
+            e.Size = node.Size;
             (e.Ax, e.Ay, e.Az, e.Bx, e.By, e.Bz, e.Wx, e.Wy, e.Wz) = (node.Ax, node.Ay, node.Az, node.Bx, node.By, node.Bz, node.Wx, node.Wy, node.Wz);
             e.Near = 0;
             Room(e, m);
@@ -222,7 +223,7 @@ namespace Bloomlings.Client.UI.Design
                     continue;
                 }
 
-                float x = m.X[i], y = m.Y[i], z = m.Z[i];
+                float x = m.X[i] * e.Size, y = m.Y[i] * e.Size, z = m.Z[i] * e.Size;
                 float u = (x * rx) + (y * ry) + (z * rz), v = (x * ux) + (y * uy) + (z * uz);
                 _u[i] = u;
                 _v[i] = v;
@@ -887,7 +888,7 @@ namespace Bloomlings.Client.UI.Design
                     continue;
                 }
 
-                float x = m.X[v], y = m.Y[v], z = m.Z[v], nx = m.Nx[v], ny = m.Ny[v], nz = m.Nz[v];
+                float x = m.X[v] * e.Size, y = m.Y[v] * e.Size, z = m.Z[v] * e.Size, nx = m.Nx[v], ny = m.Ny[v], nz = m.Nz[v];
                 e.Keep[v] = near.At(
                     e.Cx + (x * e.Ax) + (y * e.Bx) + (z * e.Wx), e.Cy + (x * e.Ay) + (y * e.By) + (z * e.Wy), e.Cz + (x * e.Az) + (y * e.Bz) + (z * e.Wz),
                     (nx * e.Ax) + (ny * e.Bx) + (nz * e.Wx), (nx * e.Ay) + (ny * e.By) + (nz * e.Wy), (nx * e.Az) + (ny * e.Bz) + (nz * e.Wz));

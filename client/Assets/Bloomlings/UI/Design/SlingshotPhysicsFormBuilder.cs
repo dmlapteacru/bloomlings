@@ -993,6 +993,96 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
+        // ================= Skins =================
+
+        /// <summary>
+        /// A smooth surface through closed rings of points the artist places himself (x, y, z triples, as many in every ring, all the
+        /// same way round, the last not repeating the first): what neither turns round an axis nor runs along a spine (a boot, its
+        /// foot growing into its shaft). Its normals are the surface's own; <paramref name="inside"/> turns it to face its rings'
+        /// middles (a lining). The paint's region goes once round from each ring's first point and from the first ring (its bottom
+        /// edge) to the last; the rings run along (<paramref name="ax"/>, <paramref name="ay"/>, <paramref name="az"/>), the way
+        /// its triangles are ordered. A ring whose points all lie in one place closes it.
+        /// </summary>
+        public void Skin(IReadOnlyList<float[]> rings, VolumePaint paint, bool inside = false, float ax = 0f, float ay = 1f, float az = 0f)
+        {
+            int n = rings.Count, count = n > 0 ? rings[0].Length / 3 : 0;
+            if (n < 2 || count < 3)
+            {
+                return;
+            }
+
+            VolumePaint keep = _paint;
+            _paint = paint;
+            var along = new float[n];
+            var mx = new float[n];
+            var my = new float[n];
+            var mz = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                float far = 0f;
+                for (int j = 0; j < count; j++)
+                {
+                    int o = j * 3;
+                    mx[i] += rings[i][o] / count;
+                    my[i] += rings[i][o + 1] / count;
+                    mz[i] += rings[i][o + 2] / count;
+                    far += i > 0 ? MathF.Sqrt(Sq(rings[i][o] - rings[i - 1][o]) + Sq(rings[i][o + 1] - rings[i - 1][o + 1]) + Sq(rings[i][o + 2] - rings[i - 1][o + 2])) / count : 0f;
+                }
+
+                along[i] = i > 0 ? along[i - 1] + far : 0f;
+            }
+
+            var normal = new float[n * count * 3];
+            float outward = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                float[] low = rings[Math.Max(0, i - 1)], here = rings[i], high = rings[Math.Min(n - 1, i + 1)];
+                for (int j = 0; j < count; j++)
+                {
+                    int o = j * 3, p = (j + count - 1) % count * 3, q = (j + 1) % count * 3, at = ((i * count) + j) * 3;
+                    float ux = here[q] - here[p], uy = here[q + 1] - here[p + 1], uz = here[q + 2] - here[p + 2];
+                    if ((ux * ux) + (uy * uy) + (uz * uz) < 1e-9f)
+                    {
+                        // A closed end: as its neighbour runs round.
+                        float[] beside = i > 0 ? rings[i - 1] : rings[1];
+                        (ux, uy, uz) = (beside[q] - beside[p], beside[q + 1] - beside[p + 1], beside[q + 2] - beside[p + 2]);
+                    }
+
+                    float vx = high[o] - low[o], vy = high[o + 1] - low[o + 1], vz = high[o + 2] - low[o + 2];
+                    float nx = (uy * vz) - (uz * vy), ny = (uz * vx) - (ux * vz), nz = (ux * vy) - (uy * vx);
+                    Unit(ref nx, ref ny, ref nz);
+                    (normal[at], normal[at + 1], normal[at + 2]) = (nx, ny, nz);
+                    outward += (nx * (here[o] - mx[i])) + (ny * (here[o + 1] - my[i])) + (nz * (here[o + 2] - mz[i]));
+                }
+            }
+
+            float sign = outward < 0f != inside ? -1f : 1f, total = Math.Max(1e-5f, along[n - 1]);
+            Begin();
+            int first = _m.Vertices;
+            for (int i = 0; i < n; i++)
+            {
+                _rings.Add((_m.Vertices, count + 1, false));
+                for (int j = 0; j <= count; j++)
+                {
+                    int k = j % count, o = k * 3, at = ((i * count) + k) * 3;
+                    V(rings[i][o], rings[i][o + 1], rings[i][o + 2], normal[at] * sign, normal[at + 1] * sign, normal[at + 2] * sign, j / (float)count, 1f - (along[i] / total));
+                }
+            }
+
+            for (int i = 0; i < n - 1; i++)
+            {
+                for (int j = 0; j < count; j++)
+                {
+                    int o = first + (i * (count + 1)) + j;
+                    Quad(o, o + 1, o + count + 2, o + count + 1);
+                }
+            }
+
+            SortAlong(_pieceFrom, ax, ay, az);
+            End(ax, ay, az);
+            _paint = keep;
+        }
+
         // ================= Boxes =================
 
         /// <summary>
