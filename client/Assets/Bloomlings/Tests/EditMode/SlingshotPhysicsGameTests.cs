@@ -1298,6 +1298,21 @@ namespace Bloomlings.Client.Tests
 
             PhysicsHit fall = house.GroundHits.Single(h => h.Id == birdhouse.Id);
             Assert.That(fall.Y, Is.LessThan(PhysicsView.FloorY + 1f), "on the ground, at z = " + fall.Z);
+
+            // Whatever is shot farther than that fades on its way, never gone from one step to the next.
+            using SlingshotPhysicsGame top = On(P(PhysicsItemKind.Post, Mid), P(PhysicsItemKind.Can, Mid));
+            PhysicsItem can = top.Items[1];
+            (float u, float v) = On(top, can);
+            Assert.That(top.FireAt(u, v), Is.True);
+            float shown = 1f;
+            for (int i = 0; i < 600 && (top.Items.Contains(can) || top.Fallen.Contains(can)); i++)
+            {
+                top.Advance(SlingshotPhysicsGame.Step * 1.0001f);
+                Assert.That(shown - can.Shown, Is.LessThan(0.15f), "step " + i);
+                shown = can.Shown;
+            }
+
+            Assert.That(shown, Is.LessThan(0.15f), "faded before it was gone");
         }
 
         [Test]
@@ -1591,14 +1606,16 @@ namespace Bloomlings.Client.Tests
             {
                 using var game = On(P(kind, Mid, -0.4f, PhysicsPose.Upright, kind == PhysicsItemKind.Slab ? 1.6f : 0f));
                 bool back = false, fast = false;
+                PhysicsAcorn? acorn = null;
                 Play(game, On(game, game.Items[0]), () =>
                 {
+                    acorn ??= game.Acorn;
                     back |= game.Acorn is { } a && a.Vz < -0.6f;
-                    fast |= game.Acorn is { } b && b.Vz < -5f;
+                    fast |= game.Acorn is { } b && b.Vz < -0.4f * SlingshotPhysicsGame.StrikeSpeed;
                 });
-                Assert.That(back && !fast, Is.True, kind + ": back off it, at a walking pace");
-                PhysicsAcorn acorn = game.SpentAcorns.Single();
-                Assert.That(acorn.Z, Is.LessThan(PhysicsView.Front), kind + ": down in front of the table");
+                Assert.That(back && !fast, Is.True, kind + ": back off it, much slower than it came");
+                Assert.That(game.Acorn, Is.Null, kind + ": the table is done with it");
+                Assert.That(game.SpentAcorns.All(spent => spent == acorn && spent.Z < PhysicsView.Front), Is.True, kind + ": down in front of the table, or gone past the viewer");
             }
         }
 
@@ -2061,7 +2078,7 @@ namespace Bloomlings.Client.Tests
 
             using var empty = On(P(PhysicsItemKind.Crate, 1f));
             bool flew = false;
-            Play(empty, (5f, 2f), () => flew |= empty.Acorn is { } a && a.Z > 2.5f);
+            Play(empty, (5f, 2f), () => flew |= (empty.Acorn ?? empty.SpentAcorns.LastOrDefault()) is { } a && a.Z > 2.5f && a.Y > 0f);
             Assert.That(flew, Is.True, "it flies on over the table");
             Assert.That((empty.StruckId, empty.Hits.Count, empty.Items.Count), Is.EqualTo((-1, 0, 1)));
         }

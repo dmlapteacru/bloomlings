@@ -173,10 +173,11 @@ namespace Bloomlings.Client.Meta.MiniGames
         public const float AcornMass = 0.65f;
 
         /// <summary>
-        /// How fast it strikes (cells a second), how much it still rises then (a share of its way into the scene: it comes up to the
+        /// How fast it strikes (cells a second: enough that a stone beam under a loaded lintel slides back a third to a half of its width, as in the
+        /// recordings, and what stood on it comes down after it; at 14 nothing came of such a blow), how much it still rises then (a share of its way into the scene: it comes up to the
         /// table from below), and its topspin (radians a second), which rubs what it strikes down onto what it stands on.
         /// </summary>
-        public const float StrikeSpeed = 14f, AcornClimb = 0.06f, AcornSpin = 10f;
+        public const float StrikeSpeed = 17f, AcornClimb = 0.06f, AcornSpin = 10f;
 
         /// <summary>Its own grip and bounce (off a thing it is the thing's <see cref="PhysicsItems.Rebound"/>), and its rolling resistance (a share of its radius): it rolls a few cells and lies.</summary>
         private const float AcornFriction = 0.5f, AcornBounce = 0.4f, AcornRolling = 0.12f;
@@ -511,7 +512,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             _acornSteps++;
             acorn.Still.Track(body);
-            if (acorn.Y < _low)
+            if (Off(body.Position))
             {
                 DropAcorn(acorn);
             }

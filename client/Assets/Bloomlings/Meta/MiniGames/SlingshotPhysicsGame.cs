@@ -257,7 +257,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// <item><description>Knocks between items, and against the tables, cost hits by the item's material
     /// (<see cref="PhysicsItemSpec.Threshold"/>); what an impact breaks lets the other body through (a falling boulder crushes
     /// a stack of cups).</description></item>
-    /// <item><description>What sinks under the lowest table's top is off the table: it no longer counts and goes on in the ground's
+    /// <item><description>What sinks under the lowest table's top, or flies well past every edge, is off the table: it no longer counts and goes on in the ground's
     /// world (SlingshotPhysicsGround.cs), where it lands, breaks or lies for a second and fades. A stage is clear when nothing at
     /// all is left on its tables.</description></item>
     /// <item><description>The tables' world steps only during a shot, the ground's as long as anything is there, both in fixed
@@ -304,8 +304,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public const float Reach = 0.05f;
 
-        /// <summary>How far into the scene (z) an acorn that flies past everything is gone from the page: as far as anything goes (<see cref="GroundReach"/>).</summary>
-        public const float OffZ = GroundReach;
+        /// <summary>How far into the scene (z) an acorn that flies past everything has faded from the page (the page's; the game lets anything go on to <see cref="GroundReach"/>).</summary>
+        public const float OffZ = 9f;
 
         /// <summary>The acorn's flight from the pouch into the scene, to the point it strikes.</summary>
         public const float FlightSeconds = 0.2f;
@@ -333,11 +333,11 @@ namespace Bloomlings.Client.Meta.MiniGames
         public const float CapSeconds = 7f, CapSpeed = 0.1f, LastSeconds = 11f;
 
         /// <summary>
-        /// The fastest a thing rises (cells a second): as high as half a building thing (0.32 cells) in the air. The one hand-made limit
-        /// left (the owner's word of 2026-12-14: "it jumps"): without it one shot in a hundred at a pack of light things throws one of
-        /// them up by a cell and more, wedged up by the acorn or by what falls on its rim; nine shots in ten never come near it.
+        /// The fastest a thing rises (cells a second): a third of a building thing (0.22 cells) in the air, as light things do in the owner's
+        /// recordings. The one hand-made limit left (the owner's word of 2026-12-14: "it jumps"): without it a few shots in a hundred at a
+        /// pack of light things throw one of them up by a cell and more, wedged up by the acorn or by what falls on its rim.
         /// </summary>
-        public const float MostRise = 2.4f;
+        public const float MostRise = 2f;
 
         /// <summary>Slower than this (cells a second, its rim's turn counted in) a thing is calm: a stage's settling, the tests.</summary>
         public const float CalmSpeed = 0.06f;
@@ -924,8 +924,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                     item.Body.Velocity = new JVector(v.X, MostRise, v.Z);
                 }
 
-                // Off the table: its weight lower than any table's top, where nothing holds it up any more.
-                if (item.Body.Position.Y < _low)
+                if (Off(item.Body.Position))
                 {
                     _off.Add(item);
                 }
@@ -954,6 +953,15 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         private readonly List<PhysicsItem> _off = new List<PhysicsItem>();
+
+        /// <summary>
+        /// Whether something is off the tables: its weight lower than any one's top, where nothing holds it up any more, or so far past
+        /// all their edges (<see cref="Aside"/>) that it touches nothing on them again, however high it still flies.
+        /// </summary>
+        private bool Off(in JVector at) => at.Y < _low || at.X < _left - Aside || at.X > _right + Aside || at.Z < _front - Aside || at.Z > _back + Aside;
+
+        /// <summary>More than half the length of the longest thing, and the acorn beside it (cells).</summary>
+        private const float Aside = 1.5f;
 
         private PhysicsHit HitOf(PhysicsItem item, float strength, PhysicsBreakCause cause)
         {

@@ -34,7 +34,13 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// The knock (cells a second) that breaks on the ground what can break, whatever it has left: a fall from the table lands at
         /// about six. And how far from the tables (cells, to the sides and into the scene; toward the viewer) a thing may roll.
         /// </summary>
-        public const float GroundBreaks = 2.4f, GroundReach = 9f, GroundFront = 5f;
+        public const float GroundBreaks = 2.4f, GroundReach = 13f, GroundFront = 5f;
+
+        /// <summary>
+        /// Over how many cells before that a thing fades into the distance (toward the viewer over the last one): a light thing struck alone
+        /// on top flies far over the meadow, and must not be gone in the air at a stroke.
+        /// </summary>
+        public const float GroundHaze = 4f;
 
         private readonly List<PhysicsItem> _fallen = new List<PhysicsItem>();
         private readonly List<PhysicsAcorn> _spent = new List<PhysicsAcorn>();
@@ -170,8 +176,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         private bool Gone(int away, int lain, in JVector at, out float shown)
         {
             float left = Math.Min(GroundSeconds - (lain * Step), GroundLast - (away * Step));
-            shown = Math.Max(0f, Math.Min(1f, 1f + (left / GroundFade)));
-            return shown <= 0f || at.X < _left - GroundReach || at.X > _right + GroundReach || at.Z > _back + GroundReach || at.Z < _front - GroundFront || at.Y < PhysicsView.FloorY - 2f;
+            float room = GroundReach - Math.Max(at.Z - _back, Math.Max(at.X - _right, _left - at.X)), front = at.Z - (_front - GroundFront);
+            shown = Math.Max(0f, Math.Min(1f, Math.Min(1f + (left / GroundFade), Math.Min(room / GroundHaze, front))));
+            return shown <= 0f || at.Y < PhysicsView.FloorY - 2f;
         }
 
         /// <summary>A contact under the table: what can break breaks where it lands, what cannot thuds, and from its first touch on it lies there.</summary>
