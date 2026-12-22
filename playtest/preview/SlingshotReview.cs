@@ -140,6 +140,9 @@ namespace Bloomlings.Playtest.Preview
             return 0;
         }
 
+        /// <summary>A set of tables by its name: "draft", the building set's drafts, "fair", the packs of 2026-12-21; else the game's.</summary>
+        public static IReadOnlyList<PhysicsStage> Named(string name) => name == "draft" ? PhysicsSetTables.Drafts : name == "fair" ? PhysicsTables.Stages : PhysicsItems.Stages;
+
         /// <summary>
         /// Every table as placed (<see cref="PhysicsItems.Stages"/>), as the page draws it: a picture each in
         /// <paramref name="folder"/> (<paramref name="name"/>-1.png to -6.png) and all of them side by side (-all.png).
@@ -147,7 +150,7 @@ namespace Bloomlings.Playtest.Preview
         public static int Tables(string folder, string name, IReadOnlyList<PhysicsStage>? drafts = null)
         {
             // Drafts (the building set's, <see cref="PhysicsSetTables"/>) stand on the tables they name.
-            int Columns = drafts == null ? 3 : 4;
+            int Columns = (drafts ?? PhysicsItems.Stages).Count % 4 == 0 ? 4 : 3;
             IReadOnlyList<PhysicsStage> stages = drafts ?? PhysicsItems.Stages;
             Directory.CreateDirectory(folder);
             using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
@@ -205,9 +208,10 @@ namespace Bloomlings.Playtest.Preview
             VolumeViewport view = SlingshotPhysicsLook.View(r);
             var session = new SlingshotPhysicsSession();
             int trial = TrialPacks.Names.ToList().IndexOf(table);
-            if (table.StartsWith("draft-", StringComparison.Ordinal))
+            int dash = table.IndexOf('-');
+            if (dash > 0)
             {
-                session.Show(int.Parse(table.AsSpan(6), provider: System.Globalization.CultureInfo.InvariantCulture) - 1, PhysicsSetTables.Drafts);
+                session.Show(int.Parse(table.AsSpan(dash + 1), provider: System.Globalization.CultureInfo.InvariantCulture) - 1, Named(table.Substring(0, dash)));
             }
             else if (trial >= 0)
             {

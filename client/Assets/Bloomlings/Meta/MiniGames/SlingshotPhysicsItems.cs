@@ -261,9 +261,10 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// </summary>
     public readonly struct PhysicsPiece
     {
-        public PhysicsPiece(PhysicsItemKind kind, float x, float z, PhysicsPose pose = PhysicsPose.Upright, float span = 0f, int look = 0)
+        public PhysicsPiece(PhysicsItemKind kind, float x, float z, PhysicsPose pose = PhysicsPose.Upright, float span = 0f, int look = 0, float turn = 0f)
         {
             Look = look;
+            Turn = turn;
             Kind = kind;
             X = x;
             Z = z;
@@ -283,6 +284,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>Which of its kind's looks it wears, from 1 (<see cref="PhysicsSet.Wear"/>); 0: the page chooses among its neighbours'. The rules never ask.</summary>
         public int Look { get; }
+
+        /// <summary>How far it is turned about the upright axis from its pose (radians, as <see cref="PhysicsBoard.Turn"/>): what stands on a turned table turns with it.</summary>
+        public float Turn { get; }
     }
 
     /// <summary>
@@ -291,9 +295,10 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// </summary>
     public readonly struct PhysicsPlacement
     {
-        public PhysicsPlacement(PhysicsItemKind kind, PhysicsPose pose, float span, float x, float y, float z, float width, float height, float depth, int look = 0)
+        public PhysicsPlacement(PhysicsItemKind kind, PhysicsPose pose, float span, float x, float y, float z, float width, float height, float depth, int look = 0, float turn = 0f)
         {
             Look = look;
+            Turn = turn;
             Kind = kind;
             Pose = pose;
             Span = span;
@@ -329,7 +334,10 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The look its stage gives it (<see cref="PhysicsPiece.Look"/>).</summary>
         public int Look { get; }
 
-        public PhysicsRotation Rotation => PhysicsRotation.Of(Pose);
+        /// <summary>Its turn about the upright axis from its pose (<see cref="PhysicsPiece.Turn"/>).</summary>
+        public float Turn { get; }
+
+        public PhysicsRotation Rotation => PhysicsRotation.Of(Pose, Turn);
     }
 
     /// <summary>One stage of the physics slingshot: its pieces, placed in order, and its reward (the precomputed version's stage of the same number).</summary>
@@ -508,8 +516,8 @@ namespace Bloomlings.Client.Meta.MiniGames
                     throw new ArgumentException("only a plank, a slab, a jar or a stone takes a span: " + piece.Kind);
                 }
 
-                (float w, float h, float d) = PhysicsVolumes.Posed(piece.Kind, piece.Pose, piece.Span);
-                PhysicsRotation turn = PhysicsRotation.Of(piece.Pose);
+                (float w, float h, float d) = PhysicsVolumes.Posed(piece.Kind, piece.Pose, piece.Span, piece.Turn);
+                PhysicsRotation turn = PhysicsRotation.Of(piece.Pose, piece.Turn);
                 IReadOnlyList<PhysicsPart> parts = PhysicsVolumes.Parts(piece.Kind, piece.Span);
                 PhysicsSolid[] coming = Solids(parts, turn, piece.X, 0f, piece.Z);
 
@@ -538,7 +546,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                     }
                 }
 
-                var at = new PhysicsPlacement(piece.Kind, piece.Pose, piece.Span, piece.X, (float)middle, piece.Z, w, h, d, piece.Look);
+                var at = new PhysicsPlacement(piece.Kind, piece.Pose, piece.Span, piece.X, (float)middle, piece.Z, w, h, d, piece.Look, piece.Turn);
                 placed.Add(at);
                 solids.Add(Solids(parts, turn, at.X, at.Y, at.Z));
             }
@@ -760,7 +768,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private static PhysicsPiece P(PhysicsItemKind kind, float x, float z, PhysicsPose pose, float span = 0f) => new PhysicsPiece(kind, x, z, pose, span);
 
-        /// <summary>The six tables, packs that grow from one to the next (<see cref="PhysicsTables"/>).</summary>
-        public static IReadOnlyList<PhysicsStage> Stages => PhysicsTables.Stages;
+        /// <summary>The six tables, built of the set in whole units, growing from one to the next (<see cref="PhysicsSetStages"/>).</summary>
+        public static IReadOnlyList<PhysicsStage> Stages => PhysicsSetStages.Stages;
     }
 }

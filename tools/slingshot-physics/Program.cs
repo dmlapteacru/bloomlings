@@ -24,8 +24,24 @@ for (int i = 0; i < args.Length; i++)
     if (args[i] == "--no-greedy") noGreedy = true;
 }
 
-// `--trials`: the packed trial tables (TrialPacks) in place of the game's.
-IReadOnlyList<PhysicsStage> stages = args.Contains("--trials") ? TrialPacks.Stages : PhysicsItems.Stages;
+// `--trials`: the packed trial tables (TrialPacks) in place of the game's; `--fair`: the village fair's six of 2026-12-21
+// (PhysicsTables); `--drafts`: the building set's eight drafts (PhysicsSetTables).
+IReadOnlyList<PhysicsStage> stages = args.Contains("--trials") ? TrialPacks.Stages : args.Contains("--fair") ? PhysicsTables.Stages : args.Contains("--drafts") ? PhysicsSetTables.Drafts : PhysicsItems.Stages;
+
+int play = Array.IndexOf(args, "--play");
+if (play >= 0)
+{
+    // How the tables play for a new player, `--play [seeds] [stage]`: the casual bot's runs, several at once.
+    PlayReport.Print(stages, args.Length > play + 1 && int.TryParse(args[play + 1], out int seeds) ? seeds : 40, only, goodRuns);
+    return;
+}
+
+int spots = Array.IndexOf(args, "--spots");
+if (spots >= 0)
+{
+    PlayReport.Spots(stages, int.Parse(args[spots + 1]) - 1, 6);
+    return;
+}
 
 int perf = Array.IndexOf(args, "--perf");
 if (perf >= 0)

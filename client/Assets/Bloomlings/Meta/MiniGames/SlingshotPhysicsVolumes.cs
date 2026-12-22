@@ -259,6 +259,9 @@ namespace Bloomlings.Client.Meta.MiniGames
             return (x + (2f * ((W * cx) + ccx)), y + (2f * ((W * cy) + ccy)), z + (2f * ((W * cz) + ccz)));
         }
 
+        /// <summary>The turn a stage's pose gives an item, then turned about the upright axis (<see cref="PhysicsPiece.Turn"/>).</summary>
+        public static PhysicsRotation Of(PhysicsPose pose, float turn) => turn == 0f ? Of(pose) : About(0f, 1f, 0f, turn).After(Of(pose));
+
         /// <summary>The turn a stage's pose gives an item.</summary>
         public static PhysicsRotation Of(PhysicsPose pose) => pose switch
         {
@@ -783,6 +786,14 @@ namespace Bloomlings.Client.Meta.MiniGames
                     // Crate, plank, slab, post, brick, block, beam.
                     return new[] { new PhysicsPart(PhysicsPartShape.Box, 0f, 0f, 0f, w, h, d) };
             }
+        }
+
+        /// <summary>The box an item takes on the table in a pose turned about the upright axis.</summary>
+        public static (float Width, float Height, float Depth) Posed(PhysicsItemKind kind, PhysicsPose pose, float span, float turn)
+        {
+            (float w, float h, float d) = Posed(kind, pose, span);
+            float cos = Math.Abs((float)Math.Cos(turn)), sin = Math.Abs((float)Math.Sin(turn));
+            return turn == 0f ? (w, h, d) : ((w * cos) + (d * sin), h, (w * sin) + (d * cos));
         }
 
         /// <summary>The box an item takes on the table in a pose (its extents along x, y and z), for stacking a stage.</summary>

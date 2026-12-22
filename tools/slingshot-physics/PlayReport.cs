@@ -1,0 +1,107 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Bloomlings.Client.Meta.MiniGames;
+
+namespace Bloomlings.Tools.SlingshotPhysics
+{
+    /// <summary>
+    /// How each table plays for a new player (the casual bot, many seeds): the acorns a table takes, whether a first shot shows
+    /// (what the first three shots set moving), the biggest collapse, and how long a shot lasts from its strike. README.md.
+    /// </summary>
+    internal static class PlayReport
+    {
+        public static void Print(IReadOnlyList<PhysicsStage> stages, int seeds, int only, int goodSeeds)
+        {
+            Console.WriteLine("stage | things | casual mean (median, p90, worst) | cleared in 3 | good mean | first three shots: moved >= 3, <= 1 | all shots: moved, gone a shot | most gone at once (median of runs, best) | seconds from the strike: median, p90, slowest, within 2.5 s");
+            double total = 0, totalGood = 0;
+            for (int s = 0; s < stages.Count; s++)
+            {
+                if (only >= 0 && s != only)
+                {
+                    continue;
+                }
+
+                int stage = s;
+                var runs = new PhysicsStageRun[seeds];
+                Parallel.For(0, seeds, seed =>
+                {
+                    var random = new Random(((seed + 1) * 7919) + stage);
+                    runs[seed] = SlingshotPhysicsBot.Play(stages, stage, (g, h) => SlingshotPhysicsBot.Casual(g, random));
+                });
+                var good = new int[goodSeeds];
+                Parallel.For(0, goodSeeds, seed =>
+                {
+                    var random = new Random(((seed + 1) * 7919) + stage);
+                    good[seed] = SlingshotPhysicsBot.Play(stages, stage, (g, h) => SlingshotPhysicsBot.Good(g, h, random)).Shots;
+                });
+                List<int> shots = runs.Select(r => r.Cleared ? r.Shots : 99).OrderBy(n => n).ToList();
+                List<int> first = runs.SelectMany(r => r.Moved.Take(3)).ToList(), moved = runs.SelectMany(r => r.Moved).ToList(), gone = runs.SelectMany(r => r.Broken).ToList();
+                List<double> seconds = runs.SelectMany(r => r.Steps).Select(n => (n * SlingshotPhysicsGame.Step) - (double)SlingshotPhysicsGame.FlightSeconds).OrderBy(n => n).ToList();
+                List<int> most = runs.Select(r => r.MostAtOnce).OrderBy(n => n).ToList();
+                Console.WriteLine("     gone by shot: " + string.Join(" ", Enumerable.Range(0, 14).Select(k => runs.Where(r => r.Broken.Count > k).Select(r => r.Broken[k]).DefaultIfEmpty(0).Average().ToString("0.0"))));
+                total += shots.Average();
+                totalGood += goodSeeds > 0 ? good.Average() : 0;
+                Console.WriteLine($"{s + 1,2} | {stages[s].Pieces.Count,2} | {shots.Average(),4:0.0} ({shots[seeds / 2]}, {At(shots, 0.9)}, {shots[^1]}) | {shots.Count(n => n <= 3) * 100.0 / seeds:0}% | {(goodSeeds > 0 ? good.Average() : 0):0.0} | {Share(first, n => n >= 3):0}%, {Share(first, n => n <= 1):0}% (of 3 none: {Share(first, n => n == 0):0}%) | {moved.Average():0.0}, {gone.Average():0.0} | {most[seeds / 2]}, {most[^1]} | {At(seconds, 0.5):0.0}, {At(seconds, 0.9):0.0}, {seconds[^1]:0.0}, {seconds.Count(n => n <= 2.5) * 100.0 / seconds.Count:0}% | fallen before the table {runs.Sum(r => r.Forward.Sum()) * 100.0 / Math.Max(1, runs.Sum(r => r.Fallen.Sum())):0}%");
+            }
+
+            Console.WriteLine($"in all: casual {total:0.0}, good {totalGood:0.0}");
+        }
+
+        /// <summary>
+        /// What a first shot at each thing seen does on a table as set (<c>--spots S</c>): the things it sets moving and takes, the mean of
+        /// <paramref name="tries"/> shaky shots at it, so the spots where a hit hardly shows stand out.
+        /// </summary>
+        public static void Spots(IReadOnlyList<PhysicsStage> stages, int stage, int tries)
+        {
+            var seen = new List<(int Id, string What)>();
+            using (var game = new SlingshotPhysicsGame(stages, stage))
+            {
+                foreach (PhysicsItem item in game.Items)
+                {
+                    if (SlingshotPhysicsBot.Visible(game, item, 0f, 0f) != null)
+                    {
+                        seen.Add((item.Id, $"{item.Kind,-10} {item.Placed.Pose,-8} x {(item.X - PhysicsView.Mid) / PhysicsVolumes.Unit,5:0.0} y {item.Y / PhysicsVolumes.Unit,4:0.0} z {item.Z / PhysicsVolumes.Unit,4:0.0}"));
+                    }
+                }
+            }
+
+            var lines = new string[seen.Count];
+            Parallel.For(0, seen.Count, i =>
+            {
+                var random = new Random(i + 1);
+                var moved = new List<int>();
+                var gone = new List<int>();
+                var steps = new List<int>();
+                int forward = 0;
+                for (int k = 0; k < tries; k++)
+                {
+                    PhysicsStageRun run = SlingshotPhysicsBot.Play(stages, stage, (g, _) => At(g, seen[i].Id, random), 1);
+                    moved.AddRange(run.Moved);
+                    gone.AddRange(run.Broken);
+                    steps.AddRange(run.Steps);
+                    forward += run.Forward.Sum();
+                }
+
+                lines[i] = $"{seen[i].What}: moved {moved.Average(),4:0.0} ({string.Join(" ", moved)}), gone {gone.Average(),4:0.0}, before the table {forward / (double)tries:0.0}, {steps.Average() * SlingshotPhysicsGame.Step - SlingshotPhysicsGame.FlightSeconds:0.0} s";
+            });
+            foreach (string line in lines)
+            {
+                Console.WriteLine(line);
+            }
+        }
+
+        private static (float U, float V) At(SlingshotPhysicsGame game, int id, Random random)
+        {
+            PhysicsItem item = game.Items.First(i => i.Id == id);
+            (float left, float right, float bottom, float top) = SlingshotPhysicsBot.Bounds(item);
+            float Shaken(float a, float b) => ((a + b) / 2f) + ((float)((random.NextDouble() * 2.0) - 1.0) * SlingshotPhysicsBot.Shake * (b - a));
+            return (Shaken(left, right), Shaken(bottom, top));
+        }
+
+        private static double Share(List<int> of, Func<int, bool> what) => of.Count(what) * 100.0 / of.Count;
+
+        private static T At<T>(List<T> sorted, double share) => sorted[Math.Min(sorted.Count - 1, (int)Math.Ceiling(sorted.Count * share) - 1)];
+    }
+}

@@ -97,8 +97,8 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--slingshot-time")
     {
-        // --slingshot-time [frames] [draft]: the biggest Slingshot+ table's renderer, painting and raster times (SlingshotPhysicsTiming)
-        SlingshotPhysicsTiming.Stages = args.Contains("draft") ? PhysicsSetTables.Drafts : PhysicsItems.Stages;
+        // --slingshot-time [frames] [draft|fair]: the biggest Slingshot+ table's renderer, painting and raster times (SlingshotPhysicsTiming)
+        SlingshotPhysicsTiming.Stages = SlingshotReview.Named(args.Contains("draft") ? "draft" : args.Contains("fair") ? "fair" : "");
         bool counted = i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal);
         return SlingshotPhysicsTiming.Run(counted ? int.Parse(args[i + 1], System.Globalization.CultureInfo.InvariantCulture) : 200);
     }
@@ -131,8 +131,8 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--slingshot-ahead")
     {
-        // --slingshot-ahead [draft]: whether a shot asks for a picture not made before it, which would hold a phone's frame (SlingshotPhysicsTiming)
-        SlingshotPhysicsTiming.Stages = args.Contains("draft") ? PhysicsSetTables.Drafts : PhysicsItems.Stages;
+        // --slingshot-ahead [draft|fair]: whether a shot asks for a picture not made before it, which would hold a phone's frame (SlingshotPhysicsTiming)
+        SlingshotPhysicsTiming.Stages = SlingshotReview.Named(args.Contains("draft") ? "draft" : args.Contains("fair") ? "fair" : "");
         return SlingshotPhysicsTiming.Ahead();
     }
     else if (args[i] == "--slingshot-breaks" && i + 1 < args.Length)
@@ -147,15 +147,15 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--slingshot-film" && i + 4 < args.Length)
     {
-        // --slingshot-film <table 1-6, a trial pack: stall, cans, bricks, jars, or draft-1 to draft-8, the building set's> <u> <v> <out.png>: twelve moments of one shot as the page draws them (SlingshotReview.Film)
+        // --slingshot-film <table 1-6, a trial pack: stall, cans, bricks, jars, draft-1 to draft-8, the building set's drafts, or fair-1 to fair-6, the packs of 2026-12-21> <u> <v> <out.png>: twelve moments of one shot as the page draws them (SlingshotReview.Film)
         System.Globalization.CultureInfo plain = System.Globalization.CultureInfo.InvariantCulture;
         return SlingshotReview.Film(args[i + 1], float.Parse(args[i + 2], plain), float.Parse(args[i + 3], plain), args[i + 4]);
     }
     else if (args[i] == "--slingshot-tables" && i + 1 < args.Length)
     {
-        // --slingshot-tables <out dir> [name]: every Slingshot+ table as placed, on the page's scene, a picture each (<name>-1.png …) and all on one sheet; the name "draft": the building set's draft tables (SlingshotReview.Tables)
+        // --slingshot-tables <out dir> [name]: every Slingshot+ table as placed, on the page's scene, a picture each (<name>-1.png …) and all on one sheet; the names "draft" and "fair": the building set's drafts, the packs of 2026-12-21 (SlingshotReview.Tables)
         string tables = i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? args[i + 2] : "table";
-        return SlingshotReview.Tables(args[i + 1], tables, tables == "draft" ? PhysicsSetTables.Drafts : null);
+        return SlingshotReview.Tables(args[i + 1], tables, tables == "draft" || tables == "fair" ? SlingshotReview.Named(tables) : null);
     }
     else if (args[i] == "--slingshot-textures" && i + 1 < args.Length)
     {

@@ -88,6 +88,9 @@ namespace Bloomlings.Playtest.Design
             new Palette(Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.24f)), Ivory.Mix(C.MinigameStoneWarm, 0.42f), Green, Teal, Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.12f)), Teal, C.PetalFill.Lighten(0.25f)),
             new Palette(Vivid(C.GardenGemS), Rgba.White.Mix(C.BackdropBlossom, 0.3f), Green, Vivid(C.LotusLine.Mix(C.GardenGemL, 0.4f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f)), C.PetalCenter.Lighten(0.15f)),
             new Palette(Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), Ivory.Mix(C.MinigameStoneWarm, 0.3f).Mix(C.MedalGold, 0.14f), Green, C.PetalCenter.Mix(C.GardenGemO, 0.7f).Mix(C.ButtonOrange, 0.06f), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.2f)), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.35f)), C.PetalFill.Lighten(0.2f)),
+            new Palette(C.GardenGemJ.Mix(C.GardenGemO, 0.4f).Lighten(0.08f), Rgba.White.Mix(C.MinigamePorcelainCool, 0.22f), Green, Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.2f)), Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), C.PetalFill.Lighten(0.2f)),
+            new Palette(Teal, Ivory.Mix(C.MinigameStoneWarm, 0.24f), Green, Vivid(C.ButtonOrange.Mix(C.BadgeHard, 0.18f)), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.12f)), Vivid(C.ButtonOrange.Mix(C.BadgeHard, 0.4f)), C.PetalFill.Lighten(0.25f)),
+            new Palette(C.LotusFill.Lighten(0.08f), Rgba.White.Mix(C.BackdropBlossom, 0.12f), Green, Vivid(C.GardenGemS.Mix(C.GardenGemT, 0.25f)), Vivid(C.GardenGemS), Vivid(C.GardenGemS.Mix(C.GardenGemT, 0.2f)), C.PetalCenter.Lighten(0.15f)),
         };
 
         // ---- The emblems (x, y pairs round the middle, y up, counter-clockwise) ----
@@ -732,18 +735,21 @@ namespace Bloomlings.Playtest.Design
 
         private static void Gable(VolumeModelBuilder m, Palette c, bool cracked)
         {
-            const float Half = 1.5f * U, Thick = 0.115f;
+            const float Half = 1.5f * U, Thick = 0.15f;
             const int Rows = 4;
             float slope = MathF.Sqrt((Half * Half) + (U * U));
-            VolumePaint tile = VolumePaint.Of(VolumeFamily.Clay, TileFace).With(c.Tile), tileEnd = VolumePaint.Of(VolumeFamily.Clay, TileFace).With(c.Tile.Mix(Rgba.White, 0.3f));
+            VolumePaint tile = VolumePaint.Of(VolumeFamily.Clay, TileFace).With(c.Tile);
+
+            // The slopes' front edge, a painted board as deep as a hand: from straight before it, it is all that shows of the roof's colour.
+            VolumePaint tileEnd = new VolumePaint(VolumeFamily.Lacquer, SlingshotPhysicsMatcaps.Tone(c.Tile, 1.04f), default, 0.35f);
 
             // The wall under the tiles, its flower on both faces.
             float inX = Half - (Thick * slope / U), inY = H - (Thick * slope / Half);
             m.Panel(new[] { -inX, -H, inX, -H, 0f, inY }, U - 0.09f, 0.012f, VolumePaint.Of(VolumeFamily.Porcelain, GableFace, 0f).With(c.Stone), new VolumePaint(VolumeFamily.Wood, c.Stone), 0f, -0.12f);
             for (int k = 0; k < 2; k++)
             {
-                m.Push().Turn(0f, 1f, 0f, k * Pi).At(0f, -0.1f, -H + 0.045f);
-                Mark(m, 0, 0.31f, 0.022f, c.Cap, VolumeFamily.Wood);
+                m.Push().Turn(0f, 1f, 0f, k * Pi).At(0f, -0.125f, -H + 0.045f);
+                Mark(m, 0, 0.29f, 0.022f, c.Cap, VolumeFamily.Wood);
                 m.Pop();
             }
 

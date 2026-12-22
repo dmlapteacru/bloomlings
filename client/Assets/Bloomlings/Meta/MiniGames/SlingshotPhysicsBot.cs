@@ -28,6 +28,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         public List<int> Steps { get; } = new List<int>();
 
+        /// <summary>Of the ones knocked off, those that went over the front edge, before the viewer's eyes.</summary>
+        public List<int> Forward { get; } = new List<int>();
+
         /// <summary>Each shot's items set moving: gone, or moved more than a third of a cell, or turned more than 20 degrees.</summary>
         public List<int> Moved { get; } = new List<int>();
 
@@ -366,14 +369,16 @@ namespace Bloomlings.Client.Meta.MiniGames
 
                 run.Moved.Add(was.Count - still);
                 shots.Add((u, v));
-                int fallen = 0;
+                int fallen = 0, forward = 0;
                 foreach (PhysicsHit hit in game.Hits)
                 {
                     fallen += hit.Cause == PhysicsBreakCause.Fall ? 1 : 0;
+                    forward += hit.Cause == PhysicsBreakCause.Fall && hit.Z < game.Nearest(hit.X).Z ? 1 : 0;
                 }
 
                 run.Broken.Add(before - game.Items.Count);
                 run.Fallen.Add(fallen);
+                run.Forward.Add(forward);
                 run.Steps.Add(game.Steps - steps);
             }
 

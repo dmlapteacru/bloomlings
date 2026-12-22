@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Bloomlings.Client.Meta.MiniGames
 {
-    /// <summary>The colours a table of the building set wears, all of it in one: three sets that stand out from the fair's green.</summary>
+    /// <summary>The colours a table of the building set wears, all of it in one: sets that stand out from the fair's green, one for each of the game's tables.</summary>
     public enum PhysicsSetPalette
     {
         /// <summary>Coral blocks, cream stone, teal enamel and hoops.</summary>
@@ -14,6 +14,15 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>Blue blocks, sand stone, sunny enamel and hoops.</summary>
         Sky,
+
+        /// <summary>Golden blocks, white stone, blue enamel and hoops.</summary>
+        Honey,
+
+        /// <summary>Turquoise blocks, pale stone, orange enamel and hoops.</summary>
+        Lagoon,
+
+        /// <summary>Pink blocks, white stone, violet enamel and hoops.</summary>
+        Rose,
     }
 
     /// <summary>A block's emblem: one of the four families' own (Bloom's flower, Sprig's leaf, Drop's drop, Twig's acorn).</summary>
@@ -35,7 +44,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     {
         public const float Unit = PhysicsVolumes.Unit;
 
-        public const int Palettes = 3, Emblems = 4, Fruits = 4;
+        public const int Palettes = 6, Emblems = 4, Fruits = 4;
 
         /// <summary>Whether a kind is of the building set.</summary>
         public static bool Has(PhysicsItemKind kind) => kind >= PhysicsItemKind.Block && kind <= PhysicsItemKind.Gable;
@@ -49,7 +58,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     }
 
     /// <summary>
-    /// Draft tables of the building set (<see cref="PhysicsSet"/>), not in the game yet: eight structures somebody could have
+    /// Draft tables of the building set (<see cref="PhysicsSet"/>), what the game's six (<see cref="PhysicsSetStages"/>) grew from, kept to compare: eight structures somebody could have
     /// built, on the unit grid: each piece's middle is told in units from the table's middle, along it and away from the viewer,
     /// and it comes down onto what stands there. Every cell of a structure is filled or meant to be open (a door, a gap to see
     /// through), so nothing hangs and nothing barely holds. At most seven units long, six high and three deep; two of them stand

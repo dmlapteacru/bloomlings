@@ -3,7 +3,8 @@ using System.Collections.Generic;
 namespace Bloomlings.Client.Meta.MiniGames
 {
     /// <summary>
-    /// The physics slingshot's six tables (<see cref="PhysicsItems.Stages"/>), a village fair of packs (the owner's word of
+    /// The physics slingshot's six tables of 2026-12-21, kept as a library to compare with and for the tools ("fair" there; the game's
+    /// are <see cref="PhysicsSetStages"/> since 2026-12-22): a village fair of packs (the owner's word of
     /// 2026-12-21: "stacked in packs, as the levels go on, in several levels, layers, rows; not just one row with an unclear stack
     /// where things barely hold"). Each is one structure somebody built, of like things two or three rows deep, and each has more
     /// in it than the one before: the jam shop (20 things), the can wall (28), the keg cellar (29), the brick house (37), the
@@ -32,6 +33,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>The table's middle (x): every table is built round it (<see cref="PhysicsView.Mid"/>).</summary>
         private const float Mid = PhysicsView.Mid;
+
+        /// <summary>What each table is, in order.</summary>
+        public static readonly IReadOnlyList<string> Names = new[] { "the jam shop", "the can wall", "the keg cellar", "the brick house", "the pantry", "the castle" };
 
         public static readonly IReadOnlyList<PhysicsStage> Stages = new[]
         {
