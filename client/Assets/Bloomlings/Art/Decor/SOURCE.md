@@ -141,7 +141,7 @@ same numbers).
   parallel view (16° from above): the top face un-tapered (each row stretched across so the back edge is as wide as the
   front edge, the side lines fitted on the silhouette; rows spaced as a parallel view spaces them) and squeezed into the
   projected top (2.2 · sin 16° = 0.61 cell), the rest squeezed down by one scale (0.77–0.85) so the front legs' feet stand
-  on the floor line; 160 px a cell on one 1184 × 518 canvas for all four, the physics top's ends 0.08 cell inside the
+  on the floor line; 192 px a cell on one 1190 × 539 canvas (since the table of 5.4 cells of 2026-12-22) for all four, the physics top's ends 0.08 cell inside the
   painted top's ends. Premultiplied resampling, a 2× supersample brought down with Lanczos.
 - The logo: its alpha cleaned the same way, cut to its alpha box (243, 9)–(1951, 714) and resized with Lanczos
   (premultiplied) to 768 px wide (it shows about 340 px wide on a 1080 px page).
