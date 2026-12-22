@@ -309,6 +309,14 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public const float CapSeconds = 7f, CapSpeed = 0.1f, LastSeconds = 11f;
 
+        /// <summary>
+        /// The page need not wait out a slow end: from <see cref="HurryFrom"/> seconds after the strike, once the acorn is gone and
+        /// all that still moves is slower than <see cref="HurrySpeed"/> (cells a second, its rim's turn counted in), the world takes
+        /// its steps up to <see cref="Hurry"/> times as fast, the more so the slower it all is, so what teeters or creeps looks like
+        /// something that makes up its mind. The steps themselves are the same ones: only the page's clock hurries.
+        /// </summary>
+        public const float HurryFrom = 0.8f, HurrySpeed = 0.5f, Hurry = 3f;
+
         /// <summary>Slower than this (cells a second, its rim's turn counted in) a thing is calm: a stage's settling, the tests.</summary>
         public const float CalmSpeed = 0.06f;
 
@@ -352,7 +360,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         private RigidBody? _target;
         private JVector _targetPoint;
         private bool _striking;
-        private float _accumulator;
+        private float _accumulator, _pace = Step;
         private int _shotSteps;
         private bool _damage;
         private int _nextId;
@@ -474,6 +482,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _hits.Clear();
             _thuds.Clear();
             _accumulator = 0f;
+            _pace = Step;
             _shotSteps = 0;
             StruckId = -1;
             _touches.Clear();
@@ -516,7 +525,8 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// Moves the game's clock on by <paramref name="seconds"/> of the screen's time: during a shot the world takes the fixed
-        /// steps that fit (at most <see cref="MaxStepsPerAdvance"/>, the rest carried over), between shots it stands still. A
+        /// steps that fit (at most <see cref="MaxStepsPerAdvance"/>, the rest carried over; closer together at a shot's slow end,
+        /// <see cref="Hurry"/>), between shots it stands still. A
         /// time that is not a finite positive number moves nothing (a NaN would stop the clock for good).
         /// </summary>
         public void Advance(float seconds)
@@ -534,9 +544,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             _accumulator += seconds;
             int steps = 0;
-            while (Busy && _accumulator >= Step && steps < MaxStepsPerAdvance)
+            while (Busy && _accumulator >= _pace && steps < MaxStepsPerAdvance)
             {
-                _accumulator -= Step;
+                _accumulator -= _pace;
                 StepOnce();
                 steps++;
             }
@@ -762,18 +772,13 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private static readonly float Cos = (float)Math.Cos(PhysicsView.Pitch), Sin = (float)Math.Sin(PhysicsView.Pitch);
 
-        private static bool Faster(PhysicsItem item, float speed)
-        {
-            RigidBody body = item.Body;
-            if (!body.IsActive)
-            {
-                return false;
-            }
+        private static bool Faster(PhysicsItem item, float speed) => item.Body.IsActive && Speed(item) > speed;
 
-            // Its centre's speed, or its rim's as it turns.
-            JVector v = body.Velocity, w = body.AngularVelocity;
+        /// <summary>How fast a thing goes: its centre, or its rim as it turns, whichever is faster (cells a second).</summary>
+        private static float Speed(PhysicsItem item)
+        {
             float reach = Math.Max(item.Width, Math.Max(item.Height, item.Depth)) / 2f;
-            return v.LengthSquared() > speed * speed || w.LengthSquared() * reach * reach > speed * speed;
+            return Math.Max(item.Body.Velocity.Length(), item.Body.AngularVelocity.Length() * reach);
         }
 
         /// <summary>The steps of a shot that ran into <see cref="CapSeconds"/> (the tests).</summary>
@@ -787,7 +792,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         {
             Steps++;
             _shotSteps++;
-            Time += Step;
+            Time += _pace;
             if (_striking)
             {
                 if (Strike is { } strike && _shotSteps >= StepsOf(FlightSeconds))
@@ -809,7 +814,28 @@ namespace Bloomlings.Client.Meta.MiniGames
             {
                 TrackAcorn();
                 AfterStep();
+                _pace = Step / Hurried();
             }
+        }
+
+        /// <summary>How many times as fast as its own time the world goes on now (<see cref="Hurry"/>): by its steps and bodies alone, so any device plays the same shot.</summary>
+        private float Hurried()
+        {
+            if (Acorn != null || _shotSteps < StepsOf(FlightSeconds) + StepsOf(HurryFrom))
+            {
+                return 1f;
+            }
+
+            float most = 0f;
+            foreach (PhysicsItem item in _items)
+            {
+                if (item.Body.IsActive)
+                {
+                    most = Math.Max(most, Speed(item));
+                }
+            }
+
+            return 1f + ((Hurry - 1f) * Math.Max(0f, 1f - (most / HurrySpeed)));
         }
 
         /// <summary>The acorn's flight is over: it strikes what it was aimed at, or flies on through where nothing stood (<see cref="ReleaseAcorn"/>).</summary>

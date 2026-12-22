@@ -39,11 +39,12 @@ pantry and the castle. They took the place of the six slabs on two jars of 2026-
 | 2 can wall | 24 | 4 | 8.5 | 5.8 | 5 | 2.8 |
 | 3 keg cellar | 27 | 4 | 9.7 | 7.1 | 4 | 2.8 |
 | 4 brick house | 35 | 8 (4 of bricks) | 9.9 | 6.5 | 6 | 3.5 |
-| 5 pantry | 40 | 7 (3 of plates) | 11.9 | 7.4 | 4 | 3.4 |
-| 6 castle | 42 | 4 | 12.4 | 8.3 | 5 | 3.4 |
+| 5 pantry | 42 | 7 (3 of plates) | 12.3 | 8.2 | 6 | 3.4 |
+| 6 castle | 44 | 5 | 13.1 | 9.3 | 8 | 3.4 |
 
-About 59 acorns a run for a new player, 40 for a good one. The simple bot (7, 10, 18, 15, 5, 9) strikes what holds the most
-up, which is no plan for kegs. Of a casual player's first three shots at a table 47 to 75 in a hundred move three things or
+About 60 acorns a run for a new player, 42 for a good one. A lucky run now and then clears the brick house in three (one casual run in a
+hundred), no other table. The simple bot (7, 10, 18, 15, 14, 13) strikes what holds the most
+up, which is no plan for kegs. Of a casual player's first three shots at a table 47 to 73 in a hundred move three things or
 more, 8 to 29 hardly one (a single thing on top, a brick of a loaded pier that only cracks and shifts). A cast of the numbers
 with other seeds moves the casual means by a few tenths.
 
@@ -55,6 +56,8 @@ Designing a table, what the trials showed (some hundred layouts):
   the files and the heavy things, not by the count: to put more on a table without making it longer, build deeper and higher.
 - Things straight on each other fall together; a shelf holds until enough of what is under it is gone, and its boards are an
   acorn or so of their own at the end. A shelf over three files or two piers comes down well, over five it hardly ever does.
+  Carried at its two ends only (the pantry's; lower things fill the room between) it tips with the first end shot away; on
+  three files it stood as if nothing had happened.
 - Three rows of small things (cups, small jars, bottles) are the best show: nine shots in ten move three or more.
 - A single low thing in front costs a whole acorn. What stands near the back edge goes over it.
 - Constants matter little next to layouts: twice the acorn's mass, a slippery cloth, softer glass or a faster acorn each moved the
@@ -79,7 +82,9 @@ What keeps it still (2026-12-21): the rolling resistance (`PhysicsRolling`) is g
 does with its contacts; braking the spin only afterwards let gravity turn every round thing a hair each substep, and piles
 crept for ever. A shot ends when nothing has left its place by 0.005 cells in half a second, not when everything is slow: at
 packed tables 35 of 1440 seeded shots used to leave something leaning that fell at the next one, now 4, and the median shot
-lasts about a second after the strike.
+lasts about a second after the strike. What teeters or creeps at a shot's end is played up to three times as fast (`Hurry`: the
+page's clock, never the steps; from 0.8 s after the strike, once the acorn is gone and everything is slower than half a cell a
+second): one shot in ten used to last over 3.8 to 4.9 s at the last four tables, now over 3.3 to 4.2.
 
 The acorn as a body (2026-12-21; `SlingshotPhysicsAcorn.cs`): it flies its scripted arc, and where it ends it is a ball of
 radius 0.15 and mass 0.6 at 18 cells a second. The tapped thing is struck first, always. Every meeting of a fast acorn

@@ -730,7 +730,7 @@ namespace Bloomlings.Client.Tests
             }
 
             // Each table has more in it than the one before.
-            Assert.That(PhysicsItems.Stages.Select(st => st.Pieces.Count), Is.EqualTo(new[] { 18, 24, 27, 35, 40, 42 }));
+            Assert.That(PhysicsItems.Stages.Select(st => st.Pieces.Count), Is.EqualTo(new[] { 18, 24, 27, 35, 42, 44 }));
 
             // The owner's words of 2026-12-14 ("round; jars of different sizes, stones, bricks"): jars of all three sizes, a stone,
             // the boulder and bricks stand somewhere (every kind does: the next test).
@@ -1393,11 +1393,11 @@ namespace Bloomlings.Client.Tests
         /// </summary>
         private const int FewestShots = 4, MostCasual = 24, MostSimple = 20;
 
-        private static readonly double[] CasualAcorns = { 6.3, 8.5, 9.7, 9.9, 11.9, 12.4 };
+        private static readonly double[] CasualAcorns = { 6.3, 8.5, 9.7, 9.9, 12.3, 13.1 };
 
         private const double CasualSway = 1.4;
 
-        /// <summary>The acorns a run through every table is given in these tests: the casual bot's 59 and a fifth to spare.</summary>
+        /// <summary>The acorns a run through every table is given in these tests: the casual bot's 60 and a fifth to spare.</summary>
         private const int RunAcorns = 72;
 
         // ---- The acorn as a body ----
@@ -1534,6 +1534,45 @@ namespace Bloomlings.Client.Tests
                 Assert.That(game.AcornPuff, Is.Not.Null, kind.ToString());
                 Assert.That(game.AcornPuff!.Value.Z, Is.LessThan(PhysicsView.Front), kind + ": down in front of the table");
             }
+        }
+
+        [Test]
+        public void AShotsSlowEnd_PlaysFaster_AndIsTheSameShot()
+        {
+            // The page need not wait out what teeters or creeps: the clock a shot takes is shorter than its steps', never by more
+            // than Hurry, and a shot whose flight and collapse still run is played in its own time.
+            float saved = 0f;
+            for (int s = 0; s < PhysicsItems.Stages.Count; s++)
+            {
+                using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, s);
+                PhysicsItem target = game.Items.Where(i => i.Y < 0.7f).OrderBy(i => i.Z).ThenBy(i => Math.Abs(i.X - Mid)).First();
+                (float u, float v) = On(game, target);
+                Assert.That(game.FireAt(u, v), Is.True);
+                float from = game.Time, soon = SlingshotPhysicsGame.FlightSeconds + SlingshotPhysicsGame.HurryFrom;
+                int first = game.Steps;
+                while (game.Busy)
+                {
+                    game.Advance(1f / 30f);
+                    if (game.Busy && (game.Steps - first) * SlingshotPhysicsGame.Step < soon - 0.02f)
+                    {
+                        Assert.That(game.Time - from, Is.EqualTo((game.Steps - first) * SlingshotPhysicsGame.Step).Within(1e-3f), "its own time while it unfolds");
+                    }
+                }
+
+                float own = (game.Steps - first) * SlingshotPhysicsGame.Step, shown = game.Time - from;
+                Assert.That(shown, Is.LessThanOrEqualTo(own + (1f / 30f) + 1e-3f), "stage " + (s + 1));
+                Assert.That(shown, Is.GreaterThanOrEqualTo(Math.Min(own, soon + ((own - soon) / SlingshotPhysicsGame.Hurry)) - 0.05f), "stage " + (s + 1));
+                saved += own - shown;
+
+                // Played at once it takes the same steps and leaves the same table.
+                using var again = new SlingshotPhysicsGame(PhysicsItems.Stages, s);
+                again.FireAt(u, v);
+                again.RunShot();
+                Assert.That(again.Steps, Is.EqualTo(game.Steps));
+                Assert.That(again.Items.Select(i => (i.Id, i.X, i.Y, i.Z)), Is.EqualTo(game.Items.Select(i => (i.Id, i.X, i.Y, i.Z))));
+            }
+
+            Assert.That(saved, Is.GreaterThan(0.1f), "the slow ends are shorter");
         }
 
         [Test]
@@ -1751,27 +1790,25 @@ namespace Bloomlings.Client.Tests
             game.RunShot();
             Assert.That(game.Acorns, Is.EqualTo(SlingshotPhysicsGame.StartAcorns - 1), "two to start (the owner's word of 2026-12-15)");
             game.AddAcorns(RunAcorns - game.Acorns);
-            var history = new List<(float U, float V)>();
+            var random = new Random(7919);
             while (game.Acorns > 0)
             {
                 if (game.StageCleared)
                 {
                     game.NextStage();
-                    history.Clear();
                     if (game.Finished)
                     {
                         break;
                     }
                 }
 
-                (u, v) = SlingshotPhysicsBot.Simple(game, history);
-                history.Add((u, v));
+                (u, v) = SlingshotPhysicsBot.Casual(game, random);
                 game.FireAt(u, v);
                 game.RunShot();
             }
 
-            // A run's acorns carry the simple bot through all six tables.
-            Assert.That(game.Finished, Is.True, "a run's acorns carry the simple bot through every table");
+            // A run's acorns carry a new player through all six tables.
+            Assert.That(game.Finished, Is.True, "a run's acorns carry a new player through every table");
 
             // Spent on misses (a shot at nothing still takes its acorn), they run out: no acorn, no shot; the test button refills.
             using var empty = new SlingshotPhysicsGame();
