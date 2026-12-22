@@ -930,7 +930,6 @@ namespace Bloomlings.Client.UI.Design
         private readonly IVolumeForms? _forms;
         private readonly Dictionary<int, VolumeFormEntry> _entries = new Dictionary<int, VolumeFormEntry>();
         private VolumeFormEntry?[] _formOf = new VolumeFormEntry?[64];
-        private readonly byte[] _covered = new byte[CoverAcross * CoverUp];
 
         // The frame before: a table at rest is the same list again.
         private VolumeItem[] _itemsBefore = new VolumeItem[32];
@@ -939,11 +938,6 @@ namespace Bloomlings.Client.UI.Design
 
         // A form's shadow is still fading back to rest: the next frame differs though nothing moves.
         private bool _settling;
-
-        /// <summary>The view plane's squares that tell what is hidden: from (<see cref="CoverU"/>, <see cref="CoverV"/>), each <see cref="CoverPitch"/> cells.</summary>
-        private const int CoverAcross = 192, CoverUp = 184;
-
-        private const float CoverU = -0.55f, CoverV = -1.4f, CoverPitch = 0.04f;
 
         public VolumeRenderer(IVolumeLook look)
         {
@@ -959,12 +953,10 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How many solids the last build copied from the frame before.</summary>
         public int Reused { get; private set; }
 
-        /// <summary>How many forms the last build turned again (the others were copied or moved), only lit again, and skipped behind nearer things.</summary>
+        /// <summary>How many forms the last build turned again (the others were copied or moved), and only lit again.</summary>
         public int Turned { get; private set; }
 
         public int Relit { get; private set; }
-
-        public int Hidden { get; private set; }
 
         /// <summary>
         /// A number that changes whenever the list does: the same number, the very same list (a table at rest), so a page may draw
@@ -1260,12 +1252,11 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// Readies the forms: one that did not turn is kept (moved, or lit again when its neighbours changed), the others are turned
-        /// again, on several cores when there are many (each form is its own work, so the result never depends on them); then, near
-        /// to far, one wholly behind nearer ones is left out.
+        /// again, on several cores when there are many (each form is its own work, so the result never depends on them).
         /// </summary>
         private void Forms(int n)
         {
-            Turned = Relit = Hidden = 0;
+            Turned = Relit = 0;
             _settling = false;
             if (_forms == null)
             {
@@ -1339,27 +1330,24 @@ namespace Bloomlings.Client.UI.Design
 
             Relit = _relit;
 
-            // Near to far: what is wholly behind the forms before it is not drawn.
-            Array.Clear(_covered, 0, _covered.Length);
-            for (int k = n - 1; k >= 0; k--)
+            for (int j = 0; j < _jobCount; j++)
             {
-                int index = _order[k];
-                if (index < 0 || _formOf[index] is not { } form)
-                {
-                    continue;
-                }
+                _settling |= _formOf[_jobs[j]]!.Stir > 0f;
+            }
+        }
 
-                _settling |= form.Stir > 0f;
-                if (Behind(index))
+        /// <summary>The form an item was last drawn as, or null when it was drawn from its solids (the review tools').</summary>
+        internal VolumeFormEntry? FormAt(int item)
+        {
+            for (int j = 0; j < _jobCount; j++)
+            {
+                if (_nodes[_jobs[j]].Item == item)
                 {
-                    _formOf[index] = null;
-                    Hidden++;
-                }
-                else if (_items[_nodes[index].Item].Alpha >= 0.99f)
-                {
-                    Cover(form);
+                    return _formOf[_jobs[j]];
                 }
             }
+
+            return null;
         }
 
         /// <summary>One worker: takes the next form until none is left.</summary>
@@ -1448,61 +1436,6 @@ namespace Bloomlings.Client.UI.Design
                 if (meets || throws)
                 {
                     near.Add(node, meets, throws);
-                }
-            }
-        }
-
-        /// <summary>Whether everything of a form's solids' page box is already covered by the nearer forms.</summary>
-        private bool Behind(int index)
-        {
-            float minU = float.MaxValue, minV = float.MaxValue, maxU = float.MinValue, maxV = float.MinValue;
-            int count = Group(index);
-            for (int p = index; p < index + count; p++)
-            {
-                ref Node node = ref _nodes[p];
-                minU = Math.Min(minU, node.MinU);
-                maxU = Math.Max(maxU, node.MaxU);
-                minV = Math.Min(minV, node.MinV);
-                maxV = Math.Max(maxV, node.MaxV);
-            }
-
-            // Inside its colliders its own middle tells quickly that it is not.
-            int x0 = (int)MathF.Floor((minU - CoverU) / CoverPitch), x1 = (int)MathF.Ceiling((maxU - CoverU) / CoverPitch), y0 = (int)MathF.Floor((minV - CoverV) / CoverPitch), y1 = (int)MathF.Ceiling((maxV - CoverV) / CoverPitch);
-            if (x0 < 0 || y0 < 0 || x1 >= CoverAcross || y1 >= CoverUp || _covered[((y0 + y1) / 2 * CoverAcross) + ((x0 + x1) / 2)] == 0)
-            {
-                return false;
-            }
-
-            for (int y = y0; y <= y1; y++)
-            {
-                for (int x = x0; x <= x1; x++)
-                {
-                    if (_covered[(y * CoverAcross) + x] == 0)
-                    {
-                        return false;
-                    }
-                }
-            }
-
-            return true;
-        }
-
-        private void Cover(VolumeFormEntry e)
-        {
-            float cu = e.Cx, cv = (e.Cy * SlingshotPhysicsVolume.Cos) + (e.Cz * SlingshotPhysicsVolume.Sin);
-            float u0 = cu + e.MinU, v0 = cv + e.MinV, inv = 1f / e.Pitch;
-            int x0 = Math.Max(0, (int)MathF.Ceiling((u0 - CoverU) / CoverPitch)), x1 = Math.Min(CoverAcross - 1, (int)((u0 + (e.CoverW * e.Pitch) - CoverU) / CoverPitch));
-            int y0 = Math.Max(0, (int)MathF.Ceiling((v0 - CoverV) / CoverPitch)), y1 = Math.Min(CoverUp - 1, (int)((v0 + (e.CoverH * e.Pitch) - CoverV) / CoverPitch));
-            for (int y = y0; y <= y1; y++)
-            {
-                int row = Math.Min(e.CoverH - 1, Math.Max(0, (int)((CoverV + (y * CoverPitch) - v0) * inv))) * e.CoverW;
-                for (int x = x0; x <= x1; x++)
-                {
-                    int column = Math.Min(e.CoverW - 1, Math.Max(0, (int)((CoverU + (x * CoverPitch) - u0) * inv)));
-                    if (e.Cover[row + column] != 0)
-                    {
-                        _covered[(y * CoverAcross) + x] = 1;
-                    }
                 }
             }
         }

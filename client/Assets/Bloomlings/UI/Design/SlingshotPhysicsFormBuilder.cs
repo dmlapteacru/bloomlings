@@ -41,7 +41,11 @@ namespace Bloomlings.Client.UI.Design
         private Frame _f = Frame.Identity;
         private VolumePaint _paint = new VolumePaint(VolumeFamily.Matte, Rgba.White);
         private int _picture = -1;
+        private float _floor = float.NegativeInfinity;
         private int _pieceFrom;
+
+        // The rings of the turned and round flat surfaces: their light among the form's own parts is evened out round them.
+        private readonly List<(int First, int Count, bool Flat)> _rings = new List<(int, int, bool)>();
 
         // ---- The state ----
 
@@ -64,6 +68,19 @@ namespace Bloomlings.Client.UI.Design
             _f = _stack.Pop();
             return this;
         }
+
+        /// <summary>
+        /// Cuts the parts that follow off flat at height <paramref name="y"/> of their own frames (whatever is lower is drawn up to
+        /// it), until <see cref="NoFloor"/>: a boot's foot standing on its sole. Two parts that meet in a plane are drawn in the
+        /// right order in every turn; parts sunk into each other are not.
+        /// </summary>
+        public VolumeModelBuilder Floor(float y)
+        {
+            _floor = y;
+            return this;
+        }
+
+        public VolumeModelBuilder NoFloor() => Floor(float.NegativeInfinity);
 
         /// <summary>Moves the frame of the parts that follow by (x, y, z), in the present frame.</summary>
         public VolumeModelBuilder At(float x, float y, float z)
@@ -151,6 +168,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             int i = m.Vertices++;
+            y = Math.Max(y, _floor);
             Along(_f, x, y, z, out m.X[i], out m.Y[i], out m.Z[i]);
             m.X[i] += _f.Ox;
             m.Y[i] += _f.Oy;
@@ -285,7 +303,10 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// Turns a profile round the frame's y axis (a jar, a cup, a pot, a bottle, a plate, a can): its paints' regions wrap round
         /// it, a region's middle at the front (−z), its top edge at the run's upper end; a run that closes over the axis (a lid's
-        /// top, tea in a cup, a foot) shows its region flat, seen from above (a foot's from below).
+        /// top, tea in a cup, a foot) shows its region flat, seen from above (a foot's from below): give a foot a paint of its own,
+        /// or the side's region is drawn together at its middle. A profile that meets the axis nowhere is a ring: it may lie round
+        /// another part, its near side before it and its far side behind, so it is made in sectors, each with its own place in
+        /// the drawing order.
         /// </summary>
         public void Lathe(VolumeProfile profile, int segments = 32)
         {
@@ -327,7 +348,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             VolumePaint keep = _paint;
-            int from = 1;
+            int from = 1, sectors = p[0].R > 0.02f && p[n - 1].R > 0.02f ? RingSectors : 1;
             while (from < n)
             {
                 int to = from;
@@ -336,11 +357,36 @@ namespace Bloomlings.Client.UI.Design
                     to++;
                 }
 
-                Run(profile, p, nr, ny, len, from, to, segments);
+                Run(profile, p, nr, ny, len, from, to, segments, sectors);
                 from = to + 1;
             }
 
             _paint = keep;
+        }
+
+        /// <summary>How many sectors a ring is made in.</summary>
+        private const int RingSectors = 8;
+
+        /// <summary>
+        /// A hoop, a cord or a band with a thickness of its own round a turned body (a keg's hoops, a bucket's rim, a string round
+        /// a lid): from radius <paramref name="r0"/> at height <paramref name="y0"/> (its lower edge) to <paramref name="r1"/> at
+        /// <paramref name="y1"/>, standing <paramref name="thick"/> cells off the body: rounded as a cord when it is about as
+        /// high as thick, else a flat band with sloped edges. Its ends lie on the body: give it the body's own radii there.
+        /// </summary>
+        public void Hoop(float r0, float y0, float r1, float y1, float thick, VolumePaint paint, int segments = 32)
+        {
+            float dr = r1 - r0, dy = y1 - y0, high = Math.Max(1e-4f, MathF.Sqrt((dr * dr) + (dy * dy))), edge = 0.6f * thick / high;
+            VolumeProfile profile = new VolumeProfile().Paint(paint).To(r0, y0);
+            if (high < 2.5f * thick)
+            {
+                profile.Curve(r0 + thick, y0, r0 + (dr / 2f) + thick, y0 + (dy / 2f), 2).Curve(r1 + thick, y1, r1, y1, 2);
+            }
+            else
+            {
+                profile.To(r0 + (dr * edge) + thick, y0 + (dy * edge)).To(r1 - (dr * edge) + thick, y1 - (dy * edge)).To(r1, y1);
+            }
+
+            Lathe(profile, segments);
         }
 
         private static List<Turned> Fillets(VolumeProfile profile)
@@ -406,11 +452,10 @@ namespace Bloomlings.Client.UI.Design
             return points;
         }
 
-        /// <summary>The spans <paramref name="from"/> to <paramref name="to"/> of a profile, all of its outside or all of its inside: one piece, its rings in the order of their height.</summary>
-        private void Run(VolumeProfile profile, List<Turned> p, float[] nr, float[] ny, float[] len, int from, int to, int segments)
+        /// <summary>The spans <paramref name="from"/> to <paramref name="to"/> of a profile, all of its outside or all of its inside: one piece (a ring's: one a sector), its rings in the order of their height.</summary>
+        private void Run(VolumeProfile profile, List<Turned> p, float[] nr, float[] ny, float[] len, int from, int to, int segments, int sectors)
         {
-            Begin();
-            var order = new List<(float Y, int Span)>();
+            var order = new List<(float Y, int Span, int Around, int Per)>();
             var rowA = new int[p.Count];
             var rowB = new int[p.Count];
             for (int start = from; start <= to;)
@@ -482,29 +527,30 @@ namespace Bloomlings.Client.UI.Design
                         }
                     }
 
-                    order.Add((p[i].Y + p[i - 1].Y, i));
+                    order.Add((p[i].Y + p[i - 1].Y, i, around, per));
                     previous = next;
                 }
 
-                order.Sort((a, b) => a.Y != b.Y ? a.Y.CompareTo(b.Y) : a.Span.CompareTo(b.Span));
-                foreach ((_, int i) in order)
-                {
-                    for (int tile = 0; tile < around; tile++)
-                    {
-                        for (int c = 0; c < per; c++)
-                        {
-                            int o = (tile * (per + 1)) + c;
-                            Quad(rowA[i] + o, rowA[i] + o + 1, rowB[i] + o + 1, rowB[i] + o);
-                        }
-                    }
-                }
-
-                order.Clear();
                 start = end + 1;
             }
 
-            SortAlong(_pieceFrom, 0f, 1f, 0f);
-            End(0f, 1f, 0f);
+            order.Sort((a, b) => a.Y != b.Y ? a.Y.CompareTo(b.Y) : a.Span.CompareTo(b.Span));
+            for (int sector = 0; sector < sectors; sector++)
+            {
+                Begin();
+                foreach ((_, int i, int around, int per) in order)
+                {
+                    int columns = around * per;
+                    for (int c = columns * sector / sectors; c < columns * (sector + 1) / sectors; c++)
+                    {
+                        int o = c + (c / per);
+                        Quad(rowA[i] + o, rowA[i] + o + 1, rowB[i] + o + 1, rowB[i] + o);
+                    }
+                }
+
+                SortAlong(_pieceFrom, 0f, 1f, 0f);
+                End(0f, 1f, 0f);
+            }
         }
 
         /// <summary>Whether the profile runs on smoothly through its point <paramref name="i"/>.</summary>
@@ -558,6 +604,11 @@ namespace Bloomlings.Client.UI.Design
                     int i = V(x * p.R, p.Y, z * p.R, x * rr, rr == 0f && ny == 0f ? 1f : ny, z * rr, s, tt);
                     first = first < 0 ? i : first;
                 }
+            }
+
+            if (p.R > 1e-5f)
+            {
+                _rings.Add((first, columns + around, flat));
             }
 
             return first;
@@ -816,6 +867,7 @@ namespace Bloomlings.Client.UI.Design
                 V(place[o], place[o + 1], place[o + 2], nx, ny, nz, j / (float)segments, sign < 0f ? 0f : 1f);
             }
 
+            _rings.Add((first, segments + 1, true));
             for (int j = 0; j < segments; j++)
             {
                 Tri(centre, first + j, first + j + 1);
@@ -863,6 +915,7 @@ namespace Bloomlings.Client.UI.Design
                 V(X(w, h) - (tx * depth), Y(w, h) - (ty * depth), Z(w, h) - (tz * depth), tx, ty, tz, 0.5f + (0.5f * w / inner.HalfWidth), 0.5f + (0.5f * h / inner.HalfHeight));
             }
 
+            _rings.Add((fillRow, segments + 1, true));
             for (int j = 0; j < segments; j++)
             {
                 Tri(centre, fillRow + j, fillRow + j + 1);
@@ -945,9 +998,10 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// A slat (a crate's board, a plank, a birdhouse's wall): a box round the frame's middle with small bevels, its paint's
         /// region cut along its longest side at a place of its own by <paramref name="seed"/> (each slat another piece of the
-        /// painted board, never stretched), its two ends in <paramref name="ends"/> (the wood's end grain).
+        /// painted board, never stretched), its two ends in <paramref name="ends"/> (the wood's end grain). Its sides are cut every
+        /// <paramref name="grid"/> cells along it, so they carry their neighbours' shade: a longer step for a form of many slats.
         /// </summary>
-        public void Slat(float width, float height, float depth, float bevel, VolumePaint paint, VolumePaint ends, int seed = 0)
+        public void Slat(float width, float height, float depth, float bevel, VolumePaint paint, VolumePaint ends, int seed = 0, float grid = 0.3f)
         {
             // The longest side is the grain's.
             int axis = width >= height && width >= depth ? 0 : height >= depth ? 1 : 2;
@@ -955,14 +1009,14 @@ namespace Bloomlings.Client.UI.Design
             float a = (axis == 0 ? height : width) / 2f, b = (axis == 2 ? height : depth) / 2f, half = length / 2f;
             bevel = Math.Min(bevel, 0.45f * 2f * Math.Min(a, Math.Min(b, half)));
             VolumePaint keep = _paint;
-            int cuts = Math.Max(1, (int)Math.Ceiling((length - (2f * bevel)) / 0.3f));
+            int cuts = Math.Max(1, (int)Math.Ceiling((length - (2f * bevel)) / Math.Max(0.05f, grid)));
             int rows = cuts + 3;
             Begin();
             for (int face = 0; face < 4; face++)
             {
-                // A side of the slat: its flat, and the bevel after it (drawn with the flat's own edge of the board).
+                // A side of the slat: its flat, and the bevel after it, the board's picture running on over it.
                 bool wide = (face & 1) == 0;
-                float across = wide ? a : b, off = wide ? b : a, sign = face < 2 ? 1f : -1f;
+                float across = wide ? a : b, off = wide ? b : a, sign = face < 2 ? 1f : -1f, edge = 1f - (1.42f * bevel / ((2f * (across - bevel)) + (1.42f * bevel)));
                 _paint = paint.On(Cut(paint.Region, length, across * 2f, (seed * 7) + face));
                 int start = _m.Vertices;
                 for (int i = 0; i < rows; i++)
@@ -980,7 +1034,7 @@ namespace Bloomlings.Client.UI.Design
                             (nu, nv, na) = (0f, 0f, i == 0 ? -1f : 1f);
                         }
 
-                        Put(wide, sign, u, v, along, nu, nv, na, s, k == 0 ? 0.03f : 0.97f);
+                        Put(wide, sign, u, v, along, nu, nv, na, s, k == 0 ? 0f : k == 1 ? edge : 1f);
                     }
                 }
 
@@ -1505,6 +1559,7 @@ namespace Bloomlings.Client.UI.Design
                     V(x * r, y + lift, z * r, x * lean, 1f, z * lean, 0.5f + (0.5f * share * x * k), 0.5f - (0.5f * share * z * k));
                 }
 
+                _rings.Add((start, segments + 1, true));
                 for (int c = 0; c < segments; c++)
                 {
                     if (ring == 1)
@@ -1537,17 +1592,131 @@ namespace Bloomlings.Client.UI.Design
             for (int i = 0; i < m.Vertices; i++)
             {
                 reach = Math.Max(reach, (m.X[i] * m.X[i]) + (m.Y[i] * m.Y[i]) + (m.Z[i] * m.Z[i]));
-                m.Glossy |= m.Gloss[i] > 0 && SlingshotPhysicsFormLight.Glossy((VolumeFamily)m.Family[i]);
             }
 
             for (int p = 0; p < m.PieceCount; p++)
             {
-                m.Sheets += m.Picture[m.Pieces[p].First] >= 0 ? 2 : 0;
+                ref VolumeModel.Piece piece = ref m.Pieces[p];
+                for (int k = piece.First * 3; k < (piece.First + piece.Count) * 3 && !piece.Glossy; k++)
+                {
+                    piece.Glossy = m.Gloss[m.Tri[k]] > 0 && SlingshotPhysicsFormLight.Glossy((VolumeFamily)m.Family[m.Tri[k]]);
+                }
+
+                m.Glossy |= piece.Glossy;
             }
 
             m.Reach = MathF.Sqrt(reach);
             Openness(m);
+            EvenRings(m);
+            Unfold(m);
             return m;
+        }
+
+        /// <summary>
+        /// Evens out each ring's light among the form's own parts: what is asked in a few directions differs a little from one vertex
+        /// to the next, which would show as spokes on a round flat (tea, a lid) and as stripes on a turned side.
+        /// </summary>
+        private void EvenRings(VolumeModel m)
+        {
+            var next = new byte[64];
+            foreach ((int first, int count, bool flat) in _rings)
+            {
+                int n = count - 1;
+                if (flat)
+                {
+                    int sum = 0;
+                    for (int i = 0; i < n; i++)
+                    {
+                        sum += m.Open[first + i];
+                    }
+
+                    for (int i = 0; i < count; i++)
+                    {
+                        m.Open[first + i] = (byte)((sum + (n / 2)) / n);
+                    }
+
+                    continue;
+                }
+
+                // Round the ring twice by thirds (its first and last vertex are one place).
+                next = next.Length < count ? new byte[count] : next;
+                for (int pass = 0; pass < 2; pass++)
+                {
+                    for (int i = 0; i < n; i++)
+                    {
+                        next[i] = (byte)((m.Open[first + i] + m.Open[first + ((i + 1) % n)] + m.Open[first + ((i + n - 1) % n)] + 1) / 3);
+                    }
+
+                    for (int i = 0; i < count; i++)
+                    {
+                        m.Open[first + i] = next[i % n];
+                    }
+                }
+
+                // Where the ring's picture starts again two vertices share a place.
+                for (int i = 0; i < n; i++)
+                {
+                    if (m.Weld[first + i] == m.Weld[first + i + 1])
+                    {
+                        m.Open[first + i] = m.Open[first + i + 1];
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gives every triangle a size on its picture: one whose corners fall on a line there (a plain surface seen along its own
+        /// spread, a bevel) is not drawn by every canvas, and the page would show through. A hair of a texel is enough.
+        /// </summary>
+        private static void Unfold(VolumeModel m)
+        {
+            for (int pass = 0; pass < 6; pass++)
+            {
+                bool any = false;
+                for (int t = 0; t < m.Triangles; t++)
+                {
+                    if (Math.Abs(m.OnSheet(t)) >= VolumeModel.Smallest)
+                    {
+                        continue;
+                    }
+
+                    any = true;
+                    float w = m.Picture[t] < 0 ? m.Sheet.Width : 256f, h = m.Picture[t] < 0 ? m.Sheet.Height : 256f;
+
+                    // The corner off the longest side, moved across that side.
+                    int far = 0;
+                    float longest = -1f, across = 0f, down = 0f;
+                    for (int k = 0; k < 3; k++)
+                    {
+                        int a = m.Tri[(t * 3) + ((k + 1) % 3)], b = m.Tri[(t * 3) + ((k + 2) % 3)];
+                        float ds = (m.S[b] - m.S[a]) * w, dt = (m.T[b] - m.T[a]) * h, l = MathF.Sqrt((ds * ds) + (dt * dt));
+                        if (l > longest)
+                        {
+                            longest = l;
+                            far = m.Tri[(t * 3) + k];
+                            (across, down) = l > 1e-4f ? (-dt / l, ds / l) : (0f, 1f);
+                        }
+                    }
+
+                    float by = 0.08f + (0.04f * pass);
+                    if (longest < 0.05f)
+                    {
+                        // All in one place: a second corner goes along too.
+                        int other = far == m.Tri[t * 3] ? m.Tri[(t * 3) + 1] : m.Tri[t * 3];
+                        m.S[other] += by * down / w;
+                        m.T[other] -= by * across / h;
+                    }
+
+                    by *= m.OnSheet(t) < 0f ? -1f : 1f;
+                    m.S[far] += by * across / w;
+                    m.T[far] += by * down / h;
+                }
+
+                if (!any)
+                {
+                    return;
+                }
+            }
         }
 
         private static void Weld(VolumeModel m)

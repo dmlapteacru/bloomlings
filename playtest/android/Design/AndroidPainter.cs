@@ -575,7 +575,7 @@ namespace Bloomlings.Playtest.Droid
             MeshShaderUsed[key] = s_meshFrame;
 
             int floats = count * 2;
-            float[] vertices = Exact(_meshVertices, floats), texels = Exact(_meshTexels, floats);
+            float[] vertices = Room(_meshVertices, floats), texels = Room(_meshTexels, floats);
             float w = bitmap.Width, h = bitmap.Height;
             int from = first * 2;
             for (int i = 0; i < floats; i += 2)
@@ -612,7 +612,7 @@ namespace Bloomlings.Playtest.Droid
         private const int ShaderIdleFrames = 600;
 
         /// <summary>The most mesh arrays of distinct lengths kept a kind (more: they are all let go and made again as needed).</summary>
-        private const int ExactArraysKept = 64;
+        private const int ArraysKept = 64;
 
         public override void BeginFrame()
         {
@@ -668,8 +668,9 @@ namespace Bloomlings.Playtest.Droid
             }
         }
 
-        // The indexed meshes' arrays by their exact lengths (the binding copies each whole managed array across to Java on
-        // every call, so a mesh never shares a bigger array with an offset): vertices, texels, colours and indices.
+        // The indexed meshes' arrays by their lengths (ArrayLength: the binding copies each whole managed array across to Java on
+        // every call, so a mesh never takes a much bigger one; the canvas is told how many numbers count): vertices, texels,
+        // colours and indices.
         private readonly Dictionary<int, float[]> _indexedVertices = new Dictionary<int, float[]>();
         private readonly Dictionary<int, float[]> _indexedTexels = new Dictionary<int, float[]>();
         private readonly Dictionary<int, int[]> _indexedColors = new Dictionary<int, int[]>();
@@ -719,9 +720,9 @@ namespace Bloomlings.Playtest.Droid
             IndexedShaderUsed[shaderKey] = s_meshFrame;
 
             int floats = vertexCount * 2;
-            float[] vertices = Exact(_indexedVertices, floats), texels = Exact(_indexedTexels, floats);
-            int[]? colors = vertexAlpha != null || vertexTints != null ? Exact(_indexedColors, vertexCount) : null;
-            short[] order = Exact(_indexedIndices, indexCount);
+            float[] vertices = Room(_indexedVertices, floats), texels = Room(_indexedTexels, floats);
+            int[]? colors = vertexAlpha != null || vertexTints != null ? Room(_indexedColors, vertexCount) : null;
+            short[] order = Room(_indexedIndices, indexCount);
             float w = bitmap.Width, h = bitmap.Height;
             int from = firstVertex * 2;
             for (int i = 0; i < floats; i += 2)
@@ -867,28 +868,18 @@ namespace Bloomlings.Playtest.Droid
             kept.Used.Clear();
         }
 
-        private static T[] Exact<T>(Dictionary<int, T[]> arrays, int length)
+        /// <summary>An array with room for so many numbers (what is past them is left from before: never read).</summary>
+        private static T[] Room<T>(Dictionary<int, T[]> arrays, int count)
         {
+            int length = ArrayLength(count);
             if (!arrays.TryGetValue(length, out T[]? array))
             {
-                if (arrays.Count >= ExactArraysKept)
+                if (arrays.Count >= ArraysKept)
                 {
-                    // Turning meshes ask for many lengths: keep a bounded set, never one array for every length ever seen.
                     arrays.Clear();
                 }
 
                 array = new T[length];
-                arrays[length] = array;
-            }
-
-            return array;
-        }
-
-        private static float[] Exact(Dictionary<int, float[]> arrays, int length)
-        {
-            if (!arrays.TryGetValue(length, out float[]? array))
-            {
-                array = new float[length];
                 arrays[length] = array;
             }
 

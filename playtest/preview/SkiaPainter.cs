@@ -355,7 +355,8 @@ namespace Bloomlings.Playtest.Preview
             paint.Shader = null;
         }
 
-        // The indexed meshes' arrays by their lengths (SKVertices copies whole arrays): a frame's meshes build nothing new.
+        // The indexed meshes' arrays by their lengths (ArrayLength; SKVertices copies whole arrays, so what is past a mesh repeats
+        // its last corner): a frame's meshes build nothing new.
         private readonly Dictionary<int, SKPoint[]> _indexedPositions = new Dictionary<int, SKPoint[]>();
         private readonly Dictionary<int, SKPoint[]> _indexedTexels = new Dictionary<int, SKPoint[]>();
         private readonly Dictionary<int, SKColor[]> _indexedColors = new Dictionary<int, SKColor[]>();
@@ -387,9 +388,9 @@ namespace Bloomlings.Playtest.Preview
                 return;
             }
 
-            SKPoint[] points = Exact(_indexedPositions, vertexCount), texels = Exact(_indexedTexels, vertexCount);
-            SKColor[]? colors = vertexAlpha != null || vertexTints != null ? Exact(_indexedColors, vertexCount) : null;
-            ushort[] order = Exact(_indexedIndices, indexCount);
+            SKPoint[] points = Room(_indexedPositions, vertexCount), texels = Room(_indexedTexels, vertexCount);
+            SKColor[]? colors = vertexAlpha != null || vertexTints != null ? Room(_indexedColors, vertexCount) : null;
+            ushort[] order = Room(_indexedIndices, indexCount);
             float w = image.Width, h = image.Height;
             for (int i = 0; i < vertexCount; i++)
             {
@@ -402,7 +403,9 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
+            Array.Fill(points, points[vertexCount - 1], vertexCount, points.Length - vertexCount);
             Array.Copy(indices, firstIndex, order, 0, indexCount);
+            Array.Fill(order, order[indexCount - 1], indexCount, order.Length - indexCount);
             using SKVertices vertices = SKVertices.CreateCopy(SKVertexMode.Triangles, points, texels, colors, order);
             // Bilinear without mipmaps, as a device's BitmapShader samples with the paint's filter flag (API 29–32): the preview
             // shows a small mesh as a phone does, never smoother.
@@ -491,13 +494,13 @@ namespace Bloomlings.Playtest.Preview
             }
         }
 
-        private static T[] Exact<T>(Dictionary<int, T[]> arrays, int length)
+        private static T[] Room<T>(Dictionary<int, T[]> arrays, int count)
         {
+            int length = ArrayLength(count);
             if (!arrays.TryGetValue(length, out T[]? array))
             {
                 if (arrays.Count >= 64)
                 {
-                    // A bounded set of lengths (the device painter's twin), never one array for every length ever seen.
                     arrays.Clear();
                 }
 

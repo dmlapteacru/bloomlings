@@ -586,6 +586,21 @@ namespace Bloomlings.Playtest.Design
 
         public abstract void Triangles(MeshTexture texture, float[] positions, float[] uvs, int first, int count, float alpha);
 
+        /// <summary>
+        /// The length of the array a mesh of so many numbers is copied into: the next eighth of a power of two. Turning meshes ask
+        /// for another length nearly every frame; so they share a few dozen arrays, each at most an eighth longer than asked for.
+        /// </summary>
+        protected static int ArrayLength(int count)
+        {
+            int step = 8;
+            while (step * 16 < count)
+            {
+                step *= 2;
+            }
+
+            return (count + step - 1) / step * step;
+        }
+
         public abstract void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null, uint[]? vertexTints = null);
 
         public abstract void Shape(string id, Box box, Rgba color);

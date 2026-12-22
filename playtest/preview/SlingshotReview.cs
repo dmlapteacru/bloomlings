@@ -66,7 +66,7 @@ namespace Bloomlings.Playtest.Preview
                         SlingshotPhysicsVolumeArt.Paint(p, r.Build(), new VolumeViewport(x + (wide / 2f), y + ((heights[k] - label) / 2f), cell));
                         if (cell == large)
                         {
-                            p.Text(kinds[k] + ", " + name, x + (wide / 2f), y + heights[k] - (label * 0.6f), DesignTokens.Type.Caption, C.InkBrownSoft, wide * 0.36f);
+                            p.Text(cell == Large && name == Turns[0].Name ? kinds[k].ToString() : name, x + (wide / 2f), y + heights[k] - (label * 0.6f), DesignTokens.Type.Caption, C.InkBrownSoft, wide * 0.9f);
                         }
 
                         x += wide;
@@ -82,7 +82,7 @@ namespace Bloomlings.Playtest.Preview
             return 0;
         }
 
-        /// <summary>A form's numbers, for its artist: how much there is of it, whether it is closed, and how far it reaches past its colliders' box.</summary>
+        /// <summary>A form's numbers, for its artist: how much there is of it, what is wrong with it, and how far it reaches past its colliders' box.</summary>
         private static void Tell(VolumeRenderer renderer, IVolumeLook look, PhysicsItemKind kind)
         {
             var item = new VolumeItem(kind, 0f, 0f, 0f, PhysicsRotation.Identity, Span(kind));
@@ -101,7 +101,7 @@ namespace Bloomlings.Playtest.Preview
                 pz = Math.Max(pz, Math.Abs(z) - (d / 2f));
             }
 
-            Console.WriteLine($"{kind}: {m.VertexCount} vertices, {m.TriangleCount} triangles, {m.Parts} pieces, {m.OpenEdges} open edges, sheet {m.Sheet.Width} x {m.Sheet.Height}, past its box by {px:0.000}, {py:0.000}, {pz:0.000} cells");
+            Console.WriteLine($"{kind}: {m.VertexCount} vertices, {m.TriangleCount} triangles, {m.Parts} pieces, sheet {m.Sheet.Width} x {m.Sheet.Height}, past its box by {px:0.000}, {py:0.000}, {pz:0.000} cells{SlingshotFormCheck.Warnings(m)}");
         }
 
         private static float Span(PhysicsItemKind kind) => PhysicsVolumes.Spans(kind) ? 1.4f : 0f;

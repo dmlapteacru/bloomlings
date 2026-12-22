@@ -271,6 +271,9 @@ namespace Bloomlings.Client.UI.Design
 
             /// <summary>Whether what is behind it shows through (glass).</summary>
             public bool Clear;
+
+            /// <summary>Whether anything of it glints.</summary>
+            public bool Glossy;
         }
 
         internal Piece[] Pieces = new Piece[16];
@@ -281,9 +284,6 @@ namespace Bloomlings.Client.UI.Design
         internal int[] Weld = Array.Empty<int>();
         internal int Edges;
         internal bool Glossy;
-
-        /// <summary>How many runs of one picture its triangles come in at most (its sheet between the owner's pictures).</summary>
-        internal int Sheets = 1;
 
         /// <summary>The picture its surfaces are cut from.</summary>
         public VolumeSheet Sheet { get; internal set; } = VolumeSheet.White;
@@ -325,6 +325,32 @@ namespace Bloomlings.Client.UI.Design
 
                 return open;
             }
+        }
+
+        /// <summary>How many triangles have a size but none on their picture: a canvas may leave those out (0 for a built form).</summary>
+        public int FlatOnSheet
+        {
+            get
+            {
+                int flat = 0;
+                for (int t = 0; t < Triangles; t++)
+                {
+                    flat += Math.Abs(OnSheet(t)) < Smallest ? 1 : 0;
+                }
+
+                return flat;
+            }
+        }
+
+        /// <summary>The least a triangle may take of its picture (twice its texels).</summary>
+        internal const float Smallest = 0.002f;
+
+        /// <summary>Twice a triangle's size on its picture, in texels (one of the owner's pictures is taken for 256 texels a side).</summary>
+        internal float OnSheet(int t)
+        {
+            float w = Picture[t] < 0 ? Sheet.Width : 256f, h = Picture[t] < 0 ? Sheet.Height : 256f;
+            int a = Tri[t * 3], b = Tri[(t * 3) + 1], c = Tri[(t * 3) + 2];
+            return (((S[b] - S[a]) * (T[c] - T[a])) - ((S[c] - S[a]) * (T[b] - T[a]))) * w * h;
         }
     }
 

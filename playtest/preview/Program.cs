@@ -107,6 +107,11 @@ for (int i = 0; i < args.Length; i++)
         PhysicsItemKind[]? kindsAsked = i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? Array.ConvertAll(args[i + 2].Split(','), k => Enum.Parse<PhysicsItemKind>(k, true)) : null;
         return SlingshotReview.Lineup(args[i + 1], kindsAsked);
     }
+    else if (args[i] == "--slingshot-check" && i + 2 < args.Length)
+    {
+        // --slingshot-check <samples|game> <out dir> [kind,kind…]: the forms in many turns against a true depth picture (SlingshotFormCheck)
+        return SlingshotFormCheck.Run(args[i + 1] == "samples" ? new SlingshotFormsDemo() : null, args[i + 2], i + 3 < args.Length && !args[i + 3].StartsWith("--", StringComparison.Ordinal) ? args[i + 3] : null);
+    }
     else if (args[i] == "--slingshot-film" && i + 4 < args.Length)
     {
         // --slingshot-film <table 1-6> <u> <v> <out.png>: twelve moments of one shot as the page draws them (SlingshotReview.Film)

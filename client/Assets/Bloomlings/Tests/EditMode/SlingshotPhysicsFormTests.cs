@@ -11,8 +11,10 @@ namespace Bloomlings.Client.Tests
     /// <summary>
     /// Slingshot+'s whole forms (the owner's word of 2026-12-21: "so the objects look more like themselves"), engine-free: every
     /// builder's surface is closed, its outside outward and inside the size asked for; a cup shows its tea from above and its foot
-    /// from below; what a form draws is the same however it was kept; a table at rest is the very same list; what stands close
-    /// darkens what it touches; what is wholly hidden is not drawn; a painted sheet is the same bytes every time.
+    /// from below; a hoop lies before its body in front and behind it at the back; every triangle and soft border has a size on its
+    /// picture (a canvas may leave out one that has none); no light jumps from side to side, none lies over what stands before
+    /// it; what a form draws is the same however it was kept; a table at rest is the very same list; what stands close darkens
+    /// what it touches; a painted sheet is the same bytes every time.
     /// </summary>
     public class SlingshotPhysicsFormTests
     {
@@ -310,24 +312,158 @@ namespace Bloomlings.Client.Tests
             Assert.That(far, Is.EqualTo(alone).Within(0.01f), "a brick far off");
         }
 
-        [Test]
-        public void WhatIsWhollyHidden_IsNotDrawn()
+        /// <summary>A round body with a red hoop round its middle: blue body, green lid.</summary>
+        private static void Hooped(VolumeModelBuilder m, VolumeItem item)
         {
-            var look = new FormLook((PhysicsItemKind.Brick, Brick), (PhysicsItemKind.Crate, (m, item) => m.Box(1.04f, 0.94f, 1f, 0.02f, Plain)));
-            var renderer = new VolumeRenderer(look);
-            void Frame(float x)
+            m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Matte, Blue)).To(0f, -0.4f).To(0.3f, -0.4f).To(0.3f, 0.4f).Paint(new VolumePaint(VolumeFamily.Matte, Green)).To(0f, 0.4f));
+            m.Hoop(0.3f, -0.05f, 0.3f, 0.05f, 0.03f, new VolumePaint(VolumeFamily.Matte, Red));
+        }
+
+        [Test]
+        public void AHoop_LiesBeforeItsBodyInFront_AndBehindItAtTheBack_InEveryTurn()
+        {
+            var look = new FormLook((PhysicsItemKind.Keg, Hooped));
+            float Cos = (float)Math.Cos(PhysicsView.Pitch), Sin = (float)Math.Sin(PhysicsView.Pitch);
+            foreach ((float x, float y, float z) in new[] { (0f, 1f, 0f), (1f, 0f, 0f), (0f, 0f, 1f), (0.6f, 0.3f, 0.7f) })
             {
-                renderer.Begin();
-                renderer.Add(new VolumeItem(PhysicsItemKind.Brick, x, 0.16f, 0.85f, PhysicsRotation.About(0f, 1f, 0f, (float)Math.PI / 2f), id: 0));
-                renderer.Add(new VolumeItem(PhysicsItemKind.Crate, 3f, 0.47f, -0.2f, PhysicsRotation.Identity, id: 1));
-                renderer.Build();
+                for (int step = 0; step < 90; step++)
+                {
+                    var turn = PhysicsRotation.About(x, y, z, step * (float)Math.PI / 45f);
+                    VolumeDrawList list = Draw(look, new VolumeItem(PhysicsItemKind.Keg, 0f, 0f, 0f, turn));
+                    for (int k = 0; k < 24; k++)
+                    {
+                        // Points of the hoop's outer side: seen when they face the viewer, unless the body's end stands before them.
+                        double a = (k * Math.PI / 12.0) + 0.05;
+                        (float nx, float ny, float nz) = turn.Rotate((float)Math.Cos(a), 0f, (float)Math.Sin(a));
+                        if ((ny * Sin) - (nz * Cos) < 0.25f)
+                        {
+                            continue;
+                        }
+
+                        (float u, float v, _) = PhysicsView.Project(nx * 0.327f, ny * 0.327f, nz * 0.327f);
+                        Assert.That(Seen(list, u, v), Is.EqualTo(0), $"the hoop at {k} of 24 after {step} steps about ({x}, {y}, {z})");
+                    }
+
+                    // The middles of the ends, when they face the viewer: never crossed by the hoop's far side.
+                    foreach (float end in new[] { -0.4f, 0.4f })
+                    {
+                        (float ex, float ey, float ez) = turn.Rotate(0f, end, 0f);
+                        if (((ey * Sin) - (ez * Cos)) / 0.4f > 0.1f)
+                        {
+                            (float u, float v, _) = PhysicsView.Project(ex, ey, ez);
+                            Assert.That(Seen(list, u, v), Is.EqualTo(end > 0f ? 1 : 2), $"an end after {step} steps about ({x}, {y}, {z})");
+                        }
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void EveryTriangle_HasASizeOnItsPicture_InTheForm_AndAsDrawn()
+        {
+            // The hoops are left out of the closed ones: their insides lie on a body.
+            (string, float, float, float, Action<VolumeModelBuilder>)[] hoops = { ("a cord", 0f, 0f, 0f, m => m.Hoop(0.3f, -0.01f, 0.3f, 0.01f, 0.02f, Plain)), ("a flat hoop", 0f, 0f, 0f, m => m.Hoop(0.3f, -0.05f, 0.28f, 0.05f, 0.02f, Plain)) };
+            foreach ((string name, _, _, _, Action<VolumeModelBuilder> make) in Builders().Concat(hoops))
+            {
+                Assert.That(Build(make).FlatOnSheet, Is.EqualTo(0), name);
+                var look = new FormLook((PhysicsItemKind.Brick, (m, _) => make(m)));
+                for (int turn = 0; turn < 12; turn++)
+                {
+                    VolumeDrawList list = Draw(look, new VolumeItem(PhysicsItemKind.Brick, 0f, 0f, 0f, PhysicsRotation.About(0.3f, 1f, 0.2f * turn, 0.55f * turn)));
+                    for (int c = 0; c < list.Count; c++)
+                    {
+                        VolumeCommand command = list[c];
+                        if (command.Role != VolumeRole.Form)
+                        {
+                            continue;
+                        }
+
+                        VolumeTexture picture = SlingshotPhysicsMatcaps.Get(command.Texture);
+                        for (int i = command.IndexFirst; i < command.IndexFirst + command.IndexCount; i += 3)
+                        {
+                            int p = (command.First + list.Indices[i]) * 2, q = (command.First + list.Indices[i + 1]) * 2, r = (command.First + list.Indices[i + 2]) * 2;
+                            float page = Area(list.Points, p, q, r), sheet = Area(list.Texels, p, q, r) * picture.Width * picture.Height;
+                            Assert.That(page < 1e-5f || sheet > 1e-6f, Is.True, name + ": a triangle (or its soft border) no canvas need draw: " + page + " on the page, " + sheet + " on the sheet");
+                        }
+                    }
+                }
             }
 
-            Frame(3f);
-            Assert.That(renderer.Hidden, Is.EqualTo(1), "behind the crate");
-            Assert.That(Enumerable.Range(0, renderer.List.Count).Any(i => renderer.List[i].Item == 0), Is.False);
-            Frame(3.55f);
-            Assert.That(renderer.Hidden, Is.EqualTo(0), "half out from behind it");
+            static float Area(float[] of, int p, int q, int r) => Math.Abs(((of[q] - of[p]) * (of[r + 1] - of[p + 1])) - ((of[r] - of[p]) * (of[q + 1] - of[p + 1])));
+        }
+
+        [Test]
+        public void TheLightAlongASide_NeverJumps_AsABodyTumbles()
+        {
+            // How much light lies left of the middle and right of it, frame by frame.
+            var look = new FormLook((PhysicsItemKind.Can, (m, _) => m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Porcelain, C.ButtonBlue)).To(0f, -0.4f).To(0.3f, -0.4f).To(0.3f, 0.4f).To(0f, 0.4f))));
+            VolumeTexture glints = SlingshotPhysicsMatcaps.Get(SlingshotPhysicsFormLight.Glints);
+            byte[] bytes = glints.Render!(glints.Width, glints.Height);
+            double before = -1.0, greatest = 0.0, most = 0.0, least = double.MaxValue;
+            for (int f = 0; f < 720; f++)
+            {
+                VolumeDrawList list = Draw(look, new VolumeItem(PhysicsItemKind.Can, 0f, 0f, 0f, PhysicsRotation.About(0f, 0f, 1f, f * (float)Math.PI / 360f)));
+                double light = 0.0;
+                for (int c = 0; c < list.Count; c++)
+                {
+                    VolumeCommand command = list[c];
+                    for (int i = command.IndexFirst; i < command.IndexFirst + command.IndexCount && command.Role == VolumeRole.Gloss; i += 3)
+                    {
+                        int p = command.First + list.Indices[i], q = command.First + list.Indices[i + 1], r = command.First + list.Indices[i + 2];
+                        float u = (list.Points[p * 2] + list.Points[q * 2] + list.Points[r * 2]) / 3f;
+                        double area = Math.Abs(((list.Points[q * 2] - list.Points[p * 2]) * (list.Points[(r * 2) + 1] - list.Points[(p * 2) + 1])) - ((list.Points[r * 2] - list.Points[p * 2]) * (list.Points[(q * 2) + 1] - list.Points[(p * 2) + 1])));
+                        for (int k = 1; k < 8; k++)
+                        {
+                            // Along the triangle, a few places of the picture.
+                            float a = k / 8f, b = (1f - a) * 0.5f;
+                            float s = (a * list.Texels[p * 2]) + (b * (list.Texels[q * 2] + list.Texels[r * 2])), t = (a * list.Texels[(p * 2) + 1]) + (b * (list.Texels[(q * 2) + 1] + list.Texels[(r * 2) + 1]));
+                            int x = Math.Max(0, Math.Min(glints.Width - 1, (int)(s * glints.Width))), y = Math.Max(0, Math.Min(glints.Height - 1, (int)(t * glints.Height)));
+                            light += area * u * bytes[(((y * glints.Width) + x) * 4) + 3] / 255.0 * (list.Tints[p] >> 24) / 255.0;
+                        }
+                    }
+                }
+
+                most = Math.Max(most, light);
+                least = Math.Min(least, light);
+                greatest = f > 0 ? Math.Max(greatest, Math.Abs(light - before)) : greatest;
+                before = light;
+            }
+
+            Assert.That(most - least, Is.GreaterThan(0.01), "it moves from side to side");
+            Assert.That(greatest, Is.LessThan((most - least) * 0.12), "never in one step");
+        }
+
+        [Test]
+        public void AGlint_IsLaidBeforeWhatStandsBeforeIt()
+        {
+            // A glossy ball behind a matte board: the ball's glints come before the board in the list.
+            var look = new FormLook((PhysicsItemKind.Crate, (m, _) =>
+            {
+                m.Push().At(0f, 0f, 0.3f).Ball(0.3f, 0.3f, 0.3f, new VolumePaint(VolumeFamily.Porcelain, Blue));
+                m.Pop();
+                m.Push().At(0f, -0.1f, -0.2f).Box(0.9f, 0.4f, 0.05f, 0.01f, new VolumePaint(VolumeFamily.Matte, Red));
+                m.Pop();
+            }));
+            List<VolumeRole> Roles(float turn) => Meshes(Draw(look, new VolumeItem(PhysicsItemKind.Crate, 0f, 0f, 0f, PhysicsRotation.About(0f, 1f, 0f, turn))));
+            Assert.That(Roles(0f), Is.EqualTo(new[] { VolumeRole.Form, VolumeRole.Gloss, VolumeRole.Form }), "the ball, its glints, the board");
+            Assert.That(Roles((float)Math.PI), Is.EqualTo(new[] { VolumeRole.Form, VolumeRole.Gloss }), "from behind: the board, the ball, its glints");
+
+            static List<VolumeRole> Meshes(VolumeDrawList list) => Enumerable.Range(0, list.Count).Where(i => list[i].Op == VolumeOp.Mesh).Select(i => list[i].Role).ToList();
+        }
+
+        [Test]
+        public void ARoundFlat_HasNoSpokes_AndAFloorCutsAPartOffFlat()
+        {
+            VolumeModel m = Build(b => Cup(b, new VolumeItem(PhysicsItemKind.Cup, 0f, 0f, 0f, PhysicsRotation.Identity)));
+            float tea = PhysicsVolumes.Size(PhysicsItemKind.Cup).Height * 0.2f;
+            foreach (var ring in Enumerable.Range(0, m.VertexCount).Where(v => Math.Abs(m.Vertex(v).Y - tea) < 1e-4f && m.Normal(v).Y > 0.99f).GroupBy(v => Math.Round(Math.Sqrt((m.Vertex(v).X * m.Vertex(v).X) + (m.Vertex(v).Z * m.Vertex(v).Z)), 3)))
+            {
+                Assert.That(ring.Select(v => m.Openness(v)).Distinct().Count(), Is.EqualTo(1), "one light round the tea at " + ring.Key);
+            }
+
+            VolumeModel cut = Build(b => b.Floor(-0.2f).Ball(0.3f, 0.3f, 0.3f, Plain));
+            Assert.That(Enumerable.Range(0, cut.VertexCount).Min(v => cut.Vertex(v).Y), Is.EqualTo(-0.2f).Within(1e-5f));
+            Assert.That(cut.OpenEdges, Is.EqualTo(0));
         }
 
         [Test]

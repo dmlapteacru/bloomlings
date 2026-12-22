@@ -5,8 +5,7 @@ namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
     /// One form as it stood when it was last built for the page (<see cref="VolumeFormDrawer"/>): its triangles toward the viewer in
-    /// drawing order, their places round its middle on the page, their lit colours, its glints, and what it covers. Kept from frame
-    /// to frame: a form at rest is copied, one that slides or falls without turning is moved, one whose neighbours changed is only
+    /// drawing order, their places round its middle on the page, their lit colours and its glints. Kept from frame to frame: a form at rest is copied, one that slides or falls without turning is moved, one whose neighbours changed is only
     /// lit again.
     /// </summary>
     internal sealed class VolumeFormEntry
@@ -47,19 +46,17 @@ namespace Bloomlings.Client.UI.Design
         public Mesh[] Meshes = new Mesh[4];
         public int MeshCount;
 
-        // The outline (a convex polygon of its farthest points), its bounds, and which squares of them it covers whole.
+        // The outline (a convex polygon of its farthest points).
         public readonly float[] Hull = new float[2 * VolumeFormDrawer.HullPoints];
         public int HullCount;
-        public float MinU, MinV, Pitch;
-        public int CoverW, CoverH;
-        public byte[] Cover = Array.Empty<byte>();
     }
 
     /// <summary>
     /// Draws the forms (<see cref="VolumeModel"/>): turns a form's vertices, keeps the triangles toward the viewer, finds which of
     /// its pieces stands before which where they cross on the page (a small depth picture of the pieces: a cup's inside before its
     /// tea before its near wall, a handle half behind it), lights them, gives every silhouette (the pieces' own too) a soft border
-    /// a pixel wide, and lays the glints over what is seen of them. Engine-free; it reuses its buffers.
+    /// a pixel wide, and lays each glossy piece's glints over it before anything that stands in front of it. Engine-free; it
+    /// reuses its buffers.
     /// </summary>
     internal sealed class VolumeFormDrawer
     {
@@ -72,6 +69,20 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Two surfaces nearer each other than this (cells) say nothing about which piece is in front: they touch.</summary>
         private const float Touching = 0.0025f;
 
+        /// <summary>
+        /// A piece that covers fewer squares than this (a hoop's far top, a wire end on) is asked by its corners too, and then
+        /// this much nearer or farther counts (a corner is not its square's middle).
+        /// </summary>
+        private const int Thin = 12;
+
+        private const float Beside = 0.012f;
+
+        /// <summary>The squares a piece must share with a glossy one behind it for that one's glints to be laid before it.</summary>
+        private const int Spills = 2;
+
+        /// <summary>How far past a silhouette the soft border's far corners look on the sheet (a share of it: a tenth of a texel): a triangle with no size on the picture is not drawn at all.</summary>
+        private const float Aside = 3e-4f;
+
         private static readonly float Cos = SlingshotPhysicsVolume.Cos, Sin = SlingshotPhysicsVolume.Sin;
 
         // The form turned: places round its middle on the page, how near the viewer, normals on the page and in the world.
@@ -79,21 +90,21 @@ namespace Bloomlings.Client.UI.Design
         private float[] _nx = new float[1024], _ny = new float[1024], _nz = new float[1024];
         private bool[] _used = new bool[1024];
         private bool[] _front = new bool[2048];
-        private int[] _pieceOf = new int[2048];
-        private VolumeModel? _pieceModel;
 
         private readonly byte[] _count = new byte[(Grid + 1) * (Grid + 1)];
         private readonly short[] _who = new short[(Grid + 1) * (Grid + 1) * Deep];
         private readonly float[] _how = new float[(Grid + 1) * (Grid + 1) * Deep];
-        private readonly float[] _top = new float[(Grid + 1) * (Grid + 1)];
-        private readonly byte[] _solid = new byte[(Grid + 3) * (Grid + 3)];
-        private int[] _votes = new int[64 * 64], _wait = new int[64], _order = new int[64];
+        private int[] _votes = new int[64 * 64], _thinVotes = new int[64 * 64], _wait = new int[64], _order = new int[64], _covers = new int[64];
+
+        // The glossy pieces drawn whose glints are not laid yet.
+        private int[] _bare = new int[64];
+        private int _bareCount;
         private bool[] _done = new bool[64];
 
-        // Silhouette edges by piece, and each place's outward direction.
-        private int[] _edgeNext = new int[512], _edgeA = new int[512], _edgeB = new int[512], _edgeHead = new int[64];
+        // Silhouette edges by their triangle (each one's first, or −1), each place's outward direction on the page and each vertex's across the silhouette on the sheet.
+        private int[] _edgeNext = new int[512], _edgeA = new int[512], _edgeB = new int[512], _edgeHead = new int[2048];
         private int _edges;
-        private float[] _outU = new float[1024], _outV = new float[1024];
+        private float[] _outU = new float[1024], _outV = new float[1024], _outS = new float[1024], _outT = new float[1024];
         private int[] _map = new int[2048], _mapStamp = new int[2048];
         private int _stamp;
         private float _minU, _minV, _scale;
@@ -122,7 +133,6 @@ namespace Bloomlings.Client.UI.Design
             Order(m);
             Emit(e, m);
             Outline(e, m);
-            Covered(e);
         }
 
         private void Room(VolumeFormEntry e, VolumeModel m)
@@ -140,9 +150,11 @@ namespace Bloomlings.Client.UI.Design
                 _used = new bool[size];
                 _outU = new float[size];
                 _outV = new float[size];
+                _outS = new float[size];
+                _outT = new float[size];
             }
 
-            if (_map.Length < n * 2)
+            if (_map.Length < n * 3)
             {
                 _map = new int[n * 4];
                 _mapStamp = new int[n * 4];
@@ -152,8 +164,7 @@ namespace Bloomlings.Client.UI.Design
             if (_front.Length < m.Triangles)
             {
                 _front = new bool[m.Triangles * 2];
-                _pieceOf = new int[m.Triangles * 2];
-                _pieceModel = null;
+                _edgeHead = new int[m.Triangles * 2];
             }
 
             int p = m.PieceCount;
@@ -162,12 +173,14 @@ namespace Bloomlings.Client.UI.Design
                 _wait = new int[p * 2];
                 _order = new int[p * 2];
                 _done = new bool[p * 2];
-                _edgeHead = new int[p * 2];
+                _covers = new int[p * 2];
+                _bare = new int[p * 2];
             }
 
             if (_votes.Length < p * p)
             {
                 _votes = new int[p * p * 2];
+                _thinVotes = new int[p * p * 2];
             }
 
             if (e.R.Length < n)
@@ -336,18 +349,14 @@ namespace Bloomlings.Client.UI.Design
             }
 
             Array.Clear(_votes, 0, n * n);
+            Array.Clear(_covers, 0, n);
             int squares = _w * _h;
             for (int s = 0; s < squares; s++)
             {
-                int count = _count[s];
-                if (count < 2)
-                {
-                    continue;
-                }
-
-                int at = s * Deep;
+                int count = _count[s], at = s * Deep;
                 for (int i = 0; i < count; i++)
                 {
+                    _covers[_who[at + i]]++;
                     for (int j = i + 1; j < count; j++)
                     {
                         float d = _how[at + i] - _how[at + j];
@@ -363,6 +372,7 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
+            bool thin = AskThin(m);
             for (int i = 0; i < n; i++)
             {
                 _wait[i] = 0;
@@ -374,6 +384,11 @@ namespace Bloomlings.Client.UI.Design
                 for (int j = i + 1; j < n; j++)
                 {
                     int net = _votes[(i * n) + j] - _votes[(j * n) + i];
+                    if (net == 0 && thin)
+                    {
+                        net = _thinVotes[(i * n) + j] - _thinVotes[(j * n) + i];
+                    }
+
                     _votes[(i * n) + j] = Math.Max(0, net);
                     _votes[(j * n) + i] = Math.Max(0, -net);
                     _wait[j] += net > 0 ? 1 : 0;
@@ -423,23 +438,63 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
+        /// <summary>The votes of the pieces too thin for the squares (<see cref="Thin"/>), asked at their triangles' corners and middles; whether there are any.</summary>
+        private bool AskThin(VolumeModel m)
+        {
+            int n = m.PieceCount;
+            bool any = false;
+            for (int p = 0; p < n; p++)
+            {
+                if (_covers[p] >= Thin)
+                {
+                    continue;
+                }
+
+                if (!any)
+                {
+                    Array.Clear(_thinVotes, 0, n * n);
+                    any = true;
+                }
+
+                VolumeModel.Piece piece = m.Pieces[p];
+                for (int t = piece.First; t < piece.First + piece.Count; t++)
+                {
+                    if (!_front[t])
+                    {
+                        continue;
+                    }
+
+                    int a = m.Tri[t * 3], b = m.Tri[(t * 3) + 1], c = m.Tri[(t * 3) + 2];
+                    Ask(p, n, _u[a], _v[a], _near[a]);
+                    Ask(p, n, _u[b], _v[b], _near[b]);
+                    Ask(p, n, _u[c], _v[c], _near[c]);
+                    Ask(p, n, (_u[a] + _u[b] + _u[c]) / 3f, (_v[a] + _v[b] + _v[c]) / 3f, (_near[a] + _near[b] + _near[c]) / 3f);
+                }
+            }
+
+            return any;
+        }
+
+        private void Ask(int piece, int n, float u, float v, float near)
+        {
+            int x = Math.Min(_w - 1, (int)((u - _minU) * _scale)), y = Math.Min(_h - 1, (int)((v - _minV) * _scale)), s = (y * _w) + x, at = s * Deep;
+            for (int k = 0; k < _count[s]; k++)
+            {
+                int other = _who[at + k];
+                float d = _how[at + k] - near;
+                if (other == piece || Math.Abs(d) < Beside)
+                {
+                    continue;
+                }
+
+                _thinVotes[d > 0f ? (piece * n) + other : (other * n) + piece]++;
+            }
+        }
+
         // ---- The page's meshes ----
 
         private void Emit(VolumeFormEntry e, VolumeModel m)
         {
-            if (!ReferenceEquals(_pieceModel, m))
-            {
-                for (int p = 0; p < m.PieceCount; p++)
-                {
-                    for (int t = m.Pieces[p].First; t < m.Pieces[p].First + m.Pieces[p].Count; t++)
-                    {
-                        _pieceOf[t] = p;
-                    }
-                }
-
-                _pieceModel = m;
-            }
-
             Silhouettes(m);
             e.PointCount = e.IndexCount = e.MeshCount = 0;
             int fronts = 0;
@@ -448,13 +503,21 @@ namespace Bloomlings.Client.UI.Design
                 fronts += _front[t] ? 1 : 0;
             }
 
-            // At most each triangle's corners, or each vertex once a run of one picture; two feathers an edge end.
-            Reserve(e, Math.Min(fronts * 3, e.SeenCount * m.Sheets) + (_edges * 4), (fronts * 3) + (_edges * 6));
+            // At most every front triangle once and twice again with its glints, and two triangles an edge.
+            Reserve(e, e.SeenCount * 2, (fronts * (m.Glossy ? 9 : 3)) + (_edges * 6));
+            _bareCount = 0;
             float tx = (e.Ay * Sin) - (e.Az * Cos), ty = (e.By * Sin) - (e.Bz * Cos), tz = (e.Wy * Sin) - (e.Wz * Cos);
             int picture = int.MinValue, mesh = -1, sheet = m.Sheet.Texture;
             for (int k = 0; k < m.PieceCount; k++)
             {
                 VolumeModel.Piece piece = m.Pieces[_order[k]];
+                if (Bares(_order[k], m.PieceCount))
+                {
+                    // It stands before a glossy piece: that one's glints first.
+                    Glints(e, m);
+                    mesh = -1;
+                }
+
                 bool back = (piece.Ax * tx) + (piece.Ay * ty) + (piece.Az * tz) < 0f;
                 for (int i = 0; i < piece.Count; i++)
                 {
@@ -475,43 +538,50 @@ namespace Bloomlings.Client.UI.Design
                     e.Indices[n + 1] = (ushort)Vertex(e, m, mesh, m.Tri[(t * 3) + 1]);
                     e.Indices[n + 2] = (ushort)Vertex(e, m, mesh, m.Tri[(t * 3) + 2]);
                     e.IndexCount = n + 3;
+
+                    // Its silhouettes, feathered over a pixel, straight after it: what of the piece lies before them covers them.
+                    for (int s = _edgeHead[t]; s >= 0; s = _edgeNext[s])
+                    {
+                        int a = Vertex(e, m, mesh, _edgeA[s]), b = Vertex(e, m, mesh, _edgeB[s]), fa = Feather(e, m, mesh, _edgeA[s]), fb = Feather(e, m, mesh, _edgeB[s]);
+                        n = e.IndexCount;
+                        e.Indices[n] = (ushort)a;
+                        e.Indices[n + 1] = (ushort)b;
+                        e.Indices[n + 2] = (ushort)fb;
+                        e.Indices[n + 3] = (ushort)a;
+                        e.Indices[n + 4] = (ushort)fb;
+                        e.Indices[n + 5] = (ushort)fa;
+                        e.IndexCount = n + 6;
+                    }
                 }
 
-                // The piece's silhouettes, feathered over a pixel.
-                for (int s = _edgeHead[_order[k]]; s >= 0; s = _edgeNext[s])
+                if (piece.Glossy)
                 {
-                    if (mesh < 0)
-                    {
-                        continue;
-                    }
-
-                    int a = Vertex(e, m, mesh, _edgeA[s]), b = Vertex(e, m, mesh, _edgeB[s]), fa = Feather(e, m, mesh, _edgeA[s]), fb = Feather(e, m, mesh, _edgeB[s]);
-                    int n = e.IndexCount;
-                    e.Indices[n] = (ushort)a;
-                    e.Indices[n + 1] = (ushort)b;
-                    e.Indices[n + 2] = (ushort)fb;
-                    e.Indices[n + 3] = (ushort)a;
-                    e.Indices[n + 4] = (ushort)fb;
-                    e.Indices[n + 5] = (ushort)fa;
-                    e.IndexCount = n + 6;
+                    _bare[_bareCount++] = _order[k];
                 }
             }
 
             Close(e, mesh);
-            if (m.Glossy)
-            {
-                Glints(e, m, tx, ty, tz);
-            }
+            Glints(e, m);
         }
 
-        /// <summary>The edges where the form turns away from the viewer (or ends): kept by the piece in front, with each place's outward direction on the page.</summary>
-        private void Silhouettes(VolumeModel m)
+        /// <summary>Whether a piece about to be drawn stands before a glossy one whose glints are not laid yet.</summary>
+        private bool Bares(int piece, int n)
         {
-            for (int p = 0; p < m.PieceCount; p++)
+            for (int i = 0; i < _bareCount; i++)
             {
-                _edgeHead[p] = -1;
+                if (_votes[(_bare[i] * n) + piece] >= Spills)
+                {
+                    return true;
+                }
             }
 
+            return false;
+        }
+
+        /// <summary>The edges where the form turns away from the viewer (or ends): kept by the triangle in front, with each place's outward direction on the page.</summary>
+        private void Silhouettes(VolumeModel m)
+        {
+            Array.Fill(_edgeHead, -1, 0, m.Triangles);
             _edges = 0;
             for (int i = 0; i < m.Edges; i++)
             {
@@ -529,33 +599,41 @@ namespace Bloomlings.Client.UI.Design
                     Array.Resize(ref _edgeB, _edges * 2);
                 }
 
-                int a = f0 ? m.EdgeA0[i] : m.EdgeA1[i], b = f0 ? m.EdgeB0[i] : m.EdgeB1[i], piece = _pieceOf[f0 ? t0 : t1];
+                int a = f0 ? m.EdgeA0[i] : m.EdgeA1[i], b = f0 ? m.EdgeB0[i] : m.EdgeB1[i], triangle = f0 ? t0 : t1;
                 _edgeA[_edges] = a;
                 _edgeB[_edges] = b;
-                _edgeNext[_edges] = _edgeHead[piece];
-                _edgeHead[piece] = _edges++;
+                _edgeNext[_edges] = _edgeHead[triangle];
+                _edgeHead[triangle] = _edges++;
                 _outU[m.Weld[a]] = _outV[m.Weld[a]] = _outU[m.Weld[b]] = _outV[m.Weld[b]] = 0f;
+                _outS[a] = _outT[a] = _outS[b] = _outT[b] = 0f;
             }
 
-            for (int p = 0; p < m.PieceCount; p++)
+            for (int s = 0; s < _edges; s++)
             {
-                for (int s = _edgeHead[p]; s >= 0; s = _edgeNext[s])
+                // The triangle lies to one side of the edge the way it runs: outward is the other.
+                int a = _edgeA[s], b = _edgeB[s];
+                float du = _u[b] - _u[a], dv = _v[b] - _v[a], l = MathF.Sqrt((du * du) + (dv * dv));
+                if (l < 1e-7f)
                 {
-                    // The triangle lies to one side of the edge the way it runs: outward is the other.
-                    int a = _edgeA[s], b = _edgeB[s];
-                    float du = _u[b] - _u[a], dv = _v[b] - _v[a], l = MathF.Sqrt((du * du) + (dv * dv));
-                    if (l < 1e-7f)
-                    {
-                        continue;
-                    }
+                    continue;
+                }
 
-                    // A front triangle's corners run clockwise or not on the page the same way for the whole form.
-                    float nu = -dv / l * Winding, nv = du / l * Winding;
-                    int wa = m.Weld[a], wb = m.Weld[b];
-                    _outU[wa] += nu;
-                    _outV[wa] += nv;
-                    _outU[wb] += nu;
-                    _outV[wb] += nv;
+                // A front triangle's corners run clockwise or not on the page the same way for the whole form.
+                float nu = -dv / l * Winding, nv = du / l * Winding;
+                int wa = m.Weld[a], wb = m.Weld[b];
+                _outU[wa] += nu;
+                _outV[wa] += nv;
+                _outU[wb] += nu;
+                _outV[wb] += nv;
+
+                // And across the edge on the sheet, so its border has a size there too.
+                float ds = m.S[b] - m.S[a], dt = m.T[b] - m.T[a], q = MathF.Sqrt((ds * ds) + (dt * dt));
+                if (q > 1e-9f)
+                {
+                    _outS[a] -= dt / q;
+                    _outT[a] += ds / q;
+                    _outS[b] -= dt / q;
+                    _outT[b] += ds / q;
                 }
             }
         }
@@ -606,12 +684,19 @@ namespace Bloomlings.Client.UI.Design
             int w = m.Weld[v];
             float ou = _outU[w], ov = _outV[w], l = MathF.Sqrt((ou * ou) + (ov * ov));
             float k = l > 1e-4f ? VolumeBrush.FeatherWidth / l : 0f;
-            return Add(e, mesh, key, v, _u[v] + (ou * k), _v[v] + (ov * k), m.S[v], m.T[v], 0);
+            float os = _outS[v], ot = _outT[v], q = MathF.Sqrt((os * os) + (ot * ot));
+            (os, ot) = q > 0.05f ? (os * Aside / q, ot * Aside / q) : (Aside, 0.43f * Aside);
+            return Add(e, mesh, key, v, _u[v] + (ou * k), _v[v] + (ov * k), m.S[v] + os, m.T[v] + ot, 0);
         }
 
-        /// <summary>A page vertex of the mesh being made, remembered by its key (the arrays hold what a form can need, <see cref="Reserve"/>).</summary>
+        /// <summary>A page vertex of the mesh being made, remembered by its key.</summary>
         private int Add(VolumeFormEntry e, int mesh, int key, int v, float u, float w, float s, float t, byte alpha)
         {
+            if (e.PointCount == e.Source.Length)
+            {
+                Reserve(e, e.PointCount + 1, 0);
+            }
+
             int i = e.PointCount++;
             e.Points[i * 2] = u;
             e.Points[(i * 2) + 1] = w;
@@ -644,34 +729,35 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>The glossy triangles again over the glints' picture, their glints faded where another piece hides them.</summary>
-        private void Glints(VolumeFormEntry e, VolumeModel m, float tx, float ty, float tz)
+        /// <summary>The glossy pieces that wait for them again, over the glints' picture.</summary>
+        private void Glints(VolumeFormEntry e, VolumeModel m)
         {
-            int mesh = Begin(e, SlingshotPhysicsFormLight.Glints, true);
-            Reserve(e, e.PointCount + (2 * e.SeenCount), e.IndexCount * 2);
-            bool sees = m.PieceCount == 1 && m.Pieces[0].Ax == 0f && m.Pieces[0].Ay == 0f && m.Pieces[0].Az == 0f;
-            if (!sees)
+            if (_bareCount == 0)
             {
-                Tops(m);
+                return;
             }
 
-            for (int k = 0; k < m.PieceCount; k++)
+            int mesh = Begin(e, SlingshotPhysicsFormLight.Glints, true);
+            for (int k = 0; k < _bareCount; k++)
             {
-                VolumeModel.Piece piece = m.Pieces[_order[k]];
+                VolumeModel.Piece piece = m.Pieces[_bare[k]];
 
-                // Across a turned body on the page, toward the light, for the reflections along its side.
+                // Across a turned body on the page, toward the light, for the reflections along its side. A body seen end on has
+                // none, and one whose axis runs toward the light has them on neither side: there they fade into what mirrors by
+                // direction, so nothing jumps as it tumbles.
                 float au = (piece.Ax * e.Ax) + (piece.Ay * e.Bx) + (piece.Az * e.Wx);
                 float av = (piece.Ax * ((e.Ay * Cos) + (e.Az * Sin))) + (piece.Ay * ((e.By * Cos) + (e.Bz * Sin))) + (piece.Az * ((e.Wy * Cos) + (e.Wz * Sin)));
-                float al = MathF.Sqrt((au * au) + (av * av));
-                bool tall = al > 0.3f;
-                float eu = 0f, ev = 0f;
-                if (tall)
+                float al = MathF.Sqrt((au * au) + (av * av)), eu = 0f, ev = 0f, side = 0f;
+                if (al > 0.3f)
                 {
                     (eu, ev) = (-av / al, au / al);
-                    if ((eu * SlingshotPhysicsMatcaps.L2X) + (ev * SlingshotPhysicsMatcaps.L2Y) < 0f)
+                    float lit = (eu * SlingshotPhysicsMatcaps.L2X) + (ev * SlingshotPhysicsMatcaps.L2Y);
+                    if (lit < 0f)
                     {
                         (eu, ev) = (-eu, -ev);
                     }
+
+                    side = SheetPainter.Smooth(0.03f, 0.4f, Math.Abs(lit)) * SheetPainter.Smooth(0.3f, 0.55f, al);
                 }
 
                 for (int i = 0; i < piece.Count; i++)
@@ -688,21 +774,20 @@ namespace Bloomlings.Client.UI.Design
                         continue;
                     }
 
-                    byte sa = sees ? (byte)255 : Shown(a), sb = sees ? (byte)255 : Shown(b), sc = sees ? (byte)255 : Shown(c);
-                    if ((sa | sb | sc) == 0)
+                    float along = m.Tall[a] >= 0f && m.Tall[b] >= 0f && m.Tall[c] >= 0f ? side : 0f;
+                    if (along > 0.004f)
                     {
-                        continue;
+                        Glint(e, m, mesh, a, b, c, 1, along, eu, ev);
                     }
 
-                    bool along = tall && m.Tall[a] >= 0f && m.Tall[b] >= 0f && m.Tall[c] >= 0f;
-                    int n = e.IndexCount;
-                    e.Indices[n] = (ushort)Glint(e, m, mesh, a, along, eu, ev, sa);
-                    e.Indices[n + 1] = (ushort)Glint(e, m, mesh, b, along, eu, ev, sb);
-                    e.Indices[n + 2] = (ushort)Glint(e, m, mesh, c, along, eu, ev, sc);
-                    e.IndexCount = n + 3;
+                    if (along < 0.996f)
+                    {
+                        Glint(e, m, mesh, a, b, c, along > 0.004f ? 2 : 0, 1f - along, eu, ev);
+                    }
                 }
             }
 
+            _bareCount = 0;
             Close(e, mesh);
             if (e.Meshes[mesh].IndexCount == 0)
             {
@@ -710,9 +795,19 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        private int Glint(VolumeFormEntry e, VolumeModel m, int mesh, int v, bool along, float eu, float ev, byte shown)
+        /// <summary>A triangle's glints: by direction (<paramref name="way"/> 0, or 2 where they share the place with those along the side) or along its side (1), at a share.</summary>
+        private void Glint(VolumeFormEntry e, VolumeModel m, int mesh, int a, int b, int c, int way, float share, float eu, float ev)
         {
-            int key = along ? v + m.Vertices : v;
+            int n = e.IndexCount;
+            e.Indices[n] = (ushort)Glint(e, m, mesh, a, way, share, eu, ev);
+            e.Indices[n + 1] = (ushort)Glint(e, m, mesh, b, way, share, eu, ev);
+            e.Indices[n + 2] = (ushort)Glint(e, m, mesh, c, way, share, eu, ev);
+            e.IndexCount = n + 3;
+        }
+
+        private int Glint(VolumeFormEntry e, VolumeModel m, int mesh, int v, int way, float share, float eu, float ev)
+        {
+            int key = v + (way * m.Vertices);
             if (_mapStamp[key] == _stamp)
             {
                 return _map[key];
@@ -720,62 +815,23 @@ namespace Bloomlings.Client.UI.Design
 
             float s, t;
             var family = (VolumeFamily)m.Family[v];
-            if (along)
+            if (way == 1)
             {
                 SlingshotPhysicsFormLight.AlongSide(family, -((_nx[v] * eu) + (_ny[v] * ev)), m.Tall[v], out s, out t);
             }
             else
             {
                 SlingshotPhysicsFormLight.ByNormal(family, _nx[v], _ny[v], _nz[v], out s, out t);
-
-                // A flat face has one direction: a hair of its place keeps its triangles from having no size on the picture.
-                s += 2e-5f * _u[v];
-                t += 2e-5f * _v[v];
             }
 
+            // A flat face has one direction, a straight side one place across: a hair of the page's keeps its triangles from having no size on the picture.
+            s += 2e-5f * _u[v];
+            t += 2e-5f * _v[v];
             float open = m.Open[v] / 255f;
-            return Add(e, mesh, key, v, _u[v], _v[v], s, t, (byte)(m.Gloss[v] * shown / 255f * (0.25f + (0.75f * open))));
+            return Add(e, mesh, key, v, _u[v], _v[v], s, t, (byte)(m.Gloss[v] * share * (0.25f + (0.75f * open))));
         }
 
-        /// <summary>How near the nearest opaque surface of the form is over each square.</summary>
-        private void Tops(VolumeModel m)
-        {
-            int squares = _w * _h;
-            for (int s = 0; s < squares; s++)
-            {
-                float top = float.MinValue;
-                int at = s * Deep;
-                for (int k = 0; k < _count[s]; k++)
-                {
-                    // Through glass everything behind it shows.
-                    top = _how[at + k] > top && !m.Pieces[_who[at + k]].Clear ? _how[at + k] : top;
-                }
-
-                _top[s] = top;
-            }
-        }
-
-        /// <summary>Whether a vertex is seen: 255, or 0 when another surface of the form is nearer over its square and all its neighbours.</summary>
-        private byte Shown(int v)
-        {
-            int x = (int)((_u[v] - _minU) * _scale), y = (int)((_v[v] - _minV) * _scale);
-            int x0 = x > 0 ? x - 1 : 0, x1 = x < _w - 1 ? x + 1 : _w - 1, y1 = y < _h - 1 ? y + 1 : _h - 1;
-            float mine = _near[v] + 0.02f;
-            for (int j = y > 0 ? y - 1 : 0; j <= y1; j++)
-            {
-                for (int i = x0; i <= x1; i++)
-                {
-                    if (_top[(j * _w) + i] <= mine)
-                    {
-                        return 255;
-                    }
-                }
-            }
-
-            return 0;
-        }
-
-        // ---- The outline and what is covered ----
+        // ---- The outline ----
 
         private void Outline(VolumeFormEntry e, VolumeModel m)
         {
@@ -810,51 +866,6 @@ namespace Bloomlings.Client.UI.Design
             e.HullCount = kept;
 
             bool Same(int a, int b) => Math.Abs(_u[a] - _u[b]) < 1e-5f && Math.Abs(_v[a] - _v[b]) < 1e-5f;
-        }
-
-        /// <summary>The squares of the form's page box it covers whole (a square and its neighbours all under its opaque pieces).</summary>
-        private void Covered(VolumeFormEntry e)
-        {
-            int n = _w * _h;
-            if (e.Cover.Length < n)
-            {
-                e.Cover = new byte[Math.Max(n, (Grid + 1) * (Grid + 1))];
-            }
-
-            e.MinU = _minU;
-            e.MinV = _minV;
-            e.Pitch = 1f / _scale;
-            e.CoverW = _w;
-            e.CoverH = _h;
-            VolumeModel m = e.Model!;
-
-            // Its opaque squares, in a frame of empty ones; then those whose eight neighbours are opaque too.
-            int wide = _w + 2;
-            Array.Clear(_solid, 0, wide * (_h + 2));
-            for (int y = 0; y < _h; y++)
-            {
-                for (int x = 0; x < _w; x++)
-                {
-                    int s = (y * _w) + x, at = s * Deep;
-                    for (int k = 0; k < _count[s]; k++)
-                    {
-                        if (!m.Pieces[_who[at + k]].Clear)
-                        {
-                            _solid[((y + 1) * wide) + x + 1] = 1;
-                            break;
-                        }
-                    }
-                }
-            }
-
-            for (int y = 0; y < _h; y++)
-            {
-                for (int x = 0; x < _w; x++)
-                {
-                    int s = ((y + 1) * wide) + x + 1, up = s - wide, down = s + wide;
-                    e.Cover[(y * _w) + x] = (byte)(_solid[s] & _solid[s - 1] & _solid[s + 1] & _solid[up] & _solid[up - 1] & _solid[up + 1] & _solid[down] & _solid[down - 1] & _solid[down + 1]);
-                }
-            }
         }
 
         // ---- Light ----

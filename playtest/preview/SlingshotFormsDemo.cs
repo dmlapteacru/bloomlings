@@ -92,13 +92,14 @@ namespace Bloomlings.Playtest.Preview
         // ---- A jar of jam ----
 
         private static readonly SheetLayout JarL = new SheetLayout(512);
-        private static readonly VolumeRegion JarJam = JarL.Take(420, 150), JarLabel = JarL.Take(300, 92), JarLidTop = JarL.Take(140, 140), JarLidSide = JarL.Take(440, 30), JarGlass = JarL.Take(48, 190);
+        private static readonly VolumeRegion JarJam = JarL.Take(420, 150), JarLabel = JarL.Take(300, 92), JarLidTop = JarL.Take(140, 140), JarLidSide = JarL.Take(440, 30), JarGlass = JarL.Take(48, 190), JarFoot = JarL.Take(130, 130);
 
         private static readonly Rgba Strawberry = C.BadgeHard.Darken(0.08f), Paper = C.CreamTop.Mix(Rgba.White, 0.45f);
 
         private static readonly VolumeSheet JarSheet = JarL.Sheet("demo/jar", s =>
         {
             s.Jam(JarJam, Strawberry, 5, C.MedalGold);
+            s.Jam(JarFoot, Strawberry.Darken(0.06f), 9, C.MedalGold);
             s.Fill(JarLabel, Paper);
             s.Each(JarLabel, (ref Texel px) => px.Light(-0.05f * (1f + Noise.Fbm(px.X * 18f, px.Y * 18f, 1f, 3, 3))));
             s.Bands(JarLabel, 4, (0.05f, 0.1f, Strawberry), (0.9f, 0.95f, Strawberry));
@@ -139,13 +140,21 @@ namespace Bloomlings.Playtest.Preview
         private static void Jar(VolumeModelBuilder m)
         {
             m.Sheet(JarSheet);
-            m.Lathe(new VolumeProfile().Paint(VolumePaint.Of(VolumeFamily.Honey, JarJam, 0f)).To(0f, -0.415f).Round(0.352f, -0.415f, 0.09f).Round(0.352f, 0.215f, 0.05f).To(0f, 0.225f), 28);
+
+            // The jam fills the glass to its neck: a hair inside it, its foot and its top with a picture of their own.
+            VolumePaint jam = VolumePaint.Of(VolumeFamily.Honey, JarJam, 0f), foot = VolumePaint.Of(VolumeFamily.Honey, JarFoot, 0f);
+            m.Lathe(new VolumeProfile().Paint(foot).To(0f, -0.446f).To(0.31f, -0.446f).Paint(jam).Round(0.384f, -0.446f, 0.07f).To(0.384f, 0.12f).Curve(0.384f, 0.25f, 0.322f, 0.29f, 4).Paint(foot).To(0f, 0.3f), 28);
+
+            // The label under the glass's glints, then the glass.
+            m.Band(0.395f, -0.3f, 0.395f, 0.08f, 0.62f, VolumePaint.Of(VolumeFamily.Porcelain, JarLabel, 0f), lift: 0f, segments: 28);
             var glass = VolumePaint.Of(VolumeFamily.Glass, JarGlass, 1f, 4, clear: true);
-            m.Lathe(new VolumeProfile().Paint(glass).To(0f, -0.47f).To(0.31f, -0.478f).Round(0.4f, -0.478f, 0.085f).To(0.4f, 0.13f).Curve(0.4f, 0.27f, 0.335f, 0.315f).To(0.33f, 0.36f), 32);
-            m.Band(0.4f, -0.3f, 0.4f, 0.08f, 0.62f, VolumePaint.Of(VolumeFamily.Porcelain, JarLabel, 0f), lift: 0.003f, segments: 32);
-            m.Lathe(new VolumeProfile().Paint(VolumePaint.Of(VolumeFamily.Matte, JarLidSide)).To(0.3f, 0.318f).Round(0.372f, 0.322f, 0.012f).Curve(0.36f, 0.39f, 0.352f, 0.455f, 3)
-                .Round(0.34f, 0.478f, 0.02f).Paint(VolumePaint.Of(VolumeFamily.Matte, JarLidTop)).To(0f, 0.48f), 32);
-            m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Matte, C.MedalGold)).To(0.35f, 0.372f).Curve(0.392f, 0.385f, 0.35f, 0.4f, 4), 32);
+            m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Glass, C.FxGlass.Mix(C.LotusTip, 0.3f).WithAlpha(0.3f))).To(0f, -0.47f).To(0.31f, -0.478f).Paint(glass).Round(0.4f, -0.478f, 0.085f).To(0.4f, 0.13f).Curve(0.4f, 0.27f, 0.335f, 0.316f), 28);
+
+            // The lid, closed underneath and standing on the glass (not sunk into it: a plane between them, so each turn knows which
+            // is in front), and the gold string round it.
+            m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Matte, C.BadgeHard.Mix(C.WoodDark, 0.45f))).To(0f, 0.318f).To(0.36f, 0.318f).Paint(VolumePaint.Of(VolumeFamily.Matte, JarLidSide)).Round(0.372f, 0.322f, 0.012f).Curve(0.36f, 0.39f, 0.352f, 0.455f, 3)
+                .Round(0.34f, 0.478f, 0.02f).Paint(VolumePaint.Of(VolumeFamily.Matte, JarLidTop)).To(0f, 0.48f), 28);
+            m.Hoop(0.362f, 0.37f, 0.359f, 0.4f, 0.02f, new VolumePaint(VolumeFamily.Matte, C.MedalGold), 28);
         }
 
         // ---- A cup of tea ----
@@ -209,17 +218,19 @@ namespace Bloomlings.Playtest.Preview
 
         private static void Boot(VolumeModelBuilder m)
         {
-            // The shaft at the left, the toe to the right (its box: 0.84 × 1.04 × 0.42).
+            // The shaft at the left, the toe to the right (its box: 0.84 × 1.04 × 0.42); the foot stands flat on its sole.
             m.Sheet(BootSheet);
             var rubber = VolumePaint.Of(VolumeFamily.Satin, BootSkin);
-            m.Loft(new[]
+            m.Floor(-0.4f).Loft(new[]
             {
-                new LoftSection(0.33f, -0.306f, 0f, 0.158f, 0.13f, 2.2f), new LoftSection(0.26f, -0.294f, 0f, 0.186f, 0.158f, 2.4f),
-                new LoftSection(0.13f, -0.266f, 0f, 0.194f, 0.186f, 2.6f), new LoftSection(-0.01f, -0.222f, 0f, 0.18f, 0.222f, 2.6f), new LoftSection(-0.115f, -0.13f, 0f, 0.176f, 0.236f, 2.5f),
-                new LoftSection(-0.174f, 0.01f, 0f, 0.176f, 0.2f, 2.4f), new LoftSection(-0.186f, 0.17f, 0f, 0.18f, 0.192f, 2.4f), new LoftSection(-0.186f, 0.34f, 0f, 0.19f, 0.208f, 2.4f), new LoftSection(-0.186f, 0.488f, 0f, 0.196f, 0.216f, 2.4f),
+                new LoftSection(0.33f, -0.306f, 0f, 0.158f, 0.13f, 2.6f), new LoftSection(0.26f, -0.294f, 0f, 0.186f, 0.158f, 3f),
+                new LoftSection(0.13f, -0.266f, 0f, 0.194f, 0.186f, 3.2f), new LoftSection(-0.02f, -0.215f, 0f, 0.186f, 0.226f, 3f), new LoftSection(-0.146f, -0.14f, 0f, 0.18f, 0.24f, 2.8f),
+                new LoftSection(-0.18f, 0.03f, 0f, 0.176f, 0.212f, 2.4f), new LoftSection(-0.186f, 0.17f, 0f, 0.18f, 0.192f, 2.4f), new LoftSection(-0.186f, 0.34f, 0f, 0.19f, 0.208f, 2.4f), new LoftSection(-0.186f, 0.488f, 0f, 0.196f, 0.216f, 2.4f),
             }, rubber, LoftEnd.Round, LoftEnd.Open, 20, steps: 2, wall: 0.028f, depth: 0.16f, insidePaint: VolumePaint.Of(VolumeFamily.Matte, BootLining), fillPaint: new VolumePaint(VolumeFamily.Matte, C.WoodDark.Darken(0.3f)));
 
-            // The rim's roll and the ridge over the foot.
+            m.NoFloor();
+
+            // The rim's roll.
             var trim = new VolumePaint(VolumeFamily.Satin, Yellow.Mix(C.ButtonOrange, 0.55f));
             Ring(m, -0.186f, 0.47f, 0.2f, 0.225f, 0.026f, trim);
 
@@ -228,14 +239,14 @@ namespace Bloomlings.Playtest.Preview
             for (int i = 0; i < 28; i++)
             {
                 float a = i * 2f * Pi / 28f, c = MathF.Cos(a), sn = MathF.Sin(a);
-                float x = 0.018f + (0.4f * MathF.Sign(c) * MathF.Pow(MathF.Abs(c), 0.72f)), wide = 0.168f + (0.036f * SheetPainter.Smooth(-0.1f, 0.25f, x)) - (0.018f * MathF.Exp(-((x + 0.04f) * (x + 0.04f)) / 0.008f));
+                float x = 0.018f + (0.4f * MathF.Sign(c) * MathF.Pow(MathF.Abs(c), 0.72f)), wide = 0.166f + (0.032f * SheetPainter.Smooth(-0.1f, 0.25f, x)) - (0.018f * MathF.Exp(-((x + 0.04f) * (x + 0.04f)) / 0.008f));
                 (outline[i * 2], outline[(i * 2) + 1]) = (x, wide * MathF.Sign(sn) * MathF.Pow(MathF.Abs(sn), 0.72f));
             }
 
             var sole = VolumePaint.Of(VolumeFamily.Matte, BootSole);
-            m.Push().At(0f, -0.458f, 0f).Turn(1f, 0f, 0f, Pi / 2f).Panel(outline, 0.066f, 0.012f, new VolumePaint(VolumeFamily.Matte, C.WoodDark.Mix(C.MinigameStoneCool, 0.35f)), sole);
+            m.Push().At(0f, -0.445f, 0f).Turn(1f, 0f, 0f, Pi / 2f).Panel(outline, 0.09f, 0.012f, new VolumePaint(VolumeFamily.Matte, C.WoodDark.Mix(C.MinigameStoneCool, 0.35f)), sole);
             m.Pop();
-            m.Push().At(-0.225f, -0.5f, 0f).Box(0.3f, 0.04f, 0.33f, 0.012f, new VolumePaint(VolumeFamily.Matte, C.WoodDark.Mix(C.MinigameStoneCool, 0.35f)));
+            m.Push().At(-0.225f, -0.505f, 0f).Box(0.3f, 0.03f, 0.31f, 0.012f, new VolumePaint(VolumeFamily.Matte, C.WoodDark.Mix(C.MinigameStoneCool, 0.35f)));
             m.Pop();
 
             // The pull tab at the back.
@@ -335,7 +346,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 m.Push().At(x, y, z).Turn(0f, 0f, 1f, tilt);
                 Rgba tone = SlingshotPhysicsMatcaps.Tone(Rgba.White, shade * (0.88f + (0.12f * VolumeModelBuilder.Rand(seed, 3))));
-                m.Slat(w, h, d, 0.012f, wood.With(tone), ends.With(tone), seed++);
+                m.Slat(w, h, d, 0.012f, wood.With(tone), ends.With(tone), seed++, 0.52f);
                 m.Pop();
             }
 
@@ -345,7 +356,7 @@ namespace Bloomlings.Playtest.Preview
                 Board(((i & 1) == 0 ? -1f : 1f) * ((W / 2f) - T - (Post / 2f)), -0.01f, ((i & 2) == 0 ? -1f : 1f) * ((D / 2f) - T - (Post / 2f)), Post, H - 0.02f, Post, 0.9f);
             }
 
-            m.Push().At(0f, (-H / 2f) + 0.03f, 0f).Box(W - (2f * T), 0.05f, D - (2f * T), 0.01f, wood.With(SlingshotPhysicsMatcaps.Tone(Rgba.White, 0.7f)));
+            m.Push().At(0f, (-H / 2f) + 0.03f, 0f).Slat(W - (2f * T), 0.05f, D - (2f * T), 0.01f, wood.With(SlingshotPhysicsMatcaps.Tone(Rgba.White, 0.7f)), wood, 40, 0.52f);
             m.Pop();
             const int Rows = 3;
             const float High = 0.27f;
@@ -360,11 +371,11 @@ namespace Bloomlings.Playtest.Preview
             }
 
             // Apples heaped in it.
-            float[] at = { -0.27f, 0.23f, -0.2f, 0.02f, 0.25f, -0.24f, 0.29f, 0.22f, -0.18f, -0.15f, 0.26f, 0.12f, 0.16f, 0.27f, 0.1f, -0.3f, 0.2f, 0.3f, 0.32f, 0.2f, 0.28f, 0f, 0.36f, 0f };
+            float[] at = { -0.26f, 0.21f, -0.2f, 0.09f, 0.22f, -0.23f, -0.2f, 0.22f, 0.23f, 0.26f, 0.21f, 0.18f, 0.01f, 0.32f, 0.02f };
             for (int i = 0; i < at.Length / 3; i++)
             {
                 m.Push().At(at[i * 3], at[(i * 3) + 1], at[(i * 3) + 2]).Turn(0.3f, 0.2f * i, 1f, 0.35f * (i - 3)).Turn(0f, 1f, 0f, i * 1.7f);
-                Apple(m, 0.155f, VolumePaint.Of(VolumeFamily.Fruit, CrateApple), 5);
+                Apple(m, 0.17f, VolumePaint.Of(VolumeFamily.Fruit, CrateApple), 4);
                 m.Pop();
             }
         }
@@ -429,22 +440,22 @@ namespace Bloomlings.Playtest.Preview
                 .Paint(new VolumePaint(VolumeFamily.Glaze, glaze)).Curve(0.252f, 0.262f, 0.276f, 0.29f, 3)
                 .Paint(lip).Curve(0.325f, 0.32f, 0.302f, 0.365f, 5).Curve(0.27f, 0.385f, 0.252f, 0.35f, 3)
                 .Paint(VolumePaint.Of(VolumeFamily.Glaze, HoneyIn, 0.4f, 4)).To(0.244f, 0.31f)
-                .Paint(VolumePaint.Of(VolumeFamily.Honey, HoneyTop)).To(0f, 0.32f), 36);
+                .Paint(VolumePaint.Of(VolumeFamily.Honey, HoneyTop)).To(0f, 0.32f), 28);
 
             // Its cord round the neck, and drips over the lip that stand off it.
             var rope = VolumePaint.Of(VolumeFamily.Wool, HoneyRope);
-            var ring = new float[21 * 3];
-            for (int i = 0; i <= 20; i++)
+            var ring = new float[17 * 3];
+            for (int i = 0; i <= 16; i++)
             {
-                float a = i * 2f * Pi / 20f;
+                float a = i * 2f * Pi / 16f;
                 (ring[i * 3], ring[(i * 3) + 1], ring[(i * 3) + 2]) = (0.272f * MathF.Sin(a), 0.252f, -0.272f * MathF.Cos(a));
             }
 
-            m.Tube(ring, 0.019f, 0.019f, rope, -1f, 7, 2, LoftEnd.None, LoftEnd.None);
+            m.Tube(ring, 0.019f, 0.019f, rope, -1f, 5, 1, LoftEnd.None, LoftEnd.None);
             for (int i = 0; i < 7; i++)
             {
                 float a = (i * 0.9f) + 0.3f, s = MathF.Sin(a), c = -MathF.Cos(a), low = 0.1f + (0.13f * VolumeModelBuilder.Rand(5, i));
-                m.Tube(new[] { 0.29f * s, 0.355f, 0.29f * c, 0.318f * s, 0.3f, 0.318f * c, 0.31f * s, 0.24f, 0.31f * c, (0.345f + (0.05f * (0.23f - low) * 4f)) * s, low, (0.345f + (0.05f * (0.23f - low) * 4f)) * c }, 0.03f, 0.036f, lip, 0.026f, 8, 3);
+                m.Tube(new[] { 0.29f * s, 0.355f, 0.29f * c, 0.318f * s, 0.3f, 0.318f * c, 0.31f * s, 0.24f, 0.31f * c, (0.345f + (0.05f * (0.23f - low) * 4f)) * s, low, (0.345f + (0.05f * (0.23f - low) * 4f)) * c }, 0.03f, 0.036f, lip, 0.026f, 6, 2, LoftEnd.None);
             }
 
             // The dipper, leaning.

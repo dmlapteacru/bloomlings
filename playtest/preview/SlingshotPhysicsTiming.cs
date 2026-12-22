@@ -12,8 +12,9 @@ namespace Bloomlings.Playtest.Preview
     /// The time Twig's Slingshot+ takes to draw its biggest table (<c>--slingshot-time [frames]</c>; the skins plan's P2
     /// measure): the table with the stage that has the most pieces, at rest, on a 1080 × 2340 page; per frame the kit's
     /// renderer (turn, cull, order and paint the solids into its draw list), the painter's recording of that list, and the
-    /// raster of the recording into pixels, at rest (solids drawn as the frame before are copied) and with every item moving.
-    /// It prints the medians and means in milliseconds, the list's meshes, vertices, indices and paths, and an estimate of the
+    /// raster of the recording into pixels, at rest (solids drawn as the frame before are copied) and with every item tumbling,
+    /// each about an axis of its own at 0.04 to 0.12 radians a frame while it drifts (a whole table coming down at once: more
+    /// than any shot does). It prints the medians, the means and the 95th of a hundred frames in milliseconds, the list's meshes, vertices, indices and paths, and an estimate of the
     /// APK painter's JNI calls.
     /// </summary>
     public static class SlingshotPhysicsTiming
@@ -88,6 +89,8 @@ namespace Bloomlings.Playtest.Preview
                 var paint = new List<double>();
                 var raster = new List<double>();
                 double first = 0.0;
+                var random = new Random(3);
+                (float X, float Y, float Z, float Speed)[] spins = items.Select(_ => ((float)random.NextDouble() - 0.5f, (float)random.NextDouble() - 0.5f, (float)random.NextDouble() - 0.5f, 0.04f + (0.08f * (float)random.NextDouble()))).ToArray();
                 VolumeDrawList list = renderer.List;
                 for (int f = -30; f < frames; f++)
                 {
@@ -95,10 +98,11 @@ namespace Bloomlings.Playtest.Preview
                     long t0 = Stopwatch.GetTimestamp();
                     renderer.Begin();
                     SlingshotPhysicsVolumeArt.AddTable(renderer);
-                    foreach (VolumeItem item in items)
+                    for (int i = 0; i < items.Count; i++)
                     {
-                        // Moving: every item turned a hair further on each frame, so nothing is drawn as the frame before.
-                        renderer.Add(moving ? new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation.After(PhysicsRotation.About(0f, 1f, 0f, ((f + 30) % 7) * 2e-3f)), item.Span, design: item.Design, id: item.Id, moving: true) : item);
+                        VolumeItem item = items[i];
+                        (float x, float y, float z, float speed) = spins[i];
+                        renderer.Add(moving ? new VolumeItem(item.Kind, item.X + (((i % 5) - 2) * 0.001f * Math.Max(0, f)), item.Y, item.Z, PhysicsRotation.About(x, y, z, (f + 30) * speed).After(item.Rotation), item.Span, design: item.Design, id: item.Id, moving: true) : item);
                     }
 
                     list = renderer.Build();
@@ -141,16 +145,19 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 int jni = (calls * 15) + pathPoints + (paths * 6);
-                Console.WriteLine($"slingshot+ {name} ({(moving ? "every item turning" : "at rest")}): {items.Count} items, {list.Count} commands, {calls} mesh calls ({vertices} vertices, {indices} indices), {paths} paths ({pathPoints} points), {renderer.Reused} solids reused, {renderer.Turned} forms turned, {renderer.Hidden} hidden");
-                Console.WriteLine($"  renderer  median {Median(build):0.000} ms  mean {build.Average():0.000} ms  (first frame {first:0.0} ms)");
+                Console.WriteLine($"slingshot+ {name} ({(moving ? "every item tumbling" : "at rest")}): {items.Count} items, {list.Count} commands, {calls} mesh calls ({vertices} vertices, {indices} indices), {paths} paths ({pathPoints} points), {renderer.Reused} solids reused, {renderer.Turned} forms turned");
+                Console.WriteLine($"  renderer  median {Median(build):0.000} ms  mean {build.Average():0.000} ms  p95 {High(build):0.000} ms  (first frame {first:0.0} ms)");
                 Console.WriteLine($"  painting  median {Median(paint):0.000} ms  mean {paint.Average():0.000} ms (recording the draw calls; at rest the kept drawing)");
                 Console.WriteLine($"  raster    median {Median(raster):0.000} ms (the recording into 1080 x 2340 pixels)");
-                Console.WriteLine($"  together  median {Median(build.Zip(paint, (a, b) => a + b).ToList()):0.000} ms renderer + painting");
+                Console.WriteLine($"  together  median {Median(build.Zip(paint, (a, b) => a + b).ToList()):0.000} ms  p95 {High(build.Zip(paint, (a, b) => a + b).ToList()):0.000} ms renderer + painting");
                 Console.WriteLine($"  on Android about {jni} JNI calls a frame (15 a mesh, one a path point, six a path){(moving ? "" : "; kept at rest: a few dozen")}");
             }
         }
 
         private static double Ms(long ticks) => ticks * 1000.0 / Stopwatch.Frequency;
+
+        /// <summary>What 95 of a hundred frames stay under.</summary>
+        private static double High(List<double> values) => values.OrderBy(v => v).ElementAt((int)(values.Count * 0.95));
 
         private static double Median(List<double> values)
         {
