@@ -1,0 +1,289 @@
+{
+ "format": "round-proof.v1",
+ "number": 48,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 43,
+    "atUs": 43100000
+   },
+   {
+    "type": "tap",
+    "pod": 40,
+    "atUs": 66425000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 78850000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 104150000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 130250000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 186000000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 233600000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 280800000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 326400000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 350300000
+   },
+   {
+    "type": "tap",
+    "pod": 31,
+    "atUs": 364975000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 383775000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 404475000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 437850000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 466800000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 491675000
+   },
+   {
+    "type": "tap",
+    "pod": 35,
+    "atUs": 524150000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 546550000
+   },
+   {
+    "type": "tap",
+    "pod": 38,
+    "atUs": 590275000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 627225000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 717225000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 751025000
+   },
+   {
+    "type": "tap",
+    "pod": 39,
+    "atUs": 777150000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 830000000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 851550000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 886800000
+   },
+   {
+    "type": "tap",
+    "pod": 32,
+    "atUs": 910800000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 946475000
+   },
+   {
+    "type": "tap",
+    "pod": 34,
+    "atUs": 971300000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 983075000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 999125000
+   },
+   {
+    "type": "tap",
+    "pod": 36,
+    "atUs": 1033400000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 1046625000
+   },
+   {
+    "type": "tap",
+    "pod": 30,
+    "atUs": 1071250000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 1127000000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 1150675000
+   },
+   {
+    "type": "tap",
+    "pod": 42,
+    "atUs": 1177050000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 1190575000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 1210475000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 1233025000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 63,
+  "share": 0.63,
+  "wilson95": [
+   0.532,
+   0.718
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.27,
+  "opening": null,
+  "hold": false,
+  "greedyLoses": false,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 43,
+     "revealAt": 1,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 13,
+     "revealAt": 7,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 14,
+     "revealAt": 38,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.61,
+   "tight": 0.95
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 166,
+   "share": 0.83,
+   "wilson95": [
+    0.772,
+    0.876
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 5,
+   "traps": 0,
+   "top": 0
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/events/valentine/report.md",
+  "notes": [
+   "event series valentine: the main game's calendar and introductions do not apply (the owner, 2026-12-10)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

@@ -1,0 +1,418 @@
+{
+ "format": "round-level.v1",
+ "number": 28,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "picture": {
+  "id": "P9252",
+  "version": 2
+ },
+ "board": {
+  "w": 43,
+  "h": 43,
+  "rowsBottomFirst": [
+   "#####################.#####################",
+   "#.........................................#",
+   "#.RRRRPPFRRFPWPWZZZZZZZZWPZZRRRPPPRRRPPPP.#",
+   "#.RRRPPPWWKWWWWWWWWWZWZWWWWWWKWWPWWRPPPPP.#",
+   "#.RRRWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWRRR.#",
+   "#.RZKWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWR.#",
+   "#.WWWWWWWWWWPFFRRRRRRRRRRRRRRPKKRRFFFWWWW.#",
+   "#.WWWWWWWWWWFRRRRRRRRRRRRRRRREKKRRRRRRPWW.#",
+   "#.WWWWFFFZZWFRRRRRRRRRRRRRRRRFFKKRRRRRKWW.#",
+   "#.WWWRRRRRVWFRRRRRRRRRRRRRRRRFFFKZRRRKWWW.#",
+   "#.WWWPPRRRRWFRRRRRRRRRRRRRRRRFFFKZZZZWWWW.#",
+   "#.WWWWPPPRRWPPPPKKKKKKKZZZZPPFFFZWWWWWWWW.#",
+   "#.WWWWWWRRRWPPPPKYYKKKPPPOYPPFFFZZOOOOOPK.#",
+   "#.WWWWWWWWWWWPFEEYYEEEEEEOYEEFFFOYYYYYYYO.#",
+   "#.PPPPPPWWWWWWVEEOYEEEEEEYYEFFFFPOYYYYYYP.#",
+   "#.VZZZKKKKWWWWREEEYOEEEEYYYEEEPFFZOYYYOMM.#",
+   "#.KZZWWWWKVVVKREEEEYYYYYYOEEEEPFFZVEYOVMG.#",
+   "#.KZWWWWWKVVVVREEEEEMZZMEEEEEEPFFZVOYYVVG.#",
+   "#.KZWWWWWZVVVVREEEEEKZZZEEEEEEPFFZVOYYVVV.#",
+   "#.KWWWWWWZVVVVREEEEZWWWWEEEEEEPFFZOYYYYOV.#",
+   "#.KWWWWWWZVVVVREEKEVWWWWEEEEEEPFFZYYYYYYV.#",
+   "#.KKWWWWWZVVVVREEEEEEEEEEEEEEEPFFZYYYYYYV.#",
+   "#.KKKZWZZVVVVVREEEEEEEEEPEEEEEFFFZVYYYVVV.#",
+   "#.VKKZZZZVVVVVREEEEEEZVEEPEEEFFFPZVPYFVVV.#",
+   "#.GMKKKZVVVVVVREEEEEEEEEEEEEEFFFFZVFYOVVV.#",
+   "#.GMMKKKVVEVVVRREEEEEEEEEEEEERKFFZEOYYVVV.#",
+   "#.GGGMKKEMGMVVRRFFFFFFFFFFFFFRRRFZOYYYOVV.#",
+   "#.MMGMMGGGGMVVKKKKKKKKKKKKKKKRRFZOYYYYYYV.#",
+   "#.EMMMMGGGGMVVVZRRRRRRRRRRRRRRRFZOYYYYYYV.#",
+   "#.RPEMGGGGGMMVVVVZZZZZZZZZZZZZZWWPVPWWVVV.#",
+   "#.RPFMGGGGGMMEVVVVVVVVVVVVVVVVKWWPVKWWVVV.#",
+   "#.YPPMMMGGMMKKKKVVVVVVVVVVVVVPPOOPPKWWPPV.#",
+   "#.RFKKKKKKMPKKKKKVVVVVVVVVPPPOYYYYPKWWOPP.#",
+   "#.RKKKKKKKPPPKKKKVVVVVVVVVPPPOYYYYOKWWOPP.#",
+   "#.FKKKKKKKKPPFFFKKKKVVVVVVPPPOYYYYOOYWOOP.#",
+   "#.KKKKKKKKKPEMGMKKKKKVVVVVPPPOOYYOOOYYOOP.#",
+   "#.KKKKKKKKKKMGGGKKKKKVVVVVPPPOOYOOOYYYOOP.#",
+   "#.KKKKPPRKKKMGGGMKKKKVVVVVVPPPPOOOOYYYOOP.#",
+   "#.RKKKPRKKKKMGGGKKKPVVVVVVVVVPPPPPOYYYOOP.#",
+   "#.MKKKRRKKKMMGMKKKZPVVVVVVVVVVVPPPPOYOOPP.#",
+   "#.MMVKKKKKGGMRPPPKZVVVVVVVVVVVVVVPPPYOPPP.#",
+   "#.........................................#",
+   "###########################################"
+  ],
+  "entries": [
+   21
+  ],
+  "hiddenCells": [
+   443,
+   444,
+   445,
+   446,
+   447,
+   448,
+   449,
+   450,
+   487,
+   488,
+   489,
+   490,
+   491,
+   492,
+   493,
+   530,
+   531,
+   532,
+   533,
+   534,
+   535,
+   536,
+   573,
+   574,
+   575,
+   576,
+   577,
+   578,
+   579,
+   616,
+   617,
+   618,
+   619,
+   620,
+   621,
+   622,
+   659,
+   660,
+   661,
+   662,
+   663,
+   664,
+   665,
+   702,
+   703,
+   704,
+   705,
+   706,
+   707,
+   708,
+   711,
+   712,
+   713,
+   714,
+   715,
+   716,
+   754,
+   755,
+   756,
+   757,
+   758,
+   759,
+   797,
+   798,
+   799,
+   800,
+   801,
+   802,
+   839,
+   840,
+   841,
+   842,
+   843,
+   844,
+   845,
+   882,
+   883,
+   884,
+   885,
+   886,
+   887,
+   888,
+   925,
+   926,
+   927,
+   928,
+   929,
+   930,
+   931,
+   969,
+   970,
+   971,
+   972,
+   973,
+   974,
+   1012,
+   1013,
+   1014,
+   1015,
+   1016,
+   1017,
+   1088,
+   1089,
+   1129,
+   1130,
+   1131,
+   1132,
+   1133,
+   1134,
+   1135,
+   1172,
+   1173,
+   1174,
+   1175,
+   1176,
+   1177,
+   1178,
+   1215,
+   1216,
+   1217,
+   1218,
+   1219,
+   1220,
+   1221,
+   1258,
+   1259,
+   1260,
+   1261,
+   1262,
+   1263,
+   1264,
+   1301,
+   1302,
+   1303,
+   1304,
+   1305,
+   1306,
+   1307,
+   1344,
+   1345,
+   1346,
+   1347,
+   1348,
+   1349,
+   1350,
+   1387,
+   1388,
+   1389,
+   1390,
+   1391,
+   1392,
+   1393
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "M",
+   "count": 23
+  },
+  {
+   "code": "M",
+   "count": 23
+  },
+  {
+   "code": "V",
+   "count": 52
+  },
+  {
+   "code": "V",
+   "count": 51
+  },
+  {
+   "code": "V",
+   "count": 51
+  },
+  {
+   "code": "V",
+   "count": 51
+  },
+  {
+   "code": "K",
+   "count": 60
+  },
+  {
+   "code": "K",
+   "count": 59
+  },
+  {
+   "code": "K",
+   "count": 59
+  },
+  {
+   "code": "G",
+   "count": 21
+  },
+  {
+   "code": "G",
+   "count": 21
+  },
+  {
+   "code": "R",
+   "count": 59
+  },
+  {
+   "code": "R",
+   "count": 59
+  },
+  {
+   "code": "R",
+   "count": 59
+  },
+  {
+   "code": "P",
+   "count": 47
+  },
+  {
+   "code": "P",
+   "count": 46
+  },
+  {
+   "code": "P",
+   "count": 46
+  },
+  {
+   "code": "Z",
+   "count": 28
+  },
+  {
+   "code": "Z",
+   "count": 28
+  },
+  {
+   "code": "Z",
+   "count": 28
+  },
+  {
+   "code": "Y",
+   "count": 36
+  },
+  {
+   "code": "Y",
+   "count": 36
+  },
+  {
+   "code": "Y",
+   "count": 36
+  },
+  {
+   "code": "O",
+   "count": 22
+  },
+  {
+   "code": "O",
+   "count": 22
+  },
+  {
+   "code": "O",
+   "count": 21
+  },
+  {
+   "code": "E",
+   "count": 52
+  },
+  {
+   "code": "E",
+   "count": 51
+  },
+  {
+   "code": "E",
+   "count": 51
+  },
+  {
+   "code": "F",
+   "count": 29
+  },
+  {
+   "code": "F",
+   "count": 29
+  },
+  {
+   "code": "F",
+   "count": 28
+  },
+  {
+   "code": "W",
+   "count": 60
+  },
+  {
+   "code": "W",
+   "count": 59
+  },
+  {
+   "code": "W",
+   "count": 59
+  },
+  {
+   "code": "W",
+   "count": 59
+  }
+ ],
+ "tray": [
+  [
+   5,
+   26,
+   8,
+   15,
+   18,
+   21,
+   12,
+   32,
+   23
+  ],
+  [
+   28,
+   4,
+   16,
+   2,
+   31,
+   25,
+   20,
+   9,
+   14
+  ],
+  [
+   27,
+   13,
+   35,
+   7,
+   17,
+   11,
+   33,
+   34,
+   0
+  ],
+  [
+   22,
+   19,
+   1,
+   10,
+   29,
+   30,
+   24,
+   6,
+   3
+  ]
+ ],
+ "mechanics": [
+  "cells"
+ ],
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

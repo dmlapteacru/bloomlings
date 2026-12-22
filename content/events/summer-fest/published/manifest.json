@@ -2,9 +2,9 @@
   "contentVersion": 1,
   "engine": {
     "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e",
-    "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
-    "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
-    "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002"
+    "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+    "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+    "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec"
   },
   "format": "round-content-manifest.v1",
   "levels": [
@@ -13,8 +13,8 @@
       "definitionVersion": 1,
       "number": 1,
       "picture": {
-        "id": "P9001",
-        "version": 1
+        "id": "P9105",
+        "version": 2
       }
     },
     {
@@ -22,8 +22,8 @@
       "definitionVersion": 1,
       "number": 2,
       "picture": {
-        "id": "P9002",
-        "version": 1
+        "id": "P9119",
+        "version": 2
       }
     },
     {
@@ -31,8 +31,8 @@
       "definitionVersion": 1,
       "number": 3,
       "picture": {
-        "id": "P9004",
-        "version": 1
+        "id": "P9103",
+        "version": 2
       }
     },
     {
@@ -40,8 +40,8 @@
       "definitionVersion": 1,
       "number": 4,
       "picture": {
-        "id": "P9122",
-        "version": 1
+        "id": "P9003",
+        "version": 2
       }
     },
     {
@@ -49,8 +49,8 @@
       "definitionVersion": 1,
       "number": 5,
       "picture": {
-        "id": "P9006",
-        "version": 1
+        "id": "P9101",
+        "version": 2
       }
     },
     {
@@ -58,8 +58,8 @@
       "definitionVersion": 1,
       "number": 6,
       "picture": {
-        "id": "P9005",
-        "version": 1
+        "id": "P9007",
+        "version": 2
       }
     },
     {
@@ -68,7 +68,7 @@
       "number": 7,
       "picture": {
         "id": "P9104",
-        "version": 1
+        "version": 2
       }
     },
     {
@@ -76,8 +76,8 @@
       "definitionVersion": 1,
       "number": 8,
       "picture": {
-        "id": "P9003",
-        "version": 1
+        "id": "P9102",
+        "version": 2
       }
     },
     {
@@ -85,8 +85,8 @@
       "definitionVersion": 1,
       "number": 9,
       "picture": {
-        "id": "P9121",
-        "version": 1
+        "id": "P9001",
+        "version": 2
       }
     },
     {
@@ -94,8 +94,8 @@
       "definitionVersion": 1,
       "number": 10,
       "picture": {
-        "id": "P9007",
-        "version": 1
+        "id": "P9004",
+        "version": 2
       }
     },
     {
@@ -103,8 +103,8 @@
       "definitionVersion": 1,
       "number": 11,
       "picture": {
-        "id": "P9008",
-        "version": 1
+        "id": "P9002",
+        "version": 2
       }
     },
     {
@@ -112,8 +112,8 @@
       "definitionVersion": 1,
       "number": 12,
       "picture": {
-        "id": "P9126",
-        "version": 1
+        "id": "P9111",
+        "version": 2
       }
     },
     {
@@ -121,8 +121,8 @@
       "definitionVersion": 1,
       "number": 13,
       "picture": {
-        "id": "P9009",
-        "version": 1
+        "id": "P9113",
+        "version": 2
       }
     },
     {
@@ -130,8 +130,8 @@
       "definitionVersion": 1,
       "number": 14,
       "picture": {
-        "id": "P9125",
-        "version": 1
+        "id": "P9012",
+        "version": 2
       }
     },
     {
@@ -139,8 +139,8 @@
       "definitionVersion": 1,
       "number": 15,
       "picture": {
-        "id": "P9010",
-        "version": 1
+        "id": "P9112",
+        "version": 2
       }
     },
     {
@@ -148,8 +148,8 @@
       "definitionVersion": 1,
       "number": 16,
       "picture": {
-        "id": "P9107",
-        "version": 1
+        "id": "P9011",
+        "version": 2
       }
     },
     {
@@ -157,8 +157,8 @@
       "definitionVersion": 1,
       "number": 17,
       "picture": {
-        "id": "P9124",
-        "version": 1
+        "id": "P9107",
+        "version": 2
       }
     },
     {
@@ -166,8 +166,8 @@
       "definitionVersion": 1,
       "number": 18,
       "picture": {
-        "id": "P9011",
-        "version": 1
+        "id": "P9010",
+        "version": 2
       }
     },
     {
@@ -175,8 +175,8 @@
       "definitionVersion": 1,
       "number": 19,
       "picture": {
-        "id": "P9128",
-        "version": 1
+        "id": "P9106",
+        "version": 2
       }
     },
     {
@@ -184,8 +184,8 @@
       "definitionVersion": 1,
       "number": 20,
       "picture": {
-        "id": "P9013",
-        "version": 1
+        "id": "P9108",
+        "version": 2
       }
     },
     {
@@ -193,8 +193,8 @@
       "definitionVersion": 1,
       "number": 21,
       "picture": {
-        "id": "P9012",
-        "version": 1
+        "id": "P9114",
+        "version": 2
       }
     },
     {
@@ -202,8 +202,8 @@
       "definitionVersion": 1,
       "number": 22,
       "picture": {
-        "id": "P9127",
-        "version": 1
+        "id": "P9017",
+        "version": 2
       }
     },
     {
@@ -211,8 +211,8 @@
       "definitionVersion": 1,
       "number": 23,
       "picture": {
-        "id": "P9110",
-        "version": 1
+        "id": "P9125",
+        "version": 2
       }
     },
     {
@@ -220,8 +220,8 @@
       "definitionVersion": 1,
       "number": 24,
       "picture": {
-        "id": "P9133",
-        "version": 1
+        "id": "P9015",
+        "version": 2
       }
     },
     {
@@ -229,8 +229,8 @@
       "definitionVersion": 1,
       "number": 25,
       "picture": {
-        "id": "P9017",
-        "version": 1
+        "id": "P9005",
+        "version": 2
       }
     },
     {
@@ -238,8 +238,8 @@
       "definitionVersion": 1,
       "number": 26,
       "picture": {
-        "id": "P9014",
-        "version": 1
+        "id": "P9016",
+        "version": 2
       }
     },
     {
@@ -247,8 +247,8 @@
       "definitionVersion": 1,
       "number": 27,
       "picture": {
-        "id": "P9129",
-        "version": 1
+        "id": "P9110",
+        "version": 2
       }
     },
     {
@@ -256,8 +256,8 @@
       "definitionVersion": 1,
       "number": 28,
       "picture": {
-        "id": "P9015",
-        "version": 1
+        "id": "P9018",
+        "version": 2
       }
     },
     {
@@ -265,8 +265,8 @@
       "definitionVersion": 1,
       "number": 29,
       "picture": {
-        "id": "P9132",
-        "version": 1
+        "id": "P9009",
+        "version": 2
       }
     },
     {
@@ -274,8 +274,8 @@
       "definitionVersion": 1,
       "number": 30,
       "picture": {
-        "id": "P9018",
-        "version": 1
+        "id": "P9006",
+        "version": 2
       }
     },
     {
@@ -283,8 +283,8 @@
       "definitionVersion": 1,
       "number": 31,
       "picture": {
-        "id": "P9115",
-        "version": 1
+        "id": "P9130",
+        "version": 2
       }
     },
     {
@@ -292,8 +292,8 @@
       "definitionVersion": 1,
       "number": 32,
       "picture": {
-        "id": "P9131",
-        "version": 1
+        "id": "P9019",
+        "version": 2
       }
     },
     {
@@ -301,8 +301,8 @@
       "definitionVersion": 1,
       "number": 33,
       "picture": {
-        "id": "P9016",
-        "version": 1
+        "id": "P9115",
+        "version": 2
       }
     },
     {
@@ -310,8 +310,8 @@
       "definitionVersion": 1,
       "number": 34,
       "picture": {
-        "id": "P9019",
-        "version": 1
+        "id": "P9013",
+        "version": 2
       }
     },
     {
@@ -319,8 +319,8 @@
       "definitionVersion": 1,
       "number": 35,
       "picture": {
-        "id": "P9123",
-        "version": 1
+        "id": "P9008",
+        "version": 2
       }
     },
     {
@@ -328,8 +328,8 @@
       "definitionVersion": 1,
       "number": 36,
       "picture": {
-        "id": "P9130",
-        "version": 1
+        "id": "P9139",
+        "version": 2
       }
     },
     {
@@ -337,8 +337,8 @@
       "definitionVersion": 1,
       "number": 37,
       "picture": {
-        "id": "P9020",
-        "version": 1
+        "id": "P9122",
+        "version": 2
       }
     },
     {
@@ -346,8 +346,8 @@
       "definitionVersion": 1,
       "number": 38,
       "picture": {
-        "id": "P9134",
-        "version": 1
+        "id": "P9144",
+        "version": 2
       }
     },
     {
@@ -355,8 +355,8 @@
       "definitionVersion": 1,
       "number": 39,
       "picture": {
-        "id": "P9116",
-        "version": 1
+        "id": "P9142",
+        "version": 2
       }
     },
     {
@@ -364,8 +364,8 @@
       "definitionVersion": 1,
       "number": 40,
       "picture": {
-        "id": "P9101",
-        "version": 1
+        "id": "P9109",
+        "version": 2
       }
     },
     {
@@ -373,8 +373,8 @@
       "definitionVersion": 1,
       "number": 41,
       "picture": {
-        "id": "P9139",
-        "version": 1
+        "id": "P9116",
+        "version": 2
       }
     },
     {
@@ -382,8 +382,8 @@
       "definitionVersion": 1,
       "number": 42,
       "picture": {
-        "id": "P9102",
-        "version": 1
+        "id": "P9129",
+        "version": 2
       }
     },
     {
@@ -391,8 +391,8 @@
       "definitionVersion": 1,
       "number": 43,
       "picture": {
-        "id": "P9138",
-        "version": 1
+        "id": "P9132",
+        "version": 2
       }
     },
     {
@@ -400,8 +400,8 @@
       "definitionVersion": 1,
       "number": 44,
       "picture": {
-        "id": "P9103",
-        "version": 1
+        "id": "P9121",
+        "version": 2
       }
     },
     {
@@ -409,8 +409,8 @@
       "definitionVersion": 1,
       "number": 45,
       "picture": {
-        "id": "P9105",
-        "version": 1
+        "id": "P9127",
+        "version": 2
       }
     },
     {
@@ -418,8 +418,8 @@
       "definitionVersion": 1,
       "number": 46,
       "picture": {
-        "id": "P9142",
-        "version": 1
+        "id": "P9145",
+        "version": 2
       }
     },
     {
@@ -427,8 +427,8 @@
       "definitionVersion": 1,
       "number": 47,
       "picture": {
-        "id": "P9117",
-        "version": 1
+        "id": "P9140",
+        "version": 2
       }
     },
     {
@@ -436,8 +436,8 @@
       "definitionVersion": 1,
       "number": 48,
       "picture": {
-        "id": "P9136",
-        "version": 1
+        "id": "P9133",
+        "version": 2
       }
     },
     {
@@ -445,8 +445,8 @@
       "definitionVersion": 1,
       "number": 49,
       "picture": {
-        "id": "P9106",
-        "version": 1
+        "id": "P9014",
+        "version": 2
       }
     },
     {
@@ -454,8 +454,8 @@
       "definitionVersion": 1,
       "number": 50,
       "picture": {
-        "id": "P9108",
-        "version": 1
+        "id": "P9117",
+        "version": 2
       }
     },
     {
@@ -463,8 +463,8 @@
       "definitionVersion": 1,
       "number": 51,
       "picture": {
-        "id": "P9144",
-        "version": 1
+        "id": "P9118",
+        "version": 2
       }
     },
     {
@@ -472,8 +472,8 @@
       "definitionVersion": 1,
       "number": 52,
       "picture": {
-        "id": "P9109",
-        "version": 1
+        "id": "P9137",
+        "version": 2
       }
     },
     {
@@ -481,8 +481,8 @@
       "definitionVersion": 1,
       "number": 53,
       "picture": {
-        "id": "P9137",
-        "version": 1
+        "id": "P9141",
+        "version": 2
       }
     },
     {
@@ -490,17 +490,17 @@
       "definitionVersion": 1,
       "number": 54,
       "picture": {
-        "id": "P9111",
-        "version": 1
+        "id": "P9138",
+        "version": 2
       }
     },
     {
-      "class": "Hard",
+      "class": "Normal",
       "definitionVersion": 1,
       "number": 55,
       "picture": {
-        "id": "P9112",
-        "version": 1
+        "id": "P9124",
+        "version": 2
       }
     },
     {
@@ -508,8 +508,8 @@
       "definitionVersion": 1,
       "number": 56,
       "picture": {
-        "id": "P9118",
-        "version": 1
+        "id": "P9131",
+        "version": 2
       }
     },
     {
@@ -517,8 +517,8 @@
       "definitionVersion": 1,
       "number": 57,
       "picture": {
-        "id": "P9113",
-        "version": 1
+        "id": "P9126",
+        "version": 2
       }
     },
     {
@@ -526,8 +526,8 @@
       "definitionVersion": 1,
       "number": 58,
       "picture": {
-        "id": "P9141",
-        "version": 1
+        "id": "P9143",
+        "version": 2
       }
     },
     {
@@ -535,8 +535,8 @@
       "definitionVersion": 1,
       "number": 59,
       "picture": {
-        "id": "P9114",
-        "version": 1
+        "id": "P9120",
+        "version": 2
       }
     },
     {
@@ -544,8 +544,8 @@
       "definitionVersion": 1,
       "number": 60,
       "picture": {
-        "id": "P9120",
-        "version": 1
+        "id": "P9020",
+        "version": 2
       }
     },
     {
@@ -553,8 +553,8 @@
       "definitionVersion": 1,
       "number": 61,
       "picture": {
-        "id": "P9140",
-        "version": 1
+        "id": "P9136",
+        "version": 2
       }
     },
     {
@@ -562,8 +562,8 @@
       "definitionVersion": 1,
       "number": 62,
       "picture": {
-        "id": "P9119",
-        "version": 1
+        "id": "P9123",
+        "version": 2
       }
     },
     {
@@ -571,8 +571,8 @@
       "definitionVersion": 1,
       "number": 63,
       "picture": {
-        "id": "P9143",
-        "version": 1
+        "id": "P9134",
+        "version": 2
       }
     },
     {
@@ -580,284 +580,284 @@
       "definitionVersion": 1,
       "number": 64,
       "picture": {
-        "id": "P9145",
-        "version": 1
+        "id": "P9128",
+        "version": 2
       }
     }
   ],
   "packs": [
     {
-      "bytes": 48096,
+      "bytes": 40048,
       "id": "round_levels_0001_0064",
       "kind": "levels",
       "levelRange": [1, 64],
       "path": "levels/round_levels_0001_0064.jsonl.gz",
-      "sha256": "4aca25ed659f982c5a430fe4f19cc2bc94b2579078ad1bd40172fd3619fc3ce9"
+      "sha256": "fd69d1974f20c03c65ac4321826f09aec1448cdffb0fa71c865ff2aa84476eec"
     },
     {
-      "bytes": 32602,
+      "bytes": 25631,
       "id": "round_pictures",
       "kind": "pictures",
       "path": "pictures/round_pictures.jsonl.gz",
-      "sha256": "a84599c3a4b2e717b213407a5bd8de9d2a11d54af6ee2a93f737da82fc25082c"
+      "sha256": "284ecd4829c595d9834ed4b640dd8d6e9b48f985017367cf49a0889e98bea798"
     }
   ],
   "pictures": [
     {
       "id": "P9001",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9002",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9003",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9004",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9005",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9006",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9007",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9008",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9009",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9010",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9011",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9012",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9013",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9014",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9015",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9016",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9017",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9018",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9019",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9020",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9101",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9102",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9103",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9104",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9105",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9106",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9107",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9108",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9109",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9110",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9111",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9112",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9113",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9114",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9115",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9116",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9117",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9118",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9119",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9120",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9121",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9122",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9123",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9124",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9125",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9126",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9127",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9128",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9129",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9130",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9131",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9132",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9133",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9134",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9136",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9137",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9138",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9139",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9140",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9141",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9142",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9143",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9144",
-      "version": 1
+      "version": 2
     },
     {
       "id": "P9145",
-      "version": 1
+      "version": 2
     }
   ]
 }

@@ -1,0 +1,244 @@
+{
+ "format": "round-proof.v1",
+ "number": 59,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 42625000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 64475000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 64475000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 64475000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 87625000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 102350000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 115825000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 136950000
+   },
+   {
+    "type": "tap",
+    "pod": 30,
+    "atUs": 155625000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 164650000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 189875000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 205175000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 241450000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 241450000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 263425000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 285950000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 311525000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 329575000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 365075000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 375600000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 392425000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 418800000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 439575000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 448350000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 458875000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 479750000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 492900000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 503900000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 526150000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 543500000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 562700000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 253,
+  "share": 0.633,
+  "wilson95": [
+   0.584,
+   0.678
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.06,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 6,
+     "revealAt": 1,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 1,
+     "revealAt": 22,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 5,
+     "revealAt": 25,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.23,
+   "tight": 0.96
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 131,
+   "share": 0.655,
+   "wilson95": [
+    0.587,
+    0.717
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/events/summer-fest/report.md",
+  "notes": [
+   "event series summer-fest: the main game's calendar and introductions do not apply (the owner, 2026-12-10)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

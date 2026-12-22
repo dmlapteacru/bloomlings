@@ -1,0 +1,267 @@
+{
+ "format": "round-proof.v1",
+ "number": 23,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 41,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 14525000
+   },
+   {
+    "type": "tap",
+    "pod": 35,
+    "atUs": 90125000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 108325000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 175900000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 217025000
+   },
+   {
+    "type": "tap",
+    "pod": 30,
+    "atUs": 250550000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 283700000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 306275000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 332775000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 391700000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 422875000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 456025000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 496200000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 543450000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 585125000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 613100000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 642650000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 732200000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 751775000
+   },
+   {
+    "type": "tap",
+    "pod": 42,
+    "atUs": 971275000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 986500000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 1017750000
+   },
+   {
+    "type": "tap",
+    "pod": 44,
+    "atUs": 1068550000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 1084650000
+   },
+   {
+    "type": "tap",
+    "pod": 36,
+    "atUs": 1104750000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 1123825000
+   },
+   {
+    "type": "tap",
+    "pod": 40,
+    "atUs": 1139775000
+   },
+   {
+    "type": "tap",
+    "pod": 43,
+    "atUs": 1157175000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 1184050000
+   },
+   {
+    "type": "tap",
+    "pod": 37,
+    "atUs": 1201125000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 1221075000
+   },
+   {
+    "type": "tap",
+    "pod": 31,
+    "atUs": 1252675000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 1277275000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 1325425000
+   },
+   {
+    "type": "tap",
+    "pod": 38,
+    "atUs": 1340425000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 1361175000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 1409675000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 1439550000
+   },
+   {
+    "type": "tap",
+    "pod": 39,
+    "atUs": 1456500000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 1480050000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 70,
+  "share": 0.7,
+  "wilson95": [
+   0.604,
+   0.781
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.35,
+  "opening": null,
+  "hold": false,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.82,
+   "tight": 0.96
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 120,
+   "share": 0.6,
+   "wilson95": [
+    0.531,
+    0.665
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 5,
+   "traps": 0,
+   "top": 0
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/events/easter/report.md",
+  "notes": [
+   "event series easter: the main game's calendar and introductions do not apply (the owner, 2026-12-10)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

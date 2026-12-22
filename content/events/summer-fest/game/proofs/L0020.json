@@ -1,0 +1,289 @@
+{
+ "format": "round-proof.v1",
+ "number": 20,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 18900000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 29000000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 49550000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 84250000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 126275000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 159425000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 174325000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 248150000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 259750000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 281450000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 303300000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 320625000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 357650000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 376575000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 414125000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 432975000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 448400000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 474125000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 478900000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 493525000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 499700000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 521025000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 101,
+  "share": 0.253,
+  "wilson95": [
+   0.212,
+   0.297
+  ],
+  "classOfShare": "Hard",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.2,
+  "opening": {
+   "first": {
+    "openings": 4,
+    "wins": 0
+   },
+   "three": {
+    "openings": 63,
+    "wins": 3,
+    "share": 0.05
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 15,
+     "revealAt": 1,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 18,
+     "revealAt": 9,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.31,
+   "tight": 0.87
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 14,
+   "share": 0.07,
+   "wilson95": [
+    0.042,
+    0.114
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 0,
+     "depth": 3,
+     "behind": 4,
+     "key": 791,
+     "atW": 0.486,
+     "command": 13,
+     "waitMs": 277250
+    },
+    {
+     "latch": 1,
+     "column": 1,
+     "depth": 2,
+     "behind": 4,
+     "key": 681,
+     "atW": 0.488,
+     "command": 14,
+     "waitMs": 201400
+    },
+    {
+     "latch": 2,
+     "column": 2,
+     "depth": 3,
+     "behind": 3,
+     "key": 241,
+     "atW": 0.312,
+     "command": 11,
+     "waitMs": 0
+    }
+   ],
+   "maxBlocked": 2,
+   "limit": 2,
+   "lastOpenAtW": 0.488,
+   "waits": true,
+   "randomOverLimit": 0.57,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "в 17 из 30 случайных партий засовы перекрывали больше 2 колонок сразу (§8)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "K",
+     "name": "Румянец",
+     "from": "S",
+     "cells": 3,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 17,
+       "count": 3,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 3,
+   "pressure": {
+    "with": 1.31,
+    "without": 0.96
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/events/summer-fest/report.md",
+  "notes": [
+   "event series summer-fest: the main game's calendar and introductions do not apply (the owner, 2026-12-10)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "format": "round-proof.v1",
+ "number": 39,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 40,
+    "atUs": 74600000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 95125000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 120350000
+   },
+   {
+    "type": "tap",
+    "pod": 33,
+    "atUs": 147700000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 170825000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 193650000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 224150000
+   },
+   {
+    "type": "tap",
+    "pod": 35,
+    "atUs": 250950000
+   },
+   {
+    "type": "tap",
+    "pod": 38,
+    "atUs": 269925000
+   },
+   {
+    "type": "tap",
+    "pod": 37,
+    "atUs": 288375000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 408025000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 428225000
+   },
+   {
+    "type": "tap",
+    "pod": 36,
+    "atUs": 455575000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 553700000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 579125000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 607650000
+   },
+   {
+    "type": "tap",
+    "pod": 32,
+    "atUs": 638125000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 657875000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 701625000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 727350000
+   },
+   {
+    "type": "tap",
+    "pod": 30,
+    "atUs": 736800000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 765975000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 781250000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 797475000
+   },
+   {
+    "type": "tap",
+    "pod": 39,
+    "atUs": 815875000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 844125000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 871225000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 900700000
+   },
+   {
+    "type": "tap",
+    "pod": 31,
+    "atUs": 934525000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 955650000
+   },
+   {
+    "type": "tap",
+    "pod": 34,
+    "atUs": 979375000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 1021400000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 1046900000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 1072750000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 1105000000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 1130675000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 1161450000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 1186300000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 1209375000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 1231725000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 1254325000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 65,
+  "share": 0.65,
+  "wilson95": [
+   0.553,
+   0.736
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.04,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.72,
+   "tight": 0.97
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 143,
+   "share": 0.715,
+   "wilson95": [
+    0.649,
+    0.773
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/events/valentine/report.md",
+  "notes": [
+   "event series valentine: the main game's calendar and introductions do not apply (the owner, 2026-12-10)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

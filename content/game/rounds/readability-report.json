@@ -5,10 +5,10 @@
       "a": "G",
       "b": "P",
       "deltaE2000": {
-        "deuteranopia": 18.57,
-        "normal": 68.86,
-        "protanopia": 35.24,
-        "tritanopia": 57.06
+        "deuteranopia": 12.72,
+        "normal": 72.74,
+        "protanopia": 31.37,
+        "tritanopia": 62.43
       },
       "mergesSimulated": false,
       "names": "Лист / Лепесток",
@@ -18,10 +18,10 @@
       "a": "G",
       "b": "B",
       "deltaE2000": {
-        "deuteranopia": 45.96,
-        "normal": 43.93,
-        "protanopia": 44.83,
-        "tritanopia": 9.45
+        "deuteranopia": 45.41,
+        "normal": 43.89,
+        "protanopia": 44.73,
+        "tritanopia": 7.75
       },
       "mergesSimulated": true,
       "names": "Лист / Вода",
@@ -31,10 +31,10 @@
       "a": "G",
       "b": "A",
       "deltaE2000": {
-        "deuteranopia": 17.09,
-        "normal": 47.16,
-        "protanopia": 26.41,
-        "tritanopia": 54.54
+        "deuteranopia": 16.19,
+        "normal": 47,
+        "protanopia": 25.31,
+        "tritanopia": 56.61
       },
       "mergesSimulated": false,
       "names": "Лист / Янтарь",
@@ -44,10 +44,10 @@
       "a": "G",
       "b": "C",
       "deltaE2000": {
-        "deuteranopia": 18.96,
-        "normal": 26.69,
-        "protanopia": 19.07,
-        "tritanopia": 39.2
+        "deuteranopia": 22.63,
+        "normal": 28.81,
+        "protanopia": 21.34,
+        "tritanopia": 36.63
       },
       "mergesSimulated": false,
       "names": "Лист / Жемчуг",
@@ -57,10 +57,10 @@
       "a": "G",
       "b": "D",
       "deltaE2000": {
-        "deuteranopia": 46.9,
-        "normal": 47.32,
-        "protanopia": 47.83,
-        "tritanopia": 40.63
+        "deuteranopia": 40.38,
+        "normal": 42.22,
+        "protanopia": 43.21,
+        "tritanopia": 37.3
       },
       "mergesSimulated": false,
       "names": "Лист / Земля",
@@ -70,10 +70,10 @@
       "a": "G",
       "b": "V",
       "deltaE2000": {
-        "deuteranopia": 55,
-        "normal": 58.22,
-        "protanopia": 60.03,
-        "tritanopia": 42.39
+        "deuteranopia": 54.34,
+        "normal": 57.96,
+        "protanopia": 59.65,
+        "tritanopia": 42.75
       },
       "mergesSimulated": false,
       "names": "Лист / Слива",
@@ -83,10 +83,10 @@
       "a": "G",
       "b": "Y",
       "deltaE2000": {
-        "deuteranopia": 13.08,
-        "normal": 28.31,
-        "protanopia": 7.61,
-        "tritanopia": 43.75
+        "deuteranopia": 14.23,
+        "normal": 31.75,
+        "protanopia": 8.13,
+        "tritanopia": 48.23
       },
       "mergesSimulated": true,
       "names": "Лист / Солнце",
@@ -96,10 +96,10 @@
       "a": "G",
       "b": "O",
       "deltaE2000": {
-        "deuteranopia": 4.28,
-        "normal": 46.41,
-        "protanopia": 7.82,
-        "tritanopia": 55.27
+        "deuteranopia": 9.86,
+        "normal": 51.94,
+        "protanopia": 7.8,
+        "tritanopia": 59.95
       },
       "mergesSimulated": true,
       "names": "Лист / Тыква",
@@ -109,10 +109,10 @@
       "a": "G",
       "b": "L",
       "deltaE2000": {
-        "deuteranopia": 14.35,
-        "normal": 16.05,
-        "protanopia": 12.16,
-        "tritanopia": 20.76
+        "deuteranopia": 18.98,
+        "normal": 20.32,
+        "protanopia": 16.69,
+        "tritanopia": 20.92
       },
       "mergesSimulated": false,
       "names": "Лист / Лайм",
@@ -122,10 +122,10 @@
       "a": "G",
       "b": "M",
       "deltaE2000": {
-        "deuteranopia": 23.91,
-        "normal": 23.26,
-        "protanopia": 22.96,
-        "tritanopia": 21.06
+        "deuteranopia": 21.81,
+        "normal": 21.39,
+        "protanopia": 21.24,
+        "tritanopia": 20.32
       },
       "mergesSimulated": false,
       "names": "Лист / Мох",
@@ -135,10 +135,10 @@
       "a": "G",
       "b": "R",
       "deltaE2000": {
-        "deuteranopia": 13.4,
-        "normal": 71.74,
-        "protanopia": 33.58,
-        "tritanopia": 63.62
+        "deuteranopia": 12.85,
+        "normal": 72.98,
+        "protanopia": 34.15,
+        "tritanopia": 64.33
       },
       "mergesSimulated": false,
       "names": "Лист / Ягода",
@@ -148,10 +148,10 @@
       "a": "G",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 25.49,
-        "normal": 53.37,
-        "protanopia": 32.04,
-        "tritanopia": 46.03
+        "deuteranopia": 29.91,
+        "normal": 59.78,
+        "protanopia": 36.31,
+        "tritanopia": 48.4
       },
       "mergesSimulated": false,
       "names": "Лист / Румянец",
@@ -161,10 +161,10 @@
       "a": "G",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 61.15,
-        "normal": 62.81,
-        "protanopia": 60.82,
-        "tritanopia": 29.03
+        "deuteranopia": 57.7,
+        "normal": 59.1,
+        "protanopia": 57.32,
+        "tritanopia": 24.78
       },
       "mergesSimulated": false,
       "names": "Лист / Глубина",
@@ -174,10 +174,10 @@
       "a": "G",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 40.25,
-        "normal": 39.2,
-        "protanopia": 39.92,
-        "tritanopia": 14.27
+        "deuteranopia": 39.85,
+        "normal": 37.57,
+        "protanopia": 38.78,
+        "tritanopia": 18.57
       },
       "mergesSimulated": false,
       "names": "Лист / Небо",
@@ -187,10 +187,10 @@
       "a": "G",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 37.87,
-        "normal": 57.34,
-        "protanopia": 46.12,
-        "tritanopia": 61.17
+        "deuteranopia": 37.39,
+        "normal": 58.22,
+        "protanopia": 45.42,
+        "tritanopia": 61.92
       },
       "mergesSimulated": false,
       "names": "Лист / Кора",
@@ -200,10 +200,10 @@
       "a": "G",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 23.28,
-        "normal": 20.78,
-        "protanopia": 20.35,
-        "tritanopia": 8.09
+        "deuteranopia": 27.47,
+        "normal": 21.44,
+        "protanopia": 21.88,
+        "tritanopia": 5.27
       },
       "mergesSimulated": true,
       "names": "Лист / Мята",
@@ -213,10 +213,10 @@
       "a": "G",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 11.48,
-        "normal": 18.8,
-        "protanopia": 14.42,
-        "tritanopia": 28.97
+        "deuteranopia": 11.07,
+        "normal": 21.29,
+        "protanopia": 13.81,
+        "tritanopia": 32.51
       },
       "mergesSimulated": false,
       "names": "Лист / Олива",
@@ -226,10 +226,10 @@
       "a": "G",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 41.33,
-        "normal": 84.24,
-        "protanopia": 58.08,
-        "tritanopia": 63.16
+        "deuteranopia": 41.19,
+        "normal": 88.09,
+        "protanopia": 59.09,
+        "tritanopia": 67.99
       },
       "mergesSimulated": false,
       "names": "Лист / Фуксия",
@@ -239,10 +239,10 @@
       "a": "G",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 46.46,
-        "normal": 49.96,
-        "protanopia": 50.48,
-        "tritanopia": 27.19
+        "deuteranopia": 45.64,
+        "normal": 49.16,
+        "protanopia": 49.66,
+        "tritanopia": 24.62
       },
       "mergesSimulated": false,
       "names": "Лист / Лаванда",
@@ -252,10 +252,10 @@
       "a": "G",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 29.81,
-        "normal": 33.32,
-        "protanopia": 32.25,
-        "tritanopia": 18.23
+        "deuteranopia": 25.82,
+        "normal": 30.84,
+        "protanopia": 29.36,
+        "tritanopia": 22.87
       },
       "mergesSimulated": false,
       "names": "Лист / Туман",
@@ -265,10 +265,10 @@
       "a": "G",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 32.75,
-        "normal": 35.43,
-        "protanopia": 33.78,
-        "tritanopia": 26.57
+        "deuteranopia": 33.54,
+        "normal": 36.88,
+        "protanopia": 34.39,
+        "tritanopia": 31.1
       },
       "mergesSimulated": false,
       "names": "Лист / Снег",
@@ -278,10 +278,10 @@
       "a": "G",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 10.48,
-        "normal": 33.77,
-        "protanopia": 13.44,
-        "tritanopia": 44.51
+        "deuteranopia": 12.89,
+        "normal": 36.45,
+        "protanopia": 15.25,
+        "tritanopia": 45.18
       },
       "mergesSimulated": false,
       "names": "Лист / Песок",
@@ -291,10 +291,10 @@
       "a": "G",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 57.7,
-        "normal": 60.91,
-        "protanopia": 61.9,
-        "tritanopia": 54.81
+        "deuteranopia": 53.53,
+        "normal": 61.23,
+        "protanopia": 58.82,
+        "tritanopia": 56.91
       },
       "mergesSimulated": false,
       "names": "Лист / Уголь",
@@ -304,10 +304,10 @@
       "a": "P",
       "b": "B",
       "deltaE2000": {
-        "deuteranopia": 25.77,
-        "normal": 58.93,
-        "protanopia": 13.97,
-        "tritanopia": 71.94
+        "deuteranopia": 32.53,
+        "normal": 62.68,
+        "protanopia": 15.51,
+        "tritanopia": 72.56
       },
       "mergesSimulated": false,
       "names": "Лепесток / Вода",
@@ -317,10 +317,10 @@
       "a": "P",
       "b": "A",
       "deltaE2000": {
-        "deuteranopia": 23.85,
-        "normal": 34.12,
-        "protanopia": 33.24,
-        "tritanopia": 17.68
+        "deuteranopia": 23.6,
+        "normal": 37.88,
+        "protanopia": 32.77,
+        "tritanopia": 17.52
       },
       "mergesSimulated": false,
       "names": "Лепесток / Янтарь",
@@ -330,10 +330,10 @@
       "a": "P",
       "b": "C",
       "deltaE2000": {
-        "deuteranopia": 19.37,
-        "normal": 40.74,
-        "protanopia": 31.81,
-        "tritanopia": 26.42
+        "deuteranopia": 20.3,
+        "normal": 46.21,
+        "protanopia": 34.57,
+        "tritanopia": 33.63
       },
       "mergesSimulated": false,
       "names": "Лепесток / Жемчуг",
@@ -343,10 +343,10 @@
       "a": "P",
       "b": "D",
       "deltaE2000": {
-        "deuteranopia": 39,
-        "normal": 42.73,
-        "protanopia": 28.43,
-        "tritanopia": 54.87
+        "deuteranopia": 38.52,
+        "normal": 52.17,
+        "protanopia": 25.07,
+        "tritanopia": 51.72
       },
       "mergesSimulated": false,
       "names": "Лепесток / Земля",
@@ -356,10 +356,10 @@
       "a": "P",
       "b": "V",
       "deltaE2000": {
-        "deuteranopia": 37.07,
-        "normal": 30.54,
-        "protanopia": 23.91,
-        "tritanopia": 30.73
+        "deuteranopia": 44.36,
+        "normal": 35.37,
+        "protanopia": 26.01,
+        "tritanopia": 34.02
       },
       "mergesSimulated": false,
       "names": "Лепесток / Слива",
@@ -369,10 +369,10 @@
       "a": "P",
       "b": "Y",
       "deltaE2000": {
-        "deuteranopia": 26.37,
-        "normal": 52.21,
-        "protanopia": 39.64,
-        "tritanopia": 17.75
+        "deuteranopia": 22.21,
+        "normal": 51.65,
+        "protanopia": 36.92,
+        "tritanopia": 17.42
       },
       "mergesSimulated": false,
       "names": "Лепесток / Солнце",
@@ -382,10 +382,10 @@
       "a": "P",
       "b": "O",
       "deltaE2000": {
-        "deuteranopia": 21.9,
-        "normal": 34.45,
-        "protanopia": 33.31,
-        "tritanopia": 4.89
+        "deuteranopia": 20.5,
+        "normal": 35.13,
+        "protanopia": 31.88,
+        "tritanopia": 4.73
       },
       "mergesSimulated": true,
       "names": "Лепесток / Тыква",
@@ -395,10 +395,10 @@
       "a": "P",
       "b": "L",
       "deltaE2000": {
-        "deuteranopia": 25.97,
-        "normal": 64.73,
-        "protanopia": 41.4,
-        "tritanopia": 40.14
+        "deuteranopia": 25.29,
+        "normal": 72.02,
+        "protanopia": 42.37,
+        "tritanopia": 48.71
       },
       "mergesSimulated": false,
       "names": "Лепесток / Лайм",
@@ -408,10 +408,10 @@
       "a": "P",
       "b": "M",
       "deltaE2000": {
-        "deuteranopia": 22.54,
-        "normal": 64.93,
-        "protanopia": 27.88,
-        "tritanopia": 59.75
+        "deuteranopia": 23.13,
+        "normal": 69.05,
+        "protanopia": 26.3,
+        "tritanopia": 61.97
       },
       "mergesSimulated": false,
       "names": "Лепесток / Мох",
@@ -421,10 +421,10 @@
       "a": "P",
       "b": "R",
       "deltaE2000": {
-        "deuteranopia": 18.56,
-        "normal": 18.74,
-        "protanopia": 25.95,
-        "tritanopia": 16.12
+        "deuteranopia": 18.87,
+        "normal": 20.42,
+        "protanopia": 26.64,
+        "tritanopia": 16.05
       },
       "mergesSimulated": false,
       "names": "Лепесток / Ягода",
@@ -434,10 +434,10 @@
       "a": "P",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 13.83,
-        "normal": 18.21,
-        "protanopia": 17.77,
-        "tritanopia": 19
+        "deuteranopia": 19.36,
+        "normal": 20.22,
+        "protanopia": 20.14,
+        "tritanopia": 22.16
       },
       "mergesSimulated": false,
       "names": "Лепесток / Румянец",
@@ -447,10 +447,10 @@
       "a": "P",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 43.19,
-        "normal": 42.12,
-        "protanopia": 24.45,
-        "tritanopia": 60.75
+        "deuteranopia": 47.08,
+        "normal": 46.55,
+        "protanopia": 23.14,
+        "tritanopia": 62.46
       },
       "mergesSimulated": false,
       "names": "Лепесток / Глубина",
@@ -460,10 +460,10 @@
       "a": "P",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 23.04,
-        "normal": 47.36,
-        "protanopia": 21.56,
-        "tritanopia": 60.1
+        "deuteranopia": 28.2,
+        "normal": 54.34,
+        "protanopia": 26.42,
+        "tritanopia": 62.58
       },
       "mergesSimulated": false,
       "names": "Лепесток / Небо",
@@ -473,10 +473,10 @@
       "a": "P",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 38.11,
-        "normal": 41.69,
-        "protanopia": 38.11,
-        "tritanopia": 35.56
+        "deuteranopia": 40.43,
+        "normal": 42.77,
+        "protanopia": 36.14,
+        "tritanopia": 35.62
       },
       "mergesSimulated": false,
       "names": "Лепесток / Кора",
@@ -486,12 +486,12 @@
       "a": "P",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 7.97,
-        "normal": 63.43,
-        "protanopia": 16.09,
-        "tritanopia": 61.78
+        "deuteranopia": 16.83,
+        "normal": 65.31,
+        "protanopia": 10.42,
+        "tritanopia": 64.24
       },
-      "mergesSimulated": true,
+      "mergesSimulated": false,
       "names": "Лепесток / Мята",
       "passesNormal": true
     },
@@ -499,10 +499,10 @@
       "a": "P",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 20.85,
-        "normal": 53.36,
-        "protanopia": 32.53,
-        "tritanopia": 26.65
+        "deuteranopia": 20.34,
+        "normal": 56.8,
+        "protanopia": 31.06,
+        "tritanopia": 26.18
       },
       "mergesSimulated": false,
       "names": "Лепесток / Олива",
@@ -512,10 +512,10 @@
       "a": "P",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 23.96,
-        "normal": 19.15,
-        "protanopia": 22.82,
-        "tritanopia": 15.22
+        "deuteranopia": 30.03,
+        "normal": 20.23,
+        "protanopia": 24.71,
+        "tritanopia": 11.8
       },
       "mergesSimulated": false,
       "names": "Лепесток / Фуксия",
@@ -525,10 +525,10 @@
       "a": "P",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 26.2,
-        "normal": 22.59,
-        "protanopia": 15.77,
-        "tritanopia": 25.79
+        "deuteranopia": 32.41,
+        "normal": 26.7,
+        "protanopia": 19.02,
+        "tritanopia": 30.59
       },
       "mergesSimulated": false,
       "names": "Лепесток / Лаванда",
@@ -538,10 +538,10 @@
       "a": "P",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 12.27,
-        "normal": 27.01,
-        "protanopia": 2.78,
-        "tritanopia": 22.39
+        "deuteranopia": 15.63,
+        "normal": 26.22,
+        "protanopia": 1.98,
+        "tritanopia": 26.17
       },
       "mergesSimulated": true,
       "names": "Лепесток / Туман",
@@ -551,10 +551,10 @@
       "a": "P",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 21.6,
-        "normal": 33.77,
-        "protanopia": 26.65,
-        "tritanopia": 29.4
+        "deuteranopia": 24.39,
+        "normal": 34.51,
+        "protanopia": 28.84,
+        "tritanopia": 36.99
       },
       "mergesSimulated": false,
       "names": "Лепесток / Снег",
@@ -564,12 +564,12 @@
       "a": "P",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 13.49,
-        "normal": 29.57,
-        "protanopia": 25.74,
-        "tritanopia": 14.26
+        "deuteranopia": 8.1,
+        "normal": 26.79,
+        "protanopia": 22.05,
+        "tritanopia": 18.42
       },
-      "mergesSimulated": false,
+      "mergesSimulated": true,
       "names": "Лепесток / Песок",
       "passesNormal": true
     },
@@ -577,10 +577,10 @@
       "a": "P",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 50.09,
-        "normal": 51.26,
-        "protanopia": 39.72,
-        "tritanopia": 51.93
+        "deuteranopia": 52.1,
+        "normal": 51.5,
+        "protanopia": 38.85,
+        "tritanopia": 50.11
       },
       "mergesSimulated": false,
       "names": "Лепесток / Уголь",
@@ -590,10 +590,10 @@
       "a": "B",
       "b": "A",
       "deltaE2000": {
-        "deuteranopia": 47.31,
-        "normal": 48.63,
-        "protanopia": 47.48,
-        "tritanopia": 58.58
+        "deuteranopia": 49.8,
+        "normal": 50.12,
+        "protanopia": 50.11,
+        "tritanopia": 57.48
       },
       "mergesSimulated": false,
       "names": "Вода / Янтарь",
@@ -603,10 +603,10 @@
       "a": "B",
       "b": "C",
       "deltaE2000": {
-        "deuteranopia": 40.41,
-        "normal": 37.68,
-        "protanopia": 34.75,
-        "tritanopia": 39.26
+        "deuteranopia": 45.47,
+        "normal": 42.44,
+        "protanopia": 39.53,
+        "tritanopia": 36.47
       },
       "mergesSimulated": false,
       "names": "Вода / Жемчуг",
@@ -616,10 +616,10 @@
       "a": "B",
       "b": "D",
       "deltaE2000": {
-        "deuteranopia": 40.74,
-        "normal": 42.51,
-        "protanopia": 44.43,
-        "tritanopia": 43.42
+        "deuteranopia": 36.32,
+        "normal": 38.25,
+        "protanopia": 41.31,
+        "tritanopia": 39.01
       },
       "mergesSimulated": false,
       "names": "Вода / Земля",
@@ -629,10 +629,10 @@
       "a": "B",
       "b": "V",
       "deltaE2000": {
-        "deuteranopia": 23.41,
-        "normal": 42.18,
-        "protanopia": 29,
-        "tritanopia": 47.22
+        "deuteranopia": 23.64,
+        "normal": 42.81,
+        "protanopia": 29.75,
+        "tritanopia": 45.33
       },
       "mergesSimulated": false,
       "names": "Вода / Слива",
@@ -642,10 +642,10 @@
       "a": "B",
       "b": "Y",
       "deltaE2000": {
-        "deuteranopia": 52.36,
-        "normal": 49.38,
-        "protanopia": 47.57,
-        "tritanopia": 46.16
+        "deuteranopia": 54.31,
+        "normal": 51.45,
+        "protanopia": 49.28,
+        "tritanopia": 48.86
       },
       "mergesSimulated": false,
       "names": "Вода / Солнце",
@@ -655,10 +655,10 @@
       "a": "B",
       "b": "O",
       "deltaE2000": {
-        "deuteranopia": 49.27,
-        "normal": 48.31,
-        "protanopia": 44.93,
-        "tritanopia": 59.16
+        "deuteranopia": 53.01,
+        "normal": 51.3,
+        "protanopia": 47.24,
+        "tritanopia": 60.16
       },
       "mergesSimulated": false,
       "names": "Вода / Тыква",
@@ -668,10 +668,10 @@
       "a": "B",
       "b": "L",
       "deltaE2000": {
-        "deuteranopia": 51.3,
-        "normal": 48.73,
-        "protanopia": 47.8,
-        "tritanopia": 24.8
+        "deuteranopia": 56.33,
+        "normal": 54.54,
+        "protanopia": 52.45,
+        "tritanopia": 23.92
       },
       "mergesSimulated": false,
       "names": "Вода / Лайм",
@@ -681,10 +681,10 @@
       "a": "B",
       "b": "M",
       "deltaE2000": {
-        "deuteranopia": 40.88,
-        "normal": 39.39,
-        "protanopia": 41.63,
-        "tritanopia": 23.42
+        "deuteranopia": 41.99,
+        "normal": 40.97,
+        "protanopia": 42.92,
+        "tritanopia": 22.18
       },
       "mergesSimulated": false,
       "names": "Вода / Мох",
@@ -694,10 +694,10 @@
       "a": "B",
       "b": "R",
       "deltaE2000": {
-        "deuteranopia": 42.95,
-        "normal": 66.22,
-        "protanopia": 40.29,
-        "tritanopia": 67.36
+        "deuteranopia": 45.56,
+        "normal": 65.95,
+        "protanopia": 43.83,
+        "tritanopia": 64.44
       },
       "mergesSimulated": false,
       "names": "Вода / Ягода",
@@ -707,10 +707,10 @@
       "a": "B",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 23.98,
-        "normal": 49.47,
-        "protanopia": 13.64,
-        "tritanopia": 59.23
+        "deuteranopia": 24.3,
+        "normal": 51.34,
+        "protanopia": 13.73,
+        "tritanopia": 58.42
       },
       "mergesSimulated": false,
       "names": "Вода / Румянец",
@@ -720,10 +720,10 @@
       "a": "B",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 29.73,
-        "normal": 35.19,
-        "protanopia": 29.39,
-        "tritanopia": 29.03
+        "deuteranopia": 24.69,
+        "normal": 29.38,
+        "protanopia": 24.47,
+        "tritanopia": 23.9
       },
       "mergesSimulated": false,
       "names": "Вода / Глубина",
@@ -733,10 +733,10 @@
       "a": "B",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 14.82,
-        "normal": 14.04,
-        "protanopia": 12.4,
-        "tritanopia": 11.9
+        "deuteranopia": 21.54,
+        "normal": 20.34,
+        "protanopia": 19.15,
+        "tritanopia": 16.84
       },
       "mergesSimulated": false,
       "names": "Вода / Небо",
@@ -746,10 +746,10 @@
       "a": "B",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 52.47,
-        "normal": 56.13,
-        "protanopia": 56.47,
-        "tritanopia": 64.86
+        "deuteranopia": 50.94,
+        "normal": 57.7,
+        "protanopia": 54.53,
+        "tritanopia": 63.24
       },
       "mergesSimulated": false,
       "names": "Вода / Кора",
@@ -759,10 +759,10 @@
       "a": "B",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 21.02,
-        "normal": 23.53,
-        "protanopia": 26.05,
-        "tritanopia": 7.88
+        "deuteranopia": 15.79,
+        "normal": 20.33,
+        "protanopia": 21.3,
+        "tritanopia": 5.02
       },
       "mergesSimulated": true,
       "names": "Вода / Мята",
@@ -772,10 +772,10 @@
       "a": "B",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 46.29,
-        "normal": 44.83,
-        "protanopia": 45.48,
-        "tritanopia": 31.99
+        "deuteranopia": 49.35,
+        "normal": 48.42,
+        "protanopia": 47.5,
+        "tritanopia": 33.69
       },
       "mergesSimulated": false,
       "names": "Вода / Олива",
@@ -785,12 +785,12 @@
       "a": "B",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 14.88,
-        "normal": 58.94,
-        "protanopia": 28.54,
-        "tritanopia": 74.94
+        "deuteranopia": 9.18,
+        "normal": 60.22,
+        "protanopia": 26.35,
+        "tritanopia": 74.37
       },
-      "mergesSimulated": false,
+      "mergesSimulated": true,
       "names": "Вода / Фуксия",
       "passesNormal": true
     },
@@ -798,10 +798,10 @@
       "a": "B",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 1.52,
-        "normal": 30.65,
-        "protanopia": 5.75,
-        "tritanopia": 29.99
+        "deuteranopia": 4.97,
+        "normal": 29.87,
+        "protanopia": 4.43,
+        "tritanopia": 24.44
       },
       "mergesSimulated": true,
       "names": "Вода / Лаванда",
@@ -811,10 +811,10 @@
       "a": "B",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 14.99,
-        "normal": 19.75,
-        "protanopia": 14.33,
-        "tritanopia": 21.13
+        "deuteranopia": 17.19,
+        "normal": 25.3,
+        "protanopia": 15.8,
+        "tritanopia": 23.91
       },
       "mergesSimulated": false,
       "names": "Вода / Туман",
@@ -824,10 +824,10 @@
       "a": "B",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 25.92,
-        "normal": 27.33,
-        "protanopia": 20.72,
-        "tritanopia": 27.47
+        "deuteranopia": 30.05,
+        "normal": 34.66,
+        "protanopia": 24.28,
+        "tritanopia": 31.14
       },
       "mergesSimulated": false,
       "names": "Вода / Снег",
@@ -837,10 +837,10 @@
       "a": "B",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 39.14,
-        "normal": 38.03,
-        "protanopia": 33.07,
-        "tritanopia": 46.62
+        "deuteranopia": 38.15,
+        "normal": 37.3,
+        "protanopia": 31.12,
+        "tritanopia": 45.16
       },
       "mergesSimulated": false,
       "names": "Вода / Песок",
@@ -850,10 +850,10 @@
       "a": "B",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 50.13,
-        "normal": 56.73,
-        "protanopia": 56.31,
-        "tritanopia": 58.02
+        "deuteranopia": 46.98,
+        "normal": 57.63,
+        "protanopia": 52.72,
+        "tritanopia": 63.65
       },
       "mergesSimulated": false,
       "names": "Вода / Уголь",
@@ -863,10 +863,10 @@
       "a": "A",
       "b": "C",
       "deltaE2000": {
-        "deuteranopia": 33.71,
-        "normal": 38.69,
-        "protanopia": 38.61,
-        "tritanopia": 37.76
+        "deuteranopia": 37.93,
+        "normal": 43.37,
+        "protanopia": 43.36,
+        "tritanopia": 43.02
       },
       "mergesSimulated": false,
       "names": "Янтарь / Жемчуг",
@@ -876,10 +876,10 @@
       "a": "A",
       "b": "D",
       "deltaE2000": {
-        "deuteranopia": 30.32,
-        "normal": 35.05,
-        "protanopia": 23.29,
-        "tritanopia": 42.11
+        "deuteranopia": 28.15,
+        "normal": 33.68,
+        "protanopia": 23.19,
+        "tritanopia": 39.67
       },
       "mergesSimulated": false,
       "names": "Янтарь / Земля",
@@ -889,10 +889,10 @@
       "a": "A",
       "b": "V",
       "deltaE2000": {
-        "deuteranopia": 48.3,
-        "normal": 43.05,
-        "protanopia": 47.58,
-        "tritanopia": 21.28
+        "deuteranopia": 50.94,
+        "normal": 46.77,
+        "protanopia": 50.52,
+        "tritanopia": 23.34
       },
       "mergesSimulated": false,
       "names": "Янтарь / Слива",
@@ -902,10 +902,10 @@
       "a": "A",
       "b": "Y",
       "deltaE2000": {
-        "deuteranopia": 29.2,
-        "normal": 35.48,
-        "protanopia": 33.44,
-        "tritanopia": 29.59
+        "deuteranopia": 27.3,
+        "normal": 32.18,
+        "protanopia": 31.31,
+        "tritanopia": 28.18
       },
       "mergesSimulated": false,
       "names": "Янтарь / Солнце",
@@ -915,10 +915,10 @@
       "a": "A",
       "b": "O",
       "deltaE2000": {
-        "deuteranopia": 19.01,
-        "normal": 19.02,
-        "protanopia": 18.89,
-        "tritanopia": 17.9
+        "deuteranopia": 20.57,
+        "normal": 20.75,
+        "protanopia": 18.49,
+        "tritanopia": 17.36
       },
       "mergesSimulated": false,
       "names": "Янтарь / Тыква",
@@ -928,10 +928,10 @@
       "a": "A",
       "b": "L",
       "deltaE2000": {
-        "deuteranopia": 30.85,
-        "normal": 47.82,
-        "protanopia": 37.8,
-        "tritanopia": 46.43
+        "deuteranopia": 32.4,
+        "normal": 50.17,
+        "protanopia": 39.95,
+        "tritanopia": 51.54
       },
       "mergesSimulated": false,
       "names": "Янтарь / Лайм",
@@ -941,10 +941,10 @@
       "a": "A",
       "b": "M",
       "deltaE2000": {
-        "deuteranopia": 10.16,
-        "normal": 41.18,
-        "protanopia": 6.21,
-        "tritanopia": 50.97
+        "deuteranopia": 11.27,
+        "normal": 40.78,
+        "protanopia": 7.6,
+        "tritanopia": 51.16
       },
       "mergesSimulated": true,
       "names": "Янтарь / Мох",
@@ -954,10 +954,10 @@
       "a": "A",
       "b": "R",
       "deltaE2000": {
-        "deuteranopia": 5.78,
-        "normal": 23.22,
-        "protanopia": 12.15,
-        "tritanopia": 10.68
+        "deuteranopia": 5.11,
+        "normal": 25.6,
+        "protanopia": 13.55,
+        "tritanopia": 10.67
       },
       "mergesSimulated": true,
       "names": "Янтарь / Ягода",
@@ -967,10 +967,10 @@
       "a": "A",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 35.87,
-        "normal": 39.78,
-        "protanopia": 42.29,
-        "tritanopia": 32.07
+        "deuteranopia": 41.49,
+        "normal": 46.14,
+        "protanopia": 48.56,
+        "tritanopia": 33.65
       },
       "mergesSimulated": false,
       "names": "Янтарь / Румянец",
@@ -980,10 +980,10 @@
       "a": "A",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 52.72,
-        "normal": 44.86,
-        "protanopia": 48.3,
-        "tritanopia": 53.46
+        "deuteranopia": 54.49,
+        "normal": 47.09,
+        "protanopia": 50.62,
+        "tritanopia": 54.8
       },
       "mergesSimulated": false,
       "names": "Янтарь / Глубина",
@@ -993,10 +993,10 @@
       "a": "A",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 46.94,
-        "normal": 49.62,
-        "protanopia": 49.38,
-        "tritanopia": 58.22
+        "deuteranopia": 50.31,
+        "normal": 53.58,
+        "protanopia": 53.1,
+        "tritanopia": 62.34
       },
       "mergesSimulated": false,
       "names": "Янтарь / Небо",
@@ -1006,10 +1006,10 @@
       "a": "A",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 17.08,
-        "normal": 16.36,
-        "protanopia": 15.07,
-        "tritanopia": 15.49
+        "deuteranopia": 20.26,
+        "normal": 20.15,
+        "protanopia": 18.72,
+        "tritanopia": 17.48
       },
       "mergesSimulated": false,
       "names": "Янтарь / Кора",
@@ -1019,10 +1019,10 @@
       "a": "A",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 23.23,
-        "normal": 46.31,
-        "protanopia": 24.68,
-        "tritanopia": 56.96
+        "deuteranopia": 31.35,
+        "normal": 46.88,
+        "protanopia": 30.22,
+        "tritanopia": 57.55
       },
       "mergesSimulated": false,
       "names": "Янтарь / Мята",
@@ -1032,10 +1032,10 @@
       "a": "A",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 5.68,
-        "normal": 27.9,
-        "protanopia": 11.87,
-        "tritanopia": 22.85
+        "deuteranopia": 5.63,
+        "normal": 26.18,
+        "protanopia": 11.06,
+        "tritanopia": 20.76
       },
       "mergesSimulated": true,
       "names": "Янтарь / Олива",
@@ -1045,12 +1045,12 @@
       "a": "A",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 37.49,
-        "normal": 41.38,
-        "protanopia": 45.57,
-        "tritanopia": 9.4
+        "deuteranopia": 42.77,
+        "normal": 48.22,
+        "protanopia": 51.75,
+        "tritanopia": 12.22
       },
-      "mergesSimulated": true,
+      "mergesSimulated": false,
       "names": "Янтарь / Фуксия",
       "passesNormal": true
     },
@@ -1058,10 +1058,10 @@
       "a": "A",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 48.27,
-        "normal": 44.86,
-        "protanopia": 50.58,
-        "tritanopia": 31.2
+        "deuteranopia": 51.55,
+        "normal": 48.83,
+        "protanopia": 54.49,
+        "tritanopia": 34.45
       },
       "mergesSimulated": false,
       "names": "Янтарь / Лаванда",
@@ -1071,10 +1071,10 @@
       "a": "A",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 30.13,
-        "normal": 31.21,
-        "protanopia": 31.97,
-        "tritanopia": 28.13
+        "deuteranopia": 29.44,
+        "normal": 30.4,
+        "protanopia": 32.14,
+        "tritanopia": 27.52
       },
       "mergesSimulated": false,
       "names": "Янтарь / Туман",
@@ -1084,10 +1084,10 @@
       "a": "A",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 43.62,
-        "normal": 45.8,
-        "protanopia": 48.08,
-        "tritanopia": 43.32
+        "deuteranopia": 46.25,
+        "normal": 48.13,
+        "protanopia": 51.28,
+        "tritanopia": 46.8
       },
       "mergesSimulated": false,
       "names": "Янтарь / Снег",
@@ -1097,10 +1097,10 @@
       "a": "A",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 24.42,
-        "normal": 26.29,
-        "protanopia": 28.42,
-        "tritanopia": 26.03
+        "deuteranopia": 27.58,
+        "normal": 29.4,
+        "protanopia": 32.38,
+        "tritanopia": 28.13
       },
       "mergesSimulated": false,
       "names": "Янтарь / Песок",
@@ -1110,10 +1110,10 @@
       "a": "A",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 40.22,
-        "normal": 38.2,
-        "protanopia": 35.42,
-        "tritanopia": 36.32
+        "deuteranopia": 40.12,
+        "normal": 39.06,
+        "protanopia": 36.59,
+        "tritanopia": 34.76
       },
       "mergesSimulated": false,
       "names": "Янтарь / Уголь",
@@ -1123,10 +1123,10 @@
       "a": "C",
       "b": "D",
       "deltaE2000": {
-        "deuteranopia": 57.36,
-        "normal": 56.8,
-        "protanopia": 54.1,
-        "tritanopia": 60.48
+        "deuteranopia": 57.47,
+        "normal": 57.09,
+        "protanopia": 55.21,
+        "tritanopia": 57.73
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Земля",
@@ -1136,10 +1136,10 @@
       "a": "C",
       "b": "V",
       "deltaE2000": {
-        "deuteranopia": 55.84,
-        "normal": 59.14,
-        "protanopia": 56.22,
-        "tritanopia": 40.29
+        "deuteranopia": 61.54,
+        "normal": 65.65,
+        "protanopia": 61.86,
+        "tritanopia": 46.58
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Слива",
@@ -1149,10 +1149,10 @@
       "a": "C",
       "b": "Y",
       "deltaE2000": {
-        "deuteranopia": 16.27,
-        "normal": 16.99,
-        "protanopia": 18.16,
-        "tritanopia": 11.38
+        "deuteranopia": 18.72,
+        "normal": 20.41,
+        "protanopia": 20.89,
+        "tritanopia": 20.01
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Солнце",
@@ -1162,10 +1162,10 @@
       "a": "C",
       "b": "O",
       "deltaE2000": {
-        "deuteranopia": 20.33,
-        "normal": 27.45,
-        "protanopia": 24.48,
-        "tritanopia": 25.71
+        "deuteranopia": 23.63,
+        "normal": 33.82,
+        "protanopia": 28.77,
+        "tritanopia": 32.7
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Тыква",
@@ -1175,10 +1175,10 @@
       "a": "C",
       "b": "L",
       "deltaE2000": {
-        "deuteranopia": 13.58,
-        "normal": 18.42,
-        "protanopia": 15.99,
-        "tritanopia": 20.98
+        "deuteranopia": 16.88,
+        "normal": 20.31,
+        "protanopia": 18.82,
+        "tritanopia": 20.41
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Лайм",
@@ -1188,10 +1188,10 @@
       "a": "C",
       "b": "M",
       "deltaE2000": {
-        "deuteranopia": 36.72,
-        "normal": 40.86,
-        "protanopia": 33.16,
-        "tritanopia": 50.66
+        "deuteranopia": 40.76,
+        "normal": 43.59,
+        "protanopia": 37.51,
+        "tritanopia": 49.37
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Мох",
@@ -1201,10 +1201,10 @@
       "a": "C",
       "b": "R",
       "deltaE2000": {
-        "deuteranopia": 28.73,
-        "normal": 47.25,
-        "protanopia": 40.85,
-        "tritanopia": 39.3
+        "deuteranopia": 34.25,
+        "normal": 53.45,
+        "protanopia": 47.79,
+        "tritanopia": 44.09
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Ягода",
@@ -1214,12 +1214,12 @@
       "a": "C",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 14.62,
-        "normal": 28.93,
-        "protanopia": 20.3,
-        "tritanopia": 9.95
+        "deuteranopia": 21.09,
+        "normal": 35.66,
+        "protanopia": 26.86,
+        "tritanopia": 16.13
       },
-      "mergesSimulated": true,
+      "mergesSimulated": false,
       "names": "Жемчуг / Румянец",
       "passesNormal": true
     },
@@ -1227,10 +1227,10 @@
       "a": "C",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 62.14,
-        "normal": 59.73,
-        "protanopia": 56.84,
-        "tritanopia": 57.67
+        "deuteranopia": 64.23,
+        "normal": 63.68,
+        "protanopia": 58.34,
+        "tritanopia": 49.48
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Глубина",
@@ -1240,10 +1240,10 @@
       "a": "C",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 29.91,
-        "normal": 28.19,
-        "protanopia": 26.42,
-        "tritanopia": 35.51
+        "deuteranopia": 31.08,
+        "normal": 27.83,
+        "protanopia": 25.78,
+        "tritanopia": 30.36
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Небо",
@@ -1253,10 +1253,10 @@
       "a": "C",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 51.99,
-        "normal": 56.1,
-        "protanopia": 56.93,
-        "tritanopia": 55.08
+        "deuteranopia": 59.58,
+        "normal": 64.52,
+        "protanopia": 64.98,
+        "tritanopia": 63.42
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Кора",
@@ -1266,10 +1266,10 @@
       "a": "C",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 27.02,
-        "normal": 33.34,
-        "protanopia": 19.69,
-        "tritanopia": 42.35
+        "deuteranopia": 33.79,
+        "normal": 35.4,
+        "protanopia": 24.72,
+        "tritanopia": 38.56
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Мята",
@@ -1279,10 +1279,10 @@
       "a": "C",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 28.78,
-        "normal": 29.71,
-        "protanopia": 29.4,
-        "tritanopia": 28.64
+        "deuteranopia": 33.22,
+        "normal": 33.76,
+        "protanopia": 33.83,
+        "tritanopia": 31.43
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Олива",
@@ -1292,10 +1292,10 @@
       "a": "C",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 42.56,
-        "normal": 57.19,
-        "protanopia": 54.86,
-        "tritanopia": 38.93
+        "deuteranopia": 45.91,
+        "normal": 63.19,
+        "protanopia": 60.16,
+        "tritanopia": 42.93
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Фуксия",
@@ -1305,10 +1305,10 @@
       "a": "C",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 40.25,
-        "normal": 43.2,
-        "protanopia": 40.42,
-        "tritanopia": 19.51
+        "deuteranopia": 43.34,
+        "normal": 47.1,
+        "protanopia": 43.34,
+        "tritanopia": 21.57
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Лаванда",
@@ -1318,10 +1318,10 @@
       "a": "C",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 30.37,
-        "normal": 29.71,
-        "protanopia": 28.87,
-        "tritanopia": 28.65
+        "deuteranopia": 33.11,
+        "normal": 33.25,
+        "protanopia": 32.52,
+        "tritanopia": 27.38
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Туман",
@@ -1331,12 +1331,12 @@
       "a": "C",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 18.59,
-        "normal": 18.35,
-        "protanopia": 18.35,
-        "tritanopia": 16.28
+        "deuteranopia": 19.47,
+        "normal": 20.3,
+        "protanopia": 19.35,
+        "tritanopia": 7.95
       },
-      "mergesSimulated": false,
+      "mergesSimulated": true,
       "names": "Жемчуг / Снег",
       "passesNormal": true
     },
@@ -1344,12 +1344,12 @@
       "a": "C",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 9.78,
-        "normal": 14.82,
-        "protanopia": 11.1,
-        "tritanopia": 13.72
+        "deuteranopia": 12.57,
+        "normal": 20.18,
+        "protanopia": 14.47,
+        "tritanopia": 18.19
       },
-      "mergesSimulated": true,
+      "mergesSimulated": false,
       "names": "Жемчуг / Песок",
       "passesNormal": true
     },
@@ -1357,10 +1357,10 @@
       "a": "C",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 81.66,
-        "normal": 81.33,
-        "protanopia": 80.52,
-        "tritanopia": 79.77
+        "deuteranopia": 87.24,
+        "normal": 88.17,
+        "protanopia": 87.53,
+        "tritanopia": 84.88
       },
       "mergesSimulated": false,
       "names": "Жемчуг / Уголь",
@@ -1370,10 +1370,10 @@
       "a": "D",
       "b": "V",
       "deltaE2000": {
-        "deuteranopia": 21.94,
-        "normal": 27.61,
-        "protanopia": 24.17,
-        "tritanopia": 28.28
+        "deuteranopia": 22.32,
+        "normal": 28.48,
+        "protanopia": 25.49,
+        "tritanopia": 23.2
       },
       "mergesSimulated": false,
       "names": "Земля / Слива",
@@ -1383,10 +1383,10 @@
       "a": "D",
       "b": "Y",
       "deltaE2000": {
-        "deuteranopia": 59.02,
-        "normal": 58.22,
-        "protanopia": 54.39,
-        "tritanopia": 60.35
+        "deuteranopia": 54.27,
+        "normal": 54.42,
+        "protanopia": 50.3,
+        "tritanopia": 57.36
       },
       "mergesSimulated": false,
       "names": "Земля / Солнце",
@@ -1396,10 +1396,10 @@
       "a": "D",
       "b": "O",
       "deltaE2000": {
-        "deuteranopia": 49.86,
-        "normal": 50.73,
-        "protanopia": 38.89,
-        "tritanopia": 54.86
+        "deuteranopia": 48.38,
+        "normal": 50.75,
+        "protanopia": 36.51,
+        "tritanopia": 51.34
       },
       "mergesSimulated": false,
       "names": "Земля / Тыква",
@@ -1409,10 +1409,10 @@
       "a": "D",
       "b": "L",
       "deltaE2000": {
-        "deuteranopia": 59.9,
-        "normal": 58.88,
-        "protanopia": 57.83,
-        "tritanopia": 52.93
+        "deuteranopia": 58.35,
+        "normal": 58.25,
+        "protanopia": 57.67,
+        "tritanopia": 51.2
       },
       "mergesSimulated": false,
       "names": "Земля / Лайм",
@@ -1422,10 +1422,10 @@
       "a": "D",
       "b": "M",
       "deltaE2000": {
-        "deuteranopia": 21.57,
-        "normal": 23.21,
-        "protanopia": 23.16,
-        "tritanopia": 17.21
+        "deuteranopia": 18.81,
+        "normal": 21.48,
+        "protanopia": 21.15,
+        "tritanopia": 16.5
       },
       "mergesSimulated": false,
       "names": "Земля / Мох",
@@ -1435,10 +1435,10 @@
       "a": "D",
       "b": "R",
       "deltaE2000": {
-        "deuteranopia": 31.38,
-        "normal": 44.61,
-        "protanopia": 13.09,
-        "tritanopia": 49.52
+        "deuteranopia": 27.51,
+        "normal": 43.19,
+        "protanopia": 11.04,
+        "tritanopia": 45.87
       },
       "mergesSimulated": false,
       "names": "Земля / Ягода",
@@ -1448,10 +1448,10 @@
       "a": "D",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 51.55,
-        "normal": 58.68,
-        "protanopia": 48.21,
-        "tritanopia": 61.48
+        "deuteranopia": 50.29,
+        "normal": 56.16,
+        "protanopia": 48.13,
+        "tritanopia": 58.21
       },
       "mergesSimulated": false,
       "names": "Земля / Румянец",
@@ -1461,10 +1461,10 @@
       "a": "D",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 22.52,
-        "normal": 26.09,
-        "protanopia": 24.61,
-        "tritanopia": 13.08
+        "deuteranopia": 24.58,
+        "normal": 26.95,
+        "protanopia": 26.84,
+        "tritanopia": 14.74
       },
       "mergesSimulated": false,
       "names": "Земля / Глубина",
@@ -1474,10 +1474,10 @@
       "a": "D",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 52.27,
-        "normal": 52.09,
-        "protanopia": 52.14,
-        "tritanopia": 52.03
+        "deuteranopia": 53.31,
+        "normal": 53.38,
+        "protanopia": 53.52,
+        "tritanopia": 53.59
       },
       "mergesSimulated": false,
       "names": "Земля / Небо",
@@ -1487,10 +1487,10 @@
       "a": "D",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 19.76,
-        "normal": 30.63,
-        "protanopia": 15.39,
-        "tritanopia": 38.26
+        "deuteranopia": 16.15,
+        "normal": 30.5,
+        "protanopia": 13.84,
+        "tritanopia": 36.75
       },
       "mergesSimulated": false,
       "names": "Земля / Кора",
@@ -1500,10 +1500,10 @@
       "a": "D",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 28.98,
-        "normal": 34.46,
-        "protanopia": 34.25,
-        "tritanopia": 34.2
+        "deuteranopia": 27.82,
+        "normal": 33.42,
+        "protanopia": 32.52,
+        "tritanopia": 34.37
       },
       "mergesSimulated": false,
       "names": "Земля / Мята",
@@ -1513,10 +1513,10 @@
       "a": "D",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 34.46,
-        "normal": 33.43,
-        "protanopia": 32.24,
-        "tritanopia": 29.57
+        "deuteranopia": 32.07,
+        "normal": 32.23,
+        "protanopia": 30.35,
+        "tritanopia": 28.63
       },
       "mergesSimulated": false,
       "names": "Земля / Олива",
@@ -1526,10 +1526,10 @@
       "a": "D",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 22.64,
-        "normal": 27.61,
-        "protanopia": 22.77,
-        "tritanopia": 36.32
+        "deuteranopia": 25.95,
+        "normal": 30.65,
+        "protanopia": 27.19,
+        "tritanopia": 47.73
       },
       "mergesSimulated": false,
       "names": "Земля / Фуксия",
@@ -1539,10 +1539,10 @@
       "a": "D",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 42.82,
-        "normal": 46.14,
-        "protanopia": 43.03,
-        "tritanopia": 43.53
+        "deuteranopia": 42.51,
+        "normal": 45.76,
+        "protanopia": 43.63,
+        "tritanopia": 40.3
       },
       "mergesSimulated": false,
       "names": "Земля / Лаванда",
@@ -1552,10 +1552,10 @@
       "a": "D",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 30.37,
-        "normal": 31.95,
-        "protanopia": 30.25,
-        "tritanopia": 31.2
+        "deuteranopia": 26.83,
+        "normal": 29.25,
+        "protanopia": 26.47,
+        "tritanopia": 28.48
       },
       "mergesSimulated": false,
       "names": "Земля / Туман",
@@ -1565,10 +1565,10 @@
       "a": "D",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 56.98,
-        "normal": 57.35,
-        "protanopia": 55.47,
-        "tritanopia": 57.29
+        "deuteranopia": 56.09,
+        "normal": 57.01,
+        "protanopia": 54.92,
+        "tritanopia": 56.64
       },
       "mergesSimulated": false,
       "names": "Земля / Снег",
@@ -1578,10 +1578,10 @@
       "a": "D",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 50.49,
-        "normal": 52.39,
-        "protanopia": 45.19,
-        "tritanopia": 58.33
+        "deuteranopia": 47.1,
+        "normal": 50.72,
+        "protanopia": 42.82,
+        "tritanopia": 55.68
       },
       "mergesSimulated": false,
       "names": "Земля / Песок",
@@ -1591,10 +1591,10 @@
       "a": "D",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 12.32,
-        "normal": 18.84,
-        "protanopia": 13.93,
-        "tritanopia": 17.34
+        "deuteranopia": 14.9,
+        "normal": 22.94,
+        "protanopia": 16.79,
+        "tritanopia": 23.21
       },
       "mergesSimulated": false,
       "names": "Земля / Уголь",
@@ -1604,10 +1604,10 @@
       "a": "V",
       "b": "Y",
       "deltaE2000": {
-        "deuteranopia": 64.74,
-        "normal": 69.75,
-        "protanopia": 65.38,
-        "tritanopia": 37.27
+        "deuteranopia": 66.17,
+        "normal": 69.87,
+        "protanopia": 66.16,
+        "tritanopia": 40.44
       },
       "mergesSimulated": false,
       "names": "Слива / Солнце",
@@ -1617,10 +1617,10 @@
       "a": "V",
       "b": "O",
       "deltaE2000": {
-        "deuteranopia": 58.54,
-        "normal": 52.88,
-        "protanopia": 56.22,
-        "tritanopia": 32.48
+        "deuteranopia": 62.75,
+        "normal": 56.08,
+        "protanopia": 58.12,
+        "tritanopia": 35.3
       },
       "mergesSimulated": false,
       "names": "Слива / Тыква",
@@ -1630,10 +1630,10 @@
       "a": "V",
       "b": "L",
       "deltaE2000": {
-        "deuteranopia": 64.45,
-        "normal": 79.57,
-        "protanopia": 67.34,
-        "tritanopia": 44.61
+        "deuteranopia": 69.37,
+        "normal": 85.5,
+        "protanopia": 71.97,
+        "tritanopia": 47.58
       },
       "mergesSimulated": false,
       "names": "Слива / Лайм",
@@ -1643,10 +1643,10 @@
       "a": "V",
       "b": "M",
       "deltaE2000": {
-        "deuteranopia": 38.53,
-        "normal": 44.88,
-        "protanopia": 43.99,
-        "tritanopia": 35.7
+        "deuteranopia": 40.16,
+        "normal": 45.84,
+        "protanopia": 45.44,
+        "tritanopia": 33.41
       },
       "mergesSimulated": false,
       "names": "Слива / Мох",
@@ -1656,10 +1656,10 @@
       "a": "V",
       "b": "R",
       "deltaE2000": {
-        "deuteranopia": 46.05,
-        "normal": 31.98,
-        "protanopia": 34.79,
-        "tritanopia": 29.07
+        "deuteranopia": 47.97,
+        "normal": 33.65,
+        "protanopia": 37.23,
+        "tritanopia": 31.29
       },
       "mergesSimulated": false,
       "names": "Слива / Ягода",
@@ -1669,10 +1669,10 @@
       "a": "V",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 42.35,
-        "normal": 40.49,
-        "protanopia": 39.3,
-        "tritanopia": 36.86
+        "deuteranopia": 44.5,
+        "normal": 43.44,
+        "protanopia": 41.52,
+        "tritanopia": 41.18
       },
       "mergesSimulated": false,
       "names": "Слива / Румянец",
@@ -1682,10 +1682,10 @@
       "a": "V",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 5.45,
-        "normal": 16.95,
-        "protanopia": 0.68,
-        "tritanopia": 34.65
+        "deuteranopia": 3.02,
+        "normal": 20.61,
+        "protanopia": 4.22,
+        "tritanopia": 32.76
       },
       "mergesSimulated": true,
       "names": "Слива / Глубина",
@@ -1695,10 +1695,10 @@
       "a": "V",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 36.9,
-        "normal": 43.37,
-        "protanopia": 40.32,
-        "tritanopia": 51.15
+        "deuteranopia": 43.68,
+        "normal": 50.62,
+        "protanopia": 46.95,
+        "tritanopia": 54.97
       },
       "mergesSimulated": false,
       "names": "Слива / Небо",
@@ -1708,10 +1708,10 @@
       "a": "V",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 42.79,
-        "normal": 37.71,
-        "protanopia": 42.54,
-        "tritanopia": 20.68
+        "deuteranopia": 41.81,
+        "normal": 36.22,
+        "protanopia": 41.12,
+        "tritanopia": 21.38
       },
       "mergesSimulated": false,
       "names": "Слива / Кора",
@@ -1721,10 +1721,10 @@
       "a": "V",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 28.52,
-        "normal": 45.73,
-        "protanopia": 39.13,
-        "tritanopia": 42.56
+        "deuteranopia": 27.04,
+        "normal": 46.31,
+        "protanopia": 37.41,
+        "tritanopia": 42.54
       },
       "mergesSimulated": false,
       "names": "Слива / Мята",
@@ -1734,10 +1734,10 @@
       "a": "V",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 50.04,
-        "normal": 62.28,
-        "protanopia": 52.87,
-        "tritanopia": 19.26
+        "deuteranopia": 52.99,
+        "normal": 64.49,
+        "protanopia": 54.5,
+        "tritanopia": 19.77
       },
       "mergesSimulated": false,
       "names": "Слива / Олива",
@@ -1747,10 +1747,10 @@
       "a": "V",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 12.84,
-        "normal": 16.99,
-        "protanopia": 1.84,
-        "tritanopia": 23.81
+        "deuteranopia": 15.89,
+        "normal": 20.39,
+        "protanopia": 3.14,
+        "tritanopia": 28.15
       },
       "mergesSimulated": true,
       "names": "Слива / Фуксия",
@@ -1760,10 +1760,10 @@
       "a": "V",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 24.74,
-        "normal": 25.39,
-        "protanopia": 25.39,
-        "tritanopia": 25.36
+        "deuteranopia": 28.86,
+        "normal": 29.53,
+        "protanopia": 29.51,
+        "tritanopia": 29.92
       },
       "mergesSimulated": false,
       "names": "Слива / Лаванда",
@@ -1773,10 +1773,10 @@
       "a": "V",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 24.85,
-        "normal": 24.69,
-        "protanopia": 26.56,
-        "tritanopia": 25.54
+        "deuteranopia": 27.34,
+        "normal": 29.55,
+        "protanopia": 28.09,
+        "tritanopia": 23.16
       },
       "mergesSimulated": false,
       "names": "Слива / Туман",
@@ -1786,10 +1786,10 @@
       "a": "V",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 46.12,
-        "normal": 46.36,
-        "protanopia": 47.21,
-        "tritanopia": 44.66
+        "deuteranopia": 50.49,
+        "normal": 51.91,
+        "protanopia": 51.02,
+        "tritanopia": 47.83
       },
       "mergesSimulated": false,
       "names": "Слива / Снег",
@@ -1799,10 +1799,10 @@
       "a": "V",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 51.52,
-        "normal": 49.17,
-        "protanopia": 50.03,
-        "tritanopia": 33.01
+        "deuteranopia": 51.92,
+        "normal": 48.79,
+        "protanopia": 49.87,
+        "tritanopia": 37.03
       },
       "mergesSimulated": false,
       "names": "Слива / Песок",
@@ -1812,10 +1812,10 @@
       "a": "V",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 28.48,
-        "normal": 30.25,
-        "protanopia": 28.63,
-        "tritanopia": 26.8
+        "deuteranopia": 28.09,
+        "normal": 29.53,
+        "protanopia": 28.19,
+        "tritanopia": 23.1
       },
       "mergesSimulated": false,
       "names": "Слива / Уголь",
@@ -1825,12 +1825,12 @@
       "a": "Y",
       "b": "O",
       "deltaE2000": {
-        "deuteranopia": 10.57,
-        "normal": 23.37,
-        "protanopia": 15.13,
-        "tritanopia": 16.13
+        "deuteranopia": 7.27,
+        "normal": 23.1,
+        "protanopia": 13.06,
+        "tritanopia": 15.58
       },
-      "mergesSimulated": false,
+      "mergesSimulated": true,
       "names": "Солнце / Тыква",
       "passesNormal": true
     },
@@ -1838,10 +1838,10 @@
       "a": "Y",
       "b": "L",
       "deltaE2000": {
-        "deuteranopia": 3.41,
-        "normal": 18.13,
-        "protanopia": 5.36,
-        "tritanopia": 29.41
+        "deuteranopia": 5.41,
+        "normal": 22.65,
+        "protanopia": 9.35,
+        "tritanopia": 36.39
       },
       "mergesSimulated": true,
       "names": "Солнце / Лайм",
@@ -1851,10 +1851,10 @@
       "a": "Y",
       "b": "M",
       "deltaE2000": {
-        "deuteranopia": 36.25,
-        "normal": 42.45,
-        "protanopia": 30.23,
-        "tritanopia": 52.18
+        "deuteranopia": 34.9,
+        "normal": 42.44,
+        "protanopia": 28.39,
+        "tritanopia": 54.07
       },
       "mergesSimulated": false,
       "names": "Солнце / Мох",
@@ -1864,10 +1864,10 @@
       "a": "Y",
       "b": "R",
       "deltaE2000": {
-        "deuteranopia": 26.16,
-        "normal": 52.63,
-        "protanopia": 40.41,
-        "tritanopia": 30.6
+        "deuteranopia": 25.65,
+        "normal": 51.06,
+        "protanopia": 41.03,
+        "tritanopia": 28.42
       },
       "mergesSimulated": false,
       "names": "Солнце / Ягода",
@@ -1877,12 +1877,12 @@
       "a": "Y",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 26.63,
-        "normal": 40.79,
-        "protanopia": 33.26,
-        "tritanopia": 7.38
+        "deuteranopia": 32.18,
+        "normal": 45.94,
+        "protanopia": 39.05,
+        "tritanopia": 10.04
       },
-      "mergesSimulated": true,
+      "mergesSimulated": false,
       "names": "Солнце / Румянец",
       "passesNormal": true
     },
@@ -1890,10 +1890,10 @@
       "a": "Y",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 71.27,
-        "normal": 67.97,
-        "protanopia": 66.18,
-        "tritanopia": 58.87
+        "deuteranopia": 69.73,
+        "normal": 64.37,
+        "protanopia": 63.68,
+        "tritanopia": 59.19
       },
       "mergesSimulated": false,
       "names": "Солнце / Глубина",
@@ -1903,10 +1903,10 @@
       "a": "Y",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 42.91,
-        "normal": 41.48,
-        "protanopia": 40.74,
-        "tritanopia": 41.94
+        "deuteranopia": 42.92,
+        "normal": 41.81,
+        "protanopia": 40.51,
+        "tritanopia": 46.65
       },
       "mergesSimulated": false,
       "names": "Солнце / Небо",
@@ -1916,10 +1916,10 @@
       "a": "Y",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 49.87,
-        "normal": 54.31,
-        "protanopia": 54.21,
-        "tritanopia": 48.81
+        "deuteranopia": 53.42,
+        "normal": 57.37,
+        "protanopia": 55.76,
+        "tritanopia": 52.15
       },
       "mergesSimulated": false,
       "names": "Солнце / Кора",
@@ -1929,10 +1929,10 @@
       "a": "Y",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 32.38,
-        "normal": 39.57,
-        "protanopia": 25.46,
-        "tritanopia": 47.88
+        "deuteranopia": 36.87,
+        "normal": 41.13,
+        "protanopia": 27.35,
+        "tritanopia": 50.4
       },
       "mergesSimulated": false,
       "names": "Солнце / Мята",
@@ -1942,10 +1942,10 @@
       "a": "Y",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 23.84,
-        "normal": 25.59,
-        "protanopia": 21.65,
-        "tritanopia": 26.86
+        "deuteranopia": 21.84,
+        "normal": 24.02,
+        "protanopia": 19.69,
+        "tritanopia": 25.89
       },
       "mergesSimulated": false,
       "names": "Солнце / Олива",
@@ -1955,10 +1955,10 @@
       "a": "Y",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 50.33,
-        "normal": 69.97,
-        "protanopia": 63.44,
-        "tritanopia": 31.17
+        "deuteranopia": 51.32,
+        "normal": 70.8,
+        "protanopia": 65.55,
+        "tritanopia": 28.12
       },
       "mergesSimulated": false,
       "names": "Солнце / Фуксия",
@@ -1968,10 +1968,10 @@
       "a": "Y",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 52.56,
-        "normal": 56.75,
-        "protanopia": 53.69,
-        "tritanopia": 22.02
+        "deuteranopia": 53.53,
+        "normal": 56.36,
+        "protanopia": 54.35,
+        "tritanopia": 25.8
       },
       "mergesSimulated": false,
       "names": "Солнце / Лаванда",
@@ -1981,10 +1981,10 @@
       "a": "Y",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 37.74,
-        "normal": 37.9,
-        "protanopia": 36.52,
-        "tritanopia": 31.66
+        "deuteranopia": 35.51,
+        "normal": 35.25,
+        "protanopia": 34.82,
+        "tritanopia": 27.13
       },
       "mergesSimulated": false,
       "names": "Солнце / Туман",
@@ -1994,10 +1994,10 @@
       "a": "Y",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 31.74,
-        "normal": 32.62,
-        "protanopia": 33.07,
-        "tritanopia": 26.49
+        "deuteranopia": 33.23,
+        "normal": 34.22,
+        "protanopia": 35.12,
+        "tritanopia": 26.11
       },
       "mergesSimulated": false,
       "names": "Солнце / Снег",
@@ -2007,10 +2007,10 @@
       "a": "Y",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 14.78,
-        "normal": 18.7,
-        "protanopia": 17.11,
-        "tritanopia": 5.23
+        "deuteranopia": 17.26,
+        "normal": 21.32,
+        "protanopia": 19.74,
+        "tritanopia": 6.12
       },
       "mergesSimulated": true,
       "names": "Солнце / Песок",
@@ -2020,10 +2020,10 @@
       "a": "Y",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 79.35,
-        "normal": 77.57,
-        "protanopia": 74.24,
-        "tritanopia": 71.1
+        "deuteranopia": 73.76,
+        "normal": 72.79,
+        "protanopia": 68.81,
+        "tritanopia": 66.28
       },
       "mergesSimulated": false,
       "names": "Солнце / Уголь",
@@ -2033,10 +2033,10 @@
       "a": "O",
       "b": "L",
       "deltaE2000": {
-        "deuteranopia": 12.7,
-        "normal": 40.7,
-        "protanopia": 19.86,
-        "tritanopia": 38.82
+        "deuteranopia": 12.61,
+        "normal": 47.52,
+        "protanopia": 22.26,
+        "tritanopia": 46.99
       },
       "mergesSimulated": false,
       "names": "Тыква / Лайм",
@@ -2046,10 +2046,10 @@
       "a": "O",
       "b": "M",
       "deltaE2000": {
-        "deuteranopia": 26.78,
-        "normal": 49.05,
-        "protanopia": 16.02,
-        "tritanopia": 58.3
+        "deuteranopia": 29.04,
+        "normal": 53.3,
+        "protanopia": 16.35,
+        "tritanopia": 59.98
       },
       "mergesSimulated": false,
       "names": "Тыква / Мох",
@@ -2059,10 +2059,10 @@
       "a": "O",
       "b": "R",
       "deltaE2000": {
-        "deuteranopia": 16.3,
-        "normal": 30.4,
-        "protanopia": 26.88,
-        "tritanopia": 15.64
+        "deuteranopia": 19.41,
+        "normal": 31.35,
+        "protanopia": 28.22,
+        "tritanopia": 14.61
       },
       "mergesSimulated": false,
       "names": "Тыква / Ягода",
@@ -2072,10 +2072,10 @@
       "a": "O",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 27.58,
-        "normal": 33.09,
-        "protanopia": 34.23,
-        "tritanopia": 19.26
+        "deuteranopia": 33.97,
+        "normal": 38.74,
+        "protanopia": 40.67,
+        "tritanopia": 22.26
       },
       "mergesSimulated": false,
       "names": "Тыква / Румянец",
@@ -2085,10 +2085,10 @@
       "a": "O",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 64.8,
-        "normal": 55.48,
-        "protanopia": 57.01,
-        "tritanopia": 61.88
+        "deuteranopia": 66.42,
+        "normal": 56.48,
+        "protanopia": 56.71,
+        "tritanopia": 63.27
       },
       "mergesSimulated": false,
       "names": "Тыква / Глубина",
@@ -2098,10 +2098,10 @@
       "a": "O",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 42.85,
-        "normal": 44.15,
-        "protanopia": 42.22,
-        "tritanopia": 54.77
+        "deuteranopia": 44.62,
+        "normal": 47.86,
+        "protanopia": 43.91,
+        "tritanopia": 60.35
       },
       "mergesSimulated": false,
       "names": "Тыква / Небо",
@@ -2111,10 +2111,10 @@
       "a": "O",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 40.21,
-        "normal": 38.82,
-        "protanopia": 34.75,
-        "tritanopia": 36.52
+        "deuteranopia": 45.49,
+        "normal": 42.48,
+        "protanopia": 36.38,
+        "tritanopia": 36.28
       },
       "mergesSimulated": false,
       "names": "Тыква / Кора",
@@ -2124,10 +2124,10 @@
       "a": "O",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 26.44,
-        "normal": 48.28,
-        "protanopia": 19,
-        "tritanopia": 59.8
+        "deuteranopia": 34.47,
+        "normal": 51.41,
+        "protanopia": 24.1,
+        "tritanopia": 61.7
       },
       "mergesSimulated": false,
       "names": "Тыква / Мята",
@@ -2137,10 +2137,10 @@
       "a": "O",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 13.56,
-        "normal": 31.51,
-        "protanopia": 6.68,
-        "tritanopia": 26.05
+        "deuteranopia": 15.06,
+        "normal": 34.51,
+        "protanopia": 6.75,
+        "tritanopia": 25.19
       },
       "mergesSimulated": true,
       "names": "Тыква / Олива",
@@ -2150,10 +2150,10 @@
       "a": "O",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 44.6,
-        "normal": 49.13,
-        "protanopia": 54.2,
-        "tritanopia": 17.41
+        "deuteranopia": 48.88,
+        "normal": 52.08,
+        "protanopia": 58.32,
+        "tritanopia": 14.4
       },
       "mergesSimulated": false,
       "names": "Тыква / Фуксия",
@@ -2163,10 +2163,10 @@
       "a": "O",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 49.76,
-        "normal": 44.8,
-        "protanopia": 49.98,
-        "tritanopia": 26.72
+        "deuteranopia": 52.89,
+        "normal": 47,
+        "protanopia": 52.23,
+        "tritanopia": 30.85
       },
       "mergesSimulated": false,
       "names": "Тыква / Лаванда",
@@ -2176,10 +2176,10 @@
       "a": "O",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 32.86,
-        "normal": 31.97,
-        "protanopia": 30.63,
-        "tritanopia": 25.44
+        "deuteranopia": 32.88,
+        "normal": 32.28,
+        "protanopia": 30.14,
+        "tritanopia": 26.99
       },
       "mergesSimulated": false,
       "names": "Тыква / Туман",
@@ -2189,10 +2189,10 @@
       "a": "O",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 34.48,
-        "normal": 35.97,
-        "protanopia": 37.68,
-        "tritanopia": 30.71
+        "deuteranopia": 36.38,
+        "normal": 38.14,
+        "protanopia": 40.22,
+        "tritanopia": 36.6
       },
       "mergesSimulated": false,
       "names": "Тыква / Снег",
@@ -2202,10 +2202,10 @@
       "a": "O",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 13.21,
-        "normal": 15.19,
-        "protanopia": 15.84,
-        "tritanopia": 13.73
+        "deuteranopia": 18.13,
+        "normal": 20.2,
+        "protanopia": 20.71,
+        "tritanopia": 17.77
       },
       "mergesSimulated": false,
       "names": "Тыква / Песок",
@@ -2215,10 +2215,10 @@
       "a": "O",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 60.81,
-        "normal": 57.1,
-        "protanopia": 51.87,
-        "tritanopia": 53.48
+        "deuteranopia": 61.83,
+        "normal": 58.33,
+        "protanopia": 51.48,
+        "tritanopia": 50.88
       },
       "mergesSimulated": false,
       "names": "Тыква / Уголь",
@@ -2228,10 +2228,10 @@
       "a": "L",
       "b": "M",
       "deltaE2000": {
-        "deuteranopia": 37.33,
-        "normal": 37.31,
-        "protanopia": 34.28,
-        "tritanopia": 37.61
+        "deuteranopia": 39.63,
+        "normal": 39.45,
+        "protanopia": 37.01,
+        "tritanopia": 37.54
       },
       "mergesSimulated": false,
       "names": "Лайм / Мох",
@@ -2241,10 +2241,10 @@
       "a": "L",
       "b": "R",
       "deltaE2000": {
-        "deuteranopia": 27.4,
-        "normal": 68.14,
-        "protanopia": 44.14,
-        "tritanopia": 49.93
+        "deuteranopia": 30.67,
+        "normal": 73.66,
+        "protanopia": 49.05,
+        "tritanopia": 55.46
       },
       "mergesSimulated": false,
       "names": "Лайм / Ягода",
@@ -2254,10 +2254,10 @@
       "a": "L",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 25.04,
-        "normal": 48.43,
-        "protanopia": 32.75,
-        "tritanopia": 30.52
+        "deuteranopia": 32.35,
+        "normal": 58.53,
+        "protanopia": 40.26,
+        "tritanopia": 36.9
       },
       "mergesSimulated": false,
       "names": "Лайм / Румянец",
@@ -2267,10 +2267,10 @@
       "a": "L",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 70.95,
-        "normal": 73.58,
-        "protanopia": 68.12,
-        "tritanopia": 43.05
+        "deuteranopia": 72.85,
+        "normal": 76.01,
+        "protanopia": 69.22,
+        "tritanopia": 40.58
       },
       "mergesSimulated": false,
       "names": "Лайм / Глубина",
@@ -2280,10 +2280,10 @@
       "a": "L",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 41.31,
-        "normal": 39.73,
-        "protanopia": 39.72,
-        "tritanopia": 18.5
+        "deuteranopia": 42.9,
+        "normal": 40.26,
+        "protanopia": 40.24,
+        "tritanopia": 16.53
       },
       "mergesSimulated": false,
       "names": "Лайм / Небо",
@@ -2293,10 +2293,10 @@
       "a": "L",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 51.21,
-        "normal": 62.63,
-        "protanopia": 57.95,
-        "tritanopia": 61
+        "deuteranopia": 57.72,
+        "normal": 69.97,
+        "protanopia": 65.14,
+        "tritanopia": 68.59
       },
       "mergesSimulated": false,
       "names": "Лайм / Кора",
@@ -2306,10 +2306,10 @@
       "a": "L",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 32.48,
-        "normal": 32.3,
-        "protanopia": 27.57,
-        "tritanopia": 27.36
+        "deuteranopia": 39.78,
+        "normal": 36.54,
+        "protanopia": 32.61,
+        "tritanopia": 25.07
       },
       "mergesSimulated": false,
       "names": "Лайм / Мята",
@@ -2319,10 +2319,10 @@
       "a": "L",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 25.47,
-        "normal": 26.35,
-        "protanopia": 26.31,
-        "tritanopia": 27.88
+        "deuteranopia": 27.03,
+        "normal": 28.91,
+        "protanopia": 28.74,
+        "tritanopia": 33.61
       },
       "mergesSimulated": false,
       "names": "Лайм / Олива",
@@ -2332,10 +2332,10 @@
       "a": "L",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 50.14,
-        "normal": 82.71,
-        "protanopia": 65.5,
-        "tritanopia": 49.68
+        "deuteranopia": 54.07,
+        "normal": 91.73,
+        "protanopia": 71.14,
+        "tritanopia": 56.37
       },
       "mergesSimulated": false,
       "names": "Лайм / Фуксия",
@@ -2345,10 +2345,10 @@
       "a": "L",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 51.41,
-        "normal": 65.21,
-        "protanopia": 54.08,
-        "tritanopia": 21.48
+        "deuteranopia": 55.13,
+        "normal": 69.85,
+        "protanopia": 57.4,
+        "tritanopia": 23.08
       },
       "mergesSimulated": false,
       "names": "Лайм / Лаванда",
@@ -2358,10 +2358,10 @@
       "a": "L",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 37.52,
-        "normal": 39.18,
-        "protanopia": 38.25,
-        "tritanopia": 21.2
+        "deuteranopia": 38.58,
+        "normal": 40.64,
+        "protanopia": 40.21,
+        "tritanopia": 25.23
       },
       "mergesSimulated": false,
       "names": "Лайм / Туман",
@@ -2371,10 +2371,10 @@
       "a": "L",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 29.72,
-        "normal": 31.57,
-        "protanopia": 31.12,
-        "tritanopia": 10.18
+        "deuteranopia": 32.22,
+        "normal": 35.89,
+        "protanopia": 33.82,
+        "tritanopia": 14.61
       },
       "mergesSimulated": false,
       "names": "Лайм / Снег",
@@ -2384,10 +2384,10 @@
       "a": "L",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 13.74,
-        "normal": 28.92,
-        "protanopia": 18.31,
-        "tritanopia": 31.26
+        "deuteranopia": 19.15,
+        "normal": 34.4,
+        "protanopia": 23.78,
+        "tritanopia": 35.94
       },
       "mergesSimulated": false,
       "names": "Лайм / Песок",
@@ -2397,10 +2397,10 @@
       "a": "L",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 82.57,
-        "normal": 83.55,
-        "protanopia": 83.15,
-        "tritanopia": 76.48
+        "deuteranopia": 84.7,
+        "normal": 88.2,
+        "protanopia": 86.69,
+        "tritanopia": 80.6
       },
       "mergesSimulated": false,
       "names": "Лайм / Уголь",
@@ -2410,12 +2410,12 @@
       "a": "M",
       "b": "R",
       "deltaE2000": {
-        "deuteranopia": 10.64,
-        "normal": 64.62,
-        "protanopia": 10.66,
-        "tritanopia": 61.38
+        "deuteranopia": 9.67,
+        "normal": 65.15,
+        "protanopia": 11.36,
+        "tritanopia": 59.81
       },
-      "mergesSimulated": false,
+      "mergesSimulated": true,
       "names": "Мох / Ягода",
       "passesNormal": true
     },
@@ -2423,10 +2423,10 @@
       "a": "M",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 35.68,
-        "normal": 56.82,
-        "protanopia": 36.27,
-        "tritanopia": 54.62
+        "deuteranopia": 39.97,
+        "normal": 62.23,
+        "protanopia": 41.49,
+        "tritanopia": 56.01
       },
       "mergesSimulated": false,
       "names": "Мох / Румянец",
@@ -2436,12 +2436,12 @@
       "a": "M",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 42.32,
-        "normal": 44.94,
-        "protanopia": 44.69,
-        "tritanopia": 11.41
+        "deuteranopia": 43.3,
+        "normal": 45.48,
+        "protanopia": 45.1,
+        "tritanopia": 9.83
       },
-      "mergesSimulated": false,
+      "mergesSimulated": true,
       "names": "Мох / Глубина",
       "passesNormal": true
     },
@@ -2449,10 +2449,10 @@
       "a": "M",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 43.64,
-        "normal": 42.81,
-        "protanopia": 43.4,
-        "tritanopia": 33.06
+        "deuteranopia": 47.08,
+        "normal": 45.39,
+        "protanopia": 46.16,
+        "tritanopia": 37.15
       },
       "mergesSimulated": false,
       "names": "Мох / Небо",
@@ -2462,10 +2462,10 @@
       "a": "M",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 12.32,
-        "normal": 41.51,
-        "protanopia": 18.29,
-        "tritanopia": 48.99
+        "deuteranopia": 13.83,
+        "normal": 42.77,
+        "protanopia": 20.29,
+        "tritanopia": 49.12
       },
       "mergesSimulated": false,
       "names": "Мох / Кора",
@@ -2475,10 +2475,10 @@
       "a": "M",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 19.37,
-        "normal": 18.12,
-        "protanopia": 18.21,
-        "tritanopia": 16.22
+        "deuteranopia": 25.87,
+        "normal": 22.16,
+        "protanopia": 22.83,
+        "tritanopia": 18.19
       },
       "mergesSimulated": false,
       "names": "Мох / Мята",
@@ -2488,10 +2488,10 @@
       "a": "M",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 13.99,
-        "normal": 19.43,
-        "protanopia": 10.3,
-        "tritanopia": 27.94
+        "deuteranopia": 14.98,
+        "normal": 21.35,
+        "protanopia": 10.61,
+        "tritanopia": 30.95
       },
       "mergesSimulated": false,
       "names": "Мох / Олива",
@@ -2501,10 +2501,10 @@
       "a": "M",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 29.7,
-        "normal": 73.61,
-        "protanopia": 42.07,
-        "tritanopia": 60.65
+        "deuteranopia": 34.39,
+        "normal": 78.7,
+        "protanopia": 46.29,
+        "tritanopia": 63.72
       },
       "mergesSimulated": false,
       "names": "Мох / Фуксия",
@@ -2514,10 +2514,10 @@
       "a": "M",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 41.98,
-        "normal": 46.66,
-        "protanopia": 44.81,
-        "tritanopia": 34.61
+        "deuteranopia": 44.48,
+        "normal": 48.43,
+        "protanopia": 47.18,
+        "tritanopia": 32.38
       },
       "mergesSimulated": false,
       "names": "Мох / Лаванда",
@@ -2527,10 +2527,10 @@
       "a": "M",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 25.24,
-        "normal": 30.09,
-        "protanopia": 26.34,
-        "tritanopia": 22.59
+        "deuteranopia": 24.11,
+        "normal": 29.99,
+        "protanopia": 25.46,
+        "tritanopia": 25.29
       },
       "mergesSimulated": false,
       "names": "Мох / Туман",
@@ -2540,10 +2540,10 @@
       "a": "M",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 43.16,
-        "normal": 45.88,
-        "protanopia": 42.24,
-        "tritanopia": 43.07
+        "deuteranopia": 45.54,
+        "normal": 48.41,
+        "protanopia": 44.63,
+        "tritanopia": 45.91
       },
       "mergesSimulated": false,
       "names": "Мох / Снег",
@@ -2553,10 +2553,10 @@
       "a": "M",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 27.87,
-        "normal": 40.92,
-        "protanopia": 22.6,
-        "tritanopia": 51.31
+        "deuteranopia": 29.36,
+        "normal": 42.91,
+        "protanopia": 25.38,
+        "tritanopia": 51.51
       },
       "mergesSimulated": false,
       "names": "Мох / Песок",
@@ -2566,10 +2566,10 @@
       "a": "M",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 32.02,
-        "normal": 38.2,
-        "protanopia": 36.29,
-        "tritanopia": 33.42
+        "deuteranopia": 31.59,
+        "normal": 40.16,
+        "protanopia": 36.46,
+        "tritanopia": 43.74
       },
       "mergesSimulated": false,
       "names": "Мох / Уголь",
@@ -2579,10 +2579,10 @@
       "a": "R",
       "b": "K",
       "deltaE2000": {
-        "deuteranopia": 30.7,
-        "normal": 33.76,
-        "protanopia": 39.06,
-        "tritanopia": 33.5
+        "deuteranopia": 37.27,
+        "normal": 37.99,
+        "protanopia": 46.25,
+        "tritanopia": 35.33
       },
       "mergesSimulated": false,
       "names": "Ягода / Румянец",
@@ -2592,10 +2592,10 @@
       "a": "R",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 50.74,
-        "normal": 41.63,
-        "protanopia": 35.4,
-        "tritanopia": 63.93
+        "deuteranopia": 51.37,
+        "normal": 44.45,
+        "protanopia": 37.78,
+        "tritanopia": 64.82
       },
       "mergesSimulated": false,
       "names": "Ягода / Глубина",
@@ -2605,10 +2605,10 @@
       "a": "R",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 41.99,
-        "normal": 59.61,
-        "protanopia": 44.95,
-        "tritanopia": 64.73
+        "deuteranopia": 45.95,
+        "normal": 66.42,
+        "protanopia": 51.42,
+        "tritanopia": 67.59
       },
       "mergesSimulated": false,
       "names": "Ягода / Небо",
@@ -2618,10 +2618,10 @@
       "a": "R",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 20.94,
-        "normal": 26.01,
-        "protanopia": 12.5,
-        "tritanopia": 22.77
+        "deuteranopia": 21.56,
+        "normal": 25.03,
+        "protanopia": 11.06,
+        "tritanopia": 24.58
       },
       "mergesSimulated": false,
       "names": "Ягода / Кора",
@@ -2631,10 +2631,10 @@
       "a": "R",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 19,
-        "normal": 66.39,
-        "protanopia": 23.37,
-        "tritanopia": 66.91
+        "deuteranopia": 27.44,
+        "normal": 65.46,
+        "protanopia": 29.12,
+        "tritanopia": 65.32
       },
       "mergesSimulated": false,
       "names": "Ягода / Мята",
@@ -2644,10 +2644,10 @@
       "a": "R",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 4.2,
-        "normal": 50.75,
-        "protanopia": 20.71,
-        "tritanopia": 28.76
+        "deuteranopia": 5.6,
+        "normal": 51.37,
+        "protanopia": 21.43,
+        "tritanopia": 26.46
       },
       "mergesSimulated": true,
       "names": "Ягода / Олива",
@@ -2657,12 +2657,12 @@
       "a": "R",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 34.58,
-        "normal": 22.05,
-        "protanopia": 33.07,
-        "tritanopia": 9.73
+        "deuteranopia": 39.08,
+        "normal": 25.49,
+        "protanopia": 38.57,
+        "tritanopia": 12.53
       },
-      "mergesSimulated": true,
+      "mergesSimulated": false,
       "names": "Ягода / Фуксия",
       "passesNormal": true
     },
@@ -2670,10 +2670,10 @@
       "a": "R",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 43.81,
-        "normal": 35.96,
-        "protanopia": 41.85,
-        "tritanopia": 34.93
+        "deuteranopia": 47.14,
+        "normal": 39.45,
+        "protanopia": 47.14,
+        "tritanopia": 38.09
       },
       "mergesSimulated": false,
       "names": "Ягода / Лаванда",
@@ -2683,10 +2683,10 @@
       "a": "R",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 26.11,
-        "normal": 33.19,
-        "protanopia": 25.83,
-        "tritanopia": 37.44
+        "deuteranopia": 25.54,
+        "normal": 31.15,
+        "protanopia": 27.05,
+        "tritanopia": 31.45
       },
       "mergesSimulated": false,
       "names": "Ягода / Туман",
@@ -2696,10 +2696,10 @@
       "a": "R",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 38.55,
-        "normal": 45.96,
-        "protanopia": 46.12,
-        "tritanopia": 42.95
+        "deuteranopia": 42.16,
+        "normal": 48.22,
+        "protanopia": 51.37,
+        "tritanopia": 47.52
       },
       "mergesSimulated": false,
       "names": "Ягода / Снег",
@@ -2709,10 +2709,10 @@
       "a": "R",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 19.27,
-        "normal": 33.62,
-        "protanopia": 30.86,
-        "tritanopia": 27.74
+        "deuteranopia": 23.3,
+        "normal": 34.1,
+        "protanopia": 35.34,
+        "tritanopia": 30.05
       },
       "mergesSimulated": false,
       "names": "Ягода / Песок",
@@ -2722,10 +2722,10 @@
       "a": "R",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 42.01,
-        "normal": 40.69,
-        "protanopia": 26.27,
-        "tritanopia": 42.09
+        "deuteranopia": 40.34,
+        "normal": 38.62,
+        "protanopia": 25.71,
+        "tritanopia": 40.82
       },
       "mergesSimulated": false,
       "names": "Ягода / Уголь",
@@ -2735,10 +2735,10 @@
       "a": "K",
       "b": "N",
       "deltaE2000": {
-        "deuteranopia": 48.63,
-        "normal": 47.58,
-        "protanopia": 39.75,
-        "tritanopia": 59.96
+        "deuteranopia": 46.25,
+        "normal": 48.82,
+        "protanopia": 36.72,
+        "tritanopia": 59.44
       },
       "mergesSimulated": false,
       "names": "Румянец / Глубина",
@@ -2748,10 +2748,10 @@
       "a": "K",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 13.65,
-        "normal": 40.03,
-        "protanopia": 7.03,
-        "tritanopia": 50.34
+        "deuteranopia": 8.91,
+        "normal": 41.38,
+        "protanopia": 6.57,
+        "tritanopia": 52.46
       },
       "mergesSimulated": true,
       "names": "Румянец / Небо",
@@ -2761,10 +2761,10 @@
       "a": "K",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 51.3,
-        "normal": 53.6,
-        "protanopia": 56.75,
-        "tritanopia": 50.59
+        "deuteranopia": 58.24,
+        "normal": 60,
+        "protanopia": 63.63,
+        "tritanopia": 56.25
       },
       "mergesSimulated": false,
       "names": "Румянец / Кора",
@@ -2774,10 +2774,10 @@
       "a": "K",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 19.41,
-        "normal": 51.16,
-        "protanopia": 18.69,
-        "tritanopia": 49.57
+        "deuteranopia": 20.02,
+        "normal": 52.51,
+        "protanopia": 18.48,
+        "tritanopia": 58.08
       },
       "mergesSimulated": false,
       "names": "Румянец / Мята",
@@ -2787,10 +2787,10 @@
       "a": "K",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 32,
-        "normal": 46.93,
-        "protanopia": 36.73,
-        "tritanopia": 28.89
+        "deuteranopia": 38.21,
+        "normal": 54.06,
+        "protanopia": 42.9,
+        "tritanopia": 29.12
       },
       "mergesSimulated": false,
       "names": "Румянец / Олива",
@@ -2800,10 +2800,10 @@
       "a": "K",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 30.01,
-        "normal": 34.24,
+        "deuteranopia": 27.97,
+        "normal": 33.37,
         "protanopia": 38.54,
-        "tritanopia": 32.16
+        "tritanopia": 32.03
       },
       "mergesSimulated": false,
       "names": "Румянец / Фуксия",
@@ -2813,10 +2813,10 @@
       "a": "K",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 23.55,
-        "normal": 21.17,
-        "protanopia": 19.04,
-        "tritanopia": 19.99
+        "deuteranopia": 21.17,
+        "normal": 20.81,
+        "protanopia": 16.46,
+        "tritanopia": 23.35
       },
       "mergesSimulated": false,
       "names": "Румянец / Лаванда",
@@ -2826,10 +2826,10 @@
       "a": "K",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 19.25,
-        "normal": 27.33,
-        "protanopia": 15.93,
-        "tritanopia": 30.34
+        "deuteranopia": 20.59,
+        "normal": 27.38,
+        "protanopia": 19.11,
+        "tritanopia": 27.57
       },
       "mergesSimulated": false,
       "names": "Румянец / Туман",
@@ -2839,10 +2839,10 @@
       "a": "K",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 7.85,
-        "normal": 20.99,
-        "protanopia": 9.13,
-        "tritanopia": 22.98
+        "deuteranopia": 7.19,
+        "normal": 20.18,
+        "protanopia": 10.88,
+        "tritanopia": 21.48
       },
       "mergesSimulated": true,
       "names": "Румянец / Снег",
@@ -2852,10 +2852,10 @@
       "a": "K",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 16.72,
-        "normal": 22.3,
-        "protanopia": 21.07,
-        "tritanopia": 6.89
+        "deuteranopia": 18.85,
+        "normal": 22.14,
+        "protanopia": 22.44,
+        "tritanopia": 6.74
       },
       "mergesSimulated": true,
       "names": "Румянец / Песок",
@@ -2865,10 +2865,10 @@
       "a": "K",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 73.79,
-        "normal": 73.89,
-        "protanopia": 69.48,
-        "tritanopia": 74.54
+        "deuteranopia": 75.67,
+        "normal": 75.38,
+        "protanopia": 71.07,
+        "tritanopia": 74.34
       },
       "mergesSimulated": false,
       "names": "Румянец / Уголь",
@@ -2878,10 +2878,10 @@
       "a": "N",
       "b": "S",
       "deltaE2000": {
-        "deuteranopia": 43.16,
-        "normal": 43.46,
-        "protanopia": 40.72,
-        "tritanopia": 38.14
+        "deuteranopia": 45.13,
+        "normal": 45.69,
+        "protanopia": 42.22,
+        "tritanopia": 38.86
       },
       "mergesSimulated": false,
       "names": "Глубина / Небо",
@@ -2891,10 +2891,10 @@
       "a": "N",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 45.43,
-        "normal": 39.36,
-        "protanopia": 43.12,
-        "tritanopia": 50.89
+        "deuteranopia": 44.74,
+        "normal": 39.8,
+        "protanopia": 42.69,
+        "tritanopia": 52.76
       },
       "mergesSimulated": false,
       "names": "Глубина / Кора",
@@ -2904,10 +2904,10 @@
       "a": "N",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 33.85,
-        "normal": 42.68,
-        "protanopia": 39.76,
-        "tritanopia": 23.68
+        "deuteranopia": 29.12,
+        "normal": 38.49,
+        "protanopia": 34.02,
+        "tritanopia": 21.58
       },
       "mergesSimulated": false,
       "names": "Глубина / Мята",
@@ -2917,10 +2917,10 @@
       "a": "N",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 54.91,
-        "normal": 58.91,
-        "protanopia": 53.64,
-        "tritanopia": 28.71
+        "deuteranopia": 56.55,
+        "normal": 61.17,
+        "protanopia": 53.78,
+        "tritanopia": 30.34
       },
       "mergesSimulated": false,
       "names": "Глубина / Олива",
@@ -2930,10 +2930,10 @@
       "a": "N",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 18.11,
-        "normal": 33.64,
-        "protanopia": 2.5,
-        "tritanopia": 57.79
+        "deuteranopia": 17.75,
+        "normal": 40.11,
+        "protanopia": 1.67,
+        "tritanopia": 60.99
       },
       "mergesSimulated": true,
       "names": "Глубина / Фуксия",
@@ -2943,10 +2943,10 @@
       "a": "N",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 31.06,
-        "normal": 31.83,
-        "protanopia": 25.69,
-        "tritanopia": 36.48
+        "deuteranopia": 29.94,
+        "normal": 31.95,
+        "protanopia": 24.06,
+        "tritanopia": 31.43
       },
       "mergesSimulated": false,
       "names": "Глубина / Лаванда",
@@ -2956,10 +2956,10 @@
       "a": "N",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 30.56,
-        "normal": 27.62,
-        "protanopia": 27.1,
-        "tritanopia": 24.52
+        "deuteranopia": 29.46,
+        "normal": 29.05,
+        "protanopia": 25.04,
+        "tritanopia": 24.58
       },
       "mergesSimulated": false,
       "names": "Глубина / Туман",
@@ -2969,10 +2969,10 @@
       "a": "N",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 52.17,
-        "normal": 49.63,
-        "protanopia": 47.63,
-        "tritanopia": 46.46
+        "deuteranopia": 52.13,
+        "normal": 50.82,
+        "protanopia": 46.52,
+        "tritanopia": 46.4
       },
       "mergesSimulated": false,
       "names": "Глубина / Снег",
@@ -2982,10 +2982,10 @@
       "a": "N",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 57.82,
-        "normal": 51.76,
-        "protanopia": 50.7,
-        "tritanopia": 57.38
+        "deuteranopia": 54.72,
+        "normal": 48.59,
+        "protanopia": 46.52,
+        "tritanopia": 56.79
       },
       "mergesSimulated": false,
       "names": "Глубина / Песок",
@@ -2995,10 +2995,10 @@
       "a": "N",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 26.93,
-        "normal": 28.65,
-        "protanopia": 28.83,
-        "tritanopia": 28.32
+        "deuteranopia": 29.33,
+        "normal": 32.71,
+        "protanopia": 31.45,
+        "tritanopia": 40.28
       },
       "mergesSimulated": false,
       "names": "Глубина / Уголь",
@@ -3008,10 +3008,10 @@
       "a": "S",
       "b": "E",
       "deltaE2000": {
-        "deuteranopia": 57.94,
-        "normal": 61.9,
-        "protanopia": 62.14,
-        "tritanopia": 68.42
+        "deuteranopia": 63.81,
+        "normal": 69.03,
+        "protanopia": 68.31,
+        "tritanopia": 75.22
       },
       "mergesSimulated": false,
       "names": "Небо / Кора",
@@ -3021,10 +3021,10 @@
       "a": "S",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 23.7,
-        "normal": 27.06,
-        "protanopia": 25.87,
-        "tritanopia": 18.46
+        "deuteranopia": 23.35,
+        "normal": 25.75,
+        "protanopia": 23.79,
+        "tritanopia": 20.43
       },
       "mergesSimulated": false,
       "names": "Небо / Мята",
@@ -3034,10 +3034,10 @@
       "a": "S",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 44.29,
-        "normal": 43.53,
-        "protanopia": 44.55,
-        "tritanopia": 36.25
+        "deuteranopia": 47.62,
+        "normal": 46.6,
+        "protanopia": 46.78,
+        "tritanopia": 41.86
       },
       "mergesSimulated": false,
       "names": "Небо / Олива",
@@ -3047,10 +3047,10 @@
       "a": "S",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 26.35,
-        "normal": 49.32,
-        "protanopia": 39.76,
-        "tritanopia": 65.43
+        "deuteranopia": 27.52,
+        "normal": 51.8,
+        "protanopia": 43.98,
+        "tritanopia": 71.3
       },
       "mergesSimulated": false,
       "names": "Небо / Фуксия",
@@ -3060,10 +3060,10 @@
       "a": "S",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 13.79,
-        "normal": 25.45,
-        "protanopia": 17.46,
-        "tritanopia": 30.04
+        "deuteranopia": 17.29,
+        "normal": 28.77,
+        "protanopia": 21.02,
+        "tritanopia": 27.93
       },
       "mergesSimulated": false,
       "names": "Небо / Лаванда",
@@ -3073,10 +3073,10 @@
       "a": "S",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 19.67,
-        "normal": 22.91,
-        "protanopia": 20.42,
-        "tritanopia": 24.77
+        "deuteranopia": 24.41,
+        "normal": 30.41,
+        "protanopia": 25.33,
+        "tritanopia": 31.79
       },
       "mergesSimulated": false,
       "names": "Небо / Туман",
@@ -3086,10 +3086,10 @@
       "a": "S",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 12.2,
-        "normal": 15.92,
-        "protanopia": 9.09,
-        "tritanopia": 19.45
+        "deuteranopia": 10.44,
+        "normal": 20.68,
+        "protanopia": 6.28,
+        "tritanopia": 22.27
       },
       "mergesSimulated": true,
       "names": "Небо / Снег",
@@ -3099,10 +3099,10 @@
       "a": "S",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 31.84,
-        "normal": 33.08,
-        "protanopia": 28.64,
-        "tritanopia": 43.47
+        "deuteranopia": 28.8,
+        "normal": 33.68,
+        "protanopia": 25.07,
+        "tritanopia": 44.27
       },
       "mergesSimulated": false,
       "names": "Небо / Песок",
@@ -3112,10 +3112,10 @@
       "a": "S",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 73.42,
-        "normal": 76.67,
-        "protanopia": 76.67,
-        "tritanopia": 77.24
+        "deuteranopia": 80.57,
+        "normal": 86.15,
+        "protanopia": 83.99,
+        "tritanopia": 89.63
       },
       "mergesSimulated": false,
       "names": "Небо / Уголь",
@@ -3125,10 +3125,10 @@
       "a": "E",
       "b": "T",
       "deltaE2000": {
-        "deuteranopia": 31.52,
-        "normal": 51.64,
-        "protanopia": 36.83,
-        "tritanopia": 59.46
+        "deuteranopia": 36.81,
+        "normal": 53.44,
+        "protanopia": 40.27,
+        "tritanopia": 60.78
       },
       "mergesSimulated": false,
       "names": "Кора / Мята",
@@ -3138,10 +3138,10 @@
       "a": "E",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 22.94,
-        "normal": 35.22,
-        "protanopia": 26.72,
-        "tritanopia": 29.7
+        "deuteranopia": 25.69,
+        "normal": 37.22,
+        "protanopia": 28.93,
+        "tritanopia": 29
       },
       "mergesSimulated": false,
       "names": "Кора / Олива",
@@ -3151,10 +3151,10 @@
       "a": "E",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 36.91,
-        "normal": 38.07,
-        "protanopia": 40.78,
-        "tritanopia": 20.33
+        "deuteranopia": 41.14,
+        "normal": 40.48,
+        "protanopia": 43.14,
+        "tritanopia": 25.39
       },
       "mergesSimulated": false,
       "names": "Кора / Фуксия",
@@ -3164,10 +3164,10 @@
       "a": "E",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 54.1,
-        "normal": 51.69,
-        "protanopia": 56.17,
-        "tritanopia": 44.73
+        "deuteranopia": 56.17,
+        "normal": 53.38,
+        "protanopia": 57.64,
+        "tritanopia": 48.64
       },
       "mergesSimulated": false,
       "names": "Кора / Лаванда",
@@ -3177,10 +3177,10 @@
       "a": "E",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 36.72,
-        "normal": 38.93,
-        "protanopia": 38.56,
-        "tritanopia": 39.3
+        "deuteranopia": 35.17,
+        "normal": 36.82,
+        "protanopia": 36.84,
+        "tritanopia": 37.46
       },
       "mergesSimulated": false,
       "names": "Кора / Туман",
@@ -3190,10 +3190,10 @@
       "a": "E",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 58.09,
-        "normal": 60.79,
-        "protanopia": 62.82,
-        "tritanopia": 60.54
+        "deuteranopia": 63.31,
+        "normal": 65.61,
+        "protanopia": 68.31,
+        "tritanopia": 66.27
       },
       "mergesSimulated": false,
       "names": "Кора / Снег",
@@ -3203,10 +3203,10 @@
       "a": "E",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 43.85,
-        "normal": 45.57,
-        "protanopia": 47.14,
-        "tritanopia": 45.38
+        "deuteranopia": 49.59,
+        "normal": 50.91,
+        "protanopia": 51.43,
+        "tritanopia": 50.82
       },
       "mergesSimulated": false,
       "names": "Кора / Песок",
@@ -3216,10 +3216,10 @@
       "a": "E",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 26.37,
-        "normal": 25.55,
-        "protanopia": 23.08,
-        "tritanopia": 25.83
+        "deuteranopia": 22.83,
+        "normal": 22.22,
+        "protanopia": 20.38,
+        "tritanopia": 21.42
       },
       "mergesSimulated": false,
       "names": "Кора / Уголь",
@@ -3229,10 +3229,10 @@
       "a": "T",
       "b": "U",
       "deltaE2000": {
-        "deuteranopia": 21.9,
-        "normal": 26.5,
-        "protanopia": 19.68,
-        "tritanopia": 29.18
+        "deuteranopia": 30.46,
+        "normal": 31.66,
+        "protanopia": 24.96,
+        "tritanopia": 32.48
       },
       "mergesSimulated": false,
       "names": "Мята / Олива",
@@ -3242,10 +3242,10 @@
       "a": "T",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 16.05,
-        "normal": 51.82,
-        "protanopia": 37.71,
-        "tritanopia": 66.82
+        "deuteranopia": 12.33,
+        "normal": 51.98,
+        "protanopia": 35.74,
+        "tritanopia": 69.4
       },
       "mergesSimulated": false,
       "names": "Мята / Фуксия",
@@ -3255,10 +3255,10 @@
       "a": "T",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 21.86,
-        "normal": 38.69,
-        "protanopia": 30.16,
-        "tritanopia": 29.8
+        "deuteranopia": 17.42,
+        "normal": 37.2,
+        "protanopia": 25.29,
+        "tritanopia": 25.31
       },
       "mergesSimulated": false,
       "names": "Мята / Лаванда",
@@ -3268,10 +3268,10 @@
       "a": "T",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 6.3,
-        "normal": 24.17,
-        "protanopia": 13.4,
-        "tritanopia": 19.5
+        "deuteranopia": 1.6,
+        "normal": 26.16,
+        "protanopia": 8.44,
+        "tritanopia": 23.31
       },
       "mergesSimulated": true,
       "names": "Мята / Туман",
@@ -3281,10 +3281,10 @@
       "a": "T",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 26.4,
-        "normal": 34.41,
-        "protanopia": 25.04,
-        "tritanopia": 31.99
+        "deuteranopia": 26.97,
+        "normal": 36.9,
+        "protanopia": 23.83,
+        "tritanopia": 33.64
       },
       "mergesSimulated": false,
       "names": "Мята / Снег",
@@ -3294,10 +3294,10 @@
       "a": "T",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 20.74,
-        "normal": 37.05,
-        "protanopia": 10.48,
-        "tritanopia": 47.97
+        "deuteranopia": 23.68,
+        "normal": 37.74,
+        "protanopia": 11.45,
+        "tritanopia": 46.65
       },
       "mergesSimulated": false,
       "names": "Мята / Песок",
@@ -3307,10 +3307,10 @@
       "a": "T",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 40.32,
-        "normal": 49.92,
-        "protanopia": 47.01,
-        "tritanopia": 48.65
+        "deuteranopia": 40.95,
+        "normal": 55.75,
+        "protanopia": 47.29,
+        "tritanopia": 59.7
       },
       "mergesSimulated": false,
       "names": "Мята / Уголь",
@@ -3320,10 +3320,10 @@
       "a": "U",
       "b": "F",
       "deltaE2000": {
-        "deuteranopia": 38.06,
-        "normal": 65.95,
-        "protanopia": 50.82,
-        "tritanopia": 27.85
+        "deuteranopia": 43.12,
+        "normal": 71.59,
+        "protanopia": 55.18,
+        "tritanopia": 27.61
       },
       "mergesSimulated": false,
       "names": "Олива / Фуксия",
@@ -3333,10 +3333,10 @@
       "a": "U",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 47.12,
-        "normal": 56.93,
-        "protanopia": 49.91,
-        "tritanopia": 17.63
+        "deuteranopia": 50.6,
+        "normal": 59.63,
+        "protanopia": 52.33,
+        "tritanopia": 20.01
       },
       "mergesSimulated": false,
       "names": "Олива / Лаванда",
@@ -3346,10 +3346,10 @@
       "a": "U",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 29.02,
+        "deuteranopia": 28.56,
         "normal": 30.45,
-        "protanopia": 30.25,
-        "tritanopia": 13.66
+        "protanopia": 29.65,
+        "tritanopia": 11.76
       },
       "mergesSimulated": false,
       "names": "Олива / Туман",
@@ -3359,10 +3359,10 @@
       "a": "U",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 39.78,
-        "normal": 40.84,
-        "protanopia": 41.27,
-        "tritanopia": 32.26
+        "deuteranopia": 42.6,
+        "normal": 44.37,
+        "protanopia": 43.86,
+        "tritanopia": 34.17
       },
       "mergesSimulated": false,
       "names": "Олива / Снег",
@@ -3372,10 +3372,10 @@
       "a": "U",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 19.42,
-        "normal": 26.79,
-        "protanopia": 19.63,
-        "tritanopia": 24.47
+        "deuteranopia": 23.24,
+        "normal": 30.42,
+        "protanopia": 24.02,
+        "tritanopia": 23.46
       },
       "mergesSimulated": false,
       "names": "Олива / Песок",
@@ -3385,10 +3385,10 @@
       "a": "U",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 44.83,
-        "normal": 46.23,
-        "protanopia": 45.19,
-        "tritanopia": 35.4
+        "deuteranopia": 44.62,
+        "normal": 47.73,
+        "protanopia": 45.13,
+        "tritanopia": 34.99
       },
       "mergesSimulated": false,
       "names": "Олива / Уголь",
@@ -3398,10 +3398,10 @@
       "a": "F",
       "b": "H",
       "deltaE2000": {
-        "deuteranopia": 16.36,
-        "normal": 26.62,
-        "protanopia": 25.22,
-        "tritanopia": 32.22
+        "deuteranopia": 13.7,
+        "normal": 27.75,
+        "protanopia": 25.83,
+        "tritanopia": 35.45
       },
       "mergesSimulated": false,
       "names": "Фуксия / Лаванда",
@@ -3411,10 +3411,10 @@
       "a": "F",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 11.78,
-        "normal": 28.28,
-        "protanopia": 25.48,
-        "tritanopia": 23.9
+        "deuteranopia": 13.35,
+        "normal": 29.74,
+        "protanopia": 26.65,
+        "tritanopia": 27.97
       },
       "mergesSimulated": false,
       "names": "Фуксия / Туман",
@@ -3424,10 +3424,10 @@
       "a": "F",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 34.63,
-        "normal": 44.37,
-        "protanopia": 46.53,
-        "tritanopia": 40.5
+        "deuteranopia": 34.43,
+        "normal": 45.81,
+        "protanopia": 48.25,
+        "tritanopia": 45.49
       },
       "mergesSimulated": false,
       "names": "Фуксия / Снег",
@@ -3437,10 +3437,10 @@
       "a": "F",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 38.02,
-        "normal": 45.54,
-        "protanopia": 48.48,
-        "tritanopia": 27.11
+        "deuteranopia": 36.86,
+        "normal": 42.9,
+        "protanopia": 48.31,
+        "tritanopia": 28.04
       },
       "mergesSimulated": false,
       "names": "Фуксия / Песок",
@@ -3450,10 +3450,10 @@
       "a": "F",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 32.68,
-        "normal": 38.22,
-        "protanopia": 27.72,
-        "tritanopia": 38.16
+        "deuteranopia": 37.04,
+        "normal": 40.52,
+        "protanopia": 30.94,
+        "tritanopia": 40.92
       },
       "mergesSimulated": false,
       "names": "Фуксия / Уголь",
@@ -3463,10 +3463,10 @@
       "a": "H",
       "b": "X",
       "deltaE2000": {
-        "deuteranopia": 15.9,
-        "normal": 16.7,
-        "protanopia": 16.88,
-        "tritanopia": 13
+        "deuteranopia": 18.86,
+        "normal": 20.87,
+        "protanopia": 19.44,
+        "tritanopia": 10.57
       },
       "mergesSimulated": false,
       "names": "Лаванда / Туман",
@@ -3476,10 +3476,10 @@
       "a": "H",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 25.1,
-        "normal": 25.9,
-        "protanopia": 25.84,
-        "tritanopia": 20.91
+        "deuteranopia": 26.37,
+        "normal": 27.8,
+        "protanopia": 26.45,
+        "tritanopia": 20.55
       },
       "mergesSimulated": false,
       "names": "Лаванда / Снег",
@@ -3489,10 +3489,10 @@
       "a": "H",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 39.34,
-        "normal": 36.41,
-        "protanopia": 38.22,
-        "tritanopia": 19.44
+        "deuteranopia": 37.14,
+        "normal": 32.95,
+        "protanopia": 35.26,
+        "tritanopia": 21.67
       },
       "mergesSimulated": false,
       "names": "Лаванда / Песок",
@@ -3502,10 +3502,10 @@
       "a": "H",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 52.37,
-        "normal": 53.13,
-        "protanopia": 52.63,
-        "tritanopia": 51.31
+        "deuteranopia": 53.62,
+        "normal": 54.22,
+        "protanopia": 54.32,
+        "tritanopia": 52.15
       },
       "mergesSimulated": false,
       "names": "Лаванда / Уголь",
@@ -3515,10 +3515,10 @@
       "a": "X",
       "b": "W",
       "deltaE2000": {
-        "deuteranopia": 25.1,
-        "normal": 24.98,
-        "protanopia": 24.78,
-        "tritanopia": 25
+        "deuteranopia": 27.51,
+        "normal": 27.5,
+        "protanopia": 27.45,
+        "tritanopia": 27.49
       },
       "mergesSimulated": false,
       "names": "Туман / Снег",
@@ -3528,10 +3528,10 @@
       "a": "X",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 25.85,
-        "normal": 25.17,
-        "protanopia": 22.74,
-        "tritanopia": 28.14
+        "deuteranopia": 22.71,
+        "normal": 22.2,
+        "protanopia": 19.96,
+        "tritanopia": 24.13
       },
       "mergesSimulated": false,
       "names": "Туман / Песок",
@@ -3541,10 +3541,10 @@
       "a": "X",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 41.29,
-        "normal": 41.69,
-        "protanopia": 41.83,
-        "tritanopia": 41.75
+        "deuteranopia": 40.18,
+        "normal": 40.52,
+        "protanopia": 40.5,
+        "tritanopia": 40.69
       },
       "mergesSimulated": false,
       "names": "Туман / Уголь",
@@ -3554,10 +3554,10 @@
       "a": "W",
       "b": "Z",
       "deltaE2000": {
-        "deuteranopia": 23.63,
-        "normal": 24.37,
-        "protanopia": 23.77,
-        "tritanopia": 26.03
+        "deuteranopia": 21.71,
+        "normal": 22.12,
+        "protanopia": 21.76,
+        "tritanopia": 23.93
       },
       "mergesSimulated": false,
       "names": "Снег / Песок",
@@ -3567,10 +3567,10 @@
       "a": "W",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 81.16,
-        "normal": 81.17,
-        "protanopia": 80.99,
-        "tritanopia": 81.02
+        "deuteranopia": 85.62,
+        "normal": 85.94,
+        "protanopia": 86.22,
+        "tritanopia": 85.93
       },
       "mergesSimulated": false,
       "names": "Снег / Уголь",
@@ -3580,10 +3580,10 @@
       "a": "Z",
       "b": "J",
       "deltaE2000": {
-        "deuteranopia": 65.64,
-        "normal": 63.56,
-        "protanopia": 60.71,
-        "tritanopia": 63.44
+        "deuteranopia": 65.04,
+        "normal": 63.37,
+        "protanopia": 61.04,
+        "tritanopia": 62.92
       },
       "mergesSimulated": false,
       "names": "Песок / Уголь",
@@ -3592,9 +3592,9 @@
   ],
   "passes": true,
   "smallestNormal": {
-    "a": "B",
-    "b": "S",
-    "deltaE2000": 14.04
+    "a": "A",
+    "b": "E",
+    "deltaE2000": 20.15
   },
   "thresholds": {
     "minDeltaE2000Normal": 10

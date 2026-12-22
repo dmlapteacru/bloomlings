@@ -1,0 +1,262 @@
+{
+ "format": "round-level.v1",
+ "number": 26,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "picture": {
+  "id": "P9016",
+  "version": 2
+ },
+ "board": {
+  "w": 35,
+  "h": 35,
+  "rowsBottomFirst": [
+   "#################.#################",
+   "#.................................#",
+   "#.CCCCCCCCJJJCCCCCCCCCJJJCCCCCCCC.#",
+   "#.CCCCCCCJVVVJCCCCCCCJVVVJCCCCCCC.#",
+   "#.CCCCCCCJJJJJJJJJJJJJJJJJCCCCCCC.#",
+   "#.CCCCCCJVVVVVVVVVVVVVVVVVJCCCCCC.#",
+   "#.CCCCCJVVVVVVVJJJJJVVVVVVVJCCCCC.#",
+   "#.CCCCCJHHYHHJJKKKKKJJHHYVVJCCCCC.#",
+   "#.CCCCCJHHHHJKKKKJKKKKJHHVVJCCCCC.#",
+   "#.CCCCCJHHHJKKJJJFJJJKKJHVVJCCCCC.#",
+   "#.CCCCCJHHHJKJJFPFFFJJKJHVVJCCCCC.#",
+   "#.CYYYCJHHJKKJPPPPPFFJKKJVVJCYYYC.#",
+   "#.CCCCCJHHJKKJPPJJJPFJKKJVVJCCCCC.#",
+   "#.CCCCCJHHJKJPPPJJJPFFJKJVVJCCCCC.#",
+   "#.CCCCCJHHJKKJPWJJJPPJKKJVVJCCCCC.#",
+   "#.CYYYCJHHJKKJPWWWPPFJKKJVVJCYYYC.#",
+   "#.CCCCCJHHHJKJJPPPPPJJKJHVVJCCCCC.#",
+   "#.CCCCCJHHHJKKJJJPJJJKKJHVVJCCCCC.#",
+   "#.CCCCCJHHHHJKKKKJKKKKJHHVVJCCCCC.#",
+   "#.CYYYCJHHHHHJJKKKKKJJHHHVVJCYYYC.#",
+   "#.CCCCCJHHHHHHHJJJJJHHHHHVVJCCCCC.#",
+   "#.CCCCCJHHHHHHHJJKJJHHHHHVVJCCCCC.#",
+   "#.CCCCCJHHHHHHJKKJKKJHHHHVVJCCCCC.#",
+   "#.CCCCCJHHHHHJKJJBJJKJHHHVVJCCCCC.#",
+   "#.PPPCCJHKHHHJKJBBBJKJHHHVVJCBBBC.#",
+   "#.PPPCCJHKHHHJKJBBBJKJHHHVVJCBBBC.#",
+   "#.CCPCCJHKHHHJKJJBJJKJHHHVVJCCCBC.#",
+   "#.CCPCCJHKHHHHJKKJKKJHHHHVVJCCCBC.#",
+   "#.CCPPCJHKYHHHHJJKJJHHHHYVVJCCCBB.#",
+   "#.CCPPCJHHKKKKKKKJHHHHHHHVVJCCCBB.#",
+   "#.CCCCCCJHHHHHHHHHHHHHHHHVJCCCCCC.#",
+   "#.CCCCCCCJJJJJJJJJJJJJJJJJCCCCCCC.#",
+   "#.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.#",
+   "#.................................#",
+   "###################################"
+  ],
+  "entries": [
+   17
+  ],
+  "hiddenCells": [
+   395,
+   396,
+   397,
+   429,
+   430,
+   431,
+   432,
+   464,
+   465,
+   466,
+   467,
+   500,
+   501,
+   502,
+   535,
+   536,
+   537,
+   754,
+   755,
+   756,
+   757,
+   789,
+   790,
+   791,
+   792,
+   822,
+   823,
+   824,
+   825,
+   826,
+   827,
+   857,
+   858,
+   859,
+   860,
+   861,
+   862,
+   889,
+   890,
+   891,
+   892,
+   893,
+   894,
+   895,
+   924,
+   925,
+   926,
+   927,
+   928
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "C",
+   "count": 55
+  },
+  {
+   "code": "C",
+   "count": 55
+  },
+  {
+   "code": "C",
+   "count": 55
+  },
+  {
+   "code": "C",
+   "count": 54
+  },
+  {
+   "code": "C",
+   "count": 54
+  },
+  {
+   "code": "C",
+   "count": 54
+  },
+  {
+   "code": "J",
+   "count": 53
+  },
+  {
+   "code": "J",
+   "count": 53
+  },
+  {
+   "code": "J",
+   "count": 53
+  },
+  {
+   "code": "J",
+   "count": 53
+  },
+  {
+   "code": "H",
+   "count": 53
+  },
+  {
+   "code": "H",
+   "count": 53
+  },
+  {
+   "code": "H",
+   "count": 52
+  },
+  {
+   "code": "V",
+   "count": 28
+  },
+  {
+   "code": "V",
+   "count": 28
+  },
+  {
+   "code": "V",
+   "count": 28
+  },
+  {
+   "code": "P",
+   "count": 19
+  },
+  {
+   "code": "P",
+   "count": 18
+  },
+  {
+   "code": "K",
+   "count": 29
+  },
+  {
+   "code": "K",
+   "count": 29
+  },
+  {
+   "code": "K",
+   "count": 28
+  },
+  {
+   "code": "B",
+   "count": 10
+  },
+  {
+   "code": "B",
+   "count": 10
+  },
+  {
+   "code": "Y",
+   "count": 11
+  },
+  {
+   "code": "Y",
+   "count": 11
+  },
+  {
+   "code": "W",
+   "count": 4
+  },
+  {
+   "code": "F",
+   "count": 11
+  }
+ ],
+ "tray": [
+  [
+   0,
+   3,
+   18,
+   22,
+   7,
+   9
+  ],
+  [
+   1,
+   6,
+   23,
+   24,
+   15,
+   19,
+   25
+  ],
+  [
+   2,
+   4,
+   5,
+   14,
+   8,
+   26,
+   20
+  ],
+  [
+   21,
+   13,
+   10,
+   16,
+   11,
+   12,
+   17
+  ]
+ ],
+ "mechanics": [
+  "cells"
+ ],
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
