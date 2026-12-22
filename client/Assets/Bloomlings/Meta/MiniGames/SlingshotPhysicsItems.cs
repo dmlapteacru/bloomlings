@@ -300,11 +300,15 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// <summary>One stage of the physics slingshot: its pieces, placed in order, and its reward (the precomputed version's stage of the same number).</summary>
     public sealed class PhysicsStage
     {
-        public PhysicsStage(IReadOnlyList<PhysicsPiece> pieces, SlingshotStage reward)
+        public PhysicsStage(IReadOnlyList<PhysicsPiece> pieces, SlingshotStage reward, IReadOnlyList<PhysicsBoard>? boards = null)
         {
             Pieces = pieces;
             Reward = reward;
+            Boards = boards ?? PhysicsBoard.One;
         }
+
+        /// <summary>The tables it stands on, one or two.</summary>
+        public IReadOnlyList<PhysicsBoard> Boards { get; }
 
         public IReadOnlyList<PhysicsPiece> Pieces { get; }
 

@@ -14,6 +14,7 @@
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsVolumes.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsItems.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsTables.cs" />
+    <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsBoards.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsBodies.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsGame.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsAcorn.cs" />
