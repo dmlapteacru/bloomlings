@@ -123,6 +123,7 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 renderer.Begin();
+                SlingshotPhysicsScreen.AddTables(renderer, PhysicsBoard.One, 0);
                 for (int i = 0; i < rest.Count; i++)
                 {
                     VolumeItem item = rest[i];
@@ -376,7 +377,15 @@ namespace Bloomlings.Playtest.Preview
                     p.BeginFrame();
                     long t0 = Stopwatch.GetTimestamp();
                     renderer.Begin();
-                    SlingshotPhysicsVolumeArt.AddTable(renderer);
+                    if (ReferenceEquals(look, SlingshotPhysicsVolumeArt.Look))
+                    {
+                        SlingshotPhysicsScreen.AddTables(renderer, PhysicsBoard.One, 0);
+                    }
+                    else
+                    {
+                        SlingshotPhysicsVolumeArt.AddTable(renderer);
+                    }
+
                     for (int i = 0; i < items.Count; i++)
                     {
                         VolumeItem item = items[i];

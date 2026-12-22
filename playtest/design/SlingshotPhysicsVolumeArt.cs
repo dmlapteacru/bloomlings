@@ -21,7 +21,7 @@ namespace Bloomlings.Playtest.Design
     public static class SlingshotPhysicsVolumeArt
     {
         /// <summary>The free solids' tags: the table's top (it catches the blob shadows), its apron and legs, the acorn.</summary>
-        public const int TableTop = 1, TableApron = 2, TableLeg = 3, Acorn = 4;
+        public const int TableTop = SlingshotFormsBoards.TopTag, TableApron = 2, TableLeg = SlingshotFormsBoards.LegTag, Acorn = 4;
 
         /// <summary>The table's legs and apron (cells), the legs set in from the ends and the edges.</summary>
         public const float LegSize = 0.3f, LegInsetX = 0.42f, LegInsetZ = 0.3f, ApronHeight = 0.22f;
@@ -172,7 +172,7 @@ namespace Bloomlings.Playtest.Design
                 var few = new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Math.Min(3, Environment.ProcessorCount - 1)) };
                 foreach ((IReadOnlyList<PhysicsBoard> boards, int look) in tables ?? Array.Empty<(IReadOnlyList<PhysicsBoard>, int)>())
                 {
-                    SlingshotFormsBoards.Prepare(boards, look);
+                    SlingshotFormsBoards.Prepare(Look, boards, look);
                 }
 
                 for (int t = 0; t < 2; t++)

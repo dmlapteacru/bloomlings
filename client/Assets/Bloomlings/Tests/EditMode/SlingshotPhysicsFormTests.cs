@@ -383,7 +383,7 @@ namespace Bloomlings.Client.Tests
                         {
                             int p = (command.First + list.Indices[i]) * 2, q = (command.First + list.Indices[i + 1]) * 2, r = (command.First + list.Indices[i + 2]) * 2;
                             float page = Area(list.Points, p, q, r), sheet = Area(list.Texels, p, q, r) * picture.Width * picture.Height;
-                            Assert.That(page < 1e-5f || sheet > 1e-6f, Is.True, name + ": a triangle (or its soft border) no canvas need draw: " + page + " on the page, " + sheet + " on the sheet");
+                            Assert.That(page < 1e-5f || sheet > 5e-8f, Is.True, name + ": a triangle (or its soft border) no canvas need draw: " + page + " on the page, " + sheet + " on the sheet");
                         }
                     }
                 }

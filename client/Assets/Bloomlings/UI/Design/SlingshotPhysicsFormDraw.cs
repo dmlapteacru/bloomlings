@@ -86,8 +86,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The squares a piece must share with a glossy one behind it for that one's glints to be laid before it.</summary>
         private const int Spills = 2;
 
-        /// <summary>How far past a silhouette the soft border's far corners look on the sheet (a share of it: a tenth of a texel): a triangle with no size on the picture is not drawn at all.</summary>
-        private const float Aside = 3e-4f;
+        /// <summary>How far past a silhouette the soft border's far corners look on the sheet (a share of it: a part of a texel): a triangle with no size on the picture is not drawn at all.</summary>
+        private const float Aside = 5e-4f;
 
         private static readonly float Cos = SlingshotPhysicsVolume.Cos, Sin = SlingshotPhysicsVolume.Sin;
 

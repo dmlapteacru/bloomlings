@@ -449,6 +449,14 @@ namespace Bloomlings.Client.UI.Design
         public const float BehindFade = 0.25f;
 
         /// <summary>
+        /// Whether a world point is behind the owner's table picture on the page (past its back edge, under its top's plane, in its
+        /// length, and under its back edge there): its picture hides all of it, down to the ground. Of a table as an object
+        /// <see cref="Hidden"/> tells.
+        /// </summary>
+        public static bool BehindTable(float x, float y, float z) =>
+            z > PhysicsView.Back && y < 0f && x >= -0.05f && x <= TableWidth + 0.05f && (y * PitchCos) + (z * PitchSin) < BackV;
+
+        /// <summary>
         /// Whether a world point is hidden behind a table's top on the page: the viewer's line to it goes through one of the
         /// <paramref name="boards"/> on its way (a break or a knock there shows no debris; under a top, beside its leg, it shows).
         /// </summary>

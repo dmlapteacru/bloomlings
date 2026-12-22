@@ -73,7 +73,7 @@ namespace Bloomlings.Playtest.Preview
         };
 
         /// <summary>A stage that stands still, on the page's own scene.</summary>
-        internal static void Still(IPainter p, SlingshotRegions r, VolumeRenderer renderer, IReadOnlyList<PhysicsBoard> boards, IReadOnlyList<VolumeItem> items, int look, (float X, float Y, float Z)? acorn = null)
+        internal static void Still(IPainter p, SlingshotRegions r, VolumeRenderer renderer, IReadOnlyList<PhysicsBoard> boards, IReadOnlyList<VolumeItem> items, int look, params (float X, float Y, float Z)[] acorns)
         {
             SlingshotPhysicsArt.Garden(p, r, p.Width, p.Height);
             renderer.Begin();
@@ -83,7 +83,7 @@ namespace Bloomlings.Playtest.Preview
                 renderer.Add(items[i]);
             }
 
-            if (acorn is { } at)
+            foreach ((float X, float Y, float Z) at in acorns)
             {
                 SlingshotPhysicsVolumeArt.AddAcorn(renderer, at.X, at.Y, at.Z, 0.54f, PhysicsRotation.Identity);
             }
@@ -93,8 +93,8 @@ namespace Bloomlings.Playtest.Preview
 
         private static readonly (int W, int H, Insets Safe)[] Shapes = { (1080, 1920, new Insets(63, 0)), (1080, 2340, new Insets(110, 63)), (1080, 2520, new Insets(120, 66)) };
 
-        /// <summary>The scenes in turn: a full table, a collapse, the wide table emptied over things on the ground, a narrow table, two tables.</summary>
-        internal static readonly string[] Scenes = { "full", "collapse", "ground", "narrow", "pair" };
+        /// <summary>The scenes in turn: a full table, a collapse, the wide table emptied over things on the ground, a narrow table, acorns before what they strike, two tables.</summary>
+        internal static readonly string[] Scenes = { "full", "collapse", "ground", "narrow", "ball", "pair" };
 
         private static void Scene(SkiaPainter p, string scene, float degrees, out SlingshotRegions regions)
         {
@@ -146,6 +146,22 @@ namespace Bloomlings.Playtest.Preview
                     }
 
                     Still(p, r, renderer, Narrow, wall, 1);
+                    break;
+                case "ball":
+                    // An acorn as big as the pack's unit before a pillar, a slab on end, crates, tins and bricks: its shadow on what it is about to strike.
+                    var walls = new List<VolumeItem>();
+                    for (int k = 0; k < 3; k++)
+                    {
+                        walls.Add(On(PhysicsItemKind.Slab, 0.85f, 0f, 0.42f * k, span: 1.4f, id: 420 + k));
+                        walls.Add(On(PhysicsItemKind.Can, 3.5f, 0f, 0.58f * k, id: 430 + k));
+                        walls.Add(On(PhysicsItemKind.Can, 3.95f, 0f, 0.58f * k, id: 440 + k));
+                        walls.Add(On(PhysicsItemKind.Brick, 4.75f, 0f, 0.26f * k, id: 450 + k));
+                        walls.Add(On(PhysicsItemKind.Brick, 4.75f, 0f, 0.26f * (k + 3), id: 460 + k));
+                    }
+
+                    walls.Add(On(PhysicsItemKind.Crate, 2.4f, 0f, 0f, design: 1, id: 470));
+                    walls.Add(On(PhysicsItemKind.Crate, 2.4f, 0f, 0.76f, design: 7, id: 471));
+                    Still(p, r, renderer, PhysicsBoard.One, walls, 0, (0.75f, 1f, -0.75f), (2.35f, 1f, -0.9f), (3.7f, 1.2f, -0.75f), (4.7f, 1.1f, -1f));
                     break;
                 default:
                     Still(p, r, renderer, Pair, OnThePair(), 2);

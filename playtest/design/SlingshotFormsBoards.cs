@@ -24,6 +24,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The paint of a stage's tables (from 0).</summary>
         public static int LookFor(int stage) => ((stage % Looks) + Looks) % Looks;
 
+        /// <summary>The tags of a table's forms in the draw list: its top, its leg and foot.</summary>
+        public const int TopTag = 1, LegTag = 3;
+
         private const int Flag = 1 << 30, Turned = 1 << 28, TopPart = 0, LegPart = 1, FootPart = 2;
 
         /// <summary>Sizes are kept in twentieths of a cell in a form's key.</summary>
@@ -38,15 +41,15 @@ namespace Bloomlings.Playtest.Design
             float thick = PhysicsView.TableThickness, under = board.Y - thick, height = under - floor;
             PhysicsRotation turn = PhysicsRotation.About(0f, 1f, 0f, board.Turn);
             int design = Flag | (Step(board.Width, 255) << 5) | (Step(board.Depth, 127) << 13) | (Step(height, 255) << 20) | (LookFor(look) << 2) | (Math.Abs(MathF.Sin(2f * board.Turn)) > 0.05f ? Turned : 0), whole = r.ItemCount;
-            r.AddForm(new VolumeItem(VolumeItem.NoKind, board.X, board.Y - (thick / 2f), board.Z, turn, design: design | TopPart), new PhysicsPart(PhysicsPartShape.Box, 0f, 0f, 0f, board.Width, thick, board.Depth), 1f, SlingshotPhysicsVolumeArt.TableTop, VolumeShadow.Catches);
+            r.AddForm(new VolumeItem(VolumeItem.NoKind, board.X, board.Y - (thick / 2f), board.Z, turn, design: design | TopPart), new PhysicsPart(PhysicsPartShape.Box, 0f, 0f, 0f, board.Width, thick, board.Depth), 1f, TopTag, VolumeShadow.Catches);
             if (height < PhysicsBoard.FootHeight + 0.2f)
             {
                 return;
             }
 
             float leg = height - PhysicsBoard.FootHeight, foot = PhysicsBoard.FootHeight, girth = board.Girth;
-            r.AddForm(new VolumeItem(VolumeItem.NoKind, board.X, floor + foot + (leg / 2f), board.Z, turn, design: design | LegPart), new PhysicsPart(PhysicsPartShape.Cylinder, 0f, 0f, 0f, 2f * board.LegRadius, leg, 2f * board.LegRadius), 1f, SlingshotPhysicsVolumeArt.TableLeg, VolumeShadow.Lit, whole);
-            r.AddForm(new VolumeItem(VolumeItem.NoKind, board.X, floor + (foot / 2f), board.Z, turn, design: design | FootPart), new PhysicsPart(PhysicsPartShape.Turned, 0f, 0f, 0f, 2f * board.FootRadius, foot, 2f * board.FootRadius, profile: FootOutline), 1f, SlingshotPhysicsVolumeArt.TableLeg, VolumeShadow.None, whole);
+            r.AddForm(new VolumeItem(VolumeItem.NoKind, board.X, floor + foot + (leg / 2f), board.Z, turn, design: design | LegPart), new PhysicsPart(PhysicsPartShape.Cylinder, 0f, 0f, 0f, 2f * board.LegRadius, leg, 2f * board.LegRadius), 1f, LegTag, VolumeShadow.Lit, whole);
+            r.AddForm(new VolumeItem(VolumeItem.NoKind, board.X, floor + (foot / 2f), board.Z, turn, design: design | FootPart), new PhysicsPart(PhysicsPartShape.Turned, 0f, 0f, 0f, 2f * board.FootRadius, foot, 2f * board.FootRadius, profile: FootOutline), 1f, LegTag, VolumeShadow.None, whole);
         }
 
         private static readonly PhysicsProfile FootOutline = new PhysicsProfile((1f, -1f), (0.98f, -0.2f), (0.42f, 1f));
@@ -60,9 +63,9 @@ namespace Bloomlings.Playtest.Design
         public static long Key(in VolumeItem item) => (1L << 57) | (long)item.Design;
 
         /// <summary>Asks for every form of a stage's tables ahead.</summary>
-        public static void Prepare(IReadOnlyList<PhysicsBoard> boards, int look)
+        public static void Prepare(IVolumeLook recipes, IReadOnlyList<PhysicsBoard> boards, int look)
         {
-            var r = new VolumeRenderer(SlingshotPhysicsVolumeArt.Look);
+            var r = new VolumeRenderer(recipes);
             r.Begin();
             for (int i = 0; i < boards.Count; i++)
             {
@@ -96,7 +99,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The planks with a rounded nose, the painted band set in under them, a second nose under it, and a medal in the middle of its front and its back (of every side when it stands turned).</summary>
         private static void Top(VolumeModelBuilder m, float width, float depth, int look, bool turned)
         {
-            const float Deck = 0.12f, Band = 0.21f, Lip = 0.09f, Grid = 0.11f;
+            const float Deck = 0.12f, Band = 0.21f, Lip = 0.09f, Grid = 0.12f;
             float thick = PhysicsView.TableThickness, top = thick / 2f;
             VolumeRegion Mid(VolumeRegion r, float length) => r.Part(0.5f - (0.5f * Math.Min(1f, length / Long)), 0f, 0.5f + (0.5f * Math.Min(1f, length / Long)), 1f);
             VolumeRegion planks = Planks.Part(0.5f - (0.5f * Math.Min(1f, width / Long)), 0f, 0.5f + (0.5f * Math.Min(1f, width / Long)), Math.Min(1f, depth / Deep));
@@ -104,12 +107,13 @@ namespace Bloomlings.Playtest.Design
 
             m.Push().At(0f, top - Deck - Band - (Lip / 2f), 0f);
             VolumePaint low = Wood(Mid(Nose, width)).With(Shade(0.86f)), lowSide = Wood(Mid(Nose, depth)).With(Shade(0.86f));
-            m.Box(width - 0.03f, Lip, depth - 0.03f, 0.03f, new VolumeFaces { Top = low, Bottom = low, Front = low, Back = low, Left = lowSide, Right = lowSide }, 0.3f, across: 0.12f);
+            m.Box(width - 0.03f, Lip, depth - 0.03f, 0.03f, new VolumeFaces { Top = low, Bottom = low, Front = low, Back = low, Left = lowSide, Right = lowSide }, 0.6f, across: 0.6f);
             m.Pop();
 
             m.Push().At(0f, top - Deck - (Band / 2f), 0f);
             VolumePaint paint = VolumePaint.Of(VolumeFamily.Lacquer, Mid(Bands[look], width), 0.6f), side = VolumePaint.Of(VolumeFamily.Lacquer, Mid(Bands[look], depth), 0.6f);
-            m.Box(width - 0.09f, Band, depth - 0.09f, 0.004f, new VolumeFaces { Top = paint, Bottom = paint, Front = paint, Back = paint, Left = side, Right = side }, Grid * 1.5f, across: 0.3f);
+            // Sunk a hair into the wood over and under it, so its own edges never show.
+            m.Box(width - 0.09f, Band + 0.03f, depth - 0.09f, 0.01f, new VolumeFaces { Top = paint, Bottom = paint, Front = paint, Back = paint, Left = side, Right = side }, 0.3f, across: 0.5f);
             m.Pop();
 
             m.Push().At(0f, top - (Deck / 2f), 0f);
@@ -132,40 +136,31 @@ namespace Bloomlings.Playtest.Design
             m.Pop();
 
             m.Push().At(0f, -0.038f, -0.016f);
-            m.Ball(0.078f, 0.094f, 0.045f, new VolumePaint(VolumeFamily.Satin, C.MedalGold.Mix(C.ButtonOrange, 0.7f)), grid: 5);
+            m.Ball(0.078f, 0.094f, 0.045f, new VolumePaint(VolumeFamily.Satin, C.MedalGold.Mix(C.ButtonOrange, 0.7f)), grid: 4);
             m.At(0f, 0.068f, -0.008f);
-            m.Ball(0.096f, 0.05f, 0.054f, new VolumePaint(VolumeFamily.Wood, C.WoodDarkTop), grid: 5);
+            m.Ball(0.096f, 0.05f, 0.054f, new VolumePaint(VolumeFamily.Wood, C.WoodDarkTop), grid: 4);
             m.At(0f, 0.052f, 0f);
-            m.Ball(0.016f, 0.034f, 0.016f, new VolumePaint(VolumeFamily.Wood, C.WoodDark), grid: 3);
+            m.Ball(0.016f, 0.034f, 0.016f, new VolumePaint(VolumeFamily.Wood, C.WoodDark), grid: 2);
             m.Pop();
         }
 
         private static Rgba Shade(float light) => Rgba.Black.Mix(Rgba.White, light);
 
-        /// <summary>The turned leg: a full belly under the top, a bead of paint between two gold ones, a waist held by a tulip of leaves.</summary>
+        /// <summary>The turned leg: a full belly under the top, a bead of paint between two gold ones, a waist held by a carved tulip of leaves.</summary>
         private static void Leg(VolumeModelBuilder m, float height, float girth, int look)
         {
             // The top's edge hides the leg's first quarter of a cell on the page: what is worth seeing starts under it.
-            float h = height / 2f, k = girth, bead = h - Math.Min(0.36f, height * 0.36f), belly = bead - 0.17f;
+            float h = height / 2f, k = girth, bead = h - Math.Min(0.36f, height * 0.36f), belly = bead - 0.17f, cup = Math.Min(0.4f, belly + h - 0.12f);
             VolumePaint wood = Wood(Turning), paint = new VolumePaint(VolumeFamily.Lacquer, Paints[look], gloss: 0.8f), gold = new VolumePaint(VolumeFamily.Satin, C.MedalGold.Mix(C.ButtonOrange, 0.25f), gloss: 0.8f), dark = Wood(Turning).With(Shade(0.8f));
             m.Lathe(new VolumeProfile()
-                .Paint(wood).To(0f, -h).To(0.17f * k, -h).Curve(0.12f * k, -h + 0.2f, 0.15f * k, belly - 0.24f, 5)
-                .Curve(0.19f * k, belly - 0.14f, 0.225f * k, belly - 0.06f, 4).Curve(0.25f * k, belly + 0.02f, 0.2f * k, belly + 0.09f, 5)
+                .Paint(wood).To(0f, -h).To(0.17f * k, -h)
+                .Paint(VolumePaint.Of(VolumeFamily.Satin, Tulip, 0.5f)).Curve(0.225f * k, -h + 0.02f, 0.238f * k, -h + (cup * 0.3f), 4).Curve(0.245f * k, -h + (cup * 0.55f), 0.165f * k, -h + cup, 5)
+                .Paint(wood).Curve(0.17f * k, belly - 0.13f, 0.215f * k, belly - 0.05f, 4).Curve(0.245f * k, belly + 0.02f, 0.2f * k, belly + 0.09f, 5)
                 .Curve(0.17f * k, belly + 0.11f, 0.165f * k, bead - 0.05f, 2)
                 .Paint(gold).Curve(0.2f * k, bead - 0.05f, 0.2f * k, bead - 0.03f, 2).Curve(0.2f * k, bead - 0.012f, 0.165f * k, bead - 0.01f, 2)
                 .Paint(paint).Curve(0.245f * k, bead - 0.005f, 0.245f * k, bead + 0.045f, 4).Curve(0.245f * k, bead + 0.09f, 0.165f * k, bead + 0.095f, 4)
                 .Paint(gold).Curve(0.2f * k, bead + 0.096f, 0.2f * k, bead + 0.115f, 2).Curve(0.2f * k, bead + 0.135f, 0.165f * k, bead + 0.137f, 2)
                 .Paint(dark).Curve(0.19f * k, h - 0.07f, 0.42f * k, h - 0.05f, 4).To(0.42f * k, h).To(0f, h), 30);
-
-            // The tulip: a ring of broad leaves up from the foot, holding the waist and bending off at their tips; a taller ring between them behind.
-            for (int ring = 1; ring >= 0; ring--)
-            {
-                for (int i = 0; i < 5; i++)
-                {
-                    float a = (i + (ring * 0.5f)) * 2f * Pi / 5f, x = MathF.Sin(a), z = -MathF.Cos(a), r = (0.17f - (ring * 0.015f)) * k, tall = Math.Min(ring == 0 ? 0.4f : 0.55f, height * 0.5f);
-                    m.Leaf(x * r, -h - 0.01f, z * r, x * 0.03f, 1f, z * 0.03f, x, 0f, z, tall, 0.25f * k, VolumePaint.Of(VolumeFamily.Satin, Blade, 0.4f).With(ring == 0 ? Rgba.White : Shade(0.86f)), bend: -0.1f * k, fold: 0.42f, belly: 0.5f);
-                }
-            }
         }
 
         /// <summary>The round foot: a step, a painted roll, a gold bead and the hill the leg stands on; blades of grass round it.</summary>
@@ -196,7 +191,7 @@ namespace Bloomlings.Playtest.Design
         private static readonly SheetLayout L = new SheetLayout(1024);
 
         // The top is seen flat on from the side: its boards need few texels across.
-        private static readonly VolumeRegion Planks = L.Take(1008, 220), Turning = L.Take(420, 200), Blade = L.Take(40, 160), Nose = L.Take(1008, 28);
+        private static readonly VolumeRegion Planks = L.Take(1008, 220), Turning = L.Take(420, 200), Tulip = L.Take(420, 110), Nose = L.Take(1008, 28);
         private static readonly VolumeRegion[] Bands = { L.Take(1008, 40), L.Take(1008, 40), L.Take(1008, 40) }, FootBands = { L.Take(840, 34), L.Take(840, 34), L.Take(840, 34) };
 
         private static readonly Rgba[] Paints =
@@ -242,7 +237,31 @@ namespace Bloomlings.Playtest.Design
 
             s.Wood(Nose, SlingshotPhysicsMatcaps.Tone(Honey, 1.05f, 0f), 77, 0f, 0.8f, 0f);
             s.Wood(Turning, SlingshotPhysicsMatcaps.Tone(Honey, 0.98f, 0.04f), 91, 0.3f, 0.85f, 0f);
-            s.LeafBlade(Blade, C.GardenLeaf1.Mix(C.LawnLight, 0.35f), 5);
+
+            // The tulip round the waist: broad leaves carved in the wood and painted, five behind and five before them, each with a pale rib, its edge lit.
+            s.Wood(Tulip, SlingshotPhysicsMatcaps.Tone(Honey, 0.98f, 0.04f), 91, 0f, 0.85f, 0f);
+            Rgba leaf = C.GardenLeaf1.Mix(C.LawnLight, 0.3f), back = C.GardenLeaf1.Mix(C.LawnDark, 0.45f), rib = C.LawnLight.Mix(C.CreamTop, 0.65f);
+            s.Each(Tulip, (ref Texel px) =>
+            {
+                for (int row = 0; row < 2; row++)
+                {
+                    float at = (px.S * 5f) + (row * 0.5f), off = Math.Abs(at - MathF.Floor(at) - 0.5f) * 2f, tip = row == 0 ? 0.04f : 0.2f;
+
+                    // How far up the leaf reaches there: broad to its middle, then round in to its tip.
+                    float top = tip + ((1f - tip) * 0.62f * MathF.Pow(off, 2.3f)), inside = px.T - top;
+                    float edge = 0.03f, cover = SheetPainter.Smooth(-edge * 0.5f, edge * 0.5f, inside);
+                    px.Light(-0.35f * SheetPainter.Smooth(-0.09f, 0f, inside) * (1f - cover));
+                    if (cover <= 0f)
+                    {
+                        continue;
+                    }
+
+                    px.Mix(row == 0 ? back : leaf, cover);
+                    px.Light(0.28f * cover * SheetPainter.Smooth(0.085f, 0.03f, inside));
+                    px.Light(-0.2f * cover * SheetPainter.Smooth(0.6f, 1f, px.T));
+                    px.Mix(rib, 0.75f * cover * SheetPainter.Smooth(0.09f, 0.05f, off) * SheetPainter.Smooth(0.02f, 0.12f, inside));
+                }
+            });
             for (int look = 0; look < Looks; look++)
             {
                 Garland(s, Bands[look], Paints[look], 10, look);
@@ -318,7 +337,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             const float Rim = 0.45f, Before = 3.4f, Behind = 2.1f;
-            return new VolumeGround(floor, PhysicsView.Mid - 4.6f, PhysicsView.Mid + 4.6f, -4.1f, 4.1f, Earth, x0 - Rim, x1 + Rim, z0 - Before, z1 + Behind, C.LawnDark.Mix(C.MinigameShadow, 0.45f).Darken(0.5f).WithAlpha(0.42f));
+            return new VolumeGround(floor, PhysicsView.Mid - 4.6f, PhysicsView.Mid + 4.6f, -4.1f, 4.1f, Earth, x0 - Rim, x1 + Rim, z0 - Before, z1 + Behind, C.LawnDark.Mix(C.MinigameShadow, 0.45f).Darken(0.5f).WithAlpha(0.46f));
         }
 
         private static byte[] EarthPixels(int w, int h)

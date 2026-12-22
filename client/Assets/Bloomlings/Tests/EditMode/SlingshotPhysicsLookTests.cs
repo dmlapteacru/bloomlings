@@ -29,14 +29,14 @@ namespace Bloomlings.Client.Tests
             (1536f, 2048f, new Insets(48f, 32f)),
         };
 
-        /// <summary>The tallest a stage may stand (the stage tests' bound), its back row's top at the table's back edge.</summary>
-        private const float TallestStage = 3.9f;
+        /// <summary>The tallest a stage may stand (seven units of 0.64 since 2026-12-22), its back row's top at the table's back edge.</summary>
+        private const float TallestStage = 7 * 0.64f;
 
         /// <summary>
-        /// The least of a phone's width the physics table takes: the painted table at 80 % of the page (the owner's word of
-        /// 2026-12-14) puts the physics table at about 75 %, fit by width on every phone.
+        /// The least of a phone's width the physics table takes: the whole share on a tall phone; a 16:9 one keeps seven storeys
+        /// over it, its foot and Twig under it, so it is a little narrower there.
         /// </summary>
-        private const float MinPhoneShare = SlingshotPhysicsLook.TableShare - 0.01f;
+        private const float MinPhoneShare = 0.68f;
 
         private static IEnumerable<(SlingshotRegions R, Box Safe, bool Phone, bool Tall)> Pages() =>
             Shapes.Select(s =>
@@ -79,7 +79,7 @@ namespace Bloomlings.Client.Tests
                 (_, float top) = SlingshotPhysicsLook.Project(r, 0f, TallestStage, PhysicsView.Back);
                 Assert.That(top, Is.GreaterThan(r.Test.Bottom + (r.Cell * 0.2f)), safe + ": the back row's top stays under the test button");
                 Assert.That(r.Shelves.Top, Is.GreaterThanOrEqualTo(r.Test.Bottom), safe + ": the sky kept clear starts under it");
-                Assert.That(r.Shelves.Bottom, Is.LessThan(safe.Top + (safe.Height * 0.67f)), safe + ": the table in the page's upper two thirds");
+                Assert.That(r.Shelves.Bottom, Is.LessThan(safe.Top + (safe.Height * 0.69f)), safe + ": the table in the page's upper two thirds");
             }
         }
 

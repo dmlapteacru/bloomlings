@@ -742,8 +742,8 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>Appends a form (<see cref="VolumeFormEntry"/>) with its middle at (<paramref name="cu"/>, <paramref name="cv"/>): its outline, its meshes, its glints, a flash.</summary>
-        internal void Append(VolumeFormEntry e, int node, int item, float cu, float cv, float alpha, float flash)
+        /// <summary>Appends a form (<see cref="VolumeFormEntry"/>) with its middle at (<paramref name="cu"/>, <paramref name="cv"/>): its outline, its meshes, its glints, a flash; <paramref name="part"/> the tag of a thing that is no item.</summary>
+        internal void Append(VolumeFormEntry e, int node, int item, int part, float cu, float cv, float alpha, float flash)
         {
             Room(PointCount + (e.PointCount * (flash > 0f ? 2 : 1)) + e.HullCount);
             int hull = PointCount;
@@ -752,7 +752,7 @@ namespace Bloomlings.Client.UI.Design
                 Point(cu + e.Hull[i * 2], cv + e.Hull[(i * 2) + 1]);
             }
 
-            Add(new VolumeCommand(VolumeOp.Path, VolumeRole.Outline, VolumeCommand.FormFace, node, item, 0, hull, e.HullCount, 0f, 0f, default));
+            Add(new VolumeCommand(VolumeOp.Path, VolumeRole.Outline, VolumeCommand.FormFace, node, item, part, hull, e.HullCount, 0f, 0f, default));
             int first = PointCount, index = IndexTotal;
             Copy(e, cu, cv);
             Array.Copy(e.Tints, 0, _tints, first, e.PointCount);
@@ -760,7 +760,7 @@ namespace Bloomlings.Client.UI.Design
             for (int k = 0; k < e.MeshCount; k++)
             {
                 VolumeFormEntry.Mesh m = e.Meshes[k];
-                Add(new VolumeCommand(VolumeOp.Mesh, m.Glint ? VolumeRole.Gloss : VolumeRole.Form, -1, node, item, 0, first + m.First, m.Count, 0f, 0f, shown, m.Texture, index + m.IndexFirst, m.IndexCount, false, true));
+                Add(new VolumeCommand(VolumeOp.Mesh, m.Glint ? VolumeRole.Gloss : VolumeRole.Form, -1, node, item, part, first + m.First, m.Count, 0f, 0f, shown, m.Texture, index + m.IndexFirst, m.IndexCount, false, true));
             }
 
             if (flash <= 0f)
@@ -801,7 +801,7 @@ namespace Bloomlings.Client.UI.Design
                 VolumeFormEntry.Mesh m = e.Meshes[k];
                 if (!m.Glint)
                 {
-                    Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Flash, -1, node, item, 0, first + m.First, m.Count, 0f, 0f, Rgba.White.WithAlpha(FlashLight * lit * Math.Min(1f, alpha)), VolumeSheet.White.Texture, index + m.IndexFirst, m.IndexCount, false, true));
+                    Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Flash, -1, node, item, part, first + m.First, m.Count, 0f, 0f, Rgba.White.WithAlpha(FlashLight * lit * Math.Min(1f, alpha)), VolumeSheet.White.Texture, index + m.IndexFirst, m.IndexCount, false, true));
                 }
             }
         }
@@ -1300,7 +1300,7 @@ namespace Bloomlings.Client.UI.Design
                     {
                         VolumeItem item = _items[node.Item];
                         (float cu, float cv, _) = PhysicsView.Project(form.Cx, form.Cy, form.Cz);
-                        _list.Append(form, k, whose, cu, cv, item.Alpha, item.Flash);
+                        _list.Append(form, k, whose, whose < 0 ? node.Tag : 0, cu, cv, item.Alpha, item.Flash);
                     }
                 }
                 else if (Caches && _cache.Replay(index, ref node, node.Item >= 0 ? _items[node.Item] : default, _list, k))
@@ -1400,6 +1400,7 @@ namespace Bloomlings.Client.UI.Design
                 return;
             }
 
+            GroundFeet(g);
             bool any = false;
             for (int i = 0; i < count; i++)
             {
@@ -1439,6 +1440,27 @@ namespace Bloomlings.Client.UI.Design
 
             _list.Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Shadow, -1, -1, -1, GroundTag, first, count, 0f, 0f, Rgba.White, VolumeSheet.White.Texture, indices, _list.IndexTotal - indices, false, true));
         }
+
+        /// <summary>What lies on the ground or is about to darkens it all round its foot, as it does a table's top (<see cref="Shadows"/>).</summary>
+        private void GroundFeet(in VolumeGround g)
+        {
+            var plane = new Node { Ax = 1f, Wz = 1f, Hx = 99f, Hz = 99f };
+            for (int i = 0; i < NodeCount; i++)
+            {
+                ref Node node = ref _nodes[i];
+                int at = node.Item * 6;
+                if (node.Item < 0 || node.Part != 0 || node.Ghost || node.Whole != node.Item || (_itemBounds[at + 2] - g.Y) is not (< GroundNear and > -0.3f))
+                {
+                    continue;
+                }
+
+                float x0 = _itemBounds[at], x1 = _itemBounds[at + 1], z0 = _itemBounds[at + 4], z1 = _itemBounds[at + 5], near = 1f - (Math.Max(0f, _itemBounds[at + 2] - g.Y) / GroundNear);
+                Blob((x0 + x1) / 2f, g.Y, (z0 + z1) / 2f, (x1 - x0) * 0.56f, (z1 - z0) * 0.56f, plane, VolumeRole.Shadow, -1, -1, GroundTag, _look.Shadow.WithAlpha(_look.Shadow.A / 255f * near * near * node.Alpha));
+            }
+        }
+
+        /// <summary>How near the ground a thing's foot darkens it (cells).</summary>
+        private const float GroundNear = 0.5f;
 
         /// <summary>The ground's commands' tag.</summary>
         public const int GroundTag = 30;
