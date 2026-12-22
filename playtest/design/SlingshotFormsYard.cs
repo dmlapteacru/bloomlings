@@ -92,7 +92,8 @@ namespace Bloomlings.Playtest.Design
         {
             if (item.Kind == VolumeItem.NoKind)
             {
-                return item.Design >= Acorn && item.Design <= LowHoopThing ? ((long)item.Design + 1L) << 40 : -1;
+                // Above every kind's keys, the table's (SlingshotFormsTable.Key: its kind from bit 40 on) too: one of them must never find an egg in a plate's place.
+                return item.Design >= Acorn && item.Design <= LowHoopThing ? (1L << 56) | (long)item.Design : -1;
             }
 
             if (Looks(item.Kind) < 2)

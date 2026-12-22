@@ -152,7 +152,19 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(yard.FormKey(new VolumeItem(PhysicsItemKind.Jar, 0f, 0f, 0f, PhysicsRotation.Identity)), Is.EqualTo(-1L), "not the yard's");
-            Assert.That(keys.ContainsKey(yard.FormKey(new VolumeItem(VolumeItem.NoKind, 0f, 0f, 0f, PhysicsRotation.Identity, design: SlingshotFormsYard.Acorn))), Is.False);
+
+            // The acorn and what tumbles out of a crate share the forms' one store with the laid table's things, whose keys start at their kind from bit 40
+            // on (SlingshotFormsTable.Key): once a plate was drawn as an egg and a vase as a carrot.
+            const long PastEveryKind = 1L << 48;
+            int things = 0;
+            for (int design = 1; yard.FormKey(new VolumeItem(VolumeItem.NoKind, 0f, 0f, 0f, PhysicsRotation.Identity, design: design)) is long key and >= 0L; design++)
+            {
+                Assert.That(key, Is.GreaterThanOrEqualTo(PastEveryKind), "thing " + design);
+                Assert.That(keys.TryAdd(key, "thing " + design), Is.True);
+                things++;
+            }
+
+            Assert.That(things, Is.GreaterThanOrEqualTo(7), "the acorn, an apple, an egg, a carrot, straw and two hoops");
             long before = GC.GetAllocatedBytesForCurrentThread(), sum = 0;
             for (int i = 0; i < 10000; i++)
             {
