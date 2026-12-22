@@ -1,8 +1,8 @@
 {
  "code": "P9103",
  "state": "used",
- "usedBy": "L0023",
- "version": 1,
+ "usedBy": "L0003",
+ "version": 2,
  "title": "Клубника",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
@@ -17,75 +17,80 @@
  "w": 25,
  "h": 25,
  "N": 625,
- "colours": 8,
+ "colours": 9,
  "volumes": {
   "K": {
-   "cells": 301,
+   "cells": 228,
    "name": "Румянец",
-   "hex": "#F9C6D6"
+   "hex": "#FFC3E0"
   },
   "R": {
-   "cells": 174,
+   "cells": 121,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   },
   "G": {
-   "cells": 78,
+   "cells": 94,
    "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5AB64C"
   },
-  "O": {
-   "cells": 25,
-   "name": "Тыква",
-   "hex": "#EF8A32"
+  "D": {
+   "cells": 58,
+   "name": "Земля",
+   "hex": "#394D47"
   },
-  "P": {
-   "cells": 23,
-   "name": "Лепесток",
-   "hex": "#EB799C"
+  "E": {
+   "cells": 47,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
-  "Y": {
-   "cells": 12,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
+  "F": {
+   "cells": 37,
+   "name": "Фуксия",
+   "hex": "#D902AA"
   },
   "L": {
-   "cells": 7,
+   "cells": 18,
    "name": "Лайм",
-   "hex": "#CDEB5E"
+   "hex": "#C3EF2F"
   },
-  "A": {
-   "cells": 5,
-   "name": "Янтарь",
-   "hex": "#A45F28"
+  "Y": {
+   "cells": 18,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 4,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   }
  },
  "approvedAt": "2026-12-10",
  "rows": [
-  "KKKKKKKKKKKKKKKKKKKKKKKKK",
-  "KKKKKKKKKKKKKKKKKKKKKKKKK",
-  "KKKKKKKKKKKKKKKGGKKKKKKKK",
-  "KKKKKKKKKKKKKKGGGKKKKKKKK",
-  "KKKKKKKKGKKKKGGGGKKKKKKKK",
-  "KKKKKKKGGGGLLGGLKKKKKKKKK",
-  "KKKKKKKGGGGGGGGLLGLLKKKKK",
-  "KKKKKKPOGGGGGGGGGGGGGKKKK",
-  "KKKKPRRRRGGGGGGGGGGGGKKKK",
-  "KKKPRRRRRGGGGGGGGGGGGKKKK",
-  "KKKRRORRGGGGGGGGGARRPKKKK",
-  "KKPROYORAAARRGGGGARRRPKKK",
-  "KKPROYRRRRRRRRGGGRRRROKKK",
-  "KKPRRRRRRRRYORRRRRRORRKKK",
-  "KKPRRRRRRROYORRRRROORRKKK",
-  "KKPRRROYRRRRRRRRRROORRKKK",
-  "KKPRRRYYRRRRRROORRRRROKKK",
-  "KKKRRRRRRRRRRRYYRRRRRKKKK",
-  "KKKPRRRRRRRRRRYORRRRPKKKK",
-  "KKKKRRRRRYORRRRRRRRPKKKKK",
-  "KKKKORRRRYORRRRRRRPKKKKKK",
-  "KKKKKRRRRORRRRRRRPKKKKKKK",
-  "KKKKKPRRRRRRRRROKKKKKKKKK",
-  "KKKKKKPRRRRRROPKKKKKKKKKK",
-  "KKKKKKKKPPPPKKKKKKKKKKKKK"
+  "KKKKKKKKKKKDDDKKKKKKKKKKK",
+  "KKKKKKKKKKDGLGDKKKKKKKKKK",
+  "KKKKKKKKKKDGLGDKKKKKKKKKK",
+  "KKKKKKKDDDDGLGDDDDKKKKKKK",
+  "KKKKEEDGGGGGLGGGGGDEEKKKK",
+  "KKKEDDGGGGGGGGGGGGGDDEKKK",
+  "KKEDGGLLLGGGGGGGLLLGGDEKK",
+  "KEDGGGGGGGGGGGGGGGGGGGDEK",
+  "KERDDDDGLGGGLGGGLGDDDDFEK",
+  "KERWRRDGLGGGLGGGLGDRRFFEK",
+  "KERWRRDGGGDGLGDGGGDRRFFEK",
+  "KERWRDGGDDDGLGDDDGGDRFFEK",
+  "KERWRRDDRRDGGGDRRDDRRFFEK",
+  "KERRRRYRRRRDGDRRRRYRFFFEK",
+  "KKERRRYRRRRDGDRRRRYRFFEKK",
+  "KKERRRRRRRRRDRRRRRRFFFEKK",
+  "KKKERRRRRYRRRRRYRRRFFEKKK",
+  "KKKERYRRRYRRRRRYRRFYFEKKK",
+  "KKKKEYRRRRRRRRRRRFFYEKKKK",
+  "KKKKKERRRRRRYRRRFFFEKKKKK",
+  "KKKKKKERRYRRYRRYFFEKKKKKK",
+  "KKKKKKKERYRRRRFYFEKKKKKKK",
+  "KKKKKKKKERRRFFFFEKKKKKKKK",
+  "KKKKKKKKKEEFFFEEKKKKKKKKK",
+  "KKKKKKKKKKKEEEKKKKKKKKKKK"
  ]
 }

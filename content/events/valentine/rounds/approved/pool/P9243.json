@@ -18,62 +18,62 @@
   "N": {
    "cells": 518,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
   },
   "V": {
    "cells": 452,
    "name": "Слива",
-   "hex": "#7851A5"
+   "hex": "#6C489B"
   },
   "P": {
    "cells": 415,
    "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#F96B91"
   },
   "J": {
    "cells": 322,
    "name": "Уголь",
-   "hex": "#1F1F26"
+   "hex": "#1E181E"
   },
   "C": {
    "cells": 281,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
+   "hex": "#FFF5C7"
   },
   "F": {
    "cells": 243,
    "name": "Фуксия",
-   "hex": "#C8329C"
+   "hex": "#D902AA"
   },
   "Y": {
    "cells": 240,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
   "R": {
    "cells": 199,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   },
   "Z": {
    "cells": 157,
    "name": "Песок",
-   "hex": "#DFB48F"
+   "hex": "#DCB49B"
   },
   "D": {
    "cells": 147,
    "name": "Земля",
-   "hex": "#334B48"
+   "hex": "#394D47"
   },
   "K": {
    "cells": 144,
    "name": "Румянец",
-   "hex": "#F9C6D6"
+   "hex": "#FFC3E0"
   },
   "H": {
    "cells": 131,
    "name": "Лаванда",
-   "hex": "#B39CE3"
+   "hex": "#AE9BE6"
   }
  },
  "approvedAt": "2026-12-10",

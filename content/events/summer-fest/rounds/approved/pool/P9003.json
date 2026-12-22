@@ -2,7 +2,7 @@
  "code": "P9003",
  "state": "used",
  "usedBy": "L0004",
- "version": 1,
+ "version": 2,
  "title": "Мороженое",
  "theme": "Summer Fest (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
@@ -14,78 +14,100 @@
   "25–60",
   "61+"
  ],
- "w": 25,
- "h": 25,
- "N": 625,
- "colours": 8,
+ "w": 24,
+ "h": 32,
+ "N": 768,
+ "colours": 11,
  "volumes": {
-  "C": {
-   "cells": 376,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "S": {
+   "cells": 280,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   },
   "P": {
-   "cells": 80,
+   "cells": 176,
    "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#F96B91"
   },
-  "Z": {
-   "cells": 42,
-   "name": "Песок",
-   "hex": "#DFB48F"
-  },
-  "R": {
-   "cells": 32,
-   "name": "Ягода",
-   "hex": "#D8394B"
+  "V": {
+   "cells": 85,
+   "name": "Слива",
+   "hex": "#6C489B"
   },
   "O": {
-   "cells": 32,
+   "cells": 60,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
-  "Y": {
-   "cells": 28,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
+  "F": {
+   "cells": 54,
+   "name": "Фуксия",
+   "hex": "#D902AA"
   },
-  "K": {
+  "A": {
+   "cells": 37,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 30,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
    "cells": 25,
-   "name": "Румянец",
-   "hex": "#F9C6D6"
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "W": {
-   "cells": 10,
+   "cells": 9,
    "name": "Снег",
-   "hex": "#F3F7FC"
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 6,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 6,
+   "name": "Вода",
+   "hex": "#00AAD2"
   }
  },
  "approvedAt": "2026-12-10",
  "rows": [
-  "CCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCWWWWCCCCCCCCCC",
-  "CCCCCCCCCKKKKPPKCCCCCCCCC",
-  "CCCCCCCCKWWWKPPPPKCCCCCCC",
-  "CCCCCCCPWWKPPPPPPPKCCCCCC",
-  "CCCCCCKKWKPPPPPPPPRCCCCCC",
-  "CCCCCCPPPPPPPPPPPPRKCCCCC",
-  "CCCCCKPPPPPPPPPPPPRKCCCCC",
-  "CCCCKPPPPPPPPPPPPRRPCCCCC",
-  "CCCCPPPPPPPPPPPPRRRRCCCCC",
-  "CCCCPPPRRPPPRRRRRRRRPCCCC",
-  "CCCCCPPKKRRRRKRRRRRRRCCCC",
-  "CCCCCCCCCZKKZCZKZKRRKCCCC",
-  "CCCCCCCCCCCCCCCCZZZZCCCCC",
-  "CCCCCCCCCZCCCCCZZZZCCCCCC",
-  "CCCCCCCOOOYZCCZOYZZCCCCCC",
-  "CCCCCCCYYYOOOOOOOZCCCCCCC",
-  "CCCCCCCZYOOYYYOOYCCCCCCCC",
-  "CCCCCCCZOYYOYOOOCCCCCCCCC",
-  "CCCCCCCCYYYOOYOZCCCCCCCCC",
-  "CCCCCCCCYOOYYOYCCCCCCCCCC",
-  "CCCCCCCCZYOYYOCCCCCCCCCCC",
-  "CCCCCZZZZYYOOZZZZZCCCCCCC",
-  "CCCCCZZZZYOOYZZZZZCCCCCCC",
-  "CCCCCCCCCCZZCCCCCCCCCCCCC"
+  "SSSSSSSSSSVVVVVSSSSSSSSS",
+  "SSSSSSSSSVRRRRVSSSSSSSSS",
+  "SSSSSSSSVRRWRRRVSSSSSSSS",
+  "SSSSSSVVVRRWRRRVVVSSSSSS",
+  "SSSSSVPPVRRRRRRVPFVSSSSS",
+  "SSSSVPPWVRRRRRRVPPFVSSSS",
+  "SSSVPPWPPVRRRRVPPPPFVSSS",
+  "SSVPPPWPPPVVVVPPPPPFFVSS",
+  "SSVPPWPPPYYPPPPPYPPPFVSS",
+  "SVPPPWPPPPPPPPPPYPPPFFVS",
+  "SVPPPWPPPPPPPPPPPPPPFFVS",
+  "SVPPPWPPPPPPPBBPPPPPFFVS",
+  "SVPPPPPBPPPPPPPPPPPPFFVS",
+  "SVPPPPPBPPYYPPPPPBPPFFVS",
+  "SVPPPPPPPPPPPPPPPBPPFFVS",
+  "SVPPPPPPPPPPPPPPPPPPFFVS",
+  "SVPPPPFPPPFPFPFFPFPPFFVS",
+  "SVPPPPVFFFVPFFVFFVPPFFVS",
+  "SVFFFFVVVVVPFFVVVVPPFFVS",
+  "SSVVVVAOOOVPFFVOAVFFFFVS",
+  "SSSSEAOAOOVFFFVAOAVVVVSS",
+  "SSSSEOOOAAOVVVAOOOAESSSS",
+  "SSSSSEOOAAOOOAAOOOESSSSS",
+  "SSSSSEOAOOAOAOOAOAESSSSS",
+  "SSSSSSEOOOOAOOOOAESSSSSS",
+  "SSSSSSEAOOAOAOOAOESSSSSS",
+  "SSSSSSSEAAOOOAAOESSSSSSS",
+  "SSSSSSSSEAOOOAAESSSSSSSS",
+  "SSSSSSSSEOAOAOOESSSSSSSS",
+  "SSSSSSSSSEOAOOESSSSSSSSS",
+  "SSSSSSSSSEAOAOESSSSSSSSS",
+  "SSSSSSSSSSEEEESSSSSSSSSS"
  ]
 }

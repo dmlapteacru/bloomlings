@@ -1,8 +1,8 @@
 {
  "code": "P9005",
  "state": "used",
- "usedBy": "L0006",
- "version": 1,
+ "usedBy": "L0025",
+ "version": 2,
  "title": "Пляжный мяч",
  "theme": "Summer Fest (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
@@ -14,79 +14,96 @@
   "25–60",
   "61+"
  ],
- "w": 26,
- "h": 26,
- "N": 676,
- "colours": 8,
+ "w": 28,
+ "h": 28,
+ "N": 784,
+ "colours": 11,
  "volumes": {
-  "S": {
-   "cells": 305,
-   "name": "Небо",
-   "hex": "#A8E2F5"
-  },
-  "P": {
-   "cells": 84,
-   "name": "Лепесток",
-   "hex": "#EB799C"
-  },
-  "C": {
-   "cells": 81,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "W": {
+   "cells": 195,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   },
   "Y": {
-   "cells": 63,
+   "cells": 114,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
+  },
+  "S": {
+   "cells": 100,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "C": {
+   "cells": 98,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "R": {
+   "cells": 80,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 74,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "H": {
+   "cells": 48,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
   },
   "B": {
-   "cells": 57,
+   "cells": 34,
    "name": "Вода",
-   "hex": "#36B7DA"
-  },
-  "Z": {
-   "cells": 32,
-   "name": "Песок",
-   "hex": "#DFB48F"
-  },
-  "K": {
-   "cells": 30,
-   "name": "Румянец",
-   "hex": "#F9C6D6"
+   "hex": "#00AAD2"
   },
   "O": {
-   "cells": 24,
+   "cells": 32,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 5,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "N": {
+   "cells": 4,
+   "name": "Глубина",
+   "hex": "#085FA9"
   }
  },
  "approvedAt": "2026-12-10",
  "rows": [
-  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
-  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
-  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
-  "SSSSSSSSSBKKKKKKSSSSSSSSSS",
-  "SSSSSSSBKKKKKPPPZCSSSSSSSS",
-  "SSSSSSZKZZKKPPPPKCCSSSSSSS",
-  "SSSSSCCCCCCCZKKKZCCCSSSSSS",
-  "SSSSSCCCCCCCCCCCCCSSBSSSSS",
-  "SSSSCCCCCCCCCCCCCCBBBBSSSS",
-  "SSSCCCCCCCYYYYCCCCBBBBBSSS",
-  "SSSCCCCYYYYYYYOZCCSBBBBSSS",
-  "SSSCCCYYYYYYYYPPKCCSBBBSSS",
-  "SSSCYYYYYYYYYKPPPCCCSBBBSS",
-  "SSSZYYYYYYYYOPPPPZCCCBBBSS",
-  "SSZOYYYYYYYYPPPPPKCCCZBBSS",
-  "SSZOYYYYYYYKPPPPPKCCCZBSSS",
-  "SSSOOYYYYYOPPPPPPKCCCZBSSS",
-  "SSSOOOYYYYPPPPPPPKCCZZBSSS",
-  "SSSZOOYYYOPPPPPPPKCZZZSSSS",
-  "SSSSOOOOOPPPPPPPPKZZZSSSSS",
-  "SSSSSOOOOPPPPPPPPZZZZSSSSS",
-  "SSSSSSOOPPPPPPPPPZZZSSSSSS",
-  "SSSSBBBZPPPPPPPPKZBBBBSSSS",
-  "SSSSBBBBBKPPPPPKBBBBBBSSSS",
-  "SSSSSSSSBBBBBBBBBSSSSSSSSS",
-  "SSSSSSSSSSSSSSSSSSSSSSSSSS"
+  "SSSSSSSSSSJJJJJJJJSSSSSSSSSS",
+  "SSSSSSSSJJWWWWWBBBJJSSSSSSSS",
+  "SSSSSSJJWWWWWBBBBBBBJJSSSSSS",
+  "SSSSSJYYWWWWBBBBBBBBBNJSSSSS",
+  "SSSSJYYYWWWBBBBBBBBBBBNJSSSS",
+  "SSSJYYYYRRRRBBWWWWWWWBBNJSSS",
+  "SSJYYYYRRRRRWWWWWWWWWWWHNJSS",
+  "SSJWWWRRRRRRWWWWWWWWWWWWHJSS",
+  "SJWWWWRRRRRRYWWWWWWWWWWWHHJS",
+  "SJWWWWRRRRRYYYYWWWWWWWWWHHJS",
+  "SJWWWRRRWWYYYYYYYWWWWWWWHHJS",
+  "JWWWRRRRWWWYYYYYYYYWWWWWHHHJ",
+  "JWWRRRRWWWWYYYYYYYYYWWWWHHHJ",
+  "JWRRRRRWWWWWYYYYYYYYYYWWHHHJ",
+  "JWRRRRRWWWWWYYYYYYYYYYYWHHHJ",
+  "JWRRRRRWWWWWWYYYYYYYYYYYHHHJ",
+  "SJRRRRRWWWWWWYYYYYYYYYYOOHJS",
+  "SJRRRRRWWWWWWWYYYYYYYYYOOHJS",
+  "SJRRRRRWWWWWWWWYYYYYYYOOOHJS",
+  "SSJRRRRWWWWWWWWYYYYYYOOOOJSS",
+  "SSJRRRRWWWWWWWWWYYYYOOOOOJSS",
+  "CCCJRRRWWWWWWWWWYYYOOOOOJCCC",
+  "CCCCJERRWWWWWWWWWYOOOOOJCCCC",
+  "CCCCCJEEHWWWWWWHHHOOOOJCCCCC",
+  "CCCCCCJEEHHHHHHHHHHOOJCCCCCC",
+  "CCCCCCCJJJHHHHHHHHJJJCCCCCCC",
+  "CCCCCCCCCCJJJJJJJJCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC"
  ]
 }

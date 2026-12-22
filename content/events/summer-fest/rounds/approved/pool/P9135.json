@@ -18,62 +18,62 @@
   "N": {
    "cells": 1072,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
   },
   "O": {
    "cells": 322,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
   "V": {
    "cells": 258,
    "name": "Слива",
-   "hex": "#7851A5"
+   "hex": "#6C489B"
   },
   "D": {
    "cells": 252,
    "name": "Земля",
-   "hex": "#334B48"
+   "hex": "#394D47"
   },
   "Y": {
    "cells": 239,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
   "W": {
    "cells": 235,
    "name": "Снег",
-   "hex": "#F3F7FC"
+   "hex": "#F9F8FF"
   },
   "M": {
    "cells": 220,
    "name": "Мох",
-   "hex": "#2F7D45"
+   "hex": "#2B793D"
   },
   "L": {
    "cells": 204,
    "name": "Лайм",
-   "hex": "#CDEB5E"
+   "hex": "#C3EF2F"
   },
   "F": {
    "cells": 167,
    "name": "Фуксия",
-   "hex": "#C8329C"
+   "hex": "#D902AA"
   },
   "A": {
    "cells": 148,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
   },
   "H": {
    "cells": 139,
    "name": "Лаванда",
-   "hex": "#B39CE3"
+   "hex": "#AE9BE6"
   },
   "R": {
    "cells": 108,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   }
  },
  "approvedAt": "2026-12-10",

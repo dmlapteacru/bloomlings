@@ -1,96 +1,112 @@
 {
  "code": "P9102",
  "state": "used",
- "usedBy": "L0022",
- "version": 1,
+ "usedBy": "L0008",
+ "version": 2,
  "title": "Кокос с трубочкой",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
  "subject": "Кокос с трубочкой",
  "source": "владелец",
  "locked": null,
- "stages": [
-  "10–24",
-  "25–60",
-  "61+"
- ],
+ "stages": [],
  "w": 30,
  "h": 30,
  "N": 900,
- "colours": 8,
+ "colours": 12,
  "volumes": {
-  "C": {
-   "cells": 469,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
-  },
-  "A": {
-   "cells": 157,
-   "name": "Янтарь",
-   "hex": "#A45F28"
+  "S": {
+   "cells": 318,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   },
   "P": {
-   "cells": 127,
+   "cells": 114,
    "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#F96B91"
   },
-  "Z": {
-   "cells": 51,
-   "name": "Песок",
-   "hex": "#DFB48F"
+  "A": {
+   "cells": 80,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
   },
-  "O": {
-   "cells": 41,
-   "name": "Тыква",
-   "hex": "#EF8A32"
+  "F": {
+   "cells": 72,
+   "name": "Фуксия",
+   "hex": "#D902AA"
   },
-  "U": {
-   "cells": 34,
-   "name": "Олива",
-   "hex": "#84892C"
+  "J": {
+   "cells": 66,
+   "name": "Уголь",
+   "hex": "#1E181E"
   },
-  "Y": {
-   "cells": 17,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
+  "W": {
+   "cells": 58,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 53,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "G": {
-   "cells": 4,
+   "cells": 52,
    "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5AB64C"
+  },
+  "D": {
+   "cells": 32,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "B": {
+   "cells": 29,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 13,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "Z": {
+   "cells": 13,
+   "name": "Песок",
+   "hex": "#DCB49B"
   }
  },
  "approvedAt": "2026-12-10",
  "rows": [
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCZCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCZZPPPZCC",
-  "CCCCCCCCCCCCCCCCCCCZPPPPPPPZCC",
-  "CCCCCCCCCCCCCCCCCCPPPPPPPZZCCC",
-  "CCCCCGGGGZCCCCCCCCPPPZZCCCCCCC",
-  "CCCZUUUUUUCCCCCCCZPPZCCCCCCCCC",
-  "CCCCUUUUUUOPZCCCCZPPCCCCCCCCCC",
-  "CCCCZUUUUPPPPZCCCPPPCCCCCCCCCC",
-  "CCCCCUUUOPPPPPOOOPPPCCCCCCCCCC",
-  "CCCCCZOOPPPPPPZZZPPOAOZCCCCCCC",
-  "CCCCPPPPPPYPPPZCPPPCCZOAZCCCCC",
-  "CCCZPPPPOOYOPPPPPPZCCCCZAZCCCC",
-  "CCCZPPPOYYYYYPPPPPZCCCCCOACCCC",
-  "CCCZPPPPOYYYYPPPPZCCCCCCOAZCCC",
-  "CCCCZPPPYYYYPPPPZCCCCCCZAAOCCC",
-  "CCCCZPPPYPOYPPPZCCCCCZOAAAOCCC",
-  "CCCCAPPPPPPPPPPOOOOOAAAAAAOCCC",
-  "CCCUAPPPPPPPPPPAAAAAAAAAAAOCCC",
-  "CCCUUOPPPAPPPPAAAAAAAAAAAAOCCC",
-  "CCUUUUAAAAAOOAAAAAAAAAAAAAOCCC",
-  "CCUUUUAAAAAAAAAAAAAAAAAAAAZCCC",
-  "CCUUUUZAAAAAAAAAAAAAAAAAAOCCCC",
-  "CCCZCCCOAAAAAAAAAAAAAAAAAZCCCC",
-  "CCCCCCCCOAAAAAAAAAAAAAAAZCCCCC",
-  "CCCCCCCCCOAAAAAAAAAAAAAZCCCCCC",
-  "CCCCCCCCCCZAAAAAAAAAAOZCCCCCCC",
-  "CCCCCCCCCCCCZOAAAAOOZCCCCCCCCC"
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSFFSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSFFFWWFSS",
+  "SSDDDSSSSSSSSSSSSSSFFFWPPPWFSS",
+  "SDGGGDDDSSSSSSSSSSFPPWWWPPPPFS",
+  "SDGGGGGGDSSSSSSSSSFPPPPWWWPFSS",
+  "SDGGGGGGDSSSSSSSSFWWWPPPFFFSSS",
+  "SDGGGGGFGDSSSSSSSFPWWFFFSSSSSS",
+  "SDGGGFFPFFSSSSSSSFPPPFSSSSSSSS",
+  "SSDGFPPPPPFSSSSSFWWPPFSSSSSSSS",
+  "SSDFFPPPPPFFSSSSFPWWFSSSSSSSSS",
+  "SSFPPPPPPPPPFJJFPPPWFSSSSSSSSS",
+  "SFPPPPPYPPPPPFAFWWPPFJJJJSSSSS",
+  "SFPPPPYYYPPPPFWFWWWFWWAAAJJSSS",
+  "SFPPPYYYYYPPPFFPPPWFWWWWWAAJSS",
+  "SJFPPPYYYPPPFBJJJJJJBBWWWWWAJS",
+  "SJFPPPPYPPPPFBAAAAABBBBBWWWAJS",
+  "SJFPPPPPPPPPFBBBBBBBBBBBWWWAJS",
+  "SDFPPPPPPPPPFBBBBBBBBBWWWAAJJS",
+  "SDGFPPPFPPPFWWWWWWWWWWAAAJJEJS",
+  "SDGGFFFGFFFAAAAAAAAAJJJJJEEJSS",
+  "DGGGGGGGDAJJJJJJJJJJAAAEEEEJSS",
+  "DGGGGGGGDAAZZAAAAAAAAAEEEEJSSS",
+  "DGGGGGGDAAAAAAAAAZZZAEEEEEJSSS",
+  "DGGGDDDAZZZAAAAAAAAAEEEEEJSSSS",
+  "SDDDSJAAAAAAAAAAAAEEEEEEJSSSSS",
+  "SSSSSSJEAAAAAZZZEEEEZZEJSSSSSS",
+  "SSSSSSSJJEEEEEEEEEEEEJJSSSSSSS",
+  "SSSSSSSSSJJEEEEEEEEJJSSSSSSSSS",
+  "SSSSSSSSSSSJJJJJJJJSSSSSSSSSSS"
  ]
 }

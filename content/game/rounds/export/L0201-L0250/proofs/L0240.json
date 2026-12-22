@@ -1,0 +1,267 @@
+{
+ "format": "round-proof.v1",
+ "number": 240,
+ "definitionVersion": 2,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 19200000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 42875000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 62225000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 82700000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 90925000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 90925000
+   },
+   {
+    "type": "channel",
+    "exit": 0,
+    "atUs": 108600000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 108600000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 122250000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 139475000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 201305000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 220380000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 230255000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 248730000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 266040000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 294090000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 386215000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 411715000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 411715000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 432740000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 442365000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 474005000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 535570000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 556030000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 11,
+  "share": 0.11,
+  "wilson95": [
+   0.063,
+   0.186
+  ],
+  "classOfShare": "Super Hard",
+  "borderline": false,
+  "exit": 1
+ },
+ "checks": {
+  "forced": 0.33,
+  "opening": {
+   "first": {
+    "openings": 4,
+    "wins": 0
+   },
+   "three": {
+    "openings": 55,
+    "wins": 0,
+    "share": 0
+   },
+   "ok": true,
+   "strategies": [
+    "most-now",
+    "fast-release"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.82,
+   "tight": 0.99
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 16,
+   "share": 0.08,
+   "wilson95": [
+    0.05,
+    0.126
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3,
+   "exit": 1
+  },
+  "traps": {
+   "links": 7,
+   "traps": 7,
+   "top": 2
+  },
+  "channel": {
+   "each": [
+    {
+     "exit": 0,
+     "win": true,
+     "share": 0.03
+    },
+    {
+     "exit": 1,
+     "win": true,
+     "share": 0.15
+    }
+   ],
+   "gap": 0.12,
+   "decides": false,
+   "better": 1
+  },
+  "island": {
+   "island": {
+    "cells": 318,
+    "share": 0.268
+   },
+   "exitsOn": [
+    true,
+    true
+   ],
+   "ready": {
+    "atW": 0.23
+   },
+   "open": {
+    "exit": 0,
+    "atW": 0.254
+   },
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "channelKind": "better",
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "D",
+     "count": 70,
+     "cells": 24,
+     "atW": 0.059,
+     "command": 2,
+     "front": 0
+    }
+   ],
+   "lastOpenAtW": 0.059,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "створки 1 (D 70): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)"
+   ]
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0201-L0250.md",
+  "notes": [
+   "канал: остров 27 % N, родник при 23 % W, выход 1 при 25 % W (§8)",
+   "канал: выходы 1 выигрывает, 2 выигрывает (§8)",
+   "створки 1 (D 70): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)",
+   "слой Б: стоят без работы 1.82 < 2 (§13, quality.json)",
+   "место дозы не записано (уровень собран до поправки)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 264.2 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

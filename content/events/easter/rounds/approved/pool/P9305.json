@@ -1,86 +1,113 @@
 {
  "code": "P9305",
  "state": "used",
- "usedBy": "L0005",
- "version": 1,
+ "usedBy": "L0002",
+ "version": 2,
  "title": "Морковка с бантом",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
  "subject": "Морковка с бантом",
  "source": "владелец",
  "locked": null,
- "stages": [
-  "10–24",
-  "25–60",
-  "61+"
- ],
+ "stages": [],
  "w": 25,
- "h": 25,
- "N": 625,
- "colours": 7,
+ "h": 31,
+ "N": 775,
+ "colours": 12,
  "volumes": {
   "K": {
-   "cells": 336,
+   "cells": 268,
    "name": "Румянец",
-   "hex": "#F9C6D6"
+   "hex": "#FFC3E0"
   },
   "O": {
-   "cells": 127,
+   "cells": 112,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
   "G": {
-   "cells": 69,
+   "cells": 74,
    "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5AB64C"
   },
-  "C": {
-   "cells": 31,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "J": {
+   "cells": 64,
+   "name": "Уголь",
+   "hex": "#1E181E"
   },
-  "Z": {
-   "cells": 29,
-   "name": "Песок",
-   "hex": "#DFB48F"
+  "E": {
+   "cells": 60,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
-  "Y": {
-   "cells": 29,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
+  "B": {
+   "cells": 54,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "A": {
+   "cells": 42,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "M": {
+   "cells": 40,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "N": {
+   "cells": 30,
+   "name": "Глубина",
+   "hex": "#085FA9"
   },
   "L": {
-   "cells": 4,
+   "cells": 16,
    "name": "Лайм",
-   "hex": "#CDEB5E"
+   "hex": "#C3EF2F"
+  },
+  "S": {
+   "cells": 8,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Y": {
+   "cells": 7,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   }
  },
  "approvedAt": "2026-12-10",
  "rows": [
-  "KKKKKKKKKKKKKKKKKKKKKKKKK",
-  "KKKKKKKKKKKKLLKKKKKKKKKKK",
-  "KKKKKKKLLKKGGGGKKZKKKKKKK",
-  "KKKKKKGGGGGGGGGGGGGKKKKKK",
-  "KKKKKKGGGGGGGGGGGGGKKKKKK",
-  "KKKKKKGGGGGGGGGGGGGZKKKKK",
-  "KKKKKKKGGGGGGGGGGGGKKKKKK",
-  "KKKKKKKKGGGGGGGGGGKKKKKKK",
-  "KKKKKKKKCCCGGGGCCCCKKKKKK",
-  "KKKKKKKKCZYZCCCYYYCCKKKKK",
-  "KKKKKKKYCZYZCCCZYYCCKKKKK",
-  "KKKKKZOOYZZYZYZCCCZKKKKKK",
-  "KKKKKYOOOOOOCYYCYOOYKKKKK",
-  "KKKKZOOOOOOZCOOZCYOOZKKKK",
-  "KKKKZOOOOOYCZOOYCCOOZKKKK",
-  "KKKKZOOOOOCCYOOOZYOOKKKKK",
-  "KKKKKOOOOOYYOOOOOOOOKKKKK",
-  "KKKKKOOOOOOOOOOOOOOZKKKKK",
-  "KKKKKYOOOOOOOOOOOOOKKKKKK",
-  "KKKKKKOOOOOOOOOOOOZKKKKKK",
-  "KKKKKKYOOOOOOOOOOYKKKKKKK",
-  "KKKKKKKOOOOOOOOOOKKKKKKKK",
-  "KKKKKKKZOOOOOOOOZKKKKKKKK",
-  "KKKKKKKKYOOOOOOZKKKKKKKKK",
-  "KKKKKKKKKZYOOYZKKKKKKKKKK"
+  "KKKMMMKKKKKMGMKKKKKMMMKKK",
+  "KKMGGGMKKKMGGGMKKKMGGGMKK",
+  "KKMGGGGMKMGGLGGMKMGGGGMKK",
+  "KKMGLLGGMMGGLGGMMGGLLGMKK",
+  "KKMGGLGGGMGGLGGMGGGLGGMKK",
+  "KKKMGGLGGMGGLGGMGGLGGMKKK",
+  "KKKMGGGLGMGGLGGMGLGGGMKKK",
+  "KKKKMJJJJJGGLGGJJJJJMKKKK",
+  "KKKKJBBBBBJEJEJBBBBBJKKKK",
+  "KKKJBSSSSBBJBJBBSSSSBJKKK",
+  "KKEJBBBBNNJBBBJNNBBBBJEKK",
+  "KEOJNBBBNNJBBBJNNBBBNJAEK",
+  "KEOOJNNNNNJJBJJNNNNNJAAEK",
+  "KEOOOJJJJJBNJNBJJJJJOAAEK",
+  "KEOOOOOJBBNJOJNBBJOOOAAEK",
+  "KEOOYOJBBBJOOOJBBBJOAAAEK",
+  "KKEOYOJBBNJOOOJNBBJOAAEKK",
+  "KKEOYOJNNJOOOOOJNNJOAAEKK",
+  "KKEOOYOJJOOOOOOOJJEEEAEKK",
+  "KKKEOYOOOOOOOOOOOOAAAEKKK",
+  "KKKKEOYOOOOOOOOOOOAAEKKKK",
+  "KKKKEOYOOOOOOEEEEEAAEKKKK",
+  "KKKKKEOOOOOOOOOOAAAEKKKKK",
+  "KKKKKKEEEEEOOOOAAAEKKKKKK",
+  "KKKKKKKEOOOOOOOAAEKKKKKKK",
+  "KKKKKKKEOOOOOOAAAEKKKKKKK",
+  "KKKKKKKKEOOOEEEAEKKKKKKKK",
+  "KKKKKKKKKEOOAAAEKKKKKKKKK",
+  "KKKKKKKKKKEOAAEKKKKKKKKKK",
+  "KKKKKKKKKKEAAAEKKKKKKKKKK",
+  "KKKKKKKKKKKEEEKKKKKKKKKKK"
  ]
 }

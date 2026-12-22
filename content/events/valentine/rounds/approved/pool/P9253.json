@@ -18,62 +18,62 @@
   "W": {
    "cells": 385,
    "name": "Снег",
-   "hex": "#F3F7FC"
+   "hex": "#F9F8FF"
   },
   "O": {
    "cells": 315,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
   "A": {
    "cells": 300,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
   },
   "R": {
    "cells": 262,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   },
   "E": {
    "cells": 261,
    "name": "Кора",
-   "hex": "#6A3A1E"
+   "hex": "#5E3019"
   },
   "V": {
    "cells": 257,
    "name": "Слива",
-   "hex": "#7851A5"
+   "hex": "#6C489B"
   },
   "Z": {
    "cells": 222,
    "name": "Песок",
-   "hex": "#DFB48F"
+   "hex": "#DCB49B"
   },
   "B": {
    "cells": 198,
    "name": "Вода",
-   "hex": "#36B7DA"
+   "hex": "#00AAD2"
   },
   "X": {
    "cells": 191,
    "name": "Туман",
-   "hex": "#8E959D"
+   "hex": "#8D8D93"
   },
   "J": {
    "cells": 119,
    "name": "Уголь",
-   "hex": "#1F1F26"
+   "hex": "#1E181E"
   },
   "N": {
    "cells": 111,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
   },
   "Y": {
    "cells": 83,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   }
  },
  "approvedAt": "2026-12-10",

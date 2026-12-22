@@ -1,138 +1,163 @@
 {
  "format": "round-proof.v1",
  "number": 93,
- "definitionVersion": 2,
+ "definitionVersion": 3,
  "solution": {
   "commands": [
    {
     "type": "tap",
-    "pod": 2,
+    "pod": 0,
     "atUs": 0
    },
    {
     "type": "tap",
-    "pod": 1,
-    "atUs": 15925000
-   },
-   {
-    "type": "tap",
-    "pod": 23,
-    "atUs": 36325000
-   },
-   {
-    "type": "tap",
-    "pod": 14,
-    "atUs": 36325000
-   },
-   {
-    "type": "tap",
-    "pod": 4,
-    "atUs": 36325000
-   },
-   {
-    "type": "tap",
-    "pod": 16,
-    "atUs": 56300000
-   },
-   {
-    "type": "tap",
-    "pod": 13,
-    "atUs": 73475000
-   },
-   {
-    "type": "tap",
-    "pod": 20,
-    "atUs": 95250000
-   },
-   {
-    "type": "tap",
-    "pod": 19,
-    "atUs": 107125000
-   },
-   {
-    "type": "tap",
-    "pod": 10,
-    "atUs": 122350000
-   },
-   {
-    "type": "tap",
-    "pod": 3,
-    "atUs": 133650000
-   },
-   {
-    "type": "tap",
-    "pod": 7,
-    "atUs": 154050000
-   },
-   {
-    "type": "tap",
-    "pod": 6,
-    "atUs": 173275000
-   },
-   {
-    "type": "tap",
-    "pod": 0,
-    "atUs": 196400000
-   },
-   {
-    "type": "tap",
-    "pod": 11,
-    "atUs": 225325000
-   },
-   {
-    "type": "tap",
-    "pod": 5,
-    "atUs": 240475000
-   },
-   {
-    "type": "tap",
-    "pod": 9,
-    "atUs": 318675000
+    "pod": 2,
+    "atUs": 15700000
    },
    {
     "type": "tap",
     "pod": 15,
-    "atUs": 337825000
+    "atUs": 34500000
    },
    {
     "type": "tap",
     "pod": 21,
-    "atUs": 353625000
+    "atUs": 46700000
    },
    {
     "type": "tap",
-    "pod": 18,
-    "atUs": 369625000
+    "pod": 5,
+    "atUs": 69975000
    },
    {
     "type": "tap",
-    "pod": 12,
-    "atUs": 386575000
+    "pod": 10,
+    "atUs": 87700000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 104500000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 127325000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 144000000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 167775000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 181750000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 191525000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 208100000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 227300000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 258700000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 274050000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 290050000
    },
    {
     "type": "tap",
     "pod": 8,
-    "atUs": 404850000
+    "atUs": 290050000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 324175000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 344950000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 404525000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 430400000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 478275000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 527150000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 544625000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 561425000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 572175000
    }
   ],
   "outcome": "Won",
-  "endUs": 426000000
+  "endUs": 591375000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
   "runs": 400,
-  "wins": 209,
-  "share": 0.523,
+  "wins": 228,
+  "share": 0.57,
   "wilson95": [
-   0.474,
-   0.571
+   0.521,
+   0.618
   ],
   "classOfShare": "Normal",
-  "borderline": true
+  "borderline": false
  },
  "checks": {
-  "forced": 0.23,
+  "forced": 0.32,
   "opening": null,
   "hold": true,
   "greedyLoses": true,
@@ -140,86 +165,62 @@
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 1.59,
-   "tight": 0.88
+   "stuck": 0.41,
+   "tight": 0.95
   },
   "calm": {
    "runs": 200,
-   "wins": 128,
-   "share": 0.64,
+   "wins": 195,
+   "share": 0.975,
    "wilson95": [
-    0.571,
-    0.703
+    0.943,
+    0.989
    ],
    "borderline": false,
    "protocol": "§5 calm: uniform over legal actions, the board settled before each",
    "seedBase": 3
   },
   "traps": {
-   "links": 2,
+   "links": 3,
    "traps": 2,
-   "top": 1
+   "top": 0
   },
   "latch": {
    "latches": [
     {
      "latch": 0,
-     "column": 0,
-     "depth": 3,
+     "column": 1,
+     "depth": 4,
      "behind": 3,
-     "key": 1100,
-     "atW": 0.556,
-     "command": 13,
-     "waitMs": 95775
+     "key": 954,
+     "atW": 0.577,
+     "command": 15,
+     "waitMs": 176900
     }
    ],
    "maxBlocked": 1,
    "limit": 2,
-   "lastOpenAtW": 0.556,
+   "lastOpenAtW": 0.577,
    "waits": true,
    "randomOverLimit": 0,
    "ok": true,
    "problems": [],
    "notes": []
-  },
-  "accents": {
-   "materials": [
-    {
-     "code": "W",
-     "name": "Снег",
-     "from": "D",
-     "cells": 7,
-     "clusters": 2,
-     "pods": [
-      {
-       "pod": 14,
-       "count": 7,
-       "row": 2
-      }
-     ]
-    }
-   ],
-   "cells": 7,
-   "pressure": {
-    "with": 1.59,
-    "without": 1.14
-   }
   }
  },
  "audit": {
   "result": "OK",
   "report": "content/rounds/audit-L0051-L0100.md",
   "notes": [
-   "класс на границе по Wilson 47 %–57 % — нужно решение владельца (§5)",
-   "опасных развилок 4 (ориентир 0–2, §5)",
-   "последний запуск при 94 % W (ориентир 80–92 %, §10)",
-   "время быстрых нажатий 176 с (ориентир 70–160 с, §12)"
+   "слой Б: стоят без работы 0.41 < 0.9 (§13, quality.json)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 97 % W (ориентир 80–92 %, §10)"
   ]
  },
  "engine": {
   "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
   "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
-  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
  }
 }

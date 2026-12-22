@@ -4,15 +4,15 @@
  "intro": null,
  "gen": "2026-12-13",
  "picture": "P9131",
- "candidate": "P9131-Nlinks+hidden-g1213-1",
- "recipe": "links+hidden",
+ "candidate": "P9131-Nlinks-g1213-1",
+ "recipe": "links",
  "N": 2116,
  "W": 2116,
  "colours": 12,
  "P": 46,
  "columns": 5,
  "linked": 10,
- "hidden": 3,
+ "hidden": 0,
  "random": {
   "runs": 100,
   "wins": 80,
@@ -202,11 +202,8 @@
   }
  },
  "fairness": {
-  "checked": 5,
-  "unfair": 0,
-  "unknown": 0,
   "fair": true,
-  "note": "перестановки материала и числа между скрытыми подами с тем же балансом"
+  "checked": 0
  },
  "strategies": {
   "left-to-right|left": false,
@@ -279,29 +276,7 @@
   "opening": null,
   "hold": false,
   "greedyLoses": false,
-  "hiddenMatters": {
-   "ok": true,
-   "pods": [
-    {
-     "pod": 32,
-     "revealAt": 16,
-     "gap": 0,
-     "newColour": true
-    },
-    {
-     "pod": 22,
-     "revealAt": 18,
-     "gap": 0,
-     "newColour": true
-    },
-    {
-     "pod": 6,
-     "revealAt": 33,
-     "gap": 0,
-     "newColour": false
-    }
-   ]
-  },
+  "hiddenMatters": null,
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
@@ -419,8 +394,7 @@
    },
    {
     "color": "J",
-    "count": 57,
-    "mystery": "depth"
+    "count": 57
    },
    {
     "color": "J",
@@ -487,8 +461,7 @@
    },
    {
     "color": "R",
-    "count": 45,
-    "mystery": "depth"
+    "count": 45
    },
    {
     "color": "R",
@@ -529,8 +502,7 @@
    },
    {
     "color": "O",
-    "count": 55,
-    "mystery": "depth"
+    "count": 55
    },
    {
     "color": "O",
@@ -647,7 +619,7 @@
     45
    ]
   ],
-  "recipe": "links+hidden",
+  "recipe": "links",
   "difficulty": "Normal"
  }
 }

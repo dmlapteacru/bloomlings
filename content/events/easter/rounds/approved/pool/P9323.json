@@ -1,8 +1,8 @@
 {
  "code": "P9323",
  "state": "used",
- "usedBy": "L0024",
- "version": 1,
+ "usedBy": "L0009",
+ "version": 2,
  "title": "Ободок с ушками",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
@@ -14,68 +14,91 @@
   "25–60",
   "61+"
  ],
- "w": 25,
- "h": 25,
- "N": 625,
- "colours": 6,
+ "w": 27,
+ "h": 28,
+ "N": 756,
+ "colours": 10,
  "volumes": {
   "H": {
-   "cells": 362,
+   "cells": 280,
    "name": "Лаванда",
-   "hex": "#B39CE3"
+   "hex": "#AE9BE6"
   },
   "W": {
-   "cells": 91,
+   "cells": 115,
    "name": "Снег",
-   "hex": "#F3F7FC"
+   "hex": "#F9F8FF"
   },
-  "P": {
-   "cells": 66,
-   "name": "Лепесток",
-   "hex": "#EB799C"
+  "V": {
+   "cells": 104,
+   "name": "Слива",
+   "hex": "#6C489B"
   },
   "K": {
-   "cells": 53,
+   "cells": 68,
    "name": "Румянец",
-   "hex": "#F9C6D6"
+   "hex": "#FFC3E0"
   },
-  "Z": {
-   "cells": 32,
-   "name": "Песок",
-   "hex": "#DFB48F"
+  "Y": {
+   "cells": 56,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "E": {
+   "cells": 40,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "P": {
+   "cells": 34,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "O": {
+   "cells": 24,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "X": {
+   "cells": 23,
+   "name": "Туман",
+   "hex": "#8D8D93"
   },
   "R": {
-   "cells": 21,
+   "cells": 12,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   }
  },
  "approvedAt": "2026-12-10",
  "rows": [
-  "HHHHHHHHHHHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHKHHHHH",
-  "HHHKWWWKHHHHHHHHHKWWWWHHH",
-  "HHKWWWWWKHHHHHHHKWWWWWKHH",
-  "HHKWWZZWWKHHHHHKWWZZWWKHH",
-  "HHKWZPPZWWHHHHHWWZPPZWKHH",
-  "HHKWZPPPZWKHHHKWZPPPZWKHH",
-  "HHKWZPPPPWWHHHWZPPPPZWKHH",
-  "HHHWWPPPPZWKHKWZPPPPWWHHH",
-  "HHHKWZPPPPWKHKWPPPPZWKHHH",
-  "HHHHWWZPPPZWHWZPPPZWWHHHH",
-  "HHHHKWWPPPZWHWZPPPWWKHHHH",
-  "HHHHHKWZPPPWHWPPPZWKHHHHH",
-  "HHHHHHKZRRRPPPRRRPKHHHHHH",
-  "HHHHHHHPRRRRRRRRRPHHHHHHH",
-  "HHHHHHHZRRRPPPRRRPKHHHHHH",
-  "HHHHHKWWPPZKKKZPPZWKHHHHH",
-  "HHHHHWWWKHHHHHHHKWWWHHHHH",
-  "HHHHKWWHHHHHHHHHHHWWKHHHH",
-  "HHHHWWHHHHHHHHHHHHKWWHHHH",
-  "HHHKWWHHHHHHHHHHHHHWWHHHH",
-  "HHHKWKHHHHHHHHHHHHHKWKHHH",
-  "HHHKWKHHHHHHHHHHHHHKWHHHH",
-  "HHHHKHHHHHHHHHHHHHHHKHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHH"
+  "HHHHVWWVVHHHHHHHHHVVWWVHHHH",
+  "HHHVWWWWWVHHHHHHHVWWWWWVHHH",
+  "HHVWWWWWWWVHHHHHVWWWWWWXVHH",
+  "HHVWWWWWWWXVHHHVWWWWWWWXVHH",
+  "HHVWWKKKWWWVHHHVWWWKKKWWVHH",
+  "HVWWWKKKKWWXVHVWWWKKKKWWXVH",
+  "HVWWWKKKKWWXVHVWWWKKKKWXXVH",
+  "HHVWWKKKKKWXVHVWWKKKKKWXVHH",
+  "HHVWWKKKKKWXVHVWWKKKKKWXVHH",
+  "HHVWWWKKKKWXVHVWWKKKKWWXVHH",
+  "HHVWWWKKKKWXVHVWWKKKKWXXVHH",
+  "HHHVWWKKKKWXVHVWWKKKKWXVHHH",
+  "HHHVWWWKEEEEVHVEEEEKWXXVHHH",
+  "HHHHVWWEPPPPEEEPPPPEXXVHHHH",
+  "HHHHHVEPWWWEPPPEWWWPEVHHHHH",
+  "HHHHHHEPPPREPPPERPPPEHHHHHH",
+  "HHHHHVERPPREPPPERPPREVHHHHH",
+  "HHHHVYYERPREPPPERPREYYVHHHH",
+  "HHHVYYYYEREEEEEEEREYYYOVHHH",
+  "HHHVYYYOOEVHHHHHVEYYYYYVHHH",
+  "HHVYYYOOVHHHHHHHHHVYYYYYVHH",
+  "HVYYYOOVHHHHHHHHHHHVYYYYOVH",
+  "HVYYYOVHHHHHHHHHHHHHVYYYOVH",
+  "HVYYOOVHHHHHHHHHHHHHVYYYOVH",
+  "HVYYOVHHHHHHHHHHHHHHHVYYYVH",
+  "VYYYOVHHHHHHHHHHHHHHHVYYYOV",
+  "VOOOOVHHHHHHHHHHHHHHHVOOOOV",
+  "HVVVVHHHHHHHHHHHHHHHHHVVVVH"
  ]
 }

@@ -81,7 +81,7 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
  const pickFor=(n,id)=>{const l=bank[id];let b=l[0],bs=1e9;for(const c of l){const k=own(n,c)+rnd()*.5;if(k<bs){bs=k;b=c;}}return b;};
  for(let i=0;i<N;i++)cand[i]=pickFor(i+1,pics[i]);
  const total=()=>{let k=0;for(let n=1;n<=N;n++)k+=own(n,cand[n-1])+(n>1?step(cand[n-2],cand[n-1]):0);return k;};
- const local=(...ns)=>ns.reduce((k,n)=>k+own(n,cand[n-1])+near(n),0),IT=400000;let bestAll=null,bestK=1e9,cur=null;
+ const local=(...ns)=>ns.reduce((k,n)=>k+own(n,cand[n-1])+near(n),0),IT=1500000;let bestAll=null,bestK=1e9,cur=null;
  for(let it=0;it<IT;it++){const T=4*Math.pow(.02,it/IT),i=1+Math.floor(rnd()*N);
   if(rnd()<.3){const l=bank[pics[i-1]];if(l.length<2)continue;const o=cand[i-1],k0=local(i);cand[i-1]=l[Math.floor(rnd()*l.length)];const k1=local(i);if(k1>k0&&rnd()>=Math.exp((k0-k1)/T))cand[i-1]=o;}
   else{const j=1+Math.floor(rnd()*N);if(i===j)continue;const k0=local(i,j),ci=cand[i-1],cj=cand[j-1];cand[i-1]=pickFor(i,cj.picture);cand[j-1]=pickFor(j,ci.picture);const k1=local(i,j);if(k1>k0&&rnd()>=Math.exp((k0-k1)/T)){cand[i-1]=ci;cand[j-1]=cj;}else{pics[i-1]=cand[i-1].picture;pics[j-1]=cand[j-1].picture;}}

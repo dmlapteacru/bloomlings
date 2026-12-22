@@ -1,0 +1,281 @@
+{
+ "format": "round-proof.v1",
+ "number": 218,
+ "definitionVersion": 2,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 90975000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 110650000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 127475000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 155000000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 162925000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 198325000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 221125000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 245650000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 265225000
+   },
+   {
+    "type": "tap",
+    "pod": 33,
+    "atUs": 282325000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 282325000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 326775000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 348725000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 367125000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 386325000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 410100000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 431650000
+   },
+   {
+    "type": "tap",
+    "pod": 32,
+    "atUs": 452950000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 462925000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 496425000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 517400000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 544400000
+   },
+   {
+    "type": "tap",
+    "pod": 30,
+    "atUs": 560250000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 578375000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 610100000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 627200000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 651275000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 671600000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 687500000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 704850000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 729125000
+   },
+   {
+    "type": "tap",
+    "pod": 31,
+    "atUs": 757900000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 768275000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 228,
+  "share": 0.57,
+  "wilson95": [
+   0.521,
+   0.618
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.06,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.92,
+   "tight": 0.94
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 154,
+   "share": 0.77,
+   "wilson95": [
+    0.707,
+    0.823
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 1,
+   "traps": 1,
+   "top": 1
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "C",
+     "count": 40,
+     "cells": 64,
+     "atW": 0.296,
+     "command": 8,
+     "front": 0
+    }
+   ],
+   "lastOpenAtW": 0.296,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "створки 1 (C 40): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "C",
+     "cells": 7,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 32,
+       "count": 4,
+       "row": 2
+      },
+      {
+       "pod": 33,
+       "count": 3,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 7,
+   "pressure": {
+    "with": 1.92,
+    "without": 1.29
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0201-L0250.md",
+  "notes": [
+   "створки 1 (C 40): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)",
+   "после 80 % W запусков 7 (ориентир 1–4, §10)",
+   "последний запуск при 99 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

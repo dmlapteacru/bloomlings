@@ -60,9 +60,9 @@ first scene's by the middle of the series and the second's towards its end (`eve
 
 | Event | Scene 1 (levels of its objects) | Scene 2 |
 |---|---|---|
-| Valentine (51) | Cupid Post: 5, 12, 18, 26 | Romantic Celebration: 31, 40, 45, 50 |
-| Easter (52) | Easter Bunny Garden: 6, 12, 20, 26 | Egg Trail Parade: 32, 39, 45, 50 |
-| Summer Fest (64) | Sunny Beach Day: 7, 16, 23, 31 | Festival Meadow: 39, 47, 56, 60 |
+| Valentine (51) | Cupid Post: 26, 18, 9, 11 | Romantic Celebration: 50, 33, 34, 49 |
+| Easter (52) | Easter Bunny Garden: 15, 4, 18, 26 | Egg Trail Parade: 41, 50, 35, 33 |
+| Summer Fest (64) | Sunny Beach Day: 7, 17, 27, 33 | Festival Meadow: 59, 50, 51, 41 |
 
 The contact layer is always in colour (the pack's README); a locked object is grey as the game's album draws it (82 %
 brightness; the pack's README says 85 %). The game does not ship them yet (the event page is not built): the preview

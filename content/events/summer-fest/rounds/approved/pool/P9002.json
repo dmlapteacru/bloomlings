@@ -1,8 +1,8 @@
 {
  "code": "P9002",
  "state": "used",
- "usedBy": "L0002",
- "version": 1,
+ "usedBy": "L0011",
+ "version": 2,
  "title": "Арбуз",
  "theme": "Summer Fest (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
@@ -10,82 +10,88 @@
  "source": "владелец",
  "locked": null,
  "stages": [
-  "4–9",
   "10–24",
   "25–60",
   "61+"
  ],
- "w": 24,
- "h": 24,
- "N": 576,
- "colours": 8,
+ "w": 26,
+ "h": 26,
+ "N": 676,
+ "colours": 9,
  "volumes": {
-  "L": {
-   "cells": 301,
-   "name": "Лайм",
-   "hex": "#CDEB5E"
-  },
-  "R": {
-   "cells": 106,
-   "name": "Ягода",
-   "hex": "#D8394B"
-  },
-  "G": {
-   "cells": 40,
-   "name": "Лист",
-   "hex": "#6DBE45"
-  },
-  "T": {
-   "cells": 36,
-   "name": "Мята",
-   "hex": "#22A88C"
-  },
-  "C": {
-   "cells": 30,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "Y": {
+   "cells": 292,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   },
   "P": {
-   "cells": 28,
+   "cells": 100,
    "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#F96B91"
   },
-  "Z": {
-   "cells": 18,
-   "name": "Песок",
-   "hex": "#DFB48F"
+  "D": {
+   "cells": 64,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "M": {
+   "cells": 60,
+   "name": "Мох",
+   "hex": "#2B793D"
   },
   "E": {
-   "cells": 17,
+   "cells": 56,
    "name": "Кора",
-   "hex": "#6A3A1E"
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 40,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "G": {
+   "cells": 32,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "R": {
+   "cells": 17,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "K": {
+   "cells": 15,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
   }
  },
  "approvedAt": "2026-12-10",
  "rows": [
-  "LLLLLLLLLLLLLLLLLLLLLLLL",
-  "LLLLLLLLLLLLLLLLLLLLLLLL",
-  "LLLLLLLLLLLLLLLLLLLLLLLL",
-  "LLLLLLLLLLLLZZLLLLLLLLLL",
-  "LLLLLLLLLLLZPRPLLLLLLLLL",
-  "LLLLLLLLLLZPPRRZLLLLLLLL",
-  "LLLLLLLLLZPPRRRRLLLLLLLL",
-  "LLLLLLLLLPPRRRRRPLLLLLLL",
-  "LLLLLLLLPPRRRRRRRZLLLLLL",
-  "LLLLLLLPPRRRREERRRLLLLLL",
-  "LLLLLLZPPRRRREERRRPLLLLL",
-  "LLLLLZPPRRRRRRRRRRRZLLLL",
-  "LLLLLPPRRRERRRRRRERPLLLL",
-  "LLLLPPRRREERRRRREERRZLLL",
-  "LLLZPRRRRRERRERRRERRRLLL",
-  "LLLCZRRRRRRRREERRRRRPLLL",
-  "LTGCCCPRRRRRREERRRRZCCLL",
-  "LTGGTCCCZPRRRRRRPZCCCGTL",
-  "LLTGGGCCCCCCZZCCCCCGGGTL",
-  "LLLTGGGGTCCCCCCCTGGGGTLL",
-  "LLLLLTGGGGGGGGGGGGGTLLLL",
-  "LLLTTTTTGGGGGGGGGTTTTLLL",
-  "LLLLLTTTTTTTTTTTTTTTLLLL",
-  "LLLLLLLLLLLLLLLLLLLLLLLL"
+  "YYYYYYYYYYYYEEYYYYYYYYYYYY",
+  "YYYYYYYYYYYEPPEYYYYYYYYYYY",
+  "YYYYYYYYYYEPPPREYYYYYYYYYY",
+  "YYYYYYYYYYEPPPPEYYYYYYYYYY",
+  "YYYYYYYYYEKPPPPREYYYYYYYYY",
+  "YYYYYYYYYEPPPPPREYYYYYYYYY",
+  "YYYYYYYYEKPPEEPPREYYYYYYYY",
+  "YYYYYYYYEKPPEEPPREYYYYYYYY",
+  "YYYYYYYEKPPPPPPPPREYYYYYYY",
+  "YYYYYYEKKPPPPPPPPRREYYYYYY",
+  "YYYYYYEKPEEPPPPEEPREYYYYYY",
+  "YYYYYEKKPEEPPPPEEPRREYYYYY",
+  "YYYYYEKKPPPPPPPPPPRREYYYYY",
+  "YYYYEKKPPPPPEEPPPPPRREYYYY",
+  "YYYYEKKEEPPPEEPPPEERREYYYY",
+  "YYYEWWPEEPPPPPPPPEEPWWEYYY",
+  "YYDWWWWWPPPPPPPPPPWWWWWDYY",
+  "YYDGGWWWWWWWWWWWWWWWWGGDYY",
+  "YDMMGGGGWWWWWWWWWWGGGGMMDY",
+  "YDMMMDGGGGGGGGGGGGGGDMMMDY",
+  "DMMMDDDMMMGGGGGGMMMDDDMMMD",
+  "DMMMDDMMMDDMMMMDDMMMDDMMMD",
+  "YDDMDDMMMDDMMMMDDMMMDDMDDY",
+  "YYYDDDMMMDDMMMMDDMMMDDDYYY",
+  "YYYYYYDDDDDDDDDDDDDDYYYYYY",
+  "YYYYYYYYYYYYYYYYYYYYYYYYYY"
  ]
 }

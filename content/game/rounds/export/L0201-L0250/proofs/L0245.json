@@ -1,0 +1,264 @@
+{
+ "format": "round-proof.v1",
+ "number": 245,
+ "definitionVersion": 2,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 20825000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 42975000
+   },
+   {
+    "type": "tap",
+    "pod": 31,
+    "atUs": 120600000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 130200000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 154350000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 165000000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 177125000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 198100000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 221925000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 238675000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 268575000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 307175000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 314350000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 340700000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 370750000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 397350000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 425725000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 476600000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 476600000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 493300000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 542525000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 610000000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 631650000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 648125000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 674750000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 686550000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 704900000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 37,
+  "share": 0.37,
+  "wilson95": [
+   0.282,
+   0.468
+  ],
+  "classOfShare": "Hard",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.19,
+  "opening": {
+   "first": {
+    "openings": 3,
+    "wins": 0
+   },
+   "three": {
+    "openings": 32,
+    "wins": 0,
+    "share": 0
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.27,
+   "tight": 0.95
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 186,
+   "share": 0.465,
+   "wilson95": [
+    0.417,
+    0.514
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 5,
+   "traps": 5,
+   "top": 1
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "N",
+     "count": 95,
+     "cells": 49,
+     "atW": 0.073,
+     "command": 2,
+     "front": 0
+    }
+   ],
+   "lastOpenAtW": 0.073,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "створки 1 (N 95): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "Y",
+     "cells": 2,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 22,
+       "count": 2,
+       "row": 3
+      }
+     ]
+    }
+   ],
+   "cells": 2,
+   "pressure": {
+    "with": 1.27,
+    "without": 0.97
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0201-L0250.md",
+  "notes": [
+   "створки 1 (N 95): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)",
+   "спокойная игра 47 % на границе по Wilson — решение человека (§5)",
+   "слой Б: стоят без работы 1.27 < 1.5 (§13, quality.json)",
+   "опасных развилок 7 (ориентир 2–5, §5)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 222 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

@@ -1,94 +1,113 @@
 {
  "code": "P9006",
  "state": "used",
- "usedBy": "L0005",
- "version": 1,
+ "usedBy": "L0030",
+ "version": 2,
  "title": "Очки и гибискус",
  "theme": "Summer Fest (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
  "subject": "Очки и гибискус",
  "source": "владелец",
  "locked": null,
- "stages": [
-  "10–24",
-  "25–60",
-  "61+"
- ],
- "w": 28,
- "h": 28,
- "N": 784,
- "colours": 8,
+ "stages": [],
+ "w": 31,
+ "h": 31,
+ "N": 961,
+ "colours": 12,
  "volumes": {
-  "K": {
-   "cells": 360,
-   "name": "Румянец",
-   "hex": "#F9C6D6"
-  },
-  "P": {
-   "cells": 113,
-   "name": "Лепесток",
-   "hex": "#EB799C"
+  "S": {
+   "cells": 193,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   },
   "Y": {
-   "cells": 86,
+   "cells": 144,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
-  "E": {
-   "cells": 76,
-   "name": "Кора",
-   "hex": "#6A3A1E"
+  "P": {
+   "cells": 129,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   },
-  "Z": {
-   "cells": 40,
-   "name": "Песок",
-   "hex": "#DFB48F"
+  "J": {
+   "cells": 124,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "N": {
+   "cells": 98,
+   "name": "Глубина",
+   "hex": "#085FA9"
   },
   "G": {
-   "cells": 39,
+   "cells": 96,
    "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5AB64C"
   },
-  "A": {
-   "cells": 36,
-   "name": "Янтарь",
-   "hex": "#A45F28"
+  "D": {
+   "cells": 50,
+   "name": "Земля",
+   "hex": "#394D47"
   },
-  "H": {
-   "cells": 34,
-   "name": "Лаванда",
-   "hex": "#B39CE3"
+  "R": {
+   "cells": 32,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "V": {
+   "cells": 30,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "K": {
+   "cells": 29,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "O": {
+   "cells": 28,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   }
  },
  "approvedAt": "2026-12-10",
  "rows": [
-  "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
-  "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
-  "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
-  "KKKKKKKKKKKKKKKKKKKKKYYYYKKK",
-  "KKKKKKKKKKKKKKKKKKYYYYYYYYKK",
-  "KKKKKKKKKKKKKKKKYYZAEEEAYYZK",
-  "KKKKKKKKKKKKKKKYYAEAEEEEZYKK",
-  "KKKKKKKYYYYYKKYYAEHHEEEEAYKK",
-  "KKKKYYYYZZZYYYYYAAHAEEEEAYKK",
-  "KKYYYZAEEEEEYYYYAEEEEEEEAYKK",
-  "KYYYAEAHEEEEAYZYZEEEEEEEZYKK",
-  "KYYYEAHAEEEEAYHZYAEEEEEAYKKK",
-  "KYYYEAAEEEEEAYHHYYZAAAZYZKKK",
-  "KKZYAEEEEEEEAYKHHZZYYYYZKKKK",
-  "KKKYZEEEEEEEYZHPPPPHKKKKKKKK",
-  "KKKZYAEEEEEZYKHPPPPPKGGGGZKK",
-  "KKKKYYZZZZYZHHPPPPPZYGGGGGKK",
-  "KKKKKZYYYYZPPPPPPPZYYGGGGZKK",
-  "KKKKKKKKKKPPPPPPPZYPZAGGGKKK",
-  "KKKKKKKKGAPPPPPPPYZPPPPHKKKK",
-  "KKKKKKZGGAPPPPPPZZPPPPPPHKKK",
-  "KKKKKZGGGGPPPPPPPPPPPPPPPKKK",
-  "KKKKKGGGGGGAPPPPPPPPPPPPPKKK",
-  "KKKKKGGGGGGGPPPPPPPPPPPPHKKK",
-  "KKKKKKAGGGAHPPPPPPPPPPPPKKKK",
-  "KKKKKHHHHHHHHPPPPPPHHHHHKKKK",
-  "KKKKKKKKKKKKKHPPPHKKKKKKKKKK",
-  "KKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+  "SSSSSSSSSSSSSJJJJJSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSJKKKKKJSSSSSSSSSSSS",
+  "SSSSSSSSSSSJKPPPPPKJSSSSSSSSSSS",
+  "SSSSSSSSSJJJKPPPPPKJJJSSSSSSSSS",
+  "SSSSDDDDJKKRRPPPPPRRKKJDDDDSSSS",
+  "SDDDGGGJKPPPRPPPPPRPPPKJGGGDDDS",
+  "DGGGGGJKPPPPPRPPPRPPPPPKJGGGGGD",
+  "DGGGGGJKPPPPPPRRRPPPPPPKJGGGGGD",
+  "DGGGGGJKPPPPPRYYYRPPPPPKJGGGGGD",
+  "SDGDDDGJPPPPPRYYYRPPPPPJGDDDGDS",
+  "SDGGGGDJKPRRRRYYYRRRRPKJDGGGGDS",
+  "SDGGGGGGJRPPPPRRRPPPPRJGGGGGGDS",
+  "SDGGGGGGJKPPPPPRPPPPPKJGGGGGGDS",
+  "SSDGGGGGJKPPPPPRPPPPPKJGGGGGDSS",
+  "SSSDGGGGJKPPPPPRPPPPPKJGGGGDSSS",
+  "SSSSDGGGDJPPPPPRPPPPPJDGGGDSSSS",
+  "SSSSSDDDSSJPPPPJPPPPJSSDDDSSSSS",
+  "SSSSJJJJJJJJJJJSJJJJJJJJJJJSSSS",
+  "JJJJYYYYYYYYJSSSSSJYYYYYYYYJJJJ",
+  "YYYYYYYYYYYYYJSSSJYYYYYYYYYYYYY",
+  "YYYYYNNVVVNYYYJJJYYYNNVVVNYYYYY",
+  "JYYYNWWVVNNNYYYYYYYNWWVVNNNYYYJ",
+  "JYYNWVVVNNNNNYYYYYNWVVVNNNNNYYJ",
+  "JYYNWVVNNNNNNYYYYYNWVVNNNNNNYYJ",
+  "JYYVVVNNNNNNNYJJJYVVVNNNNNNNYYJ",
+  "JYYVVNNNNNNNNYYJYYVVNNNNNNNNYYJ",
+  "JOYYNNNNNNNNYYOJOYYNNNNNNNNYYOJ",
+  "SJOYYNNNNNNYYOJSJOYYNNNNNNYYOJS",
+  "SSJOYYYYYYYYOJSSSJOYYYYYYYYOJSS",
+  "SSSJOOOOOOOOJSSSSSJOOOOOOOOJSSS",
+  "SSSSJJJJJJJJSSSSSSSJJJJJJJJSSSS"
  ]
 }

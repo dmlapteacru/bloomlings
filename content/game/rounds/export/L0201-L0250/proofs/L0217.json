@@ -1,0 +1,238 @@
+{
+ "format": "round-proof.v1",
+ "number": 217,
+ "definitionVersion": 2,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 9775000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 25675000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 25675000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 34250000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 34250000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 34250000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 40675000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 57550000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 66550000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 82600000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 97025000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 241400000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 260425000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 272975000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 297350000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 317525000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 337500000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 354075000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 371700000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 394025000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 429750000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 437475000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 455150000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 468700000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 494375000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 505550000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 522375000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 535925000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 554675000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 62,
+  "share": 0.62,
+  "wilson95": [
+   0.522,
+   0.709
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.15,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.74,
+   "tight": 0.91
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 200,
+   "share": 0.5,
+   "wilson95": [
+    0.451,
+    0.549
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 1,
+   "traps": 0,
+   "top": 0
+  },
+  "repair": {
+   "material": "P",
+   "count": 10,
+   "atW": 0.009,
+   "command": 1,
+   "before": {
+    "places": 4,
+    "meanFree": 3,
+    "fullShare": 0,
+    "most": 1
+   },
+   "after": {
+    "places": 5,
+    "meanFree": 3.58,
+    "fullShare": 0.06,
+    "most": 5
+   },
+   "fastMost": 5,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0201-L0250.md",
+  "notes": [
+   "спокойная игра 50 % на границе по Wilson — решение человека (§5)",
+   "слой Б: стоят без работы 0.74 < 0.9 (§13, quality.json)",
+   "опасных развилок 3 (ориентир 0–2, §5)",
+   "после 80 % W запусков 6 (ориентир 1–4, §10)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

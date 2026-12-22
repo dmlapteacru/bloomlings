@@ -1,64 +1,110 @@
 {
  "code": "P9222",
  "state": "used",
- "usedBy": "L0026",
- "version": 1,
+ "usedBy": "L0013",
+ "version": 2,
  "title": "Гирлянда сердец",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
  "subject": "Гирлянда сердец",
  "source": "владелец",
  "locked": null,
- "stages": [],
- "w": 27,
- "h": 27,
- "N": 729,
- "colours": 3,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 29,
+ "N": 841,
+ "colours": 11,
  "volumes": {
-  "C": {
-   "cells": 609,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "H": {
+   "cells": 377,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
   },
-  "R": {
-   "cells": 87,
-   "name": "Ягода",
-   "hex": "#D8394B"
+  "J": {
+   "cells": 134,
+   "name": "Уголь",
+   "hex": "#1E181E"
   },
   "P": {
-   "cells": 33,
+   "cells": 106,
    "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 68,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 38,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "F": {
+   "cells": 34,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "V": {
+   "cells": 22,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "E": {
+   "cells": 20,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 18,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 12,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "O": {
+   "cells": 12,
+   "name": "Тыква",
+   "hex": "#FC7F00"
   }
  },
  "approvedAt": "2026-12-10",
  "rows": [
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCRCCC",
-  "CCCRRCCCCCCCCCCCCCCCCRRCCCC",
-  "CCCCCRRRRRCCCCCCRRRRRCRCCCC",
-  "CCCRRRCCRCRRRRRRCCRCCRRRCCC",
-  "CCCRRRRRRCCPPCPPCCRRRRRRCCC",
-  "CCCRRRRRRRPPPPPPPRRRRRRRCCC",
-  "CCCRRRRRRCPPPPPPPCRRRRRRCCC",
-  "CCCRRRRRCCPPPPPPCCRRRRRCCCC",
-  "CCCCRRRCCCCPPPPPCCCCRRRCCCC",
-  "CCCCRRCCCCCCPPPCCCCCCRCCCCC",
-  "CCCCCCCCCCCCCPCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCC"
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "AHHHHHHHHHHHHHHHHHHHHHHHHHHHA",
+  "HAJJEEJJHHHHHHHHHHHHHJJEEJJAH",
+  "HJRREERRJHHHHHHHHHHHJRREERRJH",
+  "JRWWRRRRVJHHHHHHHHHJRWWRRRRVJ",
+  "JRWRRRRRVJAJJJEJJJAJRWRRRRRVJ",
+  "JRRRRRRRVJJPPPEPPPJJRRRRRRRVJ",
+  "JRRRRRRVVJPWWPPPPPFJRRRRRRVVJ",
+  "HJRRRRVVJJPWPPPPPPFJJRRRRVVJH",
+  "HHJRRVVJHJPPPPPPPPFJHJRRVVJHH",
+  "HHHJVVJHHJPPPPPPPFFJHHJVVJHHH",
+  "HHHHJJHHHHJFPPPFFFJHHHHJJHHHH",
+  "HHHHHHHHHHHJJPFFJJHHHHHHHHHHH",
+  "HHHHHHHHHHHHHJFJHHHHHHHHHHHHH",
+  "AHHHHHHHHHHHHHJHHHHHHHHHHHHHA",
+  "HAJJEEJJHHHHHHHHHHHHHJJEEJJAH",
+  "HJPPEEPPJHHHHHHHHHHHJPPEEPPJH",
+  "JPWWPPPPFJHHHHHHHHHJPWWPPPPFJ",
+  "JPWPPPPPFJAJJJEJJJAJPWPPPPPFJ",
+  "JPPPPPPPFJJYYYEYYYJJPPPPPPPFJ",
+  "JPPPPPPFFJYWWYYYYYOJPPPPPPFFJ",
+  "HJPPPPFFJJYWYYYYYYOJJPPPPFFJH",
+  "HHJPPFFJHJYYYYYYYYOJHJPPFFJHH",
+  "HHHJFFJHHJYYYYYYYOOJHHJFFJHHH",
+  "HHHHJJHHHHJOYYYOOOJHHHHJJHHHH",
+  "HHHHHHHHHHHJJYOOJJHHHHHHHHHHH",
+  "HHHHHHHHHHHHHJOJHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHJHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
  ]
 }

@@ -1,8 +1,8 @@
 {
  "code": "P9307",
  "state": "used",
- "usedBy": "L0006",
- "version": 1,
+ "usedBy": "L0001",
+ "version": 2,
  "title": "Яйцо со звёздами",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
@@ -10,77 +10,73 @@
  "source": "владелец",
  "locked": null,
  "stages": [
-  "4–9",
   "10–24",
   "25–60",
   "61+"
  ],
- "w": 24,
- "h": 24,
- "N": 576,
- "colours": 7,
+ "w": 26,
+ "h": 26,
+ "N": 676,
+ "colours": 6,
  "volumes": {
-  "K": {
-   "cells": 278,
-   "name": "Румянец",
-   "hex": "#F9C6D6"
-  },
   "B": {
-   "cells": 107,
+   "cells": 232,
    "name": "Вода",
-   "hex": "#36B7DA"
+   "hex": "#00AAD2"
   },
-  "N": {
-   "cells": 50,
-   "name": "Глубина",
-   "hex": "#2C5AA8"
+  "K": {
+   "cells": 198,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
   },
   "Y": {
-   "cells": 49,
+   "cells": 100,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
-  "S": {
-   "cells": 45,
-   "name": "Небо",
-   "hex": "#A8E2F5"
+  "J": {
+   "cells": 68,
+   "name": "Уголь",
+   "hex": "#1E181E"
   },
-  "X": {
-   "cells": 27,
-   "name": "Туман",
-   "hex": "#8E959D"
+  "N": {
+   "cells": 58,
+   "name": "Глубина",
+   "hex": "#085FA9"
   },
-  "L": {
+  "W": {
    "cells": 20,
-   "name": "Лайм",
-   "hex": "#CDEB5E"
+   "name": "Снег",
+   "hex": "#F9F8FF"
   }
  },
  "approvedAt": "2026-12-10",
  "rows": [
-  "KKKKKKKKKKKKKKKKKKKKKKKK",
-  "KKKKKKKKKKKKKKKKKKKKKKKK",
-  "KKKKKKKKKSBBBBSKKKKKKKKK",
-  "KKKKKKKKSBBBBBBSKKKKKKKK",
-  "KKKKKKKSBBXLBBBBSKKKKKKK",
-  "KKKKKKSBXXYYLXBBBSKKKKKK",
-  "KKKKKSBBXYYYYYBSSBSKKKKK",
-  "KKKKKBBBBLYYYBBSSBBKKKKK",
-  "KKKKSBSSBLYLYBBBBBBSKKKK",
-  "KKKKBBKSBXBBXBBBXXBBKKKK",
-  "KKKSBBBBBBBBBBBBYYBBSKKK",
-  "KKKSBBBXBBBSSBLYYYYLSKKK",
-  "KKKBBBXYXBBKSBXYYYYXBKKK",
-  "KKKBXYYYYLBBBBBYYYLBBKKK",
-  "KKKBBLYYYLBBBBBLXXLNNKKK",
-  "KKKBNLYYYBBBXXBNNNNNNKKK",
-  "KKKSNLLLYBNNLYXBNBSNBKKK",
-  "KKKSNNNNNNXYYYYYNSKNSKKK",
-  "KKKKBNNBSNBLYYYXNNNBKKKK",
-  "KKKKSNNSKBNXYYYXNNNSKKKK",
-  "KKKKKSNNNNNXLNXXNNSKKKKK",
-  "KKKKKKKSNNNNNNNNSKKKKKKK",
-  "KKKKKKKKKSSSSSSKKKKKKKKK",
-  "KKKKKKKKKKKKKKKKKKKKKKKK"
+  "KKKKKKKKKKKJJJJKKKKKKKKKKK",
+  "KKKKKKKKKJJBBBBJJKKKKKKKKK",
+  "KKKKKKKJJBBBBBBBBJJKKKKKKK",
+  "KKKKKKJBBBBBYBBBBBNJKKKKKK",
+  "KKKKKJBBBBBYYYBBBBBNJKKKKK",
+  "KKKKKJBBBYYYYYYYBWWBJKKKKK",
+  "KKKKJBBBBBYYYYYBBWWBNJKKKK",
+  "KKKJBBWWBBYYYYYBBBBBBNJKKK",
+  "KKKJBBWWBBYYBYYBBBBBBNJKKK",
+  "KKJBBBBBBBBBBBBBBBBBBBNJKK",
+  "KKJBBBBBBBBBBBBBBBBYBBNJKK",
+  "KJBBBBYBBBBBBBBBBBYYYBNNJK",
+  "KJBBBYYYBBBWWBBBYYYYYYYNJK",
+  "KJBYYYYYYYBWWBBBBYYYYYNNJK",
+  "KJBBYYYYYBBBBBBBBYYYYYNNJK",
+  "KJBBYYYYYBBBBBBBBYYBYYNNJK",
+  "KJBBYYBYYBBBBBBBBBBBBNNNJK",
+  "KJBBBBBBBBBBBBBBBBBBBNNNJK",
+  "KKJBBBBBBBBBBYBBBBBWWNNJKK",
+  "KKJBBBWWBBBBYYYBBBBWWNNJKK",
+  "KKKJBBWWBBYYYYYYYBBNNNJKKK",
+  "KKKJNBBBBBBYYYYYBNNNNNJKKK",
+  "KKKKJNNBBBBYYYYYNNNNNJKKKK",
+  "KKKKKJJNNNNYYNYYNNNJJKKKKK",
+  "KKKKKKKJJNNNNNNNNJJKKKKKKK",
+  "KKKKKKKKKJJJJJJJJKKKKKKKKK"
  ]
 }

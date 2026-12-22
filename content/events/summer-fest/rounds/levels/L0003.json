@@ -4,8 +4,8 @@
  "intro": null,
  "gen": "2026-12-13",
  "picture": "P9103",
- "candidate": "P9103-Nlinks+cells-g1213-0",
- "recipe": "links+cells",
+ "candidate": "P9103-Nlinks-g1213-0",
+ "recipe": "links",
  "N": 625,
  "W": 625,
  "colours": 9,
@@ -13,7 +13,6 @@
  "columns": 3,
  "linked": 4,
  "hidden": 0,
- "cells": 32,
  "random": {
   "runs": 100,
   "wins": 64,
@@ -107,11 +106,8 @@
   }
  },
  "fairness": {
-  "checked": 12,
-  "unfair": 0,
-  "unknown": 0,
   "fair": true,
-  "note": "перестановки материалов двух скрытых клеток разного цвета"
+  "checked": 0
  },
  "strategies": {
   "left-to-right|left": true,
@@ -361,41 +357,7 @@
     1
    ]
   ],
-  "recipe": "links+cells",
-  "hiddenCells": [
-   208,
-   209,
-   210,
-   211,
-   237,
-   238,
-   239,
-   240,
-   249,
-   250,
-   251,
-   252,
-   266,
-   267,
-   268,
-   269,
-   278,
-   279,
-   280,
-   281,
-   295,
-   296,
-   297,
-   298,
-   307,
-   308,
-   309,
-   310,
-   336,
-   337,
-   338,
-   339
-  ],
+  "recipe": "links",
   "difficulty": "Normal"
  }
 }

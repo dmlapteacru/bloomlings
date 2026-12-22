@@ -1,0 +1,265 @@
+{
+ "format": "round-proof.v1",
+ "number": 230,
+ "definitionVersion": 2,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 33975000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 56275000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 100875000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 123875000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 144225000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 176000000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 186350000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 204025000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 220850000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 230675000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 248375000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 277650000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 288500000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 306200000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 320225000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 333150000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 353350000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 402400000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 427425000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 450850000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 470075000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 490300000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 68,
+  "share": 0.17,
+  "wilson95": [
+   0.136,
+   0.21
+  ],
+  "classOfShare": "Super Hard",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.3,
+  "opening": {
+   "first": {
+    "openings": 3,
+    "wins": 0
+   },
+   "three": {
+    "openings": 23,
+    "wins": 2,
+    "share": 0.09
+   },
+   "ok": true,
+   "strategies": [
+    "most-now",
+    "fast-release"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": {
+   "ok": false,
+   "pods": [
+    {
+     "pod": 9,
+     "revealAt": 6,
+     "gap": 0,
+     "newColour": false
+    },
+    {
+     "pod": 16,
+     "revealAt": 14,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.45,
+   "tight": 0.93
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 20,
+   "share": 0.1,
+   "wilson95": [
+    0.066,
+    0.149
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 6,
+   "traps": 6,
+   "top": 2
+  },
+  "repair": {
+   "material": "W",
+   "count": 70,
+   "atW": 0.237,
+   "command": 7,
+   "before": {
+    "places": 4,
+    "meanFree": 0.73,
+    "fullShare": 0.42,
+    "most": 4
+   },
+   "after": {
+    "places": 5,
+    "meanFree": 2.59,
+    "fullShare": 0.05,
+    "most": 5
+   },
+   "fastMost": 5,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "G",
+     "cells": 6,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 28,
+       "count": 6,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 6,
+   "pressure": {
+    "with": 1.45,
+    "without": 1.43
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0201-L0250.md",
+  "notes": [
+   "слой Б: стоят без работы 1.45 < 2 (§13, quality.json)",
+   "класс на границе по Wilson 14 %–21 % — нужно решение владельца (§5)",
+   "последний запуск при 93 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
