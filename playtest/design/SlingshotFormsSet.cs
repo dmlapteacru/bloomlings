@@ -30,8 +30,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The form's key (<see cref="IVolumeForms.FormKey"/>).</summary>
         public static long Key(in VolumeItem item)
         {
-            bool loose = item.Design >= LooseDesign;
-            return (((long)item.Kind + 1) << 40) | (uint)(Look(item) << 8) | (uint)((item.Design / BareDesign) << 2) | (Open(item) ? 2u : 0u) | (item.Damage > 0 && !loose && PhysicsItems.Of(item.Kind).Hits > 1 ? 1u : 0u);
+            bool loose = item.Design % PictureDesign >= LooseDesign;
+            return ((long)(item.Design / PictureDesign) << 37) | (((long)item.Kind + 1) << 40) | (uint)(Look(item) << 8) | (uint)((item.Design % PictureDesign / BareDesign) << 2) | (Open(item) ? 2u : 0u) | (item.Damage > 0 && !loose && PhysicsItems.Of(item.Kind).Hits > 1 ? 1u : 0u);
         }
 
         /// <summary>Builds a piece's other forms ahead: an open pot's without its flower and the flower alone (its break's).</summary>
@@ -86,7 +86,7 @@ namespace Bloomlings.Playtest.Design
         {
             new Palette(Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.24f)), Ivory.Mix(C.MinigameStoneWarm, 0.42f), Teal, Teal, Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.12f)), Teal, C.PetalFill.Lighten(0.25f)),
             new Palette(Vivid(C.GardenGemS), Rgba.White.Mix(C.BackdropBlossom, 0.3f), Vivid(C.GardenGemS), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.4f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f)), C.PetalCenter.Lighten(0.15f)),
-            new Palette(Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), Ivory.Mix(C.MinigameStoneWarm, 0.3f).Mix(C.MedalGold, 0.14f), Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), C.PetalCenter, Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.2f)), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.35f)), C.PetalFill.Lighten(0.2f)),
+            new Palette(Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), Ivory.Mix(C.MinigameStoneWarm, 0.3f).Mix(C.MedalGold, 0.14f), Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), C.PetalCenter.Mix(C.GardenGemO, 0.7f).Mix(C.ButtonOrange, 0.06f), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.2f)), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.35f)), C.PetalFill.Lighten(0.2f)),
         };
 
         // ---- The emblems (x, y pairs round the middle, y up, counter-clockwise) ----
@@ -172,48 +172,76 @@ namespace Bloomlings.Playtest.Design
         /// <summary>How far a texel is inside a square side of so many cells (0 at its edge).</summary>
         private static float Inside(in Texel px, float width, float height) => Math.Min(Math.Min(px.S, 1f - px.S) * width, Math.Min(px.T, 1f - px.T) * height);
 
-        /// <summary>A block's side in white, to take its palette's paint: a light frame, the panel a tone deeper with the wood's long lines showing through, the dark of the step between them.</summary>
+        /// <summary>Brush marks one way: how much lighter or darker a stroke lies at a place (−1 to 1), long along <paramref name="along"/>, a few to a cell across it.</summary>
+        private static float Brush(float along, float across, int seed)
+        {
+            float sway = 0.03f * Noise.Value(along * 2.4f, across * 5f, 3f, seed);
+            float broad = Noise.Value(along * 3.2f, (across + sway) * 26f, 1f, seed + 1), fine = Noise.Value(along * 5f, (across + sway) * 74f, 2f, seed + 2);
+            return (0.62f * broad) + (0.38f * fine);
+        }
+
+        /// <summary>
+        /// A block's side in white, to take its palette's paint: a frame of four mitred boards, each brushed along itself, the panel a
+        /// tone deeper with the wood's long lines showing through, the dark of the step between them.
+        /// </summary>
         private static void PaintedSide(SheetPainter s, VolumeRegion r, int seed) => s.Each(r, (ref Texel px) =>
         {
             px.Set(Rgba.White);
             px.A = 1f;
             float d = Inside(px, U, U), panel = Round + Frame + (0.45f * Sunk), x = (px.S - 0.5f) * U, y = (px.T - 0.5f) * U;
-            bool onPanel = d > panel;
+            bool onPanel = d > panel, level = MathF.Abs(y) > MathF.Abs(x);
+            if (onPanel)
+            {
+                float bend = 0.035f * Noise.Value(x * 3f, y * 2.2f, 2f, seed), line = MathF.Abs(Noise.Value((x + bend) * 19f, y * 0.9f, 1f, seed + 1));
+                px.Light(-0.07f + (0.1f * Brush(y, x + bend, seed + 5)));
+                px.Light(-0.22f * Smooth(0.11f, 0.02f, line));
+            }
+            else
+            {
+                float along = level ? x : y, across = level ? y : x, line = MathF.Abs(Noise.Value(along * 1.1f, across * 24f, level ? 7f : 11f, seed + 3));
+                px.Light(0.05f + (0.12f * Brush(along, across, seed + (level ? 9 : 14))));
+                px.Light(-0.13f * Smooth(0.1f, 0.02f, line));
+                px.Light(-0.26f * Smooth(0.008f, 0.002f, MathF.Abs(MathF.Abs(x) - MathF.Abs(y))) * Smooth(0.03f, 0.05f, d));
+            }
 
-            // The grain: a few long lines, bent round nothing, bold enough to be seen small.
-            float bend = 0.035f * Noise.Value(x * 3f, y * 2.2f, 2f, seed), line = MathF.Abs(Noise.Value((x + bend) * 17f, y * 0.9f, 1f, seed + 1));
-            px.Light(-0.15f * Smooth(0.13f, 0.02f, line) * (onPanel ? 1f : 0.45f));
-            px.Light(0.05f * Noise.Fbm((x + bend) * 40f, y * 3f, 3f, seed + 2, 3));
-            px.Light(onPanel ? -0.05f : 0.05f);
-            px.Light(-0.24f * Smooth(0.034f, 0f, MathF.Abs(d - panel - 0.004f)));
-            px.Light(0.09f * Smooth(0.03f, 0.055f, d) * Smooth(0.08f, 0.055f, d));
+            px.Light(-0.34f * Smooth(0.026f, 0.004f, MathF.Abs(d - panel - 0.002f)));
+            px.Light(0.12f * Smooth(0.03f, 0.055f, d) * Smooth(0.085f, 0.06f, d));
         });
 
-        /// <summary>A beam's stone in white: soft clouds, a few bold dents, a carved line round it near each end.</summary>
+        /// <summary>A beam's stone in white: dabbed in a warm and a cool tone, a few bold dents, the dark of the step round its panel.</summary>
         private static void Stone(SheetPainter s, VolumeRegion r, int seed, bool end = false)
         {
             float w = U, h = end ? U : 3f * U;
+            Rgba warm = Rgba.White.Mix(C.MinigameStoneWarm, 0.55f), cool = Rgba.White.Mix(C.MinigamePorcelainCool, 0.16f);
             s.Each(r, (ref Texel px) =>
             {
+                float x = (px.S - 0.5f) * w, y = (px.T - 0.5f) * h, d = Inside(px, w, h);
                 px.Set(Rgba.White);
                 px.A = 1f;
-                float x = (px.S - 0.5f) * w, y = (px.T - 0.5f) * h, d = Inside(px, w, h);
-                px.Light(0.09f * Noise.Fbm(x * 3.2f, y * 3.2f, seed, seed, 3));
-                px.Light(0.035f * Noise.Fbm(x * 26f, y * 26f, 2f, seed + 1, 2));
+
+                // Dabs of the brush over one another, each its own tone.
+                for (int k = 0; k < 2; k++)
+                {
+                    float a = 0.7f + (k * 1.9f), u = ((x * MathF.Cos(a)) + (y * MathF.Sin(a))) * (k == 0 ? 6f : 9f), v = ((y * MathF.Cos(a)) - (x * MathF.Sin(a))) * (k == 0 ? 15f : 23f);
+                    Noise.Cells(u, v, k * 9f, seed + k, out float near, out float second, out float id);
+                    float cover = Smooth(0f, 0.25f, second - near) * (k == 0 ? 0.62f : 0.5f);
+                    px.Mix(id < 0.42f ? warm : id < 0.7f ? cool : Rgba.White, cover);
+                }
+
+                px.Light(0.06f * Noise.Fbm(x * 3.2f, y * 3.2f, seed, seed, 3));
 
                 // Dents: few, soft, their lower lip light.
-                Noise.Cells(x * 3.6f, y * 3.6f, seed, seed + 4, out float near, out _, out float id);
+                Noise.Cells(x * 3.6f, y * 3.6f, seed, seed + 4, out float dent, out _, out float which);
                 Noise.Cells(x * 3.6f, (y * 3.6f) - 0.05f, seed, seed + 4, out float under, out _, out _);
-                float size = 0.1f + (0.12f * id);
-                if (id > 0.55f)
+                float size = 0.08f + (0.11f * which);
+                if (which > 0.5f)
                 {
-                    px.Light(-0.2f * Smooth(size, size - 0.07f, near));
-                    px.Light(0.13f * Smooth(size + 0.04f, size - 0.02f, under) * Smooth(size - 0.05f, size + 0.02f, near));
+                    px.Light(-0.22f * Smooth(size, size - 0.06f, dent));
+                    px.Light(0.12f * Smooth(size + 0.04f, size - 0.02f, under) * Smooth(size - 0.05f, size + 0.02f, dent));
                 }
 
                 px.Light(0.1f * Smooth(0.035f, 0.06f, d) * Smooth(0.095f, 0.065f, d));
-                px.Light(d > 0.133f ? -0.02f : 0.03f);
-                px.Light(-0.22f * Smooth(0.03f, 0f, MathF.Abs(d - 0.137f)));
+                px.Light(-0.3f * Smooth(0.02f, 0.003f, MathF.Abs(d - 0.135f)));
             });
         }
 
@@ -479,6 +507,11 @@ namespace Bloomlings.Playtest.Design
         {
             int look = Look(item);
             bool cracked = item.Damage > 0;
+            if (item.Design >= PictureDesign && Pictured(m, item.Kind, item.Design >= RaisedDesign))
+            {
+                return;
+            }
+
             m.Sheet(Sheet);
             if (item.Design >= LooseDesign)
             {
@@ -628,7 +661,7 @@ namespace Bloomlings.Playtest.Design
         private static void Planter(VolumeModelBuilder m, Palette c, bool cracked, bool blooms)
         {
             float rim = H - (U * PhysicsVolumes.SetRimShare), top = U * 0.46f, foot = top * 0.84f;
-            VolumePaint glaze = VolumePaint.Of(VolumeFamily.Porcelain, PotSide, 0.7f, 2).With(c.Bright), light = new VolumePaint(VolumeFamily.Porcelain, Ivory, default, 0.7f), soil = VolumePaint.Of(VolumeFamily.Matte, SoilTop);
+            VolumePaint glaze = VolumePaint.Of(VolumeFamily.Porcelain, PotSide, 0.7f, 2).With(c.Bright), light = VolumePaint.Of(VolumeFamily.Porcelain, ChurnSide, 0.7f, 2).With(Ivory), soil = VolumePaint.Of(VolumeFamily.Matte, SoilTop);
             m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Porcelain, c.Bright, default, 0f)).To(0f, -H).To(foot - 0.03f, -H).Paint(glaze).Round(foot, -H, 0.02f).To(top, rim).Paint(light).Round(0.317f, rim, 0.026f).Round(0.317f, H, 0.03f).Round(0.258f, H, 0.02f).To(0.25f, H - 0.06f)
                 .Paint(soil).To(0.249f, H - 0.0598f).To(0f, H - 0.045f), 18);
             if (blooms)

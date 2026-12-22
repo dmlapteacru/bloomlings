@@ -74,6 +74,15 @@ namespace Bloomlings.Client.UI.Design
             _paint = paint;
         }
 
+        private readonly Func<int, int, byte[]>? _pixels;
+
+        /// <summary>
+        /// A sheet that is a picture made elsewhere (the owner's, on a template of tools/slingshot-skins/set-templates), its pixels straight RGBA
+        /// asked for once. It carries no glints: what shines on it takes the shared picture's.
+        /// </summary>
+        public VolumeSheet(string name, int width, int height, Func<int, int, byte[]> pixels)
+            : this(name, width, height, _ => { }) => _pixels = pixels;
+
         /// <summary>A name of its own: the picture's key is <c>sheet/&lt;name&gt;</c>, and the same name must always paint the same.</summary>
         public string Name { get; }
 
@@ -87,6 +96,11 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The sheet's bytes (straight RGBA, rows from the top).</summary>
         public byte[] Pixels(int width, int height)
         {
+            if (_pixels != null)
+            {
+                return _pixels(width, height);
+            }
+
             var painter = new SheetPainter(Width, Height);
             _paint(painter);
             byte[] bytes = painter.Bytes();

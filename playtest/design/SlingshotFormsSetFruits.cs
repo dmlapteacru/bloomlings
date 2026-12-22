@@ -15,6 +15,9 @@ namespace Bloomlings.Playtest.Design
             return SlingshotFormsYard.DesignOf(look, piece.Kind == PhysicsItemKind.Planter && SlingshotFormsTable.IsOpen(piece, stage));
         }
 
+        /// <summary>The owner's fruit picture a jar of the set wears (<see cref="SlingshotPhysicsMatcaps.Picture"/>'s number).</summary>
+        public static int PictureOf(in VolumeItem item) => LidOf(Look(item)).Picture;
+
         /// <summary>A fruit's jam (<see cref="SlingshotPhysicsSkins"/>: peach, blackberry, raspberry, strawberry).</summary>
         private static Rgba JamOf(int fruit) => SlingshotPhysicsMatcaps.Tone(SlingshotPhysicsSkins.Jam(SlingshotPhysicsSkins.Design(SlingshotTheme.Spring, fruit, false)), 1.1f, 0.1f);
 

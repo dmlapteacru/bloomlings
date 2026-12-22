@@ -137,7 +137,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         private static Layout JamShop() => new Layout(PhysicsSetPalette.Fair, PhysicsSetEmblem.Flower)
             .Both(Block, -2f, 2f).Both(Barrel, -1f, 0f, 1f)
             .Both(Block, -2f, 2f).Laid(Beam, 0f)
-            .Both(Pot, -2f, 2f).Both(Jar, -1f, 0f, 1f);
+            .In(1, Jar, -2f, 2f).In(0, Pot, -2f, 2f).Both(Jar, -1f, 0f, 1f);
 
         // 2. Four steps, blocks and barrels turn about.
         private static Layout Pyramid() => new Layout(PhysicsSetPalette.Sky, PhysicsSetEmblem.Drop)
@@ -177,7 +177,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         // 7. Steps of stone, four pillars, a lintel, a gable; an offering between the pillars.
         private static Layout Temple() => new Layout(PhysicsSetPalette.Sky, PhysicsSetEmblem.Flower)
             .Laid(Beam, -1.5f, 1.5f)
-            .Both(Churn, -2.5f, -0.5f, 0.5f, 2.5f).Both(Block, -1.5f, 1.5f).Both(Pot, -1.5f, 1.5f)
+            .Both(Churn, -2.5f, -0.5f, 0.5f, 2.5f).Both(Block, -1.5f, 1.5f).In(1, Jar, -1.5f, 1.5f).In(0, Pot, -1.5f, 1.5f)
             .Laid(Beam, -1.5f, 1.5f)
             .Both(Gable, 0f).Crown(Cap, -2.5f, 2.5f);
 

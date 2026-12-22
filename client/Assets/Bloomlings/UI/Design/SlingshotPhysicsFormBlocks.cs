@@ -195,6 +195,12 @@ namespace Bloomlings.Client.UI.Design
                 Tri(start + (2 * n) + i, start + (2 * n) + j, middle);
             }
 
+            // On a flat side it is seen when the side is: its slopes never look past the block's edge.
+            for (int t = _pieceFrom; t < _m.Triangles && radiusAt == null; t++)
+            {
+                Along(_f, 0f, 0f, -1f, out _m.Fx[t], out _m.Fy[t], out _m.Fz[t]);
+            }
+
             End();
             _paint = keep;
 

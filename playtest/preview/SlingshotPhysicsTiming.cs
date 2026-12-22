@@ -19,12 +19,15 @@ namespace Bloomlings.Playtest.Preview
     /// </summary>
     public static class SlingshotPhysicsTiming
     {
+        /// <summary>The tables timed: the game's, or the building set's drafts (<c>draft</c> after the switch).</summary>
+        public static IReadOnlyList<PhysicsStage> Stages { get; set; } = PhysicsItems.Stages;
+
         public static int Run(int frames)
         {
             int biggest = 0;
-            for (int s = 1; s < PhysicsItems.Stages.Count; s++)
+            for (int s = 1; s < Stages.Count; s++)
             {
-                if (PhysicsItems.Stages[s].Pieces.Count > PhysicsItems.Stages[biggest].Pieces.Count)
+                if (Stages[s].Pieces.Count > Stages[biggest].Pieces.Count)
                 {
                     biggest = s;
                 }
@@ -51,7 +54,7 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>A table's things as its game sets them, in the looks they wear.</summary>
         private static List<VolumeItem> Table(int stage)
         {
-            using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, stage);
+            using var game = new SlingshotPhysicsGame(Stages, stage);
             game.Advance(0.5f);
             return game.Items.Select(item => new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, design: SlingshotPhysicsBreaks.Design(item.Placed, item.Id, game.Stages[stage].Placements), id: item.Id)).ToList();
         }
@@ -59,7 +62,7 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>Each table's first frame with nothing made ahead but the forms (the page prepares them on a worker, the first table's first), and what those forms take to build.</summary>
         private static void FirstFrames()
         {
-            for (int s = 0; s < PhysicsItems.Stages.Count; s++)
+            for (int s = 0; s < Stages.Count; s++)
             {
                 List<VolumeItem> items = Table(s);
                 long t0 = Stopwatch.GetTimestamp();
@@ -167,10 +170,10 @@ namespace Bloomlings.Playtest.Preview
             var ahead = new HashSet<string>(StringComparer.Ordinal);
             var late = new SortedDictionary<string, string>(StringComparer.Ordinal);
             SkiaPainter.Warms = true;
-            for (int s = 0; s < PhysicsItems.Stages.Count; s++)
+            for (int s = 0; s < Stages.Count; s++)
             {
                 var session = new SlingshotPhysicsSession();
-                session.Show(s);
+                session.Show(s, Stages);
                 var random = new Random(5 + s);
                 float now = 0f;
                 session.Update(now);
@@ -178,7 +181,7 @@ namespace Bloomlings.Playtest.Preview
                 session.Warm(p);
                 p.BeginFrame();
                 SlingshotPhysicsScreen.Moment(p, r, session);
-                SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, s, session.Game.Items[0].Id), () => Array.Empty<VolumeItem>()).Wait();
+                SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(Stages, s, session.Game.Items[0].Id), () => Array.Empty<VolumeItem>()).Wait();
                 int shots = 0, asked = ahead.Count, forms = VolumeForms.Held().Count;
                 for (; shots < 20 && session.Game.Items.Count > 0; shots++)
                 {
@@ -220,7 +223,7 @@ namespace Bloomlings.Playtest.Preview
         {
             var textures = new HashSet<int>();
             var forms = new HashSet<VolumeModel>();
-            for (int s = 0; s < PhysicsItems.Stages.Count; s++)
+            for (int s = 0; s < Stages.Count; s++)
             {
                 var renderer = SlingshotPhysicsVolumeArt.NewRenderer();
                 var own = new HashSet<int>();
@@ -267,11 +270,11 @@ namespace Bloomlings.Playtest.Preview
             Console.WriteLine($"slingshot+ all six tables: {textures.Count} made pictures {Bytes(textures) / 1048576.0:0.0} MB, {forms.Count} forms {forms.Sum(f => f.Bytes) / 1048576.0:0.0} MB");
 
             // As the page goes through them: a table's forms and the next one's, what only earlier tables wore let go.
-            for (int s = 0, first = 0; s < PhysicsItems.Stages.Count; s++)
+            for (int s = 0, first = 0; s < Stages.Count; s++)
             {
-                int next = first + PhysicsItems.Stages[s].Placements.Count, stage = s, from = first;
+                int next = first + Stages[s].Placements.Count, stage = s, from = first;
                 long t0 = Stopwatch.GetTimestamp();
-                SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, s, first), () => SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, stage + 1, next)).Wait();
+                SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(Stages, s, first), () => SlingshotPhysicsBreaks.Things(Stages, stage + 1, next)).Wait();
                 (int count, long bytes) = VolumeForms.Held();
                 Console.WriteLine($"slingshot+ on table {s + 1} the page keeps {count} forms (its own and the next one's, whole, struck and broken), {bytes / 1048576.0:0.0} MB, made in {Ms(Stopwatch.GetTimestamp() - t0):0} ms");
                 first = next;

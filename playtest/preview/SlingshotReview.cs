@@ -232,7 +232,11 @@ namespace Bloomlings.Playtest.Preview
             VolumeViewport view = SlingshotPhysicsLook.View(r);
             var session = new SlingshotPhysicsSession();
             int trial = TrialPacks.Names.ToList().IndexOf(table);
-            if (trial >= 0)
+            if (table.StartsWith("draft-", StringComparison.Ordinal))
+            {
+                session.Show(int.Parse(table.AsSpan(6), provider: System.Globalization.CultureInfo.InvariantCulture) - 1, PhysicsSetTables.Drafts);
+            }
+            else if (trial >= 0)
             {
                 session.Show(trial, TrialPacks.Stages);
             }

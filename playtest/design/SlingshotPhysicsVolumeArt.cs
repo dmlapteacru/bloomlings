@@ -222,6 +222,11 @@ namespace Bloomlings.Playtest.Design
                 {
                     VolumeItem item = items[i];
                     Ask((SlingshotFormsSet.Draws(item.Kind) ? SlingshotFormsSet.SheetOf(item.Kind) : SlingshotFormsTable.SheetOf(item.Kind) ?? SlingshotFormsYard.SheetOf(item.Kind)).Texture);
+                    if (item.Kind == PhysicsItemKind.Preserve)
+                    {
+                        Ask(SlingshotPhysicsMatcaps.Picture(SlingshotFormsSet.PictureOf(item)));
+                    }
+
                     if (item.Kind == PhysicsItemKind.Jar)
                     {
                         Ask(SlingshotPhysicsMatcaps.Picture(SlingshotPhysicsSkins.JarPictures(item.Design, 0).Side));
