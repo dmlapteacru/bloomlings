@@ -318,41 +318,5 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         private static float RoundRect2(float x, float y, float l, float t, float r, float b, float top, float bottom) =>
             RoundRect(x, y, l, t, r, b, y < (t + b) / 2f ? top : bottom);
-
-        /// <summary>
-        /// The offer card's cream panel, filling <paramref name="width"/> × <paramref name="height"/>: its top corners
-        /// rounded by <paramref name="topRadius"/>, its bottom ones by <paramref name="radius"/>, from
-        /// <paramref name="top"/> down to <paramref name="bottom"/>, sunk under the card's rim (a shade of
-        /// <paramref name="line"/> along its top and a thin <paramref name="line"/> edge).
-        /// </summary>
-        public static byte[] OfferPanel(int width, int height, float topRadius, float radius, Rgba top, Rgba bottom, Rgba line)
-        {
-            Check(width, height);
-            var pixels = new byte[width * height * 4];
-            float shade = Math.Max(2f, Math.Min(height * 0.05f, topRadius * 0.5f));
-            float edge = Math.Max(1f, Math.Min(width, height) * 0.004f);
-            for (int py = 0; py < height; py++)
-            {
-                float y = py + 0.5f;
-                for (int px = 0; px < width; px++)
-                {
-                    float x = px + 0.5f;
-                    float d = RoundRect2(x, y, 0f, 0f, width, height, topRadius, radius);
-                    float cover = Coverage(d);
-                    if (cover <= 0f)
-                    {
-                        continue;
-                    }
-
-                    var col = new Color(top);
-                    col.Mix(bottom, Clamp01(y / height));
-                    col.Mix(line, 0.22f * Clamp01(1f - (y / shade)));
-                    col.Mix(line, 0.5f * Clamp01(1f - (Math.Abs(d) / edge)));
-                    Put(pixels, width, px, py, col, cover);
-                }
-            }
-
-            return pixels;
-        }
     }
 }

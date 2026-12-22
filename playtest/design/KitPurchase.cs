@@ -20,7 +20,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// The purchase confirmation card (<c>ui.card.purchase</c>; Unity's <c>UiKit.PurchaseCard</c>) after the owner's mockup
         /// of 2026-12-18 ("like this; only without the coins' plaque n → y; our purchase button and the cross instead of
-        /// Cancel"), laid by <see cref="ScreenLayout.PurchaseConfirm"/>: the popups' orange card with a glow of rays inside
+        /// Cancel"), laid by <see cref="ScreenLayout.PurchaseConfirm"/>: the popups' cream card with a glow of rays inside
         /// (<see cref="UiRaster.PurchaseGlow"/>), the owner's sign over its top edge with "Confirm purchase" arched on its plank,
         /// the item's <paramref name="picture"/> on the glow with "×N" at its lower right (<see cref="PurchaseOffer.Count"/>),
         /// its name, the caption <paramref name="note"/> only when it says something (a state, the store next; never the
@@ -38,15 +38,8 @@ namespace Bloomlings.Playtest.Design
             Scrim(p);
             p.PushTransform(0f, 0f, pop, card.CenterX, card.CenterY);
             p.Hit(card, () => { });
-            if (PopupBack(p, card))
-            {
-                PurchaseGlow(p, r, PopupDesign.OrangePanel(card, PopupDesign.OrangeFrame(card)));
-                PopupRim(p, card);
-            }
-            else
-            {
-                PurchaseGlow(p, r, card);
-            }
+            PopupFrame(p, card);
+            PurchaseGlow(p, r, PopupDesign.Panel(card));
 
             if (picture != null)
             {

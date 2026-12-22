@@ -1643,7 +1643,7 @@ own purchase sheet follows the confirmation's Buy (Unity; the playtest sells not
 
 | Piece | Recipe |
 |---|---|
-| Card | the popups' orange frame round a cream panel (`Kit.PopupFrame` / `UiKit.Card(..., widthShare)`), `WidthShare` 0.92 of the screen |
+| Card | the popups' cream card (`Kit.PopupFrame` / `UiKit.Card(..., widthShare)`), `WidthShare` 0.92 of the screen |
 | Sign | the owner's sign `Decor/confirm-sign.png` (slot `ui.card.purchase.sign`, aspect 3), `SignShare` 0.9 of the card wide, crossing the card's top edge at `SignEdge` 0.58 of its height; "Confirm purchase" arched on its plank (`OfferCards.ArchedText`; Unity straight in the sign's letters); the laminate sign while the picture is missing |
 | Close | the red round close (`ui.close`), its centre `CloseOut` 0.05 of the card out of the top-right corner: buys nothing |
 | Glow | `UiRaster.PurchaseGlow` (slot `ui.card.purchase.glow`): a soft light and 22 rays in `garden.glow` / `ray.light`, a square of `GlowShare` 0.86 of the card behind the picture, clipped to the cream panel |
@@ -1792,6 +1792,13 @@ frame's inner corner) and over it the owner's orange frame of the offers (`Decor
 `PopupDesign.OrangeFrame`; rim 43 px and inner corner 60 px of the picture). `Kit.Card`, the jam card, the offers and
 Unity's `UiKit.Card`, `UiFactory.CreateModal` and `JamScreen` use it; pages, toasts and the guides' bubbles keep
 `Kit.CardFrame` (the laminate frame below), which also stands in while the picture is missing.
+
+**Since the owner's word of 2026-12-22** ("change it to the cream one everywhere") that surface is the owner's cream card:
+`Decor/bloomrewards-card.png` (966 × 1452) sliced at `BloomRewardsLook.CardSliceX` / `CardSliceY`, its corner piece
+`PopupDesign.CardCorner` high (125 units of a card 850 units across, at most 0.45 of its height), over one soft shadow
+(`garden.shadow` 0.3, 14 units lower, its corner 0.12 of the width). `PopupDesign.Panel` (24 units in, corner 82) is where an
+offer's scene or the purchase's glow lies; the offer's scene melts into `ui.popup.face`. The orange frame stays only for the
+mini-games' small cards (`garden-card.png`).
 
 | Piece | Recipe |
 |---|---|

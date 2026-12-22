@@ -288,7 +288,6 @@ namespace Bloomlings.Playtest.Design
             // The card pops in (motion.pop).
             p.Mark("ui.sheet");
             p.PushTransform(0f, 0f, Kit.Pop(since), r.Card.CenterX, r.Card.CenterY);
-            // The popups' frame: the owner's orange frame since 2026-12-13 (Kit.PopupFrame).
             Kit.PopupFrame(p, r.Card);
             p.Hit(r.Card, () => { });
 

@@ -52,7 +52,7 @@ namespace Bloomlings.Playtest.Design
             Kit.Scrim(p);
             p.Mark("ui.bloomrewards");
             p.PushTransform(0f, 0f, Kit.Pop(since), r.Card.CenterX, r.Card.CenterY);
-            RewardCards.Panel(p, r.Card, r.K);
+            RewardCards.Panel(p, r.Card);
             p.Hit(r.Card, () => { });
             Bar(p, app, r, since);
             Pill(p, app, r);

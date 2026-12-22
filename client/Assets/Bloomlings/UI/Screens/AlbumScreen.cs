@@ -596,7 +596,7 @@ namespace Bloomlings.Client.UI.Screens
             UiFactory.Stretch(_scrim.rectTransform);
             UiKit.TapTarget(_scrim, CloseSheet);
             _rise = UiFactory.Stretch(UiFactory.CreateRect("Rise", _sheet));
-            _panel = UiKit.CardFrame("Panel", _rise, true);
+            _panel = UiKit.PopupFrame("Panel", _rise, true);
             // A swipe down on the sheet closes it (TouchGesture.PageStep: down is the previous page).
             UiKit.Scrolls(_panel.gameObject, step => { if (step < 0) CloseSheet(); });
             _grip = UiKit.RoundRect("Grip", _rise, UiTheme.Of(C.ParchmentEdge.Darken(0.12f)), b => b.Height / 2f);

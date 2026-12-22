@@ -286,7 +286,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The hero card's looks to choose from (the owner's word of 2026-12-17: "use another popup look, show me and I'll pick,
-        /// and of the buttons"): A the wooden card frame, B the popups' orange frame, C the mockup's cream card in a brown line,
+        /// and of the buttons"): A the wooden card frame, B the popups' cream card, C the mockup's cream card in a brown line,
         /// D the hero's own colour, E the editor's dark glass.
         /// </summary>
         public static readonly string[] CardLooks = { "A", "B", "C", "D", "E" };
@@ -380,7 +380,7 @@ namespace Bloomlings.Playtest.Design
             switch (look)
             {
                 case 1:
-                    // The popups' orange frame round its cream panel.
+                    // The popups' cream card.
                     p.FillPolygon(Tail(0f), 3, C.ButtonOrange.Darken(0.15f));
                     p.FillPolygon(Tail(5f * k), 3, C.ButtonOrange);
                     Kit.PopupFrame(p, card);

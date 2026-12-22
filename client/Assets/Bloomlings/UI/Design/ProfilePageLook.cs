@@ -169,9 +169,8 @@ namespace Bloomlings.Client.UI.Design
             return new Box(pill.Left + pill.Height * 0.35f, pill.Top, TileMark(tile).Left, pill.Bottom);
         }
 
-        /// <summary>The popup's card in a share of the safe width and its height in W (the mockup's 0.936 × 1.402 drawn), and the
-        /// clear margin round the drawn frame in its picture.</summary>
-        public const float EditWidthShare = 0.966f, EditHeightShare = 1.402f, FrameMargin = 0.015f;
+        /// <summary>The popup's card in a share of the safe width and its height in W (the mockup's 0.936 × 1.402 drawn).</summary>
+        public const float EditWidthShare = 0.936f, EditHeightShare = 1.402f;
 
         /// <summary>The popup's card regions on a screen: the mockup's card, as tall as the screen allows.</summary>
         public static CardRegions EditCard(float width, float height, Insets insets)
@@ -180,7 +179,7 @@ namespace Bloomlings.Client.UI.Design
             float u = DesignTokens.ScaleFor(width, height);
             float cardWidth = Math.Min(safe.Width * EditWidthShare, 920f * u * EditWidthShare / 0.84f);
             float frame = UiRaster.CardFrameBorder(cardWidth), padding = DesignTokens.Space.M * u;
-            float units = (safe.Width * (EditHeightShare + FrameMargin * 2f) - 130f * u - padding - frame * 1.3f) / u;
+            float units = (safe.Width * EditHeightShare - 130f * u - padding - frame * 1.3f) / u;
             return ScreenLayout.Card(width, height, insets, units, EditWidthShare);
         }
 
@@ -196,8 +195,7 @@ namespace Bloomlings.Client.UI.Design
 
         public static ProfileEditPopupRegions Edit(CardRegions c, float w)
         {
-            // The measures are the drawn frame's, a clear margin inside the card's box.
-            Box card = c.Card.Inset(w * FrameMargin);
+            Box card = c.Card;
             float k = Math.Min(1f, card.Height / (w * EditHeightShare)), s = w * k;
             float Y(float share) => card.Top + share * s;
             Box sign = Box.FromCenter(card.CenterX, card.Top - w * 0.0035f, w * 0.547f, w * 0.153f);

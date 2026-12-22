@@ -302,7 +302,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   order Store, Leaderboard, Home, Album, Wardrobe (`BottomNav.Order`). The mockup's lives came in on 2026-12-20 (the lives' pill at the coins' left, below).
   Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of
   2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`; on Home the owner's `Decor/bubble-offer-bloom-chest.png` of 2026-12-14) opens the offer's card, built from the owner's pictures
-  of 2026-12-12 ("use this", `Decor/offer-*.png`): the orange frame with flowers at its bottom corners round a cream panel
+  of 2026-12-12 ("use this", `Decor/offer-*.png`; the card itself every popup's cream card since 2026-12-22): the orange frame with flowers at its bottom corners round a cream panel
   (stretched by its middle), the title on the owner's wooden sign with pink ribbons, the round close over its corner, the
   owner's picture (`offer-bloom-chest.png`) on the owner's scene of rays, bushes and a cream floor (drawn under the frame, so
   its thin gold inner line runs round the whole card, its floor melting into the panel behind the purchases, `OfferLook.SceneFade`;
@@ -314,10 +314,10 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   no store. Since the owner's word of 2026-12-15 ("a few more kinds of popups, so we choose among them by the goal", after
   Squeeze Pop's sale popups) an offer carries its look (`OfferPack.Style`, the kit's `OfferStyle`, `OfferStyleLook`; the
   playtest's `OfferStyles.cs`), one purchase or two in each: `Framed` (the card above), `FullArt` (the offer's picture over
-  the whole card, `OfferPack.Scene`, inside the orange frame with the wooden sign, the purchases on half-transparent navy
+  the whole card, `OfferPack.Scene`, inside the cream card with the wooden sign, the purchases on half-transparent navy
   panels, `ui.offer.glass*`), `FullArtLight` (the same in a thin cream rim, `ui.offer.rim_*`, the title as a logo: its first
   word gold over the rest sky blue in a navy outline, `ui.offer.logo_*`) and `Frameless` (no outer card: the time left, the
-  logo, the figure and each purchase its own small orange card with a light well, "Maybe later" under them); the coins show
+  logo, the figure and each purchase its own small cream card with a light well, "Maybe later" under them); the coins show
   as a plain heap (`OfferStyleLook.CoinPicture`, `shop-coins-1…3`) with the count over its foot, the boosters in a grid with
   "×N". Until the owner draws an offer's own pictures the Scene Album's forest and hills and Home's four heroes stand in
   (`OfferCatalog.Styled`). The owner approved all four looks on 2026-12-15 ("all the popups are great", kept in the repo to
@@ -397,7 +397,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `DesignApp.ConfirmPurchase(..., pictureAspect)`) and Cancel (Close, Cancel request) is plain soft brown text
   (`Kit.TextAction` / `UiKit.TextAction`, `PopupDesign.TextAction`, slot `ui.button.text`) in both builds. Since the
   owner's mockup of the same day ("like this, only without the coins' pill n → y; our purchase button and the cross
-  instead of Cancel"; the mockup is not in the repo) the confirmation is the popups' orange card 0.92 of the screen wide
+  instead of Cancel"; the mockup is not in the repo) the confirmation is the popups' card (cream since 2026-12-22) 0.92 of the screen wide
   (`PurchaseConfirmRegions.WidthShare`; Unity's `UiKit.Card(..., widthShare)`) with the owner's sign over its top edge
   (`Decor/confirm-sign.png`, slot `ui.card.purchase.sign`, the title arched on it), the red round close over its corner
   instead of Cancel (it and the system back buy nothing), a glow of rays behind the picture (`UiRaster.PurchaseGlow`, slot
@@ -533,8 +533,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
 - The popups after the owner's mockup (spec 005 FR-045, 2026-10-08: "rectangular with rounded corners", rows "like the
   buttons but without the rim", the sign "in the color we made", "every button the new ones, even Play"; recipe in
   `contracts/look.md` §6.19): a popup card (`Kit.Card` / `UiKit.Card`, the jam card, Unity's modal) is, since the owner's
-  word of 2026-12-13, the owner's orange frame of the offers round a cream panel (`Decor/offer-frame.png`,
-  `Kit.PopupFrame` / `UiKit.PopupFrame`, `PopupDesign.OrangeFrame`; pages, toasts and bubbles keep the wooden frame of
+  word of 2026-12-22 ("change it to the cream one everywhere"), the owner's cream card of Bloom Rewards
+  (`Decor/bloomrewards-card.png`, `Kit.PopupFrame` / `UiKit.PopupFrame`, a scene or a glow inside `PopupDesign.Panel`; the
+  offers in every look but the light rim, the purchase confirmation, Edit profile, the Scene Album's object sheet and every
+  popup of the mini-games too; from 2026-12-13 it was the offers' orange frame, `Decor/offer-frame.png`,
+  `PopupDesign.OrangeFrame`, kept for the mini-games' small cards, `garden-card.png`, and the design lab; pages, toasts and bubbles keep the wooden frame of
   the plate's laminate round a cream panel (`UiRaster.CardFrame`, `Kit.CardFrame` / `UiKit.CardFrame`; no sprig over
   its corners or its main button since FR-049)), its title on a wooden sign over the frame's top edge with the owner's
   lotus rising behind it and the close over the top-right corner (the kit's `CardLook`); every wooden sign is the
@@ -1153,7 +1156,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   explainer, his logo, the red round close) and the time left under it; at the bottom his scroll in the game's glossy round
   button, Roll on the game's green pill with his die (his face of the throw spinning in its place while a roll runs) and the dice
   left on the cream pill; a stop's prize rising over Twig; a fork lit with the album's green arrows and "Choose your path!"; a chest
-  hops, opens, its prizes fly out, then the game's orange popup with Claim; the steps still in hand on the cream pill over Twig
+  hops, opens, its prizes fly out, then the game's cream popup with Claim; the steps still in hand on the cream pill over Twig
   while a roll runs, and under "Choose your path!" at a fork (the owner's word of 2026-12-20; slot `ui.minigame.treasure.steps`); the final hides the controls and the timer, bursts the
   game's sparkles, plays Twig's joy, then "Treasure found!" with Claim. The map (the brief's §4): his parchment unfolding from the
   scroll in 0.25 s over the shaded board, the route dashed along his cubic curves split by arc length (10 drawn, 8 left, 5 wide,
@@ -1431,8 +1434,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   padlock's knob; once complete the green fill in a white rim with the value and the check; `ui.profile.pill`), the worn badge's
   card in a green ring (`ShopBodyRaster.Ring`, `ui.profile.worn`); the page's note a raised navy slab (`ui.profile.note`). Edit
   profile is a popup card over the page, as tall as the mockup's 0.936 × 1.402 of the width (`ProfilePageLook.Edit`,
-  `EditWidthShare`, `FrameMargin` for the frame picture's clear edge, the whole popup scaling down on a short screen; the
-  orange frame and the red close kept): the sign on the frame's top edge, the avatar as it will show with the worn badge at its
+  `EditWidthShare`, the whole popup scaling down on a short screen; the
+  popups' card and the red close kept): the sign on the frame's top edge, the avatar as it will show with the worn badge at its
   lower right (`AvatarLook.BadgeCorner`), the name and the Level pill on one axis, the tabs on the raised blue track
   (`ui.tabs.raised*`), a sunk cream well (`ShopBodyRaster.SunkWell`, `ui.profile.well`) with a scroll lane at its right and the
   grid (four avatars to a row in a thin line, the chosen one's green with a check at its corner and the price on a navy tag over

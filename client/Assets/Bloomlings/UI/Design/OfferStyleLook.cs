@@ -12,21 +12,21 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public enum OfferStyle
     {
-        /// <summary>The owner's popup of 2026-12-12 (<see cref="OfferLook"/>): the orange frame round a cream panel, the picture on the rays' scene over the purchases.</summary>
+        /// <summary>The owner's popup of 2026-12-12 (<see cref="OfferLook"/>): the popups' cream card, the picture on the rays' scene over the purchases.</summary>
         Framed,
 
-        /// <summary>The whole card is the picture, inside the owner's orange frame, the title on the wooden sign over its top edge, the purchases on half-transparent panels over the picture.</summary>
+        /// <summary>The whole card is the picture, inside the popups' cream card, the title on the wooden sign over its top edge, the purchases on half-transparent panels over the picture.</summary>
         FullArt,
 
         /// <summary>As <see cref="FullArt"/>, in a thin cream rim with the title as a logo over its top edge.</summary>
         FullArtLight,
 
-        /// <summary>No outer card: the title as a logo, the picture, and each purchase its own small orange card.</summary>
+        /// <summary>No outer card: the title as a logo, the picture, and each purchase its own small cream card.</summary>
         Frameless,
     }
 
     /// <summary>
-    /// One purchase in the new styles: its panel (half-transparent over the picture, or its own orange card), its lead
+    /// One purchase in the new styles: its panel (half-transparent over the picture, or its own cream card), its lead
     /// (the coins' picture) with the count over its foot, the area of its other items (a grid, <see cref="OfferStyleLook.Grid"/>),
     /// the crossed-out price, the price button and the discount seal.
     /// </summary>
@@ -99,7 +99,7 @@ namespace Bloomlings.Client.UI.Design
             float left = safe.CenterX - (width / 2f);
             float cardTop = top + ((light ? LogoOver : OfferLook.BannerOver) * k);
             Box card = new Box(left, cardTop, left + width, cardTop + (FullHeight * k));
-            Box inner = light ? card.Inset(LightRim * k) : PopupDesign.OrangePanel(card, PopupDesign.OrangeFrame(card));
+            Box inner = light ? card.Inset(LightRim * k) : PopupDesign.Panel(card);
 
             float signWidth = width * OfferLook.SignWidthShare, signHeight = signWidth / OfferLook.SignAspect;
             Box banner = new Box(card.CenterX - (signWidth / 2f), cardTop - (signHeight * OfferLook.SignPlankMiddle), card.CenterX + (signWidth / 2f), cardTop + (signHeight * (1f - OfferLook.SignPlankMiddle)));
@@ -197,7 +197,7 @@ namespace Bloomlings.Client.UI.Design
                 logo = new Box(left, timer.Bottom + (14f * k), right, timer.Bottom + ((14f + LogoHeight) * k));
                 picture = new Box(left + (width * 0.1f), logo.Bottom - (10f * k), right - (width * 0.1f), logo.Bottom + (400f * k));
                 Box card = new Box(left, picture.Bottom - (70f * k), right, picture.Bottom + (530f * k));
-                Box inner = PopupDesign.OrangePanel(card, PopupDesign.OrangeFrame(card));
+                Box inner = PopupDesign.Panel(card);
                 float buyHeight = SingleBuyHeight * k;
                 Box buy = Box.FromCenter(inner.CenterX, inner.Bottom - (70f * k) - (buyHeight / 2f), width * 0.56f, buyHeight);
                 Box was = new Box(inner.Left, buy.Top - ((WasHeight + 6f) * k), inner.Right, buy.Top - (6f * k));
@@ -222,7 +222,7 @@ namespace Bloomlings.Client.UI.Design
                 picture = new Box(left - (width * 0.02f), top, left + (width * 0.5f), leftTop + (90f * k));
                 foreach (Box card in new[] { leftCard, rightCard })
                 {
-                    Box inner = PopupDesign.OrangePanel(card, PopupDesign.OrangeFrame(card));
+                    Box inner = PopupDesign.Panel(card);
                     OfferDealRegions d = PairDeal(inner, k, PairBuyHeight, PairSeal, inset: 40f);
                     deals.Add(d with { Panel = card });
                 }

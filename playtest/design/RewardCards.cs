@@ -305,21 +305,12 @@ namespace Bloomlings.Playtest.Design
                 pill.Height * 0.48f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrown));
         }
 
-        /// <summary>A reward popup's cream card (the owner's, stretched by its middle) with a soft shadow; the game's card frame while it is missing. <paramref name="k"/> screen pixels a mockup unit.</summary>
-        public static void Panel(IPainter p, Box card, float k)
+        /// <summary>A reward popup's cream card, every popup's own (<see cref="Kit.PopupFrame"/>).</summary>
+        public static void Panel(IPainter p, Box card)
         {
             p.Mark("ui.bloomrewards.card");
-            if (!p.HasSprite(s_panel))
-            {
-                Kit.CardFrame(p, card);
-                return;
-            }
-
-            p.FillRound(card.Offset(0f, p.U(14f)).Inset(p.U(10f), p.U(4f)), card.Width * 0.12f, C.GardenShadow.WithAlpha(0.3f));
-            Kit.SlicedSprite(p, s_panel, card, BloomRewardsLook.CardSliceX, BloomRewardsLook.CardSliceY, Math.Min(0.45f, BloomRewardsLook.CardBorderUnits * k / Math.Max(1f, card.Height)));
+            Kit.PopupFrame(p, card);
         }
-
-        private static readonly string s_panel = PainterBase.DecorPrefix + OwnerPictures.BloomRewardsCard;
 
         private static readonly string s_cream = PainterBase.DecorPrefix + OwnerPictures.RewardCard(false), s_claimed = PainterBase.DecorPrefix + OwnerPictures.RewardCard(true);
 

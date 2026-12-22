@@ -121,7 +121,7 @@ namespace Bloomlings.Client.UI
                 : UiKit.SecondaryButton(name, parent, label, onClick);
 
         /// <summary>
-        /// A full-screen shade with a centered card in the popups' frame (spec 003 FR-015; the owner's orange frame since 2026-12-13, UiKit.PopupFrame), popping in. Returns the
+        /// A full-screen shade with a centered card in the popups' frame (spec 003 FR-015; the owner's cream card since 2026-12-22, UiKit.PopupFrame), popping in. Returns the
         /// card.
         /// </summary>
         public static RectTransform CreateModal(string name, Transform parent, float cardHeight01, out GameObject root)

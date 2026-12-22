@@ -878,6 +878,18 @@ corners scale with the card's width, as on the offer); slot `ui.popup.frame`. De
 - Q: The title sign? → A: Unchanged: the popups keep their wooden sign with the lotus (§6.19); the offers keep the
   owner's sign with the pink ribbons.
 
+### Session 2026-12-22 (the owner: the cream card for every popup)
+
+The owner saw every popup on Bloom Rewards' cream card beside the orange frame and said: "Change it to the cream one
+everywhere." Every popup card (`Kit.PopupFrame` / `UiKit.PopupFrame`, slot `ui.popup.frame`) is now the owner's cream card
+(`Decor/bloomrewards-card.png`), in place of the orange frame of 2026-12-13: `Kit.Card` / `UiKit.Card`, the jam card, the
+purchase confirmation, Edit profile, the offers (framed, whole picture, and each purchase's own card), the Scene Album's
+object sheet, the mini-games' popups and Unity's modal. Decided without a further question:
+- Q: The offers' thin cream rim look? → A: Unchanged, it has no orange frame.
+- Q: The mini-games' small cards under the shovel, the leaves and the drops (`garden-card.png`)? → A: Not popups: unchanged.
+- Q: Pages, toasts and the guides' bubbles? → A: Unchanged (`Kit.CardFrame`).
+- Q: The title signs? → A: Unchanged until the owner says so.
+
 ### Session 2026-10-09 (the owner's Daily Reward: five claims a day and Home's "!")
 
 The owner, in one message (FR-050; spec 001 FR-055 as amended): the Daily Reward always holds five claims, every day: 1
@@ -1512,7 +1524,7 @@ inventory.
   `petals` use). *Amended by the owner on 2026-12-18*: first, a clearing style's live preview takes the card's width and
   Cancel is plain text ("Cancel without outlines, without anything: a text button"). Then, after the owner's mockup
   of that day ("like this, only without the coins' pill n → y; our purchase button and the cross instead of Cancel"), the
-  card MUST be the orange popup card with the owner's sign over its top edge (the title arched on it), a glow of rays
+  card MUST be the popups' card (cream since 2026-12-22) with the owner's sign over its top edge (the title arched on it), a glow of rays
   behind the picture, the item's name with "×N" when the purchase gives more than one, a note only for a state (checking,
   offline, pending, a changed price, a failure, short Petals, the store's own sheet next; without one the button comes up
   under the name and the card is lower), and our green purchase button with the price, narrower and taller than the

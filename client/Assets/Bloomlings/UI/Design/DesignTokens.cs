@@ -279,6 +279,7 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba BloomRewardsWell = Rgba.FromHex("#125B42");
             public static readonly Rgba BloomRewardsTrack = Rgba.FromHex("#A9E502");
             public static readonly Rgba BloomRewardsTrackPale = Rgba.FromHex("#9FD3A2");
+            public static readonly Rgba PopupFace = Rgba.FromHex("#FDEBCF");
             public static readonly Rgba RewardsSandWell = Rgba.FromHex("#CBAC7E");
             public static readonly Rgba RewardsSandTrack = Rgba.FromHex("#AF8E60");
 
@@ -1071,6 +1072,7 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.bloomrewards.well"] = BloomRewardsWell,
                 ["ui.bloomrewards.track"] = BloomRewardsTrack,
                 ["ui.bloomrewards.track_pale"] = BloomRewardsTrackPale,
+                ["ui.popup.face"] = PopupFace,
                 ["ui.bloomrewards.sand_well"] = RewardsSandWell,
                 ["ui.bloomrewards.sand_track"] = RewardsSandTrack,
                 ["ui.bloompass.panel"] = BloomPassPanel,
