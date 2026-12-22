@@ -459,7 +459,8 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// Shoots an acorn at the view-plane point (<paramref name="u"/>, <paramref name="v"/>) (<see cref="PhysicsView"/>): it
-        /// strikes the first item on the viewer's line through it after <see cref="FlightSeconds"/>. False when no acorn is
+        /// strikes the first item on the viewer's line through it after <see cref="FlightSeconds"/> (through a gap narrower than
+        /// the acorn, the first one the acorn brushes), and goes on from there as a body. False when no acorn is
         /// left, a shot plays, or the stage is cleared. The world steps on through <see cref="Advance"/>.
         /// </summary>
         public bool FireAt(float u, float v)

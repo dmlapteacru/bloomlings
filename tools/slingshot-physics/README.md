@@ -14,6 +14,7 @@ dotnet run -c Release --project tools/slingshot-physics -- --first 2       # eac
 dotnet run -c Release --project tools/slingshot-physics -- --first 2 7     # one item's strike: its hits and what is left where
 dotnet run -c Release --project tools/slingshot-physics -- --freeze        # the freeze test's check on every stage (must stay under 1)
 dotnet run -c Release --project tools/slingshot-physics -- --perf    # milliseconds a world step on each stage
+# any of them with --trials: the four packed trial tables (TrialPacks.cs) in place of the game's
 ```
 
 Columns: `items` everything but the mossy stone + the mossy stone (slabs, posts, the boulder; the goal is an empty table:
@@ -70,3 +71,24 @@ does with its contacts; braking the spin only afterwards let gravity turn every 
 crept for ever. A shot ends when nothing has left its place by 0.005 cells in half a second, not when everything is slow: at
 packed tables 35 of 1440 seeded shots used to leave something leaning that fell at the next one, now 4, and the median shot
 lasts about a second after the strike.
+
+The acorn as a body (2026-12-21; `SlingshotPhysicsAcorn.cs`): it flies its scripted arc, and where it ends it is a ball of
+radius 0.15 and mass 0.6 at 18 cells a second. The tapped thing is struck first, always. Every meeting of a fast acorn
+with a thing is worked out by `Meet`, swept before the world's step (no tunnelling): what breaks takes its share of the
+speed (a small jar leaves about 16 of 18, a medium one 13, a large one less) and the acorn goes on, at most three breaks a
+shot; what does not is shoved along the level way out of the acorn, between 0.75 of its middle's height and its sweet
+spot, at most at 8 cells a second in a pack and 3.5 alone, and stone, tin and heavy wood throw the acorn back. Under
+1.2 cells a second the engine's own contacts take over. A blow jolts a pack: what is struck, and what that knocks on,
+keeps 0.15 of its grip for half a second, else a crate under forty things would not budge. Nothing rises faster than 1.6
+or goes faster than 9 cells a second. The acorn vanishes once it lies still, lands on the ground, flies off, or after 4 s,
+and the shot ends only after that.
+
+What it does to a packed table (casual bot, six seeds, tables of 25 to 80 things): 1.5 to 3.4 things a shot, 9 to 23 in the
+best, no table cleared by a chain; a shot's length after the strike 1.2 to 1.6 s in the middle, 3 s at the ninetieth
+percentile. What to know when building tables: the page looks along the depth, so a row shoved back shows little until
+the back row goes over the edge: a pack that stands near the back edge answers a blow best. Two rows of glass let the
+acorn through to whatever is third. A thing deep under a heavy load (posts under slabs, the lowest bricks of a tall wall)
+hardly moves; the ones at a pack's ends and in its upper half bring things down.
+
+`--slingshot-film stall|cans|bricks|jars <u> <v> <out.png>` (playtest/preview) shows a shot at a trial table as twelve
+moments.

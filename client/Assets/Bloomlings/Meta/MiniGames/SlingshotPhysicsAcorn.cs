@@ -138,7 +138,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         public const float AcornRadius = 0.15f, AcornMass = 0.6f;
 
         /// <summary>
-        /// How fast it strikes (cells a second; the page's flight goes in at about 17, so nothing jumps there), level into the scene
+        /// How fast it strikes (cells a second; the page's flight goes in at about 17, so it does not jump there), level into the scene
         /// but for this much of a dip, and its tumble in flight and at the strike (radians a second), head over heels.
         /// </summary>
         public const float StrikeSpeed = 18f, AcornDip = 0.08f, AcornSpin = 14f;
