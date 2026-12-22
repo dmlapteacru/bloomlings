@@ -117,15 +117,15 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private static PhysicsStage TwoStands()
         {
-            var high = new PhysicsBoard(PhysicsView.Mid - 1.42f, 0.42f, 0f, 1.95f, 1.6f, 0.42f);
-            var low = new PhysicsBoard(PhysicsView.Mid + 1.22f, -0.3f, 0f, 2.75f, 1.7f);
+            var high = new PhysicsBoard(PhysicsView.Mid - 1.42f, 0.42f, 0f, 1.95f, 1.85f, 0.42f);
+            var low = new PhysicsBoard(PhysicsView.Mid + 1.22f, -0.3f, 0f, 2.75f, 2f);
             return Stage(3, new[] { high, low },
                 new Layout(PhysicsSetPalette.Honey, PhysicsSetEmblem.Leaf, high)
                     .Up(0.6f, Block, -0.5f, 0.5f).Up(-0.6f, Barrel, -0.5f, 0.5f)
                     .Up(0.6f, Jar, -0.5f, 0.5f).Up(-0.65f, Jar, -0.5f, 0.5f)
                     .Up(0.6f, Barrel, -0.5f, 0.5f).Up(-0.75f, Block, -0.5f, 0.5f)
                     .Up(0.6f, Block, -0.5f, 0.5f).Up(-0.8f, Barrel, -0.5f, 0.5f)
-                    .Up(-0.8f, Cap, 0f),
+                    .Up(0.6f, Jar, 0f).Up(-0.8f, Cap, 0f),
                 new Layout(PhysicsSetPalette.Honey, PhysicsSetEmblem.Leaf, low)
                     .Up(0.75f, Beam, -1f, 1f).Up(0.75f, Block, 0f).Up(0.75f, Barrel, 0f).Up(0.75f, Jar, 0f).Along(0.75f, Beam, 0f).Up(0.75f, Gable, 0f)
                     .Up(-0.65f, Churn, -1f, 1f).Up(-0.65f, Block, 0f).Up(-0.65f, Pot, 0f)

@@ -14,7 +14,11 @@ dotnet run -c Release --project tools/slingshot-physics -- --first 2       # eac
 dotnet run -c Release --project tools/slingshot-physics -- --first 2 7     # one item's strike: its hits and what is left where
 dotnet run -c Release --project tools/slingshot-physics -- --freeze        # the freeze test's check on every stage (must stay under 1)
 dotnet run -c Release --project tools/slingshot-physics -- --perf    # milliseconds a world step on each stage
-# any of them with --trials: the four packed trial tables (TrialPacks.cs) in place of the game's
+dotnet run -c Release --project tools/slingshot-physics -- --play 200 --good 24   # how the tables play for a new player (PlayReport.cs; [--stage S])
+dotnet run -c Release --project tools/slingshot-physics -- --spots 4      # what a shaky first shot at each thing seen moves and takes: where a hit hardly shows
+dotnet run -c Release --project tools/slingshot-physics -- --knock        # how far each table's things stray awake, knocked and on a tilt, and which strays most
+dotnet run -c Release --project tools/slingshot-physics -- --stage 3 --trace-seed 45   # one casual run of --play shot by shot (it names the long ones)
+# any of them with --fair: the six packs of 2026-12-21 (PhysicsTables), --drafts: the set's eight drafts (PhysicsSetTables), --trials: the four trial packs (TrialPacks.cs)
 ```
 
 Columns: `items` everything but the mossy stone + the mossy stone (slabs, posts, the boulder; the goal is an empty table:
@@ -28,16 +32,66 @@ took, `greedy` the greedy bot (points on every item tried on a replay, the strik
 third of a cell or turned 20 degrees), and the median and slowest shot in fixed steps of 1/60 s (the acorn's flight
 included; what then rolls on the ground is not). The second line gives each stage's height and the simple and greedy bots' items gone per shot. The same
 numbers are held by `SlingshotPhysicsGameTests` (`EveryStage_IsClearedByTheBots_OnTheBudget`,
-`EveryStage_StandsStillWhenPlaced_OnTheTable_UnderThePagesHeight`).
+`AFirstShot_Shows_AndABigCollapseIsPossibleOnEveryTable`, `EveryStage_StandsStill_Knocked_AndOnATilt_OnItsTables_UnderThePagesHeight`).
 
-The six tables (2026-12-22, `SlingshotPhysicsTables.cs`): the jam shop, the can wall, the keg cellar, the brick house, the
+## The game's six tables (2026-12-22, `SlingshotPhysicsSetStages.cs`)
+
+Built of the set in whole units, a palette each, the third and the fourth on two tables. `--play 200 --good 24` (a new player: the casual bot over
+two hundred seeds; a good one: the best of four of its shots):
+
+| table | things | new player: mean (median, 9 in 10, worst) | in three | good player | gone a shot | most at once: usual, best | over within 2.5 s of the strike (median) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 jam shop | 21 | 6.6 (7, 8, 10) | 1 % | 4.7 | 3.2 | 6, 15 | 93 % (0.9 s) |
+| 2 pyramid | 28 | 8.5 (8, 10, 12) | 0 | 6.2 | 3.3 | 8, 18 | 80 % (1.2) |
+| 3 two stands | 31 | 9.0 (9, 11, 14) | 0 | 6.4 | 3.4 | 9, 16 | 75 % (1.3) |
+| 4 bridge | 37 | 10.3 (10, 13, 16) | 0 | 6.8 | 3.6 | 9, 17 | 73 % (1.6) |
+| 5 arcade | 43 | 11.0 (11, 14, 18) | 0 | 7.8 | 3.9 | 10, 22 | 77 % (1.3) |
+| 6 castle | 48 | 14.0 (14, 16, 19) | 0 | 10.1 | 3.4 | 9, 18 | 77 % (1.4) |
+
+59.4 acorns a run for a new player, 42.0 for a good one (71 %). Perfect play (each point tried on a replay) needs 4 for the first table, 3 for the second.
+
+A new player's first three shots at a table (600 each; "moved": gone, a third of a cell or 20 degrees), and how much of what is knocked off comes down
+before the table, in view:
+
+| table | three or more moved | one or none | falls before the table |
+| --- | --- | --- | --- |
+| 1 | 79 % | 6 % | 6 % |
+| 2 | 88 % | 3 % | 13 % |
+| 3 | 83 % | 10 % | 9 % |
+| 4 | 83 % | 6 % | 12 % |
+| 5 | 79 % | 10 % | 17 % |
+| 6 | 83 % | 9 % | 10 % |
+
+How they came to be so, from the eight drafts (61 to 78 % moved three or more, up to 25 % one or none, 4 to 6 % fell before the table; 95 acorns in all for eight):
+
+- **Air between the front and the back**, a third to a half of a unit. Two rows that touch only pass the blow on: the back flies off and the front looks
+  whole. With half a unit between them the bridge took 8.1 acorns instead of 10.2, 4.3 things went a shot instead of 3.4, and a shot at a pillar
+  moved 15 instead of 6.
+- **What the front carries juts out** by a tenth to a third of a unit, its weight still well inside what bears it (tilted by five degrees nothing moves).
+  Its carrier slides back, it tips forward, slides off and comes down before the table: the bridge's share went from 5 to 13 in a hundred, a shot at
+  a pillar brings four things down in view. Moving the whole building to the table's front edge did nothing. Nor did heavier beams (twice and three
+  times as dense): duds up to 25 %, and no more forward.
+- **Tables hardly bigger than what stands on them**: a hand at the ends and behind; it is worth half an acorn to an acorn a table.
+- **Columns fall together, lintels tie.** A column of three on each other costs one acorn wherever it is struck but at its top. Whoever takes one
+  carrier of a lintel gets all that stands on it.
+- **The dull shot is the lone thing on top** (a pot, a toadstool, a gable: 1 to 2 moved). Something as high right behind it makes two or three of it;
+  each lone one in sight costs two or three in a hundred.
+- **A lying barrel carries nothing alone**: what stands on it rolls off when the table is knocked (the first pyramid, blocks and barrels turn about, each on
+  its like). In bond, over the joint of two, with blocks at the courses' ends, it stands (0.02 cells in a knock, it was 0.25).
+- **Name what juts out last.** A piece comes down onto what was named before it: the castle's low front wall, named after the lintel over it, stood on
+  its roof and fell down before the first shot (the test holds every piece to a course of its own table).
+- **Two tables of different heights catch long things**: a churn leaned between them for thirty-five acorns. What hangs beside both under the higher
+  one's top is off now (`Off`).
+
+## The packs of 2026-12-21, the library
+
+The six tables before them (`SlingshotPhysicsTables.cs`, `--fair`): the jam shop, the can wall, the keg cellar, the brick house, the
 pantry and the castle. They took the place of the six slabs on two jars of 2026-12-14 (14 to 22 things, one row deep). On the
 same day they were made bigger and fuller: the table is 5.4 cells long instead of 6.6, at the same width on the page, so every
 thing is drawn 1.2 times larger, and the packs cover 59 to 85 in a hundred of it (`tools/slingshot-skins/prepare_scene.py` fits
 the owner's table pictures to it).
 
-**Since the round of 2026-12-22 (below: "The engine decides a shot") these six tables are only kept playable until the building
-set's take their place.** With the new acorn (forty seeds) a new player takes 6.7, 6.6, 9.6, 9.6, 13.5 and 11.5 acorns, 57.4 in all, a good
+They are kept to compare with. With the acorn of 2026-12-22 (below: "The engine decides a shot") (forty seeds) a new player takes 6.7, 6.6, 9.6, 9.6, 13.5 and 11.5 acorns, 57.4 in all, a good
 one about 42; 3.0 to 4.2 things go a shot. The two tables of numbers here and what was learnt from them are the acorn's before it:
 
 | table | things | length, of the table | storeys | height | casual (400 seeds) | good (24) | perfect play | gone a casual shot |
@@ -105,7 +159,7 @@ something they overlap by less than 0.1 cells); the tool prints them and the tes
 boots and round-topped things go on top only (`PhysicsVolumes.Carries`; `Block` and `Steps` throw on a second layer). A pack
 settles by at most about 0.01 cells and then does not move at all, however long the world runs, and stands on a table knocked
 at 0.3 cells a second or tilted by 5 degrees (`EveryKindsPack_StandsRockStill_AndSurvivesAKnockOnTheTable`; every stage is held
-to the tilt too).
+to both too).
 
 ## The engine decides a shot (2026-12-22)
 
@@ -178,7 +232,8 @@ clock no longer hurries the slow end: a tower that leans for two seconds before 
 at the 95th percentile, 1.4 ms at the most (best of five runs of each step, so the machine's own hiccups are out).
 
 **Tables by the stage** (`PhysicsStage.Boards`): one or two tops wherever, turned as they say, each on its leg; pieces come down onto the top they are over
-(`PhysicsItems.Place`, the higher of two). A thing going over the edge of the higher table may still land on the lower one, and then it counts.
+(`PhysicsItems.Place`, the higher of two). A thing going over the edge of the higher table may still land on the lower one, and then it counts; one whose weight hangs
+beside both under the higher one's top is off.
 
 Tried and dropped: more or no topspin, a flatter or a dipping way (all within a few hundredths), light things half as heavy again (15 % fewer go, no
 fewer rises).

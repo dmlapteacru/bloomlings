@@ -380,7 +380,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         private readonly PhysicsRolling _rolling;
         private World _world;
         private readonly List<RigidBody> _boards = new List<RigidBody>();
-        private float _low, _left, _right, _front, _back;
+        private float _low, _high, _left, _right, _front, _back;
         private JVector _targetPoint;
         private bool _striking;
         private float _accumulator;
@@ -955,9 +955,25 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// Whether something is off the tables: its weight lower than any one's top, where nothing holds it up any more, or so far past
-        /// all their edges (<see cref="Aside"/>) that it touches nothing on them again, however high it still flies.
+        /// all their edges (<see cref="Aside"/>) that it touches nothing on them again, however high it still flies. Between a higher table and
+        /// a lower one it is off as soon as its weight hangs beside both under the higher one's top: a long thing caught there leans on their
+        /// sides for good, and no acorn moved it (a churn took thirty-five).
         /// </summary>
-        private bool Off(in JVector at) => at.Y < _low || at.X < _left - Aside || at.X > _right + Aside || at.Z < _front - Aside || at.Z > _back + Aside;
+        private bool Off(in JVector at) => at.Y < _low || (at.Y < _high && Beside(at)) || at.X < _left - Aside || at.X > _right + Aside || at.Z < _front - Aside || at.Z > _back + Aside;
+
+        /// <summary>Whether a place lies over none of the tables' tops.</summary>
+        private bool Beside(in JVector at)
+        {
+            foreach (PhysicsBoard board in Boards)
+            {
+                if (board.Over(at.X, at.Z))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
 
         /// <summary>More than half the length of the longest thing, and the acorn beside it (cells).</summary>
         private const float Aside = 1.5f;
@@ -1230,6 +1246,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _world = NewWorld(_impacts, _rolling);
             _ground = NewWorld(_groundImpacts, _groundRolling);
             (_low, _left, _right, _front, _back) = (float.MaxValue, float.MaxValue, float.MinValue, float.MaxValue, float.MinValue);
+            _high = float.MinValue;
             foreach (PhysicsBoard board in Boards)
             {
                 _boards.Add(Stand(_world, board));
@@ -1237,6 +1254,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 float cos = Math.Abs((float)Math.Cos(board.Turn)), sin = Math.Abs((float)Math.Sin(board.Turn));
                 float halfX = ((board.Width * cos) + (board.Depth * sin)) / 2f, halfZ = ((board.Width * sin) + (board.Depth * cos)) / 2f;
                 _low = Math.Min(_low, board.Y);
+                _high = Math.Max(_high, board.Y);
                 _left = Math.Min(_left, board.X - halfX);
                 _right = Math.Max(_right, board.X + halfX);
                 _front = Math.Min(_front, board.Z - halfZ);

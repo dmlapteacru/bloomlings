@@ -42,6 +42,13 @@ if (args.Contains("--knock"))
     return;
 }
 
+int traced = Array.IndexOf(args, "--trace-seed");
+if (traced >= 0)
+{
+    PlayReport.Trace(stages, only, int.Parse(args[traced + 1]));
+    return;
+}
+
 int spots = Array.IndexOf(args, "--spots");
 if (spots >= 0)
 {

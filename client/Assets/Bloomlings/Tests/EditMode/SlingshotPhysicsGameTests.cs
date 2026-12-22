@@ -750,7 +750,7 @@ namespace Bloomlings.Client.Tests
             }
 
             // Each table has more in it than the one before, and colours of its own.
-            Assert.That(PhysicsItems.Stages.Select(st => st.Pieces.Count), Is.EqualTo(new[] { 21, 28, 30, 37, 43, 48 }));
+            Assert.That(PhysicsItems.Stages.Select(st => st.Pieces.Count), Is.EqualTo(new[] { 21, 28, 31, 37, 43, 48 }));
             Assert.That(palettes, Is.Unique);
             Assert.That(PhysicsSetStages.Names.Count, Is.EqualTo(PhysicsItems.Stages.Count));
         }
@@ -1515,7 +1515,7 @@ namespace Bloomlings.Client.Tests
         /// </summary>
         private const int FewestShots = 3, MostCasual = 24;
 
-        private static readonly double[] CasualAcorns = { 6.6, 8.6, 8.8, 10.2, 11.4, 13.9 };
+        private static readonly double[] CasualAcorns = { 6.6, 8.5, 9.1, 10.3, 11.1, 14.0 };
 
         private const double CasualSway = 2.0;
 
@@ -1838,6 +1838,26 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(game.StageCleared, Is.True);
+        }
+
+        [Test]
+        public void WhatIsCaughtBetweenTwoTables_IsOff_AndNeverLeftOutOfReach()
+        {
+            // Leaning on the higher table's side with its foot on the lower one's edge, a churn stayed for thirty-five acorns (2026-12-22).
+            PhysicsStage stage = TwoTables();
+            using var game = new SlingshotPhysicsGame(new[] { stage });
+            PhysicsItem can = game.Items.First(i => i.Kind == PhysicsItemKind.Can && i.X < 3f);
+            (float u, float v) = On(game, game.Items.Last());
+            game.AddAcorns(1);
+            Assert.That(game.FireAt(u, v), Is.True);
+            float between = (2.6f + 2.86f) / 2f;
+            Assert.That(stage.Boards.Any(b => b.Over(between, 0.2f)), Is.False);
+            can.Body.SetActivationState(true);
+            can.Body.Position = new JVector(between, 0.2f, 0.2f);
+            can.Body.Velocity = JVector.Zero;
+            game.RunShot();
+            Assert.That(game.Items, Has.No.Member(can));
+            Assert.That(game.Hits.Count(h => h.Id == can.Id && h.Took && h.Cause == PhysicsBreakCause.Fall), Is.EqualTo(1));
         }
 
         /// <summary>How deep two bodies stand in each other (cells), as the engine itself finds it; 0: apart.</summary>

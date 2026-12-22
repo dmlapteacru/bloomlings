@@ -219,7 +219,8 @@ struck; `--slingshot-pack <out.png>` two packed tables of them, large, at the ga
 `--slingshot-breaks <out.png> [Kind:look[:shut],..]` how things break, eight moments each, at twice the game's size and at it
 (`-game.png`; with no kinds named the crates, the keg, the birdhouse, the plank and the brick);
 `--slingshot-tables <dir> draft` the building set's eight draft tables (`PhysicsSetTables`), two of them on two tables;
-`--slingshot-film draft-3 …`, `--slingshot-time [frames] draft` and `--slingshot-ahead draft` take them too;
+`--slingshot-film draft-3 …`, `--slingshot-time [frames] draft` and `--slingshot-ahead draft` take them too, and `fair` (`fair-3`) the six packs of
+2026-12-21 (`PhysicsTables`); `--slingshot-camera 28` before any of them looks through the gentle camera;
 `--slingshot-textures <out.png> [folder] [512]` the set's block, beam and jar painted by the game, in one flat picture, and in the
 picture's materials with a raised emblem, and what each costs (`tools/slingshot-skins/set-templates/README.md`);
 `--slingshot-table <out.png>` every look of the laid table's things (`SlingshotFormsTable`), three trial tables packed with
@@ -232,7 +233,7 @@ pair, tables, shadows: sixteen moments of shadows on their way; the ground, the 
 `--slingshot-scene [degrees]` things strewn round every kind of table and the six stages in mid-collapse, drawn in the renderer's order
 against a true depth picture (how many places show the farther of two things, and which two), and whether taps strike what they show;
 `--slingshot-film <table 1-6> <u> <v> <out.png>` twelve moments of one shot as the page draws them;
-`--slingshot-time [frames]` the time a table takes to draw, also a packed one of 44 things, each table's first frame and
+`--slingshot-time [frames] [packs]` the time the biggest table takes to draw, at rest and tumbling, a dozen of its things on the ground, six breaking (with `packs` also a packed one of 44 old things), each table's first frame and
 picture calls by what they draw, six breaks in one frame while the rest tumbles, what each kind's cut costs, and what the
 pictures and the forms hold in memory, table by table, with each sheet's time to paint on every core and on one (`0`: only these last);
 `--slingshot-ahead` plays every table and lists the pictures and forms a shot asks for that were not made before it (each would hold a

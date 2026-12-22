@@ -41,12 +41,37 @@ namespace Bloomlings.Tools.SlingshotPhysics
                 List<double> seconds = runs.SelectMany(r => r.Steps).Select(n => (n * SlingshotPhysicsGame.Step) - (double)SlingshotPhysicsGame.FlightSeconds).OrderBy(n => n).ToList();
                 List<int> most = runs.Select(r => r.MostAtOnce).OrderBy(n => n).ToList();
                 Console.WriteLine("     gone by shot: " + string.Join(" ", Enumerable.Range(0, 14).Select(k => runs.Where(r => r.Broken.Count > k).Select(r => r.Broken[k]).DefaultIfEmpty(0).Average().ToString("0.0"))));
+                int longest = Array.FindIndex(runs, r => r.Shots == runs.Max(x => x.Shots));
+                if (runs[longest].Shots >= Long)
+                {
+                    Console.WriteLine($"     a long one, seed {longest + 1} (--trace-seed {longest + 1} --stage {s + 1}): {runs[longest].Shots} shots");
+                }
+
                 total += shots.Average();
                 totalGood += goodSeeds > 0 ? good.Average() : 0;
                 Console.WriteLine($"{s + 1,2} | {stages[s].Pieces.Count,2} | {shots.Average(),4:0.0} ({shots[seeds / 2]}, {At(shots, 0.9)}, {shots[^1]}) | {shots.Count(n => n <= 3) * 100.0 / seeds:0}% | {(goodSeeds > 0 ? good.Average() : 0):0.0} | {Share(first, n => n >= 3):0}%, {Share(first, n => n <= 1):0}% (of 3 none: {Share(first, n => n == 0):0}%) | {moved.Average():0.0}, {gone.Average():0.0} | {most[seeds / 2]}, {most[^1]} | {At(seconds, 0.5):0.0}, {At(seconds, 0.9):0.0}, {seconds[^1]:0.0}, {seconds.Count(n => n <= 2.5) * 100.0 / seconds.Count:0}% | fallen before the table {runs.Sum(r => r.Forward.Sum()) * 100.0 / Math.Max(1, runs.Sum(r => r.Fallen.Sum())):0}%");
             }
 
             Console.WriteLine($"in all: casual {total:0.0}, good {totalGood:0.0}");
+        }
+
+        /// <summary>A casual run of so many acorns is worth a look: is something out of reach?</summary>
+        private const int Long = 22;
+
+        /// <summary>One casual run of <see cref="Print"/> shot by shot (<c>--trace-seed N --stage S</c>): what was aimed at, what it did, what is left at the end of each.</summary>
+        public static void Trace(IReadOnlyList<PhysicsStage> stages, int stage, int seed)
+        {
+            var random = new Random((seed * 7919) + stage);
+            using var game = new SlingshotPhysicsGame(stages, stage);
+            for (int shot = 1; !game.StageCleared && shot <= 60; shot++)
+            {
+                (float u, float v) = SlingshotPhysicsBot.Casual(game, random);
+                PhysicsItemKind? at = game.ItemAt(u, v)?.Item.Kind;
+                game.AddAcorns(1);
+                game.FireAt(u, v);
+                game.RunShot();
+                Console.WriteLine($"{shot}: at {at?.ToString() ?? "nothing"} ({u:0.00}, {v:0.00}), {game.Broken} gone, left {game.Items.Count}: " + string.Join(", ", game.Items.Take(6).Select(i => $"{i.Kind} hp{i.Hp} ({i.X:0.00}, {i.Y:0.00}, {i.Z:0.00})")));
+            }
         }
 
         /// <summary>
