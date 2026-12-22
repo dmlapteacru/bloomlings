@@ -72,6 +72,34 @@ namespace Bloomlings.Client.Tests
             Assert.That(Seen(PhysicsView.FloorY, -1f), Is.GreaterThan(PhysicsView.Pitch));
         }
 
+#if BLOOMLINGS_PHYSICS3D
+        [TestCase(0f)]
+        [TestCase(PhysicsView.GentleCamera)]
+        public void ATap_StrikesTheThingOnItsOwnLine(float degrees)
+        {
+            PhysicsView.CameraDegrees = degrees;
+            using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, 3);
+            int struck = 0;
+            for (float u = 0.4f; u < 5.2f; u += 0.3f)
+            {
+                for (float v = 0.15f; v < 3f; v += 0.3f)
+                {
+                    if (game.ItemAt(u, v) is not { } hit)
+                    {
+                        continue;
+                    }
+
+                    struck++;
+                    (float pu, float pv, float depth) = PhysicsView.Project(hit.X, hit.Y, hit.Z);
+                    Assert.That((pu, pv), Is.EqualTo((u, v)).Using<(float, float)>((a, b) => Math.Abs(a.Item1 - b.Item1) + Math.Abs(a.Item2 - b.Item2) < 0.01f ? 0 : 1), "struck where it was tapped");
+                    Assert.That(depth, Is.InRange(-3f, 3f));
+                }
+            }
+
+            Assert.That(struck, Is.GreaterThan(60));
+        }
+#endif
+
         /// <summary>Boxes as forms, whole.</summary>
         private sealed class Boxes : IVolumeLook, IVolumeForms
         {

@@ -355,7 +355,7 @@ namespace Bloomlings.Playtest.Design
 
             for (int k = 0; k < KindCount; k++)
             {
-                if ((list.Kinds & (1 << k)) != 0)
+                if ((list.Kinds & (1L << k)) != 0)
                 {
                     p.Mark(Slot((PhysicsItemKind)k));
                 }

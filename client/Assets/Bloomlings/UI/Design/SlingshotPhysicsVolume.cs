@@ -483,7 +483,7 @@ namespace Bloomlings.Client.UI.Design
         public VolumeCommand this[int index] => _commands[index];
 
         /// <summary>The kinds drawn (bit k for <see cref="PhysicsItemKind"/> k), for the asset slots the painter marks.</summary>
-        public int Kinds { get; private set; }
+        public long Kinds { get; private set; }
 
         /// <summary>The free solids' tags drawn (bit t for tag t below 32).</summary>
         public int Tags { get; private set; }
@@ -599,7 +599,7 @@ namespace Bloomlings.Client.UI.Design
         {
             if (item >= 0)
             {
-                Kinds |= 1 << kind;
+                Kinds |= 1L << kind;
             }
             else if (tag >= 0 && tag < 32)
             {

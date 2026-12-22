@@ -166,11 +166,11 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.HasSprite(SlingshotPhysicsScreen.AcornSackPicture) == p.DrawnSprites.Contains(SlingshotPhysicsScreen.AcornSackPicture), "the owner's sack of acorns when the build carries it");
                 Expect(SlingshotPhysicsSession.TwigSling is not { } twig || (!twig.Still && SlingshotPhysicsLook.TwigFrameBox(r, twig).Bottom > r.Acorns.Top), "the owner's frames of Twig (2026-12-16), standing on the bottom line");
                 Expect(p.DrawnSprites.Contains(SlingshotPhysicsArt.Background) == p.HasSprite(SlingshotPhysicsArt.Background), "the owner's background behind the scene when the build carries it");
-                Expect(SlingshotPhysicsScreen.TablePicture(p, game.Stage) is not { } table || p.DrawnSprites.Contains(table.Name), "the first table's picture when the build carries it");
+                Expect(!SlingshotPhysicsScreen.PictureTables && (SlingshotPhysicsScreen.TablePicture(p, game.Stage) is not { } table || !p.DrawnSprites.Contains(table.Name)), "the table as an object of the world (the owner's word of 2026-12-22), not his picture of one");
                 Expect(SlingshotPhysicsGame.StartAcorns == 2 && Shows(p, PlaytestText.F("minigame.slingshot_physics.acorns", SlingshotPhysicsGame.StartAcorns)), "two acorns to start, their count on the stack");
                 Expect(game.Items.Count == PhysicsItems.Stages[0].Pieces.Count && !game.Busy, "the first table's items stand at rest");
                 Expect(game.Items.Count(i => i.Kind == PhysicsItemKind.Jar) == 8 && game.Items.Select(i => MathF.Round(i.Z, 1)).Distinct().Count() >= 4, "the jam shop: two rows of jars, cups and flowers on them, row behind row");
-                Expect(Math.Abs((r.Cell * SlingshotPhysicsLook.TableWidth) - (p.Width * SlingshotPhysicsLook.TableShare)) < p.Width * 0.02f, "the painted table takes 80 % of the page's width");
+                Expect((r.Cell * SlingshotPhysicsLook.TableWidth / p.Width) is float wide && wide <= SlingshotPhysicsLook.TableShare + 0.01f && wide >= (p.Height > p.Width * 2f ? SlingshotPhysicsLook.TableShare - 0.01f : 0.66f), "the table takes its share of the page's width (a little less on a short page)");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes the page");
                 Run(app, p, 0.2f);
                 Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot"));
