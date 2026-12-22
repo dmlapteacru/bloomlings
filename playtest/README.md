@@ -233,6 +233,8 @@ pair, tables, shadows: sixteen moments of shadows on their way; the ground, the 
 `--slingshot-scene [degrees]` things strewn round every kind of table and the six stages in mid-collapse, drawn in the renderer's order
 against a true depth picture (how many places show the farther of two things, and which two), and whether taps strike what they show;
 `--slingshot-film <table 1-6> <u> <v> <out.png>` twelve moments of one shot as the page draws them;
+`--slingshot-play <table> <seed> <out dir> [shots] [shape]` a new player's run on a table (the casual bot's; `1` to `6`, `draft-1` …), a sheet of
+sixteen moments for each shot, so shots at a half fallen table are seen too (`--slingshot-camera 28` before it for the other view);
 `--slingshot-time [frames] [packs]` the time the biggest table takes to draw, at rest and tumbling, a dozen of its things on the ground, six breaking (with `packs` also a packed one of 44 old things), each table's first frame and
 picture calls by what they draw, six breaks in one frame while the rest tumbles, what each kind's cut costs, and what the
 pictures and the forms hold in memory, table by table, with each sheet's time to paint on every core and on one (`0`: only these last);

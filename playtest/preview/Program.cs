@@ -152,6 +152,11 @@ for (int i = 0; i < args.Length; i++)
         System.Globalization.CultureInfo plain = System.Globalization.CultureInfo.InvariantCulture;
         return SlingshotReview.Film(args[i + 1], float.Parse(args[i + 2], plain), float.Parse(args[i + 3], plain), args[i + 4]);
     }
+    else if (args[i] == "--slingshot-play" && i + 3 < args.Length)
+    {
+        // --slingshot-play <table> <seed> <out dir> [shots] [shape]: the casual bot's run on a table (1-6, draft-1 …, fair-1 …), a sheet of sixteen moments for each shot (SlingshotPlayFilm)
+        return SlingshotPlayFilm.Run(args[i + 1], int.Parse(args[i + 2], System.Globalization.CultureInfo.InvariantCulture), args[i + 3], i + 4 < args.Length ? int.Parse(args[i + 4], System.Globalization.CultureInfo.InvariantCulture) : 60, i + 5 < args.Length ? args[i + 5] : "19.5x9");
+    }
     else if (args[i] == "--slingshot-tables" && i + 1 < args.Length)
     {
         // --slingshot-tables <out dir> [name]: every Slingshot+ table as placed, on the page's scene, a picture each (<name>-1.png …) and all on one sheet; the names "draft" and "fair": the building set's drafts, the packs of 2026-12-21 (SlingshotReview.Tables)
