@@ -1,0 +1,252 @@
+{
+ "23": {
+  "picture": "P0155",
+  "cls": "Normal",
+  "recipe": "bridge+hidden",
+  "intro": null,
+  "slot": "regular",
+  "N": 881,
+  "colours": 9,
+  "P": 27,
+  "columns": 4,
+  "linked": 0,
+  "hidden": 2,
+  "cells": null,
+  "share": 0.64,
+  "bridge": {
+   "each": [
+    {
+     "label": "Мостик вправо в центре",
+     "win": true,
+     "share": 0.3
+    },
+    {
+     "label": "Мостик вправо снизу",
+     "win": true,
+     "share": 0.57
+    }
+   ],
+   "gap": 0.27,
+   "better": 1
+  },
+  "bridgeSide": "right",
+  "channelKind": null,
+  "greedyLoses": false
+ },
+ "43": {
+  "picture": "P0158",
+  "cls": "Normal",
+  "recipe": "bridge+hidden",
+  "intro": null,
+  "slot": "regular",
+  "N": 876,
+  "colours": 9,
+  "P": 36,
+  "columns": 4,
+  "linked": 0,
+  "hidden": 2,
+  "cells": null,
+  "share": 0.68,
+  "bridge": {
+   "each": [
+    {
+     "label": "Мостик вправо сверху",
+     "win": true,
+     "share": 0.62
+    },
+    {
+     "label": "Мостик вправо снизу",
+     "win": true,
+     "share": 0.13
+    }
+   ],
+   "gap": 0.49,
+   "better": 0
+  },
+  "bridgeSide": "right",
+  "channelKind": null,
+  "greedyLoses": false
+ },
+ "50": {
+  "picture": "P0159",
+  "cls": "Hard",
+  "recipe": "bridge+links+hidden",
+  "intro": null,
+  "slot": "Hard",
+  "N": 1010,
+  "colours": 9,
+  "P": 35,
+  "columns": 4,
+  "linked": 10,
+  "hidden": 2,
+  "cells": null,
+  "share": 0.3,
+  "bridge": {
+   "each": [
+    {
+     "label": "Мостик вверх слева",
+     "win": true,
+     "share": 0.13
+    },
+    {
+     "label": "Мостик вверх справа",
+     "win": true,
+     "share": 0.37
+    }
+   ],
+   "gap": 0.24,
+   "better": 1
+  },
+  "bridgeSide": "up",
+  "channelKind": null,
+  "greedyLoses": true
+ },
+ "60": {
+  "picture": "P0470",
+  "cls": "Super Hard",
+  "recipe": "bridge+links+cells",
+  "intro": null,
+  "slot": "Super Hard",
+  "N": 991,
+  "colours": 10,
+  "P": 39,
+  "columns": 4,
+  "linked": 18,
+  "hidden": 0,
+  "cells": 50,
+  "share": 0.125,
+  "bridge": {
+   "each": [
+    {
+     "label": "Мостик влево в центре",
+     "win": false,
+     "share": 0
+    },
+    {
+     "label": "Мостик вверх в центре",
+     "win": true,
+     "share": 0.08
+    }
+   ],
+   "gap": 0.08,
+   "better": 1
+  },
+  "bridgeSide": "two",
+  "channelKind": null,
+  "greedyLoses": true
+ },
+ "126": {
+  "picture": "P0362",
+  "cls": "Normal",
+  "recipe": "canal+links",
+  "intro": null,
+  "slot": "after-hard",
+  "N": 654,
+  "colours": 9,
+  "P": 20,
+  "columns": 3,
+  "linked": 2,
+  "hidden": 0,
+  "cells": null,
+  "share": 0.89,
+  "bridge": null,
+  "bridgeSide": null,
+  "channelKind": null,
+  "greedyLoses": false
+ },
+ "139": {
+  "picture": "P0234",
+  "cls": "Normal",
+  "recipe": "canal+links",
+  "intro": null,
+  "slot": "regular",
+  "N": 865,
+  "colours": 9,
+  "P": 25,
+  "columns": 3,
+  "linked": 2,
+  "hidden": 0,
+  "cells": null,
+  "share": 0.52,
+  "bridge": null,
+  "bridgeSide": null,
+  "channelKind": null,
+  "greedyLoses": false
+ },
+ "154": {
+  "picture": "P0217",
+  "cls": "Normal",
+  "recipe": "links+hidden",
+  "intro": null,
+  "slot": "regular",
+  "N": 900,
+  "colours": 7,
+  "P": 24,
+  "columns": 3,
+  "linked": 6,
+  "hidden": 2,
+  "cells": null,
+  "share": 0.54,
+  "bridge": null,
+  "bridgeSide": null,
+  "channelKind": null,
+  "greedyLoses": true
+ },
+ "179": {
+  "picture": "P0228",
+  "cls": "Normal",
+  "recipe": "canal+cells",
+  "intro": null,
+  "slot": "regular",
+  "N": 901,
+  "colours": 8,
+  "P": 24,
+  "columns": 3,
+  "linked": 0,
+  "hidden": 0,
+  "cells": 46,
+  "share": 0.507,
+  "bridge": null,
+  "bridgeSide": null,
+  "channelKind": null,
+  "greedyLoses": true
+ },
+ "237": {
+  "picture": "P0299",
+  "cls": "Normal",
+  "recipe": "links+hidden",
+  "intro": null,
+  "slot": "regular",
+  "N": 957,
+  "colours": 9,
+  "P": 24,
+  "columns": 4,
+  "linked": 6,
+  "hidden": 2,
+  "cells": null,
+  "share": 0.558,
+  "bridge": null,
+  "bridgeSide": null,
+  "channelKind": null,
+  "greedyLoses": true
+ },
+ "250": {
+  "picture": "P0224",
+  "cls": "Super Hard",
+  "recipe": "links+canal+latch",
+  "intro": null,
+  "slot": "Super Hard",
+  "N": 1047,
+  "colours": 10,
+  "P": 30,
+  "columns": 5,
+  "linked": 14,
+  "hidden": 0,
+  "cells": null,
+  "share": 0.18,
+  "bridge": null,
+  "bridgeSide": null,
+  "channelKind": "better",
+  "greedyLoses": true
+ }
+}
