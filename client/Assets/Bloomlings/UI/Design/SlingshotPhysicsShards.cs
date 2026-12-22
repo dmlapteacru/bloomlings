@@ -62,9 +62,10 @@ namespace Bloomlings.Client.UI.Design
     /// drawing off the page: a piece is drawn with the same indexed triangles of the same pictures (<see cref="VolumeOp.Mesh"/>),
     /// so it works the same on every painter.
     /// <list type="bullet">
-    /// <item><description>The cut (<see cref="Cut"/>): the item's silhouette on the page (the hull of its solids' edges) into
-    /// nine to twelve convex cells round seeds scattered over it (a Voronoi cut), every mesh triangle clipped to each cell. Seeded
-    /// by the item's id: the same break always cuts the same way.</description></item>
+    /// <item><description>The cut (<see cref="Cut"/>): the item's silhouette on the page (the hull of all a form draws, or of its solids' edges)
+    /// into nine to twelve convex cells round seeds scattered over it (a Voronoi cut), every mesh triangle clipped to each cell,
+    /// then each piece's outline drawn in to what of the item is in it (<see cref="Trim"/>). Seeded by the item's id: the same
+    /// break always cuts the same way.</description></item>
     /// <item><description>The flight (<see cref="At"/>): as the debris' shards (<see cref="SlingshotPhysicsDebris"/>), each piece
     /// pops a little out from the item's middle and up, keeps <see cref="SlingshotPhysicsDebris.Inherit"/> of the item's
     /// velocity, falls, spins about its middle and fades out within 0.42–0.68 s; a white glint runs along its lit edges as it
@@ -84,7 +85,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A piece's anti-aliased border in the glass's own hue (cells, about a pixel on a phone).</summary>
         public const float BorderWidth = 0.008f;
 
-        private const int MaxCell = 32;
+        private const int MaxCell = 64;
 
         private readonly IVolumeLook _look;
         private readonly VolumeRenderer _renderer;
@@ -133,6 +134,9 @@ namespace Bloomlings.Client.UI.Design
 
             /// <summary>The cell's bounds on the page (a triangle clear of them is not cut to it).</summary>
             public float U0, V0, U1, V1;
+
+            /// <summary>The seed its cell lies round.</summary>
+            public float SeedU, SeedV;
 
             /// <summary>What stood in the thing, whole (<see cref="VolumeBreak.Loose"/>).</summary>
             public bool Loose;
@@ -266,81 +270,280 @@ namespace Bloomlings.Client.UI.Design
             return ref _sources[_sourceCount++];
         }
 
+        /// <summary>The finest a piece's outline is found (squares along the thing's longer side).</summary>
+        private const int Fine = 168;
+
+        private byte[] _mask = Array.Empty<byte>();
+        private float[] _trace = new float[2 * 512], _kept = new float[2 * 128];
+        private int[] _spans = new int[2 * 64];
+        private bool[] _stays = new bool[512];
+
         /// <summary>
-        /// Draws each piece's outline in from its cell to what of the item is in it (a cell of a bottle's hull is empty beside its
-        /// neck): the farthest points of its triangles in twenty directions, a convex outline again.
+        /// Draws each piece's outline in from its cell to what of the item is in it: a cell takes in the air beside a bottle's neck,
+        /// under a pot's collar, in a cup's handle, and a broken edge must never be drawn there. The pieces' triangles are laid on a
+        /// fine grid, the edge of each piece's largest patch followed round (counter-clockwise, V up) and straightened, what lies
+        /// along its cell's cuts put back on them.
         /// </summary>
         private void Trim()
         {
-            const int Directions = 20;
-            if (_cells.Length < Count * Directions * 2)
+            float minU = float.MaxValue, maxU = float.MinValue, minV = float.MaxValue, maxV = float.MinValue;
+            for (int v = 0; v < _triVerts; v++)
             {
-                Array.Resize(ref _cells, Count * Directions * 2);
+                float u = _tris[v * Stride], w = _tris[(v * Stride) + 1];
+                minU = Math.Min(minU, u);
+                maxU = Math.Max(maxU, u);
+                minV = Math.Min(minV, w);
+                maxV = Math.Max(maxV, w);
             }
 
-            Span<float> most = stackalloc float[Directions * 3];
-            Span<float> ways = stackalloc float[Directions * 2];
-            for (int d = 0; d < Directions; d++)
+            int end = 0;
+            for (int p = 0; p < Count; p++)
             {
-                ways[d * 2] = (float)Math.Cos(d * 2.0 * Math.PI / Directions);
-                ways[(d * 2) + 1] = (float)Math.Sin(d * 2.0 * Math.PI / Directions);
+                end = Math.Max(end, _pieces[p].CellFirst + _pieces[p].CellCount);
+            }
+
+            float square = Math.Max(maxU - minU, maxV - minV) / Fine;
+            if (_triVerts < 3 || !(square > 0f) || Count > 254)
+            {
+                return;
+            }
+
+            // A clear square all round, so the walk never leaves the grid.
+            int wide = (int)((maxU - minU) / square) + 3, tall = (int)((maxV - minV) / square) + 3;
+            (minU, minV) = (minU - square, minV - square);
+            if (_mask.Length < wide * tall)
+            {
+                _mask = new byte[wide * tall];
+            }
+
+            Array.Clear(_mask, 0, wide * tall);
+            for (int v = 0; v + 2 < _triVerts; v += 3)
+            {
+                // What is there to see, but not the soft border round it (it fades across itself).
+                float a = _tris[(v * Stride) + 4], b = _tris[((v + 1) * Stride) + 4], c = _tris[((v + 2) * Stride) + 4], most = Math.Max(a, Math.Max(b, c));
+                if (most >= 60f && most - Math.Min(a, Math.Min(b, c)) < 120f)
+                {
+                    Lay(v, minU, minV, square, wide, tall);
+                }
             }
 
             for (int p = 0; p < Count; p++)
             {
-                for (int d = 0; d < Directions; d++)
+                ref Piece piece = ref _pieces[p];
+                int cell = piece.CellFirst, corners = piece.CellCount, best = 0;
+                float most = 0f;
+                piece.CellFirst = end;
+                int x0 = Math.Max(1, (int)((piece.U0 - minU) / square) - 1), x1 = Math.Min(wide - 2, (int)((piece.U1 - minU) / square) + 1);
+                int y0 = Math.Max(1, (int)((piece.V0 - minV) / square) - 1), y1 = Math.Min(tall - 2, (int)((piece.V1 - minV) / square) + 1);
+                byte own = (byte)(p + 1);
+                for (int y = y0; y <= y1; y++)
                 {
-                    most[d * 3] = float.MinValue;
-                }
-
-                for (int v = 0; v < _triVerts; v++)
-                {
-                    int at = v * Stride;
-                    if ((int)_tris[at + Carried] != p || _tris[at + 4] < 60f)
+                    for (int x = x0; x <= x1; x++)
                     {
-                        continue;
-                    }
-
-                    for (int d = 0; d < Directions; d++)
-                    {
-                        float far = (_tris[at] * ways[d * 2]) + (_tris[at + 1] * ways[(d * 2) + 1]);
-                        if (far > most[d * 3])
+                        // A square with nothing of the patch at its left or below it starts a walk (its lowest one gives the outer edge; the largest area wins).
+                        if (_mask[(y * wide) + x] != own || _mask[(y * wide) + x - 1] == own || _mask[((y - 1) * wide) + x] == own)
                         {
-                            (most[d * 3], most[(d * 3) + 1], most[(d * 3) + 2]) = (far, _tris[at], _tris[at + 1]);
+                            continue;
+                        }
+
+                        int n = Walk(x, y, own, wide);
+                        float area = 0f;
+                        for (int i = 0; i < n; i++)
+                        {
+                            int j = (i + 1) % n;
+                            area += (_trace[i * 2] * _trace[(j * 2) + 1]) - (_trace[j * 2] * _trace[(i * 2) + 1]);
+                        }
+
+                        if (area > most)
+                        {
+                            most = area;
+                            best = Straighten(n);
                         }
                     }
                 }
 
-                ref Piece piece = ref _pieces[p];
-                piece.CellFirst = p * Directions;
                 piece.CellCount = 0;
-                if (most[0] == float.MinValue)
+                if (best < 3 || most * square * square < 0.0004f)
                 {
                     continue;
                 }
 
-                float cu = 0f, cv = 0f;
-                for (int d = 0; d < Directions; d++)
+                if ((end + best) * 2 > _cells.Length)
                 {
-                    float u = most[(d * 3) + 1], v = most[(d * 3) + 2];
-                    int last = (piece.CellFirst + piece.CellCount - 1) * 2, first = piece.CellFirst * 2;
-                    if (piece.CellCount > 0 && (Near(_cells[last], _cells[last + 1], u, v) || Near(_cells[first], _cells[first + 1], u, v)))
-                    {
-                        continue;
-                    }
-
-                    int at = (piece.CellFirst + piece.CellCount++) * 2;
-                    (_cells[at], _cells[at + 1]) = (u, v);
-                    cu += u;
-                    cv += v;
+                    Array.Resize(ref _cells, Math.Max((end + best) * 2, _cells.Length * 2));
                 }
 
-                piece.Cu = cu / piece.CellCount;
-                piece.Cv = cv / piece.CellCount;
-                piece.CellCount = piece.CellCount < 3 ? 0 : piece.CellCount;
+                float cu = 0f, cv = 0f, whole = 0f;
+                for (int i = 0; i < best; i++)
+                {
+                    float u = minU + (_kept[i * 2] * square), v = minV + (_kept[(i * 2) + 1] * square);
+                    for (int e = 0; e < corners; e++)
+                    {
+                        int a = (cell + e) * 2, b = (cell + ((e + 1) % corners)) * 2;
+                        float eu = _cells[b] - _cells[a], ev = _cells[b + 1] - _cells[a + 1], l = (float)Math.Sqrt((eu * eu) + (ev * ev));
+                        float away = l > 1e-5f ? (((v - _cells[a + 1]) * eu) - ((u - _cells[a]) * ev)) / l : float.MaxValue;
+                        if (Math.Abs(away) < 1.5f * square && Parts(piece, a, eu, ev, l))
+                        {
+                            u += ev / l * away;
+                            v -= eu / l * away;
+                        }
+                    }
+
+                    _cells[(end + i) * 2] = u;
+                    _cells[((end + i) * 2) + 1] = v;
+                }
+
+                for (int i = 0; i < best; i++)
+                {
+                    int a = (end + i) * 2, b = (end + ((i + 1) % best)) * 2;
+                    float cross = (_cells[a] * _cells[b + 1]) - (_cells[b] * _cells[a + 1]);
+                    whole += cross;
+                    cu += (_cells[a] + _cells[b]) * cross;
+                    cv += (_cells[a + 1] + _cells[b + 1]) * cross;
+                }
+
+                if (whole > 1e-6f)
+                {
+                    piece.CellCount = best;
+                    piece.Cu = cu / (3f * whole);
+                    piece.Cv = cv / (3f * whole);
+                    end += best;
+                }
+            }
+        }
+
+        /// <summary>Marks the grid's squares whose middles are in a triangle as its piece's.</summary>
+        private void Lay(int v, float minU, float minV, float square, int wide, int tall)
+        {
+            int a = v * Stride, b = a + Stride, c = b + Stride;
+            float ax = (_tris[a] - minU) / square, ay = (_tris[a + 1] - minV) / square, bx = (_tris[b] - minU) / square, by = (_tris[b + 1] - minV) / square, cx = (_tris[c] - minU) / square, cy = (_tris[c + 1] - minV) / square;
+            float twice = ((bx - ax) * (cy - ay)) - ((by - ay) * (cx - ax));
+            if (Math.Abs(twice) < 1e-6f)
+            {
+                return;
             }
 
-            static bool Near(float u0, float v0, float u1, float v1) => Math.Abs(u0 - u1) + Math.Abs(v0 - v1) < 0.004f;
+            float way = twice > 0f ? 1f : -1f;
+            byte own = (byte)(_tris[a + Carried] + 1f);
+            int x0 = Math.Max(1, (int)(Math.Min(ax, Math.Min(bx, cx)) - 0.5f)), x1 = Math.Min(wide - 2, (int)(Math.Max(ax, Math.Max(bx, cx)) + 0.5f));
+            int y0 = Math.Max(1, (int)(Math.Min(ay, Math.Min(by, cy)) - 0.5f)), y1 = Math.Min(tall - 2, (int)(Math.Max(ay, Math.Max(by, cy)) + 0.5f));
+            const float Least = -1e-3f;
+            for (int y = y0; y <= y1; y++)
+            {
+                float py = y + 0.5f;
+                for (int x = x0; x <= x1; x++)
+                {
+                    float px = x + 0.5f;
+                    if (way * (((bx - ax) * (py - ay)) - ((by - ay) * (px - ax))) >= Least && way * (((cx - bx) * (py - by)) - ((cy - by) * (px - bx))) >= Least && way * (((ax - cx) * (py - cy)) - ((ay - cy) * (px - cx))) >= Least)
+                    {
+                        _mask[(y * wide) + x] = own;
+                    }
+                }
+            }
+        }
+
+        /// <summary>Walks round a patch from the foot of its square (x, y), the patch at the left hand; the corners' count, in <see cref="_trace"/>.</summary>
+        private int Walk(int x, int y, byte own, int wide)
+        {
+            int startX = x, startY = y, way = 0, n = 0, limit = 4 * Fine * Fine;
+            bool Own(int px, int py) => _mask[(py * wide) + px] == own;
+            do
+            {
+                // One step along, then where the patch goes on: past its corner to the left, straight, or round to the right.
+                int from = way;
+                (x, y) = way == 0 ? (x + 1, y) : way == 1 ? (x, y + 1) : way == 2 ? (x - 1, y) : (x, y - 1);
+                bool left = way == 0 ? Own(x, y) : way == 1 ? Own(x - 1, y) : way == 2 ? Own(x - 1, y - 1) : Own(x, y - 1);
+                bool right = way == 0 ? Own(x, y - 1) : way == 1 ? Own(x, y) : way == 2 ? Own(x - 1, y) : Own(x - 1, y - 1);
+                way = !left ? (way + 1) & 3 : right ? (way + 3) & 3 : way;
+                if (way != from || (x == startX && y == startY))
+                {
+                    if ((n + 1) * 2 > _trace.Length)
+                    {
+                        Array.Resize(ref _trace, _trace.Length * 2);
+                    }
+
+                    _trace[n * 2] = x;
+                    _trace[(n * 2) + 1] = y;
+                    n++;
+                }
+            }
+            while ((x != startX || y != startY || way != 0) && --limit > 0);
+            return n;
+        }
+
+        /// <summary>The walk's corners without its steps: only those farther than a step from the line between the ones kept (<see cref="_kept"/>).</summary>
+        private int Straighten(int n)
+        {
+            if (_stays.Length < n + 1)
+            {
+                _stays = new bool[Math.Max(n + 1, _stays.Length * 2)];
+            }
+
+            Array.Clear(_stays, 0, n + 1);
+            int far = 0;
+            float most = 0f;
+            for (int i = 1; i < n; i++)
+            {
+                float du = _trace[i * 2] - _trace[0], dv = _trace[(i * 2) + 1] - _trace[1], d = (du * du) + (dv * dv);
+                (far, most) = d > most ? (i, d) : (far, most);
+            }
+
+            _stays[0] = true;
+            _stays[far] = true;
+            int spans = 0;
+            Span(0, far);
+            Span(far, n);
+            while (spans > 0)
+            {
+                spans--;
+                int a = _spans[spans * 2], b = _spans[(spans * 2) + 1], end = b % n, at = -1;
+                float du = _trace[end * 2] - _trace[a * 2], dv = _trace[(end * 2) + 1] - _trace[(a * 2) + 1], l = Math.Max(1e-6f, (float)Math.Sqrt((du * du) + (dv * dv))), past = 1.05f;
+                for (int i = a + 1; i < b; i++)
+                {
+                    float d = Math.Abs(((_trace[i * 2] - _trace[a * 2]) * dv) - ((_trace[(i * 2) + 1] - _trace[(a * 2) + 1]) * du)) / l;
+                    (at, past) = d > past ? (i, d) : (at, past);
+                }
+
+                if (at >= 0)
+                {
+                    _stays[at] = true;
+                    Span(a, at);
+                    Span(at, b);
+                }
+            }
+
+            int kept = 0;
+            for (int i = 0; i < n; i++)
+            {
+                if (_stays[i])
+                {
+                    if ((kept + 1) * 2 > _kept.Length)
+                    {
+                        Array.Resize(ref _kept, _kept.Length * 2);
+                    }
+
+                    _kept[kept * 2] = _trace[i * 2];
+                    _kept[(kept * 2) + 1] = _trace[(i * 2) + 1];
+                    kept++;
+                }
+            }
+
+            return kept;
+
+            void Span(int a, int b)
+            {
+                if (b - a > 1)
+                {
+                    if ((spans + 1) * 2 > _spans.Length)
+                    {
+                        Array.Resize(ref _spans, _spans.Length * 2);
+                    }
+
+                    _spans[spans * 2] = a;
+                    _spans[(spans * 2) + 1] = b;
+                    spans++;
+                }
+            }
         }
 
         /// <summary>
@@ -593,20 +796,29 @@ namespace Bloomlings.Client.UI.Design
             mv = piece.Cv + (du * turn.Sin) + (dv * turn.Cos) + turn.Ov;
         }
 
-        /// <summary>A white line along a piece's edges that face the light (one run: the piece is convex).</summary>
+        /// <summary>A white line along a piece's edges that face the light: their longest run.</summary>
         private void Glint(int i, in Turn turn, Rgba color)
         {
-            float cos = turn.Cos, sin = turn.Sin;
+            float cos = turn.Cos, sin = turn.Sin, longest = 0f;
             ref Piece piece = ref _pieces[i];
-            int n = piece.CellCount;
-            int start = -1;
+            int n = piece.CellCount, start = -1, run = 0;
             for (int e = 0; e < n; e++)
             {
-                if (Lit(piece, e, cos, sin) && !Lit(piece, (e + n - 1) % n, cos, sin))
+                if (!Lit(piece, e, cos, sin) || Lit(piece, (e + n - 1) % n, cos, sin))
                 {
-                    start = e;
-                    break;
+                    continue;
                 }
+
+                float length = 0f;
+                int count = 0;
+                while (count < n && Lit(piece, (e + count) % n, cos, sin))
+                {
+                    int a = (piece.CellFirst + ((e + count) % n)) * 2, b = (piece.CellFirst + ((e + count + 1) % n)) * 2;
+                    length += Math.Abs(_cells[b] - _cells[a]) + Math.Abs(_cells[b + 1] - _cells[a + 1]);
+                    count++;
+                }
+
+                (start, run, longest) = length > longest ? (e, count, length) : (start, run, longest);
             }
 
             if (start < 0)
@@ -614,20 +826,16 @@ namespace Bloomlings.Client.UI.Design
                 return;
             }
 
-            int first = -1, count = 0;
-            for (int k = 0; k <= n && (k == 0 || Lit(piece, (start + k - 1) % n, cos, sin)); k++)
+            int first = -1;
+            for (int k = 0; k <= run; k++)
             {
                 int at = (piece.CellFirst + ((start + k) % n)) * 2;
                 Move(piece, _cells[at], _cells[at + 1], turn, out float u, out float v);
                 int index = _list.Point(u, v);
-                first = count == 0 ? index : first;
-                count++;
+                first = first < 0 ? index : first;
             }
 
-            if (count >= 2)
-            {
-                _list.Add(new VolumeCommand(VolumeOp.Line, VolumeRole.Gloss, -1, 0, 0, 0, first, count, GlintWidth, 0f, color));
-            }
+            _list.Add(new VolumeCommand(VolumeOp.Line, VolumeRole.Gloss, -1, 0, 0, 0, first, run + 1, GlintWidth, 0f, color));
         }
 
         /// <summary>Whether a piece's edge e, turned, faces the light (its cell runs counter-clockwise, V up).</summary>
@@ -642,11 +850,27 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- The cut ----
 
-        /// <summary>The item's silhouette on the page: the convex hull of its solids' edges (counter-clockwise, V up).</summary>
+        /// <summary>
+        /// The item's silhouette on the page (counter-clockwise, V up): the convex hull of what a form draws, every point of it (its
+        /// colliders' ends would leave out a jar's shoulder and a vase's belly), or of its solids' edges.
+        /// </summary>
         private bool Hull(VolumeDrawList drawn)
         {
             int m = 0;
             for (int c = 0; c < drawn.Count; c++)
+            {
+                VolumeCommand command = drawn[c];
+                if (command.Op == VolumeOp.Mesh && command.Item >= 0 && command.Tinted)
+                {
+                    for (int i = command.First; i < command.First + command.Count; i++)
+                    {
+                        AddHullPoint(ref m, drawn.Points[i * 2], drawn.Points[(i * 2) + 1]);
+                    }
+                }
+            }
+
+            bool form = m >= 3;
+            for (int c = 0; c < drawn.Count && !form; c++)
             {
                 VolumeCommand command = drawn[c];
                 if (command.Role != VolumeRole.Outline)
@@ -684,7 +908,12 @@ namespace Bloomlings.Client.UI.Design
             }
 
             Array.Sort(_hullKeys, _hullOrder, 0, m);
-            Span<int> chain = stackalloc int[(2 * m) + 2];
+            if (_chain.Length < (2 * m) + 2)
+            {
+                _chain = new int[(4 * m) + 2];
+            }
+
+            int[] chain = _chain;
             int k2 = 0;
             for (int i = 0; i < m; i++)
             {
@@ -716,9 +945,19 @@ namespace Bloomlings.Client.UI.Design
                 hull[(i * 2) + 1] = _hull[(at * 2) + 1];
             }
 
-            for (int i = 0; i < count * 2; i++)
+            // A hair past a form's own points, so none of it is cut off between the hull's corners.
+            float middleU = 0f, middleV = 0f;
+            for (int i = 0; i < count; i++)
             {
-                _cellA[i] = hull[i];
+                middleU += hull[i * 2] / count;
+                middleV += hull[(i * 2) + 1] / count;
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                float wide = form ? 1.02f : 1f;
+                _cellA[i * 2] = middleU + ((hull[i * 2] - middleU) * wide);
+                _cellA[(i * 2) + 1] = middleV + ((hull[(i * 2) + 1] - middleV) * wide);
             }
 
             _hullCount = count;
@@ -726,6 +965,24 @@ namespace Bloomlings.Client.UI.Design
         }
 
         private int _hullCount;
+        private int[] _chain = new int[512];
+        private int _seedCount;
+
+        /// <summary>Whether a line of a piece's cell parts it from another piece (another seed is its own's mirror in it), not from the air round the thing.</summary>
+        private bool Parts(in Piece piece, int a, float eu, float ev, float length)
+        {
+            float away = (((piece.SeedV - _cells[a + 1]) * eu) - ((piece.SeedU - _cells[a]) * ev)) / length;
+            float mu = piece.SeedU + (2f * away * ev / length), mv = piece.SeedV - (2f * away * eu / length);
+            for (int i = 0; i < _seedCount; i++)
+            {
+                if (Math.Abs(_seeds[i * 2] - mu) + Math.Abs(_seeds[(i * 2) + 1] - mv) < 2e-3f)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
 
         private void AddHullPoint(ref int m, float u, float v)
         {
@@ -777,6 +1034,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             int cellAt = 0;
+            _seedCount = placed;
             for (int s = 0; s < placed; s++)
             {
                 int n = _hullCount;
@@ -814,6 +1072,7 @@ namespace Bloomlings.Client.UI.Design
                 ref Piece piece = ref NewPiece();
                 piece.CellFirst = cellAt;
                 piece.CellCount = n;
+                (piece.SeedU, piece.SeedV) = (su, sv);
                 float cu = 0f, cv = 0f;
                 (piece.U0, piece.V0, piece.U1, piece.V1) = (float.MaxValue, float.MaxValue, float.MinValue, float.MinValue);
                 for (int i = 0; i < n; i++)

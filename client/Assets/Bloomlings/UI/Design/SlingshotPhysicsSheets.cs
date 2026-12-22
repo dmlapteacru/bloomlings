@@ -837,7 +837,7 @@ namespace Bloomlings.Client.UI.Design
                 float streak = Noise.Fbm(cx * 11f, px.Dy * 0.9f, cz * 11f, seed, 3), fine = Noise.Fbm(cx * 34f, px.Dy * 1.6f, cz * 34f, seed + 3, 2);
                 float blush = Noise.Fbm(px.Dx * 1.3f, px.Dy * 1.1f, px.Dz * 1.3f, seed + 5, 2);
                 float pole = Smooth(0.42f, 0.1f, flat);
-                float ripe = 0.86f + (0.34f * blush) + (0.42f * streak) + (0.24f * fine) - (0.95f * pole);
+                float ripe = 0.86f + (0.38f * blush) + (0.34f * streak) + (0.1f * fine) - (0.95f * pole);
                 px.Set(yellow);
                 px.A = 1f;
                 px.Mix(red, Smooth(0.05f, 0.95f, ripe));

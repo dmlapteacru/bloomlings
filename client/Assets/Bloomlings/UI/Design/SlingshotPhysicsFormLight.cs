@@ -95,6 +95,17 @@ namespace Bloomlings.Client.UI.Design
             _ => (1f, 0.05f, 0.1f),
         };
 
+        /// <summary>
+        /// How much of the dark between packed things a material takes: what is pale or lit through throws the light on among its
+        /// neighbours (a pile of white plates stays white between its rims), the rest takes it whole.
+        /// </summary>
+        public static float Shut(VolumeFamily family) => family switch
+        {
+            VolumeFamily.Porcelain => 0.55f,
+            VolumeFamily.Honey or VolumeFamily.Glass or VolumeFamily.ClearGlass => 0.75f,
+            _ => 1f,
+        };
+
         private static float[][] Make()
         {
             int families = Enum.GetValues(typeof(VolumeFamily)).Length;

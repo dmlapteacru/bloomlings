@@ -1305,19 +1305,54 @@ namespace Bloomlings.Client.UI.Design
         /// (<paramref name="rx"/>, <paramref name="ry"/>, <paramref name="rz"/>), and with <paramref name="shape"/> each direction's
         /// share of them (a dimple, lumps; at most 1 to stay inside a collider of those sizes). Its paint's region holds the six
         /// sides of a cube round it (<see cref="SheetPainter.Ball"/> paints it by direction, so nothing pinches or stretches).
+        /// What is hollow has to be a part of its own to be drawn behind the edge round it: <paramref name="hollow"/> says which
+        /// directions lie in it (an apple's dimple), and they are built as a second part.
         /// </summary>
-        public void Ball(float rx, float ry, float rz, VolumePaint paint, Func<float, float, float, float>? shape = null, int grid = 7)
+        public void Ball(float rx, float ry, float rz, VolumePaint paint, Func<float, float, float, float>? shape = null, int grid = 7, Func<float, float, float, bool>? hollow = null)
+        {
+            if (hollow != null)
+            {
+                Ball(rx, ry, rz, paint, shape, grid, hollow, true);
+                Ball(rx, ry, rz, paint, shape, grid, hollow, false);
+                return;
+            }
+
+            Ball(rx, ry, rz, paint, shape, grid, null, false);
+        }
+
+        private void Ball(float rx, float ry, float rz, VolumePaint paint, Func<float, float, float, float>? shape, int grid, Func<float, float, float, bool>? hollow, bool inside)
         {
             VolumePaint keep = _paint;
+            var at = new int[(grid + 1) * (grid + 1)];
+            var used = new bool[at.Length];
             Begin();
             for (int f = 0; f < 6; f++)
             {
                 _paint = paint.Region.Plain ? paint : paint.On(paint.Region.Part((f % 3) / 3f, (f / 3) / 2f, ((f % 3) + 1) / 3f, ((f / 3) + 1) / 2f));
-                int start = _m.Vertices;
+                Array.Clear(used, 0, used.Length);
+                for (int i = 0; i < grid; i++)
+                {
+                    for (int j = 0; j < grid; j++)
+                    {
+                        CubeDirection(f, (i + 0.5f) / grid, (j + 0.5f) / grid, out float mx, out float my, out float mz);
+                        if (hollow == null || hollow(mx, my, mz) == inside)
+                        {
+                            int a = (i * (grid + 1)) + j;
+                            used[a] = used[a + 1] = used[a + grid + 1] = used[a + grid + 2] = true;
+                        }
+                    }
+                }
+
                 for (int i = 0; i <= grid; i++)
                 {
                     for (int j = 0; j <= grid; j++)
                     {
+                        if (!used[(i * (grid + 1)) + j])
+                        {
+                            continue;
+                        }
+
+                        at[(i * (grid + 1)) + j] = _m.Vertices;
                         float s = i / (float)grid, t = j / (float)grid;
                         CubeDirection(f, s, t, out float dx, out float dy, out float dz);
                         Point(dx, dy, dz, out float x, out float y, out float z);
@@ -1347,8 +1382,12 @@ namespace Bloomlings.Client.UI.Design
                 {
                     for (int j = 0; j < grid; j++)
                     {
-                        int a = start + (i * (grid + 1)) + j;
-                        Quad(a, a + grid + 1, a + grid + 2, a + 1);
+                        CubeDirection(f, (i + 0.5f) / grid, (j + 0.5f) / grid, out float mx, out float my, out float mz);
+                        if (hollow == null || hollow(mx, my, mz) == inside)
+                        {
+                            int a = (i * (grid + 1)) + j;
+                            Quad(at[a], at[a + grid + 1], at[a + grid + 2], at[a + 1]);
+                        }
                     }
                 }
             }

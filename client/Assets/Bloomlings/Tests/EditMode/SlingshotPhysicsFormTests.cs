@@ -572,6 +572,71 @@ namespace Bloomlings.Client.Tests
             static IEnumerable<VolumeCommand> Commands(VolumeDrawList list) => Enumerable.Range(0, list.Count).Select(i => list[i]);
         }
 
+        [Test]
+        public void ABreak_KeepsAllOfTheThing_AndDrawsNoEdgeInTheAirBesideIt()
+        {
+            // A long neck on a wide body: its colliders' ends and its convex outline both differ from it (the first cuts lost its
+            // shoulders and drew the broken edge from neck to foot).
+            static void Flask(VolumeModelBuilder m, VolumeItem item) => m.Lathe(new VolumeProfile().Paint(Plain).To(0f, -0.6f).To(0.24f, -0.6f).To(0.24f, 0.05f).To(0.07f, 0.12f).To(0.07f, 0.6f).To(0f, 0.6f), 24);
+            var look = new BreakingLook((PhysicsItemKind.Bottle, Flask));
+            var item = new VolumeItem(PhysicsItemKind.Bottle, 3f, 0.7f, 0f, PhysicsRotation.Identity);
+            var renderer = new VolumeRenderer(look) { Caches = false };
+            renderer.Begin();
+            renderer.Add(item);
+            float whole = Area(renderer.Build());
+            for (int seed = 1; seed < 9; seed++)
+            {
+                var shards = new VolumeShards(look);
+                shards.Cut(item, seed);
+                VolumeDrawList pieces = shards.At(0f);
+                float ball = 0.0314f, edges = 0f;
+                Assert.That(Area(pieces) - ball, Is.EqualTo(whole).Within(0.03f * whole), "nothing of it is cut away");
+                foreach (VolumeCommand c in Enumerable.Range(0, pieces.Count).Select(i => pieces[i]).Where(c => c.Op == VolumeOp.Stroke))
+                {
+                    for (int i = 0; i < c.Count; i++)
+                    {
+                        int a = (c.First + i) * 2, b = (c.First + ((i + 1) % c.Count)) * 2;
+                        edges += ((pieces.Points[a] * pieces.Points[b + 1]) - (pieces.Points[b] * pieces.Points[a + 1])) / 2f;
+                    }
+                }
+
+                Assert.That(edges, Is.EqualTo(whole).Within(0.05f * whole), "the pieces' outlines hold it and no air");
+            }
+
+            static float Area(VolumeDrawList list)
+            {
+                float area = 0f;
+                foreach (VolumeCommand c in Enumerable.Range(0, list.Count).Select(i => list[i]).Where(c => c.Op == VolumeOp.Mesh && c.Role == VolumeRole.Form))
+                {
+                    for (int i = c.IndexFirst; i < c.IndexFirst + c.IndexCount; i += 3)
+                    {
+                        int p = (c.First + list.Indices[i]) * 2, q = (c.First + list.Indices[i + 1]) * 2, r = (c.First + list.Indices[i + 2]) * 2;
+                        if (Math.Min(list.Tints[p / 2] >> 24, Math.Min(list.Tints[q / 2] >> 24, list.Tints[r / 2] >> 24)) < 250)
+                        {
+                            // The soft border.
+                            continue;
+                        }
+
+                        area += Math.Abs(((list.Points[q] - list.Points[p]) * (list.Points[r + 1] - list.Points[p + 1])) - ((list.Points[r] - list.Points[p]) * (list.Points[q + 1] - list.Points[p + 1]))) / 2f;
+                    }
+                }
+
+                return area;
+            }
+        }
+
+        [Test]
+        public void ABallsHollow_IsAPartOfItsOwn_AndTheBallStaysWhole()
+        {
+            static float Shape(float x, float y, float z) => y > 0.8f ? 0.7f : 1f;
+            VolumeModel plain = Form((m, _) => m.Ball(0.3f, 0.3f, 0.3f, Plain, Shape, 6)), parted = Form((m, _) => m.Ball(0.3f, 0.3f, 0.3f, Plain, Shape, 6, (x, y, z) => y > 0.8f));
+            Assert.That(parted.PieceCount, Is.EqualTo(plain.PieceCount + 1));
+            Assert.That(parted.TriangleCount, Is.EqualTo(plain.TriangleCount));
+
+            static VolumeModel Form(Action<VolumeModelBuilder, VolumeItem> build) =>
+                VolumeForms.Of(new FormLook((PhysicsItemKind.Apple, build)), new VolumeItem(PhysicsItemKind.Apple, 0f, 0f, 0f, PhysicsRotation.Identity))!;
+        }
+
         /// <summary>A form look whose cup is white inside, holds tea and (as design 9) something that falls out whole.</summary>
         private sealed class BreakingLook : IVolumeLook, IVolumeForms, IVolumeBreaks
         {

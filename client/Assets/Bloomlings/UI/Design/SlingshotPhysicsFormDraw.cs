@@ -240,7 +240,7 @@ namespace Bloomlings.Client.UI.Design
                 SlingshotPhysicsFormLight.Tint((VolumeFamily)m.Family[i], vx, vy, vz, out float r, out float g, out float b);
 
                 // Shut in among its own parts: darker, and warmer than it is dark.
-                float open = m.Open[i] / 255f, keep = 0.4f + (0.6f * open);
+                float open = 1f - ((1f - (m.Open[i] / 255f)) * SlingshotPhysicsFormLight.Shut((VolumeFamily)m.Family[i])), keep = 0.4f + (0.6f * open);
                 Rgba c = m.Color[i];
                 e.R[i] = r * c.R * (keep + (0.12f * (1f - open)));
                 e.G[i] = g * c.G * (keep - (0.06f * (1f - open)));
@@ -889,9 +889,10 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 float x = m.X[v] * e.Size, y = m.Y[v] * e.Size, z = m.Z[v] * e.Size, nx = m.Nx[v], ny = m.Ny[v], nz = m.Nz[v];
-                e.Keep[v] = near.At(
+                float shut = near.At(
                     e.Cx + (x * e.Ax) + (y * e.Bx) + (z * e.Wx), e.Cy + (x * e.Ay) + (y * e.By) + (z * e.Wy), e.Cz + (x * e.Az) + (y * e.Bz) + (z * e.Wz),
                     (nx * e.Ax) + (ny * e.Bx) + (nz * e.Wx), (nx * e.Ay) + (ny * e.By) + (nz * e.Wy), (nx * e.Az) + (ny * e.Bz) + (nz * e.Wz));
+                e.Keep[v] = 1f - ((1f - shut) * SlingshotPhysicsFormLight.Shut((VolumeFamily)m.Family[v]));
             }
 
             e.Near = near.Key;
