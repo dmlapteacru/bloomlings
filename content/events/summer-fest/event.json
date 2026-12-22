@@ -74,6 +74,7 @@
  "palettes": [
   "content/experiments/summer-fest/palette.json",
   "content/experiments/summer-fest-2/palette.json",
-  "content/events/summer-fest/palette-large.json"
+  "content/events/summer-fest/palette-large.json",
+  "content/events/summer-fest/palette-clean.json"
  ]
 }

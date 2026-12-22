@@ -63,6 +63,7 @@
  ],
  "palettes": [
   "content/experiments/egg-trail-2/palette.json",
-  "content/events/easter/palette-large.json"
+  "content/events/easter/palette-large.json",
+  "content/events/easter/palette-clean.json"
  ]
 }

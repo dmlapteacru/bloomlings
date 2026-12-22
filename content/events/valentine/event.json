@@ -63,6 +63,7 @@
  ],
  "palettes": [
   "content/experiments/sweet-hearts/palette.json",
-  "content/events/valentine/palette-large.json"
+  "content/events/valentine/palette-large.json",
+  "content/events/valentine/palette-clean.json"
  ]
 }

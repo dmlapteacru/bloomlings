@@ -13,7 +13,8 @@
 // The series: a Hard on every 5th position, a gentler Normal (75 %+ by the random test) on the first position and after
 // each Hard, the rest the game's regular Normal; the first level without mechanics; no lead mechanic three times in a row;
 // each picture once, as close to the owner's order as the classes allow. Every colour on a level's board (the picture's
-// own shades and any accent the builder painted) stays at least ΔE2000 16 from every other (event packs' README).
+// own shades and any accent the builder painted) stays at least ΔE2000 20 from every other.
+// The sizes climb in waves without jumps (sizeWaves, the owner, 2026-12-22).
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,'../..');
@@ -29,7 +30,9 @@ const rel=f=>path.relative(ROOT,f).split(path.sep).join('/');
 export const ALLOWED=new Set(['hidden','links','cells','latch']);
 // the owner's shade separation (2026-12-10) put every pair of a picture at ΔE2000 16 before rounding to hex; rounding can
 // take a pair a few hundredths under it, so a candidate passes from MIN_DE − DE_SLACK
-export const MIN_DE=16,DE_SLACK=0.5;
+// 20 since the owner's word of 2026-12-22 ("the tones must not be too close"): the redrawn pictures' own colours are 22 apart, an
+// accent the builder painted must keep 20
+export const MIN_DE=20,DE_SLACK=0.5;
 const cfg=readJSON(path.join(EV,'event.json'));if(!cfg){console.error(`no ${rel(path.join(EV,'event.json'))}`);process.exit(2);}
 const R=path.join(EV,'rounds'),PIC=path.join(R,'pictures'),BANK=path.join(R,'bank'),LEV=path.join(R,'levels'),GAME=path.join(EV,'game');
 
@@ -54,49 +57,38 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
   bank[id]=firm.length?firm:all.filter(c=>!okBut(c)&&c.random.borderline&&(c.random.cls!=='Normal'||c.random.share>=0.5));
   for(const c of all){const why=okBut(c)||(c.random.borderline&&!bank[id].includes(c)?'на границе класса':null);if(why)refused[why]=(refused[why]||0)+1;}}
  const left=order.filter(id=>bank[id].length),N=left.length,hardIds=new Set(left.filter(id=>bank[id].some(c=>c.random.cls==='Hard')));
- // the owner's large scenes (2026-12-10: "mix them so it is interesting"): a picture over 1400 cells is large; the large
- // ones are spread evenly over the Normal positions from the third (wantLarge), each kind keeping its own sheet order
- const cellsOf=id=>{const r=readJSON(path.join(PIC,id+'.json')).rows;return r.join('').replace(/[^A-Za-z]/g,'').length;};
+ const cellsOf=id=>{const r=readJSON(path.join(PIC,id+'.json')).rows;return r.join('').replace(/[^A-Za-z]/g,'').length;},size=new Map(left.map(id=>[id,cellsOf(id)]));
  // the event's two album scenes (content/events/<event>/scenes/, the owner, 2026-12-10: "rearrange the levels"): their 8
  // objects open on the levels of their pictures, so those pictures are due evenly, the first scene's by the middle of the
- // series and the second's by its end (object j of 8 at about (j+1)·N/8); they keep out of the sheet order
+ // series and the second's by its end (object j of 8 at about (j+1)·N/8)
  const sceneCat=readJSON(path.join(EV,'scenes',`album-${event}.json`),{scenes:[]}),scenePics=sceneCat.scenes.flatMap(sc=>sc.objects.map(o=>o.picture).sort((x,y)=>order.indexOf(x)-order.indexOf(y))).filter(id=>left.includes(id));
  const dueAt=new Map(scenePics.map((id,j)=>[id,Math.max(2,Math.round((j+1)*N/scenePics.length))]));
- const large=new Set(left.filter(id=>cellsOf(id)>1400)),kindOrder=k=>left.filter(id=>large.has(id)===k&&!dueAt.has(id));
- const normals=[];for(let n=3;n<=N;n++)if(n%every!==0)normals.push(n);
- const wantLarge=new Set();{const B=Math.min(large.size,normals.length);for(let i=0;i<B;i++)wantLarge.add(normals[Math.min(normals.length-1,Math.floor((i+0.5)*normals.length/B))]);}
- const used=new Set(),out=[];let hardsMissed=0;
- for(let n=1;n<=N;n++){let cls=n%every===0?'Hard':'Normal';
-  const prev=out[out.length-1],gentle=n===1||(prev&&prev.cls==='Hard');
-  // a Hard position takes a Hard only when one is left; else it stays Normal (counted)
-  if(cls==='Hard'&&![...hardIds].some(id=>!used.has(id))){cls='Normal';hardsMissed++;}
-  const wantHard=cls==='Hard';let best=null;
-  for(const id of order){if(used.has(id)||!bank[id].length)continue;
-   // keep Hard pictures for Hard positions while enough are left for the Hard positions still to come
-   const hardsLeft=Math.floor(N/every)-Math.floor(n/every)+(wantHard?1:0),freeHard=[...hardIds].filter(x=>!used.has(x)).length;
-   const ko=kindOrder(large.has(id)),first=ko.findIndex(x=>!used.has(x));
-   for(const c of bank[id]){if(c.random.cls!==cls)continue;const s=c.random.share,ty=types(c);let sc=dueAt.has(id)?0:Math.max(0,ko.indexOf(id)-first)*0.6;
-    // a scene object waits for its due level, then goes first, more so the later it gets
-    if(dueAt.has(id)){const d=dueAt.get(id);sc+=n<d-1?30:-12-2*Math.max(0,n-d);}
-    if(large.has(id)!==wantLarge.has(n))sc+=8;if(large.has(id)&&prev&&large.has(prev.picture))sc+=3;
-    // keep to the schedule: the large scenes falling behind (or running ahead of) the even spread cost more each step
-    {const due=[...wantLarge].filter(x=>x<=n).length,done=out.filter(x=>large.has(x.picture)).length+(large.has(id)?1:0);sc+=Math.abs(due-done)>1?6*(Math.abs(due-done)-1):0;}
-    if(!wantHard&&hardIds.has(id)&&freeHard<=hardsLeft)sc+=dueAt.has(id)?24:6;
-    if(n===1&&ty.length)sc+=20;
-    if(cls==='Normal')sc+=gentle?(s<0.75?(0.75-s)*40:s>0.95?(s-0.95)*40:0):(s<0.5?(0.5-s)*40:s>0.8?(s-0.8)*20:0);
-    else sc+=c.inZone?0:2;
-    if(!c.inZone)sc+=1;
-    // variety: no lead mechanic three times in a row, no recipe twice in a row, a mechanic on about two Normals of three
-    const l2=out.slice(-2).map(x=>x.lead);if(l2.length===2&&l2.every(x=>x===lead(c)))sc+=12;
-    if(prev&&prev.recipe===c.recipe)sc+=3;
-    const lastN=out.slice(-3).filter(x=>x.cls==='Normal');if(cls==='Normal'&&n>1&&!ty.length&&lastN.some(x=>x.recipe==='none'))sc+=4;
-    if(cls==='Hard'&&!ty.length)sc+=10;
-    // a picture that has only Hard candidates can go nowhere else: it takes a Hard position in the second half
-    if(wantHard&&!bank[id].some(x=>x.random.cls==='Normal'))sc+=n<N/2?4:-12;
-    if(!best||sc<best.sc)best={sc,c};}}
-  if(!best){console.error(`позиция ${n} (${cls}): нет кандидата`);continue;}
-  const c=best.c;used.add(c.picture);
-  out.push({n,cls,picture:c.picture,candidate:c.id,recipe:c.recipe,lead:lead(c),share:c.random.share,runs:c.random.runs,breatherLike:c.random.share>=0.75,closest:closest(c),N:c.N,colours:c.colours,P:c.P,c});}
+ // the sizes in order (the owner, 2026-12-22: "500, then 700, 1100, back to 900, then 1500, back to 1200, then 2000 ... not a tiny
+ // one and then a huge one"; before, the large ones were spread evenly among the small): the series climbs in waves (sizeWaves)
+ const want=sizeWaves([...size.values()]);
+ const classAt=n=>n%every===0?'Hard':'Normal',hardN=Math.floor(N/every);let hardsMissed=Math.max(0,hardN-hardIds.size);
+ const at=left.slice().sort((x,y)=>size.get(x)-size.get(y)),rk=want.map((w,i)=>[w,i]).sort((x,y)=>x[0]-y[0]),pics=Array(N),cand=Array(N);rk.forEach(([,i],k)=>pics[i]=at[k]);
+ const rnd=(()=>{let q=20261222;return()=>{q=(q+0x6D2B79F5)|0;let t=Math.imul(q^(q>>>15),1|q);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};})();
+ // what a candidate costs at a position: its class (a missing Hard may be a Normal), its zone, the first level without a mechanic
+ const own=(n,c)=>{const cls=classAt(n),m=c.random.cls,s=c.random.share,z=size.get(c.picture);let k=0;if(m!==cls)k+=cls==='Hard'?30:80;const gentle=n===1||(n>1&&classAt(n-1)==='Hard');
+  if(m==='Normal')k+=gentle?(s<0.75?(0.75-s)*14:s>0.95?(s-0.95)*20:0):(s<0.5?(0.5-s)*40:s>0.8?(s-0.8)*20:0);if(!c.inZone)k+=.6;if(n===1&&types(c).length)k+=20;if(m==='Hard'&&!types(c).length)k+=6;
+  k+=9*Math.abs(Math.log(z/want[n-1]));const d=dueAt.get(c.picture);if(d)k+=.55*Math.max(0,Math.abs(n-d)-2);return k;};
+ // a step to the next level: up to 1.45 times either way is free, past it it costs more and more
+ const step=(a,b)=>{const r=Math.abs(Math.log(size.get(b.picture)/size.get(a.picture)))-Math.log(1.45);return r>0?14*r+60*r*r:0;};
+ const near=n=>{let k=0;const c=cand[n-1];if(n>1){k+=step(cand[n-2],c);if(cand[n-2].recipe===c.recipe)k+=2.5;}if(n<N){k+=step(c,cand[n]);if(cand[n].recipe===c.recipe)k+=2.5;}
+  for(let i=Math.max(3,n);i<=Math.min(N,n+2);i++)if(lead(cand[i-1])===lead(cand[i-2])&&lead(cand[i-2])===lead(cand[i-3]))k+=9;
+  for(let i=Math.max(1,n-2);i<n;i++)if(!types(c).length&&!types(cand[i-1]).length)k+=2;for(let i=n+1;i<=Math.min(N,n+2);i++)if(!types(c).length&&!types(cand[i-1]).length)k+=2;return k;};
+ const pickFor=(n,id)=>{const l=bank[id];let b=l[0],bs=1e9;for(const c of l){const k=own(n,c)+rnd()*.5;if(k<bs){bs=k;b=c;}}return b;};
+ for(let i=0;i<N;i++)cand[i]=pickFor(i+1,pics[i]);
+ const total=()=>{let k=0;for(let n=1;n<=N;n++)k+=own(n,cand[n-1])+(n>1?step(cand[n-2],cand[n-1]):0);return k;};
+ const local=(...ns)=>ns.reduce((k,n)=>k+own(n,cand[n-1])+near(n),0),IT=400000;let bestAll=null,bestK=1e9,cur=null;
+ for(let it=0;it<IT;it++){const T=4*Math.pow(.02,it/IT),i=1+Math.floor(rnd()*N);
+  if(rnd()<.3){const l=bank[pics[i-1]];if(l.length<2)continue;const o=cand[i-1],k0=local(i);cand[i-1]=l[Math.floor(rnd()*l.length)];const k1=local(i);if(k1>k0&&rnd()>=Math.exp((k0-k1)/T))cand[i-1]=o;}
+  else{const j=1+Math.floor(rnd()*N);if(i===j)continue;const k0=local(i,j),ci=cand[i-1],cj=cand[j-1];cand[i-1]=pickFor(i,cj.picture);cand[j-1]=pickFor(j,ci.picture);const k1=local(i,j);if(k1>k0&&rnd()>=Math.exp((k0-k1)/T)){cand[i-1]=ci;cand[j-1]=cj;}else{pics[i-1]=cand[i-1].picture;pics[j-1]=cand[j-1].picture;}}
+  if(it%200===0||it===IT-1){let k=total();for(let n=1;n<=N;n++)k+=near(n)/2;if(k<bestK){bestK=k;bestAll=cand.slice();}}}
+ const used=new Set(),out=bestAll.map((c,i)=>{used.add(c.picture);return {n:i+1,cls:c.random.cls,picture:c.picture,candidate:c.id,recipe:c.recipe,lead:lead(c),share:c.random.share,runs:c.random.runs,breatherLike:c.random.share>=0.75,closest:closest(c),N:c.N,colours:c.colours,P:c.P,c};});
+ hardsMissed=out.filter(x=>x.n%every===0&&x.cls!=='Hard').length;const steps=out.slice(1).map((x,i)=>Math.max(x.N/out[i].N,out[i].N/x.N));
+ console.log(`размеры: ${out.map(x=>x.N).join(' ')}; самый большой шаг ×${Math.max(...steps).toFixed(2)}`);
  fs.rmSync(LEV,{recursive:true,force:true});
  for(const x of out){const c=x.c;
   writeJSON(path.join(LEV,lid(x.n)+'.json'),{level:x.n,cls:x.cls,intro:null,...(c.breather?{breather:true}:{}),...(c.gen?{gen:c.gen}:{}),picture:c.picture,candidate:c.id,recipe:c.recipe,N:c.N,W:c.W,colours:c.colours,P:c.P,columns:c.columns,linked:c.linked,hidden:c.hidden,...(c.cells!=null?{cells:c.cells}:{}),...(c.latches!=null?{latches:c.latches}:{}),random:c.random,solution:c.solution,fairness:c.fairness,strategies:c.strategies,rhythm:c.rhythm,dosePos:c.dosePos??null,checks:c.checks,engine:c.engine,event:event,definition:{...c.level,id:x.n,difficulty:x.cls}});}
@@ -107,13 +99,19 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
  const lines=[`# ${cfg.title}: серия уровней ивента`,'',`Правило владельца (2026-12-10): Normal и Hard, только общие механики (скрытые поды, связки, скрытые клетки, засов с ключом), без моста, канала и створок. Hard на каждой ${every}-й позиции, мягкий Normal (75 %+ в случайном тесте) первым и после каждого Hard.`,'',
   `Уровней: ${out.length} (Normal ${out.filter(x=>x.cls==='Normal').length}, Hard ${out.filter(x=>x.cls==='Hard').length}).`+(hardsMissed?` Позиций Hard без Hard-кандидата (стали Normal): ${hardsMissed}.`:'')+(missing.length?` Картинки без принятого кандидата: ${missing.join(', ')}.`:''),'',
   `Сцены Альбома (предмет открывается уровнем своей картинки; первая сцена — к середине серии, вторая — к концу): ${sceneAt.map(x=>x.scene+' — '+x.levels.join(', ')).join('; ')}.`,'',
-  `Большие сцены (больше 1400 клеток): ${out.filter(x=>x.N>1400).length}, разнесены по Normal-позициям. «~» — результат у границы класса (интервал Уилсона пересекает 50 %): взят, только когда у картинки нет другого кандидата.`,'',
+  `Размеры растут волнами (владелец, 2026-12-22): от ${Math.min(...out.map(x=>x.N))} до ${Math.max(...out.map(x=>x.N))} клеток, самый большой шаг между соседними уровнями ×${Math.max(...steps).toFixed(2)}. «~» — результат у границы класса (интервал Уилсона пересекает 50 %): взят, только когда у картинки нет другого кандидата.`,'',
   '| № | Класс | Картинка | Клеток | Цветов | Подов | Механики | Случайный тест | Ближайшие оттенки |','|---:|---|---|---:|---:|---:|---|---:|---|'];
  for(const x of out)lines.push(`| ${x.n} | ${x.cls} | ${x.picture} ${readJSON(path.join(PIC,x.picture+'.json')).title} | ${x.N} | ${x.colours} | ${x.P} | ${types(x.c).map(t=>ru[t]).join(' + ')||'—'} | ${Math.round(x.share*100)} % (${x.runs})${x.c.random.borderline?' ~':''} | ${x.closest.pair} ${x.closest.de.toFixed(1)} |`);
  fs.writeFileSync(path.join(EV,'report.md'),lines.join('\n')+'\n');
  for(const x of sceneAt)console.log('сцена',x.scene,x.levels.join(' '));
  console.log(`${event}: ${out.length} уровней, Hard ${out.filter(x=>x.cls==='Hard').length}`+(hardsMissed?`, Hard-позиций без Hard ${hardsMissed}`:'')+(missing.length?`, без кандидата: ${missing.join(' ')}`:''));
  for(const x of out)console.log(lid(x.n),x.cls.padEnd(6),x.picture,x.recipe.padEnd(14),Math.round(x.share*100)+' %');}
+
+// the size wanted at each position (the owner's order of 2026-12-22): waves of eight levels between a low and a high line that both rise,
+// two steps up and a smaller one back, the wave's top left in two steps; the pictures' own sizes are dealt to that shape by rank
+export function sizeWaves(sizes){const N=sizes.length,s=sizes.slice().sort((a,b)=>a-b),W=[.05,.3,.15,.5,.35,.75,1,.5],mix=(a,b,t)=>Math.exp(Math.log(a)*(1-t)+Math.log(b)*t);
+ const shape=Array.from({length:N},(_,i)=>{const t=N>1?i/(N-1):0,low=mix(s[0],s[Math.floor(N*.55)],t),high=mix(s[Math.floor(N*.3)],s[N-1],Math.min(1,t*1.15));return mix(low,high,W[i%W.length]);});
+ const out=Array(N);shape.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]).forEach(([,i],k)=>out[i]=s[k]);return out;}
 
 async function exportGame(){const {levelV1,pictureV1,POLICY,FIXTURE_POLICY,fixtureShape,pretty}=await import('./export.mjs');
  const {fingerprints,solutionFixture,randomFixture}=await import('./conformance.mjs');const {validate}=await import('./schema.mjs');

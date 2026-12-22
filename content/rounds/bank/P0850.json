@@ -1,35 +1,5 @@
 {
  "picture": "P0850",
  "candidates": [],
- "rejected": [],
- "searched": [
-  {
-   "combo": "Super Hard|links+shutters+cells||tune|2026-11-07",
-   "tune": {
-    "slot": "Super Hard",
-    "t": 0.56,
-    "attempts": 1,
-    "quick": 4,
-    "evaluated": 1,
-    "seconds": 44
-   },
-   "tried": 1,
-   "found": 1,
-   "reasons": {
-    "акценты: под створками (строим без них)": 1
-   }
-  }
- ],
- "tune": {
-  "Super Hard|links+shutters+cells|Super Hard": {
-   "t": 0.56,
-   "cols": 4,
-   "offset": -0.97,
-   "quick": 0.175,
-   "at": "2026-12-12"
-  }
- },
- "placed": [
-  "P0850-Slinks+shutters+cells-g1107-0"
- ]
+ "rejected": []
 }
