@@ -530,6 +530,84 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void AStruckForm_Flashes_InTrianglesACanvasDraws()
+        {
+            // A canvas leaves out a triangle that has no size on its picture: the flash's have one, as the form's own do.
+            var item = new VolumeItem(PhysicsItemKind.Cup, 0f, 0f, 0f, PhysicsRotation.Identity).With(0, 1, 0.9f);
+            VolumeDrawList list = Draw(new FormLook((PhysicsItemKind.Cup, Cup)), item);
+            var flashes = Enumerable.Range(0, list.Count).Select(i => list[i]).Where(c => c.Role == VolumeRole.Flash).ToList();
+            Assert.That(flashes, Is.Not.Empty);
+            int flat = 0, all = 0;
+            foreach (VolumeCommand c in flashes)
+            {
+                for (int i = c.IndexFirst; i < c.IndexFirst + c.IndexCount; i += 3)
+                {
+                    int p = (c.First + list.Indices[i]) * 2, q = (c.First + list.Indices[i + 1]) * 2, r = (c.First + list.Indices[i + 2]) * 2;
+                    float Twice(float[] of) => Math.Abs(((of[q] - of[p]) * (of[r + 1] - of[p + 1])) - ((of[r] - of[p]) * (of[q + 1] - of[p + 1])));
+                    all += Twice(list.Points) > 1e-5f ? 1 : 0;
+                    flat += Twice(list.Points) > 1e-5f && Twice(list.Texels) < 1e-7f ? 1 : 0;
+                }
+            }
+
+            Assert.That(all, Is.GreaterThan(50));
+            Assert.That(flat, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void AThingWithAWall_BreaksIntoPiecesThatTurnOver_AndSpillsWhatWasInIt()
+        {
+            var look = new BreakingLook((PhysicsItemKind.Cup, Cup));
+            var shards = new VolumeShards(look);
+            shards.Cut(new VolumeItem(PhysicsItemKind.Cup, 3f, 0.3f, 0f, PhysicsRotation.Identity), 7);
+            Assert.That(shards.Count, Is.InRange(6, 13), "its pieces and the bunch that stood in it");
+            VolumeDrawList start = shards.At(0f);
+            Assert.That(Commands(start).Any(c => c.Op == VolumeOp.Fill || c.Op == VolumeOp.Disc), Is.False, "at the break it is whole: no edge, no drop yet");
+            int whole = Commands(start).Where(c => c.Op == VolumeOp.Mesh).Sum(c => c.IndexCount);
+            VolumeDrawList later = shards.At(0.35f);
+            Assert.That(Commands(later).Count(c => c.Op == VolumeOp.Fill && c.Color.R > 200), Is.GreaterThan(3), "broken edges and raw insides");
+            Assert.That(Commands(later).Count(c => c.Op == VolumeOp.Disc), Is.GreaterThan(6), "drops with a light on each");
+            Assert.That(Commands(later).Where(c => c.Op == VolumeOp.Mesh).Sum(c => c.IndexCount), Is.LessThan(whole), "the pieces that lie over hide their painted side");
+            Assert.That(shards.At(VolumeShards.Seconds + 0.01f).Count, Is.EqualTo(0));
+
+            static IEnumerable<VolumeCommand> Commands(VolumeDrawList list) => Enumerable.Range(0, list.Count).Select(i => list[i]);
+        }
+
+        /// <summary>A form look whose cup is white inside, holds tea and (as design 9) something that falls out whole.</summary>
+        private sealed class BreakingLook : IVolumeLook, IVolumeForms, IVolumeBreaks
+        {
+            private readonly FormLook _forms;
+
+            public BreakingLook(params (PhysicsItemKind Kind, Action<VolumeModelBuilder, VolumeItem> Form)[] forms) => _forms = new FormLook(forms);
+
+            public Rgba Shadow => _forms.Shadow;
+
+            public VolumeBreak Break(in VolumeItem item) => new VolumeBreak(Rgba.White, 0.04f, Green, 12, loose: 9);
+
+            public VolumeSkin Skin(in VolumeItem item, int part) => _forms.Skin(item, part);
+
+            public void Decorate(VolumeBrush brush, in VolumeItem item, int part, VolumeLayer layer)
+            {
+            }
+
+            public void DecorateSolid(VolumeBrush brush, int tag, VolumeLayer layer)
+            {
+            }
+
+            public long FormKey(in VolumeItem item) => (_forms.FormKey(item) * 10) + item.Design;
+
+            public void Form(VolumeModelBuilder m, in VolumeItem item)
+            {
+                if (item.Design == 9)
+                {
+                    m.Ball(0.1f, 0.1f, 0.1f, Plain, null, 3);
+                    return;
+                }
+
+                _forms.Form(m, item);
+            }
+        }
+
+        [Test]
         public void ABrokenForm_IsCutIntoPiecesOfItsOwnColours()
         {
             var shards = new VolumeShards(new FormLook((PhysicsItemKind.Cup, Cup)));

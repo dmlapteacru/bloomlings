@@ -33,8 +33,7 @@ namespace Bloomlings.Playtest.Preview
             }
 
             Breaks(stem + "-breaks.png");
-            Bounds();
-            return 0;
+            return Bounds() ? 0 : 1;
         }
 
         // ---- Every look ----
@@ -202,10 +201,12 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// Every look's form against the physics' solids: how far its body stands out of them (handles, leaves, stalks and
-        /// flowers may), and how much of the box it fills on each axis (a form smaller than it collides leaves gaps).
+        /// flowers may, <see cref="Free"/>), and how much of the box it fills on each axis (a form smaller than it collides leaves
+        /// gaps). False, and the look named, when one breaks it: the forms' twin of the tests that bind the solids' bodies.
         /// </summary>
-        private static void Bounds()
+        private static bool Bounds()
         {
+            bool kept = true;
             foreach (PhysicsItemKind kind in Kinds)
             {
                 foreach (VolumeItem item in Every(kind))
@@ -218,12 +219,13 @@ namespace Bloomlings.Playtest.Preview
                     IReadOnlyList<PhysicsPart> parts = PhysicsVolumes.Parts(kind, item.Span);
                     (float w, float h, float d) = PhysicsVolumes.Size(kind, item.Span);
                     float past = 0f, x = 0f, up = 0f, down = 0f, z = 0f, at = 0f;
-                    int outside = 0;
+                    int outside = 0, wrong = 0;
                     for (int i = 0; i < form.VertexCount; i++)
                     {
                         (float vx, float vy, float vz) = form.Vertex(i);
                         float o = parts.Min(q => Past(q, vx, vy, vz));
                         outside += o > 0.012f ? 1 : 0;
+                        wrong += o > 0.012f && !Free(kind, item.Design > 0 && (item.Design & 1) == 0, vy, o, h) ? 1 : 0;
                         (past, at) = o > past ? (o, vy) : (past, at);
                         if (o <= 0.012f)
                         {
@@ -231,10 +233,26 @@ namespace Bloomlings.Playtest.Preview
                         }
                     }
 
-                    Console.WriteLine($"  {kind} design {item.Design}{(item.Damage > 0 ? " hit" : "")}: {form.VertexCount} vertices, {outside} of them out of its colliders, by {past:0.000} at most (at height {at:0.00}); fills {200f * x / w:0}% x {100f * (up - down) / h:0}% x {200f * z / d:0}%{SlingshotFormCheck.Warnings(form)}");
+                    // A plate's rim stands over its collider, so plates lie in one another.
+                    bool full = 2f * x > 0.95f * w && 2f * z > 0.95f * d && up - down > (kind == PhysicsItemKind.Plate ? 0.75f : 0.95f) * h;
+                    kept &= wrong == 0 && full;
+                    Console.WriteLine($"  {(wrong > 0 || !full ? "WRONG: " : "")}{kind} design {item.Design}{(item.Damage > 0 ? " hit" : "")}: {form.VertexCount} vertices, {outside} of them out of its colliders, by {past:0.000} at most (at height {at:0.00}); fills {200f * x / w:0}% x {100f * (up - down) / h:0}% x {200f * z / d:0}%{SlingshotFormCheck.Warnings(form)}");
                 }
             }
+
+            return kept;
         }
+
+        /// <summary>What may stand out of a kind's solids: a cup's round handle, a plate's rim, an apple's stalk and leaf, a can's bent spout and handle, what stands in an open thing.</summary>
+        private static bool Free(PhysicsItemKind kind, bool open, float y, float past, float h) => kind switch
+        {
+            PhysicsItemKind.Cup => past < 0.04f,
+            PhysicsItemKind.Plate => y > (-h / 2f) + PhysicsVolumes.PlatePitch && past < 0.03f,
+            PhysicsItemKind.Apple => y > 0.18f,
+            PhysicsItemKind.WateringCan => past < 0.12f,
+            PhysicsItemKind.Vase or PhysicsItemKind.Pot or PhysicsItemKind.HoneyPot => open && y > h * 0.4f,
+            _ => false,
+        };
 
         /// <summary>How far a point of an item is out of one of its solids (cells; 0 inside).</summary>
         private static float Past(in PhysicsPart q, float x, float y, float z)

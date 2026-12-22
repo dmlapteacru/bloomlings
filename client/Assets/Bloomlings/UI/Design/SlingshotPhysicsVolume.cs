@@ -771,8 +771,10 @@ namespace Bloomlings.Client.UI.Design
             for (int i = 0; i < e.PointCount; i++)
             {
                 _tints[first + i] = ((uint)e.Alpha[i] << 24) | 0xFFFFFFu;
-                _texels[(first + i) * 2] = 0.5f;
-                _texels[((first + i) * 2) + 1] = 0.5f;
+
+                // As large on the white picture as on the page: a canvas leaves out a triangle with no size on its picture.
+                _texels[(first + i) * 2] = 0.5f + (0.2f * e.Points[i * 2]);
+                _texels[((first + i) * 2) + 1] = 0.5f + (0.2f * e.Points[(i * 2) + 1]);
             }
 
             for (int k = 0; k < e.MeshCount; k++)

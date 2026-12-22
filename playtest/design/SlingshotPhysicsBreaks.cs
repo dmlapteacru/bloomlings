@@ -46,11 +46,6 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public int Design(SlingshotPhysicsGame game, PhysicsItem item)
         {
-            if (item.Kind == PhysicsItemKind.Jar || !SlingshotFormsTable.Draws(item.Kind))
-            {
-                return SlingshotPhysicsSkins.Design(item.Kind, item.Id);
-            }
-
             if (!_designs.TryGetValue(item.Id, out int design))
             {
                 if (_designs.Count > 512)
@@ -58,12 +53,15 @@ namespace Bloomlings.Playtest.Design
                     _designs.Clear();
                 }
 
-                design = SlingshotFormsTable.Design(item.Kind, item.Id, SlingshotFormsTable.IsOpen(item.Placed, game.Stages[game.Stage].Placements));
-                _designs[item.Id] = design;
+                _designs[item.Id] = design = Design(item.Placed, item.Id, game.Stages[game.Stage].Placements);
             }
 
             return design;
         }
+
+        /// <summary>The design of a stage's piece with the id it gets as the stage is set: a jar's owner pictures, another thing's look and whether it stands open.</summary>
+        public static int Design(in PhysicsPlacement piece, int id, IReadOnlyList<PhysicsPlacement> stage) =>
+            piece.Kind == PhysicsItemKind.Jar || !SlingshotFormsTable.Draws(piece.Kind) ? SlingshotPhysicsSkins.Design(piece.Kind, id) : SlingshotFormsTable.Design(piece.Kind, id, SlingshotFormsTable.IsOpen(piece, stage));
 
         private readonly Dictionary<int, int> _designs = new Dictionary<int, int>();
 

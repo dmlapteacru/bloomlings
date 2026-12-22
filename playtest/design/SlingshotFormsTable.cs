@@ -931,7 +931,7 @@ namespace Bloomlings.Playtest.Design
             for (int i = 0; i < 3; i++)
             {
                 // A daisy's head: eight round petals, two lines pressed in each, one over the next; nothing round it.
-                Rgba petal = i == 0 ? White : i == 1 ? C.LotusFill.Lighten(0.25f) : C.PetalCenter;
+                Rgba petal = i == 0 ? White : i == 1 ? C.LotusFill.Lighten(0.25f) : Sun.Lighten(0.16f);
                 s.Each(PotDaisy[i], (ref Texel px) =>
                 {
                     float x = px.S - 0.5f, y = 0.5f - px.T, d = MathF.Sqrt((x * x) + (y * y)) / 0.485f, turn = MathF.Atan2(y, x) * 8f / (2f * Pi), f = turn - MathF.Floor(turn) - 0.5f;
@@ -1005,7 +1005,7 @@ namespace Bloomlings.Playtest.Design
         {
             // Its box 0.92 × 0.96 × 0.92: a tapered pot, a thick collar, earth in it; a hole in its foot.
             m.Sheet(PotSheet);
-            var side = VolumePaint.Of(look == 2 ? VolumeFamily.Clay : VolumeFamily.Clay, PotSide[look]);
+            var side = VolumePaint.Of(VolumeFamily.Clay, PotSide[look]);
             var rim = VolumePaint.Of(look == 2 ? VolumeFamily.Glaze : VolumeFamily.Clay, PotRim[look], 0.6f);
             var bare = new VolumePaint(VolumeFamily.Clay, Terracotta);
             Rgba lip = look == 2 ? C.ButtonBlue.Mix(C.StateLink2, 0.4f).Lighten(0.12f) : Terracotta.Lighten(0.08f);
@@ -1033,7 +1033,7 @@ namespace Bloomlings.Playtest.Design
                 // Seedlings that stay under the rim: something may stand on it.
                 for (int i = 0; i < 3; i++)
                 {
-                    float a = (i * 2.1f) + 0.3f, r = 0.2f + (0.03f * (i % 2)), x = r * MathF.Sin(a), z = r * MathF.Cos(a);
+                    float x = (i - 1) * 0.19f, z = i == 1 ? -0.02f : 0.11f;
                     foreach (float s in new[] { -1f, 1f })
                     {
                         m.Leaf(x, 0.398f, z, s, 0.4f, -0.1f, -0.35f * s, 0.7f, -0.7f, 0.15f, 0.1f, VolumePaint.Of(VolumeFamily.Matte, PotLeaf), bend: 0.02f);
@@ -1294,7 +1294,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly VolumeSheet CanSheet = CanL.Sheet("table/can", s =>
         {
-            Rgba[] ground = { C.GardenLeaf3.Mix(C.Foliage, 0.35f), C.BadgeHard.Darken(0.04f), C.ButtonBlue.Mix(C.GardenGemT, 0.4f), Sun };
+            Rgba[] ground = { C.GardenLeaf3.Mix(C.Foliage, 0.35f), C.BadgeHard.Darken(0.04f), C.ButtonBlue.Mix(C.GardenGemT, 0.4f), C.StateLink.Mix(C.GardenLeaf1, 0.12f) };
             for (int i = 0; i < 4; i++)
             {
                 VolumeRegion r = CanLabel[i];
