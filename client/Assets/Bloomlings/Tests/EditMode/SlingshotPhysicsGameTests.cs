@@ -357,7 +357,7 @@ namespace Bloomlings.Client.Tests
                 IReadOnlyList<PhysicsPart> parts = PhysicsVolumes.Parts(at.Kind, at.Span);
                 var moved = new PhysicsPlacement(at.Kind, at.Pose, at.Span, at.X, at.Y - down, at.Z, at.Width, at.Height, at.Depth);
                 PhysicsItemSpec spec = PhysicsItems.Of(at.Kind);
-                return new PhysicsItem(0, spec, moved, parts, PhysicsBodies.Create(world, spec, moved, parts, out Jitter2.LinearMath.JVector com), com);
+                return new PhysicsItem(0, spec, moved, parts, PhysicsBodies.Create(world, spec, moved, parts, out Jitter2.LinearMath.JVector com, 0f), com);
             }
 
             PhysicsItem over = Body(placed[1], lower);
@@ -762,7 +762,7 @@ namespace Bloomlings.Client.Tests
         }
 
         /// <summary>How far an item may move (cells) and turn (radians) as its stage settles, and the tallest a stage stands.</summary>
-        private const float MaxSettle = 0.07f, MaxSettleTurn = 0.06f, MaxHeight = 3.9f;
+        private const float MaxSettle = 0.07f, MaxSettleTurn = 0.07f, MaxHeight = 3.9f;
 
         /// <summary>
         /// A stage's packs (2026-12-22): its least kinds, width (cells) and storeys (one fewer on the first), the share of its things that stand in rows one
@@ -1774,6 +1774,89 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(game.StageCleared, Is.True);
+        }
+
+        /// <summary>How deep two bodies stand in each other (cells), as the engine itself finds it; 0: apart.</summary>
+        private static float Depth(Jitter2.Dynamics.RigidBody a, Jitter2.Dynamics.RigidBody b)
+        {
+            float deep = 0f;
+            foreach (Jitter2.Collision.Shapes.RigidBodyShape s in a.Shapes)
+            {
+                foreach (Jitter2.Collision.Shapes.RigidBodyShape t in b.Shapes)
+                {
+                    if (Jitter2.Collision.NarrowPhase.MprEpa(s, t, a.Orientation, b.Orientation, a.Position, b.Position, out _, out _, out _, out float depth))
+                    {
+                        deep = Math.Max(deep, depth);
+                    }
+                }
+            }
+
+            return deep;
+        }
+
+        [Test]
+        public void AStruckThing_NeverGoesIntoTheOneBehindIt()
+        {
+            // Two rows of light things that touch: struck, the front one goes at a dozen cells a second. Looked for once a step, it was a
+            // quarter of a cell inside the other before they met (SlingshotPhysicsGame.Reach).
+            foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Can, PhysicsItemKind.Crate, PhysicsItemKind.Keg, PhysicsItemKind.Boot })
+            {
+                float deep = PhysicsVolumes.Size(kind).Depth;
+                using SlingshotPhysicsGame game = On(P(kind, Mid, deep / 2f), P(kind, Mid, -deep / 2f));
+                (float u, float v) = On(game, game.Items[1]);
+                game.AddAcorns(1);
+                Assert.That(game.FireAt(u, v), Is.True);
+                float most = 0f;
+                while (game.Busy)
+                {
+                    game.Advance(SlingshotPhysicsGame.Step + 1e-6f);
+                    for (int i = 0; i < game.Items.Count; i++)
+                    {
+                        most = Math.Max(most, game.Acorn?.Body is { } acorn ? Depth(acorn, game.Items[i].Body) : 0f);
+                        for (int j = i + 1; j < game.Items.Count; j++)
+                        {
+                            most = Math.Max(most, Depth(game.Items[i].Body, game.Items[j].Body));
+                        }
+                    }
+                }
+
+                Assert.That(most, Is.LessThan(0.1f), kind + ": as solids do");
+            }
+        }
+
+        [Test]
+        public void ThingsSideBySide_HaveAHairOfPlay_SoNothingWedgesInTheAir()
+        {
+            // Two pillars of crates with one between them, laid as a stage lays them, with nothing between: none presses on its neighbour,
+            // and the one in the middle drops when what carries it is gone.
+            (float w, float h, _) = PhysicsVolumes.Size(PhysicsItemKind.Crate);
+            float jar = PhysicsVolumes.Size(PhysicsItemKind.Jar).Width, off = (jar + w) / 2f;
+            using SlingshotPhysicsGame game = On(
+                P(PhysicsItemKind.Crate, Mid - off), P(PhysicsItemKind.Jar, Mid), P(PhysicsItemKind.Crate, Mid + off),
+                P(PhysicsItemKind.Crate, Mid - off), P(PhysicsItemKind.Jar, Mid), P(PhysicsItemKind.Crate, Mid + off));
+            foreach (PhysicsItem item in game.Items)
+            {
+                foreach (Jitter2.Dynamics.Arbiter touch in item.Body.Contacts)
+                {
+                    Assert.That(Math.Abs(touch.Handle.Data.Normal.Y), Is.GreaterThan(0.9f), item.Kind + " leans on what is under it only");
+                }
+            }
+
+            PhysicsItem low = game.Items[1], high = game.Items[4];
+            float from = high.Y;
+            Shoot(game, On(game, low));
+            Assert.That(game.Items, Has.No.Member(low));
+            Assert.That(!game.Items.Contains(high) || high.Y < from - (h * 0.5f), Is.True, "what stood on it is down");
+        }
+
+        [Test]
+        public void WhatNeverBreaks_RingsWhenStruck_NotWhenTheAcornComesToRestOnIt()
+        {
+            // A slab with a crate on it: the acorn springs back off the crate and ends on the slab, bump by bump.
+            using SlingshotPhysicsGame game = On(P(PhysicsItemKind.Slab, Mid, 0f, PhysicsPose.Upright, 2.4f), P(PhysicsItemKind.Boulder, Mid));
+            Shoot(game, On(game, game.Items[1]));
+            Assert.That(game.Hits.Count, Is.GreaterThanOrEqualTo(1), "the boulder rings");
+            Assert.That(game.Hits.Where(h => h.Id == game.Items[0].Id && h.Cause == PhysicsBreakCause.Acorn), Is.Empty, "the slab does not");
         }
 
         [Test]

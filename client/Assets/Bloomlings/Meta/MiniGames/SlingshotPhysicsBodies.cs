@@ -20,8 +20,8 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// </summary>
     internal static class PhysicsBodies
     {
-        /// <summary>A body for a placed piece, its centre of mass in the item's frame (from its box's middle) in <paramref name="com"/>: the body turns about it.</summary>
-        public static RigidBody Create(World world, PhysicsItemSpec spec, PhysicsPlacement place, IReadOnlyList<PhysicsPart> parts, out JVector com)
+        /// <summary>A body for a placed piece, its centre of mass in the item's frame (from its box's middle) in <paramref name="com"/>: the body turns about it; with <paramref name="play"/> beside its neighbours.</summary>
+        public static RigidBody Create(World world, PhysicsItemSpec spec, PhysicsPlacement place, IReadOnlyList<PhysicsPart> parts, out JVector com, float play = Clearance)
         {
             (float mass, JVector middle, JSymmetricMatrix inertia) = s_weights.GetOrAdd((place.Kind, PhysicsItems.Of(place.Kind).Spans ? place.Span : 0f), _ =>
             {
@@ -29,23 +29,49 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return (m, c, i);
             });
             com = middle;
+            PhysicsRotation turn = place.Rotation;
+            var orientation = new JQuaternion(turn.X, turn.Y, turn.Z, turn.W);
+            JVector up = JVector.ConjugatedTransform(JVector.UnitY, orientation);
             var solids = new List<RigidBodyShape>();
             foreach (PhysicsPart part in parts)
             {
-                solids.Add(Collider(part, -com));
+                solids.Add(Collider(Eased(part, up, play), -com));
             }
 
             RigidBody body = world.CreateRigidBody();
             body.AddShapes(solids, MassInertiaUpdateMode.Preserve);
             body.SetMassInertia(inertia, mass);
-            PhysicsRotation turn = place.Rotation;
-            var orientation = new JQuaternion(turn.X, turn.Y, turn.Z, turn.W);
             body.Orientation = orientation;
             body.Position = new JVector(place.X, place.Y, place.Z) + JVector.Transform(com, orientation);
             body.Friction = spec.Friction;
             body.Restitution = spec.Restitution;
             body.BeginCollide += s_pair;
             return body;
+        }
+
+        /// <summary>
+        /// The play a thing has beside its neighbours, all of it (cells: a page's pixel or two). A stage lays things side by side with nothing
+        /// between them; bodies that fit so exactly wedge each other: with the jar under it gone, one stayed in the air between two pillars
+        /// that leaned on it by a hair (after one shot in seventy on the building set's tables), as nothing in life does.
+        /// </summary>
+        public const float Clearance = 0.01f;
+
+        /// <summary>
+        /// A solid as it collides: as drawn, <paramref name="play"/> narrower across what is level as the thing was set down (its height
+        /// stays, so every storey does). What touches in points or lines (a ball, what lies on its round side) keeps its size.
+        /// </summary>
+        private static PhysicsPart Eased(in PhysicsPart part, in JVector up, float play)
+        {
+            float x = Math.Abs(up.X), y = Math.Abs(up.Y), z = Math.Abs(up.Z);
+            bool upright = y >= x && y >= z, box = part.Shape == PhysicsPartShape.Box;
+            if (play <= 0f || part.Tilt != 0f || Math.Min(part.Width, part.Depth) < 20f * play
+                || part.Shape == PhysicsPartShape.Sphere || part.Shape == PhysicsPartShape.Ellipsoid || !(upright || box))
+            {
+                return part;
+            }
+
+            float width = upright || z > x ? part.Width - play : part.Width, height = upright ? part.Height : part.Height - play, depth = upright || x >= z ? part.Depth - play : part.Depth;
+            return new PhysicsPart(part.Shape, part.X, part.Y, part.Z, width, height, depth, part.Foot, part.Tilt, part.Profile);
         }
 
         /// <summary>Each kind's and size's weight, worked out once (a table has many of a kind, and is loaded anew for every table and trial).</summary>

@@ -164,18 +164,19 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// The acorn's radius (cells) and its mass. It is three quarters of a building thing's unit (0.64) across, as the ball in the
-        /// owner's recordings of 2026-12-22 (0.15 cells before: a pea beside what it felled), and weighs 1: twice or three times a hollow thing, a
-        /// quarter of a stone beam.
+        /// owner's recordings of 2026-12-22 (0.15 cells before: a pea beside what it felled), and weighs about as much as the two hollow things or
+        /// blocks one behind the other that it strikes, a third of a stone beam: so it stops at them or comes back as there. (At 1 it went
+        /// on through everything and ended behind the table in three shots of four.)
         /// </summary>
         public const float AcornRadius = 0.24f;
 
-        public const float AcornMass = 1f;
+        public const float AcornMass = 0.65f;
 
         /// <summary>
         /// How fast it strikes (cells a second), how much it still rises then (a share of its way into the scene: it comes up to the
         /// table from below), and its topspin (radians a second), which rubs what it strikes down onto what it stands on.
         /// </summary>
-        public const float StrikeSpeed = 12.5f, AcornClimb = 0.06f, AcornSpin = 10f;
+        public const float StrikeSpeed = 14f, AcornClimb = 0.06f, AcornSpin = 10f;
 
         /// <summary>Its own grip and bounce (off a thing it is the thing's <see cref="PhysicsItems.Rebound"/>), and its rolling resistance (a share of its radius): it rolls a few cells and lies.</summary>
         private const float AcornFriction = 0.5f, AcornBounce = 0.4f, AcornRolling = 0.12f;
@@ -188,6 +189,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>From this closing speed the acorn's touch is a strike (cells a second), and from these one is seen on the page, on a thing and on the table.</summary>
         private const float StrikeFrom = 1f, TouchFrom = 2f, LandFrom = 1.5f;
+
+        /// <summary>From this closing speed what never breaks rings and flashes (cells a second): a blow, not the acorn coming to rest on it.</summary>
+        private const float RingFrom = 3f;
 
         /// <summary>How deep the acorn is set into what it meets, so the engine finds the contact in the very step it gets there (cells).</summary>
         private const float Kiss = 2e-3f;
@@ -365,7 +369,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             body.SetMassInertia(new JSymmetricMatrix { M11 = turn, M22 = turn, M33 = turn }, AcornMass);
             body.Friction = AcornFriction;
             body.Restitution = AcornBounce;
-            body.Damping = (PerStep(LinearDamping), PerStep(AngularDamping));
             body.DeactivationVelocity = (SleepSpeed, SleepSpeed);
             PhysicsBodies.Pairs(body);
             return body;
@@ -388,10 +391,10 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// Before each step of the world: a fast acorn goes just as far as the first thing in its way in the step, so it passes through
+        /// Before each slice of a step: a fast acorn goes just as far as the first thing in its way in it, so it passes through
         /// nothing and the engine works the blow out where they touch, not half a ball deep. Slower, the engine's own contacts do.
         /// </summary>
-        private void MoveAcorn()
+        private void MoveAcorn(float slice)
         {
             if (Acorn?.Body is not { } body)
             {
@@ -405,7 +408,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            float first = Step;
+            float first = slice;
             foreach (PhysicsItem item in _items)
             {
                 foreach (RigidBodyShape shape in item.Body.Shapes)
@@ -422,7 +425,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
             }
 
-            if (first > 0f && first < Step)
+            if (first > 0f && first < slice)
             {
                 body.Position += v * (first + (Kiss / speed));
             }
@@ -448,11 +451,11 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
 
                 item.LastTouch = _shotSteps;
-                item.Struck++;
                 // The first thing it touches; of two it touches in the same step, the one tapped.
                 bool first = StruckId < 0 || (item == _aimed && _shotSteps == _struckAt);
                 (StruckId, _struckAt) = first ? (item.Id, _shotSteps) : (StruckId, _struckAt);
                 float took = approach * Share(AcornMass, item.Mass);
+                item.Struck += first || approach >= RingFrom ? 1 : 0;
                 if (approach >= TouchFrom)
                 {
                     _touches.Add(new PhysicsTouch(point.X, point.Y, point.Z, approach, item.Kind, Time));
@@ -460,8 +463,11 @@ namespace Bloomlings.Client.Meta.MiniGames
 
                 if (!item.Spec.Breakable)
                 {
-                    item.HitAt = Time;
-                    _hits.Add(HitOf(item, took, PhysicsBreakCause.Acorn));
+                    if (first || approach >= RingFrom)
+                    {
+                        item.HitAt = Time;
+                        _hits.Add(HitOf(item, took, PhysicsBreakCause.Acorn));
+                    }
                 }
                 else if ((first || took >= item.Spec.Threshold) && Damage(item, PhysicsBreakCause.Acorn, took) && item.Hp <= 0)
                 {
@@ -503,7 +509,6 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            PassThrough();
             _acornSteps++;
             acorn.Still.Track(body);
             if (acorn.Y < _low)

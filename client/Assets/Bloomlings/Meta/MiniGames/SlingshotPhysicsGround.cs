@@ -101,7 +101,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             body.Position = was.Position;
             body.Velocity = was.Velocity;
             body.AngularVelocity = was.AngularVelocity;
-            body.Damping = (PerStep(LinearDamping), PerStep(AngularDamping));
             body.DeactivationVelocity = (SleepSpeed, SleepSpeed);
         }
 
@@ -133,12 +132,14 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             _groundSteps++;
-            _ground.Step(Step, false);
+            StepWorld(_ground, SlicesOf(_fallen, null));
             for (int i = _fallen.Count - 1; i >= 0; i--)
             {
                 PhysicsItem item = _fallen[i];
                 if (item.Hp <= 0 || Gone(++item.Away, item.Lain = item.Lain >= 0 ? item.Lain + 1 : -1, item.Body.Position, out float shown))
                 {
+                    // What leaned on it goes on.
+                    Loosen(item.Body);
                     _ground.Remove(item.Body);
                     _fallen.RemoveAt(i);
                     continue;

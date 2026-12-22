@@ -340,8 +340,8 @@ namespace Bloomlings.Client.Meta.MiniGames
             // kind, code, material, flat outline (shape, fall, width, height, detail: the interim 2D drawing), density (a cubic
             // cell), friction, restitution; then, named, the rolling resistance and how a hollow one's weight lies.
             //
-            // The masses that come of it (density x the volume of its solids), beside the acorn's 1 (the recordings of 2026-12-22: a
-            // hollow thing a third to a half of the ball that fells it, a stone beam three times it), squeezed so that light things
+            // The masses that come of it (density x the volume of its solids), beside the acorn's 0.65 (the recordings of 2026-12-22: a
+            // hollow thing or a block about a half of the ball that fells it, a stone beam three times it), squeezed so that light things
             // carry heavy ones in one stack:
             //   plate 0.13, plank 0.14 a cell of its length, apple, ball and yarn 0.15, small jar 0.16, cup 0.17, pebble and can 0.20,
             //   vase 0.26, brick 0.27, bottle 0.29, watering can 0.32, boot 0.35, keg (an empty one, for the show) and pot 0.49,
@@ -383,18 +383,19 @@ namespace Bloomlings.Client.Meta.MiniGames
         public static float Between(float a, float b) => (float)Math.Sqrt(a * b);
 
         /// <summary>
-        /// How the acorn, hard and round, springs back off a material (the share of the speed between them that comes back): off stone
-        /// so much that it comes away at a walking pace from what weighs three or four times as much, off wood and clay little.
+        /// How the acorn, hard and round, springs back off a material (the share of the speed between them that comes back), about half: it
+        /// comes away at a walking pace from a stone that weighs three or four times as much, and hardly goes on after two light things.
+        /// What breaks lets it through instead.
         /// </summary>
         public static float Rebound(PhysicsMaterial material) => material switch
         {
-            PhysicsMaterial.Stone => 0.5f,
-            PhysicsMaterial.Moss => 0.5f,
+            PhysicsMaterial.Stone => 0.55f,
+            PhysicsMaterial.Moss => 0.55f,
             PhysicsMaterial.Rubber => 0.5f,
-            PhysicsMaterial.Tin => 0.35f,
+            PhysicsMaterial.Tin => 0.5f,
             PhysicsMaterial.Wool => 0.05f,
             PhysicsMaterial.Fruit => 0.1f,
-            _ => 0.25f,
+            _ => 0.5f,
         };
 
         /// <summary>The table's cloth: how it grips what stands on it and how little it lets things bounce.</summary>

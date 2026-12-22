@@ -296,6 +296,14 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The solver: substeps a step, and its iterations and relaxation sweeps a substep (stacks stand rock still).</summary>
         public const int Substeps = 4, Iterations = 6, Relaxations = 2;
 
+        /// <summary>
+        /// How far (cells) anything may go before the world looks again what it touches. A thing struck by the acorn goes at up to a
+        /// dozen cells a second, a fifth of a cell a step: looked for once a step, it was half inside the one behind it before the two met,
+        /// and they stayed so for a tenth of a second. So a step in which something is that fast is cut into <see cref="Substeps"/>
+        /// slices at the most, each with its share of the substeps (<see cref="StepWorld"/>).
+        /// </summary>
+        public const float Reach = 0.05f;
+
         /// <summary>How far into the scene (z) an acorn that flies past everything is gone from the page: as far as anything goes (<see cref="GroundReach"/>).</summary>
         public const float OffZ = GroundReach;
 
@@ -672,7 +680,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _world.AllowDeactivation = false;
             for (int i = 0; i < StepsOf(seconds); i++)
             {
-                _world.Step(Step, false);
+                StepWorld(_world, 1);
             }
 
             float most = 0f;
@@ -701,7 +709,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _world.AllowDeactivation = false;
             for (int i = 0; i < StepsOf(seconds); i++)
             {
-                _world.Step(Step, false);
+                StepWorld(_world, 1);
             }
         }
 
@@ -717,7 +725,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             bool landed = false;
             for (int i = 0; i < StepsOf(4f); i++)
             {
-                _world.Step(Step, false);
+                StepWorld(_world, 1);
                 landed |= body.Position.Y < rest + 0.03f;
                 back = landed ? Math.Max(back, body.Position.Y - rest) : 0f;
             }
@@ -744,7 +752,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 double lean = degrees * Math.PI / 180.0 * Math.Min(1.0, i / 90.0);
                 float along = Gravity * (float)Math.Sin(lean);
                 _world.Gravity = new JVector(along * x, -Gravity * (float)Math.Cos(lean), along * z);
-                _world.Step(Step, false);
+                StepWorld(_world, 1);
             }
 
             _world.Gravity = new JVector(0f, -Gravity, 0f);
@@ -849,13 +857,56 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
             }
 
-            MoveAcorn();
-            _world.Step(Step, false);
+            StepWorld(_world, SlicesOf(_items, Acorn?.Body), MoveAcorn, AfterSlice);
             if (_damage)
             {
                 TrackAcorn();
                 AfterStep();
             }
+        }
+
+        /// <summary>
+        /// One fixed step of a world in <paramref name="slices"/> of it (1, 2 or 4): what touches what is found anew for each, while a substep is as
+        /// long as ever, so the solver holds a pile the same way. <paramref name="before"/> and <paramref name="after"/> go round each slice.
+        /// </summary>
+        private void StepWorld(World world, int slices, Action<float>? before = null, Action? after = null)
+        {
+            float slice = Step / slices;
+            world.SubstepCount = Substeps / slices;
+            foreach (RigidBody body in world.RigidBodies)
+            {
+                body.Damping = (PerStep(LinearDamping, slice), PerStep(AngularDamping, slice));
+            }
+
+            for (int i = 0; i < slices; i++)
+            {
+                before?.Invoke(slice);
+                world.Step(slice, false);
+                after?.Invoke();
+            }
+        }
+
+        /// <summary>
+        /// After each slice: what broke in it is gone at once, while the world still knows what leaned on it, so that wakes and falls; and the
+        /// acorn is slower by the pieces' share before it goes on.
+        /// </summary>
+        private void AfterSlice()
+        {
+            PassThrough();
+            ApplyPending();
+        }
+
+        /// <summary>How many slices a step takes so that nothing goes farther than about <see cref="Reach"/> in one.</summary>
+        private static int SlicesOf(IReadOnlyList<PhysicsItem> items, RigidBody? acorn)
+        {
+            float fastest = acorn?.Velocity.Length() ?? 0f;
+            for (int i = 0; i < items.Count; i++)
+            {
+                fastest = Math.Max(fastest, items[i].Body.IsActive ? Speed(items[i]) : 0f);
+            }
+
+            float far = fastest * Step;
+            return far <= Reach ? 1 : far <= 2f * Reach ? 2 : Substeps;
         }
 
         private void AfterStep()
@@ -886,7 +937,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             _off.Clear();
-            ApplyPending();
             // Counted in whole steps from the strike (see StepsOf).
             int shot = _shotSteps - StepsOf(FlightSeconds);
             bool still = Acorn == null;
@@ -1195,7 +1245,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _damage = false;
             for (int i = 0; i < SettleSteps; i++)
             {
-                _world.Step(Step, false);
+                StepWorld(_world, 1);
                 if (i >= 10 && Calm())
                 {
                     break;
@@ -1257,15 +1307,14 @@ namespace Bloomlings.Client.Meta.MiniGames
             PhysicsItemSpec spec = PhysicsItems.Of(place.Kind);
             IReadOnlyList<PhysicsPart> parts = PhysicsVolumes.Parts(place.Kind, place.Span);
             RigidBody body = PhysicsBodies.Create(_world, spec, place, parts, out JVector com);
-            body.Damping = (PerStep(LinearDamping), PerStep(AngularDamping));
             body.DeactivationVelocity = (SleepSpeed, SleepSpeed);
             var item = new PhysicsItem(_nextId++, spec, place, parts, body, com);
             body.Tag = item;
             return item;
         }
 
-        /// <summary>A damping rate a second as the share of velocity lost each step.</summary>
-        private static float PerStep(float rate) => 1f - (float)Math.Exp(-rate * Step);
+        /// <summary>A damping rate a second as the share of velocity lost in a length of time.</summary>
+        private static float PerStep(float rate, float seconds) => 1f - (float)Math.Exp(-rate * seconds);
 
         /// <summary>A point as a solid (a cast's hit, for its distance from the solid it hit).</summary>
         private readonly struct PointSupport : ISupportMappable
