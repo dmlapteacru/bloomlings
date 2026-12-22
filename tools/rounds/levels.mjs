@@ -946,12 +946,12 @@ async function build(ids){const accentMode=arg('--accents','auto');if(!['auto','
 // one picture × class × recipe × slot by the generator's tuning (tune.mjs): plan from the model, ≤ 5 quick tests on the blend
 // t (Newton, then bisection), links one pair at a time under the forced limit, hidden pods / cells after the class is set,
 // evaluate and the slot's filters. The picture remembers the t that landed (bank.tune). --want n levels in the zone that
-// pass the slot's filters (default 2), --want-loss also one that "most work now" loses (17 §5), --minutes m a time
+// pass the slot's filters (default 2), --refine a local search over the queue before the full checks (refine.mjs: a channel with one better exit), --want-loss also one that "most work now" loses (17 §5), --minutes m a time
 // budget on top of --candidates (17 §13.5). The last console line is `@@tune {json}` for rounds.mjs run.
 async function buildTuned({pic,id,cls,recipe,intro,slot,bank,bankFile,combo,runTag,seed0,accentMode,budgetN}){
  const want=+arg('--want',2),wantLoss=flag('--want-loss')&&slot==='regular',minutes=+arg('--minutes',Infinity),key=`${cls}|${recipe}|${slot}`;
  bank.tune=bank.tune||{};const memory=bank.tune[key]=bank.tune[key]||{};const trace=process.env.ROUNDS_TRACE?l=>console.error(`  ${id} ${cls} ${recipe} ${slot} ${l}`):()=>{};
- const ck=channelKindOf(cls,recipe),res=await tuneJob({pic,cls,recipe,slot,intro,...(ck?{channelKind:ck}:{}),want,wantLoss,attempts:budgetN,minutes,memory,seed:seed0,accentMode,maxColours:+arg('--max-colours',10),save:()=>writeJSON(bankFile,bank),log:trace});
+ const ck=channelKindOf(cls,recipe),res=await tuneJob({pic,cls,recipe,...(flag('--refine')?{refine:(await import('./refine.mjs')).refineExits}:{}),slot,intro,...(ck?{channelKind:ck}:{}),want,wantLoss,attempts:budgetN,minutes,memory,seed:seed0,accentMode,maxColours:+arg('--max-colours',10),save:()=>writeJSON(bankFile,bank),log:trace});
  for(const x of res.banked){const lv=x.level,e=x.e,inZone=res.accepted.includes(x)&&!x.zoneMiss;
   const rc=x.recipe||recipe;bank.candidates.push({id:`${id}-${cls[0]}${rc}-g${GEN.slice(5).replace('-','')}${runTag?'-'+runTag:''}${x.acc?'-a':''}${slot==='breather'?'-br':''}${seed0!==1?'-s'+seed0:''}-${x.k}${intro?'-intro':''}`,picture:id,requested:cls,cls:e.random.cls,intro,recipe:rc,gen:GEN,level:lv,N:x.m.N,W:x.m.N,colours:x.m.colours,P:lv.pods.length,columns:lv.tray.length,
    linked:lv.pods.filter(p=>p.group).length,hidden:lv.pods.filter(p=>p.mystery).length,...(lv.hiddenCells?{cells:cellsHiddenAtStart(lv)}:{}),...(lv.latches?{latches:lv.latches.length}:{}),...(lv.channel?{channel:true}:{}),...(lv.shutters?{shutters:lv.shutters.length}:{}),...(lv.repair?{repair:lv.repair}:{}),...(slot==='breather'?{breather:true}:{}),slot,inZone,...(x.zoneMiss?{zoneMiss:true}:{}),
