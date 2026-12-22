@@ -371,35 +371,55 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        private const int BlobEdge = 16;
+
         [ThreadStatic]
         private static float[]? s_blobPoints, s_blobTexels;
 
-        /// <summary>A soft ellipse (the volumes' blob picture in a colour: dense to two thirds of its radius, then fading to nothing).</summary>
+        [ThreadStatic]
+        private static uint[]? s_blobTints;
+
+        private static readonly ushort[] BlobIndices = BlobFan();
+
+        private static ushort[] BlobFan()
+        {
+            var fan = new ushort[BlobEdge * 3];
+            for (int k = 0; k < BlobEdge; k++)
+            {
+                (fan[(k * 3) + 1], fan[(k * 3) + 2]) = ((ushort)(k + 1), (ushort)(((k + 1) % BlobEdge) + 1));
+            }
+
+            return fan;
+        }
+
+        /// <summary>
+        /// The shadow blob's soft picture, an ellipse in a colour (dust, a glow). The one white picture, made before the first shot
+        /// (<see cref="SlingshotPhysicsVolumeArt.Warm"/>), its colour in its vertices: a picture of its own for each shade of a trail or of a
+        /// thing's dust would hold a phone's frame at the very moment of the shot until each is made.
+        /// </summary>
         internal static void SoftBlob(IPainter p, float cx, float cy, float rx, float ry, Rgba color, float alpha)
         {
-            const int segments = 16;
             if (alpha <= 0.004f || rx < 0.5f || ry < 0.5f)
             {
                 return;
             }
 
-            float[] points = s_blobPoints ??= new float[segments * 6];
-            float[] texels = s_blobTexels ??= new float[segments * 6];
-            for (int k = 0; k < segments; k++)
+            float[] points = s_blobPoints ??= new float[(BlobEdge + 1) * 2], texels = s_blobTexels ??= new float[(BlobEdge + 1) * 2];
+            uint[] tints = s_blobTints ??= new uint[BlobEdge + 1];
+            uint tint = ((uint)Math.Round(Math.Min(1f, alpha * color.A / 255f) * 255f) << 24) | ((uint)color.R << 16) | ((uint)color.G << 8) | color.B;
+            (points[0], points[1], texels[0], texels[1], tints[0]) = (cx, cy, 0.5f, 0.5f, tint);
+            for (int k = 1; k <= BlobEdge; k++)
             {
-                double a0 = k * 2.0 * Math.PI / segments, a1 = (k + 1) * 2.0 * Math.PI / segments;
-                float c0 = (float)Math.Cos(a0), s0 = (float)Math.Sin(a0), c1 = (float)Math.Cos(a1), s1 = (float)Math.Sin(a1);
-                int at = k * 6;
-                (points[at], points[at + 1], texels[at], texels[at + 1]) = (cx, cy, 0.5f, 0.5f);
-                (points[at + 2], points[at + 3], texels[at + 2], texels[at + 3]) = (cx + (rx * c0), cy + (ry * s0), 0.5f + (0.5f * c0), 0.5f + (0.5f * s0));
-                (points[at + 4], points[at + 5], texels[at + 4], texels[at + 5]) = (cx + (rx * c1), cy + (ry * s1), 0.5f + (0.5f * c1), 0.5f + (0.5f * s1));
+                double a = (k - 1) * 2.0 * Math.PI / BlobEdge;
+                float c = (float)Math.Cos(a), s = (float)Math.Sin(a);
+                (points[k * 2], points[(k * 2) + 1]) = (cx + (rx * c), cy + (ry * s));
+                (texels[k * 2], texels[(k * 2) + 1], tints[k]) = (0.5f + (0.5f * c), 0.5f + (0.5f * s), tint);
             }
 
-            VolumeTexture blob = SlingshotPhysicsMatcaps.Get(SlingshotPhysicsMatcaps.Blob(color.WithAlpha(1f)));
-            p.Triangles(MeshTexture.Made(blob.Key, blob.Width, blob.Height, blob.Render!), points, texels, 0, segments * 3, Math.Min(1f, alpha * color.A / 255f));
+            VolumeTexture blob = SlingshotPhysicsMatcaps.Get(SlingshotPhysicsMatcaps.Blob(Rgba.White));
+            p.Triangles(MeshTexture.Made(blob.Key, blob.Width, blob.Height, blob.Render!), points, texels, BlobIndices, 0, BlobEdge + 1, 0, BlobIndices.Length, 1f, null, tints);
             p.Mark(SlingshotPhysicsVolumeArt.ShadowSlot);
         }
-
 
         // ---- The colours ----
 
