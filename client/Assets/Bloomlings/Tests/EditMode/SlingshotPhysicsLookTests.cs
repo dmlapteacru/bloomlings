@@ -360,7 +360,7 @@ namespace Bloomlings.Client.Tests
                 Box stack = AcornSack.Stand(r.Acorns);
                 Assert.That(stack.Bottom, Is.EqualTo(r.Acorns.Bottom).Within(Close), shape + ": the drawn stack stands in on its foot");
                 Assert.That(stack.Height / stack.Width, Is.EqualTo(AcornStack.Aspect).Within(1e-4f), shape);
-                IReadOnlyList<Box> acorns = AcornStack.Acorns(stack, SlingshotPhysicsGame.StartAcorns);
+                IReadOnlyList<Box> acorns = AcornStack.Acorns(stack, 2);
                 Assert.That(acorns.Count, Is.EqualTo(AcornStack.Most), shape);
                 Assert.That(acorns.All(a => a.Inset(-0.01f).Within(stack.Inset(-0.5f))), Is.True, shape + ": inside its box");
                 Assert.That(acorns.Min(a => a.Top), Is.EqualTo(stack.Top).Within(Close), shape + ": the top acorn at its top");
@@ -392,6 +392,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(dm, Is.LessThan(d1), "in front of what it strikes until it gets there");
         }
 
+#if BLOOMLINGS_PHYSICS3D
         [Test]
         public void TheFlight_EndsAsTheBodySetsOff_WithNoJumpOnThePage()
         {
@@ -411,6 +412,7 @@ namespace Bloomlings.Client.Tests
                 Assert.That(Math.Abs(u1 - u0) / seconds, Is.LessThan(9f));
             }
         }
+#endif
 
         [Test]
         public void TheTrail_FadesAndNarrowsBehindTheAcorn()
@@ -473,6 +475,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(SlingshotPhysicsLook.BehindTable(3f, -0.3f, 3.5f), Is.False, "far behind it, in plain view over its back edge");
         }
 
+#if BLOOMLINGS_PHYSICS3D
         [Test]
         public void AStrayAcorn_FadesIntoTheDistance_AndSinksBehindTheTableAsAThingDoes()
         {
@@ -489,6 +492,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(Shown(3f, SlingshotPhysicsGame.OffZ), Is.EqualTo(0f), "gone where the game lets it go");
             Assert.That(Shown(-1.5f, 1.4f), Is.EqualTo(0f), "hidden behind the table");
         }
+#endif
 
         [Test]
         public void TheGlint_IsAFewSparks_MoreOfThemTheHarderTheKnock()

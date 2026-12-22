@@ -296,6 +296,14 @@ namespace Bloomlings.Playtest.Preview
                 ExpectWindow(app, p, Math.Max(0, bar.Steps - SlingshotPhysicsCheckpoints.Window));
                 Expect(Enumerable.Range(0, bar.Steps).All(k => SlingshotPhysicsCheckpoints.Reached(k, app.SlingshotPhysics.Game.Stage, false)), "every checkpoint before the chest reached, the chest next");
                 Expect(p.Slots.Contains("ui.minigame.chest") && !p.Slots.Contains("ui.minigame.reward"), "the chest at the bar's end, no reward card");
+
+                // Play again (a page of its own, so this one stays on the castle) keeps the acorns the player still has.
+                var again = new SlingshotPhysicsSession();
+                again.Game.AddAcorns(7);
+                int left = again.Game.Acorns;
+                again.Restart(app.Now);
+                Expect(again.Game.Acorns == left && again.Game.Stage == 0, "a new round keeps the acorns left of the one before");
+                again.Game.Dispose();
             });
 
             yield return new Fixture(375, "slingshot-physics-collapse", "Twig's Slingshot+: a big collapse on the last table mid-shot, the castle's wall coming down with what stood on it, and its combo popping over the table", (p, data) =>

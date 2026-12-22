@@ -7,6 +7,7 @@ using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Tools.SlingshotPhysics;
+using Jitter2.LinearMath;
 using NUnit.Framework;
 
 namespace Bloomlings.Client.Tests
@@ -1279,6 +1280,36 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void WhatStoodOnTheLastThingToBreak_FallsBeforeTheShotEnds()
+        {
+            // The review of 2026-12-22: what a break left without a foot had stood still for half a second, so when the shot's very
+            // last knock broke a jar, the shot ended in the same step and the slab over it was put to sleep in the air.
+            PhysicsPiece[] pieces = { P(PhysicsItemKind.Jar, Mid - 0.7f), P(PhysicsItemKind.Jar, Mid + 0.7f), P(PhysicsItemKind.Slab, Mid), P(PhysicsItemKind.Cup, 0.5f) };
+            using var whole = On(pieces);
+            Shoot(whole, On(whole, whole.Items.Last()));
+            for (int before = 1; before <= 3; before++)
+            {
+                using var game = On(pieces);
+                PhysicsItem jar = game.Items[0], slab = game.Items[2];
+                float stood = slab.Y;
+                game.AddAcorns(1);
+                (float u, float v) = On(game, game.Items.Last());
+                Assert.That(game.FireAt(u, v), Is.True);
+                while (game.Steps < whole.Steps - before)
+                {
+                    game.Advance(SlingshotPhysicsGame.Step / 4f);
+                }
+
+                Assert.That(game.Busy && slab.Y > stood - 0.01f, Is.True, "still standing " + before + " steps before the end");
+                game.Pop(jar);
+                game.RunShot();
+                Assert.That(game.Items, Has.No.Member(jar));
+                Assert.That(slab.Y, Is.LessThan(stood - 0.1f), "the slab came down, broken " + before + " steps before the end");
+                Assert.That(game.DropWhenWoken(1f), Is.LessThan(0.05f), "nothing hangs in the air");
+            }
+        }
+
+        [Test]
         public void NoShot_FreezesAPack_HalfWayOver()
         {
             // The review of 2026-12-21: a thing just past its balance topples slower than any speed that would do for calm, and
@@ -1658,6 +1689,41 @@ namespace Bloomlings.Client.Tests
             }
 
             return deepest;
+        }
+
+        [Test]
+        public void ATurnedThing_StruckOnTheSideThatFacesAway_GoesTheAcornsWay()
+        {
+            // The review of 2026-12-22: a crate left turned by a few degrees near an end shows a sliver of its outer side, which faces
+            // away from the acorn's way; the blow used to come out negative: the crate moved toward the acorn, and the acorn sped up.
+            foreach (float side in new[] { -1f, 1f })
+            {
+                int seen = 0;
+                for (float off = 0.4f; off < 0.62f; off += 0.005f)
+                {
+                    using var game = On(P(PhysicsItemKind.Crate, Mid + (side * 2.1f), -0.5f), P(PhysicsItemKind.Cup, Mid, 0.6f));
+                    PhysicsItem crate = game.Items[0];
+                    crate.Body.Orientation = JQuaternion.CreateRotationY(side * 6f * (float)Math.PI / 180f);
+                    (float u, float v, _) = PhysicsView.Project(crate.X + (side * off), crate.Y, crate.Z);
+                    if (game.ItemAt(u, v) is not { } at || at.Item != crate)
+                    {
+                        continue;
+                    }
+
+                    seen++;
+                    game.AddAcorns(1);
+                    game.FireAt(u, v);
+                    while (game.Strike is { Struck: false })
+                    {
+                        game.Advance(SlingshotPhysicsGame.Step * 1.0001f);
+                    }
+
+                    Assert.That(crate.Vz, Is.GreaterThan(1f), "struck at " + (side * off) + ", it goes into the scene");
+                    Assert.That(game.Acorn!.Speed, Is.LessThan(SlingshotPhysicsGame.StrikeSpeed), "and the acorn pays for it");
+                }
+
+                Assert.That(seen, Is.GreaterThan(20), "the crate's front and the sliver of its side were struck");
+            }
         }
 
         [Test]

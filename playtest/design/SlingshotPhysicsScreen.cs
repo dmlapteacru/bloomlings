@@ -109,11 +109,16 @@ namespace Bloomlings.Playtest.Design
             return true;
         }
 
-        /// <summary>A new round from the first table at the screen clock <paramref name="now"/> (after the chest's Play again).</summary>
+        /// <summary>
+        /// A new round from the first table at the screen clock <paramref name="now"/> (after the chest's Play again), with the acorns
+        /// left of the one before: they were won on levels.
+        /// </summary>
         public void Restart(float now)
         {
+            int left = Game.Acorns;
             Game.Dispose();
             Game = new SlingshotPhysicsGame();
+            Game.AddAcorns(left - SlingshotPhysicsGame.StartAcorns);
             Checkpoints = SlingshotPhysicsCheckpoints.Of(Game.Stages);
             WindUp.Reset();
             Sounded = 0;

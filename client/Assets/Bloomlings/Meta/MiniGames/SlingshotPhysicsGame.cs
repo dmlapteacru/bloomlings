@@ -891,9 +891,10 @@ namespace Bloomlings.Client.Meta.MiniGames
                 still &= item.StillSteps >= StepsOf(StillSeconds);
             }
 
-            if ((still && shot >= StepsOf(MinShotSeconds)) || (shot >= StepsOf(CapSeconds) && !AnyFaster(CapSpeed)) || shot >= StepsOf(LastSeconds))
+            bool last = shot >= StepsOf(LastSeconds);
+            if ((still && shot >= StepsOf(MinShotSeconds)) || (shot >= StepsOf(CapSeconds) && !AnyFaster(CapSpeed)) || last)
             {
-                EndShot();
+                EndShot(last);
             }
         }
 
@@ -927,7 +928,11 @@ namespace Bloomlings.Client.Meta.MiniGames
             return off && item.Body.IsActive && item.StillSteps < StepsOf(StillSeconds);
         }
 
-        private void EndShot()
+        /// <summary>
+        /// The shot is over: the table stands still until the next one. What its end takes off the table may have carried something:
+        /// that falls first, and the shot goes on, unless this is its <paramref name="last"/> step (<see cref="LastSeconds"/>).
+        /// </summary>
+        private void EndShot(bool last)
         {
             RemoveAcorn(true);
             Jolt(ends: true);
@@ -944,7 +949,11 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
             }
 
-            ApplyPending();
+            if (ApplyPending() && !last)
+            {
+                return;
+            }
+
             Freeze();
             Busy = false;
             _damage = false;
@@ -971,10 +980,12 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// The broken and fallen items leave the world, popping in place (they push nothing, the owner's word of 2026-12-14):
-        /// each wakes what touched it, so nothing hangs in the air where it stood.
+        /// each wakes what touched it, and that has to come to rest anew before the shot ends, so nothing hangs in the air where it
+        /// stood. True when something did touch what left.
         /// </summary>
-        private void ApplyPending()
+        private bool ApplyPending()
         {
+            bool loosened = false;
             foreach (PhysicsItem item in _pending)
             {
                 if (!_items.Remove(item))
@@ -990,12 +1001,30 @@ namespace Bloomlings.Client.Meta.MiniGames
                     {
                         other.SetActivationState(true);
                     }
+
+                    if (other.Tag is PhysicsItem neighbour && neighbour.Hp > 0)
+                    {
+                        neighbour.Unsettle();
+                        loosened = true;
+                    }
                 }
 
                 _world.Remove(body);
             }
 
             _pending.Clear();
+            return loosened;
+        }
+
+        /// <summary>
+        /// The tests' break of a thing in the middle of a shot, as a knock found in the last step would break it: it is gone at the
+        /// next step's end.
+        /// </summary>
+        internal void Pop(PhysicsItem item)
+        {
+            item.Hp = 0;
+            _hits.Add(HitOf(item, 0f, PhysicsBreakCause.Impact));
+            _pending.Add(item);
         }
 
         /// <summary>

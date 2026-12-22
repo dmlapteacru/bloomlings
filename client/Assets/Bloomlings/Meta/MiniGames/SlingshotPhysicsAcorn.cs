@@ -390,6 +390,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>From this share of its speed level into a thing on, the acorn has met it head on.</summary>
         private const float HeadOn = 0.5f;
 
+        /// <summary>A first blow with less than this share of the acorn's speed in the way its face points goes the acorn's own way instead.</summary>
+        private const float EdgeOn = 0.15f;
+
         /// <summary>The least the hardest stone throws the acorn back (a share of its speed).</summary>
         private const float HardBack = 0.14f;
 
@@ -432,6 +435,13 @@ namespace Bloomlings.Client.Meta.MiniGames
             JVector push = new JVector(-normal.X, 0f, -normal.Z), level = new JVector(v.X, 0f, v.Z);
             level = level.LengthSquared() > 1e-4f ? JVector.Normalize(level) : new JVector(0f, 0f, 1f);
             push = JVector.Normalize(push + (level * 0.35f));
+            if (first && JVector.Dot(rel, push) < EdgeOn * rel.Length())
+            {
+                // The side of a turned thing near an end, seen past its edge, faces away from the acorn's way: shoved along that, it
+                // would come back toward the acorn. The acorn takes it along its own way.
+                push = level;
+            }
+
             float speed = first ? Math.Max(hit, JVector.Dot(rel, push)) : hit;
             float onIt = speed * Share(AcornMass, its.Mass);
             if (speed >= TouchFrom)
