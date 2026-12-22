@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/bloomlings/content/rounds/redraw-2026-12-21')
+import os,sys; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 import numpy as np, json
 from clean import de00, lab, PAL
 # vectorised de2000

@@ -1,6 +1,6 @@
-import sys; sys.path[:0]=['/home/user/bloomlings/content/rounds/redraw-2026-12-21','.']
+import os,sys; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from view import *; import collections
-P=json.load(open('pal4.json'));out={};it=[];BR={43,50,60}
+P=json.load(open(H+'/pal4.json'));out={};it=[];BR={43,50,60}
 def fewer(rows,k):
     """At most k materials: again and again the colour that changes the picture least goes into its nearest one (its cells × the distance, more where it borders that colour: a detail would vanish)."""
     log=''
@@ -23,5 +23,5 @@ if __name__=='__main__':
         r=json.load(open(f))['rows'];old=len(set(''.join(o['rows']))-set('.#b'));new=len(set(''.join(r))-{'.'});k=max(9,min(10,old)) if n>9 else 9
         q,log=fewer(r,k);out[str(n)]=q;d[old,new,len(set(''.join(q))-{'.'})]+=1
         if log: it.append((r,P,f'{n} {new}')); it.append((q,P,f"{n} {len(set(''.join(q))-{'.'})}{log}"))
-    print(sorted(d.items()),len(it)//2);json.dump(out,open('main_rows.json','w'))
+    print(sorted(d.items()),len(it)//2);json.dump(out,open(H+'/main_rows.json','w'))
     for i in range(0,len(it),72): grid(it[i:i+72],12,160,f'fold{i//72}.png')

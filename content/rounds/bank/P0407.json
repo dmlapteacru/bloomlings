@@ -1,5 +1,29 @@
 {
  "picture": "P0407",
  "candidates": [],
- "rejected": []
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+shutters+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "Hard",
+    "t": null,
+    "attempts": 6,
+    "quick": 8,
+    "evaluated": 0,
+    "seconds": 55
+   },
+   "tried": 6,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 5,
+    "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+shutters+hidden|Hard": {
+   "offset": -6.01
+  }
+ }
 }

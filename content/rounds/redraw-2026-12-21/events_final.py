@@ -1,4 +1,4 @@
-import sys; sys.path[:0]=['/tmp/claude-0/s/053257380659/scratchpad/lv','/home/user/bloomlings/content/rounds/redraw-2026-12-21']
+import os,sys; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from shrink import *; from tune import tune; from multiprocessing import Pool
 SC=None
 FACES={'easter-3','easter-16','easter-28','easter-42'}  # small faces: these scenes keep the most cells
@@ -33,6 +33,6 @@ if __name__=='__main__':
             k=f"{o['set']}-{o['n']}"
             if o['set']!='main' and k not in out: r=json.load(open(f'{S}/out/{k}.json'));out[k]=dict(rows=r['rows'],pal=r['pal'],loss=0)
         for k,(pl,m,dr) in P.map(pal,[(k,v['rows'],v['pal']) for k,v in out.items()],chunksize=4): out[k].update(pal0=out[k]['pal'],pal=pl,de=round(float(m),1),drift=dr)
-    json.dump(out,open('events.json','w'),ensure_ascii=False)
+    json.dump(out,open(H+'/events.json','w'),ensure_ascii=False)
     import collections
     print(collections.Counter(int(v['de']) for v in out.values()),collections.Counter(v['drift'] for v in out.values()));print(sorted((v['de'],k) for k,v in out.items())[:12])

@@ -21,6 +21,13 @@
   }
  ],
  "tune": {
-  "Normal|canal|intro": {}
+  "Normal|canal|intro": {},
+  "Normal|shutters+links+latch|regular": {
+   "t": 0.43,
+   "cols": 4,
+   "offset": 0.92,
+   "quick": 0.65,
+   "at": "2026-12-22"
+  }
  }
 }

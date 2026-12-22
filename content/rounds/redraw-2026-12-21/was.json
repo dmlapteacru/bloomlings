@@ -726,7 +726,7 @@
   "stuck": 0.98
  },
  "101": {
-  "picture": "P0363",
+  "picture": "P0245",
   "cls": "Normal",
   "recipe": "canal",
   "intro": "canal",
@@ -745,7 +745,8 @@
   "channelKind": null,
   "greedyLoses": false,
   "forced": 0.09,
-  "stuck": 0.34
+  "stuck": 0.34,
+  "swapped": true
  },
  "102": {
   "picture": "P1018",
@@ -1078,7 +1079,7 @@
   "stuck": 1.53
  },
  "137": {
-  "picture": "P0245",
+  "picture": "P0363",
   "cls": "Normal",
   "recipe": "shutters+links+latch",
   "intro": null,
@@ -1097,7 +1098,8 @@
   "channelKind": null,
   "greedyLoses": true,
   "forced": 0.16,
-  "stuck": 1.27
+  "stuck": 1.27,
+  "swapped": true
  },
  "140": {
   "picture": "P0399",
@@ -1342,7 +1344,7 @@
   "stuck": 1.51
  },
  "167": {
-  "picture": "P0368",
+  "picture": "P1004",
   "cls": "Normal",
   "recipe": "canal+links",
   "intro": null,
@@ -1361,10 +1363,11 @@
   "channelKind": null,
   "greedyLoses": false,
   "forced": 0.11,
-  "stuck": 1.22
+  "stuck": 1.22,
+  "swapped": true
  },
  "168": {
-  "picture": "P1004",
+  "picture": "P0368",
   "cls": "Normal",
   "recipe": "links+cells",
   "intro": null,
@@ -1383,7 +1386,8 @@
   "channelKind": null,
   "greedyLoses": true,
   "forced": 0.22,
-  "stuck": 1.19
+  "stuck": 1.19,
+  "swapped": true
  },
  "171": {
   "picture": "P1016",
@@ -1430,7 +1434,7 @@
   "stuck": 1.09
  },
  "174": {
-  "picture": "P0323",
+  "picture": "P0968",
   "cls": "Normal",
   "recipe": "canal+links",
   "intro": null,
@@ -1449,7 +1453,8 @@
   "channelKind": null,
   "greedyLoses": false,
   "forced": 0.05,
-  "stuck": 1.52
+  "stuck": 1.52,
+  "swapped": true
  },
  "178": {
   "picture": "P1015",
@@ -1540,7 +1545,7 @@
   "stuck": 1.73
  },
  "187": {
-  "picture": "P0968",
+  "picture": "P0323",
   "cls": "Normal",
   "recipe": "latch+links+hidden",
   "intro": null,
@@ -1559,7 +1564,8 @@
   "channelKind": null,
   "greedyLoses": false,
   "forced": 0.19,
-  "stuck": 1.65
+  "stuck": 1.65,
+  "swapped": true
  },
  "189": {
   "picture": "P0935",
@@ -1672,7 +1678,7 @@
   "stuck": 0.09
  },
  "204": {
-  "picture": "P0382",
+  "picture": "P0978",
   "cls": "Normal",
   "recipe": "links+hidden",
   "intro": null,
@@ -1691,7 +1697,8 @@
   "channelKind": null,
   "greedyLoses": true,
   "forced": 0.31,
-  "stuck": 1.78
+  "stuck": 1.78,
+  "swapped": true
  },
  "205": {
   "picture": "P0339",
@@ -1958,7 +1965,7 @@
   "stuck": 1.31
  },
  "227": {
-  "picture": "P0988",
+  "picture": "P0887",
   "cls": "Normal",
   "recipe": "shutters+cells",
   "intro": null,
@@ -1977,10 +1984,11 @@
   "channelKind": null,
   "greedyLoses": true,
   "forced": 0.08,
-  "stuck": 1.6
+  "stuck": 1.6,
+  "swapped": true
  },
  "228": {
-  "picture": "P0978",
+  "picture": "P0382",
   "cls": "Normal",
   "recipe": "canal+links",
   "intro": null,
@@ -1999,7 +2007,8 @@
   "channelKind": null,
   "greedyLoses": false,
   "forced": 0.1,
-  "stuck": 1.63
+  "stuck": 1.63,
+  "swapped": true
  },
  "229": {
   "picture": "P1129",
@@ -2134,7 +2143,7 @@
   "stuck": 1.71
  },
  "240": {
-  "picture": "P0887",
+  "picture": "P0988",
   "cls": "Super Hard",
   "recipe": "links+canal+shutters",
   "intro": null,
@@ -2153,7 +2162,8 @@
   "channelKind": "better",
   "greedyLoses": true,
   "forced": 0.25,
-  "stuck": 1.56
+  "stuck": 1.56,
+  "swapped": true
  },
  "241": {
   "picture": "P1006",
