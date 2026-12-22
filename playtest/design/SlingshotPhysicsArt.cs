@@ -184,7 +184,8 @@ namespace Bloomlings.Playtest.Design
             for (int i = 0; i < s_pieces.Count; i++)
             {
                 DebrisPiece piece = s_pieces[i];
-                if (piece.Alpha <= 0.01f)
+                // What is cut from the thing itself (shards: false) brings its own pieces and what was in it: only dust, sparkles and a ring here.
+                if (piece.Alpha <= 0.01f || (!shards && (piece.Shape == DebrisShape.Chunk || piece.Shape == DebrisShape.Droplet)))
                 {
                     continue;
                 }

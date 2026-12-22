@@ -217,7 +217,7 @@ namespace Bloomlings.Playtest.Design
                 var items = new List<VolumeItem>(game.Items.Count);
                 foreach (PhysicsItem item in game.Items)
                 {
-                    items.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, design: SlingshotPhysicsSkins.Design(item.Kind, item.Id), id: item.Id));
+                    items.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, design: s.Breaks.Design(game, item), id: item.Id));
                 }
 
                 SlingshotPhysicsVolumeArt.Warm(p, items);
@@ -230,9 +230,9 @@ namespace Bloomlings.Playtest.Design
                 var all = new List<VolumeItem>();
                 foreach (PhysicsStage stage in game.Stages)
                 {
-                    foreach (PhysicsPiece piece in stage.Pieces)
+                    foreach (PhysicsPlacement piece in stage.Placements)
                     {
-                        all.Add(new VolumeItem(piece.Kind, 0f, 0f, 0f, PhysicsRotation.Identity, piece.Span, id: all.Count));
+                        all.Add(new VolumeItem(piece.Kind, 0f, 0f, 0f, PhysicsRotation.Identity, piece.Span, design: SlingshotPhysicsBreaks.Design(piece, all.Count, stage.Placements), id: all.Count));
                     }
                 }
 
@@ -761,7 +761,7 @@ namespace Bloomlings.Playtest.Design
 
                 float flash = item.HitAt >= 0f ? Math.Max(0f, 1f - ((game.Time - item.HitAt) / SlingshotLook.FlashSeconds)) : 0f;
                 int damage = item.Spec.Breakable ? item.Spec.Hits - item.Hp : 0;
-                int design = SlingshotPhysicsSkins.Design(item.Kind, item.Id);
+                int design = s.Breaks.Design(game, item);
                 renderer.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, damage, item.Struck, flash, alpha, design, item.Id, item.Moving));
             }
 

@@ -165,6 +165,9 @@ namespace Bloomlings.Playtest.Design
                     foreach (VolumeItem item in copy)
                     {
                         VolumeForms.Of(Look, item.With(damage, damage, 0f));
+
+                        // The table's things by the look each piece wears, and what one breaks into (SlingshotFormsTable).
+                        SlingshotFormsTable.Prepare(Look, item, damage);
                     }
                 }
             });
@@ -473,559 +476,48 @@ namespace Bloomlings.Playtest.Design
             _ => "ui.minigame.boulder",
         };
 
-        // ---- The palette (tokens and their mixes, as the 2D sheet's) ----
-        private static readonly Rgba Porcelain = Rgba.White.Mix(C.CreamTop, 0.25f);
+        // ---- The palette (tokens and their mixes) ----
         internal static readonly Rgba Jam = C.LotusFill.Mix(C.BadgeHard, 0.3f);
-        internal static readonly Rgba JamGlass = C.FxGlass.Mix(C.LotusTip, 0.35f);
         internal static readonly Rgba Gingham = C.BadgeHard.Mix(C.LotusFill, 0.35f);
-        private static readonly Rgba DewGlass = C.FxGlass.Mix(C.StateLink2, 0.4f);
-        private static readonly Rgba Dew = C.StateLink2.Mix(C.ButtonBlue, 0.4f);
-        private static readonly Rgba VaseGlaze = C.LotusTip.Mix(Rgba.White, 0.25f);
-        private static readonly Rgba Clay = C.ButtonOrange.Mix(C.BadgeHard, 0.45f).Mix(C.WoodMid, 0.2f);
-        private static readonly Rgba Soil = C.WoodDark.Darken(0.35f);
-        private static readonly Rgba Amber = C.ButtonOrange.Mix(C.WoodDarkTop, 0.35f);
-        // The honey's drips: a deep translucent amber with their own highlight (never a pale yellow stick).
-        private static readonly Rgba Honey = C.MedalGold.Mix(C.ButtonOrange, 0.3f);
-        private static readonly Rgba Rope = C.WoodLight.Mix(C.ButtonOrange, 0.2f);
-        private static readonly Rgba Tin = C.MedalSilver;
-        private static readonly Rgba CanBlue = C.ButtonBlue;
-        private static readonly Rgba Moss = C.StoneMoss.Mix(C.FoliageDeep, 0.15f);
         private static readonly Rgba WoodFront = C.WoodEdge;
-        private static readonly Rgba Tea = C.WoodGrain.Mix(C.ButtonOrange, 0.25f);
 
-        // ---- Unit shapes (x, y pairs) ----
-        private static readonly float[] Circle = Round(16, 1f, 1f);
-        private static readonly float[] Oval = Round(16, 1f, 0.62f);
-        private static readonly float[] Flower = Petals(5, 40);
-        private static readonly float[] LeafShape = Leaf(14);
-        private static readonly float[] DropShape = Drop(20);
-        private static readonly float[] Label = RoundRect(1.6f, 1f, 0.28f);
-
-        private static float[] Round(int count, float rx, float ry)
+        private sealed class Recipes : IVolumeLook, IVolumeForms, IVolumeBreaks
         {
-            var points = new float[count * 2];
-            for (int i = 0; i < count; i++)
-            {
-                double a = i * 2.0 * Math.PI / count;
-                points[i * 2] = rx * (float)Math.Cos(a);
-                points[(i * 2) + 1] = ry * (float)Math.Sin(a);
-            }
-
-            return points;
-        }
-
-        private static float[] Petals(int petals, int count)
-        {
-            var points = new float[count * 2];
-            for (int i = 0; i < count; i++)
-            {
-                double a = (i * 2.0 * Math.PI / count) + (Math.PI / 2.0);
-                float r = 0.5f + (0.5f * (float)Math.Abs(Math.Cos(petals * 0.5 * (a - (Math.PI / 2.0)))));
-                points[i * 2] = r * (float)Math.Cos(a);
-                points[(i * 2) + 1] = r * (float)Math.Sin(a);
-            }
-
-            return points;
-        }
-
-        private static float[] Leaf(int count)
-        {
-            var points = new float[count * 2];
-            int half = count / 2;
-            for (int i = 0; i < count; i++)
-            {
-                bool upper = i < half;
-                float t = upper ? i / (float)half : (i - half) / (float)half;
-                float x = upper ? -1f + (2f * t) : 1f - (2f * t);
-                float y = 0.42f * (float)Math.Sqrt(Math.Max(0f, 1f - (x * x))) * (upper ? 1f : -1f);
-                points[i * 2] = x;
-                points[(i * 2) + 1] = y;
-            }
-
-            return points;
-        }
-
-        private static float[] Drop(int count)
-        {
-            var points = new float[count * 2];
-            for (int i = 0; i < count; i++)
-            {
-                double t = i * 2.0 * Math.PI / count;
-                points[i * 2] = 0.8f * (float)(Math.Sin(t) * Math.Sin(t / 2.0));
-                points[(i * 2) + 1] = -(float)Math.Cos(t);
-            }
-
-            return points;
-        }
-
-        private static float[] RoundRect(float width, float height, float radius)
-        {
-            var points = new float[16 * 2];
-            float hw = (width / 2f) - radius, hh = (height / 2f) - radius;
-            int at = 0;
-            for (int corner = 0; corner < 4; corner++)
-            {
-                float cx = corner == 0 || corner == 3 ? hw : -hw, cy = corner < 2 ? hh : -hh;
-                for (int i = 0; i < 4; i++)
-                {
-                    double a = (corner * Math.PI / 2.0) + (i * Math.PI / 6.0);
-                    points[at++] = cx + (radius * (float)Math.Cos(a));
-                    points[at++] = cy + (radius * (float)Math.Sin(a));
-                }
-            }
-
-            return points;
-        }
-
-        private sealed class Recipes : IVolumeLook, IVolumePictures, IVolumeForms
-        {
-
             // The soft shadows: a warm, saturated darkening (the owner's reference), at most 0.38 dark.
             public Rgba Shadow => C.MinigameShadow.WithAlpha(0.38f);
 
-            /// <summary>Which kinds are whole forms, each artist's in a file of his own; a kind in neither is drawn from its solids below.</summary>
-            public long FormKey(in VolumeItem item)
-            {
-                // The table's things (SlingshotFormsTable).
-                if (SlingshotFormsTable.Draws(item.Kind))
-                {
-                    return SlingshotFormsTable.Key(item);
-                }
+            /// <summary>What a thing is inside when it breaks: the table's things (<see cref="SlingshotFormsTable"/>).</summary>
+            public VolumeBreak Break(in VolumeItem item) => SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Break(item) : default;
 
-                // The yard's things and the acorn (SlingshotFormsYard).
-                long yard = SlingshotFormsYard.Key(item);
-                if (yard >= 0)
-                {
-                    return yard;
-                }
-
-                return -1;
-            }
+            /// <summary>Every kind is a whole form: the laid table's things and the yard's (with the acorn), each in a file of its own.</summary>
+            public long FormKey(in VolumeItem item) => SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Key(item) : SlingshotFormsYard.Key(item);
 
             public void Form(VolumeModelBuilder m, in VolumeItem item)
             {
-                // The table's things (SlingshotFormsTable).
                 if (SlingshotFormsTable.Draws(item.Kind))
                 {
                     SlingshotFormsTable.Build(m, item);
-                    return;
                 }
-
-                // The yard's things and the acorn (SlingshotFormsYard).
-                if (SlingshotFormsYard.Key(item) >= 0)
+                else
                 {
                     SlingshotFormsYard.Form(m, item);
                 }
             }
 
-            public VolumePictures Pictures(in VolumeItem item, int part)
-            {
-                if (item.Kind != PhysicsItemKind.Jar)
-                {
-                    return default;
-                }
-
-                return SlingshotPhysicsSkins.JarPictures(item.Design, part);
-            }
-
-            public VolumeSkin Skin(in VolumeItem item, int part)
-            {
-                switch (item.Kind)
-                {
-                    case PhysicsItemKind.Jar:
-                    {
-                        return SlingshotPhysicsSkins.JarSkin(item.Design, part);
-                    }
-
-                    case PhysicsItemKind.Bottle:
-                        return part == 0 ? VolumeSkin.Of(VolumeFamily.ClearGlass, DewGlass) : VolumeSkin.Of(VolumeFamily.ClearGlass, DewGlass, C.WoodMid, round: 0.1f);
-                    case PhysicsItemKind.Cup:
-                        return VolumeSkin.Of(VolumeFamily.Porcelain, Porcelain, Porcelain, Porcelain, round: part == 0 ? 0.1f : 0.4f);
-                    case PhysicsItemKind.Plate:
-                        return VolumeSkin.Of(VolumeFamily.Porcelain, Porcelain, round: 0.45f);
-                    case PhysicsItemKind.Vase:
-                        return VolumeSkin.Of(VolumeFamily.Porcelain, VaseGlaze, round: 0.12f);
-                    case PhysicsItemKind.Apple:
-                        return VolumeSkin.Of(VolumeFamily.Fruit, C.BadgeHard, detail: "fruit");
-                    case PhysicsItemKind.Pot:
-                        return VolumeSkin.Of(VolumeFamily.Clay, Clay, Clay, Clay, detail: "pores", round: 0.1f);
-                    case PhysicsItemKind.HoneyPot:
-                        // Satin glazed clay (it cracks at two hits, never the glossy things that pop): a soft sheen, its pores.
-                        return VolumeSkin.Of(VolumeFamily.Glaze, Amber, detail: "pores");
-                    case PhysicsItemKind.Can:
-                        return VolumeSkin.Of(VolumeFamily.Metal, Tin, Tin.Lighten(0.1f), Tin, round: 0.1f);
-                    case PhysicsItemKind.WateringCan:
-                        return VolumeSkin.Of(VolumeFamily.Lacquer, CanBlue, CanBlue.Lighten(0.12f), CanBlue, round: part == 1 ? 0.4f : 0.12f);
-                    default:
-                        // The yard's things are whole forms (SlingshotFormsYard): only what asks a solid's colour asks this.
-                        return VolumeSkin.Of(VolumeFamily.Wood, C.WoodEdge, C.WoodLight, C.WoodDark);
-                }
-            }
+            /// <summary>Only what asks a solid's own colour asks this: the items are whole forms.</summary>
+            public VolumeSkin Skin(in VolumeItem item, int part) => SlingshotFormsTable.Draws(item.Kind)
+                ? VolumeSkin.Of(VolumeFamily.Porcelain, C.CreamTop)
+                : VolumeSkin.Of(VolumeFamily.Wood, C.WoodEdge, C.WoodLight, C.WoodDark);
 
             public void Decorate(VolumeBrush b, in VolumeItem item, int part, VolumeLayer layer)
             {
-                bool cracked = item.Damage > 0;
-                switch (item.Kind)
-                {
-                    case PhysicsItemKind.Jar:
-                        if (layer == VolumeLayer.Surface)
-                        {
-                            if (part == 0)
-                            {
-                                JarBody(b, item.Design);
-                            }
-                            else
-                            {
-                                JarLid(b, item.Design);
-                            }
-                        }
-
-                        break;
-                    case PhysicsItemKind.Bottle:
-                        if (layer == VolumeLayer.Surface)
-                        {
-                            Bottle(b, part);
-                        }
-
-                        break;
-                    case PhysicsItemKind.Cup:
-                        Cup(b, part, layer);
-                        break;
-                    case PhysicsItemKind.Plate:
-                        if (layer == VolumeLayer.Surface)
-                        {
-                            Plate(b);
-                        }
-
-                        break;
-                    case PhysicsItemKind.Vase:
-                        Vase(b, part, layer);
-                        break;
-                    case PhysicsItemKind.Apple:
-                        Apple(b, layer);
-                        break;
-                    case PhysicsItemKind.Pot:
-                        Pot(b, part, layer, cracked);
-                        break;
-                    case PhysicsItemKind.HoneyPot:
-                        HoneyPot(b, part, layer, cracked);
-                        break;
-                    case PhysicsItemKind.Can:
-                        if (layer == VolumeLayer.Surface)
-                        {
-                            Can(b, item.Struck);
-                        }
-
-                        break;
-                    case PhysicsItemKind.WateringCan:
-                        WateringCan(b, part, layer, item.Struck);
-                        break;
-                }
             }
 
             public void DecorateSolid(VolumeBrush b, int tag, VolumeLayer layer)
             {
-                if (layer != VolumeLayer.Surface)
-                {
-                    return;
-                }
-
-                if (tag == TableTop)
+                if (layer == VolumeLayer.Surface && tag == TableTop)
                 {
                     TableBoards(b);
-                }
-            }
-
-            // ---- Glass, porcelain, fruit ----
-
-            private void JarBody(VolumeBrush b, int design)
-            {
-                float h = b.Height / 2f, r = b.Radius(0f);
-                Rgba jam = SlingshotPhysicsSkins.Jam(design), glass = SlingshotPhysicsSkins.Glass(design);
-
-                // The jam's top under the lid a little lighter through the glass, its meniscus a soft raised line.
-                b.Band(h - (b.Height * 0.12f), h + 0.01f, SlingshotPhysicsMatcaps.Tone(jam, 1.08f, -0.12f), VolumeFamily.Glass);
-                b.Band(h - (b.Height * 0.135f), h - (b.Height * 0.11f), SlingshotPhysicsMatcaps.Tone(jam, 1.15f, -0.12f), VolumeFamily.Glass, 0.01f);
-                if (b.Pictures.Side < 0)
-                {
-                    float y = -h + (b.Height * 0.44f);
-                    b.Sticker(VolumeBrush.Front, y, Label, Label.Length / 2, r * 0.5f, 0f, C.CreamTop, VolumeFamily.Matte, 0.025f);
-                    b.Sticker(VolumeBrush.Front, y, Flower, Flower.Length / 2, r * 0.22f, 0f, C.LotusFill, VolumeFamily.Matte, 0.02f);
-                    b.Sticker(VolumeBrush.Front, y, Circle, Circle.Length / 2, r * 0.07f, 0f, C.GardenFlowerCenter, VolumeFamily.Matte, 0.02f);
-                }
-            }
-
-            private void JarLid(VolumeBrush b, int design)
-            {
-                float h = b.Height / 2f, r = b.Radius(0f);
-                Rgba rim = SlingshotPhysicsSkins.Rim(design);
-
-                // The lid's skirt: a bead round its foot.
-                b.Band(-h, -h + (b.Height * 0.28f), SlingshotPhysicsMatcaps.Tone(rim, 0.95f), VolumeFamily.Satin, 0.02f);
-                if (SlingshotPhysicsSkins.Owners(design))
-                {
-                    return;
-                }
-
-                Rgba check = Rgba.White.WithAlpha(0.5f);
-                const int stripes = 10;
-                float step = 2f * (float)Math.PI / stripes;
-                for (int k = 0; k < stripes; k++)
-                {
-                    b.Band(-h, h, k * step, (k + 0.45f) * step, check, VolumeFamily.Satin);
-                }
-            }
-
-            private void Bottle(VolumeBrush b, int part)
-            {
-                float h = b.Height / 2f, r = b.Radius(0f);
-                if (part == 0)
-                {
-                    b.Band(-h - 0.01f, -h + (b.Height * 0.38f), Dew, VolumeFamily.Glass);
-                    b.Band(-h + (b.Height * 0.36f), -h + (b.Height * 0.4f), SlingshotPhysicsMatcaps.Tone(Dew, 1.25f, -0.25f), VolumeFamily.ClearGlass, 0.012f);
-                    float y = h - (b.Height * 0.38f);
-                    b.Sticker(VolumeBrush.Front, y, Label, Label.Length / 2, r * 0.62f, 0f, C.CreamTop, VolumeFamily.Matte, 0.02f);
-                    b.Sticker(VolumeBrush.Front, y, DropShape, DropShape.Length / 2, r * 0.26f, 0f, C.ButtonBlue, VolumeFamily.Lacquer, 0.03f);
-                    return;
-                }
-
-                b.Band(h - (b.Height * 0.3f), h + 0.01f, C.WoodMid, VolumeFamily.Wood, 0.015f);
-                b.Band(h - (b.Height * 0.4f), h - (b.Height * 0.3f), SlingshotPhysicsMatcaps.Tone(DewGlass, 1.1f, -0.1f), VolumeFamily.ClearGlass, 0.012f);
-                b.CapRing(true, r * 0.55f, 0.016f, SlingshotPhysicsMatcaps.Tone(C.WoodMid, 0.8f, 0.1f), VolumeFamily.Wood);
-            }
-
-            private void Cup(VolumeBrush b, int part, VolumeLayer layer)
-            {
-                float h = b.Height / 2f, r = b.Radius(h);
-                if (part != 0 || layer != VolumeLayer.Surface)
-                {
-                    return;
-                }
-
-                b.CapDisc(true, 0f, 0f, r * 0.86f, SlingshotPhysicsMatcaps.Tone(Tea, 0.8f, 0.12f), VolumeFamily.Glaze);
-                b.CapRing(true, r * 0.86f, 0.022f, SlingshotPhysicsMatcaps.Tone(Porcelain, 0.82f, 0.04f), VolumeFamily.Porcelain, -1f);
-                b.Band(h - (b.Height * 0.16f), h - (b.Height * 0.04f), C.LotusFill, VolumeFamily.Porcelain);
-                b.Sticker(VolumeBrush.Front, -h * 0.15f, Flower, Flower.Length / 2, 0.09f, 0f, C.LotusFill, VolumeFamily.Porcelain);
-                b.Sticker(VolumeBrush.Front, -h * 0.15f, Circle, Circle.Length / 2, 0.028f, 0f, C.GardenFlowerCenter, VolumeFamily.Porcelain);
-            }
-
-            private void Plate(VolumeBrush b)
-            {
-                float r = b.Radius(0f);
-                b.CapDisc(true, 0f, 0f, r * 0.9f, C.GardenLeaf3, VolumeFamily.Porcelain);
-                b.CapDisc(true, 0f, 0f, r * 0.74f, Porcelain, VolumeFamily.Porcelain);
-                b.CapRing(true, r * 0.52f, 0.03f, SlingshotPhysicsMatcaps.Tone(Porcelain, 0.86f), VolumeFamily.Porcelain, -1f);
-                for (int i = 0; i < 10; i++)
-                {
-                    float a = i * 2f * (float)Math.PI / 10f;
-                    b.Cap(true, LeafShape, LeafShape.Length / 2, r * 0.82f * (float)Math.Cos(a), r * 0.82f * (float)Math.Sin(a), r * 0.1f, a + ((float)Math.PI / 2f), (i & 1) == 0 ? C.GardenLeaf1 : C.GardenLeaf2, VolumeFamily.Porcelain);
-                }
-            }
-
-            private void Vase(VolumeBrush b, int part, VolumeLayer layer)
-            {
-                float h = b.Height / 2f, r = b.Radius(h);
-                bool mouthSeen = b.Visible(3);
-                if (part == 1 && b.Upright > -0.9f && layer != VolumeLayer.Surface && (layer == VolumeLayer.Front) == mouthSeen)
-                {
-                    Daisy(b, 0f, h, 0f, 0.07f, h + 0.3f, 0.09f);
-                }
-
-                if (layer != VolumeLayer.Surface)
-                {
-                    return;
-                }
-
-                if (part == 0)
-                {
-                    b.Band(-h + (b.Height * 0.06f), -h + (b.Height * 0.12f), C.LotusFill, VolumeFamily.Porcelain);
-                    b.Band(h - (b.Height * 0.1f), h, C.LotusFill, VolumeFamily.Porcelain);
-                    b.Sticker(VolumeBrush.Front, 0f, Flower, Flower.Length / 2, 0.1f, 0f, Rgba.White, VolumeFamily.Porcelain);
-                    b.Sticker(VolumeBrush.Front, 0f, Circle, Circle.Length / 2, 0.03f, 0f, C.GardenFlowerCenter, VolumeFamily.Porcelain);
-                    return;
-                }
-
-                b.Band(h - (b.Height * 0.3f), h + 0.01f, C.LotusLine, VolumeFamily.Porcelain);
-                b.CapDisc(true, 0f, 0f, r * 0.62f, SlingshotPhysicsMatcaps.Tone(C.LotusLine, 0.45f, 0.1f), VolumeFamily.Matte);
-            }
-
-            private void Daisy(VolumeBrush b, float x, float y, float z, float lean, float top, float size)
-            {
-                b.Line(x, y, z, x + lean, top, z, 0.035f, C.GardenLeaf1, VolumeFamily.Moss);
-                b.Billboard(x + (lean * 0.45f) + 0.05f, y + ((top - y) * 0.45f), z, LeafShape, LeafShape.Length / 2, 0.075f, 0.5f, C.GardenLeaf2, fold: true);
-                b.Billboard(x + lean, top, z, Flower, Flower.Length / 2, size, 0f, Rgba.White, mat: VolumeFamily.Matte);
-                b.Billboard(x + lean, top, z, Circle, Circle.Length / 2, size * 0.32f, 0f, C.GardenFlowerCenter, mat: VolumeFamily.Satin);
-            }
-
-            private void Apple(VolumeBrush b, VolumeLayer layer)
-            {
-                float r = b.Height / 2f;
-                bool topSeen = b.Facing(0f, 1f, 0f) || b.Upright > 0.3f;
-                if (layer != VolumeLayer.Surface && (layer == VolumeLayer.Front) == topSeen)
-                {
-                    b.Line(0f, r * 0.9f, 0f, r * 0.12f, r + 0.13f, 0f, 0.038f, C.WoodDark, VolumeFamily.Wood);
-                    b.Billboard(r * 0.32f, r + 0.07f, 0f, LeafShape, LeafShape.Length / 2, 0.11f, 0.35f, C.GardenLeaf1, fold: true);
-                }
-            }
-
-            // ---- Clay and wood ----
-
-            private void Pot(VolumeBrush b, int part, VolumeLayer layer, bool cracked)
-            {
-                float h = b.Height / 2f, r = b.Radius(h);
-                if (part == 1 && b.Upright > -0.9f && layer != VolumeLayer.Surface && (layer == VolumeLayer.Front) == b.Visible(3))
-                {
-                    Sprout(b, 0f, h, 0f, h + 0.24f);
-                }
-
-                if (layer != VolumeLayer.Surface)
-                {
-                    return;
-                }
-
-                if (part == 0)
-                {
-                    if (cracked)
-                    {
-                        SideCrack(b, h, -h * 0.55f, Clay);
-                    }
-
-                    return;
-                }
-
-                b.CapDisc(true, 0f, 0f, r * 0.84f, Soil, VolumeFamily.Matte, 0.04f, -0.7f);
-                b.CapDisc(true, r * 0.25f, r * 0.2f, r * 0.08f, SlingshotPhysicsMatcaps.Tone(Soil, 1.4f), VolumeFamily.Matte, 0.08f);
-            }
-
-            private void Sprout(VolumeBrush b, float x, float y, float z, float top)
-            {
-                b.Line(x, y, z, x, top, z, 0.034f, C.GardenLeaf2, VolumeFamily.Moss);
-                b.Billboard(x - 0.085f, top + 0.035f, z, LeafShape, LeafShape.Length / 2, 0.1f, -0.45f, C.GardenLeaf1, fold: true);
-                b.Billboard(x + 0.085f, top + 0.065f, z, LeafShape, LeafShape.Length / 2, 0.1f, 0.45f, C.GardenLeaf2, fold: true);
-            }
-
-            /// <summary>
-            /// A crack down a round part's front from <paramref name="y0"/> to <paramref name="y1"/>: a random walk seeded by the
-            /// piece (<see cref="VolumeBrush.CrackWalk"/>; along the staves on wood, <paramref name="turns"/> small), its width
-            /// tapering from 0.03 to 0.008 cells, engraved in the surface's own hue: a lit lip on its lower right, a dark core.
-            /// </summary>
-            private void SideCrack(VolumeBrush b, float y0, float y1, Rgba surface, float turns = 1f)
-            {
-                float r = Math.Max(0.05f, b.Radius((y0 + y1) / 2f)), a = VolumeBrush.Front - 0.1f + (0.12f * ((b.Seed * 7 % 5) - 2) / 2f);
-                int n = VolumeBrush.CrackWalk(a * r, y0, (a + (0.15f * turns)) * r, y1, b.Seed * 31 + 5, _crackPath, 6, turns);
-                int m = VolumeBrush.CrackWalk(_crackPath[(n / 2) * 2], _crackPath[((n / 2) * 2) + 1], _crackPath[(n / 2) * 2] + (0.14f * (b.Seed % 2 == 0 ? 1f : -1f)), _crackPath[((n / 2) * 2) + 1] + ((y1 - y0) * 0.25f), b.Seed * 31 + 9, _branchPath, 3, turns);
-                Rgba lip = SlingshotPhysicsMatcaps.Tone(surface, 1.15f, -0.04f).WithAlpha(0.75f), core = SlingshotPhysicsMatcaps.Tone(surface, 0.6f, 0.08f);
-                for (int pass = 0; pass < 2; pass++)
-                {
-                    for (int k = 0; k < 2; k++)
-                    {
-                        float[] path = k == 0 ? _crackPath : _branchPath;
-                        int count = k == 0 ? n : m;
-                        for (int i = 0; i + 1 < count; i++)
-                        {
-                            float w = k == 0 ? 0.03f - (0.022f * i / (count - 1)) : 0.012f - (0.004f * i / count);
-                            float o = pass == 0 ? w * 0.6f : 0f;
-                            b.SideLine((path[i * 2] + o) / r, path[(i * 2) + 1] - o, (path[(i + 1) * 2] + o) / r, path[((i + 1) * 2) + 1] - o, pass == 0 ? w * 0.45f : w, pass == 0 ? lip : core, bead: pass == 0);
-                        }
-                    }
-                }
-            }
-
-            private readonly float[] _crackPath = new float[32], _branchPath = new float[32];
-
-            private void HoneyPot(VolumeBrush b, int part, VolumeLayer layer, bool cracked)
-            {
-                float h = b.Height / 2f, r = b.Radius(0f);
-                if (layer != VolumeLayer.Surface)
-                {
-                    return;
-                }
-
-                if (part == 0)
-                {
-                    // Honey run down from under the lid, a rope round the belly.
-                    b.Band(h * 0.45f, h + 0.01f, Honey, VolumeFamily.Honey, 0.02f);
-                    for (int i = 0; i < 5; i++)
-                    {
-                        float a = VolumeBrush.Front + ((i - 2) * 0.42f), low = h * (0.1f - (0.22f * ((i * 7) % 3)));
-                        b.SideLine(a, h * 0.5f, a, low, 0.08f, Honey, VolumeFamily.Honey);
-                        b.Sticker(a, low, Circle, Circle.Length / 2, 0.05f, 0f, Honey, VolumeFamily.Honey);
-                    }
-
-                    b.Band((-h * 0.45f) - 0.03f, (-h * 0.45f) + 0.03f, Rope, VolumeFamily.Wool, 0.02f);
-                    if (cracked)
-                    {
-                        SideCrack(b, h * 0.4f, -h * 0.8f, Amber);
-                    }
-
-                    return;
-                }
-
-                b.Band(-h, -h * 0.1f, SlingshotPhysicsMatcaps.Tone(Amber, 0.86f, 0.06f), VolumeFamily.Glaze);
-                b.CapRing(true, r * 0.8f, 0.02f, SlingshotPhysicsMatcaps.Tone(Amber, 0.8f, 0.08f), VolumeFamily.Glaze);
-                b.CapDisc(true, 0f, 0f, r * 0.3f, SlingshotPhysicsMatcaps.Tone(Amber, 1.08f), VolumeFamily.Glaze, 0.04f, 0.6f);
-            }
-
-            private void Can(VolumeBrush b, int struck)
-            {
-                float h = b.Height / 2f, r = b.Radius(0f);
-                b.Band(-h * 0.62f, h * 0.62f, C.GardenLeaf3, VolumeFamily.Lacquer);
-                b.Band(h * 0.58f, h * 0.66f, SlingshotPhysicsMatcaps.Tone(C.GardenLeaf3, 0.7f, 0.1f), VolumeFamily.Lacquer, 0.02f);
-                b.Band(-h * 0.66f, -h * 0.58f, SlingshotPhysicsMatcaps.Tone(C.GardenLeaf3, 0.7f, 0.1f), VolumeFamily.Lacquer, 0.02f);
-                b.Band(h - 0.1f, h - 0.075f, Tin, VolumeFamily.Metal, -0.012f);
-                b.Band(-h + 0.075f, -h + 0.1f, Tin, VolumeFamily.Metal, -0.012f);
-                b.Sticker(VolumeBrush.Front, 0f, Oval, Oval.Length / 2, r * 0.6f, 0f, C.CreamTop, VolumeFamily.Lacquer);
-                for (int i = -1; i <= 1; i++)
-                {
-                    b.Sticker(VolumeBrush.Front + (i * 0.32f), 0f, Circle, Circle.Length / 2, r * 0.12f, 0f, C.GardenLeaf2, VolumeFamily.Lacquer, r * 0.11f, 1.0f);
-                }
-
-                for (int c = 0; c < 2; c++)
-                {
-                    b.CapRing(c == 1, r * 0.84f, 0.03f, Tin, VolumeFamily.Metal, 1f);
-                    b.CapRing(c == 1, r * 0.55f, 0.02f, Tin, VolumeFamily.Metal, -1f);
-                }
-
-                Dents(b, struck, h, C.GardenLeaf3);
-            }
-
-            /// <summary>
-            /// Tin's dents where the acorn struck: shading only, in the colour of what is dented (<paramref name="under"/>: the
-            /// can's label, the watering can's paint): a thin lighter lip on the dent's far side (lower right) and the dent itself
-            /// a little darker over it, its normals sunk a little (−0.4), so it reads as pressed in, never a sticker.
-            /// </summary>
-            private static void Dents(VolumeBrush b, int struck, float h, Rgba under)
-            {
-                float r = Math.Max(0.05f, b.Radius(0f));
-                Rgba lip = SlingshotPhysicsMatcaps.Tone(under, 1.2f, -0.06f).WithAlpha(0.55f), dent = SlingshotPhysicsMatcaps.Tone(under, 0.8f, 0.05f).WithAlpha(0.6f);
-                for (int i = 0; i < Math.Min(3, struck); i++)
-                {
-                    float a = VolumeBrush.Front + (i == 0 ? -0.35f : i == 1 ? 0.4f : 0.05f), y = h * (i == 0 ? 0.25f : i == 1 ? -0.3f : 0.5f);
-                    b.Sticker(a + (0.018f / r), y - 0.014f, Oval, Oval.Length / 2, 0.075f, 0.4f * i, lip, VolumeFamily.Matte);
-                    b.Sticker(a, y, Oval, Oval.Length / 2, 0.07f, 0.4f * i, dent, VolumeFamily.Matte, 0.06f, -0.4f);
-                }
-            }
-
-            private void WateringCan(VolumeBrush b, int part, VolumeLayer layer, int struck)
-            {
-                float h = b.Height / 2f, r = b.Radius(0f);
-                if (part != 0)
-                {
-                    if (part == 2 && layer == VolumeLayer.Surface)
-                    {
-                        // The rose's sieve.
-                        b.CapDisc(true, 0f, 0f, r * 0.8f, SlingshotPhysicsMatcaps.Tone(CanBlue, 0.7f), VolumeFamily.Lacquer, 0.01f, -0.6f);
-                    }
-
-                    return;
-                }
-
-                if (layer == VolumeLayer.Surface)
-                {
-                    b.Band(h - 0.06f, h + 0.01f, SlingshotPhysicsMatcaps.Tone(CanBlue, 1.08f), VolumeFamily.Lacquer, 0.02f);
-                    b.CapDisc(true, -r * 0.15f, r * 0.15f, r * 0.42f, SlingshotPhysicsMatcaps.Tone(CanBlue, 0.4f, 0.1f), VolumeFamily.Matte, 0.05f, -0.8f);
-                    b.Sticker(VolumeBrush.Front, -h * 0.05f, DropShape, DropShape.Length / 2, r * 0.32f, 0f, Rgba.White, VolumeFamily.Lacquer);
-                    Dents(b, struck, h, CanBlue);
                 }
             }
 
