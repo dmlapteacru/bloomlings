@@ -491,7 +491,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (`tools/home-team/model3d/`, its README) rendered offline to `playtest/herovideo/team-sprig-3d-*.webp` in the takes' format
   (`HomeTeamModelData.cs`; no model at runtime), added and removed in "My Glade" as the others, its card with a third button, Wave
   (`TeamSkin.WaveKey`, `HeroVideoAction.Wave`); five stand in two rows (`HomeTeamLineup`), an older saved team gets it switched on;
-  a comparison until the owner decides, preview frames 555–557. Unity keeps the stock heroes until it is ported.
+  a comparison until the owner decides, preview frames 555–557. Live 3D heroes wait for the full move to Unity (the owner, 2026-12-22: "not now"). Unity keeps the stock heroes until it is ported.
 - The profile page (spec 005 FR-037, the owner, 2026-10-05; after the reference game's): Home's avatar opens it (no
   bottom menu), and its "Edit profile" card picks the avatar, frame, badge and name. The owner's 14 avatar pictures are
   opaque 384 px JPEG in `client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/` (`AvatarCatalog`: four free, ten for

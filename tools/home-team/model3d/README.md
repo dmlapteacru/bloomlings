@@ -16,6 +16,10 @@ call its animations with the buttons as with the video hero".
 - `pack.py`: crops the frames, writes them as the video takes' lossy WebP (`playtest/herovideo/team-sprig-3d-NNN.webp`) and
   the table `client/Assets/Bloomlings/UI/Design/HomeTeamModelData.cs`.
 
+Live 3D models of the heroes (Home, the Wardrobe, the win screen; the board stays flat): the owner's word of 2026-12-22, "not
+now; when we move fully to Unity, then we do it". It needs an amendment of constitution VII then, and a lighter model (about
+38 000 vertices now, five heroes on Home). Until then the frames stay.
+
 The runtime stays flat 2D (constitution VII): the game plays the frames through the same `TeamHeroPlayer` as the video takes.
 In the game: `HomeTeamCatalog`'s fifth hero "Sprig 3D" with one skin, 01 Idle by itself, 02 Special (LookInBag), 03 Joy, and
 Wave as a third button on its card (`TeamSkin.WaveKey`). A team saved before it gets it as the fifth, on.
