@@ -2,24 +2,25 @@
  "level": 26,
  "cls": "Normal",
  "intro": null,
- "gen": "2026-11-07",
- "picture": "P9316",
- "candidate": "P9316-Nnone-g1107-2",
+ "breather": true,
+ "gen": "2026-12-13",
+ "picture": "P9310",
+ "candidate": "P9310-Nnone-g1213-br-2",
  "recipe": "none",
- "N": 900,
- "W": 900,
- "colours": 8,
- "P": 24,
- "columns": 3,
+ "N": 1224,
+ "W": 1224,
+ "colours": 11,
+ "P": 33,
+ "columns": 4,
  "linked": 0,
  "hidden": 0,
  "random": {
   "runs": 100,
-  "wins": 77,
-  "share": 0.77,
+  "wins": 88,
+  "share": 0.88,
   "wilson95": [
-   0.678,
-   0.842
+   0.802,
+   0.93
   ],
   "cls": "Normal",
   "borderline": false,
@@ -30,7 +31,7 @@
   "route": [
    {
     "type": "tap",
-    "pod": 19
+    "pod": 2
    },
    {
     "type": "tap",
@@ -38,35 +39,15 @@
    },
    {
     "type": "tap",
-    "pod": 18
+    "pod": 32
    },
    {
     "type": "tap",
-    "pod": 6
+    "pod": 28
    },
    {
     "type": "tap",
-    "pod": 17
-   },
-   {
-    "type": "tap",
-    "pod": 16
-   },
-   {
-    "type": "tap",
-    "pod": 7
-   },
-   {
-    "type": "tap",
-    "pod": 3
-   },
-   {
-    "type": "tap",
-    "pod": 0
-   },
-   {
-    "type": "tap",
-    "pod": 10
+    "pod": 22
    },
    {
     "type": "tap",
@@ -78,27 +59,7 @@
    },
    {
     "type": "tap",
-    "pod": 5
-   },
-   {
-    "type": "tap",
-    "pod": 11
-   },
-   {
-    "type": "tap",
-    "pod": 4
-   },
-   {
-    "type": "tap",
-    "pod": 1
-   },
-   {
-    "type": "tap",
-    "pod": 13
-   },
-   {
-    "type": "tap",
-    "pod": 21
+    "pod": 29
    },
    {
     "type": "tap",
@@ -106,15 +67,15 @@
    },
    {
     "type": "tap",
-    "pod": 12
+    "pod": 0
    },
    {
     "type": "tap",
-    "pod": 9
+    "pod": 5
    },
    {
     "type": "tap",
-    "pod": 22
+    "pod": 6
    },
    {
     "type": "tap",
@@ -122,69 +83,128 @@
    },
    {
     "type": "tap",
-    "pod": 2
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 26
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 31
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 25
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 18
+   },
+   {
+    "type": "tap",
+    "pod": 27
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 19
+   },
+   {
+    "type": "tap",
+    "pod": 30
+   },
+   {
+    "type": "tap",
+    "pod": 24
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 21
+   },
+   {
+    "type": "tap",
+    "pod": 10
    }
   ],
-  "forks": 1,
-  "singleSafe": 1,
+  "forks": 0,
+  "singleSafe": 0,
   "unknown": 0,
   "fast": {
    "status": "won",
-   "seconds": 171.2
+   "seconds": 185.1
   }
  },
  "fairness": {
   "fair": true,
   "checked": 0
  },
- "strategies": {
-  "left-to-right|left": false,
-  "left-to-right|right": false,
-  "right-to-left|left": false,
-  "right-to-left|right": false,
-  "top-down|left": false,
-  "top-down|right": false,
-  "bottom-up|left": false,
-  "bottom-up|right": false,
-  "diagonal|left": true,
-  "diagonal|right": true,
-  "small-first|left": false,
-  "small-first|right": false,
-  "most-now|left": true,
-  "most-now|right": true,
-  "fast-release|left": true,
-  "fast-release|right": true
- },
+ "strategies": {},
  "rhythm": {
   "segments": [
    {
     "from": 0,
     "to": 20,
-    "meanFree": 0.66,
-    "minFree": 0,
-    "fullShare": 0.56,
-    "maxWaiting": 4
+    "meanFree": 4.15,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
    },
    {
     "from": 20,
     "to": 40,
-    "meanFree": 3.13,
-    "minFree": 2,
+    "meanFree": 3.62,
+    "minFree": 1,
     "fullShare": 0,
-    "maxWaiting": 2
+    "maxWaiting": 3
    },
    {
     "from": 40,
     "to": 60,
-    "meanFree": 2.38,
-    "minFree": 2,
-    "fullShare": 0,
-    "maxWaiting": 2
+    "meanFree": 0.66,
+    "minFree": 0,
+    "fullShare": 0.46,
+    "maxWaiting": 4
    },
    {
     "from": 60,
     "to": 80,
-    "meanFree": 2.59,
+    "meanFree": 2.73,
     "minFree": 2,
     "fullShare": 0,
     "maxWaiting": 2
@@ -192,40 +212,29 @@
    {
     "from": 80,
     "to": 100,
-    "meanFree": 3.37,
+    "meanFree": 4.15,
     "minFree": 2,
     "fullShare": 0,
     "maxWaiting": 2
    }
   ],
   "launchesAfter80": 6,
-  "lastLaunchAtW": 94,
-  "seconds": 526.4
+  "lastLaunchAtW": 95,
+  "seconds": 910.8
  },
  "dosePos": null,
  "checks": {
-  "forced": 0.08,
+  "breather": true,
+  "forced": 0.06,
   "opening": null,
-  "hold": true,
-  "greedyLoses": false,
+  "hold": null,
+  "greedyLoses": null,
   "hiddenMatters": null,
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 0.96,
-   "tight": 0.88
-  },
-  "calm": {
-   "runs": 200,
-   "wins": 134,
-   "share": 0.67,
-   "wilson95": [
-    0.602,
-    0.731
-   ],
-   "borderline": false,
-   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
-   "seedBase": 3
+   "stuck": 1.04,
+   "tight": 0.91
   },
   "traps": {
    "links": 0,
@@ -237,178 +246,229 @@
  "event": "easter",
  "definition": {
   "id": 26,
-  "title": "Пасхальные пряники",
-  "subject": "P9316",
-  "w": 34,
-  "h": 34,
+  "title": "Тачка с яйцами",
+  "subject": "P9310",
+  "w": 40,
+  "h": 38,
   "rowsBottomFirst": [
-   "#################.################",
-   "#................................#",
-   "#.KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK.#",
-   "#.KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK.#",
-   "#.KKKKKKKKKKKKKKKKKKKZORRRAKKKKK.#",
-   "#.KKKKKKKKKKKKKKKYARRRROOORRKKKK.#",
-   "#.KKKKKZZKKKKKKZRRROOOYCCCYOYKKK.#",
-   "#.KKKYRRRRAZORRRRAZCZCCCKCCAAKKK.#",
-   "#.KKYROOOORRROROYCCCCCCZPPCYOKKK.#",
-   "#.KKOOZCCZAOYCOACKZZCCCPPPKZAKKK.#",
-   "#.KKOYCCCCCZCCOYCPPPZCCPPPCAYKKK.#",
-   "#.KKOZCCCCCCCCAACZPPZCCCKCZOKKKK.#",
-   "#.KKAYCCPPPCPPZOZCZZCCCCCCAOKKKK.#",
-   "#.KKOOCCPPPPPPZYOZCCCCCCCCZRZKKK.#",
-   "#.KROAZCZPPAPPKCYOCCCCCCZCCAZKKK.#",
-   "#.ZOYCCZPPOOAPZCYOCCZCCZRCCOZKKK.#",
-   "#.YOCCCPPPAOAPPZYOCCAYCCCCCOKKKK.#",
-   "#.YACCCZPPPPPPPZCOZCCCCCCCYOKKKK.#",
-   "#.ZOCCCCCKPPPCKCCZOZCCCCCCYORZKK.#",
-   "#.KAAZCCCCPPZCCCCCAOCCCCCCCZORKK.#",
-   "#.KKAOOOYCCCCCAYYORACCCCCPZCZOAK.#",
-   "#.KKKKZAACCCCCOAAORZKPCYCZPZCYRK.#",
-   "#.KKKKKZOCCCCYOKKAOCZPCYYCPPZCOY.#",
-   "#.KKKKKKAOYZYOYKKOYCPPCYOCCZZCAY.#",
-   "#.KKKKKKKYAAAZKKKOYCPPCAOACCCCOZ.#",
-   "#.KKKKKKKKKKKKKKKAYCPZCOZYOYYOYK.#",
-   "#.KKKKKKKKKKKKKKKYACCCYAKKZYYZKK.#",
-   "#.KKKKKKKKKKKKKKKKOAZYOZKKKKKKKK.#",
-   "#.KKKKKKKKKKKKKKKKKYAYZKKKKKKKKK.#",
-   "#.KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK.#",
-   "#.KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK.#",
-   "#.KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK.#",
-   "#................................#",
-   "##################################"
+   "####################.###################",
+   "#......................................#",
+   "#.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.#",
+   "#.GGGSSEEVVVVEESGGGGGGGGSSSEOESGGGGGGG.#",
+   "#.GGSSEVVVVVVVVESGGSSGGSSSEOOOESGGSGGS.#",
+   "#.SGSEVVVEEEEVVVESSSSSSSSSEOOESSSSSSSS.#",
+   "#.SSSEVVEYYYYEVVESSSSSSSSSEOOESSSSSSSS.#",
+   "#.SSSEVEYYYYYYEVESSSSSSSSEOOOESSSSSSSS.#",
+   "#.SSEVVEYYEEYYEVVESSSSSSSEOOOESSSSSSSS.#",
+   "#.SSEVVEYYEEYYEVVEEEEEEEEEEOESSSSSSSSS.#",
+   "#.SSSEVVEYYYYEVVERRRRRRRRRREESSSSSSSSS.#",
+   "#.SSSEVVVEYYEVVVERRRRRRRRRRESSSSSSSSSS.#",
+   "#.SSSSEVVVEEVVVEPPWPPPPPPRREESSSSSSSSS.#",
+   "#.SSSSSEVVVVVVEPPWWWPPPPPRRREESSSSSSSS.#",
+   "#.SSSSSEEEEEEEPPWWWWWPPPPRRREESSSSSSSS.#",
+   "#.SSSSEPPPPPPPPWWWWWWWPPPPRREOESSSSSSS.#",
+   "#.SSSEPPPPPPPPPWWWWWWWPPPPRREOOESSSSSS.#",
+   "#.SSSEPPPPPPPPPPWWPWWPPPPPRRREOESSSSSS.#",
+   "#.SSEEEEEEEEEEEEEEEEEEEEEEEEEEOOESSSSS.#",
+   "#.SEPPPPPPPPPPPPPPPPPPPPPPPPPEOOESSSSS.#",
+   "#.EPPPPPPPPPPPPPPPPPPPPPPPPPPPEOOESSSS.#",
+   "#.EEWWWWWWWWWWWWWWWWWWWWWWWWWEEOOESSSS.#",
+   "#.SEEEEEEEEEEEEEEEEEEEEEEEEEEEEOOESSSS.#",
+   "#.SSEYYYYYYEWWWWWWWWWWEFFFFFFEEOOOEESS.#",
+   "#.SSEPPPPPPEWWWWWWWWWWEWWWWWWESEOOOOES.#",
+   "#.SSEPPPPPPEBBBBBBBBBBBEWWWWWESEOOOOOE.#",
+   "#.SSEYYYYYYEBBBBBBBBBBBEFFFFFESSEEOOOE.#",
+   "#.SSEYYYYYYEWWWWWWWWWWWEFFFFFESSSSEEES.#",
+   "#.SSEPPPPPPEWWWWWWWWWWEWWWWWWESSSSSSSS.#",
+   "#.SSSEPPPPPEBBBBBBBBBBEWWWWWWESSSSSSSS.#",
+   "#.SSSEYYYYYYEBBBBBBBBBEFFFFFESSSSSSSSS.#",
+   "#.SSSEYYYYYYEWWWWWWWWEFFFFFFESSSSSSSSS.#",
+   "#.SSSSEYYYYYEEWWWWWWWEFFFFFESSSSSSSSSS.#",
+   "#.SSSSSEYYEESEWWWWWWESEEFFESSSSSSSSSSS.#",
+   "#.SSSSSSEESSSSEWWWWESSSSEESSSSSSSSSSSS.#",
+   "#.SSSSSSSSSSSSSEEEESSSSSSSSSSSSSSSSSSS.#",
+   "#......................................#",
+   "########################################"
   ],
   "entries": [
-   17
+   20
   ],
   "capacity": 5,
   "pods": [
    {
-    "color": "K",
-    "count": 56
-   },
-   {
-    "color": "K",
-    "count": 56
-   },
-   {
-    "color": "K",
-    "count": 56
-   },
-   {
-    "color": "K",
-    "count": 56
-   },
-   {
-    "color": "K",
-    "count": 56
-   },
-   {
-    "color": "K",
-    "count": 56
-   },
-   {
-    "color": "K",
+    "color": "S",
     "count": 55
    },
    {
-    "color": "Y",
-    "count": 26
+    "color": "S",
+    "count": 55
+   },
+   {
+    "color": "S",
+    "count": 54
+   },
+   {
+    "color": "S",
+    "count": 54
+   },
+   {
+    "color": "S",
+    "count": 54
+   },
+   {
+    "color": "S",
+    "count": 54
+   },
+   {
+    "color": "S",
+    "count": 54
+   },
+   {
+    "color": "E",
+    "count": 58
+   },
+   {
+    "color": "E",
+    "count": 58
+   },
+   {
+    "color": "E",
+    "count": 58
+   },
+   {
+    "color": "E",
+    "count": 58
+   },
+   {
+    "color": "W",
+    "count": 47
+   },
+   {
+    "color": "W",
+    "count": 47
+   },
+   {
+    "color": "W",
+    "count": 47
    },
    {
     "color": "Y",
-    "count": 26
+    "count": 21
    },
    {
-    "color": "A",
-    "count": 23
+    "color": "Y",
+    "count": 20
    },
    {
-    "color": "A",
-    "count": 23
+    "color": "Y",
+    "count": 20
    },
    {
-    "color": "Z",
-    "count": 23
+    "color": "F",
+    "count": 17
    },
    {
-    "color": "Z",
-    "count": 23
+    "color": "F",
+    "count": 17
    },
    {
-    "color": "Z",
-    "count": 23
+    "color": "B",
+    "count": 21
    },
    {
-    "color": "O",
-    "count": 24
-   },
-   {
-    "color": "O",
-    "count": 23
-   },
-   {
-    "color": "O",
-    "count": 23
-   },
-   {
-    "color": "C",
-    "count": 60
-   },
-   {
-    "color": "C",
-    "count": 60
-   },
-   {
-    "color": "C",
-    "count": 60
+    "color": "B",
+    "count": 20
    },
    {
     "color": "P",
-    "count": 30
+    "count": 46
    },
    {
     "color": "P",
-    "count": 29
+    "count": 46
+   },
+   {
+    "color": "P",
+    "count": 45
+   },
+   {
+    "color": "O",
+    "count": 22
+   },
+   {
+    "color": "O",
+    "count": 22
+   },
+   {
+    "color": "R",
+    "count": 18
    },
    {
     "color": "R",
     "count": 17
    },
    {
-    "color": "R",
-    "count": 16
+    "color": "V",
+    "count": 27
+   },
+   {
+    "color": "V",
+    "count": 27
+   },
+   {
+    "color": "G",
+    "count": 22
+   },
+   {
+    "color": "G",
+    "count": 22
+   },
+   {
+    "color": "G",
+    "count": 21
    }
   ],
   "tray": [
    [
-    19,
+    2,
     8,
-    18,
-    6,
-    17,
-    7,
-    3,
-    0
-   ],
-   [
-    16,
-    10,
+    32,
+    28,
+    22,
     20,
     15,
-    5,
-    11,
-    4,
-    1
+    29,
+    23
    ],
    [
-    13,
-    21,
-    23,
-    12,
-    9,
-    22,
+    0,
+    5,
+    6,
     14,
-    2
+    17,
+    3,
+    26,
+    12
+   ],
+   [
+    31,
+    4,
+    7,
+    25,
+    9,
+    18,
+    27,
+    13
+   ],
+   [
+    1,
+    11,
+    19,
+    30,
+    24,
+    16,
+    21,
+    10
    ]
   ],
   "recipe": "none",

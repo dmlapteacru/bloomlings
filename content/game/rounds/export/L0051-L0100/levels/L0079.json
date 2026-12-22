@@ -1,0 +1,279 @@
+{
+ "format": "round-level.v1",
+ "number": 79,
+ "definitionVersion": 2,
+ "class": "Normal",
+ "picture": {
+  "id": "P0039",
+  "version": 2
+ },
+ "board": {
+  "w": 38,
+  "h": 38,
+  "rowsBottomFirst": [
+   "###################.##################",
+   "#....................................#",
+   "#....................................#",
+   "#...NNNN...NNNN...NN...NNNN...NNNN...#",
+   "#...NWWNN.NNWWNN.NNNN.NNWWNN.NNSSN...#",
+   "#...NWWWNNNWWWWNNNWWNNNWWWSNNNSSSN...#",
+   "#...NWWWWNWWWWWWNWWWWNWWWWWSNSSSSN...#",
+   "#...NWWWWWWWWRRRRRRRRRRRRWWSSSSSSN...#",
+   "#...NWWWWWWWRRPPPPKKPPPPRRWWSSSSSN...#",
+   "#...NWWWWWWWRPPPPKKKKPPPPRRRRRSSSN...#",
+   "#...NWWWNNNNNPPPKKKKKKPPPNNNNNSSSN...#",
+   "#...NWWNWWWWWNPPKKKKKKPPNWWWWWNSSN...#",
+   "#...NWWNWWWWWNPPKKPPKKPPNWWWWWNSSN...#",
+   "#...NWWNWWWWWNPPPPPPPPPPNWWWWWNSSN...#",
+   "#...NWWWNNNNNRRRRRRRRRRRRNNNNNSSSN...#",
+   "#...NWWWWWWWRAAAAAAAAAAAARRRRRSSSN...#",
+   "#...NWWWWWWWRAAAAAAAAAAAARWWWSSSSN...#",
+   "#...NWWWWWWWRAAAAAAAAAAAARWWWSSSSN...#",
+   "#...NWWWWWWWWRRRRRRRRRRRRWWWWSSSSN...#",
+   "#...NWWWWWWWWWWWWWWWWWWWWWWWWSSSSN...#",
+   "#...NWWWWPPPWWWWWWRRWWWWWWPPPSSSSN...#",
+   "#...NWWWWPPPWWWWWNNNNWWWWWPPPWSSSN...#",
+   "#...NWWWWWWWWWWWWNWWNWWWWWWWWWSSSN...#",
+   "#...NWWWWWWWNNNWWWWWWWWNNNWWWWSSSN...#",
+   "#...NWWWWWWWNNNWWWWWWWWNNNWWWWSSSN...#",
+   "#...NWWWWWWWNNNWWWWWWWWNNNWWWWSSSN...#",
+   "#....NWWWWWWNWNWVVVWWWWNNNWWWWSSN....#",
+   "#....NWWWWWWNNNWWVWWWWWNNNWWWSSSN....#",
+   "#....NWWWWWWWWWWWWWWWWWWWWWWWSSSN....#",
+   "#.....NWWWWWWWWWWWWWWWWWWWWWWSSN.....#",
+   "#......NWWWWWWWWWWWWWWWWWWWWWSN......#",
+   "#.......NWWWWWWWWWWWWWWWWWWWWN.......#",
+   "#........NNWWWWWWWWWWWWWWWWNN........#",
+   "#..........NNNWWWWWWWWWWNNN..........#",
+   "#.............NNNNNNNNNN.............#",
+   "#....................................#",
+   "#....................................#",
+   "######################################"
+  ],
+  "entries": [
+   19
+  ],
+  "recolor": [
+   [
+    15,
+    8,
+    "V"
+   ],
+   [
+    14,
+    9,
+    "V"
+   ],
+   [
+    15,
+    9,
+    "V"
+   ],
+   [
+    16,
+    9,
+    "V"
+   ]
+  ],
+  "hiddenCells": [
+   665,
+   666,
+   667,
+   668,
+   669,
+   670,
+   699,
+   700,
+   701,
+   702,
+   703,
+   704,
+   705,
+   706,
+   707,
+   708,
+   736,
+   737,
+   738,
+   739,
+   740,
+   741,
+   742,
+   743,
+   744,
+   745,
+   746,
+   774,
+   775,
+   776,
+   777,
+   778,
+   780,
+   781,
+   782,
+   783,
+   812,
+   813,
+   814,
+   815,
+   818,
+   819,
+   820,
+   821
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "N",
+   "count": 49,
+   "group": "B"
+  },
+  {
+   "code": "N",
+   "count": 48
+  },
+  {
+   "code": "N",
+   "count": 48,
+   "group": "A"
+  },
+  {
+   "code": "N",
+   "count": 48
+  },
+  {
+   "code": "W",
+   "count": 53
+  },
+  {
+   "code": "W",
+   "count": 53
+  },
+  {
+   "code": "W",
+   "count": 53
+  },
+  {
+   "code": "W",
+   "count": 53
+  },
+  {
+   "code": "W",
+   "count": 53
+  },
+  {
+   "code": "W",
+   "count": 53
+  },
+  {
+   "code": "W",
+   "count": 53,
+   "group": "C"
+  },
+  {
+   "code": "W",
+   "count": 52
+  },
+  {
+   "code": "S",
+   "count": 29
+  },
+  {
+   "code": "S",
+   "count": 29
+  },
+  {
+   "code": "S",
+   "count": 28,
+   "group": "B"
+  },
+  {
+   "code": "V",
+   "count": 2,
+   "group": "A"
+  },
+  {
+   "code": "V",
+   "count": 2
+  },
+  {
+   "code": "P",
+   "count": 27
+  },
+  {
+   "code": "P",
+   "count": 27
+  },
+  {
+   "code": "R",
+   "count": 29
+  },
+  {
+   "code": "R",
+   "count": 29
+  },
+  {
+   "code": "A",
+   "count": 18
+  },
+  {
+   "code": "A",
+   "count": 18
+  },
+  {
+   "code": "K",
+   "count": 11,
+   "group": "C"
+  },
+  {
+   "code": "K",
+   "count": 11
+  }
+ ],
+ "tray": [
+  [
+   14,
+   6,
+   15,
+   24,
+   18,
+   20,
+   22
+  ],
+  [
+   0,
+   1,
+   19,
+   17,
+   23,
+   11
+  ],
+  [
+   4,
+   13,
+   2,
+   9,
+   10,
+   8
+  ],
+  [
+   12,
+   7,
+   5,
+   16,
+   21,
+   3
+  ]
+ ],
+ "mechanics": [
+  "links",
+  "cells"
+ ],
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

@@ -7173,7 +7173,8 @@
    "status": "approved",
    "batch": "packs-0268-0467",
    "note": null,
-   "redrawn": "2026-12-22"
+   "redrawn": "2026-12-22",
+   "usedBy": "L0140"
   },
   {
    "id": "P0400",
@@ -11293,7 +11294,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "redrawn": "2026-12-22"
+   "redrawn": "2026-12-22",
+   "usedBy": "L0239"
   },
   {
    "id": "P0989",
@@ -11366,7 +11368,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "redrawn": "2026-12-22"
+   "redrawn": "2026-12-22",
+   "usedBy": "L0243"
   },
   {
    "id": "P0993",

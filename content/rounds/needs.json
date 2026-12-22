@@ -1,32 +1,4 @@
 {
  "updated": "2026-12-22",
- "needs": [
-  {
-   "level": 140,
-   "cls": "Super Hard",
-   "intro": null,
-   "allowed": [
-    "hidden",
-    "links",
-    "bridge",
-    "cells",
-    "latch",
-    "canal",
-    "shutters"
-   ],
-   "stage": {
-    "cells": [
-     400,
-     1500
-    ],
-    "colours": [
-     4,
-     10
-    ],
-    "compact": true
-   },
-   "held": true,
-   "recipe": "links+shutters+latch"
-  }
- ]
+ "needs": []
 }
