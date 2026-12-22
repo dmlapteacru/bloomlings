@@ -331,7 +331,7 @@ namespace Bloomlings.Client.UI.Design
         public const float Contact = 0.15f, Cast = 0.95f;
 
         /// <summary>How dark a surface shut against a neighbour gets, how dark a neighbour's shadow is, and the least light left.</summary>
-        private const float ContactDark = 0.56f, CastDark = 0.36f, Least = 0.36f;
+        private const float ContactDark = 0.44f, CastDark = 0.25f, Least = 0.48f;
 
         private Solid[] _near = new Solid[32];
 

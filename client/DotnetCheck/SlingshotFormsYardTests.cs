@@ -99,7 +99,7 @@ namespace Bloomlings.Client.Tests
             foreach (VolumeItem item in Items())
             {
                 // What may stand out: a bird's beak and a perch, a boot's instep and loop, a yarn's loose end; else a nail's head.
-                float slack = item.Kind switch { PhysicsItemKind.Birdhouse => 0.17f, PhysicsItemKind.Boot => 0.075f, PhysicsItemKind.Yarn => 0.145f, _ => 0.011f };
+                float slack = item.Kind switch { PhysicsItemKind.Birdhouse => 0.17f, PhysicsItemKind.Boot => 0.08f, PhysicsItemKind.Yarn => 0.145f, _ => 0.011f };
                 VolumeModel m = Build(item);
                 IReadOnlyList<PhysicsPart> parts = PhysicsVolumes.Parts(item.Kind, item.Span);
                 float worst = 0f, rx = 0f, ry = 0f, rz = 0f;

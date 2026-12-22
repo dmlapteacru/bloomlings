@@ -120,10 +120,10 @@ namespace Bloomlings.Playtest.Design
         // ---- Colours ----
 
         /// <summary>Fresh sawn pine: the wood tokens' honey, a little more orange.</summary>
-        private static readonly Rgba Pine = C.WoodMid.Mix(C.ButtonOrange, 0.3f).Lighten(0.08f);
+        private static readonly Rgba Pine = C.WoodMid.Mix(C.ButtonOrange, 0.36f).Lighten(0.12f);
 
         /// <summary>Old oak: a keg's staves.</summary>
-        private static readonly Rgba Oak = C.WoodGrain.Mix(C.WoodDarkTop, 0.55f);
+        private static readonly Rgba Oak = C.WoodGrain.Mix(C.ButtonOrange, 0.2f).Mix(C.WoodDarkTop, 0.3f);
 
         /// <summary>The pale inside of wood just broken.</summary>
         private static readonly Rgba Fresh = C.WoodLight.Mix(C.MedalGold, 0.2f).Lighten(0.12f);
@@ -470,19 +470,19 @@ namespace Bloomlings.Playtest.Design
             else if (holds == 1)
             {
                 // A bed of straw with three eggs in it, stalks hanging out over its boards.
-                m.Push().At(0f, (Full + 0.33f) / 2f, 0f).Box(inner - 0.01f, 0.33f - Full - 0.002f, deepIn - 0.01f, 0.09f, stuff, 0.3f, 0.03f, 5);
+                m.Push().At(0f, (Full + 0.33f) / 2f, 0f).Box(inner - 0.01f, 0.33f - Full - 0.002f, deepIn - 0.01f, 0.09f, stuff, 0.5f, 0.03f, 5);
                 m.Pop();
                 float[] at = { -0.15f, -0.17f, 0.4f, 0.1f, -0.2f, -0.5f, 0.0f, 0.06f, 0.2f };
                 for (int i = 0; i < 3; i++)
                 {
                     m.Push().At(at[i * 3], 0.335f, at[(i * 3) + 1]).Turn(0f, 1f, 0f, i * 1.3f).Turn(0f, 0f, 1f, at[(i * 3) + 2]).Floor(-0.01f);
-                    m.Ball(0.1f, 0.118f, 0.1f, VolumePaint.Of(VolumeFamily.Satin, CrateEgg, 0.6f), null, 4);
+                    m.Ball(0.1f, 0.118f, 0.1f, VolumePaint.Of(VolumeFamily.Satin, CrateEgg, 0.6f), null, cracked ? 3 : 4);
                     m.NoFloor().Pop();
                 }
 
                 var stalk = new VolumePaint(VolumeFamily.Matte, C.MedalGold.Mix(C.WoodMid, 0.5f));
                 float[] ends = { -0.33f, -0.36f, -0.42f, 0.07f, 0.24f, -0.36f, 0.33f, 0.08f, 0.39f, -0.2f, 0.42f, 0.06f, -0.38f, 0.1f, -0.42f, 0.08f };
-                for (int i = 0; i < 4; i++)
+                for (int i = 0; i < (cracked ? 3 : 4); i++)
                 {
                     float x0 = ends[i * 4], z0 = ends[(i * 4) + 1], x1 = ends[(i * 4) + 2] * 1.05f, up = ends[(i * 4) + 3];
                     m.Tube(new[] { x0, 0.33f, z0, (x0 + x1) / 2f, 0.4f + (up * 0.6f), z0 - 0.05f, x1, 0.38f + (up * 0.2f), z0 - 0.12f }, 0.011f, 0.009f, stalk, -1f, 4, 2, LoftEnd.Flat, LoftEnd.Flat);
@@ -494,10 +494,11 @@ namespace Bloomlings.Playtest.Design
                 var skin = VolumePaint.Of(VolumeFamily.Matte, CrateCarrot);
                 for (int i = 0; i < 4; i++)
                 {
+                    // Four of them, their greens fewer once the crate is broken.
                     float side = (i & 1) == 0 ? 1f : -1f, z = -0.3f + (i * 0.2f), y = 0.275f + (0.02f * (i & 1));
                     m.Push().At(0f, y, z).Turn(0f, 1f, 0f, (side < 0f ? Pi : 0f) + (0.09f * (i - 1.5f)));
                     m.Tube(new[] { -0.41f, -0.045f, 0f, -0.1f, -0.01f, 0f, 0.2f, 0f, 0f }, 0.02f, 0.1f, skin, 0.074f, 8, 2, LoftEnd.Round, LoftEnd.Round);
-                    for (int k = 0; k < 2; k++)
+                    for (int k = 0; k < (cracked ? 1 : 2); k++)
                     {
                         m.Leaf(0.27f, 0.01f, 0f, 1f, 0.5f - (0.35f * k), 0.35f - (0.7f * k), -0.4f, 1f, 0f, 0.17f, 0.1f, VolumePaint.Of(VolumeFamily.Matte, CrateTip), 0.05f);
                     }
@@ -1012,14 +1013,14 @@ namespace Bloomlings.Playtest.Design
         // White wool, dyed by its look.
         private static readonly VolumeSheet YarnSheet = YarnL.Sheet("yard/yarn", s =>
         {
-            s.Wool(YarnBall, Rgba.White.Mix(C.CreamTop, 0.3f).Darken(0.06f), 12, 13, 13f);
-            s.Rope(YarnCord, Rgba.White.Mix(C.CreamTop, 0.3f).Darken(0.04f), 3, 17f);
+            s.Wool(YarnBall, Rgba.White, 12, 13, 13f);
+            s.Rope(YarnCord, Rgba.White, 3, 17f);
         });
 
         private static void Yarn(VolumeModelBuilder m, float r, int look)
         {
             m.Sheet(YarnSheet);
-            Rgba dye = look switch { 1 => C.BadgeSuperHard.Mix(Rgba.White, 0.38f), 2 => C.StateLink.Mix(C.StateLink2, 0.3f).Lighten(0.12f), 3 => C.ButtonOrange.Lighten(0.12f), _ => C.LotusFill.Lighten(0.08f) };
+            Rgba dye = look switch { 1 => C.BadgeSuperHard.Mix(Rgba.White, 0.46f), 2 => C.StateLink.Mix(C.StateLink2, 0.3f).Lighten(0.2f), 3 => C.ButtonOrange.Lighten(0.2f), _ => C.LotusFill.Lighten(0.16f) };
             const float Cord = 0.02f;
             float core = r - Cord - 0.016f;
             m.Ball(core, core, core, VolumePaint.Of(VolumeFamily.Wool, YarnBall).With(dye), null, 7);
@@ -1199,7 +1200,7 @@ namespace Bloomlings.Playtest.Design
         // ================= Hewn stone: the slab and the post =================
 
         private static readonly Rgba Sand = C.StoneFace.Mix(C.MedalGold, 0.16f).Mix(C.CreamTop, 0.24f);
-        private static readonly Rgba Moss = C.StoneMoss.Mix(C.WoodGrain, 0.2f).Mix(C.Foliage, 0.28f);
+        private static readonly Rgba Moss = C.StoneMoss.Mix(C.WoodGrain, 0.14f).Mix(C.LawnLight, 0.25f);
         private static readonly SheetLayout HewnL = new SheetLayout(1024);
         private static readonly VolumeRegion HewnTop = HewnL.Take(1000, 165), HewnFront = HewnL.Take(1000, 100), HewnPlain = HewnL.Take(1000, 100), HewnFoot = HewnL.Take(500, 165);
         private static readonly VolumeRegion[] HewnEnd = Take(HewnL, 2, 165, 100);
@@ -1425,8 +1426,8 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly VolumeSheet RockSheet = RockL.Sheet("yard/rock", s =>
         {
-            Rgba grey = C.TileStone.Mix(C.MinigameStoneWarm, 0.16f), warm = C.TileStone.Mix(C.WoodGrain, 0.32f), blue = C.TileStone.Mix(C.MinigameStoneCool, 0.22f);
-            Rgba[] colors = { grey, warm, blue.Lighten(0.1f), C.TileStone.Mix(C.CreamLip, 0.38f), grey, warm.Mix(grey, 0.5f) };
+            Rgba stone = C.TileStone.Lighten(0.2f), grey = stone.Mix(C.MinigameStoneWarm, 0.18f), warm = stone.Mix(C.WoodEdge, 0.36f), blue = stone.Mix(C.MinigameStoneCool, 0.2f);
+            Rgba[] colors = { grey, warm, blue.Lighten(0.06f), stone.Mix(C.CreamLip, 0.42f), grey, warm.Mix(grey, 0.5f) };
             float[] moss = { 2f, 0.62f, 2f, 0.86f, 0.42f, 0.5f };
             Rgba lichen = C.MedalGold.Mix(C.CreamTop, 0.42f), pale = C.CreamTop.Mix(C.StoneMoss, 0.22f);
             for (int k = 0; k < Rocks.Length; k++)
