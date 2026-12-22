@@ -453,14 +453,14 @@ namespace Bloomlings.Playtest.Design
             float artW = safe.Width * 0.4f;
             Box popArt = new Box(safe.Left + (safe.Width * 0.06f), artBottom - artH, safe.Left + (safe.Width * 0.06f) + artW, artBottom);
             Box crackArt = new Box(safe.Right - (safe.Width * 0.06f) - artW, artBottom - artH, safe.Right - (safe.Width * 0.06f), artBottom);
-            pop.Art(popArt, (pp, box) => Volumes(pp, app, new[] { PhysicsItemKind.Jar, PhysicsItemKind.Cup, PhysicsItemKind.Apple }, box));
-            crack.Art(crackArt, (pp, box) => Volumes(pp, app, new[] { PhysicsItemKind.Pot, PhysicsItemKind.Crate }, box));
+            pop.Art(popArt, (pp, box) => Volumes(pp, app, new[] { PhysicsItemKind.Preserve, PhysicsItemKind.Toadstool }, box));
+            crack.Art(crackArt, (pp, box) => Volumes(pp, app, new[] { PhysicsItemKind.Planter, PhysicsItemKind.Block, PhysicsItemKind.Barrel }, box));
             ex.Items.Add(pop);
             ex.Items.Add(crack);
 
             ex.Warning = new ExplainWarning(bandY, PlaytestText.T("minigame.slingshot_physics.explain.solid"))
             {
-                Icon = (pp, box) => Volumes(pp, app, new[] { PhysicsItemKind.Stone }, box),
+                Icon = (pp, box) => Volumes(pp, app, new[] { PhysicsItemKind.Beam }, box),
             };
             ex.TapY = tapY;
             return ex;
@@ -673,9 +673,9 @@ namespace Bloomlings.Playtest.Design
             {
                 ("minigame.slingshot_physics.info.shoot", Array.Empty<PhysicsItemKind>()),
                 ("minigame.slingshot_physics.info.goal", Array.Empty<PhysicsItemKind>()),
-                ("minigame.slingshot_physics.info.pop", new[] { PhysicsItemKind.Jar, PhysicsItemKind.Cup, PhysicsItemKind.Apple }),
-                ("minigame.slingshot_physics.info.crack", new[] { PhysicsItemKind.Pot, PhysicsItemKind.Crate }),
-                ("minigame.slingshot_physics.info.solid", new[] { PhysicsItemKind.Can, PhysicsItemKind.Ball, PhysicsItemKind.Stone }),
+                ("minigame.slingshot_physics.info.pop", new[] { PhysicsItemKind.Preserve, PhysicsItemKind.Toadstool }),
+                ("minigame.slingshot_physics.info.crack", new[] { PhysicsItemKind.Planter, PhysicsItemKind.Block, PhysicsItemKind.Barrel }),
+                ("minigame.slingshot_physics.info.solid", new[] { PhysicsItemKind.Churn, PhysicsItemKind.Beam }),
             };
             const float RowUnits = 160f, ButtonUnits = 190f;
             CardRegions card = Kit.Card(p, (rows.Length * RowUnits) + ButtonUnits, PlaytestText.T("minigame.slingshot_physics.info.title"), app.CardClose, Kit.Pop(since));

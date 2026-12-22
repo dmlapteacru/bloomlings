@@ -160,7 +160,7 @@ namespace Bloomlings.Playtest.Design
         private static readonly VolumeRegion CarvedLeaf = L.Take(130, 160), Cracks = L.Take(150, 150), Split = L.Take(220, 110);
         private static readonly VolumeRegion CapSide = L.Take(200, 128), TileFace = L.Take(64, 130), GableFace = L.Take(240, 160), LidSide = L.Take(150, 28);
         private static readonly VolumeRegion[] JamSide = { L.Take(150, 110), L.Take(150, 110), L.Take(150, 110), L.Take(150, 110) };
-        private static readonly VolumeRegion GlassSide = L.Take(40, 120), PotSide = L.Take(120, 90), SoilTop = L.Take(100, 100), LeafBlade = L.Take(40, 80);
+        private static readonly VolumeRegion GlassSide = L.Take(40, 120), PotSide = L.Take(120, 90), SoilTop = L.Take(100, 100), LeafBlade = L.Take(40, 80), Barge = L.Take(48, 24);
 
         /// <summary>The block's rounding, its frame and how deep its panels lie (cells).</summary>
         private const float Round = 0.062f, Frame = 0.046f, Sunk = 0.026f;
@@ -419,6 +419,13 @@ namespace Bloomlings.Playtest.Design
                 px.Light(-0.22f * Smooth(0.14f, 0.02f, Math.Min(f, 1f - f)));
                 px.Light(-0.3f * Smooth(0.86f, 1f, px.S));
                 px.Light(0.03f * Noise.Fbm(px.X * 14f, px.Y * 14f, 1f, 5, 3));
+            });
+            // The slopes' front board: its upper edge in the light, a shade where the wall meets it.
+            s.Each(Barge, (ref Texel px) =>
+            {
+                px.Set(Rgba.White);
+                px.A = 1f;
+                px.Light((0.16f * Smooth(0.42f, 0.16f, px.S)) - (0.2f * Smooth(0.62f, 1f, px.S)));
             });
             s.Each(GableFace, (ref Texel px) =>
             {
@@ -741,7 +748,7 @@ namespace Bloomlings.Playtest.Design
             VolumePaint tile = VolumePaint.Of(VolumeFamily.Clay, TileFace).With(c.Tile);
 
             // The slopes' front edge, a painted board as deep as a hand: from straight before it, it is all that shows of the roof's colour.
-            VolumePaint tileEnd = new VolumePaint(VolumeFamily.Lacquer, SlingshotPhysicsMatcaps.Tone(c.Tile, 1.04f), default, 0.35f);
+            VolumePaint tileEnd = VolumePaint.Of(VolumeFamily.Lacquer, Barge, 0.35f).With(SlingshotPhysicsMatcaps.Tone(c.Tile, 1.04f));
 
             // The wall under the tiles, its flower on both faces.
             float inX = Half - (Thick * slope / U), inY = H - (Thick * slope / Half);

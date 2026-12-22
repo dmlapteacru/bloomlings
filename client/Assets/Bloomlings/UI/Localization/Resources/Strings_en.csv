@@ -695,9 +695,9 @@ minigame.slingshot_physics.next,Next table
 minigame.slingshot_physics.info.title,How to play
 minigame.slingshot_physics.info.shoot,Tap a thing to shoot an acorn at it
 minigame.slingshot_physics.info.goal,Clear the table to reach the next reward
-minigame.slingshot_physics.info.pop,"Glass, porcelain and fruit pop at one hit"
+minigame.slingshot_physics.info.pop,Glass and toadstools pop at one hit
 minigame.slingshot_physics.info.crack,"Clay and wood crack first, then break"
-minigame.slingshot_physics.info.solid,"Tin, rubber, wool and stone never break: knock them off"
+minigame.slingshot_physics.info.solid,Tin and stone never break: knock them off
 minigame.slingshot_physics.info.ok,Got it
 minigame.slingshot_physics.explain.bar,"Clear the *tables*|for ^rewards^"
 minigame.slingshot_physics.explain.acorns,"Every shot takes|one ^acorn^"

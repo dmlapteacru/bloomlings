@@ -169,7 +169,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!SlingshotPhysicsScreen.PictureTables && (SlingshotPhysicsScreen.TablePicture(p, game.Stage) is not { } table || !p.DrawnSprites.Contains(table.Name)), "the table as an object of the world (the owner's word of 2026-12-22), not his picture of one");
                 Expect(SlingshotPhysicsGame.StartAcorns == 2 && Shows(p, PlaytestText.F("minigame.slingshot_physics.acorns", SlingshotPhysicsGame.StartAcorns)), "two acorns to start, their count on the stack");
                 Expect(game.Items.Count == PhysicsItems.Stages[0].Pieces.Count && !game.Busy, "the first table's items stand at rest");
-                Expect(game.Items.Count(i => i.Kind == PhysicsItemKind.Jar) == 8 && game.Items.Select(i => MathF.Round(i.Z, 1)).Distinct().Count() >= 4, "the jam shop: two rows of jars, cups and flowers on them, row behind row");
+                Expect(game.Items.Count(i => i.Kind == PhysicsItemKind.Preserve) == 8 && game.Items.Select(i => MathF.Round(i.Z, 1)).Distinct().Count() >= 3, "the jam shop: jars of jam two high on a counter, row behind row");
                 Expect((r.Cell * SlingshotPhysicsLook.TableWidth / p.Width) is float wide && wide <= SlingshotPhysicsLook.TableShare + 0.01f && wide >= (p.Height > p.Width * 2f ? SlingshotPhysicsLook.TableShare - 0.01f : 0.66f), "the table takes its share of the page's width (a little less on a short page)");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes the page");
                 Run(app, p, 0.2f);
@@ -229,7 +229,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(game.StruckId == target.Id && game.Hits.Count > 0 && game.Hits[0].Id == target.Id, "the acorn strikes the item it was aimed at");
             });
 
-            yield return new Fixture(371, "slingshot-physics-knock", "Twig's Slingshot+: the third table, the keg cellar, caving in mid-shot, things tumbling in depth and one going over the table's back", (p, data) =>
+            yield return new Fixture(371, "slingshot-physics-knock", "Twig's Slingshot+: the third table, the two stands, coming down mid-shot, things tumbling in depth and one going over a table's back", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
@@ -278,8 +278,12 @@ namespace Bloomlings.Playtest.Preview
 
                 // The card waits for the last break, however the table was emptied.
                 Expect(game.StageCleared && !game.Busy, "the table is empty");
-                Run(app, p, SlingshotPhysicsLook.ClearedDelay + 0.1f);
-                Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.cleared")), "the cleared card");
+                for (int f = 0; f < 120 && !Shows(p, PlaytestText.T("minigame.slingshot_physics.cleared")); f++)
+                {
+                    Run(app, p, 1f / 30f);
+                }
+
+                Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.cleared")), "the cleared card, once the last thing has landed");
                 Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.next")), "its Next table button");
                 SlingshotPhysicsCheckpoints bar = app.SlingshotPhysics.Checkpoints;
                 Expect(SlingshotPhysicsCheckpoints.Reached(0, game.Stage, game.StageCleared) && !SlingshotPhysicsCheckpoints.Reached(1, game.Stage, game.StageCleared), "the first checkpoint reached, the next not yet");
@@ -288,7 +292,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.4f);
             });
 
-            yield return new Fixture(374, "slingshot-physics-last", "Twig's Slingshot+: the last table, the castle, as placed: the wall of cups between its towers", (p, data) =>
+            yield return new Fixture(374, "slingshot-physics-last", "Twig's Slingshot+: the last table, the castle, as placed: a keep with a gate full of jam between its towers", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ToStage(app, p, PhysicsItems.Stages.Count - 1);
@@ -306,7 +310,7 @@ namespace Bloomlings.Playtest.Preview
                 again.Game.Dispose();
             });
 
-            yield return new Fixture(375, "slingshot-physics-collapse", "Twig's Slingshot+: a big collapse on the last table mid-shot, the castle's wall coming down with what stood on it, and its combo popping over the table", (p, data) =>
+            yield return new Fixture(375, "slingshot-physics-collapse", "Twig's Slingshot+: a big collapse on the last table mid-shot, the castle coming down with what stood on it, and its combo counting over the table", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
@@ -475,7 +479,7 @@ namespace Bloomlings.Playtest.Preview
             return moving + broke + (after >= 0.5f && after <= 1.4f ? 2f : 0f) - (broken < BigCollapse ? 50f : 0f);
         }
 
-        /// <summary>The things gone from which a collapse is a big one (the packed tables' best shots take fifteen and more).</summary>
+        /// <summary>The things gone from which a collapse is a big one (the tables' best shots take fifteen and more).</summary>
         private const int BigCollapse = 8;
     }
 }
