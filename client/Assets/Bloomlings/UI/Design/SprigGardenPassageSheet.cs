@@ -37,10 +37,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The stones in the face of the earth: middle and reach, in its own pixels. No crumb flies across one.</summary>
         public static readonly (float X, float Y, float Reach)[] Stones =
         {
-            (330f, 190f, 101f), (100f, 830f, 100f), (1000f, 1420f, 86f), (70f, 1610f, 82f), (945f, 1690f, 84f), (610f, 2190f, 101f), (1015f, 2230f, 95f),
-            (90f, 2260f, 81f), (560f, 120f, 79f), (80f, 240f, 77f), (345f, 1935f, 65f), (720f, 330f, 65f), (60f, 1060f, 58f), (1035f, 1230f, 42f),
-            (470f, 2010f, 58f), (760f, 2250f, 49f), (470f, 330f, 46f), (235f, 350f, 40f), (185f, 1420f, 41f), (820f, 1840f, 42f), (70f, 1290f, 49f),
-            (215f, 700f, 40f), (980f, 660f, 45f), (610f, 470f, 32f), (1000f, 1890f, 40f), (250f, 1850f, 41f),
+            (330f, 190f, 91f), (100f, 830f, 90f), (1000f, 1420f, 82f), (70f, 1610f, 77f), (945f, 1690f, 79f), (610f, 2190f, 91f), (1015f, 2230f, 90f),
+            (90f, 2260f, 81f), (560f, 120f, 74f), (720f, 330f, 58f), (60f, 1060f, 55f), (185f, 1420f, 37f), (215f, 700f, 37f),
         };
 
         /// <summary>The sheet's cells.</summary>

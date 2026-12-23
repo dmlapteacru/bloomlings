@@ -21,7 +21,7 @@ namespace Bloomlings.Client.UI.Design
         private const float SidesGone = 0.50f;
 
         /// <summary>
-        /// The trench in the earth at <paramref name="t"/>, a box: a narrow split along the blade, torn open to the left over five frames by the
+        /// The trench in the earth at <paramref name="t"/>, a box: a low split under the blade, torn open to the left over five frames by the
         /// first bite; it goes on giving way while the blade comes for the second, which takes all the rest. Null while there is none: before the first bite and
         /// once the earth is gone.
         /// </summary>
@@ -38,8 +38,8 @@ namespace Bloomlings.Client.UI.Design
             b = (0.30f * b) + (0.30f * Out2(b)) + (0.40f * Smooth(b));
             float side = Math.Min(1f, b / SidesGone);
             return new Box(
-                Mix(Mix(Mix(s.In1X - 76f, one.Left, a), one.Left - 78f, c), -AwayLeft, side), Mix(Mix(Mix(s.In1Y - 110f, one.Top, a), one.Top - 158f, c), -AwayTop, b),
-                Mix(Mix(Mix(s.In1X - 26f, one.Right, a), one.Right + 34f, c), s.Width + AwayRight, side), Mix(Mix(Mix(s.In1Y + 70f, one.Bottom, a), one.Bottom + 18f, c), s.Height + AwayBottom, side));
+                Mix(Mix(Mix(s.In1X - 170f, one.Left, a), one.Left - 78f, c), -AwayLeft, side), Mix(Mix(Mix(s.In1Y - 10f, one.Top, a), one.Top - 158f, c), -AwayTop, b),
+                Mix(Mix(Mix(s.In1X - 40f, one.Right, a), one.Right + 34f, c), s.Width + AwayRight, side), Mix(Mix(Mix(s.In1Y + 60f, one.Bottom, a), one.Bottom + 18f, c), s.Height + AwayBottom, side));
         }
 
         /// <summary>
@@ -145,8 +145,10 @@ namespace Bloomlings.Client.UI.Design
             float across = hole.Width + (2f * Corner), down = hole.Height + (2f * Corner);
             float topLong = Sheet.LipTop.Source.Width * Sheet.EdgeScale, sideLong = Sheet.LipRight.Source.Height * Sheet.EdgeScale, rightWide = Sheet.LipRight.Source.Width * Sheet.EdgeScale, bottomTall = Sheet.LipBottom.Source.Height * Sheet.EdgeScale;
             float outLeft = hole.Left - Sheet.LipSoil + jx, outTop = hole.Top - Sheet.LipSoil + jy, outRight = hole.Right + Sheet.LipSoil + jx, outBottom = hole.Bottom + Sheet.LipSoil + jy;
-            Piece(s, pieces, ref n, Sheet.LipRight, outRight - rightWide, outBottom - sideLong, 0f, sideLong - Sheet.LipSoil - down + Corner, rightWide, sideLong);
-            Piece(s, pieces, ref n, Sheet.LipTop, outRight - topLong, outTop, topLong - Sheet.LipSoil - across + Corner, 0f, topLong, float.MaxValue);
+            // While the trench is still low its upper wall hangs less far into it: beds and frame show in it from its first frames, never a dark pit.
+            float raised = Math.Min(80f, Math.Max(0f, 140f - (0.3f * hole.Height)));
+            Piece(s, pieces, ref n, Sheet.LipRight, outRight - rightWide, outBottom - sideLong, 0f, sideLong - Sheet.LipSoil - down + Corner - raised, rightWide, sideLong);
+            Piece(s, pieces, ref n, Sheet.LipTop, outRight - topLong, outTop - raised, topLong - Sheet.LipSoil - across + Corner, 0f, topLong, float.MaxValue);
             Piece(s, pieces, ref n, Sheet.LipLeft, outLeft, outTop, 0f, 0f, float.MaxValue, Sheet.LipSoil + down - Corner);
             Piece(s, pieces, ref n, Sheet.LipBottom, outLeft, outBottom - bottomTall, 0f, 0f, Sheet.LipSoil + across - Corner, float.MaxValue);
             Piece(s, pieces, ref n, Sheet.LipRight, outRight - rightWide, outBottom - sideLong, 0f, sideLong - Sheet.LipSoil - Math.Min(240f, hole.Height - 20f), rightWide, sideLong);
