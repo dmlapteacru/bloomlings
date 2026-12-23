@@ -60,7 +60,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The sign at <paramref name="t"/>: it comes up through the nectar leaning, bobs as it breaks the surface, rides on it, and goes
-        /// down with it into the whirl.
+        /// down with it as it runs out, turning.
         /// </summary>
         public static NectarSign Sign(NectarPassageScene s, NectarSurface surface, float t)
         {

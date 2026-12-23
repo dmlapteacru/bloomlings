@@ -441,7 +441,7 @@ namespace Bloomlings.Playtest.Design
             float u = show.Unit;
             if (surface.Level < scene.Height + 80f || t < Way.RiseAt + 0.1f)
             {
-                // Its top, seen from a little above, and the whirl in it as it runs out.
+                // Its top, seen from a little above, and the light turning on it as it runs out.
                 Across(p, show, Cells.Band, surface.Back, 0f, surface.Front, 3f, t * 80f);
                 NectarPose whirl = Way.Whirl(scene, surface, t);
                 if (whirl.Shows)
@@ -462,7 +462,6 @@ namespace Bloomlings.Playtest.Design
                 Lay(p, Cells.Ring, Way.Ring(scene, surface, t, i), u);
             }
 
-            Lay(p, Cells.Mound, Way.Swell(scene, surface, t), u);
             Crowns(p, scene, surface, t, u, near: false);
             Stream(p, show);
             Lay(p, Cells.Brim, Way.Brim(scene, t), u);
@@ -538,7 +537,7 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The nectar over the jar's lip and down to the surface: the stream, its ends' drops, the sheet it runs out from under.</summary>
+        /// <summary>The nectar over the jar's lip and down to the surface: the stream, the loose drops before it, the sheet it runs out from under.</summary>
         private static void Stream(IPainter p, PassageShow show)
         {
             NectarStream stream = show.Stream;
@@ -551,10 +550,12 @@ namespace Bloomlings.Playtest.Design
                 p.Triangles(MeshTexture.Sprite(PassageSheet), mesh.Positions, mesh.Uvs, mesh.Indices, 0, mesh.Quads * 4, 0, mesh.Quads * 6, 1f, mesh.Alphas);
             }
 
-            Lay(p, Cells.Drop2, stream.End, u);
-            Lay(p, Cells.Bead, stream.Bead, u);
+            for (int i = 0; i < stream.Ahead.Length; i++)
+            {
+                Lay(p, DropCells[i % 2], stream.Ahead[i], u);
+            }
+
             Lay(p, Cells.Drape, stream.Drape, u);
-            Lay(p, Cells.Bead, stream.Last, u);
         }
 
         /// <summary>

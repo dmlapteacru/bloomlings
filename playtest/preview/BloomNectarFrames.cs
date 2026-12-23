@@ -358,7 +358,7 @@ namespace Bloomlings.Playtest.Preview
                 }
             });
 
-            yield return new Fixture(528, "nectar-passage-drain", "The nectar running out in a whirl over the third recipe: its four places a row hopping in as the surface passes them, the sign going down with it, the next checkpoint answering with a soft light", (p, data) =>
+            yield return new Fixture(528, "nectar-passage-drain", "The nectar running out, light turning on it, over the third recipe: its four places a row hopping in as the surface passes them, the sign going down with it, the next checkpoint answering with a soft light", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 BloomNectarSession s = app.Nectar;

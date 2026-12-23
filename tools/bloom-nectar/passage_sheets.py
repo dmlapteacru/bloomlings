@@ -4,7 +4,7 @@ mini-game", his choice for the nectar "1"): everything it draws that the game do
 packed into client/Assets/Bloomlings/Art/Decor/Resources/Decor/:
   nectar-passage-body.jpg   the nectar under its surface, opaque, half size: its first row is the surface
   nectar-passage-sign.png   the sign that floats in it: a round of cream in a ring of honey, and the berry ribbon in three pieces
-  nectar-passage.png        the sheet: the stream, the sheet over the jar's lip, its pool and its drop, the crown, the rings and the swell where it lands,
+  nectar-passage.png        the sheet: the stream, the sheet over the jar's lip and its pool, the crown and the ripples where it lands,
                             the surface's top, edge, foam and net of light, a ray, bubbles, drops, the whirl, and the twelve ingredients
                             as they look far down in the nectar
 and writes the cells' boxes, anchors and scales into the kit's BloomNectarPassageSheet.cs. The far ingredients are the owner's own
@@ -120,48 +120,41 @@ def rect(W, H, x0, y0, x1, y1): x, y = grid(W, H); return np.clip(np.minimum(np.
 def normals(h): gy, gx = np.gradient(h); n = 1 / np.sqrt(gx * gx + gy * gy + 1); return -gx * n, -gy * n, n
 
 
-def goo(m, thick, soft=1.4, gloss=1.0, bump=None, core=.55, alpha=(.90, 1.0)):
-    """Clear thick nectar in the shape of the mask m: raspberry in its shade, rose in the light, honey in its thick middle, a hard white light."""
-    d = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5); u = np.clip(d / thick, 0, 1); h = blur(np.sqrt(np.clip(1 - (1 - u) ** 2, 0, 1)) * thick, soft + thick * .10)
-    if bump is not None: h = h + bump
-    nx, ny, nz = normals(h); lam = nx * -.48 + ny * -.62 + nz * .62
-    c = ramp(lam, (-.35, WINE), (.12, C('cf2473')), (.52, C('f4508f')), (.84, C('ff83b0')), (1.0, C('ffb0cd')))
-    k = smooth(u, .40, 1.0) * core; n = noise(m.shape[1], m.shape[0], 34, 41, 2, cy=52); c = put(c, C('ff8c8c') * np.clip(.72 + .34 * lam, 0, 1.06)[..., None], k * .75); c = put(c, C('ffc583'), k * smooth(n, -.25, .55) * .72); c = put(c, C('ffe7b4'), k * smooth(n, .20, .62) * .55); under = np.clip(nx * .3 + ny * .85, 0, 1) ** 2 * np.clip(1.15 - d / (thick * 1.1), 0, 1); c = put(c, C('ffb27c'), under * .85)
-    s = smooth(np.clip(nx * -.30 + ny * -.40 + nz * .866, 0, 1), .968, .992) * smooth(np.hypot(nx, ny), .16, .30) * gloss; c = put(c, C('fffafc'), np.clip(blur(s, soft * .6), 0, 1) * .96)
-    rim = np.exp(-((d - 1.6) / 1.5) ** 2) * (m > .5); c = put(c, C('ffd0e2'), rim * .55 * np.clip(.6 - lam * .4, 0, 1))
-    return np.dstack([np.clip(c, 0, 1), np.clip(m, 0, 1) * mix(alpha[1], alpha[0], smooth(u, .3, 1))])
-
-
 def syrup(u, R, glow=1.0):
-    """The clear nectar across a round stream: u from -1 to 1 over it, R its half width in px. (colour, alpha)"""
-    a = np.abs(u); c = ramp(a, (0, C('ff7373')), (.40, C('ff5684')), (.74, C('f83e85')), (.92, C('ff6aa2')), (1.0, C('ffbcd2'))); c = put(c, C('ffa24e'), np.exp(-((u - .04) / .36) ** 2) * .74 * glow); c = put(c, C('ffd879'), np.exp(-((u - .04) / .19) ** 2) * .74 * glow)
-    c = put(c, C('ff8fb0'), np.exp(-((u - .66) / .13) ** 2) * .50); rim = np.exp(-((np.maximum(1 - a, 0) * R - 1.7) / 1.25) ** 2); c = put(c, C('fff1f5'), rim * np.where(u < 0, .95, .75)); return c, np.maximum(mix(np.float32(.95), np.float32(.70), smooth(a, .42, .94)), rim * .96)
+    """The clear nectar across a round stream, the jar's own raspberry, never the colour of skin: u from -1 to 1 over it, R its half width in px. Light comes through its middle, a thread of gold lies at its right. (colour, alpha)"""
+    a = np.abs(u); c = ramp(a, (0, C('ff4aa6')), (.34, C('f5288f')), (.70, C('d8127a')), (.90, C('b80c69')), (1.0, C('ff8fc9'))); c = put(c, C('ff7cc2'), np.exp(-((u - .10) / .24) ** 2) * .55 * glow)
+    c = put(c, C('ffd36e'), np.exp(-((u - .52) / .075) ** 2) * .62 * glow); rim = np.exp(-((np.maximum(1 - a, 0) * R - 1.7) / 1.25) ** 2); c = put(c, C('ffd9ee'), rim * np.where(u < 0, .90, .60)); return c, np.maximum(mix(np.float32(.90), np.float32(.80), smooth(a, .42, .94)), rim * .96)
 
 
 STREAM_W, STREAM_H, STREAM_CLEAR = 100, 480, 2             # and two clear px at each side, so that the triangles' edges are soft
 def tones(w, y, *q): return sum(a * np.sin(w * n * y + p) for n, a, p in q)
 @cell(1.6, ay=0)
 def stream():
-    """The falling nectar, repeating down its length: one round clear stream, golden in its middle, a long white light down its left third, a few bubbles in it."""
+    """The falling nectar, repeating down its length: one round clear stream, a long white light down its left third, a few bubbles and the jar's gold dust in it."""
     W, H = STREAM_W, STREAM_H; x, y = grid(W, H); w = 2 * math.pi / H; u = (x - W / 2) / (W / 2); wob = tones(w, y, (1, .035, .6), (2, .018, 2.1)); c, a = syrup(u + wob * (1 - u * u), W / 2, 1.0)
     c = c * (1 + .035 * tones(w, y, (1, 1, 2.0), (3, .5, .4)) * (1 - np.abs(u)))[..., None]                  # it is not quite even, as a liquid is not
     thick = .5 + .5 * tones(w, y, (1, .55, 5.0), (2, .45, 1.2)); gap = np.minimum(smooth(np.abs((y - 118 + H / 2) % H - H / 2), 13, 40), smooth(np.abs((y - 352 + H / 2) % H - H / 2), 8, 30)); q = u + .43 + .020 * tones(w, y, (1, 1, 1.0), (2, .6, 0)); half_ = (.045 + .050 * thick) * np.sqrt(np.clip(gap, 0, 1)); light = np.clip((half_ - np.abs(q)) * W / 2 * .85 + .35, 0, 1) * smooth(gap, .02, .2)
-    c = put(c, C('ffd9df'), np.exp(-(q / .15) ** 2) * .34 * smooth(gap, 0, .6)); c = put(c, C('ffffff'), blur(np.vstack([light] * 3), .9)[H:2 * H] * .97); a = np.maximum(a, light * .98)
+    c = put(c, C('ff9fd2'), np.exp(-(q / .15) ** 2) * .34 * smooth(gap, 0, .6)); c = put(c, C('ffffff'), blur(np.vstack([light] * 3), .9)[H:2 * H] * .97); a = np.maximum(a, light * .98)
     for bx, by, r in ((.10, 60, 4.4), (-.12, 92, 2.6), (.30, 196, 3.4), (.05, 268, 5.0), (.22, 290, 2.4), (-.10, 420, 3.6), (.36, 446, 2.2)):
         d = np.hypot(x - W / 2 - bx * W / 2, (y - by) * .80) / r; c = put(c, C('fff4ea'), np.clip(np.exp(-((d - .84) / .24) ** 2) * .60 + .14 * (d < .9) + .9 * (np.hypot(x - W / 2 - bx * W / 2 + r * .34, y - by + r * .45) < r * .30), 0, .95))
+    rs = np.random.RandomState(8)
+    for i in range(34): bx, by, r = W / 2 + rs.uniform(-.55, .62) * W / 2, rs.uniform(4, H - 4), rs.uniform(.7, 1.5); c = put(c, C('ffe08a'), np.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * r * r)) * rs.uniform(.5, .95))
     return np.pad(np.dstack([np.clip(c, 0, 1), np.clip(np.minimum(x, W - x) + .25, 0, 1) * a]), ((0, 0), (STREAM_CLEAR, STREAM_CLEAR), (0, 0)))
 
 
 LIP_K = .625                                      # 1.6 px a unit beside a jar 200 units high
 @cell(LIP_K, ay=66)
 def brim():
-    """The nectar standing over the jar's mouth, swelling, a little foam round its far edge; its anchor the mouth's middle."""
+    """The nectar frothing up over the jar's mouth; its anchor the mouth's middle."""
     W, H = 240, 104; x, y = grid(W, H); X = x - 120; r = np.sqrt(np.clip(1 - (X / 92) ** 2, 0, 1)); up = 25 * np.clip(1 - (np.abs(X) / 92) ** 2.4, 0, 1) ** .6; top, low = 66 - 17 * r - up, 66 + 24 * r; m = np.clip(np.minimum(y - top, low - y) + .5, 0, 1) * (np.abs(X) < 92); v = np.clip((y - top) / np.maximum(low - top, 1), 0, 1)
-    c = ramp(v, (0, C('ffd2de')), (.18, C('ff9fbd')), (.55, C('ff7c9e')), (1, C('fb6592'))); c = put(c, C('ffbd78'), np.exp(-(((X - 6) / 44) ** 2 + ((v - .66) / .26) ** 2)) * .85); c = put(c, C('fffafc'), np.clip(1.25 - np.hypot((X + 40) / 22, (v - .26) / .10), 0, 1)); c = put(c, C('fff2f5'), np.exp(-((v - .04) / .05) ** 2) * .85); o = np.dstack([c, m]); rs = np.random.RandomState(14); L = []
-    for i in range(24): a = rs.uniform(-3.10, -.04); L.append((3 + 6.5 * rs.rand() ** 1.6, 120 + math.cos(a) * 89, 64 + math.sin(a) * 17 - 23 * (1 - abs(math.cos(a)) ** 2.4) ** .7 * rs.uniform(.80, 1.02)))
+    c = ramp(v, (0, C('ffc4e2')), (.18, C('ff6db6')), (.55, C('ee2388')), (1, C('cf1073'))); c = put(c, C('ff5cb0'), np.exp(-(((X - 6) / 44) ** 2 + ((v - .66) / .26) ** 2)) * .6); c = put(c, C('fffafc'), np.clip(1.25 - np.hypot((X + 40) / 22, (v - .26) / .10), 0, 1)); c = put(c, C('fff2f5'), np.exp(-((v - .04) / .05) ** 2) * .85); o = np.dstack([c, m]); rs = np.random.RandomState(14); L = []
+    for i in range(40): a = rs.uniform(-3.10, -.04); L.append((3 + 6.5 * rs.rand() ** 1.6, 120 + math.cos(a) * 89, 64 + math.sin(a) * 17 - 23 * (1 - abs(math.cos(a)) ** 2.4) ** .7 * rs.uniform(.80, 1.02)))
     for sd in (-1, 1):
         for i in range(7): L.append((4 + 5 * rs.rand(), 120 + sd * (90 - 7 * rs.rand()), 66 + rs.uniform(-7, 12)))
-    for r_, bx, by in L: o = over(o, stamp(W, H, bub(r_, .84), bx, by))
+    # it comes up as froth: a low heap of bubbles over the whole mouth, the nectar only looking out under its near edge
+    for i in range(150):
+        a, d = rs.uniform(0, 2 * math.pi), math.sqrt(rs.rand()); dx, dy = math.cos(a) * d, math.sin(a) * d; L.append((4.5 + 7.5 * rs.rand() ** 1.5, 120 + dx * 80, 60 + dy * 13 - 22 * (1 - dx * dx) * rs.uniform(.35, 1)))
+    for r_, bx, by in sorted(L, key=lambda q: q[2]): o = over(o, stamp(W, H, bub(r_, .90), bx, by))
     return o
 
 
@@ -170,33 +163,15 @@ def drape():
     """The nectar rolling over the lip as one sheet about the neck's width and drawing together under it; the same anchor. Lower down it melts into the stream."""
     W, H = 240, 250; x, y = grid(W, H); X = x - 120; s = np.clip((y - 78) / 160, 0, 1); e = smooth(s, .10, 1); hw = mix(np.float32(93), np.float32(73), e) + 5 * np.exp(-((y - 98) / 16) ** 2); u = X / hw; c, a = syrup(np.clip(u, -1, 1), hw, .35 + .65 * e); top = 66 + 24 * np.sqrt(np.clip(1 - (X / 97) ** 2, 0, 1)) - 9
     m = np.clip(np.minimum(y - top, (1 - np.abs(u)) * hw) + .5, 0, 1); arc = 24 * np.sqrt(np.clip(1 - (X / 104) ** 2, 0, 1)); d = y - 66 - arc                       # how far down from the mouth's front edge, following its curve
-    roll = np.exp(-((d - 13) / 6.5) ** 2); c = put(c, C('ff9db7'), np.exp(-((d - 10) / 13) ** 2) * .55); c = put(c, C('fffbfc'), blur(np.clip((5.2 * np.sqrt(np.clip(1 - ((X + 14) / 66) ** 2, 0, 1)) - np.abs(d - 13)) * .8 + .2, 0, 1) * smooth(np.abs(X - 30), 5, 13), 1.0) * .95); c = put(c, C('e04583'), np.exp(-((d - 40) / 12) ** 2) * .34 * (1 - u * u))
-    q = u + .43; light = np.clip((.085 - np.abs(q)) * hw * .85 + .35, 0, 1) * smooth(d, 40, 62); c = put(c, C('ffd9df'), np.exp(-(q / .15) ** 2) * .34 * smooth(d, 34, 70)); c = put(c, C('ffffff'), blur(light, .9) * .97)
+    roll = np.exp(-((d - 13) / 6.5) ** 2); c = put(c, C('ff5fb0'), np.exp(-((d - 10) / 13) ** 2) * .55); c = put(c, C('fffbfc'), blur(np.clip((5.2 * np.sqrt(np.clip(1 - ((X + 14) / 66) ** 2, 0, 1)) - np.abs(d - 13)) * .8 + .2, 0, 1) * smooth(np.abs(X - 30), 5, 13), 1.0) * .95); c = put(c, C('a80a5e'), np.exp(-((d - 40) / 12) ** 2) * .34 * (1 - u * u))
+    q = u + .43; light = np.clip((.085 - np.abs(q)) * hw * .85 + .35, 0, 1) * smooth(d, 40, 62); c = put(c, C('ff9fd2'), np.exp(-(q / .15) ** 2) * .34 * smooth(d, 34, 70)); c = put(c, C('ffffff'), blur(light, .9) * .97)
     a = np.maximum(a, mix(np.float32(.96), np.float32(0), smooth(d, 8, 60))); return np.dstack([np.clip(c, 0, 1), m * a * (1 - smooth(y, 176, 238))])
-
-
-BEAD_NECK = 112
-@cell(1.0, ay=150)
-def bead():
-    """The heavy drop at the stream's front, its small neck behind it; its anchor the drop's middle."""
-    W, H = 132, 214; x, y = grid(W, H); X, Y = x - 66, y - 150; R = 54.0; neck = 17 + 37 * smooth(Y, -BEAD_NECK, -4) ** 1.45; hw = np.where(Y < 0, np.minimum(neck, R), np.sqrt(np.clip(R * R - Y * Y, 0, 1e9))); m = np.clip((np.maximum(hw, .01) - np.abs(X)) * np.clip(hw / R, .35, 1) + .5, 0, 1) * (Y < R)
-    a_ = np.where(Y > 0, np.hypot(X, Y) / R, np.abs(X) / np.maximum(hw, 1)); u = np.clip(np.sign(X) * a_, -1, 1); c, a = syrup(u, np.maximum(hw, 8), .5); c = put(c, C('ffae62'), np.exp(-((X - 4) ** 2 + (Y - 16) ** 2) / 24.0 ** 2) * .85); c = put(c, C('ffdc92'), np.exp(-((X - 5) ** 2 + (Y - 24) ** 2) / 14.0 ** 2) * .85)
-    low = np.exp(-((np.hypot(X, Y) - R * .84) / 6) ** 2) * (Y > 8) * smooth(Y, 8, 40); c = put(c, C('ffb9c4'), low * .50); a = np.maximum(a, .80); e = np.hypot((X + 23 + (Y + 8) * -.10) / 7.5, (Y + 10) / 26); c = put(c, C('ffffff'), np.clip((1 - e) * 6 + .4, 0, 1) * .97); a = np.maximum(a, np.clip((1 - e) * 6 + .4, 0, 1)); d = np.hypot((X + 11) / 4.5, (Y - 30) / 4.5); c = put(c, C('ffffff'), np.clip((1 - d) * 4 + .3, 0, 1) * .8)
-    return np.dstack([np.clip(c, 0, 1), m * a * smooth(Y, -146, -112)])
-
-
-@cell(1.6, ay=54)
-def mound():
-    """Where the stream melts into the surface: a low round swell of it with a ring round its foot; its anchor its foot's middle."""
-    W, H = 200, 84; x, y = grid(W, H); X = x - 100; r = np.sqrt(np.clip(1 - (X / 92) ** 2, 0, 1)); hump = 34 * np.exp(-(X / 37) ** 2); top, low = 54 - 16 * r - hump, 54 + 22 * r; m = np.clip(np.minimum(y - top, low - y) * .5 + .5, 0, 1) * (np.abs(X) < 92); v = np.clip((y - top) / np.maximum(low - top, 1), 0, 1)
-    c = ramp(v, (0, C('ffb7cb')), (.3, C('ff8fae')), (.7, C('fb6d97')), (1, C('ff9dbc'))); c = put(c, C('ffb876'), np.exp(-((X - 3) / 26) ** 2 - ((v - .5) / .34) ** 2) * .8); e = np.hypot(X / 60, (y - 55) / 14.5); c = put(c, C('fff0f2'), np.exp(-((e - 1) / .10) ** 2) * smooth(y, 47, 60) * .75); c = put(c, C('e2508a'), np.exp(-((e - .80) / .12) ** 2) * smooth(y, 47, 60) * .40); c = put(c, C('ffffff'), np.clip(1.2 - np.hypot((X + 21) / 6, (y - 33) / 11), 0, 1) * .9)
-    return np.dstack([np.clip(c, 0, 1), m * (1 - smooth(np.abs(X) / 92, .55, 1)) * (1 - smooth(v, .72, 1.0) * .85)])
 
 
 @cell(2.0)
 def ring():
-    """A ring running out over the surface, from above (drawn squashed)."""
-    N = 128; x, y = grid(N, N); r = np.hypot(x - 64, y - 64) / 64; a = np.exp(-((r - .84) / .055) ** 2); return np.dstack([put(np.broadcast_to(C('fff4f4'), (N, N, 3)), C('d8417f'), np.exp(-((r - .72) / .06) ** 2) * .9), np.maximum(a * .9, np.exp(-((r - .72) / .06) ** 2) * .42)])
+    """Ripples running out over the surface, from above (drawn squashed): three open arcs of light, never a closed rim, nothing dark in it."""
+    N = 128; x, y = grid(N, N); r = np.hypot(x - 64, y - 64) / 64; th = np.arctan2(y - 64, x - 64); gaps = smooth(np.sin(th * 3 + .7), -.35, .55); return layer(C('fff2f8'), np.exp(-((r - .84 - .03 * np.sin(th * 2)) / .05) ** 2) * gaps * .85)
 
 
 # ================================================================ bubbles, foam, drops
@@ -275,16 +250,17 @@ def plume():
 
 @cell(2.5)
 def whirl():
-    """The whirl over the drain from above, arms of light and honey turning into its dark eye (drawn squashed)."""
-    N = 384; x, y = grid(N, N); x, y = x - N / 2, y - N / 2; r = np.hypot(x, y) / (N / 2); th = np.arctan2(y, x); s = th * 3 + 9.2 * np.log(np.maximum(r, .02)); q, q2 = .5 + .5 * np.sin(s + noise(N, N, 68, 3) * .9), .5 + .5 * np.sin(s * 2 + 1.1 + noise(N, N, 38, 4))
-    c = mix(C('ff86b0'), C('ffe2d2'), (smooth(q, .62, .98) * .92)[..., None]); c = put(c, C('c4216c'), smooth(1 - q, .58, 1) * .80); c = put(c, C('ffcf86'), smooth(q2, .80, 1) * .6 * (1 - smooth(r, .75, 1))); c = put(c, C('8a0f4c'), np.exp(-(r / .30) ** 2) * .75); c = put(c, C('4c0628'), np.exp(-(r / .15) ** 2) * .95)
-    return np.dstack([np.clip(c, 0, 1), 1 - smooth(r, .55, .98)])
+    """The nectar turning as it runs out, from above (drawn squashed): open arcs of light and honey sweeping round, thin at both ends. No eye: its middle is empty, and no arc closes."""
+    N = 384; x, y = grid(N, N); x, y = x - N / 2, y - N / 2; r = np.hypot(x, y) / (N / 2); th = np.degrees(np.arctan2(y, x)); o = np.zeros((N, N, 4), np.float32)
+    for start, span, r0, r1, w, col, a in ((0, 118, .50, .80, .040, 'fff3f8', .90), (128, 104, .44, .86, .034, 'ffe3a0', .85), (246, 96, .52, .74, .036, 'fff3f8', .85), (40, 80, .70, .93, .022, 'ffd98a', .75), (176, 84, .64, .92, .024, 'fff3f8', .70), (292, 70, .72, .94, .020, 'ffe9b8', .70)):
+        u = ((th - start) % 360) / span; on = np.clip(np.sin(np.clip(u, 0, 1) * math.pi), 0, 1); o = over(o, layer(C(col), np.exp(-((r - (r0 + (r1 - r0) * u)) / (w * (.35 + .65 * on))) ** 2) * smooth(on, 0, .45) * (u < 1) * a))
+    return o
 
 
 def clear(m, thick, gold=.70):
-    """The same clear nectar in the shape of the mask m, for what is thrown up: lighter at its edges with a thin bright rim, golden where it is thick, a small white light."""
+    """The same clear nectar in the shape of the mask m, for what is thrown up: deep raspberry with a thin bright rim, a touch of gold in its shade, a small white light."""
     d = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5); a = np.clip(1 - d / thick, 0, 1); h = blur(np.sqrt(np.clip(1 - a ** 2, 0, 1)) * thick, .8 + thick * .08); nx, ny, nz = normals(h); lam = nx * -.45 + ny * -.62 + nz * .64
-    c = ramp(a, (0, C('ff6f7c')), (.45, C('ff5c90')), (.85, C('ff5493')), (1, C('ff8fb8'))); c = put(c, C('ffb863'), (1 - smooth(a, .0, .60)) * gold); c = c * np.clip(.93 + .10 * lam, 0, 1.03)[..., None]; c = put(c, C('ffa9c4'), smooth(lam, .72, 1.0) * .45)
+    c = ramp(a, (0, C('ff57ac')), (.45, C('f02a8c')), (.85, C('d8147a')), (1, C('ff86c4'))); c = put(c, C('ffcf74'), np.clip(nx * .5 + ny * .7, 0, 1) ** 2 * gold); c = c * np.clip(.93 + .10 * lam, 0, 1.03)[..., None]; c = put(c, C('ff9fd2'), smooth(lam, .72, 1.0) * .45)
     s = smooth(np.clip(nx * -.32 + ny * -.42 + nz * .85, 0, 1), .970, .992) * smooth(np.hypot(nx, ny), .16, .32); c = put(c, C('ffffff'), np.clip(blur(s, .7) * 1.2, 0, 1) * .97); rim = np.exp(-((d - 1.5) / 1.1) ** 2) * (m > .5); c = put(c, C('ffe3ec'), rim * .75); return np.dstack([np.clip(c, 0, 1), np.clip(m, 0, 1) * np.maximum(mix(np.float32(.94), np.float32(.80), a), rim * .95)])
 
 
@@ -299,15 +275,15 @@ def drop2(): return drop_(((38, 38, 14),), 13)
 
 @cell(1.25, ay=112)
 def splash():
-    """A low crown of nectar thrown up round the stream's foot: short rounded walls leaning out, a drop leaving each tip; its anchor its foot."""
+    """A low crown of nectar thrown up round the stream's foot: short pointed tongues leaning out, a drop leaving each tip; its anchor its foot."""
     W, H = 300, 130; x, y = grid(W, H); L = []; tips = ((22, 74, 7), (62, 40, 9), (108, 20, 9), (152, 34, 8), (194, 16, 9), (240, 44, 9), (280, 78, 7)); f = np.full((H, W), 1e9, np.float32)
     for i, (tx, ty, r) in enumerate(tips):
         bx = 150 + (tx - 150) * .62; by = 104 - 6 * (1 - abs(tx - 150) / 130)
-        for t in np.linspace(0, 1, 16): L.append((bx + (tx - bx) * t ** 1.25, by + (ty - by) * (1 - (1 - t) ** 1.5), r * (1.95 - 1.42 * t) + 4.2 * smooth(np.float32(t), .86, 1)))
+        for t in np.linspace(0, 1, 16): L.append((bx + (tx - bx) * t ** 1.25, by + (ty - by) * (1 - (1 - t) ** 1.5), max(1.2, r * (1.75 - 1.62 * t))))
     for a in np.linspace(0, math.pi, 17): L.append((150 + 86 * math.cos(a), 103 + 5 * math.sin(a), 9))
     m = discs(W, H, L, 13)
     for tx, ty, r in ((14, 48, 4), (54, 14, 5), (150, 9, 4.5), (246, 18, 5), (290, 52, 4)): m = np.maximum(m, np.clip(r - np.hypot(x - tx, y - ty) + .5, 0, 1))
-    m = np.clip((blur(m, .9) - .5) * 2.2 + .5, 0, 1); g = clear(m, 13, 0); v = smooth(y, 34, 104); g[..., :3] = put(g[..., :3], C('ff93b6'), v * .85); g[..., :3] = put(g[..., :3], C('ffb48a'), np.exp(-(((x - 150) / 56) ** 2 + ((y - 66) / 24) ** 2)) * .35); g[..., 3] *= 1 - smooth(y, 74, 110); return g
+    m = np.clip((blur(m, .9) - .5) * 2.2 + .5, 0, 1); g = clear(m, 13, 0); v = smooth(y, 34, 104); g[..., :3] = put(g[..., :3], C('ff7dbb'), v * .80); g[..., 3] *= 1 - smooth(y, 74, 110); return g
 
 
 # ================================================================ the sign: a round of cream in a ring of honey, floating like a buoy, a berry ribbon across it
@@ -430,7 +406,7 @@ def code(sizes, table):
         '    /// (<c>Decor/nectar-passage-body.jpg</c>, opaque, <see cref="BodyScale"/> page units a pixel, its first row the surface).', '    /// </summary>', '    public static class BloomNectarPassageSheet', '    {',
         '        public const int Width = %d, Height = %d, SignWidth = %d, SignHeight = %d, BodyWidth = %d, BodyHeight = %d;' % (w, h, sw, sh, BODY_W, BODY_H), '', '        public const float BodyScale = %sf;' % fl(BODY_K), '',
         "        /// <summary>The clear pixels at each side of the stream's cell, outside its edges.</summary>", '        public const float StreamClear = %df;' % STREAM_CLEAR, '',
-        "        /// <summary>The sign's outer radius (page units), and the front drop's neck's end over its middle (its cell's pixels).</summary>", '        public const float SignRadius = %sf, DropNeck = %df;' % (fl(RING_OUT * MEDAL_K), BEAD_NECK), '']
+        "        /// <summary>The sign's outer radius (page units).</summary>", '        public const float SignRadius = %sf;' % fl(RING_OUT * MEDAL_K), '']
     for n, (sign, x, y, cw, ch, ax, ay, k) in sorted(table.items()):
         if n.startswith('far-'): continue
         lines.append('        public static readonly NectarCell %s = new NectarCell(new Box(%df, %df, %df, %df), %sf, %sf, %sf%s);' % (''.join(q.capitalize() for q in n.split('-')), x, y, x + cw, y + ch, fl(ax), fl(ay), fl(k), ', sign: true' if sign else ''))
@@ -439,7 +415,16 @@ def code(sizes, table):
     return '\n'.join(lines + ['        };', '    }', '}', ''])
 
 
+def clean(name):
+    """What turns or runs out on the surface is open and light: nothing dark in it, nothing in its middle, no arc that closes to a rim (the owner's word of 2026-12-23 on the garden's hole)."""
+    c = CELLS[name][0](); n = c.shape[0]; x, y = grid(n, n); r = np.hypot(x - n / 2, y - n / 2) / (n / 2); th = np.degrees(np.arctan2(y - n / 2, x - n / 2)); seen = c[..., 3] > .1
+    assert c[..., :3].max(2)[seen].min() > .9 and c[..., :3].mean(2)[seen].min() > .7, name + ' has something dark in it'
+    assert not seen[r < .30].any(), name + ' has an eye'
+    for band in np.arange(.4, .95, .05): on = seen & (np.abs(r - band) < .03); assert len(np.unique((th[on] // 10).astype(int))) < 27, name + ' closes to a rim at %.2f' % band
+
+
 def main():
+    for name in ('ring', 'whirl'): clean(name)
     b = np.uint8(np.clip(body(), 0, 1) * 255 + .5); cv2.imwrite(DEC + 'nectar-passage-body.jpg', cv2.cvtColor(b, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 90]); print('nectar-passage-body.jpg', BODY_W, BODY_H, os.path.getsize(DEC + 'nectar-passage-body.jpg')); used, table, sizes = set(), {}, []
     for file, width, names in SHEETS:
         names = [n for n in CELLS if n not in used] if names is None else names; used |= set(names); pics = {n: CELLS[n][0]() for n in names}; at, high = pack(pics.items(), width); sheet = np.zeros((high, width, 4), np.float32); sizes.append((width, high))

@@ -61,7 +61,7 @@ namespace Bloomlings.Client.UI.Design
     /// the plaque turns over to the next stage. The nectar heaves over the jar's lip and runs down the board in one smooth stream; from
     /// its splash at the page's foot the flood rises and covers the board, the solved row lifting off its places and floating in it. A
     /// round sign comes up through the surface and rides on it like a buoy: "Recipe 2" on its ribbon, "Next reward" with the rewards,
-    /// the next recipe's own fruit tucked behind its rim. Then the nectar runs out in a whirl and takes the sign with it, the next
+    /// the next recipe's own fruit tucked behind its rim. Then the nectar runs out, turning, and takes the sign with it, the next
     /// checkpoint answers with a soft light, and the next recipe's places and ingredients hop in as the surface passes them. No popup
     /// and no button between recipes; the tray takes taps the moment the page is clear (<see cref="TapsAt"/>), 2.5 s after the first
     /// motion.
@@ -100,7 +100,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Its rewards hop as it comes up into the light, one after another.</summary>
         public const float RewardAt = HoldEnds + 0.97f, RewardFor = 0.17f, RewardStep = 0.02f;
 
-        /// <summary>The nectar runs out in a whirl: from when, and the page is clear.</summary>
+        /// <summary>The nectar runs out, turning as it goes: from when, and the page is clear.</summary>
         public const float DrainAt = HoldEnds + 2.08f, EmptyAt = HoldEnds + 2.48f;
 
         /// <summary>The next recipe takes taps.</summary>

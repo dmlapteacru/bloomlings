@@ -210,6 +210,39 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheFlood_NeverHalts_OnItsWayUpNorDown()
+        {
+            foreach (Case c in Cases)
+            {
+                // Up: one swell of speed, faster and then slower, no stop in between; it rests only once it stands.
+                float[] up = Speeds(c, Way.RiseAt, Way.FullAt - 0.04f);
+                int fastest = Array.IndexOf(up, up.Min());
+                for (int i = 1; i < up.Length; i++)
+                {
+                    Assert.That(i <= fastest ? up[i] <= up[i - 1] + 0.5f : up[i] >= up[i - 1] - 0.5f, c.Name + ": no halt on its way up, frame " + i);
+                    Assert.That(up[i], Is.LessThan(-12f), c.Name + ": moving all the way");
+                }
+
+                // Down: faster and faster, gone under the page at its fastest.
+                float[] down = Speeds(c, Way.DrainAt, Way.EmptyAt - Frame);
+                for (int i = 1; i < down.Length; i++)
+                {
+                    Assert.That(down[i], Is.GreaterThan(down[i - 1]), c.Name + ": no halt on its way down, frame " + i);
+                }
+
+                // The light turning on it only widens.
+                for (float t = Way.DrainAt + 0.05f; t < Way.EmptyAt - Frame; t += Frame)
+                {
+                    NectarPose a = Way.Whirl(c.Scene, c.At(t), t), b = Way.Whirl(c.Scene, c.At(t + Frame), t + Frame);
+                    Assert.That(b.ScaleX >= a.ScaleX && b.ScaleY > a.ScaleY && b.Turn < a.Turn - 5f, c.Name + ": turning and opening at " + t);
+                }
+            }
+        }
+
+        private static float[] Speeds(Case c, float from, float to) =>
+            Enumerable.Range(0, (int)((to - from) / Frame)).Select(i => Way.Level(c.Scene, from + ((i + 1) * Frame)) - Way.Level(c.Scene, from + (i * Frame))).ToArray();
+
+        [Test]
         public void TheSign_StandsStill_LongEnoughToBeRead_WholeOnThePage()
         {
             foreach (Case c in Cases)
@@ -281,7 +314,7 @@ namespace Bloomlings.Client.Tests
                         if (now[i].Shows && before[i].Shows)
                         {
                             float far = Reach(now[i].X - before[i].X, now[i].Y - before[i].Y);
-                            Assert.That(far, Is.LessThan((i == Falls ? 90f : 42f) * tall), c.Name + ": piece " + i + " at " + t);
+                            Assert.That(far, Is.LessThan(42f * tall), c.Name + ": piece " + i + " at " + t);
                             Assert.That(Math.Abs(now[i].Turn - before[i].Turn), Is.LessThan(i < 1 ? 4f : 9f), c.Name + ": piece " + i + " turning at " + t);
                         }
                     }
@@ -300,18 +333,14 @@ namespace Bloomlings.Client.Tests
             }
         }
 
-        private const int Falls = 2;
-
-        /// <summary>The pieces that travel: the jar, the sign, the stream's last drop, the floating fruit.</summary>
+        /// <summary>The pieces that travel: the jar, the sign, the floating fruit.</summary>
         private static NectarPose[] Travellers(Case c, float t)
         {
             NectarPassageScene s = c.Scene;
             (float lift, float x, float y, float turn) = Way.Jar(s, t);
             NectarSurface? surface = Way.Floods(t) ? c.At(t) : null;
-            var stream = new NectarStream();
-            stream.Set(s, t, surface, y);
             NectarSign sign = surface == null ? default : Way.Sign(s, surface, t);
-            var poses = new List<NectarPose> { new NectarPose(s.JarX, s.JarFoot - lift, x, y, turn), sign.Shows ? sign.Part(0f, 0f) : default, stream.Last };
+            var poses = new List<NectarPose> { new NectarPose(s.JarX, s.JarFoot - lift, x, y, turn), sign.Shows ? sign.Part(0f, 0f) : default };
             for (int i = 0; i < s.Row.Length; i++)
             {
                 poses.Add(surface == null ? default : Way.RowFruit(s, surface, t, i));
@@ -429,11 +458,22 @@ namespace Bloomlings.Client.Tests
                     for (int i = 0; i + 1 < stream.Count; i++)
                     {
                         Assert.That(stream.Y[i + 1], Is.GreaterThan(stream.Y[i]), c.Name);
-                        Assert.That(stream.Half[i], Is.GreaterThan(4f).And.LessThan(90f), c.Name + ": no strand and no sheet at " + t);
+                        Assert.That(stream.Half[i], Is.InRange(0f, 90f), c.Name + ": no sheet at " + t);
                         Assert.That(Math.Abs(stream.Half[i + 1] - stream.Half[i]), Is.LessThan(32f), c.Name + ": smooth at " + t);
                     }
 
-                    if (surface != null && !stream.Bead.Shows && t > Way.RiseAt + 0.05f)
+                    // On its way down it runs out into a point: nowhere wider again toward its front, no head on it.
+                    int last = stream.Count - 1;
+                    if (surface == null && stream.Alpha[last] > 0.99f)
+                    {
+                        Assert.That(stream.Half[last], Is.LessThan(1f), c.Name + ": a point at " + t);
+                        for (int i = 1; i <= last; i++)
+                        {
+                            Assert.That(stream.Half[i], Is.LessThan(stream.Half[i - 1] + 4f), c.Name + ": narrowing but for its ripples at " + t);
+                        }
+                    }
+
+                    if (surface != null && t > Way.RiseAt + 0.05f)
                     {
                         Assert.That(stream.Y[stream.Count - 1], Is.EqualTo(surface.MiddleAt(c.Scene.MouthX) + 6f).Within(1f), c.Name + ": down to the surface at " + t);
                         Assert.That(stream.Alpha[stream.Count - 1], Is.EqualTo(0f).Within(0.02f), c.Name + ": melting into it");
@@ -445,7 +485,7 @@ namespace Bloomlings.Client.Tests
                 }
 
                 stream.Set(c.Scene, Way.FullAt + 0.01f, c.At(Way.FullAt + 0.01f), 1f);
-                Assert.That(stream.Count == 0 && !stream.Bead.Shows && !stream.Drape.Shows && !stream.Last.Shows && !stream.End.Shows, c.Name + ": none once the flood stands");
+                Assert.That(stream.Count == 0 && !stream.Drape.Shows && !stream.Ahead.Any(a => a.Shows), c.Name + ": none once the flood stands");
             }
         }
 

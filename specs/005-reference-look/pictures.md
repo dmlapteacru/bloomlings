@@ -307,7 +307,7 @@ drawn garden, the drawn table or the wooden title sign shows.
 | N7 | `nectar-ingredient-*.png` (12) | 256 × 256 each | the ingredients: hibiscus, blueberries, lemon, honeycomb, mint, raspberry, lavender, daisy, coconut, ginger, pomegranate, vanilla | `ui.minigame.nectar.ingredient` |
 | N8 | `nectar-passage-body.jpg` | 600 × 880, JPEG | the passage between two recipes: the nectar under its surface, shown at twice its size over the page, painted by `tools/bloom-nectar/passage_sheets.py` | `ui.minigame.nectar.passage` |
 | N9 | `nectar-passage-sign.png` | 1100 × 958 | the sign floating in it: a round of cream in a ring of honey, and the berry ribbon's middle and two tails | `ui.minigame.nectar.passage.sign` |
-| N10 | `nectar-passage.png` | 1024 × 1220 | the passage's sheet: the stream and its drop, the surface, its foam and net of light, the crown, rings, bubbles, drops, the whirl, and N7's twelve ingredients sunk in the nectar | `ui.minigame.nectar.passage` |
+| N10 | `nectar-passage.png` | 1024 × 1158 | the passage's sheet: the stream, the froth on the jar, the surface, its foam and net of light, the crown, open ripples, bubbles, drops, the arcs of light that turn as it runs out, and N7's twelve ingredients sunk in the nectar | `ui.minigame.nectar.passage` |
 | D1 | `droplet-background.jpg` | 1440 × 2559, JPEG | Droplet Drop: a greenhouse with an arched window, a lantern, a fountain and plants over a stone floor, covering the page | `ui.minigame.droplet.ground` |
 | D2 | `droplet-logo.png` | 768 × 325 | "Droplet Drop" on a wooden sign: the page's title | `ui.minigame.droplet.logo` |
 | D3 | `droplet-branch.png` | 977 × 184 | the branch the six drops hang from | `ui.minigame.droplet.branch` |
