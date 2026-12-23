@@ -58,6 +58,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>Whether anything of the cover shows (the hosts hide the overlay otherwise).</summary>
         public bool Covers => Open < 1f;
+
+        /// <summary>The bare cover with its hole <paramref name="open"/> (0 closed, 1 gone): no lotus, ring, glow or text.</summary>
+        public static LotusPose Bare(float open) => new LotusPose(open, 0f, 0f, 0f, 0f, 1f, 0f, 0f, 0f, 0f, 1f, 0f);
     }
 
     /// <summary>Where the lotus loader's pieces go on a screen (<see cref="LotusIris.Layout"/>), in screen pixels, top-down.</summary>

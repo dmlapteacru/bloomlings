@@ -130,14 +130,18 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The ring: twelve petals pointing outward, each over a larger copy in its outline color.</summary>
-        private static void Ring(IPainter p, LotusIrisLayout l, LotusPose pose)
+        private static void Ring(IPainter p, LotusIrisLayout l, LotusPose pose) =>
+            Petals(p, l, pose.RingAlpha, pose.RingLit, pose.RingSpin);
+
+        /// <summary>The ring on <paramref name="l"/> (<see cref="LotusIrisLayout.PetalAt"/>), <paramref name="ringLit"/> of it lit.</summary>
+        public static void Petals(IPainter p, LotusIrisLayout l, float alpha, float ringLit, float spin)
         {
             p.Mark(LotusIris.PetalShape);
-            p.PushAlpha(pose.RingAlpha);
+            p.PushAlpha(alpha);
             for (int i = 0; i < LotusIris.PetalCount; i++)
             {
-                (float x, float y, float turn) = l.PetalAt(i, pose.RingSpin);
-                (float lit, float scale) = LotusIris.PetalState(i, pose.RingLit);
+                (float x, float y, float turn) = l.PetalAt(i, spin);
+                (float lit, float scale) = LotusIris.PetalState(i, ringLit);
                 float side = l.Petal;
                 p.PushRotate(turn, x, y);
                 p.PushTransform(0, 0, scale, x, y);

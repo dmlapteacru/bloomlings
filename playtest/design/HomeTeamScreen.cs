@@ -116,6 +116,19 @@ namespace Bloomlings.Playtest.Design
 
         public void SetShown(int hero, HeroVideoFrame frame) => _shown[hero] = frame;
 
+        /// <summary>Where the win's hero was drawn last (<see cref="HomeTeamScreen.WinHero"/>), or null.</summary>
+        public TeamPlace? WinPlace { get; set; }
+
+        /// <summary>Home comes in under a win standing in its garden: the win's hero glides from there to its own place.</summary>
+        public void ArriveFromWin(float now)
+        {
+            if (WinPlace is TeamPlace place)
+            {
+                From = new Dictionary<int, TeamPlace> { [place.Hero] = place };
+                ChangedAt = now;
+            }
+        }
+
         /// <summary>The team is about to change: the heroes glide from where they were drawn.</summary>
         public void Changing(float now)
         {
@@ -884,9 +897,10 @@ namespace Bloomlings.Playtest.Design
         /// The win screen's hero (the owner's rule of 2026-12-17, the doc's §9): one hero of the team on Home
         /// (<see cref="HomeTeamSession.WinHero"/>), in the skin set on Home, standing in <paramref name="picture"/> (the stock
         /// hero's box, its feet at <see cref="HomeStage.FeetShare"/>), playing its 03 Joy once from its Home Pose
-        /// <paramref name="since"/> seconds after it came on, then resting on the pose. False when its take is missing.
+        /// <paramref name="since"/> seconds after it came on, then resting on the pose, no wider than
+        /// <paramref name="maxWidth"/> (0: as it comes), over its shadow unless the ground draws its own. False when its take is missing.
         /// </summary>
-        public static bool WinHero(IPainter p, DesignApp app, Box picture, int level, float since)
+        public static bool WinHero(IPainter p, DesignApp app, Box picture, int level, float since, float maxWidth = 0f, bool shadow = true)
         {
             HomeTeamSession s = app.Team;
             int hero = s.WinHero(level);
@@ -905,10 +919,37 @@ namespace Bloomlings.Playtest.Design
             float feet = picture.Top + (picture.Height * HomeStage.FeetShare);
             float h = picture.Height * HomeStage.FeetShare * 0.8f * HomeTeamCatalog.Heroes[hero].Height;
             float w = h * (look.Pose is HeroVideoFrame f ? f.Width / (float)Math.Max(1, look.Height) : 0.7f);
-            Light(p, "ui.team.shadow", Box.FromCenter(picture.CenterX, feet, w * 1.1f, h * 0.138f), C.TeamShadow);
-            Light(p, "ui.team.shadow", Box.FromCenter(picture.CenterX, feet, w * 0.74f, h * 0.064f), C.TeamShadowCore);
+            if (maxWidth > 0f && w > maxWidth)
+            {
+                h *= maxWidth / w;
+                w = maxWidth;
+            }
+
+            s.WinPlace = new TeamPlace(hero, 0, picture.CenterX, feet, w, h);
+            if (shadow)
+            {
+                Light(p, "ui.team.shadow", Box.FromCenter(picture.CenterX, feet, w * 1.1f, h * 0.138f), C.TeamShadow);
+                Light(p, "ui.team.shadow", Box.FromCenter(picture.CenterX, feet, w * 0.74f, h * 0.064f), C.TeamShadowCore);
+            }
+
             Take(p, s, 100 + hero, player, pose, picture.CenterX, feet, h, t);
             return true;
+        }
+
+        /// <summary>How long the Joy of <paramref name="level"/>'s win hero plays, seconds (0 while its take is missing).</summary>
+        public static float WinJoySeconds(DesignApp app, int level)
+        {
+            HeroVideoLook? look = HomeTeamTakes.Find(HomeTeamCatalog.Skin(app.Team.Saved, app.Team.WinHero(level)).Take);
+            return look == null ? 0f : look.Clip(HeroVideoAction.Joy).Frames.Count / (float)look.Fps;
+        }
+
+        /// <summary>The win's hero once more where Home just drew it, over the win fading off Home (<see cref="WinLooks.Leave"/>).</summary>
+        public static void Arriving(IPainter p, DesignApp app)
+        {
+            if (app.Team.WinPlace is TeamPlace win && app.Team.Drawn.TryGetValue(win.Hero, out TeamPlace place))
+            {
+                Hero(p, app.Team, place, false, false, p.Now);
+            }
         }
 
         private static bool IsPose(HeroVideoLook look, HeroVideoFrame frame) => look.Pose is HeroVideoFrame pose && pose.Name == frame.Name;

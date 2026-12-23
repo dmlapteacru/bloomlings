@@ -291,6 +291,21 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Whether the transition goes Home after a win (the owner's word of 2026-12-18) instead of into a level.</summary>
         private bool _transitionHome;
 
+        /// <summary>How the win gives way to Home (<see cref="WinLooks.Exit"/>), and the win fading over it, frozen as it was left.</summary>
+        private WinExit _transitionExit;
+        private RoundLevelScreen? _leftWin;
+        private float _leftWinSince;
+
+        private LotusPose TransitionPose
+        {
+            get
+            {
+                float t = Now - _transitionSince;
+                return !_transitionHome || _transitionExit == WinExit.Iris ? LotusIris.Transition(t)
+                    : LotusPose.Bare(_transitionExit == WinExit.Fade ? 1f : LotusIris.Transition(t).Open);
+            }
+        }
+
         /// <summary>The last win's rewards being handed out on Home (<see cref="HomeAfterWin"/>), or null.</summary>
         public HomeReward? HomeReward { get; private set; }
 
@@ -800,7 +815,7 @@ namespace Bloomlings.Playtest.Design
         /// open), the lotus iris closes over the win and opens on Home, and Home hands the rewards out
         /// (<see cref="HomeRewards"/>): Play's level turning, the bar's token, the tokens flying into their bubbles.
         /// </summary>
-        public void HomeAfterWin(int wonLevel, DifficultyClass difficulty)
+        public void HomeAfterWin(int wonLevel, DifficultyClass difficulty, WinExit exit = WinExit.Iris)
         {
             if (Transitioning)
             {
@@ -821,7 +836,16 @@ namespace Bloomlings.Playtest.Design
             }
 
             HomeReward = new HomeReward(wonLevel, Meta.CurrentLevel, tokens, games, amounts);
-            _transitionSince = Now;
+            // A finale that stands in Home's garden or on the closed cover goes straight to the opening (WinLooks).
+            _transitionSince = exit == WinExit.Iris ? Now : Now - LotusIris.OpenAt;
+            _transitionExit = exit;
+            _leftWin = exit == WinExit.Iris ? null : Round;
+            if (exit == WinExit.Fade)
+            {
+                Team.ArriveFromWin(Now);
+            }
+
+            _leftWinSince = Round != null ? Round.UiNow - Round.EndShownAt : 0f;
             _transitionLevel = Meta.CurrentLevel;
             _transitionSwitched = false;
             _transitionHome = true;
@@ -1423,6 +1447,17 @@ namespace Bloomlings.Playtest.Design
                     CloseProfile();
                     return true;
                 case Screen.RoundLevel:
+                    if (WinLooks.Minimal && Round is { Won: true, EndShownAt: >= 0f } && (Round.Browse == null || Round.Browse.Season))
+                    {
+                        // No Pause on these finales: back is their button (an event's picture is left for Home, as before).
+                        if (Round.UiNow - Round.EndShownAt >= WinLooks.TapAt)
+                        {
+                            Round.Next();
+                        }
+
+                        return true;
+                    }
+
                     LeaveRound();
                     return true;
                 default:
@@ -2264,6 +2299,7 @@ namespace Bloomlings.Playtest.Design
                 {
                     _transitionSince = -1f;
                     _transitionHome = false;
+                    _leftWin = null;
                 }
             }
 
@@ -2288,9 +2324,9 @@ namespace Bloomlings.Playtest.Design
                     return;
                 }
             }
-            if (Transitioning && LotusIris.Transition(Now - _transitionSince).Open <= 0f)
+            if (Transitioning && _leftWin == null && TransitionPose.Open <= 0f)
             {
-                LotusPainter.Draw(p, LotusIris.Transition(Now - _transitionSince), TransitionText, false);
+                LotusPainter.Draw(p, TransitionPose, TransitionText, false);
                 return;
             }
 
@@ -2488,7 +2524,11 @@ namespace Bloomlings.Playtest.Design
 
             if (Transitioning)
             {
-                LotusPainter.Draw(p, LotusIris.Transition(Now - _transitionSince), TransitionText, splash: false);
+                LotusPainter.Draw(p, TransitionPose, TransitionText, splash: false);
+                if (_leftWin != null)
+                {
+                    WinLooks.Leave(p, _leftWin, _leftWinSince, Now - _transitionSince - LotusIris.OpenAt);
+                }
             }
         }
 

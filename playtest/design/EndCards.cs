@@ -84,6 +84,12 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static void Win(IPainter p, ILevelEnd s, float since)
         {
+            if (WinLooks.Minimal)
+            {
+                WinLooks.Draw(p, s, since);
+                return;
+            }
+
             LevelReward? reward = s.Payout?.Reward;
             WinRegions r = ScreenLayout.WinScreen(p.Width, p.Height, p.Insets);
             Family family = CharacterArt.CelebrantOf(s.Level);

@@ -658,6 +658,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   token pops out in a fan over Play with "+k", hovers, and flies in an arc into its bubble, which pops in a burst with a
   "+k" purple pill beside it for a while (about 5 s in all; Home stays usable meanwhile). Unity still goes on to the next
   level until it is ported.
+- The minimal level finales, a library to choose from (the owner's word of 2026-12-23: "propose variants of the level's finale; make it
+  minimal; the level's picture must go; keep the hero with the animation; remove the pause button", then his own: "darken the screen
+  strongly, show just the hero, confetti and a button with the reward"): the playtest's `WinLooks` (`WinLook`): Stage (the win garden,
+  the hero alone on the stone disc), Home (Home's garden without its interface; Continue lets the interface come in round the hero, the
+  coins flying into the header, no lotus), Button (the blue page, the hero standing on the button), Board (the level's own empty board
+  as the stage), Circle (the lotus' cover with the hero in its filling ring of petals, opening on Home by itself after the Joy) and
+  Dark (his own: the level darkened, confetti from both corners, the coins on the green button). In all of them a milestone's rewards
+  stand on the same screen (no second card) and the system back does what the button does. **None is chosen yet**: `WinLooks.Shown` is
+  `Picture`, the game's win as before; the chosen one needs the heroes' takes cut again larger (they are enlarged about 1.7 times
+  there). Preview frames 820–831, `--win-looks Stage|Home|Button|Board|Circle|Dark` writing a look's video frames.
 - The round statistics (the owner's word of 2026-12-18: "statistics of the rounds played, kept on the phone always, restored
   after a restart: the time of each level from start to end, a breakdown by level; every level, also the ones not finished
   and played again; whether I used boosters and which, whether I used x2; the level's number and whether it is Hard, Super
