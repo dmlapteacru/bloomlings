@@ -589,6 +589,9 @@ namespace Bloomlings.Playtest.Design
             ProgressBars.Plaque(p, ProgressBarLook.Parts(SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f)).Bar), StageText(s.Game.Stage + 1, s.Checkpoints.Count));
         };
 
+        /// <summary>From one made size of <see cref="RewardCards.Stopwatch"/> to the next: the width of the icon it stands on.</summary>
+        private const float StopwatchStep = 16f / 0.46f;
+
         /// <summary>The passage's sheets, the plank, the acorn, the glint, the check, and the icons of the rewards of table <paramref name="from"/> and the next one.</summary>
         private static void AskForPictures(IPainter p, SlingshotPhysicsSession s, int from)
         {
@@ -614,6 +617,13 @@ namespace Bloomlings.Playtest.Design
                     {
                         // Past the page's edge: asked for, not seen.
                         SlingshotScreen.RewardIcon(p, rewards[i], new Box(-9f, -9f, -1f, -1f));
+                    }
+
+                    // A Coin Rush's stopwatch is a drawing made at a few sizes: all of those its icon goes through on its way to the bar.
+                    float most = rewards[i].Reward == SlingshotRewardKind.CoinRush ? Way.Place(i, rewards.Count).Size * p.U(1.35f) : 0f;
+                    for (float wide = 0.9f * StopwatchStep; wide < most + StopwatchStep; wide += StopwatchStep)
+                    {
+                        RewardCards.Stopwatch(p, new Box(-wide - 200f, -wide - 200f, -200f, -200f));
                     }
                 }
             }
