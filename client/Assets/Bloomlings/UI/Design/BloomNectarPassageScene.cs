@@ -125,10 +125,11 @@ namespace Bloomlings.Client.UI.Design
             MouthY = jar.Top + (0.078f * jar.Height);
             Level = timer.Bottom + UnderTimer;
             Low = height + 150f;
+            JarSinks = Level + 60f - jar.Top;
             SignX = width / 2f;
             SignY = Level + SignDepth;
             UnderSign = SignY + BloomNectarPassageSheet.SignRadius + 40f;
-            Bed = height + 20f;
+            Bed = height - 10f;
             Fruit = Math.Min(1f, Math.Max(0.70f, (Bed - UnderSign) / 900f));
             SpotX = spotX;
             BarY = barY;
@@ -187,6 +188,9 @@ namespace Bloomlings.Client.UI.Design
         public float MouthX { get; }
 
         public float MouthY { get; }
+
+        /// <summary>How far the jar goes under in the flood: all of it beneath the surface.</summary>
+        public float JarSinks { get; }
 
         /// <summary>The surface at rest, and before it has come up.</summary>
         public float Level { get; }

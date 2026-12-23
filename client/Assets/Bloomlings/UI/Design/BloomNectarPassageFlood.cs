@@ -189,7 +189,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The body of the nectar under the surface: how much its picture is stretched across and down to fill the page, and its sway.</summary>
         public static (float Wide, float Tall, float Sway) Body(NectarPassageScene s, float t) =>
             (Math.Max(1f, (s.Width + 60f) / (BloomNectarPassageSheet.BodyWidth * BloomNectarPassageSheet.BodyScale)),
-                Math.Max(0.66f, (s.Height + 40f - s.Level) / (BloomNectarPassageSheet.BodyHeight * BloomNectarPassageSheet.BodyScale)), 16f * Sin(t * 1.25f));
+                Math.Max(0.66f, (s.Height + 90f - s.Level) / (BloomNectarPassageSheet.BodyHeight * BloomNectarPassageSheet.BodyScale)), 16f * Sin(t * 1.25f));
 
         /// <summary>The net of light under the surface: how far it has drifted, and its alpha.</summary>
         public static (float Slide, float Alpha) Net(NectarPassageScene s, float t) => ((46f * t) + (12f * Sin(t * 2f)), 0.5f * Span(t, s.At.Rise + 0.05f, 0.2f));
@@ -255,7 +255,7 @@ namespace Bloomlings.Client.UI.Design
 
         private static readonly int[] RowOfThree = { 0, 1, 2 }, RowOfFour = { 0, 4, 3, 1 }, RowOfFive = { 0, 3, 2, 4, 1 };
 
-        private static readonly float[] FarX = { 0.112f, 0.888f, 0.50f, 0.125f, 0.875f, 0.50f }, FarY = { -30f, 150f, 0.57f, 0.50f, 0.52f, 0.86f }, FarSize = { 0.80f, 0.74f, 0.70f, 0.84f, 0.88f, 0.62f }, FarTurn = { 20f, -30f, 10f, 60f, -14f, 40f }, FarSpin = { 18f, -16f, 14f, -15f, 16f, -14f };
+        private static readonly float[] FarX = { 0.112f, 0.888f, 0.39f, 0.125f, 0.875f, 0.52f }, FarY = { -30f, 150f, 0.60f, 0.50f, 0.52f, 0.88f }, FarSize = { 0.80f, 0.74f, 0.70f, 0.84f, 0.88f, 0.62f }, FarTurn = { 20f, -30f, 10f, 60f, -14f, 40f }, FarSpin = { 18f, -16f, 14f, -15f, 16f, -14f };
 
         /// <summary>The side of a floating ingredient's picture (reference units) at its size 1.</summary>
         private const float FruitSize = 236f;
