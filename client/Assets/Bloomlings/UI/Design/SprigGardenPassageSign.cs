@@ -147,7 +147,7 @@ namespace Bloomlings.Client.UI.Design
         }
     }
 
-    /// <summary>The passage's sign with the next garden, the trowel that digs it out, and the won reward's flight to the bar.</summary>
+    /// <summary>The passage's sign with the next garden, the trowel that digs it out, and the passage's clock.</summary>
     public static partial class SprigGardenPassage
     {
         // ---- The trowel -----------------------------------------------------------------------------------------------------
@@ -298,185 +298,29 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How late next reward <paramref name="i"/> of <paramref name="count"/> hops out: several ripple out within a twentieth of a second, so that the reading rest stays.</summary>
         public static float RewardLate(int i, int count) => count <= 1 ? 0f : i * 0.05f / (count - 1);
 
-        // ---- The won reward -------------------------------------------------------------------------------------------------
-
-        /// <summary>
-        /// Several won rewards spring out so long one after another, hang whole beside each other for a quarter of a second, so that the row is
-        /// read before it goes, and set off so long one after another, so that each lands on its own.
-        /// </summary>
-        public const float PopApart = 0.05f, RowHeld = 0.25f, FlyApart = 0.08f;
-
-        /// <summary>A reward has sprung out whole so long after it began to.</summary>
-        private const float PopFor = CrouchAt - HoldEnds;
-
-        /// <summary>When won reward <paramref name="i"/> of <paramref name="rewards"/> crouches to fly, in seconds after the last gem.</summary>
-        private static float LeavesAt(int i, int rewards) => rewards <= 1 ? CrouchAt : HoldEnds + PopFor + ((rewards - 1) * PopApart) + RowHeld + (i * FlyApart);
-
-        /// <summary>When it lands in the checkpoint.</summary>
-        public static float LandsAt(int i, int rewards) => LeavesAt(i, rewards) + LandAt - CrouchAt;
-
-        /// <summary>Won reward <paramref name="i"/>'s own time: a lone one's, begun later and standing still while the row hangs.</summary>
-        private static float Own(float t, int i, int rewards)
-        {
-            float leaves = LeavesAt(i, rewards);
-            return rewards <= 1 ? t : t >= leaves ? CrouchAt + t - leaves : Math.Min(CrouchAt, t - (i * PopApart));
-        }
-
-        /// <summary>
-        /// How much later than a lone reward the last of the won ones lands: the check comes with it, and the earth holds back for it
-        /// (<see cref="Tale"/>).
-        /// </summary>
-        public static float Late(int rewards) => rewards <= 1 ? 0f : LandsAt(rewards - 1, rewards) - LandAt;
+        // ---- Its clock ----------------------------------------------------------------------------------------------------------
 
         /// <summary>The sign is read a fifth of a second longer with several rewards on it, and a tenth more for each beyond the second.</summary>
         public static float Rest(int rewards) => rewards <= 1 ? 0f : 0.2f + ((rewards - 2) * 0.1f);
 
         /// <summary>The part of the reading the longer rest is spread over.</summary>
-        private const float RestFrom = 1.65f;
+        private const float RestFrom = 0.73f;
 
         /// <summary>
-        /// The passage's own time at <paramref name="t"/> seconds after the last gem landed, for a garden that won <paramref name="won"/>
-        /// rewards with <paramref name="next"/> on the sign after it: the same to a lone reward's landing, slower until the last has landed and
-        /// its check has stood for a moment, <see cref="Late"/> behind from the slide on, a little slower while the sign is read, and
-        /// <see cref="Rest"/> further behind from the trowel's coming on. With one reward won and one next the two are one.
+        /// The passage's own time <paramref name="real"/> seconds after it began with <paramref name="next"/> rewards on its sign: at its
+        /// <see cref="Pace"/>, a little slower while the sign is read, and <see cref="Rest"/> behind from the trowel's coming on.
         /// </summary>
-        public static float Tale(float t, int won, int next = 1)
+        public static float Tale(float real, int next = 1)
         {
-            float late = Late(won), rest = Rest(next), held = SlideAt - LandAt;
-            if (late > 0f && t > LandAt)
-            {
-                t = t < SlideAt + late ? LandAt + ((t - LandAt) * held / (held + late)) : t - late;
-            }
-
-            float read = TrowelFrom - RestFrom;
-            return rest <= 0f || t <= RestFrom ? t : t < TrowelFrom + rest ? RestFrom + ((t - RestFrom) * read / (read + rest)) : t - rest;
+            float rest = Rest(next), from = Pace.Real(RestFrom), read = Pace.Real(TrowelFrom) - from;
+            return Pace.Own(rest <= 0f || real <= from ? real : real < from + read + rest ? from + ((real - from) * read / (read + rest)) : real - rest);
         }
 
-        /// <summary>The size of each of several won rewards beside one alone, so that they hang side by side over the beds with a clear gap between them.</summary>
-        public static float WonSize(int rewards) => rewards <= 1 ? 1f : Math.Min(0.8f, 2.9f / rewards);
-
-        /// <summary>The middles of two of them are so many of their widths apart.</summary>
-        private const float WonGap = 1.32f;
-
-        /// <summary>How far from the beds' middle won reward <paramref name="i"/> hangs, and how much lower than the middle one.</summary>
-        private static (float X, float Y) WonPlace(PassageScene s, int i, int rewards)
+        /// <summary>When, in seconds after the passage began, its own clock stands at <paramref name="t"/>: <see cref="Tale"/> the other way round.</summary>
+        public static float At(float t, int next = 1)
         {
-            float from = i - ((rewards - 1) / 2f);
-            return (from * 1.9f * WonGap * WonSize(rewards) * s.SpotSize, from * from * 9f);
-        }
-
-        /// <summary>
-        /// Won reward <paramref name="i"/> of <paramref name="rewards"/>, in checkpoint icons (scale 1 is the bar's own), at <paramref name="t"/>
-        /// seconds after the last gem (not <see cref="Tale"/>): it springs out of the beds, hangs, crouches and flies in an arc into the
-        /// garden's checkpoint, shrinking to about a third over its last three frames. Nothing once it has landed: the bar's own icon answers
-        /// then (<see cref="Bump"/>).
-        /// </summary>
-        public static PassagePose Won(PassageScene s, float t, int i = 0, int rewards = 1)
-        {
-            t = Own(t, i, rewards);
-            if (t < HoldEnds || t >= LandAt)
-            {
-                return default;
-            }
-
-            float u = Span(t, HoldEnds, CrouchAt - HoldEnds), k = Back(u, 2f), f = Span(t, FlyAt, LandAt - FlyAt), crouch = Smooth(Span(t, CrouchAt, FlyAt - CrouchAt)) * (1f - Clamp(f * 6f));
-            (float x, float y, float vx) = Flight(s, f, 26f * Smooth(Span(t, CrouchAt, FlyAt - CrouchAt)), WonPlace(s, i, rewards));
-            float air = Sin((float)Math.PI * f), size = Mix(1.9f * WonSize(rewards), 1f, Smooth(f)) * Mix(1f, 0.33f, Span(t, LandAt - ShrinkFor, ShrinkFor - 0.010f));
-            y += f <= 0f ? 150f * (1f - Out3(u)) : 0f;
-            return new PassagePose(x, y, size * k * (1f + (0.13f * crouch) - (0.10f * air)), size * k * (1f - (0.17f * crouch) + (0.16f * air)), Math.Max(-26f, Math.Min(26f, vx * 0.045f)) * air);
-        }
-
-        /// <summary>A flying reward shrinks into the bar for so long before it lands; its count is gone by then.</summary>
-        private const float ShrinkFor = 0.055f;
-
-        /// <summary>How big won reward <paramref name="i"/>'s count is beside its icon: it hops out a beat after it, and is dropped on the way, before the reward shrinks into the bar.</summary>
-        public static float WonCount(float t, int i = 0, int rewards = 1) =>
-            Back(Span(t - (i * PopApart), HoldEnds + 0.06f, 0.17f), 2.2f) * (1f - Smooth(Span(Own(t, i, rewards), LandAt - ShrinkFor - 0.06f, 0.06f)));
-
-        /// <summary>How many of the won rewards have landed in the checkpoint at <paramref name="t"/> seconds after the last gem.</summary>
-        public static int Landed(float t, int rewards)
-        {
-            int n = 0;
-            while (n < rewards && t >= LandsAt(n, rewards))
-            {
-                n++;
-            }
-
-            return n;
-        }
-
-        /// <summary>The checkpoint's answer to every reward but the last one's (that one pops it, with the check): how big its icon is.</summary>
-        public static float Bump(float t, int rewards)
-        {
-            float bump = 0f;
-            for (int i = 0; i + 1 < rewards; i++)
-            {
-                bump = Math.Max(bump, Sin((float)Math.PI * Span(t, LandsAt(i, rewards), 0.075f)));
-            }
-
-            return 1f + (0.20f * bump);
-        }
-
-        /// <summary>How big the checkpoint's own count still is once the last reward has landed: it shrinks away as the check comes, over five frames.</summary>
-        public static float CountLeft(float t, int rewards) => 1f - Smooth(Span(t, LandsAt(rewards - 1, rewards), 0.08f));
-
-        /// <summary>The way of the won reward at share <paramref name="f"/> of its flight: an arc swinging out to the other side first, and how fast it goes across.</summary>
-        private static (float X, float Y, float SpeedX) Flight(PassageScene s, float f, float crouch, (float X, float Y) place)
-        {
-            float e = Mix(Smooth(f), In2(f), 0.45f), a = 1f - e;
-            float x0 = s.BedsX + place.X, y0 = s.BedsY - 60f + crouch + place.Y, x2 = s.BedsX + ((s.BedsX - s.SpotX) * 0.75f) + 60f + (place.X * 0.6f), y2 = Mix(s.BedsY - 60f + crouch, s.SpotY, 0.42f);
-            return ((a * a * x0) + (2f * a * e * x2) + (e * e * s.SpotX), (a * a * y0) + (2f * a * e * y2) + (e * e * s.SpotY), (2f * a * (x2 - x0)) + (2f * e * (s.SpotX - x2)));
-        }
-
-        /// <summary>Won reward <paramref name="i"/>'s shade on the beds, and the soft light round it.</summary>
-        public static (PassagePose Shade, PassagePose Light) WonGround(PassageScene s, float t, int i = 0, int rewards = 1)
-        {
-            PassagePose won = Won(s, t, i, rewards);
-            if (!won.Shows)
-            {
-                return default;
-            }
-
-            t = Own(t, i, rewards);
-            (float dx, _) = WonPlace(s, i, rewards);
-            float m = WonSize(rewards), u = Span(t, HoldEnds, CrouchAt - HoldEnds), k = Back(u, 2f) * m, f = Span(t, FlyAt, LandAt - FlyAt), glow = 5.6f * m * Out2(u) * Mix(1f, 0.5f, f);
-            return (new PassagePose(s.BedsX + 8f + dx, s.BedsY + 92f, 2.7f * k * (1f - f), 0.8f * k * (1f - f), 0f, 0.75f * (1f - Span(f, 0f, 0.6f))), new PassagePose(won.X, won.Y, glow, glow, 0f, 0.55f * (1f - Smooth(f))));
-        }
-
-        /// <summary>
-        /// The stars at <paramref name="t"/> seconds after the last gem: eight round the rewards as they spring out, seven the last one leaves
-        /// on its way, six round the checkpoint as it lands.
-        /// </summary>
-        public const int Stars = 21;
-
-        private static readonly float[] Strewn = { -26f, 22f, -12f, 30f, -20f, 12f, -8f };
-
-        public static PassagePose Star(PassageScene s, int i, float t, int rewards = 1)
-        {
-            float pi = (float)Math.PI, last = Own(t, Math.Max(1, rewards) - 1, rewards), across = 1f + (0.35f * Math.Max(0, rewards - 1));
-            if (i < 8)
-            {
-                float a = (i * pi / 4f) + 0.3f, w = Span(t, HoldEnds + 0.05f + (0.01f * (i % 3)), 0.34f), k = 1.5f * Sin(pi * w) * (0.7f + (0.3f * (i % 2)));
-                return w <= 0f || w >= 1f ? default : new PassagePose(s.BedsX + (Cos(a) * across * Mix(100f, 270f, Out3(w))), s.BedsY - 60f + (Sin(a) * Mix(90f, 230f, Out3(w))), k, k, 80f * w);
-            }
-
-            if (i < 15)
-            {
-                float at = FlyAt + 0.03f + (0.034f * (i - 8)), w = Span(last, at, 0.24f), k = 1.25f * Sin(pi * w);
-                (float x, float y, _) = Flight(s, Span(at, FlyAt, LandAt - FlyAt), 26f, WonPlace(s, Math.Max(0, rewards - 1), Math.Max(1, rewards)));
-                return w <= 0f || w >= 1f || last >= LandAt ? default : new PassagePose(x + Strewn[i - 8], y + (40f * w), k, k, 80f * w);
-            }
-
-            float r = (i - 15) * pi / 3f + 0.5f, f = Span(last, LandAt, 0.22f), size = 1.1f * Sin(pi * f);
-            return f <= 0f || f >= 1f ? default : new PassagePose(s.SpotX + (Cos(r) * Mix(60f, 150f, Out3(f))), s.SpotY + (Sin(r) * Mix(50f, 120f, Out3(f))), size, size, 70f * f);
-        }
-
-        /// <summary>The glow behind the checkpoint's icon as won reward <paramref name="i"/> lands in it, brightest for the last: never over it, so the icon keeps its colours.</summary>
-        public static PassagePose Flash(PassageScene s, float t, int i = 0, int rewards = 1)
-        {
-            t = Own(t, i, rewards);
-            float f = Span(t, LandAt, 0.22f), k = Mix(2.8f, 4.4f, Out3(f));
-            return t < LandAt || f >= 1f ? default : new PassagePose(s.SpotX, s.SpotY, k, k, 0f, (i >= rewards - 1 ? 1f : 0.7f) * (1f - f));
+            float rest = Rest(next), from = Pace.Real(RestFrom), read = Pace.Real(TrowelFrom) - from, real = Pace.Real(t);
+            return rest <= 0f || real <= from ? real : real < from + read ? from + ((real - from) * (read + rest) / read) : real + rest;
         }
 
         /// <summary>The stars round the shovel's card as the trowel lands on it.</summary>

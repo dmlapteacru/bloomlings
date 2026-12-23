@@ -69,7 +69,6 @@ namespace Bloomlings.Client.Tests
         private static IEnumerable<Case> Build()
         {
             var game = new BloomNectarGame();
-            var bar = new SlingshotPhysicsCheckpoints(NectarRecipes.Rewards(NectarRecipes.All));
             foreach ((float w, float h, float top, float bottom) in new[] { (1080f, 2340f, 110f, 63f), (1080f, 1920f, 72f, 0f), (1080f, 2520f, 120f, 70f), (1536f, 2048f, 48f, 32f) })
             {
                 var safe = new Box(0f, top, w, h - bottom);
@@ -78,13 +77,12 @@ namespace Bloomlings.Client.Tests
                 {
                     NectarRecipe done = NectarRecipes.All[i], next = NectarRecipes.All[i + 1];
                     BloomNectarRegions a = BloomNectarLook.Page(safe, u, done.Slots, done.Kinds.Length, game.FitSlots), b = BloomNectarLook.Page(safe, u, next.Slots, next.Kinds.Length, game.FitSlots);
-                    float spot = ProgressBarLook.Parts(a.Bar).X(bar.Track.At(i, bar.Track.First(i)));
                     foreach (int row in new[] { 0, a.Rows - 1 })
                     {
                         var pieces = BloomNectarGame.Secret(done).Select((kind, c) => (kind, BloomNectarLook.Cell(a, c, row).CenterX / u, BloomNectarLook.Cell(a, c, row).CenterY / u, a.CellHeight * 1.12f / u)).ToArray();
-                        var moments = row == 0 ? new NectarMoments(1, 1) : new NectarMoments((i % RewardRow.Most) + 1, ((i * 2) % RewardRow.Most) + 1);
-                        var scene = new NectarPassageScene(moments, w / u, h / u, Over(b.Jar, u), Over(a.Timer, u), a.Bar.CenterY / u, spot / u, b.TrayTiles[1].Bottom / u, pieces, done.Kinds, next.Kinds);
-                        yield return new Case(w + "×" + h + ", out of recipe " + (i + 1) + ", its row " + (row + 1) + ", " + moments.Won + " won, " + moments.Next + " next", scene, safe, a, b, u);
+                        var moments = new NectarMoments(row == 0 ? 1 : ((i * 2) % RewardRow.Most) + 1);
+                        var scene = new NectarPassageScene(moments, w / u, h / u, Over(b.Jar, u), Over(a.Timer, u), b.TrayTiles[1].Bottom / u, pieces, done.Kinds, next.Kinds);
+                        yield return new Case(w + "×" + h + ", out of recipe " + (i + 1) + ", its row " + (row + 1) + ", " + moments.Next + " next", scene, safe, a, b, u);
                     }
                 }
             }
@@ -95,70 +93,26 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheMoments_ComeInOrder_AndTheWhole_IsShort()
         {
-            for (int won = 1; won <= RewardRow.Most; won++)
+            for (int next = 1; next <= RewardRow.Most; next++)
             {
-                for (int next = 1; next <= RewardRow.Most; next++)
-                {
-                    var m = new NectarMoments(won, next);
-                    string name = won + " won, " + next + " next";
-                    float[] moments =
-                    {
-                        NectarMoments.HoldEnds, NectarMoments.WonAt, m.Landed, m.Landed + NectarMoments.CheckAfter, m.Spill, m.Stop, m.Rise, m.SignFrom, m.Covered, m.Full, m.SignUp, m.StageTurn, m.StageTurn + NectarMoments.StageTurnFor,
-                        m.Drain, m.Empty, m.Ends,
-                    };
-                    Assert.That(moments, Is.Ordered.Ascending, name);
-                    Assert.That(moments.Distinct().Count(), Is.EqualTo(moments.Length), name);
-                    Assert.That(m.Spill - m.Landed, Is.EqualTo(0.19f).Within(1e-4f), name + ": the reward lands and its check pops in before the jar gives its nectar");
-                    Assert.That((m.LandedBy(0f), m.LandedBy(NectarMoments.LandsAt(0)), m.LandedBy(m.Landed - 0.001f), m.LandedBy(m.Landed)), Is.EqualTo((0, 1, won - 1, won)), name + ": how many have landed");
-                    Assert.That(m.Taps, Is.EqualTo(m.Empty));
-                    Assert.That(m.Taps, Is.EqualTo(2.84f + (0.08f * (won - 1)) + (0.1f * Math.Max(0, next - 2))).Within(0.05f), name + ": from the last place green to the next recipe's first tap");
-                    Assert.That(m.Drain - m.SignUp, Is.EqualTo(0.8f + (0.1f * Math.Max(0, next - 2))).Within(1e-3f), name + ": time to read the sign, more for each reward beyond the second");
-                }
+                var m = new NectarMoments(next);
+                string name = next + " next";
+                float[] moments = { 0f, NectarMoments.Tips, m.Spill, m.Stop, m.Rise, m.SignFrom, m.Covered, m.Full, m.SignUp, m.StageTurn, m.StageTurn + NectarMoments.StageTurnFor, m.Drain, m.Empty, m.Ends };
+                Assert.That(moments, Is.Ordered.Ascending, name);
+                Assert.That(moments.Distinct().Count(), Is.EqualTo(moments.Length), name);
+                Assert.That(m.Taps, Is.EqualTo(m.Empty));
+                Assert.That(m.Pace.Real(m.Taps), Is.InRange(2.8f, 3.8f + (0.1f * Math.Max(0, next - 2))), name + ": from the jar's first motion to the next recipe's first tap: smooth, not long");
+                Assert.That(m.Pace.Real(m.Full) - m.Pace.Real(m.Rise), Is.GreaterThan(0.75f), name + ": the flood comes up slowly (the owner's word of 2026-12-23 from the phone)");
+                Assert.That(m.Pace.Real(m.Empty) - m.Pace.Real(m.Drain), Is.GreaterThan(0.65f), name + ": and runs out as slowly");
+                Assert.That(m.Drain - m.SignUp, Is.EqualTo(0.8f + (0.1f * Math.Max(0, next - 2))).Within(1e-3f), name + ": time to read the sign, more for each reward beyond the second");
             }
 
-            Assert.That(new NectarMoments(0, 0).Taps, Is.EqualTo(new NectarMoments(1, 1).Taps));
+            Assert.That(new NectarMoments(0).Taps, Is.EqualTo(new NectarMoments(1).Taps));
         }
 
         [Test]
-        public void SeveralWonRewards_LandOneAfterAnother_ExactlyOnTheCheckpoint()
+        public void ThePlaque_TurnsOver_OnItsEdge()
         {
-            foreach (Case c in Cases)
-            {
-                int count = c.Moments.Won;
-                Assert.That(c.Moments.Landed + NectarMoments.CheckAfter + NectarMoments.CheckFor, Is.LessThan(c.Moments.Stop), "the check stands before the jar is empty");
-                for (int i = 0; i < count; i++)
-                {
-                    float from = NectarMoments.LeavesAt(i), to = NectarMoments.LandsAt(i);
-                    Assert.That(Way.Won(c.Scene, from - 0.001f, i).Shows, Is.False, c.Name);
-                    Assert.That(Way.Won(c.Scene, to + 0.001f, i).Shows, Is.False, c.Name);
-                    NectarPose out_ = Way.Won(c.Scene, from + 0.001f, i), in_ = Way.Won(c.Scene, to - 0.0001f, i);
-                    Assert.That(out_.Shows && in_.Shows, c.Name);
-                    Assert.That(out_.X, Is.EqualTo(c.Scene.MouthX).Within(8f), c.Name + ": out of the jar's neck");
-                    Assert.That(out_.Y, Is.LessThan(c.Scene.JarFoot).And.GreaterThan(c.Scene.MouthY - (0.2f * c.Scene.JarHeight)), c.Name);
-                    Assert.That((in_.X, in_.Y, in_.ScaleX, in_.ScaleY, in_.Turn), Is.EqualTo((c.Scene.SpotX, c.Scene.BarY, 1f, 1f, 0f)).Using<(float, float, float, float, float)>(
-                        (a, b) => Math.Abs(a.Item1 - b.Item1) < 0.6f && Math.Abs(a.Item2 - b.Item2) < 0.6f && Math.Abs(a.Item3 - b.Item3) < 0.004f && Math.Abs(a.Item4 - b.Item4) < 0.004f && Math.Abs(a.Item5 - b.Item5) < 0.2f), c.Name + ": exactly onto the checkpoint, its size");
-                    NectarPose meets = Way.Won(c.Scene, from + (0.24f * NectarMoments.FlyFor), i);
-                    Assert.That(Way.WonCountScale(from + (0.24f * NectarMoments.FlyFor), i), Is.EqualTo(0f).Within(0.02f), c.Name + ": its count gone");
-                    Assert.That(count > 1 || Reach(meets.X - c.Scene.SpotX, meets.Y - c.Scene.BarY) > 80f, c.Name + ": before it meets the checkpoint, but for their rims: " + Reach(meets.X - c.Scene.SpotX, meets.Y - c.Scene.BarY));
-                    for (float t = from; t < to; t += Frame)
-                    {
-                        NectarPose at = Way.Won(c.Scene, t, i);
-                        float half = 61f * Math.Max(at.ScaleX, at.ScaleY);
-                        Assert.That(at.ScaleX, Is.LessThan(1.2f), c.Name + ": never big over the title");
-                        Assert.That(at.X - half > 0f && at.X + half < c.Scene.Width, c.Name + ": reward " + (i + 1) + " of " + count + " on the page at " + t);
-                        Assert.That(at.Y, Is.GreaterThan(c.Scene.BarY - 62f), c.Name + ": under the plaque and the title at " + t);
-                    }
-
-                    Assert.That(Way.SpotSquash(c.Scene, to + 0.04f), Is.GreaterThan(0.03f), c.Name + ": the checkpoint gives as it lands");
-                }
-
-                Assert.That(Way.SpotSquash(c.Scene, NectarMoments.LandsAt(0)), Is.EqualTo(0f), c.Name);
-                Assert.That(Way.SpotSquash(c.Scene, c.Moments.Landed + 0.6f), Is.EqualTo(0f).Within(1e-3f), c.Name);
-            }
-
-            Assert.That((Way.SpotCount(-1f), Way.SpotCount(0f), Way.SpotCount(0.1f)), Is.EqualTo((1f, 1f, 0f)), "its count shrinks away in a tenth of a second");
-            Assert.That(Way.Check(0f), Is.EqualTo(0f));
-            Assert.That(Way.Check(NectarMoments.CheckAfter + NectarMoments.CheckFor + 0.001f), Is.EqualTo(1f).Within(1e-3f));
             Assert.That((Way.StageTurn(-1f), Way.StageTurn(0f), Way.StageTurn(1f)), Is.EqualTo(((1f, false), (1f, false), (1f, true))));
             float turns = Enumerable.Range(0, 100).Select(i => i * 0.005f).First(t => Way.StageTurn(t).Next);
             Assert.That(Way.StageTurn(turns).Scale, Is.LessThan(0.2f), "the words change while they are on edge");
@@ -200,10 +154,10 @@ namespace Bloomlings.Client.Tests
                 }
 
                 // Its nectar's level stays where it is while the jar tips, and falls all the while it runs out.
-                Assert.That(Way.Jar(c.Scene, m.Spill).Surface, Is.EqualTo(Way.Jar(c.Scene, m.Landed).Surface), c.Name);
+                Assert.That(Way.Jar(c.Scene, m.Spill).Surface, Is.EqualTo(Way.Jar(c.Scene, NectarMoments.Tips).Surface), c.Name);
                 float[] levels = Enumerable.Range(0, 20).Select(i => Way.Jar(c.Scene, m.Spill + ((i + 0.5f) * NectarMoments.SpillFor / 20f)).Surface).ToArray();
                 Assert.That(levels, Is.Ordered.Ascending, c.Name);
-                float[] turns = Enumerable.Range(0, 16).Select(i => Way.Jar(c.Scene, m.Landed + 0.03f + (i * Frame)).Turn).TakeWhile(v => v < 100f).ToArray();
+                float[] turns = Enumerable.Range(0, 16).Select(i => Way.Jar(c.Scene, NectarMoments.Tips + 0.03f + (i * Frame)).Turn).TakeWhile(v => v < 100f).ToArray();
                 Assert.That(turns.Length, Is.GreaterThanOrEqualTo(10), c.Name + ": it takes its time to tip over");
                 Assert.That(Way.Jar(c.Scene, m.Stop + 0.3f).Surface, Is.GreaterThan(0.15f), c.Name + ": nearly empty when it stands again");
                 Assert.That(Way.Jar(c.Scene, m.Drain).Whole, Is.EqualTo(1f), c.Name + ": full once more under the nectar");
@@ -743,7 +697,7 @@ namespace Bloomlings.Client.Tests
         public void ThePassage_IsTheSame_EveryTime()
         {
             Case c = Cases[0];
-            var again = new NectarPassageScene(c.Moments, c.Scene.Width, c.Scene.Height, Over(c.Next.Jar, c.Unit), c.Timer, c.Scene.BarY, c.Scene.SpotX, c.Next.TrayTiles[1].Bottom / c.Unit,
+            var again = new NectarPassageScene(c.Moments, c.Scene.Width, c.Scene.Height, Over(c.Next.Jar, c.Unit), c.Timer, c.Next.TrayTiles[1].Bottom / c.Unit,
                 c.Scene.Row.Select(r => (r.Kind, r.X, r.Y, r.Size)).ToArray(), NectarRecipes.All[0].Kinds, c.Scene.Next);
             Assert.That(again.Drops.Select(d => (d.At, d.X, d.SpeedX, d.Size)), Is.EqualTo(c.Scene.Drops.Select(d => (d.At, d.X, d.SpeedX, d.Size))));
             Assert.That(again.Row.Select(r => r.LiftAt), Is.EqualTo(c.Scene.Row.Select(r => r.LiftAt)));

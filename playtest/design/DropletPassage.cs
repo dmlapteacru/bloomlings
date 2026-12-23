@@ -11,47 +11,59 @@ using Way = Bloomlings.Client.UI.Design.DropletPassage;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// The session's part in the passage between two milestones (<see cref="Way"/>, the owner's word of 2026-12-23): it begins as the points
-    /// counted on the bar reach the milestone, and the bar goes on to the next one under the shut mist, whatever the clock says when the
+    /// The session's part in the passage between two milestones (<see cref="Way"/>, the owner's word of 2026-12-23): as the points
+    /// counted on the bar reach the milestone it shows what that gave (<see cref="StageReward"/>), then the passage plays, and the bar goes on to the next one under the shut mist, whatever the clock says when the
     /// page is drawn again (closed meanwhile, it comes back to the milestone the clock says). Drops in the air fall and count on behind it;
     /// a milestone they reach meanwhile has its own passage after this one. After the last milestone none plays.
     /// </summary>
     public sealed partial class DropletDropSession
     {
-        private readonly Dictionary<int, (int Won, int Coming, DropletPassageTimes At)> _passageTimes = new Dictionary<int, (int, int, DropletPassageTimes)>();
+        private readonly Dictionary<int, (int Coming, DropletPassageTimes At)> _passageTimes = new Dictionary<int, (int, DropletPassageTimes)>();
         private int _passageCue;
 
-        /// <summary>When the passage on (or the last one) began, −1 for none; and the milestone it leaves.</summary>
+        /// <summary>When the milestone left (or the last one) was reached, −1 for none: the bar shows its rewards from then on, and the passage follows; and which milestone that is.</summary>
         public float PassageAt { get; private set; } = -1f;
 
         public int PassageFrom { get; private set; } = -1;
 
-        /// <summary>The rewards milestone <paramref name="k"/> gives: what leaps out of the pot once it is reached, and what the window before it shows
+        /// <summary>The rewards milestone <paramref name="k"/> gives: what comes off the bar once it is reached, and what the window before it shows
         /// (the owner's word of 2026-12-23: rewards and how many a stage gives can be changed freely, 1 to <see cref="RewardRow.Most"/>): its checkpoint's.</summary>
         public IReadOnlyList<SlingshotStage> RewardsOf(int k) => Checkpoints.Next(k).Reward.All;
 
         /// <summary>What the drop writes in the passage out of milestone <paramref name="from"/>: the next stage.</summary>
         public static string PassageWords(int from) => PlaytestText.F("minigame.droplet.written", from + 2);
 
-        /// <summary>The moments of the passage out of milestone <paramref name="from"/>, in seconds after it begins.</summary>
+        /// <summary>The moments of the passage out of milestone <paramref name="from"/>, in seconds of its own clock.</summary>
         public DropletPassageTimes PassageTimes(int from)
         {
-            int won = RewardsOf(from).Count, coming = RewardsOf(from + 1).Count;
-            if (!_passageTimes.TryGetValue(from, out (int Won, int Coming, DropletPassageTimes At) known) || known.Won != won || known.Coming != coming)
+            int coming = RewardsOf(from + 1).Count;
+            if (!_passageTimes.TryGetValue(from, out (int Coming, DropletPassageTimes At) known) || known.Coming != coming)
             {
-                known = (won, coming, new DropletPassageTimes(won, coming, DropletPassageWriting.Of(PassageWords(from)) ?? DropletPassageWriting.Of("Stage 2")!));
+                known = (coming, new DropletPassageTimes(coming, DropletPassageWriting.Of(PassageWords(from)) ?? DropletPassageWriting.Of("Stage 2")!));
                 _passageTimes[from] = known;
             }
 
             return known.At;
         }
 
-        /// <summary>The passage's own time at <paramref name="now"/>, or −1 when none plays.</summary>
+        /// <summary>
+        /// The passage's own time at <paramref name="now"/> (<see cref="DropletPassageTimes.Pace"/>), or −1 when none plays: nought, nothing of it moving yet,
+        /// while the bar shows what the milestone gave.
+        /// </summary>
         public float Passage(float now)
         {
-            float t = now - PassageAt;
-            return PassageAt < 0f || t < 0f || t >= PassageTimes(PassageFrom).Seconds ? -1f : t;
+            if (PassageAt < 0f || now < PassageAt)
+            {
+                return -1f;
+            }
+
+            DropletPassageTimes at = PassageTimes(PassageFrom);
+            float t = Math.Max(0f, at.Pace.Own(now - PassageAt - StageReward.Seconds(RewardsOf(PassageFrom).Count)));
+            return t >= at.Seconds ? -1f : t;
         }
+
+        /// <summary>When the clock of the passage out of milestone <paramref name="from"/> stands at <paramref name="t"/>, in seconds after that was reached (<see cref="PassageAt"/>).</summary>
+        public float AfterReached(int from, float t) => StageReward.Seconds(RewardsOf(from).Count) + PassageTimes(from).Pace.Real(t);
 
         /// <summary>Whether a passage waits: a drop already let fall brings its milestone.</summary>
         public bool PassageComing => Acknowledged + 1 < DropletBoard.Milestones.Count && ReachedAt(Acknowledged) < float.MaxValue;
@@ -64,11 +76,11 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// Whether the milestone on stands reached on the bar: between milestones once its last reward has landed in its checkpoint, the last one
+        /// Whether the milestone on stands reached on the bar: between milestones as the first of its rewards comes off its checkpoint, the last one
         /// as the count crosses it. Drops that count on past it reach nothing before its passage has played.
         /// </summary>
         public bool ReachedOnBar(float now) =>
-            ShownStage(now) > Acknowledged && (Acknowledged + 1 >= DropletBoard.Milestones.Count || (PassageFrom == Acknowledged && now - PassageAt >= PassageTimes(PassageFrom).Land));
+            ShownStage(now) > Acknowledged && (Acknowledged + 1 >= DropletBoard.Milestones.Count || (PassageFrom == Acknowledged && now - PassageAt >= StageReward.OutAt));
 
         /// <summary>How long the bar's window needs to scroll on (<see cref="SlingshotPhysicsCheckpoints.Offset"/>), and more: it has, out of sight, once the glass is wiped.</summary>
         private const float ScrolledBy = 3f;
@@ -82,7 +94,7 @@ namespace Bloomlings.Playtest.Design
             {
                 if (PassageFrom == Acknowledged && PassageAt >= 0f)
                 {
-                    float on = PassageAt + PassageTimes(PassageFrom).Covered;
+                    float on = PassageAt + AfterReached(PassageFrom, PassageTimes(PassageFrom).Covered);
                     if (now < on)
                     {
                         return;
@@ -93,7 +105,7 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                float free = Math.Max(_heldTo, PassageFrom < 0 ? 0f : PassageAt + PassageTimes(PassageFrom).Seconds);
+                float free = Math.Max(_heldTo, PassageFrom < 0 ? 0f : PassageAt + AfterReached(PassageFrom, PassageTimes(PassageFrom).Seconds));
                 if (!PassageComing || now < free || now < ReachedAt(Acknowledged))
                 {
                     return;
@@ -123,25 +135,9 @@ namespace Bloomlings.Playtest.Design
             _heldTo = 0f;
         }
 
-        /// <summary>The pot of the drop that brought milestone <paramref name="k"/>: the reward leaps out of it.</summary>
-        public int PotOf(int k)
-        {
-            int points = 0;
-            foreach (DropletRun run in Game.Runs)
-            {
-                points += run.Points;
-                if (points >= DropletBoard.Milestones[Math.Max(0, Math.Min(DropletBoard.Milestones.Count - 1, k))])
-                {
-                    return run.Pot;
-                }
-            }
-
-            return DropletDropScreen.BestPot;
-        }
-
         /// <summary>
-        /// The passage's sounds, each once as the clock comes to it; one longer than <paramref name="late"/> past stays silent: the last reward
-        /// landing, the drop touching the glass, the window opening.
+        /// The passage's sounds, each once as the clock comes to it; one longer than <paramref name="late"/> past stays silent: what the milestone gave
+        /// coming off the bar, the drop touching the glass, the window opening.
         /// </summary>
         public void PassageSounds(float now, float late, Action<SoundCue> play)
         {
@@ -153,7 +149,7 @@ namespace Bloomlings.Playtest.Design
             DropletPassageTimes at = PassageTimes(PassageFrom);
             for (float t = now - PassageAt; _passageCue < 3; _passageCue++)
             {
-                (float when, SoundCue cue) = _passageCue switch { 0 => (at.Land, SoundCue.Key), 1 => (at.Write, SoundCue.Tap), _ => (at.Burst, SoundCue.Clear) };
+                (float when, SoundCue cue) = _passageCue switch { 0 => (StageReward.OutAt, SoundCue.Key), 1 => (AfterReached(PassageFrom, at.Write), SoundCue.Tap), _ => (AfterReached(PassageFrom, at.Burst), SoundCue.Clear) };
                 if (t < when)
                 {
                     return;
@@ -169,7 +165,7 @@ namespace Bloomlings.Playtest.Design
 
     /// <summary>
     /// The passage between Droplet Drop's milestones drawn over the page (<see cref="Way"/>, the owner's word of 2026-12-23): the kit says where
-    /// everything is, this lays its pictures there. The page draws its own things under it (the struck pot's gulp, the bar with its plaque
+    /// everything is, this lays its pictures there. The page draws its own things under it (the bar with its plaque
     /// turning over, the six new drops, the field's leaves); while the glass is misted over only the header's buttons, which work all the time.
     /// </summary>
     public static partial class DropletDropScreen
@@ -200,7 +196,7 @@ namespace Bloomlings.Playtest.Design
                 (From, Width, Height, Unit, BarTop) = (from, p.Width, p.Height, u, r.Bar.Top);
                 Won = s.RewardsOf(from);
                 Next = s.RewardsOf(from + 1);
-                WonCounts = Counts(Won);
+                WonSpot = StageRewardView.Spot(r.Bar, s.Checkpoints, from);
                 NextCounts = Counts(Next);
                 Written = DropletDropSession.PassageWords(from);
                 Words = PlaytestText.T(Next.Count > 1 ? "minigame.passage.next_rewards" : "minigame.next_reward");
@@ -219,8 +215,8 @@ namespace Bloomlings.Playtest.Design
                 (int Width, int Height) garden = p.SpriteSize(Background) ?? (1440, 2559);
                 float cover = Math.Max(p.Width / garden.Width, p.Height / garden.Height);
                 var anchors = new DropletPassageAnchors(p.Width, p.Height, u, Box.FromCenter(p.Width / 2f, p.Height / 2f, garden.Width * cover, garden.Height * cover),
-                    Spot(from, track.First(from)), Spot(from + 1, track.First(from + 1)), label, r.Pots[s.PotOf(from)], lanes, r.HangY - (r.DropHeight * 0.5f), r.DropHeight, r.Timer.Bottom, parts.X(0.5f));
-                Scene = new DropletPassageScene(anchors, DropletPassageWriting.Of(Written), Won.Count, Next.Count);
+                    Spot(from, track.First(from)), Spot(from + 1, track.First(from + 1)), label, lanes, r.HangY - (r.DropHeight * 0.5f), r.DropHeight, r.Timer.Bottom, parts.X(0.5f));
+                Scene = new DropletPassageScene(anchors, DropletPassageWriting.Of(Written), Next.Count);
             }
 
             public int From { get; }
@@ -235,12 +231,13 @@ namespace Bloomlings.Playtest.Design
 
             public DropletPassageScene Scene { get; }
 
-            /// <summary>The rewards won and the next milestone's, each with its count's words (none for a chest).</summary>
+            /// <summary>The checkpoint reached on the bar (px): what the milestone gave comes off it.</summary>
+            public Box WonSpot { get; }
+
+            /// <summary>The rewards won and the next milestone's, those with their counts' words (none for a chest).</summary>
             public IReadOnlyList<SlingshotStage> Won { get; }
 
             public IReadOnlyList<SlingshotStage> Next { get; }
-
-            public string[] WonCounts { get; }
 
             public string[] NextCounts { get; }
 
@@ -258,7 +255,7 @@ namespace Bloomlings.Playtest.Design
         {
             PassageShow? show = s_show;
             if (show == null || show.From != from || show.Width != p.Width || show.Height != p.Height || show.Unit != p.U(1f) || show.BarTop != r.Bar.Top
-                || show.Won != s.RewardsOf(from) || show.Next != s.RewardsOf(from + 1) || show.Scene.Page.Pot.Left != r.Pots[s.PotOf(from)].Left)
+                || show.Won != s.RewardsOf(from) || show.Next != s.RewardsOf(from + 1))
             {
                 show = new PassageShow(p, s, r, from);
                 s_show = show;
@@ -309,6 +306,7 @@ namespace Bloomlings.Playtest.Design
             p.HasSprite(PassageSheet);
             p.HasSprite(PassageLeaf);
             p.HasSprite(PainterBase.DecorPrefix + OwnerPictures.CheckRound);
+            p.HasSprite(SprigGardenScreen.DigSheet);
             for (int k = from; icons && k <= from + 1; k++)
             {
                 foreach (SlingshotStage reward in s.RewardsOf(k))
@@ -337,38 +335,15 @@ namespace Bloomlings.Playtest.Design
 
         // ---- The page's own things while a passage plays --------------------------------------------------------------------
 
-        /// <summary>The struck pot's gulp as the rewards leave it.</summary>
-        private static (float X, float Y) PassagePot(DropletDropSession s, float now, int pot)
-        {
-            float t = s.Passage(now);
-            return t < 0f || pot != s.PotOf(s.PassageFrom) ? (1f, 1f) : Way.Pot(s.PassageTimes(s.PassageFrom), t);
-        }
+        /// <summary>How big checkpoint <paramref name="checkpoint"/>'s count still is as what it gave comes off it (less than none: as the bar has it).</summary>
+        private static float PassageCount(DropletDropSession s, float now, int checkpoint) =>
+            s.Passage(now) < 0f || checkpoint != s.PassageFrom || s.Acknowledged != checkpoint ? -1f : StageReward.Count(now - s.PassageAt);
 
-        /// <summary>How strong the light behind the pot the rewards leave is.</summary>
-        private static float PassagePotLight(DropletDropSession s, float now, int pot)
-        {
-            float t = s.Passage(now);
-            return t < 0f || s_show == null || s_show.From != s.PassageFrom || pot != s.PotOf(s.PassageFrom) ? 0f : s_show.Scene.PotLight(t);
-        }
-
-        /// <summary>How many of the milestone's rewards have gone into checkpoint <paramref name="checkpoint"/> while they fly to it, and how big its count still is (less than none: as the bar has it).</summary>
-        private static int PassageLanded(DropletDropSession s, float now, int checkpoint)
-        {
-            float t = s.Passage(now);
-            return t < 0f || checkpoint != s.PassageFrom || s.Acknowledged != checkpoint ? 0 : Way.Landed(s.PassageTimes(checkpoint), t);
-        }
-
-        private static float PassageCount(DropletDropSession s, float now, int checkpoint)
-        {
-            float t = s.Passage(now);
-            return t < 0f || checkpoint != s.PassageFrom || s.Acknowledged != checkpoint ? -1f : Way.Count(s.PassageTimes(checkpoint), t);
-        }
-
-        /// <summary>How big the points left stand on the bar: they go with the checkpoint's old count as the first reward lands, and are there again, counting up, as the leaf has passed them.</summary>
+        /// <summary>How big the points left stand on the bar: they go with the checkpoint's old count, and are there again, counting up, as the leaf has passed them.</summary>
         private static float PassagePoints(DropletDropSession s, float now)
         {
             float t = s.Passage(now);
-            return t < 0f ? 1f : s.Acknowledged == s.PassageFrom ? Way.Count(s.PassageTimes(s.PassageFrom), t) : s_show == null || s_show.From != s.PassageFrom || t >= s_show.Scene.CountsAt ? 1f : 0f;
+            return t < 0f ? 1f : s.Acknowledged == s.PassageFrom ? StageReward.Count(now - s.PassageAt) : s_show == null || s_show.From != s.PassageFrom || t >= s_show.Scene.CountsAt ? 1f : 0f;
         }
 
         /// <summary>How much of the points left stands on the bar: none from the milestone reached on, then all as they count up behind the leaf.</summary>
@@ -392,16 +367,10 @@ namespace Bloomlings.Playtest.Design
             return t < 0f || s_show == null || s_show.From != s.PassageFrom ? 0f : s_show.Scene.Shake(leaf.CenterX, leaf.CenterY, t);
         }
 
-        /// <summary>The checkpoint bumping as each won reward goes into it; then the next one answering the reward the window showed: a soft light behind it, and its box a little larger.</summary>
+        /// <summary>The next checkpoint answering the reward the window showed: a soft light behind it, and its box a little larger.</summary>
         private static Box PassageAnswer(IPainter p, DropletDropSession s, float now, int checkpoint, Box box)
         {
             float t = s.Passage(now);
-            if (t >= 0f && checkpoint == s.PassageFrom && s.Acknowledged == checkpoint)
-            {
-                float bump = Way.Bump(s.PassageTimes(checkpoint), t);
-                return Box.FromCenter(box.CenterX, box.CenterY, box.Width * bump, box.Height * bump);
-            }
-
             if (t < 0f || s_show == null || s_show.From != s.PassageFrom || checkpoint != s.PassageFrom + 1 || s.Acknowledged != checkpoint)
             {
                 return box;
@@ -425,20 +394,24 @@ namespace Bloomlings.Playtest.Design
         private static void Passage(IPainter p, DropletDropSession s, DropletDropRegions r, float t, float now)
         {
             PassageShow show = Show(p, s, r, s.PassageFrom);
-            DropletPassageScene scene = show.Scene;
-            DropletPassageTimes at = scene.At;
-            p.Mark("ui.minigame.droplet.passage");
-            if (!p.HasSprite(PassageMist) || !p.HasSprite(PassageSheet) || !p.HasSprite(PassageLeaf))
+            if (t > 0f)
             {
-                Plain(p, show, t, DropletDropLook.Mouth(PotBox(r, s, now, s.PotOf(s.PassageFrom))));
-                return;
+                p.Mark("ui.minigame.droplet.passage");
+                Glass(p, show, t, now);
             }
 
-            if (t < at.Land + 0.32f)
+            StageRewardView.Draw(p, show.Won, now - s.PassageAt, show.WonSpot, RewardPicture);
+        }
+
+        /// <summary>The misted glass over the page, what is written and shown on it, and the leaf that wipes it, from the first breath on.</summary>
+        private static void Glass(IPainter p, PassageShow show, float t, float now)
+        {
+            DropletPassageScene scene = show.Scene;
+            DropletPassageTimes at = scene.At;
+            if (!p.HasSprite(PassageMist) || !p.HasSprite(PassageSheet) || !p.HasSprite(PassageLeaf))
             {
-                scene.WonLight(Layer, t);
-                Lay(p, SheetPicture);
-                WonRewards(p, show, t, DropletDropLook.Mouth(PotBox(r, s, now, s.PotOf(s.PassageFrom))));
+                Plain(p, show, t);
+                return;
             }
 
             if (t >= at.Breath && t < at.Over2)
@@ -561,43 +534,6 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The rewards won, up out of the struck pot's <paramref name="mouth"/> behind its lip, several in a fan in the air, and into their checkpoint one after another, each with its count.</summary>
-        private static void WonRewards(IPainter p, PassageShow show, float t, (float X, float Y, float Rx, float Ry) mouth)
-        {
-            DropletPassageScene scene = show.Scene;
-            for (int i = 0; i < show.Won.Count; i++)
-            {
-                SlingshotStage reward = show.Won[i];
-                if (scene.Won(i, t, reward.Reward is SlingshotRewardKind.Coins or SlingshotRewardKind.CoinRush) is not DropletPassageScene.Flying won)
-                {
-                    continue;
-                }
-
-                p.Mark("ui.minigame.droplet.passage.reward");
-                Box box = Box.FromCenter(won.X, won.Y, won.Side, won.Side);
-                if (won.Inside)
-                {
-                    // As a drop dives in (Falling): all of it above the mouth's middle, under it only what the opening shows.
-                    float line = (float)Math.Round(mouth.Y);
-                    p.PushClip(new Box(box.Left - 2f, box.Top - 2f, box.Right + 2f, line));
-                    RewardPicture(p, reward, box);
-                    p.PopClip();
-                    p.PushClip(new Box(mouth.X - mouth.Rx, line, mouth.X + mouth.Rx, mouth.Y + mouth.Ry));
-                    p.PushClipRound(new Box(mouth.X - mouth.Rx, mouth.Y - mouth.Ry, mouth.X + mouth.Rx, mouth.Y + mouth.Ry), mouth.Ry);
-                    RewardPicture(p, reward, box);
-                    p.PopClip();
-                    p.PopClip();
-                    continue;
-                }
-
-                p.PushSquash(won.Wide, won.Tall, won.X, won.Y);
-                RewardPicture(p, reward, box);
-                p.PopTransform();
-
-                Say(p, show.WonCounts[i], OfferLook.CountType, won.X, won.Y + (won.Side * 0.43f), won.Side * 0.42f, won.Count, won.Side * 1.25f);
-            }
-        }
-
         /// <summary>A reward as the bar's checkpoint shows it: its icon, or the bar's own chest, shut.</summary>
         private static void RewardPicture(IPainter p, SlingshotStage reward, Box box)
         {
@@ -612,12 +548,11 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>While a picture is missing: a plain pale glass over the page with the passage's words and rewards, and no writing drop and no leaf.</summary>
-        private static void Plain(IPainter p, PassageShow show, float t, (float X, float Y, float Rx, float Ry) mouth)
+        private static void Plain(IPainter p, PassageShow show, float t)
         {
             DropletPassageScene scene = show.Scene;
             DropletPassageTimes at = scene.At;
-            WonRewards(p, show, t, mouth);
-            float there = Span(t, at.Land + 0.1f, 0.3f) * (1f - Span(t, at.Come, at.Over2 - at.Come));
+            float there = Span(t, at.Breath, 0.3f) * (1f - Span(t, at.Come, at.Over2 - at.Come));
             if (there <= 0f)
             {
                 return;

@@ -92,20 +92,13 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// When what happens in a passage, in seconds after the last place showed green: it depends only on how many rewards the recipe won
-    /// (each lands on its own, and the jar tips over once the last one is in its checkpoint and its check has popped in) and on how many
-    /// the next stage gives (each beyond the second is given <see cref="ReadMore"/> to be read).
+    /// When what happens in a passage, in seconds of its own clock (<see cref="Pace"/> says how fast it runs): it depends only on how many
+    /// rewards the next stage gives (each beyond the second is given <see cref="ReadMore"/> to be read).
     /// </summary>
     public sealed class NectarMoments
     {
-        /// <summary>The solved recipe stands still that long before the jar gathers itself.</summary>
-        public const float HoldEnds = 0.05f;
-
-        /// <summary>A won reward leaves the jar's neck, how long it flies, and how long after it the next one follows.</summary>
-        public const float WonAt = 0.15f, FlyFor = 0.32f, NextWonAfter = 0.08f;
-
-        /// <summary>After the last one's landing: the check pops in, the jar throws its nectar out.</summary>
-        public const float CheckAfter = 0.03f, CheckFor = 0.14f, SpillAfter = 0.19f;
+        /// <summary>The jar gathers itself, leans back and leaps aside; so long after that it throws its nectar out.</summary>
+        public const float Tips = 0.20f, SpillAfter = 0.19f;
 
         /// <summary>How long the nectar runs out of the jar, how long it falls to where the flood comes up from, and how long that takes to its line.</summary>
         public const float SpillFor = 0.30f, FallFor = 0.37f, FillFor = 0.50f;
@@ -119,40 +112,24 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The plaque's words turning over.</summary>
         public const float StageTurnFor = 0.24f;
 
-        /// <param name="won">How many rewards the recipe won.</param>
-        /// <param name="next">How many the next stage gives.</param>
-        public NectarMoments(int won, int next)
+        /// <param name="next">How many rewards the next stage gives.</param>
+        public NectarMoments(int next)
         {
-            Won = Math.Max(1, won);
             Next = Math.Max(1, next);
+            float read = SignUp + 0.10f, run = Math.Max(read + 0.1f, Drain - 0.14f);
+            Pace = new PassagePace((0f, 1.2f), (Spill, 1.25f), (Rise, 1.6f), (Rise + 0.3f, 2f), (Full, 1.6f), (read, 1f), (run, 1f), (Drain, 2f), (Empty, 2f), (Ends, 1.3f));
         }
-
-        public int Won { get; }
 
         public int Next { get; }
 
-        /// <summary>Won reward <paramref name="i"/> leaves the neck, and lands in its checkpoint.</summary>
-        public static float LeavesAt(int i) => WonAt + (NextWonAfter * i);
-
-        public static float LandsAt(int i) => LeavesAt(i) + FlyFor;
-
-        /// <summary>The last won reward lands in its checkpoint.</summary>
-        public float Landed => LandsAt(Won - 1);
-
-        /// <summary>How many of the won rewards have landed <paramref name="t"/> seconds in.</summary>
-        public int LandedBy(float t)
-        {
-            int landed = 0;
-            while (landed < Won && t >= LandsAt(landed))
-            {
-                landed++;
-            }
-
-            return landed;
-        }
+        /// <summary>
+        /// How fast the passage plays (the owner's word of 2026-12-23, from the phone: smoother and slower, or it ripples): the flood's rise and its
+        /// running out, which move the whole screen, are slowed the most, the sign's reading not at all.
+        /// </summary>
+        public PassagePace Pace { get; }
 
         /// <summary>The nectar leaves the jar, and the last of it does.</summary>
-        public float Spill => Landed + SpillAfter;
+        public float Spill => Tips + SpillAfter;
 
         public float Stop => Spill + SpillFor;
 
@@ -189,8 +166,8 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// Bloom's Nectar's passage from one recipe to the next, "the nectar flood" (the owner's word of 2026-12-23: a custom passage for each
-    /// mini-game; his choice for the nectar "1"), engine-free. The solved recipe's places have all turned green; the jar crouches, and what
-    /// the recipe won springs out of its neck and flies in an arc into its checkpoint on the bar, which takes its check. Then the jar leaps
+    /// mini-game; his choice for the nectar "1"), engine-free. The solved recipe's places have all turned green, and the bar shows what
+    /// the recipe gave (<see cref="StageReward"/>). Then the jar crouches, leaps
     /// aside, tips over in the air and throws its nectar out as one throws out a bucket: a wide clear uneven sheet that spreads as it falls
     /// into tongues and drops; it lands on its foot again, nearly empty. Where the nectar lands the flood comes up and covers the board, the
     /// solved row lifting off its places and floating in it, the jar going under. A round sign comes up through the surface and rides on it
@@ -200,7 +177,7 @@ namespace Bloomlings.Client.UI.Design
     /// no button between recipes; the tray takes taps the moment the page is clear (<see cref="NectarMoments.Taps"/>).
     /// Nothing in it may be open to a crude joke (the owner's word of 2026-12-23 on the garden's hole): the nectar is never one column and
     /// never the same on both sides, nothing has a dark eye, and nothing halts between two motions.
-    /// Everything is a function of the seconds since the last place showed green and of the page's boxes and the passage's moments
+    /// Everything is a function of the seconds of its own clock and of the page's boxes and the passage's moments
     /// (<see cref="NectarPassageScene"/>, <see cref="NectarMoments"/>), in reference units (a 1080 px wide page's pixels), y down; the
     /// pictures are <see cref="BloomNectarPassageSheet"/>'s, the glints, shades and lights <see cref="SprigGardenDigSheet"/>'s.
     /// </summary>
@@ -271,24 +248,6 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- What the page itself draws -----------------------------------------------------------------------------------------
 
-        /// <summary>The check on the checkpoint, <paramref name="since"/> seconds after the last reward landed in it: popping in over its size and back.</summary>
-        public static float Check(float since) => since <= NectarMoments.CheckAfter ? 0f : Math.Max(0f, Back(Span(since, NectarMoments.CheckAfter, NectarMoments.CheckFor), 2.8f));
-
-        /// <summary>The checkpoint's own count then: it shrinks away as the check comes.</summary>
-        public static float SpotCount(float since) => 1f - Smooth(Span(since, 0f, 0.10f));
-
-        /// <summary>How the checkpoint's picture gives as each reward lands on it: how much flatter it is about its foot (and wider by as much).</summary>
-        public static float SpotSquash(NectarPassageScene scene, float t)
-        {
-            float squash = 0f;
-            for (int i = 0; i < scene.At.Won; i++)
-            {
-                squash += Wave(t - NectarMoments.LandsAt(i), 0.24f, 16f, 27f);
-            }
-
-            return Math.Max(-0.12f, Math.Min(0.22f, squash));
-        }
-
         /// <summary>The bar's plaque turning over while the sign stands, <paramref name="since"/> seconds after it begins to: its words' height, and whether they are the next stage's already.</summary>
         public static (float Scale, bool Next) StageTurn(float since)
         {
@@ -304,18 +263,18 @@ namespace Bloomlings.Client.UI.Design
         internal const float JarMiddle = 0.383f, JarNeck = 0.50f;
 
         /// <summary>
-        /// The jar: it gathers itself, springs up as the won rewards leave it, leans back, leaps aside and tips over, its nectar lying level in it
+        /// The jar: it gathers itself, leans back, leaps aside and tips over, its nectar lying level in it
         /// all the while; it throws it out with a tremble, less and less in it, swings back onto its foot, nearly empty, and gives as it lands; the flood takes it under and lets it bob up again,
         /// full, as it runs out.
         /// </summary>
         public static NectarJar Jar(NectarPassageScene scene, float t)
         {
             NectarMoments m = scene.At;
-            float k = scene.JarHeight / 200f, landed = m.Landed, spill = m.Spill, stop = m.Stop, down = m.Drain - 0.04f;
-            float squash = (0.17f * Smooth(Span(t, NectarMoments.HoldEnds, 0.08f)) * (1f - Span(t, NectarMoments.HoldEnds + 0.08f, 0.05f))) + Wave(t - NectarMoments.HoldEnds - 0.13f, -0.08f, 9f, 26f);
-            float lean = Span(t, landed - 0.05f, 0.10f), over = Span(t, landed + 0.03f, 0.25f), back = Span(t, stop - 0.02f, 0.20f), go = Smooth(over) * (1f - Smooth(back));
+            float k = scene.JarHeight / 200f, tips = NectarMoments.Tips, spill = m.Spill, stop = m.Stop, down = m.Drain - 0.04f;
+            float squash = 0.15f * Smooth(Span(t, 0f, 0.13f)) * (1f - Smooth(Span(t, 0.13f, 0.10f)));
+            float lean = Span(t, tips - 0.05f, 0.10f), over = Span(t, tips + 0.03f, 0.25f), back = Span(t, stop - 0.02f, 0.20f), go = Smooth(over) * (1f - Smooth(back));
             squash += 0.12f * Sin(Pi * lean);
-            float turn = (-9f * Smooth(lean) * (1f - Smooth(Span(t, landed + 0.03f, 0.10f)))) + (JarTips * (Smooth(over) + (0.05f * Sin(Pi * Span(over, 0.62f, 0.38f)))) * (1f - Smooth(back))) - (10f * Sin(Pi * Span(t, stop + 0.14f, 0.18f)));
+            float turn = (-9f * Smooth(lean) * (1f - Smooth(Span(t, tips + 0.03f, 0.10f)))) + (JarTips * (Smooth(over) + (0.05f * Sin(Pi * Span(over, 0.62f, 0.38f)))) * (1f - Smooth(back))) - (10f * Sin(Pi * Span(t, stop + 0.14f, 0.18f)));
             turn += 3f * Span(t, spill, 0.05f) * (1f - Span(t, stop - 0.03f, 0.05f)) * Sin(t * 38f);
             squash += Wave(t - stop - 0.18f, 0.13f, 9f, 30f);
             // Over the time left's pill it keeps low, and rises once it is beside it.
@@ -330,7 +289,7 @@ namespace Bloomlings.Client.UI.Design
 
             // The nectar's level falls only while it runs out.
             float runs = Span(t, spill, NectarMoments.SpillFor);
-            return new NectarJar(scene.JarX + (x * k), scene.JarFoot - (JarMiddle * scene.JarHeight * (1f - squash)) + (y * k) + sinks, turn, 1f + (squash * 0.7f), 1f - squash, t >= down ? 1f : 1f - Span(t, landed + 0.03f, 0.05f),
+            return new NectarJar(scene.JarX + (x * k), scene.JarFoot - (JarMiddle * scene.JarHeight * (1f - squash)) + (y * k) + sinks, turn, 1f + (squash * 0.7f), 1f - squash, t >= down ? 1f : 1f - Span(t, tips + 0.03f, 0.05f),
                 Mix(JarFull, JarLow, (0.4f * runs) + (0.6f * Smooth(runs))), Wave(t - stop - 0.12f, 7f, 6f, 15f));
         }
 
@@ -356,7 +315,7 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>How much of the jar's soft glow shows: gone as it moves, back as the nectar runs out.</summary>
-        public static float JarGlow(NectarPassageScene scene, float t) => t < scene.At.Drain ? 1f - Smooth(Span(t, NectarMoments.HoldEnds, 0.1f)) : Span(t, scene.At.Drain, 0.3f);
+        public static float JarGlow(NectarPassageScene scene, float t) => t < scene.At.Drain ? 1f - Smooth(Span(t, 0f, 0.1f)) : Span(t, scene.At.Drain, 0.3f);
 
         /// <summary>The jar's shade on the frame while it is off it.</summary>
         public static NectarPose JarShade(NectarPassageScene scene, float t)
@@ -381,99 +340,6 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>Mix gives a small beat as the page is clear.</summary>
         public static float MixScale(NectarPassageScene scene, float t) => 1f + (0.05f * Sin(Pi * Span(t, scene.At.Empty - 0.03f, 0.22f)));
-
-        // ---- The won rewards: out of the jar's neck, each into the checkpoint -----------------------------------------------------
-
-        /// <summary>A won reward's size at the top of its arc by how many fly, and how far they fan out on the way.</summary>
-        private static readonly float[] WonSizes = { 0f, 1.10f, 1.00f, 0.94f, 0.88f, 0.84f }, WonFans = { 0f, 0f, 130f, 124f, 112f, 100f };
-
-        /// <summary>How far over the checkpoint's middle the arc's top is by how many fly: under the plaque, lower as they fan out beneath it.</summary>
-        private static readonly float[] WonOvers = { 0f, 26f, 12f, 2f, 0f, 0f };
-
-        /// <summary>A won reward's count's letters and how far under its middle they stand, as the checkpoint's own (shares of the picture's side).</summary>
-        public const float WonCount = 0.46f, WonCountY = 0.40f;
-
-        /// <summary>How far won reward <paramref name="i"/> is on its way (below 0 before it leaves, 1 landed).</summary>
-        private static float WonWay(float t, int i) => (t - NectarMoments.LeavesAt(i)) / NectarMoments.FlyFor;
-
-        /// <summary>
-        /// Won reward <paramref name="i"/> in its arc from the neck to the checkpoint, aside first and then down onto it: it comes in exactly
-        /// on the checkpoint's own picture (its scale 1 that one's size); nothing before it leaves and once it has landed.
-        /// </summary>
-        public static NectarPose Won(NectarPassageScene scene, float t, int i)
-        {
-            float u = WonWay(t, i);
-            if (u < 0f || u >= 1f)
-            {
-                return default;
-            }
-
-            int count = scene.At.Won, n = Math.Min(RewardRow.Most, count);
-            float x0 = scene.MouthX, y0 = scene.MouthY - (0.06f * scene.JarHeight), top = scene.BarY - WonOvers[n], big = WonSizes[n];
-            // A thrown thing's way: up to its highest point and down again.
-            float up = (float)Math.Sqrt(y0 - top), turns = up / (up + (float)Math.Sqrt(WonOvers[n])), q = (u - turns) / turns, fan = (i - ((count - 1) / 2f)) * WonFans[n] * Sin(Pi * u);
-            float x = Mix(x0, scene.SpotX, Out2(u)) + fan, y = top + ((y0 - top) * q * q);
-            float size = u < 0.5f ? Mix(0.35f, big, Out2(u / 0.5f)) : Mix(big, 1f, Smooth((u - 0.5f) / 0.5f)), stretch = 0.20f * (1f - Span(u, 0f, 0.35f));
-            return new NectarPose(x, y, size * (1f - stretch), size * (1f + stretch), 20f * Sin(Pi * Out2(u)) * (scene.SpotX < x0 ? -1f : 1f));
-        }
-
-        /// <summary>Its count's own size: it is gone before the reward meets the checkpoint, which has its own.</summary>
-        public static float WonCountScale(float t, int i) => 1f - Smooth(Span(WonWay(t, i), 0.10f, 0.14f));
-
-        /// <summary>A won reward still in the neck is cut by its rim: down to where it shows, or the whole page once it is out.</summary>
-        public static float WonCut(NectarPassageScene scene, float t, int i) => WonWay(t, i) < 0.2f ? Neck(scene, t).Y + (0.04f * scene.JarHeight) : scene.Height;
-
-        /// <summary>The soft light it flies in.</summary>
-        public static NectarPose WonLight(NectarPassageScene scene, float t, int i)
-        {
-            NectarPose at = Won(scene, t, i);
-            return at.Shows ? new NectarPose(at.X, at.Y, 2.9f * at.ScaleX, 2.9f * at.ScaleX, 0f, 0.50f * (1f - (0.6f * WonWay(t, i)))) : default;
-        }
-
-        /// <summary>The sparkles a won reward trails: how many, and sparkle <paramref name="k"/>.</summary>
-        public static int WonStars(int count) => count <= 1 ? 4 : 2;
-
-        public static NectarPose WonStar(NectarPassageScene scene, float t, int i, int k)
-        {
-            if (WonWay(t, i) <= 0.16f || !Won(scene, t, i).Shows)
-            {
-                return default;
-            }
-
-            NectarPose at = Won(scene, t - (0.034f * (k + 1)), i);
-            float size = 0.95f * (1f - (k / 5f));
-            return at.Shows ? new NectarPose(at.X + StarX[k], at.Y + StarY[k], size, size, (40f * k) + (200f * t), 0.95f) : default;
-        }
-
-        private static readonly float[] StarX = { -30f, 26f, -14f, 20f }, StarY = { 14f, 24f, 40f, 6f };
-
-        /// <summary>The flash on the checkpoint as reward <paramref name="i"/> lands in it, the last one's the biggest.</summary>
-        public static NectarPose Flash(NectarPassageScene scene, float t, int i)
-        {
-            float f = (t - NectarMoments.LandsAt(i)) / 0.24f;
-            if (f <= 0f || f >= 1f)
-            {
-                return default;
-            }
-
-            float size = Mix(1.7f, 4f, Out3(f)) * (i == scene.At.Won - 1 ? 1f : 0.7f);
-            return new NectarPose(scene.SpotX, scene.BarY, size, size, 0f, (i == scene.At.Won - 1 ? 0.85f : 0.30f) * (1f - f));
-        }
-
-        /// <summary>The sparkles that fly out of the checkpoint as the last reward lands.</summary>
-        public const int LandingStars = 7;
-
-        public static NectarPose LandingStar(NectarPassageScene scene, float t, int k)
-        {
-            float f = (t - scene.At.Landed) / 0.30f;
-            if (f <= 0f || f >= 1f)
-            {
-                return default;
-            }
-
-            float a = (k * Pi * 2f / LandingStars) + 0.5f, size = 1.25f * Sin(Pi * f);
-            return new NectarPose(scene.SpotX + (Cos(a) * Mix(56f, 124f, Out3(f))), scene.BarY + (Sin(a) * Mix(50f, 92f, Out3(f))), size, size, 70f * f);
-        }
 
         // ---- The next checkpoint's answer, as the sign goes under -------------------------------------------------------------------
 

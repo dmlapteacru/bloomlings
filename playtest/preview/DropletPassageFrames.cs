@@ -39,7 +39,13 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>Draws on to <paramref name="at"/> seconds of the passage's own time, in steps of a frame.</summary>
         private static void ToDropletPassage(DesignApp app, SkiaPainter p, float at)
         {
-            float until = app.Droplet.PassageAt + at;
+            DropletDropSession s = app.Droplet;
+            RunUntil(app, p, s.PassageAt + s.AfterReached(s.PassageFrom, at));
+        }
+
+        /// <summary>Draws on, in steps of a frame, until the page's clock stands at <paramref name="until"/>.</summary>
+        private static void RunUntil(DesignApp app, SkiaPainter p, float until)
+        {
             for (float left = until - app.Now; left > 0.0005f; left = until - app.Now)
             {
                 Step(app, p, Math.Min(1f / 60f, left));
@@ -78,7 +84,7 @@ namespace Bloomlings.Playtest.Preview
             static int Of(SkiaPainter p, SlingshotStage reward) => p.Texts.Count(t => t.Text == SlingshotPhysicsScreen.CountText(reward));
             static Box BarHit(DropletDropRegions r) => new Box(r.Bar.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Bar.Right, r.Bar.Bottom);
 
-            yield return new Fixture(406, "droplet-passage-won", "The passage out of the second milestone begins (the owner's word of 2026-12-23): the struck pot has gulped, its reward in the air on the way to its checkpoint, which still waits for it; the first checkpoint keeps its check, no mist yet, nothing takes taps but the header", (p, data) =>
+            yield return new Fixture(406, "droplet-passage-won", "The second milestone reached: what it gave has come off its checkpoint on the bar as a copy, grown a little and hanging there with its count (the owner's word of 2026-12-23 from the phone), the first checkpoint with its check, no mist yet, nothing takes taps but the header", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 DropletDropSession s = app.Droplet;
@@ -87,12 +93,11 @@ namespace Bloomlings.Playtest.Preview
                 PastMilestone(app, p, 0);
                 Expect(Takes(p, BarHit(r)) && Takes(p, r.StartHits[3]) && Takes(p, r.Drops), "and after the first passage");
                 BringMilestone(app, p, 1);
-                DropletPassageTimes at = s.PassageTimes(1);
+                Expect(s.Acknowledged == 1 && !s.ReachedOnBar(app.Now) && DropletDropScreen.BarState(s, app.Now).Reached == 1 && DropletDropScreen.BarState(s, app.Now).CheckScale == 1f, "the first checkpoint keeps its check, the second is not reached before its reward comes off it");
                 p.Slots.Clear();
-                ToDropletPassage(app, p, at.Land - 0.10f);
-                Expect(p.Slots.Contains("ui.minigame.droplet.passage.reward") && Of(p, DropletBoard.Rewards[1]) == 2, "the reward in the air with its count, its checkpoint still with its own");
-                Expect(s.Acknowledged == 1 && !s.ReachedOnBar(app.Now) && DropletDropScreen.BarState(s, app.Now).Reached == 1 && DropletDropScreen.BarState(s, app.Now).CheckScale == 1f, "the first checkpoint keeps its check, the second waits for its reward");
-                Expect(!p.Slots.Contains("ui.minigame.droplet.passage.writing") && !Takes(p, BarHit(r)) && !Takes(p, r.StartHits[3]) && !Takes(p, r.Drops), "nothing takes taps");
+                RunUntil(app, p, s.PassageAt + StageReward.UpAt(1) - 0.1f);
+                Expect(p.Slots.Contains("ui.minigame.stage_reward") && Of(p, DropletBoard.Rewards[1]) == 1, "the reward over the bar with its count, its checkpoint's own gone");
+                Expect(s.Passage(app.Now) == 0f && !p.Slots.Contains("ui.minigame.droplet.passage") && !Takes(p, BarHit(r)) && !Takes(p, r.StartHits[3]) && !Takes(p, r.Drops), "nothing of the passage yet, nothing takes taps");
                 Expect(Takes(p, r.Info) && Takes(p, r.Close), "but the header");
             });
 
@@ -102,8 +107,8 @@ namespace Bloomlings.Playtest.Preview
                 DropletDropSession s = app.Droplet;
                 BringMilestone(app, p, 0);
                 DropletPassageTimes at = s.PassageTimes(0);
-                ToDropletPassage(app, p, at.Land + 0.12f);
-                Expect(s.ReachedOnBar(app.Now) && Of(p, DropletBoard.Rewards[0]) == 1, "landed: the checkpoint reached, its count gone (a pot's 50 stays)");
+                RunUntil(app, p, s.PassageAt + StageReward.Gone(1) + 0.05f);
+                Expect(s.ReachedOnBar(app.Now) && Of(p, DropletBoard.Rewards[0]) == 1 && DropletDropScreen.BarState(s, app.Now).CheckScale > 0.9f, "the reward gone up, the checkpoint reached with its check (a pot's 50 stays)");
                 p.Slots.Clear();
                 ToDropletPassage(app, p, at.Write + 0.30f);
                 Expect(p.Slots.Contains("ui.minigame.droplet.passage.writing") && Shows(p, SlingshotPhysicsScreen.StageText(1, DropletBoard.Milestones.Count)) && !Shows(p, PlaytestText.F("minigame.droplet.left", 0)) && !Shows(p, PlaytestText.F("minigame.droplet.left", DropletBoard.Milestones[1] - s.Game.Points)), "the writing, Stage 2/6 and no points");
@@ -123,7 +128,7 @@ namespace Bloomlings.Playtest.Preview
                 ToDropletPassage(app, p, at.Written + 0.45f);
                 Expect(s.Acknowledged == 1 && p.Slots.Contains("ui.minigame.droplet.passage.window") && !p.Slots.Contains("ui.minigame.droplet.leaf") && !p.Slots.Contains("ui.minigame.droplet.pot"), "the next milestone on under the glass, the page not drawn");
                 Expect(Shows(p, PlaytestText.T("minigame.next_reward")) && Shows(p, SlingshotPhysicsScreen.CountText(DropletBoard.Rewards[1])), "\"Next reward\" with its count");
-                Expect(at.Taps - DropletPassageTimes.Hold <= 2.5f, "the next drop at most 2.5 s after the first motion");
+                Expect(at.Pace.Real(at.Taps) <= 3.5f, "the next drop at most 3.5 s after the first motion");
             });
 
             yield return new Fixture(409, "droplet-passage-wipe", "The big wet leaf pressed on the glass wipes the upper bow, the words with it: clear garden behind it, water before its edge, new drops swelling on the branch; the window with its reward stands whole under the bow", (p, data) =>
@@ -172,21 +177,15 @@ namespace Bloomlings.Playtest.Preview
                 s.Checkpoints = new SlingshotPhysicsCheckpoints(new[] { Made(SlingshotRewardKind.Coins, 60).And(Made(SlingshotRewardKind.Booster, 2, "return"), chest), coins.And(shuffle, rush, slot, burst), chest, coins, rush.And(slot, burst, chest), chest });
                 BringMilestone(app, p, 0);
                 DropletPassageTimes at = s.PassageTimes(0);
-                ToDropletPassage(app, p, at.Leave - 0.03f);
-                Expect(s.RewardsOf(0).Take(2).All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))) && Of(p, s.RewardsOf(0)[0]) == 2, "all three hanging in the air with their counts, the checkpoint still with its own");
-                string More(int n) => PlaytestText.F("minigame.reward.more", n);
-                ToDropletPassage(app, p, at.First + 0.02f);
-                Expect(!s.ReachedOnBar(app.Now) && Shows(p, More(2)), "the first one landed, two more to come, the checkpoint waits for the last");
-                ToDropletPassage(app, p, at.First + DropletPassageTimes.Gap + 0.02f);
-                Expect(!s.ReachedOnBar(app.Now) && Shows(p, More(1)) && !Shows(p, More(2)), "the second one landed, one more");
-                ToDropletPassage(app, p, Math.Min(at.Land - 0.001f, at.First + 0.077f));
-                Expect(!s.ReachedOnBar(app.Now) && Of(p, s.RewardsOf(0)[0]) == 0, "the old count gone with the first one");
-                ToDropletPassage(app, p, at.Land + 0.02f);
-                Expect(s.ReachedOnBar(app.Now), "reached as the last lands");
+                RunUntil(app, p, s.PassageAt + StageReward.OutAt - 0.02f);
+                string more = PlaytestText.F("minigame.reward.more", 2);
+                Expect(!s.ReachedOnBar(app.Now) && Shows(p, more), "the checkpoint with its reward and \"+2\", not reached yet");
+                RunUntil(app, p, s.PassageAt + StageReward.UpAt(3) - 0.05f);
+                Expect(s.ReachedOnBar(app.Now) && s.RewardsOf(0).Take(2).All(reward => Of(p, reward) == 1) && !Shows(p, more), "all three hanging over the bar with their counts, the checkpoint's own gone");
                 p.Slots.Clear();
                 ToDropletPassage(app, p, at.Written + 0.45f);
                 Expect(Shows(p, PlaytestText.T("minigame.passage.next_rewards")) && s.RewardsOf(1).All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))), "\"Next rewards\", all five with their counts");
-                Expect(at.Taps - DropletPassageTimes.Hold <= 2.5f + (3f * DropletPassageTimes.RestMore) + DropletPassageTimes.Hang + (2f * (DropletPassageTimes.FanGap + DropletPassageTimes.Gap)), "and the next drop as soon, later only by the time they take to be seen and read");
+                Expect(at.Pace.Real(at.Taps) <= 3.5f + (3f * DropletPassageTimes.RestMore), "and the next drop as soon, later only by the time they take to be read");
             });
 
             yield return new Fixture(438, "droplet-passage-last", "The way into the last stage: \"Stage 6\" and the closed chest in the window; and the last milestone reached plays no passage", (p, data) =>
@@ -238,9 +237,9 @@ namespace Bloomlings.Playtest.Preview
                 ToDropletPassage(app, p, first.Bow2 + 0.1f);
                 Expect(s.ShownStage(app.Now) == 2 && s.Acknowledged == 1 && !s.ReachedOnBar(app.Now) && DropletDropScreen.BarState(s, app.Now).Reached == 1, "the second milestone's points counted behind the glass, its checkpoint not reached yet");
                 ToDropletPassage(app, p, first.Seconds + 0.02f);
-                Expect(s.PassageFrom == 1 && Math.Abs(s.PassageAt - began - first.Seconds) < 0.001f && !Takes(p, r.StartHits[3]), "its passage right after the first, no drop let fall between");
-                ToDropletPassage(app, p, second.Land + 0.1f);
-                Expect(DropletDropScreen.BarState(s, app.Now).Reached == 2, "the second checkpoint reached as its reward lands");
+                Expect(s.PassageFrom == 1 && Math.Abs(s.PassageAt - began - s.AfterReached(0, first.Seconds)) < 0.001f && !Takes(p, r.StartHits[3]), "its passage right after the first, no drop let fall between");
+                RunUntil(app, p, s.PassageAt + StageReward.OutAt + 0.1f);
+                Expect(DropletDropScreen.BarState(s, app.Now).Reached == 2, "the second checkpoint reached as its reward comes off it");
                 ToDropletPassage(app, p, second.Write + 0.24f);
                 Expect(s.Game.Points == points && s.ShownPoints(app.Now) == points, "no point lost");
 
@@ -268,13 +267,13 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 other.Sync(62f);
-                for (float now = 62f; now < 72f; now += 1f / 60f)
+                for (float now = 62f; now < 74f; now += 1f / 60f)
                 {
                     other.Pass(now);
                     other.PassageSounds(now, 0.25f, heard.Add);
                 }
 
-                Expect(other.Acknowledged == 3 && heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Tap, SoundCue.Clear }), "the landing, the drop on the glass, the window");
+                Expect(other.Acknowledged == 3 && heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Tap, SoundCue.Clear }), "the reward, the drop on the glass, the window");
 
                 // The explainer opened with the deciding drop in the air and closed four seconds later: the passage begins then, from its beginning.
                 var waits = new DropletDropSession();
@@ -309,7 +308,7 @@ namespace Bloomlings.Playtest.Preview
                 var left = new List<int>();
                 bool early = false;
                 float over = -1f;
-                for (float now = 80f; now < 95f && over < 0f; now += 1f / 60f)
+                for (float now = 80f; now < 104f && over < 0f; now += 1f / 60f)
                 {
                     other.Pass(now);
                     if (other.Passage(now) >= 0f && !left.Contains(other.PassageFrom))
@@ -325,7 +324,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(left.SequenceEqual(new[] { 3, 4 }) && !early && over >= 0f && over < 0.1f && other.Acknowledged == 5, "two passages, then the last chest's show from its beginning, never over the glass");
                 other.Game.AddDrops(9);
                 int drops = other.Game.Drops;
-                other.Restart(96f);
+                other.Restart(105f);
                 Expect(other.Game.Drops == drops && other.Game.Points == 0 && other.Acknowledged == 0 && other.PassageFrom < 0, "Play again: a new round with the drops left of this one");
             });
         }
@@ -381,7 +380,7 @@ namespace Bloomlings.Playtest.Preview
             }
 
             BringMilestone(app, p, milestone - 1);
-            int frames = (int)Math.Round((s.PassageTimes(milestone - 1).Seconds + 0.4f) * 60f);
+            int frames = (int)Math.Round((s.AfterReached(milestone - 1, s.PassageTimes(milestone - 1).Seconds) + 0.4f) * 60f);
             var took = new (double Ms, float At)[frames];
             for (int i = 0; i < frames; i++)
             {

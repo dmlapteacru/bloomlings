@@ -230,7 +230,7 @@ namespace Bloomlings.Playtest.Preview
                     }
 
                     s.Sync(app.Now);
-                    Run(app, p, DropletDropLook.CreditedAfter + s.PassageTimes(k).Seconds + 0.2f);
+                    Run(app, p, DropletDropLook.CreditedAfter + s.AfterReached(k, s.PassageTimes(k).Seconds) + 0.2f);
                     Expect(s.Acknowledged == k + 1, "milestone " + (k + 1) + " reached and behind");
                 }
 

@@ -55,7 +55,7 @@ namespace Bloomlings.Playtest.Preview
             ShootEmpty(app, p);
             float began = s.PassageAt;
             SlingshotPassageTimes times = s.PassageTimes;
-            int frames = (int)Math.Round((SlingshotPassage.Hold + times.Ends + 0.4f) * 60f);
+            int frames = (int)Math.Round((s.AfterDone(times.Ends) + 0.4f) * 60f);
             var took = new (double Ms, double Raster, float At)[frames];
             for (int i = 0; i < frames; i++)
             {
@@ -81,11 +81,11 @@ namespace Bloomlings.Playtest.Preview
             string N(double v) => v.ToString("0.0", CultureInfo.InvariantCulture);
             Console.WriteLine("the passage out of table " + table + ": " + took.Length + " frames; drawing a frame took " + N(took.Average(t => t.Ms)) + " ms on average (and " + N(took.Average(t => t.Raster)) + " to paint), the slowest at "
                 + string.Join(", ", took.OrderByDescending(t => t.Ms).Take(6).Select(t => t.At.ToString("0.00", CultureInfo.InvariantCulture) + " s " + N(t.Ms) + " ms")));
-            float hold = SlingshotPassage.Hold;
+            float At(float t) => s.AfterDone(t);
             foreach ((string part, float from, float to) in new[]
             {
-                ("the empty table", 0f, hold), ("the reward", hold, hold + times.SinkAt), ("the table going down, the target falling", hold + times.SinkAt, hold + times.CatchAt), ("the next one coming up", hold + times.CatchAt, hold + times.RisenAt),
-                ("the game going on", hold + times.RisenAt, hold + times.FlipAt), ("the shot and the burst", hold + times.FlipAt, hold + times.TapsAt), ("the last loads settling", hold + times.TapsAt, hold + times.Ends), ("the page again", hold + times.Ends, 99f),
+                ("the reward", 0f, At(0f)), ("the table going down, the target falling", At(0f), At(times.CatchAt)), ("the next one coming up", At(times.CatchAt), At(times.RisenAt)),
+                ("the game going on", At(times.RisenAt), At(times.FlipAt)), ("the shot and the burst", At(times.FlipAt), At(times.TapsAt)), ("the last loads settling", At(times.TapsAt), At(times.Ends)), ("the page again", At(times.Ends), 99f),
             })
             {
                 double[] ms = took.Where(t => t.At >= from && t.At < to).Select(t => t.Ms).OrderBy(v => v).ToArray();

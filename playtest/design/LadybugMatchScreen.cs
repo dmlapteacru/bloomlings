@@ -62,7 +62,19 @@ namespace Bloomlings.Playtest.Design
 
         public float FoundAt(int i) => i < _foundAt.Length ? _foundAt[i] : float.NegativeInfinity;
 
-        /// <summary>The passage's time at <paramref name="now"/>, or −1 when none plays.</summary>
+        /// <summary>What the layout done gave: it comes off the bar before the curtains close (<see cref="StageReward"/>; the owner's word of 2026-12-23); nothing after the last one, whose chest opens on the stage.</summary>
+        public IReadOnlyList<SlingshotStage> Won => PassageFrom == null || Game.Finished ? Array.Empty<SlingshotStage>() : Checkpoints.Next(PassageFrom.Stage).Reward.All;
+
+        /// <summary>The seconds since the bar began to fill for the layout done (below 0 before; the reward's clock).</summary>
+        public float RewardTime(float now) => now - PassageAt - LadybugMatchLook.PairSeconds;
+
+        /// <summary>How long the passage's clock waits for that.</summary>
+        private float Waits => Won.Count == 0 ? 0f : LadybugMatchLook.PairSeconds + StageReward.Seconds(Won.Count) - LadybugMatchLook.HoldSeconds;
+
+        /// <summary>When the passage's own clock stands at <paramref name="t"/>, in seconds after <see cref="PassageAt"/>.</summary>
+        public float AfterDone(float t) => Waits + t;
+
+        /// <summary>The passage's time at <paramref name="now"/>, or −1 when none plays: nought, the curtains still open, while the bar shows what the layout gave.</summary>
         public float Passage(float now)
         {
             if (PassageAt < 0f)
@@ -70,7 +82,7 @@ namespace Bloomlings.Playtest.Design
                 return -1f;
             }
 
-            float t = now - PassageAt;
+            float t = Math.Max(0f, now - PassageAt - Waits);
             return t < LadybugMatchLook.PassageSeconds ? t : -1f;
         }
 
@@ -129,8 +141,8 @@ namespace Bloomlings.Playtest.Design
                         PassageFoundAt = (float[])_foundAt.Clone();
                         PassageAt = now;
                         RevealAt = -1f;
-                        // The bar fills to the checkpoint reached and scrolls on once the curtains open.
-                        StageAt = now + LadybugMatchLook.OpenAt;
+                        // The bar scrolls on once the curtains open.
+                        StageAt = now + AfterDone(LadybugMatchLook.OpenAt);
                         if (Game.Finished)
                         {
                             Chest.Start(StageAt);
@@ -274,7 +286,12 @@ namespace Bloomlings.Playtest.Design
             Backdrop(p, screen);
             Header(p, app, r);
             Progress(p, r, s, now, t);
-            MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Ladybug);
+            if (t < 0f)
+            {
+                // Not over the reward coming off the bar, nor under the curtains.
+                MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Ladybug);
+            }
+
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
             Caption(p, r, s, now, t);
             if (old)
@@ -301,6 +318,40 @@ namespace Bloomlings.Playtest.Design
             if (t >= 0f)
             {
                 Curtains(p, safe, s, t);
+                if (s.Won.Count > 0)
+                {
+                    StageRewardView.Draw(p, s.Won, s.RewardTime(now), StageRewardView.Spot(r.Bar, s.Checkpoints, s.PassageFrom!.Stage), RewardPicture);
+                }
+            }
+            else if (!game.Finished && game.Found > 0 && game.Stage + 1 < game.StageCount && p is IPictureWarmer warmer && warmer.WarmsPictures)
+            {
+                (s_warmed, s_warmedFor) = (p, s);
+                warmer.Warm(s_warm);
+            }
+        }
+
+        /// <summary>The painter and the page the reward's pictures are asked ahead for, once a pair of the layout is found, and the asking itself.</summary>
+        private static IPainter? s_warmed;
+
+        private static LadybugMatchSession? s_warmedFor;
+
+        private static readonly Action s_warm = () =>
+        {
+            SlingshotPhysicsCheckpoints all = s_warmedFor!.Checkpoints;
+            LadybugRegions r = LadybugMatchLook.Page(ScreenLayout.SafeArea(s_warmed!.Width, s_warmed.Height, s_warmed.Insets), s_warmed.U(1f), s_warmedFor.Game.Columns, s_warmedFor.Game.Rows);
+            StageRewardView.Warm(s_warmed, all.Next(s_warmedFor.Game.Stage).Reward.All, StageRewardView.Spot(r.Bar, all, s_warmedFor.Game.Stage), RewardPicture);
+        };
+
+        /// <summary>A reward's picture as large as <paramref name="box"/>: its icon, or the bar's own small chest, shut.</summary>
+        private static void RewardPicture(IPainter p, SlingshotStage reward, Box box)
+        {
+            if (reward.Reward == SlingshotRewardKind.Chest)
+            {
+                ChestOpeningView.Rest(p, ChestPlan.Ladybug.Small, box);
+            }
+            else
+            {
+                SlingshotScreen.RewardIcon(p, reward, box);
             }
         }
 
@@ -396,15 +447,18 @@ namespace Bloomlings.Playtest.Design
             float found = game.Finished || game.Pairs == 0 ? 0f : game.Found / (float)game.Pairs;
             float target = Math.Min(game.Stage, game.StageCount) + found;
             int reached = game.Stage;
+            bool left = false;
             if (s.PassageFrom is LadybugBoard from && t >= 0f && t < LadybugMatchLook.OpenAt)
             {
-                // Until the curtains open the bar stays as the last pair left it: the scene before, one pair short.
+                // Until the curtains open the bar stays on the scene before: one pair short until the last one has been seen, then filled to its
+                // checkpoint, off which what it gave comes (after the last scene the chest waits for the open stage).
                 stage = from.Stage;
                 reached = from.Stage;
-                target = from.Stage + ((from.Pairs - 1f) / from.Pairs);
+                left = s.Won.Count > 0;
+                target = left && s.RewardTime(now) >= 0f ? from.Stage + 1f : from.Stage + ((from.Pairs - 1f) / from.Pairs);
             }
 
-            ProgressBarState state = s.Chest.OnBar(new ProgressBarState
+            var state = new ProgressBarState
             {
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
@@ -412,9 +466,10 @@ namespace Bloomlings.Playtest.Design
                 Progress = s.Fill.Shown(target, now),
                 Offset = bar.Offset(stage, now - s.StageAt),
                 SinceReached = reached > 0 && s.PassageAt >= 0f ? s.Fill.SinceReached(reached, now) : -1f,
-            }, now);
+            };
+            state = left ? StageRewardView.OnBar(state, stage, s.RewardTime(now), s.Won.Count) : s.Chest.OnBar(state, now);
             p.Mark("ui.minigame.ladybug.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.ladybug.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest));
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.ladybug.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest, left && k == stage ? StageReward.Count(s.RewardTime(now)) : -1f));
         }
 
         /// <summary>The caption over the cards: the pairs found ("Find the pairs · 2 / 6"), "Remember them!" while the golden pair shows the rest; none once every layout is done (the sign says it then).</summary>

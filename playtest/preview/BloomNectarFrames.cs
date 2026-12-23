@@ -225,7 +225,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!app.IsOpen(Overlay.MiniGameStages), "a tap on the bar opens no stages " + when);
             }
 
-            yield return new Fixture(494, "nectar-brewed", "A recipe brewed: the last mix all green, the coin it won out of the jar's neck, on its way in an arc into the first checkpoint, whose own count still shows; no card between recipes (the owner's word of 2026-12-23)", (p, data) =>
+            yield return new Fixture(494, "nectar-brewed", "A recipe brewed: the last mix all green, the coins it gave come off the first checkpoint on the bar as a copy, grown a little and hanging there with their count (the owner's word of 2026-12-23 from the phone); no card between recipes (the owner's word of 2026-12-23)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 BloomNectarSession s = app.Nectar;
@@ -254,13 +254,13 @@ namespace Bloomlings.Playtest.Preview
                 Step(app, p, 0.002f);
                 Expect(!app.IsOpen(Overlay.Explainer), "nor does the (i) open the explainer over the passage that is due");
                 p.Slots.Clear();
-                ToPassage(app, p, 0.18f);
+                RunUntil(app, p, s.PassageAt + 0.1f);
                 string count = SlingshotPhysicsScreen.CountText(s.Checkpoints.All[0].Reward);
-                Expect(p.Slots.Contains("ui.minigame.nectar.passage.reward") && !p.Slots.Contains("ui.minigame.reward"), "the reward in the air, no card");
-                Expect(p.Texts.Count(t => t.Text == count) == 2, "its count beside it and on the bar still");
-                NoStages(app, p, "in the passage");
-                ToPassage(app, p, 0.24f);
-                Expect(p.Texts.Count(t => t.Text == count) == 1, "its own count gone before it meets the checkpoint");
+                Expect(!p.Slots.Contains("ui.minigame.stage_reward") && p.Texts.Count(t => t.Text == count) == 1, "the fill running, the count on the bar");
+                RunUntil(app, p, s.PassageAt + StageReward.UpAt(1) - 0.1f);
+                Expect(p.Slots.Contains("ui.minigame.stage_reward") && !p.Slots.Contains("ui.minigame.reward") && s.Passage(app.Now) == 0f, "the reward over the bar, no card, nothing of the passage yet");
+                Expect(p.Texts.Count(t => t.Text == count) == 1, "its count beside it, the bar's own gone");
+                NoStages(app, p, "meanwhile");
             });
 
             yield return new Fixture(495, "nectar-explainer", "Bloom's Nectar's explainer: the bar and the jar lit with their caption, the marks' three colours, the tray and Mix lit with theirs, Tap to continue", (p, data) =>
@@ -305,14 +305,14 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!game.Solved && game.Guesses.Count == 4 && game.Filled == 3, "four mixes, three put");
             });
 
-            yield return new Fixture(498, "nectar-passage-pour", "The passage between two recipes (the owner's word of 2026-12-23, the nectar flood): the coins in their checkpoint with its check, the jar tipped over beside its place and throwing its nectar out over the board in a wide uneven sheet, tongues and drops at its front; \"Stage 1/6\" until the sign stands", (p, data) =>
+            yield return new Fixture(498, "nectar-passage-pour", "The passage between two recipes (the owner's word of 2026-12-23, the nectar flood): the first checkpoint with its check, the jar tipped over beside its place and throwing its nectar out over the board in a wide uneven sheet, tongues and drops at its front; \"Stage 1/6\" until the sign stands", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 BloomNectarSession s = app.Nectar;
-                Guess(app, p, 0.44f);
+                Guess(app, p, 0.02f);
                 p.Slots.Clear();
-                ToPassage(app, p, s.Moments.Landed + 0.12f);
-                Expect(!Shows(p, SlingshotPhysicsScreen.CountText(s.Checkpoints.All[0].Reward)), "landed: neither its count nor the bar's is there");
+                ToPassage(app, p, NectarMoments.Tips);
+                Expect(!Shows(p, SlingshotPhysicsScreen.CountText(s.Checkpoints.All[0].Reward)), "gone: neither its count nor the bar's is there");
                 Expect(p.Slots.Contains("ui.check.round") && !p.Slots.Contains("ui.minigame.nectar.passage.pour"), "its check first, the nectar still in the jar");
                 ToPassage(app, p, s.Moments.Spill + 0.24f);
                 Expect(p.Slots.Contains("ui.minigame.nectar.passage.pour") && !p.Slots.Contains("ui.minigame.nectar.passage.sign"), "the nectar in the air, no sign yet");
@@ -323,7 +323,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = Open(p, data);
                 BloomNectarSession s = app.Nectar;
-                Guess(app, p, 1.90f);
+                Guess(app, p, 1.30f);
                 p.Slots.Clear();
                 ToPassage(app, p, s.Moments.SignUp + 0.45f);
                 Expect(Shows(p, PlaytestText.F("minigame.nectar.recipe", 2)) && Shows(p, PlaytestText.T("minigame.next_reward")) && Shows(p, SlingshotPhysicsScreen.StageText(1, s.Checkpoints.Count)), "the next recipe's number, Next reward, the plaque turned over");
@@ -342,14 +342,11 @@ namespace Bloomlings.Playtest.Preview
                 ToStage(app, p, 3);
                 string[] words = MadeUp.Where(r => r.Reward != SlingshotRewardKind.Chest).Select(r => SlingshotPhysicsScreen.CountText(r)).ToArray();
                 s.Checkpoints = MadeUpRewards(_ => 5);
-                string bar = SlingshotPhysicsScreen.CountText(MadeUp[0]);
                 Guess(app, p, 0f);
-                ToPassage(app, p, NectarMoments.LandsAt(0) - 0.13f);
-                Expect(words.Count(w => Shows(p, w)) >= 2, "the won rewards in the air one after another with their counts");
-                ToPassage(app, p, s.Moments.Landed - 0.02f);
-                Expect(p.Texts.Count(t => t.Text == bar) == 1, "the checkpoint not reached while one still flies: its count on the bar");
-                ToPassage(app, p, s.Moments.Landed + 0.11f);
-                Expect(!Shows(p, bar), "reached as the last lands");
+                RunUntil(app, p, s.PassageAt + StageReward.UpAt(5) - 0.05f);
+                Expect(words.All(w => Shows(p, w)) && s.Passage(app.Now) == 0f, "all five won rewards hanging over the bar with their counts, the passage waiting for them");
+                var over = new Box(0f, 0f, p.Width, p.Height);
+                Expect(p.Texts.Where(t => words.Contains(t.Text)).All(t => t.Box.Within(over)), "inside the screen");
 
                 // One to five on the sign, each count inside its ring; the frame shows five.
                 float at = s.Moments.SignUp, u = p.U(1f);
@@ -369,7 +366,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = Open(p, data);
                 BloomNectarSession s = app.Nectar;
-                Guess(app, p, 2f);
+                Guess(app, p, 0.02f);
                 ToPassage(app, p, s.Moments.Taps - 0.03f);
                 BloomNectarRegions r = Page(p, s.Game);
                 NectarIngredient first = s.Game.Kinds[0];
@@ -388,7 +385,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 1f);
                 Expect(s.Passage(app.Now) < 0f, "the passage over");
 
-                Guess(app, p, 2f);
+                Guess(app, p, 0.02f);
                 ToPassage(app, p, s.Moments.Drain + 0.20f);
                 p.Slots.Clear();
                 ToPassage(app, p, s.Moments.Drain + 0.24f);
@@ -399,22 +396,23 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = Open(p, data);
                 BloomNectarSession s = app.Nectar;
-                Guess(app, p, 0.30f);
+                Guess(app, p, 0f);
+                RunUntil(app, p, s.PassageAt + 0.3f);
 
                 // The page closed in the passage: opened a second and a half later it is as far on as the clock is, the recipe changed once;
                 // opened long after, the next recipe is simply there.
                 Expect(app.Back() && app.Overlays.Count == 0 && s.Game.Stage == 0, "the system back closes the page in the passage");
-                Away(app, p, 1.5f);
+                Away(app, p, s.AfterDone(1.45f) - 0.3f);
                 app.OpenNectar();
                 p.Slots.Clear();
                 Step(app, p, 0.01f);
-                Expect(s.Passage(app.Now) > 1.7f && s.Passage(app.Now) < 2f, "as far on as the clock");
+                Expect(s.Passage(app.Now) > 1.35f && s.Passage(app.Now) < 1.6f, "as far on as the clock");
                 Expect(s.Game.Stage == 1 && p.Slots.Contains("ui.minigame.nectar.passage.sign") && Shows(p, PlaytestText.F("minigame.nectar.recipe", 2)), "the sign, over the second recipe");
                 Expect(!Shows(p, SlingshotPhysicsScreen.CountText(s.Checkpoints.All[0].Reward)), "the first checkpoint reached");
-                ToPassage(app, p, 4f);
-                Guess(app, p, 0.10f);
+                RunUntil(app, p, s.PassageAt + s.AfterDone(s.Moments.Ends) + 0.5f);
+                Guess(app, p, 0f);
                 Expect(app.Back() && app.Overlays.Count == 0, "closed again");
-                Away(app, p, 5f);
+                Away(app, p, 8f);
                 app.OpenNectar();
                 p.Slots.Clear();
                 Step(app, p, 0.05f);
@@ -437,13 +435,13 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 BloomNectarSession played = Solved(1f);
-                for (float t = 1f; t < played.PassageAt + 4f; t += 1f / 60f)
+                for (float t = 1f; t < played.PassageAt + 8f; t += 1f / 60f)
                 {
                     played.Pass(t);
                     played.PassageSounds(t, heard.Add);
                 }
 
-                Expect(heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Booster, SoundCue.Tap, SoundCue.Clear }) && played.Game.Stage == 1, "the landing, the pour, the sign, the clean board: each once");
+                Expect(heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Booster, SoundCue.Tap, SoundCue.Clear }) && played.Game.Stage == 1, "the reward, the pour, the sign, the clean board: each once");
                 BloomNectarSession closed = Solved(1f);
                 closed.Pass(60f);
                 closed.PassageSounds(60f, heard.Add);
@@ -458,15 +456,15 @@ namespace Bloomlings.Playtest.Preview
                 MixAt(app, s.Game.SecretRecipe);
                 Step(app, p, 0.1f);
                 Expect(s.PassageAt > app.Now && app.Back() && app.Overlays.Count == 0, "closed before the passage began");
-                Away(app, p, s.PassageAt + 1.7f - app.Now);
+                Away(app, p, s.PassageAt + s.AfterDone(1.4f) - app.Now);
                 app.OpenNectar();
                 p.Slots.Clear();
                 Step(app, p, 0.01f);
                 Expect(s.Game.Stage == 1 && p.Slots.Contains("ui.check.round") && !Shows(p, SlingshotPhysicsScreen.CountText(s.Checkpoints.All[0].Reward)), "the first checkpoint reached, its check on it");
-                ToPassage(app, p, 4f);
+                RunUntil(app, p, s.PassageAt + s.AfterDone(s.Moments.Ends) + 0.5f);
 
                 ToStage(app, p, NectarRecipes.All.Count - 2);
-                Guess(app, p, 2.05f);
+                Guess(app, p, 1.45f);
                 Expect(Shows(p, PlaytestText.F("minigame.nectar.recipe", NectarRecipes.All.Count)) && s.Game.Stage == NectarRecipes.All.Count - 1, "the last recipe's sign");
             });
         }

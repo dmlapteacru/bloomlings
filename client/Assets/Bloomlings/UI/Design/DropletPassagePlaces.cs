@@ -12,15 +12,14 @@ namespace Bloomlings.Client.UI.Design
         /// <param name="won">The checkpoint reached: its icon's box on the bar.</param>
         /// <param name="next">The next checkpoint's, where it stands once the bar has moved on.</param>
         /// <param name="plaque">The bar's plaque.</param>
-        /// <param name="pot">The pot the last drop fell into.</param>
         /// <param name="lanes">Where the six drops hang: their middles.</param>
         /// <param name="hang">The hanging drops' tops, and their height.</param>
         /// <param name="drop">A hanging drop's height.</param>
         /// <param name="clear">Where the page's header ends: the words stand under it.</param>
         /// <param name="count">Where across the bar the points left stand.</param>
-        public DropletPassageAnchors(float width, float height, float unit, Box cover, Box won, Box next, Box plaque, Box pot, float[] lanes, float hang, float drop, float clear, float count)
+        public DropletPassageAnchors(float width, float height, float unit, Box cover, Box won, Box next, Box plaque, float[] lanes, float hang, float drop, float clear, float count)
         {
-            (Width, Height, Unit, Cover, Won, Next, Plaque, Pot, Lanes, Hang, Drop, Clear, Count) = (width, height, unit, cover, won, next, plaque, pot, lanes, hang, drop, clear, count);
+            (Width, Height, Unit, Cover, Won, Next, Plaque, Lanes, Hang, Drop, Clear, Count) = (width, height, unit, cover, won, next, plaque, lanes, hang, drop, clear, count);
         }
 
         public float Width { get; }
@@ -36,8 +35,6 @@ namespace Bloomlings.Client.UI.Design
         public Box Next { get; }
 
         public Box Plaque { get; }
-
-        public Box Pot { get; }
 
         public float[] Lanes { get; }
 

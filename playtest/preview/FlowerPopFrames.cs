@@ -140,7 +140,7 @@ namespace Bloomlings.Playtest.Preview
                     FlowerPopWater(p, app, cell, FlowerPopSettled);
                 }
 
-                FlowerPopWater(p, app, 5, FlowerPopLook.ShowSeconds(FlowerPopRules.Plan(s.Game.Board, 5).EndMs) + FlowerPopLook.PassageDelay + 0.95f);
+                FlowerPopWater(p, app, 5, FlowerPopLook.ShowSeconds(FlowerPopRules.Plan(s.Game.Board, 5).EndMs) + FlowerPopLook.PassageDelay + 1.45f);
                 Expect(s.PassageAt != FlowerPopSession.Never && s.Game.Stage == 1, "the wave, the next pond laid out");
                 Expect(s.PassageReward == null, "the first stage has no chest");
                 Expect(Shows(p, PlaytestText.F("minigame.flowerpop.next", 2)), "the plaque: Stage 2");
@@ -166,7 +166,7 @@ namespace Bloomlings.Playtest.Preview
                     FlowerPopWater(p, app, cell, FlowerPopSettled);
                 }
 
-                FlowerPopWater(p, app, 24, FlowerPopLook.ShowSeconds(FlowerPopRules.Plan(s.Game.Board, 24).EndMs) + FlowerPopLook.PassageDelay + 1.4f);
+                FlowerPopWater(p, app, 24, FlowerPopLook.ShowSeconds(FlowerPopRules.Plan(s.Game.Board, 24).EndMs) + FlowerPopLook.PassageDelay + 1.9f);
                 Expect(s.PassageReward != null && s.PassageReward.Coins == 50, "the chest won rides the wave");
                 Expect(s.PassageReward!.Given.Contents.All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))) && p.Slots.Contains("ui.minigame.chest_opening.reward"), "open over what it gives");
                 Expect(((Silence)app.Sound).Cues.TakeLast(2).SequenceEqual(new[] { SoundCue.Key, SoundCue.Clear }), "its lid and its count sound once");

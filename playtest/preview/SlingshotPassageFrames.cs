@@ -5,6 +5,7 @@ using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Playtest.Design;
+using SkiaSharp;
 
 namespace Bloomlings.Playtest.Preview
 {
@@ -30,7 +31,7 @@ namespace Bloomlings.Playtest.Preview
 
             static string Count(SlingshotStage reward) => SlingshotPhysicsScreen.CountText(reward);
 
-            yield return new Fixture(453, "slingshot-passage-reward", "The passage between two tables (the owner's word of 2026-12-23), its beginning: the booster the second table won has stood over it and is on its way up to its checkpoint on the bar, dim until it is in it, and the empty table starts to turn down behind the tall grass grown at its foot, as wide as its top", (p, data) =>
+            yield return new Fixture(453, "slingshot-passage-reward", "The second table empty: the booster it gave has come off its checkpoint on the bar as a copy, grown a little and hanging there with its count (the owner's word of 2026-12-23 from the phone); the empty table and Twig as they were, no grass and no target yet", (p, data) =>
             {
                 DesignApp app = Open(p, data, 1);
                 SlingshotPhysicsSession s = app.SlingshotPhysics;
@@ -38,13 +39,16 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotPassageTimes times = s.PassageTimes;
                 SlingshotStage won = s.Checkpoints.All[1].Reward;
                 p.Slots.Clear();
-                ToSlingshotPassage(app, p, times.LeapAt + 0.06f);
-                Expect(p.Slots.Contains("ui.minigame.slingshot.passage") && p.Slots.Contains("ui.minigame.slingshot.passage.reward") && !p.Slots.Contains("ui.minigame.slingshot.passage.target"), "the reward in the air, no target yet");
-                Expect(p.Texts.Count(t => t.Text == Count(won)) >= 2, "its count beside it and on the bar still");
+                ToReward(app, p, StageReward.UpAt(1) - 0.1f);
+                Expect(p.Slots.Contains("ui.minigame.stage_reward") && !p.Slots.Contains("ui.minigame.slingshot.passage.target"), "the reward over the bar, no target yet");
+                Expect(p.Texts.Count(t => t.Text == Count(won)) == 1, "its count beside it, the bar's own gone");
                 Expect(p.Slots.Contains("ui.check.round"), "the first checkpoint keeps its check");
+                using SKImage frame = p.Snapshot();
+                using SKBitmap picture = SKBitmap.FromImage(frame);
                 p.Slots.Clear();
                 ToSlingshotPassage(app, p, times.FallAt - 0.002f);
                 Expect(s.Game.Stage == 1 && !ShowsWords(p, PlaytestText.F("minigame.slingshot.table", 3)), "the second table still, no number yet");
+                p.Canvas.DrawBitmap(picture, 0f, 0f);
             });
 
             yield return new Fixture(454, "slingshot-passage-target", "The target hanging on its ropes, read, with several rewards (the owner's word of 2026-12-23: rewards, how many a table gives and the tables can be changed freely), a made-up list: \"Table 3\" on the owner's flowered plank, \"Next rewards\" over 1000 coins, Bloom Burst ×10, a Coin Rush of 120 minutes, the chest and Return in two rows; the two stands coming up behind it", (p, data) =>
@@ -55,15 +59,11 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotPhysicsSession s = app.SlingshotPhysics;
                 ShootEmpty(app, p);
                 SlingshotPassageTimes times = s.PassageTimes;
-                Expect(times.Won == 2 && times.LandAt > times.FirstLandAt, "the two won rewards land one after the other");
                 int Times(SlingshotStage reward) => p.Texts.Count(t => t.Text == Count(reward));
-                string more = PlaytestText.F("minigame.reward.more", 1);
-                ToSlingshotPassage(app, p, times.LeapAt + 0.06f);
-                Expect(Times(two[0]) == 2 && Times(two[1]) == 1 && Shows(p, more), "the first on its way, its count on the bar still, the second waiting, one more on the bar");
-                ToSlingshotPassage(app, p, times.FirstLandAt - 0.02f);
-                Expect(Times(two[0]) == 1, "no count on the first one as it comes to the bar");
-                ToSlingshotPassage(app, p, times.LandAt + 0.03f);
-                Expect(Times(two[0]) == 0 && Times(two[1]) == 0, "both landed, the count gone from the bar");
+                ToReward(app, p, StageReward.UpAt(2) - 0.05f);
+                Expect(Times(two[0]) == 1 && Times(two[1]) == 1 && !Shows(p, PlaytestText.F("minigame.reward.more", 1)), "both won rewards over the bar with their counts");
+                ToReward(app, p, StageReward.Gone(2) + 0.02f);
+                Expect(Times(two[0]) == 0 && Times(two[1]) == 0, "both gone up, the count gone from the bar");
                 ToSlingshotPassage(app, p, times.ReadableAt);
 
                 // One to five on the middle board, each count inside it; the frame shows five.
@@ -74,7 +74,7 @@ namespace Bloomlings.Playtest.Preview
                     p.Slots.Clear();
                     ToSlingshotPassage(app, p, at += 0.07f);
                     SlingshotRegions r = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), u);
-                    var scene = new SlingshotPassageScene(r, p.Width, u, 0f, 0f, 1f, (0f, 0f, 1f));
+                    var scene = new SlingshotPassageScene(r, p.Width, u, (0f, 0f, 1f));
                     Box bed = Box.FromCenter(scene.X, scene.Y, 2f * SlingshotPassageSheet.Bed * scene.K, 2f * SlingshotPassageSheet.Bed * scene.K);
                     var counts = p.Texts.Where(t => five.Any(f => f != chest && t.Text == Count(f)) && t.Box.Within(bed)).ToArray();
                     Expect(counts.Length == (count < 4 ? count : count - 1) && p.Slots.Contains("ui.minigame.slingshot.passage.target"), count + " rewards on the board, " + counts.Length + " counts inside it");
@@ -116,18 +116,16 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.HasSprite(chest) == p.DrawnSprites.Contains(chest), "the closed chest when the build carries it");
             });
 
-            yield return new Fixture(458, "slingshot-passage-eye", "The two next rewards off the target and on their way up to their checkpoint on the bar, one after the other, and only then its middle board turning over to the eye, its wooden edge and its shadow on the planks in sight: nobody thinks Twig shoots at the prize", (p, data) =>
+            yield return new Fixture(458, "slingshot-passage-eye", "The target's middle board turning over to the eye, the two next rewards going with it, its wooden edge and its shadow on the planks in sight: nobody thinks Twig shoots at the prize", (p, data) =>
             {
                 SlingshotStage[] two = { SlingshotStage.Of(SlingshotRewardKind.Coins, 500), SlingshotStage.Of(SlingshotRewardKind.Booster, 3, "shuffle") };
                 DesignApp app = Open(p, data, 0, TablesGive(two, two));
                 SlingshotPhysicsSession s = app.SlingshotPhysics;
                 ShootEmpty(app, p);
                 SlingshotPassageTimes times = s.PassageTimes;
-                ToSlingshotPassage(app, p, times.LiftAt + 0.05f);
-                Expect(ShowsWords(p, PlaytestText.T("minigame.passage.next_rewards")) && p.Texts.Count(t => t.Text == Count(two[1])) == 1, "both lifted off the board, its words still there");
                 p.Slots.Clear();
                 ToSlingshotPassage(app, p, times.FlipAt + 0.056f);
-                Expect(p.Slots.Contains("ui.minigame.slingshot.passage.reward") && p.Slots.Contains("ui.minigame.slingshot.passage.target"), "the last reward in the air, the board turning");
+                Expect(ShowsWords(p, PlaytestText.T("minigame.passage.next_rewards")) && p.Texts.Count(t => t.Text == Count(two[1])) == 1 && p.Slots.Contains("ui.minigame.slingshot.passage.target"), "the board turning with its words and rewards");
                 Expect(times.DrawAt > times.FlipAt && times.ReleaseAt - times.DrawAt >= 0.3f, "the eye open 0.3 s before the acorn flies");
             });
 
@@ -162,7 +160,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(s.Passage(app.Now) != null && Shows(p, SlingshotPhysicsScreen.StageText(1, s.Checkpoints.Count)), "the last loads still settling, Stage 2/6");
                 for (int i = 0; i < 60 && s.Game.Shots.Count == 0; i++)
                 {
-                    ToSlingshotPassage(app, p, app.Now - s.PassageAt - SlingshotPassage.Hold + (1f / 60f));
+                    Step(app, p, 1f / 60f);
                 }
 
                 Expect(s.Game.Acorns == acorns - 1 && s.Passage(app.Now) == null, "the acorn leaves, and the page is the table's again");
@@ -182,17 +180,10 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>Runs the slingshot's page at 60 frames a second until its passage's clock (<see cref="SlingshotPassageTimes"/>) stands at <paramref name="at"/>.</summary>
-        private static void ToSlingshotPassage(DesignApp app, SkiaPainter p, float at)
-        {
-            SlingshotPhysicsSession s = app.SlingshotPhysics;
-            for (int i = 0; i < 600 && app.Now - s.PassageAt - SlingshotPassage.Hold < at - 0.0005f; i++)
-            {
-                float step = Math.Min(1f / 60f, Math.Max(0.001f, s.PassageAt + SlingshotPassage.Hold + at - app.Now));
-                p.Now += step;
-                p.BeginFrame();
-                app.Draw(p, step);
-            }
-        }
+        private static void ToSlingshotPassage(DesignApp app, SkiaPainter p, float at) => RunUntil(app, p, app.SlingshotPhysics.PassageAt + app.SlingshotPhysics.AfterDone(at));
+
+        /// <summary>The same until the clock of what the table gave (<see cref="StageReward"/>) stands at <paramref name="at"/>.</summary>
+        private static void ToReward(DesignApp app, SkiaPainter p, float at) => RunUntil(app, p, app.Now + at - app.SlingshotPhysics.RewardTime(app.Now));
 
         /// <summary>The target's words, laid one by one.</summary>
         private static bool ShowsWords(SkiaPainter p, string text) => text.Split(' ').All(word => Shows(p, word));

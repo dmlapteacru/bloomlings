@@ -92,8 +92,7 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// One passage's places, worked out once from the page's boxes in reference units: where the sign stands, where the trowel bites,
-    /// the first bite's trench over the next garden's foot (its beds, frame and lawn show in it at once), the checkpoint the won reward
-    /// flies to, the shovel's card and the trowel's way home to it; and its bits drawn from fixed seeds (the slide's clods, crumbs,
+    /// the first bite's trench over the next garden's foot (its beds, frame and lawn show in it at once), the shovel's card and the trowel's way home to it; and its bits drawn from fixed seeds (the slide's clods, crumbs,
     /// leaves, puffs), the same every time.
     /// </summary>
     public sealed class PassageScene
@@ -101,23 +100,14 @@ namespace Bloomlings.Client.UI.Design
         /// <param name="width">The screen's width and height.</param>
         /// <param name="height">The screen's height.</param>
         /// <param name="next">The next garden's board (its frame's box).</param>
-        /// <param name="done">The board of the garden done: the won reward springs out of its middle.</param>
-        /// <param name="spotX">The checkpoint reached: its middle.</param>
-        /// <param name="spotY">Its middle's height.</param>
-        /// <param name="spotSize">Its icon's side.</param>
         /// <param name="card">The shovel's card, and its icon's box in it.</param>
         /// <param name="icon">The shovel's icon.</param>
-        public PassageScene(float width, float height, Box next, Box done, float spotX, float spotY, float spotSize, Box card, Box icon)
+        public PassageScene(float width, float height, Box next, Box card, Box icon)
         {
             Width = width;
             Height = height;
             Next = next;
             Card = card;
-            SpotX = spotX;
-            SpotY = spotY;
-            SpotSize = spotSize;
-            BedsX = done.CenterX;
-            BedsY = done.CenterY;
             FootX = width / 2f;
             FootY = height * 0.735f;
             Wide = width / 1080f;
@@ -214,17 +204,6 @@ namespace Bloomlings.Client.UI.Design
         public Box Next { get; }
 
         public Box Card { get; }
-
-        /// <summary>The checkpoint the won reward lands in, and the beds it springs out of.</summary>
-        public float SpotX { get; }
-
-        public float SpotY { get; }
-
-        public float SpotSize { get; }
-
-        public float BedsX { get; }
-
-        public float BedsY { get; }
 
         /// <summary>The sign's foot in the earth.</summary>
         public float FootX { get; }

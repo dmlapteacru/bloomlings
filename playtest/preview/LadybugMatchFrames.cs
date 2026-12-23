@@ -118,7 +118,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 LadybugMatchSession s = app.Ladybug;
                 SolveLayout(p, app);
-                Run(app, p, LadybugMatchLook.PassageSeconds + 0.2f);
+                Run(app, p, app.Ladybug.AfterDone(LadybugMatchLook.PassageSeconds) + 0.2f);
                 LadybugMatchGame game = s.Game;
                 Expect(game.Stage == 1 && game.Items.Contains(LadybugItem.Star), "the second layout, with the golden pair");
                 (int a, int b) = PairOf(game, Array.IndexOf(game.Items.ToArray(), LadybugItem.Star));
@@ -144,9 +144,13 @@ namespace Bloomlings.Playtest.Preview
                 LadybugMatchSession s = app.Ladybug;
                 SolveLayout(p, app);
                 Expect(s.Game.Stage == 1 && s.PassageAt >= 0f, "the next layout on at once, its passage playing");
-                Run(app, p, LadybugMatchLook.HoldSeconds + (LadybugMatchLook.CloseSeconds * 0.5f) - (app.Now - s.PassageAt));
+                string gave = SlingshotPhysicsScreen.CountText(s.Checkpoints.All[0].Reward);
+                p.Slots.Clear();
+                RunUntil(app, p, s.PassageAt + LadybugMatchLook.PairSeconds + StageReward.UpAt(1) - 0.1f);
+                Expect(p.Slots.Contains("ui.minigame.stage_reward") && p.Texts.Count(t => t.Text == gave) == 1 && s.Passage(app.Now) == 0f && s.Busy(app.Now), "what the layout gave over the bar first, the curtains open yet (the owner's word of 2026-12-23 from the phone)");
+                RunUntil(app, p, s.PassageAt + s.AfterDone(LadybugMatchLook.HoldSeconds + (LadybugMatchLook.CloseSeconds * 0.5f)));
                 Expect(p.Slots.Contains("ui.minigame.ladybug.curtain") && Shows(p, PlaytestText.F("minigame.ladybug.find", 3, 3)), "closing over the layout just done");
-                Run(app, p, LadybugMatchLook.ClosedAt + 0.6f - (app.Now - s.PassageAt));
+                RunUntil(app, p, s.PassageAt + s.AfterDone(LadybugMatchLook.ClosedAt + 0.6f));
                 Expect(Shows(p, PlaytestText.F("minigame.ladybug.scene", 2)) && Shows(p, PlaytestText.T("minigame.ladybug.next_reward")) && Shows(p, PlaytestText.F("minigame.ladybug.win_it", 6)), "the next scene, its reward and what wins it");
                 Expect(Shows(p, SlingshotPhysicsScreen.CountText(s.Checkpoints.All[1].Reward)), "its reward's count");
                 Expect(p.Slots.Contains("ui.minigame.ladybug.runner"), "the ladybug");
@@ -161,7 +165,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 LadybugMatchSession s = app.Ladybug;
                 SolveLayout(p, app);
-                Run(app, p, LadybugMatchLook.PassageSeconds + 0.05f - (app.Now - s.PassageAt));
+                RunUntil(app, p, s.PassageAt + s.AfterDone(LadybugMatchLook.PassageSeconds + 0.05f));
                 Expect(!s.Busy(app.Now), "playable at once");
                 TapCard(p, app, 0);
                 Run(app, p, 0.05f);
@@ -169,7 +173,7 @@ namespace Bloomlings.Playtest.Preview
                 // Again, for the picture: the curtains half open.
                 s.Restart(app.Now);
                 SolveLayout(p, app);
-                Run(app, p, LadybugMatchLook.OpenAt + (LadybugMatchLook.OpenSeconds * 0.45f) - (app.Now - s.PassageAt));
+                RunUntil(app, p, s.PassageAt + s.AfterDone(LadybugMatchLook.OpenAt + (LadybugMatchLook.OpenSeconds * 0.45f)));
                 Expect(p.Slots.Contains("ui.minigame.ladybug.curtain"), "opening");
             });
 
@@ -230,14 +234,14 @@ namespace Bloomlings.Playtest.Preview
                         SolveLayout(p, app);
                         if (!s.Game.Finished)
                         {
-                            Run(app, p, LadybugMatchLook.PassageSeconds + 0.6f);
+                            Run(app, p, s.AfterDone(LadybugMatchLook.PassageSeconds) + 0.6f);
                         }
                     }
 
-                    Run(app, p, LadybugMatchLook.ClosedAt + 0.6f - (app.Now - s.PassageAt));
+                    RunUntil(app, p, s.PassageAt + s.AfterDone(LadybugMatchLook.ClosedAt + 0.6f));
                     Expect(Shows(p, PlaytestText.T("minigame.ladybug.bravo")) && Shows(p, PlaytestText.T("minigame.ladybug.grand")) && !s.Chest.Runs(app.Now), "the curtains' last card, no chest yet");
                     Expect(LadybugMatchScreen.Reached(s) == LadybugStages.All.Count, "every checkpoint reached");
-                    Run(app, p, LadybugMatchLook.PassageSeconds + 0.05f - (app.Now - s.PassageAt));
+                    RunUntil(app, p, s.PassageAt + s.AfterDone(LadybugMatchLook.PassageSeconds + 0.05f));
                     Expect(p.Slots.Contains("ui.minigame.ladybug.stage") == p.HasSprite(LadybugMatchScreen.Background) && !Shows(p, PlaytestText.F("minigame.ladybug.find", 12, 12)), "the curtains open on the bare stage");
                     OpenLastChest(app, p, s.Chest, () => app.Now, LadybugStages.All[LadybugStages.All.Count - 1].Reward.Contents, again: round == 0);
                     Expect(round > 0 || (s.Game.Stage == 0 && !s.Game.Finished), "the first layout again");
@@ -253,11 +257,11 @@ namespace Bloomlings.Playtest.Preview
                     SolveLayout(p, app);
                     if (!s.Game.Finished)
                     {
-                        Run(app, p, LadybugMatchLook.PassageSeconds + 0.6f);
+                        Run(app, p, s.AfterDone(LadybugMatchLook.PassageSeconds) + 0.6f);
                     }
                 }
 
-                Run(app, p, LadybugMatchLook.ClosedAt + 0.6f - (app.Now - s.PassageAt));
+                RunUntil(app, p, s.PassageAt + s.AfterDone(LadybugMatchLook.ClosedAt + 0.6f));
                 Expect(Shows(p, PlaytestText.T("minigame.ladybug.grand_prize")) && p.Slots.Contains("ui.minigame.chest"), "the grand prize on the curtains");
             });
         }
@@ -379,7 +383,7 @@ namespace Bloomlings.Playtest.Preview
                 Attempt(a, PairOf(s.Game, a).B, 0.5f);
             }
 
-            Shoot(LadybugMatchLook.PassageSeconds + 0.4f);
+            Shoot(s.AfterDone(LadybugMatchLook.PassageSeconds) + 0.4f);
             (ma, mb) = MissOf(s.Game);
             Attempt(ma, mb, 1.0f);
             int plain = Enumerable.Range(0, s.Game.Items.Count).First(i => s.Game.Items[i] != LadybugItem.Star && s.Game.States[i] == LadybugCardState.Down);

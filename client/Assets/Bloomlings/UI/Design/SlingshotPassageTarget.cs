@@ -12,14 +12,12 @@ namespace Bloomlings.Client.UI.Design
         public const float SignY = -452f, RopeX = 330f, TopY = -548f, FootY = 490f, RopesFar = 2200f;
 
         /// <summary>
-        /// The scene on a page <paramref name="width"/> px wide with <paramref name="u"/> px a reference unit; <paramref name="spotX"/>,
-        /// <paramref name="spotY"/> and <paramref name="spotSize"/> are the checkpoint's middle and its icon's side, and <paramref name="pouch"/> is
+        /// The scene on a page <paramref name="width"/> px wide with <paramref name="u"/> px a reference unit; <paramref name="pouch"/> is
         /// where Twig's acorn leaves (<see cref="SlingshotPassage.Pouch"/>).
         /// </summary>
-        public SlingshotPassageScene(SlingshotRegions r, float width, float u, float spotX, float spotY, float spotSize, (float X, float Y, float Size) pouch)
+        public SlingshotPassageScene(SlingshotRegions r, float width, float u, (float X, float Y, float Size) pouch)
         {
             U = u;
-            (SpotX, SpotY, SpotSize) = (spotX, spotY, spotSize);
             (PouchX, PouchY, PouchAcorn) = pouch;
             // Between the timer and Twig's fork, as big as there is room for: on a phone as it was made, on a short page or a tablet smaller.
             float top = r.Timer.Bottom, fork = SlingshotPhysicsLook.Floor(r) - (ForkCells * r.Cell * SlingshotPhysicsLook.PageScale), room = fork - top;
@@ -50,12 +48,6 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>How much faster the broken pieces fly on a page wider than the target is made for.</summary>
         public float Wide { get; }
-
-        public float SpotX { get; }
-
-        public float SpotY { get; }
-
-        public float SpotSize { get; }
 
         public float PouchX { get; }
 

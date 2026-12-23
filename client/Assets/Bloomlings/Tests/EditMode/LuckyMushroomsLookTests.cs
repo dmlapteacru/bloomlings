@@ -85,12 +85,12 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheRockWalls_CloseOverThePage_ShowTheNextGladesSign_AndOpenOnIt()
         {
-            Assert.That(LuckyMushroomsLook.CloseSeconds, Is.EqualTo(0.55f), "the owner's preview");
+            Assert.That(LuckyMushroomsLook.CloseSeconds, Is.EqualTo(0.70f), "slower than the owner's preview (0.55 s) since his word of 2026-12-23 from the phone");
             Assert.That(LuckyMushroomsLook.Walls(0f), Is.EqualTo(0f));
             Assert.That(LuckyMushroomsLook.Walls(LuckyMushroomsLook.ClosedAt), Is.EqualTo(1f));
             Assert.That(LuckyMushroomsLook.Walls(LuckyMushroomsLook.OpenAt - 0.01f), Is.EqualTo(1f));
             Assert.That(LuckyMushroomsLook.Walls(LuckyMushroomsLook.PassageSeconds), Is.EqualTo(0f));
-            Assert.That(LuckyMushroomsLook.PassageSeconds, Is.InRange(1.5f, 2.5f), "the addendum's 1.5–2.5 s for a new map");
+            Assert.That(LuckyMushroomsLook.PassageSeconds, Is.InRange(2.5f, 3f));
             Assert.That(MiniGameDoors.EaseInOut(0.5f), Is.EqualTo(0.5f).Within(0.01f), "ease-in-out's middle");
             Assert.That(LuckyMushroomsLook.Sign(LuckyMushroomsLook.ClosedAt - 0.01f).Alpha, Is.EqualTo(0f), "the sign only on the closed walls");
             Assert.That(LuckyMushroomsLook.Sign(LuckyMushroomsLook.ClosedAt + 0.5f), Is.EqualTo((1f, 1f)));

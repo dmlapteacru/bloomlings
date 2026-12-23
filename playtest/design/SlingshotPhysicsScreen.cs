@@ -589,10 +589,10 @@ namespace Bloomlings.Playtest.Design
         /// (<paramref name="end"/>'s, <see cref="ChestPlan"/>), and until it is reached its count over its foot
         /// (the owner's word of 2026-12-15, "numbers by the boosters and the coins, ×1, as we do in the game": "×1" a booster,
         /// the coins' amount, a Coin Rush's minutes; none on the chest), with how many more it gives (<see cref="More"/>); <see cref="ProgressBars"/>
-        /// adds the check once it is reached. While the stage's rewards fly into it one by one, <paramref name="landed"/> of them are in ("+4", "+3"
-        /// and so on), and as the first one lands its count goes (<paramref name="count"/>, 1 to 0 of its size; less than none: there until it is reached).
+        /// adds the check once it is reached. As the copy of what the stage gave comes off it (<see cref="StageRewardView"/>) its count goes
+        /// (<paramref name="count"/>, 1 to 0 of its size; less than none: there until it is reached).
         /// </summary>
-        internal static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached, ChestEnd end, int landed = 0, float count = -1f)
+        internal static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached, ChestEnd end, float count = -1f)
         {
             p.Mark(checkpoint.Chest ? "ui.minigame.chest" : "ui.minigame.checkpoint");
             if (checkpoint.Chest)
@@ -616,10 +616,9 @@ namespace Bloomlings.Playtest.Design
                     p.PopTransform();
                 }
 
-                // How many more it gives, down to none as they land; the count above goes with the first of them.
-                if (there > 0.01f || !reached)
+                if (there > 0.5f)
                 {
-                    More(p, box, checkpoint.Reward.All.Count - Math.Max(1, landed));
+                    More(p, box, checkpoint.Reward.All.Count - 1);
                 }
             }
         }
@@ -656,7 +655,7 @@ namespace Bloomlings.Playtest.Design
         };
 
         /// <summary>A count over the foot of an icon in <paramref name="box"/>: the game's counts, white Lilita One letters in a dark brown outline.</summary>
-        private static void Count(IPainter p, Box box, string text)
+        internal static void Count(IPainter p, Box box, string text)
         {
             p.Mark("font.shop");
             TextLook look = NavigationSkin.TitleLetters;

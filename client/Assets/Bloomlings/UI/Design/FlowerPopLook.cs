@@ -130,7 +130,7 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// Flower Pop's look (the owner's Flower_Pop.md of 2026-12-19 and his demo): the page's layout (<see cref="Page"/>), his
     /// sizes, a flower's pop, the selection's arrows, the drop's arc from the can, a ray's petal, the koi under the pads, and the
-    /// passage between stages ("the sakura wave": 0.42 s after the last ray, one pass from the top down in 2.1 s, slowing in the
+    /// passage between stages ("the sakura wave": 0.42 s after the last ray, one pass from the top down in <see cref="FlowerPopLook.PassageSeconds"/>, slowing in the
     /// middle where it carries the plaque with the stage and its chest, the next pond's buds opening row by row behind its
     /// turquoise foam). Engine-free.
     /// </summary>
@@ -287,11 +287,11 @@ namespace Bloomlings.Client.UI.Design
 
         // ---------------------------------------------------------------------------------------------------- the wave
 
-        /// <summary>The wave's wait after the last ray lands, its pass, and a bud's opening once the foam has gone over its row.</summary>
-        public const float PassageDelay = 0.42f, PassageSeconds = 2.1f, BloomSeconds = 0.42f;
+        /// <summary>The wave's wait after the last ray lands, its pass (his 2.1 s, slower since his word of 2026-12-23 from the phone, so that what the chest gave is seen), and a bud's opening once the foam has gone over its row.</summary>
+        public const float PassageDelay = 0.42f, PassageSeconds = 3.2f, BloomSeconds = 0.42f;
 
         /// <summary>When a stage's chest leaves the bar for the wave, and when it is gone with it (from the wave's start).</summary>
-        public const float ChestAt = 0.06f, ChestGone = 1.85f;
+        public const float ChestAt = 0.06f, ChestGone = 2.80f;
 
         /// <summary>
         /// How much slower than his model times a watering plays on the page (the owner's word of 2026-12-20: "the drop's and the

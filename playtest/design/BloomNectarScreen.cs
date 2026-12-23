@@ -343,13 +343,8 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.nectar.progress");
             ProgressBars.Draw(p, r.Bar, state, "ui.minigame.nectar.progress", (pp, k, box) =>
             {
-                if (k == s.PassageFrom && s.Passage(now) >= 0f)
-                {
-                    WonSpot(pp, s, bar.All[k], box, now);
-                    return;
-                }
-
-                SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest);
+                // As the copies of what the recipe gave come off its checkpoint, its count goes with them.
+                SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest, k == s.PassageFrom && s.Passage(now) >= 0f ? StageReward.Count(now - s.PassageAt) : -1f);
             });
         }
 
@@ -375,7 +370,7 @@ namespace Bloomlings.Playtest.Design
             float within = shown ? 1f : 0.85f * right / Math.Max(1, game.Slots), filled = s.Fill.Shown(stage + within, now);
             if (s.Passage(now) >= 0f)
             {
-                return PassageBar(s, now, stage, filled);
+                return PassageBar(s, now, filled);
             }
 
             return s.Chest.OnBar(new ProgressBarState

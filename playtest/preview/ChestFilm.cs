@@ -284,7 +284,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 Directory.CreateDirectory(file);
                 using var half = new SKBitmap(540, 1170);
-                for (int i = 0; i < 170; i++)
+                for (int i = 0; i < 260; i++)
                 {
                     using SKImage page = p.Snapshot();
                     using (var canvas = new SKCanvas(half))
@@ -470,7 +470,7 @@ namespace Bloomlings.Playtest.Preview
                     while (s.Game.Stage + 1 < s.Game.StageCount)
                     {
                         Pairs(0);
-                        Run(app, p, LadybugMatchLook.PassageSeconds + 0.1f);
+                        Run(app, p, app.Ladybug.AfterDone(LadybugMatchLook.PassageSeconds) + 0.1f);
                     }
 
                     Pairs(1);

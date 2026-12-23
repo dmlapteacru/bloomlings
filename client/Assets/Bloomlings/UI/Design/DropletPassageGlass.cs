@@ -360,9 +360,6 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- The drop that writes ------------------------------------------------------------------------------------------
 
-        /// <summary>How long the drop swells on its branch before it lets go.</summary>
-        internal const float PenSwellFor = 0.12f;
-
         /// <summary>A drop on the surface: where its box's anchor stands (shares of it), its height, how it is stretched, its turn (degrees) and its alpha.</summary>
         public readonly struct Blob
         {
@@ -399,7 +396,7 @@ namespace Bloomlings.Client.UI.Design
         public Blob? Pen(float t, float sway = 0f)
         {
             const float grown = 1.55f, spent = 1.22f;
-            if (!Written || t <= At.Go - PenSwellFor || t >= At.Written + 0.16f)
+            if (!Written || t <= At.Go - DropletPassageTimes.PenSwellFor || t >= At.Written + 0.16f)
             {
                 return null;
             }
@@ -407,7 +404,7 @@ namespace Bloomlings.Client.UI.Design
             float u = Page.Unit, h = Page.Drop, lane = Page.Lanes[PenLane];
             if (t < At.Go)
             {
-                float s = Way.Smooth(Way.Span(t, At.Go - PenSwellFor, PenSwellFor));
+                float s = Way.Smooth(Way.Span(t, At.Go - DropletPassageTimes.PenSwellFor, DropletPassageTimes.PenSwellFor));
                 return new Blob(lane, Page.Hang, h * Way.Mix(1f, grown, s), 1f - (0.05f * s), 1f + (0.05f * s), sway * (1f - s), 1f, 0f);
             }
 

@@ -48,7 +48,7 @@ namespace Bloomlings.Playtest.Design
             if (ChestDue(now))
             {
                 // Quick taps may pass the last two milestones at once: then the show waits for the passage between them.
-                float before = PassageFrom < 0 ? StageAt : Math.Max(StageAt, PassageAt + PassageTimes(PassageFrom).Seconds);
+                float before = PassageFrom < 0 ? StageAt : Math.Max(StageAt, PassageAt + AfterReached(PassageFrom, PassageTimes(PassageFrom).Seconds));
                 Chest.Start(Math.Max(before, ReachedAt(Acknowledged) + DropletDropLook.ReachedDelay));
             }
         }
@@ -375,7 +375,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The bar's state <paramref name="now"/>: the window on the milestone on, the fill with the counted points toward it (reached once
-        /// its reward has landed, its check popping in; the plaque turning over to the next stage then), the stage on its plaque ("Stage 2/6"; the points left to the milestone stand on
+        /// its reward has come off it, its check popping in; the plaque turning over to the next stage then), the stage on its plaque ("Stage 2/6"; the points left to the milestone stand on
         /// the bar, <see cref="PointsLeft"/>; the owner's word of 2026-12-16), the reached checkpoint's pop.
         /// </summary>
         public static ProgressBarState BarState(DropletDropSession s, float now)
@@ -405,8 +405,8 @@ namespace Bloomlings.Playtest.Design
                 (tall, stage) = (height, turned ? k + 1 : k);
                 if (reached)
                 {
-                    since = s.Passage(now) - at.Land;
-                    check = DropletPassage.Check(at, s.Passage(now));
+                    since = now - s.PassageAt - StageReward.OutAt;
+                    check = StageReward.Check(now - s.PassageAt, s.RewardsOf(k).Count);
                 }
             }
 
@@ -445,7 +445,7 @@ namespace Bloomlings.Playtest.Design
             int k = Math.Min(s.Acknowledged, DropletBoard.Milestones.Count - 1);
             bool reached = s.ReachedOnBar(now);
             p.Mark("ui.minigame.droplet.progress");
-            ProgressBarParts parts = ProgressBars.Draw(p, r.Bar, state, "ui.minigame.droplet.progress", (pp, cp, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[cp], PassageAnswer(pp, s, now, cp, box), SlingshotPhysicsCheckpoints.Reached(cp, k, reached), s.Chest, PassageLanded(s, now, cp), PassageCount(s, now, cp)));
+            ProgressBarParts parts = ProgressBars.Draw(p, r.Bar, state, "ui.minigame.droplet.progress", (pp, cp, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[cp], PassageAnswer(pp, s, now, cp, box), SlingshotPhysicsCheckpoints.Reached(cp, k, reached), s.Chest, PassageCount(s, now, cp)));
             int left = PointsLeft(s, now);
             float there = PassagePoints(s, now);
             if (left >= 0 && there > 0f && !s.Chest.Runs(now))
@@ -794,8 +794,6 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
-            (float gulpX, float gulpY) = PassagePot(s, now, pot);
-            (sx, sy) = (sx * gulpX, sy * gulpY);
             Box b = r.Pots[pot];
             return new Box(b.CenterX - (b.Width * sx / 2f), b.Bottom - (b.Height * sy), b.CenterX + (b.Width * sx / 2f), b.Bottom);
         }
@@ -847,12 +845,6 @@ namespace Bloomlings.Playtest.Design
                 {
                     p.Mark("ui.minigame.droplet.splash");
                     PotLight(p, pot.CenterX, pot.Top + (pot.Height * 0.3f), pot.Width * 2f, gold: i == best, 0.7f + (0.6f * burst[i].Grow), burst[i].Alpha);
-                }
-
-                float pays = PassagePotLight(s, now, i);
-                if (pays > 0f)
-                {
-                    PotLight(p, pot.CenterX, pot.Top + (pot.Height * 0.12f), pot.Width * 2f, gold: true, 1.15f, pays);
                 }
             }
 
