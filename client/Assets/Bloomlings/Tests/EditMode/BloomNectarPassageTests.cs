@@ -469,7 +469,8 @@ namespace Bloomlings.Client.Tests
                         Assert.That(stream.Half[last], Is.LessThan(1f), c.Name + ": a point at " + t);
                         for (int i = 1; i <= last; i++)
                         {
-                            Assert.That(stream.Half[i], Is.LessThan(stream.Half[i - 1] + 4f), c.Name + ": narrowing but for its ripples at " + t);
+                            float narrowest = stream.Half.Take(i).Min(), limit = i > last * 2 / 3 ? 1.02f : 1.14f;
+                            Assert.That(stream.Half[i], Is.LessThan((narrowest * limit) + 0.5f), c.Name + ": narrowing to its point, but for the ripples far behind it, at " + t);
                         }
                     }
 

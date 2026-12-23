@@ -66,9 +66,10 @@ namespace Bloomlings.Client.UI.Design
                 // From under the pool on the lip it draws in to its own width, narrower the farther it has fallen, and ripples as it runs.
                 float under = Clamp((((y - y0) / (LipScale * j)) - 12f) / 160f);
                 float h = Mix(93f, 73f, Smooth(Clamp((under - 0.10f) / 0.90f))) * LipScale * j;
-                h = Mix(h, j > 0.8f ? 46f : 42f, Clamp((y - y0 - (90f * j)) / 90f));
                 h *= 1f - (0.30f * Clamp((y - y0 - (150f * j)) / 1500f));
-                h *= 1f + (Clamp((y - start) / 260f) * ((0.040f * Sin((y / 118f) - (t * 15f))) + (0.022f * Sin((y / 51f) - (t * 24f) + 2f))));
+                // Its ripples die away toward the front, so that nothing swells there.
+                float ripples = Clamp((y - start) / 260f) * (lands ? 1f : Clamp((end - y - (0.5f * front)) / Math.Max(1f, front)));
+                h *= 1f + (ripples * ((0.040f * Sin((y / 118f) - (t * 15f))) + (0.022f * Sin((y / 51f) - (t * 24f) + 2f))));
                 h *= broke < 0f
                     ? 1f - (0.80f * thin * (1f - Smooth(Clamp((y - y0 - (30f * j)) / 230f))))
                     : Smooth(Clamp((y - top) / 380f)) * Mix(1f, 0.40f, Clamp(broke / 0.09f));
