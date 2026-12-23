@@ -1124,6 +1124,26 @@ namespace Bloomlings.Playtest.Droid
             float width = _text.MeasureText(shown);
             float left = centered ? x - (width / 2f) : x;
             float baseline = cy - ((_text.Descent() + _text.Ascent()) / 2f);
+            if (FadesWhole(style, look))
+            {
+                _fading.Alpha = (int)Math.Round(255f * Alpha);
+                int layer = _canvas.SaveLayer(R(FadeBox(left, baseline, width, size)), _fading);
+                PushWhole();
+                DrawPasses(shown, left, baseline, size, style, color, look);
+                PopAlpha();
+                _canvas.RestoreToCount(layer);
+                return;
+            }
+
+            DrawPasses(shown, left, baseline, size, style, color, look);
+        }
+
+        /// <summary>The paint a fading label's layer is laid down with.</summary>
+        private readonly Paint _fading = new Paint();
+
+        /// <summary>A label's passes: its look's, or its outline and its letters.</summary>
+        private void DrawPasses(string shown, float left, float baseline, float size, TypeStyle style, Rgba color, TextLook? look)
+        {
             if (look != null)
             {
                 DrawLook(shown, left, baseline, size, look);

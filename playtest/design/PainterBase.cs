@@ -331,6 +331,22 @@ namespace Bloomlings.Playtest.Design
 
         public void PushAlpha(float alpha) => _alpha.Add(Alpha * Math.Max(0f, Math.Min(1f, alpha)));
 
+        /// <summary>
+        /// Whether a label fading now needs a layer of its own: one of several passes (an outline or a look's shadow, extrusion and fill), which
+        /// would show each other through when each fades by itself, the outline turning the letters brown.
+        /// </summary>
+        protected bool FadesWhole(TypeStyle style, TextLook? look) => Alpha < 0.996f && (look != null || style.Outline > 0f);
+
+        /// <summary>The box a label's passes stay in, for its layer: the letters with their outline, extrusion and soft shadow round them.</summary>
+        protected static Box FadeBox(float left, float baseline, float width, float size)
+        {
+            float pad = 0.45f * size;
+            return new Box(left - pad, baseline - (1.1f * size) - pad, left + width + pad, baseline + (0.3f * size) + pad);
+        }
+
+        /// <summary>Whole again inside a layer that carries the alpha itself (closed by <see cref="PopAlpha"/>).</summary>
+        protected void PushWhole() => _alpha.Add(1f);
+
         public void PopAlpha()
         {
             if (_alpha.Count > 0)
