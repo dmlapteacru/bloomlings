@@ -34,6 +34,12 @@ namespace Bloomlings.Playtest.Design
 
         public float EmptyAt { get; set; } = -1f;
 
+        /// <summary>
+        /// The last chest's opening (the owner's word of 2026-12-23, "a proper opening animation of the chest at the end"): it begins with the
+        /// last garden done, at <see cref="ClearedAt"/>.
+        /// </summary>
+        public ChestEnd Chest { get; } = new ChestEnd(ChestPlan.Garden);
+
         /// <summary>When dig <paramref name="order"/> showed (the page's clock).</summary>
         public float DigAt(int order) => order < _digAt.Count ? _digAt[order] : float.MaxValue;
 
@@ -82,6 +88,10 @@ namespace Bloomlings.Playtest.Design
             if (game.StageCleared && ClearedAt < 0f)
             {
                 ClearedAt = _foundAt.Count > 0 ? LandedAt(_foundAt.Count - 1) : now;
+                if (game.Stage + 1 >= game.StageCount)
+                {
+                    Chest.Start(ClearedAt);
+                }
             }
         }
 
@@ -134,6 +144,7 @@ namespace Bloomlings.Playtest.Design
             StageAt = now;
             ClearedAt = -1f;
             EmptyAt = -1f;
+            Chest.Reset();
         }
     }
 
@@ -145,7 +156,8 @@ namespace Bloomlings.Playtest.Design
     /// (each checked once found), the beds in the owner's wooden frame (the owner's soil tiles; the trowel digs a tapped one,
     /// <c>SprigGardenBeds.cs</c>, a gem's block hops out where a shape lies, a found shape glows), and the shovel at the bottom with its count and
     /// its "+" (no bomb and no radar: the owner's word of 2026-12-15). A tap on a bed digs it for one shovel. The garden
-    /// done, its card shows the checkpoint's reward and the next garden. Rewards are shown, not credited.
+    /// done, its card shows the checkpoint's reward and the next garden; after the last garden the chest at the bar's end opens
+    /// (<c>SprigGardenChest.cs</c>, the owner's word of 2026-12-23). Rewards are shown, not credited.
     /// </summary>
     public static partial class SprigGardenScreen
     {
@@ -169,10 +181,20 @@ namespace Bloomlings.Playtest.Design
             s.Sounds(app.Now, app.Sound.Play);
             p.Mark("ui.minigame.garden");
             Box screen = new Box(0f, 0f, p.Width, p.Height);
-            p.Hit(screen, () => { });
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             SprigGardenRegions r = SprigGardenLook.Page(safe, p.U(1f), game.Width, game.Height, game.FitColumns, game.FitRows);
+            if (s.Chest.Runs(app.Now))
+            {
+                LastChest(p, app, screen, safe, r, s);
+                return;
+            }
 
+            if (game.Stage + 1 >= game.StageCount)
+            {
+                ChestOpeningView.Warm(p, s.Chest.Plan);
+            }
+
+            p.Hit(screen, () => { });
             Backdrop(p, screen);
             Header(p, app, r);
             Progress(p, r, s, app.Now);
@@ -195,20 +217,9 @@ namespace Bloomlings.Playtest.Design
                 p.Text(PlaytestText.T("minigame.garden.empty"), line.CenterX, line.CenterY, NavigationSkin.Balance, C.TextOnColor, line.Width * 0.9f, p.U(40f) / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
             }
 
-            if (game.StageCleared && s.ClearedAt >= 0f && app.Now - s.ClearedAt >= SprigGardenLook.ClearedDelay)
+            if (game.StageCleared && game.Stage + 1 < game.StageCount && s.ClearedAt >= 0f && app.Now - s.ClearedAt >= SprigGardenLook.ClearedDelay)
             {
-                bool last = game.Stage + 1 >= game.StageCount;
-                ClearedCard(p, s.Checkpoints.Next(game.Stage).Reward, last, () =>
-                {
-                    if (last)
-                    {
-                        s.Restart(app.Now);
-                    }
-                    else
-                    {
-                        s.Next(app.Now);
-                    }
-                });
+                ClearedCard(p, s.Checkpoints.Next(game.Stage).Reward, () => s.Next(app.Now));
             }
         }
 
@@ -252,14 +263,14 @@ namespace Bloomlings.Playtest.Design
         internal static int Reached(SprigGardenSession s) =>
             Math.Min(s.Checkpoints.Count, s.Game.Stage >= s.Game.StageCount ? s.Game.StageCount : s.Game.Stage + (s.Game.StageCleared ? 1 : 0));
 
-        /// <summary>The checkpoints' bar (the game's, <see cref="ProgressBars"/>): a garden a checkpoint with its reward and count, the chest at the end; the fill grows with the shapes found.</summary>
+        /// <summary>The checkpoints' bar (the game's, <see cref="ProgressBars"/>): a garden a checkpoint with its reward and count, the sprout chest at the end; the fill grows with the shapes found.</summary>
         private static void Progress(IPainter p, SprigGardenRegions r, SprigGardenSession s, float now)
         {
             SprigGardenGame game = s.Game;
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
             int stage = Math.Min(game.Stage, game.StageCount - 1);
             float found = game.Shapes.Count == 0 ? 0f : s.Landed(now) / (float)game.Shapes.Count;
-            var state = new ProgressBarState
+            ProgressBarState state = s.Chest.OnBar(new ProgressBarState
             {
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
@@ -267,9 +278,9 @@ namespace Bloomlings.Playtest.Design
                 Progress = s.Fill.Shown(stage + found, now),
                 Offset = bar.Offset(stage, now - s.StageAt),
                 SinceReached = game.StageCleared && now >= s.ClearedAt ? s.Fill.SinceReached(stage + 1, now) : -1f,
-            };
+            }, now);
             p.Mark("ui.minigame.garden.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.garden.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached));
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.garden.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest));
         }
 
         /// <summary>
@@ -690,13 +701,12 @@ namespace Bloomlings.Playtest.Design
             return -1;
         }
 
-        /// <summary>The garden's card: "Garden cleared!" (or all done) with the checkpoint's reward and the next garden (or again).</summary>
-        private static void ClearedCard(IPainter p, SlingshotStage reward, bool last, Action next)
+        /// <summary>The garden's card: "Garden cleared!" with the checkpoint's reward and the next garden (after the last one its chest opens instead, <c>SprigGardenChest.cs</c>).</summary>
+        private static void ClearedCard(IPainter p, SlingshotStage reward, Action next)
         {
             p.Mark("ui.minigame.reward");
-            string title = PlaytestText.T(last ? "minigame.garden.all_done" : "minigame.garden.cleared");
-            string button = PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.garden.next");
-            CardRegions card = Kit.Card(p, 560f, title, null);
+            string button = PlaytestText.T("minigame.garden.next");
+            CardRegions card = Kit.Card(p, 560f, PlaytestText.T("minigame.garden.cleared"), null);
             Box body = card.Body;
             float icon = p.U(190f);
             Box iconBox = Box.FromCenter(body.CenterX, body.Top + p.U(40f) + (icon / 2f), icon, icon);
@@ -719,6 +729,11 @@ namespace Bloomlings.Playtest.Design
             float u = p.U(1f);
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             SprigGardenRegions r = SprigGardenLook.Page(safe, u, game.Width, game.Height, game.FitColumns, game.FitRows);
+            if (app.Garden.Chest.Runs(app.Now))
+            {
+                return ChestOpeningView.Guide(p, app.Garden.Chest.Plan, DrawLogo, r.Logo, r.Bar, r.Find);
+            }
+
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
 
             var find = new ExplainItem(PlaytestText.T("minigame.garden.explain.find")) { CaptionUnits = 48f };

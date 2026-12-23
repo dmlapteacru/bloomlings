@@ -1,0 +1,148 @@
+using System;
+using System.Collections.Generic;
+using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Feedback;
+
+namespace Bloomlings.Client.UI.Design
+{
+    /// <summary>
+    /// What a mini-game's session keeps of its last chest (<see cref="ChestOpening"/>): its plan, when its show began and when the chest was
+    /// tapped, both on the page's own clock, what it gives, and the sounds played so far. All the rest follows from the clock, so a page
+    /// left and opened again shows where the opening is by then.
+    /// </summary>
+    public sealed class ChestEnd
+    {
+        /// <summary>How early a sound sets out (a phone takes longer to sound than to show), and how late it may still be played.</summary>
+        private const float Early = 0.04f, Late = 0.25f;
+
+        /// <summary>
+        /// The sounds in their order, each from the show's beginning or from the tap: the landing, the lid, the first reward's count, and the
+        /// first three coins on the ground.
+        /// </summary>
+        private static readonly (bool FromTap, float At, SoundCue Cue)[] Cues =
+        {
+            (false, ChestOpening.LandAt, SoundCue.Dig), (true, ChestOpening.OpenAt, SoundCue.Key), (true, ChestOpening.CountAt, SoundCue.Win),
+            (true, ChestOpening.CoinDown(0), SoundCue.Clear), (true, ChestOpening.CoinDown(1), SoundCue.Clear), (true, ChestOpening.CoinDown(2), SoundCue.Clear),
+        };
+
+        private IReadOnlyList<SlingshotStage>? _given;
+        private int _played;
+
+        public ChestEnd(ChestPlan plan)
+        {
+            Plan = plan;
+        }
+
+        public ChestPlan Plan { get; }
+
+        /// <summary>When the show began and when the chest was tapped (−1 before).</summary>
+        public float StartedAt { get; private set; } = -1f;
+
+        public float TappedAt { get; private set; } = -1f;
+
+        /// <summary>The chest's list, if another than its game's own (<see cref="Rewards"/>).</summary>
+        public IReadOnlyList<SlingshotStage>? Gifts { get; set; }
+
+        /// <summary>
+        /// What the chest gives: the one place its opening takes it from, one to <see cref="ChestOpening.MaxRewards"/> rewards of any kind and
+        /// amount (shown, not credited). By itself a chest holds the coins of the last stage's reward <paramref name="last"/>.
+        /// </summary>
+        public IReadOnlyList<SlingshotStage> Rewards(SlingshotStage last)
+        {
+            if (Gifts != null)
+            {
+                return Gifts;
+            }
+
+            if (_given == null || _given[0].Amount != last.Amount)
+            {
+                _given = new[] { last.Reward == SlingshotRewardKind.Chest ? new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), SlingshotRewardKind.Coins, last.Amount) : last };
+            }
+
+            return _given;
+        }
+
+        /// <summary>The show begins at <paramref name="at"/> (once: a later call changes nothing until <see cref="Reset"/>).</summary>
+        public void Start(float at)
+        {
+            if (StartedAt < 0f)
+            {
+                StartedAt = Math.Max(0f, at);
+            }
+        }
+
+        /// <summary>Whether the show is on at <paramref name="now"/>: the chest leaping, waiting, opening or lying open.</summary>
+        public bool Runs(float now) => StartedAt >= 0f && now >= StartedAt;
+
+        /// <summary>The seconds since the show began, and since the tap (<see cref="ChestOpening.Waiting"/> before it).</summary>
+        public float Since(float now) => now - StartedAt;
+
+        public float Tau(float now) => TappedAt < 0f ? ChestOpening.Waiting : Math.Max(0f, now - TappedAt);
+
+        /// <summary>
+        /// A tap on the page: it opens the chest once "Tap to open" is due (<see cref="ChestOpening.TapFrom"/>); an earlier one and any after it
+        /// do nothing.
+        /// </summary>
+        public bool Tap(float now)
+        {
+            if (!Runs(now) || TappedAt >= 0f || Since(now) < ChestOpening.TapFrom)
+            {
+                return false;
+            }
+
+            TappedAt = now;
+            return true;
+        }
+
+        /// <summary>
+        /// The next sound due at <paramref name="now"/>, each once (ask again until there is none); those long past, as when the page was
+        /// closed meanwhile, are passed over in silence.
+        /// </summary>
+        public bool Sound(float now, out SoundCue cue)
+        {
+            for (; StartedAt >= 0f && _played < Cues.Length; _played++)
+            {
+                (bool fromTap, float at, SoundCue next) = Cues[_played];
+                float since = fromTap && TappedAt < 0f ? -1f : now + Early - ((fromTap ? TappedAt : StartedAt) + at);
+                if (since < 0f)
+                {
+                    break;
+                }
+
+                if (since < Early + Late)
+                {
+                    _played++;
+                    cue = next;
+                    return true;
+                }
+            }
+
+            cue = default;
+            return false;
+        }
+
+        /// <summary>
+        /// The progress bar's state on the way to and during the show: the chest at its end takes no pop and no check from the bar
+        /// (<see cref="ChestOpening.BarBack"/> brings it back with both), and while it is away the fill runs on to the channel's end.
+        /// </summary>
+        public ProgressBarState OnBar(ProgressBarState state, float now)
+        {
+            if (state.Track != null && state.Progress > state.Track.Final + 0.999f)
+            {
+                state.Progress = state.Track.Final + 0.999f;
+                state.SinceReached = -1f;
+            }
+
+            state.Past = Runs(now) ? ProgressMotion.Eased(Since(now)) : 0f;
+            return state;
+        }
+
+        /// <summary>Before the show: a new game.</summary>
+        public void Reset()
+        {
+            StartedAt = -1f;
+            TappedAt = -1f;
+            _played = 0;
+        }
+    }
+}

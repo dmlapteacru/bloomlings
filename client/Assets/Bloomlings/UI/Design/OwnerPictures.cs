@@ -187,6 +187,29 @@ namespace Bloomlings.Client.UI.Design
         public const string GardenGems = "garden-gems";
 
         /// <summary>
+        /// The sprout chest in its parts (the owner's words of 2026-12-23, "a proper opening animation of the chest at the end",
+        /// "the chest from the bar"): its front, its lid shut and thrown back, its inside with the coins, cut from his Earth Day
+        /// chest by <c>tools/mini-chests/gen_chest.py</c> (its cells <c>ChestSproutSheet</c>): Sprig's Garden's last prize.
+        /// </summary>
+        public const string ChestSprout = "chest-sprout";
+
+        /// <summary>
+        /// The same of his purple and red chests of Treasure Trail (<c>ChestPurpleSheet</c>, <c>ChestRedSheet</c>; the owner's word of 2026-12-23,
+        /// "the same chest everywhere"): the purple one Slingshot+'s, Bloom's Nectar's and Droplet Drop's last prize, the red one for the
+        /// games that end in a red chest.
+        /// </summary>
+        public const string ChestPurple = "chest-purple";
+
+        public const string ChestRed = "chest-red";
+
+        /// <summary>
+        /// What a mini-game's last chest opens with (<c>ChestOpening</c>), shared by every such chest: the coins that spill, the light,
+        /// the rays and the puffs, and Sprig's Garden's patch of turned earth; made by the same script (its cells
+        /// <c>ChestOpeningSheet</c>).
+        /// </summary>
+        public const string ChestOpening = "chest-opening";
+
+        /// <summary>
         /// The garden's cards (the shovel's and the shapes' in the "Find:" panel): the offers' orange frame without the leaves and
         /// the flower at its bottom corners (the owner's word of 2026-12-15, "remove the little flower from the plate"), rebuilt
         /// from the frame's own bars by <c>tools/sprig-garden/prepare_garden.py</c>; the offers' frame stands in while it is missing.
@@ -869,6 +892,8 @@ namespace Bloomlings.Client.UI.Design
             GardenShovel => "ui.minigame.garden.tool.shovel",
             GardenDig => "ui.minigame.garden.dig",
             GardenGems => "ui.minigame.garden.gem",
+            ChestSprout or ChestPurple or ChestRed => "ui.minigame.chest_opening.chest",
+            ChestOpening => "ui.minigame.chest_opening",
             GardenCard => "ui.minigame.garden.card",
             NectarBackground => "ui.minigame.nectar.ground",
             NectarLogo => "ui.minigame.nectar.logo",

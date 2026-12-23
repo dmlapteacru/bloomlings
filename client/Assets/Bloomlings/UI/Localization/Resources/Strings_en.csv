@@ -651,6 +651,8 @@ minigame.reward.booster,× {0}
 minigame.reward.coin_rush,Coin Rush {0} min
 minigame.reward.chest,{0} + boosters
 minigame.prototype_note,"Prototype: rewards are shown, not credited"
+minigame.tap_open,Tap to open
+minigame.explain.chest,"Every *stage* done:|the ^chest^ is yours"
 minigame.slingshot_physics.title,Twig's Slingshot+
 minigame.slingshot_physics.combo,Combo ×{0}!
 minigame.slingshot_physics.acorns,{0}

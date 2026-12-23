@@ -1,0 +1,201 @@
+using System;
+using System.Collections.Generic;
+
+namespace Bloomlings.Client.UI.Design
+{
+    /// <summary>A part of a chest: its cell in the chest's sheet (the sheet's pixels) and where it lies in the chest's picture (rig units).</summary>
+    public readonly struct ChestPart
+    {
+        public ChestPart(Box cell, Box at)
+        {
+            Cell = cell;
+            At = at;
+        }
+
+        public Box Cell { get; }
+
+        public Box At { get; }
+
+        /// <summary>
+        /// Only what lies between two rows of the picture, moved and stretched there: row <paramref name="a"/> comes to
+        /// <paramref name="toA"/> and row <paramref name="b"/> to <paramref name="toB"/>. Empty when nothing of the part lies between them.
+        /// </summary>
+        public ChestPart Rows(float a, float b, float toA, float toB)
+        {
+            float k = Cell.Height / Math.Max(0.001f, At.Height), stretch = (toB - toA) / Math.Max(0.001f, b - a);
+            float from = (float)Math.Round((Math.Max(a, At.Top) - At.Top) * k), to = Math.Min(Cell.Height, (float)Math.Round((Math.Min(b, At.Bottom) - At.Top) * k));
+            float top = toA + ((At.Top + (from / k) - a) * stretch), bottom = toA + ((At.Top + (to / k) - a) * stretch);
+            return new ChestPart(new Box(Cell.Left, Cell.Top + from, Cell.Right, Cell.Top + to), new Box(At.Left, top, At.Right, bottom));
+        }
+    }
+
+    /// <summary>
+    /// A mini-game's chest as its opening moves it (<see cref="ChestOpening"/>), whatever the game: the parts cut from the owner's
+    /// closed and open pictures of it (<c>tools/mini-chests/gen_chest.py</c>, which writes them and the lines below), the foot's middle, the
+    /// front wall's upper edge, the shut lid's lower edge, the hinge the lid turns on, the open lid's lip and the lids' tops, all in rig
+    /// units. A new chest is added to the script and gets one instance here.
+    /// </summary>
+    public sealed class ChestRig
+    {
+        /// <summary>The turn at which the open picture was drawn (degrees).</summary>
+        public const float OpenTurn = 100f;
+
+        public ChestRig(string picture, ChestPart front, ChestPart lid, ChestPart lidOpen, ChestPart back, ChestPart pile, ChestPart halo,
+            float footX, float footY, float rim, float seam, float hinge, float lip, float topShut, float topOpen, float halfWidth, bool clasped)
+        {
+            Picture = picture;
+            Front = front;
+            Lid = lid;
+            LidOpen = lidOpen;
+            Back = back;
+            Pile = pile;
+            Halo = halo;
+            FootX = footX;
+            FootY = footY;
+            Rim = rim;
+            Seam = seam;
+            Hinge = hinge;
+            Lip = lip;
+            TopShut = topShut;
+            TopOpen = topOpen;
+            Width = (2f * halfWidth) - 4f;
+            Clasped = clasped;
+
+            // The view's tilt and the lid's depth that put its lip where both pictures have it: shut at the seam, open at its lip.
+            double open = OpenTurn * Math.PI / 180.0, ratio = (hinge - lip) / (seam - hinge), tilt = Math.Atan2(Math.Sin(open), ratio + Math.Cos(open));
+            Tilt = (float)(tilt * 180.0 / Math.PI);
+            Arm = (float)((seam - hinge) / Math.Sin(tilt));
+        }
+
+        /// <summary>The chest's sheet, by its picture's name (<see cref="OwnerPictures"/>).</summary>
+        public string Picture { get; }
+
+        /// <summary>The front, the shut lid, the open lid (its outside over the lip, its inside under it), the box behind the coins, the coins and the light round the clasp.</summary>
+        public ChestPart Front { get; }
+
+        public ChestPart Lid { get; }
+
+        public ChestPart LidOpen { get; }
+
+        public ChestPart Back { get; }
+
+        public ChestPart Pile { get; }
+
+        public ChestPart Halo { get; }
+
+        public float FootX { get; }
+
+        public float FootY { get; }
+
+        public float Rim { get; }
+
+        public float Seam { get; }
+
+        public float Hinge { get; }
+
+        public float Lip { get; }
+
+        public float TopShut { get; }
+
+        public float TopOpen { get; }
+
+        /// <summary>The chest's width (rig units).</summary>
+        public float Width { get; }
+
+        /// <summary>Whether the clasp hangs from the lid, over the front (else it stands on the front, over the lid).</summary>
+        public bool Clasped { get; }
+
+        /// <summary>The view's tilt (degrees) and the lid's depth from its hinge to its lip (rig units).</summary>
+        public float Tilt { get; }
+
+        public float Arm { get; }
+
+        /// <summary>The owner's sprout chest (wood, green straps, a sprout for its clasp): Sprig's Garden's.</summary>
+        public static readonly ChestRig Sprout = new ChestRig(OwnerPictures.ChestSprout,
+            ChestSproutSheet.Front, ChestSproutSheet.Lid, ChestSproutSheet.LidOpen, ChestSproutSheet.Back, ChestSproutSheet.Pile, ChestSproutSheet.Halo,
+            ChestSproutSheet.FootX, ChestSproutSheet.FootY, ChestSproutSheet.Rim, ChestSproutSheet.Seam, ChestSproutSheet.Hinge, ChestSproutSheet.Lip, ChestSproutSheet.TopShut, ChestSproutSheet.TopOpen, ChestSproutSheet.HalfWidth, ChestSproutSheet.Clasped);
+
+        /// <summary>The owner's purple chest with gold bands and a purple gem hanging from its lid: Slingshot+'s, Bloom's Nectar's and Droplet Drop's.</summary>
+        public static readonly ChestRig Purple = new ChestRig(OwnerPictures.ChestPurple,
+            ChestPurpleSheet.Front, ChestPurpleSheet.Lid, ChestPurpleSheet.LidOpen, ChestPurpleSheet.Back, ChestPurpleSheet.Pile, ChestPurpleSheet.Halo,
+            ChestPurpleSheet.FootX, ChestPurpleSheet.FootY, ChestPurpleSheet.Rim, ChestPurpleSheet.Seam, ChestPurpleSheet.Hinge, ChestPurpleSheet.Lip, ChestPurpleSheet.TopShut, ChestPurpleSheet.TopOpen, ChestPurpleSheet.HalfWidth, ChestPurpleSheet.Clasped);
+
+        /// <summary>The same in red with a red gem, for the games that end in a red chest (Butterfly Catch, Flower Pop).</summary>
+        public static readonly ChestRig Red = new ChestRig(OwnerPictures.ChestRed,
+            ChestRedSheet.Front, ChestRedSheet.Lid, ChestRedSheet.LidOpen, ChestRedSheet.Back, ChestRedSheet.Pile, ChestRedSheet.Halo,
+            ChestRedSheet.FootX, ChestRedSheet.FootY, ChestRedSheet.Rim, ChestRedSheet.Seam, ChestRedSheet.Hinge, ChestRedSheet.Lip, ChestRedSheet.TopShut, ChestRedSheet.TopOpen, ChestRedSheet.HalfWidth, ChestRedSheet.Clasped);
+
+        public static IReadOnlyList<ChestRig> All { get; } = new[] { Sprout, Purple, Red };
+    }
+
+    /// <summary>A little thing of a game that flies out of its chest among the coins: its picture (<see cref="OwnerPictures"/>), its cell in it (none: all of it) and its longer side (show units).</summary>
+    public readonly struct ChestThing
+    {
+        public ChestThing(string picture, float size, Box? cell = null)
+        {
+            Picture = picture;
+            Size = size;
+            Cell = cell;
+        }
+
+        public string Picture { get; }
+
+        public float Size { get; }
+
+        public Box? Cell { get; }
+    }
+
+    /// <summary>
+    /// What a game's chest opening is made of, as data (<see cref="ChestOpening"/>; the owner's word of 2026-12-23, "the same chest everywhere"): the
+    /// chest, the ground it stands on (the garden's turned earth, else only its shade), the game's little things among the coins, the title, and
+    /// whether the sign with it turns over out of a panel of the page or drops in. The rewards come from the game's session
+    /// (<see cref="ChestEnd.Rewards"/>), the place from its page (<see cref="ChestOpening.Layout"/>).
+    /// </summary>
+    public sealed class ChestPlan
+    {
+        public ChestPlan(ChestRig rig, string titleKey, IReadOnlyList<ChestThing> things, bool earth = false, bool turns = false)
+        {
+            Rig = rig;
+            TitleKey = titleKey;
+            Things = things;
+            Earth = earth;
+            Turns = turns;
+        }
+
+        public ChestRig Rig { get; }
+
+        public string TitleKey { get; }
+
+        public IReadOnlyList<ChestThing> Things { get; }
+
+        /// <summary>Whether the chest lands in the garden's patch of turned earth.</summary>
+        public bool Earth { get; }
+
+        /// <summary>Whether the page has a panel that turns over into the sign.</summary>
+        public bool Turns { get; }
+
+        /// <summary>Sprig's Garden's: the sprout chest in the earth, its seven gems, the sign the back of the "Find:" panel.</summary>
+        public static readonly ChestPlan Garden = new ChestPlan(ChestRig.Sprout, "minigame.garden.all_done", new[]
+        {
+            Gem(SprigGardenGemSheet.L), Gem(SprigGardenGemSheet.Z), Gem(SprigGardenGemSheet.J), Gem(SprigGardenGemSheet.S), Gem(SprigGardenGemSheet.I), Gem(SprigGardenGemSheet.O), Gem(SprigGardenGemSheet.T),
+        }, earth: true, turns: true);
+
+        /// <summary>Slingshot+'s: acorns.</summary>
+        public static readonly ChestPlan Slingshot = new ChestPlan(ChestRig.Purple, "minigame.slingshot_physics.all_done", new[] { new ChestThing(OwnerPictures.LadybugItemPicture(Meta.MiniGames.LadybugItem.Acorn), 112f) });
+
+        /// <summary>Bloom's Nectar's: a few of its ingredients.</summary>
+        public static readonly ChestPlan Nectar = new ChestPlan(ChestRig.Purple, "minigame.nectar.all_done", new[]
+        {
+            Ingredient(Meta.MiniGames.NectarIngredient.Hibiscus), Ingredient(Meta.MiniGames.NectarIngredient.Lemon), Ingredient(Meta.MiniGames.NectarIngredient.Raspberry), Ingredient(Meta.MiniGames.NectarIngredient.Blueberries), Ingredient(Meta.MiniGames.NectarIngredient.Daisy),
+        });
+
+        /// <summary>Droplet Drop's: drops of water.</summary>
+        public static readonly ChestPlan Droplet = new ChestPlan(ChestRig.Purple, "minigame.droplet.all_done", new[] { new ChestThing(OwnerPictures.DropletDrop, 104f) });
+
+        public static IReadOnlyList<ChestPlan> All { get; } = new[] { Garden, Slingshot, Nectar, Droplet };
+
+        private static ChestThing Gem(Box cell) => new ChestThing(OwnerPictures.GardenGems, 88f, cell);
+
+        private static ChestThing Ingredient(Meta.MiniGames.NectarIngredient kind) => new ChestThing(OwnerPictures.NectarIngredientPicture(kind), 108f);
+    }
+}

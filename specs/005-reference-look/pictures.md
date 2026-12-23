@@ -297,6 +297,10 @@ drawn garden, the drawn table or the wooden title sign shows.
 | K7 | `garden-card.png` | 1093 × 1356 | the cards under the shovel and each shape of the Find: panel: the offers' orange frame without its corner flowers (a 9-slice as the popups') | `ui.minigame.garden.card` |
 | K8 | `garden-dig.png` | 1320 × 626 | the digging's sheet: three pits, the cracks, the clod, the corners, the trowel's shadow, a shadow, a light, a puff, six crumbs and a glint, cut from K4, K6 and the frame's soil by `tools/sprig-garden/dig_sheet.py` | `ui.minigame.garden.dig` |
 | K9 | `garden-gems.png` | 1288 × 184 | the shapes' gems, seven clear crystals in the tokens' colours, drawn by `tools/sprig-garden/gem_sheet.py` | `ui.minigame.garden.gem` |
+| MC1 | `chest-sprout.png` | 1510 × 989 | Sprig's Garden's last chest's parts (the front, the lid shut and open, the box, the coins, the clasp's light), cut from the owner's Earth Day sprout chest by `tools/mini-chests/gen_chest.py` | `ui.minigame.chest_opening.chest` |
+| MC2 | `chest-purple.png` | 1510 × 762 | the same of his purple Treasure Trail chest: Slingshot+'s, Bloom's Nectar's and Droplet Drop's last chest | `ui.minigame.chest_opening.chest` |
+| MC3 | `chest-red.png` | 1510 × 919 | the same of his red Treasure Trail chest, for the games that end in a red chest | `ui.minigame.chest_opening.chest` |
+| MC4 | `chest-opening.png` | 1160 × 724 | the chests' opening, shared by every mini-game: the coin's turn, the lights, the puffs, the dusk, the garden's turned earth, by the same script | `ui.minigame.chest_opening` |
 | K5 | `bubble-garden.png` | 512 × 406 | a garden bed with a sprout and a trowel: Home's garden bubble | `ui.home.bubble.garden` |
 | N1 | `nectar-background.jpg` | 941 × 1672, JPEG | Bloom's Nectar: a market garden with a blossoming tree, an awning, a windmill, honey and berries over a stone floor, covering the page | `ui.minigame.nectar.ground` |
 | N2 | `nectar-logo.png` | 768 × 298 | "Bloom's Nectar" on a wooden sign: the page's title | `ui.minigame.nectar.logo` |
