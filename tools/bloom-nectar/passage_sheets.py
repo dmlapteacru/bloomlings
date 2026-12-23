@@ -7,8 +7,9 @@ packed into client/Assets/Bloomlings/Art/Decor/Resources/Decor/:
   nectar-passage.png        the sheet: the nectar the tipped jar throws out, that jar with less and less in it, the crown where it lands,
                             the surface's top, edge, foam and net of light, a ray, bubbles, drops, the whirl, and the twelve ingredients
                             as they look far down in the nectar
-and writes the cells' boxes, anchors and scales into the kit's BloomNectarPassageSheet.cs. The far ingredients are the owner's own
-pictures (Decor/nectar-ingredient-*.png), everything else is drawn here in the hues of his jar's nectar. The same bytes every run.
+and writes the cells' boxes, anchors and scales into the kit's BloomNectarPassageSheet.cs. The far ingredients and the
+tipped jar are the owner's own pictures (Decor/nectar-ingredient-*.png, nectar-jar.png, its nectar painted lying level), everything
+else is drawn here in the hues of his jar's nectar. The same bytes every run.
 
     python3 tools/bloom-nectar/passage_sheets.py [cell ...]     (with names: only previews of those cells, into the current folder)
 """

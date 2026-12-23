@@ -254,8 +254,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// The passage between the recipes (the owner's word of 2026-12-23, "a custom passage for each mini-game", his choice "1", the nectar
         /// flood; <see cref="BloomNectarPassage"/>), painted by <c>tools/bloom-nectar/passage_sheets.py</c>: the nectar under its surface
-        /// (an opaque JPEG), the round sign that floats in it with its ribbon, and the sheet with the stream, the surface, the foam and
-        /// the rest (their cells <c>BloomNectarPassageSheet</c>); plain nectar stands in.
+        /// (an opaque JPEG), the round sign that floats in it with its ribbon, and the sheet with the nectar the jar throws out, the
+        /// tipped jar, the surface, the foam and the rest (their cells <c>BloomNectarPassageSheet</c>); plain nectar stands in.
         /// </summary>
         public const string NectarPassageBodyFile = "nectar-passage-body.jpg", NectarPassageSign = "nectar-passage-sign", NectarPassage = "nectar-passage";
 
