@@ -127,7 +127,8 @@ namespace Bloomlings.Client.UI.Design
 
             /// <summary>
             /// Sprig's Garden's gems, one hue a tetromino (the owner's mockup of 2026-12-15: the L pink, the T blue, the O
-            /// yellow, the S purple; the others in the same candy look): <c>minigame.garden.gem.*</c>.
+            /// yellow, the S purple), the crystals of <c>garden-gems.png</c> cut in them (<c>tools/sprig-garden/gem_sheet.py</c>; run it
+            /// again after a change): <c>minigame.garden.gem.*</c>.
             /// </summary>
             public static readonly Rgba GardenGemI = Rgba.FromHex("#3FD3E8");
             public static readonly Rgba GardenGemO = Rgba.FromHex("#FFC21F");

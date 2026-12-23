@@ -196,6 +196,18 @@ namespace Bloomlings.Client.UI.Design
             _ => C.GardenGemZ,
         };
 
+        /// <summary>A gem's cell in its sheet by its shape's kind (<see cref="SprigGardenGemSheet"/>).</summary>
+        public static Box GemCell(GardenShapeKind kind) => kind switch
+        {
+            GardenShapeKind.I => SprigGardenGemSheet.I,
+            GardenShapeKind.O => SprigGardenGemSheet.O,
+            GardenShapeKind.T => SprigGardenGemSheet.T,
+            GardenShapeKind.L => SprigGardenGemSheet.L,
+            GardenShapeKind.J => SprigGardenGemSheet.J,
+            GardenShapeKind.S => SprigGardenGemSheet.S,
+            _ => SprigGardenGemSheet.Z,
+        };
+
         /// <summary>The light well inside a card (the shovel's or a shape's): the card less its orange frame's rim and a little air.</summary>
         public static Box CardWell(Box card)
         {

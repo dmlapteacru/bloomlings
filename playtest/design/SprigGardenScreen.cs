@@ -158,6 +158,9 @@ namespace Bloomlings.Playtest.Design
 
         public static readonly string Tile = PainterBase.DecorPrefix + OwnerPictures.GardenTile;
 
+        /// <summary>The gems' sheet (<see cref="SprigGardenGemSheet"/>).</summary>
+        public static readonly string Gems = PainterBase.DecorPrefix + OwnerPictures.GardenGems;
+
         public static void Draw(IPainter p, DesignApp app, float since)
         {
             SprigGardenSession s = app.Garden;
@@ -468,12 +471,23 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// A gem's block (the mockup's candy blocks): a rounded square of the shape's colour, lighter on top, a darker rim and
-        /// a white gloss at its top left; <paramref name="glow"/> lays white over it (a found shape's pulse).
+        /// A gem's block: the clear crystal in the shape's colour (<see cref="Gems"/>, the owner's pick of 2026-12-23), or while the
+        /// sheet is missing the drawn candy block; <paramref name="glow"/> lays white over it (a found shape's pulse).
         /// </summary>
         internal static void Gem(IPainter p, Box at, GardenShapeKind kind, float glow)
         {
             p.Mark("ui.minigame.garden.gem");
+            if (p.HasSprite(Gems))
+            {
+                p.SpritePart(Gems, SprigGardenLook.GemCell(kind), at);
+                if (glow > 0f)
+                {
+                    p.FillRound(at.Inset(-at.Width * 0.06f * glow), at.Width * 0.22f, C.CreamTop.WithAlpha(0.6f * glow));
+                }
+
+                return;
+            }
+
             ColorSet set = ColorSet.From("garden.gem." + kind, SprigGardenLook.GemColor(kind));
 
             // Drawn at one size under a scale, so a growing or flying gem asks the painter for no new gradient in each frame.

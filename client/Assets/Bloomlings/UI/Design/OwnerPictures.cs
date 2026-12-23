@@ -180,6 +180,13 @@ namespace Bloomlings.Client.UI.Design
         public const string GardenDig = "garden-dig";
 
         /// <summary>
+        /// The garden's gems (the clear crystal the owner picked on 2026-12-23 of four cuts), the seven shapes' blocks in a row,
+        /// cut in the tokens' colours by <c>tools/sprig-garden/gem_sheet.py</c> (its cells <c>SprigGardenGemSheet</c>); the drawn
+        /// candy block stands in.
+        /// </summary>
+        public const string GardenGems = "garden-gems";
+
+        /// <summary>
         /// The garden's cards (the shovel's and the shapes' in the "Find:" panel): the offers' orange frame without the leaves and
         /// the flower at its bottom corners (the owner's word of 2026-12-15, "remove the little flower from the plate"), rebuilt
         /// from the frame's own bars by <c>tools/sprig-garden/prepare_garden.py</c>; the offers' frame stands in while it is missing.
@@ -861,6 +868,7 @@ namespace Bloomlings.Client.UI.Design
             GardenBubble => "ui.home.bubble.garden",
             GardenShovel => "ui.minigame.garden.tool.shovel",
             GardenDig => "ui.minigame.garden.dig",
+            GardenGems => "ui.minigame.garden.gem",
             GardenCard => "ui.minigame.garden.card",
             NectarBackground => "ui.minigame.nectar.ground",
             NectarLogo => "ui.minigame.nectar.logo",

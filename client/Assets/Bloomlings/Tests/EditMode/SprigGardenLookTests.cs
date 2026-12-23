@@ -187,6 +187,24 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheGemsSheet_HoldsACellAShape_CutInTheTokensColours()
+        {
+            byte[] png = File.ReadAllBytes(Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", OwnerPictures.DecorFolder, OwnerPictures.GardenGems + ".png"));
+            Assert.That(((png[16] << 24) | (png[17] << 16) | (png[18] << 8) | png[19], (png[20] << 24) | (png[21] << 16) | (png[22] << 8) | png[23]), Is.EqualTo((SprigGardenGemSheet.Width, SprigGardenGemSheet.Height)));
+            var sheet = new Box(0f, 0f, SprigGardenGemSheet.Width, SprigGardenGemSheet.Height);
+            var kinds = new[] { GardenShapeKind.I, GardenShapeKind.O, GardenShapeKind.T, GardenShapeKind.L, GardenShapeKind.J, GardenShapeKind.S, GardenShapeKind.Z };
+            float right = 0f;
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                Box cell = SprigGardenLook.GemCell(kinds[i]);
+                Assert.That(cell.Within(sheet) && cell.Left > right, Is.True, kinds[i] + ": its own cell");
+                Assert.That(cell.Width, Is.EqualTo(cell.Height), kinds[i] + ": square, as a bed");
+                Assert.That(SprigGardenLook.GemColor(kinds[i]), Is.EqualTo(Rgba.FromHex(SprigGardenGemSheet.Colours[i])), kinds[i] + ": run tools/sprig-garden/gem_sheet.py after changing its token");
+                right = cell.Right;
+            }
+        }
+
+        [Test]
         public void TheOwnersPictures_AreInTheDecorFolder_WithTheirSlotsAndRecords()
         {
             string folder = Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", OwnerPictures.DecorFolder);
@@ -202,6 +220,7 @@ namespace Bloomlings.Client.Tests
                 (OwnerPictures.GardenShovel, OwnerPictures.GardenShovel + ".png"),
                 (OwnerPictures.GardenCard, OwnerPictures.GardenCard + ".png"),
                 (OwnerPictures.GardenDig, OwnerPictures.GardenDig + ".png"),
+                (OwnerPictures.GardenGems, OwnerPictures.GardenGems + ".png"),
             })
             {
                 Assert.That(File.Exists(Path.Combine(folder, file)), Is.True, file);
