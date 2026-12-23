@@ -30,7 +30,7 @@ namespace Bloomlings.Playtest.Preview
 
             static string Count(SlingshotStage reward) => SlingshotPhysicsScreen.CountText(reward);
 
-            yield return new Fixture(453, "slingshot-passage-reward", "The passage between two tables (the owner's word of 2026-12-23), its first motion: the booster the second table won just landed in its checkpoint, which takes its check beside the first one's, \"Stage 3/6\" turning over, and the empty table starting down behind the tall grass grown at its foot, as wide as its top", (p, data) =>
+            yield return new Fixture(453, "slingshot-passage-reward", "The passage between two tables (the owner's word of 2026-12-23), its beginning: the booster the second table won has stood over it and is on its way up to its checkpoint on the bar, dim until it is in it, and the empty table starts to turn down behind the tall grass grown at its foot, as wide as its top", (p, data) =>
             {
                 DesignApp app = Open(p, data, 1);
                 SlingshotPhysicsSession s = app.SlingshotPhysics;
