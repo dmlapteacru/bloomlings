@@ -4,7 +4,7 @@ mini-game", his choice for the nectar "1"): everything it draws that the game do
 packed into client/Assets/Bloomlings/Art/Decor/Resources/Decor/:
   nectar-passage-body.jpg   the nectar under its surface, opaque, half size: its first row is the surface
   nectar-passage-sign.png   the sign that floats in it: a round of cream in a ring of honey, and the berry ribbon in three pieces
-  nectar-passage.png        the sheet: the nectar the tipped jar throws out, that jar with less and less in it, the crown where it lands,
+  nectar-passage.png        the sheet: the nectar the tipped jar throws out, its front and its tail moment after moment, that jar empty and its nectar, the crown where it lands,
                             the surface's top, edge, foam and net of light, a ray, bubbles, drops, the whirl, and the twelve ingredients
                             as they look far down in the nectar
 and writes the cells' boxes, anchors and scales into the kit's BloomNectarPassageSheet.cs. The far ingredients and the
@@ -76,9 +76,9 @@ BODY_W, BODY_H, BODY_K = 600, 880, 2          # half size: 1200 x 1760 page unit
 def body():
     W, H = BODY_W, BODY_H; x, y = grid(W, H); u, v = (x - W / 2) / (W / 2), y / H
     nx, ny = noise(W, H, 210, 4, 2) * 46, noise(W, H, 190, 5, 2) * 46; X, Y = x + nx, y + ny
-    c = ramp((Y - 0) / H, (-.02, C('ff9ec4')), (.035, C('ff6ca8')), (.16, C('fb4a94')), (.44, C('ee3486')), (.72, C('f4557f')), (1.02, C('ff8a7c')))
+    c = ramp((Y - 0) / H, (-.02, C('ff84bc')), (.035, C('ff5aa4')), (.16, C('fb4a98')), (.44, C('ee3486')), (.72, C('f4557f')), (1.02, C('ff8a7c')))
     # sunlight falling in from the upper left
-    g = np.clip(1 - np.hypot((X - W * .38) / (W * .62), (Y + 20) / (H * .52)), 0, 1) ** 1.25; c = put(c, C('ff9d97'), g * .62); c = put(c, C('ffcf9a'), smooth(g, .45, 1.1) * .42)
+    g = np.clip(1 - np.hypot((X - W * .38) / (W * .62), (Y + 20) / (H * .52)), 0, 1) ** 1.25; c = put(c, C('ff84b4'), g * .62); c = put(c, C('ffb7c2'), smooth(g, .45, 1.1) * .42)
     # honey glowing out of the depth
     g = np.clip(1 - np.hypot((X - W * .60) / (W * .62), (Y - H * .83) / (H * .36)), 0, 1); c = put(c, C('ff9a78'), smooth(g, 0, .9) * .75); c = put(c, C('ffbe72'), smooth(g, .28, 1) * .80); c = put(c, C('ffe3a0'), smooth(g, .62, 1.1) * .78)
     g = np.clip(1 - np.hypot((X - W * .12) / (W * .34), (Y - H * .60) / (H * .20)), 0, 1); c = put(c, C('ffa27f'), smooth(g, 0, 1) * .42)
@@ -122,42 +122,53 @@ def normals(h): gy, gx = np.gradient(h); n = 1 / np.sqrt(gx * gx + gy * gy + 1);
 
 
 # ================================================================ the nectar thrown out of the jar
-THROW_W, THROW_L = 300, 640
-def strands(paths, join):
-    """A smooth union of tapering strands (each a list of (x, y, r)), as a distance, above 0 inside."""
-    x, y = grid(THROW_W, THROW_L); f = np.full((THROW_L, THROW_W), 1e9, np.float32)
-    for P in paths:
-        P = np.float32(P); d = np.full((THROW_L, THROW_W), 1e9, np.float32)
-        for (x0, y0, r0), (x1, y1, r1) in zip(P[:-1], P[1:]): vx, vy = x1 - x0, y1 - y0; t = np.clip(((x - x0) * vx + (y - y0) * vy) / max(1e-6, vx * vx + vy * vy), 0, 1); d = np.minimum(d, np.hypot(x - x0 - vx * t, y - y0 - vy * t) - (r0 + (r1 - r0) * t))
-        k = np.clip(.5 + .5 * (f - d) / join, 0, 1); f = f * (1 - k) + d * k - join * k * (1 - k)
-    return -f
+THROW_W, THROW_L, THROW_CUT, THROW_LAP, THROWS, THROW_TOPS = 248, 600, 236, 2, 10, 4          # the whole sheet laid flat; its row from which its front moves; how many moments of its front and of its tail
+THROW_WIDE = 410          # it is painted as wide as it flies and kept narrower, so that what is round in it is round in the air
+# its tongues: across, how far each comes, how thick at its root and its tip, how it hurries (below 1 at first), when its tip pinches off as a drop
+TONGUES = ((30, 66, 23, 10, 1.3, .62), (88, 132, 27, 12.5, .75, .76), (149, 78, 24, 9.5, 1.1, .50), (210, 150, 29, 13, .80, .88), (268, 56, 22, 9.5, 1.5, .70), (322, 116, 27, 11.5, .95, .60), (380, 86, 22, 10, .8, .82))
+def throw_at(s, tail=0.0):
+    """The nectar the tipped jar throws out, laid flat, at the moment s of its fall and tail of its tail's (0..1): a wide thin film of clear
+    raspberry syrup, its front (the first out of the jar) at the bottom, its rounded tongues each running out at its own speed and pinching
+    off into drops, its top drawn out to a thread, that snaps into drops while the film under it draws back to an uneven torn edge. It is wide, uneven and never the same on
+    both sides; it has no hole and no single head: nothing in it may be open to a crude joke."""
+    W, L = THROW_WIDE, THROW_L; x, y = grid(W, L); live = smooth(y, THROW_CUT + 10, THROW_CUT + 170)          # above the cut the front changes nothing
+    def join(f, d, q): k = np.clip(.5 + .5 * (f - d) / q, 0, 1); return f * (1 - k) + d * k - q * k * (1 - k)
+    wide = smooth(y, 92, 234) ** 1.25
+    mid = 214 + 78 * (1 - wide) + 9 * np.sin(y / 31); top = 101 + 6 * tail; thin = 9 * np.sqrt(np.clip((y - top) / 9, 0, 1)); left = mid - thin - (mid - 38 - 17 * np.sin(y / 58 + .6 + 2.2 * s * live) - 6 * np.sin(y / 25 + 2)) * wide; right = mid + thin + (W - 34 + 14 * np.sin(y / 51 + 2.4 - 2.0 * s * live) + 6 * np.sin(y / 22) - mid) * wide
+    low = 396 + 11 * np.sin(x / 47 + 1 + 1.5 * s) + 7 * np.sin(x / 21 + 2 - s); f = -np.minimum(np.minimum(x - left, right - x), np.minimum(low - y, (y - top) * 2.6))
+    if tail:
+        torn = 140 + 34 * smooth(x, 60, 380) + 11 * np.sin(x / 34 + 1.4) + 6 * np.sin(x / 15.5 + 3); sides = np.minimum(x - 30 - 14 * np.sin(y / 58 + .6) - 26 * (1 - smooth(y, 128, 210)), W - 26 + 12 * np.sin(y / 51 + 2.4) - 30 * (1 - smooth(y, 150, 228)) - x)
+        f = mix(f, -np.minimum(sides, np.minimum((y - torn) * 1.7, low - y)), tail)
+    for cx, reach, r0, r1, p, off in TONGUES:
+        long_ = 26 + (reach + 12) * s ** p; pinch = smooth(s, off - .42, off); gone = max(0, s - off) / (1 - off + 1e-6); sway = 14 * math.sin(cx * .55 + 3.2 * s); T = np.full((L, W), 1e9, np.float32)
+        for u in np.linspace(0, 1, 27):
+            # its root running thinner to its neck, the neck drawing in till it parts, its tip a drop; what stays behind ends round
+            neck = r1 * .66; r = mix(r0, max(neck, 10.5 * smooth(gone, 0, .3)), smooth(u, 0, .58)) if u < .58 else mix(neck, r1, smooth(u, .70, .92)); r -= pinch * (neck + 7) * math.exp(-((u - .69) / .075) ** 2) * (u >= .58); yy = 380 + long_ * u + (26 * gone if u > .69 else -20 * gone * u)
+            T = join(T, np.hypot(x - cx - sway * u * u, y - yy) - r, 8)
+        f = join(f, T, 22)
+    # the thread over it, by which it hung on the jar's lip: drawing in between its beads, then only the beads (the air stretches it lengthwise: what is flat here is round there)
+    for by in np.linspace(104, 7, 60):
+        bead = max(math.exp(-((by - b) / w) ** 2) for b, w in ((82, 5.5), (52, 4.6), (25, 3.8))); r = 2.7 * (1 - 1.7 * tail) + (5.2 + .03 * by) * bead * tail + 4.6 * tail * smooth(by, 96, 104)
+        if r > .3: f = join(f, (np.hypot((x - 292 - 9 * math.sin(by / 31)) / 3.7, y - by) - r) * 2.2, 3)
+    d = -f; m = np.clip(d + .5, 0, 1); way = x + 22 * np.sin(y / 78 + 1) + 9 * np.sin(y / 33 + 1.6 * s * live)
+    # clear: thin in its middle, thicker toward its rounded rim, with a few broad soft swells along its way and no ridge
+    swell = np.zeros((L, W), np.float32)
+    for c0, w0, a0, ph in ((70, 24, .8, 0), (138, 30, 1, 1.2), (220, 27, .7, 2.4), (292, 32, 1, .7), (362, 22, .8, 3.1)): swell = np.maximum(swell, a0 * np.exp(-((way - c0 - 14 * np.sin(y / 66 + ph + 1.2 * s * live)) / w0) ** 2) * (.35 + .65 * np.sin(y / 61 + ph * 2 - 1.5 * s * live) ** 2))
+    rim = np.sqrt(np.clip(1 - np.clip(1 - d / 15, 0, 1) ** 2, 0, 1)); h = 8.5 * rim + 7 * blur(swell, 3) * np.clip(d / 28, 0, 1) - 3.6 * smooth(d, 13, 40) * (1 - .6 * swell); nx, ny, nz = normals(blur(h, 1.6)); lam = nx * -.55 + ny * -.45 + nz * .70
+    edge = .62 + .38 * noise(W, L, 80, 23, 2, cy=46); deep = np.clip(np.exp(-((d - 5.5) / (3.8 + 3.2 * edge)) ** 2) * (.26 + .52 * edge) + .30 * blur(swell, 3) * smooth(d, 8, 28) + .16, 0, 1)
+    c = ramp(deep, (0, C('ff62bd')), (.25, C('ff4fb4')), (.60, C('ff2f9f')), (1, C('ea1788'))); c = put(c, C('ffd9ee'), smooth(lam, .74, .98) * .38); c = put(c, C('ffdf9a'), np.clip(nx * .7 + ny * .6, 0, 1) ** 2 * .42 * smooth(d, 1, 6))
+    s_ = smooth(np.clip(nx * -.40 + ny * -.34 + nz * .85, 0, 1), .960, .992) * smooth(np.hypot(nx, ny), .20, .40) * smooth(d, 1.5, 4); s_ = np.clip(blur(s_, 1.0) * 1.15, 0, 1)
+    c = put(c, C('fff2fa'), np.maximum(np.exp(-((way - 100 - 11 * np.sin(y / 49 + 1)) / 7) ** 2) * smooth(np.sin(y / 58 + .4 - 2.4 * s * live), .1, .9), np.exp(-((way - 276 - 9 * np.sin(y / 57 + 2.6)) / 5.5) ** 2) * smooth(np.sin(y / 47 + 2.7 - 2.0 * s * live), .2, .95)) * smooth(d, 9, 22) * .62)
+    c = put(c, C('ffffff'), s_ * .92); line = np.exp(-((d - 1.4) / 1.1) ** 2) * (m > .5); c = put(c, C('fff0f8'), line * .70)
+    rs = np.random.RandomState(5)
+    for i in range(24): bx, by, r = rs.uniform(60, W - 60), rs.uniform(140, 390), 2.6 + 5 * rs.rand() ** 1.8; q = np.hypot(x - bx, y - by) / r; c = put(c, C('fff2fa'), np.clip(np.exp(-((q - .84) / .24) ** 2) * .8 + .12 * (q < .9), 0, 1) * (d > 8))
+    for i in range(40): bx, by, r = rs.uniform(46, W - 46), rs.uniform(130, 420), rs.uniform(.9, 1.9); c = put(c, C('fff0b0'), np.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * r * r)) * rs.uniform(.4, .95) * (d > 4))      # gold dust, as in the jar
+    a = m * np.maximum(np.maximum(mix(np.float32(.50), np.float32(.90), smooth(deep, .12, .85)), line * .92), s_); pm = cv2.resize(np.dstack([np.clip(c, 0, 1) * a[..., None], a]), (THROW_W, L), interpolation=cv2.INTER_AREA); return np.dstack([np.clip(pm[..., :3] / np.maximum(pm[..., 3:], 1e-5), 0, 1), pm[..., 3:]])
 
 
-def bow(p0, p1, p2, r0, r1, n=14):
-    """A strand along a bow from p0 by p1 to p2, r0 thick at its root and r1 at its end."""
-    o = []
-    for i in range(n + 1): t = i / n; o.append(((1 - t) ** 2 * p0[0] + 2 * t * (1 - t) * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * t * (1 - t) * p1[1] + t * t * p2[1], r0 + (r1 - r0) * t ** .9))
-    return o
-
-
-@cell(1.0, ax=0, ay=0)
-def throw():
-    """The nectar the tipped jar throws out, laid flat: a wide thin film of clear raspberry with folds along its way, its front (the first
-    out of the jar) at the bottom, torn into seven lobes of different lengths, its tail drawn out to one side at the top. It is wide,
-    uneven and never the same on both sides; it has no hole and no single head: nothing in it may be open to a crude joke."""
-    W, L = THROW_W, THROW_L; x, y = grid(W, L); rs = np.random.RandomState(5)
-    left = 22 + 15 * np.sin(y / 66 + .6) + 6 * np.sin(y / 27 + 2) + 130 * np.clip((250 - y) / 250, 0, 1) ** 1.7; right = W - 24 + 12 * np.sin(y / 57 + 2.4) + 6 * np.sin(y / 24) - 70 * np.clip((210 - y) / 210, 0, 1) ** 1.5; low = 500 + 14 * np.sin(x / 33 + 1)
-    film = np.minimum(np.minimum(x - left, right - x), np.minimum((y - 30 - 74 * smooth((x - 150) / 90, 0, 1) - 9 * np.sin(x / 13)) * .8, low - y))
-    lobes = strands([bow((36, 470), (34, 500), (30, 528), 27, 13), bow((78, 480), (80, 530), (76, 592), 29, 14), bow((122, 480), (124, 505), (128, 546), 26, 12), bow((164, 470), (170, 530), (168, 610), 30, 14.5), bow((206, 470), (210, 500), (212, 534), 25, 12), bow((240, 460), (246, 520), (248, 574), 25, 12.5), bow((272, 450), (276, 480), (280, 510), 19, 10)], 14)
-    k = np.clip(.5 + .5 * (film - lobes) / 34, 0, 1); d = lobes * (1 - k) + film * k + 34 * k * (1 - k); m = np.clip(d + .5, 0, 1)
-    way = x + 12 * np.sin(y / 78 + 1) + 5 * np.sin(y / 33); folds = np.zeros((L, W), np.float32)
-    for c0, w0, a0, ph in ((50, 10, .55, 0), (88, 9, .75, 1.2), (136, 13, .60, 2.4), (184, 9, .80, .7), (228, 10, .55, 3.1), (264, 8, .60, 1.9)): folds = np.maximum(folds, a0 * np.exp(-((way - c0 - 8 * np.sin(y / 61 + ph)) / w0) ** 2) * (.45 + .55 * np.sin(y / 47 + ph * 2) ** 2))
-    n = noise(W, L, 50, 17, 2, cy=140) * .5 + .5; thick = np.clip((.20 + .26 * n) * np.sqrt(np.clip(d / 14, 0, 1)) + .55 * folds * np.clip(d / 26, 0, 1) + np.exp(-((d - 6) / 4.6) ** 2) * .42, 0, 1.1) * np.clip(d / 3.5, 0, 1); nx, ny, nz = normals(blur(thick * 15, 2.4)); lam = nx * -.55 + ny * -.45 + nz * .70; t = np.clip(thick, 0, 1)
-    c = ramp(t, (0, C('ff70c4')), (.30, C('ff4cb2')), (.62, C('f52398')), (1, C('d80f7c'))) * np.clip(.90 + .16 * lam, .80, 1.04)[..., None]; c = put(c, C('ffd0ea'), smooth(lam, .78, .98) * .40 * smooth(t, .15, .4))
-    s = smooth(np.clip(nx * -.36 + ny * -.30 + nz * .883, 0, 1), .950, .988) * smooth(np.hypot(nx, ny), .16, .34); c = put(c, C('ffffff'), np.clip(blur(s, .9) * 1.2, 0, 1) * .95); c = put(c, C('ffdc92'), np.clip(nx * .75 + ny * .45, 0, 1) ** 2 * smooth(t, .3, .8) * .5); rim = np.exp(-((d - 1.4) / 1.1) ** 2) * (m > .5); c = put(c, C('ffe2f3'), rim * .8)
-    for i in range(26): bx, by, r = rs.uniform(46, W - 46), rs.uniform(110, 480), 2.0 + 4.2 * rs.rand() ** 1.8; q = np.hypot(x - bx, (y - by) * 1.5) / r; c = put(c, C('ffeaf6'), np.clip(np.exp(-((q - .84) / .22) ** 2) * .75 + .12 * (q < .9), 0, 1) * (d > 8)); c = put(c, C('ffffff'), np.clip((.32 - np.hypot(x - bx + r * .34, (y - by) * 1.5 + r * .40) / r) * r * 1.4, 0, 1) * (d > 8))
-    for i in range(46): bx, by, r = rs.uniform(40, W - 40), rs.uniform(60, 520), rs.uniform(.7, 1.6); c = put(c, C('fff0b0'), np.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * r * r)) * rs.uniform(.4, .95))      # gold dust, as in the jar
-    a = np.maximum(np.maximum(mix(np.float32(.60), np.float32(.94), smooth(t, .16, .72)), rim * .9), np.clip(s * 1.2, 0, 1)); return np.dstack([np.clip(c, 0, 1), m * a])
+# the part above the cut in the moments of its tail, the front in its own; each two px over the seam, so that no filter shows it
+for _i in range(THROW_TOPS): CELLS['throw-top-%d' % _i] = ((lambda i: lambda: throw_at(0, i / (THROW_TOPS - 1))[:THROW_CUT + THROW_LAP])(_i), 1.0, 0, 0)
+for _i in range(THROWS): CELLS['throw-%d' % _i] = ((lambda i: lambda: throw_at(i / (THROWS - 1))[THROW_CUT - THROW_LAP:])(_i), 1.0, 0, 0)
 
 
 # ================================================================ the owner's jar tipped over, and with less and less in it
@@ -175,13 +186,15 @@ def jar_parts():
     _JAR.extend((a, inside, glass, wine)); return _JAR
 
 
-def jar_with(at, turn):
-    """The jar with its nectar's surface lying level when it is turned by turn degrees, that surface at px (of his picture) under its belly's middle. It is kept as it stands: the game turns it."""
-    a, inside, glass, wine = jar_parts(); H, W = a.shape[:2]; x, y = grid(W, H); r = math.radians(turn); q = math.sin(r) * (x - 256) + math.cos(r) * (y - 318); p = math.cos(r) * (x - 256) - math.sin(r) * (y - 318); bend = 11 * np.sqrt(np.clip(1 - (p / 235) ** 2, 0, 1)); under, top = np.clip(q - at - bend + .5, 0, 1), np.clip(q - at + bend + .5, 0, 1)
-    c = put(glass, C('ff74c6'), top * .95); c = c * (1 - under[..., None]) + wine * under[..., None]; line = np.exp(-((q - at - bend) / 2.2) ** 2) + .7 * np.exp(-((q - at + bend) / 2.0) ** 2); c = put(c, C('ffd6ef'), np.clip(line, 0, 1) * .85); out = a.copy(); m = inside[..., None]; out[..., :3] = a[..., :3] * (1 - m) + c * m; return half(np.pad(out, ((0, 1), (0, 0), (0, 0))))
+def fit(im): return half(np.pad(im, ((0, 1), (0, 0), (0, 0))))
+CELLS['jar-glass'] = (lambda: (lambda a, inside, glass, wine: fit(np.dstack([a[..., :3] * (1 - inside[..., None]) + glass * inside[..., None], a[..., 3]])))(*jar_parts()), JAR_K, *JAR_AT)          # empty
+CELLS['jar-wine'] = (lambda: (lambda a, inside, glass, wine: fit(np.dstack([wine, inside * a[..., 3]])))(*jar_parts()), JAR_K, *JAR_AT)          # its nectar, all of its inside: the game cuts it at its surface, level however the jar is turned
 
 
-for _n, _at, _turn in (('jar-tipped', -34, 112), ('jar-pouring', 66, 112), ('jar-righting', 84, 58), ('jar-low', 84, 0)): CELLS[_n] = ((lambda at, turn: lambda: jar_with(at, turn))(_at, _turn), JAR_K, *JAR_AT)
+@cell(JAR_K)
+def jar_top():
+    """The nectar's surface in the jar, seen a little from above: as wide as the glass there."""
+    W, H = 200, 18; x, y = grid(W, H); d = (1 - np.hypot((x - W / 2) / (W / 2 - 2), (y - H / 2) / (H / 2 - 2))) * (H / 2 - 2); m = np.clip(d + .5, 0, 1); c = put(np.broadcast_to(C('ff7cc9'), (H, W, 3)), C('ffdcf1'), np.exp(-((d - .8) / 1.1) ** 2) * .9); return np.dstack([c, m * .97])
 
 
 def bub(R, full=.70, clear=False):
@@ -231,8 +244,8 @@ def edge():
 @cell(2.0, ay=0)
 def band():
     """The nectar's top seen a little from above, from its back edge to its front one, repeating sideways."""
-    W, H = 540, 96; x, y = grid(W, H); v = y / H; c = ramp(v, (0, C('ffc4d8')), (.2, C('ff9cc0')), (.65, C('ff86b0')), (1, C('ffaac6'))); f, g = noise(W, H, 165, 5, 3, wrapx=True, cy=12), noise(W, H, 105, 15, 2, wrapx=True, cy=9)
-    c = put(c, C('e0468a'), smooth(f, .10, .5) * .50); c = put(c, C('ffe9c8'), smooth(g, .20, .55) * .80 * (1 - .4 * v)); c = put(c, C('fff6f4'), np.exp(-((v - .02) / .05) ** 2) * .8); return np.dstack([np.clip(c, 0, 1), np.clip((y + .1) / 1.6, 0, 1)])
+    W, H = 540, 96; x, y = grid(W, H); v = y / H; c = ramp(v, (0, C('ffb2d6')), (.2, C('ff82be')), (.65, C('ff68ae')), (1, C('ff92c4'))); f, g = noise(W, H, 165, 5, 3, wrapx=True, cy=12), noise(W, H, 105, 15, 2, wrapx=True, cy=9)
+    c = put(c, C('e0468a'), smooth(f, .10, .5) * .50); c = put(c, C('ffcfe2'), smooth(g, .20, .55) * .70 * (1 - .4 * v)); c = put(c, C('fff6f4'), np.exp(-((v - .02) / .05) ** 2) * .8); return np.dstack([np.clip(c, 0, 1), np.clip((y + .1) / 1.6, 0, 1)])
 
 
 @cell(2.0, ay=0)
@@ -282,17 +295,17 @@ def drop1(): return drop_(((37, 42, 18), (42, 27, 11), (45, 15, 5)))
 def drop2(): return drop_(((38, 38, 14),), 13)
 
 
-@cell(1.25, ay=112)
+@cell(1.5, ay=124)
 def splash():
-    """A low crown of nectar thrown up round the stream's foot: short pointed tongues leaning out, a drop leaving each tip; its anchor its foot."""
-    W, H = 300, 130; x, y = grid(W, H); L = []; tips = ((22, 74, 7), (62, 40, 9), (108, 20, 9), (152, 34, 8), (194, 16, 9), (240, 44, 9), (280, 78, 7)); f = np.full((H, W), 1e9, np.float32)
-    for i, (tx, ty, r) in enumerate(tips):
-        bx = 150 + (tx - 150) * .62; by = 104 - 6 * (1 - abs(tx - 150) / 130)
-        for t in np.linspace(0, 1, 16): L.append((bx + (tx - bx) * t ** 1.25, by + (ty - by) * (1 - (1 - t) ** 1.5), max(1.2, r * (1.75 - 1.62 * t))))
-    for a in np.linspace(0, math.pi, 17): L.append((150 + 86 * math.cos(a), 103 + 5 * math.sin(a), 9))
-    m = discs(W, H, L, 13)
-    for tx, ty, r in ((14, 48, 4), (54, 14, 5), (150, 9, 4.5), (246, 18, 5), (290, 52, 4)): m = np.maximum(m, np.clip(r - np.hypot(x - tx, y - ty) + .5, 0, 1))
-    m = np.clip((blur(m, .9) - .5) * 2.2 + .5, 0, 1); g = clear(m, 13, 0); v = smooth(y, 34, 104); g[..., :3] = put(g[..., :3], C('ff7dbb'), v * .80); g[..., 3] *= 1 - smooth(y, 74, 110); return g
+    """The crown thrown up where the nectar comes down: one low ring of it, rising in a few broad uneven tongues that lean out and round off, a drop off some; its anchor its foot. No stalk and no head on any of them."""
+    W, H = 360, 142; x, y = grid(W, H); f = np.full((H, W), 1e9, np.float32); tips = ((20, 84, 22, 7.5), (76, 40, 31, 9), (137, 68, 26, 8), (196, 24, 34, 10), (262, 60, 27, 8.5), (312, 46, 26, 8), (345, 92, 17, 6.5))
+    def join(f, d, q): k = np.clip(.5 + .5 * (f - d) / q, 0, 1); return f * (1 - k) + d * k - q * k * (1 - k)
+    for tx, ty, r0, r1 in tips:
+        bx = 180 + (tx - 180) * .76; by = 118 - 8 * (1 - abs(tx - 180) / 170)
+        for t in np.linspace(0, 1, 24): f = join(f, np.hypot(x - bx - (tx - bx) * t ** 1.6, y - by - (ty - by) * (1 - (1 - t) ** 1.25)) - (r1 + (r0 - r1) * (1 - t) ** 1.2), 6)
+    for a in np.linspace(0, math.pi, 21): f = join(f, np.hypot(x - 180 - 134 * math.cos(a), y - 118 + 9 * math.sin(a)) - 14, 16)
+    for tx, ty, r in ((44, 26, 5.5), (110, 22, 4.2), (160, 12, 5.8), (238, 20, 4.8), (290, 14, 5.8), (340, 52, 4.4)): f = join(f, np.hypot(x - tx, y - ty) - r, 2)
+    m = np.clip(.5 - f, 0, 1); g = clear(m, 17, .15); g[..., :3] = put(g[..., :3], C('ff6db6'), smooth(y, 64, 120) * .70); g[..., 3] *= (1 - smooth(y, 102, 130)) * (1 - smooth(y, 92, 112) * smooth(np.abs(x - 180), 96, 146)); return g
 
 
 # ================================================================ the sign: a round of cream in a ring of honey, floating like a buoy, a berry ribbon across it
@@ -415,12 +428,16 @@ def code(sizes, table):
         '    /// (<c>Decor/nectar-passage.png</c>), the floating sign (<c>Decor/nectar-passage-sign.png</c>) and the nectar under its surface',
         '    /// (<c>Decor/nectar-passage-body.jpg</c>, opaque, <see cref="BodyScale"/> page units a pixel, its first row the surface).', '    /// </summary>', '    public static class BloomNectarPassageSheet', '    {',
         '        public const int Width = %d, Height = %d, SignWidth = %d, SignHeight = %d, BodyWidth = %d, BodyHeight = %d;' % (w, h, sw, sh, BODY_W, BODY_H), '', '        public const float BodyScale = %sf;' % fl(BODY_K), '',
-        "        /// <summary>The sign's outer radius (page units).</summary>", '        public const float SignRadius = %sf;' % fl(RING_OUT * MEDAL_K), '']
+        "        /// <summary>The thrown nectar laid flat, in its own px: how long it is, the row from which its front moves, and how far its cells overlap there.</summary>",
+        '        public const int ThrowLength = %d, ThrowCut = %d, ThrowLap = %d;' % (THROW_L, THROW_CUT, THROW_LAP), '', "        /// <summary>The sign's outer radius (page units).</summary>", '        public const float SignRadius = %sf;' % fl(RING_OUT * MEDAL_K), '']
     for n, (sign, x, y, cw, ch, ax, ay, k) in sorted(table.items()):
-        if n.startswith('far-'): continue
+        if n.startswith(('far-', 'throw-')): continue
         lines.append('        public static readonly NectarCell %s = new NectarCell(new Box(%df, %df, %df, %df), %sf, %sf, %sf%s);' % (''.join(q.capitalize() for q in n.split('-')), x, y, x + cw, y + ch, fl(ax), fl(ay), fl(k), ', sign: true' if sign else ''))
     lines += ['', '        /// <summary>The twelve ingredients far down in the nectar, in <see cref="Meta.MiniGames.NectarIngredient"/>\'s order.</summary>', '        public static readonly NectarCell[] Far =', '        {']
     for k in KINDS: _, x, y, cw, ch, ax, ay, s = table['far-' + k]; lines.append('            new NectarCell(new Box(%df, %df, %df, %df), %sf, %sf, %sf),' % (x, y, x + cw, y + ch, fl(ax), fl(ay), fl(s)))
+    for word, name, key, count in (("front, moment after moment of its fall", 'ThrowFront', 'throw-%d', THROWS), ("top, whole and as it snaps", 'ThrowTop', 'throw-top-%d', THROW_TOPS)):
+        lines += ['        };', '', "        /// <summary>The thrown nectar's %s.</summary>" % word, '        public static readonly NectarCell[] %s =' % name, '        {']
+        for i in range(count): _, x, y, cw, ch, ax, ay, k = table[key % i]; lines.append('            new NectarCell(new Box(%df, %df, %df, %df), %sf, %sf, %sf),' % (x, y, x + cw, y + ch, fl(ax), fl(ay), fl(k)))
     return '\n'.join(lines + ['        };', '    }', '}', ''])
 
 

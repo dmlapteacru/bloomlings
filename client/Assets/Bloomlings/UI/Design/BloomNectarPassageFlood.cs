@@ -5,18 +5,26 @@ using static Bloomlings.Client.UI.Design.BloomNectarPassage;
 namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
-    /// The nectar in the air as the tipped jar throws it out (<see cref="Set"/>): a sheet of <see cref="Rows"/> × <see cref="Lanes"/> points,
-    /// each row what left the neck at one moment, each lane thrown a little farther or shorter than the one beside it, so that it spreads
-    /// as it falls, uneven, off to one side; the picture on it (<see cref="BloomNectarPassageSheet.Throw"/>) ends in tongues of different
-    /// lengths. It is never one column and never the same on both sides (nothing here may be open to a crude joke, the owner's word of
-    /// 2026-12-23 on the garden's hole). Set every frame, never made anew.
+    /// The nectar in the air as the tipped jar throws it out (<see cref="Set"/>): a sheet of up to <see cref="Rows"/> × <see cref="Lanes"/>
+    /// points, each row what left the neck at one moment, each lane thrown a little farther or shorter than the one beside it, so that it
+    /// spreads as it falls, uneven, off to one side. The picture on it is the sheet laid flat (<see cref="BloomNectarPassageSheet.ThrowTop"/>,
+    /// its tail a thread and drops; <see cref="BloomNectarPassageSheet.ThrowFront"/>, its front moment after moment: tongues that run out at
+    /// their own speeds and pinch off into drops). It is never one column and never the same on both sides (nothing here may be open to a
+    /// crude joke, the owner's word of 2026-12-23 on the garden's hole). Set every frame, never made anew.
     /// </summary>
     public sealed class NectarThrow
     {
-        public const int Rows = 18, Lanes = 8;
+        /// <summary>The points across it and along it: along its front, and along the rest of it, from the row where its pictures meet.</summary>
+        public const int Lanes = 8, FrontRows = 12, TopRows = 8, Rows = FrontRows + TopRows;
 
         /// <summary>How much of the picture's length what left first takes: its front stretches, its tail is drawn thin.</summary>
         private const float Early = 0.62f;
+
+        /// <summary>How long its front goes on changing after the first of it left the jar: until the flood has it.</summary>
+        private const float Changes = 0.46f;
+
+        /// <summary>The share of the picture's length, from its foot, that the front's own pictures show.</summary>
+        internal const float FrontShare = 1f - (BloomNectarPassageSheet.ThrowCut / (float)BloomNectarPassageSheet.ThrowLength);
 
         public float[] X { get; } = new float[Rows * Lanes];
 
@@ -27,6 +35,14 @@ namespace Bloomlings.Client.UI.Design
 
         public float[] Alpha { get; } = new float[Rows * Lanes];
 
+        /// <summary>How many rows of its points are there: none, its front's, or all.</summary>
+        public int Count { get; private set; }
+
+        /// <summary>Which of its front's pictures shows, and which of its top's: the thread it hung by on the jar's lip, drawing in, snapped into drops.</summary>
+        public int Moment { get; private set; }
+
+        public int Top { get; private set; }
+
         /// <summary>Whether any of it is in the air.</summary>
         public bool Shows { get; private set; }
 
@@ -35,25 +51,27 @@ namespace Bloomlings.Client.UI.Design
         {
             float spill = s.At.Spill;
             Shows = false;
+            Count = 0;
             if (t <= spill + 0.002f || t > s.At.Full)
             {
                 return;
             }
 
-            float last = Pow(Clamp((t - spill) / NectarMoments.SpillFor), Early), tears = Span(t, s.At.Stop - 0.01f, 0.18f), comes = Span(t, spill, 0.03f);
-            for (int row = 0; row < Rows; row++)
+            float last = Pow(Clamp((t - spill) / NectarMoments.SpillFor), Early), comes = Span(t, spill, 0.03f), front = Math.Min(last, FrontShare);
+            Moment = Math.Min(BloomNectarPassageSheet.ThrowFront.Length - 1, (int)(Span(t, spill, Changes) * BloomNectarPassageSheet.ThrowFront.Length));
+            Top = (int)(Span(t, s.At.Stop, 0.12f) * (BloomNectarPassageSheet.ThrowTop.Length - 1));
+            Count = last > FrontShare + 0.001f ? Rows : FrontRows;
+            for (int row = 0; row < Count; row++)
             {
-                float along = last * row / (Rows - 1), left = spill + (NectarMoments.SpillFor * Pow(along, 1f / Early));
+                float along = row < FrontRows ? front * row / (FrontRows - 1) : Mix(FrontShare, last, (row - FrontRows) / (TopRows - 1f)), left = spill + (NectarMoments.SpillFor * Pow(along, 1f / Early));
                 Along[row] = 1f - along;
-                // Once the jar gives no more its tail is a film so thin that it is gone but for the drops.
-                float film = comes - (tears * Smooth(Clamp((along - 1f + (0.50f * tears)) / 0.42f)));
                 (float x, float y, float acrossX, float acrossY) = Neck(s, left);
                 for (int lane = 0; lane < Lanes; lane++)
                 {
                     float a = lane / (Lanes - 1f);
                     int i = (row * Lanes) + lane;
                     (X[i], Y[i]) = At(s, a, left, t, x, y, acrossX, acrossY);
-                    Alpha[i] = film;
+                    Alpha[i] = comes;
                     if (surface != null)
                     {
                         float over = Math.Max(0f, Math.Min(s.Width, X[i]));
@@ -160,21 +178,20 @@ namespace Bloomlings.Client.UI.Design
             return new NectarPose(x, y, size * (1f - (0.25f * k)), size * (1f + k), ((float)Math.Atan2(speedY, speedX) * 180f / Pi) - 90f);
         }
 
-        /// <summary>The crowns thrown up where the nectar comes down, one beside the other, each at its own moment and once: the far wall of crown <paramref name="i"/> behind the sheet, the near one, lower, before it.</summary>
-        public const int Crowns = 3;
-
-        private static readonly float[] CrownX = { 0f, 0.18f, -0.15f }, CrownLate = { 0f, 0.045f, 0.09f }, CrownSize = { 1.25f, 0.95f, 0.85f };
-
-        public static NectarPose Crown(NectarPassageScene s, NectarSurface surface, float t, int i, bool near)
+        /// <summary>
+        /// The crown thrown up where the nectar comes down, once: it shoots up and out, whole, and sinks back into the flood; the body of the
+        /// nectar hides its foot.
+        /// </summary>
+        public static NectarPose Crown(NectarPassageScene s, NectarSurface surface, float t)
         {
-            float c = (t - s.At.Rise - CrownLate[i]) / 0.22f;
+            float c = (t - s.At.Rise + 0.015f) / 0.30f;
             if (c <= 0f || c >= 1f)
             {
                 return default;
             }
 
-            float x = (NectarPassageScene.LandsShare - 0.03f + CrownX[i]) * s.Width, big = CrownSize[i], up = Mix(0.35f, 0.90f, Out2(Clamp(c * 1.8f))) * (1f - (0.55f * Span(c, 0.45f, 0.55f)));
-            return new NectarPose(x, surface.MiddleAt(x) + (near ? 26f : 4f), (i % 2 == 0 ? 1f : -1f) * big * Mix(0.60f, 1.10f, Out2(c)), big * up * (near ? 0.5f : 1f), 0f, (1f - In2(Span(c, 0.35f, 0.65f))) * Clamp(c * 8f) * 0.9f);
+            float x = (NectarPassageScene.LandsShare - 0.01f) * s.Width, up = Out2(Clamp(c / 0.32f)) * (1f - In2(Span(c, 0.36f, 0.64f)));
+            return new NectarPose(x, surface.MiddleAt(x) + 22f, Mix(0.66f, 1.12f, Out2(c)), 1.15f * up);
         }
 
         /// <summary>The nectar turning as it runs out: open arcs of light sweeping round on its surface, no eye in their middle (<see cref="BloomNectarPassageSheet.Whirl"/>), turned by the pose's turn, then laid flat by its scales.</summary>
@@ -212,7 +229,7 @@ namespace Bloomlings.Client.UI.Design
 
         public static NectarPose Plume(NectarPassageScene s, NectarSurface surface, float t, int i)
         {
-            float since = t - s.At.Rise, a = Span(since, 0.04f, 0.08f) * (1f - Span(since, 0.34f, 0.24f)), size = PlumeSize[i], x = ((NectarPassageScene.LandsShare + PlumeX[i]) * s.Width) + (10f * Sin((t * 14f) + (i * 3f)));
+            float since = t - s.At.Rise, a = Span(since, 0.12f, 0.10f) * (1f - Span(since, 0.36f, 0.24f)), size = PlumeSize[i], x = ((NectarPassageScene.LandsShare + PlumeX[i]) * s.Width) + (10f * Sin((t * 14f) + (i * 3f)));
             return a <= 0f ? default : new NectarPose(x, surface.At(x) + 6f, size, size * Mix(0.7f, 1.05f, Span(since, 0f, 0.4f)), 0f, a);
         }
 
@@ -317,7 +334,7 @@ namespace Bloomlings.Client.UI.Design
             return (px, py, turn);
         }
 
-        /// <summary>The foam along the surface: how far it has drifted, how it breathes, and its alpha.</summary>
-        public static (float Slide, float Tall, float Alpha) Foam(NectarPassageScene s, float t) => ((t * 34f) + 150f, 1f + (0.05f * Sin(t * 6.2f)), Span(t, s.At.Rise + 0.05f, 0.1f));
+        /// <summary>The foam along the surface, there from the flood's first moment: how far it has drifted, how it breathes, and its alpha.</summary>
+        public static (float Slide, float Tall, float Alpha) Foam(NectarPassageScene s, float t) => ((t * 34f) + 150f, 1f + (0.05f * Sin(t * 6.2f)), t >= s.At.Rise ? 1f : 0f);
     }
 }

@@ -573,7 +573,7 @@ namespace Bloomlings.Playtest.Design
 
             if (mark is NectarMark m)
             {
-                PlaceFace(p, face, m);
+                PlaceFace(p, face, ColorSet.From("nectar.mark." + m, BloomNectarLook.MarkColor(m)));
             }
             else
             {
@@ -584,11 +584,10 @@ namespace Bloomlings.Playtest.Design
             Ingredient(p, Box.FromCenter(icon.CenterX, icon.CenterY, icon.Width, icon.Height * scale), kind);
         }
 
-        /// <summary>A mixed place's candy tile in its mark's colour.</summary>
-        private static void PlaceFace(IPainter p, Box face, NectarMark mark)
+        /// <summary>A mixed place's candy tile in its mark's colours.</summary>
+        private static void PlaceFace(IPainter p, Box face, ColorSet set)
         {
             float radius = Math.Min(face.Height, face.Width) * 0.24f;
-            ColorSet set = ColorSet.From("nectar.mark." + mark, BloomNectarLook.MarkColor(mark));
             p.FillRound(face, radius, set.Line);
             Box inner = face.Inset(face.Height * 0.05f);
             p.FillRoundGradient(inner, radius * 0.9f, set.Top, set.Lip);
