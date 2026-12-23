@@ -49,7 +49,7 @@ namespace Bloomlings.Client.UI.Design
                 (_netX[i], _netY[i]) = (x, y);
                 (_netU[i], _netV[i]) = Glass(x, y);
                 _arrives[i] = Arrives(x, y);
-                _late[i] = Zone(x, y) < 1.25f;
+                _late[i] = Late(x, y) > 0.55f;
                 _netTint[i] = EdgeTint(x, y);
             }
 
@@ -94,15 +94,18 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How far a place is from the clear place's middle, 1 on its edge.</summary>
         private float Zone(float x, float y) => Way.Pow(Way.Pow(Math.Abs((x - _zoneX) / _zoneAcross), 2.6f) + Way.Pow(Math.Abs((y - _zoneY) / _zoneDown), 2.6f), 1f / 2.6f);
 
-        /// <summary>When the breath reaches a place: from the page's edges and from where the writing starts; the clear place last.</summary>
+        /// <summary>When the breath reaches a place: from where the writing starts first, then from the page's edges too; the clear place last.</summary>
         private float Arrives(float x, float y)
         {
             float u = Page.Unit, w = Page.Width, h = Page.Height, dx = x - _startX, dy = (y - _startY) * 0.8f;
-            float start = (float)Math.Sqrt((dx * dx) + (dy * dy)) / (900f * u) * 1.02f, edge = Math.Min(Math.Min(x, w - x) / (w * 0.5f) * 0.85f, Math.Min(h - y, y + (200f * u)) / (h * 0.5f)) + 0.16f;
+            float start = (float)Math.Sqrt((dx * dx) + (dy * dy)) / (900f * u) * 1.02f, edge = Math.Min(Math.Min(x, w - x) / (w * 0.5f) * 0.85f, Math.Min(h - y, y + (200f * u)) / (h * 0.5f)) + 0.36f;
             float g = Way.Clamp(Math.Min(start, edge) + (0.10f * Way.Sin((x / (150f * u)) + 1f) * Way.Sin(y / (190f * u))) + (0.04f * Way.Sin((x / (61f * u)) + (y / (83f * u)))));
-            float zone = Zone(x, y);
-            return Way.Mix(At.Land + (DropletPassageTimes.BreathFor * g), At.Zone + (0.10f * Way.Clamp(1.25f - zone)), Way.Smooth(Way.Clamp((1.55f - zone) / 0.55f)));
+            return Way.Mix(At.Land + (DropletPassageTimes.BreathFor * g), At.Zone + (0.10f * Way.Clamp(1.25f - Zone(x, y))), Late(x, y));
         }
+
+        /// <summary>How much a place belongs to the clear place that mists over last (1 in it, 0 well out of it): nowhere the drop writes, also where a short screen brings the two close.</summary>
+        private float Late(float x, float y) =>
+            Way.Smooth(Way.Clamp((1.55f - Zone(x, y)) / 0.55f)) * (1f - Way.Smooth(Way.Clamp((y - (Places.LineY - (1.40f * Places.Em))) / (0.20f * Places.Em))));
 
         /// <summary>The misted glass at <paramref name="t"/>: nothing before the last reward has landed.</summary>
         public void Mist(DropletPassageMesh mesh, float t)
@@ -113,7 +116,7 @@ namespace Bloomlings.Client.UI.Design
                 return;
             }
 
-            if (t >= At.Bow1)
+            if (t >= At.Come)
             {
                 Left(mesh, t);
                 return;
@@ -139,7 +142,32 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        private const int CutRows = 14, CutColumns = 16, LineSteps = 64;
+        private const int CutRows = 14, CutColumns = 16, LineSteps = 64, LowerColumns = 26;
+
+        /// <summary>
+        /// The upper edge of what the first bow leaves at <paramref name="x"/>: the bow, and at the page's right edge the leaf's turn, which wipes a
+        /// curl down there on its way to the second bow, so that the clear glass never stops growing.
+        /// </summary>
+        public float Edge(float x, float t) => Places.Bow(x) + Curl(x, t);
+
+        /// <summary>How far down the turn has wiped the glass at <paramref name="x"/>: a strip along the right edge that never reaches the window, long where it is narrow.</summary>
+        private float Curl(float x, float t)
+        {
+            float u = Page.Unit, wide = Math.Max(80f * u, Math.Min(260f * u, Page.Width - Places.WindowX - Places.WindowAcross - (24f * u))), s = Way.Clamp((x - (Page.Width - wide)) / wide);
+            if (s <= 0f || t <= At.Over1 - TurnAhead)
+            {
+                return 0f;
+            }
+
+            float far = Math.Min(Page.Height - Places.BowY, 215000f * u * u / wide);
+            return far * Way.Pow(s, 0.8f) * Way.Span(t, At.Over1 - TurnAhead, At.Bow2 - At.Over1 + TurnAhead + 0.02f);
+        }
+
+        /// <summary>The points across the page the lower part's upper edge is laid through, from the left: closer together toward the right edge, where the turn curls.</summary>
+        private float LowerX(int i) => Page.Width * (1f - Way.Pow(1f - (i / (float)LowerColumns), 1.6f));
+
+        /// <summary>How long before the first bow's end the leaf begins to turn down.</summary>
+        private const float TurnAhead = 0.03f;
 
         /// <summary>
         /// The misted glass the leaf has left: above the upper bow what lies right of the leaf's middle line, under it all of the page until the
@@ -151,25 +179,25 @@ namespace Bloomlings.Client.UI.Design
             float w = Page.Width, h = Page.Height, far = 260f * Page.Unit;
             if (pose is DropletLeafPose p && t < At.Over1)
             {
-                Rows(mesh, p, up: true, w + far);
+                Rows(mesh, p, up: true, w + far, t);
             }
 
             if (t < At.Bow2)
             {
                 for (int row = 0; row < CutRows; row++)
                 {
-                    for (int column = 0; column <= Columns; column++)
+                    for (int column = 0; column <= LowerColumns; column++)
                     {
-                        float x = w * column / Columns, top = Places.Bow(x);
+                        float x = LowerX(column), top = Edge(x, t);
                         Laid(mesh, x, top + ((h + 1f - top) * row / (CutRows - 1)));
                     }
                 }
 
-                Net(mesh, mesh.Points - (CutRows * (Columns + 1)), CutRows, Columns + 1);
+                Net(mesh, mesh.Points - (CutRows * (LowerColumns + 1)), CutRows, LowerColumns + 1);
             }
             else if (pose is DropletLeafPose q)
             {
-                Rows(mesh, q, up: false, -far);
+                Rows(mesh, q, up: false, -far, t);
             }
         }
 
@@ -193,7 +221,7 @@ namespace Bloomlings.Client.UI.Design
 
         private readonly float[] _lineX = new float[LineSteps + 1], _lineY = new float[LineSteps + 1];
 
-        private void Rows(DropletPassageMesh mesh, in DropletLeafPose pose, bool up, float to)
+        private void Rows(DropletPassageMesh mesh, in DropletLeafPose pose, bool up, float to, float t)
         {
             // The leaf's middle line past both its ends, in the order it leaves the bow's edge.
             int cross = -1;
@@ -201,7 +229,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 float v = -0.3f + (1.6f * (up ? i : LineSteps - i) / LineSteps);
                 (_lineX[i], _lineY[i]) = DropletPassageLeaf.Place(pose, v * DropletPassageLeaf.Length, DropletPassageLeaf.Middle(v));
-                float past = _lineY[i] - Places.Bow(_lineX[i]);
+                float past = _lineY[i] - Edge(_lineX[i], t);
                 if (cross < 0 && i > 0 && (up ? past < 0f : past > 0f))
                 {
                     cross = i;
@@ -213,7 +241,7 @@ namespace Bloomlings.Client.UI.Design
                 return;
             }
 
-            float a = _lineY[cross - 1] - Places.Bow(_lineX[cross - 1]), b = _lineY[cross] - Places.Bow(_lineX[cross]), k = Math.Abs(a - b) < 1e-4f ? 0f : Way.Clamp(a / (a - b));
+            float a = _lineY[cross - 1] - Edge(_lineX[cross - 1], t), b = _lineY[cross] - Edge(_lineX[cross], t), k = Math.Abs(a - b) < 1e-4f ? 0f : Way.Clamp(a / (a - b));
             float x0 = Way.Mix(_lineX[cross - 1], _lineX[cross], k), y0 = Way.Mix(_lineY[cross - 1], _lineY[cross], k), nearest = x0;
             for (int i = cross; i <= LineSteps; i++)
             {
@@ -234,7 +262,7 @@ namespace Bloomlings.Client.UI.Design
                 {
                     float c = column / (float)CutColumns;
                     // The first row runs along the bow, the others less and less so; the upper part's a little under the lower one, whose points stand elsewhere on the bow.
-                    Laid(mesh, Way.Mix(fx, end, c), fy + ((Places.Bow(Way.Mix(x0, to, c)) - y0) * flat) + (up && row == 0 ? 3f * Page.Unit : 0f));
+                    Laid(mesh, Way.Mix(fx, end, c), fy + ((Edge(Way.Mix(x0, to, c), t) - y0) * flat) + (up && row == 0 ? 3f * Page.Unit : 0f));
                 }
             }
 
@@ -247,12 +275,12 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         private float Kept(in DropletLeafPose? pose, float t, float x, float y, bool letters = false)
         {
-            if (t < At.Bow1)
+            if (t < At.Come)
             {
                 return 1f;
             }
 
-            bool upper = letters || y < Places.Bow(x);
+            bool upper = letters || y < Edge(x, t);
             float soft = 24f * Page.Unit;
             if (t < At.Over1)
             {
@@ -266,8 +294,13 @@ namespace Bloomlings.Client.UI.Design
 
         private readonly float[] _swell = new float[6];
 
-        /// <summary>When the next checkpoint answers with its light: once the leaf is past it and the window's drop has popped.</summary>
+        /// <summary>When the next checkpoint answers with its light, and when the next milestone's points begin to count up on the bar: as the leaf has passed them.</summary>
         public float AnswersAt { get; private set; }
+
+        public float CountsAt { get; private set; }
+
+        /// <summary>How much of the next milestone's points stands on the bar.</summary>
+        public float Counted(float t) => Way.Out2(Way.Span(t, CountsAt, 0.28f));
 
         private void Uncover()
         {
@@ -277,7 +310,8 @@ namespace Bloomlings.Client.UI.Design
                 _swell[i] = Math.Min(Bare(lane, Page.Hang + (40f * Page.Unit)) - 0.015f, At.Taps - SwellFor);
             }
 
-            AnswersAt = Math.Max(Bare(Page.Next.CenterX, Page.Next.CenterY) - 0.01f, At.Pop);
+            AnswersAt = Bare(Page.Next.CenterX, Page.Next.CenterY) - 0.01f;
+            CountsAt = Bare(Page.Count, Page.Next.CenterY);
         }
 
         /// <summary>When the leaf's trailing edge is past (x, y) in its first bow or its turn.</summary>
@@ -286,7 +320,7 @@ namespace Bloomlings.Client.UI.Design
             const int steps = 160;
             for (int i = 0; i < steps; i++)
             {
-                float t = Way.Mix(At.Bow1, At.Bow2, i / (steps - 1f));
+                float t = Way.Mix(At.Come, At.Bow2, i / (steps - 1f));
                 if (Leaf.Pose(t) is not DropletLeafPose p)
                 {
                     continue;
@@ -310,7 +344,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How big the drop hanging over <paramref name="lane"/> is: the one that writes is gone from the branch, then all six swell anew as the leaf uncovers them.</summary>
         public float Hanging(int lane, float t)
         {
-            if (t < At.Bow1)
+            if (t < At.Come)
             {
                 return lane == PenLane && t > At.Go - PenSwellFor ? 0f : 1f;
             }
@@ -329,16 +363,16 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A leaf of the field at (x, y) shaking the wet off as the big leaf has passed it (degrees).</summary>
         public float Shake(float x, float y, float t)
         {
-            if (t < At.Bow1)
+            if (t < At.Come)
             {
                 return 0f;
             }
 
-            float across = Way.Clamp(x / Page.Width), at = y < Places.Bow(x) ? Way.Mix(At.Bow1, At.Over1, across) + 0.06f : Way.Mix(At.Bow2, At.Over2, 1f - across) + 0.04f;
+            float across = Way.Clamp(x / Page.Width), at = y < Places.Bow(x) ? Way.Mix(At.Come, At.Over1, across) + 0.06f : Way.Mix(At.Bow2, At.Over2, 1f - across) + 0.04f;
             return Way.Spring(t - at, 17f, 12f, 30f) * (1f - Way.Span(t, At.Taps + 0.08f, 0.2f));
         }
 
-        /// <summary>The page shows down to here under the first bow: nothing below need be drawn (the whole page once the second one is on).</summary>
-        public float ShownTo(float t) => t >= At.Bow1 && t < At.Bow2 ? Math.Min(Page.Height, Places.Bow(0f) + (40f * Page.Unit)) : Page.Height;
+        /// <summary>The page shows down to here under the first bow: nothing below need be drawn (the whole page once the leaf turns to the second one).</summary>
+        public float ShownTo(float t) => t >= At.Come && t < At.Over1 - TurnAhead ? Math.Min(Page.Height, Places.Bow(0f) + (40f * Page.Unit)) : Page.Height;
     }
 }

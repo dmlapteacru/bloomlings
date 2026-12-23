@@ -35,8 +35,9 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// The big wet leaf that wipes the glass: it comes in at the left as the words have been read, is pressed on, swings the upper bow to the
-    /// right about an elbow far below the page, whips round past the edge and swings the lower bow back, its tip bending behind its stem. The
+    /// The big wet leaf that wipes the glass: it comes in at the left as the words have been read and swings the upper bow to the right about an
+    /// elbow far below the page in one go, pressed on as it comes (its shade and its water say so, never a halt); it whips round down the
+    /// page's right edge, half outside, and swings the lower bow back, its tip bending behind its stem. The
     /// line down its middle is where the glass turns clear; the leaf itself hides it.
     /// </summary>
     public sealed class DropletPassageLeaf
@@ -49,7 +50,7 @@ namespace Bloomlings.Client.UI.Design
 
         private readonly DropletPassageTimes _at;
         private readonly DropletPassagePlaces _places;
-        private readonly float _come, _press, _over, _back, _gone;
+        private readonly float _come, _over, _back, _gone;
 
         public DropletPassageLeaf(DropletPassageTimes at, DropletPassagePlaces places)
         {
@@ -59,9 +60,8 @@ namespace Bloomlings.Client.UI.Design
             float First(float x) => (float)Math.Atan2(x - (w / 2f), places.Elbow1Y - y1);
             float Second(float x) => (float)Math.Atan2(x - (w / 2f), places.Elbow2Y - y2);
             _come = First((-h1 * 1.12f) - (40f * u));
-            _press = First(34f * u);
-            _over = First(w + (h1 * 0.62f));
-            _back = Second(w + (h2 * 0.66f));
+            _over = First(w + (h1 * 0.56f));
+            _back = Second(w + (h2 * 0.42f));
             _gone = Second(-h2 * 1.15f);
         }
 
@@ -86,29 +86,23 @@ namespace Bloomlings.Client.UI.Design
 
         private DropletLeafPose Base(float t)
         {
-            const float settle = 0.010f;
-            if (t < _at.Bow1)
-            {
-                float v = DropletPassage.Span(t, _at.Come, _at.Press - _at.Come), down = DropletPassage.Smooth(v);
-                return Swung(1, DropletPassage.Mix(_come, _press, DropletPassage.Out2(v)) - (settle * DropletPassage.Smooth(DropletPassage.Span(t, _at.Press, _at.Bow1 - _at.Press))), 1f + (0.05f * (1f - down)), 1f - down);
-            }
-
             if (t < _at.Over1)
             {
-                float v = DropletPassage.Span(t, _at.Bow1, _at.Over1 - _at.Bow1);
-                return Swung(1, DropletPassage.Mix(_press - settle, _over, (0.42f * v * v) + (0.58f * DropletPassage.Pow(v, 1.35f))), 1f, 0f);
+                // One curve from outside the page to past its other edge: a little slower as it is pressed on, never under two thirds of its fastest.
+                float v = DropletPassage.Span(t, _at.Come, _at.Over1 - _at.Come), up = 1f - DropletPassage.Smooth(DropletPassage.Clamp(v * 3f));
+                return Swung(1, DropletPassage.Mix(_come, _over, v + (0.17f * DropletPassage.Sin(2f * DropletPassage.Pi * v) / (2f * DropletPassage.Pi))), 1f + (0.05f * up), up);
             }
 
             if (t < _at.Bow2)
             {
-                // The turn past the page's right edge.
+                // The turn at the page's right edge: down along it, half outside.
                 float v = DropletPassage.Smooth(DropletPassage.Span(t, _at.Over1, _at.Bow2 - _at.Over1)), outside = DropletPassage.Sin(DropletPassage.Pi * v);
                 DropletLeafPose a = Swung(1, _over, 1f, 0f), b = Swung(2, _back, 1f, 0f);
-                return new DropletLeafPose(DropletPassage.Mix(a.X, b.X, v) + (330f * _places.Unit * outside), DropletPassage.Mix(a.Y, b.Y, v), DropletPassage.Mix(_over, _back, v), DropletPassage.Mix(a.Size, b.Size, v), 0.5f * outside, 0f);
+                return new DropletLeafPose(DropletPassage.Mix(a.X, b.X, v) + (80f * _places.Unit * outside), DropletPassage.Mix(a.Y, b.Y, v), DropletPassage.Mix(_over, _back, v), DropletPassage.Mix(a.Size, b.Size, v), 0.5f * outside, 0f);
             }
 
             float s = DropletPassage.Span(t, _at.Bow2, _at.Over2 - _at.Bow2);
-            return Swung(2, DropletPassage.Mix(_back, _gone, (0.30f * DropletPassage.Smooth(s)) + (0.70f * s)), 1f, 0f);
+            return Swung(2, DropletPassage.Mix(_back, _gone, (0.12f * DropletPassage.Smooth(s)) + (0.88f * s)), 1f, 0f);
         }
 
         private DropletLeafPose Swung(int bow, float angle, float grown, float lift)
@@ -129,6 +123,43 @@ namespace Bloomlings.Client.UI.Design
         {
             float rx = x - p.X, ry = y - p.Y, v = ((rx * p.AlongX) - (ry * p.AlongY)) / p.Size / Length;
             return ((((rx * p.AlongY) + (ry * p.AlongX)) / p.Size) - Middle(v) - (p.Bend * DropletPassage.Pow(v, 2.1f))) * p.Size;
+        }
+
+        /// <summary>
+        /// Where a straight cut down from <paramref name="top"/> to <paramref name="bottom"/> stays under the leaf: across the surface, midway between
+        /// the leaf's two edges over that height (what the leaf wipes away and cannot be cut along its middle line is cut there, unseen).
+        /// </summary>
+        public static float Cut(in DropletLeafPose p, float top, float bottom)
+        {
+            const int steps = 32;
+            float left = float.MinValue, right = float.MaxValue;
+            for (int side = 0; side < 2; side++)
+            {
+                (float x0, float y0) = Place(p, 0f, Edge(0f, side == 1));
+                for (int i = 1; i <= steps; i++)
+                {
+                    float v = i / (float)steps;
+                    (float x1, float y1) = Place(p, v * Length, Edge(v, side == 1));
+                    if (Math.Max(y0, y1) >= top && Math.Min(y0, y1) <= bottom)
+                    {
+                        // The part of this bit of the edge that is within the height.
+                        float a = Math.Abs(y1 - y0) < 1e-4f ? 0f : DropletPassage.Clamp((bottom - y0) / (y1 - y0)), b = Math.Abs(y1 - y0) < 1e-4f ? 1f : DropletPassage.Clamp((top - y0) / (y1 - y0));
+                        float xa = DropletPassage.Mix(x0, x1, a), xb = DropletPassage.Mix(x0, x1, b);
+                        if (side == 0)
+                        {
+                            left = Math.Max(left, Math.Max(xa, xb));
+                        }
+                        else
+                        {
+                            right = Math.Min(right, Math.Min(xa, xb));
+                        }
+                    }
+
+                    (x0, y0) = (x1, y1);
+                }
+            }
+
+            return left > float.MinValue && right < float.MaxValue ? (left + right) / 2f : p.X;
         }
 
         /// <summary>The leaf's left or right edge, and its middle line, <paramref name="v"/> (0 to 1) along it: across from its picture's middle (its own units).</summary>

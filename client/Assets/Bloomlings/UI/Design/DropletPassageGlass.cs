@@ -254,7 +254,7 @@ namespace Bloomlings.Client.UI.Design
                 DropletGlyph glyph = Writing.Glyphs[i];
                 if (t >= DoneAt(i) + 0.07f)
                 {
-                    int across = t < At.Bow1 ? 1 : 4, down = t < At.Bow1 ? 1 : 5, first = mesh.Points;
+                    int across = t < At.Come ? 1 : 4, down = t < At.Come ? 1 : 5, first = mesh.Points;
                     float left = LetterX(Writing.Lefts[i] + glyph.AtX), top = LetterY(glyph.AtY);
                     if (t >= At.Over1)
                     {

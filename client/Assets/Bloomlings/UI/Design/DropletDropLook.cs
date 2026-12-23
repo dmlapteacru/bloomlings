@@ -310,7 +310,7 @@ namespace Bloomlings.Client.UI.Design
         /// After a drop sinks: its "+N" pops over its pot, then flies as a drop into the bar's fill end, splashes there, and the
         /// bar and its count fill with its points.
         /// </summary>
-        public const float PopSeconds = 0.32f, FlySeconds = 0.72f, CountSeconds = 0.45f, SplashSeconds = 0.42f;
+        public const float PopSeconds = 0.32f, FlySeconds = 0.72f, CountSeconds = 0.45f, SplashSeconds = 0.30f;
 
         /// <summary>When the flying "+N" reaches the bar, after its drop sank.</summary>
         public static float ArriveAfter => PopSeconds + FlySeconds;
@@ -360,7 +360,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The share of a drop's points counted on the bar <paramref name="since"/> it sank (0 until its "+N" arrives, 1 once counted).</summary>
         public static float Counted(float since) => Math.Max(0f, Math.Min(1f, (since - ArriveAfter) / CountSeconds));
 
-        /// <summary>The splash at the bar where the "+N" arrives <paramref name="since"/> its drop sank: a ring's growth (0–1) and alpha.</summary>
+        /// <summary>The splash at the bar where the "+N" arrives <paramref name="since"/> its drop sank: how far it is (0–1) and its light's alpha. It is over before the fill has come to a checkpoint.</summary>
         public static (float Grow, float Alpha) Splash(float since)
         {
             float t = (since - ArriveAfter) / SplashSeconds;
@@ -370,6 +370,22 @@ namespace Bloomlings.Client.UI.Design
             }
 
             return (t, 1f - t);
+        }
+
+        /// <summary>How many small drops spring up off the bar where the points land.</summary>
+        public const int BarDrops = 7;
+
+        /// <summary>
+        /// Drop <paramref name="k"/> (0 to <see cref="BarDrops"/> − 1) of that splash, <paramref name="grow"/> of its time on: a low fan up and out of the
+        /// place the points landed on, its offset and height (shares of the flying drop's height), its turn (degrees, its tip trailing) and alpha.
+        /// </summary>
+        public static (float Dx, float Dy, float Size, float Turn, float Alpha) BarSpray(int k, float grow)
+        {
+            float side = (k / (float)(BarDrops - 1)) - 0.5f, angle = side * 2.3f, speed = 1.25f + (0.45f * (((k * 5) + 2) % 4) / 3f);
+            const float gravity = 2.1f;
+            float vx = (float)Math.Sin(angle) * speed, vy = -(float)Math.Cos(angle) * speed;
+            return ((vx * grow) + (side * 0.25f), (vy * grow) + (0.5f * gravity * grow * grow), (0.32f + (0.07f * ((k * 2) % 3))) * (1f - (0.45f * grow)),
+                (float)(Math.Atan2(-vx, vy + (gravity * grow)) * 180.0 / Math.PI), grow < 0.55f ? 1f : 1f - ((grow - 0.55f) / 0.45f));
         }
 
         /// <summary>A sideways shake <paramref name="since"/> a refused tap (a share of the box's width).</summary>

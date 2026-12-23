@@ -96,7 +96,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Takes(p, r.Info) && Takes(p, r.Close), "but the header");
             });
 
-            yield return new Fixture(407, "droplet-passage-writing", "The check has come, the plaque says Stage 2/6 with the next 100 points on the bar in the last clear place; the glass misted over round it, the garden's colours through it, and a drop from the branch writing \"Stage 2\" on it", (p, data) =>
+            yield return new Fixture(407, "droplet-passage-writing", "The check has come, the plaque says Stage 2/6 in the last clear place, no points on the bar until the glass is wiped; the glass misted over round it, the garden's colours through it, and a drop from the branch writing \"Stage 2\" on it", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 DropletDropSession s = app.Droplet;
@@ -106,10 +106,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(s.ReachedOnBar(app.Now) && Of(p, DropletBoard.Rewards[0]) == 1, "landed: the checkpoint reached, its count gone (a pot's 50 stays)");
                 p.Slots.Clear();
                 ToDropletPassage(app, p, at.Write + 0.30f);
-                Expect(p.Slots.Contains("ui.minigame.droplet.passage.writing") && Shows(p, SlingshotPhysicsScreen.StageText(1, DropletBoard.Milestones.Count)) && Shows(p, PlaytestText.F("minigame.droplet.left", DropletBoard.Milestones[1] - s.Game.Points)), "the writing, Stage 2/6 and what is left to the next milestone");
+                Expect(p.Slots.Contains("ui.minigame.droplet.passage.writing") && Shows(p, SlingshotPhysicsScreen.StageText(1, DropletBoard.Milestones.Count)) && !Shows(p, PlaytestText.F("minigame.droplet.left", 0)) && !Shows(p, PlaytestText.F("minigame.droplet.left", DropletBoard.Milestones[1] - s.Game.Points)), "the writing, Stage 2/6 and no points");
             });
 
-            yield return new Fixture(408, "droplet-passage-window", "The words read, standing still for 0.8 s: \"Stage 2\" on the misted glass, \"Next reward\" and the reward with its count in the clear window a drop opened; drops running down by the edges; the page not drawn under it, the info button working", (p, data) =>
+            yield return new Fixture(408, "droplet-passage-window", "The words read, standing still: \"Stage 2\" on the misted glass, \"Next reward\" and the reward with its count in the clear window a drop opened; drops running down by the edges; the page not drawn under it, the info button working", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 DropletDropSession s = app.Droplet;
@@ -126,19 +126,21 @@ namespace Bloomlings.Playtest.Preview
                 Expect(at.Taps - DropletPassageTimes.Hold <= 2.5f, "the next drop at most 2.5 s after the first motion");
             });
 
-            yield return new Fixture(409, "droplet-passage-wipe", "The big wet leaf pressed on the glass wipes the upper bow: clear garden behind it, water before its edge, new drops swelling on the branch; the window has closed to a drop, about to pop", (p, data) =>
+            yield return new Fixture(409, "droplet-passage-wipe", "The big wet leaf pressed on the glass wipes the upper bow, the words with it: clear garden behind it, water before its edge, new drops swelling on the branch; the window with its reward stands whole under the bow", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 DropletDropSession s = app.Droplet;
                 BringMilestone(app, p, 0);
                 DropletPassageTimes at = s.PassageTimes(0);
-                ToDropletPassage(app, p, at.Bow1 - 0.05f);
+                ToDropletPassage(app, p, at.Come - 0.05f);
+                Expect(DropletDropScreen.PointsLeft(s, app.Now) == 0, "no point of the next milestone under the glass");
                 p.Slots.Clear();
-                ToDropletPassage(app, p, at.Bow1 + 0.12f);
-                Expect(p.Slots.Contains("ui.minigame.droplet.passage.leaf") && p.Slots.Contains("ui.minigame.droplet.branch") && !Shows(p, PlaytestText.T("minigame.next_reward")), "the leaf, the page behind it, the words gone before it reaches them");
+                ToDropletPassage(app, p, at.Come + 0.12f);
+                Expect(p.Slots.Contains("ui.minigame.droplet.passage.leaf") && p.Slots.Contains("ui.minigame.droplet.branch"), "the leaf, the page behind it");
+                Expect(p.Slots.Contains("ui.minigame.droplet.passage.window") && Of(p, DropletBoard.Rewards[1]) == 2, "the window whole with its reward, and the reward in its checkpoint");
             });
 
-            yield return new Fixture(436, "droplet-passage-back", "The second bow: the leaf comes back over the lower half, six drops nearly full on the branch, the next checkpoint answering with a soft light where the reward waits (no check)", (p, data) =>
+            yield return new Fixture(436, "droplet-passage-back", "The second bow: the leaf comes back over the lower half and wipes the window with its reward away, six drops nearly full on the branch, the next 100 points counting up on the bar, the next checkpoint answering with a soft light where the reward waits (no check)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 DropletDropSession s = app.Droplet;
@@ -148,10 +150,13 @@ namespace Bloomlings.Playtest.Preview
                 ToDropletPassage(app, p, at.Bow2 + 0.09f);
                 Expect(Shows(p, SlingshotPhysicsScreen.CountText(DropletBoard.Rewards[1])) && DropletDropScreen.BarState(s, app.Now).Reached == 1, "the next reward waits in its checkpoint");
                 Expect(!Takes(p, r.StartHits[3]), "no drop falls yet");
+                int shown = DropletDropScreen.PointsLeft(s, app.Now), all = DropletBoard.Milestones[1] - s.Game.Points;
+                Expect(shown > 0 && shown <= all, "the next milestone's points count up behind the leaf (" + shown + " of " + all + ")");
                 using SKImage frame = p.Snapshot();
                 using SKBitmap picture = SKBitmap.FromImage(frame);
                 ToDropletPassage(app, p, at.Taps + 0.01f);
                 Expect(Takes(p, r.StartHits[3]) && Takes(p, r.Drops) && Takes(p, BarHit(r)), "everything takes taps once the glass is clean");
+                Expect(DropletDropScreen.PointsLeft(s, app.Now) == all, "all of them on the bar by then");
                 int before = s.Game.Runs.Count;
                 s.Game.AddDrops(1);
                 Tap(p, r.StartHits[3]);
@@ -169,14 +174,17 @@ namespace Bloomlings.Playtest.Preview
                 DropletPassageTimes at = s.PassageTimes(0);
                 ToDropletPassage(app, p, at.First - 0.04f);
                 Expect(Shows(p, SlingshotPhysicsScreen.CountText(s.RewardsOf(0)[0])) && Shows(p, SlingshotPhysicsScreen.CountText(s.RewardsOf(0)[1])), "two of the three in the air with their counts");
+                string More(int n) => PlaytestText.F("minigame.reward.more", n);
                 ToDropletPassage(app, p, at.First + 0.02f);
-                Expect(!s.ReachedOnBar(app.Now), "the first one landed, the checkpoint waits for the last");
+                Expect(!s.ReachedOnBar(app.Now) && Shows(p, More(2)), "the first one landed, two more to come, the checkpoint waits for the last");
+                ToDropletPassage(app, p, at.First + DropletPassageTimes.Gap + 0.02f);
+                Expect(!s.ReachedOnBar(app.Now) && Shows(p, More(1)) && !Shows(p, More(2)), "the second one landed, one more");
                 ToDropletPassage(app, p, at.Land + 0.02f);
                 Expect(s.ReachedOnBar(app.Now), "reached as the last lands");
                 p.Slots.Clear();
                 ToDropletPassage(app, p, at.Written + 0.45f);
-                Expect(s.RewardsOf(1).All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))), "all five with their counts");
-                Expect(at.Taps - DropletPassageTimes.Hold <= 2.5f, "and the next drop as soon");
+                Expect(Shows(p, PlaytestText.T("minigame.passage.next_rewards")) && s.RewardsOf(1).All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))), "\"Next rewards\", all five with their counts");
+                Expect(at.Taps - DropletPassageTimes.Hold <= 2.5f + (3f * DropletPassageTimes.RestMore), "and the next drop as soon, 0.1 s later for each beyond the second");
             });
 
             yield return new Fixture(438, "droplet-passage-last", "The way into the last stage: \"Stage 6\" and the closed chest in the window; and the last milestone reached plays no passage", (p, data) =>
@@ -204,7 +212,7 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 s.Sync(app.Now);
-                Run(app, p, DropletDropLook.CreditedAfter + 0.5f);
+                Run(app, p, DropletDropLook.CreditedAfter + DropletDropLook.ReachedDelay + 0.2f);
                 Expect(s.Passage(app.Now) < 0f && s.PassageFrom == 4 && s.Acknowledged == 5 && s.Chest.Runs(app.Now), "no passage after the last milestone: its chest opens");
                 p.Canvas.DrawBitmap(picture, 0f, 0f);
             });
@@ -264,7 +272,29 @@ namespace Bloomlings.Playtest.Preview
                     other.PassageSounds(now, 0.25f, heard.Add);
                 }
 
-                Expect(other.Acknowledged == 3 && heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Tap, SoundCue.Clear, SoundCue.Clear }), "the landing, the drop on the glass, the window, its last drop");
+                Expect(other.Acknowledged == 3 && heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Tap, SoundCue.Clear }), "the landing, the drop on the glass, the window");
+
+                // The explainer opened with the deciding drop in the air and closed four seconds later: the passage begins then, from its beginning.
+                var waits = new DropletDropSession();
+                heard.Clear();
+                waits.Game.AddDrops(60);
+                while (waits.Game.Points < DropletBoard.Milestones[0])
+                {
+                    waits.Game.Drip(3);
+                }
+
+                waits.Sync(0f);
+                float reached = -1f;
+                for (float now = 0f; now < 12f; now += 1f / 60f)
+                {
+                    reached = reached < 0f && waits.ShownStage(now) > 0 ? now : reached;
+                    bool covered = reached < 0f || now < reached + 4f;
+                    waits.Pass(now, covered);
+                    waits.PassageSounds(now, 0.25f, heard.Add);
+                    Expect(!covered || (waits.PassageFrom < 0 && heard.Count == 0), "no passage and no sound under the explainer");
+                }
+
+                Expect(waits.Acknowledged == 1 && waits.PassageAt - reached >= 4f && waits.PassageAt - reached < 4.2f && heard.Count == 3, "it began as the explainer had gone, all of it, with its sounds");
 
                 // So many drops in the air that they bring all the rest: a passage each, in order, and the last chest's show only after them.
                 while (other.Game.Points < DropletBoard.Milestones[5])
@@ -291,6 +321,10 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 Expect(left.SequenceEqual(new[] { 3, 4 }) && !early && over >= 0f && over < 0.1f && other.Acknowledged == 5, "two passages, then the last chest's show from its beginning, never over the glass");
+                other.Game.AddDrops(9);
+                int drops = other.Game.Drops;
+                other.Restart(96f);
+                Expect(other.Game.Drops == drops && other.Game.Points == 0 && other.Acknowledged == 0 && other.PassageFrom < 0, "Play again: a new round with the drops left of this one");
             });
         }
 
@@ -298,7 +332,7 @@ namespace Bloomlings.Playtest.Preview
         /// The passage between two of Droplet Drop's milestones on film (<c>--droplet-passage &lt;out dir&gt; [milestone [rewards]]</c>; the owner's word
         /// of 2026-12-23): milestone 1 (or the one named, 1 to 5) brought on a 1080 px phone, then the page from the milestone reached until
         /// everything rests, 60 frames a second at half size (<c>NNNN.png</c>, frame n at n / 60 s of the passage); with <paramref name="rewards"/>
-        /// every milestone gives that many made-up rewards, long counts and a chest among them. It prints how long the page took to draw.
+        /// every milestone gives that many made-up rewards, two lists of them in turn, long counts and a chest among them. It prints how long the page took to draw.
         /// </summary>
         public static void DropletPassageFilm(ContentSet content, string folder, int milestone, int rewards = 0)
         {
@@ -329,9 +363,14 @@ namespace Bloomlings.Playtest.Preview
             DropletDropSession s = app.Droplet;
             if (rewards > 0)
             {
-                SlingshotStage chest = SlingshotStage.Of(SlingshotRewardKind.Chest, 300), some = SlingshotStage.Of(SlingshotRewardKind.Coins, 1000)
-                    .And(new[] { SlingshotStage.Of(SlingshotRewardKind.Booster, 10, "shuffle"), SlingshotStage.Of(SlingshotRewardKind.CoinRush, 120), SlingshotStage.Of(SlingshotRewardKind.Booster, 3, "extra_slot"), chest }.Take(rewards - 1).ToArray());
-                s.Checkpoints = new SlingshotPhysicsCheckpoints(DropletBoard.Milestones.Select((_, k) => k + 1 < DropletBoard.Milestones.Count ? some : chest).ToArray());
+                // Two lists in turn, so that what comes next is never what was just won.
+                SlingshotStage chest = SlingshotStage.Of(SlingshotRewardKind.Chest, 300);
+                SlingshotStage[] some =
+                {
+                    SlingshotStage.Of(SlingshotRewardKind.Coins, 1000).And(new[] { SlingshotStage.Of(SlingshotRewardKind.Booster, 10, "shuffle"), SlingshotStage.Of(SlingshotRewardKind.CoinRush, 120), SlingshotStage.Of(SlingshotRewardKind.Booster, 3, "extra_slot"), chest }.Take(rewards - 1).ToArray()),
+                    SlingshotStage.Of(SlingshotRewardKind.Booster, 2, "bloom_burst").And(new[] { SlingshotStage.Of(SlingshotRewardKind.Coins, 2500), SlingshotStage.Of(SlingshotRewardKind.Booster, 5, "return"), SlingshotStage.Of(SlingshotRewardKind.CoinRush, 30), SlingshotStage.Of(SlingshotRewardKind.Booster, 1, "shuffle") }.Take(rewards - 1).ToArray()),
+                };
+                s.Checkpoints = new SlingshotPhysicsCheckpoints(DropletBoard.Milestones.Select((_, k) => k + 1 < DropletBoard.Milestones.Count ? some[(k + 1) % 2] : chest).ToArray());
             }
 
             for (int k = 0; k < milestone - 1; k++)

@@ -1838,12 +1838,12 @@ namespace Bloomlings.Playtest.Droid
                     }
                     else if (name.StartsWith(IconPrefix, StringComparison.Ordinal) || name.StartsWith(AvatarPrefix, StringComparison.Ordinal) || name.StartsWith(SlingshotPrefix, StringComparison.Ordinal)
                         || name == SprigGardenScreen.DigSheet || name == SprigGardenScreen.Gems || name == SprigGardenScreen.PassageSheet || name == SprigGardenScreen.PassageRing || name == SprigGardenScreen.ShovelPicture || name == SprigGardenScreen.Tile
-                        || name == DropletDropScreen.PassageSheet || name == DropletDropScreen.PassageLeaf || ChestOpeningView.Shrinks(name))
+                        || name == DropletDropScreen.PassageSheet || name == DropletDropScreen.PassageLeaf || name.StartsWith("shop/boost-", StringComparison.Ordinal) || ChestOpeningView.Shrinks(name))
                     {
                         // The owner's icons are drawn far below their size (a 512 px icon on a 60 px tile), and so are
                         // the avatars in the edit card's grid, the jar's labels and lids on Slingshot+'s volumes and
-                        // Sprig's Garden's trowel, clods and crumbs, turning as they fly, Droplet Drop's beads and big leaf, and the last
-                        // chests, small on their bars, with the coins and the little things flying out of them: mipmaps keep them smooth.
+                        // Sprig's Garden's trowel, clods and crumbs, turning as they fly, Droplet Drop's beads and big leaf, the boosters' icons on the bars and in
+                        // flight, and the last chests, small on their bars, with the coins and the little things flying out of them: mipmaps keep them smooth.
                         bitmap.HasMipMap = true;
                     }
                 }
