@@ -131,7 +131,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             new GardenStage(7, 5, new[] { GardenShapeKind.J, GardenShapeKind.S, GardenShapeKind.T }, 37u, Reward(SlingshotRewardKind.Coins, 100)),
             new GardenStage(7, 6, new[] { GardenShapeKind.L, GardenShapeKind.T, GardenShapeKind.O, GardenShapeKind.S }, 41u, Reward(SlingshotRewardKind.Booster, 1, "extra_slot")),
             new GardenStage(6, 8, new[] { GardenShapeKind.I, GardenShapeKind.J, GardenShapeKind.Z, GardenShapeKind.O, GardenShapeKind.T }, 53u, Reward(SlingshotRewardKind.CoinRush, 60)),
-            new GardenStage(8, 8, new[] { GardenShapeKind.I, GardenShapeKind.L, GardenShapeKind.J, GardenShapeKind.T, GardenShapeKind.S, GardenShapeKind.Z }, 67u, Reward(SlingshotRewardKind.Chest, 300)),
+            new GardenStage(8, 8, new[] { GardenShapeKind.I, GardenShapeKind.L, GardenShapeKind.J, GardenShapeKind.T, GardenShapeKind.S, GardenShapeKind.Z }, 67u, Reward(SlingshotRewardKind.Chest, 300).And(Reward(SlingshotRewardKind.Booster, 1, "shuffle"), Reward(SlingshotRewardKind.Booster, 1, "extra_slot"))),
         };
 
         /// <summary>The rewards of the gardens, in order (the progress bar's checkpoints).</summary>

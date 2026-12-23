@@ -138,28 +138,105 @@ namespace Bloomlings.Client.Meta.MiniGames
         Chest,
     }
 
-    /// <summary>One stage: its two shelves' columns (bottom first, <c>g</c> glass, <c>c</c> clay, <c>w</c> crate) and its reward.</summary>
+    /// <summary>
+    /// One stage: its two shelves' columns (bottom first, <c>g</c> glass, <c>c</c> clay, <c>w</c> crate) and its rewards. The other mini-games
+    /// take it as their stages' rewards too, without shelves (<see cref="Of"/>). A stage gives one reward or more, up to <see cref="Most"/>
+    /// (the owner's word of 2026-12-23: the kinds, the amounts, how many rewards a stage gives and how many stages there are can be changed
+    /// freely): <see cref="Reward"/>, <see cref="Amount"/> and <see cref="Booster"/> are its first, <see cref="And"/> adds more, and every
+    /// screen reads them from here alone: <see cref="All"/>, or <see cref="Contents"/> where a chest is opened.
+    /// </summary>
     public sealed class SlingshotStage
     {
+        /// <summary>The most rewards a stage gives, a chest's contents too.</summary>
+        public const int Most = 5;
+
         public SlingshotStage(string[] upper, string[] lower, SlingshotRewardKind reward, int amount, string? booster = null)
+            : this(upper, lower, reward, amount, booster, Array.Empty<SlingshotStage>())
+        {
+        }
+
+        private SlingshotStage(string[] upper, string[] lower, SlingshotRewardKind reward, int amount, string? booster, SlingshotStage[] more)
         {
             Upper = upper;
             Lower = lower;
             Reward = reward;
             Amount = amount;
             Booster = booster;
+            More = more;
+
+            // A chest is one thing until it is opened: what is added to it lies in it, after its coins.
+            var all = new List<SlingshotStage> { this };
+            var held = new List<SlingshotStage>();
+            if (reward == SlingshotRewardKind.Chest)
+            {
+                if (amount > 0)
+                {
+                    held.Add(Of(SlingshotRewardKind.Coins, amount));
+                }
+            }
+            else
+            {
+                all.AddRange(more);
+                held.Add(this);
+            }
+
+            foreach (SlingshotStage one in more)
+            {
+                if (one.Reward == SlingshotRewardKind.Chest)
+                {
+                    held.AddRange(one.Contents);
+                }
+                else
+                {
+                    held.Add(one);
+                }
+            }
+
+            if (Math.Max(all.Count, held.Count) > Most)
+            {
+                throw new ArgumentException("A stage gives at most " + Most + " rewards.", nameof(more));
+            }
+
+            All = all;
+            Contents = held;
+        }
+
+        /// <summary>A reward alone, without shelves.</summary>
+        public static SlingshotStage Of(SlingshotRewardKind reward, int amount, string? booster = null) =>
+            new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), reward, amount, booster);
+
+        /// <summary>The same stage giving the rewards of <paramref name="more"/> too, after its own; a chest holds them.</summary>
+        public SlingshotStage And(params SlingshotStage[] more)
+        {
+            var added = new List<SlingshotStage>(More);
+            foreach (SlingshotStage stage in more)
+            {
+                added.AddRange(stage.All);
+            }
+
+            return new SlingshotStage(Upper, Lower, Reward, Amount, Booster, added.ToArray());
         }
 
         public string[] Upper { get; }
 
         public string[] Lower { get; }
 
+        /// <summary>The first reward: the one a progress bar shows with its amount.</summary>
         public SlingshotRewardKind Reward { get; }
 
         public int Amount { get; }
 
         /// <summary>The booster's id for a booster reward (<c>shuffle</c>, <c>extra_slot</c>, …).</summary>
         public string? Booster { get; }
+
+        /// <summary>What was added to the first reward (<see cref="And"/>).</summary>
+        private IReadOnlyList<SlingshotStage> More { get; }
+
+        /// <summary>The rewards the stage gives, this first one, then the more; a chest is one, whatever it holds. The same list every time.</summary>
+        public IReadOnlyList<SlingshotStage> All { get; }
+
+        /// <summary>What the player gets: a chest's contents (its coins, then what was added to it), or <see cref="All"/> as it is.</summary>
+        public IReadOnlyList<SlingshotStage> Contents { get; }
     }
 
     /// <summary>
@@ -189,7 +266,8 @@ namespace Bloomlings.Client.Meta.MiniGames
             new SlingshotStage(new[] { "", "cc", "", "", "gg", "" }, new[] { "gcc", "", "ggg", "gc", "", "ggc" }, SlingshotRewardKind.Coins, 100),
             new SlingshotStage(new[] { "w", "", "gg", "", "wg", "" }, new[] { "gwg", "ggg", "", "wgg", "gg", "g" }, SlingshotRewardKind.Booster, 1, "extra_slot"),
             new SlingshotStage(new[] { "gg", "c", "", "gcg", "", "gw" }, new[] { "ggg", "", "gwgg", "c", "gcc", "gg" }, SlingshotRewardKind.CoinRush, 60),
-            new SlingshotStage(new[] { "ggg", "", "wgg", "", "cg", "g" }, new[] { "gcgg", "gw", "ggg", "ggcg", "", "gwg" }, SlingshotRewardKind.Chest, 300),
+            new SlingshotStage(new[] { "ggg", "", "wgg", "", "cg", "g" }, new[] { "gcgg", "gw", "ggg", "ggcg", "", "gwg" }, SlingshotRewardKind.Chest, 300)
+                .And(SlingshotStage.Of(SlingshotRewardKind.Booster, 1, "shuffle"), SlingshotStage.Of(SlingshotRewardKind.Booster, 1, "extra_slot")),
         };
 
         private readonly List<ShelfItem>[,] _columns = new List<ShelfItem>[Shelves, Columns];

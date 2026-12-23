@@ -13,7 +13,7 @@ namespace Bloomlings.Playtest.Preview
     /// over the page, with every stage from the first at the bottom to the chest at the top; the garden two stages in, the
     /// fill climbing on opening, the nectar fresh, the drip with its points a stage, Slingshot+'s, every stage done, and the
     /// list scrolled up to the chest and back; since his word of 2026-12-21 Butterfly Catch's three meadows and Flower Pop's three
-    /// chests (537, 538).
+    /// chests (537, 538); 546 and 539 a bar and its popup with other data, eight stages of one to five rewards (his word of 2026-12-23).
     /// </summary>
     public static partial class Fixtures
     {
@@ -106,8 +106,10 @@ namespace Bloomlings.Playtest.Preview
                     BloomRowState state = MiniGameStagesLook.State(i, reached);
                     done |= state == BloomRowState.Claimed;
                     later |= state == BloomRowState.Later;
-                    string amount = view.Rows[i].Rewards[0].Count;
-                    Expect(state == BloomRowState.Claimed || Shows(p, amount), "stage " + (i + 1) + "'s reward: " + amount);
+                    foreach (RewardCards.Item item in view.Rows[i].Rewards)
+                    {
+                        Expect(state == BloomRowState.Claimed || Shows(p, item.Count), "stage " + (i + 1) + "'s reward: " + item.Count);
+                    }
                 }
 
                 Expect(shown >= 3, "at least three whole cards in view (" + shown + ")");
@@ -299,6 +301,67 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.StagesGame == MiniGameKind.FlowerPop, "Flower Pop's stages");
                 ExpectThree(app, p, "minigame.flowerpop.title", 1, 3, 6);
                 TapBar(app, p, track, 1.4f);
+            });
+
+            // Slingshot+ with other data (the owner's word of 2026-12-23: the kinds of rewards, their amounts, how many a stage gives and how many
+            // stages there are can be changed freely): eight tables giving one to five rewards of every kind, a chest among them.
+            SlingshotStage[] Mixed()
+            {
+                SlingshotStage[] g = ChestGifts(5);
+                SlingshotStage chest = SlingshotStage.Of(SlingshotRewardKind.Chest, 200).And(g[1]);
+                return new[] { g[0].And(g[1], g[2]), g[2].And(g[4]), g[1], g[0].And(g[1], g[2], g[3], g[4]), chest, g[3].And(g[2], g[1], g[4]), g[4], g[0].And(g[1], g[3], g[2]) };
+            }
+
+            SlingshotRegions Tables(DesignApp app, SkiaPainter p, int stage)
+            {
+                app.SlingshotPhysics.Show(stage, Mixed().Select(reward => new PhysicsStage(PhysicsItems.Stages[0].Pieces, reward, PhysicsItems.Stages[0].Boards)).ToArray());
+                Run(app, p, 2.5f);
+                return SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
+            }
+
+            yield return new Fixture(546, "bar-any-rewards", "Slingshot+'s bar with other data, eight tables giving one to five rewards of every kind: each checkpoint shows its first reward with its count and, where there are more, how many (\"+2\", \"+4\") on a small purple pill clear of the count", (p, data) =>
+            {
+                DesignApp app = Open(p, data, "minigame:slingshot", Overlay.MiniGamePhysics);
+                Tables(app, p, 0);
+                Expect(Shows(p, SlingshotPhysicsScreen.StageText(0, 8)), "Stage 1/8");
+                SlingshotStage[] mixed = Mixed();
+                foreach (int stage in new[] { 2, 3, 5, 0 })
+                {
+                    SlingshotRegions r = Tables(app, p, stage);
+                    p.Texts.Clear();
+                    Run(app, p, 0.05f);
+                    foreach (int k in stage == 0 ? new[] { 0, 1 } : new[] { stage })
+                    {
+                        SlingshotStage reward = mixed[k];
+                        Box? Text(string words) => p.Texts.Where(t => t.Text == words && t.Box.Bottom < r.Timer.Bottom).Select(t => (Box?)t.Box).FirstOrDefault();
+                        Box? count = Text(SlingshotPhysicsScreen.CountText(reward)), more = Text(PlaytestText.F("minigame.reward.more", reward.All.Count - 1));
+                        Expect(count != null, "table " + (k + 1) + "'s first reward's count");
+                        Expect((more != null) == (reward.All.Count > 1), "table " + (k + 1) + ": how many more it gives");
+                        Expect(count is not Box c || more is not Box m || c.Right <= m.Left || m.Bottom <= c.Top, "table " + (k + 1) + ": its \"+" + (reward.All.Count - 1) + "\" clear of its count");
+                    }
+                }
+            });
+
+            yield return new Fixture(539, "stages-any-rewards", "The stages popup of the same eight tables: every reward of each on its card, one big, two and three side by side, four and five in two rows, a chest's by what it holds", (p, data) =>
+            {
+                DesignApp app = Open(p, data, "minigame:slingshot", Overlay.MiniGamePhysics);
+                TapBar(app, p, Tables(app, p, 3).Bar, 1.4f);
+                SlingshotStage[] mixed = Mixed();
+                MiniGameStagesView view = MiniGameStagesCard.View(p, app, app.StagesGame, app.Now);
+                Expect(view.Rows.Select(row => row.Rewards.Count).SequenceEqual(new[] { 3, 2, 1, 5, 2, 4, 1, 4 }), "a card for each of the eight tables with all its rewards");
+                BloomRewardsRegions r = MiniGameStagesCard.Regions(p, app, 8, 3, 10f);
+                for (int i = 3; i < 8; i++)
+                {
+                    if (r.Rows[i].Top < r.View.Top || r.Rows[i].Bottom > r.View.Bottom)
+                    {
+                        continue;
+                    }
+
+                    foreach (RewardCards.Item item in view.Rows[i].Rewards)
+                    {
+                        Expect(p.Texts.Any(t => t.Text == item.Count && t.Box.Within(r.Rows[i])), "table " + (i + 1) + "'s card shows " + item.Count);
+                    }
+                }
             });
         }
     }

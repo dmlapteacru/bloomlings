@@ -20,7 +20,7 @@ namespace Bloomlings.Playtest.Design
         public DropletDropGame Game { get; private set; } = new DropletDropGame();
 
         /// <summary>The bar's checkpoints: one a milestone, each its own reward, the chest at the end.</summary>
-        public SlingshotPhysicsCheckpoints Checkpoints { get; } = new SlingshotPhysicsCheckpoints(DropletBoard.Rewards);
+        public SlingshotPhysicsCheckpoints Checkpoints { get; set; } = new SlingshotPhysicsCheckpoints(DropletBoard.Rewards);
 
         /// <summary>The milestones whose cards were closed; when the bar's window last moved; when a tap found no drop (−1 never).</summary>
         public int Acknowledged { get; private set; }
@@ -28,6 +28,9 @@ namespace Bloomlings.Playtest.Design
         public float StageAt { get; private set; }
 
         public float EmptyAt { get; set; } = -1f;
+
+        /// <summary>The last chest's opening (the owner's word of 2026-12-23, "the same chest everywhere"): it begins where the last milestone's card came.</summary>
+        public ChestEnd Chest { get; } = new ChestEnd(ChestPlan.Droplet);
 
         /// <summary>When drop <paramref name="n"/> was let fall, and when it sank into its pot.</summary>
         public float RunAt(int n) => n < _runAt.Count ? _runAt[n] : float.MaxValue;
@@ -40,6 +43,12 @@ namespace Bloomlings.Playtest.Design
             while (_runAt.Count < Game.Runs.Count)
             {
                 _runAt.Add(now);
+            }
+
+            if (Acknowledged + 1 >= DropletBoard.Milestones.Count && CardDue(now))
+            {
+                // Quick taps may pass the last two milestones at once: then the show waits for the other one's card.
+                Chest.Start(Math.Max(StageAt, ReachedAt(Acknowledged) + DropletDropLook.ReachedDelay));
             }
         }
 
@@ -112,6 +121,7 @@ namespace Bloomlings.Playtest.Design
             Acknowledged = 0;
             StageAt = now;
             EmptyAt = -1f;
+            Chest.Reset();
         }
     }
 
@@ -171,6 +181,20 @@ namespace Bloomlings.Playtest.Design
             p.Hit(screen, () => { });
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             DropletDropRegions r = Regions(p);
+            if (s.Acknowledged + 1 >= DropletBoard.Milestones.Count)
+            {
+                ChestOpeningView.Warm(p, s.Chest.Plan, ChestEnd.Rewards(s.Checkpoints.Chest.Reward));
+                if (app.DrawingCovered)
+                {
+                    s.Chest.Hold(now);
+                }
+
+                if (s.Chest.Runs(now))
+                {
+                    LastChest(p, app, screen, safe, r, s);
+                    return;
+                }
+            }
 
             Backdrop(p, screen);
             Header(p, app, r);
@@ -205,19 +229,41 @@ namespace Bloomlings.Playtest.Design
 
             if (s.CardDue(now))
             {
-                bool last = s.Acknowledged + 1 >= DropletBoard.Milestones.Count;
-                ReachedCard(p, DropletBoard.Rewards[s.Acknowledged], last, () =>
-                {
-                    if (last)
-                    {
-                        s.Restart(app.Now);
-                    }
-                    else
-                    {
-                        s.Continue(app.Now);
-                    }
-                });
+                ReachedCard(p, s.Checkpoints.Next(s.Acknowledged).Reward, () => s.Continue(app.Now));
             }
+        }
+
+        /// <summary>
+        /// The page once the last milestone is reached (<see cref="ChestOpening"/>): the drops' card, then the branch with its leaves and the
+        /// pots drop away, and the chest leaps down onto the greenhouse's floor, waits for a tap and opens.
+        /// </summary>
+        private static void LastChest(IPainter p, DesignApp app, Box screen, Box safe, DropletDropRegions r, DropletDropSession s)
+        {
+            float now = app.Now;
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, screen, safe, r.Bar, ChestOpening.SignPlace(r.Timer, p.U(1f)), Backdrop);
+            if (ChestOpeningView.PushDrop(p, show, r.Drops, -0.03f, -7f))
+            {
+                DropsCard(p, app, r, s, now);
+                ChestOpeningView.PopDrop(p);
+            }
+
+            if (ChestOpeningView.PushDrop(p, show, new Box(r.Branch.Left, r.Branch.Top, r.Branch.Right, r.Plank.Bottom), 0f, 2.2f))
+            {
+                DrawBranch(p, r, s, now);
+                Leaves(p, r, s, now);
+                Pots(p, r, s, now);
+                Falling(p, r, s, now);
+                Splashes(p, r, s, now);
+                ChestOpeningView.PopDrop(p);
+            }
+
+            ChestOpeningView.Taps(p, app, s.Chest, screen);
+            Header(p, app, r);
+            Progress(p, r, s, now);
+            OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
+            Flights(p, r, s, now);
+            ChestOpeningView.Dim(p, show);
+            ChestOpeningView.Draw(p, show, ChestEnd.Rewards(s.Checkpoints.Chest.Reward), () => s.Restart(app.Now));
         }
 
         /// <summary>The owner's greenhouse behind the page, covering it (the drawn sky and lawn while it is missing).</summary>
@@ -307,13 +353,13 @@ namespace Bloomlings.Playtest.Design
         private static void Progress(IPainter p, DropletDropRegions r, DropletDropSession s, float now)
         {
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
-            ProgressBarState state = BarState(s, now);
+            ProgressBarState state = s.Chest.OnBar(BarState(s, now), now);
             int k = Math.Min(s.Acknowledged, DropletBoard.Milestones.Count - 1);
             bool reached = s.ShownStage(now) > s.Acknowledged;
             p.Mark("ui.minigame.droplet.progress");
-            ProgressBarParts parts = ProgressBars.Draw(p, r.Bar, state, "ui.minigame.droplet.progress", (pp, cp, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[cp], box, SlingshotPhysicsCheckpoints.Reached(cp, k, reached)));
+            ProgressBarParts parts = ProgressBars.Draw(p, r.Bar, state, "ui.minigame.droplet.progress", (pp, cp, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[cp], box, SlingshotPhysicsCheckpoints.Reached(cp, k, reached), s.Chest));
             int left = PointsLeft(s, now);
-            if (left >= 0)
+            if (left >= 0 && !s.Chest.Runs(now))
             {
                 BarCount(p, parts, left, CountBump(s, now));
             }
@@ -872,12 +918,12 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>A milestone's card: "Reward reached!" (or every reward reached) with its reward and "Keep dropping" (or again).</summary>
-        private static void ReachedCard(IPainter p, SlingshotStage reward, bool last, Action next)
+        /// <summary>A milestone's card: "Reward reached!" with its reward and "Keep dropping" (after the last one the chest opens instead, <see cref="LastChest"/>).</summary>
+        private static void ReachedCard(IPainter p, SlingshotStage reward, Action next)
         {
             p.Mark("ui.minigame.reward");
-            string title = PlaytestText.T(last ? "minigame.droplet.all_done" : "minigame.droplet.cleared");
-            string button = PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.droplet.next");
+            string title = PlaytestText.T("minigame.droplet.cleared");
+            string button = PlaytestText.T("minigame.droplet.next");
             CardRegions card = Kit.Card(p, 560f, title, null);
             Box body = card.Body;
             float icon = p.U(190f);
@@ -900,6 +946,11 @@ namespace Bloomlings.Playtest.Design
             float u = p.U(1f);
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             DropletDropRegions r = Regions(p);
+            if (app.Droplet.Chest.Runs(app.Now))
+            {
+                return ChestOpeningView.Guide(p, app.Droplet.Chest.Plan, DrawLogo, r.Logo, r.Bar, ChestOpening.SignPlace(r.Timer, u));
+            }
+
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
 
             // The bar and the points lit, their caption just under the hanging drops (no arrow: the branch lies between).

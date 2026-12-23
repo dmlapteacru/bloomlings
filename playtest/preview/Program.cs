@@ -58,6 +58,8 @@ bool globeMotion = false;
 bool barsMotion = false;
 bool gardenMotion = false;
 (string Folder, string Part)? gardenDig = null;
+(string Folder, string? What, int Rewards, string Game)? chestFilm = null;
+(string Folder, int Garden, int Rewards)? gardenPassage = null;
 (string Folder, int Recipe, int Rewards)? nectarPassage = null;
 bool balloonMotion = false;
 bool twigMotion = false, slingshotMotion = false, slingshotQuick = false, slingshotDrafts = false;
@@ -357,6 +359,28 @@ for (int i = 0; i < args.Length; i++)
         gardenDig = (Path.GetFullPath(args[i + 1]), args[i + 2]);
         i += 2;
     }
+    else if (args[i] == "--chest-quick" && i + 1 < args.Length)
+    {
+        // --chest-quick <out png>: a chest's quick opening without a tap, the three chests at a dozen moments (ChestFilm)
+        Fixtures.ChestQuick(Path.GetFullPath(args[i + 1]));
+        return 0;
+    }
+    else if (args[i] == "--chest-film" && i + 1 < args.Length)
+    {
+        // --chest-film <out dir> [all|wait|open|<times>] [<rewards>] [garden|slingshot|nectar|droplet]: a mini-game's last chest leaping off the bar and opening, 60 frames a second at half size, or stills at moments (ChestFilm)
+        string? what = i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? args[i + 2] : null;
+        string? given = what != null && i + 3 < args.Length && !args[i + 3].StartsWith("--", StringComparison.Ordinal) ? args[i + 3] : null, played = given != null && i + 4 < args.Length && !args[i + 4].StartsWith("--", StringComparison.Ordinal) ? args[i + 4] : null;
+        chestFilm = (Path.GetFullPath(args[i + 1]), what, given != null ? int.Parse(given, System.Globalization.CultureInfo.InvariantCulture) : 0, played ?? "garden");
+        i += what == null ? 1 : given == null ? 2 : played == null ? 3 : 4;
+    }
+    else if (args[i] == "--garden-passage" && i + 1 < args.Length)
+    {
+        // --garden-passage <out dir> [garden [rewards]]: the passage out of a garden (1 to 5, the first when none is named), 60 frames a second at half size, with 1 to 5 made-up rewards a garden when asked (GardenPassageFilm)
+        int Number(int at, int none) => at < args.Length && int.TryParse(args[at], out int n) ? n : none;
+        int garden = Number(i + 2, 0), rewards = garden > 0 ? Number(i + 3, 0) : 0;
+        gardenPassage = (Path.GetFullPath(args[i + 1]), Math.Max(1, garden), rewards);
+        i += rewards > 0 ? 3 : garden > 0 ? 2 : 1;
+    }
     else if (args[i] == "--nectar-passage" && i + 1 < args.Length)
     {
         // --nectar-passage <out dir> [recipe [rewards]]: the passage out of a recipe (1 to 5, the first when none is named), 60 frames a second at half size, with 1 to 5 made-up rewards a recipe when asked (NectarPassageFilm)
@@ -595,6 +619,13 @@ if (balloonMotion)
     return 0;
 }
 
+if (chestFilm != null)
+{
+    // A mini-game's last chest, from the last stage's end to "Play again" (ChestFilm).
+    Fixtures.ChestFilm(content, chestFilm.Value.Folder, chestFilm.Value.What, chestFilm.Value.Rewards, chestFilm.Value.Game);
+    return 0;
+}
+
 if (nectarPassage is (string nectarFolder, int nectarRecipe, int nectarRewards))
 {
     Fixtures.NectarPassageFilm(content, nectarFolder, nectarRecipe, nectarRewards);
@@ -604,6 +635,12 @@ if (nectarPassage is (string nectarFolder, int nectarRecipe, int nectarRewards))
 if (gardenDig is (string digFolder, string digPart))
 {
     Fixtures.GardenDig(content, digFolder, digPart);
+    return 0;
+}
+
+if (gardenPassage is (string passageFolder, int passageGarden, int passageRewards))
+{
+    Fixtures.GardenPassageFilm(content, passageFolder, passageGarden, passageRewards);
     return 0;
 }
 
@@ -758,7 +795,7 @@ if (perf)
 var usedSlots = new HashSet<string>(StringComparer.Ordinal);
 var problems = new List<string>();
 var sheetImages = new List<(int Number, string Title, SKImage Image)>();
-foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
+foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
 {
     if (only != null && !only.Contains(frame.Number))
     {

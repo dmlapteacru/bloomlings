@@ -236,8 +236,8 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- Motion -------------------------------------------------------------------------------------------------------
 
-        /// <summary>A found shape's glow (seconds) and the wait before the garden's card; a bed's digging is <see cref="SprigGardenDig"/>.</summary>
-        public const float FoundSeconds = 0.9f, ClearedDelay = 0.6f;
+        /// <summary>A found shape's glow (seconds); a bed's digging is <see cref="SprigGardenDig"/>.</summary>
+        public const float FoundSeconds = 0.9f;
 
         // ---- The find's flight (the owner's word of 2026-12-16: "after the find, the shape flies out of the beds and plops into
         // its place in the find section") -------------------------------------------------------------------------------------

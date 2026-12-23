@@ -27,17 +27,11 @@ namespace Bloomlings.Playtest.Design
         public int PassageFrom { get; private set; } = -1;
 
         /// <summary>
-        /// Each recipe's rewards, a list a recipe (the owner's word of 2026-12-23: the rewards and how many a stage gives can be changed
-        /// freely; 1 to <see cref="RewardRow.Most"/>): today the one its checkpoint shows. Read through <see cref="RewardsOf"/> alone.
+        /// The rewards recipe <paramref name="stage"/> gives (<see cref="SlingshotStage.All"/>, one to <see cref="RewardRow.Most"/>; the owner's word
+        /// of 2026-12-23: they, how many a stage gives and how many stages there are can be changed freely): what springs out of the jar once
+        /// it is guessed, and what the sign before it shows. The passage takes every reward from here.
         /// </summary>
-        public IReadOnlyList<IReadOnlyList<SlingshotStage>>? Rewards { get; set; }
-
-        /// <summary>The rewards recipe <paramref name="stage"/> gives: what springs out of the jar once it is guessed, and what the sign before it shows.</summary>
-        public IReadOnlyList<SlingshotStage> RewardsOf(int stage)
-        {
-            Rewards ??= Checkpoints.All.Select(c => (IReadOnlyList<SlingshotStage>)new[] { c.Reward }).ToArray();
-            return Rewards[Math.Max(0, Math.Min(Rewards.Count - 1, stage))];
-        }
+        public IReadOnlyList<SlingshotStage> RewardsOf(int stage) => Checkpoints.Next(stage).Reward.All;
 
         /// <summary>How long after the passage's start the last won reward lands in its checkpoint.</summary>
         private float LandedAt => Way.LandedAt(PassageFrom < 0 ? 1 : RewardsOf(PassageFrom).Count);
@@ -120,11 +114,6 @@ namespace Bloomlings.Playtest.Design
         public static readonly string PassageSign = PainterBase.DecorPrefix + OwnerPictures.NectarPassageSign;
 
         public static readonly string PassageSheet = PainterBase.DecorPrefix + OwnerPictures.NectarPassage;
-
-        /// <summary>The next stage's chest on the sign: the owner's closed one of Treasure Trail, and where it stands in its picture (shares of it).</summary>
-        private static readonly string PassageChest = PainterBase.DecorPrefix + OwnerPictures.TreasureChest(TreasureChestTier.Medium, open: false);
-
-        private static readonly Box PassageChestPart = new Box(19f / 470f, 66f / 420f, 432f / 470f, 407f / 420f);
 
         private static readonly NectarCell BodyCell = new NectarCell(new Box(0f, 0f, Cells.BodyWidth, Cells.BodyHeight), 0f, 0f, Cells.BodyScale);
 
@@ -251,12 +240,12 @@ namespace Bloomlings.Playtest.Design
                 {
                     foreach (SlingshotStage reward in show.Won)
                     {
-                        RewardPicture(p, reward, Box.FromCenter(0f, 0f, Way.WonSize * show.Unit, Way.WonSize * show.Unit), onSign: false);
+                        RewardPicture(p, reward, Box.FromCenter(0f, 0f, Way.WonSize * show.Unit, Way.WonSize * show.Unit));
                     }
 
                     for (int i = 0; i < show.Next.Count; i++)
                     {
-                        RewardPicture(p, show.Next[i], Box.FromCenter(0f, 0f, show.Places[i].Side * show.Unit, show.Places[i].Side * show.Unit), onSign: true);
+                        RewardPicture(p, show.Next[i], Box.FromCenter(0f, 0f, show.Places[i].Side * show.Unit, show.Places[i].Side * show.Unit));
                     }
 
                     foreach (NectarIngredient kind in show.Scene.Next)
@@ -305,7 +294,6 @@ namespace Bloomlings.Playtest.Design
             p.HasSprite(PassageSign);
             p.HasSprite(PassageSheet);
             p.HasSprite(SprigGardenScreen.DigSheet);
-            p.HasSprite(PassageChest);
         }
 
         // ---- What the page asks ---------------------------------------------------------------------------------------------------
@@ -599,7 +587,7 @@ namespace Bloomlings.Playtest.Design
                 LayDig(p, DigCells.Shade, shade, u);
                 float side = show.Places[i].Side * (chest ? Way.ChestOver : 1f);
                 Begin(p, picture, u, 1f / side);
-                RewardPicture(p, show.Next[i], Box.FromCenter(picture.X * u, picture.Y * u, side * u, side * u), onSign: true);
+                RewardPicture(p, show.Next[i], Box.FromCenter(picture.X * u, picture.Y * u, side * u, side * u));
                 End(p, picture);
                 if (!chest)
                 {
@@ -611,14 +599,12 @@ namespace Bloomlings.Playtest.Design
             LayWords(p, show.Number, NavigationSkin.Balance, RibbonLetters, Way.TitleLetters, sign.Part(0f, Way.TitleY), u, Way.TitleWidest);
         }
 
-        /// <summary>A reward's picture in <paramref name="box"/>: the game's icons, a chest on the sign the owner's closed one.</summary>
-        private static void RewardPicture(IPainter p, SlingshotStage reward, Box box, bool onSign)
+        /// <summary>A reward's picture in <paramref name="box"/>: the game's icons, a chest the game's own, shut, as on the bar and as it opens at the end.</summary>
+        private static void RewardPicture(IPainter p, SlingshotStage reward, Box box)
         {
-            if (onSign && reward.Reward == SlingshotRewardKind.Chest && p.SpriteSize(PassageChest) is (int Width, int Height) size)
+            if (reward.Reward == SlingshotRewardKind.Chest)
             {
-                Box part = new Box(PassageChestPart.Left * size.Width, PassageChestPart.Top * size.Height, PassageChestPart.Right * size.Width, PassageChestPart.Bottom * size.Height);
-                float k = Math.Min(box.Width / part.Width, box.Height / part.Height);
-                p.SpritePart(PassageChest, part, Box.FromCenter(box.CenterX, box.CenterY, part.Width * k, part.Height * k));
+                ChestOpeningView.Rest(p, ChestPlan.Nectar.Rig, box);
                 return;
             }
 
@@ -646,7 +632,7 @@ namespace Bloomlings.Playtest.Design
             LayDig(p, DigCells.Light, Way.WonLight(scene, t, i, count), u);
             p.PushClip(new Box(0f, 0f, p.Width, Way.WonCut(scene, t, i) * u));
             Begin(p, at, u);
-            RewardPicture(p, show.Won[i], Box.FromCenter(at.X * u, at.Y * u, Way.WonSize * u, Way.WonSize * u), onSign: false);
+            RewardPicture(p, show.Won[i], Box.FromCenter(at.X * u, at.Y * u, Way.WonSize * u, Way.WonSize * u));
             float words = Way.WonCountAlpha(t, i);
             if (words > 0f && show.WonCounts[i].Length > 0)
             {
@@ -682,7 +668,7 @@ namespace Bloomlings.Playtest.Design
             LayDig(p, DigCells.Light, light, u);
             float side = (final ? bar.Final.Height : bar.Checkpoint) * ProgressBarLook.Scale(next, state.Reached, state.SinceReached, p.Now), k = Way.AnswerScale(t, final);
             p.PushTransform(0f, 0f, k, x, y);
-            SlingshotPhysicsScreen.Checkpoint(p, s.Checkpoints.All[next], Box.FromCenter(x, y, side, side), reached: false);
+            SlingshotPhysicsScreen.Checkpoint(p, s.Checkpoints.All[next], Box.FromCenter(x, y, side, side), reached: false, s.Chest);
             p.PopTransform();
             for (int i = 0; i < Way.AnswerStars; i++)
             {

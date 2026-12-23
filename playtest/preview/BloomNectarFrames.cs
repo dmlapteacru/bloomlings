@@ -230,13 +230,13 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 BloomNectarSession s = app.Nectar;
 
-                // The last recipe has no passage after it: the game stays there, its card comes.
+                // The last recipe has no passage after it: the game stays there, the chest's opening comes (frame 497).
                 int last = NectarRecipes.All.Count - 1;
                 ToStage(app, p, last);
                 MixAt(app, s.Game.SecretRecipe);
                 Run(app, p, BloomNectarLook.RevealSeconds(s.Game.Slots) + BloomNectarLook.BrewedDelay + 0.6f);
                 Expect(s.Game.Solved && s.Game.Stage == last && s.PassageFrom != last && s.Passage(app.Now) < 0f, "no passage after the last recipe");
-                Expect(Shows(p, PlaytestText.T("minigame.nectar.all_done")), "its card");
+                Expect(s.Chest.Runs(app.Now), "the chest in its place");
                 s.Restart(app.Now);
                 Run(app, p, 1f);
 
@@ -335,21 +335,21 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 BloomNectarSession s = app.Nectar;
                 ToStage(app, p, 3);
-                IReadOnlyList<SlingshotStage> five = MadeUpRewards(5)[0];
-                string[] words = five.Where(r => r.Reward != SlingshotRewardKind.Chest).Select(r => SlingshotPhysicsScreen.CountText(r)).ToArray();
-                s.Rewards = NectarRecipes.All.Select(_ => five).ToArray();
+                string[] words = MadeUp.Where(r => r.Reward != SlingshotRewardKind.Chest).Select(r => SlingshotPhysicsScreen.CountText(r)).ToArray();
+                s.Checkpoints = MadeUpRewards(_ => 5);
+                string bar = SlingshotPhysicsScreen.CountText(MadeUp[0]);
                 Guess(app, p, BloomNectarPassage.WonAt + 0.29f);
                 Expect(words.Count(w => Shows(p, w)) >= 3, "the won rewards in the air one after another with their counts");
                 ToPassage(app, p, BloomNectarPassage.LandedAt(5) - 0.02f);
-                Expect(Shows(p, SlingshotPhysicsScreen.CountText(s.Checkpoints.All[3].Reward)), "the checkpoint not reached while one still flies");
+                Expect(p.Texts.Count(t => t.Text == bar) == 1, "the checkpoint not reached while one still flies: its count on the bar");
                 ToPassage(app, p, BloomNectarPassage.LandedAt(5) + 0.02f);
-                Expect(!Shows(p, SlingshotPhysicsScreen.CountText(s.Checkpoints.All[3].Reward)), "reached as the last lands");
+                Expect(!Shows(p, bar), "reached as the last lands");
 
                 // One to five on the sign, each count inside its ring; the frame shows five.
                 float at = 1.50f, u = p.U(1f);
                 foreach (int count in new[] { 1, 2, 3, 4, 5 })
                 {
-                    s.Rewards = NectarRecipes.All.Select((_, i) => i < 4 ? five : (IReadOnlyList<SlingshotStage>)five.Take(count).ToArray()).ToArray();
+                    s.Checkpoints = MadeUpRewards(i => i < 4 ? 5 : count);
                     ToPassage(app, p, at += 0.07f);
                     BloomNectarRegions r = Page(p, s.Game);
                     Box ring = Box.FromCenter(p.Width / 2f, r.Timer.Bottom + (390f * u), 560f * u, 560f * u);

@@ -50,7 +50,7 @@ namespace Bloomlings.Playtest.Preview
             BloomNectarSession s = app.Nectar;
             if (rewards > 0)
             {
-                s.Rewards = MadeUpRewards(rewards);
+                s.Checkpoints = MadeUpRewards(_ => rewards);
             }
 
             while (s.Game.Stage < recipe - 1)
@@ -96,13 +96,15 @@ namespace Bloomlings.Playtest.Preview
             }
         }
 
-        /// <summary>Every recipe gives <paramref name="count"/> made-up rewards (1 to 5): long counts, a Coin Rush and a chest among them.</summary>
-        private static IReadOnlyList<IReadOnlyList<SlingshotStage>> MadeUpRewards(int count)
+        /// <summary>Every recipe gives so many made-up rewards (<paramref name="count"/> of it, 1 to 5): long counts, a Coin Rush and a chest among them; the last one's chest holds them.</summary>
+        private static SlingshotPhysicsCheckpoints MadeUpRewards(Func<int, int> count) =>
+            new SlingshotPhysicsCheckpoints(NectarRecipes.All.Select((_, i) => MadeUp[0].And(MadeUp.Skip(1).Take(count(i) - 1).ToArray())).ToArray());
+
+        private static readonly SlingshotStage[] MadeUp =
         {
-            SlingshotStage[] some = new[] { (SlingshotRewardKind.Coins, 1000, (string?)null), (SlingshotRewardKind.Booster, 10, "shuffle"), (SlingshotRewardKind.CoinRush, 120, null), (SlingshotRewardKind.Chest, 1, null), (SlingshotRewardKind.Booster, 1, "return") }
-                .Take(count).Select(r => new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), r.Item1, r.Item2, r.Item3)).ToArray();
-            return NectarRecipes.All.Select(_ => (IReadOnlyList<SlingshotStage>)some).ToArray();
-        }
+            SlingshotStage.Of(SlingshotRewardKind.Coins, 1000), SlingshotStage.Of(SlingshotRewardKind.Booster, 10, "shuffle"), SlingshotStage.Of(SlingshotRewardKind.CoinRush, 120),
+            SlingshotStage.Of(SlingshotRewardKind.Chest, 1), SlingshotStage.Of(SlingshotRewardKind.Booster, 1, "return"),
+        };
 
         /// <summary>Puts a whole row in the recipe on at once and mixes it, a drop added for it.</summary>
         private static void MixAt(DesignApp app, IEnumerable<NectarIngredient> row)
