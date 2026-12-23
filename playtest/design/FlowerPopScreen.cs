@@ -967,7 +967,7 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.flowerpop.pill");
             Slice3(p, Art("pill"), r.Pill);
             bool waveBefore = passage >= 0f && passage < FlowerPopLook.PassageSeconds / 2f;
-            int stage = waveBefore || game.Finished ? s.PassageFrom : game.Stage;
+            int stage = waveBefore ? s.PassageFrom : game.Finished ? stages - 1 : game.Stage;
             Letters(p, r.StageText, s.StageText.For(Math.Min(stages, stage + 1), stages), 41f * r.K, C.FlowerPopInk);
             Letters(p, r.Cut, "|", 39f * r.K, C.FlowerPopCut);
             Kit.OwnerPicture(p, Flower(0), r.PillIcon);

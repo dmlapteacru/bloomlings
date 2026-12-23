@@ -227,6 +227,8 @@ namespace Bloomlings.Playtest.Preview
                             FlowerCell[] board = s.Game.Board.ToArray();
                             int best = Enumerable.Range(0, 25).Where(i => board[i].IsFlower).OrderByDescending(i => FlowerPopRules.Plan(board, i).Hits.Count).First();
                             FlowerPopWater(p, app, best, FlowerPopSettled);
+                            string plaque = PlaytestText.F("minigame.flowerpop.stage", stage + 1, FlowerPopPlanData.Stages);
+                            Expect(p.Texts.Any(text => text.Text == plaque), "the plaque keeps the pond's own stage while its last water runs: " + plaque);
                         }
 
                         if (stage < FlowerPopPlanData.Stages - 1)
