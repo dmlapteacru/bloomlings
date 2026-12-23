@@ -85,8 +85,16 @@ namespace Bloomlings.Playtest.Preview
             // The sign of Sprig's Garden's passage falls in from above the page and is flung off it, its words with it (standing, it is checked as any page).
             string signed = PlaytestText.T("minigame.next_reward");
             bool sign = p.Slots.Contains("ui.minigame.garden.passage.sign") && p.Texts.Any(t => t.Text == signed && !t.Box.Within(safe));
+            // The sign of Bloom's Nectar's passage comes up from under the page and goes down with the nectar, its words with it (afloat, it is checked as any page).
+            string floats = PlaytestText.T("minigame.next_reward"), several = PlaytestText.T("minigame.passage.next_rewards");
+            bool sinks = p.Slots.Contains("ui.minigame.nectar.passage.sign") && p.Texts.Any(t => t.Text == floats || t.Text == several);
             foreach ((Box box, string text) in p.Texts)
             {
+                if (sinks && box.Bottom > safe.Bottom && box.Left >= safe.Left && box.Right <= safe.Right)
+                {
+                    continue;
+                }
+
                 // Catalog text may continue below the safe bottom under the opaque menu console.
                 // Only fully covered labels are excluded; visible text keeps the normal safe-area check.
                 Box menu=GameNavigationDesign.NavBacking(ScreenLayout.BottomNav(p.Width,p.Height,p.Insets,BottomNav.Order,NavPlace.Home),p.Width);

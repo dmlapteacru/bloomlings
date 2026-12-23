@@ -307,11 +307,14 @@ drawn garden, the drawn table or the wooden title sign shows.
 | K5 | `bubble-garden.png` | 512 × 406 | a garden bed with a sprout and a trowel: Home's garden bubble | `ui.home.bubble.garden` |
 | N1 | `nectar-background.jpg` | 941 × 1672, JPEG | Bloom's Nectar: a market garden with a blossoming tree, an awning, a windmill, honey and berries over a stone floor, covering the page | `ui.minigame.nectar.ground` |
 | N2 | `nectar-logo.png` | 768 × 298 | "Bloom's Nectar" on a wooden sign: the page's title | `ui.minigame.nectar.logo` |
-| N3 | `nectar-jar.png` | 512 × 515 | the jar of pink nectar standing on the board's frame, hopping and sparkling once a recipe is guessed | `ui.minigame.nectar.jar` |
+| N3 | `nectar-jar.png` | 512 × 515 | the jar of pink nectar standing on the board's frame, hopping in the passage between two recipes, hopping and sparkling once the last one is guessed | `ui.minigame.nectar.jar` |
 | N4 | `nectar-frame.png` | 1024 × 1393 | the board's wooden frame with leaves round a cream panel, drawn as a 9-slice round the places | `ui.minigame.nectar.frame` |
 | N5 | `nectar-tray.png` | 1024 × 210 | the ingredients' tray: a wooden plank drawn as a 9-slice by its rounded ends | `ui.minigame.nectar.tray` |
 | N6 | `bubble-nectar.png` | 512 × 455 | a corked bottle of pink nectar with a hibiscus: Home's nectar bubble and the drops beside Mix | `ui.home.bubble.nectar` |
 | N7 | `nectar-ingredient-*.png` (12) | 256 × 256 each | the ingredients: hibiscus, blueberries, lemon, honeycomb, mint, raspberry, lavender, daisy, coconut, ginger, pomegranate, vanilla | `ui.minigame.nectar.ingredient` |
+| N8 | `nectar-passage-body.jpg` | 600 × 880, JPEG | the passage between two recipes: the nectar under its surface, shown at twice its size over the page, painted by `tools/bloom-nectar/passage_sheets.py` | `ui.minigame.nectar.passage` |
+| N9 | `nectar-passage-sign.png` | 1100 × 976 | the sign floating in it: a round of cream in a ring of honey, and the berry ribbon's middle and two tails | `ui.minigame.nectar.passage.sign` |
+| N10 | `nectar-passage.png` | 1024 × 1572 | the passage's sheet: the sheet of nectar the tipped jar throws out, that jar with less and less in it, the surface, its foam and net of light, the crown, bubbles, drops, the arcs of light that turn as it runs out, and N7's twelve ingredients sunk in the nectar | `ui.minigame.nectar.passage` |
 | D1 | `droplet-background.jpg` | 1440 × 2559, JPEG | Droplet Drop: a greenhouse with an arched window, a lantern, a fountain and plants over a stone floor, covering the page | `ui.minigame.droplet.ground` |
 | D2 | `droplet-logo.png` | 768 × 325 | "Droplet Drop" on a wooden sign: the page's title | `ui.minigame.droplet.logo` |
 | D3 | `droplet-branch.png` | 977 × 184 | the branch the six drops hang from | `ui.minigame.droplet.branch` |

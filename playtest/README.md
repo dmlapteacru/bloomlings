@@ -225,6 +225,11 @@ passage of Butterfly Catch or Flower Pop, ten moments on one picture (`<out>.png
 (`NNNN.png`, frame n at n / 60 s), and how long the page took to draw, frame by frame; about a minute and a half. With a number of
 rewards (1 to 5) every garden gives that many made-up ones.
 
+`-- --nectar-passage <out dir> [recipe [rewards]]` films the passage out of one of Bloom's Nectar's recipes (1 to 5, the first when none is named) into
+the next (`playtest/preview/NectarPassageFilm.cs`): from the last place showing green until everything rests, 60 frames a second at half size
+(`NNNN.png`, frame n at n / 60 s), and how long the page took to draw, frame by frame; about a minute. With a number of rewards (1 to 5)
+every recipe gives that many made-up ones.
+
 `-- --droplet-passage <out dir> [milestone [rewards]]` films the passage out of one of Droplet Drop's milestones (1 to 5, the first when none is
 named) into the next (`playtest/preview/DropletPassageFrames.cs`): from the count reaching the milestone until everything rests, 60 frames a second
 at half size (`NNNN.png`, frame n at n / 60 s), and how long the page took to draw; about a minute and a quarter. With a number of rewards (1 to 5) every

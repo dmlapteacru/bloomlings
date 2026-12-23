@@ -184,6 +184,15 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba NectarGlow = Rgba.FromHex("#FF8ED4");
 
             /// <summary>
+            /// The passage between the recipes (the owner's word of 2026-12-23, <see cref="BloomNectarPassage"/>): the dark line round the
+            /// sign's title on its berry ribbon, "Next reward" on its cream, and the plain nectar while its picture is missing:
+            /// <c>minigame.nectar.sign_ink</c>, <c>.sign_words</c>, <c>.flood</c>.
+            /// </summary>
+            public static readonly Rgba NectarSignInk = Rgba.FromHex("#3A145C");
+            public static readonly Rgba NectarSignWords = Rgba.FromHex("#66300E");
+            public static readonly Rgba NectarFlood = Rgba.FromHex("#F0468E");
+
+            /// <summary>
             /// Rooftop Romance (the owner's scene of 2026-12-18): the plum round the scene on a wider screen (his demo's), the logo's
             /// second line pink (lighter at the top) and its deep wine outline, the hearts' glossy red and its deep line, and the
             /// pointing hand's circle where the next piece goes (its navy edge, blue ring and the face's soft shade; the owner's
@@ -1036,6 +1045,9 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.nectar.absent"] = NectarAbsent,
                 ["minigame.nectar.well"] = NectarWell,
                 ["minigame.nectar.glow"] = NectarGlow,
+                ["minigame.nectar.sign_ink"] = NectarSignInk,
+                ["minigame.nectar.sign_words"] = NectarSignWords,
+                ["minigame.nectar.flood"] = NectarFlood,
                 ["minigame.rooftop.backdrop"] = RooftopBackdrop,
                 ["minigame.rooftop.logo_pink_top"] = RooftopLogoPinkTop,
                 ["minigame.rooftop.logo_pink"] = RooftopLogoPink,

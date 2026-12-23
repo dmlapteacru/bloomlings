@@ -63,6 +63,7 @@ bool gardenMotion = false;
 (string File, string Game)? chestPassage = null;
 string? chestAhead = null;
 (string Folder, int Garden, int Rewards)? gardenPassage = null;
+(string Folder, int Recipe, int Rewards)? nectarPassage = null;
 bool balloonMotion = false;
 bool twigMotion = false, slingshotMotion = false, slingshotQuick = false, slingshotDrafts = false;
 bool teamMotion = false;
@@ -402,6 +403,14 @@ for (int i = 0; i < args.Length; i++)
         gardenPassage = (Path.GetFullPath(args[i + 1]), Math.Max(1, garden), rewards);
         i += rewards > 0 ? 3 : garden > 0 ? 2 : 1;
     }
+    else if (args[i] == "--nectar-passage" && i + 1 < args.Length)
+    {
+        // --nectar-passage <out dir> [recipe [rewards]]: the passage out of a recipe (1 to 5, the first when none is named), 60 frames a second at half size, with 1 to 5 made-up rewards a recipe when asked (NectarPassageFilm)
+        int Whole(int at) => at < args.Length && int.TryParse(args[at], out int n) ? n : 0;
+        int recipe = Whole(i + 2), rewards = recipe > 0 ? Whole(i + 3) : 0;
+        nectarPassage = (Path.GetFullPath(args[i + 1]), Math.Max(1, recipe), rewards);
+        i += rewards > 0 ? 3 : recipe > 0 ? 2 : 1;
+    }
     else if (args[i] == "--balloon-motion")
     {
         balloonMotion = true;
@@ -647,6 +656,12 @@ if (chestFilm != null)
 {
     // A mini-game's last chest, from the last stage's end to "Play again" (ChestFilm).
     Fixtures.ChestFilm(content, chestFilm.Value.Folder, chestFilm.Value.What, chestFilm.Value.Rewards, chestFilm.Value.Game);
+    return 0;
+}
+
+if (nectarPassage is (string nectarFolder, int nectarRecipe, int nectarRewards))
+{
+    Fixtures.NectarPassageFilm(content, nectarFolder, nectarRecipe, nectarRewards);
     return 0;
 }
 

@@ -369,7 +369,7 @@ namespace Bloomlings.Playtest.Preview
             // The passage to the second garden, its bar scrolling on.
             Film(SprigGardenLook.LandedAfter() + SprigGardenPassage.Seconds + 0.6f);
 
-            // Bloom's Nectar: a mix with the ingredients turned round, then the recipe, then Next.
+            // Bloom's Nectar: a mix with the ingredients turned round, then the recipe, then its passage.
             Open(app.OpenNectar);
             BloomNectarSession nectar = app.Nectar;
             nectar.Game.AddDrops(4);
@@ -392,9 +392,8 @@ namespace Bloomlings.Playtest.Preview
             turned[0] = secret[0];
             Mix(turned);
             Mix(secret);
-            Film(BloomNectarLook.BrewedDelay + 0.4f);
-            Tap(p, p.Hits.Last(h => h.Box.Width > p.U(200f)).Box);
-            Film(1.6f);
+            // The passage to the second recipe, its bar scrolling on (Mix has filmed its first second).
+            Film(nectar.Moments.Ends - 0.3f);
 
             // Droplet Drop: two drops, their points counted on the bar and the number going down.
             Open(app.OpenDroplet);

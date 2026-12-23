@@ -252,6 +252,14 @@ namespace Bloomlings.Client.UI.Design
         public const string NectarIngredientPrefix = "nectar-ingredient-";
 
         /// <summary>
+        /// The passage between the recipes (the owner's word of 2026-12-23, "a custom passage for each mini-game", his choice "1", the nectar
+        /// flood; <see cref="BloomNectarPassage"/>), painted by <c>tools/bloom-nectar/passage_sheets.py</c>: the nectar under its surface
+        /// (an opaque JPEG), the round sign that floats in it with its ribbon, and the sheet with the nectar the jar throws out, the
+        /// tipped jar, the surface, the foam and the rest (their cells <c>BloomNectarPassageSheet</c>); plain nectar stands in.
+        /// </summary>
+        public const string NectarPassageBodyFile = "nectar-passage-body.jpg", NectarPassageSign = "nectar-passage-sign", NectarPassage = "nectar-passage";
+
+        /// <summary>
         /// Droplet Drop's pictures (the owner's of 2026-12-16, prepared by <c>tools/droplet-drop/prepare_droplet.py</c>), in the
         /// Decor folder: the page's background (an opaque JPEG, <see cref="DropletBackgroundFile"/>), the logo, the branch the drops
         /// hang from, the drop, the leaf, the pot, the plank under the pots and the Home bubble's drop over a pot. The drawn
@@ -917,6 +925,9 @@ namespace Bloomlings.Client.UI.Design
             NectarFrame => "ui.minigame.nectar.frame",
             NectarTray => "ui.minigame.nectar.tray",
             NectarBubble => "ui.home.bubble.nectar",
+            NectarPassageBodyFile => "ui.minigame.nectar.passage",
+            NectarPassageSign => "ui.minigame.nectar.passage.sign",
+            NectarPassage => "ui.minigame.nectar.passage",
             _ when picture.StartsWith(NectarIngredientPrefix, System.StringComparison.Ordinal) => "ui.minigame.nectar.ingredient",
             DropletBackground => "ui.minigame.droplet.ground",
             DropletLogo => "ui.minigame.droplet.logo",

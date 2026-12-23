@@ -19,7 +19,7 @@ namespace Bloomlings.Client.UI.Design
     /// Bloom's Nectar's page (the owner's mockup of 2026-12-16), engine-free: its layout from the safe area, the places' boxes,
     /// the owner's frame's and plank's 9-slices, the marks' colours and the moments of its motion (an ingredient popping into
     /// its place, a mixed row's places turning over one after another to show their marks, the jar glowing and hopping once the
-    /// recipe is guessed).
+    /// last recipe is guessed; between two recipes <see cref="BloomNectarPassage"/> plays).
     /// </summary>
     public static class BloomNectarLook
     {
@@ -260,7 +260,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How long a mix of <paramref name="columns"/> places takes to show all its marks.</summary>
         public static float RevealSeconds(int columns) => ((Math.Max(1, columns) - 1) * RevealStep) + FlipSeconds;
 
-        /// <summary>The jar's hop <paramref name="since"/> the recipe showed guessed (a share of its height, up) and its glow (0–1).</summary>
+        /// <summary>The jar's hop <paramref name="since"/> the last recipe showed guessed (a share of its height, up) and its glow (0–1).</summary>
         public static (float Hop, float Glow) Brew(float since)
         {
             if (since < 0f)
@@ -285,7 +285,7 @@ namespace Bloomlings.Client.UI.Design
             return (float)Math.Sin(t * Math.PI * 6) * (1f - t) * 0.05f;
         }
 
-        /// <summary>The sparkles round the jar once the recipe is guessed: sparkle <paramref name="i"/>'s offset (jar heights), size and alpha.</summary>
+        /// <summary>The sparkles round the jar once the last recipe is guessed: sparkle <paramref name="i"/>'s offset (jar heights), size and alpha.</summary>
         public const int Sparkles = 10;
 
         public static (float Dx, float Dy, float Size, float Alpha) Sparkle(int i, float since)

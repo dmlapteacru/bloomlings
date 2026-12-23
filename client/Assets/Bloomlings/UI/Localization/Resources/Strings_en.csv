@@ -675,9 +675,8 @@ minigame.nectar.mix,Mix!
 minigame.nectar.count,{0}
 minigame.nectar.empty,"No drops left: win levels to get more"
 minigame.nectar.fill,"Fill every place, then Mix!"
-minigame.nectar.cleared,Nectar brewed!
+minigame.nectar.recipe,Recipe {0}
 minigame.nectar.all_done,Every recipe brewed!
-minigame.nectar.next,Next recipe
 minigame.nectar.explain.recipe,"Guess the *recipe*: brew it|for ^rewards^"
 minigame.nectar.explain.marks,"Green: in its place. Yellow:|in the recipe elsewhere. Grey: not in it"
 minigame.nectar.explain.mix,"Tap *ingredients*, then *Mix!*|one ^drop^ a mix"
