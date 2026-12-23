@@ -290,7 +290,7 @@ table stands under its brim.
 
 The page goes from an emptied table to the next one through its passage (`playtest/design/SlingshotPassage.cs`, the kit's `SlingshotPassage*.cs`), not a
 card: the rules know nothing of it. It begins once the last thing is gone, nothing is on the tables (`Busy` is false) and nothing knocked off is still in the air
-(`Falling`: it has not touched the ground; 1.2 s at the most), calls `NextStage` once, 1.3 s after its first motion, while the target only sways (setting up and settling a table takes 6 to 10 ms here, several times that on a phone), and fires no acorn of the
+(`Falling`: it has not touched the ground, or hops there still, 1.6 s at the most), calls `NextStage` once, 1.3 s after its first motion, while the target only sways (setting up and settling a table takes 6 to 10 ms here, several times that on a phone), and fires no acorn of the
 game's: the one that strikes the target is the show's own. The numbers here stand as they are.
 
 ## Shots over each other (2026-12-22, `SlingshotPhysicsShots.cs`)

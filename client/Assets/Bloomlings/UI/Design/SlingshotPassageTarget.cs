@@ -158,19 +158,23 @@ namespace Bloomlings.Client.UI.Design
             return (1f + (b * 0.6f), 1f - b, Ring(t, 4f, 8f, 19f));
         }
 
-        /// <summary>The glints on the board's ring while it is read, one after another.</summary>
-        public const int BoardGlints = 3;
+        /// <summary>The glints on the board's ring while it is read, one after another, for as long as it hangs (more for more rewards).</summary>
+        public const int BoardGlints = 6;
+
+        /// <summary>Where on the ring they come, one place after another (px of the target, from its middle).</summary>
+        private static readonly (float X, float Y)[] GlintsAt = { (300f, -72f), (-262f, 150f), (236f, 206f), (-296f, -88f), (96f, 294f), (278f, -140f) };
 
         public static SlingshotPassagePose BoardGlint(SlingshotPassageScene s, SlingshotPassageTimes times, float p, int i)
         {
-            float v = (p - times.CatchAt - (i == 0 ? 0.12f : i == 1 ? 0.28f : 0.42f)) / 0.30f;
-            if (v <= 0f || v >= 1f || p >= times.FlipAt)
+            const float For = 0.30f;
+            float from = times.CatchAt + 0.12f + (0.155f * i), v = (p - from) / For;
+            if (v <= 0f || v >= 1f || from + For > times.FlipAt + 0.005f)
             {
                 return default;
             }
 
-            (float x, float y) = Boards(s, Hang(s, times, p), i == 0 ? 300f : i == 1 ? -262f : 236f, i == 0 ? -72f : i == 1 ? 150f : 206f);
-            return Glint(x, y, (i == 0 ? 0.52f : i == 1 ? 0.46f : 0.50f) * Sin(Pi * v) * s.K, 50f * v);
+            (float x, float y) = Boards(s, Hang(s, times, p), GlintsAt[i].X, GlintsAt[i].Y);
+            return Glint(x, y, (i % 2 == 0 ? 0.52f : 0.46f) * Sin(Pi * v) * s.K, 50f * v);
         }
 
         /// <summary>The target's soft shade on the scene behind it.</summary>

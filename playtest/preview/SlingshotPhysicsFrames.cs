@@ -313,7 +313,7 @@ namespace Bloomlings.Playtest.Preview
                         Expect(state.Reached == (landed ? 2 : 1) && (landed || state.CheckScale == 1f), "the checkpoint reached and its check at " + at + ", opened at " + opened);
                     }
 
-                    Expect(bars.Game.Stage == 2 && heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Tap, SoundCue.Dig, SoundCue.Clear, SoundCue.Refused, SoundCue.Refused }), "the reward's landing, the ropes, the earth, the blow, the first and the last load: " + string.Join(", ", heard));
+                    Expect(bars.Game.Stage == 2 && heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Dig, SoundCue.Tap, SoundCue.Tap, SoundCue.Clear, SoundCue.Refused, SoundCue.Refused }), "the reward's landing, the earth, the ropes, the next reward on the bar, the blow, the first and the last load: " + string.Join(", ", heard));
                     bars.Game.Dispose();
                 }
 
