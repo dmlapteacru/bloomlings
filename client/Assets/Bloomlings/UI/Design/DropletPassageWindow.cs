@@ -23,17 +23,17 @@ namespace Bloomlings.Client.UI.Design
 
         private readonly float[] _edgeX = new float[Round + 1], _edgeY = new float[Round + 1], _outX = new float[Round + 1], _outY = new float[Round + 1], _along = new float[Round + 1];
 
-        /// <summary>How far the window has opened, of its own size: past it and back.</summary>
-        private float Grown(float t) => Way.Mix(0.22f, 1f, Way.Back(Way.Span(t, At.Burst, 0.17f), 1.5f));
+        /// <summary>How far the window has opened, of its own size: half of it at once, then past it and back.</summary>
+        private float Grown(float t) => Way.Mix(0.5f, 1f, Way.Back(Way.Span(t, At.Burst, 0.17f), 1.5f));
 
-        /// <summary>The window's edge at <paramref name="t"/>, watery, wobbling as it opens.</summary>
+        /// <summary>The window's edge at <paramref name="t"/>, watery, as smooth on its first frame as later, wobbling as it opens.</summary>
         private void Outline(float t)
         {
             float grown = Grown(t), since = t - At.Burst, across = Places.WindowAcross * grown, down = Places.WindowDown * grown, power = 2f / Places.WindowPower;
-            float wobble = Way.Spring(since - 0.05f, 0.055f, 9f, 36f), uneven = 1f + (3f * Math.Max(0f, 1f - (since / 0.25f)));
+            float wobble = Way.Spring(since - 0.05f, 0.055f, 9f, 36f);
             for (int i = 0; i <= Round; i++)
             {
-                float f = 2f * Way.Pi * i / Round, cos = Way.Cos(f), sin = Way.Sin(f), r = 1f + (((0.012f * Way.Cos((3f * f) + 1f)) + (0.011f * Way.Cos((5f * f) + 0.4f))) * uneven);
+                float f = 2f * Way.Pi * i / Round, cos = Way.Cos(f), sin = Way.Sin(f), r = 1f + (0.012f * Way.Cos((3f * f) + 1f)) + (0.011f * Way.Cos((5f * f) + 0.4f));
                 _edgeX[i] = Places.WindowX + (across * (1f + wobble) * r * Math.Sign(cos) * Way.Pow(Math.Abs(cos), power));
                 _edgeY[i] = Places.WindowY + (down * (1f - wobble) * r * Math.Sign(sin) * Way.Pow(Math.Abs(sin), power));
             }
@@ -112,7 +112,7 @@ namespace Bloomlings.Client.UI.Design
 
             // The rim laid along the edge again and again, a new piece where the picture begins anew.
             int pieces = Places.Rewards > 1 ? 6 : 4;
-            float whole = _along[Round], wide = 27f * u;
+            float whole = _along[Round], wide = 27f * u * Math.Min(1f, 0.4f + (0.6f * grown));
             for (int j = 0, i = 0; j < pieces; j++)
             {
                 float from = whole * j / pieces, to = whole * (j + 1) / pieces;
@@ -207,28 +207,29 @@ namespace Bloomlings.Client.UI.Design
             public float Count { get; }
         }
 
-        /// <summary>Next reward <paramref name="i"/>: it comes up out of the water, breathes while it is read, and stays where it is until the leaf wipes it away: its checkpoint answers it.</summary>
+        /// <summary>Next reward <paramref name="i"/>: it is in the window from its first frame and grows with it, breathes while it is read, and stays where it is until the leaf wipes it away: its checkpoint answers it.</summary>
         public Shown? Next(int i, float t)
         {
-            float late = DropletPassageTimes.RiseGap * i, v = Way.Span(t, At.Burst + 0.014f + late, 0.125f);
-            if (v <= 0f || t >= At.Over2)
+            if (t < At.Burst || t >= At.Over2)
             {
                 return null;
             }
 
-            float since = t - At.Burst, open = Math.Min(1f, Grown(t));
+            float since = t - At.Burst, open = Math.Min(1f, Grown(t)), v = Way.Span(since, 0f, 0.15f);
             Box icon = Slots[i].Icon;
-            float breath = 1f + (0.012f * Way.Sin((Math.Max(0f, since - 0.3f) * 6.5f) - (i * 0.8f))), turn = Slots.Length == 1 ? Way.Spring(since - 0.05f, 7f, 7.5f, 21f) : Way.Spring(since - 0.035f - late, 5f, 8f, 21f);
-            float count = Way.Span(t, At.Burst + 0.04f + late, 0.10f);
-            return new Shown(Way.Mix(Places.WindowX, icon.CenterX, open), Way.Mix(Places.WindowY, icon.CenterY, open) + (34f * Page.Unit * (1f - Way.Out2(v))), icon.Height, Way.Back(v, 2f) * breath, turn, count <= 0f ? 0f : Way.Mix(0.5f, 1f, Way.Back(count, 2.4f)));
+            float breath = 1f + (0.012f * Way.Sin((Math.Max(0f, since - 0.3f) * 6.5f) - (i * 0.8f))), turn = Slots.Length == 1 ? Way.Spring(since - 0.05f, 7f, 7.5f, 21f) : Way.Spring(since - 0.035f, 5f, 8f, 21f), scale = Way.Mix(0.5f, 1f, Way.Back(v, 2f));
+            return new Shown(Way.Mix(Places.WindowX, icon.CenterX, open), Way.Mix(Places.WindowY, icon.CenterY, open), icon.Height, scale * breath, turn, scale);
         }
 
-        /// <summary>"Next reward": its place and its scale. It pops up at once at about its size and never fades: an outlined letter half gone shows its outline through its face.</summary>
-        public (float Y, float Scale) Words(float t)
+        /// <summary>"Next reward": its place, its scale and its alpha. It comes in over five frames from the drop's hit, from four fifths of its size.</summary>
+        public (float Y, float Scale, float Alpha) Words(float t)
         {
-            float v = Way.Span(t, At.Burst - 0.01f, 0.13f);
-            return v <= 0f || t >= At.Over1 ? (0f, 0f) : (Places.WordsY + (14f * Page.Unit * (1f - Way.Out2(v))), Way.Mix(0.74f, 1f, Way.Back(v, 2.2f)));
+            float v = Way.Span(t, At.Burst - (WordsFor / 5f), WordsFor);
+            return v <= 0f || t >= At.Over1 ? (0f, 0f, 0f) : (Places.WordsY + (10f * Page.Unit * (1f - Way.Out2(v))), Way.Mix(0.80f, 1f, Way.Back(v, 1.7f)), Way.Smooth(v));
         }
+
+        /// <summary>How long "Next reward" takes to come in.</summary>
+        private const float WordsFor = 5f / 60f;
 
         /// <summary>Two glints while the rewards are read, on the upper corners of the row's last icon and its first one, clear of their counts.</summary>
         public void Shine(DropletPassageMesh mesh, float t)
@@ -339,7 +340,7 @@ namespace Bloomlings.Client.UI.Design
                 float side = pose is DropletLeafPose p ? DropletPassageLeaf.Side(p, x, y) : 0f, alpha = t < At.Over1 ? Way.Clamp(-side / (60f * u)) : t >= At.Bow2 ? Way.Clamp((-side / (40f * u)) + 0.5f) : 1f;
                 along += i == 0 ? 0f : (float)Math.Sqrt(((x - px) * (x - px)) + ((y - py) * (y - py)));
                 (px, py) = (x, y);
-                float nx = -dy / l, ny = dx / l, place = Cells.Rim.Left + (Turned(along / (430f * u)) * (Cells.Rim.Width - 1f));
+                float nx = -dy / l, ny = dx / l, place = Cells.Rim.Left + (ThereAndBack(along / (430f * u)) * (Cells.Rim.Width - 1f));
                 uint tint = DropletPassageMesh.Clear(alpha);
                 mesh.Point(x - (nx * wide), y - (ny * wide), place, Cells.Rim.Top + 1f, tint);
                 mesh.Point(x + (nx * wide), y + (ny * wide), place, Cells.Rim.Bottom - 1f, tint);
@@ -349,7 +350,7 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>There and back along a picture: 0 to 1 to 0.</summary>
-        private static float Turned(float v)
+        private static float ThereAndBack(float v)
         {
             float m = v - (2f * (float)Math.Floor(v / 2f));
             return Math.Abs(m - 1f);
@@ -373,7 +374,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 float q = Way.Mix(a, b, i / (steps - 1f)), age = Math.Max(0f, t - q), alpha = 0.62f * Way.Pow(1f - (age / TrailFor), 1.5f) * Math.Min(1f, age / 0.02f), run = 540f * Way.Pow(age, 1.3f) * u;
                 DropletLeafPose p = Leaf.Straight(q);
-                float place = Cells.Trail.Left + (Turned(i * 40f / 96f) * (Cells.Trail.Width - 1f)), l = p.Size * DropletPassageLeaf.Length;
+                float place = Cells.Trail.Left + (ThereAndBack(i * 40f / 96f) * (Cells.Trail.Width - 1f)), l = p.Size * DropletPassageLeaf.Length;
                 uint tint = DropletPassageMesh.Clear(alpha);
                 mesh.Point(p.X + (l * high * p.AlongX), p.Y - (l * high * p.AlongY) + run, place, Cells.Trail.Top + 1f, tint);
                 mesh.Point(p.X + (l * low * p.AlongX), p.Y - (l * low * p.AlongY) + run, place, Cells.Trail.Bottom - 1f, tint);
@@ -437,7 +438,7 @@ namespace Bloomlings.Client.UI.Design
                 int first = mesh.Points;
                 for (int i = 0; i < steps; i++)
                 {
-                    float v = Way.Mix(0.10f, 0.97f, i / (steps - 1f)), edge = DropletPassageLeaf.Edge(v, !back), place = Cells.Rim.Left + (Turned(i * 0.22f) * (Cells.Rim.Width - 1f));
+                    float v = Way.Mix(0.10f, 0.97f, i / (steps - 1f)), edge = DropletPassageLeaf.Edge(v, !back), place = Cells.Rim.Left + (ThereAndBack(i * 0.22f) * (Cells.Rim.Width - 1f));
                     uint tint = DropletPassageMesh.Clear(0.85f * there * Way.Pow(Way.Sin(Way.Pi * Way.Clamp((v - 0.10f) / 0.87f)), 0.4f));
                     (float ox, float oy) = DropletPassageLeaf.Place(p, v * DropletPassageLeaf.Length, edge + (side * 30f));
                     (float ix, float iy) = DropletPassageLeaf.Place(p, v * DropletPassageLeaf.Length, edge - (side * 22f));
@@ -464,8 +465,7 @@ namespace Bloomlings.Client.UI.Design
                 if (v > 0f && v < 1f)
                 {
                     (float x, float y, float far, float r) = Leftover[i];
-                    float s = r * u * BeadCell / RunnerRadius * Math.Min(1f, v * 8f);
-                    mesh.Cell(Cells.Runner, x * Page.Width, (y * Page.Height) + (far * u * ((0.3f * v) + (0.7f * v * v))), s, s, 0f, DropletPassageMesh.Clear(0.75f * (1f - In2(Way.Span(v, 0.6f, 0.4f)))));
+                    Drop(mesh, GardenAt(x, y, 1f), x * Page.Width, (y * Page.Height) + (far * u * ((0.3f * v) + (0.7f * v * v))), r * u * Math.Min(1f, v * 8f), 1.08f, 0f, 0.75f * (1f - In2(Way.Span(v, 0.6f, 0.4f))));
                 }
             }
         }
@@ -505,51 +505,96 @@ namespace Bloomlings.Client.UI.Design
         private float MouthY => Page.Pot.Top + (Page.Pot.Height * DropletDropLook.MouthY);
 
         /// <summary>
-        /// Won reward <paramref name="i"/>: it rises out of the pot's mouth behind its lip, flies up, a breath in the air with its count, dives right
-        /// onto its checkpoint and goes into it; a coin turns over once, never edge on. Null before and after.
+        /// Won reward <paramref name="i"/>: it rises out of the pot's mouth behind its lip and flies up. A single one goes right on, a breath in the air
+        /// with its count, a coin turning over once, never edge on; several fan out over the garden first (<see cref="Fanned"/>) and hang there
+        /// together to be seen, then leave one after another. Each dives right onto its checkpoint and goes into it. Null before and after.
         /// </summary>
         public Flying? Won(int i, float t, bool coin)
         {
-            float s = t - At.Out - (DropletPassageTimes.Gap * i), v = (s - At.Rise) / At.Fly, met = (s - At.Rise - At.Fly) / DropletPassageTimes.Meet;
+            float s = t - At.Out - (DropletPassageTimes.FanGap * i), dived = (t - At.Leave - (DropletPassageTimes.Gap * i)) / At.Dive, met = (dived - 1f) * At.Dive / DropletPassageTimes.Meet;
             if (s <= 0f || met >= 1f)
             {
                 return null;
             }
 
-            int n = At.Won;
-            float u = Page.Unit, mx = Page.Pot.CenterX, x2 = Page.Won.CenterX, y2 = Page.Won.CenterY, full = (n == 1 ? 236f : n < 4 ? 188f : 164f) * u, last = Page.Won.Width / full, small = Math.Min(0.56f, Page.Pot.Width * 0.72f / full);
+            float mx = Page.Pot.CenterX, x2 = Page.Won.CenterX, y2 = Page.Won.CenterY, full = WonSide, last = Page.Won.Width / full, small = Math.Min(0.56f, Page.Pot.Width * 0.72f / full);
             float low = MouthY + (full * small * 0.50f), high = MouthY - (full * small * 0.30f);
-            if (v <= 0f)
+            if (s <= At.Rise)
             {
                 float rise = Way.Clamp(s / At.Rise);
                 return new Flying(mx, Way.Mix(low, high, (0.6f * rise) + (0.4f * rise * rise)), full * small, 1f, 1f, 0f, true);
             }
 
-            if (v >= 1f)
+            if (met >= 0f)
             {
                 return new Flying(x2, y2, full * last * Way.Mix(1f, 0.40f, Way.In2(met)), 1f, 1f, 0f, false);
             }
 
+            return At.Won == 1 ? Single(dived, coin, full, small, last, high) : Fanning(i, t, (s - At.Rise) / At.Fly, dived, full, small, last, high);
+        }
+
+        /// <summary>How big a won reward is in the air: smaller the more there are.</summary>
+        private float WonSide => (At.Won switch { 1 => 236f, 2 => 212f, 3 => 204f, 4 => 184f, _ => 162f }) * Page.Unit;
+
+        /// <summary>A single won reward's way, <paramref name="v"/> of it done.</summary>
+        private Flying Single(float v, bool coin, float full, float small, float last, float high)
+        {
+            float u = Page.Unit, mx = Page.Pot.CenterX, x2 = Page.Won.CenterX;
             float up = Way.Clamp(v / 0.52f), down = Way.Clamp((v - 0.48f) / 0.52f), e = (0.5f * ((0.35f * up) + (0.65f * Way.Smooth(up)))) + (0.5f * ((0.30f * down) + (0.70f * down * down)));
-            float fan = (i - ((n - 1) / 2f)) * (n < 4 ? 330f : 250f) * u, over = Way.Mix(mx, x2, 0.5f) + (110f * u) + fan;
-            float x = ((1f - e) * (1f - e) * mx) + (2f * (1f - e) * e * over) + (e * e * x2), y = Way.Mix(high, y2, e);
+            float over = Way.Mix(mx, x2, 0.5f) + (110f * u);
+            float x = ((1f - e) * (1f - e) * mx) + (2f * (1f - e) * e * over) + (e * e * x2), y = Way.Mix(high, Page.Won.CenterY, e);
             float size = v < 0.5f ? Way.Mix(small, 1f, Way.Smooth(Way.Clamp(v / 0.42f))) : Way.Mix(1f, last, Way.In2(Way.Clamp((v - 0.52f) / 0.48f)));
-            // Out of an outer pot the fan bends along the screen's edge, its counts with it.
+            // Out of an outer pot it bends along the screen's edge, its count with it.
             float half = (full * size * 0.62f) + (8f * u);
             x = Math.Max(half, Math.Min(Page.Width - half, x));
             float climb = Way.Sin(Way.Pi * Way.Clamp(v / 0.42f)), dive = Way.Sin(Way.Pi * Way.Clamp((v - 0.60f) / 0.40f)), stretch = 0.17f * ((climb * climb) + (dive * dive));
-            float turned = coin && n == 1 ? Math.Max(0.38f, Math.Abs(Way.Cos(Way.Pi * Way.Smooth(Way.Clamp(v / 0.44f))))) : 1f, count = Way.Span(v, 0.20f, 0.20f);
-            return new Flying(x, y, full * size, (1f - (stretch * 0.6f)) * turned, 1f + stretch, count <= 0f ? 0f : Way.Mix(0.5f, 1f, Way.Back(count, 2.2f)), false);
+            float turned = coin ? Math.Max(0.38f, Math.Abs(Way.Cos(Way.Pi * Way.Smooth(Way.Clamp(v / 0.44f))))) : 1f;
+            return new Flying(x, y, full * size, (1f - (stretch * 0.6f)) * turned, 1f + stretch, CountOf(v, 0.20f, 0.20f), false);
+        }
+
+        /// <summary>The place of won reward <paramref name="i"/> in the fan they hang in: a row bent down at its ends, over the page's middle, midway between the pots and the bar.</summary>
+        public (float X, float Y) Fanned(int i)
+        {
+            float u = Page.Unit, middle = (At.Won - 1) / 2f, step = At.Won switch { 2 => 300f, 3 => 288f, 4 => 240f, _ => 204f }, off = i - middle;
+            return ((Page.Width / 2f) + (off * step * u), Way.Mix(MouthY, Page.Won.CenterY, 0.52f) + (At.Won < 3 ? 0f : 34f * off * off * u));
+        }
+
+        /// <summary>One of several won rewards: up to its place in the fan (<paramref name="v"/> of the way), hanging there, then onto the bar (<paramref name="dived"/> of that way).</summary>
+        private Flying Fanning(int i, float t, float v, float dived, float full, float small, float last, float high)
+        {
+            float u = Page.Unit, leave = At.Leave + (DropletPassageTimes.Gap * i), there = leave - DropletPassageTimes.Hang;
+            (float px, float py) = Fanned(i);
+            float e = Way.Out2(Way.Clamp(v)), climb = Way.Sin(Way.Pi * Way.Clamp(v)), gather = Way.Smooth(Way.Span(t, leave - 0.07f, 0.07f));
+            // Up fast and out, a breath of a sway while they hang, a little dip before each leaves.
+            py += u * ((-6f * Way.Sin(Math.Max(0f, t - there) * 9f)) + (16f * gather));
+            float x = Way.Mix(Page.Pot.CenterX, px, e), y = Way.Mix(high, py, e), size = Way.Mix(small, 1f, Way.Back(Way.Clamp(v), 1.4f)) * (1f + (0.05f * gather)), stretch = 0.15f * climb * climb;
+            if (dived > 0f)
+            {
+                float k = (0.2f * dived) + (0.8f * dived * dived), cx = Way.Mix(px, Page.Won.CenterX, 0.22f), cy = Way.Mix(py, Page.Won.CenterY, 0.55f), fast = Way.Sin(Way.Pi * dived);
+                x = ((1f - k) * (1f - k) * px) + (2f * (1f - k) * k * cx) + (k * k * Page.Won.CenterX);
+                y = ((1f - k) * (1f - k) * py) + (2f * (1f - k) * k * cy) + (k * k * Page.Won.CenterY);
+                size = Way.Mix(1.05f, last, Way.In2(dived));
+                stretch = 0.15f * fast * fast;
+            }
+
+            return new Flying(x, y, full * size, 1f - (stretch * 0.6f), 1f + stretch, CountOf(v, 0.35f, 0.45f), false);
+        }
+
+        /// <summary>A won reward's count popping up on it, <paramref name="v"/> of the way done.</summary>
+        private static float CountOf(float v, float from, float time)
+        {
+            float count = Way.Span(v, from, time);
+            return count <= 0f ? 0f : Way.Mix(0.5f, 1f, Way.Back(count, 2.2f));
         }
 
         /// <summary>How strong the light behind the pot the rewards leave is: the page draws it, behind the pot.</summary>
-        public float PotLight(float t) => Way.Smooth(Way.Span(t, DropletPassageTimes.Hold, 0.10f)) * (1f - Way.Smooth(Way.Span(t, At.Out + (DropletPassageTimes.Gap * (At.Won - 1)) + 0.12f, 0.30f)));
+        public float PotLight(float t) => Way.Smooth(Way.Span(t, DropletPassageTimes.Hold, 0.10f)) * (1f - Way.Smooth(Way.Span(t, At.Out + (DropletPassageTimes.FanGap * (At.Won - 1)) + 0.12f, 0.30f)));
 
         /// <summary>Under the won rewards: the water leaping out of the pot with them, each one's soft light, and the rings and the glints where they land.</summary>
         public void WonLight(DropletPassageMesh mesh, float t)
         {
             mesh.Begin(Cells.Width, Cells.Height);
-            float u = Page.Unit, mx = Page.Pot.CenterX, my = MouthY, x2 = Page.Won.CenterX, y2 = Page.Won.CenterY, side = Page.Won.Width;
+            float u = Page.Unit, mx = Page.Pot.CenterX, my = MouthY, x2 = Page.Won.CenterX, y2 = Page.Won.CenterY, side = Page.Won.Width, away = x2 < Page.Plaque.CenterX ? -1f : 1f;
             int n = At.Won;
             var dice = new DropletPassageDice(3u);
             for (int i = 0; i < 8; i++)
@@ -566,26 +611,26 @@ namespace Bloomlings.Client.UI.Design
             {
                 if (Won(i, t, coin: false) is Flying w && !w.Inside)
                 {
-                    float v = (t - At.Out - At.Rise - (DropletPassageTimes.Gap * i)) / At.Fly;
-                    mesh.Cell(Cells.Soft, w.X, w.Y, w.Side * 1.9f, w.Side * 1.9f, 0f, DropletPassageMesh.Tint(Colors.DropletGlow, 0.50f * Way.Clamp(v * 6f) * Way.Clamp((1.2f - v) / 0.2f)));
+                    float risen = At.Out + At.Rise + (DropletPassageTimes.FanGap * i), lands = At.First + (DropletPassageTimes.Gap * i);
+                    mesh.Cell(Cells.Soft, w.X, w.Y, w.Side * 1.9f, w.Side * 1.9f, 0f, DropletPassageMesh.Tint(Colors.DropletGlow, 0.50f * Way.Span(t, risen, 0.05f) * (1f - Way.Span(t, lands, DropletPassageTimes.Meet))));
                 }
 
                 bool last = i == n - 1;
                 float since = t - At.First - (DropletPassageTimes.Gap * i), ring = since / (last ? 0.30f : 0.16f);
                 if (ring > 0f && ring < 1f)
                 {
-                    float s = side * Way.Mix(1f, last ? 2.1f : 1.6f, Way.Out3(ring));
+                    float s = side * Way.Mix(1f, last ? 1.75f : 1.5f, Way.Out3(ring));
                     mesh.Cell(Cells.Ring, x2, y2, s, s, 0f, DropletPassageMesh.Tint(Colors.DropletGlow, Way.Pow(1f - ring, 1.4f) * (last ? 1f : 0.8f)));
                 }
 
-                // Glints over and at the left of the checkpoint: its count is under it, the points at its right.
+                // Glints at the checkpoint's side away from the plaque: none over the stage's number.
                 for (int j = 0; last && j < 5; j++)
                 {
                     float q = (since - (0.012f * j)) / 0.27f;
                     if (q > 0f && q < 1f)
                     {
-                        float f = Way.Mix(-190f, -76f, j / 4f) * Way.Pi / 180f, d = side * Way.Mix(0.50f, 0.98f, Way.Out3(q)), s = side * 0.42f * Way.Pow(Way.Sin(Way.Pi * q), 0.8f);
-                        mesh.Cell(Cells.Glint, x2 + (Way.Cos(f) * d), y2 + (Way.Sin(f) * d), s, s, 60f * q, DropletPassageMesh.Tint(Colors.DropletGlow, 1f));
+                        float f = Way.Mix(-46f, 58f, j / 4f) * Way.Pi / 180f, d = side * Way.Mix(0.54f, 1.02f, Way.Out3(q)), s = side * 0.42f * Way.Pow(Way.Sin(Way.Pi * q), 0.8f);
+                        mesh.Cell(Cells.Glint, x2 + (away * Way.Cos(f) * d), y2 + (Way.Sin(f) * d), s, s, 60f * q, DropletPassageMesh.Tint(Colors.DropletGlow, 1f));
                     }
                 }
             }

@@ -10,7 +10,7 @@ namespace Bloomlings.Client.UI.Design
     public sealed partial class DropletPassageScene
     {
         /// <summary>A bead's radius and its cell's side, in the sheet's pixels.</summary>
-        private const float BeadRadius = 25f, BeadCell = 84f, RunnerRadius = 18f;
+        private const float BeadRadius = 25f, BeadCell = 84f;
 
         private static readonly uint Whole = DropletPassageMesh.Clear(1f);
 
@@ -85,12 +85,7 @@ namespace Bloomlings.Client.UI.Design
                         continue;
                     }
 
-                    float hx = x / w, hy = y / h;
-                    int garden = hy < 0.26f ? (hx < 0.3f && f < 0.5f ? 1 : hx < 0.4f ? 0 : hx > 0.75f ? 2 : 3)
-                        : hy < 0.5f ? (hx > 0.15f && hx < 0.85f ? 3 : 4)
-                        : hy < 0.74f ? (hx < 0.3f ? 5 : 4)
-                        : f < 0.5f ? 6 : 7;
-                    beads.Add(new Bead(x, y, r, garden, dice.Next(-14f, 14f), dice.Next(0.92f, 1.12f), Arrives(x, y)));
+                    beads.Add(new Bead(x, y, r, GardenAt(x / w, y / h, f), dice.Next(-14f, 14f), dice.Next(0.92f, 1.12f), Arrives(x, y)));
                 }
             }
 
@@ -99,11 +94,18 @@ namespace Bloomlings.Client.UI.Design
             _beads = beads.ToArray();
         }
 
+        /// <summary>Which corner of the garden a drop at a place holds (shares of the screen), by <paramref name="chance"/> where two are near: the colours of what is behind it, whatever it does.</summary>
+        private static int GardenAt(float x, float y, float chance) =>
+            y < 0.26f ? (x < 0.3f && chance < 0.5f ? 1 : x < 0.4f ? 0 : x > 0.75f ? 2 : 3)
+            : y < 0.5f ? (x > 0.15f && x < 0.85f ? 3 : 4)
+            : y < 0.74f ? (x < 0.3f ? 5 : 4)
+            : chance < 0.5f ? 6 : 7;
+
         /// <summary>Everything of water on the misted glass at <paramref name="t"/>, the writing over the drips.</summary>
         public void Water(DropletPassageMesh mesh, float t)
         {
             mesh.Begin(Cells.Width, Cells.Height);
-            if (t < At.Land || t >= At.Over2)
+            if (t < At.Breath || t >= At.Over2)
             {
                 return;
             }
@@ -140,10 +142,14 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>The drops that gather and run down by the page's edges: shares of the screen (from where, how far down), when, for how long, their size.</summary>
-        private static readonly (float X, float Y, float Far, float At, float For, float Size)[] Runs =
+        /// <summary>
+        /// The drops that gather and run down the glass over the words, by the page's edges and over its top: shares of the screen (from where, how
+        /// far down), when, for how long, their radius (units). None over the floor and the pots, and none with a tail: a drop with the colours
+        /// behind it and a faint wet light as wide as itself.
+        /// </summary>
+        private static readonly (float X, float Y, float Far, float At, float For, float Radius)[] Runs =
         {
-            (0.0426f, 0.20f, 0.13f, 0.10f, 1.5f, 1.0f), (0.963f, 0.075f, 0.27f, 0.22f, 1.35f, 1.12f), (0.17f, 0.775f, 0.13f, 0.42f, 1.2f, 0.92f), (0.80f, 0.80f, 0.19f, 0.62f, 1.15f, 1.05f), (0.60f, 0.055f, 0.14f, 0.52f, 1.2f, 0.9f),
+            (0.0426f, 0.20f, 0.13f, 0.10f, 1.5f, 19f), (0.963f, 0.075f, 0.27f, 0.22f, 1.35f, 21f), (0.60f, 0.055f, 0.14f, 0.52f, 1.2f, 17f),
         };
 
         /// <summary>Down in steps: a drop sticks, gathers, runs on.</summary>
@@ -151,9 +157,7 @@ namespace Bloomlings.Client.UI.Design
 
         private void Runners(DropletPassageMesh mesh, in DropletLeafPose? pose, float t)
         {
-            const int steps = 7;
-            float u = Page.Unit;
-            foreach ((float sx, float sy, float far, float late, float time, float size) in Runs)
+            foreach ((float sx, float sy, float far, float late, float time, float radius) in Runs)
             {
                 float from = At.Zone + late;
                 if (t < from - 0.22f)
@@ -161,42 +165,28 @@ namespace Bloomlings.Client.UI.Design
                     continue;
                 }
 
-                float x = sx * Page.Width, y = sy * Page.Height, long_ = far * Page.Height, kept = Kept(pose, t, x, y + (long_ * 0.5f)), v = Way.Span(t, from - 0.10f, time), down = Run(v), head = y + (long_ * down);
+                float x = sx * Page.Width, long_ = far * Page.Height, v = Way.Span(t, from - 0.10f, time), down = Run(v), head = (sy * Page.Height) + (long_ * down), kept = Kept(pose, t, x, head);
                 if (kept < 0.01f)
                 {
                     continue;
                 }
 
-                if (head - y > 6f * u)
-                {
-                    // The lane's picture up from the drop, drawn out once the drop has run farther than it is long.
-                    float wide = 25f * u * size, share = Math.Min(1f, (Cells.Lane.Height - 8f) * u * size / (head - y));
-                    int first = mesh.Points;
-                    for (int i = 0; i < steps; i++)
-                    {
-                        float f = i / (steps - 1f), ly = Way.Mix(y, head, f), lx = x + (6f * u * size * Way.Sin((ly - y) / (62f * u))), place = Cells.Lane.Bottom - 4f - ((head - ly) / u / size * share);
-                        uint tint = DropletPassageMesh.Clear(kept * Way.Clamp(f * 2.2f));
-                        mesh.Point(lx - wide, ly, Cells.Lane.Left + 10f, place, tint);
-                        mesh.Point(lx + wide, ly, Cells.Lane.Right - 10f, place, tint);
-                    }
-
-                    Net(mesh, first, steps, 2);
-                }
-
-                float quick = Math.Min(1f, Math.Abs(down - Run(v - 0.02f)) * 14f), side = 88f * u * size * Way.Back(Way.Span(t, from - 0.22f, 0.14f), 1.6f);
-                mesh.Cell(Cells.Runner, x + (6f * u * size * Way.Sin((head - y) / (62f * u))), head, side * (1f - (0.06f * quick)), side * (1f + (0.14f * quick)), 0f, DropletPassageMesh.Clear(kept));
+                float r = radius * Page.Unit, quick = Math.Min(1f, Math.Abs(down - Run(v - 0.02f)) * 14f);
+                mesh.Cell(Cells.Soft, x, head - (1.5f * r), 2.6f * r, 5.2f * r, 0f, DropletPassageMesh.Tint(Colors.DropletLight, 0.55f * quick * kept));
+                Drop(mesh, GardenAt(sx, sy, 0f), x, head, r * Way.Back(Way.Span(t, from - 0.22f, 0.14f), 1.6f), 1.08f + (0.12f * quick), 0f, kept);
             }
         }
 
-        /// <summary>Where water runs off the letters: the letter (from the end when below nought), its place in it (ems), how long after it is written, how far (units), for how long.</summary>
+        /// <summary>Where water gathers under the letters: the letter (from the end when below nought), its place in it (ems), how long after it is written, how far it comes out (units), for how long.</summary>
         private static readonly (int Letter, float X, float Y, float Late, float Far, float For)[] DripsOf =
         {
-            (0, 0.24f, 0.10f, 0.10f, 92f, 1.0f), (1, 0.27f, 0.06f, 0.16f, 40f, 0.8f), (-1, 0f, 0.09f, 0.06f, 58f, 0.9f),
+            (0, 0.24f, 0.10f, 0.10f, 26f, 0.6f), (1, 0.27f, 0.06f, 0.16f, 22f, 0.6f), (-1, 0f, 0.09f, 0.06f, 24f, 0.6f),
         };
 
+        /// <summary>A drop gathers at a letter's foot and hangs there, out from under it and no farther.</summary>
         private void Drips(DropletPassageMesh mesh, in DropletLeafPose? pose, float t)
         {
-            float u = Page.Unit, k = 0.62f * Places.Em / Cells.Em;
+            float u = Page.Unit;
             foreach ((int index, float dx, float dy, float late, float far, float time) in DripsOf)
             {
                 int letter = index < 0 ? Writing.Glyphs.Length + index : index;
@@ -211,23 +201,13 @@ namespace Bloomlings.Client.UI.Design
                     continue;
                 }
 
-                // A digit's drip hangs from the middle of its foot.
+                // A digit's hangs from the middle of its foot.
                 float foot = index >= 0 ? dx : Writing.Glyphs[letter].Letter switch { '4' => 0.50f, '7' => 0.23f, '9' => 0.33f, '1' => 0.27f, _ => 0.28f };
-                float x = LetterX(Writing.Lefts[letter] + foot), y = LetterY(dy), head = y + (far * u * ((0.5f * Way.Out2(v)) + (0.5f * Way.Smooth(Way.Clamp((v * 1.6f) - 0.5f))))), kept = Kept(pose, t, x, head, letters: true);
-                if (kept < 0.01f)
+                float x = LetterX(Writing.Lefts[letter] + foot), y = LetterY(dy) + (far * u * Way.Out2(v)), kept = Kept(pose, t, x, y, letters: true);
+                if (kept >= 0.01f)
                 {
-                    continue;
+                    Drop(mesh, 3 + (letter % 2), x, y, 15f * u * (0.5f + (0.5f * Way.Smooth(v))), 1.12f, 0f, kept);
                 }
-
-                uint tint = DropletPassageMesh.Clear(kept);
-                float from = Cells.Drip.Top + 150f - Math.Min(140f, (head - y) / k), to = Cells.Drip.Top + 150f, half = 22f * k, top = y - (14f * u);
-                int p = mesh.Point(x - half, top, Cells.Drip.Left, from, tint);
-                mesh.Point(x + half, top, Cells.Drip.Right, from, tint);
-                mesh.Point(x - half, head, Cells.Drip.Left, to, tint);
-                mesh.Point(x + half, head, Cells.Drip.Right, to, tint);
-                mesh.Quad(p, p + 1, p + 2, p + 3);
-                float side = 62f * u * (float)Math.Sqrt(Way.Clamp(v * 5f));
-                mesh.Cell(Cells.Runner, x, head, side, side, 0f, tint);
             }
         }
 

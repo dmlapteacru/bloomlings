@@ -16,21 +16,18 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The leaf: its length on the page (units), its picture's scale, its tip's place in it, and the shade's reach round the picture (its pixels: the whole width and height, the margin).</summary>
         public const float LeafLength = 1240f, LeafScale = 0.74f, LeafTipX = 297f, LeafTipY = 16f, ShadeWidth = 674f, ShadeHeight = 1029f, ShadeMargin = 40f;
 
-        public static readonly Box Drip = new Box(356f, 1068f, 400f, 1268f);
-        public static readonly Box Glint = new Box(706f, 1068f, 802f, 1164f);
-        public static readonly Box Lane = new Box(108f, 6f, 178f, 306f);
+        public static readonly Box Glint = new Box(656f, 1068f, 752f, 1164f);
         public static readonly Box LeafShade = new Box(216f, 1068f, 350f, 1273f);
         public static readonly Box Rim = new Box(6f, 1373f, 518f, 1437f);
-        public static readonly Box Ring = new Box(406f, 1068f, 566f, 1228f);
-        public static readonly Box Runner = new Box(546f, 1283f, 630f, 1367f);
-        public static readonly Box Soft = new Box(572f, 1068f, 700f, 1196f);
+        public static readonly Box Ring = new Box(356f, 1068f, 516f, 1228f);
+        public static readonly Box Soft = new Box(522f, 1068f, 650f, 1196f);
         public static readonly Box Trail = new Box(6f, 6f, 102f, 518f);
 
         /// <summary>Beads of water, each with another corner of the garden in it: the lilies, the leaves, the lantern, the sky, the bushes, the pink flower, the floor's edge, the floor.</summary>
         public static readonly Box[] Beads =
         {
-            new Box(808f, 1068f, 892f, 1152f),
-            new Box(898f, 1068f, 982f, 1152f),
+            new Box(758f, 1068f, 842f, 1152f),
+            new Box(848f, 1068f, 932f, 1152f),
             new Box(6f, 1283f, 90f, 1367f),
             new Box(96f, 1283f, 180f, 1367f),
             new Box(186f, 1283f, 270f, 1367f),
@@ -63,7 +60,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The letters and digits a drop can write.</summary>
         public static readonly DropletGlyph[] Glyphs =
         {
-            new DropletGlyph('S', 0.58f, new Box(184f, 6f, 375f, 276f), -0.2542f, -1.2545f,
+            new DropletGlyph('S', 0.58f, new Box(108f, 6f, 299f, 276f), -0.2542f, -1.2545f,
                 new DropletStroke(new[] { 0, 44 }, new[]
                 {
                     0.56f, -0.8f, 0f, 0.244f, 0.189f, 0.5337f, -0.8429f, 0.0739f, 0.244f, 0.199f, 0.509f, -0.8867f, 0.1292f, 0.244f, 0.209f, 0.4805f, -0.928f, 0.19f,
@@ -158,7 +155,7 @@ namespace Bloomlings.Client.UI.Design
                     2.2684f, 0.244f, 0.244f, 0.4048f, -0.031f, 2.3281f, 0.244f, 0.244f, 0.4498f, -0.0542f, 2.3834f, 0.244f, 0.244f, 0.4944f, -0.0782f, 2.4365f, 0.244f,
                     0.244f, 0.54f, -0.1f, 2.511f, 0.244f, 0.244f,
                 })),
-            new DropletGlyph('0', 0.62f, new Box(774f, 6f, 966f, 273f), -0.2347f, -1.2492f,
+            new DropletGlyph('0', 0.62f, new Box(698f, 6f, 890f, 273f), -0.2347f, -1.2492f,
                 new DropletStroke(new[] { 0, 51 }, new[]
                 {
                     0.34f, -0.985f, 0f, 0.119f, 0.119f, 0.2952f, -0.9619f, 0.0748f, 0.119f, 0.119f, 0.2491f, -0.9412f, 0.1285f, 0.119f, 0.179f, 0.2037f, -0.9191f,
@@ -209,7 +206,7 @@ namespace Bloomlings.Client.UI.Design
                     2.5029f, 0.244f, 0.244f, 0.5215f, -0.0209f, 2.5529f, 0.244f, 0.244f, 0.5707f, -0.0151f, 2.6028f, 0.244f, 0.244f, 0.62f, -0.01f, 2.6731f, 0.244f,
                     0.244f,
                 })),
-            new DropletGlyph('3', 0.6f, new Box(381f, 6f, 576f, 274f), -0.2642f, -1.2492f,
+            new DropletGlyph('3', 0.6f, new Box(305f, 6f, 500f, 274f), -0.2642f, -1.2492f,
                 new DropletStroke(new[] { 0, 21, 46 }, new[]
                 {
                     0.05f, -0.85f, 0f, 0.169f, 0.244f, 0.0902f, -0.8798f, 0.0746f, 0.179f, 0.244f, 0.1285f, -0.9121f, 0.1276f, 0.189f, 0.244f, 0.1674f, -0.9436f, 0.183f,
@@ -299,7 +296,7 @@ namespace Bloomlings.Client.UI.Design
                     -0.1931f, 1.5008f, 0.244f, 0.244f, 0.2733f, -0.1448f, 1.5512f, 0.244f, 0.244f, 0.2591f, -0.0964f, 1.6018f, 0.244f, 0.244f, 0.2447f, -0.0482f,
                     1.6524f, 0.244f, 0.244f, 0.23f, 0f, 1.7233f, 0.244f, 0.244f,
                 })),
-            new DropletGlyph('8', 0.6f, new Box(582f, 6f, 768f, 274f), -0.2235f, -1.2492f,
+            new DropletGlyph('8', 0.6f, new Box(506f, 6f, 692f, 274f), -0.2235f, -1.2492f,
                 new DropletStroke(new[] { 0, 63 }, new[]
                 {
                     0.525f, -0.78f, 0f, 0.119f, 0.119f, 0.5085f, -0.8273f, 0.0732f, 0.119f, 0.169f, 0.4929f, -0.8748f, 0.1302f, 0.244f, 0.119f, 0.4696f, -0.9189f,

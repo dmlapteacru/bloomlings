@@ -8,8 +8,7 @@ Writes into client/Assets/Bloomlings/Art/Decor/Resources/Decor/:
   droplet-passage-mist.jpg   the misted glass: the garden's own colours, soft, through a fine breath with the finest dew; it covers the
                              page exactly as the page's background does (all of its width)
   droplet-passage.png        the sheet: the letters S t a g e and the digits wiped by a wet finger, beads with the garden upside down
-                             in them, a running drop, a drip, a runner's lane, the pushed water's rim, the leaf's wet lines, its
-                             shade, a soft light, a ring and a glint
+                             in them, the pushed water's rim, the leaf's wet lines, its shade, a soft light, a ring and a glint
   droplet-passage-leaf.png   the leaf that wipes, stood on its stem, its veins sharpened, wet, 0.74 of its size on the page
 and the cells, the letters' strokes (each point with its time and how wide its band may be) and the leaf's edge to the kit's
 DropletPassageSheet.cs. Units: 1 = one px of a 1080 px wide page. The same bytes every run (fixed seeds, no clock).
@@ -224,20 +223,6 @@ def letter(ch, seed):
 
 
 # ---------------------------------------------------------------- the glass's other water
-def drip():
-    """A letter's drip and a runner's lane: clear deep glass between two edges of pushed water; 44 x 200, its head at the top fading."""
-    w, h = 44, 200; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); half = 8.2 + 1.3 * np.sin(yy / 33) + .8 * np.sin(yy / 13 + 1); d = xx + .5 - w / 2 - 1.5 * np.sin(yy / 41)
-    mi, mo = np.clip(half - np.abs(d) + .5, 0, 1), np.clip(half + 4.6 - np.abs(d) + .5, 0, 1); t = np.clip(d / 17 + .5, 0, 1)[..., None]
-    c = np.float32([.03, .27, .50]) * (1 - t) + np.float32([.22, .68, .88]) * t; o = flat((.03, .20, .30), blur(shift(mo, 2, 3), 3) * .30); o = over(o, flat((.88, .97, 1.0), np.clip(mo - mi, 0, 1) * .92)); return over(o, np.dstack([c, mi]))
-
-
-def lane():
-    """Where a drop has run: the garden clearer and darker in it, small beads left standing; 70 x 300."""
-    w, h = 70, 300; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); cx = w / 2 + 5 * np.sin(yy / 60); half = 9.5 + 2.6 * noise(h, w, 50, 3, 2)[:, :1]
-    d = xx - cx; inn = np.clip(half - np.abs(d) + .5, 0, 1); outr = np.clip(half + 3.6 - np.abs(d) + .5, 0, 1); t = np.clip(d / half * .5 + .5, 0, 1)[..., None]
-    c = np.float32([.04, .30, .42]) * (1 - t) + np.float32([.40, .80, .88]) * t; o = flat((1, 1, 1), np.clip(outr - inn, 0, 1) * .55); return over(o, np.dstack([c, inn * .52]))
-
-
 def rim():
     """The pushed water round a clear place, laid along its edge again and again (its ends meet): 512 along, 64 across, its outside at the top: clear water between two bright lines, slow in its thickness; the light comes with the points' colours."""
     w, h = 512, 64; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); f = 2 * math.pi / w
@@ -376,8 +361,7 @@ def main():
     for i, (x, y, r, k, t) in enumerate(((GX + 170, 240, 25, 1.10, .4), (GX + 40, 80, 25, 1.0, 2.0), (GX + 1010, 260, 25, 1.18, 1.0), (GX + 620, 830, 25, 1.05, 3.1), (GX + 860, 1250, 25, 1.12, 5.0), (GX + 60, 1440, 25, 1.0, 4.2), (GX + 215, 2120, 25, 1.14, .9), (GX + 700, 2150, 25, 1.04, 2.6))):
         cells['bead%d' % i] = lens(sharp, x, y, r, k, t, 84)
         cells['small%d' % i] = resize(cells['bead%d' % i], 34, 34)                                     # for the little ones: a phone's sampler takes no smaller copy of its own
-    cells['runner'] = lens(sharp, GX + 540, 900, 18, 1.75, .3, 84)
-    for f in (drip, lane, rim, trail, soft, ring, glint): cells[f.__name__] = f()
+    for f in (rim, trail, soft, ring, glint): cells[f.__name__] = f()
     im, info, shade = leaf(); png('droplet-passage-leaf.png', im); cells['leafshade'] = shade; sheet, at = pack(cells, 1024); png('droplet-passage.png', sheet)
     with open(KIT, 'w', encoding='utf-8', newline='\n') as f: f.write(code((sheet.shape[1], sheet.shape[0]), at, info))
     for p in (DEC + 'droplet-background.jpg', DEC + 'droplet-branch.png', DEC + 'droplet-leaf.png', DEC + 'droplet-pot.png', DEC + 'droplet-plank.png', SRC + 'leaf.png'): print('  from', os.path.relpath(p, REPO), hashlib.sha256(open(p, 'rb').read()).hexdigest())
