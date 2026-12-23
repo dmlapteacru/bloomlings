@@ -162,6 +162,26 @@ namespace Bloomlings.Client.UI.Design
             return left > float.MinValue && right < float.MaxValue ? (left + right) / 2f : p.X;
         }
 
+        /// <summary>The leaf's under side at <paramref name="x"/> across the surface: its stem's end, then its right edge up from there.</summary>
+        public static float Under(in DropletLeafPose p, float x)
+        {
+            const int steps = 24;
+            (float x0, float y0) = Place(p, 0f, Edge(0f, true));
+            for (int i = 1; i <= steps && x > x0; i++)
+            {
+                float v = 0.6f * i / steps;
+                (float x1, float y1) = Place(p, v * Length, Edge(v, true));
+                if (x1 >= x)
+                {
+                    return DropletPassage.Mix(y0, y1, (x - x0) / Math.Max(1e-3f, x1 - x0));
+                }
+
+                (x0, y0) = (Math.Max(x0, x1), y1);
+            }
+
+            return y0;
+        }
+
         /// <summary>The leaf's left or right edge, and its middle line, <paramref name="v"/> (0 to 1) along it: across from its picture's middle (its own units).</summary>
         public static float Edge(float v, bool right)
         {

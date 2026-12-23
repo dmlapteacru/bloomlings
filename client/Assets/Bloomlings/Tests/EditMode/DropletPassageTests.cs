@@ -371,8 +371,10 @@ namespace Bloomlings.Client.Tests
                 float u = s.Page.Unit, w = s.Page.Width;
                 for (float t = s.At.Over1 - 0.03f; t < s.At.Bow2; t += 0.004f)
                 {
-                    float stem = s.Leaf.Pose(t)!.Value.Y, end = s.Edge(w - 1f, t);
-                    Assert.That(end, Is.LessThan(Math.Max(stem, s.Places.Bow(w - 1f) + (150f * u))), c.Name + ": hidden by the leaf's stem at " + t);
+                    for (float x = w - (90f * u); x < w; x += 15f * u)
+                    {
+                        Assert.That(s.Edge(x, t), Is.LessThan(Math.Max(DropletPassageLeaf.Under(s.Leaf.Pose(t)!.Value, x), s.Places.Bow(x) + (41f * u))), c.Name + ": hidden by the leaf at " + t + ", " + x);
+                    }
                 }
 
                 float before = 0f, last = 0f;
@@ -392,6 +394,16 @@ namespace Bloomlings.Client.Tests
                 }
 
                 Assert.That(steeper, Is.GreaterThan(6), c.Name + ": round");
+            }
+
+            foreach (Case c in Cases)
+            {
+                DropletPassagePlaces p = c.Scene.Places;
+                for (float x = p.WindowX; x < p.WindowX + p.WindowAcross; x += 4f * p.Unit)
+                {
+                    float top = p.WindowY - (p.WindowDown * (float)Math.Pow(1d - Math.Pow((x - p.WindowX) / p.WindowAcross, p.WindowPower), 1d / p.WindowPower));
+                    Assert.That(top - c.Scene.Edge(x, c.Scene.At.Bow2 + 0.05f), Is.GreaterThan(30f * p.Unit), c.Name + ": clear of the window, which stands whole, at " + x);
+                }
             }
         }
 

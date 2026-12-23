@@ -336,8 +336,14 @@ namespace Bloomlings.Client.UI.Design
             int first = mesh.Points;
             for (int i = 0; i <= LowerColumns; i++)
             {
-                float x = LowerX(i), y = Edge(x, t), xa = LowerX(Math.Max(0, i - 1)), xb = LowerX(Math.Min(LowerColumns, i + 1)), dx = xb - xa, dy = Edge(xb, t) - Edge(xa, t), l = Math.Max(1e-3f, (float)Math.Sqrt((dx * dx) + (dy * dy)));
+                float x = LowerX(i, t), y = Edge(x, t), xa = LowerX(Math.Max(0, i - 1), t), xb = LowerX(Math.Min(LowerColumns, i + 1), t), dx = xb - xa, dy = Edge(xb, t) - Edge(xa, t), l = Math.Max(1e-3f, (float)Math.Sqrt((dx * dx) + (dy * dy)));
                 float side = pose is DropletLeafPose p ? DropletPassageLeaf.Side(p, x, y) : 0f, alpha = t < At.Over1 ? Way.Clamp(-side / (60f * u)) : t >= At.Bow2 ? Way.Clamp((-side / (40f * u)) + 0.5f) : 1f;
+                if (t < At.Bow2 && y > Places.Bow(x) + 1f)
+                {
+                    // On the turn's way down it thins out toward the leaf, under which that ends.
+                    alpha *= Way.Clamp((TurnedDown(x, t) - (y - Places.Bow(x))) / (120f * u));
+                }
+
                 along += i == 0 ? 0f : (float)Math.Sqrt(((x - px) * (x - px)) + ((y - py) * (y - py)));
                 (px, py) = (x, y);
                 float nx = -dy / l, ny = dx / l, place = Cells.Rim.Left + (ThereAndBack(along / (430f * u)) * (Cells.Rim.Width - 1f));
@@ -570,7 +576,8 @@ namespace Bloomlings.Client.UI.Design
             float x = Way.Mix(Page.Pot.CenterX, px, e), y = Way.Mix(high, py, e), size = Way.Mix(small, 1f, Way.Back(Way.Clamp(v), 1.4f)) * (1f + (0.05f * gather)), stretch = 0.15f * climb * climb;
             if (dived > 0f)
             {
-                float k = (0.2f * dived) + (0.8f * dived * dived), cx = Way.Mix(px, Page.Won.CenterX, 0.22f), cy = Way.Mix(py, Page.Won.CenterY, 0.55f), fast = Way.Sin(Way.Pi * dived);
+                // Up first, then across: past the ones still hanging, not over them.
+                float k = (0.2f * dived) + (0.8f * dived * dived), cx = Way.Mix(px, Page.Won.CenterX, 0.04f), cy = Way.Mix(py, Page.Won.CenterY, 0.70f), fast = Way.Sin(Way.Pi * dived);
                 x = ((1f - k) * (1f - k) * px) + (2f * (1f - k) * k * cx) + (k * k * Page.Won.CenterX);
                 y = ((1f - k) * (1f - k) * py) + (2f * (1f - k) * k * cy) + (k * k * Page.Won.CenterY);
                 size = Way.Mix(1.05f, last, Way.In2(dived));

@@ -150,46 +150,53 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public float Edge(float x, float t) => Places.Bow(x) + Turned(x, t);
 
-        /// <summary>The strip along the right edge that the leaf's turn wipes: how wide it is (it never reaches the window), and how much of that its round corner takes and how deep that is.</summary>
-        private float Strip => Math.Max(80f * Page.Unit, Math.Min(260f * Page.Unit, Page.Width - Places.WindowX - Places.WindowAcross - (24f * Page.Unit)));
+        /// <summary>The strip along the right edge that the leaf's turn wipes, a little wider as the leaf comes back over it: its width never reaches the window.</summary>
+        private float Strip(float t)
+        {
+            float u = Page.Unit, room = Math.Max(80f * u, Math.Min(260f * u, Page.Width - Places.WindowX - Places.WindowAcross - (24f * u)));
+            return room * (0.40f + (0.25f * Way.Span(t, At.Over1 + 0.03f, At.Bow2 - At.Over1)));
+        }
 
-        private float Corner => 0.60f * Strip;
+        /// <summary>The round corner between the bow and the strip, a quarter of an ellipse: how far it reaches back along the bow, over the window, and how deep it is.</summary>
+        private float CornerAcross => (Places.WindowAcross > 400f * Page.Unit ? 170f : 230f) * Page.Unit;
 
-        private float CornerDown => Math.Min(520f * Page.Unit, 3f * Strip);
+        private float CornerDown => (Places.WindowAcross > 400f * Page.Unit ? 230f : 360f) * Page.Unit;
 
-        /// <summary>How square the corner is: 2 a quarter of an ellipse.</summary>
-        private const float CornerPower = 2f;
-
-        /// <summary>How far down the turn has wiped the glass at <paramref name="x"/>: round from the bow into the way down, never farther than the leaf has come, whose stem hides the end of it.</summary>
+        /// <summary>How far down the turn has wiped the glass at <paramref name="x"/>: round from the bow into the way down, never farther than the leaf has come, which hides the end of it.</summary>
         private float Turned(float x, float t)
         {
-            float s = x - (Page.Width - Strip);
-            if (s <= 0f || t <= At.Over1 - TurnAhead)
+            if (t <= At.Over1 - TurnAhead)
             {
                 return 0f;
             }
 
-            // On and on from the first bow's last frames until the second bow's line has come to the strip: no frame stands still.
-            float u = Page.Unit, down = TurnedTo * u * (t - At.Over1 + TurnAhead) / TurnAhead, full = Page.Height - Places.BowY;
-            if (t > At.Over1)
+            float v = 1f - ((Page.Width - Strip(t) - x) / CornerAcross);
+            return v <= 0f ? 0f : Math.Min(TurnedDown(x, t), v >= 1f ? float.MaxValue : CornerDown * (1f - (float)Math.Sqrt(1f - (v * v))));
+        }
+
+        /// <summary>How far under the bow the turn has come at <paramref name="x"/>: to just over the leaf's under side there.</summary>
+        private float TurnedDown(float x, float t)
+        {
+            float u = Page.Unit, down = TurnedTo * u * Way.Span(t, At.Over1 - TurnAhead, TurnAhead), full = Page.Height - Places.BowY;
+            if (t >= At.Bow2)
             {
-                down = Math.Max(down, Math.Min(full * Way.Span(t, At.Over1, At.Bow2 - At.Over1 + TurnAhead), t < At.Bow2 ? Leaf.Straight(t).Y - Places.Bow(x) - (20f * u) : full));
+                return full;
             }
 
-            return s >= Corner ? down : Math.Min(down, CornerDown * (1f - Way.Pow(1f - Way.Pow(s / Corner, CornerPower), 1f / CornerPower)));
+            return t > At.Over1 && Leaf.Pose(t) is DropletLeafPose leaf ? Math.Max(down, Math.Min(full, DropletPassageLeaf.Under(leaf, x) - Places.Bow(x) - (24f * u))) : down;
         }
 
         /// <summary>The points across the page the lower part's upper edge is laid through, from the left: along the bow, round the corner, along the strip's end.</summary>
-        private float LowerX(int i)
+        private float LowerX(int i, float t)
         {
-            float from = Page.Width - Strip;
+            float side = Page.Width - Strip(t), from = side - CornerAcross, past = 0.5f * Page.Unit;
             return i <= BowColumns ? from * i / BowColumns
-                : i <= BowColumns + CornerColumns ? from + (Corner * Way.Sin(Way.Pi / 2f * (i - BowColumns) / CornerColumns))
-                : from + Corner + (0.5f * Page.Unit) + ((Strip - Corner - (0.5f * Page.Unit)) * (i - BowColumns - CornerColumns - 1) / (LowerColumns - BowColumns - CornerColumns - 1));
+                : i <= BowColumns + CornerColumns ? from + (CornerAcross * Way.Sin(Way.Pi / 2f * (i - BowColumns) / CornerColumns))
+                : side + past + ((Page.Width - side - past) * (i - BowColumns - CornerColumns - 1) / (LowerColumns - BowColumns - CornerColumns - 1));
         }
 
         /// <summary>How long before the first bow's end the leaf begins to turn down, and how far it has wiped by then (units).</summary>
-        private const float TurnAhead = 0.03f, TurnedTo = 90f;
+        private const float TurnAhead = 0.03f, TurnedTo = 40f;
 
         /// <summary>
         /// The misted glass the leaf has left: above the upper bow what lies right of the leaf's middle line, under it all of the page until the
@@ -210,7 +217,7 @@ namespace Bloomlings.Client.UI.Design
                 {
                     for (int column = 0; column <= LowerColumns; column++)
                     {
-                        float x = LowerX(column), top = Edge(x, t);
+                        float x = LowerX(column, t), top = Edge(x, t);
                         Laid(mesh, x, top + ((h + 1f - top) * row / (CutRows - 1)));
                     }
                 }
@@ -290,7 +297,7 @@ namespace Bloomlings.Client.UI.Design
                 float fx = row == 0 ? x0 : _lineX[at], fy = row == 0 ? y0 : _lineY[at], end = up ? Math.Max(to, fx + 1f) : Math.Min(to, fx - 1f), flat = 1f - (row / (float)CutRows);
                 for (int column = 0; column <= columns; column++)
                 {
-                    float c = up ? column / (float)CutColumns : column == columns ? 1f : Way.Clamp((x0 - LowerX(LowerColumns - column)) / (x0 - to));
+                    float c = up ? column / (float)CutColumns : column == columns ? 1f : Way.Clamp((x0 - LowerX(LowerColumns - column, t)) / (x0 - to));
                     // The first row runs along the bow, the others less and less so; the upper part's a little under the lower one, whose points stand elsewhere on the bow.
                     Laid(mesh, Way.Mix(fx, end, c), fy + (c > 0f ? (Edge(Way.Mix(x0, to, c), t) - y0) * flat : 0f) + (up && row == 0 ? 3f * Page.Unit : 0f));
                 }
