@@ -225,7 +225,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!app.IsOpen(Overlay.MiniGameStages), "a tap on the bar opens no stages " + when);
             }
 
-            yield return new Fixture(494, "nectar-brewed", "A recipe brewed: the last mix all green, the 50 coins it won out of the jar's neck, on their way in an arc into the first checkpoint, whose own count still shows; no card between recipes (the owner's word of 2026-12-23)", (p, data) =>
+            yield return new Fixture(494, "nectar-brewed", "A recipe brewed: the last mix all green, the coin it won out of the jar's neck, on its way in an arc into the first checkpoint, whose own count still shows; no card between recipes (the owner's word of 2026-12-23)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 BloomNectarSession s = app.Nectar;
@@ -254,12 +254,13 @@ namespace Bloomlings.Playtest.Preview
                 Step(app, p, 0.002f);
                 Expect(!app.IsOpen(Overlay.Explainer), "nor does the (i) open the explainer over the passage that is due");
                 p.Slots.Clear();
-                ToPassage(app, p, 0.27f);
+                ToPassage(app, p, 0.18f);
                 string count = SlingshotPhysicsScreen.CountText(s.Checkpoints.All[0].Reward);
                 Expect(p.Slots.Contains("ui.minigame.nectar.passage.reward") && !p.Slots.Contains("ui.minigame.reward"), "the reward in the air, no card");
                 Expect(p.Texts.Count(t => t.Text == count) == 2, "its count beside it and on the bar still");
                 NoStages(app, p, "in the passage");
-                ToPassage(app, p, 0.30f);
+                ToPassage(app, p, 0.24f);
+                Expect(p.Texts.Count(t => t.Text == count) == 1, "its own count gone before it meets the checkpoint");
             });
 
             yield return new Fixture(495, "nectar-explainer", "Bloom's Nectar's explainer: the bar and the jar lit with their caption, the marks' three colours, the tray and Mix lit with theirs, Tap to continue", (p, data) =>

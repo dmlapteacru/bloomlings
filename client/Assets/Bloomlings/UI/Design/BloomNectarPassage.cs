@@ -56,23 +56,22 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// The jar in the passage at a moment: the middle of its belly on the page (reference units), about which it turns, its turn (degrees
-    /// clockwise), its scale across and down, and which of its pictures show: the owner's full jar (under the others), and the sheet's with
-    /// the nectar lying level in it, tipped with much and with little left, righting itself, and upright, low.
+    /// clockwise) and its scale across and down; how much of the owner's own full jar shows (1: only it), and under it the same jar empty
+    /// with its nectar cut at its surface, that lies level however the jar is turned: how far it is under the belly's middle (a share of the
+    /// jar's height) and how far it leans as it sways (degrees).
     /// </summary>
     public readonly struct NectarJar
     {
-        public NectarJar(float x, float y, float turn, float scaleX, float scaleY, bool full, float tipped, float pouring, float righting, float low)
+        public NectarJar(float x, float y, float turn, float scaleX, float scaleY, float whole, float surface, float sway)
         {
             X = x;
             Y = y;
             Turn = turn;
             ScaleX = scaleX;
             ScaleY = scaleY;
-            Full = full;
-            Tipped = tipped;
-            Pouring = pouring;
-            Righting = righting;
-            Low = low;
+            Whole = whole;
+            Surface = surface;
+            Sway = sway;
         }
 
         public float X { get; }
@@ -85,16 +84,11 @@ namespace Bloomlings.Client.UI.Design
 
         public float ScaleY { get; }
 
-        public bool Full { get; }
+        public float Whole { get; }
 
-        /// <summary>How much of each of the sheet's pictures shows (0–1).</summary>
-        public float Tipped { get; }
+        public float Surface { get; }
 
-        public float Pouring { get; }
-
-        public float Righting { get; }
-
-        public float Low { get; }
+        public float Sway { get; }
     }
 
     /// <summary>
@@ -111,7 +105,7 @@ namespace Bloomlings.Client.UI.Design
         public const float WonAt = 0.15f, FlyFor = 0.32f, NextWonAfter = 0.08f;
 
         /// <summary>After the last one's landing: the check pops in, the jar throws its nectar out.</summary>
-        public const float CheckAfter = 0.03f, CheckFor = 0.14f, SpillAfter = 0.15f;
+        public const float CheckAfter = 0.03f, CheckFor = 0.14f, SpillAfter = 0.19f;
 
         /// <summary>How long the nectar runs out of the jar, how long it falls to where the flood comes up from, and how long that takes to its line.</summary>
         public const float SpillFor = 0.30f, FallFor = 0.37f, FillFor = 0.50f;
@@ -310,8 +304,8 @@ namespace Bloomlings.Client.UI.Design
         internal const float JarMiddle = 0.383f, JarNeck = 0.50f;
 
         /// <summary>
-        /// The jar: it gathers itself, springs up as the won rewards leave it, leans back, leaps aside and tips over, throws its nectar out
-        /// with a tremble, swings back onto its foot, nearly empty, and gives as it lands; the flood takes it under and lets it bob up again,
+        /// The jar: it gathers itself, springs up as the won rewards leave it, leans back, leaps aside and tips over, its nectar lying level in it
+        /// all the while; it throws it out with a tremble, less and less in it, swings back onto its foot, nearly empty, and gives as it lands; the flood takes it under and lets it bob up again,
         /// full, as it runs out.
         /// </summary>
         public static NectarJar Jar(NectarPassageScene scene, float t)
@@ -319,9 +313,9 @@ namespace Bloomlings.Client.UI.Design
             NectarMoments m = scene.At;
             float k = scene.JarHeight / 200f, landed = m.Landed, spill = m.Spill, stop = m.Stop, down = m.Drain - 0.04f;
             float squash = (0.17f * Smooth(Span(t, NectarMoments.HoldEnds, 0.08f)) * (1f - Span(t, NectarMoments.HoldEnds + 0.08f, 0.05f))) + Wave(t - NectarMoments.HoldEnds - 0.13f, -0.08f, 9f, 26f);
-            float lean = Span(t, landed - 0.03f, 0.12f), over = Span(t, landed + 0.08f, 0.17f), back = Span(t, stop - 0.02f, 0.20f), go = Smooth(over) * (1f - Smooth(back));
+            float lean = Span(t, landed - 0.05f, 0.10f), over = Span(t, landed + 0.03f, 0.25f), back = Span(t, stop - 0.02f, 0.20f), go = Smooth(over) * (1f - Smooth(back));
             squash += 0.12f * Sin(Pi * lean);
-            float turn = (-9f * Smooth(lean) * (1f - Span(t, landed + 0.08f, 0.06f))) + (over > 0f ? JarTips * Back(Pow(over, 1.35f), 1.1f) * (1f - Smooth(back)) : 0f) - (10f * Sin(Pi * Span(t, stop + 0.14f, 0.18f)));
+            float turn = (-9f * Smooth(lean) * (1f - Smooth(Span(t, landed + 0.03f, 0.10f)))) + (JarTips * (Smooth(over) + (0.05f * Sin(Pi * Span(over, 0.62f, 0.38f)))) * (1f - Smooth(back))) - (10f * Sin(Pi * Span(t, stop + 0.14f, 0.18f)));
             turn += 3f * Span(t, spill, 0.05f) * (1f - Span(t, stop - 0.03f, 0.05f)) * Sin(t * 38f);
             squash += Wave(t - stop - 0.18f, 0.13f, 9f, 30f);
             // Over the time left's pill it keeps low, and rises once it is beside it.
@@ -334,10 +328,23 @@ namespace Bloomlings.Client.UI.Design
                 squash += Wave(t - down - 0.10f, -0.07f, 9f, 26f);
             }
 
-            bool full = t < stop - 0.04f || t >= down, throws = full && t >= spill - 0.05f && t < down;
-            float pouring = throws ? Smooth(Span(t, spill + 0.10f, 0.12f)) : !full && turn > 86f ? 1f : 0f;
-            return new NectarJar(scene.JarX + (x * k), scene.JarFoot - (JarMiddle * scene.JarHeight * (1f - squash)) + (y * k) + sinks, turn, 1f + (squash * 0.7f), 1f - squash, full,
-                throws ? Span(t, spill - 0.05f, 0.05f) : 0f, pouring, !full && turn <= 86f && turn > 30f ? 1f : 0f, !full && turn <= 30f ? 1f : 0f);
+            // The nectar's level falls only while it runs out.
+            float runs = Span(t, spill, NectarMoments.SpillFor);
+            return new NectarJar(scene.JarX + (x * k), scene.JarFoot - (JarMiddle * scene.JarHeight * (1f - squash)) + (y * k) + sinks, turn, 1f + (squash * 0.7f), 1f - squash, t >= down ? 1f : 1f - Span(t, landed + 0.03f, 0.05f),
+                Mix(JarFull, JarLow, (0.4f * runs) + (0.6f * Smooth(runs))), Wave(t - stop - 0.12f, 7f, 6f, 15f));
+        }
+
+        /// <summary>The nectar's surface in the full jar and in the one that has thrown it out, under its belly's middle (shares of its height), and the inside's half width and half height.</summary>
+        private const float JarFull = -0.21f, JarLow = 0.17f, JarWide = 0.445f, JarHigh = 0.335f;
+
+        /// <summary>The nectar's surface in the jar, seen a little from above: as wide as the glass is there (<see cref="BloomNectarPassageSheet.JarTop"/>).</summary>
+        public static NectarPose JarTop(NectarPassageScene scene, in NectarJar jar)
+        {
+            float a = Radians(jar.Turn + jar.Sway), s = Sin(a), c = Cos(a), q = jar.Surface, wide = 1f / (JarWide * JarWide), high = 1f / (JarHigh * JarHigh), along = (c * c * wide) + (s * s * high);
+            float reach = (JarWide * JarWide * s * s) + (JarHigh * JarHigh * c * c), half = JarWide * JarHigh * (float)Math.Sqrt(Math.Max(0f, reach - (q * q))) / reach, middle = -q * s * c * (wide - high) / along;
+            (float x, float y) = Turned(((s * q) + (c * middle)) * scene.JarHeight * jar.ScaleX, ((c * q) - (s * middle)) * scene.JarHeight * jar.ScaleY, jar.Turn);
+            float k = scene.JarHeight / 200f;
+            return new NectarPose(jar.X + x, jar.Y + y, half * scene.JarHeight / (98f * BloomNectarPassageSheet.JarTop.Scale), k, -jar.Sway);
         }
 
         /// <summary>The middle of the jar's neck at a moment, and the way along its rim (from its side that is up as it tips over to the other).</summary>
@@ -410,8 +417,8 @@ namespace Bloomlings.Client.UI.Design
             return new NectarPose(x, y, size * (1f - stretch), size * (1f + stretch), 20f * Sin(Pi * Out2(u)) * (scene.SpotX < x0 ? -1f : 1f));
         }
 
-        /// <summary>Its count's own size: it shrinks away before the reward comes in, the checkpoint has its own.</summary>
-        public static float WonCountScale(float t, int i) => 1f - Smooth(Span(WonWay(t, i), 0.62f, 0.18f));
+        /// <summary>Its count's own size: it is gone before the reward meets the checkpoint, which has its own.</summary>
+        public static float WonCountScale(float t, int i) => 1f - Smooth(Span(WonWay(t, i), 0.10f, 0.14f));
 
         /// <summary>A won reward still in the neck is cut by its rim: down to where it shows, or the whole page once it is out.</summary>
         public static float WonCut(NectarPassageScene scene, float t, int i) => WonWay(t, i) < 0.2f ? Neck(scene, t).Y + (0.04f * scene.JarHeight) : scene.Height;

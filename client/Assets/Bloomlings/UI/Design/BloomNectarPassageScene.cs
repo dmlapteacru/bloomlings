@@ -273,11 +273,12 @@ namespace Bloomlings.Client.UI.Design
         private static NectarFling[] MakeFlung()
         {
             var r = new NectarRandom(31u);
-            var flung = new NectarFling[22];
+            var flung = new NectarFling[14];
             for (int i = 0; i < flung.Length; i++)
             {
-                float across = r.Between(-0.05f, 1.05f), at = r.Between(-0.015f, 0.26f) * (i % 3 != 0 ? 1f : 0.1f), x = r.Between(-260f, 300f), y = r.Between(-420f, 160f);
-                flung[i] = new NectarFling(across, at, x, y, r.Between(0.35f, 1f), i % 2);
+                // One beside the other across the sheet, none on another.
+                float across = ((i * 5 % flung.Length) + r.Between(0.2f, 0.8f)) / flung.Length, at = r.Between(-0.015f, 0.26f) * (i % 3 != 0 ? 1f : 0.1f), x = r.Between(-260f, 300f), y = r.Between(-420f, 160f);
+                flung[i] = new NectarFling(across, at, x, y, r.Between(0.30f, 0.80f), i % 2);
             }
 
             return flung;
@@ -292,8 +293,13 @@ namespace Bloomlings.Client.UI.Design
             Spray(drops, 8, rise + 0.08f, land - 60f, Height * 0.80f, 6, 1700f, 42f, -100f, 150f, 0.36f, 0.80f, 0.36f, 0.5f);
             Spray(drops, 9, full - 0.24f, Width * 0.20f, Level + 90f, 5, 1150f, 34f, -82f, 150f, 0.4f, 0.9f, 0.34f, 0.46f);
             Spray(drops, 12, full - 0.22f, Width * 0.82f, Level + 90f, 5, 1150f, 34f, -98f, 150f, 0.4f, 0.9f, 0.34f, 0.46f);
-            Spray(drops, 21, up, SignX - 250f, Level + 10f, 4, 900f, 26f, -112f, 60f, 0.45f, 1f, 0.30f, 0.42f);
-            Spray(drops, 22, up, SignX + 250f, Level + 10f, 4, 900f, 26f, -68f, 60f, 0.45f, 1f, 0.30f, 0.42f);
+            for (int i = 0; i < 6; i++)
+            {
+                // Small ones, each on its own.
+                float side = i < 3 ? -1f : 1f, out_ = i % 3;
+                drops.Add(new NectarDrop(up + (0.035f * out_) + (i < 3 ? 0f : 0.02f), 0.36f, SignX + (side * (215f + (72f * out_))), Level + 10f, side * (90f + (70f * out_)), -980f + (170f * out_), 2, 0.44f - (0.08f * out_)));
+            }
+
             return drops.ToArray();
         }
 

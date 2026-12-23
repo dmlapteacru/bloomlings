@@ -119,6 +119,9 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly NectarCell BodyCell = new NectarCell(new Box(0f, 0f, Cells.BodyWidth, Cells.BodyHeight), 0f, 0f, Cells.BodyScale);
 
+        /// <summary>A solved place seen through the nectar: its colour, so that it fades into it and not through grey.</summary>
+        private static readonly ColorSet s_sunk = new ColorSet("nectar.sunk", C.NectarFlood.Lighten(0.25f), C.NectarFlood.Lighten(0.45f), C.NectarFlood.Lighten(0.08f), C.NectarFlood.Darken(0.08f));
+
         private static readonly NectarCell[] DropCells = { Cells.Drop0, Cells.Drop1, Cells.Drop2 };
 
         /// <summary>The sign's lettering: the recipe's number on the berry ribbon, "Next reward" (or rewards) on the cream, and the rewards' counts, as the game's titles and counts, a little heavier.</summary>
@@ -336,7 +339,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The jar in the passage (its box at rest <paramref name="rest"/>): its shade under it while it is off the frame, the owner's full
-        /// jar, and over it or in its place the same jar with the nectar lying level in it as it tips and with less and less of it.
+        /// jar, or in its place the same jar empty with its nectar in it, that lies level as the jar tips and runs out of it.
         /// </summary>
         private static void PassageJar(IPainter p, PassageShow show, Box rest, float t)
         {
@@ -344,20 +347,26 @@ namespace Bloomlings.Playtest.Design
             NectarJar jar = Way.Jar(scene, t);
             float u = show.Unit, x = jar.X * u, y = jar.Y * u, k = scene.JarHeight / 200f;
             LayDig(p, DigCells.Shade, Way.JarShade(scene, t), u);
-            if (jar.Full || !p.HasSprite(PassageSheet))
+            bool layered = jar.Whole < 1f && p.HasSprite(PassageSheet);
+            if (layered)
             {
+                NectarMesh mesh = show.Mesh;
+                Lay(p, Cells.JarGlass, new NectarPose(jar.X, jar.Y, k * jar.ScaleX, k * jar.ScaleY, jar.Turn), u);
+                mesh.Filled(Cells.JarWine, Cells.Width, Cells.Height, jar, scene.JarHeight, u);
+                p.Triangles(MeshTexture.Sprite(PassageSheet), mesh.Positions, mesh.Uvs, mesh.Indices, 0, mesh.Quads * 4, 0, mesh.Quads * 6, 1f);
+                Lay(p, Cells.JarTop, Way.JarTop(scene, jar), u);
+            }
+
+            if (!layered || jar.Whole > 0.004f)
+            {
+                p.PushAlpha(layered ? jar.Whole : 1f);
                 p.PushRotate(jar.Turn, x, y);
                 p.PushSquash(jar.ScaleX, jar.ScaleY, x, y);
                 JarPicture(p, rest.Offset(x - rest.CenterX, y - (rest.Bottom - (Way.JarMiddle * rest.Height))));
                 p.PopTransform();
                 p.PopTransform();
+                p.PopAlpha();
             }
-
-            NectarPose Shown(float alpha) => new NectarPose(jar.X, jar.Y, k * jar.ScaleX, k * jar.ScaleY, jar.Turn, alpha);
-            Lay(p, Cells.JarTipped, Shown(jar.Tipped), u);
-            Lay(p, Cells.JarPouring, Shown(jar.Pouring), u);
-            Lay(p, Cells.JarRighting, Shown(jar.Righting), u);
-            Lay(p, Cells.JarLow, Shown(jar.Low), u);
         }
 
         /// <summary>How much of the jar's soft glow shows: all of it when no passage plays.</summary>
@@ -470,9 +479,8 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
-            Crowns(p, scene, surface, t, u, near: false);
             Throw(p, show);
-            Crowns(p, scene, surface, t, u, near: true);
+            Lay(p, Cells.Splash, Way.Crown(scene, surface, t), u);
             if (surface.Highest > scene.Height + 2f)
             {
                 return;
@@ -524,8 +532,8 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// Ingredient <paramref name="i"/> of the solved row in the nectar: on its green place while the surface climbs over it (what is still
-        /// out of the nectar the page shows), then floating, the place fading away under it.
+        /// Ingredient <paramref name="i"/> of the solved row in the nectar: on its place while the surface climbs over it (what is still out of
+        /// the nectar the page shows, green), then floating, the place, pink through the nectar, fading away under it.
         /// </summary>
         private static void RowPiece(IPainter p, PassageShow show, NectarSurface surface, float t, int i)
         {
@@ -547,7 +555,7 @@ namespace Bloomlings.Playtest.Design
             if (tile > 0f)
             {
                 p.PushAlpha(tile);
-                PlaceFace(p, show.Tiles[i], NectarMark.Right);
+                PlaceFace(p, show.Tiles[i], s_sunk);
                 p.PopAlpha();
             }
 
@@ -555,14 +563,6 @@ namespace Bloomlings.Playtest.Design
             if (stands)
             {
                 p.PopClip();
-            }
-        }
-
-        private static void Crowns(IPainter p, NectarPassageScene scene, NectarSurface surface, float t, float u, bool near)
-        {
-            for (int i = 0; i < Way.Crowns; i++)
-            {
-                Lay(p, Cells.Splash, Way.Crown(scene, surface, t, i, near), u);
             }
         }
 
@@ -584,7 +584,7 @@ namespace Bloomlings.Playtest.Design
 
             p.Mark("ui.minigame.nectar.passage.pour");
             NectarMesh mesh = show.Mesh;
-            mesh.Sheet(Cells.Throw, Cells.Width, Cells.Height, show.Throw, show.Unit);
+            mesh.Sheet(Cells.Width, Cells.Height, show.Throw, show.Unit);
             p.Triangles(MeshTexture.Sprite(PassageSheet), mesh.Positions, mesh.Uvs, mesh.Indices, 0, mesh.Quads * 4, 0, mesh.Quads * 6, 1f, mesh.Alphas);
         }
 

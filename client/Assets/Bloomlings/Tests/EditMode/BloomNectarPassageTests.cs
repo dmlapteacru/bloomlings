@@ -108,10 +108,10 @@ namespace Bloomlings.Client.Tests
                     };
                     Assert.That(moments, Is.Ordered.Ascending, name);
                     Assert.That(moments.Distinct().Count(), Is.EqualTo(moments.Length), name);
-                    Assert.That(m.Spill - m.Landed, Is.EqualTo(0.15f).Within(1e-4f), name + ": the reward lands and its check pops in before the jar gives its nectar");
+                    Assert.That(m.Spill - m.Landed, Is.EqualTo(0.19f).Within(1e-4f), name + ": the reward lands and its check pops in before the jar gives its nectar");
                     Assert.That((m.LandedBy(0f), m.LandedBy(NectarMoments.LandsAt(0)), m.LandedBy(m.Landed - 0.001f), m.LandedBy(m.Landed)), Is.EqualTo((0, 1, won - 1, won)), name + ": how many have landed");
                     Assert.That(m.Taps, Is.EqualTo(m.Empty));
-                    Assert.That(m.Taps, Is.EqualTo(2.8f + (0.08f * (won - 1)) + (0.1f * Math.Max(0, next - 2))).Within(0.05f), name + ": from the last place green to the next recipe's first tap");
+                    Assert.That(m.Taps, Is.EqualTo(2.84f + (0.08f * (won - 1)) + (0.1f * Math.Max(0, next - 2))).Within(0.05f), name + ": from the last place green to the next recipe's first tap");
                     Assert.That(m.Drain - m.SignUp, Is.EqualTo(0.8f + (0.1f * Math.Max(0, next - 2))).Within(1e-3f), name + ": time to read the sign, more for each reward beyond the second");
                 }
             }
@@ -137,7 +137,9 @@ namespace Bloomlings.Client.Tests
                     Assert.That(out_.Y, Is.LessThan(c.Scene.JarFoot).And.GreaterThan(c.Scene.MouthY - (0.2f * c.Scene.JarHeight)), c.Name);
                     Assert.That((in_.X, in_.Y, in_.ScaleX, in_.ScaleY, in_.Turn), Is.EqualTo((c.Scene.SpotX, c.Scene.BarY, 1f, 1f, 0f)).Using<(float, float, float, float, float)>(
                         (a, b) => Math.Abs(a.Item1 - b.Item1) < 0.6f && Math.Abs(a.Item2 - b.Item2) < 0.6f && Math.Abs(a.Item3 - b.Item3) < 0.004f && Math.Abs(a.Item4 - b.Item4) < 0.004f && Math.Abs(a.Item5 - b.Item5) < 0.2f), c.Name + ": exactly onto the checkpoint, its size");
-                    Assert.That(Way.WonCountScale(to - (0.18f * NectarMoments.FlyFor), i), Is.EqualTo(0f).Within(0.02f), "its count gone before it comes in");
+                    NectarPose meets = Way.Won(c.Scene, from + (0.24f * NectarMoments.FlyFor), i);
+                    Assert.That(Way.WonCountScale(from + (0.24f * NectarMoments.FlyFor), i), Is.EqualTo(0f).Within(0.02f), c.Name + ": its count gone");
+                    Assert.That(count > 1 || Reach(meets.X - c.Scene.SpotX, meets.Y - c.Scene.BarY) > 80f, c.Name + ": before it meets the checkpoint, but for their rims: " + Reach(meets.X - c.Scene.SpotX, meets.Y - c.Scene.BarY));
                     for (float t = from; t < to; t += Frame)
                     {
                         NectarPose at = Way.Won(c.Scene, t, i);
@@ -181,8 +183,14 @@ namespace Bloomlings.Client.Tests
                     }
 
                     Assert.That(jar.Y - (0.40f * h), Is.GreaterThan(c.Timer.Bottom), c.Name);
-                    int shown = (jar.Full ? 1 : 0) + (!jar.Full && jar.Pouring > 0f ? 1 : 0) + (jar.Righting > 0f ? 1 : 0) + (jar.Low > 0f ? 1 : 0);
-                    Assert.That(shown, Is.EqualTo(1), c.Name + ": one jar at " + t);
+                    if (jar.Whole < 1f)
+                    {
+                        // The nectar in it lies level, its top inside the glass and as wide as it is there, and only sways a little.
+                        NectarPose top = Way.JarTop(c.Scene, jar);
+                        Assert.That(Math.Abs(top.Turn), Is.LessThan(6f), c.Name + ": level at " + t);
+                        Assert.That(Reach(top.X - jar.X, top.Y - jar.Y), Is.LessThan(0.40f * h), c.Name + ": in the jar at " + t);
+                        Assert.That(top.ScaleX * 98f * Sheet.JarTop.Scale, Is.InRange(0.2f * h, 0.52f * h), c.Name);
+                    }
                 }
 
                 for (float t = m.SignUp - 0.06f; t < m.Drain - 0.02f; t += Frame)
@@ -191,11 +199,17 @@ namespace Bloomlings.Client.Tests
                     Assert.That(jar.Y - (0.62f * h), Is.GreaterThan(c.At(t).At(jar.X)), c.Name + ": all of it under the surface at " + t);
                 }
 
-                Assert.That(Way.Jar(c.Scene, m.Stop + 0.3f).Low, Is.EqualTo(1f), c.Name + ": nearly empty when it stands again");
-                Assert.That(Way.Jar(c.Scene, m.Drain).Full, c.Name + ": full once more under the nectar");
+                // Its nectar's level stays where it is while the jar tips, and falls all the while it runs out.
+                Assert.That(Way.Jar(c.Scene, m.Spill).Surface, Is.EqualTo(Way.Jar(c.Scene, m.Landed).Surface), c.Name);
+                float[] levels = Enumerable.Range(0, 20).Select(i => Way.Jar(c.Scene, m.Spill + ((i + 0.5f) * NectarMoments.SpillFor / 20f)).Surface).ToArray();
+                Assert.That(levels, Is.Ordered.Ascending, c.Name);
+                float[] turns = Enumerable.Range(0, 16).Select(i => Way.Jar(c.Scene, m.Landed + 0.03f + (i * Frame)).Turn).TakeWhile(v => v < 100f).ToArray();
+                Assert.That(turns.Length, Is.GreaterThanOrEqualTo(10), c.Name + ": it takes its time to tip over");
+                Assert.That(Way.Jar(c.Scene, m.Stop + 0.3f).Surface, Is.GreaterThan(0.15f), c.Name + ": nearly empty when it stands again");
+                Assert.That(Way.Jar(c.Scene, m.Drain).Whole, Is.EqualTo(1f), c.Name + ": full once more under the nectar");
                 float over = Enumerable.Range(0, 40).Select(i => Way.Jar(c.Scene, m.Spill + (i * NectarMoments.SpillFor / 40f)).Turn).Min();
                 Assert.That(over, Is.GreaterThan(45f), c.Name + ": tipped well over from the first drop to the last");
-                Assert.That(Way.Jar(c.Scene, m.Spill + 0.1f).Turn, Is.InRange(100f, 132f), c.Name);
+                Assert.That(Way.Jar(c.Scene, m.Spill + 0.12f).Turn, Is.InRange(100f, 132f), c.Name);
                 // As it comes up again its foot is hidden until it stands where it should.
                 for (float t = m.Drain - 0.02f; t < m.Drain + 0.12f; t += Frame)
                 {
@@ -530,7 +544,7 @@ namespace Bloomlings.Client.Tests
                 Assert.That(jar.Turn, Is.EqualTo(0f).Within(0.01f));
                 Assert.That(jar.ScaleX, Is.EqualTo(1f).Within(6e-3f));
                 Assert.That(jar.ScaleY, Is.EqualTo(1f).Within(6e-3f));
-                Assert.That(jar.Full && jar.Tipped + jar.Pouring + jar.Righting + jar.Low == 0f);
+                Assert.That(jar.Whole, Is.EqualTo(1f));
                 Assert.That(Way.JarGlow(c.Scene, t), Is.EqualTo(1f));
                 Assert.That(Way.JarShade(c.Scene, t).Shows, Is.False);
                 Assert.That(Way.MixScale(c.Scene, t), Is.EqualTo(1f).Within(1e-3f));
@@ -565,6 +579,7 @@ namespace Bloomlings.Client.Tests
                 var mesh = new NectarMesh();
                 sheet.Set(c.Scene, m.Spill, null);
                 Assert.That(sheet.Shows, Is.False, c.Name + ": none before the jar gives it");
+                int moment = 0;
                 for (float t = m.Spill + 0.01f; t < m.Full; t += Frame)
                 {
                     NectarSurface? surface = Way.Floods(c.Scene, t) ? c.At(t) : null;
@@ -592,14 +607,14 @@ namespace Bloomlings.Client.Tests
                     }
 
                     // While it runs out of the jar it is nowhere before the jar's belly.
-                    for (int i = 0; t < m.Stop && i < sheet.X.Length; i++)
+                    for (int i = 0; t < m.Stop && i < sheet.Count * lanes; i++)
                     {
                         NectarJar jar = Way.Jar(c.Scene, t);
                         Assert.That(Reach(sheet.X[i] - jar.X, sheet.Y[i] - jar.Y), Is.GreaterThan(0.42f * c.Scene.JarHeight), c.Name + ": not over the jar at " + t);
                     }
 
                     // Each lane's nectar keeps its place in the row, and nothing of the sheet folds over.
-                    for (int row = 0; row < NectarThrow.Rows; row++)
+                    for (int row = 0; row < sheet.Count; row++)
                     {
                         for (int lane = 0; lane + 1 < lanes; lane++)
                         {
@@ -609,7 +624,7 @@ namespace Bloomlings.Client.Tests
 
                     if (surface != null)
                     {
-                        for (int i = 0; i < sheet.X.Length; i++)
+                        for (int i = 0; i < sheet.Count * lanes; i++)
                         {
                             float x = Math.Max(0f, Math.Min(c.Scene.Width, sheet.X[i]));
                             Assert.That(sheet.Alpha[i], Is.InRange(0f, 1f));
@@ -617,13 +632,22 @@ namespace Bloomlings.Client.Tests
                         }
                     }
 
-                    mesh.Sheet(Sheet.Throw, Sheet.Width, Sheet.Height, sheet, c.Unit);
-                    Assert.That(mesh.Quads, Is.EqualTo((NectarThrow.Rows - 1) * (lanes - 1)), c.Name);
-                    InCell(mesh, Sheet.Throw, Sheet.Width, Sheet.Height, c.Name);
+                    // Its front's picture goes on from moment to moment; its two pictures meet without a gap.
+                    Assert.That(sheet.Moment, Is.GreaterThanOrEqualTo(moment), c.Name);
+                    moment = sheet.Moment;
+                    mesh.Sheet(Sheet.Width, Sheet.Height, sheet, c.Unit);
+                    bool whole = sheet.Count == NectarThrow.Rows;
+                    Assert.That(mesh.Quads, Is.EqualTo((NectarThrow.FrontRows - 1 + (whole ? NectarThrow.TopRows - 1 : 0)) * (lanes - 1)), c.Name);
+                    if (whole)
+                    {
+                        Assert.That(sheet.Y[(NectarThrow.FrontRows - 1) * lanes], Is.EqualTo(sheet.Y[NectarThrow.FrontRows * lanes]).Within(0.01f), c.Name);
+                        Assert.That(sheet.Along[NectarThrow.FrontRows - 1] * Sheet.ThrowLength, Is.EqualTo((float)Sheet.ThrowCut).Within(0.01f), c.Name);
+                    }
                 }
 
                 sheet.Set(c.Scene, m.Full + 0.01f, c.At(m.Full + 0.01f));
                 Assert.That(sheet.Shows, Is.False, c.Name + ": none once the flood stands");
+                Assert.That((moment, sheet.Top), Is.EqualTo((Sheet.ThrowFront.Length - 1, Sheet.ThrowTop.Length - 1)), c.Name + ": every picture of it shown");
                 Assert.That(Way.RowTile(c.Scene, c.Scene.Row[0].LiftAt, 0), Is.EqualTo(1f), "the solved row's tile whole as it lifts off");
                 Assert.That(Way.RowTile(c.Scene, c.Scene.Row[0].LiftAt + 0.101f, 0), Is.EqualTo(0f));
             }
@@ -685,7 +709,7 @@ namespace Bloomlings.Client.Tests
                 Assert.That(((png[16] << 24) | (png[17] << 16) | (png[18] << 8) | png[19], (png[20] << 24) | (png[21] << 16) | (png[22] << 8) | png[23]), Is.EqualTo((width, height)), file);
             }
 
-            NectarCell[] cells = typeof(Sheet).GetFields().Where(f => f.FieldType == typeof(NectarCell)).Select(f => (NectarCell)f.GetValue(null)!).Concat(Sheet.Far).ToArray();
+            NectarCell[] cells = typeof(Sheet).GetFields().Where(f => f.FieldType == typeof(NectarCell)).Select(f => (NectarCell)f.GetValue(null)!).Concat(Sheet.Far).Concat(Sheet.ThrowFront).Concat(Sheet.ThrowTop).ToArray();
             Assert.That(Sheet.Far.Length, Is.EqualTo(Enum.GetValues(typeof(NectarIngredient)).Length));
             foreach (bool sign in new[] { false, true })
             {
@@ -724,7 +748,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(again.Drops.Select(d => (d.At, d.X, d.SpeedX, d.Size)), Is.EqualTo(c.Scene.Drops.Select(d => (d.At, d.X, d.SpeedX, d.Size))));
             Assert.That(again.Row.Select(r => r.LiftAt), Is.EqualTo(c.Scene.Row.Select(r => r.LiftAt)));
             Assert.That(again.Flung.Select(d => (d.At, d.Across, d.SpeedX, d.Size)), Is.EqualTo(c.Scene.Flung.Select(d => (d.At, d.Across, d.SpeedX, d.Size))));
-            Assert.That((again.Drops.Length, again.Flung.Length), Is.EqualTo((34, 22)));
+            Assert.That((again.Drops.Length, again.Flung.Length), Is.EqualTo((32, 14)));
             Assert.That(again.Bubbles, Is.EqualTo(12));
             Assert.That(again.TrayPassedAt, Is.EqualTo(c.Scene.TrayPassedAt).And.InRange(c.Moments.Drain, c.Moments.Empty));
         }
