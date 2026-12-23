@@ -353,6 +353,7 @@ namespace Bloomlings.Playtest.Design
         private static void Progress(IPainter p, DropletDropRegions r, DropletDropSession s, float now)
         {
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
+            RewardCards.Warm(p, bar);
             ProgressBarState state = s.Chest.OnBar(BarState(s, now), now);
             int k = Math.Min(s.Acknowledged, DropletBoard.Milestones.Count - 1);
             bool reached = s.ShownStage(now) > s.Acknowledged;

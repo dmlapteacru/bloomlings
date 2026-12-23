@@ -45,8 +45,7 @@ namespace Bloomlings.Playtest.Preview
             RunTo(app, p, 1.5f);
             (ChestEnd chest, Action win) = BeforeLastChest(app, p, game, rewards);
 
-            // The clock the show runs on: the app's, or the page's own.
-            float Clock() => game == "butterfly" ? app.Butterfly.Clock : game == "flowerpop" ? app.FlowerPop.Clock : app.Now;
+            float Clock() => ChestClock(app, game);
 
             int n = 0;
             bool keeps = what != "open";
@@ -142,6 +141,63 @@ namespace Bloomlings.Playtest.Preview
             Tap(p, p.Hits.Last(h => h.Box.Width > p.U(200f)).Box);
             Film(0.6f);
             Expect(!chest.Runs(Clock()), "Play again: a fresh first stage");
+        }
+
+        /// <summary>The clock a game's last chest runs on: the app's, or the page's own.</summary>
+        private static float ChestClock(DesignApp app, string game) => game == "butterfly" ? app.Butterfly.Clock : game == "flowerpop" ? app.FlowerPop.Clock : app.Now;
+
+        /// <summary>
+        /// What a game's last chest asks for that was not made before its show (<c>--chest-ahead &lt;game&gt;</c>, one game a run): a phone holds the whole
+        /// frame until a missing picture is made or decoded. The page warms its pictures as the APK's does; the exit code is 1 when the show, its
+        /// tap and its rewards met one for the first time. A size near one made already is let pass (a bar's fill running on): the phone shows
+        /// that one stretched meanwhile.
+        /// </summary>
+        public static int ChestAhead(ContentSet content, string game)
+        {
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "chest-ahead-" + game);
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            CloseAll(app);
+            RunTo(app, p, 1.5f);
+            const float near = 1.6f;
+            var made = new List<(string Key, int Width, int Height)>();
+            var met = new List<string>();
+            SkiaPainter.Warms = true;
+            SkiaPainter.OnSprite = met.Add;
+            PaintStats.OnRaster = (key, w, h, _) =>
+            {
+                if (!made.Any(m => m.Key == key && Math.Max(m.Width, w) <= near * Math.Min(m.Width, w) && Math.Max(m.Height, h) <= near * Math.Min(m.Height, h)))
+                {
+                    met.Add(key + " " + w + "x" + h);
+                }
+
+                made.Add((key, w, h));
+            };
+            (ChestEnd chest, Action win) = BeforeLastChest(app, p, game, ChestOpening.MaxRewards);
+            win();
+            while (!chest.Runs(ChestClock(app, game)))
+            {
+                Run(app, p, Frame);
+            }
+
+            for (int wait = 0; wait < 200 && p.WarmProgress < 1f; wait++)
+            {
+                System.Threading.Thread.Sleep(20);
+            }
+
+            met.Clear();
+            Run(app, p, ChestOpening.ReadyAt + 0.3f);
+            Tap(p, Box.FromCenter(p.Width * 0.5f, p.Height * 0.5f, 4f, 4f));
+            Run(app, p, ChestOpening.DoneAt + ChestOpening.Later(ChestOpening.MaxRewards) + 0.5f);
+            Expect(chest.TappedAt >= 0f, "the chest opened");
+            Console.WriteLine(met.Count == 0 ? game + ": every picture of the chest's show is made before it" : game + ", WRONG, first asked for in the chest's show: " + string.Join(", ", met.Distinct()));
+            return met.Count == 0 ? 0 : 1;
         }
 
         /// <summary>

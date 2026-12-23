@@ -316,6 +316,7 @@ namespace Bloomlings.Playtest.Design
         private static void Progress(IPainter p, SprigGardenRegions r, SprigGardenSession s, float now)
         {
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
+            RewardCards.Warm(p, bar);
             ProgressBarState state = BarState(s, now);
             p.Mark("ui.minigame.garden.progress");
             ProgressBars.Draw(p, r.Bar, state, "ui.minigame.garden.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest));

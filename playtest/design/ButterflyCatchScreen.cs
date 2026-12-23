@@ -259,6 +259,7 @@ namespace Bloomlings.Playtest.Design
                 {
                     PassageAt = now;
                     PassageFrom = Game.Meadow;
+                    Chest.Leaves(now + ButterflyCatchLook.ChestAt);
                 }
             }
 
@@ -575,6 +576,7 @@ namespace Bloomlings.Playtest.Design
             if (t >= 0f)
             {
                 PassageBanner(p, r, s, game, t);
+                ChestOpeningView.Sounds(app, s.Chest, now);
             }
         }
 
@@ -1199,12 +1201,17 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.butterfly.final");
             int meadows = game.Meadows.Count;
             ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, now, screen, r.Safe, ChestBox(r, meadows - 1, meadows), ChestOpening.SignPlace(r.Goal, p.U(1f)), (pp, box) => Ground(pp, box, 0f, game.Meadow % 2 == 1), Grass(screen));
-            // The bees left fade into the night.
-            p.PushAlpha(Math.Max(0f, 1f - (show.T / 0.6f)));
-            p.PushClip(new Box(Math.Max(screen.Left, r.ScreenX(0f)), screen.Top, Math.Min(screen.Right, r.ScreenX(ButterflyField.Width)), screen.Bottom));
-            Insects(p, r, s.Motion, 0f, game.Insects);
-            p.PopClip();
-            p.PopAlpha();
+            // The bees left fade into the night, and are not drawn once they are gone.
+            float bees = 1f - (show.T / 0.6f);
+            if (bees > 0f)
+            {
+                p.PushAlpha(bees);
+                p.PushClip(new Box(Math.Max(screen.Left, r.ScreenX(0f)), screen.Top, Math.Min(screen.Right, r.ScreenX(ButterflyField.Width)), screen.Bottom));
+                Insects(p, r, s.Motion, 0f, game.Insects);
+                p.PopClip();
+                p.PopAlpha();
+            }
+
             if (ChestOpeningView.PushDrop(p, show, new Box(screen.Left, r.Tray.Top, screen.Right, Math.Max(r.Tray.Bottom, screen.Bottom)), 0f, 0f))
             {
                 Tray(p, app, r, s, game, now);

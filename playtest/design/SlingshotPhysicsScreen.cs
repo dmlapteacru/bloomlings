@@ -540,6 +540,7 @@ namespace Bloomlings.Playtest.Design
         {
             SlingshotPhysicsGame game = s.Game;
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
+            RewardCards.Warm(p, bar);
             if (game.StageCleared && s.ReachedAt < 0f)
             {
                 s.ReachedAt = now;

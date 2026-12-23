@@ -33,7 +33,21 @@ namespace Bloomlings.Playtest.Design
             _folder = folder;
             string[]? lines = folder == null ? null : Read(Path.Combine(folder, FileName)) ?? Read(Path.Combine(folder, FileName + ".bak"));
             Game = FlowerPopGame.Parse(lines);
+            if (Game.Finished)
+            {
+                // Every pond was cleared in an earlier launch and the last chest paid out then: the page opens on it lying open, its show
+                // long past (no wave, no tap to wait for, no sound).
+                _clock = ShownSeconds;
+                PassageAt = 0f;
+                PassageFrom = Game.Stage;
+                FinalAt = 0f;
+                Chest.Start(0f);
+                Chest.Tap(ShownSeconds / 2f);
+            }
         }
+
+        /// <summary>Longer than the last wave and the chest's whole opening take.</summary>
+        private const float ShownSeconds = 30f;
 
         public FlowerPopGame Game { get; private set; }
 
@@ -146,6 +160,11 @@ namespace Bloomlings.Playtest.Design
             PassageFrom = Game.Stage;
             PassageReward = FlowerPopPlanData.Reward(Game.Stage);
             Selected = -1;
+            if (PassageReward != null && !Game.Finished)
+            {
+                Chest.Leaves(at + FlowerPopLook.ChestAt);
+            }
+
             if (!Game.Finished && Game.Advance())
             {
                 Unsaved = !Save();
@@ -418,6 +437,7 @@ namespace Bloomlings.Playtest.Design
             Top(p, app, r, s, game, now, t);
             Bottom(p, app, r, s, game, now);
             Middle(p, r, s, game, now);
+            ChestOpeningView.Sounds(app, s.Chest, now);
             if (t >= 0f && s.PassageReward is FlowerPopReward won && !game.Finished)
             {
                 // Over the bar it leaves: the chest the pond won, onto the wave's plaque, opening there by itself.

@@ -1093,6 +1093,9 @@ namespace Bloomlings.Playtest.Preview
             return encoded?.ToRasterImage(ensurePixelData: true);
         }
 
+        /// <summary>Called with each picture's name as it is first decoded (<c>--chest-ahead</c>: what a phone would wait for).</summary>
+        public static Action<string>? OnSprite { get; set; }
+
         private static SKImage? LoadSprite(string name)
         {
             if (IsHeroFrame(name))
@@ -1164,6 +1167,7 @@ namespace Bloomlings.Playtest.Preview
                     {
                         using System.IO.Stream? stream = PlaytestFiles.Open(SpriteResource(name));
                         image = stream != null ? DecodeSprite(stream) : null;
+                        OnSprite?.Invoke(name);
                         if (image != null && (name == NavigationSkin.CreamBar || name == NavigationSkin.CreamSelected))
                         {
                             var c = NavigationSkin.CreamCrop(name,image.Width,image.Height);

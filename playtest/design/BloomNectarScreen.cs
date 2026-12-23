@@ -280,6 +280,7 @@ namespace Bloomlings.Playtest.Design
         {
             BloomNectarGame game = s.Game;
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
+            RewardCards.Warm(p, bar);
             int stage = Math.Min(game.Stage, game.StageCount - 1);
             int right = 0;
             foreach (NectarGuess guess in game.Guesses)

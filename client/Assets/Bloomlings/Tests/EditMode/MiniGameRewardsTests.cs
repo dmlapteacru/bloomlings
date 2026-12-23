@@ -95,6 +95,8 @@ namespace Bloomlings.Client.Tests
                 }
             }
 
+            Assert.That(bar.Timed, Is.EqualTo(data.Any(stage => stage.Contents.Any(r => r.Reward == SlingshotRewardKind.CoinRush))), "whether the page needs the stopwatch");
+
             // The bar on the way: the stages won before, then all of them, the chest's check left to its show.
             var end = new ChestEnd(ChestPlan.Garden);
             for (int stage = 0; stage < stages; stage++)

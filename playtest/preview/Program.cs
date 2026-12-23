@@ -60,6 +60,7 @@ bool gardenMotion = false;
 (string Folder, string Part)? gardenDig = null;
 (string Folder, string? What, int Rewards, string Game)? chestFilm = null;
 (string File, string Game)? chestPassage = null;
+string? chestAhead = null;
 (string Folder, int Garden, int Rewards)? gardenPassage = null;
 bool balloonMotion = false;
 bool twigMotion = false, slingshotMotion = false, slingshotQuick = false, slingshotDrafts = false;
@@ -371,6 +372,11 @@ for (int i = 0; i < args.Length; i++)
         chestPassage = (Path.GetFullPath(args[i + 1]), args[i + 2]);
         i += 2;
     }
+    else if (args[i] == "--chest-ahead" && i + 1 < args.Length)
+    {
+        // --chest-ahead garden|slingshot|nectar|droplet|ladybug|butterfly|flowerpop: whether a game's last chest asks for a picture not made before its show, which would hold a phone's frame (ChestFilm)
+        chestAhead = args[++i];
+    }
     else if (args[i] == "--chest-film" && i + 1 < args.Length)
     {
         // --chest-film <out dir> [all|wait|open|<times>] [<rewards>] [garden|slingshot|nectar|droplet|ladybug|butterfly|flowerpop]: a mini-game's last chest leaping off the bar and opening, 60 frames a second at half size, or stills at moments (ChestFilm)
@@ -621,6 +627,11 @@ if (chestPassage is (string passageFile, string passageGame))
 {
     Fixtures.ChestPassage(content, passageFile, passageGame);
     return 0;
+}
+
+if (chestAhead != null)
+{
+    return Fixtures.ChestAhead(content, chestAhead);
 }
 
 if (chestFilm != null)
@@ -889,9 +900,10 @@ namespace Bloomlings.Playtest.Preview
     {
         public bool Enabled { get; set; } = true;
 
-        public void Play(SoundCue cue)
-        {
-        }
+        public void Play(SoundCue cue) => Cues.Add(cue);
+
+        /// <summary>The cues asked for, in order: the frames check a show's sounds.</summary>
+        public List<SoundCue> Cues { get; } = new List<SoundCue>();
 
         public void PlayClear(ClearSound sound, int index)
         {

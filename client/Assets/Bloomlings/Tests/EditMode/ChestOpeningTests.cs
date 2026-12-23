@@ -483,6 +483,52 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void AStagesChest_SoundsItsLidAndItsCount_OnceAPassage_AndStaysSilentWhenLate()
+        {
+            var end = new ChestEnd(ChestPlan.FlowerPop);
+            var heard = new List<(SoundCue Cue, float At)>();
+            void Listen(float from, float to, float step = 1f / 60f)
+            {
+                for (float now = from; now < to; now += step)
+                {
+                    while (end.Sound(now, out SoundCue cue))
+                    {
+                        heard.Add((cue, now - from));
+                    }
+                }
+            }
+
+            Listen(0f, 3f);
+            Assert.That(heard, Is.Empty, "no chest yet");
+            for (int passage = 0; passage < 2; passage++)
+            {
+                heard.Clear();
+                float from = 10f + (20f * passage);
+                end.Leaves(from);
+                Listen(from, from + 5f);
+                Assert.That(heard.Select(h => h.Cue), Is.EqualTo(new[] { SoundCue.Key, SoundCue.Clear }), "the lid, then the first reward's count, each once: passage " + (passage + 1));
+                Assert.That(heard[0].At, Is.EqualTo(ChestOpening.FetchSeconds + ChestOpening.QuickOpenAt).Within(0.06f));
+                Assert.That(heard[1].At, Is.EqualTo(ChestOpening.FetchSeconds + ChestOpening.QuickCountAt).Within(0.06f));
+                Assert.That(heard[1].At, Is.LessThan(ChestOpening.FetchSeconds + ChestOpening.QuickSeconds(1)), "before the show is over");
+            }
+
+            heard.Clear();
+            end.Leaves(100f);
+            Listen(103f, 104f);
+            Assert.That(heard, Is.Empty, "the page came back long after: silence");
+            end.Leaves(200f);
+            end.Reset();
+            Listen(200f, 205f);
+            Assert.That(heard, Is.Empty, "a new game");
+
+            // The last chest's own sounds are not touched by a stage's.
+            end.Leaves(300f);
+            end.Start(310f);
+            Listen(310f, 312f);
+            Assert.That(heard.Select(h => h.Cue), Is.EqualTo(new[] { SoundCue.Dig }));
+        }
+
+        [Test]
         public void AStagesChest_FliesOffTheBar_OpensInsideThePassage_AndIsBackOnItOpen()
         {
             Box bar = Box.FromCenter(300f, 220f, 110f, 110f), to = Box.FromCenter(540f, 1000f, 340f, 340f);
