@@ -86,11 +86,12 @@ namespace Bloomlings.Playtest.Design
         public static bool Shrinks(string name) => Small.Contains(name);
 
         private static readonly HashSet<string> Small = new HashSet<string>(
-            ChestPlan.All.SelectMany(plan => plan.Things.Select(thing => thing.Picture).Append(plan.Rig.Picture)).Append(OwnerPictures.ChestOpening).Select(picture => PainterBase.DecorPrefix + picture), StringComparer.Ordinal);
+            ChestPlan.All.SelectMany(plan => plan.Things.Select(thing => thing.Picture).Append(plan.Rig.Picture).Append(plan.Small.Picture)).Append(OwnerPictures.ChestOpening).Select(picture => PainterBase.DecorPrefix + picture), StringComparer.Ordinal);
 
         /// <summary>
         /// Asks for all the opening's pictures ahead, "Play again" and the <paramref name="rewards"/> too, so the show never waits for one: every
-        /// frame while the last stage is played and through the show, as idle work the page does not wait for where the painter can.
+        /// frame while the last stage is played (each stage that gives a chest) and through the show, as idle work the page does not wait for
+        /// where the painter can.
         /// </summary>
         public static void Warm(IPainter p, ChestPlan plan, IReadOnlyList<SlingshotStage> rewards)
         {
@@ -119,13 +120,19 @@ namespace Bloomlings.Playtest.Design
             float side = p.U(ChestOpening.IconSize);
             for (int i = 0; i < s_rewards!.Count; i++)
             {
-                RewardIcon(p, s_rewards[i], new Box(0f, 0f, side, side));
+                SlingshotScreen.RewardIcon(p, s_rewards[i], new Box(0f, 0f, side, side));
             }
         };
 
         private static void Pictures(IPainter p, ChestPlan plan)
         {
             p.HasSprite(NameOf(plan.Rig.Picture));
+            p.HasSprite(NameOf(plan.Small.Picture));
+            if (plan.Pad != null)
+            {
+                p.HasSprite(NameOf(plan.Pad));
+            }
+
             p.HasSprite(Fx);
             p.HasSprite(DigSheet);
             p.HasSprite(NameOf(SkinSlices.SignFlowers.Picture));
@@ -140,7 +147,7 @@ namespace Bloomlings.Playtest.Design
             p.HasSprite(NameOf(SkinSlices.PillGreen.Picture));
         }
 
-        /// <summary>The chest shut in its box at the end of a progress bar or on a card.</summary>
+        /// <summary>The chest shut in its box on a progress bar.</summary>
         public static void Rest(IPainter p, ChestRig rig, Box box)
         {
             p.Mark("ui.minigame.chest_opening.chest");
@@ -149,26 +156,77 @@ namespace Bloomlings.Playtest.Design
             Pop(p);
         }
 
+        /// <summary>The chest open in its box on a progress bar, its reward taken: at <paramref name="scale"/> of its size, its check at <paramref name="check"/> of its.</summary>
+        public static void Taken(IPainter p, ChestRig rig, Box box, float scale = 1f, float check = 1f)
+        {
+            if (scale <= 0f)
+            {
+                return;
+            }
+
+            p.Mark("ui.minigame.chest_opening.chest");
+            ChestPose rest = ChestOpening.AtRest(rig, box);
+            Push(p, new ChestPose(rest.X, rest.Y, rest.ScaleX * scale, rest.ScaleY * scale));
+            Inside(p, rig, ChestRig.OpenTurn, true, 1f, 0f);
+            Part(p, rig, rig.Front);
+            Pop(p);
+            if (check > 0f)
+            {
+                float size = ChestOpening.CheckSize * box.Width, cx = box.Right - (ChestOpening.CheckRight * box.Width), cy = box.Bottom - (ChestOpening.CheckUp * box.Height);
+                p.PushTransform(0f, 0f, check, cx, cy);
+                Kit.CheckBadge(p, cx, cy, size);
+                p.PopTransform();
+            }
+        }
+
+        /// <summary>
+        /// A chest of a page's own bar (Butterfly Catch, Flower Pop) in its place <paramref name="box"/>: shut, or open with its check once its reward is
+        /// <paramref name="taken"/>; the last one's place is empty while its show runs (<paramref name="end"/> at <paramref name="now"/>); one of a stage on
+        /// the way that left for the page <paramref name="fetched"/> seconds ago (<see cref="Fetched"/>; below 0: it has not) comes back open.
+        /// </summary>
+        public static void OnBar(IPainter p, ChestEnd end, Box box, bool last, bool taken, float now, float fetched = -1f, int rewards = 1)
+        {
+            if (last)
+            {
+                if (!end.Runs(now))
+                {
+                    Rest(p, end.Plan.Rig, box);
+                }
+            }
+            else if (fetched >= 0f)
+            {
+                (float chest, float check) = ChestOpening.FetchedBack(fetched - ChestOpening.FetchedBackAt(rewards));
+                Taken(p, end.Plan.Small, box, chest, check);
+            }
+            else if (taken)
+            {
+                Taken(p, end.Plan.Small, box);
+            }
+            else
+            {
+                Rest(p, end.Plan.Small, box);
+            }
+        }
+
         // ---- The page's own things ----------------------------------------------------------------------------------------
 
         /// <summary>
         /// The page's show now, its sounds played and its background drawn, moved with the page's shake (where that would bare the screen's
         /// edges, the background unmoved shows); the page's own things and its header follow, shaken too, until <see cref="Dim"/>.
-        /// <paramref name="bar"/> is the page's progress bar, <paramref name="sign"/> its panel or the sign's place (<see cref="ChestOpening.SignPlace"/>), <paramref name="floor"/>
+        /// <paramref name="now"/> is the clock the show runs on (the page's), <paramref name="chest"/> the chest's box at the bar's end, <paramref name="sign"/> the page's panel or the sign's place (<see cref="ChestOpening.SignPlace"/>), <paramref name="floor"/>
         /// where the chest should stand (<see cref="ChestOpening.Layout"/>).
         /// </summary>
-        public static ChestShow Begin(IPainter p, DesignApp app, ChestEnd end, Box screen, Box safe, Box bar, Box sign, Action<IPainter, Box> background, float floor = 0f)
+        public static ChestShow Begin(IPainter p, DesignApp app, ChestEnd end, float now, Box screen, Box safe, Box chest, Box sign, Action<IPainter, Box> background, float floor = 0f)
         {
-            float now = app.Now, t = end.Since(now);
+            float t = end.Since(now);
             while (end.Sound(now, out SoundCue cue))
             {
                 app.Sound.Play(cue);
             }
 
             // The chest's box on the bar; its idle breath there dies away as the show begins.
-            Box final = ProgressBarLook.Parts(bar).Final;
-            float size = final.Height * (1f + ((ProgressBarLook.Scale(0, 0, -1f, p.Now) - 1f) * Math.Max(0f, 1f - (t / 0.1f))));
-            var show = new ChestShow(end.Plan, ChestOpening.Layout(screen, safe, Box.FromCenter(final.CenterX, final.CenterY, size, size), sign, p.U(1f), floor), t, end.Tau(now));
+            float size = chest.Height * (1f + ((ProgressBarLook.Scale(0, 0, -1f, p.Now) - 1f) * Math.Max(0f, 1f - (t / 0.1f))));
+            var show = new ChestShow(end.Plan, ChestOpening.Layout(screen, safe, Box.FromCenter(chest.CenterX, chest.CenterY, size, size), sign, p.U(1f), floor), t, end.Tau(now));
             float dx = show.ShakeX, dy = show.ShakeY;
             if (dx != 0f)
             {
@@ -193,7 +251,7 @@ namespace Bloomlings.Playtest.Design
         /// The whole page as one touch target, over the page's things (none of them takes a tap during the show) and under the header drawn after
         /// it: a tap anywhere opens the chest once "Tap to open" is due.
         /// </summary>
-        public static void Taps(IPainter p, DesignApp app, ChestEnd end, Box screen) => p.Hit(screen, () => end.Tap(app.Now));
+        public static void Taps(IPainter p, ChestEnd end, float now, Box screen) => p.Hit(screen, () => end.Tap(now));
 
         /// <summary>
         /// Around a thing of the page that drops off it (its box <paramref name="box"/>, setting out <paramref name="late"/> seconds late and
@@ -260,11 +318,11 @@ namespace Bloomlings.Playtest.Design
         /// The page's explainer while the show runs (the page's own things are gone by then): the logo bright, the chest on the ground lit, its
         /// caption over it with an arrow down onto it.
         /// </summary>
-        public static Explainer Guide(IPainter p, ChestPlan plan, Action<IPainter, Box> logo, Box logoBox, Box bar, Box sign, float floor = 0f)
+        public static Explainer Guide(IPainter p, ChestPlan plan, Action<IPainter, Box> logo, Box logoBox, Box onBar, Box sign, float floor = 0f)
         {
             Box screen = new Box(0f, 0f, p.Width, p.Height), safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             ChestRig rig = plan.Rig;
-            ChestOpeningLayout l = ChestOpening.Layout(screen, safe, ProgressBarLook.Parts(bar).Final, sign, p.U(1f), floor);
+            ChestOpeningLayout l = ChestOpening.Layout(screen, safe, onBar, sign, p.U(1f), floor);
             float half = 0.6f * ChestOpening.ChestWidth * l.V;
             var lit = new Box(l.X - half, l.Ground - ((rig.FootY - rig.TopOpen) * l.Scale(rig)), l.X + half, l.Ground + (70f * l.V));
             var chest = new ExplainItem(PlaytestText.T("minigame.explain.chest")) { CaptionUnits = 48f };
@@ -294,9 +352,27 @@ namespace Bloomlings.Playtest.Design
             Mesh.Clear();
             ChestOpening.AddLight(Mesh, l, chest, t, tau);
             Flush(p, "ui.minigame.chest_opening.light");
-            ChestOpening.AddGround(Mesh, l, t, tau, show.Plan.Earth);
-            Flush(p, "ui.minigame.chest_opening.ground");
-            Put(p, DigSheet, Dig.Shade, ChestOpening.Shade(l, t));
+            if (show.Plan.Pad != null)
+            {
+                ChestOpening.AddRings(Mesh, l, t);
+                Flush(p, "ui.minigame.chest_opening.ground");
+                LilyPads(p, show);
+            }
+            else
+            {
+                ChestOpening.AddGround(Mesh, l, t, tau, show.Plan.Earth);
+                Flush(p, "ui.minigame.chest_opening.ground");
+            }
+
+            if (show.Plan.Earth)
+            {
+                Put(p, DigSheet, Dig.Shade, ChestOpening.Shade(l, t));
+            }
+            else
+            {
+                FlatShade(p, show);
+            }
+
             bool down = t > ChestOpening.LandAt;
             if (!down)
             {
@@ -306,8 +382,12 @@ namespace Bloomlings.Playtest.Design
             ChestOpening.AddLeak(Mesh, l, rig, chest, t, tau);
             Flush(p, "ui.minigame.chest_opening.light");
             Chest(p, show, chest, rewards);
-            ChestOpening.AddDust(Mesh, l, t);
-            Flush(p, "ui.minigame.chest_opening.ground");
+            if (show.Plan.Pad == null)
+            {
+                ChestOpening.AddDust(Mesh, l, t);
+                Flush(p, "ui.minigame.chest_opening.ground");
+            }
+
             if (tau >= 0f)
             {
                 ChestOpening.AddFlash(Mesh, l, rig, chest, ChestOpening.LidTurn(tau), tau);
@@ -326,6 +406,46 @@ namespace Bloomlings.Playtest.Design
 
             BarBack(p, show, rewards.Count);
             Again(p, l, tau, rewards.Count, again);
+        }
+
+        /// <summary>The lily pads under the chest and the treasure on a pond (<see cref="ChestOpening.Pad"/>).</summary>
+        private static void LilyPads(IPainter p, in ChestShow show)
+        {
+            string name = NameOf(show.Plan.Pad!);
+            if (!(p.SpriteSize(name) is (int Width, int Height) size) || size.Width <= 0)
+            {
+                return;
+            }
+
+            p.Mark("ui.minigame.chest_opening.ground");
+            float w = ChestOpening.PadWidth / 2f, h = w * size.Height / size.Width;
+            for (int i = 0; i < ChestOpening.Pads; i++)
+            {
+                ChestPose pose = ChestOpening.Pad(i, show.Layout, show.T);
+                if (pose.Shown)
+                {
+                    Push(p, pose);
+                    p.Sprite(name, new Box(-w, -h, w, h));
+                    Pop(p);
+                }
+            }
+        }
+
+        /// <summary>The chest's shade on a floor, on grass or on its lily pad (<see cref="ChestOpening.FlatShade"/>).</summary>
+        private static void FlatShade(IPainter p, in ChestShow show)
+        {
+            ChestPose shade = ChestOpening.FlatShade(show.Layout, show.T, show.Plan.Pad != null);
+            if (!shade.Shown)
+            {
+                return;
+            }
+
+            p.Mark("ui.minigame.chest_opening.ground");
+            p.PushAlpha(shade.Alpha);
+            Push(p, shade);
+            p.Picture("ui.minigame.chest_opening.shade", Box.FromCenter(0f, 0f, ChestOpening.FlatShadeWidth, ChestOpening.FlatShadeHeight), (w, h) => UiRaster.RoundShadow(w, h, w * 0.08f, h * 0.3f, h * 0.2f, h * 0.24f, 1f, DesignTokens.Colors.FlowerPopShadow));
+            Pop(p);
+            p.PopAlpha();
         }
 
         /// <summary>
@@ -613,17 +733,8 @@ namespace Bloomlings.Playtest.Design
         {
             float half = ChestOpening.IconSize * l.V / 2f;
             Push(p, new ChestPose(x, y, sx / l.V, sy / l.V, turn));
-            RewardIcon(p, reward, new Box(-half, -half, half, half));
+            SlingshotScreen.RewardIcon(p, reward, new Box(-half, -half, half, half));
             Pop(p);
-        }
-
-        private static void RewardIcon(IPainter p, SlingshotStage reward, Box box)
-        {
-            SlingshotScreen.RewardIcon(p, reward, box);
-            if (reward.Reward == SlingshotRewardKind.CoinRush)
-            {
-                RewardCards.Stopwatch(p, box);
-            }
         }
 
         private static void Count(IPainter p, in ChestOpeningLayout l, SlingshotStage reward, in ChestPose pose, int i, int count, float tau)
@@ -692,19 +803,7 @@ namespace Bloomlings.Playtest.Design
             float light = 1.35f * l.U;
             Mesh.Add(Sheet.Glow, new ChestPose(l.BarX, l.BarFoot - (70f * l.U), light, light, 0.0, glow));
             Flush(p, "ui.minigame.chest_opening.light");
-            ChestPose rest = ChestOpening.AtRest(show.Rig, bar);
-            Push(p, new ChestPose(rest.X, rest.Y, rest.ScaleX * scale, rest.ScaleY * scale));
-            Inside(p, show.Rig, ChestRig.OpenTurn, true, 1f, 0f);
-            Part(p, show.Rig, show.Rig.Front);
-            Pop(p);
-            if (check > 0f)
-            {
-                float size = ChestOpening.CheckSize * bar.Width, cx = bar.Right - (ChestOpening.CheckRight * bar.Width), cy = bar.Bottom - (ChestOpening.CheckUp * bar.Height);
-                p.PushTransform(0f, 0f, check, cx, cy);
-                Kit.CheckBadge(p, cx, cy, size);
-                p.PopTransform();
-            }
-
+            Taken(p, show.Rig, bar, scale, check);
             for (int j = 0; j < ChestOpening.BarGlints; j++)
             {
                 Put(p, DigSheet, Dig.Glint, ChestOpening.BarGlint(j, l, show.Tau, rewards));
@@ -735,7 +834,31 @@ namespace Bloomlings.Playtest.Design
         // ---- The quick opening --------------------------------------------------------------------------------------------
 
         /// <summary>
-        /// A chest won in the middle of a game opening by itself (<see cref="ChestOpening.QuickSeconds"/>, about 0.8 s; no tap), in
+        /// A stage's chest inside the page's passage, <paramref name="t"/> seconds after it left its place on the bar (<paramref name="bar"/>; nothing before):
+        /// it flies to <paramref name="to"/>, opens there by itself (<see cref="Quick"/>) and goes away as its stay ends at <paramref name="until"/>. The bar
+        /// shows it back open (<see cref="OnBar"/>). No tap and no waiting: the passage keeps its own length.
+        /// </summary>
+        public static void Fetched(IPainter p, ChestPlan plan, Box bar, Box to, float t, float until, IReadOnlyList<SlingshotStage> rewards)
+        {
+            float scale = ChestOpening.Leaving(until - t);
+            if (t < 0f || scale <= 0f)
+            {
+                return;
+            }
+
+            if (t < ChestOpening.FetchSeconds)
+            {
+                Rest(p, plan.Small, ChestOpening.Fetched(bar, to, t));
+                return;
+            }
+
+            p.PushTransform(0f, 0f, scale, to.CenterX, to.Bottom);
+            Quick(p, plan, to, t - ChestOpening.FetchSeconds, rewards);
+            p.PopTransform();
+        }
+
+        /// <summary>
+        /// A chest won in the middle of a game (<see cref="ChestPlan.Small"/>) opening by itself (<see cref="ChestOpening.QuickSeconds"/>, about 0.8 s; no tap), in
         /// <paramref name="box"/>, where the page showed it shut (<see cref="Rest"/>): <paramref name="t"/> the seconds since it began (below 0
         /// it stands shut), <paramref name="rewards"/> what comes up over it. The page keeps drawing it as long as it shows the open chest.
         /// </summary>
@@ -743,12 +866,12 @@ namespace Bloomlings.Playtest.Design
         {
             if (t < 0f)
             {
-                Rest(p, plan.Rig, box);
+                Rest(p, plan.Small, box);
                 return;
             }
 
             p.Mark("ui.minigame.chest_opening");
-            ChestRig rig = plan.Rig;
+            ChestRig rig = plan.Small;
             ChestOpeningLayout l = ChestOpening.QuickLayout(box);
             ChestPose pose = ChestOpening.QuickChest(l, rig, t);
             float tau = ChestOpening.QuickTau(t), crouch = ChestOpening.QuickCrouch(t), turn = ChestOpening.LidTurn(tau) * crouch, light = ChestOpening.Light(tau) * crouch;

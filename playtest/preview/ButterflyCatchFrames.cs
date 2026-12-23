@@ -60,7 +60,7 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
             });
 
-            yield return new Fixture(671, "butterfly-meadow", "Butterfly Catch's first meadow: the owner's night valley, his plank with the title, back and (i), the bar with three chests (the last his crowned one), Meadow 1 with its butterfly and 0/4, four butterflies and a bee in flight, the tray with ×12 nets, the game's circle net on his handle glowing and the long net next", (p, data) =>
+            yield return new Fixture(671, "butterfly-meadow", "Butterfly Catch's first meadow: the owner's night valley, his plank with the title, back and (i), the bar with two purple chests and the red one, Meadow 1 with its butterfly and 0/4, four butterflies and a bee in flight, the tray with ×12 nets, the game's circle net on his handle glowing and the long net next", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 Run(app, p, 2.5f);
@@ -68,7 +68,7 @@ namespace Bloomlings.Playtest.Preview
                 ButterflyRegions r = ButterflyCatchScreen.Regions(p);
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
                 Expect(new[] { r.Header, r.Back, r.Info, r.Track, r.Goal, r.StockPill, r.Net, r.NextNet }.All(b => b.Within(safe.Inset(-1f))), "the controls in the safe area");
-                foreach (string picture in new[] { ButterflyCatchScreen.Background, ButterflyCatchScreen.Body, ButterflyCatchScreen.Ui("header"), ButterflyCatchScreen.Ui("tray"), ButterflyCatchScreen.Ui("final"), ButterflyCatchScreen.Handle, ButterflyCatchScreen.Bee("calm-body"), ButterflyCatchScreen.Bee("wing") })
+                foreach (string picture in new[] { ButterflyCatchScreen.Background, ButterflyCatchScreen.Body, ButterflyCatchScreen.Ui("header"), ButterflyCatchScreen.Ui("tray"), ChestOpeningView.Purple, ChestOpeningView.Red, ButterflyCatchScreen.Handle, ButterflyCatchScreen.Bee("calm-body"), ButterflyCatchScreen.Bee("wing") })
                 {
                     Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's " + picture + " when the build carries it");
                 }
@@ -176,7 +176,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.butterfly.empty")), "none left");
             });
 
-            yield return new Fixture(677, "butterfly-passage", "The passage: the first meadow's four caught, its chest popping with Meadow 1 done! and its reward, the camera panning to Meadow 2 (six butterflies, two bees) as the meadow left slides out", (p, data) =>
+            yield return new Fixture(677, "butterfly-passage", "The passage: the first meadow's four caught, its purple chest off the bar under Meadow 1 done!, opened by itself, its 50 coins over it, the camera panning to Meadow 2 (six butterflies, two bees) as the meadow left slides out", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ButterflyCatchSession s = app.Butterfly;
@@ -185,6 +185,9 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, ButterflyCatchLook.PanFrom + ((ButterflyCatchLook.PanTo - ButterflyCatchLook.PanFrom) * 0.45f) - (s.Clock - s.PassageAt));
                 Expect(s.Game.Meadow == 1 && s.Leaving != null && s.Busy(s.Clock), "Meadow 2 sliding in, taps waiting");
                 Expect(p.Slots.Contains("ui.minigame.butterfly.passage"), "the passage's banner");
+                SlingshotStage given = s.Game.Meadows[0].Reward;
+                Run(app, p, ButterflyCatchLook.PanTo - 0.3f - (s.Clock - s.PassageAt));
+                Expect(given.Contents.All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))) && p.Slots.Contains("ui.minigame.chest_opening.reward"), "the meadow's chest open over what it gives, before the pan ends");
                 int nets = s.Game.Nets;
                 Run(app, p, ButterflyCatchLook.PassageSeconds);
                 Expect(!s.Busy(s.Clock) && s.Game.Nets == nets && s.Game.Butterflies == 6, "playable at once, no net spent");
@@ -192,23 +195,27 @@ namespace Bloomlings.Playtest.Preview
                 s.Restart();
                 Run(app, p, 2.5f);
                 ButterflyClearMeadow(p, app);
-                Run(app, p, ButterflyCatchLook.PanFrom + ((ButterflyCatchLook.PanTo - ButterflyCatchLook.PanFrom) * 0.45f) - (s.Clock - s.PassageAt));
+                Run(app, p, ButterflyCatchLook.PanTo - 0.45f - (s.Clock - s.PassageAt));
             });
 
-            yield return new Fixture(678, "butterfly-final", "The end: every meadow cleared, All butterflies caught! over his crowned chest with its reward, Play again", (p, data) =>
+            yield return new Fixture(678, "butterfly-final", "The end: every meadow cleared, the tray dropped away, the red chest leapt off the bar onto the grass and tapped open: its rewards, the meadow's flowers beside it, All butterflies caught! on the sign, Play again (tapped here first into a fresh first meadow, then all of it once more)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ButterflyCatchSession s = app.Butterfly;
-                s.Game.AddNets(40);
-                for (int m = 0; m < s.Game.Meadows.Count; m++)
+                for (int round = 0; round < 2; round++)
                 {
-                    ButterflyClearMeadow(p, app);
-                    Run(app, p, ButterflyCatchLook.PassageSeconds + 0.2f);
-                }
+                    s.Game.AddNets(40);
+                    for (int m = 0; m < s.Game.Meadows.Count; m++)
+                    {
+                        ButterflyClearMeadow(p, app);
+                        Run(app, p, m + 1 < s.Game.Meadows.Count ? ButterflyCatchLook.PassageSeconds + 0.2f : 0.1f);
+                    }
 
-                Expect(s.Game.AllDone && s.FinalAt != ButterflyCatchSession.Never, "all done");
-                Run(app, p, 1.2f);
-                Expect(Shows(p, PlaytestText.T("minigame.butterfly.all")) && Shows(p, PlaytestText.T("minigame.butterfly.again")), "All caught, Play again");
+                    Expect(s.Game.AllDone && s.FinalAt != ButterflyCatchSession.Never, "all done");
+                    OpenLastChest(app, p, s.Chest, () => s.Clock, s.LastGives, again: round == 0);
+                    Expect(round > 0 || (s.Game.Meadow == 0 && s.FinalAt == ButterflyCatchSession.Never), "the first meadow again");
+                    Run(app, p, round == 0 ? 2.5f : 0f);
+                }
             });
 
             yield return new Fixture(679, "butterfly-explainer", "Butterfly Catch's explainer: the bar lit (every meadow opens a chest), the goals' plaque lit (catch every butterfly), the oval net (tap to throw, hold to aim), the current net lit and the next one (a throw costs a net), the bee's warning band", (p, data) =>

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
@@ -25,8 +26,14 @@ namespace Bloomlings.Playtest.Design
 
         public LadybugMatchGame Game { get; private set; } = new LadybugMatchGame();
 
-        /// <summary>The bar's checkpoints: one a layout, each its own reward, the chest at the end.</summary>
-        public SlingshotPhysicsCheckpoints Checkpoints { get; } = new SlingshotPhysicsCheckpoints(LadybugStages.Rewards(LadybugStages.All));
+        /// <summary>
+        /// The last chest's opening (the owner's word of 2026-12-23: the same chest here too): it begins on the stage as the curtains open after the
+        /// last layout.
+        /// </summary>
+        public ChestEnd Chest { get; } = new ChestEnd(ChestPlan.Ladybug);
+
+        /// <summary>The bar's checkpoints: one a layout, each its own rewards, the chest at the end.</summary>
+        public SlingshotPhysicsCheckpoints Checkpoints { get; set; } = new SlingshotPhysicsCheckpoints(LadybugStages.Rewards(LadybugStages.All));
 
         /// <summary>The bar's fill in motion (<see cref="ProgressMotion"/>).</summary>
         public ProgressMotion Fill { get; } = new ProgressMotion();
@@ -124,6 +131,11 @@ namespace Bloomlings.Playtest.Design
                         RevealAt = -1f;
                         // The bar fills to the checkpoint reached and scrolls on once the curtains open.
                         StageAt = now + LadybugMatchLook.OpenAt;
+                        if (Game.Finished)
+                        {
+                            Chest.Start(StageAt);
+                        }
+
                         Fresh();
                     }
                     else if (flip.Golden)
@@ -153,6 +165,7 @@ namespace Bloomlings.Playtest.Design
             PassageAt = -1f;
             PassageFrom = null;
             EmptyAt = -1f;
+            Chest.Reset();
             Fresh();
         }
 
@@ -193,7 +206,8 @@ namespace Bloomlings.Playtest.Design
     /// attempt: a pair stays open, a miss costs a leaf, shakes and turns back; the golden pair shows the rest for 2 s. The last
     /// pair found, the passage plays (the owner's curtains close over the page with the next scene, its reward and what wins it,
     /// and open on the new cards face down) and the next layout is playable at once: no popup between stages (addendum 02's
-    /// binding rule). Rewards are shown, not credited.
+    /// binding rule). After the last layout they open on the bare stage, where the chest off the bar's end is tapped open (<see cref="LastChest"/>).
+    /// Rewards are shown, not credited.
     /// </summary>
     public static class LadybugMatchScreen
     {
@@ -232,12 +246,27 @@ namespace Bloomlings.Playtest.Design
             p.Hit(screen, () => { });
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             float t = s.Passage(now);
-            // The layout just done shows until the curtains are closed (and stays once all are done).
-            bool old = s.PassageFrom != null && ((t >= 0f && t < LadybugMatchLook.ClosedAt) || game.Finished);
+            // The layout just done shows until the curtains are closed; after the last one they open on the bare stage and its chest.
+            bool old = s.PassageFrom != null && t >= 0f && t < LadybugMatchLook.ClosedAt;
 
-            LadybugRegions r = old
+            LadybugRegions r = s.PassageFrom != null && (old || game.Finished)
                 ? LadybugMatchLook.Page(safe, p.U(1f), s.PassageFrom!.Columns, s.PassageFrom.Rows)
                 : LadybugMatchLook.Page(safe, p.U(1f), game.Columns, game.Rows);
+
+            if (game.Stage + 1 >= game.StageCount)
+            {
+                ChestOpeningView.Warm(p, s.Chest.Plan, ChestEnd.Rewards(s.Checkpoints.Chest.Reward));
+                if (app.DrawingCovered)
+                {
+                    s.Chest.Hold(now);
+                }
+
+                if (s.Chest.Runs(now))
+                {
+                    LastChest(p, app, screen, safe, r, s, now, t);
+                    return;
+                }
+            }
 
             Backdrop(p, screen);
             Header(p, app, r);
@@ -249,7 +278,7 @@ namespace Bloomlings.Playtest.Design
             {
                 OldBoard(p, r, s, now);
             }
-            else
+            else if (!game.Finished)
             {
                 Board(p, r, s, now);
             }
@@ -259,17 +288,7 @@ namespace Bloomlings.Playtest.Design
                 p.Hit(r.Board.Inset(-r.Gap), () => Tap(app, r, p.TapPoint.X, p.TapPoint.Y));
             }
 
-            if (game.Finished && t < 0f)
-            {
-                // Every layout done: "Play again" (the prototype's) in the leaves card's row, clear of the last layout's cards.
-                Box again = Box.FromCenter(safe.CenterX, r.Leaves.CenterY, p.U(420f), p.U(DesignTokens.Size.CardSecondaryHeight));
-                Kit.SecondaryButton(p, again, PlaytestText.T("minigame.slingshot.again"), () => s.Restart(app.Now), style: PopupDesign.Label);
-            }
-            else
-            {
-                LeavesCard(p, app, r, s, now);
-            }
-
+            LeavesCard(p, app, r, s, now);
             if (game.Leaves <= 0 && game.First < 0 && !game.Finished && t < 0f)
             {
                 Box line = new Box(safe.Left, r.Leaves.Top - p.U(66f), safe.Right, r.Leaves.Top - p.U(10f));
@@ -281,6 +300,49 @@ namespace Bloomlings.Playtest.Design
                 Curtains(p, safe, s, t);
             }
         }
+
+        /// <summary>
+        /// The page once the last layout's curtains open (<see cref="ChestOpening"/>): the bare stage, the leaves' card dropping away, and the
+        /// chest leaping off the bar down onto the boards, where it waits for a tap and opens; "Play again" under it.
+        /// </summary>
+        private static void LastChest(IPainter p, DesignApp app, Box screen, Box safe, LadybugRegions r, LadybugMatchSession s, float now, float t)
+        {
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, now, screen, safe, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, p.U(1f)), (pp, box) =>
+            {
+                Backdrop(pp, box);
+                Stage(pp, box, safe, r);
+            });
+            if (ChestOpeningView.PushDrop(p, show, r.Leaves, 0f, -7f))
+            {
+                LeavesCard(p, app, r, s, now);
+                ChestOpeningView.PopDrop(p);
+            }
+
+            ChestOpeningView.Taps(p, s.Chest, now, screen);
+            Header(p, app, r);
+            Progress(p, r, s, now, t);
+            OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
+            ChestOpeningView.Dim(p, show);
+            ChestOpeningView.Draw(p, show, ChestEnd.Rewards(s.Checkpoints.Chest.Reward), () => s.Restart(app.Now));
+            if (t >= 0f)
+            {
+                Curtains(p, safe, s, t);
+            }
+        }
+
+        /// <summary>The owner's stage deep enough for the chest (<see cref="LadybugMatchStage"/>), over his theatre: the chest stands on its boards, the treasure before it.</summary>
+        private static void Stage(IPainter p, Box screen, Box safe, LadybugRegions r)
+        {
+            if (p.HasSprite(Background))
+            {
+                ChestOpeningLayout l = ChestOpening.Layout(screen, safe, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, p.U(1f)), p.U(1f));
+                s_stage.Lay(screen, l.Ground - (84f * l.V), l.Ground + (216f * l.V));
+                p.Mark("ui.minigame.ladybug.stage");
+                p.Triangles(MeshTexture.Sprite(Background), s_stage.Positions, s_stage.Uvs, s_stage.Indices, 0, s_stage.VertexCount, 0, s_stage.Indices.Length, 1f, s_stage.Alphas);
+            }
+        }
+
+        private static readonly LadybugMatchStage s_stage = new LadybugMatchStage();
 
         /// <summary>The owner's theatre behind the page, covering it (a drawn purple stage while it is missing).</summary>
         private static void Backdrop(IPainter p, Box screen)
@@ -338,7 +400,7 @@ namespace Bloomlings.Playtest.Design
                 target = from.Stage + ((from.Pairs - 1f) / from.Pairs);
             }
 
-            var state = new ProgressBarState
+            ProgressBarState state = s.Chest.OnBar(new ProgressBarState
             {
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
@@ -346,19 +408,23 @@ namespace Bloomlings.Playtest.Design
                 Progress = s.Fill.Shown(target, now),
                 Offset = bar.Offset(stage, now - s.StageAt),
                 SinceReached = reached > 0 && s.PassageAt >= 0f ? s.Fill.SinceReached(reached, now) : -1f,
-            };
+            }, now);
             p.Mark("ui.minigame.ladybug.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.ladybug.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached));
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.ladybug.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest));
         }
 
-        /// <summary>The caption over the cards: the pairs found ("Find the pairs · 2 / 6"), "Remember them!" while the golden pair shows the rest, "All pairs found!" at the end; hidden while the ladybug runs.</summary>
+        /// <summary>The caption over the cards: the pairs found ("Find the pairs · 2 / 6"), "Remember them!" while the golden pair shows the rest; none once every layout is done (the sign says it then).</summary>
         private static void Caption(IPainter p, LadybugRegions r, LadybugMatchSession s, float now, float t)
         {
             LadybugMatchGame game = s.Game;
-            string text = s.PassageFrom is LadybugBoard from && t >= 0f && t < LadybugMatchLook.ClosedAt && !game.Finished
+            bool old = t >= 0f && t < LadybugMatchLook.ClosedAt;
+            if (game.Finished && !old)
+            {
+                return;
+            }
+
+            string text = s.PassageFrom is LadybugBoard from && old
                 ? PlaytestText.F("minigame.ladybug.find", from.Pairs, from.Pairs)
-                : game.Finished
-                ? PlaytestText.T("minigame.ladybug.all_done")
                 : s.RevealAt >= 0f && LadybugMatchLook.Revealing(now - s.RevealAt)
                     ? PlaytestText.T("minigame.ladybug.remember")
                     : PlaytestText.F("minigame.ladybug.find", game.Found, game.Pairs);
@@ -560,14 +626,28 @@ namespace Bloomlings.Playtest.Design
             RunnerAt(p, runner.Offset(0f, -bob));
             Letters(p, title, head, title.Height * 0.8f);
             Letters(p, label, over, label.Height * 0.7f);
-            Medallion(p, reward, prize);
+            Medallions(p, safe, reward, prize, s.Chest);
             Letters(p, caption, line, caption.Height * 0.62f);
             p.PopTransform();
             p.PopAlpha();
         }
 
-        /// <summary>The reward on the curtains: a soft light, a round medallion (a gold ring round a cream face, a shadow under it) and the reward's icon with its count.</summary>
-        private static void Medallion(IPainter p, Box box, SlingshotCheckpoint prize)
+        /// <summary>The rewards on the curtains (<see cref="SlingshotStage.All"/>), each on its medallion: one big in <paramref name="box"/>, two or three side by side, four and five in two rows.</summary>
+        private static void Medallions(IPainter p, Box safe, Box box, SlingshotCheckpoint prize, ChestEnd end)
+        {
+            IReadOnlyList<SlingshotStage> given = prize.Reward.All;
+            int rows = given.Count <= 3 ? 1 : 2, columns = (given.Count + rows - 1) / rows;
+            float side = Math.Min(box.Height * (given.Count == 1 ? 1f : rows == 1 ? 0.84f : 0.53f), safe.Width * 0.94f / columns);
+            for (int i = 0; i < given.Count; i++)
+            {
+                int row = i / columns, across = row == 0 ? columns : given.Count - columns;
+                float x = box.CenterX + (((i - (row * columns)) - ((across - 1) / 2f)) * side), y = box.CenterY + ((row - ((rows - 1) / 2f)) * side);
+                Medallion(p, Box.FromCenter(x, y, side, side), new SlingshotCheckpoint(prize.Stage, SlingshotStage.Of(given[i].Reward, given[i].Amount, given[i].Booster)), end);
+            }
+        }
+
+        /// <summary>A reward on the curtains: a soft light, a round medallion (a gold ring round a cream face, a shadow under it) and the reward's icon with its count.</summary>
+        private static void Medallion(IPainter p, Box box, SlingshotCheckpoint prize, ChestEnd end)
         {
             p.Mark("ui.minigame.ladybug.passage");
             Box glow = Box.FromCenter(box.CenterX, box.CenterY, box.Width * 1.45f, box.Height * 1.45f);
@@ -577,7 +657,7 @@ namespace Bloomlings.Playtest.Design
             p.FillCircle(box.CenterX, box.CenterY, r, C.MedalGold.Darken(0.12f));
             p.FillCircle(box.CenterX, box.CenterY - (r * 0.03f), r * 0.95f, C.MedalGold);
             p.FillCircle(box.CenterX, box.CenterY, r * 0.84f, C.CreamTop);
-            SlingshotPhysicsScreen.Checkpoint(p, prize, Box.FromCenter(box.CenterX, box.CenterY - (r * 0.04f), box.Width * 0.6f, box.Height * 0.6f), false);
+            SlingshotPhysicsScreen.Checkpoint(p, prize, Box.FromCenter(box.CenterX, box.CenterY - (r * 0.04f), box.Width * 0.6f, box.Height * 0.6f), false, end);
         }
 
         /// <summary>The owner's running ladybug in <paramref name="box"/> (a red dot while the picture is missing).</summary>
@@ -702,6 +782,11 @@ namespace Bloomlings.Playtest.Design
             float u = p.U(1f);
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             LadybugRegions r = LadybugMatchLook.Page(safe, u, game.Columns, game.Rows);
+            if (app.Ladybug.Chest.Runs(app.Now))
+            {
+                return ChestOpeningView.Guide(p, app.Ladybug.Chest.Plan, DrawLogo, r.Logo, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, u));
+            }
+
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
 
             var pairs = new ExplainItem(PlaytestText.T("minigame.ladybug.explain.pairs")) { CaptionUnits = 48f };

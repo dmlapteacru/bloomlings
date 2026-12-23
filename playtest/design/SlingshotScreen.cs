@@ -450,6 +450,10 @@ namespace Bloomlings.Playtest.Design
                 r.Reward.Height * 0.12f / p.U(T.Caption.Size));
         }
 
+        /// <summary>
+        /// A reward's icon wherever it is shown, a bar, a passage, a chest or a popup: a booster's, the coin, the coin with the stopwatch for a Coin
+        /// Rush (so its "120m" reads as minutes, not as coins), or the album's chest.
+        /// </summary>
         internal static void RewardIcon(IPainter p, SlingshotStage stage, Box box)
         {
             switch (stage.Reward)
@@ -463,6 +467,10 @@ namespace Bloomlings.Playtest.Design
                         Kit.Petal(p, box);
                     }
 
+                    break;
+                case SlingshotRewardKind.CoinRush:
+                    Kit.Petal(p, box);
+                    RewardCards.Stopwatch(p, box);
                     break;
                 default:
                     Kit.Petal(p, box);

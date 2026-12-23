@@ -193,8 +193,8 @@ same numbers).
 - The mini-games' last chests (the owner's words of 2026-12-23: "a proper opening animation of the chest at the end"; of the drafts
   shown he took "the chest from the bar"; then "the same chest everywhere", "a little simpler in the mini-games"), by
   `tools/mini-chests/gen_chest.py` from his own pictures in this repo. The chests: Sprig's Garden's (`chest-sprout.png`) from his
-  closed and open sprout chests of the Earth Day pack (`tools/earth-day/source/Extras`, 2026-12-20), Slingshot+'s, Bloom's Nectar's
-  and Droplet Drop's (`chest-purple.png`) and the red one for the games that end in a red chest (`chest-red.png`) from his purple
+  closed and open sprout chests of the Earth Day pack (`tools/earth-day/source/Extras`, 2026-12-20), Slingshot+'s, Bloom's Nectar's,
+  Droplet Drop's and Ladybug Match's (`chest-purple.png`, also the chests on the way in Butterfly Catch and Flower Pop) and those two games' last, red one (`chest-red.png`) from his purple
   and red chests of Treasure Trail (`treasure-chest-medium-*.png`, `treasure-chest-grand-*.png`, 2026-12-19). Each closed picture is
   laid on its open one, both enlarged (the small sprout ones with their edges kept sharp), then cut into the front, the shut lid (the
   gem's plate hanging from it where it is the lid's), the open lid, the box behind the coins (what the coins hid filled from their

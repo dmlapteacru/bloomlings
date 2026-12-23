@@ -102,6 +102,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The bar's fill in motion (the owner's "the filling animated everywhere").</summary>
         public ProgressMotion Fill { get; } = new ProgressMotion();
 
+        /// <summary>The last chest's opening on the page's clock (the owner's word of 2026-12-23: the chests here need an animation too): it begins with <see cref="FinalAt"/>.</summary>
+        public ChestEnd Chest { get; } = new ChestEnd(ChestPlan.Butterfly);
+
+        /// <summary>What the last meadow's chest gives.</summary>
+        internal IReadOnlyList<SlingshotStage> LastGives => ChestEnd.Rewards(Game.Meadows[Game.Meadows.Count - 1].Reward);
+
         /// <summary>
         /// The butterflies of the meadow on that have reached the bar (caught and their flight out of the net over), worked out
         /// once a frame: the goals' count, its colour and the bar follow these, so they change as each catch arrives.
@@ -247,6 +253,7 @@ namespace Bloomlings.Playtest.Design
                 if (Game.AllDone)
                 {
                     FinalAt = now;
+                    Chest.Start(now);
                 }
                 else
                 {
@@ -399,6 +406,7 @@ namespace Bloomlings.Playtest.Design
 
             LastShot = null;
             EmptyAt = CaptionAt = ArrivedAt = PassageAt = FinalAt = Never;
+            Chest.Reset();
         }
 
         private void Say(string text, bool warns, float at, float x, float y)
@@ -449,14 +457,15 @@ namespace Bloomlings.Playtest.Design
     /// <summary>
     /// Butterfly Catch's page (the owner's Butterfly_Catch.zip of 2026-12-19, variant B of the addendum's game 16, with his
     /// flight brief "Полёт A+"): his night meadow; his header plank with the title, back (closes) and (i) (the explainer); the
-    /// bar with the meadows' chests and the crowned final one; the goals' plaque (the meadow, its butterfly and the catch); the
+    /// bar with the meadows' chests and the red final one; the goals' plaque (the meadow, its butterfly and the catch); the
     /// butterflies and bees in flight seen from above (<see cref="ButterflyMotion"/>: routes, turns, flaps, glides, altitude);
     /// the tray with the nets' stock, the current net glowing and the next one. A tap on the meadow throws the current net
     /// there (the owner's word of 2026-12-19): it flies out of the tray, lands on its point, snaps shut on what it caught and
     /// the butterflies fly out of it into the bar, which glows and fills as each arrives; a bee in it frees the whole catch
     /// (the net bursts open). The nets are the game's own, twelve shapes in a fixed queue (<see cref="ButterflyNetArt"/>). Two
-    /// or more butterflies in one net give a bonus. The last butterfly landed, the passage slides the next meadow in. Rewards
-    /// are shown, not credited.
+    /// or more butterflies in one net give a bonus. The last butterfly landed, the passage slides the next meadow in, the meadow's chest flying
+    /// off the bar and opening by itself meanwhile; after the last meadow the red chest leaps off the bar and is tapped open
+    /// (<see cref="LastChest"/>). Rewards are shown, not credited.
     /// </summary>
     public static class ButterflyCatchScreen
     {
@@ -520,6 +529,13 @@ namespace Bloomlings.Playtest.Design
             s.Layout = r;
             var screen = new Box(0f, 0f, p.Width, p.Height);
             p.Hit(screen, () => { });
+            ChestOpeningView.Warm(p, s.Chest.Plan, game.Meadow + 1 >= game.Meadows.Count ? s.LastGives : game.Meadows[game.Meadow].Reward.Contents);
+            if (s.Chest.Runs(now))
+            {
+                LastChest(p, app, screen, r, s, game, now);
+                return;
+            }
+
             if (!app.DrawingCovered)
             {
                 p.Drag(r.Meadow, s.Drag);
@@ -560,17 +576,6 @@ namespace Bloomlings.Playtest.Design
             {
                 PassageBanner(p, r, s, game, t);
             }
-
-            if (s.FinalAt != Ending.Never)
-            {
-                Final(p, app, r, s, game, now - s.FinalAt);
-            }
-        }
-
-        /// <summary>The end's "never" (the session's).</summary>
-        private static class Ending
-        {
-            public const float Never = ButterflyCatchSession.Never;
         }
 
         /// <summary>The width his night meadow covers on this screen (the passage's pan), the screen's while it is missing.</summary>
@@ -1001,7 +1006,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             // The bar: his track, the fill running to the meadows done and the catches landed so far, the chests over it (the
-            // last his final), each popping as the fill reaches it.
+            // last the red one), each popping as the fill reaches it, then away to open, and back open with its check.
             p.Mark("ui.minigame.butterfly.bar");
             int meadows = game.Meadows.Count;
             int meadow = passage >= 0f && s.Leaving == null ? s.PassageFrom : game.Meadow;
@@ -1032,16 +1037,18 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.butterfly.chest");
             for (int i = 0; i < meadows; i++)
             {
-                bool final = i == meadows - 1;
-                float at = ButterflyCatchLook.CheckpointShare(i, meadows);
-                Box chest = r.Chest(at, final);
-                float pop = ButterflyCatchLook.Pop(s.Fill.SinceReached(final ? 1f : at, now), 0.6f);
+                bool final = i == meadows - 1, leaves = passage >= 0f && i == s.PassageFrom;
+                float pop = final ? 1f : ButterflyCatchLook.Pop(s.Fill.SinceReached(ButterflyCatchLook.CheckpointShare(i, meadows), now), 0.6f);
+                Box chest = ChestBox(r, i, meadows);
                 p.PushTransform(0f, 0f, pop, chest.CenterX, chest.CenterY);
-                Kit.OwnerPicture(p, Ui(final ? "final" : "chest"), chest);
+                ChestOpeningView.OnBar(p, s.Chest, chest, final, i < meadow, now, leaves ? passage - ButterflyCatchLook.ChestAt : -1f, game.Meadows[i].Reward.Contents.Count);
                 p.PopTransform();
             }
 
-            MiniGameStagesCard.TrackHit(p, app, new Box(r.Track.Left, Math.Max(r.Header.Bottom, Math.Max(Kit.Touch(p, r.Back).Bottom, Kit.Touch(p, r.Info).Bottom)) + r.K, r.Track.Right, r.Goal.Bottom), MiniGameKind.Butterfly);
+            if (!s.Chest.Runs(now))
+            {
+                MiniGameStagesCard.TrackHit(p, app, new Box(r.Track.Left, Math.Max(r.Header.Bottom, Math.Max(Kit.Touch(p, r.Back).Bottom, Kit.Touch(p, r.Info).Bottom)) + r.K, r.Track.Right, r.Goal.Bottom), MiniGameKind.Butterfly);
+            }
 
             // The goals' plaque: the meadow, the butterfly flying in (else the next one free) and the catches landed.
             p.Mark("ui.minigame.butterfly.pill");
@@ -1053,6 +1060,10 @@ namespace Bloomlings.Playtest.Design
             p.PopTransform();
             Letters(p, r.GoalCount, s.CountText.For(landed, total), 44f * r.K, C.ButterflyPlaqueInk);
         }
+
+        /// <summary>Meadow <paramref name="i"/>'s chest's box on the bar.</summary>
+        private static Box ChestBox(ButterflyRegions r, int i, int meadows) =>
+            r.Chest(ButterflyCatchLook.CheckpointShare(i, meadows), i == meadows - 1, ButterflyCatchLook.ChestScale(meadows));
 
         /// <summary>The meadows done, as the bar and the stages popup count them: the last one once its catches have landed.</summary>
         internal static int Reached(ButterflyCatchSession s) =>
@@ -1127,7 +1138,7 @@ namespace Bloomlings.Playtest.Design
                 Letters(p, new Box(r.Safe.Left, r.Tray.Top - (80f * r.K), r.Safe.Right, r.Tray.Top - (20f * r.K)), PlaytestText.T("minigame.butterfly.empty"), 40f * r.K, C.TextOnColor);
             }
 
-            if (game.Nets > 0 && s.FinalAt == ButterflyCatchSession.Never)
+            if (game.Nets > 0)
             {
                 p.Mark("ui.minigame.butterfly.net");
                 bool ready = !s.Busy(now);
@@ -1159,56 +1170,52 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The passage's banner: the meadow done with its reward popping out of its chest, then the next meadow's name.</summary>
+        /// <summary>The passage's banner: the meadow done with its chest, off the bar, opening by itself over its rewards, then the next meadow's name.</summary>
         private static void PassageBanner(IPainter p, ButterflyRegions r, ButterflyCatchSession s, ButterflyCatchGame game, float t)
         {
             p.Mark("ui.minigame.butterfly.passage");
             float alpha = Math.Min(1f, Math.Min(t / 0.2f, (ButterflyCatchLook.PassageSeconds - t) / 0.3f));
             float cy = r.ScreenY(ButterflyField.FlightTop + 160f);
-            p.PushAlpha(alpha);
+            // One line gives way to the other, neither in one frame.
             bool done = t < ButterflyCatchLook.PanTo;
+            p.PushAlpha(alpha * Math.Min(1f, Math.Abs(t - ButterflyCatchLook.PanTo) / 0.12f));
             string line = done ? s.DoneText.For(s.PassageFrom + 1) : s.MeadowText.For(game.Meadow + 1);
             Letters(p, Box.FromCenter(r.Screen.CenterX, cy, 700f * r.K, 90f * r.K), line, 70f * r.K, C.TextOnColor);
-            if (done && s.PassageFrom < game.Meadows.Count)
-            {
-                float size = 150f * r.K * ButterflyCatchLook.Pop(t, 0.6f);
-                SlingshotScreen.RewardIcon(p, game.Meadows[s.PassageFrom].Reward, Box.FromCenter(r.Screen.CenterX, cy + (150f * r.K), size, size));
-            }
-
             p.PopAlpha();
+            float side = 350f * r.K;
+            ChestOpeningView.Fetched(p, s.Chest.Plan, ChestBox(r, s.PassageFrom, game.Meadows.Count), Box.FromCenter(r.Screen.CenterX, cy + (405f * r.K), side, side),
+                t - ButterflyCatchLook.ChestAt, ButterflyCatchLook.ChestGone - ButterflyCatchLook.ChestAt, game.Meadows[s.PassageFrom].Reward.Contents);
         }
 
-        /// <summary>The end: every meadow cleared, the final chest with its reward, and Play again.</summary>
-        private static void Final(IPainter p, DesignApp app, ButterflyRegions r, ButterflyCatchSession s, ButterflyCatchGame game, float t)
+        /// <summary>Where the last chest should stand: on the grass at the foot of his night valley.</summary>
+        private static float Grass(Box screen) => screen.Bottom - (0.13f * screen.Height);
+
+        /// <summary>
+        /// The page once the last meadow is cleared (<see cref="ChestOpening"/>): the tray drops away and the red chest leaps off the bar down onto
+        /// the grass, the bees left fading into the night, waits for a tap and opens; "Play again" under it.
+        /// </summary>
+        private static void LastChest(IPainter p, DesignApp app, Box screen, ButterflyRegions r, ButterflyCatchSession s, ButterflyCatchGame game, float now)
         {
             p.Mark("ui.minigame.butterfly.final");
-            float alpha = Math.Min(1f, t / 0.4f);
-            p.PushAlpha(alpha * 0.55f);
-            p.FillRect(r.Screen, C.ButterflyVeil);
+            int meadows = game.Meadows.Count;
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, now, screen, r.Safe, ChestBox(r, meadows - 1, meadows), ChestOpening.SignPlace(r.Goal, p.U(1f)), (pp, box) => Ground(pp, box, 0f, game.Meadow % 2 == 1), Grass(screen));
+            // The bees left fade into the night.
+            p.PushAlpha(Math.Max(0f, 1f - (show.T / 0.6f)));
+            p.PushClip(new Box(Math.Max(screen.Left, r.ScreenX(0f)), screen.Top, Math.Min(screen.Right, r.ScreenX(ButterflyField.Width)), screen.Bottom));
+            Insects(p, r, s.Motion, 0f, game.Insects);
+            p.PopClip();
             p.PopAlpha();
-            p.PushAlpha(alpha);
-            float cy = r.ScreenY(ButterflyField.FlightTop + 200f);
-            Letters(p, Box.FromCenter(r.Screen.CenterX, cy, 760f * r.K, 90f * r.K), PlaytestText.T("minigame.butterfly.all"), 68f * r.K, C.TextOnColor);
-            float size = 300f * r.K * ButterflyCatchLook.Pop(t - 0.2f, 0.7f);
-            Box chest = Box.FromCenter(r.Screen.CenterX, cy + (260f * r.K), size, size * 0.88f);
-            Kit.OwnerPicture(p, Ui("final"), chest);
-            SlingshotPhysicsCheckpointsLabel(p, r, game, chest);
-            var button = Box.FromCenter(r.Screen.CenterX, chest.Bottom + (130f * r.K), 460f * r.K, 130f * r.K);
-            Kit.PrimaryButton(p, button, PlaytestText.T("minigame.butterfly.again"), app.DrawingCovered || t < 0.6f ? (Action?)null : s.Restart);
-            p.PopAlpha();
-        }
-
-        /// <summary>The final chest's reward under it.</summary>
-        private static void SlingshotPhysicsCheckpointsLabel(IPainter p, ButterflyRegions r, ButterflyCatchGame game, Box chest)
-        {
-            if (game.Meadows.Count == 0)
+            if (ChestOpeningView.PushDrop(p, show, new Box(screen.Left, r.Tray.Top, screen.Right, Math.Max(r.Tray.Bottom, screen.Bottom)), 0f, 0f))
             {
-                return;
+                Tray(p, app, r, s, game, now);
+                ChestOpeningView.PopDrop(p);
             }
 
-            SlingshotStage reward = game.Meadows[game.Meadows.Count - 1].Reward;
-            float icon = 90f * r.K;
-            SlingshotScreen.RewardIcon(p, reward, Box.FromCenter(chest.CenterX, chest.Bottom + (10f * r.K), icon, icon));
+            ChestOpeningView.Taps(p, s.Chest, now, screen);
+            Top(p, app, r, s, game, now, -1f);
+            Captions(p, r, s, now);
+            ChestOpeningView.Dim(p, show);
+            ChestOpeningView.Draw(p, show, s.LastGives, s.Restart);
         }
 
         /// <summary>A picture stretched in three: its round ends kept (half its height each), its middle stretched (his plaques and bar).</summary>
@@ -1256,6 +1263,13 @@ namespace Bloomlings.Playtest.Design
             ButterflyRegions r = Regions(p);
             float u = p.U(1f);
             Box safe = r.Safe;
+            ButterflyCatchSession session = app.Butterfly;
+            if (session.Chest.Runs(session.Clock))
+            {
+                int meadows = session.Game.Meadows.Count;
+                return ChestOpeningView.Guide(p, session.Chest.Plan, (pp, box) => Logo(pp, r, box), r.Header, ChestBox(r, meadows - 1, meadows), ChestOpening.SignPlace(r.Goal, u), Grass(new Box(0f, 0f, p.Width, p.Height)));
+            }
+
             var ex = new Explainer { Logo = (pp, box) => Logo(pp, r, box), LogoBox = r.Header };
 
             var bar = new ExplainItem(PlaytestText.T("minigame.butterfly.explain.bar")) { CaptionUnits = 44f };
