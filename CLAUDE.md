@@ -392,6 +392,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   6 s at most, 2.5 s while the painter makes other things (`DesignApp.PrepareUnderLoading`; `DrawingAhead`: nothing on it may start); everything but the hero and the logo is
   plain shapes, so it never holds the phone's page (`LoadingScreenCheck` on every preview run). Preview frames 1, 44–47,
   832–838, `--loading-motion`. Unity keeps the lotus (next note) until it is ported.
+- The idle acts of Home's bubbles (the owner's word of 2026-12-23: "work on the idle animations of all the bubbles; super small,
+  just catching the eye a little; Heart Week's chest, say: a glint over the heart and the wings flap once, and that is all; and so
+  from time to time"; look.md §6.29): in the full playtest every bubble has one tiny act of its own, about a second long (the kit's
+  `BubbleIdle.Acts`: a part of its picture moves a little, a glint or a sparkle passes), then rests; the bubbles take turns, one act
+  about every 0.95 s, a bubble's own again after 9 s or more (`BubbleIdle.Since`), never neighbours in a row. A bubble with a reward
+  waiting plays every 6 s with a small hop (No Ads and the offer as the rest). The constant bob and the calling wiggle are gone, and
+  Earth Day's globe hops half as high. The moving parts are cut from the owner's pictures into one sheet (`Decor/bubble-idle.png`,
+  `BubbleIdleSheet`, `tools/home-bubbles/bubble_sheet.py`, its README), drawn at rest too by the playtest's `BubbleIdles`; a new
+  bubble needs its parts there and its act, until then it nods. Preview frames 840–845, `--bubbles-motion`; `BubbleIdleTests`.
+  Unity is not ported.
 - The lotus loader and the lotus iris (spec 005 FR-039, the owner's choice of 2026-10-06; recipe in
   `contracts/look.md` §6.13): the splash is the logo and the lotus on the parchment with a ring of petals filling as the
   game loads, then a round iris opens from the lotus on the first screen; the win's Next closes the iris, shows the lotus
@@ -1027,8 +1037,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   крыше; переиспользуй функционал и логику, с новой идеей и ассетами»: the park for 22 April in 19 steps, his scene.json,
   Preview.html, Start / Steps / Final pictures and a sketch; `tools/earth-day/source/`): Home's globe bubble at the
   left under Flower Pop (`ui.home.bubble.earthday`, `Decor/bubble-earthday.png`, the owner's globe of 2026-12-21 «сделай это пузырьком
-  и добавь мелкую анимацию баунса и раскрутки», 0.6 of the disc, `EarthDayLook.GlobeBox`, every 5 s, 3 s while calling, crouching,
-  hopping while it turns once round and squashing on landing, `EarthDayLook.Globe`, `--globe-motion`; the time left on it, calling
+  и добавь мелкую анимацию баунса и раскрутки», 0.6 of the disc, `EarthDayLook.GlobeBox`, in its turn among the bubbles, crouching,
+  hopping while it turns once round and squashing on landing, `EarthDayLook.Globe`, `--bubbles-motion`; the time left on it, calling
   while a piece can be built) opens `EarthDayScreen` (`Overlay.MiniGameEarthDay`, `DesignApp.OpenEarthDay`), the makeover framework's second
   instance: `EarthDayEvent`, `EarthDaySession` (`earth-day.txt` with its `.bak`, the finale's sound `earthday-finale`) and the
   engine-free `EarthDayPlan` (`Meta/MiniGames/EarthDayGame.cs`, test data: 1–5 shovels a step, what each stands on (the fence, the

@@ -69,6 +69,9 @@ full playtest also compiles the designed screens of `playtest/design/` and the h
     pose on calm hills, "Loading" with three hopping dots, the logo and a bar, fading out on Level 1 on the very first
     launch and on Home later; the next hero shows on Play and on the way Home after a win (`--loading-motion` writes
     their video frames);
+  - Home's bubbles each play a tiny act of their own in turn (the owner's word of 2026-12-23, `contracts/look.md` §6.29; the
+    kit's `BubbleIdle`, `design/BubbleIdles.cs`; `--bubbles-motion` writes the video frames of all of them side by side and of
+    Home, about four minutes);
   - Home in the reference layout (spec 005 FR-024, `contracts/look.md` §6.4) in its early look (frame 2) and, once the
     features unlock, the progressed look (frame 3): the header row on top (the owner's request of 2026-10-04: Settings
     at the left, the large Petals pill centered with the Play button's leaves and flower on its corners, the profile

@@ -500,44 +500,6 @@ namespace Bloomlings.Playtest.Preview
         public static int EarthDayMotionSoundFrame { get; private set; }
 
         /// <summary>
-        /// Home's globe (<c>--globe-motion</c>): Home for six seconds at 30 frames a second, each frame cut round Earth Day's bubble
-        /// at full size into <paramref name="folder"/>, so its bounce and turn can be looked at.
-        /// </summary>
-        public static void GlobeMotionVideo(ContentSet content, string folder)
-        {
-            Directory.CreateDirectory(folder);
-            foreach (string old in Directory.GetFiles(folder, "*.png"))
-            {
-                File.Delete(old);
-            }
-
-            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "globe-motion");
-            if (Directory.Exists(data))
-            {
-                Directory.Delete(data, recursive: true);
-            }
-
-            Directory.CreateDirectory(data);
-            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
-            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
-            CloseAll(app);
-            Run(app, p, 0.5f);
-            Box bubble = HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, EarthDayScreen.BubbleKey);
-            var cut = SKRectI.Round(new SKRect(Math.Max(0f, bubble.Left - 60f), Math.Max(0f, bubble.Top - 140f), Math.Min(p.Width, bubble.Right + 60f), Math.Min(p.Height, bubble.Bottom + 40f)));
-            int n = 0;
-            for (float t = 0f; t < 6f; t += Frame)
-            {
-                Run(app, p, Frame);
-                using SKImage image = p.Snapshot();
-                using SKBitmap full = SKBitmap.FromImage(image);
-                using var part = new SKBitmap();
-                full.ExtractSubset(part, cut);
-                using SKData png = part.Encode(SKEncodedImageFormat.Png, 90);
-                File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
-            }
-        }
-
-        /// <summary>
         /// The whole park's video (<c>--earthday-motion</c>): the first entry's sketch, the litter tapped away piece by piece, the
         /// sketch again through the magnifier, every step bought in turn as each one's objects land, the lotus and the finale (the
         /// owner's video to its end, the chest opened, Collect), as half-size PNG frames at 30 a second into <paramref name="folder"/>.

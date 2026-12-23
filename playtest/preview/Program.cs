@@ -55,7 +55,7 @@ bool treasureMotion = false;
 bool rooftopMotion = false;
 bool earthDayMotion = false;
 bool passMotion = false;
-bool globeMotion = false;
+bool bubblesMotion = false;
 bool barsMotion = false;
 bool gardenMotion = false;
 (string Folder, string Part)? gardenDig = null;
@@ -349,9 +349,9 @@ for (int i = 0; i < args.Length; i++)
     {
         earthDayMotion = true;
     }
-    else if (args[i] == "--globe-motion")
+    else if (args[i] == "--bubbles-motion")
     {
-        globeMotion = true;
+        bubblesMotion = true;
     }
     else if (args[i] == "--pass-motion")
     {
@@ -806,10 +806,10 @@ if (passMotion)
     return 0;
 }
 
-if (globeMotion)
+if (bubblesMotion)
 {
-    Fixtures.GlobeMotionVideo(content, Path.Combine(outDir, "globe-motion"));
-    Console.WriteLine("globe-motion: Home's globe, 30 frames a second");
+    Fixtures.BubblesMotionVideo(content, Path.Combine(outDir, "bubbles-motion"));
+    Console.WriteLine("bubbles-motion: every bubble's idle act on a board and Home for a round of turns, 30 frames a second");
     return 0;
 }
 
@@ -860,7 +860,7 @@ if (perf)
 var usedSlots = new HashSet<string>(StringComparer.Ordinal);
 var problems = new List<string>();
 var sheetImages = new List<(int Number, string Title, SKImage Image)>();
-foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.WinLookFrames(root)).Concat(Fixtures.LoadingScreens(content)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
+foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.WinLookFrames(root)).Concat(Fixtures.LoadingScreens(content)).Concat(Fixtures.Bubbles(content)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
 {
     if (only != null && !only.Contains(frame.Number))
     {

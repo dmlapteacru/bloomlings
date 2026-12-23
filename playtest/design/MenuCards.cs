@@ -240,22 +240,34 @@ namespace Bloomlings.Playtest.Design
                 p.Sprite(disc, box.Inset(box.Width * 0.1f));
             }
 
+            // The pictures of Home's bubbles are already up in their one sheet (BubbleIdles); a picture without parts is its own.
+            BubbleRig? rig = p.HasSprite(BubbleIdles.Sheet) ? BubbleIdle.Rig(b.Picture) : null;
             string picture = PainterBase.DecorPrefix + b.Picture;
-            if (b.Alternate != null && !p.HasSprite(picture))
+            if (rig == null && b.Alternate != null && !p.HasSprite(picture))
             {
                 picture = PainterBase.DecorPrefix + b.Alternate;
             }
 
-            if (b.Picture != null && p.HasSprite(picture) && p.SpriteSize(picture) is (int Width, int Height) size)
+            (float Width, float Height)? size = rig != null ? (rig.Width, rig.Height)
+                : b.Picture != null && p.HasSprite(picture) && p.SpriteSize(picture) is (int Width, int Height) own ? (own.Width, own.Height) : null;
+            if (size is { } shape)
             {
-                float aspect = size.Width / (float)Math.Max(1, size.Height), w = box.Width, h = w / Math.Max(0.1f, aspect);
+                float aspect = shape.Width / Math.Max(1f, shape.Height), w = box.Width, h = w / Math.Max(0.1f, aspect);
                 if (h > box.Height)
                 {
                     h = box.Height;
                     w = h * aspect;
                 }
 
-                p.Sprite(picture, Box.FromCenter(box.CenterX, box.CenterY, w, h));
+                Box at = Box.FromCenter(box.CenterX, box.CenterY, w, h);
+                if (rig != null)
+                {
+                    BubbleIdles.Draw(p, b.Picture!, at, 0f);
+                }
+                else
+                {
+                    p.Sprite(picture, at);
+                }
             }
             else
             {

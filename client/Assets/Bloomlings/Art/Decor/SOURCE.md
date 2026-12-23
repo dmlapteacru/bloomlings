@@ -954,3 +954,14 @@ scene packs of 2026-12-10 (the Scene Album's objects), standing in until the eve
 |---|---|---|---|---|
 | `bubble-easter.png` | the hen with the painted egg: Home's Egg Trail (Easter) bubble | `content/events/easter/scenes/easter-egg_trail_parade-hen.png` | 424 × 466 | `cf69d2c73058733be68943c3279416f1f28dd22b5a7e406f12aebe9774c0fadd` |
 | `bubble-summer-fest.png` | the festival tent without its side cloths and ropes: Home's Summer Fest bubble | `content/events/summer-fest/scenes/summer-fest-festival_meadow-tent.png` | 399 × 413 | `951f2f76851922b55c349f7cc9048d23787147b08261a961a79ed7fe5e5daae9` |
+
+## The bubbles' idle acts (2026-12-23)
+
+The parts that move in Home's bubbles (the owner's word of 2026-12-23, "work on the idle animations of all the bubbles"), cut by
+`tools/home-bubbles/bubble_sheet.py` from the owner's bubble pictures of this folder at 256 px on the longer side, the places behind
+them filled in from round about; the little lights (a sparkle, a candle's light, a pale bubble) are made by the tool. The pictures
+themselves stay as they are.
+
+| File | What | Source | Size | SHA-256 |
+|---|---|---|---|---|
+| `bubble-idle.png` | 20 of Home's bubble pictures without their moving parts, the parts and the glints' masks, three lights; its cells in the kit's `BubbleIdleSheet` | `bubble-*.png` of this folder and `promo-challenge-board.png` (the list is the tool's `PICTURES`) | 1491 × 1240 | `7f51e2980a8d38af0f68d62e2dfe399ef8ebd017bd94ead862d2522caccf56f3` |

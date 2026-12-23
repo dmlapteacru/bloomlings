@@ -80,9 +80,6 @@ namespace Bloomlings.Client.UI.Design
         public static Box GlobeBox(Box disc) =>
             Box.FromCenter(disc.CenterX, disc.Top + (disc.Height * GlobeMiddle), disc.Width * GlobeShare, disc.Width * GlobeShare);
 
-        /// <summary>Seconds between the globe's bounces: calmer at rest, more often while a piece can be built.</summary>
-        public const float GlobeEvery = 5f, GlobeCallingEvery = 3f;
-
         /// <summary>One bounce: a crouch, the hop with a whole turn, the landing's squash and a small rebound.</summary>
         public const float GlobeSeconds = 1.1f;
 
@@ -90,35 +87,26 @@ namespace Bloomlings.Client.UI.Design
         public const float GlobeCrouch = 0.12f, GlobeLand = 0.66f, GlobeSettle = 0.8f;
 
         /// <summary>The hop's height and the rebound's (shares of the picture's height), the squash's depth.</summary>
-        public const float GlobeHop = 0.16f, GlobeRebound = 0.035f, GlobeSquash = 0.1f;
+        public const float GlobeHop = 0.08f, GlobeRebound = 0.018f, GlobeSquash = 0.06f;
 
         /// <summary>
-        /// The globe's life at <paramref name="seconds"/> (each bubble on its own <paramref name="phase"/>): the bubbles' slow bob,
-        /// and every <see cref="GlobeEvery"/> (<see cref="GlobeCallingEvery"/> while <paramref name="calling"/>) seconds a bounce:
-        /// it crouches, hops while it turns once round (eased in and out, so it starts and lands still), squashes on landing and
-        /// rebounds a little. Returns the lift (share of its height, up positive), the squash about its feet and the spin in
-        /// degrees about its middle (clockwise).
+        /// The globe's act <paramref name="t"/> seconds into it, played in its turn among the bubbles (<see cref="BubbleIdle.Since"/>):
+        /// it crouches, hops a little while it turns once round (eased in and out, so it starts and lands still), squashes on landing and
+        /// rebounds. Smaller since the owner's word of 2026-12-23 ("super small, just catching the eye a little"). Returns the lift (share
+        /// of its height, up positive), the squash about its feet and the spin in degrees about its middle (clockwise).
         /// </summary>
-        public static (float Lift, float ScaleX, float ScaleY, float Spin) Globe(float seconds, float phase, bool calling)
+        public static (float Lift, float ScaleX, float ScaleY, float Spin) Globe(float t)
         {
-            float bob = 0.015f * (float)Math.Sin((seconds + phase) * Math.PI * 2 / 3.2);
-            float every = calling ? GlobeCallingEvery : GlobeEvery;
-            float t = (seconds + (phase * 1.7f)) % every;
-            if (t < 0f)
+            if (t <= 0f || t >= GlobeSeconds)
             {
-                t += every;
-            }
-
-            if (t >= GlobeSeconds)
-            {
-                return (bob, 1f, 1f, 0f);
+                return (0f, 1f, 1f, 0f);
             }
 
             float u = t / GlobeSeconds;
             if (u < GlobeCrouch)
             {
                 float c = (float)Math.Sin(u / GlobeCrouch * Math.PI);
-                return (bob, 1f + (GlobeSquash * 0.6f * c), 1f - (GlobeSquash * c), 0f);
+                return (0f, 1f + (GlobeSquash * 0.6f * c), 1f - (GlobeSquash * c), 0f);
             }
 
             if (u < GlobeLand)
@@ -126,18 +114,18 @@ namespace Bloomlings.Client.UI.Design
                 float k = (u - GlobeCrouch) / (GlobeLand - GlobeCrouch);
                 float eased = k * k * (3f - (2f * k));
                 // Stretched a little rising and falling, round at the top and on the ground.
-                float stretch = 0.05f * Math.Abs((float)Math.Sin(k * Math.PI * 2));
-                return (bob + (GlobeHop * (float)Math.Sin(k * Math.PI)), 1f - stretch, 1f + stretch, 360f * eased);
+                float stretch = 0.03f * Math.Abs((float)Math.Sin(k * Math.PI * 2));
+                return (GlobeHop * (float)Math.Sin(k * Math.PI), 1f - stretch, 1f + stretch, 360f * eased);
             }
 
             if (u < GlobeSettle)
             {
                 float s = (float)Math.Sin((u - GlobeLand) / (GlobeSettle - GlobeLand) * Math.PI);
-                return (bob, 1f + (GlobeSquash * 0.8f * s), 1f - (GlobeSquash * s), 0f);
+                return (0f, 1f + (GlobeSquash * 0.8f * s), 1f - (GlobeSquash * s), 0f);
             }
 
             float r = (u - GlobeSettle) / (1f - GlobeSettle);
-            return (bob + (GlobeRebound * (float)Math.Sin(r * Math.PI)), 1f, 1f, 0f);
+            return (GlobeRebound * (float)Math.Sin(r * Math.PI), 1f, 1f, 0f);
         }
 
         // ---- The page (the owner's word of 2026-12-21) ---------------------------------------------------------------------

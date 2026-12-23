@@ -952,7 +952,7 @@ namespace Bloomlings.Playtest.Design
                 Bubble b = list[i];
                 if (HomeBubbles.Style == HomeBubbles.BubbleStyle.Mock)
                 {
-                    moving |= MockBubble(p, app, b, HomeBubbles.MockBubble(r, b.Right, b.Row, rows), i);
+                    moving |= MockBubble(p, app, b, HomeBubbles.MockBubble(r, b.Right, b.Row, rows), i, list.Count);
                     continue;
                 }
 
@@ -1176,9 +1176,10 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// A bubble of the owner's mockup of 2026-12-14: the owner's blue disc (<c>Decor/bubble-disc.png</c>) with the picture
         /// standing in it, free to stand out over its rim; under it the label pill, cream at the left with brown letters and
-        /// purple at the right with white ones; a timer on a cream pill under the label. Returns whether it moves.
+        /// purple at the right with white ones; a timer on a cream pill under the label. It rests, and in its turn plays its own small
+        /// act (<see cref="BubbleIdle"/>, the owner's word of 2026-12-23), with a small hop while it calls. Returns whether it moves.
         /// </summary>
-        private static bool MockBubble(IPainter p, DesignApp app, Bubble b, Box box, int i)
+        private static bool MockBubble(IPainter p, DesignApp app, Bubble b, Box box, int i, int count)
         {
             Box disc = HomeBubbles.MockDisc(box), label = HomeBubbles.MockLabel(box);
             // A win's tokens landing in it pop it (HomeRewards).
@@ -1188,23 +1189,22 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.home.bubble.mock");
             p.Sprite(PainterBase.DecorPrefix + "bubble-disc", disc);
             bool moving = false;
-            string picture = PainterBase.DecorPrefix + b.Picture;
-            if (b.Alternate != null && !p.HasSprite(picture))
+            string? name = b.Picture;
+            BubbleRig? rig = BubbleIdle.Rig(name);
+            if (rig == null && b.Alternate != null && !p.HasSprite(PainterBase.DecorPrefix + name))
             {
-                picture = PainterBase.DecorPrefix + b.Alternate;
+                name = b.Alternate;
             }
 
-            (float lift, float sx, float sy, float turn) = HomeBubbles.Motion(app.PromoSeconds, i * 0.37f, b.Calling);
-            float spin = 0f;
-            if (b.Key == EarthDayScreen.BubbleKey)
-            {
-                // Earth Day's globe bounces and turns once round (the owner's word of 2026-12-21).
-                (lift, sx, sy, spin) = EarthDayLook.Globe(app.PromoSeconds, i * 0.37f, b.Calling);
-                turn = 0f;
-            }
-
+            // A bubble that always calls for attention (No Ads, the offer) takes its turn as the others; one with a reward waiting plays more often.
+            bool calls = b.Calling && b.Key != "noads" && b.Key != "offer";
+            float t = BubbleIdle.Since(app.PromoSeconds, i, count, calls);
             Box? art = null;
-            if (b.Picture != null && p.SpriteSize(picture) is (int Width, int Height) size)
+            if (rig != null)
+            {
+                art = HomeBubbles.MockPicture(box, rig.Width / rig.Height);
+            }
+            else if (name != null && p.SpriteSize(PainterBase.DecorPrefix + name) is (int Width, int Height) size)
             {
                 art = b.Key == EarthDayScreen.BubbleKey ? EarthDayLook.GlobeBox(disc) : HomeBubbles.MockPicture(box, size.Width / (float)Math.Max(1, size.Height));
             }
@@ -1215,15 +1215,27 @@ namespace Bloomlings.Playtest.Design
 
             if (art is Box a)
             {
-                p.PushRotate(turn, a.CenterX, a.Bottom);
-                p.PushSquash(sx, sy, a.CenterX, a.Bottom);
-                Box lifted = a.Offset(0f, -lift * a.Height);
-                p.PushRotate(spin, lifted.CenterX, lifted.CenterY);
-                if (b.Picture != null && p.HasSprite(picture)) p.Sprite(picture, lifted);
-                else b.Prop!(p, lifted);
-                p.PopTransform();
-                p.PopTransform();
-                p.PopTransform();
+                if (calls)
+                {
+                    a = a.Offset(0f, -BubbleIdle.Hop(t) * a.Height);
+                }
+
+                if (b.Key == EarthDayScreen.BubbleKey)
+                {
+                    // Earth Day's globe bounces and turns once round (the owner's word of 2026-12-21).
+                    (float lift, float sx, float sy, float spin) = EarthDayLook.Globe(t);
+                    Box lifted = a.Offset(0f, -lift * a.Height);
+                    p.PushSquash(sx, sy, a.CenterX, a.Bottom);
+                    p.PushRotate(spin, lifted.CenterX, lifted.CenterY);
+                    p.Sprite(PainterBase.DecorPrefix + name, lifted);
+                    p.PopTransform();
+                    p.PopTransform();
+                }
+                else if (name == null || !BubbleIdles.Draw(p, name, a, t))
+                {
+                    b.Prop?.Invoke(p, a);
+                }
+
                 moving = true;
             }
 

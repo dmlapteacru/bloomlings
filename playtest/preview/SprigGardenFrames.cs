@@ -75,8 +75,7 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
                 Expect(Shows(p, PlaytestText.T("minigame.garden.bubble")), "the garden's bubble");
                 Expect(HomeScreen.Bubbles(app, HomeScreen.Look(app)).Count(b => b.Key == "minigame:garden") == 1, "one garden bubble");
-                string picture = PainterBase.DecorPrefix + OwnerPictures.GardenBubble;
-                Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's garden bed when the build carries it");
+                Expect(ShowsBubble(p, OwnerPictures.GardenBubble), "the owner's garden bed when the build carries it");
                 Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:garden"));
                 Run(app, p, 0.3f);
                 Expect(app.IsOpen(Overlay.MiniGameGarden), "the bubble opens the garden");

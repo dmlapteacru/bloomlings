@@ -49,8 +49,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = App(data);
                 RunTo(app, p, 1.5f);
                 Expect(Shows(p, PlaytestText.T("minigame.butterfly.bubble")), "the butterfly bubble");
-                string picture = PainterBase.DecorPrefix + OwnerPictures.ButterflyBubble;
-                Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's bubble when the build carries it");
+                Expect(ShowsBubble(p, OwnerPictures.ButterflyBubble), "the owner's bubble when the build carries it");
                 Box bubble = HomeScreen.BubbleBox(Home(p), app, "minigame:butterfly");
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
                 Expect(bubble.Width > 0f && bubble.Within(safe), "in the safe area");
