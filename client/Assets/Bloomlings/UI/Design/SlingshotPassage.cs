@@ -72,7 +72,7 @@ namespace Bloomlings.Client.UI.Design
             CheckAt = LandAt + 0.02f;
             StageTurnAt = LandAt + 0.04f;
             float gone = LeapAt + (Step * (won - 1));
-            GrassAt = gone + 0.01f;
+            GrassAt = gone - 0.01f;
             SinkAt = GrassAt + SlingshotPassage.GrassFor;
             SunkAt = SinkAt + 0.35f;
             FallAt = LandAt + 0.05f;
@@ -235,7 +235,7 @@ namespace Bloomlings.Client.UI.Design
         /// fall, its middle board to turn over, a next reward to fly off it to the bar, Twig to draw, his acorn to fly, a load of things to fall; and how
         /// much later a second table comes up.
         /// </summary>
-        public const float WonFor = 0.17f, FlightFor = 0.20f, CheckFor = 0.16f, StageTurnFor = 0.20f, ScrollFor = 0.42f, GrassFor = 0.13f, FallFor = 0.25f, FlipFor = 0.15f, FlyFor = 0.24f, DrawFor = 0.317f, AcornFor = 0.13f, LoadFor = 0.27f, SecondTable = 0.07f;
+        public const float WonFor = 0.17f, FlightFor = 0.20f, CheckFor = 0.16f, StageTurnFor = 0.20f, ScrollFor = 0.42f, GrassFor = 0.15f, FallFor = 0.25f, FlipFor = 0.15f, FlyFor = 0.24f, DrawFor = 0.317f, AcornFor = 0.13f, LoadFor = 0.27f, SecondTable = 0.07f;
 
         private static readonly SlingshotPassageTimes[] AllTimes = MakeTimes();
 
@@ -323,7 +323,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The checkpoint the won rewards fly into: its icon's alpha (dim while they fly, so there are never two of it), its scale across and down
-        /// (each landing knocks it, the last one hard) and its count's (gone with the first landing).
+        /// (each landing knocks it, the last one hard) and its count's (gone as the first one comes to it).
         /// </summary>
         public static (float Alpha, float X, float Y, float Count) Spot(SlingshotPassageTimes times, float p)
         {
@@ -334,7 +334,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float dim = p < times.FirstLandAt ? 1f - (0.5f * Smooth(Span(p, times.LeapAt, 0.10f))) : 1f;
-            return (dim, 1f + knock, 1f + (knock * 0.8f) - Ring(p - times.LandAt, 0.10f, 12f, 31f, 1.57f), 1f - In2(Span(p, times.FirstLandAt, 0.07f)));
+            return (dim, 1f + knock, 1f + (knock * 0.8f) - Ring(p - times.LandAt, 0.10f, 12f, 31f, 1.57f), 1f - Smooth(Span(p, times.FirstLandAt - 0.10f, 0.09f)));
         }
 
         /// <summary>The next rewards' checkpoint: how much bigger it is as each lands in it from the target's board, and how bright the glow behind it is until the target is gone.</summary>
@@ -357,6 +357,16 @@ namespace Bloomlings.Client.UI.Design
         /// <see cref="AcornFor"/> before his acorn strikes, and comes back to rest behind the falling boards; 0 before and after.
         /// </summary>
         public static int TwigFrame(SlingshotPassageTimes times, float p, TwigSlingAnimation twig) => twig.FrameAt(p - times.ReleaseAt + twig.ReleaseSeconds);
+
+        /// <summary>
+        /// How far Twig leans about his feet (degrees) as he holds the drawn band: back into the pull and trembling with it until he lets go, so
+        /// he never stands still in his frames' last held ones.
+        /// </summary>
+        public static float Strain(SlingshotPassageTimes times, float p)
+        {
+            float t = p - times.DrawAt - 0.10f;
+            return t <= 0f || p >= times.ReleaseAt ? 0f : -(1.5f * Smooth(Clamp(t / 0.2f))) + (0.55f * Clamp(t / 0.08f) * Sin(t * 88f));
+        }
 
         /// <summary>The frame <paramref name="next"/> after the one at <paramref name="p"/> (from 1), or of his draw to come: what to have ready.</summary>
         public static int TwigAhead(SlingshotPassageTimes times, float p, TwigSlingAnimation twig, int next) => twig.Ahead(p - times.ReleaseAt + twig.ReleaseSeconds, next);

@@ -105,7 +105,7 @@ namespace Bloomlings.Client.UI.Design
         {
             int seed = (i * 7) + (row * 131) + 3;
             cell = SlingshotPassageSheet.Tufts[(row * 2) + (row == 0 ? i % 2 : i % 4 == 1 ? 1 : 0)];
-            float up = Back(Span(p, grass.From + Random(seed, 1, 0f, 0.045f), GrassFor - 0.045f), 1.6f) * (1f - In2(Span(p, grass.To + Random(seed, 2, 0f, 0.05f), GrassGone - 0.05f)));
+            float up = Back(Pow(Span(p, grass.From + Random(seed, 1, 0f, 0.05f), GrassFor - 0.05f), 1.35f), 1.5f) * (1f - In2(Span(p, grass.To + Random(seed, 2, 0f, 0.05f), GrassGone - 0.05f)));
             if (p < grass.From || up <= 0f)
             {
                 return default;

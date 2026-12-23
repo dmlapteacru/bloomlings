@@ -1035,6 +1035,7 @@ namespace Bloomlings.Playtest.Design
             SlingshotPhysicsArt.SunShadow(p, r.Sling.CenterX - (0.65f * stand), SlingshotPhysicsLook.Floor(r), 0.62f * stand);
             string name = SlingshotPhysicsSession.TwigSlingFrame(frame);
             Box box = SlingshotPhysicsLook.TwigFrameBox(r, twig, 0f);
+            p.PushRotate(Way.Strain(times, t), box.CenterX, SlingshotPhysicsLook.Floor(r));
             p.Sprite(name, box);
             SlingshotPassagePose acorn = Way.InPouch(times, t, frame, box);
             if (acorn.Shows && p.SpriteSize(name) is (int w, int h))
@@ -1046,6 +1047,8 @@ namespace Bloomlings.Playtest.Design
                 Box front = new Box((x - side) * k, (lip - 4f) * k, (x + side) * k, (lip + Way.CupAcorn) * k);
                 p.SpritePart(name, front, new Box(box.Left + (front.Left * box.Width / w), box.Top + (front.Top * box.Height / h), box.Left + (front.Right * box.Width / w), box.Top + (front.Bottom * box.Height / h)));
             }
+
+            p.PopTransform();
         }
 
         // ---- The bar and the rewards ----------------------------------------------------------------------------------------------
@@ -1135,7 +1138,7 @@ namespace Bloomlings.Playtest.Design
             });
         }
 
-        /// <summary>The checkpoint the won rewards land in: dim while they fly, knocked by each, its count gone with the first and "+4" ticking down with every other one.</summary>
+        /// <summary>The checkpoint the won rewards land in: dim while they fly, knocked by each, its count gone as the first comes and "+4" ticking down with every other one.</summary>
         private static void WonSpot(IPainter p, SlingshotPhysicsSession s, PassageShow show, SlingshotCheckpoint checkpoint, Box box, float t)
         {
             (float scale, float light) = Way.LandLight(show.Times, t, behind: false);

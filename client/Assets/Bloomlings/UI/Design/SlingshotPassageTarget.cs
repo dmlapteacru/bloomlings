@@ -81,11 +81,11 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float swing = 2f * Pi * t / SwayFor, into = Smooth(Clamp(t / 0.35f)), back = Out2(Span(p, times.HitAt, times.BurstAt - times.HitAt));
-            return new SlingshotPassageHang(Ring(t, 100f, 12.5f, 21.5f) * s.K, Ring(t, 0.50f, 5.5f, 8.2f) + (0.24f * into * Sin(swing)) + (0.20f * back), Ring(t, 2.3f, 7.5f, 13f) + (1.15f * into * Sin(swing - 0.7f)) - (5.5f * back),
+            return new SlingshotPassageHang((Ring(t, 100f, 12.5f, 21.5f) + (3f * into * Sin((2f * swing) - 1.4f))) * s.K, Ring(t, 0.50f, 5.5f, 8.2f) + (0.24f * into * Sin(swing)) + (0.20f * back), Ring(t, 2.3f, 7.5f, 13f) + (1.05f * into * Sin(swing - 1.1f)) - (5.5f * back),
                 Ring(t, 0.05f, 14f, 30f, 1.57f), 0.13f * back);
         }
 
-        /// <summary>One swing of the hanging target, there and back (seconds).</summary>
+        /// <summary>One swing of the hanging target, there and back (seconds). It rides up and down a little twice in each, fastest where it turns back, so there is no moment it stands still.</summary>
         private const float SwayFor = 1.3f;
 
         /// <summary>Whether the whole target is on the page at <paramref name="p"/>.</summary>
