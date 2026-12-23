@@ -133,7 +133,7 @@ namespace Bloomlings.Client.Tests
             string notices = File.ReadAllText(Path.Combine(Application.dataPath, "..", "THIRD_PARTY_NOTICES.md"));
             string source = File.ReadAllText(Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "SOURCE.md"));
             var pictures = new List<(string, string)> { (OwnerPictures.FlowerPopPond, OwnerPictures.FlowerPopPondFile), (OwnerPictures.FlowerPopBubble, OwnerPictures.FlowerPopBubble + ".png") };
-            foreach (string piece in new[] { "pad", "ring", "arrow", "drop", "can", "petal", "pill", "title", "track", "fill", "chest", "royal", "koi-a", "koi-b" })
+            foreach (string piece in new[] { "pad", "ring", "arrow", "drop", "can", "petal", "pill", "title", "track", "fill", "koi-a", "koi-b" })
             {
                 pictures.Add((OwnerPictures.FlowerPopUi(piece), OwnerPictures.FlowerPopUi(piece) + ".png"));
             }
@@ -143,7 +143,7 @@ namespace Bloomlings.Client.Tests
                 pictures.Add((OwnerPictures.FlowerPopFlower(letter), OwnerPictures.FlowerPopFlower(letter) + ".png"));
             }
 
-            Assert.That(pictures.Count, Is.EqualTo(24));
+            Assert.That(pictures.Count, Is.EqualTo(22));
             foreach ((string picture, string file) in pictures)
             {
                 Assert.That(File.Exists(Path.Combine(folder, file)), Is.True, file);
@@ -152,9 +152,9 @@ namespace Bloomlings.Client.Tests
                 Assert.That(AssetSlots.Has(OwnerPictures.SlotOf(picture)), Is.True, picture);
             }
 
-            foreach (string kept in new[] { "back", "info" })
+            foreach (string kept in new[] { "back", "info", "chest", "royal" })
             {
-                Assert.That(File.Exists(Path.Combine(folder, "flowerpop-" + kept + ".png")), Is.False, "his " + kept + " is not shipped: the game's own button");
+                Assert.That(File.Exists(Path.Combine(folder, "flowerpop-" + kept + ".png")), Is.False, "his " + kept + " is not shipped: the game's own stands in its place");
                 Assert.That(File.Exists(Path.Combine(Application.dataPath, "..", "..", "tools", "flower-pop", "source", kept + ".png")), Is.True, "kept as his source");
             }
         }

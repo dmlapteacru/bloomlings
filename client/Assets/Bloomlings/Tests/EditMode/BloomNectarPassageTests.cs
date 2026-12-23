@@ -109,8 +109,9 @@ namespace Bloomlings.Client.Tests
                     Assert.That(moments, Is.Ordered.Ascending, name);
                     Assert.That(moments.Distinct().Count(), Is.EqualTo(moments.Length), name);
                     Assert.That(m.Spill - m.Landed, Is.EqualTo(0.15f).Within(1e-4f), name + ": the reward lands and its check pops in before the jar gives its nectar");
+                    Assert.That((m.LandedBy(0f), m.LandedBy(NectarMoments.LandsAt(0)), m.LandedBy(m.Landed - 0.001f), m.LandedBy(m.Landed)), Is.EqualTo((0, 1, won - 1, won)), name + ": how many have landed");
                     Assert.That(m.Taps, Is.EqualTo(m.Empty));
-                    Assert.That(m.Taps, Is.EqualTo(2.8f + (0.06f * (won - 1)) + (0.1f * Math.Max(0, next - 2))).Within(0.05f), name + ": from the last place green to the next recipe's first tap");
+                    Assert.That(m.Taps, Is.EqualTo(2.8f + (0.08f * (won - 1)) + (0.1f * Math.Max(0, next - 2))).Within(0.05f), name + ": from the last place green to the next recipe's first tap");
                     Assert.That(m.Drain - m.SignUp, Is.EqualTo(0.8f + (0.1f * Math.Max(0, next - 2))).Within(1e-3f), name + ": time to read the sign, more for each reward beyond the second");
                 }
             }

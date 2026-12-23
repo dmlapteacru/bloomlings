@@ -363,12 +363,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>How much of the jar's soft glow shows: all of it when no passage plays.</summary>
         private static float JarGlow(BloomNectarSession s, float now) => s.Passage(now) is float t && t >= 0f && s_show is PassageShow show ? Way.JarGlow(show.Scene, t) : 1f;
 
-        /// <summary>The bar's checkpoint the won rewards fly to: it gives as each of them lands on it, and its count shrinks away as its check comes.</summary>
+        /// <summary>The bar's checkpoint the won rewards fly to: it gives as each of them lands on it, one less to come, and its count shrinks away as its check comes.</summary>
         private static void WonSpot(IPainter p, BloomNectarSession s, SlingshotCheckpoint checkpoint, Box box, float now)
         {
-            float squash = s_show is PassageShow show ? Way.SpotSquash(show.Scene, s.Passage(now)) : 0f;
+            float t = s.Passage(now), squash = s_show is PassageShow show ? Way.SpotSquash(show.Scene, t) : 0f;
             p.PushSquash(1f + (0.7f * squash), 1f - squash, box.CenterX, box.Bottom);
-            SlingshotPhysicsScreen.Checkpoint(p, checkpoint, box, s.SinceLanded(now) >= 0f, s.Chest, Way.SpotCount(s.SinceLanded(now)));
+            SlingshotPhysicsScreen.Checkpoint(p, checkpoint, box, s.SinceLanded(now) >= 0f, s.Chest, s.Moments.LandedBy(t), Way.SpotCount(s.SinceLanded(now)));
             p.PopTransform();
         }
 

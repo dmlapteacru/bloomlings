@@ -651,6 +651,23 @@ namespace Bloomlings.Playtest.Preview
             SKFontMetrics metrics = font.Metrics;
             float baseline = cy - ((metrics.Ascent + metrics.Descent) / 2f);
             Texts.Add((ToScreen(new Box(left, cy - (size / 2f), left + width, cy + (size / 2f))), shown));
+            if (FadesWhole(style, look))
+            {
+                using var layer = new SKPaint { Color = SKColors.White.WithAlpha((byte)Math.Round(255f * Alpha)) };
+                Canvas.SaveLayer(Rect(FadeBox(left, baseline, width, size)), layer);
+                PushWhole();
+                DrawPasses(shown, left, baseline, font, size, style, color, look, metrics);
+                PopAlpha();
+                Canvas.Restore();
+                return;
+            }
+
+            DrawPasses(shown, left, baseline, font, size, style, color, look, metrics);
+        }
+
+        /// <summary>A label's passes: its look's, or its outline and its letters.</summary>
+        private void DrawPasses(string shown, float left, float baseline, SKFont font, float size, TypeStyle style, Rgba color, TextLook? look, SKFontMetrics metrics)
+        {
             if (look != null)
             {
                 DrawLook(shown, left, baseline, font, size, look, metrics);
@@ -1076,6 +1093,9 @@ namespace Bloomlings.Playtest.Preview
             return encoded?.ToRasterImage(ensurePixelData: true);
         }
 
+        /// <summary>Called with each picture's name as it is first decoded (<c>--chest-ahead</c>: what a phone would wait for).</summary>
+        public static Action<string>? OnSprite { get; set; }
+
         private static SKImage? LoadSprite(string name)
         {
             if (IsHeroFrame(name))
@@ -1147,6 +1167,7 @@ namespace Bloomlings.Playtest.Preview
                     {
                         using System.IO.Stream? stream = PlaytestFiles.Open(SpriteResource(name));
                         image = stream != null ? DecodeSprite(stream) : null;
+                        OnSprite?.Invoke(name);
                         if (image != null && (name == NavigationSkin.CreamBar || name == NavigationSkin.CreamSelected))
                         {
                             var c = NavigationSkin.CreamCrop(name,image.Width,image.Height);

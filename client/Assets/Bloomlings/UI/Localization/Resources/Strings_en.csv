@@ -688,9 +688,8 @@ minigame.droplet.count,{0}
 minigame.droplet.value,{0}
 minigame.droplet.gain,+{0}
 minigame.droplet.empty,"No drops left: win levels to get more"
-minigame.droplet.cleared,Reward reached!
+minigame.droplet.written,Stage {0}
 minigame.droplet.all_done,Every reward reached!
-minigame.droplet.next,Keep dropping
 minigame.droplet.explain.points,"Fill the bar with *points*|for ^rewards^"
 minigame.droplet.explain.drop,"Tap a *drop*: it bounces down|the leaves, one ^drop^ each"
 minigame.droplet.explain.pots,"Each *pot* gives its points:|^50^ in the middle"

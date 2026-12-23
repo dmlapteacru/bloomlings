@@ -345,7 +345,7 @@
   },
   {
    "source": "BC/ui/chest.png",
-   "game": "Decor/butterfly-chest.png",
+   "kept": "source/butterfly-chest.png",
    "size": [
     288,
     240
@@ -354,7 +354,7 @@
   },
   {
    "source": "BC/ui/final.png",
-   "game": "Decor/butterfly-final.png",
+   "kept": "source/butterfly-final.png",
    "size": [
     340,
     300

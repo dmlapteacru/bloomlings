@@ -28,7 +28,17 @@ namespace Bloomlings.Client.UI.Design
             (true, ChestOpening.CoinDown(0), SoundCue.Clear), (true, ChestOpening.CoinDown(1), SoundCue.Clear), (true, ChestOpening.CoinDown(2), SoundCue.Clear),
         };
 
-        private int _played;
+        /// <summary>
+        /// The two of a stage's chest that opens by itself in the page's passage, from the moment it leaves the bar (<see cref="Leaves"/>): the lid,
+        /// and the first reward's count, softer than the end's.
+        /// </summary>
+        private static readonly (float At, SoundCue Cue)[] QuickCues =
+        {
+            (ChestOpening.FetchSeconds + ChestOpening.QuickOpenAt, SoundCue.Key), (ChestOpening.FetchSeconds + ChestOpening.QuickCountAt, SoundCue.Clear),
+        };
+
+        private int _played, _quick = QuickCues.Length;
+        private float _leftAt;
 
         public ChestEnd(ChestPlan plan)
         {
@@ -92,12 +102,36 @@ namespace Bloomlings.Client.UI.Design
             return true;
         }
 
+        /// <summary>A stage's chest leaves the bar at <paramref name="at"/> to open by itself in the passage (<see cref="ChestOpening.FetchSeconds"/>): its two sounds are due after it.</summary>
+        public void Leaves(float at)
+        {
+            _leftAt = at;
+            _quick = 0;
+        }
+
         /// <summary>
-        /// The next sound due at <paramref name="now"/>, each once (ask again until there is none); those long past, as when the page was
-        /// closed meanwhile, are passed over in silence.
+        /// The next sound due at <paramref name="now"/>, a stage's chest's and the last one's, each once (ask again until there is none); those
+        /// long past, as when the page was closed meanwhile, are passed over in silence.
         /// </summary>
         public bool Sound(float now, out SoundCue cue)
         {
+            for (; _quick < QuickCues.Length; _quick++)
+            {
+                (float at, SoundCue next) = QuickCues[_quick];
+                float since = now + Early - (_leftAt + at);
+                if (since < 0f)
+                {
+                    break;
+                }
+
+                if (since < Early + Late)
+                {
+                    _quick++;
+                    cue = next;
+                    return true;
+                }
+            }
+
             for (; StartedAt >= 0f && _played < Cues.Length; _played++)
             {
                 (bool fromTap, float at, SoundCue next) = Cues[_played];
@@ -141,6 +175,7 @@ namespace Bloomlings.Client.UI.Design
             StartedAt = -1f;
             TappedAt = -1f;
             _played = 0;
+            _quick = QuickCues.Length;
         }
     }
 }

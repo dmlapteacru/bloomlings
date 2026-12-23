@@ -2,12 +2,14 @@
 Flower_Pop.md, art/*.png, config/play.json, mix.json, reference.json, logic.js, compose.js and test.js, and his Flower_Pop.html demo).
 
 His art goes into the game as it came (Decor/flowerpop-*.png), but for back.png and info.png (the owner's word of 2026-12-19: "use
-our navigation buttons from the game"; kept in source/) and his ready flowers pink, yellow, blue, violet and gold ("for icons and
-comparison", kept in source/). His opaque pond becomes an opaque JPEG like the other mini-games' backgrounds, and home.png is the
-Home bubble's picture. The flowers are composed here from his parts exactly as his compose.js does (each blade turned d x 45
-degrees clockwise about the flower's middle, slim blades for flowers of more than four rays, the colour multiplied in and clipped
-to the blades, the white shine over each blade, the core over them with its soft shadow), one picture a type of his config
-(Decor/flowerpop-flower-<letter>.png, 512 x 512, the number drawn by the game), so the drawing and the rules read the same mask.
+our navigation buttons from the game"; kept in source/), chest.png and royal.png (kept in source/: since 2026-12-23 the bar shows
+the chests the game opens, ChestOpening in the kit; the crowned one may come back once he sends it open) and his ready flowers
+pink, yellow, blue, violet and gold ("for icons and comparison", kept in source/). His opaque pond becomes an opaque JPEG like
+the other mini-games' backgrounds, and home.png is the Home bubble's picture. The flowers are composed here from his parts
+exactly as his compose.js does (each blade turned d x 45 degrees clockwise about the flower's middle, slim blades for flowers
+of more than four rays, the colour multiplied in and clipped to the blades, the white shine over each blade, the core over
+them with its soft shadow), one picture a type of his config (Decor/flowerpop-flower-<letter>.png, 512 x 512, the number drawn
+by the game), so the drawing and the rules read the same mask.
 
 Writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/flowerpop-*.png, flowerpop-pond.jpg, bubble-flowerpop.png, the game's
 data client/Assets/Bloomlings/Meta/MiniGames/FlowerPopData.cs (his types, timing and the six stages' boards from boards.py) and
@@ -23,8 +25,8 @@ REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 SRC = os.path.join(HERE, 'source')
 DECOR = os.path.join(REPO, 'client', 'Assets', 'Bloomlings', 'Art', 'Decor', 'Resources', 'Decor')
 DATA = os.path.join(REPO, 'client', 'Assets', 'Bloomlings', 'Meta', 'MiniGames', 'FlowerPopData.cs')
-GAME = ['pad', 'ring', 'arrow', 'drop', 'can', 'petal', 'pill', 'title', 'track', 'fill', 'chest', 'royal', 'koi_a', 'koi_b']
-KEPT = ['back', 'info', 'pink', 'yellow', 'blue', 'violet', 'gold', 'core_gray', 'blade', 'blade_slim', 'shine', 'core']
+GAME = ['pad', 'ring', 'arrow', 'drop', 'can', 'petal', 'pill', 'title', 'track', 'fill', 'koi_a', 'koi_b']
+KEPT = ['back', 'info', 'chest', 'royal', 'pink', 'yellow', 'blue', 'violet', 'gold', 'core_gray', 'blade', 'blade_slim', 'shine', 'core']
 TEXT = ['Flower_Pop.md', 'logic.js', 'compose.js', 'test.js', 'Flower_Parts.png', 'config/play.json', 'config/mix.json',
         'config/reference.json']
 

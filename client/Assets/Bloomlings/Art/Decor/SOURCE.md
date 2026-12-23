@@ -225,6 +225,14 @@ same numbers).
   reference only): every picture's alpha cleaned (the faint noise under alpha 40, the logo's coloured fringe among it,
   cleared, only what touches the solid body kept, near-opaque made opaque), cut to its alpha box and resized with Lanczos
   (premultiplied) to its width (never wider than it came); the background saved as an opaque JPEG at its size.
+  The passage's pictures (`droplet-passage-mist.jpg`, `droplet-passage.png`, `droplet-passage-leaf.png`, the owner's words of
+  2026-12-23, "a custom passage for each mini-game", his choice for the drops "2", the misted glass) by
+  `tools/droplet-drop/passage_sheets.py`: the misted glass the page's own background with its branch, leaves, pots and plank laid
+  out as on the page, softened, under a fine breath and the finest dew; the beads with that garden upside down in them; the letters and
+  digits wiped by a finger in the game's own strokes, the running drop, the drip, the lanes, the rim, the wet lines, the lights and
+  the shade drawn here; the leaf that wipes his own at its full size (`tools/droplet-drop/source/leaf.png`), stood upright, its veins
+  sharpened, wet. No reward, number or text of the page is in them: the game draws those live. The script also writes the cells, the
+  letters' strokes and the leaf's edge, `DropletPassageSheet.cs`, and gives the same bytes every time.
 - Ladybug Match (the owner's pictures and preview of 2026-12-18, "making the mini-game"; the plan's addendum 02,
   game 05), by `tools/ladybug-match/prepare_ladybug.py` (originals in `tools/ladybug-match/source/` as the owner's
   Ladybug_Match_Assets.zip laid them out; the owner's Ladybug_Match_Preview.html, the same 25 pictures with a trial layout,
@@ -323,6 +331,10 @@ same numbers).
   are kept as his source in `tools/butterfly-catch/source/nets/`, not shipped: since his word of 2026-12-19 ("why is the first
   net at a slant? remove it; many nets of different shapes, our own interpretation") the game draws its own twelve nets
   (`ButterflyNetArt` in the kit); only his handle (`butterfly-net-handle.png`) stays here, the tray's nets standing on it.
+- Butterfly Catch's and Flower Pop's own chests (his `ui/chest.png` and crowned `ui/final.png`, `art/chest.png` and crowned
+  `art/royal.png`) are not shipped since 2026-12-23: their bars show the chests the game opens (`ChestOpening` in the kit), and
+  the crowned one may come back once he sends it open; the only copies are `tools/butterfly-catch/source/butterfly-chest.png`,
+  `butterfly-final.png` and `tools/flower-pop/source/chest.png`, `royal.png`.
 - Flower Pop (the owner's Flower_Pop.zip of 2026-12-19, "Bloomlings · Flower Pop · Японский пруд", with his Flower_Pop.md,
   configs, logic.js, compose.js, test.js and his Flower_Pop.html demo), by `tools/flower-pop/prepare_flowerpop.py` (kept in
   `tools/flower-pop/source/`: his README, configs, scripts, parts sheet, the stage boards and his parts and ready flowers the game
@@ -388,6 +400,9 @@ same numbers).
 | `droplet-leaf.png` | Droplet Drop: a glossy green leaf (a peg) | `leaf.png` 876 × 622 `d517f31b687e786be2b9d3ff33671545b322e8daefed67adb3f5935c447a7324` | 256 × 180 | `dfb65c965131493eaeb0a99e0a714b5d5dbe4fd3e93c309025d01cf6590a6bed` |
 | `droplet-pot.png` | Droplet Drop: an empty orange clay pot (the pots of points) | `pot.png` 1018 × 1032 `d5c89706ce430d9a561b9f106a16fb91b02f72f676308e99b2d48be8b183d3ae` | 384 × 389 | `a3a0839a997003994a5595d066ef18614e014a772f06dea1ae63aaee327b9d55` |
 | `droplet-plank.png` | Droplet Drop: a wooden plank with two knobs (the pots' shelf, the zip's bottom_plank.png) | `plank.png` 2127 × 204 `34a7ab71af668358c815f97b96f967913f3a90ba565486b46f4107715582492a` | 1024 × 90 | `ae8bf87132ffcd0ca14a6fc6f2422fe79a460ff0e17d3fc62dc2e8e12e1b250c` |
+| `droplet-passage-mist.jpg` | Droplet Drop's passage between milestones (the owner's word of 2026-12-23): the misted glass that covers the page, the garden's own colours soft through a fine breath, by `tools/droplet-drop/passage_sheets.py` | `droplet-background.jpg` 1440 × 2559 `2e749f2b5cf4e3ade19f1a5ec46274bf4b8e70f584cab9cd096edae1e02567eb`, `droplet-branch.png` 977 × 184 `0deafddf190b7c3287407d26547c8a12910850eeefd4aa1680dfb64aa9de2cde`, `droplet-leaf.png` 256 × 180 `dfb65c965131493eaeb0a99e0a714b5d5dbe4fd3e93c309025d01cf6590a6bed`, `droplet-pot.png` 384 × 389 `a3a0839a997003994a5595d066ef18614e014a772f06dea1ae63aaee327b9d55`, `droplet-plank.png` 1024 × 90 `ae8bf87132ffcd0ca14a6fc6f2422fe79a460ff0e17d3fc62dc2e8e12e1b250c` (in this folder) | 1080 × 1920 JPEG | `e323f7d2120411195f01cbaf0d40b807400aad2e81531d1b9429bec96a1efc9e` |
+| `droplet-passage.png` | the passage's sheet, its cells in the kit's `DropletPassageSheet`: the letters S t a g e and the ten digits wiped by a wet finger, beads with the garden in them, the running drop and its lane, the drip, the water's rim, the leaf's wet lines and its shade, a soft light, a ring and a glint, by the same script | the same five pictures (the beads' garden); the rest drawn here | 1024 × 1444 | `56a658a3439c2834b4d693bff65bff1c1bc865467156d5359281243c78dcf6e5` |
+| `droplet-passage-leaf.png` | the big wet leaf that wipes the glass, stood on its stem, its veins sharpened, by the same script | `leaf.png` 876 × 622 `d517f31b687e786be2b9d3ff33671545b322e8daefed67adb3f5935c447a7324` | 594 × 949 | `026c070d3ae5c0d9825087163b45aa82f469eb217c68c3f1daa10e927713047a` |
 | `bubble-droplet.png` | Droplet Drop: a blue drop over a clay pot of soil with a sprout on it (Home's bubble) | `icon.png` 1145 × 1374 `36424839eb7383f92c1bd60f5fcd903362ebb7f143d07c0c8896c36af9204fce` | 512 × 726 | `8e162b14d40c9b8e79d4d84d783515eb56154c274598b62f90e9cef747c0c3ff` |
 | `ladybug-background.jpg` | Ladybug Match: a theatre stage, a purple backdrop between red curtains with gold tassels and hanging stars, a footlit stage floor (the page's backdrop) | `Theatre.png` 1080 × 2340 `7bb7014153d0e032bd484c5a2b9db85f3ac9dfae3b97cdfe3d76d83f249b5fcc` | 1080 × 2340 JPEG | `e5e6cf808b782ba7313056c1f521417bea1eba49b32f4af3701576957f888c15` |
 | `ladybug-logo.png` | Ladybug Match: "Ladybug Match" in orange letters with a ladybug on the "M" | `UI/Logo.png` 1280 × 536 `19e62d0a985467d4ede40e4277b0e25c18a7cdf5fdc9d427193c647e68c5d06f` | 768 × 310 | `83e4c4e219a19c085042e6a384ebf2e34e38146144eb3bc699dedf11a56c6581` |
@@ -560,8 +575,6 @@ same numbers).
 | `butterfly-header.png` | Butterfly Catch: a wooden plank with pink flowers and leaves on top (the title's sign) | `ui/header.png` 801 × 260 `eb5bb9fccb6d27e3e48f1f3f41ac876f25d920e4ed5d9691e2b4d40546c5cdfe` | as sent | `eb5bb9fccb6d27e3e48f1f3f41ac876f25d920e4ed5d9691e2b4d40546c5cdfe` |
 | `butterfly-back.png` | Butterfly Catch: a round pink button with a white arrow (back) | `ui/back.png` 184 × 186 `60c119070af798ff7d00bdf80fb7c21dbca731cf98622297b37a39e059e68ca9` | as sent | `60c119070af798ff7d00bdf80fb7c21dbca731cf98622297b37a39e059e68ca9` |
 | `butterfly-info.png` | Butterfly Catch: a round blue button with a white i (the explainer) | `ui/info.png` 187 × 186 `98a862df3133fd4d194124360bed8fdfe26dcb6c0ffd69e68e758373e2c78eb2` | as sent | `98a862df3133fd4d194124360bed8fdfe26dcb6c0ffd69e68e758373e2c78eb2` |
-| `butterfly-chest.png` | Butterfly Catch: a purple chest with gold bands (a meadow's reward on the bar) | `ui/chest.png` 288 × 240 `33c6221fb831f28b72760eb4017aa5c18ad762376e7680855590930b2a706b7e` | as sent | `33c6221fb831f28b72760eb4017aa5c18ad762376e7680855590930b2a706b7e` |
-| `butterfly-final.png` | Butterfly Catch: a red and gold chest with a crown (the last meadow's reward) | `ui/final.png` 340 × 300 `71d4470a284fd5e4956b8c6006aaa2676fe7d32dc39c5dc25a59a44873c2e5f4` | as sent | `71d4470a284fd5e4956b8c6006aaa2676fe7d32dc39c5dc25a59a44873c2e5f4` |
 | `butterfly-fill.png` | Butterfly Catch: a mint green bar (the bar's fill) | `ui/fill.png` 720 × 70 `9bad58fde49acaa6219de1ff9c410d359b9f26a55f5dcc3142ea666388f5f24c` | as sent | `9bad58fde49acaa6219de1ff9c410d359b9f26a55f5dcc3142ea666388f5f24c` |
 | `butterfly-track.png` | Butterfly Catch: a dark plum groove in a gold line (the bar's track) | `ui/track.png` 720 × 70 `2ef862455a46ba47b089600a7bce1c530473587982914f5dcdeb11a1ee7d851d` | as sent | `2ef862455a46ba47b089600a7bce1c530473587982914f5dcdeb11a1ee7d851d` |
 | `butterfly-pill.png` | Butterfly Catch: a cream pill in a gold rim (the goal's plaque) | `ui/pill.png` 1193 × 197 `5d91991de4277aa6444efdde6ac58ec9df147c0959e4f47d722cafb46cb4b59c` | as sent | `5d91991de4277aa6444efdde6ac58ec9df147c0959e4f47d722cafb46cb4b59c` |
@@ -579,8 +592,6 @@ same numbers).
 | `flowerpop-title.png` | Flower Pop: an orange wooden plank with pink flowers and leaves on top (the title's sign) | `art/title.png` 731 × 242 | as sent | `146a2f8996121a39088da03858b5a8f09994d9465d3d812b7281ead464f61052` |
 | `flowerpop-track.png` | Flower Pop: a dark plum groove in a gold line (the bar's track) | `art/track.png` 640 × 66 | as sent | `55d4561f7150e0adb1c5826c54aeb687b553c81f02b1b5253f2d39095bfc6604` |
 | `flowerpop-fill.png` | Flower Pop: a green bar (the bar's fill) | `art/fill.png` 640 × 66 | as sent | `77241c311ed25831e8cc530b7bfb274eda3c63fec252414cf6e2f025be57a14b` |
-| `flowerpop-chest.png` | Flower Pop: a purple chest with gold bands (a stage's chest) | `art/chest.png` 260 × 211 | as sent | `a69cb48d44113abb4abd0c9cedc7d5ea056c69ec666d3ead623a45d7c493c35a` |
-| `flowerpop-royal.png` | Flower Pop: a red and gold chest with a crown (the last stage's royal chest) | `art/royal.png` 349 × 295 | as sent | `b81582eaa827e5df9ac52f29d7e06a4135974d9e0c30365475572fb68ad16ed2` |
 | `flowerpop-koi-a.png` | Flower Pop: an orange and white koi seen from above | `art/koi_a.png` 162 × 298 | as sent | `ca81c6d942deef7272675b0aff0ee827571592d1164a08e847135870453b6431` |
 | `flowerpop-koi-b.png` | Flower Pop: a red, white and black koi seen from above | `art/koi_b.png` 162 × 295 | as sent | `ec59ab10ca349bd79099050a2fbc515b7818861e0c42e2a0b9bb33d2752cb742` |
 | `bubble-flowerpop.png` | Flower Pop: pink, yellow and blue flowers on a lily pad by a mint watering can (Home's Flower Pop bubble) | `art/home.png` 512 × 512 | as sent | `242283fbc1ce602ec301d3e089e86ae5f73413f2a99d3386c22440b2cc474c7a` |

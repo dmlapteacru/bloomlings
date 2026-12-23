@@ -12,7 +12,7 @@ namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
     /// Droplet Drop (the owner's mockup and pictures of 2026-12-16; frames 500–508): Home's drip bubble opening the page, the
-    /// page waiting, drops in the air hopping down the leaves, no drop left, a milestone reached with its card, the page's
+    /// page waiting, drops in the air hopping down the leaves, no drop left, a milestone reached and the next one on, the page's
     /// explainer, the bar further on, the points' flight into the bar and a drop's landing in its pot.
     /// </summary>
     public static partial class Fixtures
@@ -122,33 +122,19 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.15f);
             });
 
-            yield return new Fixture(504, "droplet-reached", "A milestone reached: the drop that brought the points sunk, the bar's checkpoint reached, the card with its reward and Keep dropping; then the bar moves on", (p, data) =>
+            yield return new Fixture(504, "droplet-reached", "A milestone reached, and the next one on after the passage (the owner's word of 2026-12-23): no card and no button between them, the checkpoint with its check, \"Stage 2/6\", the points left to the second milestone, six new drops on the branch", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 DropletDropSession s = app.Droplet;
                 DropletDropRegions r = DropletDropScreen.Regions(p);
-                s.Game.AddDrops(40);
-                while (s.Game.Points < DropletBoard.Milestones[0])
-                {
-                    s.Game.Drip(3);
-                }
-
-                s.Sync(app.Now);
-                Run(app, p, DropletDropLook.CreditedAfter + DropletDropLook.ReachedDelay + 0.5f);
-                Expect(s.CardDue(app.Now) && Shows(p, PlaytestText.T("minigame.droplet.cleared")) && Shows(p, PlaytestText.T("minigame.droplet.next")), "the card and Keep dropping");
-                Expect(Shows(p, SlingshotScreen.RewardText(DropletBoard.Rewards[0])), "its reward");
-                Tap(p, p.Hits.Last(h => h.Box.Width > p.U(200f)).Box);
-                Run(app, p, 0.3f);
-                Expect(s.Acknowledged == 1 && !s.CardDue(app.Now), "Keep dropping: the bar moves on");
-                Run(app, p, 1.2f);
-                while (s.Game.Points < DropletBoard.Milestones[1])
-                {
-                    s.Game.Drip(3);
-                }
-
-                s.Sync(app.Now);
-                Run(app, p, DropletDropLook.CreditedAfter + DropletDropLook.ReachedDelay + 0.5f);
-                Expect(Shows(p, SlingshotScreen.RewardText(DropletBoard.Rewards[1])), "the second milestone's card over the page");
+                PastMilestone(app, p, 0);
+                Expect(!s.Chest.Runs(app.Now) && Shows(p, SlingshotPhysicsScreen.StageText(1, DropletBoard.Milestones.Count)), "no card, Stage 2/6");
+                Expect(Shows(p, PlaytestText.F("minigame.droplet.left", DropletBoard.Milestones[1] - s.Game.Points)), "the points left to the second milestone");
+                Expect(p.Texts.Count(t => t.Text == SlingshotPhysicsScreen.CountText(DropletBoard.Rewards[0])) == 1 && Shows(p, SlingshotPhysicsScreen.CountText(DropletBoard.Rewards[1])), "the first checkpoint reached (its count gone, a pot's 50 stays), the second waits");
+                int before = s.Game.Runs.Count;
+                Tap(p, r.StartHits[2]);
+                Expect(s.Game.Runs.Count == before + 1, "drops fall again");
+                Run(app, p, 0.9f);
             });
 
             yield return new Fixture(507, "droplet-flight", "The points' flight (the owner's word of 2026-12-16): a drop sunk into the 50, its +50 flying as a drop up into the bar, smaller drops trailing it, the bar and its plaque about to fill", (p, data) =>
@@ -164,7 +150,7 @@ namespace Bloomlings.Playtest.Preview
                     fifty = run.Points == 50 ? run : null;
                     s.Sync(app.Now);
                     Run(app, p, DropletDropLook.CreditedAfter + 0.1f);
-                    if (s.CardDue(app.Now))
+                    if (s.PassageComing)
                     {
                         s.Continue(app.Now);
                         Run(app, p, 1.2f);
@@ -182,7 +168,7 @@ namespace Bloomlings.Playtest.Preview
                     }
 
                     Run(app, p, DropletDropLook.CreditedAfter + 0.1f);
-                    if (s.CardDue(app.Now))
+                    if (s.PassageComing)
                     {
                         s.Continue(app.Now);
                         Run(app, p, 1.2f);
@@ -210,7 +196,7 @@ namespace Bloomlings.Playtest.Preview
                     }
 
                     Run(app, p, DropletDropLook.CreditedAfter + 0.1f);
-                    if (s.CardDue(app.Now))
+                    if (s.PassageComing)
                     {
                         s.Continue(app.Now);
                         Run(app, p, 1.2f);
@@ -245,9 +231,8 @@ namespace Bloomlings.Playtest.Preview
                     }
 
                     s.Sync(app.Now);
-                    Run(app, p, DropletDropLook.CreditedAfter + DropletDropLook.ReachedDelay + 0.3f);
-                    Expect(s.CardDue(app.Now), "milestone " + (k + 1) + " reached");
-                    s.Continue(app.Now);
+                    Run(app, p, DropletDropLook.CreditedAfter + s.PassageTimes(k).Seconds + 0.2f);
+                    Expect(s.Acknowledged == k + 1, "milestone " + (k + 1) + " reached and behind");
                 }
 
                 Run(app, p, 1.2f);
@@ -265,7 +250,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, DropletDropLook.FallTotal - 0.4f + 0.2f);
                 Tap(p, r.StartHits[2]);
                 Run(app, p, 0.9f);
-                Expect(s.Acknowledged == 3 && s.Game.Runs.Count > before, "three milestones closed, drops falling on");
+                Expect(s.Acknowledged == 3 && s.Game.Runs.Count > before, "three milestones behind, drops falling on");
             });
         }
 
@@ -381,7 +366,7 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 Run(app, p, DropletDropLook.CreditedAfter + 0.1f);
-                if (s.CardDue(app.Now))
+                if (s.PassageComing)
                 {
                     s.Continue(app.Now);
                     Run(app, p, 1.2f);

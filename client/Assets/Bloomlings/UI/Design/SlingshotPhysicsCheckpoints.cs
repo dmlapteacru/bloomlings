@@ -80,6 +80,10 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 _all[i] = new SlingshotCheckpoint(i, reward, i == last);
+                foreach (SlingshotStage given in reward.Contents)
+                {
+                    Timed |= given.Reward == SlingshotRewardKind.CoinRush;
+                }
             }
 
             _track = new CheckpointTrack(_all.Length, Window, keepReached: true);
@@ -98,6 +102,9 @@ namespace Bloomlings.Client.UI.Design
         }
 
         public IReadOnlyList<SlingshotCheckpoint> All => _all;
+
+        /// <summary>Whether a stage gives a Coin Rush, alone, beside others or in a chest: it is drawn with the stopwatch.</summary>
+        public bool Timed { get; }
 
         /// <summary>The bar's checkpoint track: the window, its scroll and the places.</summary>
         public CheckpointTrack Track => _track;

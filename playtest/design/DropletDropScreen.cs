@@ -11,9 +11,9 @@ namespace Bloomlings.Playtest.Design
     /// <summary>
     /// Droplet Drop's game in the app's memory (<see cref="DropletDropGame"/>) with what its page needs beside it: the bar's
     /// checkpoints, when each drop was let fall on the page's clock (its fall plays from there, its points show once it sank),
-    /// and the milestones whose cards were closed.
+    /// and the milestones left behind (their passage: <c>DropletPassage.cs</c>).
     /// </summary>
-    public sealed class DropletDropSession
+    public sealed partial class DropletDropSession
     {
         private readonly List<float> _runAt = new List<float>();
 
@@ -22,14 +22,14 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The bar's checkpoints: one a milestone, each its own reward, the chest at the end.</summary>
         public SlingshotPhysicsCheckpoints Checkpoints { get; set; } = new SlingshotPhysicsCheckpoints(DropletBoard.Rewards);
 
-        /// <summary>The milestones whose cards were closed; when the bar's window last moved; when a tap found no drop (−1 never).</summary>
+        /// <summary>The milestones left behind; when the bar's window last moved; when a tap found no drop (−1 never).</summary>
         public int Acknowledged { get; private set; }
 
         public float StageAt { get; private set; }
 
         public float EmptyAt { get; set; } = -1f;
 
-        /// <summary>The last chest's opening (the owner's word of 2026-12-23, "the same chest everywhere"): it begins where the last milestone's card came.</summary>
+        /// <summary>The last chest's opening (the owner's word of 2026-12-23, "the same chest everywhere"): it begins a moment after the last milestone is reached.</summary>
         public ChestEnd Chest { get; } = new ChestEnd(ChestPlan.Droplet);
 
         /// <summary>When drop <paramref name="n"/> was let fall, and when it sank into its pot.</summary>
@@ -45,10 +45,11 @@ namespace Bloomlings.Playtest.Design
                 _runAt.Add(now);
             }
 
-            if (Acknowledged + 1 >= DropletBoard.Milestones.Count && CardDue(now))
+            if (ChestDue(now))
             {
-                // Quick taps may pass the last two milestones at once: then the show waits for the other one's card.
-                Chest.Start(Math.Max(StageAt, ReachedAt(Acknowledged) + DropletDropLook.ReachedDelay));
+                // Quick taps may pass the last two milestones at once: then the show waits for the passage between them.
+                float before = PassageFrom < 0 ? StageAt : Math.Max(StageAt, PassageAt + PassageTimes(PassageFrom).Seconds);
+                Chest.Start(Math.Max(before, ReachedAt(Acknowledged) + DropletDropLook.ReachedDelay));
             }
         }
 
@@ -80,7 +81,10 @@ namespace Bloomlings.Playtest.Design
             return n;
         }
 
-        /// <summary>When milestone <paramref name="k"/> was reached: the moment the count crossed it (MaxValue before any drop brings it).</summary>
+        /// <summary>
+        /// When milestone <paramref name="k"/> was reached: the moment the count crossed it, with several drops counting at once too (MaxValue
+        /// before any drop brings it).
+        /// </summary>
         public float ReachedAt(int k)
         {
             if (k < 0 || k >= DropletBoard.Milestones.Count)
@@ -95,32 +99,59 @@ namespace Bloomlings.Playtest.Design
                 points += Game.Runs[i].Points;
                 if (points >= DropletBoard.Milestones[k])
                 {
-                    float share = (DropletBoard.Milestones[k] - before) / (float)Math.Max(1, Game.Runs[i].Points);
-                    return LandedAt(i) + DropletDropLook.ArriveAfter + (share * DropletDropLook.CountSeconds);
+                    float share = (DropletBoard.Milestones[k] - before) / (float)Math.Max(1, Game.Runs[i].Points), at = LandedAt(i) + DropletDropLook.ArriveAfter;
+                    bool alone = (i == 0 || LandedAt(i) - LandedAt(i - 1) >= DropletDropLook.CountSeconds) && (i + 1 >= Game.Runs.Count || LandedAt(i + 1) - LandedAt(i) >= DropletDropLook.CountSeconds);
+                    return at >= float.MaxValue || alone ? at + (share * DropletDropLook.CountSeconds) : Crossed(k, i);
                 }
             }
 
             return float.MaxValue;
         }
 
-        /// <summary>Whether a milestone's card is due: reached, its drop sunk a moment ago, its card not yet closed.</summary>
-        public bool CardDue(float now) => Acknowledged < ShownStage(now) && now - ReachedAt(Acknowledged) >= DropletDropLook.ReachedDelay;
+        /// <summary>The moment the count crosses milestone <paramref name="k"/>, which drop <paramref name="i"/> brings while others count too: found between its landing and its count's end (kept, asked for every frame).</summary>
+        private float Crossed(int k, int i)
+        {
+            if (_crossed.TryGetValue(k, out (int Runs, float At) known) && known.Runs == _runAt.Count)
+            {
+                return known.At;
+            }
 
-        /// <summary>Closes the milestone's card: the bar moves on to the next.</summary>
+            float from = LandedAt(0), to = LandedAt(i) + DropletDropLook.ArriveAfter + DropletDropLook.CountSeconds;
+            for (int step = 0; step < 24; step++)
+            {
+                float middle = (from + to) / 2f;
+                (from, to) = ShownPoints(middle) + 1e-3f >= DropletBoard.Milestones[k] ? (from, middle) : (middle, to);
+            }
+
+            _crossed[k] = (_runAt.Count, to);
+            return to;
+        }
+
+        private readonly Dictionary<int, (int Runs, float At)> _crossed = new Dictionary<int, (int, float)>();
+
+        /// <summary>Whether the last chest's show is due: its milestone reached, its drop sunk a moment ago, the passage before it over (between milestones a passage plays, <see cref="Pass"/>).</summary>
+        public bool ChestDue(float now) => Acknowledged + 1 >= DropletBoard.Milestones.Count && Acknowledged < ShownStage(now) && Passage(now) < 0f && now - ReachedAt(Acknowledged) >= DropletDropLook.ReachedDelay;
+
+        /// <summary>Leaves the milestone behind at once, without its passage: the bar moves on to the next.</summary>
         public void Continue(float now)
         {
             Acknowledged++;
             StageAt = now;
+            EndPassage();
         }
 
-        /// <summary>Starts over (after the last milestone).</summary>
+        /// <summary>Starts over (after the last milestone, the chest's Play again), with the drops left of the round before: they were won on levels.</summary>
         public void Restart(float now)
         {
+            int left = Game.Drops;
             Game = new DropletDropGame();
+            Game.AddDrops(left - DropletDropGame.StartDrops);
             _runAt.Clear();
+            _crossed.Clear();
             Acknowledged = 0;
             StageAt = now;
             EmptyAt = -1f;
+            EndPassage();
             Chest.Reset();
         }
     }
@@ -132,10 +163,10 @@ namespace Bloomlings.Playtest.Design
     /// 2026-12-16), the time left, the owner's branch with a drop over each of six lanes, seven rows of leaves, the pots of 5,
     /// 10, 20, 50, 20 and 10 on the plank, and the drops' card. A tap on a lane lets its drop fall for one drop: onto the first
     /// leaf, hopping from leaf to leaf (each struck leaf wiggles), over the pots' rim into a pot, which pulses; its "+N" pops
-    /// and flies as a drop into the bar, which fills with it. A milestone reached, its card shows the reward.
-    /// Rewards are shown, not credited.
+    /// and flies as a drop into the bar, which fills with it. A milestone reached, the glass mists over and shows the next one and its
+    /// reward (<see cref="DropletPassage"/>), after the last one the chest opens (<see cref="LastChest"/>). Rewards are shown, not credited.
     /// </summary>
-    public static class DropletDropScreen
+    public static partial class DropletDropScreen
     {
         /// <summary>The owner's pictures by the painter's names (the Decor folder).</summary>
         public static readonly string Background = PainterBase.DecorPrefix + OwnerPictures.DropletBackgroundFile;
@@ -176,6 +207,8 @@ namespace Bloomlings.Playtest.Design
             DropletDropGame game = s.Game;
             s.Sync(app.Now);
             float now = app.Now;
+            s.Pass(now, app.DrawingCovered);
+            s.PassageSounds(now, 0.25f, app.Sound.Play);
             p.Mark("ui.minigame.droplet");
             Box screen = new Box(0f, 0f, p.Width, p.Height);
             p.Hit(screen, () => { });
@@ -183,23 +216,56 @@ namespace Bloomlings.Playtest.Design
             DropletDropRegions r = Regions(p);
             if (s.Acknowledged + 1 >= DropletBoard.Milestones.Count)
             {
+                // From the last stage's coming on, so under the glass of the passage into it: the chest may be reached in the moment after it.
                 ChestOpeningView.Warm(p, s.Chest.Plan, ChestEnd.Rewards(s.Checkpoints.Chest.Reward));
-                if (app.DrawingCovered)
+                if (s.Passage(now) < 0f)
                 {
-                    s.Chest.Hold(now);
-                }
+                    if (app.DrawingCovered)
+                    {
+                        s.Chest.Hold(now);
+                    }
 
-                if (s.Chest.Runs(now))
+                    if (s.Chest.Runs(now))
+                    {
+                        LastChest(p, app, screen, safe, r, s);
+                        return;
+                    }
+                }
+            }
+
+            // The passage between two milestones (DropletPassage): from the milestone reached until the next drop may fall the branch, the
+            // drops' card and the bar take no taps (the bar none while a drop in the air brings one), the header's buttons do all the
+            // time; while the glass is misted over whole only they are under it, and under the leaf's first bow only the page's upper part.
+            AskForPassage(p, s, r, now);
+            float passage = s.Passage(now);
+            bool held = s.PassageHolds(now), bow = false;
+            if (passage >= 0f)
+            {
+                DropletPassageTimes at = s.PassageTimes(s.PassageFrom);
+                if (passage >= at.Covered && passage < at.Come)
                 {
-                    LastChest(p, app, screen, safe, r, s);
+                    WarmBar(p, r, s, now);
+                    Header(p, app, r);
+                    Passage(p, s, r, passage, now);
                     return;
                 }
+
+                bow = passage >= at.Come && passage < at.Bow2;
+            }
+
+            if (bow)
+            {
+                p.PushClip(new Box(0f, 0f, p.Width, Show(p, s, r, s.PassageFrom).Scene.ShownTo(passage)));
             }
 
             Backdrop(p, screen);
             Header(p, app, r);
             Progress(p, r, s, now);
-            MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Droplet);
+            if (!held && !s.PassageComing)
+            {
+                MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Droplet);
+            }
+
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
             DrawBranch(p, r, s, now);
             Leaves(p, r, s, now);
@@ -207,7 +273,7 @@ namespace Bloomlings.Playtest.Design
             Falling(p, r, s, now);
             Splashes(p, r, s, now);
             Flights(p, r, s, now);
-            bool open = !game.Finished && !s.CardDue(now) && s.Acknowledged >= s.ShownStage(now);
+            bool open = !game.Finished && !s.ChestDue(now) && !held && s.Acknowledged >= s.ShownStage(now);
             for (int lane = 0; lane < DropletBoard.Lanes; lane++)
             {
                 int start = lane;
@@ -217,7 +283,7 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
-            DropsCard(p, app, r, s, now);
+            DropsCard(p, app, r, s, now, held);
             if (game.Drops <= 0 && !game.Finished)
             {
                 // On the plank's free part under the pots, as a sign on the shelf.
@@ -227,9 +293,14 @@ namespace Bloomlings.Playtest.Design
                 p.Text(PlaytestText.T("minigame.droplet.empty"), line.CenterX, line.CenterY, NavigationSkin.Balance, C.TextOnColor, line.Width * 0.94f, Math.Min(p.U(40f), r.Plank.Height * 0.5f) / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
             }
 
-            if (s.CardDue(now))
+            if (bow)
             {
-                ReachedCard(p, s.Checkpoints.Next(s.Acknowledged).Reward, () => s.Continue(app.Now));
+                p.PopClip();
+            }
+
+            if (passage >= 0f)
+            {
+                Passage(p, s, r, passage, now);
             }
         }
 
@@ -303,8 +374,8 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The bar's state <paramref name="now"/>: the window on the milestone whose card is next, the fill with the counted points
-        /// toward it (full while its card waits), the stage on its plaque ("Stage 2/6"; the points left to the milestone stand on
+        /// The bar's state <paramref name="now"/>: the window on the milestone on, the fill with the counted points toward it (reached once
+        /// its reward has landed, its check popping in; the plaque turning over to the next stage then), the stage on its plaque ("Stage 2/6"; the points left to the milestone stand on
         /// the bar, <see cref="PointsLeft"/>; the owner's word of 2026-12-16), the reached checkpoint's pop.
         /// </summary>
         public static ProgressBarState BarState(DropletDropSession s, float now)
@@ -312,8 +383,8 @@ namespace Bloomlings.Playtest.Design
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
             int count = DropletBoard.Milestones.Count;
             int k = Math.Min(s.Acknowledged, count - 1);
-            bool reached = s.ShownStage(now) > s.Acknowledged;
-            float shown = s.ShownPoints(now);
+            bool reached = s.ReachedOnBar(now), leaves = s.Passage(now) >= 0f && s.PassageFrom == s.Acknowledged;
+            float shown = s.ShownPoints(now), check = 1f, tall = 1f;
             float progress;
             if (reached || s.Acknowledged >= count)
             {
@@ -322,17 +393,33 @@ namespace Bloomlings.Playtest.Design
             else
             {
                 int prev = k == 0 ? 0 : DropletBoard.Milestones[k - 1], next = DropletBoard.Milestones[k];
-                progress = k + Math.Max(0f, Math.Min(1f, (shown - prev) / Math.Max(1, next - prev)));
+                progress = k + Math.Max(0f, Math.Min(0.999f, (shown - prev) / Math.Max(1, next - prev)));
+            }
+
+            float since = reached ? now - s.ReachedAt(s.Acknowledged) : -1f;
+            int stage = k;
+            if (leaves)
+            {
+                DropletPassageTimes at = s.PassageTimes(k);
+                (float height, bool turned) = DropletPassage.Turn(at, s.Passage(now));
+                (tall, stage) = (height, turned ? k + 1 : k);
+                if (reached)
+                {
+                    since = s.Passage(now) - at.Land;
+                    check = DropletPassage.Check(at, s.Passage(now));
+                }
             }
 
             return new ProgressBarState
             {
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
-                Text = SlingshotPhysicsScreen.StageText(k, count),
+                Text = SlingshotPhysicsScreen.StageText(stage, count),
+                TextScaleY = tall,
+                CheckScale = check,
                 Progress = progress,
                 Offset = bar.Offset(k, now - s.StageAt),
-                SinceReached = reached ? now - s.ReachedAt(s.Acknowledged) : -1f,
+                SinceReached = since,
             };
         }
 
@@ -353,22 +440,24 @@ namespace Bloomlings.Playtest.Design
         private static void Progress(IPainter p, DropletDropRegions r, DropletDropSession s, float now)
         {
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
+            RewardCards.Warm(p, bar);
             ProgressBarState state = s.Chest.OnBar(BarState(s, now), now);
             int k = Math.Min(s.Acknowledged, DropletBoard.Milestones.Count - 1);
-            bool reached = s.ShownStage(now) > s.Acknowledged;
+            bool reached = s.ReachedOnBar(now);
             p.Mark("ui.minigame.droplet.progress");
-            ProgressBarParts parts = ProgressBars.Draw(p, r.Bar, state, "ui.minigame.droplet.progress", (pp, cp, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[cp], box, SlingshotPhysicsCheckpoints.Reached(cp, k, reached), s.Chest));
+            ProgressBarParts parts = ProgressBars.Draw(p, r.Bar, state, "ui.minigame.droplet.progress", (pp, cp, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[cp], PassageAnswer(pp, s, now, cp, box), SlingshotPhysicsCheckpoints.Reached(cp, k, reached), s.Chest, PassageLanded(s, now, cp), PassageCount(s, now, cp)));
             int left = PointsLeft(s, now);
-            if (left >= 0 && !s.Chest.Runs(now))
+            float there = PassagePoints(s, now);
+            if (left >= 0 && there > 0f && !s.Chest.Runs(now))
             {
-                BarCount(p, parts, left, CountBump(s, now));
+                BarCount(p, parts, left, there * CountBump(s, now));
             }
         }
 
         /// <summary>
         /// The points still to drop for the milestone on <paramref name="now"/> (the owner's word of 2026-12-16: "the drops on the
-        /// bar itself, one number that just goes down"): the milestone less the points counted, 0 while its card waits; −1 once
-        /// every milestone is reached.
+        /// bar itself, one number that just goes down"): the milestone less the points counted, 0 once it is reached, then the next one's
+        /// counting up as the leaf has uncovered them again; −1 once every milestone is reached.
         /// </summary>
         public static int PointsLeft(DropletDropSession s, float now)
         {
@@ -378,8 +467,8 @@ namespace Bloomlings.Playtest.Design
                 return -1;
             }
 
-            int next = DropletBoard.Milestones[s.Acknowledged];
-            return Math.Max(0, next - (int)Math.Floor(s.ShownPoints(now) + 1e-3f));
+            int left = Math.Max(0, DropletBoard.Milestones[s.Acknowledged] - (int)Math.Floor(s.ShownPoints(now) + 1e-3f));
+            return (int)Math.Round(left * PassageCounted(s, now));
         }
 
         /// <summary>The count's bump while points land on the bar: up and back over the count's run (1 when none is counting).</summary>
@@ -419,8 +508,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// The points' flights (the owner's word of 2026-12-16: "the +50 must fly beautifully as a drop into the progress bar and
         /// fill it, so the player sees where they go and why"): a drop's "+N" pops over its pot, then flies as a drop with its
-        /// "+N" up and over into the bar's fill end, a few smaller drops trailing it; where it lands a ring splashes and sparkles
-        /// burst, while the fill and the plaque's count fill with its points.
+        /// "+N" up and over into the bar's fill end, a few smaller drops trailing it; where it lands a soft spray springs up, while
+        /// the fill and the plaque's count fill with its points.
         /// </summary>
         private static void Flights(IPainter p, DropletDropRegions r, DropletDropSession s, float now)
         {
@@ -483,14 +572,16 @@ namespace Bloomlings.Playtest.Design
                 (float grow, float alpha) = DropletDropLook.Splash(since);
                 if (alpha > 0f)
                 {
-                    float ring = h * (0.35f + (0.8f * grow));
-                    p.StrokeCircle(tx, ty, ring, h * 0.12f * alpha, C.CreamTop.WithAlpha(alpha));
-                    p.FillCircle(tx, ty, ring * 0.55f, C.ButtonBlue.Lighten(0.35f).WithAlpha(0.45f * alpha));
-                    for (int k = 0; k < 6; k++)
+                    // Where the points landed, not where the fill has run on to since: a soft light and a low spray, no disc over the bar's words.
+                    (float lx, float ly) = FillEnd(r, s, s.LandedAt(i) + DropletDropLook.ArriveAfter);
+                    PotLight(p, lx, ly, h * 1.3f, gold: false, 1f, 0.5f * alpha);
+                    for (int k = 0; k < DropletDropLook.BarDrops; k++)
                     {
-                        double a = (k * 60.0 + 15.0) * Math.PI / 180.0;
-                        float reach = ring * (0.9f + (0.6f * grow));
-                        Star(p, tx + ((float)Math.Cos(a) * reach), ty + ((float)Math.Sin(a) * reach * 0.7f), h * 0.16f * (1f - (grow * 0.5f)), C.CreamTop.WithAlpha(alpha));
+                        (float dx, float dy, float size, float turn, float a) = DropletDropLook.BarSpray(k, grow);
+                        Box drop = Box.FromCenter(lx + (dx * h), ly + (dy * h), size * h * DropletDropLook.DropAspect, size * h);
+                        p.PushAlpha(a);
+                        DrawDrop(p, drop, turn, drop.CenterX, drop.CenterY);
+                        p.PopAlpha();
                     }
                 }
             }
@@ -535,7 +626,7 @@ namespace Bloomlings.Playtest.Design
             for (int lane = 0; lane < DropletBoard.Lanes; lane++)
             {
                 float since = now - lastAt[lane];
-                float grow = lastAt[lane] == float.MinValue ? 1f : Math.Max(0f, Math.Min(1f, (since - 0.15f) / 0.35f));
+                float grow = (lastAt[lane] == float.MinValue ? 1f : Math.Max(0f, Math.Min(1f, (since - 0.15f) / 0.35f))) * PassageDrop(s, now, lane);
                 if (grow <= 0f)
                 {
                     continue;
@@ -614,7 +705,7 @@ namespace Bloomlings.Playtest.Design
 
                     Box leaf = DropletDropLook.Leaf(r, row, x);
                     // The leaves lean in turn, as the mockup's.
-                    float lean = ((row + half) % 2 == 0 ? -12f : 10f) + (wiggle.TryGetValue((row, half), out float w) ? w : 0f);
+                    float lean = ((row + half) % 2 == 0 ? -12f : 10f) + (wiggle.TryGetValue((row, half), out float w) ? w : 0f) + PassageShake(s, now, leaf);
                     p.PushRotate(lean, leaf.CenterX, leaf.CenterY);
                     if (p.HasSprite(Leaf))
                     {
@@ -703,6 +794,8 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
+            (float gulpX, float gulpY) = PassagePot(s, now, pot);
+            (sx, sy) = (sx * gulpX, sy * gulpY);
             Box b = r.Pots[pot];
             return new Box(b.CenterX - (b.Width * sx / 2f), b.Bottom - (b.Height * sy), b.CenterX + (b.Width * sx / 2f), b.Bottom);
         }
@@ -740,26 +833,33 @@ namespace Bloomlings.Playtest.Design
                 flash[run.Pot] = Math.Max(flash[run.Pot], DropletDropLook.Flash(since));
             }
 
+            // The lights first, behind all the pots, each soft to nothing: the pots themselves stay solid in front of them.
             int best = BestPot;
             for (int i = 0; i < r.Pots.Count; i++)
             {
                 Box pot = r.Pots[i];
-                Box drawn = PotBox(r, s, now, i);
                 if (i == best)
                 {
-                    p.FillCircle(pot.CenterX, pot.CenterY, pot.Width * 0.7f, C.GardenGemO.WithAlpha(0.28f));
-                    p.FillCircle(pot.CenterX, pot.CenterY, pot.Width * 0.5f, C.CreamTop.WithAlpha(0.3f));
+                    PotLight(p, pot.CenterX, pot.CenterY, pot.Width * 2f, gold: true, 1f, 0.75f);
                 }
 
                 if (burst[i].Alpha > 0f)
                 {
                     p.Mark("ui.minigame.droplet.splash");
-                    (float grow, float alpha) = burst[i];
-                    Rgba light = i == best ? C.GardenGemO : C.ButtonBlue.Lighten(0.45f);
-                    p.FillCircle(pot.CenterX, pot.Top + (pot.Height * 0.3f), pot.Width * (0.45f + (0.55f * grow)), light.WithAlpha(0.5f * alpha));
-                    p.FillCircle(pot.CenterX, pot.Top + (pot.Height * 0.3f), pot.Width * (0.3f + (0.35f * grow)), C.CreamTop.WithAlpha(0.55f * alpha));
+                    PotLight(p, pot.CenterX, pot.Top + (pot.Height * 0.3f), pot.Width * 2f, gold: i == best, 0.7f + (0.6f * burst[i].Grow), burst[i].Alpha);
                 }
 
+                float pays = PassagePotLight(s, now, i);
+                if (pays > 0f)
+                {
+                    PotLight(p, pot.CenterX, pot.Top + (pot.Height * 0.12f), pot.Width * 2f, gold: true, 1.15f, pays);
+                }
+            }
+
+            p.Mark("ui.minigame.droplet.pot");
+            for (int i = 0; i < r.Pots.Count; i++)
+            {
+                Box drawn = PotBox(r, s, now, i);
                 if (p.HasSprite(Pot))
                 {
                     p.Sprite(Pot, drawn);
@@ -787,6 +887,18 @@ namespace Bloomlings.Playtest.Design
                 p.Text(PlaytestText.F("minigame.droplet.value", DropletBoard.PotPoints[i]), value.CenterX, value.CenterY, OfferLook.CountType, look.FillTop, value.Width * 0.8f, value.Height * 0.7f / p.U(OfferLook.CountType.Size), look);
             }
         }
+
+        /// <summary>A soft light <paramref name="side"/> pixels wide about (x, y), one picture whatever its <paramref name="scale"/>: gold behind the 50 and the pot that pays, water's behind the others.</summary>
+        private static void PotLight(IPainter p, float x, float y, float side, bool gold, float scale, float alpha)
+        {
+            p.PushAlpha(alpha);
+            p.PushTransform(0f, 0f, scale, x, y);
+            p.Picture(gold ? UiRaster.DropletGoldKey : UiRaster.DropletWaterKey, Box.FromCenter(x, y, side, side), gold ? s_gold : s_water);
+            p.PopTransform();
+            p.PopAlpha();
+        }
+
+        private static readonly Func<int, int, byte[]> s_gold = (w, h) => UiRaster.DropletLight(w, h, C.DropletGlow, C.GardenGemO), s_water = (w, h) => UiRaster.DropletLight(w, h, C.CreamTop, C.ButtonBlue.Lighten(0.45f));
 
         /// <summary>
         /// The splash of a drop landing in its pot: a crown of water spreading round the mouth and a spray of drops thrown up in a
@@ -854,7 +966,7 @@ namespace Bloomlings.Playtest.Design
         /// The drops' card at the bottom (the garden's card): the owner's drop with the count, the green "+" once none is left (a
         /// tap then gets more: the prototype's test); it shakes when a tap found no drop.
         /// </summary>
-        private static void DropsCard(IPainter p, DesignApp app, DropletDropRegions r, DropletDropSession s, float now)
+        private static void DropsCard(IPainter p, DesignApp app, DropletDropRegions r, DropletDropSession s, float now, bool held = false)
         {
             DropletDropGame game = s.Game;
             p.Mark("ui.minigame.droplet.drops");
@@ -892,6 +1004,11 @@ namespace Bloomlings.Playtest.Design
                 p.Line(plus.CenterX, plus.CenterY - (plus.Width * 0.22f), plus.CenterX, plus.CenterY + (plus.Width * 0.22f), plus.Width * 0.12f, C.TextOnColor);
             }
 
+            if (held)
+            {
+                return;
+            }
+
             p.Hit(r.Drops, () =>
             {
                 if (s.Game.Drops <= 0)
@@ -916,24 +1033,6 @@ namespace Bloomlings.Playtest.Design
                 s.EmptyAt = app.Now;
                 app.Sound.Play(SoundCue.Refused);
             }
-        }
-
-        /// <summary>A milestone's card: "Reward reached!" with its reward and "Keep dropping" (after the last one the chest opens instead, <see cref="LastChest"/>).</summary>
-        private static void ReachedCard(IPainter p, SlingshotStage reward, Action next)
-        {
-            p.Mark("ui.minigame.reward");
-            string title = PlaytestText.T("minigame.droplet.cleared");
-            string button = PlaytestText.T("minigame.droplet.next");
-            CardRegions card = Kit.Card(p, 560f, title, null);
-            Box body = card.Body;
-            float icon = p.U(190f);
-            Box iconBox = Box.FromCenter(body.CenterX, body.Top + p.U(40f) + (icon / 2f), icon, icon);
-            SlingshotScreen.RewardIcon(p, reward, iconBox);
-            p.Text(SlingshotScreen.RewardText(reward), body.CenterX, iconBox.Bottom + p.U(50f), T.Reward, C.InkBrown, body.Width * 0.9f, 0.8f, TextLook.Plain(C.InkBrown));
-            p.Text(PlaytestText.T("minigame.prototype_note"), body.CenterX, iconBox.Bottom + p.U(120f), T.Caption, C.InkBrownSoft, body.Width * 0.9f);
-            Box buttonBox = ScreenLayout.CardButton(body, body.Bottom - p.U(30f) - p.U(DesignTokens.Size.CardPrimaryHeight), true, p.U(1f));
-            Kit.PrimaryButton(p, buttonBox, button, next);
-            Kit.EndCard(p);
         }
 
         /// <summary>

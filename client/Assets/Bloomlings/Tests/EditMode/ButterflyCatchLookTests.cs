@@ -138,11 +138,11 @@ namespace Bloomlings.Client.Tests
 
             names.AddRange(new[] { "calm", "angry", "calm-body", "angry-body", "wing" }.Select(OwnerPictures.ButterflyBee));
             names.Add(OwnerPictures.ButterflyNetHandle);
-            names.AddRange(new[] { "header", "back", "info", "chest", "final", "fill", "track", "pill", "stock", "tray" }.Select(OwnerPictures.ButterflyUi));
+            names.AddRange(new[] { "header", "back", "info", "fill", "track", "pill", "stock", "tray" }.Select(OwnerPictures.ButterflyUi));
             pictures.AddRange(names.Select(n => (n, n + ".png")));
 
-            Assert.That(pictures.Count, Is.EqualTo(37), "the owner's 47 pictures less his 10 nets (the game draws its own since 2026-12-19)");
-            Assert.That(pictures.Select(p => p.Item2).Distinct().Count(), Is.EqualTo(37));
+            Assert.That(pictures.Count, Is.EqualTo(35), "the owner's 47 pictures less his 10 nets (the game draws its own since 2026-12-19) and his two chests (the ones it opens since 2026-12-23)");
+            Assert.That(pictures.Select(p => p.Item2).Distinct().Count(), Is.EqualTo(35));
             foreach ((string picture, string file) in pictures)
             {
                 Assert.That(File.Exists(Path.Combine(folder, file)), Is.True, file);
@@ -152,6 +152,12 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(OwnerPictures.SlotOf(OwnerPictures.ButterflyNetHandle), Is.EqualTo("ui.minigame.butterfly.net"));
+            foreach (string chest in new[] { "butterfly-chest.png", "butterfly-final.png" })
+            {
+                Assert.That(File.Exists(Path.Combine(folder, chest)), Is.False, chest + " is not shipped: the bar shows the chests the game opens");
+                Assert.That(File.Exists(Path.Combine(Application.dataPath, "..", "..", "tools", "butterfly-catch", "source", chest)), Is.True, chest + " is kept as his source");
+            }
+
             string kept = Path.Combine(Application.dataPath, "..", "..", "tools", "butterfly-catch", "source", "nets");
             foreach (string shape in new[] { "circle", "oval", "triangle", "square", "diamond" })
             {

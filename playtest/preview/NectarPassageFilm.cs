@@ -60,10 +60,11 @@ namespace Bloomlings.Playtest.Preview
             }
 
             Run(app, p, 1.5f);
-            NectarIngredient[] secret = s.Game.SecretRecipe.ToArray(), turned = secret.Skip(1).Concat(secret.Take(1)).ToArray();
+            NectarIngredient[] secret = s.Game.SecretRecipe.ToArray(), turned = secret.Skip(1).Concat(secret.Take(1)).ToArray(), back = turned.Reverse().ToArray();
             MixAt(app, turned);
             Run(app, p, 1.2f);
-            MixAt(app, turned.Reverse());
+            // A recipe with an ingredient twice may read the same turned round and back.
+            MixAt(app, back.SequenceEqual(secret) ? secret.Skip(2).Concat(secret.Take(2)) : back);
             Run(app, p, 1.2f);
             MixAt(app, secret);
             ToPassage(app, p, 0f);
@@ -129,14 +130,6 @@ namespace Bloomlings.Playtest.Preview
             {
                 Step(app, p, Math.Min(1f / 60f, left));
             }
-        }
-
-        /// <summary>One frame, <paramref name="seconds"/> later.</summary>
-        private static void Step(DesignApp app, SkiaPainter p, float seconds)
-        {
-            p.Now += seconds;
-            p.BeginFrame();
-            app.Draw(p, seconds);
         }
     }
 }

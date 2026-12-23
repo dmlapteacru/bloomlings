@@ -237,17 +237,41 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The stopwatch at the top right corner of a reward that lasts some minutes (<paramref name="box"/> its icon), as big beside a small icon as
-        /// it needs to be seen. Its picture is made at a few sizes only, so an icon that breathes asks for no new one every frame.
+        /// it needs to be seen. Its picture is made at one size and scaled, so a page can make it ahead (<see cref="Warm"/>) and an icon that
+        /// breathes or grows asks for no new one.
         /// </summary>
         public static void Stopwatch(IPainter p, Box box)
         {
-            float w = box.Width * 0.46f, made = Math.Max(16f, (float)Math.Ceiling(w / 16f) * 16f);
-            p.PushTransform(box.Right - (w * 0.32f), box.Top + (w * 0.36f), w / made, 0f, 0f);
+            float w = box.Width * 0.46f;
+            p.PushTransform(box.Right - (w * 0.32f), box.Top + (w * 0.36f), w / StopwatchMade, 0f, 0f);
             // A dark rim under it, so its gold stands off the coin's.
-            p.FillCircle(0f, made * 0.07f, made * 0.45f, C.InkBrown);
-            p.Picture("ui.offer.stopwatch", Box.FromCenter(0f, 0f, made, made), (pw, ph) => UiRaster.Stopwatch(Math.Max(pw, ph), C.MedalGold, C.CreamFace, C.InkBrown));
+            p.FillCircle(0f, StopwatchMade * 0.07f, StopwatchMade * 0.45f, C.InkBrown);
+            StopwatchFace(p);
             p.PopTransform();
         }
+
+        /// <summary>The size its picture is made at: between a small icon's on a bar and the big ones over an opened chest.</summary>
+        private const float StopwatchMade = 96f;
+
+        private static void StopwatchFace(IPainter p) =>
+            p.Picture("ui.offer.stopwatch", Box.FromCenter(0f, 0f, StopwatchMade, StopwatchMade), (pw, ph) => UiRaster.Stopwatch(Math.Max(pw, ph), C.MedalGold, C.CreamFace, C.InkBrown));
+
+        /// <summary>
+        /// Asks ahead for the stopwatch where a stage of <paramref name="bar"/> gives a Coin Rush (<see cref="SlingshotPhysicsCheckpoints.Timed"/>), so
+        /// the first one to come on the bar, in a passage or out of a chest never holds the page: every frame, as idle work it does not wait for.
+        /// </summary>
+        public static void Warm(IPainter p, SlingshotPhysicsCheckpoints bar)
+        {
+            if (bar.Timed && p is IPictureWarmer warmer && warmer.WarmsPictures)
+            {
+                s_warmed = p;
+                warmer.Warm(s_warm);
+            }
+        }
+
+        private static IPainter? s_warmed;
+
+        private static readonly Action s_warm = () => StopwatchFace(s_warmed!);
 
         /// <summary>
         /// A node on the track: the owner's chip of its state with <paramref name="text"/> on it (white in the dark outline, brown

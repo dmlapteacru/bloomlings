@@ -388,6 +388,7 @@ namespace Bloomlings.Playtest.Design
         {
             LadybugMatchGame game = s.Game;
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
+            RewardCards.Warm(p, bar);
             int stage = Math.Min(game.Stage, game.StageCount - 1);
             float found = game.Finished || game.Pairs == 0 ? 0f : game.Found / (float)game.Pairs;
             float target = Math.Min(game.Stage, game.StageCount) + found;

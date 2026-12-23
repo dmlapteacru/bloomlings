@@ -206,6 +206,9 @@ namespace Bloomlings.Client.Tests
                 (OwnerPictures.DropletPot, OwnerPictures.DropletPot + ".png"),
                 (OwnerPictures.DropletPlank, OwnerPictures.DropletPlank + ".png"),
                 (OwnerPictures.DropletBubble, OwnerPictures.DropletBubble + ".png"),
+                (OwnerPictures.DropletPassageMistFile, OwnerPictures.DropletPassageMistFile),
+                (OwnerPictures.DropletPassage, OwnerPictures.DropletPassage + ".png"),
+                (OwnerPictures.DropletPassageLeaf, OwnerPictures.DropletPassageLeaf + ".png"),
             })
             {
                 Assert.That(File.Exists(Path.Combine(folder, file)), Is.True, file);

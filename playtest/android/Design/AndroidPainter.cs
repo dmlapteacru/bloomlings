@@ -1124,6 +1124,26 @@ namespace Bloomlings.Playtest.Droid
             float width = _text.MeasureText(shown);
             float left = centered ? x - (width / 2f) : x;
             float baseline = cy - ((_text.Descent() + _text.Ascent()) / 2f);
+            if (FadesWhole(style, look))
+            {
+                _fading.Alpha = (int)Math.Round(255f * Alpha);
+                int layer = _canvas.SaveLayer(R(FadeBox(left, baseline, width, size)), _fading);
+                PushWhole();
+                DrawPasses(shown, left, baseline, size, style, color, look);
+                PopAlpha();
+                _canvas.RestoreToCount(layer);
+                return;
+            }
+
+            DrawPasses(shown, left, baseline, size, style, color, look);
+        }
+
+        /// <summary>The paint a fading label's layer is laid down with.</summary>
+        private readonly Paint _fading = new Paint();
+
+        /// <summary>A label's passes: its look's, or its outline and its letters.</summary>
+        private void DrawPasses(string shown, float left, float baseline, float size, TypeStyle style, Rgba color, TextLook? look)
+        {
             if (look != null)
             {
                 DrawLook(shown, left, baseline, size, look);
@@ -1838,13 +1858,12 @@ namespace Bloomlings.Playtest.Droid
                     }
                     else if (name.StartsWith(IconPrefix, StringComparison.Ordinal) || name.StartsWith(AvatarPrefix, StringComparison.Ordinal) || name.StartsWith(SlingshotPrefix, StringComparison.Ordinal)
                         || name == SprigGardenScreen.DigSheet || name == SprigGardenScreen.Gems || name == SprigGardenScreen.PassageSheet || name == SprigGardenScreen.PassageRing || name == BloomNectarScreen.PassageSheet || name == BloomNectarScreen.PassageSign || name == SprigGardenScreen.ShovelPicture || name == SprigGardenScreen.Tile
-                        || ChestOpeningView.Shrinks(name))
+                        || name == DropletDropScreen.PassageSheet || name == DropletDropScreen.PassageLeaf || name.StartsWith("shop/boost-", StringComparison.Ordinal) || ChestOpeningView.Shrinks(name))
                     {
                         // The owner's icons are drawn far below their size (a 512 px icon on a 60 px tile), and so are
                         // the avatars in the edit card's grid, the jar's labels and lids on Slingshot+'s volumes and
-                        // Sprig's Garden's trowel, clods and crumbs, turning as they fly, what floats in Bloom's Nectar's
-                        // passage, and the last chests, small on their bars, with the coins and the little things flying out
-                        // of them: mipmaps keep them smooth.
+                        // Sprig's Garden's trowel, clods and crumbs, turning as they fly, what floats in Bloom's Nectar's passage, Droplet Drop's beads and big leaf, the boosters' icons on the bars and in
+                        // flight, and the last chests, small on their bars, with the coins and the little things flying out of them: mipmaps keep them smooth.
                         bitmap.HasMipMap = true;
                     }
                 }

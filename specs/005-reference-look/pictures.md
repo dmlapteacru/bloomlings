@@ -323,6 +323,9 @@ drawn garden, the drawn table or the wooden title sign shows.
 | D6 | `droplet-pot.png` | 384 × 389 | a clay pot with its points on its front, the 50's gilded | `ui.minigame.droplet.pot` |
 | D7 | `droplet-plank.png` | 1024 × 90 | the pots' shelf | `ui.minigame.droplet.plank` |
 | D8 | `bubble-droplet.png` | 512 × 726 | a drop over a pot with a sprout: Home's drip bubble | `ui.home.bubble.droplet` |
+| D9 | `droplet-passage-mist.jpg` | 1080 × 1920, JPEG | the passage between two milestones: the misted glass covering the page, made from D1 with D3, D5, D6 and D7 by `tools/droplet-drop/passage_sheets.py` | `ui.minigame.droplet.passage` |
+| D10 | `droplet-passage.png` | 1024 × 1444 | the passage's sheet: the wiped letters and digits, beads, running drops, the drip, the water's rim, wet lines, a light, a ring and a glint | `ui.minigame.droplet.passage`, `.writing`, `.window` |
+| D11 | `droplet-passage-leaf.png` | 594 × 949 | the big wet leaf that wipes the glass: the owner's leaf stood upright, at 0.74 of its size on the page | `ui.minigame.droplet.passage.leaf` |
 | J8 | `slingshot-acorn-sack.png` | 512 × 493 | a burlap sack full of acorns (the owner's picture of 2026-12-15, `tools/slingshot-skins/prepare_sack.py`): the acorns left, by the slingshot's right with their count written over the acorn on its front; the drawn pyramid of acorns stands in | `ui.minigame.acorns` |
 | J7 | `twig-sling.00.png` … `twig-sling.73.png` and `twig-sling.json` | 74 × 560 × 600 (the 1120 × 1200 canvas at half size) | Twig seen from behind shooting his slingshot (the owner's video of 2026-12-16, made from the owner's still of 2026-12-15; `tools/slingshot-skins/prepare_twig_frames.py`): frame 0 at rest round the slingshot on the page's bottom, a tap playing the frames at 36 a second (the video's frames 1–6 left out), the acorn leaving at frame 40, 1.1 s after the tap, frames 67–73 back to rest | `ui.minigame.twig` |
 
@@ -451,7 +454,7 @@ night's two tokens stand in for the field.
 | Q4 | `butterfly-bee-calm.png`, `-angry.png`, `-calm-body.png`, `-angry-body.png`, `-wing.png` | 512 × 512, 451 × 410, 282 × 440 | the bee calm and cross, whole and without wings, and its wing swung round its hinge | `ui.minigame.butterfly.bee` |
 | Q5 | `butterfly-net-handle.png` | 108 × 307 | the nets' handle on the tray; the nets themselves are the game's own twelve since 2026-12-19 (`ButterflyNetArt`), his ten net pictures (five nets and each on its handle) kept in `tools/butterfly-catch/source/nets/`, not shipped | `ui.minigame.butterfly.net` |
 | Q6 | `butterfly-header.png`, `butterfly-back.png`, `butterfly-info.png` | 801 × 260, 184 × 186, 187 × 186 | the title's flowered plank, back and the explainer's i | `ui.minigame.butterfly.header`, `.button` |
-| Q7 | `butterfly-track.png`, `butterfly-fill.png`, `butterfly-chest.png`, `butterfly-final.png` | 720 × 70 each, 288 × 240, 340 × 300 | the bar's groove and fill, a meadow's chest and the crowned last one | `ui.minigame.butterfly.bar`, `.chest` |
+| Q7 | `butterfly-track.png`, `butterfly-fill.png` | 720 × 70 each | the bar's groove and fill (his chests kept in `tools/butterfly-catch/source/` since 2026-12-23: the bar shows the chests the game opens) | `ui.minigame.butterfly.bar` |
 | Q8 | `butterfly-pill.png`, `butterfly-stock.png`, `butterfly-tray.png` | 1193 × 197, 364 × 270, 1230 × 270 | the goal's plaque, the nets left, the tray under the nets | `ui.minigame.butterfly.pill`, `.stock`, `.tray` |
 | Q9 | `bubble-butterfly.png` | 512 × 512 | two butterflies over a net: Home's Butterfly bubble | `ui.home.bubble.butterfly` |
 
@@ -474,7 +477,7 @@ missing picture is left out; the water's two tokens stand in for the pond.
 | R5 | `flowerpop-drop.png`, `flowerpop-petal.png` | 178 × 240, 238 × 208 | the water's drop; the rays', the bursts' and the wave's petals | `ui.minigame.flowerpop.drop`, `.petal` |
 | R6 | `flowerpop-can.png`, `flowerpop-pill.png` | 436 × 264, 1147 × 208 | the watering can; the plaques | `ui.minigame.flowerpop.can`, `.pill` |
 | R7 | `flowerpop-title.png`, `flowerpop-track.png`, `flowerpop-fill.png` | 731 × 242, 640 × 66 each | the title's plank, the bar's groove and fill | `ui.minigame.flowerpop.title`, `.bar` |
-| R8 | `flowerpop-chest.png`, `flowerpop-royal.png` | 260 × 211, 349 × 295 | a stage's chest and the royal one | `ui.minigame.flowerpop.chest` |
+| R8 | none | | his chests are kept in `tools/flower-pop/source/` since 2026-12-23: the bar shows the chests the game opens | `ui.minigame.flowerpop.chest` |
 | R9 | `flowerpop-koi-a.png`, `flowerpop-koi-b.png` | 162 × 298, 162 × 295 | the two koi under the pads | `ui.minigame.flowerpop.koi` |
 | R10 | `bubble-flowerpop.png` | 512 × 512 | flowers on a pad by a can: Home's Flower Pop bubble | `ui.home.bubble.flowerpop` |
 

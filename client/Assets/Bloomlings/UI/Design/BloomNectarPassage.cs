@@ -108,7 +108,7 @@ namespace Bloomlings.Client.UI.Design
         public const float HoldEnds = 0.05f;
 
         /// <summary>A won reward leaves the jar's neck, how long it flies, and how long after it the next one follows.</summary>
-        public const float WonAt = 0.15f, FlyFor = 0.32f, NextWonAfter = 0.06f;
+        public const float WonAt = 0.15f, FlyFor = 0.32f, NextWonAfter = 0.08f;
 
         /// <summary>After the last one's landing: the check pops in, the jar throws its nectar out.</summary>
         public const float CheckAfter = 0.03f, CheckFor = 0.14f, SpillAfter = 0.15f;
@@ -144,6 +144,18 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The last won reward lands in its checkpoint.</summary>
         public float Landed => LandsAt(Won - 1);
+
+        /// <summary>How many of the won rewards have landed <paramref name="t"/> seconds in.</summary>
+        public int LandedBy(float t)
+        {
+            int landed = 0;
+            while (landed < Won && t >= LandsAt(landed))
+            {
+                landed++;
+            }
+
+            return landed;
+        }
 
         /// <summary>The nectar leaves the jar, and the last of it does.</summary>
         public float Spill => Landed + SpillAfter;
@@ -366,10 +378,10 @@ namespace Bloomlings.Client.UI.Design
         // ---- The won rewards: out of the jar's neck, each into the checkpoint -----------------------------------------------------
 
         /// <summary>A won reward's size at the top of its arc by how many fly, and how far they fan out on the way.</summary>
-        private static readonly float[] WonSizes = { 0f, 1.10f, 1.04f, 0.98f, 0.95f, 0.95f }, WonFans = { 0f, 0f, 62f, 54f, 46f, 40f };
+        private static readonly float[] WonSizes = { 0f, 1.10f, 1.00f, 0.94f, 0.88f, 0.84f }, WonFans = { 0f, 0f, 130f, 124f, 112f, 100f };
 
-        /// <summary>How far over the checkpoint's middle the arc's top is: under the plaque.</summary>
-        private const float WonOver = 26f;
+        /// <summary>How far over the checkpoint's middle the arc's top is by how many fly: under the plaque, lower as they fan out beneath it.</summary>
+        private static readonly float[] WonOvers = { 0f, 26f, 12f, 2f, 0f, 0f };
 
         /// <summary>A won reward's count's letters and how far under its middle they stand, as the checkpoint's own (shares of the picture's side).</summary>
         public const float WonCount = 0.46f, WonCountY = 0.40f;
@@ -390,9 +402,9 @@ namespace Bloomlings.Client.UI.Design
             }
 
             int count = scene.At.Won, n = Math.Min(RewardRow.Most, count);
-            float x0 = scene.MouthX, y0 = scene.MouthY - (0.06f * scene.JarHeight), top = scene.BarY - WonOver, big = WonSizes[n];
+            float x0 = scene.MouthX, y0 = scene.MouthY - (0.06f * scene.JarHeight), top = scene.BarY - WonOvers[n], big = WonSizes[n];
             // A thrown thing's way: up to its highest point and down again.
-            float up = (float)Math.Sqrt(y0 - top), turns = up / (up + (float)Math.Sqrt(WonOver)), q = (u - turns) / turns, fan = (i - ((count - 1) / 2f)) * WonFans[n] * Sin(Pi * u);
+            float up = (float)Math.Sqrt(y0 - top), turns = up / (up + (float)Math.Sqrt(WonOvers[n])), q = (u - turns) / turns, fan = (i - ((count - 1) / 2f)) * WonFans[n] * Sin(Pi * u);
             float x = Mix(x0, scene.SpotX, Out2(u)) + fan, y = top + ((y0 - top) * q * q);
             float size = u < 0.5f ? Mix(0.35f, big, Out2(u / 0.5f)) : Mix(big, 1f, Smooth((u - 0.5f) / 0.5f)), stretch = 0.20f * (1f - Span(u, 0f, 0.35f));
             return new NectarPose(x, y, size * (1f - stretch), size * (1f + stretch), 20f * Sin(Pi * Out2(u)) * (scene.SpotX < x0 ? -1f : 1f));
@@ -438,7 +450,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float size = Mix(1.7f, 4f, Out3(f)) * (i == scene.At.Won - 1 ? 1f : 0.7f);
-            return new NectarPose(scene.SpotX, scene.BarY, size, size, 0f, 0.85f * (1f - f));
+            return new NectarPose(scene.SpotX, scene.BarY, size, size, 0f, (i == scene.At.Won - 1 ? 0.85f : 0.30f) * (1f - f));
         }
 
         /// <summary>The sparkles that fly out of the checkpoint as the last reward lands.</summary>

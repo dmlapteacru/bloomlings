@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Playtest.Design;
@@ -169,6 +170,7 @@ namespace Bloomlings.Playtest.Preview
                 FlowerPopWater(p, app, 24, FlowerPopLook.ShowSeconds(FlowerPopRules.Plan(s.Game.Board, 24).EndMs) + FlowerPopLook.PassageDelay + 1.4f);
                 Expect(s.PassageReward != null && s.PassageReward.Coins == 50, "the chest won rides the wave");
                 Expect(s.PassageReward!.Given.Contents.All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))) && p.Slots.Contains("ui.minigame.chest_opening.reward"), "open over what it gives");
+                Expect(((Silence)app.Sound).Cues.TakeLast(2).SequenceEqual(new[] { SoundCue.Key, SoundCue.Clear }), "its lid and its count sound once");
                 Expect(app.Meta.Events.Credited(FlowerPopGame.RewardKey(1, app.Meta.Save.LocalPlayerId)), "credited once under its key");
                 Expect(app.Meta.Save.Wallet.Petals == coins + 50, "its coins in the wallet");
             });
@@ -200,7 +202,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.6f);
             });
 
-            yield return new Fixture(698, "flowerpop-end", "Every pond cleared: the last wave passed, the can dropped away, the red chest leapt off the bar onto a big lily pad and tapped open: its five rewards, a few flowers beside it, \"The pond is in bloom!\" on the sign, Play again (tapped here first into a fresh first pond, then all of it once more)", (p, data) =>
+            yield return new Fixture(698, "flowerpop-end", "Every pond cleared: the last wave passed, the can dropped away, the red chest leapt off the bar onto a big lily pad and tapped open: its five rewards, a few flowers beside it, \"The pond is in bloom!\" on the sign, Play again (tapped here first into a fresh first pond, then all of it once more, then as the next launch opens on it)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 Run(app, p, 0.5f);
@@ -227,6 +229,8 @@ namespace Bloomlings.Playtest.Preview
                             FlowerCell[] board = s.Game.Board.ToArray();
                             int best = Enumerable.Range(0, 25).Where(i => board[i].IsFlower).OrderByDescending(i => FlowerPopRules.Plan(board, i).Hits.Count).First();
                             FlowerPopWater(p, app, best, FlowerPopSettled);
+                            string plaque = PlaytestText.F("minigame.flowerpop.stage", stage + 1, FlowerPopPlanData.Stages);
+                            Expect(p.Texts.Any(text => text.Text == plaque), "the plaque keeps the pond's own stage while its last water runs: " + plaque);
                         }
 
                         if (stage < FlowerPopPlanData.Stages - 1)
@@ -242,6 +246,22 @@ namespace Bloomlings.Playtest.Preview
                     OpenLastChest(app, p, s.Chest, () => s.Clock, FlowerPopPlanData.Reward(FlowerPopPlanData.Stages - 1)!.Given.Contents, again: round == 0);
                     Expect(round > 0 || (s.Game.Stage == 0 && !s.Game.Finished && s.FinalAt == FlowerPopSession.Never), "the first pond again");
                 }
+
+                // The next launch: the page opens on the last chest as it was left, open over what it gave. No wave, no tap, no sound, nothing paid.
+                DesignApp later = App(data);
+                RunTo(later, p, 1.5f);
+                int petals = later.Meta.Save.Wallet.Petals;
+                Tap(p, HomeScreen.BubbleBox(Home(p), later, "minigame:flowerpop"));
+                p.Slots.Clear();
+                p.Texts.Clear();
+                ((Silence)later.Sound).Cues.Clear();
+                Run(later, p, 0.1f);
+                FlowerPopSession kept = later.FlowerPop;
+                Expect(kept.Game.Finished && kept.Chest.TappedAt >= 0f && kept.Passage(kept.Clock) < 0f && !p.Slots.Contains("ui.minigame.flowerpop.wave"), "a new launch: the chest lies open, no wave");
+                Expect(!Shows(p, PlaytestText.T("minigame.tap_open")) && Shows(p, PlaytestText.T("minigame.slingshot.again")), "Play again, nothing to tap open");
+                Expect(FlowerPopPlanData.Reward(FlowerPopPlanData.Stages - 1)!.Given.Contents.All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))), "what it gave stands over it");
+                Run(later, p, 2f);
+                Expect(((Silence)later.Sound).Cues.Count == 0 && later.Meta.Save.Wallet.Petals == petals && kept.Game.Finished, "no sound and no second payment");
             });
 
             yield return new Fixture(699, "flowerpop-explainer", "Flower Pop's explainer: the bar lit (clear every pond to reach the chests), the centre's flower in a ring (tap to see its rays, again to water), three flowers with 1, 2 and 3 (how far the rays fly, setting off what they meet), the can lit (one can for the whole chain)", (p, data) =>

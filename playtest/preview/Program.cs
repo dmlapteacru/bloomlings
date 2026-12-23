@@ -45,6 +45,7 @@ bool promoMotion = false;
 bool progressMotion = false;
 bool explainerMotion = false;
 bool dropletMotion = false;
+(string Folder, int Milestone, int Rewards)? dropletPassage = null;
 bool ladybugMotion = false;
 bool luckyMotion = false;
 bool butterflyMotion = false;
@@ -60,6 +61,7 @@ bool gardenMotion = false;
 (string Folder, string Part)? gardenDig = null;
 (string Folder, string? What, int Rewards, string Game)? chestFilm = null;
 (string File, string Game)? chestPassage = null;
+string? chestAhead = null;
 (string Folder, int Garden, int Rewards)? gardenPassage = null;
 (string Folder, int Recipe, int Rewards)? nectarPassage = null;
 bool balloonMotion = false;
@@ -306,6 +308,14 @@ for (int i = 0; i < args.Length; i++)
     {
         dropletMotion = true;
     }
+    else if (args[i] == "--droplet-passage" && i + 1 < args.Length)
+    {
+        // --droplet-passage <out dir> [milestone [rewards]]: the passage out of a milestone (1 to 5, the first when none is named), 60 frames a second at half size, with 1 to 5 made-up rewards a milestone when asked (DropletPassageFilm)
+        int Number(int at, int none) => at < args.Length && int.TryParse(args[at], out int n) ? n : none;
+        int milestone = Number(i + 2, 0), rewards = milestone > 0 ? Number(i + 3, 0) : 0;
+        dropletPassage = (Path.GetFullPath(args[i + 1]), Math.Max(1, milestone), rewards);
+        i += rewards > 0 ? 3 : milestone > 0 ? 2 : 1;
+    }
     else if (args[i] == "--ladybug-motion")
     {
         ladybugMotion = true;
@@ -371,6 +381,11 @@ for (int i = 0; i < args.Length; i++)
         // --chest-passage <out png> butterfly|flowerpop: a stage's chest opening by itself inside a passage, ten moments on one picture (ChestFilm)
         chestPassage = (Path.GetFullPath(args[i + 1]), args[i + 2]);
         i += 2;
+    }
+    else if (args[i] == "--chest-ahead" && i + 1 < args.Length)
+    {
+        // --chest-ahead garden|slingshot|nectar|droplet|ladybug|butterfly|flowerpop: whether a game's last chest asks for a picture not made before its show, which would hold a phone's frame (ChestFilm)
+        chestAhead = args[++i];
     }
     else if (args[i] == "--chest-film" && i + 1 < args.Length)
     {
@@ -632,6 +647,11 @@ if (chestPassage is (string passageFile, string passageGame))
     return 0;
 }
 
+if (chestAhead != null)
+{
+    return Fixtures.ChestAhead(content, chestAhead);
+}
+
 if (chestFilm != null)
 {
     // A mini-game's last chest, from the last stage's end to "Play again" (ChestFilm).
@@ -787,6 +807,12 @@ if (dropletMotion)
     return 0;
 }
 
+if (dropletPassage is (string dropletFolder, int dropletMilestone, int dropletRewards))
+{
+    Fixtures.DropletPassageFilm(content, dropletFolder, dropletMilestone, dropletRewards);
+    return 0;
+}
+
 if (auditLaunch) return LaunchAudit.Run(content, root, outDir);
 var shapes = new (string Name, float Width, float Height, Insets Insets)[]
 {
@@ -808,7 +834,7 @@ if (perf)
 var usedSlots = new HashSet<string>(StringComparer.Ordinal);
 var problems = new List<string>();
 var sheetImages = new List<(int Number, string Title, SKImage Image)>();
-foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
+foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
 {
     if (only != null && !only.Contains(frame.Number))
     {
@@ -904,9 +930,10 @@ namespace Bloomlings.Playtest.Preview
     {
         public bool Enabled { get; set; } = true;
 
-        public void Play(SoundCue cue)
-        {
-        }
+        public void Play(SoundCue cue) => Cues.Add(cue);
+
+        /// <summary>The cues asked for, in order: the frames check a show's sounds.</summary>
+        public List<SoundCue> Cues { get; } = new List<SoundCue>();
 
         public void PlayClear(ClearSound sound, int index)
         {

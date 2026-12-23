@@ -165,17 +165,7 @@ namespace Bloomlings.Playtest.Preview
                 DropletDropSession s = app.Droplet;
                 for (int m = 0; m < 2; m++)
                 {
-                    s.Game.AddDrops(40);
-                    while (s.Game.Points < DropletBoard.Milestones[m])
-                    {
-                        s.Game.Drip(3);
-                    }
-
-                    s.Sync(app.Now);
-                    Run(app, p, DropletDropLook.CreditedAfter + DropletDropLook.ReachedDelay + 0.5f);
-                    Expect(s.CardDue(app.Now), "milestone " + (m + 1) + "'s card");
-                    Tap(p, p.Hits.Last(h => h.Box.Width > p.U(200f)).Box);
-                    Run(app, p, 1.5f);
+                    PastMilestone(app, p, m);
                 }
 
                 Expect(s.Acknowledged == 2, "two milestones reached");

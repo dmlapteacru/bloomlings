@@ -338,6 +338,7 @@ namespace Bloomlings.Playtest.Design
         private static void Progress(IPainter p, BloomNectarRegions r, BloomNectarSession s, float now)
         {
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
+            RewardCards.Warm(p, bar);
             ProgressBarState state = BarState(s, now);
             p.Mark("ui.minigame.nectar.progress");
             ProgressBars.Draw(p, r.Bar, state, "ui.minigame.nectar.progress", (pp, k, box) =>

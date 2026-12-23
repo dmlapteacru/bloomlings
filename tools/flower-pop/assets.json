@@ -20,6 +20,24 @@
    "sha256": "368ed9f672e69b18120f8dce2e1405340ce60abf84e062238b43334b183bef10"
   },
   {
+   "source": "art/chest.png",
+   "kept": "source/chest.png",
+   "size": [
+    260,
+    211
+   ],
+   "sha256": "a69cb48d44113abb4abd0c9cedc7d5ea056c69ec666d3ead623a45d7c493c35a"
+  },
+  {
+   "source": "art/royal.png",
+   "kept": "source/royal.png",
+   "size": [
+    349,
+    295
+   ],
+   "sha256": "b81582eaa827e5df9ac52f29d7e06a4135974d9e0c30365475572fb68ad16ed2"
+  },
+  {
    "source": "art/pink.png",
    "kept": "source/pink.png",
    "size": [
@@ -198,24 +216,6 @@
     66
    ],
    "sha256": "77241c311ed25831e8cc530b7bfb274eda3c63fec252414cf6e2f025be57a14b"
-  },
-  {
-   "source": "art/chest.png",
-   "game": "Decor/flowerpop-chest.png",
-   "size": [
-    260,
-    211
-   ],
-   "sha256": "a69cb48d44113abb4abd0c9cedc7d5ea056c69ec666d3ead623a45d7c493c35a"
-  },
-  {
-   "source": "art/royal.png",
-   "game": "Decor/flowerpop-royal.png",
-   "size": [
-    349,
-    295
-   ],
-   "sha256": "b81582eaa827e5df9ac52f29d7e06a4135974d9e0c30365475572fb68ad16ed2"
   },
   {
    "source": "art/koi_a.png",

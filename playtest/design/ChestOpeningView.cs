@@ -81,12 +81,13 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// Whether a picture of the chests' openings is drawn far below its size (a chest on its bar, the coins and the games' little things
-        /// flying): a painter keeps such pictures smooth with mipmaps.
+        /// flying, the check on an opened one, the pads' flattened leaves): a painter keeps such pictures smooth with mipmaps.
         /// </summary>
         public static bool Shrinks(string name) => Small.Contains(name);
 
         private static readonly HashSet<string> Small = new HashSet<string>(
-            ChestPlan.All.SelectMany(plan => plan.Things.Select(thing => thing.Picture).Append(plan.Rig.Picture).Append(plan.Small.Picture)).Append(OwnerPictures.ChestOpening).Select(picture => PainterBase.DecorPrefix + picture), StringComparer.Ordinal);
+            ChestPlan.All.SelectMany(plan => plan.Things.Select(thing => thing.Picture).Append(plan.Rig.Picture).Append(plan.Small.Picture).Append(plan.Pad ?? plan.Small.Picture))
+                .Append(OwnerPictures.ChestOpening).Append(OwnerPictures.CheckRound).Select(picture => PainterBase.DecorPrefix + picture), StringComparer.Ordinal);
 
         /// <summary>
         /// Asks for all the opening's pictures ahead, "Play again" and the <paramref name="rewards"/> too, so the show never waits for one: every
@@ -117,6 +118,11 @@ namespace Bloomlings.Playtest.Design
         {
             IPainter p = s_warmed!;
             Pictures(p, s_plan!);
+            if (!s_plan!.Earth)
+            {
+                Shade(p);
+            }
+
             float side = p.U(ChestOpening.IconSize);
             for (int i = 0; i < s_rewards!.Count; i++)
             {
@@ -135,6 +141,7 @@ namespace Bloomlings.Playtest.Design
 
             p.HasSprite(Fx);
             p.HasSprite(DigSheet);
+            p.HasSprite(NameOf(OwnerPictures.CheckRound));
             p.HasSprite(NameOf(SkinSlices.SignFlowers.Picture));
             for (int i = 0; i < plan.Things.Count; i++)
             {
@@ -208,6 +215,18 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>
+        /// Plays the chests' sounds due at <paramref name="now"/> (<see cref="ChestEnd.Sound"/>): the last one's show asks by itself
+        /// (<see cref="Begin"/>), a page whose stages' chests open in its passage every frame of it.
+        /// </summary>
+        public static void Sounds(DesignApp app, ChestEnd end, float now)
+        {
+            while (end.Sound(now, out SoundCue cue))
+            {
+                app.Sound.Play(cue);
+            }
+        }
+
         // ---- The page's own things ----------------------------------------------------------------------------------------
 
         /// <summary>
@@ -219,10 +238,7 @@ namespace Bloomlings.Playtest.Design
         public static ChestShow Begin(IPainter p, DesignApp app, ChestEnd end, float now, Box screen, Box safe, Box chest, Box sign, Action<IPainter, Box> background, float floor = 0f)
         {
             float t = end.Since(now);
-            while (end.Sound(now, out SoundCue cue))
-            {
-                app.Sound.Play(cue);
-            }
+            Sounds(app, end, now);
 
             // The chest's box on the bar; its idle breath there dies away as the show begins.
             float size = chest.Height * (1f + ((ProgressBarLook.Scale(0, 0, -1f, p.Now) - 1f) * Math.Max(0f, 1f - (t / 0.1f))));
@@ -443,10 +459,14 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.chest_opening.ground");
             p.PushAlpha(shade.Alpha);
             Push(p, shade);
-            p.Picture("ui.minigame.chest_opening.shade", Box.FromCenter(0f, 0f, ChestOpening.FlatShadeWidth, ChestOpening.FlatShadeHeight), (w, h) => UiRaster.RoundShadow(w, h, w * 0.08f, h * 0.3f, h * 0.2f, h * 0.24f, 1f, DesignTokens.Colors.FlowerPopShadow));
+            Shade(p);
             Pop(p);
             p.PopAlpha();
         }
+
+        /// <summary>The flat shade's picture round the origin: one size on every screen, so it can be made ahead (<see cref="Warm"/>).</summary>
+        private static void Shade(IPainter p) =>
+            p.Picture("ui.minigame.chest_opening.shade", Box.FromCenter(0f, 0f, ChestOpening.FlatShadeWidth, ChestOpening.FlatShadeHeight), (w, h) => UiRaster.RoundShadow(w, h, w * 0.08f, h * 0.3f, h * 0.2f, h * 0.24f, 1f, DesignTokens.Colors.FlowerPopShadow));
 
         /// <summary>
         /// The sign: the owner's flowered plank with the title; the back of the page's panel, turning up and rocking to rest, or on a page

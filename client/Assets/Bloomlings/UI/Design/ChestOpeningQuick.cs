@@ -13,6 +13,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>When the lid flies open, when the first reward sets out, and how much faster than at a game's end the rewards come.</summary>
         public const float QuickOpenAt = 0.12f, QuickRewardAt = 0.16f, QuickPace = 1.3f;
 
+        /// <summary>When the first reward's count pops.</summary>
+        public const float QuickCountAt = QuickRewardAt + ((CountAt - RewardAt) / QuickPace);
+
         /// <summary>The pieces that hop out.</summary>
         public const int QuickPieceCount = 6;
 

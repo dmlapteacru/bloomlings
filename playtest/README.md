@@ -216,7 +216,9 @@ up (`<part>.png`); a part a run, so the three may run at once.
 the tap, `open` only after it (each a minute or two); with times (`0.64,1.16,tap+0.9`) only those moments at the phone's own pixels; with a
 number of rewards (1–5) a list of every kind instead of the game's own. `-- --chest-quick <out.png>` draws the quick opening without a
 tap, the three chests at a dozen moments; `-- --chest-passage <out> butterfly|flowerpop` a stage's chest opening by itself inside the
-passage of Butterfly Catch or Flower Pop, ten moments on one picture (`<out>.png`) or the whole passage as frames (a folder).
+passage of Butterfly Catch or Flower Pop, ten moments on one picture (`<out>.png`) or the whole passage as frames (a folder);
+`-- --chest-ahead <game>` whether a game's last chest asks for a picture not made before its show, which would hold a phone's frame
+(exit code 1).
 
 `-- --garden-passage <out dir> [garden [rewards]]` films the passage out of one of Sprig's gardens (1 to 5, the first when none is named) into the next
 (`playtest/preview/GardenPassageFilm.cs`): from the last gem's landing on "Find:" until everything rests, 60 frames a second at half size
@@ -227,6 +229,11 @@ rewards (1 to 5) every garden gives that many made-up ones.
 the next (`playtest/preview/NectarPassageFilm.cs`): from the last place showing green until everything rests, 60 frames a second at half size
 (`NNNN.png`, frame n at n / 60 s), and how long the page took to draw, frame by frame; about a minute. With a number of rewards (1 to 5)
 every recipe gives that many made-up ones.
+
+`-- --droplet-passage <out dir> [milestone [rewards]]` films the passage out of one of Droplet Drop's milestones (1 to 5, the first when none is
+named) into the next (`playtest/preview/DropletPassageFrames.cs`): from the count reaching the milestone until everything rests, 60 frames a second
+at half size (`NNNN.png`, frame n at n / 60 s), and how long the page took to draw; about a minute and a quarter. With a number of rewards (1 to 5) every
+milestone gives that many made-up ones.
 
 Slingshot+'s things have review tools of their own (`playtest/preview/SlingshotReview.cs`, `SlingshotPhysicsTiming.cs`):
 `--slingshot-lineup <out.png> [Kind,Kind]` every kind large and at the game's size in seven turns, with each form's numbers;

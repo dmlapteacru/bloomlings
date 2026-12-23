@@ -284,6 +284,15 @@ namespace Bloomlings.Client.UI.Design
         public const string DropletBubble = "bubble-droplet";
 
         /// <summary>
+        /// The passage between Droplet Drop's milestones (the owner's words of 2026-12-23, "a custom passage for each mini-game", for the drops
+        /// the second of three, "the misted glass"; <c>DropletPassage</c>), made from his own pictures by
+        /// <c>tools/droplet-drop/passage_sheets.py</c>: the greenhouse's glass misted over (it covers the page as the background does), the
+        /// sheet with the letters, the beads and the water (its cells <c>DropletPassageSheet</c>), and the big wet leaf that wipes the
+        /// glass; a plain pale glass stands in.
+        /// </summary>
+        public const string DropletPassageMistFile = "droplet-passage-mist.jpg", DropletPassage = "droplet-passage", DropletPassageLeaf = "droplet-passage-leaf";
+
+        /// <summary>
         /// Ladybug Match's pictures (the owner's of 2026-12-18, prepared by <c>tools/ladybug-match/prepare_ladybug.py</c>), in the
         /// Decor folder: the page's theatre (an opaque JPEG, <see cref="LadybugBackgroundFile"/>), the logo, a card's leaf back,
         /// cream face and the golden pair's gold face, the leaf (the leaves), a found pair's check, the running ladybug, the two
@@ -406,7 +415,7 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const string ButterflyNetHandle = "butterfly-net-handle";
 
-        /// <summary>The page's own pieces: <c>header</c>, <c>back</c>, <c>info</c>, <c>chest</c>, <c>final</c>, <c>track</c>, <c>fill</c>, <c>pill</c>, <c>stock</c>, <c>tray</c>.</summary>
+        /// <summary>The page's own pieces: <c>header</c>, <c>back</c>, <c>info</c>, <c>track</c>, <c>fill</c>, <c>pill</c>, <c>stock</c>, <c>tray</c>.</summary>
         public static string ButterflyUi(string piece) => ButterflyPrefix + piece;
 
         /// <summary>The slot of one of Butterfly Catch's interface pictures (<see cref="ButterflyUi"/>), else null.</summary>
@@ -422,8 +431,6 @@ namespace Bloomlings.Client.UI.Design
                 case "header": return "ui.minigame.butterfly.header";
                 case "back":
                 case "info": return "ui.minigame.butterfly.button";
-                case "chest":
-                case "final": return "ui.minigame.butterfly.chest";
                 case "track":
                 case "fill": return "ui.minigame.butterfly.bar";
                 case "pill": return "ui.minigame.butterfly.pill";
@@ -610,7 +617,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The page's own pieces: <c>pad</c>, <c>ring</c>, <c>arrow</c>, <c>drop</c>, <c>can</c>, <c>petal</c>, <c>pill</c>,
-        /// <c>title</c>, <c>track</c>, <c>fill</c>, <c>chest</c>, <c>royal</c>, <c>koi-a</c>, <c>koi-b</c>.
+        /// <c>title</c>, <c>track</c>, <c>fill</c>, <c>koi-a</c>, <c>koi-b</c>.
         /// </summary>
         public static string FlowerPopUi(string piece) => FlowerPopPrefix + piece;
 
@@ -641,8 +648,6 @@ namespace Bloomlings.Client.UI.Design
                 case "title": return "ui.minigame.flowerpop.title";
                 case "track":
                 case "fill": return "ui.minigame.flowerpop.bar";
-                case "chest":
-                case "royal": return "ui.minigame.flowerpop.chest";
                 case "koi-a":
                 case "koi-b": return "ui.minigame.flowerpop.koi";
                 default: return null;
@@ -932,6 +937,9 @@ namespace Bloomlings.Client.UI.Design
             DropletPot => "ui.minigame.droplet.pot",
             DropletPlank => "ui.minigame.droplet.plank",
             DropletBubble => "ui.home.bubble.droplet",
+            DropletPassageMistFile => "ui.minigame.droplet.passage",
+            DropletPassage => "ui.minigame.droplet.passage",
+            DropletPassageLeaf => "ui.minigame.droplet.passage.leaf",
             LadybugBackground => "ui.minigame.ladybug.ground",
             LadybugLogo => "ui.minigame.ladybug.logo",
             LadybugCardBack => "ui.minigame.ladybug.card",

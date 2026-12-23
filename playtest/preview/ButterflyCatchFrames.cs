@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Playtest.Design;
@@ -188,6 +189,7 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotStage given = s.Game.Meadows[0].Reward;
                 Run(app, p, ButterflyCatchLook.PanTo - 0.3f - (s.Clock - s.PassageAt));
                 Expect(given.Contents.All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))) && p.Slots.Contains("ui.minigame.chest_opening.reward"), "the meadow's chest open over what it gives, before the pan ends");
+                Expect(((Silence)app.Sound).Cues.TakeLast(2).SequenceEqual(new[] { SoundCue.Key, SoundCue.Clear }), "its lid and its count sound once");
                 int nets = s.Game.Nets;
                 Run(app, p, ButterflyCatchLook.PassageSeconds);
                 Expect(!s.Busy(s.Clock) && s.Game.Nets == nets && s.Game.Butterflies == 6, "playable at once, no net spent");
