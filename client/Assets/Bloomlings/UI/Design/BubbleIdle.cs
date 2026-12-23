@@ -88,11 +88,17 @@ namespace Bloomlings.Client.UI.Design
         }
     }
 
-    /// <summary>How a move runs over its time: <see cref="Bump"/> goes out and comes back, softly at both ends; <see cref="Swing"/> goes to one side and the other, dying away.</summary>
+    /// <summary>
+    /// How a move runs over its time: <see cref="Bump"/> goes out and comes back, softly at both ends; <see cref="Swing"/> goes to one side
+    /// and the other, dying away; <see cref="Hold"/> goes out, stays there and comes back; <see cref="Round"/> goes one way only (for a whole
+    /// turn, which ends as it began).
+    /// </summary>
     public enum BubbleWave
     {
         Bump,
         Swing,
+        Hold,
+        Round,
     }
 
     /// <summary>
@@ -199,7 +205,10 @@ namespace Bloomlings.Client.UI.Design
         public static BubbleLight Drop(float x, float y, float toY, float size, float start, float length) => new BubbleLight(BubbleLightKind.Drop, null, null, x, y, toY, size, start, length);
     }
 
-    /// <summary>A bubble's act: its small moves and its lights, all over within <see cref="Seconds"/>.</summary>
+    /// <summary>
+    /// A bubble's act: its small moves and its lights, all over within <see cref="Seconds"/>. The whole picture turns and grows about
+    /// (<see cref="PivotX"/>, <see cref="PivotY"/>), in tenths of it: its foot's middle unless <see cref="About"/> says otherwise.
+    /// </summary>
     public sealed class BubbleAct
     {
         public BubbleAct(string? picture, BubbleMove[] moves, params BubbleLight[] lights)
@@ -225,6 +234,18 @@ namespace Bloomlings.Client.UI.Design
         public IReadOnlyList<BubbleLight> Lights { get; }
 
         public float Seconds { get; }
+
+        public float PivotX { get; private set; } = 5f;
+
+        public float PivotY { get; private set; } = 10f;
+
+        /// <summary>The act with the whole picture turning about another point (tenths of it).</summary>
+        public BubbleAct About(float x, float y)
+        {
+            PivotX = x;
+            PivotY = y;
+            return this;
+        }
     }
 
     /// <summary>Where a part (or the whole picture) is at a moment: its turn in degrees, its growth across and up, its shift in shares of the picture.</summary>
@@ -257,8 +278,9 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// The idle life of Home's bubbles (the owner's word of 2026-12-23: "work on the idle animations of all the bubbles; super small, just
     /// catching the eye a little; Heart Week's chest, say: a glint over the heart and the wings flap once, and that is all; and so from
-    /// time to time"). Every bubble has one act of its own, about a second long: a part of its picture moves a little
-    /// (<see cref="BubbleIdleSheet"/>) or a light runs over it, then it rests. The bubbles take turns (<see cref="Since"/>), so about one
+    /// time to time"; then: "a touch more animation, and not all of them should glint; some individuality"). Every bubble has one act of its
+    /// own, a second or so long, in the character of what it shows: the picture and its parts (<see cref="BubbleIdleSheet"/>) make one
+    /// gesture, then it rests. Only the Heart Week heart, the pirate's gold and the candles shine. The bubbles take turns (<see cref="Since"/>), so about one
     /// moves at a time and never two neighbours one after the other. Pure functions of the seconds since Home was shown.
     /// </summary>
     public static class BubbleIdle
@@ -267,13 +289,13 @@ namespace Bloomlings.Client.UI.Design
         public const float FirstAfter = 1.2f;
 
         /// <summary>From one bubble's act to the next one's, and the shortest a bubble rests between two of its own (with few bubbles on Home).</summary>
-        public const float Step = 0.95f, LeastCycle = 9f;
+        public const float Step = 0.85f, LeastCycle = 8f;
 
         /// <summary>A bubble that calls (a reward waits in it) plays its act this often, with a small hop.</summary>
         public const float CallEvery = 6f;
 
         /// <summary>The small hop of a bubble that calls: its height (a share of the picture's) and its time.</summary>
-        public const float CallHop = 0.05f, CallHopSeconds = 0.42f;
+        public const float CallHop = 0.06f, CallHopSeconds = 0.42f;
 
         /// <summary>How long until a bubble's act comes round again with <paramref name="count"/> bubbles on Home.</summary>
         public static float Cycle(int count) => Math.Max(LeastCycle, count * Step);
@@ -351,6 +373,17 @@ namespace Bloomlings.Client.UI.Design
                 return 0f;
             }
 
+            if (wave == BubbleWave.Round)
+            {
+                return u * u * (3f - (2f * u)) * times;
+            }
+
+            if (wave == BubbleWave.Hold)
+            {
+                float k = Math.Min(1f, Math.Min(u, 1f - u) / 0.22f);
+                return k * k * (3f - (2f * k));
+            }
+
             float s = (float)Math.Sin(u * Math.PI * times * (wave == BubbleWave.Swing ? 2 : 1));
             if (wave == BubbleWave.Bump)
             {
@@ -425,8 +458,13 @@ namespace Bloomlings.Client.UI.Design
         private static BubbleMove Bump(string? part, float start, float length, int times = 1, float turn = 0f, float wide = 0f, float high = 0f, float right = 0f, float down = 0f) =>
             new BubbleMove(part, BubbleWave.Bump, start, length, times, turn, wide, high, right, down);
 
-        private static BubbleMove Swing(string? part, float start, float length, int times, float turn) =>
-            new BubbleMove(part, BubbleWave.Swing, start, length, times, turn);
+        private static BubbleMove Swing(string? part, float start, float length, int times, float turn = 0f, float right = 0f) =>
+            new BubbleMove(part, BubbleWave.Swing, start, length, times, turn, right: right);
+
+        private static BubbleMove Hold(string? part, float start, float length, float wide = 0f, float high = 0f) =>
+            new BubbleMove(part, BubbleWave.Hold, start, length, 1, wide: wide, high: high);
+
+        private static BubbleMove Round(string? part, float start, float length) => new BubbleMove(part, BubbleWave.Round, start, length, 1, 360f);
 
         private static BubbleMove[] Moves(params BubbleMove[] moves) => moves;
 
@@ -436,134 +474,149 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Every bubble's act.</summary>
         public static readonly BubbleAct[] Acts =
         {
-            // A glint over the heart, and the wings flap once (the owner's own example).
+            // A glint over the heart, and one good flap of the wings lifts the chest (the owner's own example).
             new BubbleAct(
                 "bubble-heartweek",
                 Moves(
-                    Bump("wing left", 0.4f, 0.34f, 1, turn: 13f), Bump("wing right", 0.4f, 0.34f, 1, turn: -13f),
-                    Bump("wing left", 0.7f, 0.34f, 1, turn: -5f), Bump("wing right", 0.7f, 0.34f, 1, turn: 5f)),
+                    Bump("wing left", 0.4f, 0.4f, turn: 21f), Bump("wing right", 0.4f, 0.4f, turn: -21f),
+                    Bump("wing left", 0.74f, 0.42f, turn: -8f), Bump("wing right", 0.74f, 0.42f, turn: 8f),
+                    Bump(null, 0.56f, 0.5f, down: -0.045f), Bump(null, 1.02f, 0.24f, wide: 0.02f, high: -0.03f)),
                 BubbleLight.Glint("heart", 0f, 0.6f)),
 
-            // The ticket's heart beats once, its little wings flutter.
+            // The heart beats twice, then the ticket flutters up on its little wings.
             new BubbleAct(
                 "bubble-bloompass",
                 Moves(
-                    Bump("heart", 0f, 0.4f, 1, wide: 0.06f, high: 0.06f),
-                    Bump("wing left", 0.2f, 0.6f, 2, turn: 13f), Bump("wing right", 0.2f, 0.6f, 2, turn: -13f))),
+                    Bump("heart", 0f, 0.3f, wide: 0.1f, high: 0.1f), Bump("heart", 0.26f, 0.34f, wide: 0.07f, high: 0.07f),
+                    Bump("wing left", 0.5f, 0.9f, 4, turn: 17f), Bump("wing right", 0.5f, 0.9f, 4, turn: -17f),
+                    Bump(null, 0.5f, 1f, down: -0.09f), Swing(null, 0.55f, 0.95f, 1, 4f))).About(5f, 5f),
 
-            // The band gives under the acorn and tosses it up a little.
+            // The band goes down under the acorn and tosses it: a somersault, caught again.
             new BubbleAct(
                 "bubble-slingshot",
                 Moves(
-                    Bump("acorn", 0f, 0.36f, 1, down: 0.018f), Bump("acorn", 0.28f, 0.42f, 1, down: -0.06f),
-                    Bump("acorn", 0.68f, 0.24f, 1, down: -0.014f), Swing("acorn", 0.3f, 0.7f, 1, -11f))),
+                    Bump("acorn", 0f, 0.46f, down: 0.035f), Bump("acorn", 0.34f, 0.66f, down: -0.17f), Round("acorn", 0.38f, 0.58f),
+                    Bump("acorn", 0.96f, 0.3f, down: 0.025f), Swing(null, 0.32f, 0.9f, 2, 3f))),
 
-            // The sprout stretches up and sways.
+            // The sprout ducks down and springs out of its bed, swaying.
             new BubbleAct(
                 "bubble-garden",
-                Moves(Bump("sprout", 0f, 0.45f, 1, wide: -0.03f, high: 0.08f), Swing("sprout", 0.2f, 0.95f, 2, 8f))),
+                Moves(
+                    Bump("sprout", 0f, 0.46f, wide: 0.09f, high: -0.24f), Bump("sprout", 0.36f, 0.44f, wide: -0.06f, high: 0.17f),
+                    Swing("sprout", 0.5f, 1f, 2, 13f))),
 
-            // The nectar's own stars twinkle one after another, two bubbles rise in it.
+            // The round jar rocks on its bottom, and bubbles rise in it.
             new BubbleAct(
                 "bubble-nectar",
-                Moves(),
-                BubbleLight.Star(4.4f, 6.85f, 0.2f, 0f), BubbleLight.Star(7.1f, 6.45f, 0.17f, 0.24f), BubbleLight.Star(4.33f, 5.3f, 0.13f, 0.5f),
-                BubbleLight.Bead(5.6f, 7.9f, 5.5f, 0.042f, 0.1f, 0.9f), BubbleLight.Bead(6.3f, 7.3f, 5.3f, 0.03f, 0.35f, 0.8f)),
+                Moves(Swing(null, 0f, 1.5f, 3, 7.5f)),
+                BubbleLight.Bead(5.6f, 8f, 5.4f, 0.05f, 0.15f, 0.95f), BubbleLight.Bead(6.5f, 7.6f, 5.3f, 0.036f, 0.4f, 0.85f),
+                BubbleLight.Bead(4.6f, 7.7f, 5.2f, 0.04f, 0.6f, 0.9f)),
 
-            // The drop draws out, as if to fall, and springs back.
+            // The drop bounces on the earth like a ball, twice.
             new BubbleAct(
                 "bubble-droplet",
                 Moves(
-                    Bump("drop", 0f, 0.56f, 1, wide: -0.06f, high: 0.1f), Bump("drop", 0.42f, 0.34f, 1, wide: 0.05f, high: -0.07f),
-                    Bump("drop", 0.7f, 0.28f, 1, wide: -0.02f, high: 0.03f))),
+                    Bump("drop", 0f, 0.36f, wide: -0.05f, high: 0.07f, down: -0.03f), Bump("drop", 0.26f, 0.34f, wide: 0.17f, high: -0.2f, down: 0.07f),
+                    Bump("drop", 0.5f, 0.44f, wide: -0.06f, high: 0.07f, down: -0.08f), Bump("drop", 0.86f, 0.26f, wide: 0.1f, high: -0.12f, down: 0.04f),
+                    Bump("drop", 1.06f, 0.28f, high: 0.03f, down: -0.025f))),
 
-            // Its clear wings buzz.
+            // The ladybug's wings buzz, and it hangs in the air, darting from side to side.
             new BubbleAct(
                 "bubble-ladybug",
-                Moves(Bump("wing left", 0f, 0.75f, 4, turn: 13f), Bump("wing right", 0f, 0.75f, 4, turn: -13f))),
+                Moves(
+                    Bump("wing left", 0f, 1.3f, 7, turn: 17f), Bump("wing right", 0f, 1.3f, 7, turn: -17f),
+                    Bump(null, 0.1f, 1.2f, down: -0.05f), Swing(null, 0.15f, 1.1f, 2, 3f, 0.035f))).About(6f, 7f),
 
-            // Both butterflies close and open their wings, one after the other.
+            // The butterflies stir: the blue one beats fast and hops off first, the orange one after it, slowly.
             new BubbleAct(
                 "bubble-butterfly",
                 Moves(
-                    Bump("orange left", 0f, 0.8f, 2, wide: -0.26f), Bump("orange right", 0f, 0.8f, 2, wide: -0.26f),
-                    Bump("blue left", 0.34f, 0.66f, 2, wide: -0.34f), Bump("blue right", 0.34f, 0.66f, 2, wide: -0.34f))),
+                    Bump("blue left", 0f, 0.75f, 4, wide: -0.42f), Bump("blue right", 0f, 0.75f, 4, wide: -0.42f),
+                    Bump("blue left", 0.05f, 0.75f, down: -0.05f), Bump("blue right", 0.05f, 0.75f, down: -0.05f), Bump("blue body", 0.05f, 0.75f, down: -0.05f),
+                    Bump("orange left", 0.5f, 1f, 2, wide: -0.42f), Bump("orange right", 0.5f, 1f, 2, wide: -0.42f),
+                    Bump("orange left", 0.6f, 0.95f, down: -0.035f), Bump("orange right", 0.6f, 0.95f, down: -0.035f), Bump("orange body", 0.6f, 0.95f, down: -0.035f))),
 
-            // The can tips, two drops fall, the flower's middle swells.
+            // The can waters, and the flower's middle swells with it.
             new BubbleAct(
                 "bubble-flowerpop",
-                Moves(Bump("can", 0f, 0.95f, 1, turn: -8f), Bump("core", 0.72f, 0.42f, 1, wide: 0.07f, high: 0.07f)),
-                BubbleLight.Drop(3.75f, 7.75f, 9.1f, 0.05f, 0.34f, 0.36f), BubbleLight.Drop(4.15f, 7.95f, 9.2f, 0.042f, 0.5f, 0.34f)),
+                Moves(Bump("can", 0f, 1.1f, turn: -13f), Bump("core", 0.8f, 0.36f, wide: 0.13f, high: 0.13f), Bump("core", 1.12f, 0.3f, wide: 0.05f, high: 0.05f)),
+                BubbleLight.Drop(3.45f, 7.9f, 9.2f, 0.058f, 0.32f, 0.34f), BubbleLight.Drop(3.9f, 8.2f, 9.4f, 0.048f, 0.46f, 0.34f),
+                BubbleLight.Drop(3.55f, 8f, 9.3f, 0.052f, 0.62f, 0.34f)),
 
-            // The set's sprout sways, a glint crosses its screen.
+            // The set shakes its head: no ads. Its sprout whips after it.
             new BubbleAct(
                 "bubble-noads",
-                Moves(Swing("sprout", 0f, 1f, 2, 11f)),
-                BubbleLight.Glint("screen", 0.3f, 0.65f)),
+                Moves(Swing(null, 0f, 1.05f, 3, 2.5f, 0.06f), Swing("sprout", 0.07f, 1.25f, 3, -20f))),
 
-            // The lotus opens a little with a sparkle on its middle, then the bow puffs.
+            // Something in the present wants out: it trembles, then the lotus pops up and the bow puffs.
             new BubbleAct(
                 "bubble-daily",
-                Moves(Bump("lotus", 0f, 0.55f, 1, wide: 0.045f, high: 0.055f), Bump("bow", 0.5f, 0.42f, 1, wide: 0.05f, high: 0.05f)),
-                BubbleLight.Star(6.6f, 3.35f, 0.26f, 0.2f, 0.55f)),
+                Moves(
+                    Swing(null, 0f, 0.7f, 5, 3.6f), Bump(null, 0.5f, 0.3f, wide: 0.03f, high: -0.05f), Bump(null, 0.72f, 0.36f, high: 0.03f, down: -0.035f),
+                    Bump("lotus", 0.66f, 0.55f, wide: 0.1f, high: 0.15f), Bump("bow", 0.76f, 0.46f, wide: 0.1f, high: 0.1f))),
 
-            // Drop waves the coin, which glints.
+            // Drop waves the coin at the player, wide.
             new BubbleAct(
                 "bubble-offer-bloom-chest",
-                Moves(Swing("hand", 0f, 1f, 2, -9f)),
-                BubbleLight.Glint("coin", 0.3f, 0.6f, "hand")),
+                Moves(Swing("hand", 0f, 1.4f, 3, -19f), Swing(null, 0f, 1.2f, 1, -2f))),
 
-            // The snail's eyes on their stalks wiggle, the coin glints.
+            // The snail pulls its eyes in, waits, and out they pop.
             new BubbleAct(
                 "bubble-lucky",
-                Moves(Swing("stalk left", 0f, 0.9f, 2, -14f), Swing("stalk right", 0.08f, 0.9f, 2, 14f)),
-                BubbleLight.Glint("coin", 0.45f, 0.6f)),
+                Moves(
+                    Hold("stalk left", 0f, 0.85f, wide: -0.1f, high: -0.6f), Hold("stalk right", 0.06f, 0.85f, wide: -0.1f, high: -0.6f),
+                    Bump("stalk left", 0.8f, 0.3f, high: 0.2f), Bump("stalk right", 0.86f, 0.3f, high: 0.2f),
+                    Swing("stalk left", 0.9f, 0.7f, 2, -15f), Swing("stalk right", 0.94f, 0.7f, 2, 15f))),
 
-            // The candles glow up, a sparkle on each glass, the roses stir.
+            // The calm one: the candles flicker, the roses stir.
             new BubbleAct(
                 "bubble-rooftop",
-                Moves(Swing("roses", 0f, 1.1f, 2, 5f)),
-                BubbleLight.Glow(4.35f, 3.3f, 0.3f, 0f, 1.1f), BubbleLight.Glow(5.65f, 3.3f, 0.3f, 0.1f, 1.1f),
-                BubbleLight.Star(3.6f, 2.35f, 0.16f, 0.25f), BubbleLight.Star(6.38f, 2.35f, 0.16f, 0.5f)),
+                Moves(Swing("roses", 0.1f, 1.5f, 2, 10f)),
+                BubbleLight.Glow(4.35f, 3.3f, 0.36f, 0f, 0.8f), BubbleLight.Glow(5.65f, 3.3f, 0.36f, 0.22f, 0.8f),
+                BubbleLight.Glow(4.35f, 3.3f, 0.3f, 0.74f, 0.7f), BubbleLight.Glow(5.65f, 3.3f, 0.32f, 0.95f, 0.65f)),
 
-            // The pirate's scarf flutters, his gold twinkles.
+            // The pirate rolls as on a ship, his scarf in the wind, his gold twinkling once.
             new BubbleAct(
                 "bubble-treasure",
-                Moves(Swing("scarf", 0f, 1f, 2, 13f)),
-                BubbleLight.Star(4.1f, 6.35f, 0.2f, 0.15f), BubbleLight.Star(6.9f, 6.65f, 0.16f, 0.42f)),
+                Moves(Swing(null, 0f, 1.6f, 1, 7f), Swing("scarf", 0f, 1.4f, 4, 19f)),
+                BubbleLight.Star(4.1f, 6.35f, 0.22f, 0.5f)),
 
-            // The flag waves, the snail's eyes follow.
+            // The snail draws back and dashes ahead; the flag flies, its eyes lag behind.
             new BubbleAct(
                 "bubble-gardenrace",
-                Moves(Swing("flag", 0f, 1.05f, 2, 11f), Swing("stalk left", 0.12f, 0.9f, 2, -9f), Swing("stalk right", 0.18f, 0.9f, 2, 9f))),
+                Moves(
+                    Bump(null, 0f, 0.5f, turn: 2f, wide: -0.03f, right: -0.035f), Bump(null, 0.36f, 0.85f, turn: -4.5f, wide: 0.03f, right: 0.075f),
+                    Swing("flag", 0.3f, 1.2f, 4, 16f), Bump("stalk left", 0.36f, 0.5f, turn: -20f), Bump("stalk right", 0.4f, 0.5f, turn: -20f),
+                    Swing("stalk left", 0.84f, 0.6f, 2, 11f), Swing("stalk right", 0.88f, 0.6f, 2, 11f))),
 
-            // The balloon rises a little and comes down, its basket swinging.
+            // The balloon floats up slowly and comes down, its basket swinging under it.
             new BubbleAct(
                 "bubble-balloonbattle",
-                Moves(Bump(null, 0f, 1.25f, 1, down: -0.035f), Swing("basket", 0.1f, 1.15f, 2, 6f))),
+                Moves(Bump(null, 0f, 1.65f, down: -0.09f), Swing(null, 0f, 1.65f, 1, 3f, 0.03f), Swing("basket", 0.12f, 1.5f, 2, 11f))),
 
-            // The hen's comb shakes, the egg glints.
+            // The hen pecks twice, her comb shaking after.
             new BubbleAct(
                 "bubble-easter",
-                Moves(Swing("comb", 0f, 0.8f, 2, 10f)),
-                BubbleLight.Glint("egg", 0.3f, 0.65f)),
+                Moves(
+                    Bump(null, 0f, 0.36f, turn: 8f), Bump(null, 0.34f, 0.36f, turn: 8f), Swing("comb", 0.1f, 1.1f, 4, 17f),
+                    Bump(null, 0.72f, 0.36f, turn: -3f))),
 
-            // The pennant on the tent flutters.
+            // A gust of wind: the pennant flutters fast, the tent leans into it.
             new BubbleAct(
                 "bubble-summer-fest",
-                Moves(Bump("flag", 0f, 1f, 3, wide: -0.2f), Swing("flag", 0f, 1f, 2, 12f))),
+                Moves(
+                    Bump("flag", 0f, 1.4f, 5, wide: -0.32f), Swing("flag", 0f, 1.4f, 3, 20f), Bump(null, 0.05f, 0.6f, turn: 2.5f, high: -0.02f),
+                    Bump(null, 0.6f, 0.5f, turn: -1.2f, high: 0.015f))),
 
-            // The shirt sways on its hanger, the paint sparkles.
-            new BubbleAct(
-                "bubble-looks",
-                Moves(Swing(null, 0f, 0.95f, 2, 3.5f)),
-                BubbleLight.Star(8.95f, 2.3f, 0.2f, 0.3f)),
+            // The shirt swings by its collar.
+            new BubbleAct("bubble-looks", Moves(Swing(null, 0f, 1.5f, 2, 9f))).About(4f, 0.8f),
 
-            // The little sun rises over the board, a glint runs over its tiles.
+            // Good morning: the board crouches and jumps, and its little sun shoots up.
             new BubbleAct(
                 "promo-challenge-board",
-                Moves(Bump("sun", 0f, 0.55f, 1, wide: 0.09f, high: 0.14f)),
-                BubbleLight.Glint("board", 0.25f, 0.75f)),
+                Moves(
+                    Bump(null, 0f, 0.34f, wide: 0.025f, high: -0.05f), Bump(null, 0.28f, 0.46f, down: -0.075f), Bump(null, 0.68f, 0.28f, wide: 0.02f, high: -0.04f),
+                    Bump("sun", 0.32f, 0.56f, wide: 0.12f, high: 0.36f), Bump("sun", 0.84f, 0.32f, wide: 0.03f, high: 0.1f))),
         };
 
         private static readonly Dictionary<string, BubbleAct> ByPicture = ActsByPicture();

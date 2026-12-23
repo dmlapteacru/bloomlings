@@ -1953,36 +1953,41 @@ The kit's `HeroLoading`, the playtest's `HeroLoadingPainter` and `LoadingTurn`; 
 all. And so from time to time." The kit's `BubbleIdle` (acts, turns, poses), `BubbleIdleSheet` (cells), the playtest's
 `BubbleIdles`; slot `ui.home.bubble.idle`.
 
-- **Turns**: the first act 1.2 s after Home shows, then one bubble's every 0.95 s in an order that skips over neighbours; a bubble's
-  own act again after 9 s (more with over nine bubbles). At most two move at once. A bubble with a reward waiting: every 6 s, with a
-  hop of 5 % of its height. Otherwise every bubble is still.
-- **Size**: a part turns by at most 15°, a whole picture lifts by at most 5 %, each act is over within 1.3 s and starts and ends
-  exactly at rest.
+Then, the same day: "a touch more animation, slightly; and not all of them should glint; a little individuality." So each bubble makes
+one gesture in the character of what it shows, with its whole picture as well as its parts, and only three shine.
 
-| Bubble | Act |
+- **Turns**: the first act 1.2 s after Home shows, then one bubble's every 0.85 s in an order that skips over neighbours; a bubble's
+  own act again after 8 s (more with over nine bubbles). At most two move at once. A bubble with a reward waiting: every 6 s, with a
+  hop of 6 % of its height. Otherwise every bubble is still.
+- **Size**: a part turns by at most 21° (but for the acorn's somersault), a whole picture by at most 9° and shifts by at most 10 %; each
+  act is over within 1.7 s and starts and ends exactly at rest.
+- **Light**: only Heart Week's heart (a glint), the pirate's gold (one sparkle) and the dinner's candles. A new bubble gets a gesture,
+  not a glint, and no gesture twice (`BubbleIdleTests`).
+
+| Bubble | Gesture |
 |---|---|
-| Heart Week | a glint over the heart, the wings flap once |
-| Slingshot | the band gives, the acorn hops and settles |
-| Garden | the sprout stretches and sways |
-| Nectar | three stars twinkle in turn, two small bubbles rise |
-| Drops | the drop draws out and springs back |
-| Ladybug | the clear wings buzz |
-| Butterflies | both fold their wings twice, the blue one a moment later |
-| Flowers | the can tips, two drops fall, the flower's middle swells |
-| Earth Day | the globe hops a little and turns once round |
-| Daily Challenge | the sun swells, a glint crosses the tiles |
-| No Ads | the sprout sways, a glint crosses the screen |
-| Daily Reward | the lotus opens a little with a sparkle, the bow puffs |
-| Offer | Drop waves the coin, the coin glints |
-| Mushrooms | the snail's eyes wiggle, the coin glints |
-| Rooftop | the candles glow, a sparkle on each glass, the roses stir |
-| Treasure | the scarf flutters, the gold twinkles |
-| Bloom Pass | the heart beats once, the little wings flutter |
-| Garden Race | the flag waves, the snail's eyes follow |
-| Balloon Battle | the balloon rises a little, the basket swings |
-| Easter | the hen's comb shakes, the egg glints |
-| Summer Fest | the pennant flutters |
-| Looks | the shirt sways a little, the brush's paint sparkles |
+| Heart Week | a glint over the heart, one good flap of the wings lifts the chest |
+| Slingshot | the band goes down and tosses the acorn: a somersault, caught again |
+| Garden | the sprout ducks down and springs out, swaying |
+| Nectar | the round jar rocks on its bottom, bubbles rise in it |
+| Drops | the drop bounces on the earth like a ball |
+| Ladybug | the wings buzz, it hangs in the air and darts from side to side |
+| Butterflies | the blue one beats fast and hops off first, the orange one after it, slowly |
+| Flowers | the can waters, three drops, the flower's middle swells |
+| Earth Day | the globe hops and turns once round |
+| Daily Challenge | the board crouches and jumps, its little sun shoots up |
+| No Ads | the set shakes its head: no; its sprout whips after |
+| Daily Reward | the present trembles, the lotus pops up, the bow puffs |
+| Offer | Drop waves the coin wide |
+| Mushrooms | the snail pulls its eyes in, waits, and out they pop |
+| Rooftop | the calm one: the candles flicker, the roses stir |
+| Treasure | the pirate rolls as on a ship, his scarf in the wind, his gold twinkles once |
+| Bloom Pass | the heart beats twice, the ticket flutters up on its wings |
+| Garden Race | the snail draws back and dashes ahead, the flag flying, its eyes lagging behind |
+| Balloon Battle | the balloon floats up slowly, the basket swinging under it |
+| Easter | the hen pecks twice, her comb shaking |
+| Summer Fest | a gust: the pennant flutters fast, the tent leans |
+| Looks | the shirt swings by its collar |
 
 ## Popup redesign — implementation 2026-10-14
 

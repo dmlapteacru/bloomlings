@@ -87,7 +87,7 @@ namespace Bloomlings.Client.UI.Design
         public const float GlobeCrouch = 0.12f, GlobeLand = 0.66f, GlobeSettle = 0.8f;
 
         /// <summary>The hop's height and the rebound's (shares of the picture's height), the squash's depth.</summary>
-        public const float GlobeHop = 0.08f, GlobeRebound = 0.018f, GlobeSquash = 0.06f;
+        public const float GlobeHop = 0.12f, GlobeRebound = 0.018f, GlobeSquash = 0.06f;
 
         /// <summary>
         /// The globe's act <paramref name="t"/> seconds into it, played in its turn among the bubbles (<see cref="BubbleIdle.Since"/>):

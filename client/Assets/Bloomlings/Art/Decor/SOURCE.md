@@ -964,4 +964,4 @@ themselves stay as they are.
 
 | File | What | Source | Size | SHA-256 |
 |---|---|---|---|---|
-| `bubble-idle.png` | 19 of Home's bubble pictures without their moving parts, the parts and the glints' masks, three lights; its cells in the kit's `BubbleIdleSheet` | `bubble-*.png` of this folder and `promo-challenge-board.png` (the list is the tool's `PICTURES`) | 1515 × 1139 | `09281ec9ad27650afc65f4890f9fd93639316eab97a82d6ad308c9f7b7aa4b38` |
+| `bubble-idle.png` | 19 of Home's bubble pictures without their moving parts, the parts and the glint's mask, three lights; its cells in the kit's `BubbleIdleSheet` | `bubble-*.png` of this folder and `promo-challenge-board.png` (the list is the tool's `PICTURES`) | 1493 × 1097 | `8d33409915b8c9253d778ca0f58e6c457e8fd48d8b516319fff1159cd1c5ccee` |

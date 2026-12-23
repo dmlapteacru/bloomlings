@@ -44,7 +44,7 @@ namespace Bloomlings.Playtest.Design
             bool moved = !all.AtRest;
             if (moved)
             {
-                Push(p, all, box.CenterX, box.Bottom, 0f, box.Width, box.Height);
+                Push(p, all, box.Left + (act.PivotX / 10f * box.Width), box.Top + (act.PivotY / 10f * box.Height), 0f, box.Width, box.Height);
             }
 
             if (rig == null)

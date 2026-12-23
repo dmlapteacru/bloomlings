@@ -394,13 +394,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   832–838, `--loading-motion`. Unity keeps the lotus (next note) until it is ported.
 - The idle acts of Home's bubbles (the owner's word of 2026-12-23: "work on the idle animations of all the bubbles; super small,
   just catching the eye a little; Heart Week's chest, say: a glint over the heart and the wings flap once, and that is all; and so
-  from time to time"; look.md §6.29): in the full playtest every bubble has one tiny act of its own, about a second long (the kit's
-  `BubbleIdle.Acts`: a part of its picture moves a little, a glint or a sparkle passes), then rests; the bubbles take turns, one act
-  about every 0.95 s, a bubble's own again after 9 s or more (`BubbleIdle.Since`), never neighbours in a row. A bubble with a reward
+  from time to time"; then, the same day: "a touch more animation, slightly; and not all of them should glint; a little individuality";
+  look.md §6.29): in the full playtest every bubble has one small gesture of its own in the character of what it shows, 1–1.7 s long
+  (the kit's `BubbleIdle.Acts`: the TV shakes its head, the acorn somersaults, the snail pulls its eyes in, the hen pecks), its whole
+  picture and its parts together, no two alike, and only Heart Week's heart, the pirate's gold and the dinner's candles shine; then it
+  rests; the bubbles take turns, one act about every 0.85 s, a bubble's own again after 8 s or more (`BubbleIdle.Since`), never
+  neighbours in a row. A bubble with a reward
   waiting plays every 6 s with a small hop (No Ads and the offer as the rest). The constant bob and the calling wiggle are gone, and
-  Earth Day's globe hops half as high. The moving parts are cut from the owner's pictures into one sheet (`Decor/bubble-idle.png`,
+  Earth Day's globe hops a little lower than it did. The moving parts are cut from the owner's pictures into one sheet (`Decor/bubble-idle.png`,
   `BubbleIdleSheet`, `tools/home-bubbles/bubble_sheet.py`, its README), drawn at rest too by the playtest's `BubbleIdles`; a new
-  bubble needs its parts there and its act, until then it nods. Preview frames 840–845, `--bubbles-motion`; `BubbleIdleTests`.
+  bubble needs its parts there and its act, until then it nods. Preview frames 840–845, `--bubbles-motion [board|home]`; `BubbleIdleTests`.
   Unity is not ported.
 - The lotus loader and the lotus iris (spec 005 FR-039, the owner's choice of 2026-10-06; recipe in
   `contracts/look.md` §6.13): the splash is the logo and the lotus on the parchment with a ring of petals filling as the

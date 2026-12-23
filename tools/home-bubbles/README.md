@@ -13,4 +13,4 @@ A few seconds; needs Python 3 with numpy, OpenCV and Pillow. It prints how far t
 - The moves themselves (when, how far, how long) are the kit's `BubbleIdle.Acts`; the turns are `BubbleIdle.Since`.
 - **A new bubble**: add its parts here (or none), run the tool, add its act to `BubbleIdle.Acts`; until then it nods. After a picture
   was changed run the tool again and update the sheet's hash in `Art/Decor/SOURCE.md`.
-- To look at them: `dotnet run --project playtest/preview -- --bubbles-motion`, or frames 840–845.
+- To look at them: `dotnet run --project playtest/preview -- --bubbles-motion board` (or `home`), or frames 840–845.

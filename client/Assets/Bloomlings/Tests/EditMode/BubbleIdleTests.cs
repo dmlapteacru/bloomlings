@@ -8,7 +8,8 @@ namespace Bloomlings.Client.Tests
 {
     /// <summary>
     /// The idle acts of Home's bubbles (the owner's word of 2026-12-23: "super small, just catching the eye a little ... and so from time to
-    /// time"): each its own, tiny, over in about a second, at rest before and after, and the bubbles in turns.
+    /// time", then "a touch more, not all of them glinting, some individuality"): each its own, small, over in a second or so, at rest
+    /// before and after, and the bubbles in turns.
     /// </summary>
     public sealed class BubbleIdleTests
     {
@@ -24,7 +25,7 @@ namespace Bloomlings.Client.Tests
 
             foreach (BubbleAct act in BubbleIdle.Acts.Append(BubbleIdle.Nod))
             {
-                Assert.That(act.Seconds, Is.InRange(0.5f, 1.3f), act.Picture);
+                Assert.That(act.Seconds, Is.InRange(0.5f, 2f * BubbleIdle.Step), act.Picture);
                 BubbleRig? rig = BubbleIdle.Rig(act.Picture);
                 IEnumerable<string?> named = Parts(act).Concat(act.Lights.SelectMany(l => new[] { l.Part, l.With })).Where(n => n != null);
                 foreach (string? name in named)
@@ -36,7 +37,7 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void EveryMove_IsTiny_NeverJumps_AndEndsAtRest()
+        public void EveryMove_IsSmall_NeverJumps_AndEndsAtRest()
         {
             const float step = 1f / 240f;
             foreach (BubbleAct act in BubbleIdle.Acts.Append(BubbleIdle.Nod))
@@ -48,24 +49,37 @@ namespace Bloomlings.Client.Tests
                     for (float t = -0.1f; t < act.Seconds + 0.1f; t += step)
                     {
                         BubblePose p = BubbleIdle.Pose(act, part, t);
-                        Assert.That(Math.Abs(p.Turn), Is.LessThanOrEqualTo(15f), what);
-                        Assert.That(p.ScaleX, Is.InRange(0.6f, 1.1f), what);
-                        Assert.That(p.ScaleY, Is.InRange(0.9f, 1.15f), what);
-                        Assert.That(Math.Max(Math.Abs(p.Right), Math.Abs(p.Down)), Is.LessThanOrEqualTo(0.08f), what);
-                        Assert.That(Math.Abs(p.Turn - last.Turn), Is.LessThan(1.5f), what);
-                        Assert.That(Math.Abs(p.ScaleX - last.ScaleX) + Math.Abs(p.ScaleY - last.ScaleY), Is.LessThan(0.03f), what);
-                        Assert.That(Math.Abs(p.Down - last.Down), Is.LessThan(0.005f), what);
+                        // A whole turn ends as it began.
+                        bool rounds = act.Moves.Any(m => m.Part == part && m.Wave == BubbleWave.Round);
+                        float turned = Math.Abs((float)Math.IEEERemainder(p.Turn - last.Turn, 360.0));
+                        bool whole = part == null;
+                        Assert.That(Math.Abs(p.Turn), Is.LessThanOrEqualTo(rounds ? 360f : whole ? 9f : 21f), what);
+                        Assert.That(p.ScaleX, Is.InRange(whole ? 0.95f : 0.55f, whole ? 1.05f : 1.18f), what);
+                        Assert.That(p.ScaleY, Is.InRange(whole ? 0.94f : 0.35f, whole ? 1.05f : 1.4f), what);
+                        Assert.That(Math.Max(Math.Abs(p.Right), Math.Abs(p.Down)), Is.LessThanOrEqualTo(whole ? 0.1f : 0.18f), what);
+                        Assert.That(turned, Is.LessThan(rounds ? 4f : 2.5f), what);
+                        Assert.That(Math.Abs(p.ScaleX - last.ScaleX) + Math.Abs(p.ScaleY - last.ScaleY), Is.LessThan(0.04f), what);
+                        Assert.That(Math.Abs(p.Right - last.Right) + Math.Abs(p.Down - last.Down), Is.LessThan(0.006f), what);
                         last = p;
                     }
 
                     Assert.That(BubbleIdle.Pose(act, part, 0f).AtRest && BubbleIdle.Pose(act, part, act.Seconds).AtRest, Is.True, what);
-                    if (part == null)
-                    {
-                        Assert.That(act.Moves.Where(m => m.Part == null).All(m => Math.Abs(m.Turn) <= 4f && Math.Abs(m.Down) <= 0.05f), Is.True, what + ": a whole picture moves even less");
-                    }
                 }
             }
         }
+
+        [Test]
+        public void EachAct_IsItsOwn_AndOnlyAFewShine()
+        {
+            string[] shine = BubbleIdle.Acts.Where(a => a.Lights.Any(l => l.Kind is BubbleLightKind.Glint or BubbleLightKind.Star or BubbleLightKind.Glow)).Select(a => a.Picture!).ToArray();
+            Assert.That(shine, Is.EquivalentTo(new[] { "bubble-heartweek", "bubble-rooftop", "bubble-treasure" }));
+
+            // No two make the same gesture: the picture's own moves, in their waves, their sizes and their times.
+            string Gesture(BubbleAct a) => string.Join(" ", a.Moves.Select(m => $"{m.Part}:{m.Wave}:{m.Times}:{m.Turn}:{m.Wide}:{m.High}:{m.Right}:{m.Down}"));
+            Assert.That(BubbleIdle.Acts.Select(Gesture).Distinct().Count(), Is.EqualTo(BubbleIdle.Acts.Length));
+        }
+
+        private static readonly float Longest = BubbleIdle.Acts.Max(a => a.Seconds);
 
         [Test]
         public void TheBubbles_TakeTurns_OneOrTwoAtATime_NeverNeighboursInARow()
@@ -89,7 +103,7 @@ namespace Bloomlings.Client.Tests
                     for (int i = 0; i < count; i++)
                     {
                         float since = BubbleIdle.Since(t, i, count, false);
-                        if (since > 0f && since < 1.25f)
+                        if (since > 0f && since < Longest - 0.001f)
                         {
                             busy++;
                             acted.Add(i);
@@ -121,7 +135,7 @@ namespace Bloomlings.Client.Tests
                 return n;
             }
 
-            Assert.That(Starts(true), Is.GreaterThan(Starts(false) * 2));
+            Assert.That(Starts(true), Is.GreaterThanOrEqualTo(Starts(false) * 2));
             Assert.That(BubbleIdle.Hop(BubbleIdle.CallHopSeconds / 2f), Is.EqualTo(BubbleIdle.CallHop).Within(0.0001f));
             Assert.That(BubbleIdle.CallHop, Is.LessThanOrEqualTo(0.06f));
             Assert.That(BubbleIdle.Hop(-1f) + BubbleIdle.Hop(0f) + BubbleIdle.Hop(BubbleIdle.CallHopSeconds + 0.01f), Is.EqualTo(0f));

@@ -105,12 +105,12 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// The bubbles in motion (<c>--bubbles-motion</c>) at 30 frames a second: into <paramref name="folder"/>/board every act side
-        /// by side, a loop of three seconds, into <paramref name="folder"/>/home Home for a whole round of turns.
+        /// by side, a loop of three seconds, into <paramref name="folder"/>/home Home for a whole round of turns; <paramref name="which"/> "board" or "home" writes only that one.
         /// </summary>
-        public static void BubblesMotionVideo(ContentSet content, string folder)
+        public static void BubblesMotionVideo(ContentSet content, string folder, string which)
         {
             string board = Path.Combine(folder, "board"), home = Path.Combine(folder, "home");
-            foreach (string one in new[] { board, home })
+            foreach (string one in new[] { board, home }.Where(d => which == "all" || Path.GetFileName(d) == which))
             {
                 Directory.CreateDirectory(one);
                 foreach (string old in Directory.GetFiles(one, "*.png"))
@@ -129,15 +129,23 @@ namespace Bloomlings.Playtest.Preview
                 File.WriteAllBytes(Path.Combine(at, n.ToString("0000") + ".png"), png.ToArray());
             }
 
-            using (var p = new SkiaPainter(1080, 1500, new Insets(0, 0)))
+            if (which != "home")
             {
-                for (int n = 0; n < 90; n++)
+                using (var p = new SkiaPainter(1080, 1500, new Insets(0, 0)))
                 {
-                    // Each a little after the one before, every three seconds.
-                    float now = n * Frame;
-                    PaintBoard(p, () => DrawBubbleBoard(p, i => ((now - 0.2f - (i % 4 * 0.12f) + 3f) % 3f)));
-                    Save(p, board, n);
+                    for (int n = 0; n < 90; n++)
+                    {
+                        // Each a little after the one before, every three seconds.
+                        float now = n * Frame;
+                        PaintBoard(p, () => DrawBubbleBoard(p, i => ((now - 0.2f - (i % 4 * 0.12f) + 3f) % 3f)));
+                        Save(p, board, n);
+                    }
                 }
+            }
+
+            if (which == "board")
+            {
+                return;
             }
 
             string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "bubbles-motion-" + Guid.NewGuid().ToString("N"));

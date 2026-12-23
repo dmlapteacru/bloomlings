@@ -55,7 +55,7 @@ bool treasureMotion = false;
 bool rooftopMotion = false;
 bool earthDayMotion = false;
 bool passMotion = false;
-bool bubblesMotion = false;
+string? bubblesMotion = null;
 bool barsMotion = false;
 bool gardenMotion = false;
 (string Folder, string Part)? gardenDig = null;
@@ -351,7 +351,8 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--bubbles-motion")
     {
-        bubblesMotion = true;
+        // "board" or "home" after it: only that half (they can run side by side).
+        bubblesMotion = i + 1 < args.Length && (args[i + 1] == "board" || args[i + 1] == "home") ? args[++i] : "all";
     }
     else if (args[i] == "--pass-motion")
     {
@@ -806,9 +807,9 @@ if (passMotion)
     return 0;
 }
 
-if (bubblesMotion)
+if (bubblesMotion != null)
 {
-    Fixtures.BubblesMotionVideo(content, Path.Combine(outDir, "bubbles-motion"));
+    Fixtures.BubblesMotionVideo(content, Path.Combine(outDir, "bubbles-motion"), bubblesMotion);
     Console.WriteLine("bubbles-motion: every bubble's idle act on a board and Home for a round of turns, 30 frames a second");
     return 0;
 }
