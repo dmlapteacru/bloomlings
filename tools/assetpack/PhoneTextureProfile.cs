@@ -24,6 +24,8 @@ public static class PhoneTextureProfile
             _ when logical.StartsWith("Assets/decor/slingshot-", StringComparison.Ordinal) => int.MaxValue,
             // The owner's frames of Twig shooting his slingshot (twig-sling.00, .01, …: the 1120 x 1200 canvas at half size), kept as made.
             _ when logical.StartsWith("Assets/decor/twig-sling.", StringComparison.Ordinal) => int.MaxValue,
+            // Home's bubbles' sheet: its cells are read in its own pixels (BubbleIdleSheet).
+            "Assets/decor/bubble-idle.png" => int.MaxValue,
             // Sprig's Garden's sheets: their cells are read in their own pixels (SprigGardenDigSheet, SprigGardenGemSheet, SprigGardenPassageSheet), so they are never resized.
             "Assets/decor/garden-dig.png" or "Assets/decor/garden-gems.png" => int.MaxValue,
             // The mini-games' last chests and their opening (ChestSproutSheet, ChestPurpleSheet, ChestRedSheet, ChestOpeningSheet): cells in their own pixels too.

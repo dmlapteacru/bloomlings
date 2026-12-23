@@ -57,8 +57,7 @@ namespace Bloomlings.Playtest.Preview
                 Box bubble = HomeScreen.BubbleBox(Home(p), app, "minigame:treasure");
                 Expect(bubble.Width > 0f, "the treasure bubble");
                 Expect(bubble.Top > HomeScreen.BubbleBox(Home(p), app, "minigame:rooftop").Bottom - 1f, "under Rooftop Romance");
-                string picture = PainterBase.DecorPrefix + OwnerPictures.TreasureBubble;
-                Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "his Home art when the build carries it");
+                Expect(ShowsBubble(p, OwnerPictures.TreasureBubble), "his Home art when the build carries it");
                 Expect(Shows(p, OfferCatalog.TimeLeft(TimeSpan.FromHours(72))), "the run's time left, 72 h");
                 Tap(p, bubble);
                 Run(app, p, 0.3f);

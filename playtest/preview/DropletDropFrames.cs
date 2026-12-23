@@ -44,8 +44,7 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
                 Expect(Shows(p, PlaytestText.T("minigame.droplet.bubble")), "the drip's bubble");
                 Expect(HomeScreen.Bubbles(app, HomeScreen.Look(app)).Count(b => b.Key == "minigame:droplet") == 1, "one drip bubble");
-                string picture = PainterBase.DecorPrefix + OwnerPictures.DropletBubble;
-                Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's drop over a pot when the build carries it");
+                Expect(ShowsBubble(p, OwnerPictures.DropletBubble), "the owner's drop over a pot when the build carries it");
                 Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:droplet"));
                 Run(app, p, 0.3f);
                 Expect(app.IsOpen(Overlay.MiniGameDroplet), "the bubble opens the drip");

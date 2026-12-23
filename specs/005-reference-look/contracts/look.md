@@ -1947,6 +1947,43 @@ The kit's `HeroLoading`, the playtest's `HeroLoadingPainter` and `LoadingTurn`; 
 - **Between screens** (Play, the win's way Home): fades in 0.25 s, stays 1.25 s and until the next screen's pictures are made
   (6 s at most, 2.5 s while the painter was already busy), fades out 0.35 s. It takes every tap.
 
+### 6.29 The idle acts of Home's bubbles (the owner, 2026-12-23; playtest, Unity not ported)
+
+"Super small, just catching the eye a little. Heart Week's chest, say: a glint over the heart and the wings flap once, and that is
+all. And so from time to time." The kit's `BubbleIdle` (acts, turns, poses), `BubbleIdleSheet` (cells), the playtest's
+`BubbleIdles`; slot `ui.home.bubble.idle`.
+
+- **Turns**: the first act 1.2 s after Home shows, then one bubble's every 0.95 s in an order that skips over neighbours; a bubble's
+  own act again after 9 s (more with over nine bubbles). At most two move at once. A bubble with a reward waiting: every 6 s, with a
+  hop of 5 % of its height. Otherwise every bubble is still.
+- **Size**: a part turns by at most 15°, a whole picture lifts by at most 5 %, each act is over within 1.3 s and starts and ends
+  exactly at rest.
+
+| Bubble | Act |
+|---|---|
+| Heart Week | a glint over the heart, the wings flap once |
+| Slingshot | the band gives, the acorn hops and settles |
+| Garden | the sprout stretches and sways |
+| Nectar | three stars twinkle in turn, two small bubbles rise |
+| Drops | the drop draws out and springs back |
+| Ladybug | the clear wings buzz |
+| Butterflies | both fold their wings twice, the blue one a moment later |
+| Flowers | the can tips, two drops fall, the flower's middle swells |
+| Earth Day | the globe hops a little and turns once round |
+| Daily Challenge | the sun swells, a glint crosses the tiles |
+| No Ads | the sprout sways, a glint crosses the screen |
+| Daily Reward | the lotus opens a little with a sparkle, the bow puffs |
+| Offer | Drop waves the coin, the coin glints |
+| Mushrooms | the snail's eyes wiggle, the coin glints |
+| Rooftop | the candles glow, a sparkle on each glass, the roses stir |
+| Treasure | the scarf flutters, the gold twinkles |
+| Bloom Pass | the heart beats once, the little wings flutter |
+| Garden Race | the flag waves, the snail's eyes follow |
+| Balloon Battle | the balloon rises a little, the basket swings |
+| Easter | the hen's comb shakes, the egg glints |
+| Summer Fest | the pennant flutters |
+| Looks | the shirt sways a little, the brush's paint sparkles |
+
 ## Popup redesign — implementation 2026-10-14
 
 The accepted popup concepts in `product/previews/popup-redesign-concepts-v1` / `v2` supersede the older universal lotus crown and tall per-action stacks. Runtime results and verification: `product/previews/popups-implemented-v1/README.md`. Use the shared ivory/honey-wood 9-slice frame, optional small header decoration, Lilita One short labels and readable Nunito body copy. Pause has one connected secondary tray; purchase shows the item and balance with the actual price on Buy; Daily Rewards shows five steps today on one shelf and a single next-step CTA; Jam shows only eligible recoveries on one divided tray. One visible modal/scrim at a time preserves the underlying stack state.

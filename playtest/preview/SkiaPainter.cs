@@ -103,6 +103,9 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>Sprite names drawn by the screen, for routing regressions (legacy versus modular heroes).</summary>
         public HashSet<string> DrawnSprites { get; } = new HashSet<string>(StringComparer.Ordinal);
 
+        /// <summary>The cells of sheets drawn (<see cref="SpritePart"/>), each with its sheet's name.</summary>
+        public HashSet<(string Sheet, Box Cell)> DrawnCells { get; } = new HashSet<(string Sheet, Box Cell)>();
+
         /// <summary>When set, every picture asked for (a made one's key and size, an owner's name, a mask's id and size) is noted in it: what a phone's frame would wait for.</summary>
         public HashSet<string>? Asked { get; set; }
 
@@ -1046,6 +1049,7 @@ namespace Bloomlings.Playtest.Preview
         public override void SpritePart(string name, Box source, Box box)
         {
             Asking?.Add("sprite/" + name);
+            DrawnCells.Add((name, source));
             DrawnSprites.Add(name);
             Count(Rect(box));
             SKImage? image = LoadSprite(name);

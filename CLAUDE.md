@@ -392,6 +392,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   6 s at most, 2.5 s while the painter makes other things (`DesignApp.PrepareUnderLoading`; `DrawingAhead`: nothing on it may start); everything but the hero and the logo is
   plain shapes, so it never holds the phone's page (`LoadingScreenCheck` on every preview run). Preview frames 1, 44–47,
   832–838, `--loading-motion`. Unity keeps the lotus (next note) until it is ported.
+- The idle acts of Home's bubbles (the owner's word of 2026-12-23: "work on the idle animations of all the bubbles; super small,
+  just catching the eye a little; Heart Week's chest, say: a glint over the heart and the wings flap once, and that is all; and so
+  from time to time"; look.md §6.29): in the full playtest every bubble has one tiny act of its own, about a second long (the kit's
+  `BubbleIdle.Acts`: a part of its picture moves a little, a glint or a sparkle passes), then rests; the bubbles take turns, one act
+  about every 0.95 s, a bubble's own again after 9 s or more (`BubbleIdle.Since`), never neighbours in a row. A bubble with a reward
+  waiting plays every 6 s with a small hop (No Ads and the offer as the rest). The constant bob and the calling wiggle are gone, and
+  Earth Day's globe hops half as high. The moving parts are cut from the owner's pictures into one sheet (`Decor/bubble-idle.png`,
+  `BubbleIdleSheet`, `tools/home-bubbles/bubble_sheet.py`, its README), drawn at rest too by the playtest's `BubbleIdles`; a new
+  bubble needs its parts there and its act, until then it nods. Preview frames 840–845, `--bubbles-motion`; `BubbleIdleTests`.
+  Unity is not ported.
 - The lotus loader and the lotus iris (spec 005 FR-039, the owner's choice of 2026-10-06; recipe in
   `contracts/look.md` §6.13): the splash is the logo and the lotus on the parchment with a ring of petals filling as the
   game loads, then a round iris opens from the lotus on the first screen; the win's Next closes the iris, shows the lotus
@@ -911,9 +921,10 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   and back in 0.24 s), the leaves' card at the bottom (the garden's card); between layouts the owner's curtains of that day
   ("the passage between the levels will be through the curtains; the curtains must show the next reward too, and a caption
   so the player understands"; his LM_Curtain_Demo.html, no popup): the last pair seen, the theatre's two curtains
-  (`Decor/ladybug-curtain-left.jpg`, `-right.jpg`) closing over the whole page from its sides in 0.52 s with the demo's easing,
+  (`Decor/ladybug-curtain-left.jpg`, `-right.jpg`) closing over the whole page from its sides in 0.7 s with the demo's easing (his 0.52 s
+  slowed on 2026-12-23), after what the layout gave was seen at the bar,
   on them the running ladybug bobbing, "Scene N", "Next reward" over the reward on a round medallion with its count and "Find
-  M pairs to win it!", the next layout laid under them, then opening in 0.53 s on it, playable at once, 2.5 s in all
+  M pairs to win it!", the next layout laid under them, then opening in 0.7 s on it, playable at once
   (`HoldSeconds`, `Curtain`, `Doors`, `Prize`, `PrizeCard`, `PassageSeconds`); the bar fills to the checkpoint reached and
   scrolls on once they open; after the last layout the chest opens on the theatre's stage
   (`LadybugMatchStage`; the chests' openings, below), then Play again; its (i) the explainer. `tools/ladybug-match/prepare_ladybug.py` cleans and cuts the
@@ -935,12 +946,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the glade's possible finds, the mushrooms on their mossy stones (a tap lifts one off its find, which pops in), the owner's long
   basket with Twig's head over it (calm, laughing, sad) and the plate of what it holds, and the button (Open the glade with the
   basket, Pick a mushroom, Take N, Next glade); Take sends the coins flying into the saved coins, which count up (`Flight`,
-  `Shown`); a snail shakes the basket. Next glade closes the owner's rock walls over the page (0.55 s, ease-in-out, the preview's;
+  `Shown`); a snail shakes the basket. Next glade closes the owner's rock walls over the page (0.7 s, ease-in-out;
   the kit's `MiniGameDoors`, shared with Ladybug Match's curtains) with the next glade's sign on the owner's plate, icons only
   since the owner's word of that day ("remove the text, only the icons, a bit bigger, ×1, ×2 or the coins' amount; the snail alone
   at the very top, it is the antagonist, then the rewards in a few rows and columns"): the snail with "×N", under it the glade's
   loot (`LuckyMushroomsGame.Loot`: the coins' total, each booster ×N, each crystal ×factor) in rows of three
-  (`LuckyMushroomsLook.SignCard`), and opens them on it, 2.4 s in all, no popup; its (i) the explainer. `tools/lucky-mushrooms/prepare_lucky.py` cleans and cuts the owner's pictures (originals in
+  (`LuckyMushroomsLook.SignCard`), and opens them on it, 2.75 s in all, no popup; its (i) the explainer. `tools/lucky-mushrooms/prepare_lucky.py` cleans and cuts the owner's pictures (originals in
   `tools/lucky-mushrooms/source/`); `LuckyMushroomsLookTests`; preview frames 620–630, `--lucky-motion`. Unity is not ported.
 - Rooftop Romance, the Valentine's Bloom Makeover event (the owner's Rooftop_Romance_Full.zip of 2026-12-18, "Bloomlings · Rooftop
   Romance v1": a terrace for 14 February in 20 steps, his README and scene.json; catalogue game 23): Home's dinner bubble at the
@@ -1027,8 +1038,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   крыше; переиспользуй функционал и логику, с новой идеей и ассетами»: the park for 22 April in 19 steps, his scene.json,
   Preview.html, Start / Steps / Final pictures and a sketch; `tools/earth-day/source/`): Home's globe bubble at the
   left under Flower Pop (`ui.home.bubble.earthday`, `Decor/bubble-earthday.png`, the owner's globe of 2026-12-21 «сделай это пузырьком
-  и добавь мелкую анимацию баунса и раскрутки», 0.6 of the disc, `EarthDayLook.GlobeBox`, every 5 s, 3 s while calling, crouching,
-  hopping while it turns once round and squashing on landing, `EarthDayLook.Globe`, `--globe-motion`; the time left on it, calling
+  и добавь мелкую анимацию баунса и раскрутки», 0.6 of the disc, `EarthDayLook.GlobeBox`, in its turn among the bubbles, crouching,
+  hopping while it turns once round and squashing on landing, `EarthDayLook.Globe`, `--bubbles-motion`; the time left on it, calling
   while a piece can be built) opens `EarthDayScreen` (`Overlay.MiniGameEarthDay`, `DesignApp.OpenEarthDay`), the makeover framework's second
   instance: `EarthDayEvent`, `EarthDaySession` (`earth-day.txt` with its `.bak`, the finale's sound `earthday-finale`) and the
   engine-free `EarthDayPlan` (`Meta/MiniGames/EarthDayGame.cs`, test data: 1–5 shovels a step, what each stands on (the fence, the
@@ -1127,8 +1138,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   left; clipped to the demo's field on a wide screen), a tap on the meadow throwing the current net there, the tray with the
   stock, the current net glowing and the next one coming into the hand; the nets thrown, the insects under them, the catches
   flying out and the caption drawn over the top and the tray (his demo's order); the plaque's count and colour and the bar's
-  fill (`ProgressMotion`) following the catches as they reach the bar; the last butterfly landed, the passage pans by the picture's width to the
-  next meadow (2.2 s, no popup; every second meadow his night mirrored, so the pan ends on the next one's picture) with the
+  fill (`ProgressMotion`) following the catches as they reach the bar; the last butterfly landed, the meadow's chest opens first and what it gave is seen for about a second,
+  then the passage pans by the picture's width to the next meadow (4.3 s in all, no popup; every second meadow his night mirrored, so the pan ends on the next one's picture) with the
   chest popping and its reward; the end the red chest's opening (below) and Play again; its (i) the explainer. A frame builds no string and the flight and the
   insects' drawing allocate nothing. `tools/butterfly-catch/prepare_butterfly.py` copies his pictures as they came (record
   `assets.json`; his README, shapes.json, the brief and the demo's code in `tools/butterfly-catch/source/`);
@@ -1164,8 +1175,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the rays cell by cell, the count follows the pops; since the owner's word of 2026-12-20 ("slower, else it isn't clear what
   happened; spectacular, beautiful, addictive") a watering plays twice as slow as his times (`FlowerPopLook.ShowSlow`, the rules'
   times unchanged) with the drop's trail and splash, each pop's flash, the pads glowing as a ray reaches them, trailing petals and
-  the chain's "×N" rising over each popped flower from the second on (slot `ui.minigame.flowerpop.chain`); a cleared pond brings the sakura wave 0.42 s after the last ray (2.1 s from
-  the top down, slowing in the pond's middle: turquoise foam on a rippling line, his petals along it, his plaque with the chest
+  the chain's "×N" rising over each popped flower from the second on (slot `ui.minigame.flowerpop.chain`); a cleared pond brings the sakura wave 0.42 s after the last ray (3.2 s from the top down, his 2.1 s slowed on 2026-12-23, slowing in the pond's middle: turquoise foam on a rippling line, his petals along it, his plaque with the chest
   just won and its reward or the next stage and its chest; the next pond's buds opening row by row behind it, the top's plaque
   turning at the wave's middle; no Next button); out of water his plaque in the middle; the last stage's wave
   passes on under the red chest, which opens on a lily pad (below), then Play again; its (i) the explainer. `FlowerPopLookTests`; preview frames
@@ -1177,10 +1187,14 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   there), Bloom's Nectar's flood (`BloomNectarPassage*`: the jar tips and throws a wide clear sheet of syrup aside, the page
   floods, the sign "Recipe N" comes up, the nectar drains), Droplet Drop's misted glass (`DropletPassage*`: the page mists over, a
   drop writes "Stage N", a clear window shows the next reward, a leaf wipes it all away) and Slingshot+'s bull's eye
-  (`SlingshotPassage*`: a wooden target on ropes with "Table N", the old table gone into tall grass, the rewards leap to the bar,
-  the disc turns, Twig shoots it). Each is pure functions of the seconds since its first motion in the kit, drawn by the playtest's
-  file of the same name; the reward won flies to the bar first; the next stage is put in under the cover once; it never begins
-  under a popup or the explainer, takes no taps for about 2.5–3 s, and a page closed meanwhile opens on the next stage. **The rule
+  (`SlingshotPassage*`: a wooden target on ropes with "Table N", the old table gone into tall grass, the disc turns over with its rewards, Twig shoots it). Each is pure functions of the seconds since its first motion in the kit, drawn by the playtest's
+  file of the same name; what the stage gave is shown at the bar first (the kit's `StageReward`, the playtest's
+  `StageRewardView`, slot `ui.minigame.stage_reward`, the same in Slingshot+, Sprig's Garden, Bloom's Nectar, Droplet Drop and
+  Ladybug Match: the fill reaches the checkpoint, a copy of its reward with its count comes off it, grows to 1.7, hangs 0.7 s, one
+  to five beside each other, and flies up off the screen as the check pops in; 2 s for one, 0.3 s more for each other; the owner's
+  word of 2026-12-23), and each passage runs on its own clock at a pace (`PassagePace`, one `Pace` line a passage): the motions that
+  move the whole screen about twice as slow as first drawn, the reading as it was; the next stage is put in under the cover once; it never begins
+  under a popup or the explainer, takes no taps for the 2 s of the reward and 3.3–3.8 s after it, and a page closed meanwhile opens on the next stage. **The rule
   for any such show**, from the owner's word on the rejected first garden covering ("it contracts, halts for a split second"):
   nothing round contracts or puckers, nothing stands still for even a split second, nothing is open to a crude joke (tests hold
   that the covered and the opened share only grow). Pictures by `passage_sheets.py` in `tools/sprig-garden/`,

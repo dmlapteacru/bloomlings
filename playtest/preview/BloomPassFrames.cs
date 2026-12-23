@@ -126,7 +126,7 @@ namespace Bloomlings.Playtest.Preview
                 p.Slots.Clear();
                 Run(app, p, 0.1f);
                 Expect(p.Slots.Contains("ui.home.bubble.bloompass"), "the pass' bubble drawn");
-                Expect(p.DrawnSprites.Contains(BloomPassScreen.Ticket) || !p.HasSprite(BloomPassScreen.Ticket), "his golden ticket on it");
+                Expect(ShowsBubble(p, "bubble-bloompass"), "his golden ticket on it");
                 Expect(Shows(p, PlaytestText.T("bloompass.bubble")), "its label");
                 Expect(Shows(p, app.Pass.TimerText(app.LocalNow)), "the season's time left on it");
                 Expect(app.Pass.Game.Claimable == 3, "three free rewards waiting");

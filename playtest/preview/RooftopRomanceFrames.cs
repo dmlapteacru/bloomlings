@@ -80,8 +80,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = App(data);
                 RunTo(app, p, 1.5f);
-                string picture = PainterBase.DecorPrefix + OwnerPictures.RooftopBubble;
-                Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's dinner for two when the build carries it");
+                Expect(ShowsBubble(p, OwnerPictures.RooftopBubble), "the owner's dinner for two when the build carries it");
                 Box bubble = HomeScreen.BubbleBox(Home(p), app, "minigame:rooftop");
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
                 Expect(bubble.Width > 0f && bubble.Within(safe), "in the safe area");
