@@ -160,7 +160,7 @@ namespace Bloomlings.Playtest.Design
     /// (each checked once found), the beds in the owner's wooden frame (the owner's soil tiles; the trowel digs a tapped one,
     /// <c>SprigGardenBeds.cs</c>, a gem's block hops out where a shape lies, a found shape glows), and the shovel at the bottom with its count and
     /// its "+" (no bomb and no radar: the owner's word of 2026-12-15). A tap on a bed digs it for one shovel. The garden
-    /// done, the passage plays (<c>SprigGardenPassage.cs</c>, the owner's word of 2026-12-23): the earth shuts over the page, a sign shows
+    /// done, the passage plays (<c>SprigGardenPassage.cs</c>, the owner's word of 2026-12-23): earth slides down over the page, a sign shows
     /// the next garden and its reward, and the trowel digs that garden out; after the last garden the chest at the bar's end opens
     /// (<c>SprigGardenChest.cs</c>, the owner's word of that day). Rewards are shown, not credited.
     /// </summary>
@@ -203,7 +203,7 @@ namespace Bloomlings.Playtest.Design
             p.Hit(screen, () => { });
 
             // The passage between two gardens (SprigGardenPassage): the beds, the shovel and the bar take no taps until the next
-            // garden's beds are clear, the header's buttons do all the time; under the shut earth only the header is drawn.
+            // garden's beds are clear, the header's buttons do all the time; under the earth only the header is drawn.
             AskForPassage(p, s, safe, app.Now);
             float passage = s.Passage(app.Now);
             bool waits = passage >= 0f && passage < SprigGardenPassage.TapsAt;
@@ -214,12 +214,11 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            // Where the earth lies over the page nothing of it is drawn: only what shows through the hole.
-            Box? hole = passage >= 0f ? SprigGardenPassage.Hole(Show(p, s, safe).Scene, passage) : null;
-            if (hole is Box h)
+            // Where the earth lies over the page nothing of it is drawn: only what is still under the slide's foot, and what shows in the trench.
+            Box? shows = passage >= 0f ? SprigGardenPassage.Seen(Show(p, s, safe).Scene, passage) : null;
+            if (shows is Box seen)
             {
                 float u = p.U(1f);
-                Box seen = SprigGardenPassage.Opening(h);
                 p.PushClip(new Box(seen.Left * u, seen.Top * u, seen.Right * u, seen.Bottom * u));
             }
 
@@ -256,7 +255,7 @@ namespace Bloomlings.Playtest.Design
                 p.Text(PlaytestText.T("minigame.garden.empty"), line.CenterX, line.CenterY, NavigationSkin.Balance, C.TextOnColor, line.Width * 0.9f, p.U(40f) / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
             }
 
-            if (hole != null)
+            if (shows != null)
             {
                 p.PopClip();
             }

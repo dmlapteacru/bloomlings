@@ -260,8 +260,8 @@ namespace Bloomlings.Playtest.Preview
                 DigOut(app, p, 0.5f);
                 Expect(game.Stage == 0 && !Takes(p, SprigGardenLook.Grid(Page(p, game))) && !Takes(p, shovel) && !Takes(p, bar), "in the passage the beds, the shovel and the bar take no taps");
                 ToPassage(app, p, SprigGardenPassage.ShutAt + 0.02f);
-                Expect(game.Stage == 1 && !game.StageCleared && game.Digs.Count == 0, "the second garden on as the earth is shut");
-                ToPassage(app, p, 1.8f);
+                Expect(game.Stage == 1 && !game.StageCleared && game.Digs.Count == 0, "the second garden on as the earth covers the page");
+                ToPassage(app, p, 1.9f);
                 Tap(p, Page(p, game).Info);
                 Run(app, p, 0.1f);
                 Expect(app.IsOpen(Overlay.Explainer) && app.Back() && !app.IsOpen(Overlay.Explainer), "the info button works under the earth");
@@ -291,7 +291,7 @@ namespace Bloomlings.Playtest.Preview
 
                 // Out of the second garden the first one's checkpoint keeps its check until the reward lands, and the second takes its own then,
                 // also on a page opened again just before that, whose fill has not run yet.
-                foreach (float opened in new[] { 0f, 0.7f })
+                foreach (float opened in new[] { 0f, SprigGardenPassage.LandAt - 0.1f })
                 {
                     var bars = new SprigGardenSession();
                     while (bars.Game.Stage < 1)
@@ -340,7 +340,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 SprigGardenSession s = app.Garden;
                 s.Rewards = new[] { new[] { coins, burst }, new[] { coins, burst, rush }, new[] { chest, coins, burst, rush }, new[] { rush, coins, burst, chest, coins } };
-                DigOut(app, p, 0.70f);
+                DigOut(app, p, 0.58f);
                 Expect(Shows(p, SlingshotPhysicsScreen.CountText(coins)) && Shows(p, SlingshotPhysicsScreen.CountText(burst)), "both won rewards in the air with their counts");
                 ToPassage(app, p, SprigGardenPassage.LandAt + 0.04f);
                 Expect(!Shows(p, SlingshotPhysicsScreen.CountText(coins)) && Shows(p, SlingshotPhysicsScreen.CountText(burst)) && Shows(p, SlingshotPhysicsScreen.CountText(s.Checkpoints.All[0].Reward)), "the first landed, the second still flying, the checkpoint not reached yet");
@@ -350,7 +350,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(s.Game.Stage == 0, "the earth held back for the second one");
 
                 // One to five on the sign, each inside the board; the frame shows three.
-                float at = 1.60f;
+                float at = 1.70f;
                 foreach (int count in new[] { 1, 2, 4, 5, 3 })
                 {
                     s.Rewards = new[] { new[] { coins, burst }, new[] { coins, burst, rush, coins, burst }.Take(count).ToArray() };
@@ -362,33 +362,36 @@ namespace Bloomlings.Playtest.Preview
                 }
             });
 
-            yield return new Fixture(510, "garden-passage-reward", "The passage between two gardens (the owner's word of 2026-12-23), its first motion: the 50 coins the first garden won just landed in their checkpoint, which pops and takes its check, while the earth creeps in from the screen's edges", (p, data) =>
+            yield return new Fixture(510, "garden-passage-slide", "The passage between two gardens (the owner's word of 2026-12-23): the 50 coins the first garden won have landed in their checkpoint, and the slide of earth he chose comes down over the page, its left tongue ahead, clods and crumbs tumbling before it", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                DigOut(app, p, 0.70f);
-                Expect(p.Slots.Contains("ui.minigame.garden.passage.reward") && p.Slots.Contains("ui.minigame.garden.passage"), "the reward in the air, the earth coming");
+                DigOut(app, p, 0.58f);
+                Expect(p.Slots.Contains("ui.minigame.garden.passage.reward") && !p.DrawnSprites.Contains(SprigGardenScreen.PassageEarth), "the reward in the air, no earth yet");
                 Expect(p.Texts.Count(t => t.Text == SlingshotPhysicsScreen.CountText(app.Garden.Checkpoints.All[0].Reward)) >= 2, "its count beside it and on the bar still");
-                ToPassage(app, p, 0.91f);
+                ToPassage(app, p, SprigGardenPassage.SlideAt - 0.01f);
                 Expect(!Shows(p, SlingshotPhysicsScreen.CountText(app.Garden.Checkpoints.All[0].Reward)), "landed: neither its count nor the bar's is there");
+                Expect(SprigGardenScreen.BarState(app.Garden, app.Now) is { CheckScale: > 0.9f, Reached: 1 }, "its check stands before the earth comes");
+                ToPassage(app, p, 1.16f);
                 Expect(app.Garden.Game.Stage == 0 && !Shows(p, PlaytestText.F("minigame.garden.number", 2)), "the first garden still, no sign yet");
+                Expect(p.HasSprite(SprigGardenScreen.PassageEdges) == p.DrawnSprites.Contains(SprigGardenScreen.PassageEdges), "the slide's tongues when the build carries them");
             });
 
-            yield return new Fixture(511, "garden-passage-sign", "The passage's sign standing in the earth, read: \"Garden 2\" on the owner's flowered plank, \"Next reward\" with Shuffle ×1, the three shapes to find carved in the small plank; sprouts, a daisy, a worm looking out, buried crystals", (p, data) =>
+            yield return new Fixture(511, "garden-passage-sign", "The passage's sign standing in the earth, read: \"Garden 2\" on the owner's flowered plank, \"Next reward\" with Shuffle ×1, the three shapes to find carved in the small plank; sprouts, a daisy, a green beetle walking by, buried crystals", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                DigOut(app, p, 1.85f);
+                DigOut(app, p, 2.2f);
                 Expect(Shows(p, PlaytestText.F("minigame.garden.number", 2)) && Shows(p, PlaytestText.T("minigame.next_reward")), "the next garden's number, Next reward");
                 Expect(Shows(p, SlingshotPhysicsScreen.CountText(app.Garden.Checkpoints.All[1].Reward)) && p.Slots.Contains("ui.minigame.garden.passage.carving"), "its count, the shapes carved");
                 Expect(p.HasSprite(SprigGardenScreen.PassageSheet) == p.DrawnSprites.Contains(SprigGardenScreen.PassageSheet) && p.HasSprite(SprigGardenScreen.PassageEarth) == p.DrawnSprites.Contains(SprigGardenScreen.PassageEarth), "the passage's pictures when the build carries them");
-                Expect(p.SpriteSize(SprigGardenScreen.PassageSheet) == (SprigGardenPassageSheet.Width, SprigGardenPassageSheet.Height) && p.SpriteSize(SprigGardenScreen.PassageRing) == (SprigGardenPassageSheet.RingWidth, SprigGardenPassageSheet.RingHeight) && p.SpriteSize(SprigGardenScreen.PassageEarth) == (SprigGardenPassageSheet.EarthWidth, SprigGardenPassageSheet.EarthHeight), "each its own size");
+                Expect(p.SpriteSize(SprigGardenScreen.PassageSheet) == (SprigGardenPassageSheet.Width, SprigGardenPassageSheet.Height) && p.SpriteSize(SprigGardenScreen.PassageEdges) == (SprigGardenPassageSheet.EdgesWidth, SprigGardenPassageSheet.EdgesHeight) && p.SpriteSize(SprigGardenScreen.PassageEarth) == (SprigGardenPassageSheet.EarthWidth, SprigGardenPassageSheet.EarthHeight), "each its own size");
             });
 
-            yield return new Fixture(512, "garden-passage-bite", "The trowel's first bite: the sign flung away with the first clods, the second garden's beds, frame and lawn showing at once through the hole, the trowel over the soil at its side", (p, data) =>
+            yield return new Fixture(512, "garden-passage-bite", "The trowel's first bite: the sign flung away with the first clods, the second garden's beds, frame and lawn showing at once in the trench, the trowel looping back down inside it for the second", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                DigOut(app, p, 2.50f);
+                DigOut(app, p, SprigGardenPassage.BiteAt - 0.02f);
                 p.Slots.Clear();
-                ToPassage(app, p, 2.545f);
+                ToPassage(app, p, SprigGardenPassage.BiteAt + 0.07f);
                 Expect(p.Slots.Contains("ui.minigame.garden.passage.trowel") && p.Slots.Contains("ui.minigame.garden.bed"), "the trowel, and the next garden's beds under the earth");
                 Expect(app.Garden.Game.Stage == 1, "the second garden");
             });
@@ -397,7 +400,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = Open(p, data);
                 ToStage(app, p, GardenStages.All.Count - 2);
-                DigOut(app, p, 1.85f);
+                DigOut(app, p, 2.0f);
                 Expect(Shows(p, PlaytestText.F("minigame.garden.number", GardenStages.All.Count)) && app.Garden.Game.Stage == GardenStages.All.Count - 1, "the last garden's sign");
             });
 

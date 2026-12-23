@@ -1,15 +1,16 @@
 """Sprig's Garden's passage between gardens (the owner's word of 2026-12-23: "in Ladybug Match there is a custom passage now, and
-we need a passage made for this mini-game"; of three shown he took the first, "dig through"): its prepared pictures. The earth
-pours over the page, a wooden sign stands in it with the next garden, and the trowel digs that garden out. Everything is cut from
-the owner's own pictures (the bed's tile and the trowel in source/, the wooden frame, the plank, the flowered sign, Droplet
-Drop's leaf, the gems and the wooden sprout chest) or painted here as earth in the hues of his tile: a height field lit from the
-upper left over a soil of his four tones.
+we need a passage made for this mini-game"; of three shown he took the first, "dig through", and of three coverings the slide): its
+prepared pictures. Earth slides down over the page, a wooden sign stands in it with the next garden, and the trowel digs that
+garden out. Everything is cut from the owner's own pictures (the bed's tile and the trowel in source/, the wooden frame, the
+plank, the flowered sign, Droplet Drop's leaf, the gems and the wooden sprout chest) or painted here as earth in the hues of his
+tile: a height field lit from the upper left over a soil of his four tones. The earth has no small round pits, and nothing in these
+pictures is a round hole with a rim (his word on the first covering).
 
 Writes into client/Assets/Bloomlings/Art/Decor/Resources/Decor/:
   garden-passage-earth.jpg   the face of the earth, covering the screen: stones, two roots, buried crystals
-  garden-passage-ring.png    the lip of earth round the hole, 3/4 of its size on the page: crisp edges both ways, its wall, its shade
+  garden-passage-edges.png   the earth's broken edges, 3/4 of their size on the page: the slide's two tongues, the trench's four sides
   garden-passage.png         the sheet: clods, the heap, the welt round the blade, the trowel stood upright and its shade, the
-                             sign's board, plank and post, its flowers, sprouts, the worm, the chest, a puff, the light on the hole
+                             sign's board, plank and post, its flowers, sprouts, the beetle and its leg, the chest, a puff
 and the cells with their anchors to the kit's SprigGardenPassageSheet.cs. The same bytes every run (fixed seeds, no clock).
 
 Usage: python3 -I tools/sprig-garden/passage_sheets.py
@@ -172,12 +173,6 @@ def soil(W, H, seed=3, scale=1.0):
     v = .52 + .26 * noise(H, W, 330 * scale, seed + 80, 2) + .26 * noise(H, W, 90 * scale, seed + 90, 3) - .50 * s1 - .26 * s2 + .22 * l1 + .10 * l2
     v = np.clip(blur(v, 1.6 * scale), 0, 1)[..., None]
     c = np.where(v < .4, DARK + (MID - DARK) * (v / .4), np.where(v < .72, MID + (LIT - MID) * ((v - .4) / .32), LIT + (TOP - LIT) * ((v - .72) / .28)))
-    rs = np.random.RandomState(seed + 5); pit, lip = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)              # small pits with a lit lower lip
-    for _ in range(int(W * H / (175 * scale) ** 2)):
-        x, y, r = rs.randint(W), rs.randint(H), rs.uniform(5, 11) * scale
-        cv2.ellipse(pit, (x, y), (int(r * 1.25), int(r * .85)), rs.uniform(-25, 25), 0, 360, float(rs.uniform(.5, 1)), -1, cv2.LINE_AA); cv2.ellipse(lip, (x + 1, int(y + r * .45)), (int(r * 1.35), int(r * .95)), 0, 0, 360, .8, -1, cv2.LINE_AA)
-    pit = blur(pit, 1.8 * scale); lip = np.clip(blur(lip, 2.2 * scale) - pit * 1.4, 0, 1)
-    c = c * (1 - .34 * pit)[..., None] + (TOP - c) * (lip * .45)[..., None]
     return np.clip(c * (1 + noise(H, W, 5, seed + 9, 2) * .020 + noise(H, W, 22, seed + 10, 2) * .03)[..., None], 0, 1).astype(np.float32)
 
 
@@ -265,76 +260,185 @@ def earth():
     write_jpg('garden-passage-earth.jpg', c)
 
 
-# the ring's picture (page px at scale 1): its hole's half axes; the plain soil is drawn round a plus sign inside the lip: the two
-# boxes (PLUS_LONG, PLUS_SHORT) and (PLUS_SHORT, PLUS_LONG) of the half axes, which the ring and its hole fill whole
-RING_W, RING_H, HOLE_A, HOLE_B, HOLE_N = 1340, 1764, 430, 640, 2.6
-PLUS_LONG, PLUS_SHORT, LIP = 1.04, .82, 158
+# ================================================================ earth that was dug, not kneaded: the slide, the trench's edges, the clods
+
+def block(H, M, cx, cy, r, seed, tall=.62, squash=.86, depth=0.0, knobs=0):
+    """A broken clod: five to seven straight sides, a slanted top, chipped: earth that was dug, not kneaded."""
+    rs = np.random.RandomState(seed); q = int(r * 1.5); x0, x1, y0, y1 = max(0, int(cx) - q), min(H.shape[1], int(cx) + q), max(0, int(cy) - q), min(H.shape[0], int(cy) + q)
+    if x1 <= x0 or y1 <= y0: return
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); u, v = (xx - cx) / r, (yy - cy) / (r * squash); n = rs.randint(5, 8); d = np.full(u.shape, 9, np.float32); turn = rs.uniform(0, 6.3)
+    chip = noise(y1 - y0, x1 - x0, max(6, r * .34), seed + 3, 2) * .10
+    for i in range(n): a = turn + (i + rs.uniform(-.28, .28)) * 2 * math.pi / n; d = np.minimum(d, rs.uniform(.70, 1.0) - (u * math.cos(a) + v * math.sin(a)))
+    d = d + chip; tx, ty = rs.uniform(-.22, .22), rs.uniform(-.22, .22); top = .56 + u * tx + v * ty
+    z = np.minimum(d * 1.45, top)
+    for _ in range(2): a = rs.uniform(0, 6.3); z = np.minimum(z, rs.uniform(.62, .9) - (u * math.cos(a) + v * math.sin(a)) * .55)
+    z = depth + (z + chip * .5) * r * tall / .56 * .8; up = (z > H[y0:y1, x0:x1]) & (d > 0)
+    H[y0:y1, x0:x1] = np.where(up, z, H[y0:y1, x0:x1]); M[y0:y1, x0:x1] = np.maximum(M[y0:y1, x0:x1], np.clip(d * r / 1.5 + .5, 0, 1))
+    for k in range(knobs): a, c = rs.uniform(0, 6.3), rs.uniform(.2, .75) * r; block(H, M, cx + math.cos(a) * c, cy + math.sin(a) * c * squash, r * rs.uniform(.26, .42), seed * 7 + k + 1, tall, squash, depth + r * tall * rs.uniform(.35, .6))
 
 
-def ring():
-    W, H = RING_W, RING_H; yy, xx = grid(H, W); x, y = xx - W / 2, yy - H / 2; n = HOLE_N; seed = 21
-    q = ((np.abs(x) / HOLE_A) ** n + (np.abs(y) / HOLE_B) ** n) ** (1 / n); wob = noise(H, W, 170, seed) * 22 + noise(H, W, 60, seed + 1, 2) * 16
-    e0 = np.hypot(x, y) * (1 - 1 / np.maximum(q, 1e-3)); d = e0 + wob                              # px outside the hole's edge
-    o = LIP - e0 + noise(H, W, 150, seed + 30, 2) * 22                                            # px inside the lip's outer edge: it crumbles, never melts: what lies in the soil is covered or not
-    M = np.clip(d / 1.6 + .5, 0, 1) * np.clip(o / 1.6 + .5, 0, 1); e = np.minimum(d, o)
-    hgt = 30 * np.clip(e / 60, 0, 1) ** .6 * (e > 0) + noise(H, W, 46, seed + 2, 2) * 7; rs = np.random.RandomState(seed)
-
-    def at(a, off):
-        c, s = math.cos(a), math.sin(a); r = 1 / ((abs(c) / HOLE_A) ** n + (abs(s) / HOLE_B) ** n) ** (1 / n); return W / 2 + c * (r + off), H / 2 + s * (r + off)
-    a = k = 0
-    while a < 2 * math.pi - .02:                                    # smaller lumps along the lip's outer edge
-        r = rs.uniform(17, 46); px, py = at(a, LIP - r * rs.uniform(.35, 1.0)); lump(hgt, M, px, py, r, seed * 100 + 300 + k, .55, .86, rs.uniform(0, 8)); k += 1
-        a += r * rs.uniform(1.2, 2.0) / math.hypot(px - W / 2, py - H / 2)
-    a = k = 0
-    while a < 2 * math.pi - .02:                                    # big lumps set into the hole's edge, side by side
-        r = rs.choice([36, 46, 56, 66, 76], p=[.22, .26, .24, .18, .10]); px, py = at(a, r * rs.uniform(.05, .42)); z = rs.uniform(0, 12); lump(hgt, M, px, py, r, seed * 100 + k, .60, .86, z); k += 1
-        for j in range(3 if r > 50 else 1):                          # knobs on them, so that none reads as a cut stone
-            b, c = rs.uniform(0, 6.3), rs.uniform(.15, .7) * r; lump(hgt, M, px + math.cos(b) * c, py + math.sin(b) * c * .86, r * rs.uniform(.28, .46), seed * 100 + 900 + k * 5 + j, .6, .88, z + r * .6 * math.sqrt(1 - (c / r) ** 2) * .72)
-        a += r * rs.uniform(1.15, 1.75) / math.hypot(px - W / 2, py - H / 2)
-    for i in range(46): px, py = at(rs.uniform(0, 6.3), rs.uniform(10, 105)); lump(hgt, M, px, py, rs.uniform(14, 34), seed * 100 + 600 + i, .75, .88, rs.uniform(18, 44))
-    top = np.dstack([paint(hgt, M, soil(W, H, seed + 3) * 1.02, bump=.80, ao=.46, gloss=.34, edge=.32, smooth=2.6), M])
-    hole = np.clip(-d / 1.6 + .5, 0, 1)                              # the hole's side: its wall under the crust and the shade it throws into the hole
-    T = 38; wall = np.maximum(shift(M, 0, T), shift(M, 0, T * .5)); wall = np.clip((blur(wall, 3) - .5) * 2.2 + .5, 0, 1); inn = np.clip((60 - d) / 30, 0, 1); wall = wall * inn
-    wr = np.float32([.38, .145, .05]) * (.66 + .75 * np.clip(shift(blur(M, 10), 0, 16), 0, 1))[..., None] * (1 + noise(H, W, 26, seed + 6, 2) * .30)[..., None]
-    sh = np.clip(blur(shift(np.maximum(wall, M * inn), 3, 30), 26), 0, 1) ** 1.3 * .60 * inn
-    out = over(over(np.dstack([np.full((H, W, 3), SHADE, np.float32), sh]), np.dstack([np.clip(wr, 0, 1), wall])), top)
-    sh2 = np.clip(blur(shift(M, 3, 13), 12), 0, 1) * .55 * (1 - inn * hole)                       # and the soft shade it lies in on the soil outside
-    out = over(np.dstack([np.full((H, W, 3), SHADE, np.float32), sh2]), out)
-    plus = ((np.abs(x) < HOLE_A * PLUS_LONG) & (np.abs(y) < HOLE_B * PLUS_SHORT)) | ((np.abs(x) < HOLE_A * PLUS_SHORT) & (np.abs(y) < HOLE_B * PLUS_LONG))
-    assert out[..., 3][plus & (d > 4)].min() > .99, 'the lip leaves a gap where no plain soil is drawn'
-    assert d[~plus].min() > 2, 'plain soil would be drawn over the hole'
-    clear = blur(out[..., 3], 1) > .02; f = .30                      # the biggest clear box in the hole, never drawn: it only costs fill
-    while not clear[(np.abs(x) < HOLE_A * (f + .01)) & (np.abs(y) < HOLE_B * (f + .01))].any(): f += .01
-    write_png('garden-passage-ring.png', scaled(out, W * 3 // 4, H * 3 // 4)); CELLS['_clear'] = round(f, 2)
-    L = np.exp(-((d + 5) / 9) ** 2) * np.clip(o / 20, 0, 1) + .42 * np.exp(-((d + 12) / 24) ** 2) * (d < 12)      # a thin warm light on the hole's edge
-    lw = scaled(np.dstack([np.full((H, W, 3), (1, .86, .46), np.float32), np.clip(blur(L, 3), 0, 1)]), W // 4, H // 4); t, lx, ly = trim(lw)
-    CELLS['rim-light'] = (t, W / 8 - lx, H / 8 - ly, 4.0)
+def tuft(seed, n=11, W=130, H=110, tall=1.0):
+    """A tuft of the garden's lawn, torn off with its earth."""
+    q = 4; rs = np.random.RandomState(seed); im = Image.new('RGBA', (W * q, H * q)); d = ImageDraw.Draw(im); lay = []
+    for i in range(n):
+        x = W / 2 + rs.uniform(-.20, .20) * W; a = (x - W / 2) / (W * .2) * 34 + rs.uniform(-16, 16); lay.append((rs.uniform(.55, 1) * H * .78 * tall * (1 - abs(a) / 120), x, a, rs.uniform(5, 8.5), rs.uniform(0, 1)))
+    for L, x, a, w, tone in sorted(lay, key=lambda v: -v[0]):
+        t, y = math.radians(a), H * .93; bx, by = x + math.sin(t) * L * .5, y - math.cos(t) * L * .55; ex, ey = x + math.sin(t * 1.5) * L, y - math.cos(t * 1.4) * L; c = np.array((104, 168, 20)) * (1 - tone) + np.array((166, 214, 40)) * tone
+        def leaf(k0, k1): return [(x * q - w * q * k0, y * q), (bx * q - w * q * k0 * .8, by * q), (ex * q, ey * q), (bx * q + w * q * k1 * .8, by * q), (x * q + w * q * k1, y * q)]
+        d.polygon([(px + (1.6 * q if j > 2 else -1.6 * q if j < 2 else 0), py) for j, (px, py) in enumerate(leaf(.5, .5))], fill=(52, 104, 12, 255)); d.polygon(leaf(.5, .5), fill=tuple(int(v) for v in c) + (255,)); d.polygon(leaf(-.08, .5), fill=tuple(int(v * .82) for v in c) + (255,))
+    return np.asarray(im.resize((W, H), Image.LANCZOS), np.float32) / 255
 
 
-def clods():
-    """Broken lumps of the crust, each with its soft dark underside and a faint shade in the picture itself."""
+def dress(out, spots, seed):
+    """Stones, tufts and root ends on the earth: what tells it from anything else that is brown."""
+    rs = np.random.RandomState(seed)
+    for kind, x, y, s, t in spots:
+        if kind == 'g': place(out, tuft(int(seed * 31 + x), 12), x, y, s, t, .45, (3, 6, 5))
+        elif kind == 'r': r = root(260, 200, [([(20, 170), (80, 120), (140, 110), (220, 40)], 10, 3), ([(110, 115), (150, 150), (205, 150)], 6, 2)], int(x)); place(out, r, x, y, s, t, 0)
+        else: place(out, stone(kind), x, y, s, t, .5)
+
+
+def body(M, hgt, W, H, seed, low=.42, bright=1.03, edge=.30, gloss=.30, tint=None):
+    """Painted earth of a height field, its lower sides turned from the light."""
+    c = paint(hgt, M, soil(W, H, seed) * (np.float32(tint) if tint else bright), bump=.70, ao=.48, gloss=gloss, edge=edge, smooth=1.7)
+    under = np.clip(blur(M, 4) - blur(shift(M, 0, -46), 20), 0, 1) * M; return np.clip(c * (1 - low * under[..., None] ** 1.1 * np.float32([.84, 1.0, 1.05])), 0, 1)
+
+
+def with_shade(c, M, dx, dy, soft, k):
+    H, W = M.shape; sh = np.zeros((H, W, 4), np.float32); sh[..., :3] = SHADE; sh[..., 3] = np.clip(blur(shift(M, dx, dy), soft), 0, 1) * k
+    return over(sh, np.dstack([c, M]))
+
+
+EDGE_K = .75                                                         # the slide's front and the trench's lips are kept at three quarters of their size on the page
+EDGES, FEET = {}, {}                                                 # name -> (picture, anchor x, anchor y); a front's foot along its width, page px under its anchor
+
+
+def profile(im, ay, n=48):
+    """How far down a front's earth reaches, in the middle of n equal parts of its width (page px under its anchor): what of the page it covers."""
+    a = im[..., 3] > .6; h, w = a.shape; low = np.where(a.any(0), h - 1 - np.argmax(a[::-1], 0), -1).astype(np.float32)
+    return [round((float(np.median(low[int(i * w / n):max(int(i * w / n) + 1, int((i + 1) * w / n))])) - ay) / EDGE_K) for i in range(n)]
+
+
+def front(name, W, H, prof, side, seed, spots):
+    """A tongue of the slide: its uneven front below, crumbling sides, its top melting into the earth behind."""
+    yy, xx = grid(H, W); rs = np.random.RandomState(seed); px, py = zip(*prof); yf = np.interp(np.arange(W), px, py).astype(np.float32); yf = cv2.blur(yf[None], (61, 1))[0][None] + noise(H, W, 74, seed, 2) * 30 + noise(H, W, 24, seed + 1, 2) * 9
+    d = yf - yy
+    if side[0]: d = np.minimum(d, xx - side[0] + noise(H, W, 90, seed + 2, 2) * 44)
+    if side[1]: d = np.minimum(d, W - side[1] - xx + noise(H, W, 90, seed + 3, 2) * 44)
+    M = np.clip(d / 1.6 + .5, 0, 1); hgt = 70 * np.clip(d / 120, 0, 1) ** .6 * (d > 0) + noise(H, W, 60, seed + 4, 2) * 10
+    y_at = lambda x: float(yf[0, int(min(W - 1, max(0, x)))]); i = 0; x = side[0] or -10
+    while x < W - (side[1] or -10):                                  # the biggest at the front, unlike each other, some hanging over it
+        r = rs.choice([30, 44, 60, 78, 96], p=[.20, .25, .25, .18, .12]); block(hgt, M, x, y_at(x) - r * rs.uniform(-.25, .8), r, seed * 100 + i, .62, .86, rs.uniform(0, 26), 2); i += 1; x += r * rs.uniform(.9, 2.0)
+    for q, at in ((0, side[0]), (1, W - side[1])):                    # down the tongue's free side too
+        if side[q]:
+            y = H * .20
+            while y < y_at(at) - 20: r = rs.uniform(22, 66); block(hgt, M, at + rs.uniform(-.3, .3) * r + (r * .3 if q == 0 else -r * .3), y, r, seed * 100 + 700 + int(y), .62, .86, rs.uniform(0, 20), 1); y += r * rs.uniform(1.0, 2.6)
+    for j in range(60):                                              # and behind it, fewer and fewer
+        x = rs.uniform(side[0] or 0, W - (side[1] or 0)); u = rs.uniform(0, 1) ** 1.7; block(hgt, M, x, y_at(x) - 60 - u * (H * .62), rs.uniform(16, 54) * (1.1 - .5 * u), seed * 100 + 300 + j, .7, .86, 40 + rs.uniform(0, 30), 1)
+    out = np.dstack([body(M, hgt, W, H, seed + 6, .26, 1.03, .20), M]); dress(out, spots, seed); f = np.clip((yy - 20 + noise(H, W, 70, seed + 9, 2) * 50) / 190, 0, 1); f = f * f * (3 - 2 * f)
+    M2 = out[..., 3]; res = with_shade(out[..., :3], M2, 6, 34, 26, .36); res[..., 3] *= f
+    t, x, y = trim(scaled(res, W * EDGE_K, H * EDGE_K), .006); EDGES[name] = (t, W / 2 * EDGE_K - x, H / 2 * EDGE_K - y); FEET[name] = profile(t, H / 2 * EDGE_K - y)
+
+
+def fronts():
+    """The slide's two tongues, the left one the longer; together they are wider than the page."""
+    front('slide-left', 960, 1120, ((0, 905), (150, 985), (320, 1000), (450, 940), (590, 800), (760, 700), (960, 560)), (0, 40), 7, [(0, 250, 700, .5, 10), (3, 520, 520, .45, -14), (5, 380, 460, .9, 0), ('g', 180, 800, 1.2, 12), ('g', 430, 830, 1.1, -10), (2, 120, 520, .45, 0), ('g', 640, 560, 1.0, 20), ('g', 820, 470, 1.0, -8), (6, 300, 900, 1.1, 0), ('r', 330, 330, 1.0, 10)])
+    front('slide-right', 900, 960, ((0, 850), (130, 800), (270, 770), (400, 680), (560, 640), (700, 560), (900, 470)), (40, 0), 19, [(1, 560, 430, .5, 6), (2, 330, 470, .45, 0), ('g', 610, 520, 1.2, -8), ('g', 250, 620, 1.0, 14), (4, 720, 380, 1.0, 0), (8, 520, 540, 1.1, 0), ('g', 800, 430, 1.0, 10)])
+
+
+# the trench's four lips, page px at scale 1: each its soil SOIL_DEPTH px deep outside the hole's box, its broken edge a little in and out of the box's side; one end of each is finished, the other is cut where the next lies over it
+SOIL_DEPTH = 230
+def broken(n, seed, lo, hi, steps):
+    """A side that was dug and gave way: straight pieces of very different lengths, set back and forward."""
+    rs = np.random.RandomState(seed); x, xs, ys = -80, [], []; y = 0
+    while x < n + 160: L = rs.choice(steps); y2 = rs.uniform(lo, hi); xs += [x, x + L * rs.uniform(.70, .92)]; ys += [y, y2]; x += L; y = y2 + rs.uniform(-.5, .5) * (hi - lo) * .7
+    return np.interp(np.arange(n), xs, ys).astype(np.float32) + noise(8, n, 26, seed + 1, 2)[4] * 9
+
+
+def crag(W, H, seed, sizes=(16, 58), n=170):
+    """The cut's own face: packed broken earth, no two pieces alike."""
+    rs = np.random.RandomState(seed); hgt, M = noise(H, W, 40, seed, 2) * 10, np.ones((H, W), np.float32)
+    for i in range(int(n * W * H / 400000)): block(hgt, M, rs.uniform(0, W), rs.uniform(0, H), rs.uniform(*sizes), seed * 100 + i, .62, .80, rs.uniform(-4, 26), 1)
+    return paint(hgt, M, soil(W, H, seed + 3) * np.float32((.80, .74, .74)), bump=.8, ao=.62, gloss=.10, edge=0, smooth=1.6)
+
+
+def lip(side):
+    """One side of the trench: soil that breaks off in pieces of every size over the cut's own dark face, tufts and stones in it."""
+    seed = {'top': 131, 'left': 141, 'bottom': 151, 'right': 161}[side]; rs = np.random.RandomState(seed); flat = side in ('top', 'bottom'); L = 1660 if flat else 2060; D = SOIL_DEPTH + {'top': 260, 'left': 190, 'bottom': 110, 'right': 170}[side]
+    W, H = (L, D) if flat else (D, L); yy, xx = grid(H, W); o = broken(L, seed, *{'top': (-12, 48, (70, 120, 190)), 'left': (-12, 78, (60, 110, 170)), 'bottom': (-12, 52, (80, 140, 210)), 'right': (-12, 58, (70, 130, 200))}[side])
+    s = xx if flat else yy; q = {'top': yy, 'left': xx, 'bottom': H - yy, 'right': W - xx}[side]; end = s if side in ('left', 'bottom') else L - s          # q: px from the strip's outer side; end: px from its finished end
+    e = (o[None] if flat else o[:, None]); d = SOIL_DEPTH + e - q                          # px of soil from the broken edge outward
+    d = d + noise(H, W, 34, seed + 2, 2) * 9; M = np.clip(d / 1.5 + .5, 0, 1); hgt = 20 * np.clip(d / 34, 0, 1) ** .7 * (d > 0) + noise(H, W, 60, seed + 3, 2) * 7
+    def spot(at, off): v = SOIL_DEPTH + float(o[int(min(L - 1, max(0, at)))]) - off; return {'top': (at, v), 'left': (v, at), 'bottom': (at, H - v), 'right': (W - v, at)}[side]
+    x = 0; k = 0; big = {'top': .8, 'left': 1.0, 'bottom': .8, 'right': .85}[side]
+    while x < L:                                                     # what sits loose at the edge: big and small, near and far apart
+        r = rs.choice([16, 26, 40, 58, 80], p=[.26, .28, .22, .15, .09]) * big; a, b = spot(x, r * rs.uniform(-.35, 1.0)); block(hgt, M, a, b, r, seed * 100 + k, .6, .86, rs.uniform(2, 18), 2 if r > 30 else 0); k += 1; x += r * rs.uniform(1.0, 3.4)
+    for j in range(int(L / 26)): a, b = spot(rs.uniform(0, L), 30 + abs(rs.normal(0, 70))); block(hgt, M, a, b, rs.uniform(8, 30), seed * 100 + 300 + j, .7, .86, 16, 0)
+    if side == 'right':                                              # what the blade threw out, in two untidy heaps
+        for at, n, w in ((520, 20, 120), (1380, 30, 170)):
+            for j in range(n): a, b = spot(at + rs.normal(0, w), 60 + abs(rs.normal(0, 50))); block(hgt, M, a, b, rs.uniform(14, 52), seed * 100 + 600 + at + j, .66, .86, 18 + rs.uniform(0, 22), 1)
+    out = np.dstack([body(M, hgt, W, H, seed + 5, .20, 1.0, .20), M])
+    T = 138 if side == 'top' else 44; wall = np.zeros((H, W), np.float32); deep = np.zeros((H, W), np.float32); saw = noise(8, W, 46, seed + 9, 2)[4][None] * 26 if side == 'top' else 0
+    for v in np.linspace(0, 1, 26): a = shift(M, 0, v * T); wall = np.maximum(wall, a); deep += a
+    deep = 1 - np.clip(deep / 26, 0, 1); inn = np.clip((14 - d) / 8, 0, 1)
+    if side == 'top':                                                # its foot breaks off too
+        foot = yy - (SOIL_DEPTH + o[None] + T - 26 + saw + broken(W, seed + 40, -22, 26, (50, 90, 140))[None]); wall = wall * np.clip(.5 - foot / 1.5, 0, 1); deep = np.clip((yy - SOIL_DEPTH - o[None]) / T, 0, 1)
+    face_ = crag(W, H, seed + 60) * (np.clip(deep / .20, .42, 1) * (1.04 - .42 * deep))[..., None]; lay = np.dstack([np.clip(face_, 0, 1), np.clip((blur(wall, 1.0) - .5) * 2 + .5, 0, 1) * inn])
+    if side == 'top': dress(lay, [(3, 420, SOIL_DEPTH + 92, .30, 10), (5, 980, SOIL_DEPTH + 100, .7, 0), (2, 1300, SOIL_DEPTH + 84, .28, 0)], 3); lay[..., 3] *= inn
+    sh = np.clip(blur(shift(np.maximum(lay[..., 3], M * inn), 8, 20), 18), 0, 1) ** 1.2 * .46 * inn; out = over(over(np.dstack([np.full((H, W, 3), SHADE, np.float32), sh]), lay), out)
+    keep = np.clip((q - 106 + noise(H, W, 80, seed + 7, 2) * 26) / 60, 0, 1) * np.clip((end - 14 + noise(H, W, 70, seed + 8, 2) * 40) / 100, 0, 1); keep = keep * keep * (3 - 2 * keep) * np.clip((end - 3) / 46, 0, 1)
+    rough = np.clip(blur(np.clip((hgt - 33) / 3, 0, 1), 5) * 2, 0, 1) * np.clip(q / 26, 0, 1) * np.clip(end / 26, 0, 1); out[..., 3] *= np.where(d > 0, np.maximum(keep, rough), np.clip((end - 100) / 60, 0, 1))
+    tu = {'top': [('g', 300, 150, 1.0, 10), ('g', 1180, 160, .9, -12)], 'left': [('g', 150, 420, 1.0, 14), ('g', 170, 1240, .9, -8), (3, 120, 860, .36, 0)], 'bottom': [('g', 700, H - 120, .9, 6)], 'right': [('g', W - 150, 560, 1.0, -14), ('g', W - 120, 1400, 1.0, 12), (2, W - 140, 1020, .4, 0)]}[side]
+    dress(out, tu, seed); EDGES['lip-' + side] = (scaled(out, int(W * EDGE_K), int(H * EDGE_K)), 0, 0)
+
+
+def beetle():
+    """A small green beetle on its way over the earth: its body, one leg (drawn six times)."""
+    q = 3; W, H = 190 * q, 150 * q; yy, xx = grid(H, W)
+    def egg(cx, cy, a, b, t, c, tall=1.0, gloss=.5, edge=.55):
+        t = math.radians(t); u, v = ((xx - cx * q) * math.cos(t) + (yy - cy * q) * math.sin(t)) / (a * q), (-(xx - cx * q) * math.sin(t) + (yy - cy * q) * math.cos(t)) / (b * q); r = np.hypot(u, v); m = np.clip((1 - r) * min(a, b) * q / 1.6 + .5, 0, 1); z = np.sqrt(np.clip(1 - r * r, 0, 1)) * min(a, b) * q * tall
+        gy, gx = np.gradient(blur(z, 2)); n = np.dstack([-gx, -gy, np.ones_like(gx)]); n /= np.linalg.norm(n, axis=2, keepdims=True); l = (n * LIGHT).sum(2); k = .50 + .62 * np.clip(l, 0, 1); rim = np.clip((1 - r) / .20, 0, 1)
+        col = np.float32(c) * k[..., None] * (1 - edge * (1 - rim) ** 1.5)[..., None]; col = col + gloss * np.clip((l - .90) / .10, 0, 1)[..., None] ** 1.5; return np.dstack([np.clip(col, 0, 1), m]), u, v, r
+    dark = (.20, .13, .17); im = np.zeros((H, W, 4), np.float32); sh = np.clip(1 - np.hypot((xx - 88 * q) / (74 * q), (yy - 122 * q) / (15 * q)), 0, 1); im[..., :3] = SHADE; im[..., 3] = blur(np.clip(sh * 2, 0, 1), 9) * .5
+    belly, *_ = egg(80, 98, 54, 22, 0, dark, .8, .1); im = over(im, belly)
+    shell, u, v, r = egg(76, 76, 62, 44, -8, (.30, .72, .13), 1.05, .55); c = shell[..., :3]
+    seam = np.exp(-((v + .30 - .62 * (u + .15) ** 2) / .030) ** 2) * (r < .97) * (u > -1); c = c * (1 - .50 * seam[..., None]) + np.float32((.62, .95, .30)) * (.24 * np.exp(-((v + .37 - .62 * (u + .15) ** 2) / .035) ** 2) * (r < .93))[..., None]
+    for a, b, s in ((-.42, .28, .17), (.10, .46, .15), (.34, -.02, .14), (-.18, -.06, .12), (-.70, -.02, .11)): m = np.clip((1 - np.hypot((u - a) / s, (v - b) / (s * 1.25))) * 9, 0, 1) * (r < .96); c = c * (1 - .52 * m[..., None] * np.float32((1, .72, 1)))
+    im = over(im, np.dstack([np.clip(c, 0, 1), shell[..., 3]]))
+    big = Image.new('RGBA', (W * 2, H * 2)); dr = ImageDraw.Draw(big); k = 2 * q
+    for x0, y0, x1, y1, x2, y2 in ((138, 58, 142, 38, 128, 24), (150, 58, 160, 42, 164, 26)):
+        pts = [((1 - t) ** 2 * x0 + 2 * t * (1 - t) * x1 + t * t * x2, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * y1 + t * t * y2) for t in np.linspace(0, 1, 26)]
+        for x, y in pts: dr.ellipse([(x - 2.3) * k, (y - 2.3) * k, (x + 2.3) * k, (y + 2.3) * k], fill=(56, 38, 44, 255))
+    ant = np.asarray(big.resize((W, H), Image.LANCZOS), np.float32) / 255; im = over(im, ant)
+    for x, y in ((127, 23), (165, 25)): im = over(im, egg(x, y, 6.5, 6.5, 0, (.30, .20, .24), 1, .35)[0])
+    im = over(im, egg(142, 80, 29, 27, 0, (.27, .18, .22), 1, .22)[0])
+    big = Image.new('RGBA', (W * 2, H * 2)); dr = ImageDraw.Draw(big)
+    def el(x, y, a, b, col): dr.ellipse([(x - a) * k, (y - b) * k, (x + a) * k, (y + b) * k], fill=col)
+    for x, a in ((138, 9.5), (158, 7.5)): el(x, 75, a, 11, (252, 248, 236, 255)); el(x + 2.2, 76, a * .62, 7.4, (70, 38, 22, 255)); el(x + .4, 73, a * .24, 2.6, (255, 255, 255, 255))
+    dr.arc([141 * k, 84 * k, 158 * k, 97 * k], 20, 150, fill=(250, 170, 130, 255), width=int(2.4 * k)); im = over(im, np.asarray(big.resize((W, H), Image.LANCZOS), np.float32) / 255)
+    cell('beetle', scaled(im, 190, 150), 90, 118)
+    leg = np.zeros((H, W, 4), np.float32); leg = over(leg, egg(60, 40, 6.5, 15, 0, (.27, .18, .22), 1, .2)[0]); leg = over(leg, egg(63, 58, 9.5, 6.5, 0, (.27, .18, .22), 1, .2)[0]); cell('leg', scaled(leg, 190, 150), 60, 28)
+
+
+def turves():
+    """The clods: broken blocks of earth, two with the lawn still on them, one with a root."""
     for k in range(5):
-        N = 250; hgt, M = np.zeros((N, N), np.float32), np.zeros((N, N), np.float32); q = [.84, .74, .90, .78, .86][k]; rs = np.random.RandomState(40 + k); R = 84
-        lump(hgt, M, N / 2, N / 2 - 8, R, 300 + k * 7, .80, q)
-        for i in range(9):
-            a = rs.uniform(0, 6.3); r = rs.uniform(14, 68); lump(hgt, M, N / 2 + math.cos(a) * r, N / 2 - 8 + math.sin(a) * r * q, rs.uniform(17, 40), 330 + k * 19 + i, .55, .9, R * .8 * math.sqrt(max(0, 1 - (r / R) ** 2)) * rs.uniform(.66, .86))
-        c = paint(hgt + noise(N, N, 24, k + 60, 2) * 4, M, soil(N, N, 50 + k * 3, .6) * 1.10, bump=.50, ao=.42, gloss=.30, edge=.16, smooth=2.0)
-        low = np.clip(blur(M, 3) - blur(shift(M, 0, -34), 13), 0, 1) * M                           # the underside: a soft fall into the dark, no hard copy
-        c = c * (1 - .44 * low[..., None] ** 1.1 * np.float32([.84, 1.0, 1.05])); sh = np.clip(blur(shift(M, 1, 11), 8), 0, 1) * .40
-        cell('clod%d' % (k + 1), over(np.dstack([np.full((N, N, 3), SHADE, np.float32), sh]), np.dstack([np.clip(c, 0, 1), M])), N / 2, N / 2 - 6)
+        N = 260; hgt, M = np.zeros((N, N), np.float32), np.zeros((N, N), np.float32); block(hgt, M, N / 2, N / 2, 92, 900 + k * 13, .74, [.80, .92, .74, .86, .80][k], 0, 4); c = body(M, hgt, N, N, 40 + k, .22, 1, .12, .12, (.90, .90, .92)); out = np.dstack([c, M])
+        if k in (1, 3): dress(out, [('g', N / 2 - 26, N / 2 - 70, 1.0, 10), ('g', N / 2 + 24, N / 2 - 66, .9, -14)], 3 + k)
+        if k == 4: dress(out, [('r', N / 2 + 70, N / 2 - 40, .7, 20)], 9)
+        cell('turf%d' % (k + 1), with_shade(out[..., :3], out[..., 3], 2, 12, 9, .34), N / 2, N / 2)
 
 
 HEAP_W, HEAP_H = 640, 300
 
 
 def heaps():
-    """The heap the sign's post stands in; the welt the blade pushes up; the worm's crumbs."""
+    """The heap the sign's post stands in; the welt the blade pushes up."""
     m = bank(HEAP_W, HEAP_H, 17, 1.7, (22, 54), 13, .20, .40)
     for k, x, y, s in ((2, 206, 172, .40), (5, 428, 162, .52), (6, 330, 194, .66), (4, 276, 98, .66)): place(m, stone(k), x, y, s, 8, .5, (1, 4, 4))
     cell('heap', m, HEAP_W / 2, HEAP_H * .34)
     t = math.radians(35); c, n = math.cos(t), math.sin(t); light = np.array([LIGHT[0] * c + LIGHT[1] * n, -LIGHT[0] * n + LIGHT[1] * c, LIGHT[2]])      # it is drawn turned with the blade
     cell('welt', bank(430, 230, 31, 1.5, (18, 42), 11, .20, .46, light), 215, 230 * .34)
-    cell('worm-crumbs', bank(230, 116, 22, .8, (8, 18), 11, .16, .6), 115, 116 * .30)
 
 
 def trowel():
@@ -389,18 +493,6 @@ def sprouts():
     cell('sprout2', one(230, 256, [(115, 226), (120, 170), (112, 118)], ((113, 122, 82, 34, False), (111, 122, 88, -26, True), (118, 172, 58, -4, True))), 115, 222)
 
 
-def worm():
-    """A small worm looking out of its hole."""
-    W, H = 260, 280; h, m, u = tube(W, H, [(128, 262), (122, 205), (142, 150), (128, 96), (118, 72)], 27, 31, 2); seg = np.abs(((u * 9.5) % 1) - .5) * 2
-    c = np.float32([1.0, .60, .56]) * np.ones((H, W, 1), np.float32) * (1 - .18 * np.clip((seg - .80) / .2, 0, 1))[..., None]; out = np.dstack([paint(h, m, c, bump=.75, ao=0, gloss=.35, edge=.40, smooth=2.4), m])
-    q = 4; im = Image.new('RGBA', (W * q, H * q)); d = ImageDraw.Draw(im)
-    def el(x, y, a, b, col): d.ellipse([(x - a) * q, (y - b) * q, (x + a) * q, (y + b) * q], fill=col)
-    for x in (105, 133): el(x, 68, 10.5, 12.5, (92, 30, 26, 255)); el(x, 68, 9, 11, (255, 252, 244, 255)); el(x + 2, 70, 5.4, 6.8, (48, 24, 20, 255)); el(x + .2, 66.8, 2.0, 2.4, (255, 255, 255, 255))
-    d.arc([109 * q, 76 * q, 131 * q, 94 * q], 25, 155, fill=(120, 36, 34, 255), width=3 * q + 2); el(94, 84, 6, 4, (255, 120, 120, 130)); el(143, 84, 6, 4, (255, 120, 120, 130))
-    out = over(out, np.asarray(im.resize((W, H), Image.LANCZOS), np.float32) / 255); f = .86; cell('worm', scaled(out, W * f, H * f), 122 * f, 256 * f)
-    yy, xx = grid(110, 180); hole = np.zeros((110, 180, 4), np.float32); hole[..., :3] = (.20, .06, .025); hole[..., 3] = np.clip((1 - np.hypot((xx - 90) / 64, (yy - 52) / 29)) * 9, 0, 1); cell('worm-hole', hole, 90, 50)
-
-
 def puff():
     """A soft puff of earth's dust, half size."""
     m = 150; rs = np.random.RandomState(5); yy, xx = grid(m, m); den, lit = np.zeros((m, m), np.float32), np.zeros((m, m), np.float32)
@@ -447,27 +539,35 @@ def pack():
     write_png('garden-passage.png', bleed(sheet, 2)); return top, table
 
 
-def code(height, table, clear):
+def edges():
+    """The edges' sheet: the trench's two sides at the left, its upper and lower lips beside them, the slide's tongues under those."""
+    size = lambda n: EDGES[n][0].shape[1::-1]; (lw, lh), (rw, rh), (tw, th), (bw, bh), (fw, fh), (gw, gh) = [size(n) for n in ('lip-left', 'lip-right', 'lip-top', 'lip-bottom', 'slide-left', 'slide-right')]; x = lw + rw + 3 * GAP
+    where = {'lip-left': (GAP, GAP), 'lip-right': (lw + 2 * GAP, GAP), 'lip-top': (x, GAP), 'lip-bottom': (x, th + 2 * GAP), 'slide-left': (x, th + bh + 3 * GAP), 'slide-right': (x + fw + GAP, th + bh + 3 * GAP)}
+    W, H = max(where[n][0] + size(n)[0] for n in where) + GAP, max(where[n][1] + size(n)[1] for n in where) + GAP; sheet = np.zeros((H, W, 4), np.float32); table = {}
+    for n, (x, y) in where.items():
+        im, ax, ay = EDGES[n]; h, w = im.shape[:2]; sheet[y:y + h, x:x + w] = im; table[n] = {'x': x, 'y': y, 'w': w, 'h': h, 'ax': round(float(ax), 2), 'ay': round(float(ay), 2), 'scale': None}
+    write_png('garden-passage-edges.png', bleed(sheet, 1)); return W, H, table
+
+
+def code(height, table, ew, eh, etable):
     """The kit's file: every cell's box, its anchor in it and how many page px one of its px is."""
+    row = lambda n, c: '        public static readonly PassageCell %s = new PassageCell(new Box(%df, %df, %df, %df), %sf, %sf, %s);' % (''.join(w.capitalize() for w in n.split('-')), c['x'], c['y'], c['x'] + c['w'], c['y'] + c['h'], fl(c['ax']), fl(c['ay']), 'EdgeScale' if c['scale'] is None else fl(c['scale']) + 'f')
     lines = ['// Written by tools/sprig-garden/passage_sheets.py with Decor/garden-passage*.png and .jpg; do not edit by hand.',
              'namespace Bloomlings.Client.UI.Design', '{',
              '    /// <summary>',
              "    /// The pictures of Sprig's Garden's passage between gardens in their own pixels: the sheet's cells (<c>Decor/garden-passage.png</c>),",
-             '    /// the lip of earth round the hole (<c>Decor/garden-passage-ring.png</c>) and the face of the earth (<c>Decor/garden-passage-earth.jpg</c>).',
+             "    /// the earth's broken edges (<c>Decor/garden-passage-edges.png</c>) and its face (<c>Decor/garden-passage-earth.jpg</c>).",
              '    /// </summary>',
              '    public static class SprigGardenPassageSheet', '    {',
-             '        public const int Width = %d, Height = %d, EarthWidth = %d, EarthHeight = %d, RingWidth = %d, RingHeight = %d;' % (SHEET_W, height, EARTH_W, EARTH_H, RING_W * 3 // 4, RING_H * 3 // 4), '',
-             '        /// <summary>The ring: page units one of its pixels is, the half axes of its hole (units) and the power of that rounded oval.</summary>',
-             '        public const float RingScale = 4f / 3f, HoleA = %df, HoleB = %df, HoleN = %sf;' % (HOLE_A, HOLE_B, HOLE_N), '',
-             '        /// <summary>',
-             '        /// Inside the lip, as shares of those axes: the earth is drawn round a plus sign of two boxes (long by short and short by long),',
-             "        /// which the ring and its hole fill whole; and the clear box in the hole's middle, which is never drawn.",
-             '        /// </summary>',
-             '        public const float PlusLong = %sf, PlusShort = %sf, Clear = %sf;' % (PLUS_LONG, PLUS_SHORT, clear), '']
-    for n, c in sorted(table.items()):
-        name = ''.join(w.capitalize() for w in n.split('-'))
-        lines.append('        public static readonly PassageCell %s = new PassageCell(new Box(%df, %df, %df, %df), %sf, %sf, %sf);' % (name, c['x'], c['y'], c['x'] + c['w'], c['y'] + c['h'], fl(c['ax']), fl(c['ay']), fl(c['scale'])))
-    lines += ['', '        public static readonly PassageCell[] Clods = { Clod1, Clod2, Clod3, Clod4, Clod5 };', '    }', '}', '']
+             '        public const int Width = %d, Height = %d, EarthWidth = %d, EarthHeight = %d, EdgesWidth = %d, EdgesHeight = %d;' % (SHEET_W, height, EARTH_W, EARTH_H, ew, eh), '',
+             "        /// <summary>How many page units one pixel of the edges' sheet is, and how deep the soil of the trench's four sides is outside their edge (units).</summary>",
+             '        public const float EdgeScale = %d / %df, LipSoil = %df;' % (4, 3, SOIL_DEPTH), '',
+             "        /// <summary>The slide's two tongues and the trench's four sides, in the edges' sheet.</summary>"]
+    lines += [row(n, c) for n, c in sorted(etable.items())]
+    lines += ['', "        /// <summary>How far down each tongue's earth reaches, in the middle of equal parts of its width (page units under its anchor).</summary>"]
+    lines += ['        public static readonly float[] %sFoot = { %s };' % (''.join(w.capitalize() for w in n.split('-')), ', '.join('%df' % v for v in FEET[n])) for n in ('slide-left', 'slide-right')]
+    lines += ['', "        /// <summary>The sheet's cells.</summary>"] + [row(n, c) for n, c in sorted(table.items())]
+    lines += ['', '        public static readonly PassageCell[] Turves = { Turf1, Turf2, Turf3, Turf4, Turf5 };', '    }', '}', '']
     return '\n'.join(lines)
 
 
@@ -475,13 +575,14 @@ def fl(v): return ('%.2f' % v).rstrip('0').rstrip('.')
 
 
 def main():
-    earth(); ring(); clods(); heaps(); trowel(); sign(); sprouts(); worm(); puff()
+    earth(); turves(); heaps(); trowel(); sign(); sprouts(); beetle(); puff(); fronts()
+    for side in ('top', 'left', 'bottom', 'right'): lip(side)
     c, _, _ = trim(load(CHEST)); CELLS['chest'] = (c, c.shape[1] / 2, c.shape[0] / 2, 1.0)
-    clear = CELLS.pop('_clear'); height, table = pack()
-    with open(KIT, 'w', encoding='utf-8', newline='\n') as f: f.write(code(height, table, clear))
+    height, table = pack(); ew, eh, etable = edges()
+    with open(KIT, 'w', encoding='utf-8', newline='\n') as f: f.write(code(height, table, ew, eh, etable))
     for p in (SRC + 'tile.png', SRC + 'shovel.png', DEC + 'garden-frame.png', DEC + 'ui9-plank.png', DEC + 'ui9-sign-flowers.png', DEC + 'droplet-leaf.png', DEC + 'garden-gems.png', CHEST):
         print('  from', os.path.relpath(p, REPO), hashlib.sha256(open(p, 'rb').read()).hexdigest())
-    for n in ('garden-passage-earth.jpg', 'garden-passage-ring.png', 'garden-passage.png'): print('  output', n, hashlib.sha256(open(OUT + n, 'rb').read()).hexdigest())
+    for n in ('garden-passage-earth.jpg', 'garden-passage-edges.png', 'garden-passage.png'): print('  output', n, hashlib.sha256(open(OUT + n, 'rb').read()).hexdigest())
 
 
 if __name__ == '__main__': main()

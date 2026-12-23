@@ -1004,9 +1004,24 @@ namespace Bloomlings.Playtest.Preview
             }
         }
 
+        /// <summary>How many pixels of the screen the pictures drawn since it was last set to zero cover, one over another, and how many there were (what a phone's screen pays for them).</summary>
+        public (double Pixels, int Pictures) Painted { get; set; }
+
+        private void Count(SKRect box)
+        {
+            SKMatrix m = Canvas.TotalMatrix;
+            SKRect on = m.MapRect(box), seen = SKRect.Intersect(on, Canvas.DeviceClipBounds);
+            double all = on.Width * (double)on.Height, area = Math.Abs((m.ScaleX * m.ScaleY) - (m.SkewX * m.SkewY)) * box.Width * box.Height;
+            if (all > 0.0 && seen.Width > 0f && seen.Height > 0f)
+            {
+                Painted = (Painted.Pixels + (area * seen.Width * seen.Height / all), Painted.Pictures + 1);
+            }
+        }
+
         public override void SpritePart(string name, Box source, Box box)
         {
             DrawnSprites.Add(name);
+            Count(Rect(box));
             SKImage? image = LoadSprite(name);
             if (image == null)
             {
@@ -1020,6 +1035,7 @@ namespace Bloomlings.Playtest.Preview
         public override void Sprite(string name, Box box)
         {
             DrawnSprites.Add(name);
+            Count(Rect(box));
             SKImage? image = LoadSprite(name);
             if (image == null)
             {

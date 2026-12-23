@@ -625,7 +625,7 @@ if (gardenDig is (string digFolder, string digPart))
 
 if (gardenPassage is (string passageFolder, int passageGarden, int passageRewards))
 {
-    Fixtures.GardenPassageFilm(content, passageFolder, passageGarden, passageRewards);
+    Fixtures.GardenPassageFilm(content, passageFolder, passageGarden, passageRewards, shape);
     return 0;
 }
 

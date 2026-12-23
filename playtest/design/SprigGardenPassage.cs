@@ -13,7 +13,7 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// The session's part in the passage between two gardens (<see cref="Way"/>, the owner's word of 2026-12-23): it begins as the last
-    /// gem lands on "Find:", and the game goes on to the next garden once, as the earth is shut over the page, whatever the clock says
+    /// gem lands on "Find:", and the game goes on to the next garden once, as the earth covers the page, whatever the clock says
     /// when the page is drawn again (closed meanwhile, it comes back to the garden the clock says). After the last garden no passage
     /// plays.
     /// </summary>
@@ -53,7 +53,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The time on the clock of the last won reward (it lands at <see cref="Way.LandAt"/>, and the check with it): behind the page's by what it comes later than the first.</summary>
         public float LastReward(float now) => now - PassageAt - Way.Late(WonRewards);
 
-        /// <summary>Begins the passage once a garden with another after it is done, and brings the next garden on once the earth is shut (the page's clock).</summary>
+        /// <summary>Begins the passage once a garden with another after it is done, and brings the next garden on once the earth covers the page (the page's clock).</summary>
         public void Pass(float now)
         {
             if (Game.StageCleared && ClearedAt >= 0f && Game.Stage + 1 < Game.StageCount && PassageFrom != Game.Stage)
@@ -77,10 +77,10 @@ namespace Bloomlings.Playtest.Design
             PassageFrom = -1;
         }
 
-        /// <summary>The passage's sounds, all on the last won reward's clock: it landing on the bar, the earth shutting, the sign landing in it, and the blade's two stabs.</summary>
+        /// <summary>The passage's sounds, all on the last won reward's clock: it landing on the bar, the earth coming down, the sign landing in it, and the blade's two stabs.</summary>
         private static readonly (float At, SoundCue Cue)[] PassageCues =
         {
-            (Way.LandAt, SoundCue.Key), (Way.ShutAt, SoundCue.Dig), (Way.SignHitAt, SoundCue.Tap), (Way.StabAt, SoundCue.Dig), (Way.Stab2At, SoundCue.Dig),
+            (Way.LandAt, SoundCue.Key), (Way.SlideAt, SoundCue.Dig), (Way.SignHitAt, SoundCue.Tap), (Way.StabAt, SoundCue.Dig), (Way.Stab2At, SoundCue.Dig),
         };
 
         /// <summary>Plays each once as the clock comes to it; one longer than <paramref name="late"/> past stays silent.</summary>
@@ -100,14 +100,14 @@ namespace Bloomlings.Playtest.Design
     /// <summary>
     /// The passage between Sprig's gardens drawn over the page (<see cref="Way"/>, the owner's word of 2026-12-23): the kit says where
     /// everything is, this lays its pictures there. The page draws the garden the session is on, its bar, its plaque turning over and
-    /// its shapes hopping into "Find:"; under the shut earth only its header, whose buttons work all the time.
+    /// its shapes hopping into "Find:"; under the earth only its header, whose buttons work all the time.
     /// </summary>
     public static partial class SprigGardenScreen
     {
-        /// <summary>The passage's pictures (<see cref="Cells"/>): the face of the earth, the lip round the hole, the sheet.</summary>
+        /// <summary>The passage's pictures (<see cref="Cells"/>): the face of the earth, its broken edges (the slide's tongues, the trench's sides), the sheet.</summary>
         public static readonly string PassageEarth = PainterBase.DecorPrefix + OwnerPictures.GardenPassageEarthFile;
 
-        public static readonly string PassageRing = PainterBase.DecorPrefix + OwnerPictures.GardenPassageRing;
+        public static readonly string PassageEdges = PainterBase.DecorPrefix + OwnerPictures.GardenPassageEdges;
 
         public static readonly string PassageSheet = PainterBase.DecorPrefix + OwnerPictures.GardenPassage;
 
@@ -122,7 +122,9 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly TextLook BoardLetters = new TextLook(C.GardenCarveDeep, C.GardenCarveDeep, C.CreamTop, 0.05f, 0f, 0f);
 
-        private static readonly Box[] PassageBoxes = new Box[8];
+        private static readonly Box[] PassageBoxes = new Box[4];
+
+        private static readonly PassagePiece[] Pieces = new PassagePiece[Math.Max(4, Way.LipPieces)];
 
         private static PassageShow? s_show;
 
@@ -216,6 +218,9 @@ namespace Bloomlings.Playtest.Design
             return show;
         }
 
+        /// <summary>The places of the passage out of garden <paramref name="from"/> on this screen, for the preview's measures.</summary>
+        public static PassageScene PassagePlaces(IPainter p, SprigGardenSession s, int from) => new PassageShow(p, s, ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), from).Scene;
+
         private static void WarmShow(IPainter p, PassageShow show)
         {
             if (p is IPictureWarmer warmer && warmer.WarmsPictures)
@@ -267,7 +272,7 @@ namespace Bloomlings.Playtest.Design
         private static void PassagePictures(IPainter p)
         {
             p.HasSprite(PassageEarth);
-            p.HasSprite(PassageRing);
+            p.HasSprite(PassageEdges);
             p.HasSprite(PassageSheet);
             p.HasSprite(SignPicture);
             p.HasSprite(DaisyPicture);
@@ -282,58 +287,43 @@ namespace Bloomlings.Playtest.Design
             float u = show.Unit, since = now - s.PassageAt;
             int won = show.Won.Count;
             p.Mark("ui.minigame.garden.passage");
-            Box? hole = Way.Hole(scene, t);
             bool shut = Way.Shut(t), before = t < Way.BiteAt;
             for (int i = 0; i < won; i++)
             {
                 LayDig(p, DigCells.Light, Way.Flash(scene, since, i, won), u);
             }
 
-            if (hole != null || shut)
+            if (before)
             {
-                Earth(p, scene, hole, t, u);
-                if (shut)
+                if (t >= Way.SlideAt)
                 {
-                    for (int i = 0; i < Way.CrystalLights; i++)
+                    Face(p, scene, null, t, u);
+                    if (shut)
                     {
-                        LayDig(p, DigCells.Glint, Way.CrystalLight(scene, i, t), u);
+                        for (int i = 0; i < Way.CrystalLights; i++)
+                        {
+                            LayDig(p, DigCells.Glint, Way.CrystalLight(scene, i, t), u);
+                        }
                     }
 
-                    (PassagePose burrow, PassagePose worm, PassagePose crumbs) = Way.Worm(scene, t, out float hidden);
-                    Lay(p, Cells.WormHole, burrow, u);
-                    Lay(p, Cells.Worm, worm, u, Cells.Worm.Source.Height - Cells.Worm.AnchorY + hidden);
-                    Lay(p, Cells.WormCrumbs, crumbs, u);
+                    Slide(p, scene, t, u);
+                    LayDig(p, DigCells.Cracks, Way.Cracks(scene, t), u);
                 }
 
-                LayDig(p, DigCells.Cracks, Way.Cracks(scene, t), u);
-                if (hole is Box h)
+                Sign(p, show, t);
+                Beetle(p, scene, t, u);
+                Lay(p, Cells.Heap, Way.Heap(scene, t), u);
+                Sprouts(p, scene, t, u);
+            }
+            else if (Way.Hole(scene, t) is Box hole)
+            {
+                Face(p, scene, hole, t, u);
+                LayPieces(p, PassageSheet, Way.HeapLeft(scene, hole, t, Pieces), u);
+                LayPieces(p, PassageEdges, Way.Lips(scene, hole, t, Pieces), u);
+                Beetle(p, scene, t, u);
+                for (int i = 0; i < Way.LooseClods; i++)
                 {
-                    if (before)
-                    {
-                        Lay(p, Cells.Heap, Way.Heap(scene, t), u);
-                    }
-                    else
-                    {
-                        Lay(p, Cells.RimLight, Way.Ring(scene, h, t, light: true), u);
-                        Lay(p, Cells.Heap, Way.Heap(scene, t), u);
-                    }
-
-                    RimClods(p, scene, hole, t, u);
-                    if (before)
-                    {
-                        Sign(p, show, t);
-                    }
-                }
-                else
-                {
-                    Sign(p, show, t);
-                    Lay(p, Cells.Heap, Way.Heap(scene, t), u);
-                    if (t < Way.ShutAt + 0.20f)
-                    {
-                        RimClods(p, scene, null, t, u);
-                    }
-
-                    Sprouts(p, scene, t, u);
+                    Lay(p, Cells.Turves[Way.LooseKind(i)], Way.Loose(scene, i, t), u);
                 }
             }
 
@@ -351,7 +341,7 @@ namespace Bloomlings.Playtest.Design
             Digger(p, scene, t, u);
             for (int i = 0; i < Way.ThrownClods; i++)
             {
-                Lay(p, Cells.Clods[Way.ThrownKind(i)], Way.ThrownClod(scene, i, t), u);
+                Lay(p, Cells.Turves[Way.ThrownKind(i)], Way.ThrownClod(scene, i, t), u);
             }
 
             for (int i = 0; i < scene.Leaves.Length; i++)
@@ -381,10 +371,10 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The face of the earth round the hole and the lip of earth on it. Both are cut at whole pixels: the face's boxes at its picture's
-        /// (each a pixel over its neighbours, one earth over the same earth), the lip's strips at the screen's, so no seam shows between them.
+        /// The face of the earth, all over the screen or round the trench, cut at its picture's whole pixels (each box a pixel over its
+        /// neighbours, one earth over the same earth), so no seam shows between them. While the slide comes down it ends at its foot.
         /// </summary>
-        private static void Earth(IPainter p, PassageScene scene, Box? hole, float t, float u)
+        private static void Face(IPainter p, PassageScene scene, Box? hole, float t, float u)
         {
             int n = Way.FaceBoxes(scene, hole, PassageBoxes);
             (float left, float top, float k) = Way.Face(scene, t);
@@ -392,40 +382,58 @@ namespace Bloomlings.Playtest.Design
             for (int i = 0; i < n; i++)
             {
                 Box b = PassageBoxes[i];
-                if (!picture)
+                float l = Math.Max(0f, (float)Math.Floor((b.Left - left) / k)), r = Math.Min(Cells.EarthWidth, (float)Math.Ceiling((b.Right - left) / k));
+                float a = Math.Max(0f, (float)Math.Floor((b.Top - top) / k)), z = Math.Min(Cells.EarthHeight, (float)Math.Ceiling((b.Bottom - top) / k));
+                if (r <= l || z <= a)
                 {
-                    p.FillRect(new Box(b.Left * u, b.Top * u, b.Right * u, b.Bottom * u), C.GardenEarth);
                     continue;
                 }
 
-                float l = Math.Max(0f, (float)Math.Floor((b.Left - left) / k)), r = Math.Min(Cells.EarthWidth, (float)Math.Ceiling((b.Right - left) / k));
-                float a = Math.Max(0f, (float)Math.Floor((b.Top - top) / k)), z = Math.Min(Cells.EarthHeight, (float)Math.Ceiling((b.Bottom - top) / k));
-                p.SpritePart(PassageEarth, new Box(l, a, r, z), new Box((left + (l * k)) * u, (top + (a * k)) * u, (left + (r * k)) * u, (top + (z * k)) * u));
-            }
-
-            if (hole is not Box h || !p.HasSprite(PassageRing))
-            {
-                return;
-            }
-
-            PassagePose ring = Way.Ring(scene, h, t);
-            float kx = ring.ScaleX * Cells.RingScale * u, ky = ring.ScaleY * Cells.RingScale * u, cx = ring.X * u, cy = ring.Y * u;
-            foreach (Box strip in Way.RingStrips)
-            {
-                var box = new Box((float)Math.Round(cx + ((strip.Left - (Cells.RingWidth / 2f)) * kx)), (float)Math.Round(cy + ((strip.Top - (Cells.RingHeight / 2f)) * ky)),
-                    (float)Math.Round(cx + ((strip.Right - (Cells.RingWidth / 2f)) * kx)), (float)Math.Round(cy + ((strip.Bottom - (Cells.RingHeight / 2f)) * ky)));
-                if (!box.IsEmpty && box.Right > 0f && box.Bottom > 0f && box.Left < p.Width && box.Top < p.Height)
+                var to = new Box((left + (l * k)) * u, (top + (a * k)) * u, (left + (r * k)) * u, (top + (z * k)) * u);
+                if (picture)
                 {
-                    p.SpritePart(PassageRing, strip, box);
+                    p.SpritePart(PassageEarth, new Box(l, a, r, z), to);
+                }
+                else
+                {
+                    p.FillRect(to, C.GardenEarth);
                 }
             }
         }
 
-        private static void RimClods(IPainter p, PassageScene scene, Box? hole, float t, float u)
+        /// <summary>The slide's front over its face: the two ragged tongues, what rolls down over them, and the clods tumbling on ahead over the page.</summary>
+        private static void Slide(IPainter p, PassageScene scene, float t, float u)
         {
-            for (int i = 0; i < scene.Clods.Length; i++)
+            if (p.HasSprite(PassageEdges))
             {
-                Lay(p, Cells.Clods[scene.Clods[i].Kind], Way.Clod(scene, i, t, hole), u);
+                Lay(p, Cells.SlideRight, Way.Tongue(scene, true, t), u, 0f, PassageEdges);
+                Lay(p, Cells.SlideLeft, Way.Tongue(scene, false, t), u, 0f, PassageEdges);
+            }
+
+            for (int i = 0; i < scene.Rolls.Length; i++)
+            {
+                Lay(p, Cells.Turves[scene.Rolls[i].Kind], Way.Roll(scene, i, t), u);
+            }
+
+            for (int i = 0; i < scene.Ahead.Length; i++)
+            {
+                (PassagePose clod, PassagePose shade) = Way.Ahead(scene, i, t);
+                LayDig(p, DigCells.Shade, shade, u);
+                Lay(p, Cells.Turves[scene.Ahead[i].Kind], clod, u);
+            }
+        }
+
+        /// <summary>The green beetle: its far legs, its body, its near ones.</summary>
+        private static void Beetle(IPainter p, PassageScene scene, float t, float u)
+        {
+            for (int leg = 0; leg < Way.BeetleLegs; leg++)
+            {
+                if (leg == Way.BeetleLegs / 2)
+                {
+                    Lay(p, Cells.Beetle, Way.Beetle(scene, -1, t), u);
+                }
+
+                Lay(p, Cells.Leg, Way.Beetle(scene, leg, t), u);
             }
         }
 
@@ -638,8 +646,8 @@ namespace Bloomlings.Playtest.Design
 
         private static PassagePose Sized(PassagePose at, float k) => new PassagePose(at.X, at.Y, at.ScaleX * k, at.ScaleY * k, at.Turn, at.Alpha);
 
-        /// <summary>A cell of the passage's sheet, its anchor at the pose's place; <paramref name="cut"/> of its own pixels at its foot left out (whole ones).</summary>
-        private static void Lay(IPainter p, PassageCell cell, PassagePose at, float u, float cut = 0f)
+        /// <summary>A cell of the passage's sheet (or of <paramref name="picture"/>), its anchor at the pose's place; <paramref name="cut"/> of its own pixels at its foot left out (whole ones), and nothing of it off the screen.</summary>
+        private static void Lay(IPainter p, PassageCell cell, PassagePose at, float u, float cut = 0f, string? picture = null)
         {
             float rows = cell.Source.Height - (float)Math.Round(Math.Max(0f, cut));
             if (!at.Shows || rows < 1f)
@@ -648,10 +656,44 @@ namespace Bloomlings.Playtest.Design
             }
 
             float kx = at.ScaleX * cell.Scale * u, ky = at.ScaleY * cell.Scale * u, x = at.X * u, y = at.Y * u;
-            Box s = cell.Source, box = new Box(x - (cell.AnchorX * kx), y - (cell.AnchorY * ky), x + ((s.Width - cell.AnchorX) * kx), y + ((rows - cell.AnchorY) * ky));
+            Box s = cell.Source;
+            float reach = Math.Max(s.Width * Math.Abs(kx), s.Height * Math.Abs(ky)) * 1.5f;
+            if (x + reach < 0f || y + reach < 0f || x - reach > p.Width || y - reach > p.Height)
+            {
+                return;
+            }
+
+            // A picture turned the other way (the beetle runs back) is flipped by the painter's own scale: its box never has its right before its left.
+            bool flip = kx < 0f;
+            kx = Math.Abs(kx);
             Turn(p, at, x, y);
-            p.SpritePart(PassageSheet, new Box(s.Left, s.Top, s.Right, s.Top + rows), box);
+            if (flip)
+            {
+                p.PushSquash(-1f, 1f, x, y);
+            }
+
+            p.SpritePart(picture ?? PassageSheet, new Box(s.Left, s.Top, s.Right, s.Top + rows), new Box(x - (cell.AnchorX * kx), y - (cell.AnchorY * ky), x + ((s.Width - cell.AnchorX) * kx), y + ((rows - cell.AnchorY) * ky)));
+            if (flip)
+            {
+                p.PopTransform();
+            }
+
             Unturn(p, at);
+        }
+
+        /// <summary>The first <paramref name="count"/> of <see cref="Pieces"/>, straight pieces of <paramref name="picture"/>.</summary>
+        private static void LayPieces(IPainter p, string picture, int count, float u)
+        {
+            if (!p.HasSprite(picture))
+            {
+                return;
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                Box to = Pieces[i].To;
+                p.SpritePart(picture, Pieces[i].Source, new Box(to.Left * u, to.Top * u, to.Right * u, to.Bottom * u));
+            }
         }
 
         /// <summary>A cell of the digging's sheet (a glint, a shade, a light, the cracks, a crumb), its middle at the pose's place.</summary>

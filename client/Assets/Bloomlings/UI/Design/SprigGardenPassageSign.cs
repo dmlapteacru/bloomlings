@@ -31,6 +31,43 @@ namespace Bloomlings.Client.UI.Design
         public bool Shows => Size > 0f;
     }
 
+    /// <summary>A smooth way through named places at shares of its time: Catmull-Rom lines on uneven times, at rest at both ends.</summary>
+    internal sealed class PassageWay
+    {
+        private readonly float[] _at;
+
+        public PassageWay(float[] at, float[] x, float[] y, float[] lean, float[] size)
+        {
+            _at = at;
+            X = x;
+            Y = y;
+            Lean = lean;
+            Size = size;
+        }
+
+        public float[] X { get; }
+
+        public float[] Y { get; }
+
+        public float[] Lean { get; }
+
+        public float[] Size { get; }
+
+        /// <summary>One of its lines at share <paramref name="u"/> of the way.</summary>
+        public float At(float[] line, float u)
+        {
+            int i = 0, last = _at.Length - 2;
+            while (i < last && u > _at[i + 1])
+            {
+                i++;
+            }
+
+            return SprigGardenPassage.Curve(u, _at[i], _at[i + 1], line[i], line[i + 1], i == 0 ? 0f : Slope(line, i), i == last ? 0f : Slope(line, i + 1));
+        }
+
+        private float Slope(float[] line, int i) => (line[i + 1] - line[i - 1]) / (_at[i + 1] - _at[i - 1]);
+    }
+
     /// <summary>
     /// The sign at a moment: its foot, its scale and turn, and how each part swings about its own nail (degrees) and slips down (units)
     /// as it lands, sways and is struck. <see cref="Part"/> places a part of it.
@@ -105,7 +142,7 @@ namespace Bloomlings.Client.UI.Design
         // ---- The trowel -----------------------------------------------------------------------------------------------------
 
         /// <summary>How the trowel leans as it goes in, the first time and the second (degrees), and how deep its blade goes (units).</summary>
-        private const float Lean1 = 35f, Lean2 = 9f, Depth1 = 205f, Depth2 = 150f;
+        private const float Lean1 = 35f, Lean2 = 24f, Depth1 = 205f, Depth2 = 170f;
 
         /// <summary>The tip's place when the blade is <paramref name="depth"/> in the earth at (x, y).</summary>
         private static (float X, float Y) Reach(float x, float y, float lean, float depth)
@@ -115,8 +152,9 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// The trowel: a swoop down its own axis, the first stab, the heave, up out of the earth over the soil at the right, the second stab
-        /// and heave, and home: past the screen's right edge, down along it clear of the beds, in under them, and with a turn onto its card.
+        /// The trowel: a swoop down its own axis, the first stab, the heave, up with the clods in one loop and down inside the trench against
+        /// its far wall, the second stab and heave, which break that wall and throw it up to the left, and home: on up with the wall, over the
+        /// screen's right edge, down along it clear of the beds, in under them, and with a turn onto its card.
         /// </summary>
         public static PassageTrowel Trowel(PassageScene s, float t)
         {
@@ -140,57 +178,37 @@ namespace Bloomlings.Client.UI.Design
 
             if (t < Stab2At)
             {
-                float u = Span(t, BiteAt, Stab2At - BiteAt), e = Out3(Clamp(u * 1.5f)), v = In2(Span(u, 0.45f, 0.55f)), size = 1f + (0.10f * Sin((float)Math.PI * u));
+                float u = Span(t, BiteAt, Stab2At - BiteAt), e = (float)Math.Pow(u, 0.82), a = (1f - e) * (1f - e), b = 2f * e * (1f - e), c = e * e, size = 1f + (0.10f * Sin((float)Math.PI * u));
                 (float x, float y) = Reach(s.In1X + 10f, s.In1Y - 20f, Lean1 + 27f, Depth1);
-                return new PassageTrowel(Mix(Mix(x, s.In2X + 14f, e), s.In2X, v), Mix(Mix(y, s.In2Y - 200f, e), s.In2Y, v), Mix(Mix(Lean1 + 27f, Lean2 + 3f, e), Lean2, v), size, 0f, 22f + (60f * Math.Abs(size - 1f)));
+                return new PassageTrowel((a * x) + (b * (s.In2X + 210f)) + (c * s.In2X), (a * y) + (b * (s.In2Y - 330f)) + (c * s.In2Y), (a * (Lean1 + 27f)) + (b * 58f) + (c * Lean2), size, 0f, 22f + (60f * Math.Abs(size - 1f)));
             }
 
             if (t < Bite2At)
             {
-                float depth = Depth2 * Out2(Span(t, Stab2At, 0.03f)), l = In2(Span(t, Lever2At, Bite2At - Lever2At)), lean = Lean2 + (17f * l);
-                (float x, float y) = Reach(s.In2X + (12f * l), s.In2Y - (12f * l), lean, depth);
+                float depth = Depth2 * Out2(Span(t, Stab2At, 0.03f)), l = In2(Span(t, Lever2At, Bite2At - Lever2At)), lean = Lean2 + (30f * l);
+                (float x, float y) = Reach(s.In2X, s.In2Y - (26f * l), lean, depth);
                 return new PassageTrowel(x, y, lean, 1f, depth, 0f);
             }
 
-            return Home(s, Span(t, Bite2At, CardAt - Bite2At), t);
+            float way = Span(t, Bite2At, CardAt - Bite2At), scale = s.Home.At(s.Home.Size, way);
+            return new PassageTrowel(s.Home.At(s.Home.X, way), s.Home.At(s.Home.Y, way), s.Home.At(s.Home.Lean, way), scale, 0f, 22f + (70f * scale * (1f - Span(t, CardAt - 0.2f, 0.2f))));
         }
 
-        /// <summary>The way home, at shares of its time.</summary>
-        private const float Side = 0.18f, Down = 0.50f, Under = 0.68f, Hop = 0.84f;
-
-        private static PassageTrowel Home(PassageScene s, float u, float t)
+        /// <summary>The trowel's way home from the second bite: up with the wall it breaks, over the right edge, down along it, round under the beds, onto the card.</summary>
+        internal static PassageWay HomeKeys(PassageScene s)
         {
-            (float x0, float y0) = Reach(s.In2X + 12f, s.In2Y - 12f, Lean2 + 17f, Depth2);
+            (float x0, float y0) = Reach(s.In2X, s.In2Y - 26f, Lean2 + 30f, Depth2);
             float edge = s.Width + 20f, low = s.Card.Top + 120f;
-            float x = Way(u, x0, edge + 20f, edge + 10f, s.Width - 130f, Mix(s.TipX, s.Width, 0.34f), s.TipX);
-            float y = Way(u, y0, y0 - 120f, low - 90f, low + 40f, s.Card.Top + 66f, s.TipY);
-            float lean = Way(u, Lean2 + 17f, -10f, -4f, 80f, 215f, 405f), size = Way(u, 1f, 0.92f, 0.56f, 0.42f, 0.36f, s.HomeSize);
-            return new PassageTrowel(x, y, lean, size, 0f, 22f + (70f * size * (1f - Span(t, CardAt - 0.2f, 0.2f))));
-        }
-
-        /// <summary>A smooth line through six values at the way's shares (Catmull-Rom on uneven times).</summary>
-        private static float Way(float u, float a, float b, float c, float d, float e, float f)
-        {
-            if (u <= Side)
-            {
-                return Curve(u, 0f, Side, a, b, 0f, (c - a) / Down);
-            }
-
-            if (u <= Down)
-            {
-                return Curve(u, Side, Down, b, c, (c - a) / Down, (d - b) / (Under - Side));
-            }
-
-            if (u <= Under)
-            {
-                return Curve(u, Down, Under, c, d, (d - b) / (Under - Side), (e - c) / (Hop - Down));
-            }
-
-            return u <= Hop ? Curve(u, Under, Hop, d, e, (e - c) / (Hop - Down), (f - d) / (1f - Under)) : Curve(u, Hop, 1f, e, f, (f - d) / (1f - Under), 0f);
+            return new PassageWay(
+                new[] { 0f, 0.17f, 0.34f, 0.56f, 0.72f, 0.86f, 1f },
+                new[] { x0, s.In2X + 90f, edge + 90f, edge + 10f, s.Width - 130f, Mix(s.TipX, s.Width, 0.34f), s.TipX },
+                new[] { y0, s.In2Y - 560f, s.In2Y - 420f, low - 90f, low + 40f, s.Card.Top + 66f, s.TipY },
+                new[] { Lean2 + 30f, 96f, 60f, -4f, 80f, 215f, 405f },
+                new[] { 1f, 1.02f, 0.86f, 0.56f, 0.42f, 0.36f, s.HomeSize });
         }
 
         /// <summary>A cubic from <paramref name="a"/> to <paramref name="b"/> over [<paramref name="from"/>, <paramref name="to"/>] with the slopes at its ends.</summary>
-        private static float Curve(float u, float from, float to, float a, float b, float slopeA, float slopeB)
+        internal static float Curve(float u, float from, float to, float a, float b, float slopeA, float slopeB)
         {
             float d = to - from, k = Clamp((u - from) / d), k2 = k * k, k3 = k2 * k;
             return (((2f * k3) - (3f * k2) + 1f) * a) + ((k3 - (2f * k2) + k) * slopeA * d) + (((3f * k2) - (2f * k3)) * b) + ((k3 - k2) * slopeB * d);
@@ -276,13 +294,13 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The passage's own time at <paramref name="t"/> seconds after the last gem landed, for a garden that won <paramref name="rewards"/>
-        /// rewards: the same to the first one's landing, slower until the last has landed (the earth goes on creeping in), and
-        /// <see cref="Late"/> behind from the surge on. With one reward the two are one.
+        /// rewards: the same to the first one's landing, slower until the last has landed and its check has stood for a moment, and
+        /// <see cref="Late"/> behind from the slide on. With one reward the two are one.
         /// </summary>
         public static float Tale(float t, int rewards)
         {
-            float late = Late(rewards), held = SurgeAt - LandAt;
-            return late <= 0f || t <= LandAt ? t : t < SurgeAt + late ? LandAt + ((t - LandAt) * held / (held + late)) : t - late;
+            float late = Late(rewards), held = SlideAt - LandAt;
+            return late <= 0f || t <= LandAt ? t : t < SlideAt + late ? LandAt + ((t - LandAt) * held / (held + late)) : t - late;
         }
 
         /// <summary>The size of each of several won rewards beside one alone, so that they hang side by side over the beds.</summary>

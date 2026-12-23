@@ -57,12 +57,16 @@ namespace Bloomlings.Client.UI.Design
     /// Sprig's Garden's passage from one garden to the next, "dig through" (the owner's word of 2026-12-23: "in Ladybug Match there is a
     /// custom passage now, and we need a custom one made for this mini-game"; of three shown he took the first), engine-free. The
     /// garden's last gem lands on "Find:"; the reward it won springs out of the beds and flies into its checkpoint on the bar,
-    /// which takes its check while the earth creeps in from the screen's edges; the earth pours over the page and shuts where a
-    /// wooden sign falls in: the next garden's number, "Next reward" with the reward, and the shapes to find carved in a small plank.
-    /// The trowel comes in, stabs under the sign, heaves and flings it away with the first clods, and through the hole the next
-    /// garden shows; a second bite, and the earth is gone. The trowel goes home to its card, "Stage 1/6" turns over to "Stage 2/6"
-    /// and the shapes hop into "Find:". No popup and no button between gardens; the beds take taps as soon as they are clear
-    /// (<see cref="TapsAt"/>), 2.6 s after the first motion.
+    /// which takes its check; then earth slides down over the page from the top in one go, a sign falls into it as it comes to rest:
+    /// the next garden's number, "Next reward" with the reward, and the shapes to find carved in a small plank. The trowel comes in,
+    /// stabs under the sign, heaves and flings it away with the first clods, and in the trench the next garden shows; a second bite,
+    /// and the earth is gone. The trowel goes home to its card, "Stage 1/6" turns over to "Stage 2/6" and the shapes hop into "Find:".
+    /// No popup and no button between gardens; the beds take taps as soon as they are clear (<see cref="TapsAt"/>), 2.6 s after the
+    /// first motion.
+    /// The slide replaced a hole that shut from the screen's edges (the owner's word of that day: it drew together, stood still for
+    /// a fraction of a second and looked like something else; of three new coverings he took the slide). So nothing round and rimmed
+    /// may ever draw together here, and neither the covering nor the opening may stand still from its start to its end:
+    /// <see cref="Covered"/> and <see cref="Opened"/> say how far each is, and the tests hold them to it.
     /// Everything is a function of the seconds since the last gem landed and of the page's boxes (<see cref="PassageScene"/>), in
     /// reference units (a 1080 px wide page's pixels), y down; the pictures are <see cref="SprigGardenPassageSheet"/>'s, their
     /// shades, glints and crumbs <see cref="SprigGardenDigSheet"/>'s.
@@ -72,37 +76,37 @@ namespace Bloomlings.Client.UI.Design
         // ---- The moments, in seconds after the last gem landed on "Find:" ---------------------------------------------------
 
         /// <summary>The finished garden stands still; the won reward springs out of the beds, crouches, flies and lands in its checkpoint.</summary>
-        public const float HoldEnds = 0.30f, CrouchAt = 0.47f, FlyAt = 0.52f, LandAt = 0.80f;
+        public const float HoldEnds = 0.30f, CrouchAt = 0.42f, FlyAt = 0.46f, LandAt = 0.68f;
 
-        /// <summary>The check on the checkpoint pops in from the landing; it stands whole a fifth of a second before the earth reaches it.</summary>
+        /// <summary>The check on the checkpoint pops in from the landing; it stands whole for 0.15 s before the earth comes.</summary>
         public const float CheckFor = 0.09f, CheckWholeAt = LandAt + CheckFor;
 
-        /// <summary>The earth shows at the screen's edges, creeps in, surges and is shut: the garden changes under it then.</summary>
-        public const float EarthAt = 0.42f, CreepFor = 0.60f, SurgeAt = 1.03f, ShutAt = 1.23f;
+        /// <summary>The earth comes in over the screen's top edge and slides down it; at <see cref="ShutAt"/> it covers the page and the garden changes under it.</summary>
+        public const float SlideAt = 0.92f, SlideFor = 0.46f, ShutAt = 1.40f;
 
-        /// <summary>The heap swells where the last of the earth fell in; the sign falls and stands in it; its reward hops out on it.</summary>
-        public const float HeapAt = 1.19f, SignFrom = 1.10f, SignHitAt = 1.27f, RewardFor = 0.15f, CountLate = 0.03f, SproutsAt = 1.36f, WormAt = 1.52f;
+        /// <summary>The sign falls and stands in the earth as that comes to rest; the heap swells round its foot; its reward hops out on it.</summary>
+        public const float SignFrom = 1.245f, HeapAt = 1.411f, HeapFor = 0.07f, SignHitAt = 1.415f, RewardFor = 0.13f, CountLate = 0.03f, SproutsAt = 1.505f, BeetleAt = 1.515f;
 
         /// <summary>From here to <see cref="StabAt"/> the sign stands still to be read.</summary>
         public const float ReadableAt = SignHitAt + RewardFor + CountLate;
 
-        /// <summary>The trowel swoops in, stabs, heaves, and the first bite flings the sign away; the second stab, heave and bite.</summary>
-        public const float TrowelFrom = 2.15f, StabAt = 2.30f, LeverAt = 2.365f, BiteAt = 2.46f, Stab2At = 2.62f, Lever2At = 2.645f, Bite2At = 2.68f;
+        /// <summary>The trowel swoops in, stabs, heaves, and the first bite flings the sign away; the second stab, heave and bite come quick after it, the trench giving way all the time.</summary>
+        public const float TrowelFrom = 2.225f, StabAt = 2.375f, LeverAt = 2.435f, BiteAt = 2.525f, Stab2At = 2.630f, Lever2At = 2.648f, Bite2At = 2.675f;
 
-        /// <summary>The hole's edge is past the screen's everywhere.</summary>
-        public const float OpenAt = 2.92f;
+        /// <summary>The trench's edges are past the screen's everywhere.</summary>
+        public const float OpenAt = 2.945f;
 
         /// <summary>The new garden's beds take taps.</summary>
-        public const float TapsAt = 2.90f;
+        public const float TapsAt = 2.915f;
 
         /// <summary>"Stage 1/6" turns over to "Stage 2/6"; the shapes hop into "Find:" one after another; the trowel is back on its card.</summary>
-        public const float StageTurnAt = 2.81f, StageTurnFor = 0.22f, ShapesAt = 2.82f, ShapeFor = 0.22f, CardAt = 3.04f;
+        public const float StageTurnAt = 2.835f, StageTurnFor = 0.22f, ShapesAt = 2.845f, ShapeFor = 0.22f, CardAt = 3.065f;
 
-        /// <summary>The next garden comes on for the bar as the hole opens, so that its checkpoints scroll on in view.</summary>
+        /// <summary>The next garden comes on for the bar as the trench opens, so that its checkpoints scroll on in view.</summary>
         public const float StageOnAt = Bite2At;
 
         /// <summary>Everything of the passage is at rest and drawn by the page again.</summary>
-        public const float Seconds = 3.30f;
+        public const float Seconds = 3.32f;
 
         /// <summary>Whether the earth covers the whole page: nothing under it need be drawn.</summary>
         public static bool Shut(float t) => t >= ShutAt && t < BiteAt;

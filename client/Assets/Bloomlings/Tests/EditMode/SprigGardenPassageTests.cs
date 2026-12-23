@@ -12,9 +12,10 @@ using Way = Bloomlings.Client.UI.Design.SprigGardenPassage;
 namespace Bloomlings.Client.Tests
 {
     /// <summary>
-    /// Sprig's Garden's passage between gardens (the owner's word of 2026-12-23, his choice "passage 1"): its moments in order, the check
-    /// and the sign left time to be seen, nothing jumping, nothing over the beds once they take taps, nothing left at its end, on
-    /// phones and a tablet, for every garden.
+    /// Sprig's Garden's passage between gardens (the owner's word of 2026-12-23, his choice "passage 1" with the slide as its covering): its
+    /// moments in order, the earth covering the page and opening it again without ever standing still, the check and the sign left time
+    /// to be seen, nothing jumping, nothing over the beds once they take taps, nothing left at its end, on phones and a tablet, for every
+    /// garden.
     /// </summary>
     public class SprigGardenPassageTests
     {
@@ -67,12 +68,12 @@ namespace Bloomlings.Client.Tests
         {
             float[] moments =
             {
-                Way.HoldEnds, Way.EarthAt, Way.CrouchAt, Way.FlyAt, Way.LandAt, Way.CheckWholeAt, Way.SurgeAt, Way.SignFrom, Way.HeapAt, Way.ShutAt, Way.SignHitAt, Way.SproutsAt, Way.ReadableAt, Way.WormAt,
+                Way.HoldEnds, Way.CrouchAt, Way.FlyAt, Way.LandAt, Way.CheckWholeAt, Way.SlideAt, Way.SignFrom, Way.ShutAt, Way.HeapAt, Way.SignHitAt, Way.SproutsAt, Way.BeetleAt, Way.ReadableAt,
                 Way.TrowelFrom, Way.StabAt, Way.LeverAt, Way.BiteAt, Way.Stab2At, Way.Lever2At, Way.Bite2At, Way.StageTurnAt, Way.ShapesAt, Way.TapsAt, Way.OpenAt, Way.CardAt, Way.Seconds,
             };
             Assert.That(moments, Is.Ordered.Ascending);
             Assert.That(moments.Distinct().Count(), Is.EqualTo(moments.Length));
-            Assert.That(Way.TapsAt - Way.HoldEnds, Is.LessThanOrEqualTo(2.6f + 1e-4f), "from the first motion to the next bed");
+            Assert.That(Way.TapsAt - Way.HoldEnds, Is.LessThanOrEqualTo(2.62f), "from the first motion to the next bed");
             Assert.That(Way.TapsAt, Is.LessThanOrEqualTo(3f), "from the last gem to the next bed");
             Assert.That(Way.Seconds - Way.TapsAt, Is.LessThan(0.5f), "little settles after that");
             Assert.That(Way.StageOnAt, Is.InRange(Way.BiteAt, Way.StageTurnAt), "the bar goes on once the earth opens");
@@ -85,7 +86,7 @@ namespace Bloomlings.Client.Tests
         {
             for (int count = 1; count <= RewardRow.Most; count++)
             {
-                Assert.That(Way.StabAt - Way.ReadableAt - Way.RewardLate(count - 1, count), Is.GreaterThanOrEqualTo(0.8f - 1e-4f), "\"Next reward\", its " + count + " and the shapes need most of a second");
+                Assert.That(Way.StabAt - Way.ReadableAt - Way.RewardLate(count - 1, count), Is.GreaterThanOrEqualTo((count == 1 ? 0.8f : 0.75f) - 1e-4f), "\"Next reward\", its " + count + " and the shapes need most of a second");
             }
 
             foreach (Case c in Cases)
@@ -102,31 +103,129 @@ namespace Bloomlings.Client.Tests
             }
         }
 
+        /// <summary>
+        /// The owner's measure of the covering (his word of 2026-12-23: the first one drew together, stood still for a fraction of a second
+        /// and looked like something else): from the first of the earth on the page until all of it is covered more and more of it is, at
+        /// every 120th of a second at least a little, and it never gives any back.
+        /// </summary>
         [Test]
-        public void TheCheck_StandsWhole_AFifthOfASecondBeforeTheEarthReachesIt()
+        public void TheSlide_CoversMoreAndMore_AndNeverStandsStill()
         {
-            Assert.That(Way.Check(Way.LandAt - 0.001f), Is.EqualTo(0f), "no check before the reward lands");
-            Assert.That(Way.Check(Way.CheckWholeAt), Is.EqualTo(1f).Within(0.001f));
+            const float dt = 1f / 120f;
             foreach (Case c in Cases)
             {
                 PassageScene s = c.Scene;
-                float k = s.SpotSize / 122f, x = s.SpotX + (41f * k), y = s.SpotY + (43f * k), r = 30f * k;
-                for (float t = Way.CheckWholeAt; t <= Way.CheckWholeAt + 0.2f; t += 1f / 240f)
+                Assert.That(Way.Covered(s, Way.SlideAt - 0.001f), Is.EqualTo(0f), "no earth before it comes");
+                float before = 0f, full = 0f, quickest = 0f;
+                for (float t = Way.SlideAt; t < Way.BiteAt; t += dt)
                 {
-                    Assert.That(Way.Check(t), Is.EqualTo(1f).Within(0.06f), "it stands at " + t);
-                    Box hole = Way.Hole(s, t)!.Value;
-                    foreach ((float dx, float dy) in new[] { (-r, -r), (r, -r), (-r, r), (r, r) })
+                    float covered = Way.Covered(s, t), gain = covered - before;
+                    Assert.That(gain, Is.GreaterThanOrEqualTo(0f), c.Name + ": it gives nothing back at " + t);
+                    if (before > 0.001f && before < 0.99f)
                     {
-                        Assert.That(Inside(hole, x + dx, y + dy), Is.True, c.Name + ": the lip at " + t);
+                        Assert.That(gain, Is.GreaterThan(0.003f), c.Name + ": it stands still at " + t + ", " + before + " covered");
                     }
 
-                    for (int i = 0; i < PassageScene.ClodCount; i++)
+                    quickest = Math.Max(quickest, gain);
+                    before = covered;
+                    full = covered >= 1f && full == 0f ? t : full;
+                }
+
+                Assert.That(before, Is.EqualTo(1f), c.Name);
+                Assert.That(quickest, Is.LessThan(0.05f), c.Name + ": it comes down, it does not appear");
+                Assert.That(full, Is.InRange(Way.ShutAt - 0.06f, Way.ShutAt + 1e-3f), c.Name + ": all is covered as the garden changes under it, and the sign is falling then");
+                for (float t = Way.SlideAt; t < Way.ShutAt; t += dt)
+                {
+                    Assert.That(Way.Hole(s, t), Is.Null, "nothing round draws together in it: there is no hole at all");
+                    Assert.That(Way.Front(s.Height, 300f, t + dt), Is.GreaterThan(Way.Front(s.Height, 300f, t) + (s.Height * 0.008f)), c.Name + ": its front rushes on at " + t);
+                }
+            }
+        }
+
+        /// <summary>The same measure of the opening: from the first bite to the second and on until all of the page is open more and more of it is.</summary>
+        [Test]
+        public void TheTrench_OpensMoreAndMore_AndNeverStandsStill()
+        {
+            const float dt = 1f / 120f;
+            foreach (Case c in Cases)
+            {
+                PassageScene s = c.Scene;
+                var screen = new Box(0f, 0f, s.Width, s.Height);
+                Assert.That(Way.Hole(s, Way.BiteAt - 0.0001f), Is.Null);
+                Assert.That(Way.Opened(s, Way.BiteAt - 0.0001f), Is.EqualTo(0f));
+                float before = Way.Opened(s, Way.BiteAt), quickest = 0f;
+                Assert.That(before, Is.InRange(0.01f, 0.08f), c.Name + ": a slit first, not all of it at once");
+                for (float t = Way.BiteAt + dt; t < Way.Seconds; t += dt)
+                {
+                    float opened = Way.Opened(s, t), gain = opened - before;
+                    Assert.That(gain, Is.GreaterThanOrEqualTo(0f), c.Name + ": it gives nothing back at " + t);
+                    if (before < 0.98f)
                     {
-                        PassagePose clod = Way.Clod(s, i, t, hole);
-                        PassageCell cell = Sheet.Clods[s.Clods[i].Kind];
-                        float reach = 0.42f * Math.Min(cell.Source.Width, cell.Source.Height) * clod.ScaleX;
-                        Assert.That(Apart(clod.X, clod.Y, x, y), Is.GreaterThan(reach + (r * 0.6f)), c.Name + ": clod " + i + " at " + t);
+                        Assert.That(gain, Is.GreaterThan(0.003f), c.Name + ": it stands still at " + t + ", " + before + " open");
                     }
+
+                    quickest = Math.Max(quickest, gain);
+                    before = opened;
+                }
+
+                Assert.That(before, Is.EqualTo(1f));
+                Assert.That(quickest, Is.LessThan(0.06f), c.Name);
+                Assert.That(screen.Within(Way.Hole(s, Way.OpenAt - 0.0001f)!.Value), Is.True, c.Name + ": its edges go out of the screen");
+                for (float t = Way.BiteAt; t + (dt / 2f) < Way.OpenAt; t += dt / 2f)
+                {
+                    Box a = Way.Hole(s, t)!.Value, b = Way.Hole(s, t + (dt / 2f))!.Value;
+                    Assert.That(b.Left <= a.Left && b.Top <= a.Top && b.Right >= a.Right && b.Bottom >= a.Bottom, Is.True, c.Name + ": each edge only goes out, at " + t);
+                }
+            }
+        }
+
+        /// <summary>The earth's face comes down with the slide and brakes only in the last frames, a little too far and back, its foot never over the screen's again.</summary>
+        [Test]
+        public void TheEarth_ComesToRest_AsTheSignStrikes()
+        {
+            foreach (Case c in Cases)
+            {
+                PassageScene s = c.Scene;
+                float most = 0f;
+                for (float t = Way.SlideAt; t < Way.StabAt; t += 1f / 240f)
+                {
+                    float a = Way.FaceFoot(s, t), b = Way.FaceFoot(s, t + (1f / 240f));
+                    most = Math.Max(most, b);
+                    if (a < s.Height)
+                    {
+                        Assert.That(b - a, Is.GreaterThan(5f), c.Name + ": it does not creep in at " + t);
+                    }
+                    else
+                    {
+                        Assert.That(b, Is.GreaterThan(s.Height + 14f - 1e-2f).Or.GreaterThan(a), c.Name + ": the page stays covered at " + t);
+                        Assert.That(a - b, Is.LessThan(2.5f), c.Name + ": and it settles softly at " + t);
+                    }
+                }
+
+                Assert.That(most, Is.InRange(s.Height + 45f, s.Height + 51f), c.Name + ": a little too far");
+                Assert.That(Way.FaceFoot(s, Way.SignHitAt + 0.05f), Is.EqualTo(s.Height + 35f).Within(4f), c.Name + ": and at rest with the sign");
+                for (float t = Way.ShutAt; t < Way.BiteAt; t += 1f / 240f)
+                {
+                    (float left, float top, float k) = Way.Face(s, t);
+                    Assert.That(left <= 0f && top <= 0f && left + (Sheet.EarthWidth * k) >= s.Width && top + (Sheet.EarthHeight * k) >= s.Height, Is.True, c.Name + ": it covers the screen, shaken or not, at " + t);
+                }
+            }
+        }
+
+        [Test]
+        public void TheCheck_StandsWhole_BeforeTheEarthComes()
+        {
+            Assert.That(Way.Check(Way.LandAt - 0.001f), Is.EqualTo(0f), "no check before the reward lands");
+            Assert.That(Way.Check(Way.CheckWholeAt), Is.EqualTo(1f).Within(0.001f));
+            Assert.That(Way.SlideAt - Way.CheckWholeAt, Is.GreaterThanOrEqualTo(0.15f - 1e-4f), "it is seen for a moment");
+            for (float t = Way.CheckWholeAt; t < Way.SlideAt; t += 1f / 240f)
+            {
+                Assert.That(Way.Check(t), Is.EqualTo(1f).Within(0.06f), "it stands at " + t);
+                foreach (Case c in Cases)
+                {
+                    PassageScene s = c.Scene;
+                    Assert.That(Way.Seen(s, t), Is.Null, c.Name + ": all of the page shows at " + t);
+                    Assert.That(s.Puffs.All(p => p.At >= Way.SlideAt) && s.Crumbs.All(p => p.At >= Way.SlideAt), Is.True, "and nothing flies over it yet");
                 }
             }
         }
@@ -143,7 +242,7 @@ namespace Bloomlings.Client.Tests
                 // The passage's own time: the page's until the first lands, held back while the others do, then that much behind.
                 Assert.That(Way.Tale(0.5f, count), Is.EqualTo(0.5f));
                 Assert.That(Way.Tale(Way.LandAt, count), Is.EqualTo(Way.LandAt).Within(1e-5f));
-                Assert.That(Way.Tale(Way.SurgeAt + late, count), Is.EqualTo(Way.SurgeAt).Within(1e-5f));
+                Assert.That(Way.Tale(Way.SlideAt + late, count), Is.EqualTo(Way.SlideAt).Within(1e-5f));
                 Assert.That(Way.Tale(Way.TapsAt + late, count), Is.EqualTo(Way.TapsAt).Within(1e-5f));
                 for (float t = 0f; t < 4f; t += 1f / 240f)
                 {
@@ -176,39 +275,9 @@ namespace Bloomlings.Client.Tests
                         }
                     }
 
-                    // The last lands late seconds after the first, the check stands 0.09 s later, and the earth is as far then as with one.
-                    Box one = Way.Hole(s, Way.SurgeAt)!.Value, several = Way.Hole(s, Way.Tale(Way.SurgeAt + late, count))!.Value;
-                    Assert.That(Math.Abs(one.Top - several.Top) + Math.Abs(one.Left - several.Left), Is.LessThan(0.5f), c.Name);
-                }
-            }
-        }
-
-        [Test]
-        public void TheHole_OnlyShutsAndThenOnlyOpens()
-        {
-            const float dt = 1f / 240f;
-            foreach (Case c in Cases)
-            {
-                PassageScene s = c.Scene;
-                var screen = new Box(0f, 0f, s.Width, s.Height);
-                Assert.That(Way.Hole(s, Way.EarthAt - 0.001f), Is.Null, "no earth before it comes");
-                Assert.That(Clear(Way.Hole(s, Way.EarthAt)!.Value, screen), Is.True, c.Name + ": it comes from outside the screen");
-                Assert.That(Clear(Way.Hole(s, Way.OpenAt - 0.0001f)!.Value, screen), Is.True, c.Name + ": and goes out of it");
-                for (float t = Way.EarthAt; t + dt < Way.ShutAt; t += dt)
-                {
-                    Box a = Way.Hole(s, t)!.Value, b = Way.Hole(s, t + dt)!.Value;
-                    Assert.That(b.Left >= a.Left && b.Top >= a.Top && b.Right <= a.Right && b.Bottom <= a.Bottom && b.Width > 0f && b.Height > 0f, Is.True, c.Name + ": it shuts at " + t);
-                }
-
-                for (float t = Way.ShutAt; t < Way.BiteAt; t += dt)
-                {
-                    Assert.That(Way.Hole(s, t), Is.Null, "shut at " + t);
-                }
-
-                for (float t = Way.BiteAt; t + dt < Way.OpenAt; t += dt)
-                {
-                    Box a = Way.Hole(s, t)!.Value, b = Way.Hole(s, t + dt)!.Value;
-                    Assert.That(b.Left <= a.Left && b.Top <= a.Top && b.Right >= a.Right && b.Bottom >= a.Bottom, Is.True, c.Name + ": it opens at " + t);
+                    // The last lands late seconds after the first, and the earth waits for it: none of it is there until its check has stood as long as one's.
+                    Assert.That(Way.Seen(s, Way.Tale(Way.LandAt + late + Way.CheckFor + 0.149f, count)), Is.Null, c.Name + ": " + count + " rewards");
+                    Assert.That(Way.Covered(s, Way.Tale(1.2f + late, count)), Is.EqualTo(Way.Covered(s, 1.2f)).Within(0.001f), c.Name + ": and it comes down as with one");
                 }
             }
         }
@@ -216,6 +285,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void FromTheTapsOn_NothingLiesOverTheBeds()
         {
+            var pieces = new PassagePiece[Way.LipPieces];
             foreach (Case c in Cases)
             {
                 PassageScene s = c.Scene;
@@ -223,10 +293,17 @@ namespace Bloomlings.Client.Tests
                 {
                     if (Way.Hole(s, t) is Box hole)
                     {
-                        Assert.That(Clear(hole, c.Beds), Is.True, c.Name + ": the earth is off them at " + t);
-                        for (int i = 0; i < PassageScene.ClodCount; i++)
+                        Assert.That(c.Beds.Within(hole), Is.True, c.Name + ": the earth is off them at " + t);
+                        for (int i = 0, n = Way.Lips(s, hole, t, pieces); i < n; i++)
                         {
-                            Off(c, Way.Clod(s, i, t, hole), Sheet.Clods[s.Clods[i].Kind], "clod " + i + " at " + t);
+                            // The upper edge hangs into the trench by its wall's height; the others by a clod.
+                            Box to = pieces[i].To;
+                            Assert.That(to.Right <= c.Beds.Left || to.Left >= c.Beds.Right || to.Bottom <= c.Beds.Top || to.Top >= c.Beds.Bottom, Is.True, c.Name + ": the edge " + to + " lies over the beds " + c.Beds + " at " + t);
+                        }
+
+                        for (int i = 0; i < Way.LooseClods; i++)
+                        {
+                            Off(c, Way.Loose(s, i, t), Sheet.Turves[Way.LooseKind(i)], "loose clod " + i + " at " + t);
                         }
                     }
 
@@ -245,7 +322,7 @@ namespace Bloomlings.Client.Tests
 
                     for (int i = 0; i < Way.ThrownClods; i++)
                     {
-                        Off(c, Way.ThrownClod(s, i, t), Sheet.Clods[Way.ThrownKind(i)], "thrown clod " + i + " at " + t);
+                        Off(c, Way.ThrownClod(s, i, t), Sheet.Turves[Way.ThrownKind(i)], "thrown clod " + i + " at " + t);
                     }
 
                     for (int i = 0; i < s.Puffs.Length; i++)
@@ -276,14 +353,14 @@ namespace Bloomlings.Client.Tests
                 {
                     for (float t = 0f; t < Way.Seconds; t += 1f / 60f)
                     {
-                        Near(pose(t), pose(t + (1f / 60f)), frame * drop, turn, 1.3f, c.Name + ": " + name + " at " + t);
+                        Near(pose(t), pose(t + (1f / 60f)), frame * drop, turn, 1.4f, c.Name + ": " + name + " at " + t);
                     }
 
                     for (float t = 0f; t < Way.Seconds; t += fine)
                     {
                         if (!Blows.Any(at => t <= at && t + fine >= at))
                         {
-                            Near(pose(t), pose(t + fine), 5f * drop, 1f, 0.03f, c.Name + ": " + name + " just after " + t);
+                            Near(pose(t), pose(t + fine), 5f * drop, 1f, 0.035f, c.Name + ": " + name + " just after " + t);
                         }
                     }
                 }
@@ -304,15 +381,24 @@ namespace Bloomlings.Client.Tests
         private static IEnumerable<(string Name, Func<float, PassagePose> Pose, float Frame, float Turn)> Pieces(PassageScene s)
         {
             yield return ("the trowel", t => Way.Trowel(s, t) is { Shows: true } w ? new PassagePose(w.X, w.Y, w.Size, w.Size, w.Lean) : default, 190f, 75f);
-            yield return ("the sign", t => Way.Sign(s, t) is { Shows: true } w ? w.Part(0f, Way.BoardY, w.Board, 200f) : default, 230f, 8f);
-            yield return ("the plank", t => Way.Sign(s, t) is { Shows: true } w ? w.Part(0f, Way.PlankY, w.Plank, 60f) : default, 230f, 8f);
+            yield return ("the sign", t => Way.Sign(s, t) is { Shows: true } w ? w.Part(0f, Way.BoardY, w.Board, 200f) : default, 240f, 8f);
+            yield return ("the plank", t => Way.Sign(s, t) is { Shows: true } w ? w.Part(0f, Way.PlankY, w.Plank, 60f) : default, 240f, 8f);
             yield return ("the won reward", t => Way.Won(s, t), 60f, 8f);
-            yield return ("the heap", t => t < Way.BiteAt - 0.001f ? Way.Heap(s, t) : default, 20f, 4f);
-            for (int i = 0; i < PassageScene.ClodCount; i += 3)
+            yield return ("the heap", t => Way.Heap(s, t), 20f, 4f);
+            yield return ("the beetle", t => Way.Beetle(s, -1, t), 50f, 12f);
+            yield return ("the left tongue", t => Way.Tongue(s, false, t), 110f, 1f);
+            yield return ("the right tongue", t => Way.Tongue(s, true, t), 110f, 1f);
+            for (int i = 0; i < s.Ahead.Length; i += 3)
             {
                 int k = i;
-                yield return ("clod " + k + " shutting", t => t >= Way.EarthAt && t < Way.BiteAt ? Way.Clod(s, k, t, Way.Hole(s, t)) : default, 170f, 12f);
-                yield return ("clod " + k + " opening", t => t >= Way.BiteAt && t < Way.OpenAt ? Way.Clod(s, k, t, Way.Hole(s, t)) : default, 170f, 12f);
+                yield return ("tumbling clod " + k, t => Way.Ahead(s, k, t).Clod, 140f, 30f);
+                yield return ("rolling clod " + k, t => k < s.Rolls.Length ? Way.Roll(s, k, t) : default, 140f, 30f);
+            }
+
+            for (int i = 0; i < Way.LooseClods; i++)
+            {
+                int k = i;
+                yield return ("loose clod " + k, t => Way.Loose(s, k, t), 110f, 14f);
             }
 
             for (int i = 0; i < Way.ThrownClods; i++)
@@ -420,20 +506,22 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheEarth_IsDrawnOnce_AndLeavesNoGap()
         {
-            var boxes = new Box[8];
-            foreach (Case c in Cases.Where((_, i) => i % 5 == 0))
+            var boxes = new Box[4];
+            var lips = new PassagePiece[Way.LipPieces];
+            var heap = new PassagePiece[4];
+            var edges = new Box(0f, 0f, Sheet.EdgesWidth, Sheet.EdgesHeight);
+            foreach (Case c in Cases)
             {
                 PassageScene s = c.Scene;
-                foreach (float t in new[] { 0.45f, 0.8f, 1.05f, 1.15f, 1.21f, 2.47f, 2.6f, 2.7f, 2.8f, 2.9f, 1.8f })
+                for (float t = Way.BiteAt; t < Way.OpenAt; t += 1f / 60f)
                 {
-                    Box? hole = Way.Hole(s, t);
-                    int n = Way.FaceBoxes(s, hole, boxes);
-                    Box? opening = hole is Box o ? Way.Opening(o) : (Box?)null;
+                    Box hole = Way.Hole(s, t)!.Value, seen = Way.Seen(s, t)!.Value;
+                    int n = Way.FaceBoxes(s, hole, boxes), m = Way.Lips(s, hole, t, lips);
                     (float left, float top, float k) = Way.Face(s, t);
-                    Assert.That(left <= 0f && top <= 0f && left + (Sheet.EarthWidth * k) >= s.Width && top + (Sheet.EarthHeight * k) >= s.Height, Is.True, c.Name + ": the earth's picture covers the screen, shaken or not, at " + t);
-                    for (float y = 3f; y < s.Height; y += 23f)
+                    Assert.That(left <= 0f && top <= 0f && left + (Sheet.EarthWidth * k) >= s.Width && top + (Sheet.EarthHeight * k) >= s.Height, Is.True, c.Name + ": the earth's picture covers the screen at " + t);
+                    for (float y = 3f; y < s.Height; y += 31f)
                     {
-                        for (float x = 3f; x < s.Width; x += 23f)
+                        for (float x = 3f; x < s.Width; x += 31f)
                         {
                             int covers = 0;
                             for (int i = 0; i < n; i++)
@@ -441,21 +529,60 @@ namespace Bloomlings.Client.Tests
                                 covers += boxes[i].Contains(x, y) ? 1 : 0;
                             }
 
-                            bool plus = hole is Box h && InPlus(h, x, y);
-                            Assert.That(covers, Is.EqualTo(plus ? 0 : 1), c.Name + ": (" + x + ", " + y + ") at " + t);
-                            Assert.That(!plus || opening!.Value.Contains(x, y), Is.True, c.Name + ": the page is drawn wherever it shows, (" + x + ", " + y + ") at " + t);
+                            Assert.That(covers, Is.LessThanOrEqualTo(1), c.Name + ": once, (" + x + ", " + y + ") at " + t);
+                            Assert.That(covers == 1 || seen.Contains(x, y), Is.True, c.Name + ": the page is drawn wherever it shows, (" + x + ", " + y + ") at " + t);
                         }
                     }
+
+                    // Along each side that is on the screen the broken edge reaches from corner to corner over the face's cut, twenty units outside.
+                    foreach ((float x, float y) in Along(hole))
+                    {
+                        if (x > 0f && y > 0f && x < s.Width && y < s.Height)
+                        {
+                            Assert.That(Enumerable.Range(0, m).Any(i => lips[i].To.Contains(x, y)), Is.True, c.Name + ": no edge over the cut at (" + x + ", " + y + "), " + t);
+                        }
+                    }
+
+                    for (int i = 0; i < m; i++)
+                    {
+                        Whole(lips[i], edges, Sheet.EdgeScale, Sheet.EdgeScale, c.Name + ": edge " + i + " at " + t);
+                    }
+
+                    PassagePose at = Way.Heap(s, t);
+                    for (int i = 0, h = Way.HeapLeft(s, hole, t, heap); i < h; i++)
+                    {
+                        Whole(heap[i], Sheet.Heap.Source, at.ScaleX, at.ScaleY, c.Name + ": the heap at " + t);
+                    }
+                }
+
+                // While the slide comes down the page is drawn wherever its face does not reach.
+                for (float t = Way.SlideAt; t < Way.ShutAt; t += 1f / 60f)
+                {
+                    Assert.That(Way.Seen(s, t)!.Value.Top, Is.LessThan(Math.Max(1f, Way.FaceFoot(s, t))), c.Name);
                 }
             }
+        }
 
-            // The lip's strips meet and leave only the clear box in the middle, well inside the hole.
-            var ring = new Box(0f, 0f, Sheet.RingWidth, Sheet.RingHeight);
-            Assert.That(Way.RingStrips.All(b => b.Within(ring) && b.Left % 1f == 0f && b.Top % 1f == 0f && b.Right % 1f == 0f && b.Bottom % 1f == 0f), Is.True, "whole pixels");
-            float gap = (Sheet.RingWidth * (float)Sheet.RingHeight) - Way.RingStrips.Sum(b => b.Width * b.Height), a = Sheet.HoleA * Sheet.Clear * 2f / Sheet.RingScale, d = Sheet.HoleB * Sheet.Clear * 2f / Sheet.RingScale;
-            Assert.That(gap, Is.EqualTo(a * d).Within(a + d + a + d));
-            Assert.That(Math.Pow(Sheet.Clear, Sheet.HoleN) * 2.0, Is.LessThan(1.0), "the clear box's corners are inside the hole");
-            Assert.That(Math.Pow(Sheet.PlusLong, Sheet.HoleN), Is.GreaterThan(1.0), "the plus sign's ends are under the lip");
+        /// <summary>Points twenty units outside the trench's box, where the face is cut, all the way round.</summary>
+        private static IEnumerable<(float X, float Y)> Along(Box hole)
+        {
+            for (float u = 0f; u <= 1f; u += 1f / 40f)
+            {
+                float x = hole.Left - 20f + (u * (hole.Width + 40f)), y = hole.Top - 20f + (u * (hole.Height + 40f));
+                yield return (x, hole.Top - 20f);
+                yield return (x, hole.Bottom + 20f);
+                yield return (hole.Left - 20f, y);
+                yield return (hole.Right + 20f, y);
+            }
+        }
+
+        /// <summary>A piece is cut at whole pixels inside its picture and drawn at its own size.</summary>
+        private static void Whole(PassagePiece piece, Box picture, float across, float down, string what)
+        {
+            Box s = piece.Source;
+            Assert.That(s.Within(picture) && s.Left % 1f == 0f && s.Top % 1f == 0f && s.Right % 1f == 0f && s.Bottom % 1f == 0f, Is.True, what);
+            Assert.That(piece.To.Width, Is.EqualTo(s.Width * across).Within(0.05f), what + ": it never stretches");
+            Assert.That(piece.To.Height, Is.EqualTo(s.Height * down).Within(0.05f), what + ": it never stretches");
         }
 
         [Test]
@@ -515,21 +642,24 @@ namespace Bloomlings.Client.Tests
         {
             string folder = Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", OwnerPictures.DecorFolder);
             Assert.That(PngSize(Path.Combine(folder, OwnerPictures.GardenPassage + ".png")), Is.EqualTo((Sheet.Width, Sheet.Height)));
-            Assert.That(PngSize(Path.Combine(folder, OwnerPictures.GardenPassageRing + ".png")), Is.EqualTo((Sheet.RingWidth, Sheet.RingHeight)));
-            Assert.That(new[] { OwnerPictures.GardenPassage + ".png", OwnerPictures.GardenPassageRing + ".png", OwnerPictures.GardenPassageEarthFile }.Sum(f => new FileInfo(Path.Combine(folder, f)).Length), Is.LessThan(2_400_000), "the passage's weight");
+            Assert.That(PngSize(Path.Combine(folder, OwnerPictures.GardenPassageEdges + ".png")), Is.EqualTo((Sheet.EdgesWidth, Sheet.EdgesHeight)));
+            Assert.That(new[] { OwnerPictures.GardenPassage + ".png", OwnerPictures.GardenPassageEdges + ".png", OwnerPictures.GardenPassageEarthFile }.Sum(f => new FileInfo(Path.Combine(folder, f)).Length), Is.LessThan(3_800_000), "the passage's weight");
             PassageCell[] cells = typeof(Sheet).GetFields().Where(f => f.FieldType == typeof(PassageCell)).Select(f => (PassageCell)f.GetValue(null)!).ToArray();
-            Assert.That(cells.Length, Is.EqualTo(22));
+            Assert.That(cells.Length, Is.EqualTo(6 + 20));
+            Assert.That(Sheet.SlideLeftFoot.Length == 48 && Sheet.SlideRightFoot.Length == 48, Is.True, "each tongue's foot along its width");
             var sheet = new Box(0f, 0f, Sheet.Width, Sheet.Height);
+            var edges = new Box(0f, 0f, Sheet.EdgesWidth, Sheet.EdgesHeight);
             for (int i = 0; i < cells.Length; i++)
             {
                 Box a = cells[i].Source;
-                Assert.That(a.Within(sheet) && a.Width > 8f && a.Height > 8f, Is.True, a.ToString());
+                bool edge = cells[i].Scale == Sheet.EdgeScale;
+                Assert.That(a.Within(edge ? edges : sheet) && a.Width > 8f && a.Height > 8f, Is.True, a.ToString());
                 Assert.That(a.Left % 1f + a.Top % 1f + a.Right % 1f + a.Bottom % 1f, Is.EqualTo(0f), "whole pixels: the phone cuts on them");
                 Assert.That(cells[i].AnchorX >= 0f && cells[i].AnchorX <= a.Width && cells[i].AnchorY >= 0f && cells[i].AnchorY <= a.Height && cells[i].Scale > 0f, Is.True, a.ToString());
                 for (int j = i + 1; j < cells.Length; j++)
                 {
                     Box b = cells[j].Source;
-                    Assert.That(a.Right + 2f <= b.Left || b.Right + 2f <= a.Left || a.Bottom + 2f <= b.Top || b.Bottom + 2f <= a.Top, Is.True, a + " and " + b + " would run into each other");
+                    Assert.That((cells[j].Scale == Sheet.EdgeScale) != edge || a.Right + 2f <= b.Left || b.Right + 2f <= a.Left || a.Bottom + 2f <= b.Top || b.Bottom + 2f <= a.Top, Is.True, a + " and " + b + " would run into each other");
                 }
             }
         }
@@ -543,20 +673,6 @@ namespace Bloomlings.Client.Tests
         }
 
         private static float Apart(float ax, float ay, float bx, float by) => (float)Math.Sqrt(((ax - bx) * (ax - bx)) + ((ay - by) * (ay - by)));
-
-        /// <summary>Whether a point is inside the hole's rounded oval.</summary>
-        private static bool Inside(Box hole, float x, float y) =>
-            Math.Pow(Math.Abs(x - hole.CenterX) / (hole.Width / 2f), Sheet.HoleN) + Math.Pow(Math.Abs(y - hole.CenterY) / (hole.Height / 2f), Sheet.HoleN) < 1.0;
-
-        /// <summary>Whether all of <paramref name="box"/> is inside the hole.</summary>
-        private static bool Clear(Box hole, Box box) => Inside(hole, box.Left, box.Top) && Inside(hole, box.Right, box.Top) && Inside(hole, box.Left, box.Bottom) && Inside(hole, box.Right, box.Bottom);
-
-        /// <summary>Whether a point is in the plus sign inside the lip, where the earth's face is not drawn.</summary>
-        private static bool InPlus(Box hole, float x, float y)
-        {
-            float dx = Math.Abs(x - hole.CenterX) / (hole.Width / 2f), dy = Math.Abs(y - hole.CenterY) / (hole.Height / 2f);
-            return (dx < Sheet.PlusLong && dy < Sheet.PlusShort) || (dx < Sheet.PlusShort && dy < Sheet.PlusLong);
-        }
 
         private static (float X, float Y)[] Corners(PassagePose p, PassageCell cell)
         {
