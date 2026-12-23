@@ -35,6 +35,9 @@ namespace Bloomlings.Client.Services.Feedback
 
         /// <summary>The level is won.</summary>
         Win,
+
+        /// <summary>Sprig's Garden's trowel digs a bed: its blade goes into the soil, then turns the earth out.</summary>
+        Dig,
     }
 
     /// <summary>
@@ -90,6 +93,7 @@ namespace Bloomlings.Client.Services.Feedback
             SoundCue.Key => Sequence(new Note(784, 0.06, 0.3), new Note(880, 0.06, 0.3), new Note(1175, 0.14, 0.3)),
             SoundCue.Special => Sequence(new Note(523, 0.25, 0.3, Wave.Triangle, 1047)),
             SoundCue.Booster => Sequence(new Note(300, 0.18, 0.3, Wave.Triangle, 900)),
+            SoundCue.Dig => DigScoop(),
             SoundCue.Jam => Sequence(new Note(523, 0.11, 0.35, Wave.Triangle), new Note(392, 0.11, 0.35, Wave.Triangle), new Note(330, 0.2, 0.35, Wave.Triangle)),
             _ => Sequence(new Note(523, 0.11, 0.4), new Note(659, 0.11, 0.4), new Note(784, 0.11, 0.4), new Note(1047, 0.3, 0.4)),
         };
@@ -297,6 +301,33 @@ namespace Bloomlings.Client.Services.Feedback
 
             return Finish(s, 0.38);
         }
+
+        /// <summary>
+        /// A trowel in a garden bed: a soft thump with the gritty crunch of the blade going in, then the loose earth turned out,
+        /// a low rising breath, and a few crumbs falling back. All of it low and rounded, so many digs in a row stay kind.
+        /// </summary>
+        private static float[] DigScoop()
+        {
+            float[] s = Buffer(0.46);
+            Voice(s, 0, 150, 84, 0.03, 0.002, P(1, 0.9, 0.05), P(1.9, 0.18, 0.02));
+            double[] grains = { 0, 0.014, 0.031, 0.05 };
+            for (int g = 0; g < grains.Length; g++)
+            {
+                Noise(s, grains[g], 0.03, 1250 - (110 * g), 900 - (80 * g), 1.1, 0.0012, 0.011, 0.95 - (0.17 * g), 121 + g, false);
+            }
+
+            Noise(s, DigTurnSeconds, 0.17, 420, 1150, 1.0, 0.05, 0.06, 0.75, 131, true);
+            double[] crumbs = { 0.09, 0.125, 0.165, 0.2 };
+            for (int c = 0; c < crumbs.Length; c++)
+            {
+                Noise(s, DigTurnSeconds + crumbs[c], 0.014, 1500 + (180 * (c % 3)), 1300, 1.3, 0.0008, 0.004, 0.26 - (0.045 * c), 141 + c, false);
+            }
+
+            return Finish(s, 0.3);
+        }
+
+        /// <summary>When the dig's earth turns out after the blade went in (seconds), as the bed's motion does.</summary>
+        public const double DigTurnSeconds = 0.16;
 
         // A partial of a voice: its frequency as a ratio of the voice's, its amplitude and its decay's time constant.
         private readonly struct Partial

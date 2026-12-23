@@ -89,6 +89,7 @@ namespace Bloomlings.Client.Services.Feedback
             {
                 SoundCue.Tap => HapticPattern.Light,
                 SoundCue.Key => HapticPattern.Light,
+                SoundCue.Dig => HapticPattern.Medium,
                 SoundCue.PodDone => HapticPattern.PodDone,
                 SoundCue.Refused => HapticPattern.Medium,
                 SoundCue.Special => HapticPattern.Medium,
