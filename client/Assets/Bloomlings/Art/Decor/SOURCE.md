@@ -308,8 +308,8 @@ same numbers).
   (117, 113)–(973, 938) and resized with Lanczos (premultiplied) to 512 px wide.
 - The passage between Slingshot+'s tables (`slingshot-passage-*.png`, the owner's word of 2026-12-23, "a custom passage for each
   mini-game", his choice of three "slingshot 3", the target), by `tools/slingshot-skins/passage_sheets.py`: the target, its middle board's two sides,
-  the pieces it breaks into, the rope, the hole, the clods, the splinters, the lights and the dust are painted there from nothing
-  (height fields lit from the upper left in the hues of the game's wood and earth), no source picture; no reward, number or
+  the pieces it breaks into, the rope, the grass, the leaves, the splinters, the lights and the dust are painted there from nothing
+  (height fields lit from the upper left in the hues of the game's wood, the grass in the lawn's), no source picture; no reward, number or
   table is in them. The script also writes the cells, `SlingshotPassageSheet.cs`, and gives the same bytes every time.
 
 | File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
@@ -660,8 +660,8 @@ same numbers).
 | `slingshot-passage-reward.png` | Slingshot+: its middle board in a turned rim, a cream bed for the next reward (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 712 × 712 | `6c4559b1a298f107ad5c4c4088dc2434a0641b0c63d30cce852d29db8b02fbc0` |
 | `slingshot-passage-eye.png` | Slingshot+: the same board's other side: the red, cream and yellow eye (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 712 × 712 | `1bfc651da842730d406ca98bcec026670dd6a72050dff998f69561ccd6dd1990` |
 | `slingshot-passage-pieces.png` | Slingshot+: the target broken: eight boards with splintered ends and the eye's two halves (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 900 × 1560 | `98e9ca3771d5dc78ac4b3043bb1510a716df62185b9824e16ee245bbe2a97f25` |
-| `slingshot-passage-bits.png` | Slingshot+: small things: a length of rope, the hole in the earth with its lip, three clods, five splinters (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 966 × 244 | `9b290b491e123cb7b97eb6f11946f6ad42101ba17abf9c320d272ab0a68e538d` |
-| `slingshot-passage-light.png` | Slingshot+: soft things: the blow's star, a glow, the cracks, the target's shade, a reward's ground shade, two puffs of dust, the acorn's streak (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 700 × 516 | `3ddb96bb7b609cd628635cb96c67d72147799638d780b5567765a5e7ecde25d2` |
+| `slingshot-passage-bits.png` | Slingshot+: small things: a length of rope, two strips of tall grass with daisies, two torn blades and a daisy's head, five splinters (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 966 × 449 | `ff6997a951465bf425d3137d67b5b7ac0b6a25710699d2369039d95f68776173` |
+| `slingshot-passage-light.png` | Slingshot+: soft things: the blow's star, a glow, the cracks, the target's shade, a reward's ground shade, two puffs of dust, the acorn's streak (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 700 × 516 | `00666e81b8a5da8289b5b8ddbab2c1264d9f4965eb1980ca0d29b171f751dc20` |
 | `twig-sling.00.png` … `twig-sling.73.png` | Twig seen from behind with his slingshot: at rest, drawing the band back and holding it, the release with sparks at the fork's tips, the follow-through and back to rest (the video's frames 1–6 left out; frames 67–73 interpolated back to frame 0) (the owner's video of 2026-12-16) | `twig-slingshot.mp4` 724 × 1284, 24 fps, 73 frames `06bc36bd169b9a996f7312b0145b38bfbfa9ddd042316a9c1d8429286ddeea4e` | 74 × 560 × 600 | frame 00 `9f2b5e78b472c6898aeb281bb7e41970d95eb49becd51a15adbb8359050e263c` (since 2026-12-22 the half-clear rim in the figure's own colours) |
 
 ## Home after the owner's mockup (2026-12-14)

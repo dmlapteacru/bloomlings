@@ -103,7 +103,7 @@ namespace Bloomlings.Playtest.Design
             PassageWorld = null;
         }
 
-        /// <summary>The passage's sounds: the last reward landing on the bar, the earth shutting over the old table, the ropes catching the target, the acorn's blow, and the first and the last of the next table's loads.</summary>
+        /// <summary>The passage's sounds: the last reward landing on the bar, the old table going under, the ropes catching the target, the acorn's blow, and the first and the last of the next table's loads.</summary>
         private (float At, SoundCue Cue) PassageCue(int i)
         {
             SlingshotPassageTimes times = PassageTimes;
@@ -133,7 +133,7 @@ namespace Bloomlings.Playtest.Design
     }
 
     /// <summary>
-    /// The next table's volumes in the passage (<see cref="Way"/>): its tables alone, as they come up out of the earth, then the whole of it, cut into the
+    /// The next table's volumes in the passage (<see cref="Way"/>): its tables alone, as they come up out of the ground, then the whole of it, cut into the
     /// loads that fall in. Each is one list of the game's renderer, built once on a worker and painted in parts, every part kept in the
     /// painter's memory (<see cref="IRetainedDrawings"/>), so the whole table costs what it costs at rest. In cells of the view plane, for any page.
     /// </summary>
@@ -448,7 +448,7 @@ namespace Bloomlings.Playtest.Design
                 Old = Boards(from);
                 New = Boards(from + 1);
                 Shared = Old.Length == 1 && New.Length == 1;
-                (float X, float Y, float Hole)[] Feet((PhysicsBoard Board, float X, float Y, float Hole)[] of) => Array.ConvertAll(of, b => (b.X, b.Y, b.Hole));
+                (float X, float Y, float Wide)[] Feet((PhysicsBoard Board, float X, float Y, float Wide)[] of) => Array.ConvertAll(of, b => (b.X, b.Y, b.Wide));
                 Dust = new SlingshotPassageDust(Times, Feet(Old), Feet(New), u);
                 WonCounts = Counts(Won);
                 NextCounts = Counts(Next);
@@ -458,7 +458,7 @@ namespace Bloomlings.Playtest.Design
                 (PhysicsBoard, float, float, float)[] Boards(int stage) => s.Game.Stages[stage].Boards.Select(b =>
                 {
                     (float x, float y) = SlingshotPhysicsLook.Project(r, b.X, PhysicsView.FloorY, b.Z);
-                    return (b, x, y, Way.HoleSize(b, r.Cell, u));
+                    return (b, x, y, Way.GrassSize(b, r.Cell, u));
                 }).ToArray();
                 string[] Counts(IReadOnlyList<SlingshotStage> rewards) => rewards.Select(w => w.Reward == SlingshotRewardKind.Chest ? string.Empty : CountText(w)).ToArray();
             }
@@ -483,10 +483,10 @@ namespace Bloomlings.Playtest.Design
 
             public VolumeViewport View { get; }
 
-            /// <summary>The empty tables and the next ones: each with its foot on the page and how big its hole is; and whether one hole serves both.</summary>
-            public (PhysicsBoard Board, float X, float Y, float Hole)[] Old { get; }
+            /// <summary>The empty tables and the next ones: each with its foot on the page and how wide the grass there is; and whether the same grass serves both.</summary>
+            public (PhysicsBoard Board, float X, float Y, float Wide)[] Old { get; }
 
-            public (PhysicsBoard Board, float X, float Y, float Hole)[] New { get; }
+            public (PhysicsBoard Board, float X, float Y, float Wide)[] New { get; }
 
             public bool Shared { get; }
 
@@ -722,11 +722,11 @@ namespace Bloomlings.Playtest.Design
             return show;
         }
 
-        // ---- The scene: the tables, their holes, the loads ----------------------------------------------------------------------
+        // ---- The scene: the tables, the grass at their feet, the loads ----------------------------------------------------------------------
 
         /// <summary>
         /// The scene of the passage. Until the old table goes it is the page's own; then its tables sink with what still lies round them as the
-        /// game has it, cut along their holes' near edges, the next ones come up, and their things fall onto them.
+        /// game has it, cut where they meet the ground, which tall grass hides, the next ones come up, and their things fall onto them.
         /// </summary>
         private static void PassageScene(IPainter p, PassageShow show, SlingshotPhysicsSession s, float t)
         {
@@ -767,16 +767,6 @@ namespace Bloomlings.Playtest.Design
                 Shade(p, show, world.WholeShade, things);
             }
 
-            for (int j = 0; j < show.Old.Length; j++)
-            {
-                Hole(p, show.Old[j].X, show.Old[j].Y, Way.Hole(times, t, j, next: false, show.Shared) * (show.Shared ? Math.Max(show.Old[j].Hole, show.New[0].Hole) : show.Old[j].Hole), u);
-            }
-
-            for (int j = 0; j < show.New.Length && !show.Shared; j++)
-            {
-                Hole(p, show.New[j].X, show.New[j].Y, Way.Hole(times, t, j, next: true, shared: false) * show.New[j].Hole, u);
-            }
-
             if (list != null && low < list.Count)
             {
                 PaintSinking(p, show, s, list, low, t);
@@ -791,16 +781,26 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
+            for (int j = 0; j < show.Old.Length; j++)
+            {
+                Grass(p, show.Old[j], show.Shared ? Math.Max(show.Old[j].Wide, show.New[0].Wide) : show.Old[j].Wide, Way.Grass(times, t, j, next: false, show.Shared), t, u);
+            }
+
+            for (int j = 0; j < show.New.Length && !show.Shared; j++)
+            {
+                Grass(p, show.New[j], show.New[j].Wide, Way.Grass(times, t, j, next: true, shared: false), t, u);
+            }
+
             for (int i = 0; i < show.Dust.Puffs; i++)
             {
                 SlingshotPassagePose puff = show.Dust.PuffAt(i, t, out SlingshotPassageCell cell);
                 Lay(p, cell, puff, ay: SlingshotPassageDust.PuffFoot);
             }
 
-            for (int i = 0; i < show.Dust.Clods; i++)
+            for (int i = 0; i < show.Dust.Leaves; i++)
             {
-                SlingshotPassagePose clod = show.Dust.ClodAt(i, t, out SlingshotPassageCell cell);
-                Lay(p, cell, clod);
+                SlingshotPassagePose leaf = show.Dust.LeafAt(i, t, out SlingshotPassageCell cell);
+                Lay(p, cell, leaf);
             }
 
             if (show.Stack is not { } stack || t < times.HitAt - Way.LoadFor)
@@ -882,7 +882,7 @@ namespace Bloomlings.Playtest.Design
             SlingshotPhysicsVolumeArt.Paint(p, list, show.View, anchor, only: s_one);
         }
 
-        /// <summary>The old tables and what lies round them in their own order, each table cut to its hole.</summary>
+        /// <summary>The old tables and what lies round them in their own order, each table cut where it meets the ground.</summary>
         private static void PaintSinking(IPainter p, PassageShow show, SlingshotPhysicsSession s, VolumeDrawList list, int low, float t)
         {
             s.Breaks.Begin(p, show.View, s.Game.Time);
@@ -891,7 +891,7 @@ namespace Bloomlings.Playtest.Design
                 int table = t > show.Times.SinkAt + 0.06f ? SlingshotPassageWorld.TableOf(list, c, show.Stages[show.From].Boards) : -1;
                 if (table >= 0)
                 {
-                    Cut(p, show.Old[table], show.Shared ? Math.Max(show.Old[table].Hole, show.New[0].Hole) : show.Old[table].Hole, show.Unit);
+                    Cut(p, show.Old[table], show.Shared ? Math.Max(show.Old[table].Wide, show.New[0].Wide) : show.Old[table].Wide, show.Unit);
                 }
 
                 PaintOne(p, show, list, c, s.Breaks.Anchor);
@@ -902,21 +902,21 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>Cuts what is under the near edge of a table's hole away, until the clip is popped: one arc of a circle so big that it is that edge.</summary>
-        private static void Cut(IPainter p, (PhysicsBoard Board, float X, float Y, float Hole) table, float size, float u)
+        /// <summary>Cuts away what of a table is under the ground, until the clip is popped: along one arc of a circle so big that it is the line the grass grows from.</summary>
+        private static void Cut(IPainter p, (PhysicsBoard Board, float X, float Y, float Wide) table, float size, float u)
         {
             (float x, float y, float radius) = Way.Edge(table.X, table.Y, size, u);
             p.PushClipRound(Box.FromCenter(x, y, radius * 2f, radius * 2f), radius);
         }
 
-        /// <summary>One of the next tables: still in the earth, or standing and giving under its loads.</summary>
+        /// <summary>One of the next tables: still in the ground, or standing and giving under its loads.</summary>
         private static void NextTable(IPainter p, PassageShow show, SlingshotPassageWorld.Part part, float t, float alpha)
         {
-            (PhysicsBoard board, float x, float y, float hole) = show.New[part.Table];
+            (PhysicsBoard board, float x, float y, float wide) = show.New[part.Table];
             float deep = Way.Rise(show.Times, t, part.Table, board).Deep, down = 0f;
             if (deep > 0.004f)
             {
-                Cut(p, show.New[part.Table], show.Shared ? Math.Max(show.Old[0].Hole, hole) : hole, show.Unit);
+                Cut(p, show.New[part.Table], show.Shared ? Math.Max(show.Old[0].Wide, wide) : wide, show.Unit);
                 down = SlingshotPhysicsLook.Project(show.Regions, board.X, PhysicsView.FloorY - deep, board.Z).Y - y;
             }
 
@@ -967,11 +967,13 @@ namespace Bloomlings.Playtest.Design
             p.PopAlpha();
         }
 
-        private static void Hole(IPainter p, float x, float y, float size, float u)
+        /// <summary>The grass at a table's foot, before the table: it hides where the table goes through the ground.</summary>
+        private static void Grass(IPainter p, (PhysicsBoard Board, float X, float Y, float Wide) table, float size, float tall, float t, float u)
         {
-            if (size > 0.01f)
+            for (int layer = 0; layer < Way.GrassLayers && tall > 0f; layer++)
             {
-                Lay(p, Cells.Hole, new SlingshotPassagePose(x, y, size * u, size * u * Way.Mix(0.6f, 1f, Way.Clamp(size * 1.4f)), 0f, Way.Clamp(size * 5f)), ax: Cells.HoleX / Cells.Hole.Source.Width, ay: Cells.HoleY / Cells.Hole.Source.Height);
+                SlingshotPassageCell cell = Cells.Grass[layer];
+                Lay(p, cell, Way.GrassAt(table.X, table.Y, size, tall, t, layer, u), ax: Cells.GrassX / cell.Source.Width, ay: (Cells.GrassY + Way.GrassFoot) / cell.Source.Height);
             }
         }
 

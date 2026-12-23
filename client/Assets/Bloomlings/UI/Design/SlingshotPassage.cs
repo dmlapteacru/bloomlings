@@ -103,7 +103,7 @@ namespace Bloomlings.Client.UI.Design
 
         public float ScrollAt { get; }
 
-        /// <summary>The empty table turns down into the earth and is gone.</summary>
+        /// <summary>The empty table turns down behind the grass at its foot and is gone.</summary>
         public float SinkAt { get; }
 
         public float SunkAt { get; }
@@ -116,7 +116,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>From here to <see cref="FlipAt"/> the next table's number and its reward hang still to be read.</summary>
         public float ReadableAt => CatchAt + 0.10f;
 
-        /// <summary>The next tables come up out of the earth behind it and stand.</summary>
+        /// <summary>The next tables come up from behind their grass, behind the target, and stand.</summary>
         public float RiseAt { get; }
 
         public float RisenAt { get; }
@@ -170,7 +170,7 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// Twig's Slingshot+'s passage from one table to the next, "the bull's eye" (the owner's words of 2026-12-23: "a custom passage for each
     /// mini-game", his choice of three for the slingshot, "3"), engine-free. The reward the empty table gave springs up over it and flies into its
-    /// checkpoint on the bar, which takes its check, and "Stage 1/6" turns over; the table turns down into the earth as a big round wooden
+    /// checkpoint on the bar, which takes its check, and "Stage 1/6" turns over; tall grass shoots up at the table's foot and it turns down behind it as a big round wooden
     /// target falls from over the screen on two ropes: the next table's number on its flowered plank, "Next reward" and the one to five rewards on
     /// its middle board. While they are read the next table comes up behind it and Twig draws his slingshot; the board turns over to the
     /// red and yellow eye as the reward's checkpoint nods and glows, his acorn strikes it, the target bursts into boards thrown aside and down, the

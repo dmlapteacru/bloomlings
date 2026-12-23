@@ -52,28 +52,47 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How much of the shade the things keep from their tables there is: it comes with the first load.</summary>
         public static float Shaded(SlingshotPassageTimes times, float p) => Span(p, times.LoadAt(0) - 0.05f, 0.07f);
 
-        // ---- The holes -----------------------------------------------------------------------------------------------------------
+        // ---- The grass -----------------------------------------------------------------------------------------------------------
 
-        /// <summary>How big a table's hole is, its picture's size being 1 on a 1080 px page (<paramref name="cell"/> px a cell, <paramref name="u"/> px a unit).</summary>
-        public static float HoleSize(in PhysicsBoard board, float cell, float u) => Math.Min(1f, Math.Max(0.62f, board.Width * cell / u / 2f * 0.86f / SlingshotPassageSheet.HoleA));
+        /// <summary>How wide the grass a table passes behind is, its pictures' size being 1 on a 1080 px page (<paramref name="cell"/> px a cell, <paramref name="u"/> px a unit).</summary>
+        public static float GrassSize(in PhysicsBoard board, float cell, float u) => Math.Min(1f, Math.Max(0.62f, board.Width * cell / u / 2f * 0.86f / SlingshotPassageSheet.GrassA));
 
         /// <summary>
-        /// How open a hole is: it springs open and closes again. Where one table goes down and one comes up in the same place it is one hole
-        /// for both (<paramref name="shared"/>), else each table has its own: <paramref name="next"/> for a next one.
+        /// How tall the grass at a table's foot stands (0 none, 1 its height): it shoots up as the table starts, hides where the table meets the
+        /// ground all the while it goes down or comes up, and lies down again; there is no hole in the earth (the owner's word of 2026-12-23 on the
+        /// garden's, which drew together and stood still). Where one table goes down and one comes up in the same place it stays up for both
+        /// (<paramref name="shared"/>), else each has its own: <paramref name="next"/> for a next one.
         /// </summary>
-        public static float Hole(SlingshotPassageTimes times, float p, int table, bool next, bool shared)
+        public static float Grass(SlingshotPassageTimes times, float p, int table, bool next, bool shared)
         {
-            float late = SecondTable * table, from = next ? times.RiseAt + late - 0.10f : times.SinkAt + 0.02f, to = next ? times.RisenAt + late - 0.22f : shared ? times.RisenAt - 0.22f : times.SunkAt - 0.02f;
-            return p < from || p > to + 0.14f ? 0f : Back(Span(p, from, 0.13f), 1.2f) * (1f - Smooth(Span(p, to, 0.14f)));
+            float late = SecondTable * table, from = next ? times.RiseAt + late - 0.12f : times.SinkAt + late - 0.05f, to = next ? times.RisenAt + late - 0.20f : shared ? times.RisenAt - 0.20f : times.SunkAt + late + 0.01f;
+            return p < from || p > to + 0.20f ? 0f : Back(Span(p, from, 0.13f), 1.7f) * (1f - In2(Span(p, to, 0.20f)));
         }
 
+        /// <summary>The grass's layers, the taller one behind.</summary>
+        public const int GrassLayers = 2;
+
         /// <summary>
-        /// The circle a table in a hole is cut to, so big that its lowest arc is the hole's near edge: its middle and its radius, for a hole of
-        /// <paramref name="size"/> with its middle at (<paramref name="x"/>, <paramref name="y"/>) on the page.
+        /// Layer <paramref name="layer"/> of the grass at a table's foot at (<paramref name="x"/>, <paramref name="y"/>) on the page, <paramref name="tall"/> of its
+        /// height (<see cref="Grass(SlingshotPassageTimes, float, int, bool, bool)"/>): rustling all the while, so it never stands still. Its place is
+        /// <see cref="GrassFoot"/> under its cell's middle of the foot.
+        /// </summary>
+        public static SlingshotPassagePose GrassAt(float x, float y, float size, float tall, float p, int layer, float u)
+        {
+            float a = Sin((p * (37f + (9f * layer))) + (2.1f * layer) + (x * 0.01f)), b = Sin((p * (23f + (7f * layer))) + (1.3f * layer) + (x * 0.02f));
+            return tall <= 0f ? default : new SlingshotPassagePose(x + (5f * b * size * u), y + (GrassFoot * size * u), size * u * (1f + (0.012f * a)), size * u * tall * (1f + (0.075f * a)), 0.9f * b, Clamp(tall * 2.2f));
+        }
+
+        /// <summary>How far under the middle of the table's foot the grass grows from (px of its pictures).</summary>
+        public const float GrassFoot = 40f;
+
+        /// <summary>
+        /// The circle a table on its way through the ground is cut to, so big that its lowest arc is where the grass grows from: its middle and its radius, for grass of
+        /// <paramref name="size"/> at the foot at (<paramref name="x"/>, <paramref name="y"/>) on the page.
         /// </summary>
         public static (float X, float Y, float Radius) Edge(float x, float y, float size, float u)
         {
-            float a = SlingshotPassageSheet.HoleA * Math.Max(0.5f, size) * u, b = SlingshotPassageSheet.HoleB * Math.Max(0.5f, size) * u, r = a * a / b;
+            float a = SlingshotPassageSheet.GrassA * Math.Max(0.5f, size) * u, b = SlingshotPassageSheet.GrassB * Math.Max(0.5f, size) * u, r = a * a / b;
             return (x, y + b + (2f * u) - r, r);
         }
 
@@ -93,8 +112,8 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// The passage's dust and clods, worked out once from where the tables stand and the loads land (px): puffs where a table goes down, comes up
-    /// and stands, clods thrown up as the earth shuts over the old one, and puffs at both ends of each load.
+    /// The passage's dust and leaves, worked out once from where the tables stand and the loads land (px): puffs where a table goes down, comes up
+    /// and stands, leaves torn off the grass as it goes through, and puffs at both ends of each load.
     /// </summary>
     public sealed class SlingshotPassageDust
     {
@@ -126,11 +145,11 @@ namespace Bloomlings.Client.UI.Design
             public float Side { get; }
         }
 
-        private readonly struct Clod
+        private readonly struct Leaf
         {
-            public Clod(int seed, float at, float x, float y, float vx, float vy, float size, float spin, float life)
+            public Leaf(int seed, float at, float x, float y, float vx, float vy, float size, float spin, float life)
             {
-                Kind = seed % SlingshotPassageSheet.Clods.Length;
+                Kind = seed % SlingshotPassageSheet.Leaves.Length;
                 At = at;
                 X = x;
                 Y = y;
@@ -161,19 +180,30 @@ namespace Bloomlings.Client.UI.Design
         }
 
         private readonly Puff[] _earth, _loads;
-        private readonly Clod[] _clods;
+        private readonly Leaf[] _leaves;
         private readonly float _u;
 
         /// <summary>
-        /// The dust of a passage: <paramref name="old"/> and <paramref name="next"/> the tables' feet on the page and their holes' sizes, and
+        /// The dust of a passage: <paramref name="old"/> and <paramref name="next"/> the tables' feet on the page and how wide the grass there is, and
         /// <paramref name="loads"/> as they fall (null while they are not known: their dust is <see cref="Of(SlingshotPassageStack, float)"/>).
         /// </summary>
-        public SlingshotPassageDust(SlingshotPassageTimes times, IReadOnlyList<(float X, float Y, float Hole)> old, IReadOnlyList<(float X, float Y, float Hole)> next, float u)
+        public SlingshotPassageDust(SlingshotPassageTimes times, IReadOnlyList<(float X, float Y, float Wide)> old, IReadOnlyList<(float X, float Y, float Wide)> next, float u)
         {
             _u = u;
             var earth = new List<Puff>();
-            var clods = new List<Clod>();
+            var leaves = new List<Leaf>();
             int n = 0;
+            void Torn(int count, float at, float x, float y, float w)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    n++;
+                    float side = i % 2 == 0 ? -1f : 1f, a = (side * SlingshotPassage.Random(n, 4, 0.25f, 0.95f)) - (SlingshotPassage.Pi / 2f), v = SlingshotPassage.Random(n, 5, 560f, 980f) * u;
+                    leaves.Add(new Leaf(n, at + SlingshotPassage.Random(n, 6, 0f, 0.05f), x + (side * SlingshotPassage.Random(n, 7, 40f, 230f) * w * u), y - (30f * u), SlingshotPassage.Cos(a) * v, SlingshotPassage.Sin(a) * v,
+                        SlingshotPassage.Random(n, 8, 0.65f, 1.05f) * u, SlingshotPassage.Random(n, 9, -420f, 420f), SlingshotPassage.Random(n, 10, 0.34f, 0.46f)));
+                }
+            }
+
             void Puffs(float at, float x, float y, float wide, float size, int count, float life)
             {
                 for (int i = 0; i < count; i++)
@@ -188,13 +218,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 Puffs(times.SinkAt + 0.06f, x, y + (22f * u), 318f * w * u, 0.60f * u, 2, 0.40f);
                 Puffs(times.SunkAt - 0.07f, x, y + (20f * u), 262f * w * u, u, 4, 0.50f);
-                for (int i = 0; i < 5; i++)
-                {
-                    n++;
-                    float side = i % 2 == 0 ? -1f : 1f, a = (side * SlingshotPassage.Random(n, 4, 0.35f, 1f)) - (SlingshotPassage.Pi / 2f), v = SlingshotPassage.Random(n, 5, 620f, 1050f) * u;
-                    clods.Add(new Clod(n, times.SunkAt - 0.10f + SlingshotPassage.Random(n, 6, 0f, 0.05f), x + (side * SlingshotPassage.Random(n, 7, 90f, 240f) * w * u), y, SlingshotPassage.Cos(a) * v, SlingshotPassage.Sin(a) * v,
-                        SlingshotPassage.Random(n, 8, 0.6f, 1.05f) * u, SlingshotPassage.Random(n, 9, -380f, 380f), SlingshotPassage.Random(n, 10, 0.30f, 0.40f)));
-                }
+                Torn(6, times.SunkAt - 0.12f, x, y, w);
             }
 
             for (int j = 0; j < next.Count; j++)
@@ -202,11 +226,12 @@ namespace Bloomlings.Client.UI.Design
                 (float x, float y, float w) = next[j];
                 float late = SlingshotPassage.SecondTable * j;
                 Puffs(times.RiseAt + late, x, y + (20f * u), 300f * w * u, 0.60f * u, 2, 0.46f);
+                Torn(5, times.RiseAt + late + 0.01f, x, y, w);
                 Puffs(times.RisenAt + late - 0.12f, x, y + (26f * u), 150f * u, 0.55f * u, 2, 0.42f);
             }
 
             _earth = earth.ToArray();
-            _clods = clods.ToArray();
+            _leaves = leaves.ToArray();
             _loads = Array.Empty<Puff>();
         }
 
@@ -214,7 +239,7 @@ namespace Bloomlings.Client.UI.Design
         {
             _u = u;
             _earth = Array.Empty<Puff>();
-            _clods = Array.Empty<Clod>();
+            _leaves = Array.Empty<Leaf>();
             _loads = new Puff[stack.Loads.Count * 2];
             for (int i = 0; i < stack.Loads.Count; i++)
             {
@@ -230,7 +255,7 @@ namespace Bloomlings.Client.UI.Design
 
         public int Puffs => _earth.Length + _loads.Length;
 
-        public int Clods => _clods.Length;
+        public int Leaves => _leaves.Length;
 
         /// <summary>Puff <paramref name="i"/>: spreading, rising a little and thinning away; its picture's foot (<see cref="PuffFoot"/> of it down) stands on its place.</summary>
         public SlingshotPassagePose PuffAt(int i, float p, out SlingshotPassageCell cell)
@@ -251,11 +276,11 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How far down a puff's picture its foot is.</summary>
         public const float PuffFoot = 0.74f;
 
-        /// <summary>Clod <paramref name="i"/>, thrown up and falling, small at both ends.</summary>
-        public SlingshotPassagePose ClodAt(int i, float p, out SlingshotPassageCell cell)
+        /// <summary>Leaf <paramref name="i"/>, thrown up and falling, small at both ends.</summary>
+        public SlingshotPassagePose LeafAt(int i, float p, out SlingshotPassageCell cell)
         {
-            Clod c = _clods[i];
-            cell = SlingshotPassageSheet.Clods[c.Kind];
+            Leaf c = _leaves[i];
+            cell = SlingshotPassageSheet.Leaves[c.Kind];
             float t = p - c.At, u = t / c.Life;
             if (u <= 0f || u >= 1f)
             {
@@ -263,7 +288,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float size = c.Size * SlingshotPassage.Clamp(u * 8f) * (1f - SlingshotPassage.In2(SlingshotPassage.Span(u, 0.7f, 0.3f)));
-            return new SlingshotPassagePose(c.X + (c.Vx * t), c.Y + (c.Vy * t) + (2900f * _u * t * t), size, size, c.Spin * t);
+            return new SlingshotPassagePose(c.X + (c.Vx * t), c.Y + (c.Vy * t) + (1500f * _u * t * t), size, size, c.Spin * t);
         }
     }
 }
