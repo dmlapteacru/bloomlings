@@ -20,8 +20,8 @@ namespace Bloomlings.Playtest.Design
 namespace Bloomlings.Client.Tests
 {
     /// <summary>
-    /// The building set's whole forms (<see cref="SlingshotFormsSet"/>): every look, whole and struck, keeps inside its unit box
-    /// and reaches its sides, so what stands touching is seen touching; none is too heavy; a key tells the looks apart; a block's
+    /// The building set's whole forms (<see cref="SlingshotFormsSet"/>): every look, whole and struck, keeps inside its unit box (but for a
+    /// toadstool's brim) and reaches its sides, so what stands touching is seen touching; none is too heavy; a key tells the looks apart; a block's
     /// sunk sides, its emblem and a roof's courses are drawn in the right order.
     /// </summary>
     public class SlingshotFormsSetTests
@@ -70,13 +70,37 @@ namespace Bloomlings.Client.Tests
                     (rx, rz, top, foot) = (Math.Max(rx, Math.Abs(x)), Math.Max(rz, Math.Abs(z)), Math.Max(top, y), Math.Min(foot, y));
                 }
 
-                // A toadstool's spots stand out by a hair; a pot's flower grows over it.
+                // A pot's flower grows over it; a toadstool's cap hangs over its unit on every side, wider than the barrel it stands on.
                 const float Hair = 0.011f;
+                if (item.Kind == PhysicsItemKind.Toadstool)
+                {
+                    Assert.That(Math.Min(rx, rz), Is.GreaterThan(1.2f * w / 2f), Name(item) + ": its cap is broad");
+                    Assert.That(Math.Max(rx, rz), Is.LessThan((w / 2f) + SlingshotFormsSet.Overhang + 0.015f), Name(item) + ": its cap, a spot standing out by a hair");
+                    (rx, rz) = (w / 2f, d / 2f);
+                }
+
                 bool blooms = item.Kind == PhysicsItemKind.Planter && (item.Design & 1) == 0;
                 Assert.That(rx, Is.InRange(0.465f * w, (w / 2f) + Hair), Name(item) + ": its width");
                 Assert.That(rz, Is.InRange(0.465f * d, (d / 2f) + Hair), Name(item) + ": its depth");
                 Assert.That(foot, Is.EqualTo(-h / 2f).Within(Hair), Name(item) + ": its foot");
                 Assert.That(top, blooms ? Is.InRange(h / 2f, (h / 2f) + 0.45f) : Is.EqualTo(h / 2f).Within(Hair), Name(item) + ": its top");
+            }
+        }
+
+        [Test]
+        public void NothingStands_UnderAToadstoolsBrim_OnTheGamesTables()
+        {
+            foreach (PhysicsStage stage in PhysicsItems.Stages)
+            {
+                foreach (PhysicsPlacement cap in stage.Placements.Where(o => o.Kind == PhysicsItemKind.Toadstool))
+                {
+                    foreach (PhysicsPlacement o in stage.Placements.Where(o => o.Top > cap.Y - (0.3f * cap.Height) && o.Y - (o.Height / 2f) < cap.Top - 0.05f && (o.X != cap.X || o.Z != cap.Z)))
+                    {
+                        // From its middle to the other thing's box, whatever way that is turned.
+                        float apart = (float)Math.Sqrt(Math.Pow(o.X - cap.X, 2) + Math.Pow(o.Z - cap.Z, 2)) - (0.5f * Math.Max(o.Width, o.Depth));
+                        Assert.That(apart, Is.GreaterThan((PhysicsVolumes.Unit / 2f) + SlingshotFormsSet.Overhang), "a " + o.Kind + " stands in a toadstool's cap");
+                    }
+                }
             }
         }
 
