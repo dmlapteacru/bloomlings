@@ -31,7 +31,7 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.progress.bar");
             if (state.Label == ProgressLabel.Plaque && !string.IsNullOrEmpty(state.Text))
             {
-                Plaque(p, parts, state.Text!);
+                Plaque(p, parts, state.Text!, state.TextScaleX, state.TextScaleY);
             }
 
             float end = track != null
@@ -61,7 +61,7 @@ namespace Bloomlings.Playtest.Design
                 float size = parts.Checkpoint * ProgressBarLook.Scale(k, reached, state.SinceReached, p.Now);
                 Box icon = Box.FromCenter(parts.X(track.At(k, state.Offset)), bar.CenterY, size, size);
                 p.PushAlpha(alpha);
-                Checkpoint(p, art, k, icon, CheckpointTrack.IsReached(k, reached), final: false);
+                Checkpoint(p, art, k, icon, CheckpointTrack.IsReached(k, reached), final: false, k == reached - 1 ? state.CheckScale : 1f);
                 string? tag = caption?.Invoke(k);
                 if (!string.IsNullOrEmpty(tag) && !CheckpointTrack.IsReached(k, reached))
                 {
@@ -110,7 +110,7 @@ namespace Bloomlings.Playtest.Design
         /// The count's plaque over the bar's top ("Stage 4/20"; <see cref="UiRaster.ProgressPlaque"/>), sized to its text, its
         /// bottom tucked under the channel: drawn before the channel, which covers it.
         /// </summary>
-        public static Box Plaque(IPainter p, ProgressBarParts parts, string text)
+        public static Box Plaque(IPainter p, ProgressBarParts parts, string text, float wide = 1f, float tall = 1f)
         {
             p.Mark("ui.progress.plaque");
             float h = parts.Bar.Height * ProgressBarLook.PlaqueShare;
@@ -118,12 +118,15 @@ namespace Bloomlings.Playtest.Design
             Box box = ProgressBarLook.Plaque(parts, p.MeasureText(text, NavigationSkin.Balance, scale));
             p.Picture("ui.progress.plaque", box, (w, hh) => UiRaster.ProgressPlaque(w, hh));
             p.Mark("font.shop");
-            p.Text(text, box.CenterX, box.Top + (box.Height * ProgressBarLook.PlaqueTextAt), NavigationSkin.Balance, C.InkBrown, box.Width - h, scale, TextLook.Plain(C.InkBrown));
+            float line = box.Top + (box.Height * ProgressBarLook.PlaqueTextAt);
+            p.PushSquash(wide, tall, box.CenterX, line);
+            p.Text(text, box.CenterX, line, NavigationSkin.Balance, C.InkBrown, box.Width - h, scale, TextLook.Plain(C.InkBrown));
+            p.PopTransform();
             return box;
         }
 
         /// <summary>A checkpoint's picture; once reached, the check over its lower right.</summary>
-        private static void Checkpoint(IPainter p, CheckpointArt art, int k, Box box, bool reached, bool final)
+        private static void Checkpoint(IPainter p, CheckpointArt art, int k, Box box, bool reached, bool final, float checkScale = 1f)
         {
             p.Mark(final ? "ui.progress.final" : "ui.progress.checkpoint");
             if (reached && ProgressBarLook.ReachedAlpha < 1f)
@@ -139,8 +142,15 @@ namespace Bloomlings.Playtest.Design
 
             if (reached)
             {
-                float check = box.Height * ProgressBarLook.CheckShare;
-                Kit.CheckBadge(p, box.Right - (check * 0.45f), box.Bottom - (check * 0.45f), check);
+                float check = box.Height * ProgressBarLook.CheckShare, cx = box.Right - (check * 0.45f), cy = box.Bottom - (check * 0.45f);
+                if (checkScale <= 0f)
+                {
+                    return;
+                }
+
+                p.PushTransform(0f, 0f, checkScale, cx, cy);
+                Kit.CheckBadge(p, cx, cy, check);
+                p.PopTransform();
             }
         }
 

@@ -12,7 +12,7 @@ namespace Bloomlings.Playtest.Design
     /// Bloom's Nectar's game in the app's memory (<see cref="BloomNectarGame"/>) with what its page needs beside it: the bar's
     /// checkpoints and when each ingredient was put and each mix made on the page's clock (its motion plays from there).
     /// </summary>
-    public sealed class BloomNectarSession
+    public sealed partial class BloomNectarSession
     {
         private readonly List<float> _mixAt = new List<float>();
         private readonly float[] _putAt = new float[BloomNectarGame.MaxSlots];
@@ -70,9 +70,10 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The next recipe.</summary>
+        /// <summary>The next recipe at once, without its passage (<see cref="Pass"/> brings it on in play).</summary>
         public void Next(float now)
         {
+            EndPassage();
             Game.NextRecipe();
             Reset(now);
         }
@@ -81,6 +82,7 @@ namespace Bloomlings.Playtest.Design
         public void Restart(float now)
         {
             Game = new BloomNectarGame();
+            EndPassage();
             Reset(now);
         }
 
@@ -103,10 +105,11 @@ namespace Bloomlings.Playtest.Design
     /// row being filled under them), the tray of the recipe's ingredients on the owner's plank (the take-back tile first), Mix
     /// and the drops beside it. A tap on an ingredient puts it in the row's first empty place; Mix marks a full row for one
     /// drop, its places turning over one after another: green in its place, yellow in the recipe elsewhere, grey not in it.
-    /// The recipe guessed, the jar hops and sparkles and its card shows the checkpoint's reward and the next recipe. Rewards
-    /// are shown, not credited.
+    /// The recipe guessed, the passage plays (<c>BloomNectarPassage.cs</c>, the owner's word of 2026-12-23): the jar hops, what the
+    /// recipe won flies into its checkpoint, the nectar floods the board, a sign floating in it shows the next recipe and its reward,
+    /// and it runs out over that recipe; after the last one the jar hops and sparkles and its card comes. Rewards are shown, not credited.
     /// </summary>
-    public static class BloomNectarScreen
+    public static partial class BloomNectarScreen
     {
         /// <summary>The owner's pictures by the painter's names (the Decor folder).</summary>
         public static readonly string Background = PainterBase.DecorPrefix + OwnerPictures.NectarBackgroundFile;
@@ -121,6 +124,9 @@ namespace Bloomlings.Playtest.Design
 
         public static readonly string Bottle = PainterBase.DecorPrefix + OwnerPictures.NectarBubble;
 
+        /// <summary>An ingredient's picture in a place, by the place's height (the owner's pictures keep their own margin).</summary>
+        private const float PlaceIcon = 1.12f;
+
         public static string Ingredient(NectarIngredient kind) => PainterBase.DecorPrefix + OwnerPictures.NectarIngredientPicture(kind);
 
         /// <summary>The page's regions for the game's recipe on this painter.</summary>
@@ -132,6 +138,8 @@ namespace Bloomlings.Playtest.Design
             BloomNectarSession s = app.Nectar;
             BloomNectarGame game = s.Game;
             s.Sync(app.Now);
+            s.Pass(app.Now);
+            s.PassageSounds(app.Now, app.Sound.Play);
             p.Mark("ui.minigame.nectar");
             Box screen = new Box(0f, 0f, p.Width, p.Height);
             p.Hit(screen, () => { });
@@ -139,22 +147,52 @@ namespace Bloomlings.Playtest.Design
             BloomNectarRegions r = Regions(p, game);
             float now = app.Now;
 
+            // The passage between two recipes (BloomNectarPassage): the tray, Mix, the drops and the bar take no taps until the next
+            // recipe's board is clear, the header's buttons do all the time. Where the nectar stands over the page nothing of it is drawn.
+            AskForPassage(p, s, safe, now);
+            float passage = s.Passage(now), seen = passage >= 0f ? Flow(p, s, safe, passage) : p.Height;
+            bool waits = passage >= 0f && passage < BloomNectarPassage.TapsAt;
+            p.PushClip(new Box(0f, 0f, p.Width, seen));
             Backdrop(p, screen);
             Header(p, app, r);
             Progress(p, r, s, now);
-            MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Nectar);
+            // The bar takes no tap from the solving mix on either: its popup would hide the passage, which waits for the places to turn.
+            if (!waits && s.PassageAt <= now)
+            {
+                MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Nectar);
+            }
+
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
-            DrawFrame(p, r);
+            if (r.Frame.Top < seen)
+            {
+                DrawFrame(p, r);
+            }
+
             DrawJar(p, r, s, now);
-            Title(p, r);
-            Grid(p, r, s, now);
+            if (r.Title.Top < seen)
+            {
+                Title(p, r);
+            }
+
+            if (r.Panel.Top < seen)
+            {
+                Grid(p, r, s, now, seen);
+            }
+
             bool open = !game.Solved && !game.Finished;
-            TrayRow(p, app, r, s, open);
-            Mix(p, app, r, s, open, now);
-            Drops(p, app, r, s, now);
+            if (r.Tray.Top < seen)
+            {
+                TrayRow(p, app, r, s, open && !waits);
+            }
+
+            if (r.Mix.Top < seen)
+            {
+                Mix(p, app, r, s, open, now, waits);
+                Drops(p, app, r, s, now, waits);
+            }
 
             string? message = null;
-            if (open && game.Drops <= 0)
+            if (open && !waits && game.Drops <= 0)
             {
                 message = PlaytestText.T("minigame.nectar.empty");
             }
@@ -170,20 +208,15 @@ namespace Bloomlings.Playtest.Design
                 p.Text(message, line.CenterX, line.CenterY, NavigationSkin.Balance, C.TextOnColor, line.Width * 0.9f, p.U(40f) / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
             }
 
-            if (game.Solved && s.SolvedAt >= 0f && now - s.SolvedAt >= BloomNectarLook.BrewedDelay)
+            p.PopClip();
+            if (passage >= 0f)
             {
-                bool last = game.Stage + 1 >= game.StageCount;
-                BrewedCard(p, s.Checkpoints.Next(game.Stage).Reward, last, () =>
-                {
-                    if (last)
-                    {
-                        s.Restart(app.Now);
-                    }
-                    else
-                    {
-                        s.Next(app.Now);
-                    }
-                });
+                Passage(p, s, safe, passage, now);
+            }
+
+            if (game.Solved && game.Stage + 1 >= game.StageCount && s.SolvedAt >= 0f && now - s.SolvedAt >= BloomNectarLook.BrewedDelay)
+            {
+                BrewedCard(p, s.Checkpoints.Next(game.Stage).Reward, () => s.Restart(app.Now));
             }
         }
 
@@ -234,6 +267,15 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The checkpoints' bar (the game's, <see cref="ProgressBars"/>): a recipe a checkpoint with its reward and count, the chest at the end; the fill grows with the places found right.</summary>
         private static void Progress(IPainter p, BloomNectarRegions r, BloomNectarSession s, float now)
         {
+            SlingshotPhysicsCheckpoints bar = s.Checkpoints;
+            ProgressBarState state = BarState(s, now);
+            p.Mark("ui.minigame.nectar.progress");
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.nectar.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached));
+        }
+
+        /// <summary>What the bar shows at <paramref name="now"/>, in the passage too: the plaque, the fill, the last checkpoint reached with its pop and its check.</summary>
+        public static ProgressBarState BarState(BloomNectarSession s, float now)
+        {
             BloomNectarGame game = s.Game;
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
             int stage = Math.Min(game.Stage, game.StageCount - 1);
@@ -250,30 +292,39 @@ namespace Bloomlings.Playtest.Design
             }
 
             bool shown = game.Solved && s.SolvedAt >= 0f && now >= s.SolvedAt;
-            float within = shown ? 1f : 0.85f * right / Math.Max(1, game.Slots);
-            var state = new ProgressBarState
+            float within = shown ? 1f : 0.85f * right / Math.Max(1, game.Slots), filled = s.Fill.Shown(stage + within, now);
+            if (s.Passage(now) >= 0f)
+            {
+                return PassageBar(s, now, stage, filled);
+            }
+
+            return new ProgressBarState
             {
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
                 Text = SlingshotPhysicsScreen.StageText(stage, bar.Count),
-                Progress = s.Fill.Shown(stage + within, now),
+                Progress = filled,
                 Offset = bar.Offset(stage, now - s.StageAt),
                 SinceReached = shown ? s.Fill.SinceReached(stage + 1, now) : -1f,
             };
-            p.Mark("ui.minigame.nectar.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.nectar.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached));
         }
 
-        /// <summary>The owner's jar standing on the frame in a soft pink glow, hopping and sparkling once the recipe is guessed (a drawn jar while it is missing).</summary>
+        /// <summary>The owner's jar standing on the frame in a soft pink glow, hopping and sparkling once the last recipe is guessed, in the passage's pose between two recipes (a drawn jar while it is missing).</summary>
         private static void DrawJar(IPainter p, BloomNectarRegions r, BloomNectarSession s, float now)
         {
             p.Mark("ui.minigame.nectar.jar");
             float since = s.SolvedAt >= 0f ? now - s.SolvedAt : -1f;
             (float hop, float glow) = BloomNectarLook.Brew(since);
-            Box jar = r.Jar.Offset(0f, -hop * r.Jar.Height);
-            float halo = r.Jar.Width * (0.62f + (0.14f * glow));
-            p.FillCircle(r.Jar.CenterX, r.Jar.CenterY, halo, C.NectarGlow.WithAlpha(0.18f + (0.22f * glow)));
-            p.FillCircle(r.Jar.CenterX, r.Jar.CenterY, halo * 0.7f, C.CreamTop.WithAlpha(0.22f + (0.25f * glow)));
+            if (s.Passage(now) >= 0f)
+            {
+                (hop, glow, since) = (0f, 0f, -1f);
+            }
+
+            float halo = r.Jar.Width * (0.62f + (0.14f * glow)), soft = JarGlow(s, now);
+            p.FillCircle(r.Jar.CenterX, r.Jar.CenterY, halo, C.NectarGlow.WithAlpha((0.18f + (0.22f * glow)) * soft));
+            p.FillCircle(r.Jar.CenterX, r.Jar.CenterY, halo * 0.7f, C.CreamTop.WithAlpha((0.22f + (0.25f * glow)) * soft));
+            bool posed = PushJar(p, s, now, r.Jar, out float lift);
+            Box jar = r.Jar.Offset(0f, posed ? -lift : -hop * r.Jar.Height);
             if (p.HasSprite(Jar))
             {
                 p.Sprite(Jar, jar);
@@ -284,6 +335,12 @@ namespace Bloomlings.Playtest.Design
                 p.FillRound(body, body.Width * 0.42f, C.CreamTop.WithAlpha(0.7f));
                 p.FillRound(body.Inset(body.Width * 0.06f).Offset(0f, body.Height * 0.12f), body.Width * 0.38f, C.NectarGlow);
                 p.FillRound(new Box(jar.Left + (jar.Width * 0.24f), jar.Top + (jar.Height * 0.06f), jar.Right - (jar.Width * 0.24f), jar.Top + (jar.Height * 0.26f)), jar.Height * 0.08f, C.CreamTop);
+            }
+
+            if (posed)
+            {
+                p.PopTransform();
+                p.PopTransform();
             }
 
             for (int i = 0; i < BloomNectarLook.Sparkles; i++)
@@ -355,9 +412,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// The places: the latest mixes with their marks (each place turning over one after another after its mix), the row being
         /// filled under them (an ingredient popping into its place), empty cream wells below; the row shakes when a mix found it
-        /// not full.
+        /// not full. After a passage the empty places hop in as the nectar leaves them; one lower than <paramref name="seen"/> is not drawn.
         /// </summary>
-        private static void Grid(IPainter p, BloomNectarRegions r, BloomNectarSession s, float now)
+        private static void Grid(IPainter p, BloomNectarRegions r, BloomNectarSession s, float now, float seen = float.MaxValue)
         {
             BloomNectarGame game = s.Game;
             p.Mark("ui.minigame.nectar.place");
@@ -370,6 +427,11 @@ namespace Bloomlings.Playtest.Design
                 for (int column = 0; column < r.Columns; column++)
                 {
                     Box cell = BloomNectarLook.Cell(r, column, row);
+                    if (cell.Top >= seen)
+                    {
+                        continue;
+                    }
+
                     if (mix < game.Guesses.Count)
                     {
                         NectarGuess guess = game.Guesses[mix];
@@ -382,11 +444,26 @@ namespace Bloomlings.Playtest.Design
                         float pop = BloomNectarLook.Put(now - s.PutAt(column));
                         Box c = cell.Offset(shake * cell.Width * 4f, 0f);
                         Well(p, c, current: true);
-                        Ingredient(p, BloomNectarLook.Icon(Box.FromCenter(c.CenterX, c.CenterY, c.Width * pop, c.Height * pop), 1.12f), kind);
+                        Ingredient(p, BloomNectarLook.Icon(Box.FromCenter(c.CenterX, c.CenterY, c.Width * pop, c.Height * pop), PlaceIcon), kind);
                     }
                     else
                     {
+                        float hop = PlaceScale(s, now, column, cell);
+                        if (hop <= 0f)
+                        {
+                            continue;
+                        }
+
+                        if (hop != 1f)
+                        {
+                            p.PushTransform(0f, 0f, hop, cell.CenterX, cell.CenterY);
+                        }
+
                         Well(p, cell.Offset(row == rowAt ? shake * cell.Width * 4f : 0f, 0f), current: row == rowAt);
+                        if (hop != 1f)
+                        {
+                            p.PopTransform();
+                        }
                     }
                 }
             }
@@ -427,7 +504,7 @@ namespace Bloomlings.Playtest.Design
                 Well(p, face, current: true);
             }
 
-            Box icon = BloomNectarLook.Icon(face, 1.12f);
+            Box icon = BloomNectarLook.Icon(face, PlaceIcon);
             Ingredient(p, Box.FromCenter(icon.CenterX, icon.CenterY, icon.Width, icon.Height * scale), kind);
         }
 
@@ -456,7 +533,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// The tray: the owner's plank (a 9-slice by its rounded ends) with the take-back tile and one cream tile an ingredient of
         /// the recipe; an ingredient the mixes showed not in the recipe fades. A tap puts the ingredient in the row's first empty
-        /// place; the take-back tile takes back the one put last.
+        /// place; the take-back tile takes back the one put last. After a passage the ingredients hop in as the nectar leaves the tray.
         /// </summary>
         private static void TrayRow(IPainter p, DesignApp app, BloomNectarRegions r, BloomNectarSession s, bool open)
         {
@@ -492,7 +569,15 @@ namespace Bloomlings.Playtest.Design
                     p.PushAlpha(0.38f);
                 }
 
-                Ingredient(p, BloomNectarLook.Icon(tile, 1.02f), kind);
+                (float across, float down) = TileScale(s, app.Now, i - 1);
+                if (down > 0f)
+                {
+                    Box icon = BloomNectarLook.Icon(tile, 1.02f);
+                    p.PushSquash(across, down, icon.CenterX, icon.CenterY + (icon.Height * 0.47f));
+                    Ingredient(p, icon, kind);
+                    p.PopTransform();
+                }
+
                 if (absent)
                 {
                     p.PopAlpha();
@@ -566,10 +651,10 @@ namespace Bloomlings.Playtest.Design
             p.FillPolygon(head, 0, 3, ink);
         }
 
-        /// <summary>Mix (the owner's green pill): a full row mixes for a drop; a row not full shakes and says so, no drop shakes the drops.</summary>
-        private static void Mix(IPainter p, DesignApp app, BloomNectarRegions r, BloomNectarSession s, bool open, float now)
+        /// <summary>Mix (the owner's green pill): a full row mixes for a drop; a row not full shakes and says so, no drop shakes the drops. While it <paramref name="waits"/> for the nectar to run out it is drawn ready, without taking taps.</summary>
+        private static void Mix(IPainter p, DesignApp app, BloomNectarRegions r, BloomNectarSession s, bool open, float now, bool waits = false)
         {
-            Action? mix = !open ? null : () =>
+            Action? mix = !open ? null : waits ? MixWaits : () =>
             {
                 BloomNectarGame game = s.Game;
                 if (!game.RowFull)
@@ -587,15 +672,17 @@ namespace Bloomlings.Playtest.Design
                     app.Sound.Play(guess.Solved ? SoundCue.Clear : SoundCue.Tap);
                 }
             };
+            float beat = s.Passage(now) >= 0f ? BloomNectarPassage.MixScale(s.Passage(now)) : 1f;
+            p.PushTransform(0f, 0f, beat, r.Mix.CenterX, r.Mix.CenterY);
             Kit.PrimaryButton(p, r.Mix, PlaytestText.T("minigame.nectar.mix"), mix);
-            _ = now;
+            p.PopTransform();
         }
 
         /// <summary>
         /// The drops beside Mix: the owner's bottle with the count on it (a mix costs one), the green "+" once none is left (a tap
         /// then gets more: the prototype's test); it shakes when a mix found no drop.
         /// </summary>
-        private static void Drops(IPainter p, DesignApp app, BloomNectarRegions r, BloomNectarSession s, float now)
+        private static void Drops(IPainter p, DesignApp app, BloomNectarRegions r, BloomNectarSession s, float now, bool waits = false)
         {
             BloomNectarGame game = s.Game;
             p.Mark("ui.minigame.nectar.drops");
@@ -633,6 +720,11 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
+            if (waits)
+            {
+                return;
+            }
+
             p.Hit(r.Drops, () =>
             {
                 if (s.Game.Drops <= 0)
@@ -652,12 +744,11 @@ namespace Bloomlings.Playtest.Design
             p.Text(text, box.CenterX, box.CenterY, OfferLook.CountType, look.FillTop, box.Width * 1.2f, box.Height * 0.92f / p.U(OfferLook.CountType.Size), look);
         }
 
-        /// <summary>The recipe's card: "Nectar brewed!" (or every recipe brewed) with the checkpoint's reward and the next recipe (or again).</summary>
-        private static void BrewedCard(IPainter p, SlingshotStage reward, bool last, Action next)
+        /// <summary>The card after the last recipe: every recipe brewed, the chest, and Play again (between the recipes their passage plays, <see cref="BloomNectarPassage"/>).</summary>
+        private static void BrewedCard(IPainter p, SlingshotStage reward, Action again)
         {
             p.Mark("ui.minigame.reward");
-            string title = PlaytestText.T(last ? "minigame.nectar.all_done" : "minigame.nectar.cleared");
-            string button = PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.nectar.next");
+            string title = PlaytestText.T("minigame.nectar.all_done"), button = PlaytestText.T("minigame.slingshot.again");
             CardRegions card = Kit.Card(p, 560f, title, null);
             Box body = card.Body;
             float icon = p.U(190f);
@@ -666,7 +757,7 @@ namespace Bloomlings.Playtest.Design
             p.Text(SlingshotScreen.RewardText(reward), body.CenterX, iconBox.Bottom + p.U(50f), T.Reward, C.InkBrown, body.Width * 0.9f, 0.8f, TextLook.Plain(C.InkBrown));
             p.Text(PlaytestText.T("minigame.prototype_note"), body.CenterX, iconBox.Bottom + p.U(120f), T.Caption, C.InkBrownSoft, body.Width * 0.9f);
             Box buttonBox = ScreenLayout.CardButton(body, body.Bottom - p.U(30f) - p.U(DesignTokens.Size.CardPrimaryHeight), true, p.U(1f));
-            Kit.PrimaryButton(p, buttonBox, button, next);
+            Kit.PrimaryButton(p, buttonBox, button, again);
             Kit.EndCard(p);
         }
 

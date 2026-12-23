@@ -82,8 +82,16 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
+            // The sign of Bloom's Nectar's passage comes up from under the page and goes down with the nectar, its words with it (afloat, it is checked as any page).
+            string floats = PlaytestText.T("minigame.next_reward");
+            bool sinks = p.Slots.Contains("ui.minigame.nectar.passage.sign") && p.Texts.Any(t => t.Text == floats);
             foreach ((Box box, string text) in p.Texts)
             {
+                if (sinks && box.Bottom > safe.Bottom && box.Left >= safe.Left && box.Right <= safe.Right)
+                {
+                    continue;
+                }
+
                 // Catalog text may continue below the safe bottom under the opaque menu console.
                 // Only fully covered labels are excluded; visible text keeps the normal safe-area check.
                 Box menu=GameNavigationDesign.NavBacking(ScreenLayout.BottomNav(p.Width,p.Height,p.Insets,BottomNav.Order,NavPlace.Home),p.Width);

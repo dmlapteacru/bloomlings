@@ -25,6 +25,8 @@ public static class PhoneTextureProfile
             _ when logical.StartsWith("Assets/decor/twig-sling.", StringComparison.Ordinal) => int.MaxValue,
             // Sprig's Garden's sheets: their cells are read in their own pixels (SprigGardenDigSheet, SprigGardenGemSheet), so they are never resized.
             "Assets/decor/garden-dig.png" or "Assets/decor/garden-gems.png" => int.MaxValue,
+            // Bloom's Nectar's passage's pictures: the same (BloomNectarPassageSheet).
+            "Assets/decor/nectar-passage.png" or "Assets/decor/nectar-passage-sign.png" or "Assets/decor/nectar-passage-body.jpg" => int.MaxValue,
             // Heart Week's map (the owner's four 1080 x 2400 tiles of 2026-12-15): drawn across the screen's width, kept as made.
             _ when logical.StartsWith("Assets/decor/heartweek-map-", StringComparison.Ordinal) => int.MaxValue,
             // The profile frames (1254 px pictures laid over a 1254-unit canvas, so their pixel size is free) show at most about

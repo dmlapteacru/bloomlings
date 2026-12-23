@@ -139,7 +139,7 @@ namespace Bloomlings.Client.Tests
         {
             Rgba[] colours = { BloomNectarLook.MarkColor(NectarMark.Right), BloomNectarLook.MarkColor(NectarMark.Elsewhere), BloomNectarLook.MarkColor(NectarMark.Absent) };
             Assert.That(colours.Distinct().Count(), Is.EqualTo(3));
-            Assert.That(DesignTokens.Colors.All.Keys.Count(k => k.StartsWith("minigame.nectar.", System.StringComparison.Ordinal)), Is.EqualTo(5));
+            Assert.That(DesignTokens.Colors.All.Keys.Count(k => k.StartsWith("minigame.nectar.", System.StringComparison.Ordinal)), Is.EqualTo(8), "the marks, the wells and the jar's glow, and the passage's three");
             Assert.That(System.Enum.GetValues(typeof(NectarIngredient)).Cast<NectarIngredient>().Select(BloomNectarLook.FallbackColor).Distinct().Count(), Is.EqualTo(12), "every ingredient's stand-in its own hue");
         }
 
@@ -157,6 +157,9 @@ namespace Bloomlings.Client.Tests
                 (OwnerPictures.NectarFrame, OwnerPictures.NectarFrame + ".png"),
                 (OwnerPictures.NectarTray, OwnerPictures.NectarTray + ".png"),
                 (OwnerPictures.NectarBubble, OwnerPictures.NectarBubble + ".png"),
+                (OwnerPictures.NectarPassageBodyFile, OwnerPictures.NectarPassageBodyFile),
+                (OwnerPictures.NectarPassageSign, OwnerPictures.NectarPassageSign + ".png"),
+                (OwnerPictures.NectarPassage, OwnerPictures.NectarPassage + ".png"),
             };
             foreach (NectarIngredient kind in System.Enum.GetValues(typeof(NectarIngredient)))
             {
