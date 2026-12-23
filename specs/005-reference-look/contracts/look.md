@@ -1673,7 +1673,9 @@ finger lifts, as before. Unity sets the EventSystem's `pixelDragThreshold` to `t
 (`UiKit.ApplyTouchSlop`; Unity's default 10 px is about 4 dp on a 420 dpi phone), and a page's drag handler takes the
 drag, so the button under the finger gets its pointer up and no click.
 
-### 6.13 The lotus loader and the lotus iris (both builds; the owner's choice of 2026-10-06, FR-039)
+### 6.13 The lotus loader and the lotus iris (Unity; the owner's choice of 2026-10-06, FR-039)
+
+In the playtest the four loading screens of §6.28 replaced it on 2026-12-23; Unity keeps it until they are ported.
 
 The splash and the move from the win to the next level, laid out and timed by the kit's `LotusIris` (engine-free) and
 drawn by the playtest's `LotusPainter` and Unity's `LotusIrisView` from one `LotusPose` a frame. The playtest's
@@ -1928,6 +1930,22 @@ No picture of the level, no sign, no Pause.
 | Confetti | 90 pieces from both lower corners at 0.4 s, up and in, then fluttering down, gone by 5.9 s; every seventh before the hero |
 | Button | the green primary, 0.62 W × 0.19 W at 0.84 H, popping in with the coin and "+N" counting up; "Continue" without coins |
 | Milestone | "Level N" at 0.17 H, its frame or badge and boosters at 0.735 H, its coins in the button's sum; no second card |
+
+### 6.28 The four loading screens (the owner, 2026-12-23; playtest, Unity not ported)
+
+"Loading... and three animated dots, but then some background is needed; heroes can be switched as the background: a hero
+appears on some neutral background in some pose, then another loading, another hero; simply make 4 loadings and switch them."
+The kit's `HeroLoading`, the playtest's `HeroLoadingPainter` and `LoadingTurn`; slot `ui.loading`.
+
+- **Screens**, in turn, the last kept in `loading.txt`: Sprig with his bag (`win-sprig-bag-001`), Bloom jumping
+  (`win-bloom-bow-193`), Drop sitting (`win-drop-sport-001`), Twig with a fist up (`win-twig-scarf-202`), frames of the large
+  takes (§6.27), breathing 1.4 % in 2.6 s over a soft shadow on the ground.
+- **Background**: plain shapes in the hero's `ui.team.*` colors mixed with `cream.top`: a sky, two light rounds, two hills.
+- **Text**: "Loading" (`type.shop.loading`, 92 u, the hero's color darkened 58 %) and three dots, each hopping 24 u for 0.45 s,
+  0.16 s after the one before, a round 1.2 s.
+- **Launch**: the logo over the hero and a bar of the pictures made, at least 1.5 s.
+- **Between screens** (Play, the win's way Home): fades in 0.25 s, stays 1.25 s and until the next screen's pictures are made
+  (6 s at most, 2.5 s while the painter was already busy), fades out 0.35 s. It takes every tap.
 
 ## Popup redesign — implementation 2026-10-14
 

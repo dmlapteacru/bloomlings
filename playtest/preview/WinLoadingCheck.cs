@@ -150,10 +150,16 @@ namespace Bloomlings.Playtest.Preview
         {
             public const int SpriteDraws = 2, PictureDraws = 5;
 
+            /// <summary>How late a made picture comes here (a slow phone's first launch: more).</summary>
+            public int PicturesLate = PictureDraws;
+
             public IPainter Painter = null!;
 
             /// <summary>False: everything comes at once (the level's own play); true: what is new comes late.</summary>
             public bool Late;
+
+            /// <summary>Whether the workers make something else all the time.</summary>
+            public bool Busy;
 
             private readonly Dictionary<string, int> _due = new Dictionary<string, int>(StringComparer.Ordinal);
             private int _draw;
@@ -170,7 +176,7 @@ namespace Bloomlings.Playtest.Preview
 
             public bool WarmsPictures => true;
 
-            public float WarmProgress => 1f;
+            public float WarmProgress => Busy || _due.Values.Any(due => due > _draw) ? 0.5f : 1f;
 
             public void Begin()
             {
@@ -214,7 +220,7 @@ namespace Bloomlings.Playtest.Preview
                     {
                         if (!_due.TryGetValue(key, out int due))
                         {
-                            due = _draw + (!Late ? 0 : sprite ? SpriteDraws : PictureDraws);
+                            due = _draw + (!Late ? 0 : sprite ? SpriteDraws : PicturesLate);
                             Waited += Late ? 1 : 0;
                             _due.Add(key, due);
                         }

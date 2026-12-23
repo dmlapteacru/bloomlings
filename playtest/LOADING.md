@@ -94,3 +94,13 @@ What changed:
 This APK draws with Android's own canvas, which the system renders on the GPU (hardware acceleration is on); what ran on the
 CPU was our own work: the pictures made in C#, the screens' drawing and the waits. None of this was measured on a phone here:
 the meter is there to read it on the owner's.
+
+## The four loading screens (the owner, 2026-12-23)
+
+The lotus loader and iris gave way to four hero screens (`HeroLoading`, `HeroLoadingPainter`; look.md §6.28). They are plain
+shapes; the hero and the logo are asked for in passing, and the next loading's hero is kept decoded, so a loading never holds
+its own frame. While one covers the screen, the screen coming up under it (Home, a round level) is drawn for its pictures
+(`DesignApp.PrepareUnderLoading`, in passing, so its requests go before an idle menu's) and the loading stays until they are
+made, 6 s at most, 2.5 s when the painter was already busy with something else (its progress counts all its work); Home's
+heroes keep still meanwhile. Before, the page stopped on the opening iris. `playtest/preview/LoadingScreenCheck.cs` plays a launch, Play and the way Home with every
+picture a second late, on every preview run. The painter's small waiting sign is unchanged.

@@ -746,7 +746,7 @@ namespace Bloomlings.Playtest.Design
         public string NextLabel => PlaytestText.T(Browse != null && !Browse.Season ? "common.next" : "home.continue");
 
         /// <summary>
-        /// The win's button: the milestone card when this level had one, else Home through the lotus iris, where the win's
+        /// The win's button: the milestone card when this level had one, else Home through a loading screen, where the win's
         /// rewards are handed out (the owner's word of 2026-12-18; <see cref="DesignApp.HomeAfterWin"/>). Heart Week goes back
         /// to its map, an event's pictures on to the next.
         /// </summary>
