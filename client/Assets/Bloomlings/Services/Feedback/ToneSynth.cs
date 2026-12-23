@@ -38,6 +38,9 @@ namespace Bloomlings.Client.Services.Feedback
 
         /// <summary>Sprig's Garden's trowel digs a bed: its blade goes into the soil, then turns the earth out.</summary>
         Dig,
+
+        /// <summary>Earth slides down over Sprig's Garden between two gardens: a low rumble that swells until the sign lands in it.</summary>
+        Slide,
     }
 
     /// <summary>
@@ -94,6 +97,7 @@ namespace Bloomlings.Client.Services.Feedback
             SoundCue.Special => Sequence(new Note(523, 0.25, 0.3, Wave.Triangle, 1047)),
             SoundCue.Booster => Sequence(new Note(300, 0.18, 0.3, Wave.Triangle, 900)),
             SoundCue.Dig => DigScoop(),
+            SoundCue.Slide => EarthSlide(),
             SoundCue.Jam => Sequence(new Note(523, 0.11, 0.35, Wave.Triangle), new Note(392, 0.11, 0.35, Wave.Triangle), new Note(330, 0.2, 0.35, Wave.Triangle)),
             _ => Sequence(new Note(523, 0.11, 0.4), new Note(659, 0.11, 0.4), new Note(784, 0.11, 0.4), new Note(1047, 0.3, 0.4)),
         };
@@ -325,6 +329,28 @@ namespace Bloomlings.Client.Services.Feedback
 
             return Finish(s, 0.3);
         }
+
+        /// <summary>
+        /// Earth sliding down over the page: a soft low rumble with a little gravel in it, swelling all the way to
+        /// <see cref="SlideSeconds"/>, where the sign lands, and gone right after.
+        /// </summary>
+        private static float[] EarthSlide()
+        {
+            float[] s = Buffer(SlideSeconds + 0.12);
+            Noise(s, 0, SlideSeconds + 0.02, 85, 190, 1.0, SlideSeconds, 0, 1.0, 151, true);
+            Noise(s, 0.02, SlideSeconds, 240, 470, 1.2, SlideSeconds, 0, 0.34, 161, false);
+            for (int g = 0; g < 9; g++)
+            {
+                double at = 0.09 + (0.04 * g);
+                Noise(s, at, 0.03, 900 - (45 * g), 620, 1.2, 0.002, 0.012, 0.10 + (0.022 * g), 171 + g, false);
+            }
+
+            Noise(s, SlideSeconds + 0.01, 0.1, 190, 90, 1.0, 0.004, 0.03, 0.8, 181, true);
+            return Finish(s, 0.24);
+        }
+
+        /// <summary>How long the slide's rumble swells (seconds): from the earth coming into view to the sign's landing in it.</summary>
+        public const double SlideSeconds = 0.465;
 
         /// <summary>When the dig's earth turns out after the blade went in (seconds), as the bed's motion does.</summary>
         public const double DigTurnSeconds = 0.16;

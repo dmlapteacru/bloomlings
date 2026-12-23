@@ -53,9 +53,13 @@ namespace Bloomlings.Playtest.Preview
             SprigGardenSession s = app.Garden;
             if (rewards > 0)
             {
-                SlingshotStage[] some = new[] { (SlingshotRewardKind.Coins, 1000, (string?)null), (SlingshotRewardKind.Booster, 10, "shuffle"), (SlingshotRewardKind.Chest, 1, null), (SlingshotRewardKind.CoinRush, 120, null), (SlingshotRewardKind.Booster, 1, "return") }
-                    .Take(rewards).Select(r => SlingshotStage.Of(r.Item1, r.Item2, r.Item3)).ToArray();
-                s.Checkpoints = new SlingshotPhysicsCheckpoints(GardenStages.All.Select(_ => some[0].And(some.Skip(1).ToArray())).ToArray());
+                // Each garden its own list, so that the bar, the flight and the sign can be told to agree; a chest only as a fifth reward.
+                (SlingshotRewardKind, int, string?)[] some = { (SlingshotRewardKind.Coins, 1000, null), (SlingshotRewardKind.Booster, 10, "shuffle"), (SlingshotRewardKind.CoinRush, 120, null), (SlingshotRewardKind.Booster, 2, "bloom_burst"), (SlingshotRewardKind.Booster, 1, "return") };
+                s.Checkpoints = new SlingshotPhysicsCheckpoints(GardenStages.All.Select((_, garden) =>
+                {
+                    SlingshotStage[] own = Enumerable.Range(0, Math.Min(rewards, 5)).Select(i => i == 4 ? (SlingshotRewardKind.Chest, 1, null) : some[(i + (garden * 2)) % some.Length]).Select(r => SlingshotStage.Of(r.Item1, r.Item2, r.Item3)).ToArray();
+                    return own[0].And(own.Skip(1).ToArray());
+                }).ToArray());
             }
 
             void DigOut()
@@ -88,7 +92,9 @@ namespace Bloomlings.Playtest.Preview
                 app.Draw(p, step);
             }
 
-            int frames = (int)Math.Round((SprigGardenPassage.Seconds + SprigGardenPassage.Late(rewards) + 0.4f) * 60f);
+            int won = s.RewardsOf(garden - 1).Count, next = s.RewardsOf(garden).Count;
+            float late = SprigGardenPassage.Late(won), all = late + SprigGardenPassage.Rest(next);
+            int frames = (int)Math.Round((SprigGardenPassage.Seconds + all + 0.4f) * 60f);
             var took = new (double Ms, float At, double Screens, int Pictures)[frames];
             for (int i = 0; i < frames; i++)
             {
@@ -107,14 +113,14 @@ namespace Bloomlings.Playtest.Preview
             }
 
             string N(double v) => v.ToString("0.0", CultureInfo.InvariantCulture);
+            Console.WriteLine("won " + won + ", next " + next + ": the slide from " + N2(SprigGardenPassage.SlideAt + late) + " s, the first bite at " + N2(SprigGardenPassage.BiteAt + all) + " s, taps from " + N2(SprigGardenPassage.TapsAt + all) + " s");
             Console.WriteLine("the passage out of garden " + garden + ": " + took.Length + " frames; drawing a frame took " + N(took.Average(t => t.Ms)) + " ms on average, the slowest at "
                 + string.Join(", ", took.OrderByDescending(t => t.Ms).Take(5).Select(t => t.At.ToString("0.00", CultureInfo.InvariantCulture) + " s " + N(t.Ms) + " ms")));
-            float late = SprigGardenPassage.Late(rewards);
             foreach ((string part, float from, float to) in new[]
             {
                 ("the page at rest", 0f, SprigGardenPassage.HoldEnds), ("the reward", SprigGardenPassage.HoldEnds, SprigGardenPassage.SlideAt + late), ("the slide", SprigGardenPassage.SlideAt + late, SprigGardenPassage.ShutAt + late),
-                ("the sign", SprigGardenPassage.ShutAt + late, SprigGardenPassage.BiteAt + late), ("the first bite", SprigGardenPassage.BiteAt + late, SprigGardenPassage.Bite2At + late), ("the second bite", SprigGardenPassage.Bite2At + late, SprigGardenPassage.OpenAt + late),
-                ("the page again", SprigGardenPassage.OpenAt + late, 9f),
+                ("the sign", SprigGardenPassage.ShutAt + late, SprigGardenPassage.BiteAt + all), ("the first bite", SprigGardenPassage.BiteAt + all, SprigGardenPassage.Bite2At + all), ("the second bite", SprigGardenPassage.Bite2At + all, SprigGardenPassage.OpenAt + all),
+                ("the page again", SprigGardenPassage.OpenAt + all, 9f),
             })
             {
                 double[] ms = took.Where(t => t.At >= from && t.At < to).Select(t => t.Ms).OrderBy(v => v).ToArray();

@@ -127,6 +127,7 @@ namespace Bloomlings.Client.UI.Design
             ("jam", "jam", "Jam sheet"),
             ("win", "win", "Win"),
             ("dig", "a garden bed dug", "Sprig's Garden's beds"),
+            ("slide", "earth sliding down", "Sprig's Garden's passage between gardens"),
         };
 
         /// <summary>The id prefixes of each category (contracts/asset-slots.md, "Id scheme").</summary>

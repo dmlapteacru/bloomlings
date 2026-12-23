@@ -576,9 +576,10 @@ namespace Bloomlings.Playtest.Design
         /// (<paramref name="end"/>'s, <see cref="ChestPlan"/>), and until it is reached its count over its foot
         /// (the owner's word of 2026-12-15, "numbers by the boosters and the coins, ×1, as we do in the game": "×1" a booster,
         /// the coins' amount, a Coin Rush's minutes; none on the chest), with how many more it gives (<see cref="More"/>); <see cref="ProgressBars"/>
-        /// adds the check once it is reached.
+        /// adds the check once it is reached. While the stage's rewards fly into it one by one, <paramref name="landed"/> of them are in ("+4", "+3" and
+        /// so on), and as the check comes its count goes (<paramref name="count"/>, 1 to 0 of its size; less than none: there until it is reached).
         /// </summary>
-        internal static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached, ChestEnd end)
+        internal static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached, ChestEnd end, int landed = 0, float count = -1f)
         {
             p.Mark(checkpoint.Chest ? "ui.minigame.chest" : "ui.minigame.checkpoint");
             if (checkpoint.Chest)
@@ -594,10 +595,13 @@ namespace Bloomlings.Playtest.Design
                 // The table's own reward: a booster's icon, or the coin for coins and a Coin Rush (the owner's word of
                 // 2026-12-14: "bring the coins back").
                 SlingshotScreen.RewardIcon(p, checkpoint.Reward, box);
-                if (!reached)
+                float there = count >= 0f ? count : reached ? 0f : 1f;
+                if (there > 0.01f)
                 {
+                    p.PushTransform(0f, 0f, there, box.CenterX, box.Bottom - (box.Height * CountAt));
                     Count(p, box, CountText(checkpoint.Reward));
-                    More(p, box, checkpoint.Reward.All.Count - 1);
+                    p.PopTransform();
+                    More(p, box, checkpoint.Reward.All.Count - Math.Max(1, landed));
                 }
             }
         }

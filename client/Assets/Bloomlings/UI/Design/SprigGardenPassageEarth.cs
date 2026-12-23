@@ -11,12 +11,18 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- The trench: its four edges, each only ever one way ---------------------------------------------------------
 
-        /// <summary>How far past the screen's edges the trench's go: nothing of its broken sides is left in view then.</summary>
-        private const float AwayTop = 250f, AwaySide = 110f, AwayBottom = 80f, AwayRight = 90f;
+        /// <summary>How far past the screen's edges the trench's go: nothing of its broken sides is left in view then (<see cref="Sheet.LipLeftIn"/> and the others).</summary>
+        private const float AwayTop = 250f, AwayLeft = 170f, AwayBottom = 100f, AwayRight = 130f;
 
         /// <summary>
-        /// The trench in the earth at <paramref name="t"/>, a box: a slit along the blade, thrown open to the left by the first bite; it goes
-        /// on giving way while the blade comes for the second, which takes all the rest. Null while there is none: before the first bite and
+        /// The second bite breaks the side walls and the lower edge first: they are out of view by this share of its way, and then only the
+        /// upper edge goes on up. So the side walls are never asked to be longer than their pictures, however tall the phone is.
+        /// </summary>
+        private const float SidesGone = 0.50f;
+
+        /// <summary>
+        /// The trench in the earth at <paramref name="t"/>, a box: a narrow split along the blade, torn open to the left over five frames by the
+        /// first bite; it goes on giving way while the blade comes for the second, which takes all the rest. Null while there is none: before the first bite and
         /// once the earth is gone.
         /// </summary>
         public static Box? Hole(PassageScene s, float t)
@@ -27,12 +33,13 @@ namespace Bloomlings.Client.UI.Design
             }
 
             Box one = s.Hole;
-            float a = Span(t, BiteAt - (1f / 60f), 0.10f), c = Span(t, BiteAt + 0.06f, Bite2At - BiteAt - 0.06f), b = Span(t, Bite2At, OpenAt - Bite2At);
-            a = (0.80f * Out2(a)) + (0.20f * a);
+            float a = Span(t, BiteAt, 0.085f), c = Span(t, BiteAt + 0.06f, Bite2At - BiteAt - 0.06f), b = Span(t, Bite2At, OpenAt - Bite2At);
+            a = (0.60f * a) + (0.40f * Smooth(a));
             b = (0.30f * b) + (0.30f * Out2(b)) + (0.40f * Smooth(b));
+            float side = Math.Min(1f, b / SidesGone);
             return new Box(
-                Mix(Mix(Mix(s.In1X - 120f, one.Left, a), one.Left - 78f, c), -AwaySide, b), Mix(Mix(Mix(s.In1Y - 130f, one.Top, a), one.Top - 158f, c), -AwayTop, b),
-                Mix(Mix(Mix(s.In1X + 26f, one.Right, a), one.Right + 34f, c), s.Width + AwayRight, b), Mix(Mix(Mix(s.In1Y + 120f, one.Bottom, a), one.Bottom + 18f, c), s.Height + AwayBottom, b));
+                Mix(Mix(Mix(s.In1X - 76f, one.Left, a), one.Left - 78f, c), -AwayLeft, side), Mix(Mix(Mix(s.In1Y - 110f, one.Top, a), one.Top - 158f, c), -AwayTop, b),
+                Mix(Mix(Mix(s.In1X - 26f, one.Right, a), one.Right + 34f, c), s.Width + AwayRight, side), Mix(Mix(Mix(s.In1Y + 70f, one.Bottom, a), one.Bottom + 18f, c), s.Height + AwayBottom, side));
         }
 
         /// <summary>
@@ -237,7 +244,7 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>The earth the blade pushes up, lying over the end of what shows of it from its first moment to the bite.</summary>
+        /// <summary>The earth the blade pushes up, lying over the end of what shows of it from its first moment to the bite: it swells as the blade goes in, over three or four frames.</summary>
         public static PassagePose Welt(PassageScene s, bool second, float t)
         {
             float stab = second ? Stab2At : StabAt, lever = second ? Lever2At : LeverAt, bite = second ? Bite2At : BiteAt;
@@ -247,15 +254,15 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float lean = second ? Lean2 + 5f : Lean1, size = second ? 0.96f : 1.04f, a = Radians(lean);
-            float k = size * Back(Mix(0.35f, 1f, Span(t, stab, 0.06f)), 2f), l = In2(Span(t, lever, bite - lever));
+            float k = size * Mix(0.30f, 1f, Out2(Span(t, stab, second ? 0.03f : 0.06f))), l = In2(Span(t, lever, bite - lever));
             (float jx, float jy) = Jolt(t);
             return new PassagePose((second ? s.In2X : s.In1X) + jx - (10f * l) + (46f * Cos(a)), (second ? s.In2Y : s.In1Y) + jy - (16f * l) + (46f * Sin(a)), k * (1f + (0.12f * l)), k * (1f + (0.22f * l)), lean + (8f * l));
         }
 
-        /// <summary>The cracks the first stab runs through the earth, until it breaks along them.</summary>
+        /// <summary>The cracks the first stab runs through the earth, longer every frame, until it breaks along them.</summary>
         public static PassagePose Cracks(PassageScene s, float t)
         {
-            float k = Mix(0.7f, 1.9f, Out2(Span(t, StabAt, 0.07f)));
+            float k = Mix(0.12f, 1.9f, Out2(Span(t, StabAt, 0.10f)));
             return t < StabAt || t >= BiteAt - 0.02f ? default : new PassagePose(s.In1X - 90f, s.In1Y + 66f, k, k, -38f, 0.95f);
         }
 
@@ -269,6 +276,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>Which of them is the owner's daisy; the others are the sheet's sprouts, the first its first and the rest its second.</summary>
         public const int Daisy = 2;
+
+        /// <summary>The sprout where the blade goes in: it rides up on the bulge in front of the blade, and is thrown off it.</summary>
+        public const int OnTheBulge = 1;
 
         /// <summary>Sprout <paramref name="i"/>: pushing up, swaying, and flung away by the first bite.</summary>
         public static PassagePose Sprout(PassageScene s, int i, float t)
@@ -284,15 +294,20 @@ namespace Bloomlings.Client.UI.Design
             float turn = Wave(d, 13f, 7f, 21f) + (3.2f * Sin((d * 3.6f) + (i * 1.9f)) * Clamp(d * 2f)) + Wave(t - StabAt, 15f, 8f, 26f) + (260f * side * gone);
             (float jx, float jy) = t < BiteAt ? Jolt(t) : (0f, 0f);
             float w = gone * 0.30f, x = s.FootX + dx + jx + ((dx > 0f ? 2100f : -1900f) * w) + (dx * 0.6f * gone), y = s.FootY + dy + jy - (1900f * w) + (0.5f * Pull * w * w);
-            float k = size * Mix(1f, 0.35f, Span(gone, 0.55f, 0.45f));
-            return new PassagePose(x, y, k * Mix(0.6f, 1f, e), k * e, turn);
+            if (i == OnTheBulge)
+            {
+                float up = Smooth(Span(t, StabAt, 0.07f)), heave = In2(Span(t, LeverAt, BiteAt - LeverAt));
+                (x, y, turn) = (x + (26f * up) + (10f * heave), y - (44f * up) - (30f * heave), turn + (12f * up) + (16f * heave));
+            }
+
+            return new PassagePose(x, y, size * Mix(0.6f, 1f, e), size * e, turn);
         }
 
         /// <summary>The soft shade a sprout stands in, until it is flung away.</summary>
         public static PassagePose SproutShade(PassageScene s, int i, float t)
         {
             PassagePose p = Sprout(s, i, t);
-            if (!p.Shows || t >= BiteAt)
+            if (!p.Shows || t >= (i == OnTheBulge ? StabAt : BiteAt))
             {
                 return default;
             }
@@ -316,8 +331,8 @@ namespace Bloomlings.Client.UI.Design
                 return default;
             }
 
-            float step = (walked * 17f) + (Math.Max(0f, d) * 46f), way = Mix(1f, -1f, Smooth(Span(d, 0.05f, 0.05f)));
-            float start = Sin((float)Math.PI * Span(d, 0f, hopFor)), y = s.FootY - 196f + (10f * Sin((x - from) * 0.02f)) - (Math.Abs(Sin(step)) * 5f) - (34f * start);
+            float step = (walked * 17f) + (Math.Max(0f, d) * 46f), turned = Span(d, 0.04f, 0.06f), way = turned < 0.5f ? Mix(1f, BeetleThin, turned * 2f) : -Mix(BeetleThin, 1f, (turned * 2f) - 1f);
+            float start = Sin((float)Math.PI * Span(d, 0f, hopFor)), y = s.FootY - 150f + (10f * Sin((x - from) * 0.02f)) - (Math.Abs(Sin(step)) * 5f) - (34f * start);
             (float jx, float jy) = Jolt(t);
             if (leg < 0)
             {
@@ -331,6 +346,9 @@ namespace Bloomlings.Client.UI.Design
         }
 
         public const int BeetleLegs = 6;
+
+        /// <summary>The beetle turns about in its hop: it narrows to so much of its width, never to nothing, and is the other way round there.</summary>
+        public const float BeetleThin = 0.45f;
 
         /// <summary>A star that lights a buried crystal now and then while the sign is read: when, where in the earth's picture (its pixels), and how big.</summary>
         private static readonly (float At, float X, float Y, float Size)[] Lights = { (1.685f, 205f, 440f, 1.5f), (1.925f, 972f, 975f, 1.4f), (2.125f, 806f, 1985f, 1.5f), (1.825f, 402f, 2180f, 1.3f) };
@@ -351,6 +369,22 @@ namespace Bloomlings.Client.UI.Design
             return new PassagePose(left + (x * k), top + (y * k), grow, grow, 55f * u);
         }
 
+        /// <summary>Whether (<paramref name="x"/>, <paramref name="y"/>) is on one of the stones in the earth's face, or nearer than <paramref name="near"/> to it, where the face is at <paramref name="t"/>.</summary>
+        public static bool OnAStone(PassageScene s, float x, float y, float near, float t)
+        {
+            (float left, float top, float k) = Face(s, t);
+            foreach ((float sx, float sy, float reach) in Sheet.Stones)
+            {
+                float dx = x - left - (sx * k), dy = y - top - (sy * k), r = (reach * k) + near;
+                if ((dx * dx) + (dy * dy) < r * r)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         // ---- What the blows throw -------------------------------------------------------------------------------------------
 
         /// <summary>A crumb thrown up, falling back and gone.</summary>
@@ -358,7 +392,7 @@ namespace Bloomlings.Client.UI.Design
         {
             PassageThrow c = s.Crumbs[i];
             float u = (t - c.At) / c.Time, k = t - c.At;
-            if (u <= 0f || u >= 1f)
+            if (c.Time <= 0f || u <= 0f || u >= 1f)
             {
                 return default;
             }
@@ -401,14 +435,15 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// The clods the bites throw: the bite, how long after it each leaves the blade (none: at once), how long it flies, how fast, which of
         /// the sheet's five, its size, its spin, and where on the blade it rode (up from its tip, and aside); the first two of each bite
-        /// hide the blade's tip as it comes out of the earth. The second bite's go up to the left, where the trench grows.
+        /// hide the blade's tip as it comes out of the earth. The second bite's go up to the left, where the trench grows. Each flies on out of the
+        /// screen at its full size: none shrinks away on it.
         /// </summary>
         private static readonly (bool Second, float Rides, float Time, float SpeedX, float SpeedY, int Kind, float Size, float Spin, float Up, float Aside)[] Thrown =
         {
-            (false, Held, 0.14f, 2300f, -2900f, 1, 0.96f, 300f, 84f, -8f), (false, Held, 0.14f, 1500f, -3600f, 3, 0.70f, 260f, 176f, 34f),
-            (false, 0f, 0.23f, -3300f, -1500f, 0, 0.76f, -300f, 60f, -190f), (false, 0f, 0.23f, -1900f, -3300f, 4, 0.58f, -330f, 20f, -250f),
-            (true, Held, 0.12f, -1900f, -4600f, 1, 0.86f, -260f, 74f, 0f), (true, Held, 0.11f, -700f, -5000f, 0, 0.56f, 260f, 165f, -30f),
-            (true, 0f, 0.15f, -3300f, -3500f, 2, 0.66f, -330f, 40f, -150f), (true, 0f, 0.14f, -4300f, -2500f, 4, 0.44f, 300f, 20f, -230f),
+            (false, Held, 0.24f, 2300f, -2900f, 1, 0.96f, 300f, 84f, -8f), (false, Held, 0.26f, 1900f, -3600f, 3, 0.70f, 260f, 176f, 34f),
+            (false, 0f, 0.26f, -3300f, -1500f, 0, 0.76f, -300f, 60f, -190f), (false, 0f, 0.30f, -2300f, -3300f, 4, 0.58f, -330f, 20f, -250f),
+            (true, Held, 0.21f, -4600f, -3900f, 1, 0.86f, -260f, 74f, 0f), (true, Held, 0.21f, -4500f, -5000f, 0, 0.56f, 260f, 165f, -30f),
+            (true, 0f, 0.20f, -4000f, -3500f, 2, 0.66f, -330f, 40f, -150f), (true, 0f, 0.17f, -4600f, -2500f, 4, 0.44f, 300f, 20f, -230f),
         };
 
         public const int ThrownClods = 8;
@@ -427,8 +462,8 @@ namespace Bloomlings.Client.UI.Design
 
             PassageTrowel blade = Trowel(s, Math.Min(t, off));
             float a = Radians(blade.Lean), x = blade.X + (Sin(a) * up) + (Cos(a) * aside), y = blade.Y - (Cos(a) * up) + (Sin(a) * aside);
-            float grow = size * Math.Min(1f, 0.7f + ((t - bite) / 0.04f)) * (1f + (0.22f * u)) * (1f - Smooth(Span(u, 0.66f, 0.34f)));
-            return new PassagePose(x + (vx * k), y + (vy * k) + (0.5f * Pull * k * k), grow, grow, (blade.Lean * 0.3f) + (spin * k * 2f));
+            float grow = size * Math.Min(1f, 0.7f + ((t - bite) / 0.04f)) * (1f + (0.22f * u));
+            return new PassagePose(x + (vx * s.Wide * k), y + (vy * k) + (0.5f * Pull * k * k), grow, grow, (blade.Lean * 0.3f) + (spin * k * 2f));
         }
     }
 }

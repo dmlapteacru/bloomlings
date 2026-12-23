@@ -100,13 +100,13 @@ namespace Bloomlings.Client.UI.Design
         public const float TapsAt = 2.915f;
 
         /// <summary>"Stage 1/6" turns over to "Stage 2/6"; the shapes hop into "Find:" one after another; the trowel is back on its card.</summary>
-        public const float StageTurnAt = 2.835f, StageTurnFor = 0.22f, ShapesAt = 2.845f, ShapeFor = 0.22f, CardAt = 3.065f;
+        public const float StageTurnAt = 2.835f, StageTurnFor = 0.22f, ShapesAt = 2.845f, ShapeFor = 0.22f, CardAt = 3.10f;
 
-        /// <summary>The next garden comes on for the bar as the trench opens, so that its checkpoints scroll on in view.</summary>
-        public const float StageOnAt = Bite2At;
+        /// <summary>The next garden comes on for the bar so that its checkpoints begin to scroll on as the plaque turns over.</summary>
+        public const float StageOnAt = StageTurnAt - SlingshotPhysicsCheckpoints.ScrollDelay;
 
         /// <summary>Everything of the passage is at rest and drawn by the page again.</summary>
-        public const float Seconds = 3.32f;
+        public const float Seconds = 3.36f;
 
         /// <summary>Whether the earth covers the whole page: nothing under it need be drawn.</summary>
         public static bool Shut(float t) => t >= ShutAt && t < BiteAt;
@@ -171,7 +171,8 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// Shape <paramref name="shape"/>'s silhouette hopping into its place on "Find:": its rise over it (reference units), its scale
-        /// across and down about its foot and its turn; no scale before it comes.
+        /// across and down about its foot and its turn; no scale before it comes. It overshoots by a twentieth at the most and hardly leans, so
+        /// that no shape leaves its own place or runs into its neighbour.
         /// </summary>
         public static (float Rise, float X, float Y, float Turn) Shape(float t, int shape, int count)
         {
@@ -181,8 +182,8 @@ namespace Bloomlings.Client.UI.Design
                 return (0f, 0f, 0f, 0f);
             }
 
-            float e = Back(u, 1.9f), pi = (float)Math.PI;
-            return (24f * Sin(pi * Clamp(u * 1.15f)) * (1f - u), Mix(0.5f, 1f, e) * (1f + (0.10f * Sin(pi * u))), Math.Max(0.02f, e), (shape % 2 == 0 ? -12f : 10f) * (1f - u) * (1f - u));
+            float e = Back(u, 1.1f);
+            return (8f * Sin((float)Math.PI * Clamp(u * 1.4f)) * (1f - u), Mix(0.5f, 1f, e), Math.Max(0.02f, e), (shape % 2 == 0 ? -4f : 3.5f) * (1f - u) * (1f - u));
         }
 
         /// <summary>The shovel's card as the trowel lands on it: its squash about its foot, and the trowel's own hop (0 while it is away).</summary>
@@ -201,7 +202,7 @@ namespace Bloomlings.Client.UI.Design
         // ---- The shapes carved in the plank -------------------------------------------------------------------------------
 
         /// <summary>The carved shapes' row: a bed's side and the gap between two shapes at most (reference units), the row's width at most, and the margin round it in its picture.</summary>
-        private const float CarveCell = 31f, CarveRow = 500f, CarveMargin = 6f;
+        private const float CarveCell = 40f, CarveRow = 680f, CarveMargin = 6f;
 
         /// <summary>
         /// The row of shapes to find carved in the sign's plank: a bed's side and the gap for shapes <paramref name="columns"/> beds
@@ -209,15 +210,16 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static (float Cell, float Gap, float Width, float Height) Carving(int shapes, int columns)
         {
-            float gap = shapes <= 3 ? 78f : 24f;
+            float gap = shapes <= 3 ? 84f : 30f;
             float cell = Math.Min(CarveCell, (CarveRow - (gap * (shapes - 1))) / Math.Max(1, columns));
             return (cell, gap, (columns * cell) + (gap * (shapes - 1)) + (2f * CarveMargin), (4f * cell) + (2f * CarveMargin));
         }
 
         /// <summary>
         /// The carving's picture, straight RGBA of <paramref name="w"/> × <paramref name="h"/> px for a box of the row's size:
-        /// <paramref name="blocks"/> (reference units from the row's corner) cut into the wood as one hollow a shape, its floor lighter
-        /// than the shade its upper left edge throws in it, a thread of light on its lower edge.
+        /// <paramref name="blocks"/> (reference units from the row's corner) cut into the wood as one hollow a shape, inlaid with cream
+        /// so that they are read at a glance as what "Find:" will ask for, under the shade its upper left edge throws in it, a thread of light on
+        /// its lower edge.
         /// </summary>
         public static byte[] Carved(int w, int h, Box[] blocks, float width, Rgba deep, Rgba floor, Rgba light)
         {

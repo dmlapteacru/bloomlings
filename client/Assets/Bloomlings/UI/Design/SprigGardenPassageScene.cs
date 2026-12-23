@@ -189,6 +189,7 @@ namespace Bloomlings.Client.UI.Design
             Spray(21u, bite, In1X - 150f, In1Y - 10f, 8, 2000f, 58f, -100f, 0.20f, 0.27f, 170f, ref n);
             Spray(27u, SprigGardenPassage.Stab2At, In2X, In2Y, 8, 1100f, 60f, -110f, 0.16f, 0.22f, 70f, ref n);
             Spray(31u, bite2, In2X - 60f, In2Y - 40f, 22, 3300f, 40f, -116f, 0.12f, 0.19f, 190f, ref n);
+            KeepOffTheStones();
 
             r = new Seeds(91u);
             Leaves = new PassageThrow[5];
@@ -273,6 +274,41 @@ namespace Bloomlings.Client.UI.Design
             (150f, 1.0f), (330f, 0.62f), (505f, 1.12f), (690f, 0.50f), (880f, 0.80f), (1010f, 0.55f), (240f, 0.42f), (600f, 0.72f), (790f, 0.40f), (60f, 0.55f), (420f, 0.38f), (960f, 0.36f),
             (110f, 0.30f), (280f, 0.26f), (460f, 0.30f), (560f, 0.24f), (650f, 0.33f), (740f, 0.26f), (840f, 0.30f), (920f, 0.24f), (1040f, 0.30f), (380f, 0.22f), (200f, 0.24f), (720f, 0.22f),
         };
+
+        /// <summary>No crumb flies across a stone in the earth: one whose way would starts a little to one side, or is left out (it has no time to fly) where that does not help.</summary>
+        private void KeepOffTheStones()
+        {
+            for (int i = 0; i < Crumbs.Length; i++)
+            {
+                PassageThrow c = Crumbs[i];
+                for (int aside = 0; CrossesAStone(i); aside++)
+                {
+                    if (aside == 8)
+                    {
+                        Crumbs[i] = new PassageThrow(c.At, 0f, c.X, c.Y, c.SpeedX, c.SpeedY, c.Kind, c.Size, c.Spin);
+                        break;
+                    }
+
+                    float dx = 60f * ((aside / 2) + 1) * (aside % 2 == 0 ? 1f : -1f);
+                    Crumbs[i] = new PassageThrow(c.At, c.Time, c.X + dx, c.Y, c.SpeedX, c.SpeedY, c.Kind, c.Size, c.Spin);
+                }
+            }
+        }
+
+        private bool CrossesAStone(int i)
+        {
+            for (int step = 0; step <= 40; step++)
+            {
+                float t = Crumbs[i].At + (Crumbs[i].Time * step / 40f);
+                PassagePose at = SprigGardenPassage.Crumb(this, i, t);
+                if (at.Shows && SprigGardenPassage.OnAStone(this, at.X, at.Y, 24f, t))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
 
         /// <summary>Small bits thrown up about <paramref name="aim"/> degrees, each on its own way.</summary>
         private void Spray(uint seed, float at, float x, float y, int count, float speed, float spread, float aim, float shortest, float longest, float wide, ref int n)

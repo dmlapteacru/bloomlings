@@ -153,7 +153,10 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Starts over from the first layout (after the last).</summary>
         public void Restart(float now)
         {
+            // The leaves left of the round before stay: they were won on levels.
+            int left = Game.Leaves;
             Game = new LadybugMatchGame();
+            Game.AddLeaves(left - LadybugMatchGame.StartLeaves);
             Reset(now);
         }
 
