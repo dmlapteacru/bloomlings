@@ -213,8 +213,22 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 Expect(game.StageCleared, "every shape found");
+                Expect(app.Now < s.PassageAt && !Takes(p, BarTap(r)), "the bar takes no tap while the last gems fly: its popup would hide the passage");
                 ToPassage(app, p, at);
                 Expect(s.PassageFrom == from, "the passage from the garden done");
+            }
+
+            // Digs every shape of the garden on out.
+            static void FindAll(SprigGardenGame game)
+            {
+                game.AddShovels(game.Shapes.Sum(shape => shape.Cells.Count));
+                foreach (GardenShape shape in game.Shapes.ToArray())
+                {
+                    foreach ((int x, int y) in shape.Cells)
+                    {
+                        game.Dig(x, y);
+                    }
+                }
             }
 
             // Runs the page at 60 frames a second until the passage's clock stands at <at>.
@@ -229,6 +243,9 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
+            // The bar's touch target (MiniGameStagesCard.BarHit): its plaque with it.
+            static Box BarTap(SprigGardenRegions r) => new Box(r.Bar.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Bar.Right, r.Bar.Bottom);
+
             static bool Takes(SkiaPainter p, Box box) => p.Hits.Any(h => Math.Abs(h.Box.CenterX - box.CenterX) < 1f && Math.Abs(h.Box.CenterY - box.CenterY) < 1f && Math.Abs(h.Box.Width - box.Width) < 1f);
 
             yield return new Fixture(484, "garden-next", "A garden done, and the next one on after the passage (the owner's word of 2026-12-23): no card and no button between them, the checkpoint reached with its check, \"Stage 2/6\", the second garden's three silhouettes on Find: and its beds taking taps", (p, data) =>
@@ -236,8 +253,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 SprigGardenSession s = app.Garden;
                 SprigGardenGame game = s.Game;
-                Box shovel = Page(p, game).Shovel, bar = Page(p, game).Bar;
-                bar = new Box(bar.Left, bar.Top - (ProgressBarLook.PlaqueRise * bar.Height), bar.Right, bar.Bottom);
+                Box shovel = Page(p, game).Shovel, bar = BarTap(Page(p, game));
                 Expect(Takes(p, bar) && Takes(p, shovel) && Takes(p, SprigGardenLook.Grid(Page(p, game))), "the beds, the shovel and the bar take taps before");
                 DigOut(app, p, 0.5f);
                 Expect(game.Stage == 0 && !Takes(p, SprigGardenLook.Grid(Page(p, game))) && !Takes(p, shovel) && !Takes(p, bar), "in the passage the beds, the shovel and the bar take no taps");
@@ -253,14 +269,7 @@ namespace Bloomlings.Playtest.Preview
 
                 // A page closed as the last gem flew and opened a minute later: the next garden is on, once, and nothing sounds late.
                 var other = new SprigGardenSession();
-                other.Game.AddShovels(60);
-                foreach (GardenShape shape in other.Game.Shapes.ToArray())
-                {
-                    foreach ((int x, int y) in shape.Cells)
-                    {
-                        other.Game.Dig(x, y);
-                    }
-                }
+                FindAll(other.Game);
 
                 var heard = new List<SoundCue>();
                 other.Sync(1f);
@@ -278,15 +287,34 @@ namespace Bloomlings.Playtest.Preview
 
                 Expect(other.Game.Stage == 1, "and only the next one");
 
-                // Played on: each of its sounds once, as the clock comes to it.
-                other.Game.AddShovels(60);
-                foreach (GardenShape shape in other.Game.Shapes.ToArray())
+                // Out of the second garden the first one's checkpoint keeps its check until the reward lands, and the second takes its own then,
+                // also on a page opened again just before that, whose fill has not run yet.
+                foreach (float opened in new[] { 0f, 0.7f })
                 {
-                    foreach ((int x, int y) in shape.Cells)
+                    var bars = new SprigGardenSession();
+                    while (bars.Game.Stage < 1)
                     {
-                        other.Game.Dig(x, y);
+                        FindAll(bars.Game);
+                        bars.Next(1f);
+                    }
+
+                    SprigGardenScreen.BarState(bars, 1f);
+                    FindAll(bars.Game);
+                    bars.Sync(5f);
+                    bars.Pass(5f);
+                    for (float t = opened; t < SprigGardenPassage.ShutAt - 0.01f; t += 1f / 60f)
+                    {
+                        ProgressBarState state = SprigGardenScreen.BarState(bars, bars.PassageAt + t);
+                        bool landed = t >= SprigGardenPassage.LandAt + 0.001f;
+                        if (landed || t < SprigGardenPassage.LandAt - 0.001f)
+                        {
+                            Expect(state.Reached == (landed ? 2 : 1) && (landed ? state.SinceReached >= 0f : state.SinceReached < 0f && state.CheckScale == 1f), "the checkpoint reached and its check at " + t + ", opened at " + opened);
+                        }
                     }
                 }
+
+                // Played on: each of its sounds once, as the clock comes to it.
+                FindAll(other.Game);
 
                 other.Sync(100f);
                 other.Sounds(100f + SprigGardenDig.Seconds, _ => { });
@@ -356,7 +384,9 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(512, "garden-passage-bite", "The trowel's first bite: the sign flung away with the first clods, the second garden's beds, frame and lawn showing at once through the hole, the trowel over the soil at its side", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                DigOut(app, p, 2.545f);
+                DigOut(app, p, 2.50f);
+                p.Slots.Clear();
+                ToPassage(app, p, 2.545f);
                 Expect(p.Slots.Contains("ui.minigame.garden.passage.trowel") && p.Slots.Contains("ui.minigame.garden.bed"), "the trowel, and the next garden's beds under the earth");
                 Expect(app.Garden.Game.Stage == 1, "the second garden");
             });
@@ -380,6 +410,7 @@ namespace Bloomlings.Playtest.Preview
                 ToPassage(app, p, SprigGardenPassage.TapsAt + 0.001f);
                 TapBed(p, r, 1, 2);
                 Expect(game.Digs.Count == 1 && game.IsDug(1, 2), "the first tap digs at once");
+                p.Slots.Clear();
                 ToPassage(app, p, SprigGardenPassage.CardAt + 0.04f);
                 Expect(p.Slots.Contains("ui.minigame.garden.dig") && Shows(p, SlingshotPhysicsScreen.StageText(1, 6)), "the bed being dug, Stage 2/6");
             });

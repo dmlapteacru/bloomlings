@@ -102,8 +102,20 @@ namespace Bloomlings.Playtest.Preview
                 File.WriteAllBytes(Path.Combine(folder, i.ToString("0000", CultureInfo.InvariantCulture) + ".png"), png.ToArray());
             }
 
-            Console.WriteLine("the passage out of garden " + garden + ": " + frames + " frames; drawing a frame took " + took.Average(t => t.Ms).ToString("0.0", CultureInfo.InvariantCulture) + " ms on average, the slowest at "
-                + string.Join(", ", took.OrderByDescending(t => t.Ms).Take(5).Select(t => t.At.ToString("0.00", CultureInfo.InvariantCulture) + " s " + t.Ms.ToString("0.0", CultureInfo.InvariantCulture) + " ms")));
+            string N(double v) => v.ToString("0.0", CultureInfo.InvariantCulture);
+            Console.WriteLine("the passage out of garden " + garden + ": " + took.Length + " frames; drawing a frame took " + N(took.Average(t => t.Ms)) + " ms on average, the slowest at "
+                + string.Join(", ", took.OrderByDescending(t => t.Ms).Take(5).Select(t => t.At.ToString("0.00", CultureInfo.InvariantCulture) + " s " + N(t.Ms) + " ms")));
+            float late = SprigGardenPassage.Late(rewards);
+            foreach ((string part, float from, float to) in new[]
+            {
+                ("the page at rest", 0f, SprigGardenPassage.HoldEnds), ("the reward and the earth creeping in", SprigGardenPassage.EarthAt, SprigGardenPassage.SurgeAt + late), ("the earth shutting", SprigGardenPassage.SurgeAt + late, SprigGardenPassage.ShutAt + late),
+                ("the sign", SprigGardenPassage.ShutAt + late, SprigGardenPassage.BiteAt + late), ("the first bite", SprigGardenPassage.BiteAt + late, SprigGardenPassage.Bite2At + late), ("the second bite", SprigGardenPassage.Bite2At + late, SprigGardenPassage.OpenAt + late),
+                ("the page again", SprigGardenPassage.OpenAt + late, 9f),
+            })
+            {
+                double[] ms = took.Where(t => t.At >= from && t.At < to).Select(t => t.Ms).OrderBy(v => v).ToArray();
+                Console.WriteLine("  " + part + ": the middle frame " + N(ms[ms.Length / 2]) + " ms, the slowest " + N(ms[ms.Length - 1]) + " ms");
+            }
         }
     }
 }

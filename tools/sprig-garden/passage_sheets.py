@@ -428,7 +428,8 @@ def write_png(name, im):
 
 
 def write_jpg(name, im, quality=90):
-    a = np.uint8(np.round(np.clip(im[..., :3], 0, 1) * 255)); Image.fromarray(a, 'RGB').save(OUT + name, quality=quality, subsampling=0, optimize=True, progressive=True); print(name, a.shape[1], a.shape[0], os.path.getsize(OUT + name))
+    """Baseline and 4:2:0: the phone decodes it as it is, four times quicker than a progressive one."""
+    a = np.uint8(np.round(np.clip(im[..., :3], 0, 1) * 255)); Image.fromarray(a, 'RGB').save(OUT + name, quality=quality, subsampling=2, optimize=True, progressive=False); print(name, a.shape[1], a.shape[0], os.path.getsize(OUT + name))
 
 
 def pack():

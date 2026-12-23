@@ -45,6 +45,12 @@ namespace Bloomlings.Client.UI.Design
             return null;
         }
 
+        /// <summary>
+        /// The box all of the page that shows through <paramref name="hole"/> lies in, two units over it: the face covers everything round it
+        /// (<see cref="FaceBoxes"/>), so the page need not be drawn there.
+        /// </summary>
+        public static Box Opening(Box hole) => Box.FromCenter(hole.CenterX, hole.CenterY, (hole.Width * Sheet.PlusLong) + 4f, (hole.Height * Sheet.PlusLong) + 4f);
+
         /// <summary>The whole earth's shake: the sign's landing, the blade's stabs and the bites.</summary>
         public static (float X, float Y) Jolt(float t)
         {

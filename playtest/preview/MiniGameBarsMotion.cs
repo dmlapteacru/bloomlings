@@ -15,7 +15,7 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>
         /// Sprig's Garden's finds on video (<c>--garden-motion</c>, 19.5×9 at 30 frames a second, written at half size; the
         /// owner's word of 2026-12-16): the first garden dug bed by bed, each shape found flying out of the beds block by block
-        /// into its silhouette on Find: and taking the check, the bar filling, the garden's card.
+        /// into its silhouette on Find: and taking the check, the bar filling, and the passage to the second garden.
         /// </summary>
         public static void GardenMotion(ContentSet content, string folder)
         {

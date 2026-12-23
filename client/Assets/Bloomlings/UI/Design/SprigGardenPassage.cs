@@ -162,7 +162,7 @@ namespace Bloomlings.Client.UI.Design
             return (1f + (0.06f * Sin((float)Math.PI * u)), y, t >= StageTurnAt + (StageTurnFor / 2f));
         }
 
-        /// <summary>When the last of <paramref name="count"/> shapes stands on "Find:": more shapes come in quicker one after another.</summary>
+        /// <summary>When shape <paramref name="shape"/> of <paramref name="count"/> sets off for its place on "Find:" (it stands there <see cref="ShapeFor"/> later): more shapes come in quicker one after another.</summary>
         public static float ShapeAt(int shape, int count) => ShapesAt + (shape * 0.045f * Math.Min(1f, 3f / Math.Max(1, count - 1)));
 
         /// <summary>

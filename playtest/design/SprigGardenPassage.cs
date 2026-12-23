@@ -201,7 +201,7 @@ namespace Bloomlings.Playtest.Design
             private static Box Units(Box b, float u) => new Box(b.Left / u, b.Top / u, b.Right / u, b.Bottom / u);
         }
 
-        /// <summary>The passage's show for the garden left (made again when the screen's shape, the gardens or their rewards changed), its carving asked for ahead.</summary>
+        /// <summary>The passage's show for the garden left (made again when the screen's shape, the gardens or their rewards changed), its carving and its rewards' pictures asked for ahead.</summary>
         private static PassageShow Show(IPainter p, SprigGardenSession s, Box safe)
         {
             PassageShow? show = s_show;
@@ -210,21 +210,61 @@ namespace Bloomlings.Playtest.Design
             {
                 show = new PassageShow(p, s, safe, s.PassageFrom);
                 s_show = show;
-                if (p is IPictureWarmer warmer && warmer.WarmsPictures)
-                {
-                    PassageShow made = show;
-                    warmer.Warm(() => p.Picture(made.CarveKey, CarveBox(made), made.Carve));
-                }
+                WarmShow(p, show);
             }
 
             return show;
         }
 
+        private static void WarmShow(IPainter p, PassageShow show)
+        {
+            if (p is IPictureWarmer warmer && warmer.WarmsPictures)
+            {
+                warmer.Warm(() =>
+                {
+                    p.Picture(show.CarveKey, CarveBox(show), show.Carve);
+                    Box box = Box.FromCenter(0f, 0f, show.Scene.SpotSize * show.Unit, show.Scene.SpotSize * show.Unit);
+                    foreach (SlingshotStage reward in show.Won.Concat(show.Next))
+                    {
+                        RewardPicture(p, reward, box);
+                    }
+                });
+            }
+        }
+
         /// <summary>
-        /// Asks for the passage's pictures from the page's first frame, so that none is read from the disk in the middle of it; and works
-        /// the show out as soon as the garden is done, while its last gems still fly.
+        /// Asks for the passage's pictures ahead, so that none is read from the disk in the middle of it: once the garden's first shape is
+        /// found, as idle work the page never waits for; from the last dig on as its own, the show worked out while the last gems fly.
+        /// Before that, and in the last garden, which has no passage, they take no memory.
         /// </summary>
         private static void AskForPassage(IPainter p, SprigGardenSession s, Box safe, float now)
+        {
+            bool plays = s.PassageAt >= 0f && (now < s.PassageAt || s.Passage(now) >= 0f);
+            if (plays)
+            {
+                PassagePictures(p);
+                Show(p, s, safe);
+            }
+            else if (s.Game.FoundOrder.Count > 0 && s.Game.Stage + 1 < s.Game.StageCount)
+            {
+                if (p is IPictureWarmer warmer && warmer.WarmsPictures)
+                {
+                    s_warmed = p;
+                    warmer.Warm(s_warm);
+                }
+                else
+                {
+                    PassagePictures(p);
+                }
+            }
+        }
+
+        /// <summary>The painter the pictures are warmed on, and the asking itself, made once and not every frame.</summary>
+        private static IPainter? s_warmed;
+
+        private static readonly Action s_warm = () => PassagePictures(s_warmed!);
+
+        private static void PassagePictures(IPainter p)
         {
             p.HasSprite(PassageEarth);
             p.HasSprite(PassageRing);
@@ -232,10 +272,6 @@ namespace Bloomlings.Playtest.Design
             p.HasSprite(SignPicture);
             p.HasSprite(DaisyPicture);
             p.HasSprite(LeafPicture);
-            if (s.PassageAt >= 0f && (now < s.PassageAt || s.Passage(now) >= 0f))
-            {
-                Show(p, s, safe);
-            }
         }
 
         /// <summary>The passage over the page at <paramref name="t"/> of its own time.</summary>
@@ -480,7 +516,28 @@ namespace Bloomlings.Playtest.Design
             Lay(p, Cells.FlowerRight, sign.Part((Way.FlowerRightX - (Way.TitleWidth / 2f)) * Way.TitleScale, flowers, sign.FlowerRight, 0f, Way.TitleScale * 1.05f), u);
         }
 
-        /// <summary>Next reward <paramref name="i"/> in its place on the board: a chest the sheet's wooden sprout chest, whatever garden gives it, the others the game's icons with their counts, all drawn live.</summary>
+        /// <summary>A reward's picture in <paramref name="box"/>, won or on the sign: a chest the page's, the others the game's icons.</summary>
+        private static void RewardPicture(IPainter p, SlingshotStage reward, Box box)
+        {
+            if (reward.Reward == SlingshotRewardKind.Chest)
+            {
+                ChestPicture(p, box);
+            }
+            else
+            {
+                SlingshotScreen.RewardIcon(p, reward, box);
+            }
+        }
+
+        /// <summary>The page's chest, closed, as big as <paramref name="box"/> lets it be: the owner's wooden sprout chest in the passage's sheet.</summary>
+        private static void ChestPicture(IPainter p, Box box)
+        {
+            Box cell = Cells.Chest.Source;
+            float k = Math.Min(box.Width / cell.Width, box.Height / cell.Height);
+            p.SpritePart(PassageSheet, cell, Box.FromCenter(box.CenterX, box.CenterY, cell.Width * k, cell.Height * k));
+        }
+
+        /// <summary>Next reward <paramref name="i"/> in its place on the board: a chest the page's chest, whatever garden gives it, the others the game's icons with their counts, all drawn live.</summary>
         private static void NextReward(IPainter p, PassageShow show, PassageSign sign, int i, float t)
         {
             float u = show.Unit, late = Way.RewardLate(i, show.Next.Count);
@@ -494,16 +551,17 @@ namespace Bloomlings.Playtest.Design
             Box icon = show.Places[i].Icon, count = show.Places[i].Count;
             float share = icon.Height / Way.RewardPanel.Height, full = Math.Min(1f, size) * share, foot = icon.CenterY + (icon.Height * (chest ? 0.5f : 0.47f));
             LayDig(p, DigCells.Shade, sign.On(icon.CenterX + (4f * share), foot, 0f, 3.1f * full, 0.42f * full, 0.42f), u);
+            // A chest has no count under it: its picture, with its own shade, a little over its box.
+            float over = chest ? 1.02f : 1f;
             PassagePose at = sign.On(icon.CenterX, icon.CenterY, turn, size);
+            Begin(p, at, u);
+            RewardPicture(p, show.Next[i], Box.FromCenter(at.X * u, at.Y * u, icon.Width * over * u, icon.Height * over * u));
+            End(p, at);
             if (chest)
             {
-                Lay(p, Cells.Chest, Sized(at, Math.Min(icon.Width / Cells.Chest.Source.Width, 1.04f * icon.Height / Cells.Chest.Source.Height)), u);
                 return;
             }
 
-            Begin(p, at, u);
-            SlingshotScreen.RewardIcon(p, show.Next[i], Box.FromCenter(at.X * u, at.Y * u, icon.Width * u, icon.Height * u));
-            End(p, at);
             (float pop, float own) = Way.Reward(t, late, chest, count: true);
             LayWords(p, show.NextCounts[i], OfferLook.CountType, SignLetters, count.Height, sign.On(count.CenterX, count.CenterY, own, pop), u, count.Width);
         }
@@ -523,7 +581,7 @@ namespace Bloomlings.Playtest.Design
             LayDig(p, DigCells.Shade, shade, u);
             LayDig(p, DigCells.Light, light, u);
             Begin(p, at, u);
-            SlingshotScreen.RewardIcon(p, show.Won[i], Box.FromCenter(at.X * u, at.Y * u, side, side));
+            RewardPicture(p, show.Won[i], Box.FromCenter(at.X * u, at.Y * u, side, side));
             float count = Way.WonCount(t, i);
             if (count > 0f && show.WonCounts[i].Length > 0)
             {

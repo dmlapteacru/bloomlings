@@ -18,7 +18,7 @@ namespace Bloomlings.Client.Tests
     /// </summary>
     public class SprigGardenPassageTests
     {
-        /// <summary>One passage on one screen: its scene, the next garden's page and the check's box on the bar, all in reference units.</summary>
+        /// <summary>One passage on one screen: its scene, the safe area and the next garden's beds, all in reference units.</summary>
         private sealed class Case
         {
             public Case(string name, PassageScene scene, Box safe, SprigGardenRegions next, float u)
@@ -428,6 +428,7 @@ namespace Bloomlings.Client.Tests
                 {
                     Box? hole = Way.Hole(s, t);
                     int n = Way.FaceBoxes(s, hole, boxes);
+                    Box? opening = hole is Box o ? Way.Opening(o) : (Box?)null;
                     (float left, float top, float k) = Way.Face(s, t);
                     Assert.That(left <= 0f && top <= 0f && left + (Sheet.EarthWidth * k) >= s.Width && top + (Sheet.EarthHeight * k) >= s.Height, Is.True, c.Name + ": the earth's picture covers the screen, shaken or not, at " + t);
                     for (float y = 3f; y < s.Height; y += 23f)
@@ -442,6 +443,7 @@ namespace Bloomlings.Client.Tests
 
                             bool plus = hole is Box h && InPlus(h, x, y);
                             Assert.That(covers, Is.EqualTo(plus ? 0 : 1), c.Name + ": (" + x + ", " + y + ") at " + t);
+                            Assert.That(!plus || opening!.Value.Contains(x, y), Is.True, c.Name + ": the page is drawn wherever it shows, (" + x + ", " + y + ") at " + t);
                         }
                     }
                 }
