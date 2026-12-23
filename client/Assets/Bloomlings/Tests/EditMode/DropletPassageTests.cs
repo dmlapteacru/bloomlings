@@ -1,0 +1,495 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.UI.Design;
+using NUnit.Framework;
+using UnityEngine;
+using Sheet = Bloomlings.Client.UI.Design.DropletPassageSheet;
+using Way = Bloomlings.Client.UI.Design.DropletPassage;
+
+namespace Bloomlings.Client.Tests
+{
+    /// <summary>
+    /// Droplet Drop's passage between milestones (the owner's words of 2026-12-23, his choice for the drops "the misted glass"): its moments in
+    /// order, time to read it, the next drop soon, its writing, its window with one to five rewards, the glass whole until it is wiped and
+    /// clean after it, nothing left at its end, on phones and a tablet, for any stage's number.
+    /// </summary>
+    public class DropletPassageTests
+    {
+        private const float Frame = 1f / 60f;
+
+        /// <summary>One passage on one screen.</summary>
+        private sealed class Case
+        {
+            public Case(string name, DropletPassageScene scene, DropletDropRegions page, Box safe, int from)
+            {
+                (Name, Scene, Page, Safe, From) = (name, scene, page, safe, from);
+            }
+
+            public string Name { get; }
+
+            public DropletPassageScene Scene { get; }
+
+            public DropletDropRegions Page { get; }
+
+            public Box Safe { get; }
+
+            public int From { get; }
+        }
+
+        private static readonly Lazy<Case[]> s_cases = new Lazy<Case[]>(() => Build().ToArray());
+
+        private static Case[] Cases => s_cases.Value;
+
+        private static DropletPassageWriting Written(int stage) => DropletPassageWriting.Of("Stage " + stage)!;
+
+        /// <summary>The passages out of the first five milestones on the smallest phone's shape, two tall phones and a tablet, their boxes as the page has them, with one to five rewards.</summary>
+        private static IEnumerable<Case> Build()
+        {
+            var bar = new SlingshotPhysicsCheckpoints(DropletBoard.Rewards);
+            foreach ((float w, float h, float top, float bottom) in new[] { (1080f, 2340f, 110f, 63f), (1080f, 1920f, 72f, 0f), (1080f, 2520f, 120f, 70f), (1536f, 2048f, 48f, 32f) })
+            {
+                var safe = new Box(0f, top, w, h - bottom);
+                float u = DesignTokens.ScaleFor(w, h), cover = Math.Max(w / 1440f, h / 2559f);
+                DropletDropRegions r = DropletDropLook.Page(safe, u);
+                ProgressBarParts parts = ProgressBarLook.Parts(r.Bar, final: true);
+                Box Spot(int k, float first) => k >= bar.Track.Final ? parts.Final : Box.FromCenter(parts.X(bar.Track.At(k, first)), r.Bar.CenterY, parts.Checkpoint, parts.Checkpoint);
+                float[] lanes = Enumerable.Range(0, DropletBoard.Lanes).Select(i => DropletDropLook.X(r, i)).ToArray();
+                for (int from = 0; from < 5; from++)
+                {
+                    foreach ((int won, int coming) in new[] { (1, 1), (3, 5), (5, 2), (2, 3), (4, 4) })
+                    {
+                        var page = new DropletPassageAnchors(w, h, u, Box.FromCenter(w / 2f, h / 2f, 1440f * cover, 2559f * cover), Spot(from, bar.Track.First(from)), Spot(from + 1, bar.Track.First(from + 1)),
+                            ProgressBarLook.Plaque(parts, 190f * u), r.Pots[from], lanes, r.HangY - (r.DropHeight * 0.5f), r.DropHeight, r.Timer.Bottom);
+                        yield return new Case(w + "x" + h + ", out of milestone " + (from + 1) + ", " + won + " won, " + coming + " next", new DropletPassageScene(page, Written(from + 2), won, coming), r, safe, from);
+                    }
+                }
+            }
+        }
+
+        /// <summary>The passages with one reward: a screen and a milestone each.</summary>
+        private static IEnumerable<Case> Plain => Cases.Where(c => c.Scene.At.Won == 1);
+
+        private static bool Inside(Box inner, Box outer, float by = 0.5f) => inner.Left >= outer.Left - by && inner.Right <= outer.Right + by && inner.Top >= outer.Top - by && inner.Bottom <= outer.Bottom + by;
+
+        private static bool Apart(Box a, Box b) => a.Right <= b.Left + 0.5f || b.Right <= a.Left + 0.5f || a.Bottom <= b.Top + 0.5f || b.Bottom <= a.Top + 0.5f;
+
+        // ---- Its moments ------------------------------------------------------------------------------------------------
+
+        [Test]
+        public void TheMoments_ComeInOrder_AndTheNextDropMayFallSoon_WhateverTheRewards()
+        {
+            foreach (int stage in new[] { 2, 6, 10, 12, 250 })
+            {
+                for (int won = 1; won <= RewardRow.Most; won++)
+                {
+                    for (int coming = 1; coming <= RewardRow.Most; coming++)
+                    {
+                        var at = new DropletPassageTimes(won, coming, Written(stage));
+                        string what = "into stage " + stage + ", " + won + " won, " + coming + " next";
+                        Assert.That(at.Taps - DropletPassageTimes.Hold, Is.InRange(1.8f, 2.5f), what + ": the next drop at most 2.5 s after the first motion");
+                        float rises = at.Burst + 0.014f + (DropletPassageTimes.RiseGap * (coming - 1)) + 0.12f;
+                        Assert.That(at.Still - Math.Max(at.Written, rises), Is.GreaterThanOrEqualTo(DropletPassageTimes.Rest - 1e-4f), what + ": the words and the rewards stand still long enough to be read");
+                        float[] order = { DropletPassageTimes.Hold, at.Out, at.First - 0.001f, at.First, at.Land + 0.001f, at.Turn, at.Zone, at.Covered, at.Still, at.Press, at.Bow1, at.Over1, at.Bow2, at.Over2, at.Seconds };
+                        Assert.That(order.Zip(order.Skip(1), (a, b) => b - a).All(d => d > 0f), Is.True, what + ": in order");
+                        Assert.That(at.Go > at.First - 0.2f && at.Go < at.Write && at.Write < at.Drop && at.Drop < at.Burst && at.Burst < at.Still, Is.True, what + ": the writing");
+                        Assert.That(at.Covered, Is.LessThan(at.Come), what + ": the glass shut while the next milestone comes on");
+                        Assert.That(at.Close < at.Closed && at.Closed < at.Pop && at.Pop < at.Taps, Is.True, what + ": the window closed and popped before the drops may fall");
+                        Assert.That(Way.Check(at, at.Land - 0.001f), Is.EqualTo(0f), what + ": no check before the last reward lands");
+                        Assert.That(Way.Check(at, at.Zone), Is.EqualTo(1f).Within(0.001f), what + ": whole before its clear place mists over");
+                        Assert.That(at.Turn + DropletPassageTimes.TurnFor, Is.LessThan(at.Zone), what + ": and the plaque turned");
+                        Assert.That(Way.Counted(at, at.Turn), Is.EqualTo(0f));
+                        Assert.That(Way.Counted(at, at.Zone + 0.05f), Is.EqualTo(1f).Within(0.001f), what + ": the next milestone's points on the bar by then");
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void ThePageItself_BeginsAndEndsAsItStands()
+        {
+            foreach (Case c in Cases)
+            {
+                DropletPassageScene s = c.Scene;
+                float end = s.At.Seconds;
+                Assert.That(Way.Pot(s.At, 0f), Is.EqualTo((1f, 1f)));
+                Assert.That(Way.Turn(s.At, 0f), Is.EqualTo((1f, false)));
+                Assert.That(Way.Pot(s.At, end), Is.EqualTo((1f, 1f)), c.Name);
+                (float tall, bool next) = Way.Turn(s.At, end);
+                Assert.That(next, Is.True);
+                Assert.That(tall, Is.EqualTo(1f).Within(0.001f));
+                (float light, float scale) = s.Answer(end);
+                Assert.That((light, Math.Round(scale, 3)), Is.EqualTo((0f, 1d)), c.Name + ": the next checkpoint at rest");
+                Assert.That(s.AnswersAt, Is.GreaterThanOrEqualTo(s.At.Pop), c.Name + ": it answers the window's last drop");
+                for (int lane = 0; lane < DropletBoard.Lanes; lane++)
+                {
+                    Assert.That(s.Hanging(lane, 0f), Is.EqualTo(1f));
+                    Assert.That(s.Hanging(lane, s.At.Bow1), Is.LessThan(0.01f), c.Name + ": lane " + lane + " bare as the leaf uncovers it");
+                    Assert.That(s.Hanging(lane, s.At.Taps + 0.0001f), Is.EqualTo(1f).Within(0.01f), c.Name + ": and its new drop whole once it may fall");
+                    Assert.That(s.Hanging(lane, end), Is.EqualTo(1f).Within(0.001f));
+                }
+
+                Assert.That(s.Hanging(DropletPassageScene.PenLane, s.At.Write), Is.EqualTo(0f), c.Name + ": the drop that writes is off its branch");
+                Assert.That(s.Shake(c.Page.StartHits[0].CenterX, c.Page.RowYs[0], end), Is.EqualTo(0f));
+            }
+        }
+
+        // ---- Its places -------------------------------------------------------------------------------------------------
+
+        [Test]
+        public void TheWords_TheWindow_AndAnyRewards_FitEveryScreen_ForAnyStage()
+        {
+            foreach (Case c in Cases)
+            {
+                foreach (int stage in Enumerable.Range(2, 19).Concat(new[] { 250 }))
+                {
+                    DropletPassageWriting writing = Written(stage);
+                    var s = new DropletPassagePlaces(c.Scene.Page, writing, c.Scene.Places.Rewards);
+                    float u = s.Unit;
+                    string what = c.Name + ", \"Stage " + stage + "\"";
+                    var line = new Box(s.LineLeft, s.LineY - s.Em, s.LineLeft + (writing.Width * s.Em), s.LineY + (0.32f * s.Em));
+                    Assert.That(line.CenterX, Is.EqualTo(s.Width / 2f).Within(0.5f), what);
+                    Assert.That(line.Left >= 60f * u && line.Right <= s.Width - (60f * u), Is.True, what + ": the letters clear of the screen's edges");
+                    Assert.That(s.Em, Is.GreaterThan(120f * u), what + ": and big");
+                    Assert.That(line.Top, Is.GreaterThan(c.Page.Bar.Bottom), what + ": under the bar");
+                    var window = Box.FromCenter(s.WindowX, s.WindowY, s.WindowAcross * 2f, s.WindowDown * 2f);
+                    var words = Box.FromCenter(s.WindowX, s.WordsY, s.Width * 0.8f, DropletPassagePlaces.WordsSize * u);
+                    Assert.That(words.Top, Is.GreaterThan(s.LineY), what + ": \"Next reward\" under the letters' line");
+                    Assert.That(words.Bottom, Is.LessThanOrEqualTo(window.Top + (4f * u)), what + ": and over the window");
+                    Assert.That(Inside(window, new Box(20f * u, c.Safe.Top, s.Width - (20f * u), c.Safe.Bottom)), Is.True, what + ": the window on the screen: " + window);
+                    RewardPlace[] slots = s.Slots();
+                    Assert.That(slots.Length, Is.EqualTo(s.Rewards));
+                    for (int i = 0; i < slots.Length; i++)
+                    {
+                        Assert.That(Inside(slots[i].Icon, window, 0f), Is.True, what + ": reward " + i + " in the window");
+                        Assert.That(InWindow(s, slots[i].Icon.CenterX, slots[i].Icon.Top) && InWindow(s, slots[i].Count.CenterX - (0.3f * slots[i].Icon.Width), slots[i].Count.Bottom) && InWindow(s, slots[i].Count.CenterX + (0.3f * slots[i].Icon.Width), slots[i].Count.Bottom), Is.True, what + ": reward " + i + " and its count inside its round");
+                        for (int j = i + 1; j < slots.Length; j++)
+                        {
+                            Assert.That(Apart(slots[i].Icon, slots[j].Icon) && Apart(slots[i].Count, slots[j].Count), Is.True, what + ": " + i + " and " + j + " apart");
+                        }
+                    }
+
+                    Assert.That(s.Bow(s.Width / 2f), Is.GreaterThan(s.LineY + (0.3f * s.Em)), what + ": the first bow wipes the letters");
+                }
+            }
+        }
+
+        private static bool InWindow(DropletPassagePlaces s, float x, float y) =>
+            Math.Pow(Math.Abs((x - s.WindowX) / s.WindowAcross), s.WindowPower) + Math.Pow(Math.Abs((y - s.WindowY) / s.WindowDown), s.WindowPower) < 1d;
+
+        [Test]
+        public void TheRewards_ComeUpInTheWindow_StandWhereTheyBelong_AndGoWithIt()
+        {
+            foreach (Case c in Cases)
+            {
+                DropletPassageScene s = c.Scene;
+                for (int i = 0; i < s.Slots.Length; i++)
+                {
+                    Assert.That(s.Next(i, s.At.Burst), Is.Null, c.Name + ": none before the drop opens the glass");
+                    Assert.That(s.Next(i, s.At.Closed), Is.Null, c.Name);
+                    for (float t = s.At.Still - DropletPassageTimes.Rest + 0.05f; t < s.At.Still; t += Frame)
+                    {
+                        DropletPassageScene.Shown shown = s.Next(i, t)!.Value;
+                        Assert.That(Math.Abs(shown.X - s.Slots[i].Icon.CenterX) + Math.Abs(shown.Y - s.Slots[i].Icon.CenterY), Is.LessThan(1f), c.Name + ": still while it is read");
+                        Assert.That(shown.Scale, Is.EqualTo(1f).Within(0.03f));
+                        Assert.That((shown.Alpha, Math.Abs(shown.Turn) < 3f), Is.EqualTo((1f, true)));
+                        Assert.That(shown.Count, Is.EqualTo(1f).Within(0.03f));
+                        Assert.That(s.Words(t), Is.EqualTo((s.Places.WordsY, 1f)), c.Name + ": \"Next reward\" too");
+                    }
+                }
+
+                Assert.That(s.Words(s.At.Close + 0.111f).Scale, Is.EqualTo(0f), c.Name + ": the words gone with the window");
+            }
+        }
+
+        [Test]
+        public void TheRewardsWon_LeapOutOfTheirPot_AndLandOnTheirCheckpoint()
+        {
+            foreach (Case c in Cases)
+            {
+                DropletPassageScene s = c.Scene;
+                for (int i = 0; i < s.At.Won; i++)
+                {
+                    float from = s.At.Out + (DropletPassageTimes.Gap * i), to = from + s.At.Fly;
+                    Assert.That(s.Won(i, from - 0.001f, coin: true), Is.Null);
+                    Assert.That(s.Won(i, to + 0.001f, coin: true), Is.Null, c.Name + ": the checkpoint's own from then on");
+                    DropletPassageScene.Flying first = s.Won(i, from + 0.002f, coin: true)!.Value, last = s.Won(i, to - 0.0005f, coin: true)!.Value;
+                    Assert.That(Math.Abs(first.X - s.Page.Pot.CenterX), Is.LessThan(40f * s.Page.Unit), c.Name + ": out of the pot's middle");
+                    Assert.That(first.Y, Is.InRange(s.Page.Pot.Top - (20f * s.Page.Unit), s.Page.Pot.Bottom), c.Name + ": and its inside");
+                    Assert.That(Math.Abs(last.X - s.Page.Won.CenterX) + Math.Abs(last.Y - s.Page.Won.CenterY), Is.LessThan(20f * s.Page.Unit), c.Name + ": onto its checkpoint");
+                    Assert.That(last.Side * last.Wide, Is.EqualTo(s.Page.Won.Width).Within(s.Page.Won.Width * 0.12f), c.Name + ": at the size of the bar's icon");
+                    Assert.That(last.Count, Is.LessThan(0.05f), c.Name + ": its count gone");
+                    float most = 0f;
+                    for (float t = from + 0.002f; t < to; t += Frame)
+                    {
+                        DropletPassageScene.Flying w = s.Won(i, t, coin: false)!.Value;
+                        most = Math.Max(most, w.Count);
+                        Assert.That(w.X - (w.Side * 0.5f) > 0f && w.X + (w.Side * 0.5f) < s.Page.Width, Is.True, c.Name + ": reward " + i + " on the screen all the way, at " + t);
+                    }
+
+                    Assert.That(most, Is.GreaterThan(0.9f), c.Name + ": its count seen in the air");
+                }
+            }
+        }
+
+        // ---- The writing ------------------------------------------------------------------------------------------------
+
+        [Test]
+        public void ADrop_WritesAnyStagesNumber_AndLeavesOtherLettersToThePage()
+        {
+            for (int stage = 1; stage <= 120; stage++)
+            {
+                DropletPassageWriting w = Written(stage);
+                Assert.That(w.Glyphs.Length, Is.EqualTo(5 + stage.ToString(System.Globalization.CultureInfo.InvariantCulture).Length));
+                Assert.That(w.TailShare, Is.InRange(0.3f, 0.75f), "the drop that opens the window falls while the rest is written");
+                Assert.That(w.DoneShares.Zip(w.DoneShares.Skip(1), (a, b) => b - a).All(d => d > 0f), Is.True, "letter after letter");
+                (float x, float y, _) = w.Pen(0f);
+                for (float share = 0f; share <= 1f; share += 1f / 40f)
+                {
+                    (float px, float py, _) = w.Pen(share);
+                    Assert.That(Math.Sqrt(((px - x) * (px - x)) + ((py - y) * (py - y))), Is.LessThan(1.7f), "stage " + stage + ": the drop never jumps, at " + share);
+                    Assert.That(px, Is.InRange(-0.05f, w.Width + 0.05f));
+                    (x, y) = (px, py);
+                }
+            }
+
+            Assert.That(DropletPassageWriting.Of("Stufe 2"), Is.Null, "letters nobody drew");
+            Assert.That(DropletPassageWriting.Of("Этап 2"), Is.Null);
+            Assert.That(DropletPassageWriting.Of(""), Is.Null);
+            Assert.That(DropletPassageWriting.Of(" "), Is.Null);
+            Case c = Cases[0];
+            var plain = new DropletPassageScene(c.Scene.Page, null, 1, 1);
+            Assert.That(plain.Written, Is.False);
+            Assert.That(plain.Pen(plain.At.Write + 0.2f), Is.Null, "no drop writes them");
+            Assert.That(plain.At.Taps, Is.EqualTo(c.Scene.At.Taps).Within(0.05f), "the same time");
+        }
+
+        [Test]
+        public void TheDrops_ComeAndGoWithoutAJump()
+        {
+            foreach (Case c in Plain)
+            {
+                DropletPassageScene s = c.Scene;
+                foreach ((string name, Func<float, DropletPassageScene.Blob?> at) in new (string, Func<float, DropletPassageScene.Blob?>)[] { ("the one that writes", t => s.Pen(t)), ("the one that opens the window", s.Falling), ("the one the window closes to", s.Last) })
+                {
+                    DropletPassageScene.Blob? before = null;
+                    int seen = 0;
+                    for (float t = 0f; t < s.At.Seconds; t += Frame)
+                    {
+                        DropletPassageScene.Blob? now = at(t);
+                        if (now is DropletPassageScene.Blob a && before is DropletPassageScene.Blob b)
+                        {
+                            Assert.That(Math.Sqrt(((a.X - b.X) * (a.X - b.X)) + ((a.Y - b.Y) * (a.Y - b.Y))), Is.LessThan(260f * s.Page.Unit), c.Name + ": " + name + " at " + t);
+                        }
+
+                        seen += now.HasValue ? 1 : 0;
+                        before = now;
+                    }
+
+                    Assert.That(seen, Is.GreaterThan(3), c.Name + ": " + name);
+                    Assert.That(at(s.At.Seconds), Is.Null, c.Name + ": " + name + " gone at the end");
+                }
+
+                DropletPassageScene.Blob hanging = s.Pen(s.At.Go)!.Value;
+                Assert.That(hanging.X, Is.EqualTo(s.Page.Lanes[DropletPassageScene.PenLane]).Within(2f), c.Name + ": from its place on the branch");
+            }
+        }
+
+        // ---- What is drawn ----------------------------------------------------------------------------------------------
+
+        private static IEnumerable<(string Name, Action<DropletPassageMesh, float> Lay, float Width, float Height)> Layers(DropletPassageScene s)
+        {
+            // Past the screen's side the misted glass runs on over its picture's edge: nobody sees it.
+            yield return ("the misted glass", s.Mist, Sheet.MistWidth, Sheet.MistHeight);
+            yield return ("the water", s.Water, Sheet.Width, Sheet.Height);
+            yield return ("the window", s.Window, 1440f, 2559f);
+            yield return ("the window's rim", s.Rim, Sheet.Width, Sheet.Height);
+            yield return ("the window's water", s.Closing, Sheet.Width, Sheet.Height);
+            yield return ("the drop's shade", s.PenShade, Sheet.Width, Sheet.Height);
+            yield return ("under the leaf", s.UnderLeaf, Sheet.Width, Sheet.Height);
+            yield return ("the leaf", s.LeafBlade, Sheet.LeafWidth, Sheet.LeafHeight);
+            yield return ("over the leaf", s.OverLeaf, Sheet.Width, Sheet.Height);
+            yield return ("the won rewards' light", s.WonLight, Sheet.Width, Sheet.Height);
+        }
+
+        [Test]
+        public void EveryLayer_HoldsWhatADrawTakes_InOneMeshThatNeverGrows()
+        {
+            var mesh = new DropletPassageMesh();
+            float[] kept = mesh.Positions;
+            foreach (Case c in Cases.Where(c => c.From == 0 || c.From == 4))
+            {
+                foreach ((string name, Action<DropletPassageMesh, float> lay, float width, float height) in Layers(c.Scene))
+                {
+                    for (float t = 0f; t <= c.Scene.At.Seconds; t += Frame)
+                    {
+                        lay(mesh, t);
+                        string what = c.Name + ": " + name + " at " + t;
+                        Assert.That(mesh.Points, Is.LessThanOrEqualTo(ushort.MaxValue), what);
+                        Assert.That(mesh.Count % 3, Is.EqualTo(0), what);
+                        float past = name == "the misted glass" ? 0.4f : 0.0005f;
+                        bool good = true;
+                        for (int i = 0; i < mesh.Points * 2 && good; i++)
+                        {
+                            good = !float.IsNaN(mesh.Positions[i]) && Math.Abs(mesh.Positions[i]) < 9000f && mesh.Places[i] >= -past && mesh.Places[i] <= 1f + past;
+                        }
+
+                        Assert.That(good, Is.True, what + ": on the surface and in its picture");
+                        for (int i = 0; i < mesh.Count && good; i += 3)
+                        {
+                            (int a, int b, int d) = (mesh.Indices[i], mesh.Indices[i + 1], mesh.Indices[i + 2]);
+                            good = a < mesh.Points && b < mesh.Points && d < mesh.Points
+                                && (Area(mesh.Positions, a, b, d, 1f, 1f) < 0.5f || Area(mesh.Places, a, b, d, width, height) > 1e-5f);
+                        }
+
+                        Assert.That(good, Is.True, what + ": no triangle taking one single place of its picture (a painter leaves such out)");
+                    }
+
+                    lay(mesh, c.Scene.At.Seconds);
+                    Assert.That(mesh.Count, Is.EqualTo(0), c.Name + ": " + name + " gone at the end");
+                }
+            }
+
+            Assert.That(mesh.Positions, Is.SameAs(kept), "a frame makes nothing new");
+        }
+
+        private static float Area(float[] v, int a, int b, int c, float x, float y) =>
+            Math.Abs((((v[b * 2] - v[a * 2]) * (v[(c * 2) + 1] - v[(a * 2) + 1])) - ((v[c * 2] - v[a * 2]) * (v[(b * 2) + 1] - v[(a * 2) + 1]))) * x * y) / 2f;
+
+        [Test]
+        public void TheGlass_CoversThePageWholly_UntilTheLeafWipesIt_WithoutACrack()
+        {
+            var mesh = new DropletPassageMesh();
+            foreach (Case c in Plain)
+            {
+                DropletPassageScene s = c.Scene;
+                for (float t = s.At.Covered; t < s.At.Bow1; t += 0.05f)
+                {
+                    s.Mist(mesh, t);
+                    Assert.That(mesh.Tints.Take(mesh.Points).All(k => k >> 24 == 255u), Is.True, c.Name + ": shut at " + t);
+                    Assert.That(Grid(s).All(p => Covered(mesh, p.X, p.Y)), Is.True, c.Name + ": all of the page at " + t);
+                }
+
+                foreach (float v in new[] { 0.05f, 0.35f, 0.65f })
+                {
+                    float t = Way.Mix(s.At.Bow1, s.At.Over1, v);
+                    DropletLeafPose pose = s.Leaf.Pose(t)!.Value;
+                    s.Mist(mesh, t);
+                    float clear = 40f * s.Page.Unit;
+                    foreach ((float x, float y) in Grid(s).Concat(Enumerable.Range(1, 48).SelectMany(i => new[] { -2f, -1f, -0.5f, 0f, 0.5f, 1f, 2f }.Select(d => (s.Page.Width * i / 49f, s.Places.Bow(s.Page.Width * i / 49f) + d)))))
+                    {
+                        float side = DropletPassageLeaf.Side(pose, x, y);
+                        if (y >= s.Places.Bow(x) + 0.5f || side > clear)
+                        {
+                            Assert.That(Covered(mesh, x, y), Is.True, c.Name + ": still misted at (" + x + ", " + y + "), " + t);
+                        }
+                        else if (y < s.Places.Bow(x) - (4f * s.Page.Unit) && side < -clear)
+                        {
+                            Assert.That(Covered(mesh, x, y), Is.False, c.Name + ": wiped at (" + x + ", " + y + "), " + t);
+                        }
+                    }
+                }
+
+                s.Mist(mesh, (s.At.Over1 + s.At.Bow2) / 2f);
+                Assert.That(Grid(s).All(p => Covered(mesh, p.X, p.Y) == (p.Y >= s.Places.Bow(p.X)) || Math.Abs(p.Y - s.Places.Bow(p.X)) < 4f), Is.True, c.Name + ": the lower part alone between the two bows");
+                Assert.That(s.ShownTo(s.At.Bow1), Is.GreaterThanOrEqualTo(Enumerable.Range(0, 21).Max(i => s.Places.Bow(s.Page.Width * i / 20f))), c.Name + ": the page drawn as far down as it shows");
+            }
+        }
+
+        private static IEnumerable<(float X, float Y)> Grid(DropletPassageScene s)
+        {
+            for (int i = 0; i <= 12; i++)
+            {
+                for (int j = 0; j <= 24; j++)
+                {
+                    yield return (Math.Min(s.Page.Width - 0.5f, Math.Max(0.5f, s.Page.Width * i / 12f)), Math.Min(s.Page.Height - 0.5f, Math.Max(0.5f, s.Page.Height * j / 24f)));
+                }
+            }
+        }
+
+        private static bool Covered(DropletPassageMesh mesh, float x, float y)
+        {
+            for (int i = 0; i < mesh.Count; i += 3)
+            {
+                (int a, int b, int c) = (mesh.Indices[i] * 2, mesh.Indices[i + 1] * 2, mesh.Indices[i + 2] * 2);
+                float[] p = mesh.Positions;
+                float ab = Cross(p[a], p[a + 1], p[b], p[b + 1], x, y), bc = Cross(p[b], p[b + 1], p[c], p[c + 1], x, y), ca = Cross(p[c], p[c + 1], p[a], p[a + 1], x, y);
+                if ((ab >= -0.01f && bc >= -0.01f && ca >= -0.01f) || (ab <= 0.01f && bc <= 0.01f && ca <= 0.01f))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static float Cross(float ax, float ay, float bx, float by, float x, float y) => ((bx - ax) * (y - ay)) - ((by - ay) * (x - ax));
+
+        [Test]
+        public void TheLeaf_ComesFromOutside_SweepsBothBows_AndLeaves()
+        {
+            foreach (Case c in Plain)
+            {
+                DropletPassageScene s = c.Scene;
+                Assert.That(s.Leaf.Pose(s.At.Come - 0.01f), Is.Null, c.Name);
+                Assert.That(s.Leaf.Pose(s.At.Seconds), Is.Null, c.Name);
+                DropletLeafPose first = s.Leaf.Pose(s.At.Still)!.Value;
+                float reach = Enumerable.Range(0, 41).Max(i => DropletPassageLeaf.Place(first, i / 40f * DropletPassageLeaf.Length, DropletPassageLeaf.Edge(i / 40f, true)).X);
+                Assert.That(reach, Is.LessThan(s.Places.LineLeft + (0.2f * s.Places.Em)), c.Name + ": the words stand clear of it until they are read");
+
+                // Behind its middle line everything is wiped: both upper corners by the first bow's end, both lower ones by the second's.
+                Assert.That(DropletPassageLeaf.Side(s.Leaf.Pose(s.At.Over1)!.Value, s.Page.Width, 0f), Is.LessThan(0f), c.Name + ": past the upper right corner");
+                DropletLeafPose last = s.Leaf.Pose(s.At.Over2 - 0.001f)!.Value;
+                Assert.That(DropletPassageLeaf.Side(last, 0f, s.Page.Height), Is.GreaterThan(0f), c.Name + ": past the lower left corner");
+                DropletLeafPose? before = null;
+                for (float t = s.At.Come; t < s.At.Over2; t += Frame)
+                {
+                    DropletLeafPose? now = s.Leaf.Pose(t);
+                    if (now is DropletLeafPose a && before is DropletLeafPose b)
+                    {
+                        (float ax, float ay) = DropletPassageLeaf.Place(a, 0f, 0f);
+                        (float bx, float by) = DropletPassageLeaf.Place(b, 0f, 0f);
+                        Assert.That(Math.Sqrt(((ax - bx) * (ax - bx)) + ((ay - by) * (ay - by))), Is.LessThan(0.72f * s.Page.Width), c.Name + ": no jump at " + t);
+                    }
+
+                    before = now;
+                }
+            }
+        }
+
+        // ---- Its pictures -----------------------------------------------------------------------------------------------
+
+        [Test]
+        public void ThePictures_AreAsTheSheetSays()
+        {
+            string folder = Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", OwnerPictures.DecorFolder);
+            Assert.That(PngSize(Path.Combine(folder, OwnerPictures.DropletPassage + ".png")), Is.EqualTo((Sheet.Width, Sheet.Height)));
+            Assert.That(PngSize(Path.Combine(folder, OwnerPictures.DropletPassageLeaf + ".png")), Is.EqualTo((Sheet.LeafWidth, Sheet.LeafHeight)));
+            byte[] mist = File.ReadAllBytes(Path.Combine(folder, OwnerPictures.DropletPassageMistFile));
+            int at = Enumerable.Range(2, mist.Length - 12).First(i => mist[i] == 0xFF && mist[i + 1] >= 0xC0 && mist[i + 1] <= 0xC2);
+            Assert.That(mist[at + 1], Is.EqualTo(0xC0), "a baseline JPEG: a phone reads it in one pass");
+            Assert.That(((mist[at + 7] << 8) | mist[at + 8], (mist[at + 5] << 8) | mist[at + 6]), Is.EqualTo((Sheet.MistWidth, Sheet.MistHeight)));
+
+            var all = new Box(0f, 0f, Sheet.Width, Sheet.Height);
+            Box[] cells = new[] { Sheet.Drip, Sheet.Glint, Sheet.Lane, Sheet.LeafShade, Sheet.Rim, Sheet.Ring, Sheet.Runner, Sheet.Soft, Sheet.Trail }.Concat(Sheet.Beads).Concat(Sheet.SmallBeads).Concat(Sheet.Glyphs.Select(g => g.Cell)).ToArray();
+            for (int i = 0; i < cells.Length; i++)
+            {
+                Assert.That(Inside(cells[i], all, 0f), Is.True, "cell " + i);
+                for (int j = i + 1; j < cells.Length; j++)
+                {
+                    Assert.That(Apart(cells[i], cells[j]), Is.True, "cells " + i + " and " + j);
+                }
+            }
+
+            Assert.That(new string(Sheet.Glyphs.Select(g => g.Letter).OrderBy(l => l).ToArray()), Is.EqualTo("0123456789Saegt"));
+        }
+
+        private static (int, int) PngSize(string file)
+        {
+            byte[] b = File.ReadAllBytes(file);
+            return ((b[16] << 24) | (b[17] << 16) | (b[18] << 8) | b[19], (b[20] << 24) | (b[21] << 16) | (b[22] << 8) | b[23]);
+        }
+    }
+}

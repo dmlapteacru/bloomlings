@@ -245,6 +245,15 @@ namespace Bloomlings.Client.UI.Design
         public const string DropletBubble = "bubble-droplet";
 
         /// <summary>
+        /// The passage between Droplet Drop's milestones (the owner's words of 2026-12-23, "a custom passage for each mini-game", for the drops
+        /// the second of three, "the misted glass"; <c>DropletPassage</c>), made from his own pictures by
+        /// <c>tools/droplet-drop/passage_sheets.py</c>: the greenhouse's glass misted over (it covers the page as the background does), the
+        /// sheet with the letters, the beads and the water (its cells <c>DropletPassageSheet</c>), and the big wet leaf that wipes the
+        /// glass; a plain pale glass stands in.
+        /// </summary>
+        public const string DropletPassageMistFile = "droplet-passage-mist.jpg", DropletPassage = "droplet-passage", DropletPassageLeaf = "droplet-passage-leaf";
+
+        /// <summary>
         /// Ladybug Match's pictures (the owner's of 2026-12-18, prepared by <c>tools/ladybug-match/prepare_ladybug.py</c>), in the
         /// Decor folder: the page's theatre (an opaque JPEG, <see cref="LadybugBackgroundFile"/>), the logo, a card's leaf back,
         /// cream face and the golden pair's gold face, the leaf (the leaves), a found pair's check, the running ladybug, the two
@@ -885,6 +894,9 @@ namespace Bloomlings.Client.UI.Design
             DropletPot => "ui.minigame.droplet.pot",
             DropletPlank => "ui.minigame.droplet.plank",
             DropletBubble => "ui.home.bubble.droplet",
+            DropletPassageMistFile => "ui.minigame.droplet.passage",
+            DropletPassage => "ui.minigame.droplet.passage",
+            DropletPassageLeaf => "ui.minigame.droplet.passage.leaf",
             LadybugBackground => "ui.minigame.ladybug.ground",
             LadybugLogo => "ui.minigame.ladybug.logo",
             LadybugCardBack => "ui.minigame.ladybug.card",

@@ -313,6 +313,9 @@ drawn garden, the drawn table or the wooden title sign shows.
 | D6 | `droplet-pot.png` | 384 × 389 | a clay pot with its points on its front, the 50's gilded | `ui.minigame.droplet.pot` |
 | D7 | `droplet-plank.png` | 1024 × 90 | the pots' shelf | `ui.minigame.droplet.plank` |
 | D8 | `bubble-droplet.png` | 512 × 726 | a drop over a pot with a sprout: Home's drip bubble | `ui.home.bubble.droplet` |
+| D9 | `droplet-passage-mist.jpg` | 1080 × 1920, JPEG | the passage between two milestones: the misted glass covering the page, made from D1 with D3, D5, D6 and D7 by `tools/droplet-drop/passage_sheets.py` | `ui.minigame.droplet.passage` |
+| D10 | `droplet-passage.png` | 1024 × 1444 | the passage's sheet: the wiped letters and digits, beads, running drops, the drip, the water's rim, wet lines, a light, a ring and a glint | `ui.minigame.droplet.passage`, `.writing`, `.window` |
+| D11 | `droplet-passage-leaf.png` | 594 × 949 | the big wet leaf that wipes the glass: the owner's leaf stood upright, at 0.74 of its size on the page | `ui.minigame.droplet.passage.leaf` |
 | J8 | `slingshot-acorn-sack.png` | 512 × 493 | a burlap sack full of acorns (the owner's picture of 2026-12-15, `tools/slingshot-skins/prepare_sack.py`): the acorns left, by the slingshot's right with their count written over the acorn on its front; the drawn pyramid of acorns stands in | `ui.minigame.acorns` |
 | J7 | `twig-sling.00.png` … `twig-sling.73.png` and `twig-sling.json` | 74 × 560 × 600 (the 1120 × 1200 canvas at half size) | Twig seen from behind shooting his slingshot (the owner's video of 2026-12-16, made from the owner's still of 2026-12-15; `tools/slingshot-skins/prepare_twig_frames.py`): frame 0 at rest round the slingshot on the page's bottom, a tap playing the frames at 36 a second (the video's frames 1–6 left out), the acorn leaving at frame 40, 1.1 s after the tap, frames 67–73 back to rest | `ui.minigame.twig` |
 
