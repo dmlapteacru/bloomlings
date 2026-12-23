@@ -159,6 +159,20 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba GardenEarth = Rgba.FromHex("#CC6B2E");
 
             /// <summary>
+            /// The passage between Droplet Drop's milestones (the owner's word of 2026-12-23, <see cref="DropletPassage"/>): what the misted
+            /// glass darkens to at the page's edges and its plain colour while its picture is missing; the shade things throw on it; the gold
+            /// of the rewards' light; in the clear window its light, the garden's deeper tone at its edge and its rim's shaded side:
+            /// <c>minigame.droplet.*</c>.
+            /// </summary>
+            public static readonly Rgba DropletMistEdge = Rgba.FromHex("#A3C2CC");
+            public static readonly Rgba DropletMist = Rgba.FromHex("#BFE9E4");
+            public static readonly Rgba DropletShade = Rgba.FromHex("#05293A");
+            public static readonly Rgba DropletGlow = Rgba.FromHex("#FFF2B3");
+            public static readonly Rgba DropletLight = Rgba.FromHex("#FFFCE6");
+            public static readonly Rgba DropletClear = Rgba.FromHex("#B3F5FF");
+            public static readonly Rgba DropletRim = Rgba.FromHex("#CCEBF7");
+
+            /// <summary>
             /// Bloom's Nectar's places (the owner's mockup of 2026-12-16, as Wordle's): green, the ingredient in its place;
             /// yellow, in the recipe elsewhere; grey, not in it; the empty place's cream well, and the jar's pink glow:
             /// <c>minigame.nectar.*</c>.
@@ -1010,6 +1024,13 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.garden.carve"] = GardenCarve,
                 ["minigame.garden.carve_light"] = GardenCarveLight,
                 ["minigame.garden.earth"] = GardenEarth,
+                ["minigame.droplet.mist_edge"] = DropletMistEdge,
+                ["minigame.droplet.mist"] = DropletMist,
+                ["minigame.droplet.shade"] = DropletShade,
+                ["minigame.droplet.glow"] = DropletGlow,
+                ["minigame.droplet.light"] = DropletLight,
+                ["minigame.droplet.clear"] = DropletClear,
+                ["minigame.droplet.rim"] = DropletRim,
                 ["minigame.nectar.right"] = NectarRight,
                 ["minigame.nectar.elsewhere"] = NectarElsewhere,
                 ["minigame.nectar.absent"] = NectarAbsent,

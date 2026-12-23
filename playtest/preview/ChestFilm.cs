@@ -626,7 +626,7 @@ namespace Bloomlings.Playtest.Preview
                 End("droplet", MiniGameKind.Droplet, DropletBoard.Rewards[DropletBoard.Rewards.Count - 1], app => app.Droplet.Acknowledged == 0)(p, data);
             });
 
-            // Quick taps past the last two milestones at once: the fifth's card first, then the chest's show from its beginning.
+            // Quick taps past the last two milestones at once: the fifth's passage first, then the chest's show from its beginning.
             void Burst(SkiaPainter p, string data)
             {
                 DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
@@ -646,10 +646,19 @@ namespace Bloomlings.Playtest.Preview
                     s.Game.Drip(3);
                 }
 
-                Run(app, p, DropletDropLook.CreditedAfter + 5f);
-                Expect(!s.Chest.Runs(app.Now) && Shows(p, PlaytestText.T("minigame.droplet.next")), "droplet: the fifth milestone's card first");
-                s.Continue(app.Now);
-                Run(app, p, Frame);
+                for (float from = app.Now; s.Passage(app.Now) < 0f && app.Now < from + 10f;)
+                {
+                    Run(app, p, Frame);
+                }
+
+                Expect(s.PassageFrom == goals.Count - 2 && !s.Chest.Runs(app.Now), "droplet: the fifth milestone's passage first");
+                while (s.Passage(app.Now) >= 0f)
+                {
+                    Expect(!s.Chest.Runs(app.Now), "droplet: no chest over the glass");
+                    Run(app, p, Frame);
+                }
+
+                Run(app, p, 2f * Frame);
                 Expect(s.Chest.Runs(app.Now) && s.Chest.Since(app.Now) < 0.1f, "droplet: then the chest's show, from its beginning");
             }
         }
