@@ -282,9 +282,10 @@ namespace Bloomlings.Playtest.Design
         /// a mesh with its picture (<see cref="SlingshotPhysicsSkins.Texture"/>), and at an anchor whatever
         /// <paramref name="anchor"/> paints there (its tag; a break's pieces, which it may paint with this again). With
         /// <paramref name="table"/> the table's solids (<see cref="AddTablePicture"/>) are not painted: the owner's table
-        /// picture's slices are drawn at their turns instead (the blob shadows on its top still are).
+        /// picture's slices are drawn at their turns instead (the blob shadows on its top still are). With <paramref name="only"/> no
+        /// other commands of the list than those (their numbers, rising) are painted: a part of the scene (SlingshotPassage.cs).
         /// </summary>
-        public static void Paint(IPainter p, VolumeDrawList list, VolumeViewport view, Action<int>? anchor = null, TablePicture? table = null)
+        public static void Paint(IPainter p, VolumeDrawList list, VolumeViewport view, Action<int>? anchor = null, TablePicture? table = null, int[]? only = null)
         {
             int floats = list.PointCount * 2;
             float[] screen;
@@ -304,10 +305,10 @@ namespace Bloomlings.Playtest.Design
                 screen[i + 1] = view.OriginY - (points[i + 1] * view.Scale);
             }
 
-            int sliced = -1;
-            for (int c = 0; c < list.Count; c++)
+            int sliced = -1, count = only?.Length ?? list.Count;
+            for (int c = 0; c < count; c++)
             {
-                VolumeCommand command = list[c];
+                VolumeCommand command = list[only == null ? c : only[c]];
                 // A free solid's commands carry its tag (an item's, its part): the picture's proxies are drawn as its slices.
                 if (table is { } picture && command.Item < 0 && command.Role != VolumeRole.Shadow && command.Part >= PictureTop && command.Part <= PictureHidden)
                 {
@@ -339,7 +340,7 @@ namespace Bloomlings.Playtest.Design
                         p.StrokeCircle(screen[command.First * 2], screen[(command.First * 2) + 1], command.Radius * view.Scale, width, command.Color);
                         break;
                     case VolumeOp.Mesh:
-                        c = Mesh(p, list, c, screen);
+                        c = Mesh(p, list, c, screen, only);
                         break;
                     case VolumeOp.Anchor:
                         if (anchor != null && s_depth == 0)
@@ -397,9 +398,9 @@ namespace Bloomlings.Playtest.Design
         /// One indexed mesh through the painter with its picture: a made light, detail or shadow picture, a form's sheet, or the
         /// owner's. Forms that follow one another over the same sheet (a wall of bricks) go in one call. The last command drawn.
         /// </summary>
-        private static int Mesh(IPainter p, VolumeDrawList list, int at, float[] screen)
+        private static int Mesh(IPainter p, VolumeDrawList list, int at, float[] screen, int[]? only)
         {
-            VolumeCommand command = list[at];
+            VolumeCommand command = list[only == null ? at : only[at]];
             if (command.Texture < 0 || command.IndexCount < 3)
             {
                 return at;
@@ -425,9 +426,9 @@ namespace Bloomlings.Playtest.Design
             int vertices = command.Count, first = command.IndexFirst, count = command.IndexCount, last = at;
             if (command.Tinted)
             {
-                for (int n = at + 1; n < list.Count; n++)
+                for (int n = at + 1; n < (only?.Length ?? list.Count); n++)
                 {
-                    VolumeCommand next = list[n];
+                    VolumeCommand next = list[only == null ? n : only[n]];
                     if (next.Op == VolumeOp.Path)
                     {
                         continue;

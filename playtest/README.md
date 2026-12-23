@@ -245,8 +245,11 @@ fourth and the last (`<out>/slingshot-quick/`, 25 s at 30 frames a second: `ffmp
 `--slingshot-time [frames] [packs]` the time the biggest table takes to draw, at rest and tumbling, a dozen of its things on the ground, six breaking (with `packs` also a packed one of 44 old things), each table's first frame and
 picture calls by what they draw, six breaks in one frame while the rest tumbles, what each kind's cut costs, and what the
 pictures and the forms hold in memory, table by table, with each sheet's time to paint on every core and on one (`0`: only these last);
-`--slingshot-ahead` plays every table, every other shot over the one before it, and lists the pictures and forms a shot asks for that were not made before it (each would hold a
-phone's frame in the middle of the shot; the exit code is 1 when there is one).
+`--slingshot-ahead` plays every table, every other shot over the one before it, then the passage to the next one on the whole page, and lists the pictures and forms a shot or a passage asks
+for that were not made before it (each would hold a phone's frame in the middle of it; the exit code is 1 when there is one);
+`--slingshot-passage <out dir> [table [rewards]]` films the passage out of a table (1 to 5, the first when none is named) into the next
+(`playtest/preview/SlingshotPassageFilm.cs`), from its beginning until everything rests, 60 frames a second at half size (`NNNN.png`, frame n at n / 60 s), and
+prints how long the page took to draw, part by part; about a minute and a quarter. With a number of rewards (1 to 5) every table gives that many made-up ones.
 
 Both APKs play the Unity client's synthesized sounds (`ToneSynth`, linked) through a SoundPool and its haptic patterns
 on the vibrator (`PlaytestSound`), as the client's `FeedbackPolicy` decides: each clearing style's act sounds and its

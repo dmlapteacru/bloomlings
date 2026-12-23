@@ -280,6 +280,13 @@ carrier in the front row. And a gap between two tables as wide as a thing is lon
 `--slingshot-film stall|cans|bricks|jars <u> <v> <out.png>` (playtest/preview) shows a shot at a trial table (or
 a table of the game, `1` to `6`) as twelve moments; `--slingshot-tables <dir>` draws all six as placed.
 
+## Between two tables (2026-12-23)
+
+The page goes from an emptied table to the next one through its passage (`playtest/design/SlingshotPassage.cs`, the kit's `SlingshotPassage*.cs`), not a
+card: the rules know nothing of it. It begins once the last thing is gone and nothing is on the tables (`Busy` is false), calls `NextStage` once, 1.5 s after its
+first motion, while nothing big moves (setting up and settling a table takes 6 to 10 ms here, several times that on a phone), and fires no acorn of the
+game's: the one that strikes the target is the show's own. The numbers here stand as they are.
+
 ## Shots over each other (2026-12-22, `SlingshotPhysicsShots.cs`)
 
 The owner, on the engine's shot ("the physics is insanely good"): one has to wait until everything has broken and fallen; "about a second, and the

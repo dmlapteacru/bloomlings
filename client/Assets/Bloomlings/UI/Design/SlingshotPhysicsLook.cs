@@ -90,7 +90,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The ring on the tapped point while Twig winds up: its radius at the tap and at the release (cells), and how fast it fades in (seconds).</summary>
         public const float AimRingFrom = 0.34f, AimRingTo = 0.22f, AimRingFadeIn = 0.08f;
 
-        /// <summary>The acorn's pop where it hit, and the wait after the last break before the cleared card.</summary>
+        /// <summary>The acorn's pop where it hit, and the wait after the last break before the passage's first motion (<see cref="SlingshotPassage"/>), or the last table's card.</summary>
         public const float PopSeconds = 0.2f, ClearedDelay = 0.7f;
 
         /// <summary>The world's table and floor (<see cref="PhysicsView"/>): the table's length and thickness, the floor's height.</summary>

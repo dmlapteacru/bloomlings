@@ -125,6 +125,9 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba MinigameShardLilac = Rgba.FromHex("#C8A8FF");
             public static readonly Rgba MinigameShardPink = Rgba.FromHex("#FF9AD8");
 
+            /// <summary>The dusk over Slingshot+'s table while the next one's target hangs before it (the owner's word of 2026-12-23, <see cref="SlingshotPassage"/>): <c>minigame.slingshot.veil</c>.</summary>
+            public static readonly Rgba SlingshotVeil = Rgba.FromHex("#111A42");
+
             /// <summary>
             /// Sprig's Garden's gems, one hue a tetromino (the owner's mockup of 2026-12-15: the L pink, the T blue, the O
             /// yellow, the S purple), the crystals of <c>garden-gems.png</c> cut in them (<c>tools/sprig-garden/gem_sheet.py</c>; run it
@@ -975,6 +978,7 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.volume.shard_blue"] = MinigameShardBlue,
                 ["minigame.volume.shard_lilac"] = MinigameShardLilac,
                 ["minigame.volume.shard_pink"] = MinigameShardPink,
+                ["minigame.slingshot.veil"] = SlingshotVeil,
                 ["minigame.garden.gem.i"] = GardenGemI,
                 ["minigame.garden.gem.o"] = GardenGemO,
                 ["minigame.garden.gem.t"] = GardenGemT,

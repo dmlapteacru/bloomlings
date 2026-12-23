@@ -103,7 +103,7 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>Sprite names drawn by the screen, for routing regressions (legacy versus modular heroes).</summary>
         public HashSet<string> DrawnSprites { get; } = new HashSet<string>(StringComparer.Ordinal);
 
-        /// <summary>When set, every picture asked for (a made one's key, an owner's name, a mask's id and size) is noted in it: what a phone's frame would wait for.</summary>
+        /// <summary>When set, every picture asked for (a made one's key and size, an owner's name, a mask's id and size) is noted in it: what a phone's frame would wait for.</summary>
         public HashSet<string>? Asked { get; set; }
 
         /// <summary>Every touch target of the frame, in screen pixels.</summary>
@@ -742,6 +742,7 @@ namespace Bloomlings.Playtest.Preview
 
             int w = PictureSize(box.Width);
             int h = PictureSize(box.Height);
+            Asked?.Add(UiRaster.CacheKey(key, w, h));
             SKImage image;
             lock (Pictures)
             {
@@ -921,6 +922,7 @@ namespace Bloomlings.Playtest.Preview
 
         public override bool HasSprite(string name)
         {
+            Asked?.Add("sprite/" + name);
             if (IsHeroFrame(name))
             {
                 lock (HeroFrames)
@@ -967,6 +969,7 @@ namespace Bloomlings.Playtest.Preview
 
         public override (int Width, int Height)? SpriteSize(string name)
         {
+            Asked?.Add("sprite/" + name);
             SKImage? image = LoadSprite(name);
             return image == null ? null : (image.Width, image.Height);
         }
@@ -1006,6 +1009,7 @@ namespace Bloomlings.Playtest.Preview
 
         public override void SpritePart(string name, Box source, Box box)
         {
+            Asked?.Add("sprite/" + name);
             DrawnSprites.Add(name);
             SKImage? image = LoadSprite(name);
             if (image == null)
@@ -1019,6 +1023,7 @@ namespace Bloomlings.Playtest.Preview
 
         public override void Sprite(string name, Box box)
         {
+            Asked?.Add("sprite/" + name);
             DrawnSprites.Add(name);
             SKImage? image = LoadSprite(name);
             if (image == null)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
@@ -14,7 +15,7 @@ namespace Bloomlings.Playtest.Design
     /// 2026-12-14: a tap, no pull), the hits already heard, and the volumes' renderer the page reuses every frame. In memory
     /// only.
     /// </summary>
-    public sealed class SlingshotPhysicsSession
+    public sealed partial class SlingshotPhysicsSession
     {
         /// <summary>The owner's animation of Twig with his slingshot, read once (null: some of it is missing, the drawn stand-in shows).</summary>
         private static readonly Lazy<TwigSlingAnimation?> s_twigSling = new Lazy<TwigSlingAnimation?>(LoadTwigSling);
@@ -32,8 +33,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The bar's fill in motion (<see cref="ProgressMotion"/>, the owner's word of 2026-12-16: the filling animated).</summary>
         public ProgressMotion Fill { get; } = new ProgressMotion();
 
-        /// <summary>The renderer of the scene's volumes, kept for the page (its lists are reused frame to frame).</summary>
-        public VolumeRenderer Renderer { get; } = SlingshotPhysicsVolumeArt.NewRenderer();
+        /// <summary>The renderer of the scene's volumes, kept for the page (its lists are reused frame to frame); a passage hands its own over with the next table in it (SlingshotPassage.cs).</summary>
+        public VolumeRenderer Renderer { get; private set; } = SlingshotPhysicsVolumeArt.NewRenderer();
 
         /// <summary>The renderer of the few things shown alone, on the explainer and the How to play card.</summary>
         public VolumeRenderer Samples { get; } = SlingshotPhysicsVolumeArt.NewRenderer(sun: false);
@@ -64,6 +65,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The table whose forms, and the next one's, were asked for ahead (<see cref="Prepare"/>; −1 none yet).</summary>
         private int _preparedStage = -1;
 
+        /// <summary>The workers' building of them (null before the first table's was asked for): the checks wait for it.</summary>
+        internal System.Threading.Tasks.Task? Prepared { get; private set; }
+
         /// <summary>Builds the forms of the table on now and of the one after it on workers, once a table (an idle Home asks for the first one's before the page is opened).</summary>
         public void Prepare()
         {
@@ -75,7 +79,7 @@ namespace Bloomlings.Playtest.Design
             _preparedStage = Game.Stage;
             int first = Game.Items[0].Id, stage = Game.Stage;
             IReadOnlyList<PhysicsStage> stages = Game.Stages;
-            SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(stages, stage, first), () => SlingshotPhysicsBreaks.Things(stages, stage + 1, first + stages[stage].Placements.Count), SlingshotPhysicsScreen.Tables(stages, stage));
+            Prepared = SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(stages, stage, first), () => SlingshotPhysicsBreaks.Things(stages, stage + 1, first + stages[stage].Placements.Count), SlingshotPhysicsScreen.Tables(stages, stage));
         }
 
         /// <summary>
@@ -136,6 +140,7 @@ namespace Bloomlings.Playtest.Design
             Game = new SlingshotPhysicsGame();
             Game.AddAcorns(left - SlingshotPhysicsGame.StartAcorns);
             Checkpoints = SlingshotPhysicsCheckpoints.Of(Game.Stages);
+            EndPassage();
             WindUp.Reset();
             Heard = -1f;
             Tuned = false;
@@ -148,13 +153,15 @@ namespace Bloomlings.Playtest.Design
         {
             Game.Dispose();
             Game = new SlingshotPhysicsGame(stages ?? PhysicsItems.Stages, stage);
+            EndPassage();
             WindUp.Reset();
             Heard = -1f;
         }
 
-        /// <summary>The next table at the screen clock <paramref name="now"/>: the bar scrolls on from it when more checkpoints wait.</summary>
+        /// <summary>The next table at the screen clock <paramref name="now"/> at once, without its passage (<see cref="Pass"/> brings it on in play): the bar scrolls on from it when more checkpoints wait.</summary>
         public void Next(float now)
         {
+            EndPassage();
             Game.NextStage();
             WindUp.Reset();
             Tuned = false;
@@ -234,12 +241,18 @@ namespace Bloomlings.Playtest.Design
     /// what falls behind the table drops out of sight, hard knocks raise dust and shake the page, and three or more gone one after
     /// another pop a combo. Damage shows on the items, never as a number. Rewards are shown, not credited.
     /// </summary>
-    public static class SlingshotPhysicsScreen
+    public static partial class SlingshotPhysicsScreen
     {
         public static void Draw(IPainter p, DesignApp app, float since)
         {
             SlingshotPhysicsSession s = app.SlingshotPhysics;
             s.Update(app.Now);
+            // Between two tables the passage is the page (SlingshotPassage.cs, the owner's word of 2026-12-23).
+            if (Passage(p, app, s))
+            {
+                return;
+            }
+
             SlingshotPhysicsGame game = s.Game;
             // This table's pictures and forms, and the next one's while it is played, made ahead on workers.
             s.Warm(p);
@@ -254,7 +267,10 @@ namespace Bloomlings.Playtest.Design
             SlingshotPhysicsArt.Garden(p, r, p.Width, p.Height);
             Header(p, app, r);
             Progress(p, r, s, app.Now);
-            MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Slingshot, Kit.Touch(p, r.Test).Top);
+            if (!s.PassageDue)
+            {
+                MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Slingshot, Kit.Touch(p, r.Test).Top);
+            }
 
             // The world shakes on a hard knock; the page's controls stand still.
             (float dx, float dy) = Shake(game);
@@ -291,20 +307,9 @@ namespace Bloomlings.Playtest.Design
 
             Sounds(app, s);
 
-            if (s.Cleared())
+            if (!s.PassageDue && s.Cleared())
             {
-                bool last = game.Stage + 1 >= game.StageCount;
-                SlingshotScreen.ClearedCard(p, s.Checkpoints.Next(game.Stage).Reward, last, () =>
-                {
-                    if (last)
-                    {
-                        s.Restart(app.Now);
-                    }
-                    else
-                    {
-                        s.Next(app.Now);
-                    }
-                }, table: true);
+                SlingshotScreen.ClearedCard(p, s.Checkpoints.Next(game.Stage).Reward, last: true, () => s.Restart(app.Now), table: true);
             }
         }
 
@@ -501,9 +506,10 @@ namespace Bloomlings.Playtest.Design
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
                 Text = StageText(game.Stage, bar.Count),
-                Progress = s.Fill.Shown(game.Stage + table, now),
+                // Before another table the checkpoint is reached in the passage, as the reward lands in it.
+                Progress = s.PassageDue ? Math.Min(s.Fill.Shown(game.Stage + table, now), game.Stage + 0.999f) : s.Fill.Shown(game.Stage + table, now),
                 Offset = bar.Offset(game.Stage, now - s.StageAt),
-                SinceReached = game.StageCleared ? s.Fill.SinceReached(game.Stage + 1, now) : -1f,
+                SinceReached = game.StageCleared && !s.PassageDue ? s.Fill.SinceReached(game.Stage + 1, now) : -1f,
             };
             p.Mark("ui.minigame.progress");
             ProgressBars.Draw(p, r.Bar, state, "ui.minigame.progress", (pp, k, box) => Checkpoint(pp, bar.All[k], box, k < state.Reached));
@@ -766,13 +772,22 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The tables of a stage and of the one after it with their paint, to build ahead.</summary>
+        /// <summary>The tables of a stage and of the one after it with their paint, to build ahead, and the stage's own turned, as they go down in the passage.</summary>
         internal static IReadOnlyList<(IReadOnlyList<PhysicsBoard> Boards, int Look)> Tables(IReadOnlyList<PhysicsStage> stages, int stage)
         {
-            var tables = new List<(IReadOnlyList<PhysicsBoard>, int)>(2);
+            var tables = new List<(IReadOnlyList<PhysicsBoard>, int)>(4);
             for (int i = stage; i < Math.Min(stages.Count, stage + 2); i++)
             {
                 tables.Add((stages[i].Boards, i));
+            }
+
+            if (stage + 1 < stages.Count)
+            {
+                // Turning, a top shows its medals on every side but where it stands square.
+                foreach (float turn in new[] { MathF.PI / 4f, 0f })
+                {
+                    tables.Add((stages[stage].Boards.Select(b => new PhysicsBoard(b.X, b.Y, b.Z, b.Width, b.Depth, turn)).ToArray(), stage));
+                }
             }
 
             return tables;
@@ -814,7 +829,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>Things as their bodies are: on the table, or falling past it and lying on the ground, fading at their end.</summary>
-        private static void AddItems(VolumeRenderer renderer, SlingshotPhysicsSession s, IReadOnlyList<PhysicsItem> items)
+        internal static void AddItems(VolumeRenderer renderer, SlingshotPhysicsSession s, IReadOnlyList<PhysicsItem> items)
         {
             SlingshotPhysicsGame game = s.Game;
             for (int i = 0; i < items.Count; i++)

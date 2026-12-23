@@ -175,18 +175,28 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>
         /// What a shot asks for that was not made before it (<c>--slingshot-ahead</c>): a phone holds the whole frame until a missing picture is
         /// made, so at the release or the strike the page would freeze. Each table is warmed as the page does and drawn at rest, then played
-        /// by the casual bot, every picture asked for noted, and every form built that the table's preparation left out. The exit code is 1 when a shot met one for the first time.
+        /// by the casual bot, every picture asked for noted, and every form built that the table's preparation left out. The passage to the next table
+        /// (the page itself, <see cref="SlingshotPhysicsSession.Pass"/>) is played and held to the same, with what the page asked for ahead while the table was
+        /// played. The exit code is 1 when a shot or a passage met one for the first time.
         /// </summary>
         public static int Ahead()
         {
             using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            string data = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "bloomlings-preview", "slingshot-ahead");
+            if (System.IO.Directory.Exists(data))
+            {
+                System.IO.Directory.Delete(data, recursive: true);
+            }
+
+            System.IO.Directory.CreateDirectory(data);
+            DesignApp app = Fixtures.SlingshotPage(PlaytestContent.Load(), p, data);
             SlingshotRegions r = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
             var ahead = new HashSet<string>(StringComparer.Ordinal);
             var late = new SortedDictionary<string, string>(StringComparer.Ordinal);
             SkiaPainter.Warms = true;
             for (int s = 0; s < Stages.Count; s++)
             {
-                var session = new SlingshotPhysicsSession();
+                SlingshotPhysicsSession session = app.SlingshotPhysics;
                 session.Show(s, Stages);
                 var random = new Random(5 + s);
                 float now = 0f;
@@ -195,7 +205,11 @@ namespace Bloomlings.Playtest.Preview
                 session.Warm(p);
                 p.BeginFrame();
                 SlingshotPhysicsScreen.Moment(p, r, session);
-                SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(Stages, s, session.Game.Items[0].Id), () => Array.Empty<VolumeItem>(), SlingshotPhysicsScreen.Tables(Stages, s)).Wait();
+                // The page as a whole at rest, for its passage; it has the forms of this table and the next one built.
+                bool warmed = false;
+                var page = new HashSet<string>(ahead, StringComparer.Ordinal);
+                Page(page);
+                session.Prepared!.Wait();
                 int shots = 0, asked = ahead.Count, forms = VolumeForms.Held().Count;
                 for (; shots < 20 && session.Game.Items.Count > 0; shots++)
                 {
@@ -215,6 +229,12 @@ namespace Bloomlings.Playtest.Preview
                             late[key] = $"table {s + 1}, shot {shots + 1}, {session.Game.Time - (session.Game.Strike?.FiredAt ?? 0f):0.00} s after it left";
                         }
                     }
+
+                    if (!warmed && !session.Game.StageCleared && session.Game.Items.Count * 3 <= Stages[s].Placements.Count * 2)
+                    {
+                        warmed = true;
+                        Page(page);
+                    }
                 }
 
                 if (VolumeForms.Held().Count is int held && held > forms)
@@ -223,6 +243,56 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 Console.WriteLine($"slingshot+ table {s + 1}: {asked} pictures so far made before its shots, {shots} shots played, {session.Game.Items.Count} things left");
+                if (s + 1 < Stages.Count)
+                {
+                    page.UnionWith(ahead);
+                    if (!warmed)
+                    {
+                        Page(page);
+                    }
+
+                    Passage(s, page);
+                }
+            }
+
+            // The page's next frame, what it asks for noted in <asked>.
+            void Page(HashSet<string> asked)
+            {
+                p.Asked = asked;
+                p.Now += 1f / 60f;
+                p.BeginFrame();
+                app.Draw(p, 1f / 60f);
+            }
+
+            // The way out of table <s>: the page until the next table is on and at rest.
+            void Passage(int s, HashSet<string> known)
+            {
+                SlingshotPhysicsSession session = app.SlingshotPhysics;
+                Fixtures.EmptyTable(session);
+                int forms = VolumeForms.Held().Count, frames = 0;
+                for (; frames < 400 && (session.PassageFrom != s || session.Passage(app.Now) != null || session.Game.Stage == s); frames++)
+                {
+                    var now = new HashSet<string>(StringComparer.Ordinal);
+                    Page(now);
+                    // Neither holds the page: Twig's frames, asked for ahead of his motion, and the bar's fill, which shows its nearest made size as it grows.
+                    foreach (string key in now.Where(k => !k.Contains(OwnerPictures.TwigSling, StringComparison.Ordinal) && !k.StartsWith("ui.minigame.progress.fill", StringComparison.Ordinal) && known.Add(k)))
+                    {
+                        late[key] = $"the passage out of table {s + 1}, {app.Now - session.PassageAt - SlingshotPassage.Hold:0.00} s after its first motion";
+                    }
+
+                    if (session.PassageAt >= 0f && session.Passage(app.Now) is float at && VolumeForms.Held().Count is int held && held > forms)
+                    {
+                        late[$"{held - forms} forms in the passage out of table {s + 1}"] = $"built during the show, {at:0.00} s after its first motion, never by the table's preparation";
+                        forms = held;
+                    }
+                }
+
+                if (session.Game.Stage != s + 1)
+                {
+                    late[$"table {s + 2}"] = "not on after the passage";
+                }
+
+                Console.WriteLine($"slingshot+ the passage out of table {s + 1}: {frames} frames, {known.Count} pictures known");
             }
 
             foreach (KeyValuePair<string, string> one in late)

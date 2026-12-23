@@ -58,6 +58,7 @@ bool globeMotion = false;
 bool barsMotion = false;
 bool gardenMotion = false;
 (string Folder, string Part)? gardenDig = null;
+(string Folder, int Table, int Rewards)? slingshotPassage = null;
 bool balloonMotion = false;
 bool twigMotion = false, slingshotMotion = false, slingshotQuick = false, slingshotDrafts = false;
 bool teamMotion = false;
@@ -356,6 +357,14 @@ for (int i = 0; i < args.Length; i++)
         gardenDig = (Path.GetFullPath(args[i + 1]), args[i + 2]);
         i += 2;
     }
+    else if (args[i] == "--slingshot-passage" && i + 1 < args.Length)
+    {
+        // --slingshot-passage <out dir> [table [rewards]]: the passage out of one of Twig's tables (1 to 5, the first when none is named), 60 frames a second at half size, with 1 to 5 made-up rewards a table when asked (SlingshotPassageFilm)
+        int Whole(int at) => at < args.Length && int.TryParse(args[at], out int n) ? n : 0;
+        int table = Whole(i + 2), given = table > 0 ? Whole(i + 3) : 0;
+        slingshotPassage = (Path.GetFullPath(args[i + 1]), Math.Max(1, table), given);
+        i += given > 0 ? 3 : table > 0 ? 2 : 1;
+    }
     else if (args[i] == "--balloon-motion")
     {
         balloonMotion = true;
@@ -589,6 +598,12 @@ if (balloonMotion)
 if (gardenDig is (string digFolder, string digPart))
 {
     Fixtures.GardenDig(content, digFolder, digPart);
+    return 0;
+}
+
+if (slingshotPassage is (string tableFolder, int fromTable, int tableRewards))
+{
+    Fixtures.SlingshotPassageFilm(content, tableFolder, fromTable, tableRewards);
     return 0;
 }
 

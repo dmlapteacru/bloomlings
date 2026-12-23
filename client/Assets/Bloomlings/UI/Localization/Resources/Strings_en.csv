@@ -662,6 +662,7 @@ minigame.garden.empty,"No shovels left: win levels to get more"
 minigame.garden.cleared,Garden cleared!
 minigame.garden.all_done,All gardens done!
 minigame.garden.next,Next garden
+minigame.next_reward,Next reward
 minigame.garden.explain.find,"Dig up these *shapes*|for ^rewards^"
 minigame.garden.explain.dig,"Tap a *bed* to dig it:|one ^shovel^ each"
 minigame.nectar.title,Bloom's Nectar
@@ -695,6 +696,7 @@ minigame.slingshot_physics.rush_count,{0}m
 minigame.slingshot_physics.cleared,Table cleared!
 minigame.slingshot_physics.all_done,All tables cleared!
 minigame.slingshot_physics.next,Next table
+minigame.slingshot.table,Table {0}
 minigame.slingshot_physics.info.title,How to play
 minigame.slingshot_physics.info.shoot,Tap a thing to shoot an acorn at it
 minigame.slingshot_physics.info.goal,Clear the table to reach the next reward

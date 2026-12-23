@@ -19,7 +19,8 @@ public static class PhoneTextureProfile
                 || logical.StartsWith("Assets/gameplay/", StringComparison.Ordinal) => 1024,
             _ when logical.StartsWith("Assets/avatars/", StringComparison.Ordinal)
                 || logical.StartsWith("Assets/badges/", StringComparison.Ordinal) => 256,
-            // Slingshot+'s scene (the owner's background, four fitted tables and the logo): made at the size the page draws them.
+            // Slingshot+'s scene (the owner's background, four fitted tables and the logo): made at the size the page draws them; and its passage's
+            // pictures, whose cells are read in their own pixels (SlingshotPassageSheet).
             _ when logical.StartsWith("Assets/decor/slingshot-", StringComparison.Ordinal) => int.MaxValue,
             // The owner's frames of Twig shooting his slingshot (twig-sling.00, .01, …: the 1120 x 1200 canvas at half size), kept as made.
             _ when logical.StartsWith("Assets/decor/twig-sling.", StringComparison.Ordinal) => int.MaxValue,

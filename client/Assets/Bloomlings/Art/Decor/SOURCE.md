@@ -306,6 +306,11 @@ same numbers).
   cut it out (rembg 2.0.x's isnet-general-use, a tool only; its mask kept as `tools/slingshot-skins/source/scene/acorn-sack.mask.png`),
   the mask's holes filled; the two glowing leaves beside it left out (they came out in tatters); cut to its alpha box
   (117, 113)–(973, 938) and resized with Lanczos (premultiplied) to 512 px wide.
+- The passage between Slingshot+'s tables (`slingshot-passage-*.png`, the owner's word of 2026-12-23, "a custom passage for each
+  mini-game", his choice of three "slingshot 3", the target), by `tools/slingshot-skins/passage_sheets.py`: the target, its middle board's two sides,
+  the pieces it breaks into, the rope, the hole, the clods, the splinters, the lights and the dust are painted there from nothing
+  (height fields lit from the upper left in the hues of the game's wood and earth), no source picture; no reward, number or
+  table is in them. The script also writes the cells, `SlingshotPassageSheet.cs`, and gives the same bytes every time.
 
 | File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|
@@ -651,6 +656,12 @@ same numbers).
 | `life-heart.png` | Lives: the red heart with the life count on it (Home's lives pill) | `heart.png` `dd4d06eb6bb03c0ff831d4c76505054f661fc465121b7204cbe1e8b9ac78400a` | specks off its solid part cleared, cut to its box, 512 px at most | `00d544ec1ed722b570c8a788d866ae537d96ad98192b2db1bc9f1c6a52ff009c` |
 | `life-heart-broken.png` | Lives: the broken heart (a life lost, Out of lives) | `heart-broken.png` `92d76c0cb92c473bb06bc33839ef995145923d6e7116b525e8baee13d4ecc0dd` | specks off its solid part cleared, cut to its box, 512 px at most | `ecda62d42a18096b73acc1c7da4df28b8e4d97f392cb6c3c6ae785e22add8ed1` |
 | `slingshot-acorn-sack.png` | a burlap sack full of acorns tied with an orange rope, an acorn drawn on its front (the owner's picture of 2026-12-15, without its two leaves) | `acorn-sack.png` 1536 × 1024 `d5e5d7de46007eaf3835bfd9ed37282597cb27c944dd8aebc99f4367f75ca9fc` | 512 × 493 | `ecde2ea23afcfa8d2097b71a20285334b2e50a32a0a2c4a68344f34a3ef9750e` |
+| `slingshot-passage-target.png` | Slingshot+: the round wooden target's boards: seven red and cream planks with studs, lit from the upper left, their thickness under them (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 960 × 986 | `432b679486e9e43aca23198e42625066d6127aea1ea00aec6df514174dd8f103` |
+| `slingshot-passage-reward.png` | Slingshot+: its middle board in a turned rim, a cream bed for the next reward (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 712 × 712 | `6c4559b1a298f107ad5c4c4088dc2434a0641b0c63d30cce852d29db8b02fbc0` |
+| `slingshot-passage-eye.png` | Slingshot+: the same board's other side: the red, cream and yellow eye (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 712 × 712 | `1bfc651da842730d406ca98bcec026670dd6a72050dff998f69561ccd6dd1990` |
+| `slingshot-passage-pieces.png` | Slingshot+: the target broken: eight boards with splintered ends and the eye's two halves (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 900 × 1560 | `98e9ca3771d5dc78ac4b3043bb1510a716df62185b9824e16ee245bbe2a97f25` |
+| `slingshot-passage-bits.png` | Slingshot+: small things: a length of rope, the hole in the earth with its lip, three clods, five splinters (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 966 × 244 | `9b290b491e123cb7b97eb6f11946f6ad42101ba17abf9c320d272ab0a68e538d` |
+| `slingshot-passage-light.png` | Slingshot+: soft things: the blow's star, a glow, the cracks, the target's shade, a reward's ground shade, two puffs of dust, the acorn's streak (the passage between tables, the owner's word of 2026-12-23) | drawn here by `tools/slingshot-skins/passage_sheets.py`, no source picture | 700 × 516 | `3ddb96bb7b609cd628635cb96c67d72147799638d780b5567765a5e7ecde25d2` |
 | `twig-sling.00.png` … `twig-sling.73.png` | Twig seen from behind with his slingshot: at rest, drawing the band back and holding it, the release with sparks at the fork's tips, the follow-through and back to rest (the video's frames 1–6 left out; frames 67–73 interpolated back to frame 0) (the owner's video of 2026-12-16) | `twig-slingshot.mp4` 724 × 1284, 24 fps, 73 frames `06bc36bd169b9a996f7312b0145b38bfbfa9ddd042316a9c1d8429286ddeea4e` | 74 × 560 × 600 | frame 00 `9f2b5e78b472c6898aeb281bb7e41970d95eb49becd51a15adbb8359050e263c` (since 2026-12-22 the half-clear rim in the figure's own colours) |
 
 ## Home after the owner's mockup (2026-12-14)
