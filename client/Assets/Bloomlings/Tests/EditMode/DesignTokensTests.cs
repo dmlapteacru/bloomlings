@@ -41,7 +41,7 @@ namespace Bloomlings.Client.Tests
             // ring and the sketch's paper; the owner's park of 2026-12-20), and the 2 of the Bloom Pass' divider (ui.bloompass.disc_rim,
             // dim; the owner's word of 2026-12-21), the 5 of the mini-games' chest opening (minigame.chest.*: its letters) and the 4 of
             // the passage between Sprig's gardens (minigame.garden.carve*, .earth; the owner's words of 2026-12-23).
-            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(454));
+            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(453));
             Assert.That(DesignTokens.Colors.All.Keys, Has.Member("wood.light").And.Member("stone.face").And.Member("parchment.line").And.Member("ray.light").And.Member("foliage.deep"));
             Assert.That(DesignTokens.Type.All.Select(t => t.Name).Distinct().Count(), Is.EqualTo(DesignTokens.Type.All.Count));
             Assert.That(DesignTokens.Type.All.All(t => t.Min > 0f && t.Min <= t.Size), Is.True);

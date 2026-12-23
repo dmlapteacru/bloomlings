@@ -14,7 +14,7 @@ namespace Bloomlings.Playtest.Preview
     /// Flower Pop (the owner's Flower_Pop.zip of 2026-12-19, catalogue game 10; frames 690–699): Home's Flower Pop bubble
     /// opening the page, the first pond, a flower chosen with its rays' arrows, the watering's drop in the air, the chain
     /// popping, the sakura wave after the first pond (the next stage on its plaque) and after the second (the chest won with its
-    /// reward), out of water, the end with the royal chest, and the explainer; <c>--flowerpop-motion</c> writes a play's video
+    /// reward), out of water, the end with the red chest, and the explainer; <c>--flowerpop-motion</c> writes a play's video
     /// frames.
     /// </summary>
     public static partial class Fixtures
@@ -57,7 +57,7 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
             });
 
-            yield return new Fixture(691, "flowerpop-pond", "Flower Pop's first pond: the owner's pond, the game's (i) and red close round his title plank, his bar with two chests and the royal, Stage 1/6 with 21 flowers left, his play board's flowers with their numbers on five by five pads, his koi under them, his can with ×5", (p, data) =>
+            yield return new Fixture(691, "flowerpop-pond", "Flower Pop's first pond: the owner's pond, the game's (i) and red close round his title plank, his bar with two purple chests and the red one, Stage 1/6 with 21 flowers left, his play board's flowers with their numbers on five by five pads, his koi under them, his can with ×5", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 Run(app, p, 1.5f);
@@ -66,7 +66,7 @@ namespace Bloomlings.Playtest.Preview
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
                 Expect(new[] { r.Title, r.Info, r.Close, r.Track, r.Pill, r.Can, r.CanPill }.All(b => b.Within(safe.Inset(-1f))), "the controls in the safe area");
                 Expect(Enumerable.Range(0, 25).All(i => r.Pad(i).Within(r.Screen)), "every pad on the screen");
-                foreach (string picture in new[] { FlowerPopScreen.Pond, FlowerPopScreen.Art("pad"), FlowerPopScreen.Art("title"), FlowerPopScreen.Art("can"), FlowerPopScreen.Art("royal"), FlowerPopScreen.Art("koi-a"), FlowerPopScreen.Flower(0) })
+                foreach (string picture in new[] { FlowerPopScreen.Pond, FlowerPopScreen.Art("pad"), FlowerPopScreen.Art("title"), FlowerPopScreen.Art("can"), ChestOpeningView.Purple, ChestOpeningView.Red, FlowerPopScreen.Art("koi-a"), FlowerPopScreen.Flower(0) })
                 {
                     Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's " + picture + " when the build carries it");
                 }
@@ -147,7 +147,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.minigame.flowerpop.wave"), "the foam");
             });
 
-            yield return new Fixture(696, "flowerpop-chest", "The second pond cleared by his path (0, 23, 24): the wave carries the chest won with its reward (50 coins and a shuffle), credited once before the show; the bar's first chest checked", (p, data) =>
+            yield return new Fixture(696, "flowerpop-chest", "The second pond cleared by his path (0, 23, 24): the chest won flown off the bar onto the wave's plaque and opened by itself over its reward (50 coins and a shuffle), credited once before the show", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 Run(app, p, 0.5f);
@@ -166,8 +166,9 @@ namespace Bloomlings.Playtest.Preview
                     FlowerPopWater(p, app, cell, FlowerPopSettled);
                 }
 
-                FlowerPopWater(p, app, 24, FlowerPopLook.ShowSeconds(FlowerPopRules.Plan(s.Game.Board, 24).EndMs) + FlowerPopLook.PassageDelay + 1.0f);
+                FlowerPopWater(p, app, 24, FlowerPopLook.ShowSeconds(FlowerPopRules.Plan(s.Game.Board, 24).EndMs) + FlowerPopLook.PassageDelay + 1.4f);
                 Expect(s.PassageReward != null && s.PassageReward.Coins == 50, "the chest won rides the wave");
+                Expect(s.PassageReward!.Given.Contents.All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))) && p.Slots.Contains("ui.minigame.chest_opening.reward"), "open over what it gives");
                 Expect(app.Meta.Events.Credited(FlowerPopGame.RewardKey(1, app.Meta.Save.LocalPlayerId)), "credited once under its key");
                 Expect(app.Meta.Save.Wallet.Petals == coins + 50, "its coins in the wallet");
             });
@@ -199,7 +200,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.6f);
             });
 
-            yield return new Fixture(698, "flowerpop-end", "Every pond cleared: the last wave stops in the middle with the royal chest, \"The pond is in bloom!\", the royal chest with its reward, Play again", (p, data) =>
+            yield return new Fixture(698, "flowerpop-end", "Every pond cleared: the last wave passed, the can dropped away, the red chest leapt off the bar onto a big lily pad and tapped open: its five rewards, a few flowers beside it, \"The pond is in bloom!\" on the sign, Play again (tapped here first into a fresh first pond, then all of it once more)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 Run(app, p, 0.5f);
@@ -215,26 +216,32 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, r.CanPill);
                 Run(app, p, 0.1f);
                 Expect(s.Game.Cans == FlowerPopPlanData.TestCans, "the empty can's tap gives the test's ten");
-                s.AddCans(40);
-                for (int stage = 0; stage < FlowerPopPlanData.Stages; stage++)
+                int coins = app.Meta.Save.Wallet.Petals;
+                for (int round = 0; round < 2; round++)
                 {
-                    while (!s.Game.Cleared)
+                    s.AddCans(40);
+                    for (int stage = 0; stage < FlowerPopPlanData.Stages; stage++)
                     {
-                        FlowerCell[] board = s.Game.Board.ToArray();
-                        int best = Enumerable.Range(0, 25).Where(i => board[i].IsFlower).OrderByDescending(i => FlowerPopRules.Plan(board, i).Hits.Count).First();
-                        FlowerPopWater(p, app, best, FlowerPopSettled);
+                        while (s.Game.StagesDone <= stage)
+                        {
+                            FlowerCell[] board = s.Game.Board.ToArray();
+                            int best = Enumerable.Range(0, 25).Where(i => board[i].IsFlower).OrderByDescending(i => FlowerPopRules.Plan(board, i).Hits.Count).First();
+                            FlowerPopWater(p, app, best, FlowerPopSettled);
+                        }
+
+                        if (stage < FlowerPopPlanData.Stages - 1)
+                        {
+                            Run(app, p, FlowerPopLook.PassageSeconds + FlowerPopLook.BloomSeconds + 0.2f);
+                        }
                     }
 
-                    if (stage < FlowerPopPlanData.Stages - 1)
-                    {
-                        Run(app, p, FlowerPopLook.PassageSeconds + FlowerPopLook.BloomSeconds + 0.2f);
-                    }
+                    Expect(new[] { 1, 3, 5 }.All(st => app.Meta.Events.Credited(FlowerPopGame.RewardKey(st, app.Meta.Save.LocalPlayerId))) && !s.Chest.Runs(s.Clock), "every chest credited once, the last one before its show");
+                    Expect(app.Meta.Save.Wallet.Petals == coins + 50 + 100 + 250, "the chests' coins, once in both rounds");
+                    Run(app, p, FlowerPopLook.PassageDelay + (FlowerPopLook.PassageSeconds / 2f));
+                    Expect(s.Game.Finished && s.FinalAt != FlowerPopSession.Never, "the end");
+                    OpenLastChest(app, p, s.Chest, () => s.Clock, FlowerPopPlanData.Reward(FlowerPopPlanData.Stages - 1)!.Given.Contents, again: round == 0);
+                    Expect(round > 0 || (s.Game.Stage == 0 && !s.Game.Finished && s.FinalAt == FlowerPopSession.Never), "the first pond again");
                 }
-
-                Run(app, p, FlowerPopLook.PassageSeconds);
-                Expect(s.Game.Finished && s.FinalAt != FlowerPopSession.Never, "the end");
-                Expect(Shows(p, PlaytestText.T("minigame.flowerpop.done")) && Shows(p, PlaytestText.T("minigame.flowerpop.again")), "the pond in bloom, Play again");
-                Expect(new[] { 1, 3, 5 }.All(st => app.Meta.Events.Credited(FlowerPopGame.RewardKey(st, app.Meta.Save.LocalPlayerId))), "every chest credited once");
             });
 
             yield return new Fixture(699, "flowerpop-explainer", "Flower Pop's explainer: the bar lit (clear every pond to reach the chests), the centre's flower in a ring (tap to see its rays, again to water), three flowers with 1, 2 and 3 (how far the rays fly, setting off what they meet), the can lit (one can for the whole chain)", (p, data) =>

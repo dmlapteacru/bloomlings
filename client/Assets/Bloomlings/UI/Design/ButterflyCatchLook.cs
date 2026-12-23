@@ -75,8 +75,15 @@ namespace Bloomlings.Client.UI.Design
 
         public Box FillSpan => Top(102f, 179f, 694f, 40f);
 
-        /// <summary>A meadow's chest over the bar (the last one the owner's crowned final chest), at its share of the fill's span.</summary>
-        public Box Chest(float share, bool final) => Box.FromCenter(FillSpan.Left + (FillSpan.Width * share), TopShift + (190f * K), (final ? 104f : 98f) * K, (final ? 91f : 85f) * K);
+        /// <summary>
+        /// A meadow's chest over the bar at its share of the fill's span, <paramref name="scale"/> of his size (<see cref="ButterflyCatchLook.ChestScale"/>): the
+        /// square box it stands in (<see cref="ChestOpening.AtRest"/>), as wide and as high as his.
+        /// </summary>
+        public Box Chest(float share, bool final, float scale = 1f)
+        {
+            float side = (final ? 120f : 112f) * scale * K;
+            return Box.FromCenter(FillSpan.Left + (FillSpan.Width * share), TopShift + (188f * K), side, side);
+        }
 
         /// <summary>The goals' plaque (the owner's <c>ui/pill</c>): the meadow on its left, the butterfly and the catch on its right.</summary>
         public Box Goal => Top(170f, 236f, 558f, 88f);
@@ -158,6 +165,9 @@ namespace Bloomlings.Client.UI.Design
 
         public const float PanTo = 1.65f;
 
+        /// <summary>When the meadow's chest leaves the bar in the passage, once the fill has come to it, and when it is gone again from the page.</summary>
+        public const float ChestAt = 0.08f, ChestGone = 1.88f;
+
         /// <summary>The next net coming into the hand after a throw.</summary>
         public const float NetInSeconds = 0.25f;
 
@@ -208,8 +218,11 @@ namespace Bloomlings.Client.UI.Design
         public static Box BeeWing(float hingeX, float hingeY, float scale) =>
             new Box(hingeX - (71f * scale), hingeY - (216f * scale), hingeX + (71f * scale), hingeY + (6f * scale));
 
-        /// <summary>The chests' places on the bar: a meadow's done share of the fill's span (the owner's demo: 329, 510 and 708 on 153..743).</summary>
-        public static float CheckpointShare(int meadow, int meadows) => meadows <= 1 ? 0.94f : meadow >= meadows - 1 ? 0.94f : meadow == 0 ? 176f / 590f : (176f + ((357f - 176f) * meadow)) / 590f;
+        /// <summary>The chests' places on the bar: a meadow's done share of the fill's span (the owner's demo: 329, 510 and 708 on 153..743), for more meadows than his three evenly apart.</summary>
+        public static float CheckpointShare(int meadow, int meadows) => meadow >= meadows - 1 ? 0.94f : meadows <= 3 ? (176f + ((357f - 176f) * meadow)) / 590f : 0.94f * (meadow + 1) / meadows;
+
+        /// <summary>A chest's size on the bar beside his, smaller where many stand close.</summary>
+        public static float ChestScale(int meadows) => Math.Min(1f, 0.94f * 694f / 98f / Math.Max(1, meadows));
 
         /// <summary>The bar's fill: the meadows done and the current one's catch, between its checkpoints (the last fills the span).</summary>
         public static float Progress(int meadow, int caught, int butterflies, int meadows)

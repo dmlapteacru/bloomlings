@@ -375,13 +375,15 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void EveryGamesPlan_HasItsTitleAndItsThings()
         {
-            Assert.That(ChestPlan.All.Select(q => q.Rig), Is.EqualTo(new[] { ChestRig.Sprout, ChestRig.Purple, ChestRig.Purple, ChestRig.Purple }));
+            Assert.That(ChestPlan.All.Select(q => q.Rig), Is.EqualTo(new[] { ChestRig.Sprout, ChestRig.Purple, ChestRig.Purple, ChestRig.Purple, ChestRig.Purple, ChestRig.Red, ChestRig.Red }), "the garden's, Slingshot+'s, the nectar's, the drip's, Ladybug Match's, Butterfly Catch's, Flower Pop's");
+            Assert.That((ChestPlan.Butterfly.Small, ChestPlan.FlowerPop.Small), Is.EqualTo((ChestRig.Purple, ChestRig.Purple)), "purple chests on the way to the red one");
             Assert.That(ChestPlan.Garden.Turns && ChestPlan.Garden.Earth && !ChestPlan.Droplet.Turns && !ChestPlan.Droplet.Earth, Is.True, "the garden's panel turns over and its chest lands in earth");
             string folder = Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", OwnerPictures.DecorFolder), strings = File.ReadAllText(Path.Combine(Application.dataPath, "Bloomlings", "UI", "Localization", "Resources", "Strings_en.csv"));
             foreach (ChestPlan plan in ChestPlan.All)
             {
                 Assert.That(strings, Does.Contain("\n" + plan.TitleKey + ","), plan.TitleKey);
                 Assert.That(plan.Things, Is.Not.Empty, plan.TitleKey);
+                Assert.That(plan.Pad == null || File.Exists(Path.Combine(folder, plan.Pad + ".png")), Is.True, plan.TitleKey);
                 foreach (ChestThing thing in plan.Things)
                 {
                     Assert.That(File.Exists(Path.Combine(folder, thing.Picture + ".png")), Is.True, thing.Picture);
@@ -478,6 +480,82 @@ namespace Bloomlings.Client.Tests
             Assert.That(end.Tap(start + 60f), Is.True);
             Listen(start + 90f);
             Assert.That(heard, Is.Empty, "a page opened again long after stays silent");
+        }
+
+        [Test]
+        public void AStagesChest_FliesOffTheBar_OpensInsideThePassage_AndIsBackOnItOpen()
+        {
+            Box bar = Box.FromCenter(300f, 220f, 110f, 110f), to = Box.FromCenter(540f, 1000f, 340f, 340f);
+            Assert.That((ChestOpening.Fetched(bar, to, 0f), ChestOpening.Fetched(bar, to, ChestOpening.FetchSeconds)), Is.EqualTo((bar, to)));
+            Box before = bar;
+            for (float t = 0f; t <= ChestOpening.FetchSeconds; t += 1f / 60f)
+            {
+                Box now = ChestOpening.Fetched(bar, to, t);
+                Assert.That(now.Width, Is.GreaterThanOrEqualTo(before.Width - 0.01f), "it grows on its way");
+                Assert.That(Math.Abs(now.CenterX - before.CenterX) + Math.Abs(now.CenterY - before.CenterY), Is.LessThan(110f), "without a jump");
+                before = now;
+            }
+
+            for (int rewards = 1; rewards <= ChestOpening.MaxRewards; rewards++)
+            {
+                // Its longest list is up, counted and seen before the passages take it away, and only then is it back on the bar.
+                float open = ChestOpening.FetchSeconds + ChestOpening.QuickSeconds(rewards);
+                Assert.That(ButterflyCatchLook.ChestAt + open + ChestOpening.LeaveSeconds, Is.LessThan(ButterflyCatchLook.ChestGone), rewards + " in Butterfly Catch");
+                Assert.That(FlowerPopLook.ChestAt + open + ChestOpening.LeaveSeconds, Is.LessThan(FlowerPopLook.ChestGone), rewards + " in Flower Pop");
+                Assert.That(ChestOpening.FetchedBackAt(rewards), Is.GreaterThan(open));
+            }
+
+            Assert.That((ButterflyCatchLook.PassageSeconds, FlowerPopLook.PassageSeconds), Is.EqualTo((2.2f, 2.1f)), "the passages keep their length");
+            Assert.That(ButterflyCatchLook.ChestGone, Is.LessThan(ButterflyCatchLook.PassageSeconds));
+            Assert.That(FlowerPopLook.ChestGone, Is.LessThan(FlowerPopLook.PassageSeconds));
+            Assert.That((ChestOpening.Leaving(1f), ChestOpening.Leaving(0f), ChestOpening.FetchedBack(0f).Chest), Is.EqualTo((1f, 0f, 0f)));
+            Assert.That(ChestOpening.FetchedBack(1f), Is.EqualTo((1f, 1f)), "back open with its check");
+        }
+
+        [Test]
+        public void TheLilyPads_CarryTheChestAndTheTreasure()
+        {
+            foreach ((ChestOpeningLayout l, Box safe, _, string name) in Pages())
+            {
+                for (int i = 0; i < ChestOpening.Pads; i++)
+                {
+                    Assert.That(ChestOpening.Pad(i, l, ChestOpening.JumpAt - 0.1f).Shown, Is.False, "none before the chest leaps");
+                    ChestPose pad = ChestOpening.Pad(i, l, 10f);
+                    float wide = ChestOpening.PadWidth * Math.Abs(pad.ScaleX);
+                    Assert.That(wide, i == 0 ? Is.GreaterThan(ChestOpening.ChestWidth * l.V) : Is.GreaterThan(200f * l.V), name);
+                    Assert.That(pad.X - (wide / 2f) > l.Screen.Left - (60f * l.V) && pad.X + (wide / 2f) < l.Screen.Right + (60f * l.V), Is.True, name + ": pad " + i);
+                }
+
+                Assert.That(ChestOpening.Pad(0, l, ChestOpening.LandAt).Alpha, Is.EqualTo(1f), "the big one lies open before the chest lands on it");
+                float wider = 0f, down = l.Ground;
+                for (float t = ChestOpening.JumpAt; t < ChestOpening.LandAt + 1.5f; t += 1f / 60f)
+                {
+                    ChestPose pad = ChestOpening.Pad(0, l, t);
+                    Assert.That(pad.ScaleX, Is.GreaterThanOrEqualTo(wider - 1e-5f), "it only grows: nothing round draws together under the chest (the owner's word of 2026-12-23)");
+                    Assert.That(!pad.Shown || Math.Abs(pad.Y - down) < 7f * l.V, Is.True, "and dips without a jump at " + t);
+                    (wider, down) = (pad.ScaleX, pad.Shown ? pad.Y : down);
+                }
+
+                Assert.That(ChestOpening.FlatShade(l, ChestOpening.LandAt - 0.13f, pad: true).Shown, Is.False, "no dark spot in its middle while it lies open");
+            }
+        }
+
+        [Test]
+        public void TheTheatresStage_LiesUnderTheChest_DownToTheScreensBottom()
+        {
+            var stage = new LadybugMatchStage();
+            foreach ((float w, float h) in new[] { (1080f, 2340f), (1080f, 1920f), (1080f, 2520f), (1536f, 2048f) })
+            {
+                var screen = new Box(0f, 0f, w, h);
+                stage.Lay(screen, h * 0.7f, h * 0.83f);
+                float[] xs = Enumerable.Range(0, stage.VertexCount).Select(i => stage.Positions[i * 2]).ToArray(), ys = Enumerable.Range(0, stage.VertexCount).Select(i => stage.Positions[(i * 2) + 1]).ToArray();
+                Assert.That(xs.Min() <= 0.01f && xs.Max() >= w - 0.01f && ys.Max() >= h, Is.True, "over the screen's whole width and down to its bottom");
+                Assert.That(stage.Uvs.All(q => q >= 0f && q <= 1f), Is.True);
+                for (int c = 0; c < stage.VertexCount / 6; c++)
+                {
+                    Assert.That(Enumerable.Range(0, 5).All(r => ys[(c * 6) + r + 1] > ys[(c * 6) + r]), Is.True, "each column from the back down");
+                }
+            }
         }
 
         [Test]

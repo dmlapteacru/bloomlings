@@ -211,11 +211,12 @@ For a quick desktop comparison of the three oversized boards, run
 one or five quick taps, the beds at the phone's own pixels at 60 frames a second (`<part>/NNNN.png`), and the first dig every 1/30 s close
 up (`<part>.png`); a part a run, so the three may run at once.
 
-`-- --chest-film <out dir> [all|wait|open|<times>] [<rewards>] [garden|slingshot|nectar|droplet]` films a mini-game's last chest
+`-- --chest-film <out dir> [all|wait|open|<times>] [<rewards>] [garden|slingshot|nectar|droplet|ladybug|butterfly|flowerpop]` films a mini-game's last chest
 (`playtest/preview/ChestFilm.cs`) from the last stage's end to "Play again" at 60 frames a second and half size (`NNNN.png`): `wait` only up to
 the tap, `open` only after it (each a minute or two); with times (`0.64,1.16,tap+0.9`) only those moments at the phone's own pixels; with a
 number of rewards (1–5) a list of every kind instead of the game's own. `-- --chest-quick <out.png>` draws the quick opening without a
-tap, the three chests at a dozen moments.
+tap, the three chests at a dozen moments; `-- --chest-passage <out> butterfly|flowerpop` a stage's chest opening by itself inside the
+passage of Butterfly Catch or Flower Pop, ten moments on one picture (`<out>.png`) or the whole passage as frames (a folder).
 
 `-- --garden-passage <out dir> [garden [rewards]]` films the passage out of one of Sprig's gardens (1 to 5, the first when none is named) into the next
 (`playtest/preview/GardenPassageFilm.cs`): from the last gem's landing on "Find:" until everything rests, 60 frames a second at half size

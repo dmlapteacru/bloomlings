@@ -190,6 +190,60 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
+        /// <summary>The lily pads on a pond's water (<see cref="ChestPlan.Pad"/>): a big one under the chest, two small ones under the treasure at its sides.</summary>
+        public const int Pads = 3;
+
+        /// <summary>
+        /// Lily pad <paramref name="i"/>, seen from above and aslant as the chest is: it opens on the water while the chest comes down, growing to its
+        /// size and never back, dips a little as the chest lands and rocks to rest. A pose for the pad's picture <see cref="PadWidth"/> wide.
+        /// </summary>
+        public static ChestPose Pad(int i, in ChestOpeningLayout l, float t)
+        {
+            (double x, double y, double size, double late) = PadPlaces[i];
+            double w = t - PadAt - late, a = t - LandAt - late;
+            if (w <= 0.0)
+            {
+                return default;
+            }
+
+            double open = Out(w / 0.36) * size, dip = a > 0.0 ? (i == 0 ? 14.0 : 8.0) * Math.Exp(-4.5 * a) * Math.Sin(11.0 * a) : 0.0;
+            return new ChestPose(l.X + (x * l.V), l.Ground + ((y + dip) * l.V), (i == 2 ? -open : open) * l.V, open * PadFlat * l.V);
+        }
+
+        /// <summary>The big pad's width (show units), and how flat the pads lie.</summary>
+        public const float PadWidth = 720f;
+
+        private const float PadAt = JumpAt - 0.06f, PadFlat = 0.40f;
+
+        private static readonly (double X, double Y, double Size, double Late)[] PadPlaces = { (0, 6, 1.0, 0.0), (-376, 140, 0.46, 0.10), (376, 138, 0.46, 0.14) };
+
+        /// <summary>
+        /// The chest's shade where it lands on no turned earth: long and low as the chest and of no colour of its own, so it never looks like an
+        /// opening in the ground; on a lily pad (<paramref name="pad"/>) only as the chest is close, so no dark spot lies where the pad's veins meet.
+        /// A pose for a soft shadow <see cref="FlatShadeWidth"/> wide and <see cref="FlatShadeHeight"/> high.
+        /// </summary>
+        public static ChestPose FlatShade(in ChestOpeningLayout l, float t, bool pad)
+        {
+            double lead = pad ? 0.12 : 0.34, near = Smooth((t - (LandAt - lead)) / lead);
+            return near <= 0.0 ? default : new ChestPose(l.X, l.Ground + (2.0 * l.V), Mix(pad ? 0.9 : 0.6, 1.0, near) * l.V, l.V, 0.0, 0.8 * near);
+        }
+
+        public const float FlatShadeWidth = 600f, FlatShadeHeight = 74f;
+
+        /// <summary>The rings on the water round the pad as the chest lands on it.</summary>
+        public static void AddRings(ChestMesh mesh, in ChestOpeningLayout l, float t)
+        {
+            for (int i = 0; i < 2; i++)
+            {
+                double w = (t - LandAt - (0.16 * i)) / 0.9;
+                if (w > 0.0 && w < 1.0)
+                {
+                    double wide = PadWidth * Mix(0.82, 1.45, Out(w)) / ChestOpeningSheet.Ring.Width * l.V;
+                    mesh.Add(ChestOpeningSheet.Ring, new ChestPose(l.X, l.Ground + (6.0 * l.V), wide, wide * PadFlat, 0.0, 0.36 * (1.0 - Smooth(w)) * Smooth(w / 0.12)));
+                }
+            }
+        }
+
         /// <summary>The puffs before the chest.</summary>
         public static void AddDust(ChestMesh mesh, in ChestOpeningLayout l, float t) => AddPuffs(mesh, l, t - LandAt, true);
 
@@ -262,7 +316,7 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// The chest's shade on the ground (the digging sheet's soft shade): under it as it comes down, and where it stands.
+        /// The chest's shade on the garden's turned earth (the digging sheet's soft shade): under it as it comes down, and where it stands.
         /// </summary>
         public static ChestPose Shade(in ChestOpeningLayout l, float t)
         {

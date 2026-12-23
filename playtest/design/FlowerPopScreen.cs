@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
@@ -56,8 +57,11 @@ namespace Bloomlings.Playtest.Design
 
         public FlowerPopReward? PassageReward { get; private set; }
 
-        /// <summary>When the end showed (every stage cleared: the royal chest's reward and Play again).</summary>
+        /// <summary>When the end began (every stage cleared: the last wave in the pond's middle, the last chest off the bar).</summary>
         public float FinalAt { get; private set; } = Never;
+
+        /// <summary>The last chest's opening on the page's clock (the owner's word of 2026-12-23: the chests here need an animation too): it begins with <see cref="FinalAt"/>.</summary>
+        public ChestEnd Chest { get; } = new ChestEnd(ChestPlan.FlowerPop);
 
         /// <summary>When a tap found no can (the can's shake).</summary>
         public float EmptyAt { get; private set; } = Never;
@@ -72,12 +76,11 @@ namespace Bloomlings.Playtest.Design
         internal readonly CachedText CountText = new CachedText("minigame.flowerpop.count");
         internal readonly CachedText CansText = new CachedText("minigame.flowerpop.cans");
         internal readonly CachedText NextText = new CachedText("minigame.flowerpop.next");
-        internal readonly CachedText CoinsText = new CachedText("minigame.flowerpop.coins");
 
         /// <summary>The watering's time on the page's clock (−1 when none plays).</summary>
         public float Playing(float now) => Plan != null && now >= PlayAt && now - PlayAt < FlowerPopLook.ShowSeconds(Plan.EndMs) ? now - PlayAt : -1f;
 
-        /// <summary>The wave's time (−1 when it does not run). The last stage's wave stops in the middle (the end shows over it).</summary>
+        /// <summary>The wave's time (−1 when it does not run). The last stage's passes too, the end beginning as it slows in the middle.</summary>
         public float Passage(float now)
         {
             if (PassageAt == Never)
@@ -90,7 +93,7 @@ namespace Bloomlings.Playtest.Design
             float t = Math.Max(0f, now - PassageAt);
             if (FinalAt != Never)
             {
-                return Math.Min(t, FlowerPopLook.PassageSeconds / 2f);
+                return t < FlowerPopLook.PassageSeconds ? t : -1f;
             }
 
             return t < FlowerPopLook.PassageSeconds + FlowerPopLook.BloomSeconds ? t : -1f;
@@ -126,6 +129,7 @@ namespace Bloomlings.Playtest.Design
             if (PassageAt != Never && FinalAt == Never && Game.Finished && now - PassageAt >= FlowerPopLook.PassageSeconds / 2f)
             {
                 FinalAt = now;
+                Chest.Start(now);
             }
 
             if (PassageAt != Never && FinalAt == Never && now - PassageAt >= FlowerPopLook.PassageSeconds + FlowerPopLook.BloomSeconds)
@@ -247,6 +251,7 @@ namespace Bloomlings.Playtest.Design
             FinalAt = Never;
             PassageAt = Never;
             PassageReward = null;
+            Chest.Reset();
             Plan = null;
             Selected = -1;
             Fill.Shown(0f, _clock);
@@ -338,7 +343,8 @@ namespace Bloomlings.Playtest.Design
     /// chosen flower in his ring with his arrows along its rays; his can with the cans left. A tap chooses a flower, a second
     /// tap waters it: his drop arcs from the can's spout, the flower swells and is gone, his petals fly along its rays cell by
     /// cell, each flower they meet popping in turn. A cleared pond brings his sakura wave from the top down, slowing in the
-    /// middle with the plaque of the next stage (or the chest just won), the next pond's buds opening row by row behind it.
+    /// middle with the plaque of the next stage, the chest just won flying off the bar onto it and opening by itself, the next pond's buds opening
+    /// row by row behind it. The last pond's wave leaves the red chest: off the bar onto a big lily pad, tapped open (<see cref="LastChest"/>).
     /// </summary>
     public static class FlowerPopScreen
     {
@@ -377,6 +383,18 @@ namespace Bloomlings.Playtest.Design
             FlowerPopRegions r = Regions(p);
             var screen = new Box(0f, 0f, p.Width, p.Height);
             p.Hit(screen, () => { });
+            FlowerPopReward? next = s.PassageReward ?? FlowerPopPlanData.Reward(game.Stage), last = FlowerPopPlanData.Reward(FlowerPopPlanData.Stages - 1);
+            if (next != null)
+            {
+                ChestOpeningView.Warm(p, s.Chest.Plan, next.Given.Contents);
+            }
+
+            if (s.Chest.Runs(now) && last != null)
+            {
+                LastChest(p, app, screen, r, s, game, now, last);
+                return;
+            }
+
             Ground(p, screen);
             if (!app.DrawingCovered && s.FinalAt == FlowerPopSession.Never)
             {
@@ -400,10 +418,40 @@ namespace Bloomlings.Playtest.Design
             Top(p, app, r, s, game, now, t);
             Bottom(p, app, r, s, game, now);
             Middle(p, r, s, game, now);
-            if (s.FinalAt != FlowerPopSession.Never)
+            if (t >= 0f && s.PassageReward is FlowerPopReward won && !game.Finished)
             {
-                Final(p, app, r, s, now - s.FinalAt);
+                // Over the bar it leaves: the chest the pond won, onto the wave's plaque, opening there by itself.
+                ChestOpeningView.Fetched(p, s.Chest.Plan, ChestBox(r, s.PassageFrom), Won(r, Math.Min(1f, t / FlowerPopLook.PassageSeconds)).Chest, now - s.PassageAt - FlowerPopLook.ChestAt, FlowerPopLook.ChestGone - FlowerPopLook.ChestAt, won.Given.Contents);
             }
+        }
+
+        /// <summary>
+        /// The page once the last pond is cleared (<see cref="ChestOpening"/>): the last wave passing on down, the can dropping away, and the red
+        /// chest leaping off the bar down onto a big lily pad, where it waits for a tap and opens; "Play again" under it. Its reward was credited
+        /// when the pond was cleared (<see cref="FlowerPopSession.Tap"/>).
+        /// </summary>
+        private static void LastChest(IPainter p, DesignApp app, Box screen, FlowerPopRegions r, FlowerPopSession s, FlowerPopGame game, float now, FlowerPopReward last)
+        {
+            p.Mark("ui.minigame.flowerpop.final");
+            float wave = s.Passage(now);
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, now, screen, r.Safe, ChestBox(r, FlowerPopPlanData.Stages - 1), ChestOpening.SignPlace(r.Pill, p.U(1f)), Ground);
+            Koi(p, r, now);
+            Pads(p, r, s, game, now);
+            if (wave >= 0f)
+            {
+                Wave(p, app, r, s, game, wave);
+            }
+
+            if (ChestOpeningView.PushDrop(p, show, new Box(r.Can.Left, Math.Min(r.Can.Top, r.CanPill.Top), r.CanPill.Right, Math.Max(r.Can.Bottom, r.CanPill.Bottom)), 0f, -6f))
+            {
+                Bottom(p, app, r, s, game, now);
+                ChestOpeningView.PopDrop(p);
+            }
+
+            ChestOpeningView.Taps(p, s.Chest, now, screen);
+            Top(p, app, r, s, game, now, wave);
+            ChestOpeningView.Dim(p, show);
+            ChestOpeningView.Draw(p, show, ChestEnd.Rewards(last.Given), s.Restart);
         }
 
         /// <summary>His pond covering the screen (cut at its edges), the water's colours while it loads.</summary>
@@ -777,8 +825,8 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The sakura wave: its turquoise foam from the top down (his edge, crest and tail colours over a rippling line), his
-        /// petals along it, and in its middle his plaque with the chest the stage just won (and what it gave) or the next stage
-        /// and its nearest chest; on the last stage the royal chest, stopping in the middle for the end.
+        /// petals along it, and in its middle his plaque with the next stage, the chest the stage just won opening on it over what it gives
+        /// (else the next one, shut, beside the words); none on the last stage's.
         /// </summary>
         private static void Wave(IPainter p, DesignApp app, FlowerPopRegions r, FlowerPopSession s, FlowerPopGame game, float t)
         {
@@ -817,78 +865,57 @@ namespace Bloomlings.Playtest.Design
                 p.PopTransform();
             }
 
-            if (s.FinalAt == FlowerPopSession.Never)
+            if (!game.Finished)
             {
-                WavePlaque(p, r, s, game, y);
+                WavePlaque(p, r, s, q);
             }
         }
 
-        /// <summary>His plaque on the wave: the chest the stage won with what it gave, else the next stage with its nearest chest.</summary>
-        private static void WavePlaque(IPainter p, FlowerPopRegions r, FlowerPopSession s, FlowerPopGame game, float y)
+        /// <summary>
+        /// His plaque on the wave with the next stage: under the chest the stage won (<see cref="Won"/>), else beside the next chest on the bar,
+        /// shut.
+        /// </summary>
+        private static void WavePlaque(IPainter p, FlowerPopRegions r, FlowerPopSession s, float q)
         {
             p.Mark("ui.minigame.flowerpop.pill");
-            Box pill = Box.FromCenter(r.Screen.CenterX, y, 600f * r.K, 136f * r.K);
+            string next = s.NextText.For(Math.Min(FlowerPopPlanData.Stages, s.PassageFrom + 2));
+            if (s.PassageReward != null)
+            {
+                Box stand = Won(r, q).Plaque;
+                Slice3(p, Art("pill"), stand);
+                Letters(p, stand.Inset(24f * r.K, 0f), next, 50f * r.K, C.FlowerPopInk);
+                return;
+            }
+
+            Box pill = Box.FromCenter(r.Screen.CenterX, FlowerPopLook.WaveY(q, r.PondMiddle, FlowerPopLook.WaveSpan(r)), 600f * r.K, 136f * r.K);
             Slice3(p, Art("pill"), pill);
-            Box chest = new Box(pill.Left + (24f * r.K), pill.Top - (8f * r.K), pill.Left + (176f * r.K), pill.Bottom + (8f * r.K));
-            p.Mark("ui.minigame.flowerpop.chest");
-            FlowerPopReward? won = s.PassageReward;
-            int next = FlowerPopPlanData.NextChest(game.Finished ? FlowerPopPlanData.Stages : s.PassageFrom + 1);
-            bool royal = won != null ? won.Royal : next >= 0 && FlowerPopPlanData.Reward(next)!.Royal;
-            ChestPicture(p, royal, chest);
-            var text = new Box(chest.Right + (10f * r.K), pill.Top, pill.Right - (24f * r.K), pill.Bottom);
-            if (won != null)
+            float side = 176f * r.K;
+            int chest = FlowerPopPlanData.NextChest(s.PassageFrom + 1);
+            if (chest >= 0)
             {
-                RewardRow(p, r, s, won, text);
+                p.Mark("ui.minigame.flowerpop.chest");
+                ChestOpeningView.Rest(p, Rig(s, chest), Box.FromCenter(pill.Left + (100f * r.K), pill.CenterY - (6f * r.K), side, side));
             }
-            else
-            {
-                Letters(p, text, s.NextText.For(Math.Min(FlowerPopPlanData.Stages, s.PassageFrom + 2)), 54f * r.K, C.FlowerPopInk);
-            }
+
+            Letters(p, new Box(pill.Left + (186f * r.K), pill.Top, pill.Right - (24f * r.K), pill.Bottom), next, 54f * r.K, C.FlowerPopInk);
         }
 
-        /// <summary>A chest's reward in a row: the coins and each booster with its count.</summary>
-        private static void RewardRow(IPainter p, FlowerPopRegions r, FlowerPopSession s, FlowerPopReward reward, Box row)
+        /// <summary>On the wave at its share <paramref name="q"/>: the chest the stage won standing on the plaque under the foam, over pads still empty, its rewards over it on the foam, clear of the flowers and their numbers.</summary>
+        private static (Box Plaque, Box Chest) Won(FlowerPopRegions r, float q)
         {
-            int boosters = Count(reward);
-            float icon = Math.Min(row.Height * 0.62f, row.Width / (3.4f + (1.25f * boosters)));
-            float x = row.Left + (icon * 0.1f);
-            Kit.Petal(p, Box.FromCenter(x + (icon / 2f), row.CenterY, icon, icon));
-            x += icon * 1.05f;
-            float coinsW = icon * 2.1f;
-            Letters(p, new Box(x, row.Top, x + coinsW, row.Bottom), s.CoinsText.For(reward.Coins), Math.Min(44f * r.K, icon * 0.9f), C.FlowerPopInk);
-            x += coinsW + (icon * 0.15f);
-            foreach ((string id, int n) in Boosters(reward))
-            {
-                if (n <= 0)
-                {
-                    continue;
-                }
-
-                Kit.BoosterIcon(p, id, Box.FromCenter(x + (icon / 2f), row.CenterY, icon, icon));
-                x += icon * 1.25f;
-            }
+            Box plaque = Box.FromCenter(r.Screen.CenterX, FlowerPopLook.WaveY(q, r.PondMiddle, FlowerPopLook.WaveSpan(r)) + (322f * r.K), 420f * r.K, 116f * r.K);
+            float side = 310f * r.K;
+            return (plaque, Box.FromCenter(plaque.CenterX, plaque.Top + (34f * r.K) - (side / 2f), side, side));
         }
 
-        private static int Count(FlowerPopReward reward)
-        {
-            int n = 0;
-            foreach ((string _, int c) in Boosters(reward))
-            {
-                n += c > 0 ? 1 : 0;
-            }
+        /// <summary>Stage <paramref name="stage"/>'s chest: the last one's or one on the way, and its box on the bar.</summary>
+        private static ChestRig Rig(FlowerPopSession s, int stage) => stage == FlowerPopPlanData.Stages - 1 ? s.Chest.Plan.Rig : s.Chest.Plan.Small;
 
-            return n;
+        private static Box ChestBox(FlowerPopRegions r, int stage)
+        {
+            float[] at = s_shares ??= FlowerPopLook.CheckpointShares(FlowerPopPlanData.Stages);
+            return r.Chest(FlowerPopLook.ChestPlace(at[stage]), stage == at.Length - 1, FlowerPopLook.ChestScale(at.Count(share => share >= 0f)));
         }
-
-        private static (string Id, int Count)[] Boosters(FlowerPopReward reward) => s_boosters(reward);
-
-        private static readonly Func<FlowerPopReward, (string, int)[]> s_boosters = reward => new[]
-        {
-            ("extra_slot", reward.Boosters.ExtraSlot), ("shuffle", reward.Boosters.Shuffle), ("return", reward.Boosters.Return), ("bloom_burst", reward.Boosters.BloomBurst),
-        };
-
-        /// <summary>His chest or his royal chest fitted in <paramref name="box"/>.</summary>
-        private static void ChestPicture(IPainter p, bool royal, Box box) => Kit.OwnerPicture(p, Art(royal ? "royal" : "chest"), box);
 
         /// <summary>The top: the game's (i) and close round his title plank, his bar with its chests, his plaque.</summary>
         private static void Top(IPainter p, DesignApp app, FlowerPopRegions r, FlowerPopSession s, FlowerPopGame game, float now, float passage)
@@ -922,20 +949,19 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                bool royal = FlowerPopPlanData.Reward(i)!.Royal;
-                float pop = FlowerPop.Pop(s.Fill.SinceReached(at[i], now));
-                Box chest = r.Chest(FlowerPopLook.ChestPlace(at[i]), royal);
+                // Popping as the fill reaches it, away while it opens on the wave, then back open with its check.
+                bool leaves = s.PassageAt != FlowerPopSession.Never && s.PassageFrom == i, final = i == stages - 1;
+                float away = leaves ? now - s.PassageAt - FlowerPopLook.ChestAt : -1f, pop = final ? 1f : FlowerPop.Pop(s.Fill.SinceReached(at[i], now));
+                Box chest = ChestBox(r, i);
                 p.PushTransform(0f, 0f, pop, chest.CenterX, chest.CenterY);
-                ChestPicture(p, royal, chest);
+                ChestOpeningView.OnBar(p, s.Chest, chest, final, done > i && !leaves, now, away, FlowerPopPlanData.Reward(i)!.Given.Contents.Count);
                 p.PopTransform();
-                if (done > i)
-                {
-                    float c = chest.Height * 0.5f;
-                    Kit.CheckBadge(p, chest.Right - (c * 0.3f), chest.Bottom - (c * 0.3f), c);
-                }
             }
 
-            MiniGameStagesCard.TrackHit(p, app, new Box(r.Track.Left, Kit.Touch(p, r.Close).Bottom + r.K, r.Track.Right, r.Pill.Bottom), MiniGameKind.FlowerPop);
+            if (!s.Chest.Runs(now))
+            {
+                MiniGameStagesCard.TrackHit(p, app, new Box(r.Track.Left, Kit.Touch(p, r.Close).Bottom + r.K, r.Track.Right, r.Pill.Bottom), MiniGameKind.FlowerPop);
+            }
 
             // The plaque: the stage of the pond on show (the next one from the wave's middle), his cut, the flower and the count.
             p.Mark("ui.minigame.flowerpop.pill");
@@ -969,9 +995,7 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                var items = new List<RewardCards.Item> { RewardCards.CoinsItem(p, reward.Coins) };
-                items.AddRange(RewardCards.BoosterItems(reward.Boosters));
-                rows.Add(new MiniGameStageRow(i + 1, items));
+                rows.Add(new MiniGameStageRow(i + 1, reward.Given.Contents.Select(given => MiniGameStagesCard.Reward(p, given)).ToArray()));
                 reached += done > i ? 1 : 0;
             }
 
@@ -1053,33 +1077,6 @@ namespace Bloomlings.Playtest.Design
             Letters(p, new Box(r.Safe.Left, r.Can.Top - (64f * r.K), r.Safe.Right, r.Can.Top - (8f * r.K)), PlaytestText.T("minigame.flowerpop.empty"), 38f * r.K, C.TextOnColor);
         }
 
-        /// <summary>The end: the royal chest held in the middle with what it gave, the pond in bloom, and Play again.</summary>
-        private static void Final(IPainter p, DesignApp app, FlowerPopRegions r, FlowerPopSession s, float t)
-        {
-            p.Mark("ui.minigame.flowerpop.final");
-            float alpha = Math.Min(1f, t / 0.4f);
-            p.PushAlpha(alpha * 0.5f);
-            p.FillRect(r.Screen, C.FlowerPopVeil);
-            p.PopAlpha();
-            p.PushAlpha(alpha);
-            float cy = r.PondMiddle;
-            Letters(p, Box.FromCenter(r.Screen.CenterX, cy - (300f * r.K), 780f * r.K, 96f * r.K), PlaytestText.T("minigame.flowerpop.done"), 66f * r.K, C.TextOnColor);
-            float size = 320f * r.K * FlowerPop.Pop(t - 0.1f, 0.7f);
-            Box chest = Box.FromCenter(r.Screen.CenterX, cy - (40f * r.K), size, size * 295f / 349f);
-            ChestPicture(p, true, chest);
-            if (FlowerPopPlanData.Reward(FlowerPopPlanData.Stages - 1) is FlowerPopReward royal)
-            {
-                p.Mark("ui.minigame.flowerpop.pill");
-                Box row = Box.FromCenter(r.Screen.CenterX, cy + (190f * r.K), 640f * r.K, 120f * r.K);
-                Slice3(p, Art("pill"), row);
-                RewardRow(p, r, s, royal, row.Inset(36f * r.K, 0f));
-            }
-
-            var button = Box.FromCenter(r.Screen.CenterX, cy + (380f * r.K), 460f * r.K, 130f * r.K);
-            Kit.PrimaryButton(p, button, PlaytestText.T("minigame.flowerpop.again"), app.DrawingCovered || t < 0.6f ? (Action?)null : s.Restart);
-            p.PopAlpha();
-        }
-
         /// <summary>His title plank with the title in his cream letters in a brown outline.</summary>
         private static void Logo(IPainter p, FlowerPopRegions r, Box box)
         {
@@ -1132,6 +1129,11 @@ namespace Bloomlings.Playtest.Design
             FlowerPopRegions r = Regions(p);
             float u = p.U(1f);
             Box safe = r.Safe;
+            if (app.FlowerPop.Chest.Runs(app.FlowerPop.Clock))
+            {
+                return ChestOpeningView.Guide(p, app.FlowerPop.Chest.Plan, (pp, box) => Logo(pp, r, box), r.Title, ChestBox(r, FlowerPopPlanData.Stages - 1), ChestOpening.SignPlace(r.Pill, u));
+            }
+
             var ex = new Explainer { Logo = (pp, box) => Logo(pp, r, box), LogoBox = r.Title };
 
             var bar = new ExplainItem(PlaytestText.T("minigame.flowerpop.explain.bar")) { CaptionUnits = 44f };
@@ -1175,7 +1177,7 @@ namespace Bloomlings.Playtest.Design
         }
     }
 
-    /// <summary>Flower Pop's small pops (a chest reached, the royal chest coming in).</summary>
+    /// <summary>Flower Pop's small pop (a chest reached).</summary>
     internal static class FlowerPop
     {
         public static float Pop(float t, float seconds = 0.5f)
