@@ -576,9 +576,9 @@ namespace Bloomlings.Playtest.Design
         /// (<paramref name="end"/>'s, <see cref="ChestPlan"/>), and until it is reached its count over its foot
         /// (the owner's word of 2026-12-15, "numbers by the boosters and the coins, ×1, as we do in the game": "×1" a booster,
         /// the coins' amount, a Coin Rush's minutes; none on the chest), with how many more it gives (<see cref="More"/>); <see cref="ProgressBars"/>
-        /// adds the check once it is reached.
+        /// adds the check once it is reached. <paramref name="count"/>: how big its count stands (0 none, 1 whole) where a page's passage shrinks it away itself.
         /// </summary>
-        internal static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached, ChestEnd end)
+        internal static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached, ChestEnd end, float? count = null)
         {
             p.Mark(checkpoint.Chest ? "ui.minigame.chest" : "ui.minigame.checkpoint");
             if (checkpoint.Chest)
@@ -594,10 +594,21 @@ namespace Bloomlings.Playtest.Design
                 // The table's own reward: a booster's icon, or the coin for coins and a Coin Rush (the owner's word of
                 // 2026-12-14: "bring the coins back").
                 SlingshotScreen.RewardIcon(p, checkpoint.Reward, box);
-                if (!reached)
+                float scale = count ?? (reached ? 0f : 1f);
+                if (scale > 0f)
                 {
+                    float x = box.CenterX, y = box.Bottom - (box.Height * CountAt);
+                    if (scale != 1f)
+                    {
+                        p.PushTransform(0f, 0f, scale, x, y);
+                    }
+
                     Count(p, box, CountText(checkpoint.Reward));
                     More(p, box, checkpoint.Reward.All.Count - 1);
+                    if (scale != 1f)
+                    {
+                        p.PopTransform();
+                    }
                 }
             }
         }

@@ -4,13 +4,13 @@ namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
     /// A strip of textured quads (two triangles each, no vertex shared) for what flows in the nectar's passage: a picture laid across the
-    /// page between two edges (<see cref="Across"/>: the surface, its foam, the body under it) or run down it (<see cref="Down"/>: the
-    /// stream). A repeating cell is cut where it comes round, so that it can lie in a sheet with others. Its arrays are made once and
+    /// page between two edges (<see cref="Across"/>: the surface, its foam, the body under it), or over the thrown sheet's points
+    /// (<see cref="Sheet"/>). A repeating cell is cut where it comes round, so that it can lie in a sheet with others. Its arrays are made once and
     /// filled anew each time; positions are screen pixels, the picture's coordinates 0 to 1 across the whole picture.
     /// </summary>
     public sealed class NectarMesh
     {
-        private const int MostQuads = 96;
+        private const int MostQuads = 128;
 
         public NectarMesh()
         {
@@ -61,35 +61,28 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>
-        /// The stream: <paramref name="cell"/>'s width across it at each of its points, its height repeating down it and running with
-        /// <see cref="NectarStream.Run"/>, each point's alpha its own. The cell keeps <paramref name="clear"/> pixels clear at each side,
-        /// outside the stream's edges, so that the triangles' own edges never show.
-        /// </summary>
-        public void Down(NectarCell cell, float width, float height, NectarStream stream, float clear, float unit)
+        /// <summary>The thrown nectar: <paramref name="cell"/> once over the points of <paramref name="sheet"/>, each with its own alpha.</summary>
+        public void Sheet(NectarCell cell, float width, float height, NectarThrow sheet, float unit)
         {
             Quads = 0;
-            float high = cell.Source.Height, grow = cell.Source.Width / (cell.Source.Width - (2f * clear)), u0 = cell.Source.Left / width, u1 = cell.Source.Right / width;
-            for (int i = 0; i + 1 < stream.Count; i++)
+            for (int row = 0; row + 1 < NectarThrow.Rows; row++)
             {
-                float a = (stream.Y[i] - stream.Run) / cell.Scale, b = (stream.Y[i + 1] - stream.Run) / cell.Scale;
-                for (float from = a; from < b - 0.001f && Quads < MostQuads;)
+                for (int lane = 0; lane + 1 < NectarThrow.Lanes; lane++)
                 {
-                    float round = (float)Math.Floor((from + 0.0005f) / high) * high, to = Math.Min(b, round + high);
                     int q = Quads++ * 8;
-                    Row(q, stream, i, (from - a) / (b - a), grow, u0, u1, (cell.Source.Top + from - round) / height, unit);
-                    Row(q + 4, stream, i, (to - a) / (b - a), grow, u0, u1, (cell.Source.Top + to - round) / height, unit);
-                    from = to;
+                    Corner(q, cell, width, height, sheet, row, lane, unit);
+                    Corner(q + 2, cell, width, height, sheet, row, lane + 1, unit);
+                    Corner(q + 4, cell, width, height, sheet, row + 1, lane, unit);
+                    Corner(q + 6, cell, width, height, sheet, row + 1, lane + 1, unit);
                 }
             }
         }
 
-        private void Row(int at, NectarStream s, int i, float k, float grow, float u0, float u1, float v, float unit)
+        private void Corner(int at, NectarCell cell, float width, float height, NectarThrow sheet, int row, int lane, float unit)
         {
-            float x = s.X[i] + ((s.X[i + 1] - s.X[i]) * k), half = (s.Half[i] + ((s.Half[i + 1] - s.Half[i]) * k)) * grow, y = (s.Y[i] + ((s.Y[i + 1] - s.Y[i]) * k)) * unit;
-            Point(at, (x - half) * unit, y, u0, v);
-            Point(at + 2, (x + half) * unit, y, u1, v);
-            Alphas[at / 2] = Alphas[(at / 2) + 1] = (byte)Math.Round(255f * BloomNectarPassage.Clamp(s.Alpha[i] + ((s.Alpha[i + 1] - s.Alpha[i]) * k)));
+            int i = (row * NectarThrow.Lanes) + lane;
+            Point(at, sheet.X[i] * unit, sheet.Y[i] * unit, (cell.Source.Left + (cell.Source.Width * lane / (NectarThrow.Lanes - 1f))) / width, (cell.Source.Top + (cell.Source.Height * sheet.Along[row])) / height);
+            Alphas[at / 2] = (byte)Math.Round(255f * BloomNectarPassage.Clamp(sheet.Alpha[i]));
         }
 
         private void Point(int at, float x, float y, float u, float v)

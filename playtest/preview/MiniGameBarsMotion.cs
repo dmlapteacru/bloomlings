@@ -393,7 +393,7 @@ namespace Bloomlings.Playtest.Preview
             Mix(turned);
             Mix(secret);
             // The passage to the second recipe, its bar scrolling on (Mix has filmed its first second).
-            Film(BloomNectarPassage.Seconds - 0.3f);
+            Film(nectar.Moments.Ends - 0.3f);
 
             // Droplet Drop: two drops, their points counted on the bar and the number going down.
             Open(app.OpenDroplet);
