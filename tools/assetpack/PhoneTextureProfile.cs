@@ -27,7 +27,7 @@ public static class PhoneTextureProfile
             "Assets/decor/garden-dig.png" or "Assets/decor/garden-gems.png" => int.MaxValue,
             // The mini-games' last chests and their opening (ChestSproutSheet, ChestPurpleSheet, ChestRedSheet, ChestOpeningSheet): cells in their own pixels too.
             "Assets/decor/chest-sprout.png" or "Assets/decor/chest-purple.png" or "Assets/decor/chest-red.png" or "Assets/decor/chest-opening.png" => int.MaxValue,
-            "Assets/decor/garden-passage.png" or "Assets/decor/garden-passage-ring.png" or "Assets/decor/garden-passage-earth.jpg" => int.MaxValue,
+            "Assets/decor/garden-passage.png" or "Assets/decor/garden-passage-edges.png" or "Assets/decor/garden-passage-earth.jpg" => int.MaxValue,
             // Bloom's Nectar's passage's pictures: the same (BloomNectarPassageSheet).
             "Assets/decor/nectar-passage.png" or "Assets/decor/nectar-passage-sign.png" or "Assets/decor/nectar-passage-body.jpg" => int.MaxValue,
             // Droplet Drop's passage: the sheet's cells are read in their own pixels (DropletPassageSheet), the misted glass and the leaf are at their size already.

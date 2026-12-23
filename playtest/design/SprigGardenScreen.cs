@@ -131,10 +131,12 @@ namespace Bloomlings.Playtest.Design
             Reset(now);
         }
 
-        /// <summary>Starts over from the first garden (after the last).</summary>
+        /// <summary>Starts over from the first garden (after the last), with the shovels left of the round before: they were won on levels.</summary>
         public void Restart(float now)
         {
+            int left = Game.Shovels;
             Game = new SprigGardenGame();
+            Game.AddShovels(left - SprigGardenGame.StartShovels);
             EndPassage();
             Reset(now);
         }
@@ -160,7 +162,7 @@ namespace Bloomlings.Playtest.Design
     /// (each checked once found), the beds in the owner's wooden frame (the owner's soil tiles; the trowel digs a tapped one,
     /// <c>SprigGardenBeds.cs</c>, a gem's block hops out where a shape lies, a found shape glows), and the shovel at the bottom with its count and
     /// its "+" (no bomb and no radar: the owner's word of 2026-12-15). A tap on a bed digs it for one shovel. The garden
-    /// done, the passage plays (<c>SprigGardenPassage.cs</c>, the owner's word of 2026-12-23): the earth shuts over the page, a sign shows
+    /// done, the passage plays (<c>SprigGardenPassage.cs</c>, the owner's word of 2026-12-23): earth slides down over the page, a sign shows
     /// the next garden and its reward, and the trowel digs that garden out; after the last garden the chest at the bar's end opens
     /// (<c>SprigGardenChest.cs</c>, the owner's word of that day). Rewards are shown, not credited.
     /// </summary>
@@ -183,7 +185,7 @@ namespace Bloomlings.Playtest.Design
             SprigGardenSession s = app.Garden;
             SprigGardenGame game = s.Game;
             s.Sync(app.Now);
-            s.Pass(app.Now);
+            s.Pass(app.Now, app.DrawingCovered);
             s.Sounds(app.Now, app.Sound.Play);
             p.Mark("ui.minigame.garden");
             Box screen = new Box(0f, 0f, p.Width, p.Height);
@@ -207,37 +209,54 @@ namespace Bloomlings.Playtest.Design
 
             p.Hit(screen, () => { });
 
-            // The passage between two gardens (SprigGardenPassage): the beds, the shovel and the bar take no taps until the next
-            // garden's beds are clear, the header's buttons do all the time; under the shut earth only the header is drawn.
+            // The passage between two gardens (SprigGardenPassage) lies over the page; where its earth does nothing of the page is drawn: only what is
+            // still under the slide's foot, and what shows in the trench. Under all of it only the header's buttons work.
             AskForPassage(p, s, safe, app.Now);
             float passage = s.Passage(app.Now);
-            bool waits = passage >= 0f && passage < SprigGardenPassage.TapsAt;
             if (passage >= 0f && SprigGardenPassage.Shut(passage))
             {
                 Header(p, app, r);
-                Passage(p, s, safe, passage, app.Now);
-                return;
+                AskForPage(p, app);
             }
-
-            // Where the earth lies over the page nothing of it is drawn: only what shows through the hole.
-            Box? hole = passage >= 0f ? SprigGardenPassage.Hole(Show(p, s, safe).Scene, passage) : null;
-            if (hole is Box h)
+            else if (passage >= 0f && SprigGardenPassage.Seen(Show(p, s, safe).Scene, passage) is Box seen)
             {
                 float u = p.U(1f);
-                Box seen = SprigGardenPassage.Opening(h);
                 p.PushClip(new Box(seen.Left * u, seen.Top * u, seen.Right * u, seen.Bottom * u));
+                Page(p, app);
+                p.PopClip();
+            }
+            else
+            {
+                Page(p, app);
             }
 
-            // The page under the opening earth settles from a little larger; its header, still under the earth then, keeps its place.
-            float settle = SprigGardenPassage.PageScale(passage);
+            if (passage >= 0f)
+            {
+                Passage(p, s, safe, passage, app.Now);
+            }
+        }
+
+        /// <summary>
+        /// The page itself with the garden on. In a passage the beds, the shovel and the bar take no taps until the next garden's beds are clear, the
+        /// header's buttons do all the time; the page under the opening earth settles from a little larger.
+        /// </summary>
+        private static void Page(IPainter p, DesignApp app)
+        {
+            SprigGardenSession s = app.Garden;
+            SprigGardenGame game = s.Game;
+            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+            SprigGardenRegions r = SprigGardenLook.Page(safe, p.U(1f), game.Width, game.Height, game.FitColumns, game.FitRows);
+            float passage = s.Passage(app.Now), settle = SprigGardenPassage.PageScale(passage);
+            bool waits = passage >= 0f && passage < SprigGardenPassage.TapsAt;
+            // Its header, still under the earth as it settles, keeps its place.
             p.PushTransform(0f, 0f, settle, r.Board.CenterX, r.Board.CenterY);
-            Backdrop(p, screen);
+            Backdrop(p, new Box(0f, 0f, p.Width, p.Height));
             p.PopTransform();
             Header(p, app, r);
             p.PushTransform(0f, 0f, settle, r.Board.CenterX, r.Board.CenterY);
             Progress(p, r, s, app.Now);
-            // The bar takes no tap from the last dig on either: its popup would hide the passage, which waits for the last gem.
-            if (!waits && s.PassageAt <= app.Now)
+            // The bar takes no tap from a garden's last dig on: its popup would hide the passage, or the last chest, which wait for the last gem.
+            if (!waits && !game.StageCleared && s.PassageAt <= app.Now)
             {
                 MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Garden);
             }
@@ -259,16 +278,6 @@ namespace Bloomlings.Playtest.Design
                 Box line = new Box(safe.Left, r.Shovel.Top - p.U(66f), safe.Right, r.Shovel.Top - p.U(10f));
                 p.Mark("font.shop");
                 p.Text(PlaytestText.T("minigame.garden.empty"), line.CenterX, line.CenterY, NavigationSkin.Balance, C.TextOnColor, line.Width * 0.9f, p.U(40f) / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
-            }
-
-            if (hole != null)
-            {
-                p.PopClip();
-            }
-
-            if (passage >= 0f)
-            {
-                Passage(p, s, safe, passage, app.Now);
             }
         }
 
@@ -319,7 +328,14 @@ namespace Bloomlings.Playtest.Design
             RewardCards.Warm(p, bar);
             ProgressBarState state = BarState(s, now);
             p.Mark("ui.minigame.garden.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.garden.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest));
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.garden.progress", (pp, k, box) =>
+            {
+                // While the garden's rewards fly into its checkpoint it answers each: a bump, "+N" one less, and with the last its count shrinks into the check.
+                float t = k == s.PassageFrom && k == s.Game.Stage && s.PassageAt >= 0f ? now - s.PassageAt : -1f;
+                float bump = t < 0f ? 1f : SprigGardenPassage.Bump(t, s.WonRewards);
+                SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], Box.FromCenter(box.CenterX, box.CenterY, box.Width * bump, box.Height * bump), k < state.Reached, s.Chest,
+                    t < 0f ? 0 : SprigGardenPassage.Landed(t, s.WonRewards), t < 0f ? -1f : SprigGardenPassage.CountLeft(t, s.WonRewards));
+            });
         }
 
         /// <summary>What the bar shows at <paramref name="now"/>, in the passage too: the plaque, the fill, the last checkpoint reached with its pop and its check.</summary>
@@ -332,7 +348,8 @@ namespace Bloomlings.Playtest.Design
             float passage = s.Passage(now), filled = s.Fill.Shown(stage + found, now);
             (float wide, float tall, bool turned) = SprigGardenPassage.StageTurn(passage);
             float last = s.LastReward(now);
-            bool left = stage == s.PassageFrom, landed = passage >= 0f && last >= SprigGardenPassage.LandAt;
+            // (Under a popup the passage waits with all the shapes in: nothing is reached yet.)
+            bool left = stage == s.PassageFrom, landed = passage >= 0f && last >= SprigGardenPassage.LandAt, waiting = left && now < s.PassageAt;
             return s.Chest.OnBar(new ProgressBarState
             {
                 Track = bar.Track,
@@ -342,7 +359,7 @@ namespace Bloomlings.Playtest.Design
                 Text = SlingshotPhysicsScreen.StageText(passage >= 0f && !left && !turned ? stage - 1 : stage, bar.Count),
                 TextScaleX = wide,
                 TextScaleY = tall,
-                Progress = passage < 0f || !left ? filled : landed ? Math.Max(filled, stage + 1f) : Math.Min(filled, stage + 0.999f),
+                Progress = waiting ? Math.Min(filled, stage + 0.999f) : passage < 0f || !left ? filled : landed ? Math.Max(filled, stage + 1f) : Math.Min(filled, stage + 0.999f),
                 Offset = bar.Offset(stage, now - s.StageAt),
                 SinceReached = passage >= 0f && left ? (landed ? last - SprigGardenPassage.LandAt : -1f) : game.StageCleared && now >= s.ClearedAt ? s.Fill.SinceReached(stage + 1, now) : -1f,
                 CheckScale = left && landed ? SprigGardenPassage.Check(last) : 1f,

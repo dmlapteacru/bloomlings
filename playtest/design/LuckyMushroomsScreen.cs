@@ -150,7 +150,10 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Starts over (the prototype's).</summary>
         public void Restart()
         {
+            // The baskets left stay: they were won on levels.
+            int left = Game.Baskets;
             Game = new LuckyMushroomsGame();
+            Game.AddBaskets(Math.Max(0, left - LuckyMushroomsGame.StartBaskets));
             LostAt = SavedAt = NudgeAt = EmptyAt = PassageAt = -1f;
             PassageFrom = null;
             Fresh();

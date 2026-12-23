@@ -150,11 +150,11 @@ namespace Bloomlings.Client.UI.Design
 
             /// <summary>
             /// The passage between Sprig's gardens (the owner's word of 2026-12-23, <see cref="SprigGardenPassage"/>): the shapes to find
-            /// carved in the sign's plank (the shade in the hollow, its floor, the light on its lower edge), and the plain earth while its
+            /// carved in the sign's plank (the shade in the hollow, its cream floor, the light on its lower edge), and the plain earth while its
             /// pictures are missing: <c>minigame.garden.carve*</c>, <c>minigame.garden.earth</c>.
             /// </summary>
             public static readonly Rgba GardenCarveDeep = Rgba.FromHex("#5C260D");
-            public static readonly Rgba GardenCarve = Rgba.FromHex("#803D1A");
+            public static readonly Rgba GardenCarve = Rgba.FromHex("#FFE9C6");
             public static readonly Rgba GardenCarveLight = Rgba.FromHex("#FFC778");
             public static readonly Rgba GardenEarth = Rgba.FromHex("#CC6B2E");
 

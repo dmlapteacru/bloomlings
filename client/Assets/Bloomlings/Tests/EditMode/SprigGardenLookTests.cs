@@ -222,7 +222,7 @@ namespace Bloomlings.Client.Tests
                 (OwnerPictures.GardenDig, OwnerPictures.GardenDig + ".png"),
                 (OwnerPictures.GardenGems, OwnerPictures.GardenGems + ".png"),
                 (OwnerPictures.GardenPassageEarthFile, OwnerPictures.GardenPassageEarthFile),
-                (OwnerPictures.GardenPassageRing, OwnerPictures.GardenPassageRing + ".png"),
+                (OwnerPictures.GardenPassageEdges, OwnerPictures.GardenPassageEdges + ".png"),
                 (OwnerPictures.GardenPassage, OwnerPictures.GardenPassage + ".png"),
             })
             {
