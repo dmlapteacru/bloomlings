@@ -26,18 +26,9 @@ namespace Bloomlings.Playtest.Design
 
         public int PassageFrom { get; private set; } = -1;
 
-        /// <summary>
-        /// Each milestone's rewards, a list a milestone (the owner's word of 2026-12-23: the rewards and how many a stage gives can be
-        /// changed freely; 1 to <see cref="RewardRow.Most"/>): today the one its checkpoint shows. Read through <see cref="RewardsOf"/> alone.
-        /// </summary>
-        public IReadOnlyList<IReadOnlyList<SlingshotStage>>? Rewards { get; set; }
-
-        /// <summary>The rewards milestone <paramref name="k"/> gives: what leaps out of the pot once it is reached, and what the window before it shows.</summary>
-        public IReadOnlyList<SlingshotStage> RewardsOf(int k)
-        {
-            Rewards ??= Checkpoints.All.Select(c => (IReadOnlyList<SlingshotStage>)new[] { c.Reward }).ToArray();
-            return Rewards[Math.Max(0, Math.Min(Rewards.Count - 1, k))];
-        }
+        /// <summary>The rewards milestone <paramref name="k"/> gives: what leaps out of the pot once it is reached, and what the window before it shows
+        /// (the owner's word of 2026-12-23: rewards and how many a stage gives can be changed freely, 1 to <see cref="RewardRow.Most"/>): its checkpoint's.</summary>
+        public IReadOnlyList<SlingshotStage> RewardsOf(int k) => Checkpoints.Next(k).Reward.All;
 
         /// <summary>What the drop writes in the passage out of milestone <paramref name="from"/>: the next stage.</summary>
         public static string PassageWords(int from) => PlaytestText.F("minigame.droplet.written", from + 2);
@@ -176,9 +167,6 @@ namespace Bloomlings.Playtest.Design
 
         public static readonly string PassageLeaf = PainterBase.DecorPrefix + OwnerPictures.DropletPassageLeaf;
 
-        /// <summary>The closed chest a next reward shows: Treasure Trail's purple one.</summary>
-        private static readonly string ClosedChest = PainterBase.DecorPrefix + OwnerPictures.TreasureChest(TreasureChestTier.Medium, open: false);
-
         /// <summary>The passage's lettering: the game's titles, a little heavier.</summary>
         private static readonly TextLook PassageLetters = NavigationSkin.TitleLetters with { OutlineEm = 0.080f, ExtrudeEm = 0.05f };
 
@@ -310,10 +298,7 @@ namespace Bloomlings.Playtest.Design
             {
                 foreach (SlingshotStage reward in s.RewardsOf(k))
                 {
-                    if (reward.Reward != SlingshotRewardKind.Chest || !p.HasSprite(ClosedChest))
-                    {
-                        SlingshotScreen.RewardIcon(p, reward, new Box(0f, 0f, p.U(200f), p.U(200f)));
-                    }
+                    RewardPicture(p, reward, new Box(0f, 0f, p.U(200f), p.U(200f)));
                 }
             }
         }
@@ -462,11 +447,7 @@ namespace Bloomlings.Playtest.Design
                 p.PushRotate(next.Turn, next.X, next.Y);
                 float side = next.Side * next.Scale;
                 Box box = Box.FromCenter(next.X, next.Y, side, side);
-                if (show.Next[i].Reward != SlingshotRewardKind.Chest || !Kit.OwnerPicture(p, ClosedChest, box))
-                {
-                    SlingshotScreen.RewardIcon(p, show.Next[i], box);
-                }
-
+                RewardPicture(p, show.Next[i], box);
                 p.PopTransform();
                 RewardPlace slot = scene.Slots[i];
                 Say(p, show.NextCounts[i], OfferLook.CountType, next.X, next.Y + ((slot.Count.CenterY - slot.Icon.CenterY) * next.Scale), slot.Count.Height, next.Count, slot.Count.Width);
@@ -507,7 +488,7 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 p.PushSquash(won.Wide, won.Tall, won.X, won.Y);
-                SlingshotScreen.RewardIcon(p, reward, Box.FromCenter(won.X, won.Y, won.Side, won.Side));
+                RewardPicture(p, reward, Box.FromCenter(won.X, won.Y, won.Side, won.Side));
                 p.PopTransform();
                 if (inside)
                 {
@@ -515,6 +496,19 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 Say(p, show.WonCounts[i], OfferLook.CountType, won.X, won.Y + (won.Side * 0.43f), won.Side * 0.42f, won.Count, won.Side * 1.25f);
+            }
+        }
+
+        /// <summary>A reward as the bar's checkpoint shows it: its icon, or the bar's own chest, shut.</summary>
+        private static void RewardPicture(IPainter p, SlingshotStage reward, Box box)
+        {
+            if (reward.Reward == SlingshotRewardKind.Chest)
+            {
+                ChestOpeningView.Rest(p, ChestPlan.Droplet.Rig, box);
+            }
+            else
+            {
+                SlingshotScreen.RewardIcon(p, reward, box);
             }
         }
 
@@ -538,7 +532,7 @@ namespace Bloomlings.Playtest.Design
             for (int i = 0; i < show.Next.Count; i++)
             {
                 RewardPlace slot = scene.Slots[i];
-                SlingshotScreen.RewardIcon(p, show.Next[i], slot.Icon);
+                RewardPicture(p, show.Next[i], slot.Icon);
                 Say(p, show.NextCounts[i], OfferLook.CountType, slot.Count.CenterX, slot.Count.CenterY, slot.Count.Height, 1f, slot.Count.Width);
             }
 

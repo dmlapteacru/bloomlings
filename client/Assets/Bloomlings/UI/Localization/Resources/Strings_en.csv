@@ -649,8 +649,11 @@ minigame.count,× {0}
 minigame.reward.coins,{0}
 minigame.reward.booster,× {0}
 minigame.reward.coin_rush,Coin Rush {0} min
-minigame.reward.chest,{0} + boosters
+minigame.reward.more,+{0}
+minigame.reward.and_more,{0} +{1}
 minigame.prototype_note,"Prototype: rewards are shown, not credited"
+minigame.tap_open,Tap to open
+minigame.explain.chest,"Every *stage* done:|the ^chest^ is yours"
 minigame.slingshot_physics.title,Twig's Slingshot+
 minigame.slingshot_physics.combo,Combo ×{0}!
 minigame.slingshot_physics.acorns,{0}
@@ -659,12 +662,11 @@ minigame.garden.bubble,Garden
 minigame.garden.find,Find:
 minigame.garden.count,{0}
 minigame.garden.empty,"No shovels left: win levels to get more"
-minigame.garden.cleared,Garden cleared!
+minigame.garden.number,Garden {0}
 minigame.garden.all_done,All gardens done!
-minigame.garden.next,Next garden
+minigame.next_reward,Next reward
 minigame.garden.explain.find,"Dig up these *shapes*|for ^rewards^"
 minigame.garden.explain.dig,"Tap a *bed* to dig it:|one ^shovel^ each"
-minigame.next_reward,Next reward
 minigame.nectar.title,Bloom's Nectar
 minigame.nectar.bubble,Nectar
 minigame.nectar.guess,Guess the nectar recipe!

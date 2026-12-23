@@ -53,7 +53,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         {
             new ButterflyMeadow(4, 1, 11u, Reward(SlingshotRewardKind.Coins, 50)),
             new ButterflyMeadow(6, 2, 23u, Reward(SlingshotRewardKind.Booster, 1, "shuffle")),
-            new ButterflyMeadow(8, 3, 37u, Reward(SlingshotRewardKind.Chest, 300)),
+            new ButterflyMeadow(8, 3, 37u, Reward(SlingshotRewardKind.Chest, 300).And(Reward(SlingshotRewardKind.Booster, 1, "shuffle"), Reward(SlingshotRewardKind.Booster, 1, "extra_slot"))),
         };
 
         /// <summary>The rewards of the meadows, in order (the progress bar's checkpoints).</summary>

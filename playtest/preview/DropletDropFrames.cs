@@ -128,7 +128,7 @@ namespace Bloomlings.Playtest.Preview
                 DropletDropSession s = app.Droplet;
                 DropletDropRegions r = DropletDropScreen.Regions(p);
                 PastMilestone(app, p, 0);
-                Expect(!s.CardDue(app.Now) && Shows(p, SlingshotPhysicsScreen.StageText(1, DropletBoard.Milestones.Count)), "no card, Stage 2/6");
+                Expect(!s.Chest.Runs(app.Now) && Shows(p, SlingshotPhysicsScreen.StageText(1, DropletBoard.Milestones.Count)), "no card, Stage 2/6");
                 Expect(Shows(p, PlaytestText.F("minigame.droplet.left", DropletBoard.Milestones[1] - s.Game.Points)), "the points left to the second milestone");
                 Expect(p.Texts.Count(t => t.Text == SlingshotPhysicsScreen.CountText(DropletBoard.Rewards[0])) == 1 && Shows(p, SlingshotPhysicsScreen.CountText(DropletBoard.Rewards[1])), "the first checkpoint reached (its count gone, a pot's 50 stays), the second waits");
                 int before = s.Game.Runs.Count;

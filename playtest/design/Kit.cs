@@ -366,9 +366,10 @@ namespace Bloomlings.Playtest.Design
         /// raised on its wooden plate (<see cref="RaisedButton"/>, FR-045) with a volumetric white label outlined in dark green (FR-009, FR-012). Pressed, the face
         /// sinks into its lip and darkens. <paramref name="decorate"/> adds the leaves and flower,
         /// <paramref name="playArrow"/> the ▶ as tall as the letters, and <paramref name="breathe"/> the idle breath of
-        /// the one waiting button (FR-019). <paramref name="set"/> picks another color (<see cref="GardenLook.Orange"/>).
+        /// the one waiting button (FR-019). <paramref name="set"/> picks another color (<see cref="GardenLook.Orange"/>);
+        /// <paramref name="lift"/> raises the label by that share of the face's height.
         /// </summary>
-        public static void PrimaryButton(IPainter p, Box box, string label, Action? action, TypeStyle? style = null, string? iconId = null, bool decorate = false, bool playArrow = false, bool breathe = false, ColorSet? set = null, bool hero=false, string? heroArt=null, TextLook? letters=null)
+        public static void PrimaryButton(IPainter p, Box box, string label, Action? action, TypeStyle? style = null, string? iconId = null, bool decorate = false, bool playArrow = false, bool breathe = false, ColorSet? set = null, bool hero=false, string? heroArt=null, TextLook? letters=null, float lift=0f)
         {
             p.Mark("ui.button.primary");
             bool enabled = action != null;
@@ -427,7 +428,7 @@ namespace Bloomlings.Playtest.Design
             }
             else
             {
-                float cy = f.CenterY - (hero && illustrated && letters == null ? f.Height * PrimaryActionDesign.PlayTextLift : 0f);
+                float cy = f.CenterY - (f.Height * (hero && illustrated && letters == null ? PrimaryActionDesign.PlayTextLift : lift));
                 if(hero&&illustrated&&letters==null&&PrimaryActionDesign.PlayUnder!=null)p.Text(label, f.CenterX, cy, s, C.TextOnColor, f.Width - (side * 2f), look: PrimaryActionDesign.PlayUnder);
                 p.Text(label, f.CenterX, cy, s, C.TextOnColor, f.Width - (side * 2f), look: look);
             }

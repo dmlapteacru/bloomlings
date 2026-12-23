@@ -73,7 +73,7 @@ namespace Bloomlings.Playtest.Preview
                 return app;
             }
 
-            static SlingshotStage Made(SlingshotRewardKind kind, int amount, string? booster = null) => new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), kind, amount, booster);
+            static SlingshotStage Made(SlingshotRewardKind kind, int amount, string? booster = null) => SlingshotStage.Of(kind, amount, booster);
             static bool Takes(SkiaPainter p, Box box) => p.Hits.Any(h => Math.Abs(h.Box.CenterX - box.CenterX) < 1f && Math.Abs(h.Box.CenterY - box.CenterY) < 1f);
             static int Of(SkiaPainter p, SlingshotStage reward) => p.Texts.Count(t => t.Text == SlingshotPhysicsScreen.CountText(reward));
             static Box BarHit(DropletDropRegions r) => new Box(r.Bar.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Bar.Right, r.Bar.Bottom);
@@ -164,7 +164,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 DropletDropSession s = app.Droplet;
                 SlingshotStage coins = Made(SlingshotRewardKind.Coins, 1000), shuffle = Made(SlingshotRewardKind.Booster, 10, "shuffle"), rush = Made(SlingshotRewardKind.CoinRush, 120), slot = Made(SlingshotRewardKind.Booster, 3, "extra_slot"), burst = Made(SlingshotRewardKind.Booster, 1, "bloom_burst"), chest = Made(SlingshotRewardKind.Chest, 1);
-                s.Rewards = new[] { new[] { Made(SlingshotRewardKind.Coins, 60), Made(SlingshotRewardKind.Booster, 2, "return"), chest }, new[] { coins, shuffle, rush, slot, burst }, new[] { chest, coins }, new[] { coins }, new[] { rush, slot, burst, chest }, new[] { chest } };
+                s.Checkpoints = new SlingshotPhysicsCheckpoints(new[] { Made(SlingshotRewardKind.Coins, 60).And(Made(SlingshotRewardKind.Booster, 2, "return"), chest), coins.And(shuffle, rush, slot, burst), chest, coins, rush.And(slot, burst, chest), chest });
                 BringMilestone(app, p, 0);
                 DropletPassageTimes at = s.PassageTimes(0);
                 ToDropletPassage(app, p, at.First - 0.04f);
@@ -192,8 +192,7 @@ namespace Bloomlings.Playtest.Preview
                 p.Slots.Clear();
                 p.DrawnSprites.Clear();
                 ToDropletPassage(app, p, s.PassageTimes(4).Written + 0.45f);
-                string chest = PainterBase.DecorPrefix + OwnerPictures.TreasureChest(TreasureChestTier.Medium, open: false);
-                Expect(p.DrawnSprites.Contains(chest) == p.HasSprite(chest) && Shows(p, PlaytestText.T("minigame.next_reward")), "the closed chest when the build carries it");
+                Expect(p.DrawnSprites.Contains(ChestOpeningView.Purple) == p.HasSprite(ChestOpeningView.Purple) && Shows(p, PlaytestText.T("minigame.next_reward")), "the closed chest when the build carries it");
                 using SKImage frame = p.Snapshot();
                 using SKBitmap picture = SKBitmap.FromImage(frame);
                 ToDropletPassage(app, p, s.PassageTimes(4).Seconds + 0.1f);
@@ -206,7 +205,7 @@ namespace Bloomlings.Playtest.Preview
 
                 s.Sync(app.Now);
                 Run(app, p, DropletDropLook.CreditedAfter + 0.5f);
-                Expect(s.Passage(app.Now) < 0f && s.PassageFrom == 4 && s.Acknowledged == 5 && s.ReachedOnBar(app.Now), "no passage after the last milestone: its chest");
+                Expect(s.Passage(app.Now) < 0f && s.PassageFrom == 4 && s.Acknowledged == 5 && s.Chest.Runs(app.Now), "no passage after the last milestone: its chest opens");
                 p.Canvas.DrawBitmap(picture, 0f, 0f);
             });
 
@@ -267,7 +266,7 @@ namespace Bloomlings.Playtest.Preview
 
                 Expect(other.Acknowledged == 3 && heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Tap, SoundCue.Clear, SoundCue.Clear }), "the landing, the drop on the glass, the window, its last drop");
 
-                // So many drops in the air that they bring all the rest: a passage each, in order, and the last milestone's card only after them.
+                // So many drops in the air that they bring all the rest: a passage each, in order, and the last chest's show only after them.
                 while (other.Game.Points < DropletBoard.Milestones[5])
                 {
                     other.Game.AddDrops(1);
@@ -286,11 +285,12 @@ namespace Bloomlings.Playtest.Preview
                         left.Add(other.PassageFrom);
                     }
 
-                    early |= other.CardDue(now) && other.Passage(now) >= 0f;
-                    over = other.CardDue(now) ? now : -1f;
+                    other.Sync(now);
+                    early |= other.Chest.Runs(now) && other.Passage(now) >= 0f;
+                    over = other.Chest.Runs(now) ? other.Chest.Since(now) : -1f;
                 }
 
-                Expect(left.SequenceEqual(new[] { 3, 4 }) && !early && over > 0f && other.Acknowledged == 5, "two passages, then the last milestone's card, never over the glass");
+                Expect(left.SequenceEqual(new[] { 3, 4 }) && !early && over >= 0f && over < 0.1f && other.Acknowledged == 5, "two passages, then the last chest's show from its beginning, never over the glass");
             });
         }
 
@@ -329,9 +329,9 @@ namespace Bloomlings.Playtest.Preview
             DropletDropSession s = app.Droplet;
             if (rewards > 0)
             {
-                SlingshotStage[] some = new[] { (SlingshotRewardKind.Coins, 1000, (string?)null), (SlingshotRewardKind.Booster, 10, "shuffle"), (SlingshotRewardKind.CoinRush, 120, null), (SlingshotRewardKind.Booster, 3, "extra_slot"), (SlingshotRewardKind.Chest, 1, null) }
-                    .Take(rewards).Select(r => new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), r.Item1, r.Item2, r.Item3)).ToArray();
-                s.Rewards = DropletBoard.Milestones.Select(_ => (IReadOnlyList<SlingshotStage>)some).ToArray();
+                SlingshotStage chest = SlingshotStage.Of(SlingshotRewardKind.Chest, 300), some = SlingshotStage.Of(SlingshotRewardKind.Coins, 1000)
+                    .And(new[] { SlingshotStage.Of(SlingshotRewardKind.Booster, 10, "shuffle"), SlingshotStage.Of(SlingshotRewardKind.CoinRush, 120), SlingshotStage.Of(SlingshotRewardKind.Booster, 3, "extra_slot"), chest }.Take(rewards - 1).ToArray());
+                s.Checkpoints = new SlingshotPhysicsCheckpoints(DropletBoard.Milestones.Select((_, k) => k + 1 < DropletBoard.Milestones.Count ? some : chest).ToArray());
             }
 
             for (int k = 0; k < milestone - 1; k++)
