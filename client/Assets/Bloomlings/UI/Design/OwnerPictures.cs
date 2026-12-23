@@ -210,6 +210,14 @@ namespace Bloomlings.Client.UI.Design
         public const string ChestOpening = "chest-opening";
 
         /// <summary>
+        /// The passage between the gardens (the owner's word of 2026-12-23, "a custom passage made for this mini-game", the first of three
+        /// shown; <see cref="SprigGardenPassage"/>), cut and painted from his own pictures by <c>tools/sprig-garden/passage_sheets.py</c>:
+        /// the face of the earth that covers the page, the lip of earth round the hole in it, and the sheet with the sign, the trowel, the
+        /// clods and the rest (its cells <c>SprigGardenPassageSheet</c>); plain earth stands in.
+        /// </summary>
+        public const string GardenPassageEarthFile = "garden-passage-earth.jpg", GardenPassageRing = "garden-passage-ring", GardenPassage = "garden-passage";
+
+        /// <summary>
         /// The garden's cards (the shovel's and the shapes' in the "Find:" panel): the offers' orange frame without the leaves and
         /// the flower at its bottom corners (the owner's word of 2026-12-15, "remove the little flower from the plate"), rebuilt
         /// from the frame's own bars by <c>tools/sprig-garden/prepare_garden.py</c>; the offers' frame stands in while it is missing.
@@ -894,6 +902,9 @@ namespace Bloomlings.Client.UI.Design
             GardenGems => "ui.minigame.garden.gem",
             ChestSprout or ChestPurple or ChestRed => "ui.minigame.chest_opening.chest",
             ChestOpening => "ui.minigame.chest_opening",
+            GardenPassageEarthFile => "ui.minigame.garden.passage",
+            GardenPassageRing => "ui.minigame.garden.passage",
+            GardenPassage => "ui.minigame.garden.passage",
             GardenCard => "ui.minigame.garden.card",
             NectarBackground => "ui.minigame.nectar.ground",
             NectarLogo => "ui.minigame.nectar.logo",

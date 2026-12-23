@@ -366,6 +366,14 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public float Past { get; set; }
 
+        /// <summary>How big the check on the last checkpoint reached is, 1 its own size: a screen that pops it in says so here.</summary>
+        public float CheckScale { get; set; } = 1f;
+
+        /// <summary>The plaque's words across and down about their middle, 1 as they stand: a screen that turns them over to the next stage says so here.</summary>
+        public float TextScaleX { get; set; } = 1f;
+
+        public float TextScaleY { get; set; } = 1f;
+
         /// <summary>The checkpoints reached (<see cref="Progress"/>'s whole part).</summary>
         public int Reached => (int)Math.Floor(Progress + 1e-4f);
     }

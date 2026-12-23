@@ -1837,7 +1837,7 @@ namespace Bloomlings.Playtest.Droid
                         Android.Util.Log.Warn("Bloomlings", SpriteResource(name) + " is not in the APK; drawing the stand-in");
                     }
                     else if (name.StartsWith(IconPrefix, StringComparison.Ordinal) || name.StartsWith(AvatarPrefix, StringComparison.Ordinal) || name.StartsWith(SlingshotPrefix, StringComparison.Ordinal)
-                        || name == SprigGardenScreen.DigSheet || name == SprigGardenScreen.Gems || name == SprigGardenScreen.ShovelPicture || name == SprigGardenScreen.Tile
+                        || name == SprigGardenScreen.DigSheet || name == SprigGardenScreen.Gems || name == SprigGardenScreen.PassageSheet || name == SprigGardenScreen.PassageRing || name == SprigGardenScreen.ShovelPicture || name == SprigGardenScreen.Tile
                         || name == ChestOpeningView.Fx || name == ChestOpeningView.Sprout || name == ChestOpeningView.Purple || name == ChestOpeningView.Red)
                     {
                         // The owner's icons are drawn far below their size (a 512 px icon on a 60 px tile), and so are

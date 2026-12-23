@@ -217,6 +217,11 @@ the tap, `open` only after it (each a minute or two); with times (`0.64,1.16,tap
 number of rewards (1–5) a list of every kind instead of the game's own coins. `-- --chest-quick <out.png>` draws the quick opening without a
 tap, the three chests at a dozen moments.
 
+`-- --garden-passage <out dir> [garden [rewards]]` films the passage out of one of Sprig's gardens (1 to 5, the first when none is named) into the next
+(`playtest/preview/GardenPassageFilm.cs`): from the last gem's landing on "Find:" until everything rests, 60 frames a second at half size
+(`NNNN.png`, frame n at n / 60 s), and how long the page took to draw, frame by frame; about a minute and a half. With a number of
+rewards (1 to 5) every garden gives that many made-up ones.
+
 Slingshot+'s things have review tools of their own (`playtest/preview/SlingshotReview.cs`, `SlingshotPhysicsTiming.cs`):
 `--slingshot-lineup <out.png> [Kind,Kind]` every kind large and at the game's size in seven turns, with each form's numbers;
 `--slingshot-check <samples|game> <out dir> [Kind,Kind]` each form in hundreds of turns against a true depth picture: what
