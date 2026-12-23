@@ -54,7 +54,7 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public void Pass(float now, bool covered = false)
         {
-            if (PassageDue && PassageFrom != Game.Stage && !covered && !Game.Busy && Game.Time - LastBreakAt >= SlingshotPhysicsLook.ClearedDelay - Way.Hold)
+            if (PassageDue && PassageFrom != Game.Stage && !covered && !Game.Busy && !Game.Falling && Game.Time - LastBreakAt >= SlingshotPhysicsLook.ClearedDelay - Way.Hold)
             {
                 PassageAt = now;
                 PassageFrom = Game.Stage;
@@ -413,7 +413,7 @@ namespace Bloomlings.Playtest.Design
         private static readonly string PassageAcorn = LadybugMatchScreen.ItemPicture(LadybugItem.Acorn);
 
         /// <summary>The closed chest the target shows before the last table.</summary>
-        private static readonly string PassageChest = PainterBase.DecorPrefix + OwnerPictures.TreasureChest(TreasureChestTier.Medium, open: false);
+        internal static readonly string PassageChest = PainterBase.DecorPrefix + OwnerPictures.TreasureChest(TreasureChestTier.Medium, open: false);
 
         /// <summary>The target's words and the rewards' counts: the game's titles, their outline a little heavier.</summary>
         private static readonly TextLook PassageLetters = NavigationSkin.TitleLetters with { OutlineEm = 0.082f };
@@ -501,7 +501,7 @@ namespace Bloomlings.Playtest.Design
 
             public void Fall(float t)
             {
-                if (Stack == null && World is { Filled: true } && (World.Ready || t >= Times.HitAt - Way.LoadFor))
+                if (Stack == null && World is { Filled: true } && (World.Ready || t >= Times.LoadAt(0) - Way.LoadFor))
                 {
                     Stack = World.Stack(Regions, Times, Unit);
                     LoadDust = SlingshotPassageDust.Of(Stack, Unit);
@@ -650,12 +650,8 @@ namespace Bloomlings.Playtest.Design
             Twig(p, r, s, times, t, app.Now);
             AcornPile(p, r, game.Acorns);
             p.PopTransform();
-            if (t < 0.25f)
-            {
-                p.PushAlpha(1f - Way.Clamp(t / 0.25f));
-                Combo(p, r, game);
-                p.PopAlpha();
-            }
+            // It leaves small and whole: fading, its outline would show through its letters.
+            Combo(p, r, game, 1f - Way.In2(Way.Clamp(t / 0.22f)));
 
             float veil = Way.Veil(times, t);
             if (veil > 0.003f)
@@ -688,9 +684,14 @@ namespace Bloomlings.Playtest.Design
             (SlingshotPassagePose glow, SlingshotPassagePose star) = Way.Blow(scene, times, t);
             Lay(p, Cells.Glow, glow);
             Lay(p, Cells.Flash, star);
-            if (game.Acorns <= 0)
+
+            // With no acorn left the page says so before and after; not while Twig shoots.
+            float hint = game.Acorns > 0 ? 0f : Math.Max(1f - Way.Clamp(t / 0.25f), Way.Clamp((t - times.TapsAt) / 0.2f));
+            if (hint > 0f)
             {
+                p.PushAlpha(hint);
                 p.Text(PlaytestText.T("minigame.slingshot.empty"), r.Hint.CenterX, r.Hint.CenterY, T.Caption, C.InkBrown, r.Hint.Width * 0.92f);
+                p.PopAlpha();
             }
 
             Sounds(app, s);
@@ -793,7 +794,7 @@ namespace Bloomlings.Playtest.Design
                 Lay(p, cell, leaf);
             }
 
-            if (show.Stack is not { } stack || t < times.HitAt - Way.LoadFor)
+            if (show.Stack is not { } stack || t < times.LoadAt(0) - Way.LoadFor)
             {
                 return;
             }
@@ -1072,7 +1073,7 @@ namespace Bloomlings.Playtest.Design
             {
                 if (k == from)
                 {
-                    WonSpot(pp, show, bar.All[k], box, t);
+                    WonSpot(pp, s, show, bar.All[k], box, t);
                 }
                 else if (k == from + 1)
                 {
@@ -1090,7 +1091,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The checkpoint the won rewards land in: dim while they fly, knocked by each, its count gone with the first.</summary>
-        private static void WonSpot(IPainter p, PassageShow show, SlingshotCheckpoint checkpoint, Box box, float t)
+        private static void WonSpot(IPainter p, SlingshotPhysicsSession s, PassageShow show, SlingshotCheckpoint checkpoint, Box box, float t)
         {
             (float scale, float light) = Way.LandLight(show.Times, t, behind: false);
             Light(p, box.CenterX, box.CenterY, scale * box.Width, light);
@@ -1098,7 +1099,7 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.checkpoint");
             p.PushAlpha(alpha);
             p.PushSquash(x, y, box.CenterX, box.CenterY);
-            SlingshotScreen.RewardIcon(p, checkpoint.Reward, box);
+            Checkpoint(p, checkpoint, box, reached: true, s.Chest);
             if (count > 0.02f && !checkpoint.Chest)
             {
                 p.PushSquash(count, count, box.CenterX, box.Bottom - (box.Height * CountAt));

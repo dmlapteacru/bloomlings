@@ -325,6 +325,11 @@ namespace Bloomlings.Client.UI.Design
 
             /// <summary>Whether it keeps its triangles as they were made: a small raised thing with points enough, no side of it is cut.</summary>
             public bool Whole;
+
+            /// <summary>The piece it lies on, one more than its place in the list (0: none), and the way out of that one (<see cref="VolumeModelBuilder.On"/>).</summary>
+            public int On;
+
+            public float OnX, OnY, OnZ;
         }
 
         internal Piece[] Pieces = new Piece[16];

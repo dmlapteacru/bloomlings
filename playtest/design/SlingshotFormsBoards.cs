@@ -142,10 +142,13 @@ namespace Bloomlings.Playtest.Design
             m.Pop();
 
             m.Push().At(0f, -0.038f, -0.016f);
+            m.On();
             m.Ball(0.078f, 0.094f, 0.045f, new VolumePaint(VolumeFamily.Satin, C.MedalGold.Mix(C.ButtonOrange, 0.7f)), grid: 4);
             m.At(0f, 0.068f, -0.008f);
+            m.On();
             m.Ball(0.096f, 0.05f, 0.054f, new VolumePaint(VolumeFamily.Wood, C.WoodDarkTop), grid: 4);
             m.At(0f, 0.052f, 0f);
+            m.On();
             m.Ball(0.016f, 0.034f, 0.016f, new VolumePaint(VolumeFamily.Wood, C.WoodDark), grid: 2);
             m.Pop();
         }

@@ -80,6 +80,29 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>Whether anything is on the ground or on its way there: the world under the table goes on between shots.</summary>
         public bool GroundBusy => _fallen.Count > 0 || _spent.Count > 0;
 
+        /// <summary>
+        /// Whether something off the table is still in the air, or on its way down behind it: it has not touched the ground yet. What hangs on a
+        /// table's foot or flies far over the meadow is not waited for longer than <see cref="FallsFor"/> seconds.
+        /// </summary>
+        public bool Falling
+        {
+            get
+            {
+                foreach (PhysicsItem item in _fallen)
+                {
+                    if (item.Hp > 0 && item.Lain < 0 && item.Away * Step < FallsFor)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
+
+        /// <summary>The longest a fall from a table takes (seconds): a thing thrown up from the highest one.</summary>
+        public const float FallsFor = 1.2f;
+
         /// <summary>A thing is off the table: it goes on, as it goes, in the ground's world.</summary>
         private void Drop(PhysicsItem item)
         {

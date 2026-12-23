@@ -186,7 +186,7 @@ namespace Bloomlings.Playtest.Preview
                 s.Game.RunShot();
             }
 
-            for (int i = 0; i < 400 && (s.Game.Busy || s.Game.Time - s.LastBreakAt < SlingshotPhysicsLook.ClearedDelay); i++)
+            for (int i = 0; i < 400 && (s.Game.Busy || s.Game.Falling || s.Game.Time - s.LastBreakAt < SlingshotPhysicsLook.ClearedDelay); i++)
             {
                 s.Game.Advance(1f / 60f);
             }

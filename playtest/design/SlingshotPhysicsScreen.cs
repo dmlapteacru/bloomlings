@@ -1178,7 +1178,7 @@ namespace Bloomlings.Playtest.Design
         /// Three or more gone one after another: "Combo ×N" pops up in the sky over where the first shot of it struck and stays there, counting on
         /// over the next quick shots for as long as things keep going (<see cref="SlingshotPhysicsGame.Combo"/>).
         /// </summary>
-        private static void Combo(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game)
+        private static void Combo(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game, float left = 1f)
         {
             IReadOnlyList<float> gone = game.Combo;
             int broken = gone.Count;
@@ -1188,7 +1188,8 @@ namespace Bloomlings.Playtest.Design
             }
 
             (float scale, float alpha) = SlingshotPhysicsLook.Combo(game.Time - gone[SlingshotPhysicsLook.ComboFrom - 1], game.Time - gone[broken - 1]);
-            if (alpha <= 0f)
+            scale *= left;
+            if (alpha <= 0f || scale < 0.02f)
             {
                 return;
             }

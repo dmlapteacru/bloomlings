@@ -146,7 +146,7 @@ namespace Bloomlings.Client.UI.Design
             Room(e, m);
             Turned(e, m);
             Depths(m);
-            Order(m);
+            Order(e, m);
             Emit(e, m);
             Outline(e, m);
         }
@@ -411,7 +411,7 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>The pieces far to near: each square where two cross votes for the farther first; without a vote, as they were made.</summary>
-        private void Order(VolumeModel m)
+        private void Order(VolumeFormEntry e, VolumeModel m)
         {
             int n = m.PieceCount;
             if (n == 1)
@@ -445,10 +445,17 @@ namespace Bloomlings.Client.UI.Design
             }
 
             bool thin = AskThin(m);
+            Toward(e, out float tx, out float ty, out float tz);
             for (int i = 0; i < n; i++)
             {
                 _wait[i] = 0;
                 _done[i] = false;
+                VolumeModel.Piece piece = m.Pieces[i];
+                if (piece.On > 0 && (piece.OnX * tx) + (piece.OnY * ty) + (piece.OnZ * tz) > 0f)
+                {
+                    // It lies on that one's side toward the viewer: after it, whatever the squares say.
+                    _votes[((piece.On - 1) * n) + i] += 1 << 20;
+                }
             }
 
             for (int i = 0; i < n; i++)
