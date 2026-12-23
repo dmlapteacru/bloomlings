@@ -333,6 +333,11 @@ namespace Bloomlings.Playtest.Design
                 // While the garden's rewards fly into its checkpoint it answers each: a bump, "+N" one less, and with the last its count shrinks into the check.
                 float t = k == s.PassageFrom && k == s.Game.Stage && s.PassageAt >= 0f ? now - s.PassageAt : -1f;
                 float bump = t < 0f ? 1f : SprigGardenPassage.Bump(t, s.WonRewards);
+                if (t >= 0f)
+                {
+                    LandingGlow(pp, t);
+                }
+
                 SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], Box.FromCenter(box.CenterX, box.CenterY, box.Width * bump, box.Height * bump), k < state.Reached, s.Chest,
                     t < 0f ? 0 : SprigGardenPassage.Landed(t, s.WonRewards), t < 0f ? -1f : SprigGardenPassage.CountLeft(t, s.WonRewards));
             });
@@ -630,7 +635,7 @@ namespace Bloomlings.Playtest.Design
             (float across, float down, float trowel) = away ? SprigGardenPassage.Card(passage) : (1f, 1f, 1f);
             p.PushSquash(across, down, tile.CenterX, tile.Bottom);
             Card(p, tile);
-            (_, Box icon, Box plus, Box countBox) = SprigGardenLook.Tool(tile);
+            Box icon = SprigGardenLook.Tool(tile).Icon;
             if (game.Shovels <= 0)
             {
                 p.PushAlpha(0.5f);
@@ -648,18 +653,7 @@ namespace Bloomlings.Playtest.Design
                 p.PopAlpha();
             }
 
-            Count(p, countBox, PlaytestText.F("minigame.garden.count", game.Shovels), pill: false);
-            if (p.HasSprite(GameNavigationDesign.Plus))
-            {
-                p.Sprite(GameNavigationDesign.Plus, plus);
-            }
-            else
-            {
-                p.FillCircle(plus.CenterX, plus.CenterY, plus.Width / 2f, C.ButtonPrimary);
-                p.Line(plus.CenterX - (plus.Width * 0.22f), plus.CenterY, plus.CenterX + (plus.Width * 0.22f), plus.CenterY, plus.Width * 0.12f, C.TextOnColor);
-                p.Line(plus.CenterX, plus.CenterY - (plus.Width * 0.22f), plus.CenterX, plus.CenterY + (plus.Width * 0.22f), plus.Width * 0.12f, C.TextOnColor);
-            }
-
+            ShovelCount(p, tile, game);
             p.PopTransform();
             if (waits)
             {
@@ -675,6 +669,23 @@ namespace Bloomlings.Playtest.Design
 
                 app.Sound.Play(SoundCue.Click);
             });
+        }
+
+        /// <summary>The shovels left and the green "+" over the foot of the shovel's card <paramref name="tile"/>.</summary>
+        private static void ShovelCount(IPainter p, Box tile, SprigGardenGame game)
+        {
+            (_, _, Box plus, Box countBox) = SprigGardenLook.Tool(tile);
+            Count(p, countBox, PlaytestText.F("minigame.garden.count", game.Shovels), pill: false);
+            if (p.HasSprite(GameNavigationDesign.Plus))
+            {
+                p.Sprite(GameNavigationDesign.Plus, plus);
+            }
+            else
+            {
+                p.FillCircle(plus.CenterX, plus.CenterY, plus.Width / 2f, C.ButtonPrimary);
+                p.Line(plus.CenterX - (plus.Width * 0.22f), plus.CenterY, plus.CenterX + (plus.Width * 0.22f), plus.CenterY, plus.Width * 0.12f, C.TextOnColor);
+                p.Line(plus.CenterX, plus.CenterY - (plus.Width * 0.22f), plus.CenterX, plus.CenterY + (plus.Width * 0.22f), plus.Width * 0.12f, C.TextOnColor);
+            }
         }
 
         /// <summary>The garden's card frame (the offers' orange frame without its corner flowers), by the painter's name.</summary>

@@ -24,7 +24,7 @@ namespace Bloomlings.Client.Tests
         {
             public Case(string name, PassageScene scene, Box safe, SprigGardenRegions next, float u)
             {
-                (Name, Scene, Safe, Beds) = (name, scene, safe, Over(SprigGardenLook.Grid(next), u));
+                (Name, Scene, Safe, Beds, Find) = (name, scene, safe, Over(SprigGardenLook.Grid(next), u), Over(next.Find, u));
             }
 
             public string Name { get; }
@@ -34,6 +34,9 @@ namespace Bloomlings.Client.Tests
             public Box Safe { get; }
 
             public Box Beds { get; }
+
+            /// <summary>The "Find:" panel, empty until its shapes hop in.</summary>
+            public Box Find { get; }
         }
 
         private static readonly Lazy<Case[]> s_cases = new Lazy<Case[]>(() => Build().ToArray());
@@ -87,8 +90,8 @@ namespace Bloomlings.Client.Tests
         {
             for (int count = 1; count <= RewardRow.Most; count++)
             {
-                Assert.That(Way.Rest(count), Is.EqualTo(Math.Max(0, count - 2) * 0.1f).Within(1e-5f), "a tenth of a second for each beyond the second");
-                Assert.That(Way.StabAt - Way.ReadableAt - Way.RewardLate(count - 1, count) + Way.Rest(count), Is.GreaterThanOrEqualTo((count == 1 ? 0.8f : 0.75f + (0.1f * (count - 2))) - 1e-4f), "\"Next reward\", its " + count + " and the shapes need most of a second");
+                Assert.That(Way.Rest(count), Is.EqualTo(count == 1 ? 0f : 0.2f + ((count - 2) * 0.1f)).Within(1e-5f), "a fifth of a second for several, a tenth more for each beyond the second");
+                Assert.That(Way.StabAt - Way.ReadableAt - Way.RewardLate(count - 1, count) + Way.Rest(count), Is.GreaterThanOrEqualTo((count == 1 ? 0.8f : 0.95f + (0.1f * (count - 2))) - 1e-4f), "\"Next reward\", its " + count + " and the shapes need most of a second, several about one");
             }
 
             foreach (Case c in Cases)
@@ -269,7 +272,11 @@ namespace Bloomlings.Client.Tests
                         Assert.That(Way.Won(s, lands + 0.001f, i, count).Shows, Is.False, "and is in the bar's icon in its turn");
                         PassagePose last = Way.Won(s, lands - 0.0001f, i, count);
                         Assert.That(Apart(last.X, last.Y, s.SpotX, s.SpotY), Is.LessThan(3f), c.Name + ": all in the one checkpoint");
-                        Assert.That(last.ScaleX, Is.EqualTo(1f).Within(0.02f), c.Name);
+                        Assert.That(last.ScaleX, Is.EqualTo(0.33f).Within(0.01f), c.Name + ": shrunk to a third of the bar's icon");
+                        Assert.That(Way.Won(s, lands - 0.056f, i, count).ScaleX, Is.GreaterThan(0.9f), c.Name + ": over its last three frames");
+                        Assert.That(Way.WonCount(lands - 0.13f, i, count), Is.EqualTo(1f).Within(0.01f), "its count flies with it");
+                        Assert.That(Way.WonCount(lands - 0.055f, i, count), Is.LessThan(0.001f), "and is dropped before that");
+                        Assert.That(Way.WonGround(s, lands - 0.001f, i, count).Light.Alpha, Is.LessThan(0.01f), "its light never lies over the bar's icon");
                         for (float t = Way.HoldEnds + (i * Way.PopApart); t < lands; t += 1f / 60f)
                         {
                             PassagePose won = Way.Won(s, t, i, count);
@@ -287,7 +294,7 @@ namespace Bloomlings.Client.Tests
                             float half = one.ScaleX * s.SpotSize / 2f;
                             Assert.That(one.X - half > 20f && one.X + half < s.Width - 20f, Is.True, c.Name + ": " + count + " hang side by side on the page");
                             Assert.That((one.X, one.Y), Is.EqualTo((Way.Won(s, from, i, count).X, Way.Won(s, from, i, count).Y)), "still");
-                            Assert.That(Way.WonCount(t, i), Is.EqualTo(1f).Within(0.2f), "its count with it");
+                            Assert.That(Way.WonCount(t, i, count), Is.EqualTo(1f).Within(0.2f), "its count with it");
                             if (i > 0)
                             {
                                 Assert.That(one.X - half - (Way.Won(s, t, i - 1, count).X + half), Is.GreaterThan(half * 0.5f), c.Name + ": clear of each other");
@@ -335,6 +342,11 @@ namespace Bloomlings.Client.Tests
                         for (int i = 0; i < Way.LooseClods; i++)
                         {
                             Off(c, Way.Loose(s, i, t), Sheet.Turves[Way.LooseKind(i)], "loose clod " + i + " at " + t);
+                        }
+
+                        for (int i = 0; i < Way.JointClods; i++)
+                        {
+                            Off(c, Way.Joint(s, i, t), Sheet.Turves[Way.JointKind(i)], "corner clod " + i + " at " + t);
                         }
                     }
 
@@ -432,6 +444,14 @@ namespace Bloomlings.Client.Tests
                 yield return ("loose clod " + k, t => Way.Loose(s, k, t), 110f, 14f);
             }
 
+            for (int i = 0; i < Way.JointClods; i++)
+            {
+                int k = i;
+                yield return ("corner clod " + k, t => Way.Joint(s, k, t), 210f, 14f);
+            }
+
+            yield return ("the heap bursting", t => Way.HeapBursts(s, t), 20f, 4f);
+
             for (int i = 0; i < Way.ThrownClods; i++)
             {
                 int k = i;
@@ -475,8 +495,73 @@ namespace Bloomlings.Client.Tests
                 Assert.That(Corners(flung.Part(0f, Way.PostY, 0f), Sheet.SignPost).All(p => p.Y <= 0f || p.X <= 0f), Is.True, c.Name + ": and is flung out up there");
                 PassagePose won = Way.Won(s, Way.LandAt - 0.0001f);
                 Assert.That(Apart(won.X, won.Y, s.SpotX, s.SpotY), Is.LessThan(3f), c.Name + ": the reward lands on its checkpoint");
-                Assert.That(won.ScaleX, Is.EqualTo(1f).Within(0.02f), c.Name + ": at the size of the bar's icon");
+                Assert.That(won.ScaleX, Is.EqualTo(0.33f).Within(0.01f), c.Name + ": a third of the bar's icon");
+
+                // The card's count and "+" lie over the trowel from before it touches the card until the card draws it itself.
+                bool over = false;
+                for (float t = Way.Bite2At; t < Way.CardAt; t += 1f / 240f)
+                {
+                    PassageTrowel at = Way.Trowel(s, t);
+                    Assert.That(over && !Way.OverCard(s, t), Is.False, c.Name + ": not under it again at " + t);
+                    over = Way.OverCard(s, t);
+                    Assert.That(over || t < Way.TapsAt || !TrowelOutline.Any(o => { (float X, float Y) p = OnTrowel(at, o); return s.Card.Contains(p.X, p.Y); }), Is.True, c.Name + ": the trowel is over the card's count at " + t);
+                }
+
+                Assert.That(over, Is.True, c.Name);
             }
+        }
+
+        [Test]
+        public void TheFirstBite_BreaksTheHeap_AndCoversTheTrenchsJoints()
+        {
+            foreach (Case c in Cases)
+            {
+                PassageScene s = c.Scene;
+
+                // The heap gives way over three frames, thinning and spreading from where it stood, and is gone before the beds are to be seen.
+                PassagePose before = Way.Heap(s, Way.BiteAt - 0.0011f), burst = Way.HeapBursts(s, Way.BiteAt);
+                Assert.That((burst.X, burst.Y, burst.ScaleX, burst.Alpha), Is.EqualTo((before.X, before.Y, before.ScaleX, 1f)).Using<(float X, float Y, float K, float A)>((a, b) => Apart(a.X, a.Y, b.X, b.Y) < 1f && Math.Abs(a.K - b.K) < 0.02f && Math.Abs(a.A - b.A) < 0.01f), c.Name);
+                for (int frame = 1; frame <= 3; frame++)
+                {
+                    PassagePose next = Way.HeapBursts(s, Way.BiteAt + (frame / 60f));
+                    Assert.That(next.Shows && next.Alpha < burst.Alpha && next.ScaleX > burst.ScaleX, Is.True, c.Name + ": frame " + frame);
+                    burst = next;
+                }
+
+                Assert.That(Way.HeapBursts(s, Way.BiteAt + 0.06f).Shows, Is.False, c.Name);
+
+                // Where the right side of the trench ends over the lower one a clod lies over every part of the joint.
+                for (float t = Way.BiteAt + 0.03f; t < Way.OpenAt; t += 1f / 120f)
+                {
+                    if (Way.Hole(s, t) is not Box h || h.Right > s.Width || h.Bottom > s.Height)
+                    {
+                        continue;
+                    }
+
+                    for (float down = 0f; down <= 150f; down += 10f)
+                    {
+                        Assert.That(Enumerable.Range(0, Way.JointClods).Any(i => Covers(Way.Joint(s, i, t), Sheet.Turves[Way.JointKind(i)], h.Right - 50f, h.Bottom + down)), Is.True, c.Name + ": " + down + " down the joint at " + t);
+                    }
+                }
+
+                // No leaf off the sign hangs over the empty "Find:".
+                for (float t = Way.BiteAt; t < Way.OpenAt; t += 1f / 240f)
+                {
+                    for (int i = 0; i < s.Leaves.Length && Way.Hole(s, t) is Box hole && hole.Top < c.Find.Bottom; i++)
+                    {
+                        PassagePose leaf = Way.Leaf(s, i, t);
+                        Assert.That(leaf.Shows && c.Find.Contains(leaf.X, leaf.Y), Is.False, c.Name + ": leaf " + i + " at " + t);
+                    }
+                }
+            }
+        }
+
+        /// <summary>Whether a cell at its pose covers a point: its box, less a tenth all round for its ragged outline.</summary>
+        private static bool Covers(PassagePose at, PassageCell cell, float x, float y)
+        {
+            float a = -at.Turn * (float)Math.PI / 180f, dx = x - at.X, dy = y - at.Y, cos = (float)Math.Cos(a), sin = (float)Math.Sin(a);
+            float px = (((dx * cos) - (dy * sin)) / (at.ScaleX * cell.Scale)) + cell.AnchorX, py = (((dx * sin) + (dy * cos)) / (at.ScaleY * cell.Scale)) + cell.AnchorY;
+            return at.Shows && px > cell.Source.Width * 0.1f && px < cell.Source.Width * 0.9f && py > cell.Source.Height * 0.1f && py < cell.Source.Height * 0.9f;
         }
 
         [Test]
@@ -770,6 +855,30 @@ namespace Bloomlings.Client.Tests
                     }
                 }
             }
+        }
+
+        [Test]
+        public void ThePlank_HoldsFind_BeforeTheShapes_AtTheirFullSize()
+        {
+            // "Find:" as wide as it may be and up to six shapes: side by side, in the middle, inside the plank's rim; the shapes as big as without it.
+            for (int stage = 1; stage < GardenStages.All.Count; stage++)
+            {
+                IReadOnlyList<GardenShape> shapes = new SprigGardenGame(GardenStages.All, stage).Shapes;
+                Box[] blocks = Way.CarvedBlocks(shapes, out float width, out _);
+                Assert.That(blocks[0].Width, Is.InRange(37.3f, 40.01f), "garden " + (stage + 1) + ": as big as before the word was there");
+                foreach (float words in new[] { 60f, 130f, 400f })
+                {
+                    (float find, float carved) = Way.PlankRow(words, width);
+                    float w = Math.Min(words, Way.FindWidest), left = find - (w / 2f), right = carved + (width / 2f);
+                    Assert.That(carved - (width / 2f) - (find + (w / 2f)), Is.GreaterThan(28f), "garden " + (stage + 1) + ": a gap between them");
+                    Assert.That(left, Is.GreaterThan(48f - (Way.PlankWidth / 2f)), "garden " + (stage + 1));
+                    Assert.That(right, Is.LessThan((Way.PlankWidth / 2f) - 48f), "garden " + (stage + 1));
+                    Assert.That(left + right, Is.EqualTo(0f).Within(7f), "in the middle");
+                }
+            }
+
+            Assert.That(Sheet.SignPlank.Source.Width, Is.InRange(Way.PlankWidth, Way.PlankWidth + 80f), "the plank's picture");
+            Assert.That(Way.PlankWidth, Is.LessThan(1080f - 60f), "on a phone's page");
         }
 
         [Test]

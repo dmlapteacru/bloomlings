@@ -58,7 +58,7 @@ namespace Bloomlings.Client.UI.Design
     /// custom passage now, and we need a custom one made for this mini-game"; of three shown he took the first), engine-free. The
     /// garden's last gem lands on "Find:"; the reward it won springs out of the beds and flies into its checkpoint on the bar,
     /// which takes its check; then earth slides down over the page from the top in one go, a sign falls into it as it comes to rest:
-    /// the next garden's number, "Next reward" with the reward, and the shapes to find carved in a small plank. The trowel comes in,
+    /// the next garden's number, "Next reward" with the reward, and "Find:" with the shapes carved in a small plank. The trowel comes in,
     /// stabs under the sign, heaves and flings it away with the first clods, and in the trench the next garden shows; a second bite,
     /// and the earth is gone. The trowel goes home to its card, "Stage 1/6" turns over to "Stage 2/6" and the shapes hop into "Find:".
     /// No popup and no button between gardens; the beds take taps as soon as they are clear (<see cref="TapsAt"/>), 2.6 s after the
@@ -203,6 +203,19 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The carved shapes' row: a bed's side and the gap between two shapes at most (reference units), the row's width at most, and the margin round it in its picture.</summary>
         private const float CarveCell = 40f, CarveRow = 680f, CarveMargin = 6f;
+
+        /// <summary>The small plank's width; the page's own "Find:" burnt into it before the shapes: its letters' size, its width at most and the gap to the first shape (reference units).</summary>
+        public const float PlankWidth = 980f, FindLetters = 64f, FindWidest = 150f, FindGap = 38f;
+
+        /// <summary>
+        /// "Find:" <paramref name="words"/> units wide and the carving <paramref name="carving"/> units wide (its picture's margins with it)
+        /// one after the other in the middle of the plank: how far from its middle each one's is.
+        /// </summary>
+        public static (float Words, float Carving) PlankRow(float words, float carving)
+        {
+            float w = Math.Min(FindWidest, words), shapes = carving - (2f * CarveMargin), left = -(w + FindGap + shapes) / 2f;
+            return (left + (w / 2f), left + w + FindGap + (shapes / 2f));
+        }
 
         /// <summary>
         /// The row of shapes to find carved in the sign's plank: a bed's side and the gap for shapes <paramref name="columns"/> beds

@@ -250,7 +250,7 @@ def earth():
         place(out, sock, x, y, 1, turn, 0); place(out, s, x, y, 1, turn, 0)
     bury([(-.5, .15), (.5, .15)], 165, 470, 24, 128, 'blue'); place(out, bank(400, 210, 3), 150, 562, 1, 16, 0)
     bury([(0, 0)], 985, 1010, -20, 134, 'pink'); place(out, bank(320, 190, 5), 1003, 1102, 1, -14, 0)
-    bury([(-.5, 0), (.5, 0)], 850, 2010, -14, 130, 'yellow'); place(out, bank(440, 210, 8), 862, 2106, 1, -10, 0)
+    bury([(-.5, 0), (.5, 0)], 884, 500, -14, 130, 'yellow'); place(out, bank(440, 210, 8), 896, 596, 1, -10, 0)
     bury([(0, 0)], 400, 2205, 16, 124, 'green'); place(out, bank(300, 180, 12), 394, 2287, 1, 10, 0)
     for x, y, k, s, t in STONES: place(out, rock(k), x, y, s, t, .5)
     yy, xx = grid(H, W); d = np.hypot((xx - 540) / 800, (yy - 1210) / 1500)                     # one warm light in the middle; only the edges fall away
@@ -373,7 +373,7 @@ def lip(side):
         foot = yy - (SOIL_DEPTH + o[None] + T - 26 + saw + broken(W, seed + 40, -22, 26, (50, 90, 140))[None]); wall = wall * np.clip(.5 - foot / 1.5, 0, 1); deep = np.clip((yy - SOIL_DEPTH - o[None]) / T, 0, 1)
     face_ = crag(W, H, seed + 60) * (np.clip(deep / .20, .42, 1) * (1.04 - .42 * deep))[..., None]; lay = np.dstack([np.clip(face_, 0, 1), np.clip((blur(wall, 1.0) - .5) * 2 + .5, 0, 1) * inn])
     sh = np.clip(blur(shift(np.maximum(lay[..., 3], M * inn), 8, 20), 18), 0, 1) ** 1.2 * .46 * inn; out = over(over(np.dstack([np.full((H, W, 3), SHADE, np.float32), sh]), lay), out)
-    out[..., 3] *= np.where(d > 0, 1, np.clip((end - 170 + noise(H, W, 40, seed + 13, 2) * 26) / 2, 0, 1))          # the cut's face ends at the corner
+    out[..., 3] *= np.where(d > 0, np.maximum(np.clip(rim / 3 + 1.5, 0, 1), np.clip(M * 4, 0, 1)), np.clip((end - 170 + noise(H, W, 40, seed + 13, 2) * 26) / 2, 0, 1))          # the cut's face ends at the corner, and no thread of it hangs on past the soil's outer edge
     tu = {'top': [('g', 300, 150, 1.0, 10), ('g', 1180, 160, .9, -12)], 'left': [('g', 150, 420, 1.0, 14), ('g', 170, 1240, .9, -8)], 'bottom': [('g', 700, H - 120, .9, 6)], 'right': [('g', W - 150, 560, 1.0, -14), ('g', W - 120, 1400, 1.0, 12)]}[side]
     dress(out, tu, seed); out = over(np.dstack([np.full((H, W, 3), SHADE, np.float32), np.clip(blur(shift(M, 2, 8), 7), 0, 1) * .34 * (rim > -40)]), out); EDGES['lip-' + side] = (scaled(out, int(W * EDGE_K), int(H * EDGE_K)), 0, 0)
     a = out[..., 3] > .9; a = {'top': a, 'left': a.T, 'bottom': a[::-1], 'right': a[:, ::-1].T}[side]                    # one row a px outward to inward, one column a px of its length
@@ -440,7 +440,7 @@ def trowel():
     s4 = scaled(sh, 110, 190); q, x, y = trim(s4); CELLS['trowel-shade'] = (q, (40 + tip) / 4 - x, 700 / 4 - y, 4.0)
 
 
-BOARD_W, BOARD_H, PLANK_W, PLANK_H, POST_H = 700, 500, 800, 214, 470
+BOARD_W, BOARD_H, PLANK_W, PLANK_H, POST_H = 700, 500, 980, 214, 470
 
 
 def sign():
