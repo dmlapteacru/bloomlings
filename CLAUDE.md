@@ -79,7 +79,7 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   soon" after the last level). After a change of `palette.cjs` or another engine file all six waves are exported again (`--repack` for an
   unchanged one) and imported as one set (one folder with every wave's `levels`, `pictures`, `proofs`, `conformance` and an `export.json` of
   `[1, 250]`); `rounds validate` and `rounds publish` then take 20–40 minutes each. Since the owner's word of 2026-12-22 ("the cleaner ones for every
-  round", "the tones not too close to each other, or it is hard to play"; content v15) 103 of L1–L250 stand on redrawn, cleaner pictures, each number
+  round", "the tones not too close to each other, or it is hard to play"; content v16) 113 of L1–L250 stand on redrawn, cleaner pictures, each number
   with its class, recipe and slot, and the 24 colours are at least ΔE2000 20 apart (were 14; `tools/rounds/engine/palette.cjs`, `RoundMaterial.cs`);
   the redraws, the colour tools and the rebuild scripts are `content/rounds/redraw-2026-12-21/` (its README). Event pictures keep their own colours,
   20 apart too (`content/events/<event>/palette-clean.json`): tones are told apart by lightness, never by more saturation (`soft.py`). L1–L20 boards
