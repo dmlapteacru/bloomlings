@@ -132,8 +132,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.slingshot.bubble")), "the slingshot's bubble");
                 Expect(HomeScreen.Bubbles(app, HomeScreen.Look(app)).Count(b => b.Key == "minigame:slingshot") == 1, "one slingshot bubble");
                 Expect(HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot_physics").IsEmpty, "no second slingshot bubble");
-                string picture = PainterBase.DecorPrefix + "bubble-slingshot";
-                Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's slingshot picture when the build carries it");
+                Expect(ShowsBubble(p, "bubble-slingshot"), "the owner's slingshot picture when the build carries it");
                 Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot"));
                 Run(app, p, 0.2f);
                 Expect(app.IsOpen(Overlay.MiniGamePhysics) && !app.IsOpen(Overlay.MiniGame), "the bubble opens Slingshot+, never the precomputed page");

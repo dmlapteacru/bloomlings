@@ -553,10 +553,10 @@ namespace Bloomlings.Client.UI.Design
                 "bubble-summer-fest",
                 Moves(Bump("flag", 0f, 1f, 3, wide: -0.2f), Swing("flag", 0f, 1f, 2, 12f))),
 
-            // The brush gives a dab, its paint sparkles.
+            // The shirt sways on its hanger, the paint sparkles.
             new BubbleAct(
                 "bubble-looks",
-                Moves(Swing("brush", 0f, 0.95f, 2, 6f)),
+                Moves(Swing(null, 0f, 0.95f, 2, 3.5f)),
                 BubbleLight.Star(8.95f, 2.3f, 0.2f, 0.3f)),
 
             // The little sun rises over the board, a glint runs over its tiles.

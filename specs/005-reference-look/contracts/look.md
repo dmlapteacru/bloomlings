@@ -1982,7 +1982,7 @@ all. And so from time to time." The kit's `BubbleIdle` (acts, turns, poses), `Bu
 | Balloon Battle | the balloon rises a little, the basket swings |
 | Easter | the hen's comb shakes, the egg glints |
 | Summer Fest | the pennant flutters |
-| Looks | the brush gives a dab, its paint sparkles |
+| Looks | the shirt sways a little, the brush's paint sparkles |
 
 ## Popup redesign — implementation 2026-10-14
 

@@ -97,7 +97,8 @@ namespace Bloomlings.Playtest.Design
             // Wardrobe was removed by the owner on 2026-12-09).
             bool heroes;
             app.HomeMoving = false;
-            s_hasDecor = name => p.HasSprite(PainterBase.DecorPrefix + name);
+            // A bubble drawn from the sheet never asks for its own picture, so the phone does not keep it.
+            s_hasDecor = name => (BubbleIdle.Rig(name) != null && p.HasSprite(BubbleIdles.Sheet)) || p.HasSprite(PainterBase.DecorPrefix + name);
             if (Mock(p) && HomeTeamScreen.Ready(p))
             {
                 // Home's team (the owner's mockup and skin takes of 2026-12-17): the heroes the player set, each resting on its
