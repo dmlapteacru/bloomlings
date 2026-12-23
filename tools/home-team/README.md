@@ -30,6 +30,17 @@ same smoothness, 107 MB down to about 24 MB) and the frame table
 `client/Assets/Bloomlings/UI/Design/HomeTeamTakeData.cs`; `--review` writes every sixth keyed frame to
 `content/work/herovideo/review/`. A new skin is a new take and a new entry in `takes.json` and in `HomeTeamCatalog`.
 
+## The finale's large cut
+
+The level's dark finale (the owner's choice of 2026-12-23) shows a hero about twice as tall as Home does, so each take's Home
+Pose and Joy are cut a second time, 760 px tall (never over the take's own size: Sprig's satchel 574, the takes of 2026-12-18
+about 500) with their edge smoothed (`takes.json` `win`; the key's stair steps showed there):
+
+    node tools/heroanim/import-hero-video.mjs --config tools/home-team/takes.json --win --jobs 4
+
+It writes `playtest/herovideo/win-*.webp` and `client/Assets/Bloomlings/UI/Design/HomeTeamWinData.cs` (`HomeTeamWinTakes`),
+after the Home cut (it reads the heights from its table) and `preprocess.py` for the looks that need it. The 3D model has none.
+
 ## Preprocessing (the owner's "Animation Preprocessing Pipeline" of 2026-12-18)
 
 A look with `"preprocess": {}` in `takes.json` goes through `preprocess.py` before the import (Python 3 with ffmpeg, NumPy

@@ -172,7 +172,7 @@ namespace Bloomlings.Playtest.Preview
                     p.DrawnSprites.Clear();Play(app,p,win.Trace,win.Trace.Count);Settle(app,p);Run(app,p,1.1f);
                     Expect(app.Level!.Won&&app.Meta.CurrentLevel==scene.Item3+1,"victory preserves progression");
                     // Since the owner's rule of 2026-12-17 (§9) a hero of Home's team comes out in its skin, playing its Joy, once the takes are in.
-                    Expect(HomeTeamScreen.Ready(p)?p.DrawnSprites.Any(n=>n.StartsWith(PainterBase.HeroMotionPrefix+"team-",StringComparison.Ordinal)):p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+StockHeroArt.Front(scene.Item4).Name),"victory draws a hero of Home's team, else the stock "+scene.Item4);
+                    Expect(HomeTeamScreen.Ready(p)?p.DrawnSprites.Any(n=>n.StartsWith(PainterBase.HeroMotionPrefix+"team-",StringComparison.Ordinal)||n.StartsWith(PainterBase.HeroMotionPrefix+"win-",StringComparison.Ordinal)):p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+StockHeroArt.Front(scene.Item4).Name),"victory draws a hero of Home's team, else the stock "+scene.Item4);
                 });
             }
 

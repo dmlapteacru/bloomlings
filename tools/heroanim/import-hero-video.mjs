@@ -11,11 +11,16 @@
 // others, divided by the key channel), so the background's own shadows and darker corners go clear with it; key.bleed
 // paints the half-clear edge with the figure's own colours from its opaque inside, that many pixels out, instead of the
 // colour unmixed from the background (the owner's word of 2026-12-17: the takes' dark outlines showed in motion).
-//   node tools/heroanim/import-hero-video.mjs [--config <file>] [--review]
+// --win cuts the config's "win" part instead: only each look's pose and its Joy, larger (win.height tall in the pose, never
+// over the take's own size), their edge smoothed (win.soften), under their own prefix and table, for the level's dark
+// finale, where the hero stands about twice as tall as on Home (the owner's word of 2026-12-23).
+// --jobs N works on N looks at a time (each a process of its own; the files and the table are the same).
+//   node tools/heroanim/import-hero-video.mjs [--config <file>] [--win] [--jobs N] [--review]
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import {execFileSync} from 'node:child_process';
+import {execFile, execFileSync} from 'node:child_process';
+import {promisify} from 'node:util';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {PNG} from 'pngjs';
@@ -25,6 +30,11 @@ const here = path.dirname(fileURLToPath(import.meta.url)), repo = path.resolve(h
 const configAt = process.argv.indexOf('--config');
 const configFile = configAt >= 0 ? path.resolve(process.argv[configAt + 1]) : path.join(here, 'hero-video.json');
 const config = JSON.parse(fs.readFileSync(configFile));
+const argOf = name => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : null; };
+const win = process.argv.includes('--win') ? config.win : null, jobs = Math.max(1, +(argOf('--jobs') ?? 1)), one = argOf('--look');
+if (process.argv.includes('--win') && !win) throw Error('The config has no "win" part');
+const inTake = config.prefix;
+if (win) Object.assign(config, {table: win.table, className: win.className, prefix: win.prefix});
 const outDir = path.join(repo, config.out ?? 'playtest/herovideo');
 const tableFile = path.join(repo, config.table ?? 'client/Assets/Bloomlings/UI/Design/HeroVideoData.cs');
 const className = config.className ?? 'HeroVideo';
@@ -36,10 +46,27 @@ const framesOf = c => (c.segments ? c.segments.flatMap(([a, b]) => range(a, b)) 
 const sha = b => createHash('sha256').update(b).digest('hex');
 const review = process.argv.includes('--review');
 fs.mkdirSync(outDir, {recursive: true});
-for (const f of fs.readdirSync(outDir)) if ((f.endsWith('.png') || f.endsWith('.webp')) && owns(f)) fs.rmSync(path.join(outDir, f));
+if (!one) for (const f of fs.readdirSync(outDir)) if ((f.endsWith('.png') || f.endsWith('.webp')) && owns(f)) fs.rmSync(path.join(outDir, f));
 
 const looks = [];
-for (const look of config.looks) {
+if (jobs > 1 && !one) {
+  // Each look in a process of its own, its row of the table read back from a file.
+  const rows = fs.mkdtempSync(path.join(os.tmpdir(), 'herorows-')), run = promisify(execFile), queue = [...config.looks];
+  const row = look => path.join(rows, look.id + '.json');
+  await Promise.all(Array.from({length: jobs}, async () => {
+    for (let look = queue.shift(); look; look = queue.shift()) {
+      const args = [fileURLToPath(import.meta.url), '--config', configFile, '--look', look.id, '--row', row(look)];
+      const {stdout, stderr} = await run(process.execPath, [...args, ...(win ? ['--win'] : []), ...(review ? ['--review'] : [])]);
+      process.stdout.write(stdout + stderr);
+    }
+  }));
+  for (const look of config.looks) {
+    const done = JSON.parse(fs.readFileSync(row(look)));
+    looks.push({...done, names: new Map(done.names)});
+  }
+  fs.rmSync(rows, {recursive: true});
+}
+for (const look of jobs > 1 && !one ? [] : config.looks.filter(l => !one || l.id === one)) {
   // A clip may come from a take of its own (clip.source and clip.sha256: the same framing, starting on the look's pose, as
   // a smoother redo of one action); its frames are numbered from 1000 × that take's place among the look's sources.
   // A look processed by tools/home-team/preprocess.py (its "preprocess" key: in-betweens for a take of 12 motion samples a
@@ -55,6 +82,14 @@ for (const look of config.looks) {
     main = {file: manifest.processed.file, sha256: manifest.processed.sha256};
     look.clips = look.clips ?? manifest.clips;
     look.pose = look.pose ?? manifest.pose;
+  }
+  if (win) {
+    // Its Joy and pose alone, as tall as the win stands it where the take has the pixels.
+    const small = heightInTable(look.id);
+    look.scale = Math.min(1, win.height / small * look.scale);
+    look.clips = look.clips.filter(c => c.name === 'Joy');
+    look.quality = win.quality ?? look.quality;
+    look.id = win.prefix + look.id.slice(inTake.length);
   }
   const sources = [main];
   for (const c of look.clips) {
@@ -101,7 +136,8 @@ for (const look of config.looks) {
       out.data[i] = Math.round(fr); out.data[i + 1] = Math.round(fg); out.data[i + 2] = Math.round(fb); out.data[i + 3] = Math.round(a * 255);
     }
     dropSpecks(out);
-    if (bleedPx > 0) bleed(out, bleedPx);
+    if (bleedPx > 0) bleed(out, bleedPx, 2, !!win?.soften);
+    if (win?.soften) soften(out, win.soften);
     frames.set(n, out);
   }
   for (const tmp of tmps) fs.rmSync(tmp, {recursive: true});
@@ -150,7 +186,39 @@ for (const look of config.looks) {
   looks.push({look, names, feet: first.bottom + 1, height: first.bottom + 1 - first.top, center: (first.left + first.right + 1) / 2});
   console.log(`${look.id}: ${crops.size} frames, ${(bytes / 1e6).toFixed(2)} MB, decoded ${([...crops.values()].reduce((s, c) => s + c.png.width * c.png.height, 0) / 1048576).toFixed(1)} MiB`);
 }
-fs.writeFileSync(tableFile, csharp(looks));
+if (one) fs.writeFileSync(argOf('--row'), JSON.stringify({...looks[0], names: [...looks[0].names]}));
+else fs.writeFileSync(tableFile, csharp(looks));
+
+// A look's pose height in the frames' own table (the Home size), which its scale made.
+function heightInTable(id) {
+  const table = fs.readFileSync(path.join(repo, win.of), 'utf8');
+  const m = table.match(new RegExp(`HeroVideoLook\\("${id}", [\\w.]+, \\d+, \\d+, (\\d+)`));
+  if (!m) throw Error(id + ' is not in ' + win.of);
+  return +m[1];
+}
+
+// The edge smoothed: the alpha blurred by a Gaussian of <sigma> pixels and steepened again about its middle, a little to the
+// inside, so the key's stair steps (the take's colour is half its size) come out as one soft line. The colours stay.
+function soften(p, sigma) {
+  const W = p.width, H = p.height, d = p.data, R = Math.ceil(sigma * 3);
+  const k = Array.from({length: 2 * R + 1}, (_, i) => Math.exp(-((i - R) ** 2) / (2 * sigma * sigma))), sum = k.reduce((a, b) => a + b);
+  let a = new Float32Array(W * H), b = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) a[i] = d[i * 4 + 3];
+  for (const step of [1, W]) {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const at = step === 1 ? x : y, last = step === 1 ? W - 1 : H - 1, i = y * W + x;
+      let v = 0;
+      for (let q = -R; q <= R; q++) v += k[q + R] * a[i + (Math.min(last, Math.max(0, at + q)) - at) * step];
+      b[i] = v / sum;
+    }
+    [a, b] = [b, a];
+  }
+  for (let i = 0; i < W * H; i++) {
+    const t = Math.min(1, Math.max(0, (a[i] / 255 - 0.3) / 0.6)), v = Math.round(t * t * (3 - 2 * t) * 255);
+    d[i * 4 + 3] = v;
+    if (v === 0) d.fill(0, i * 4, i * 4 + 4);
+  }
+}
 
 function bounds(p) {
   let left = p.width, top = p.height, right = -1, bottom = -1;
@@ -162,8 +230,8 @@ function bounds(p) {
 
 // The half-clear edge and the opaque rim take the colours of the figure's inside, <inset> pixels in from the rim, ring by
 // ring outward (the average of the known neighbours), so no background colour or shadow is left mixed into them; the
-// alpha stays.
-function bleed(p, radius, inset = 2) {
+// alpha stays. With <outside> the clear pixels round the figure take its colours too, for an edge smoothed after.
+function bleed(p, radius, inset = 2, outside = false) {
   const W = p.width, H = p.height, d = p.data;
   let known = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) if (d[i * 4 + 3] >= 240) known[i] = 1;
@@ -181,7 +249,7 @@ function bleed(p, radius, inset = 2) {
     const add = [];
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = y * W + x;
-      if (known[i] || d[i * 4 + 3] === 0) continue;
+      if (known[i] || (d[i * 4 + 3] === 0 && !outside)) continue;
       let r = 0, g = 0, b = 0, n = 0;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         const xx = x + dx, yy = y + dy;

@@ -332,8 +332,10 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.9f);
                 int hero = app.Team.WinHero(12);
                 Expect(app.Team.Saved.IsOn(hero) && p.Slots.Contains("ui.win.team"), "a hero of the team comes out");
-                string take = PainterBase.HeroMotionPrefix + HomeTeamCatalog.Skin(app.Team.Saved, hero).Take + "-";
-                string pose = PainterBase.HeroMotionPrefix + HomeTeamTakes.Find(HomeTeamCatalog.Skin(app.Team.Saved, hero).Take)!.Pose!.Value.Name;
+                string skin = HomeTeamCatalog.Skin(app.Team.Saved, hero).Take;
+                HeroVideoLook look = HomeTeamWinTakes.Find(skin) ?? HomeTeamTakes.Find(skin)!;
+                string take = PainterBase.HeroMotionPrefix + look.Id + "-";
+                string pose = PainterBase.HeroMotionPrefix + look.Pose!.Value.Name;
                 Expect(p.DrawnSprites.Any(n => n.StartsWith(take, StringComparison.Ordinal) && n != pose), "playing its Joy");
                 var recent = new List<int>();
                 HomeTeam team = Client.UI.Design.HomeTeam.Default();

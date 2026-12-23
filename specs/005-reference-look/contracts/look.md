@@ -1915,7 +1915,19 @@ The continuous opaque backing covers the full width from the reserved menu top t
 
 `GameNavigationDesign` owns the shared geometry, `BottomNavView` the Unity view and `Kit.BottomNav` the playtest twin. `Navigation/wood-console-v1.png` and `wood-selected-v1.png` are unchanged ImageGen RGBA sources with runtime crops and nine-slice borders, recorded in navigation manifest version 7. Existing icons are reused. Current renders and validation are in `product/previews/bottom-navigation-wood-implemented-v1/README.md`.
 
+### 6.27 The dark finale (the owner, 2026-12-23; playtest, Unity not ported)
 
+Replaces the round levels' win in the playtest (`WinLooks`, slots `ui.win.look`, `ui.win.look.reward`, `ui.win.team`, `fx.confetti`).
+No picture of the level, no sign, no Pause.
+
+| Part | Recipe |
+|---|---|
+| Screen | the level's garden under `ui.explainer.veil` at 86 %, coming on over `WinFadeSeconds`; the empty board fades out with it |
+| Light | `ui.team.glow` at 30 % behind the hero and a flat pool of it at 40 % under the feet, no shadow |
+| Hero | 0.36 H tall (at most 0.8 W wide), feet at 0.66 H, in from 0.3 s, its Joy once, then resting; the takes' large cut (`HomeTeamWinTakes`) |
+| Confetti | 90 pieces from both lower corners at 0.4 s, up and in, then fluttering down, gone by 5.9 s; every seventh before the hero |
+| Button | the green primary, 0.62 W × 0.19 W at 0.84 H, popping in with the coin and "+N" counting up; "Continue" without coins |
+| Milestone | "Level N" at 0.17 H, its frame or badge and boosters at 0.735 H, its coins in the button's sum; no second card |
 
 ## Popup redesign — implementation 2026-10-14
 

@@ -271,10 +271,30 @@ namespace Bloomlings.Client.Tests
                 Assert.That(picture.StartsWith("ui9-", System.StringComparison.Ordinal) || AssetSlots.Has(OwnerPictures.SlotOf(picture)), Is.True, picture);
             }
 
-            foreach (HeroVideoLook look in HomeTeamTakes.Looks)
+            foreach (HeroVideoLook look in HomeTeamTakes.Looks.Concat(HomeTeamWinTakes.Looks))
             {
                 Assert.That(notices, Does.Contain("| `playtest/herovideo/" + look.Id + "-*.webp` |"), look.Id);
             }
+        }
+
+        [Test]
+        public void TheWinsLargeCut_IsEachTakesPoseAndJoy_TheSameFramesLarger()
+        {
+            string frames = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "playtest", "herovideo"));
+            foreach (HeroVideoLook look in HomeTeamTakes.Looks.Where(l => l.Id != "team-sprig-3d"))
+            {
+                HeroVideoLook large = HomeTeamWinTakes.Find(look.Id)!;
+                Assert.That(large, Is.Not.Null, look.Id);
+                Assert.That(large.Clip(HeroVideoAction.Joy).Frames.Count, Is.EqualTo(look.Clip(HeroVideoAction.Joy).Frames.Count), look.Id);
+                Assert.That(large.Fps, Is.EqualTo(look.Fps), look.Id);
+                Assert.That(large.Height, Is.GreaterThan(look.Height * 1.2f), look.Id);
+                foreach (HeroVideoFrame frame in large.AllFrames().Append(large.Pose!.Value))
+                {
+                    Assert.That(File.Exists(Path.Combine(frames, frame.Name + ".webp")), Is.True, frame.Name);
+                }
+            }
+
+            Assert.That(HomeTeamWinTakes.Find("team-sprig-3d"), Is.Null, "the 3D model keeps its own frames");
         }
     }
 }

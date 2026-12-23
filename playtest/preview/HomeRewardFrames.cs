@@ -93,7 +93,7 @@ namespace Bloomlings.Playtest.Preview
                 bool won = RoundPlayPreview.PlayUntil(s, Proof(Level), Step, () => s.Won);
                 Step(90f, () => s.Play.Settled && s.EndShownAt >= 0f);
                 Run(app, p, 1.6f);
-                Expect(won && s.Won && s.NextLabel == PlaytestText.T("home.continue") && Shows(p, PlaytestText.T("home.continue")), "the win's button says Continue");
+                Expect(won && s.Won && s.NextLabel == PlaytestText.T("home.continue") && Shows(p, NumberText.Plus(s.Payout!.Reward!.Petals)), "the win's button carries its coins");
                 int before = Tokens(app);
                 int k = MiniGameTokens.ForWin(s.Difficulty);
                 if (s.ShowingMilestone || s.Payout?.Milestone != null)

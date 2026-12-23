@@ -765,7 +765,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            if (!ShowingMilestone && Payout?.Milestone != null)
+            if (!ShowingMilestone && Payout?.Milestone != null && !WinLooks.Minimal)
             {
                 ShowingMilestone = true;
                 EndShownAt = UiNow;
@@ -773,7 +773,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            _app.HomeAfterWin(Level, Difficulty);
+            _app.HomeAfterWin(Level, Difficulty, WinLooks.Exit);
         }
 
         public void ToggleSpeed()

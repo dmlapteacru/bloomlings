@@ -217,6 +217,12 @@ namespace Bloomlings.Playtest.Design
                 GuidePainter.Draw(p, s, board, r);
             }
 
+            if (s.Won && s.EndShownAt < 0f && WinLooks.Minimal)
+            {
+                // The rules are won, the board still clears: the finale's hero is asked for ahead.
+                HomeTeamScreen.WarmWin(p, s.App, s.Level);
+            }
+
             if (s.Play.Settled && (s.Won || (s.Blocked && !s.JamHidden)) && s.Intro == null)
             {
                 if (s.EndShownAt < 0f)
@@ -238,7 +244,7 @@ namespace Bloomlings.Playtest.Design
                     EndCards.Jam(p, s, since);
                 }
 
-                if (s.Won)
+                if (s.Won && !WinLooks.Minimal)
                 {
                     p.Hit(Kit.Touch(p, r.Pause), openPause);
                 }
@@ -283,7 +289,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The full-screen win and milestone, once the win has faded in over the level (as <see cref="LevelScreen"/>).</summary>
         private static bool DrawEndScreen(IPainter p, RoundLevelScreen s)
         {
-            if (!s.Won || !s.Play.Settled || s.EndShownAt < 0f || (!s.ShowingMilestone && s.UiNow - s.EndShownAt < EndCards.WinFadeSeconds))
+            if (!s.Won || !s.Play.Settled || s.EndShownAt < 0f || (!s.ShowingMilestone && s.UiNow - s.EndShownAt < WinLooks.FadeSeconds))
             {
                 return false;
             }

@@ -658,6 +658,19 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   token pops out in a fan over Play with "+k", hovers, and flies in an arc into its bubble, which pops in a burst with a
   "+k" purple pill beside it for a while (about 5 s in all; Home stays usable meanwhile). Unity still goes on to the next
   level until it is ported.
+- The level's finale is dark (the owner's word of 2026-12-23: "propose variants of the level's finale; make it minimal; the level's
+  picture must go; keep the hero with the animation; remove the pause button", then his own idea, "darken the screen strongly, show just
+  the hero, confetti and a button with the reward", and of the six shown: "Finale dark is excellent. We use it"): the playtest's
+  `WinLooks` (`WinLook.Dark`, the default of `WinLooks.Shown`) on every round level: the level darkens to 86 % (its board fading out),
+  confetti shoots from both lower corners, a hero of the team plays its Joy in a soft light, and the green button carries the coins
+  counting up ("Continue" where a win gives none, an event's picture); nothing else, no Pause. A milestone's "Level N", frame or badge
+  and boosters stand on the same screen, its coins in the button's sum (no second card), and the system back does what the button does
+  (an event's picture is left for Home). The hero is about twice as tall as on Home, so each take has a large cut of its Home Pose and
+  Joy with a smoothed edge (`playtest/herovideo/win-*.webp`, `HomeTeamWinTakes`, the importer's `--win`, `tools/home-team/README.md`; the
+  3D Sprig keeps his frames), asked for ahead while the board clears, as the light and the button are (`HomeTeamScreen.WarmWin`,
+  `WinLooks.WarmDark`; the preview's `WinLoadingCheck` plays the finale with its pictures late, as on a phone: it must never hold the
+  page). The other five stay a library: Stage, Home, Button, Board, Circle; `Picture` is the win of spec 005, which the preview's legacy levels keep. Preview frames 820–831,
+  `--win-looks Stage|Home|Button|Board|Circle|Dark` writing a look's video frames. Unity keeps the win of spec 005 until it is ported.
 - The round statistics (the owner's word of 2026-12-18: "statistics of the rounds played, kept on the phone always, restored
   after a restart: the time of each level from start to end, a breakdown by level; every level, also the ones not finished
   and played again; whether I used boosters and which, whether I used x2; the level's number and whether it is Hard, Super
