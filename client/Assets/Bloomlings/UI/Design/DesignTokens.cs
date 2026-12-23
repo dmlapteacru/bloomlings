@@ -139,6 +139,16 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba GardenGemZ = Rgba.FromHex("#4CC94A");
 
             /// <summary>
+            /// The passage between Sprig's gardens (the owner's word of 2026-12-23, <see cref="SprigGardenPassage"/>): the shapes to find
+            /// carved in the sign's plank (the shade in the hollow, its floor, the light on its lower edge), and the plain earth while its
+            /// pictures are missing: <c>minigame.garden.carve*</c>, <c>minigame.garden.earth</c>.
+            /// </summary>
+            public static readonly Rgba GardenCarveDeep = Rgba.FromHex("#5C260D");
+            public static readonly Rgba GardenCarve = Rgba.FromHex("#803D1A");
+            public static readonly Rgba GardenCarveLight = Rgba.FromHex("#FFC778");
+            public static readonly Rgba GardenEarth = Rgba.FromHex("#CC6B2E");
+
+            /// <summary>
             /// Bloom's Nectar's places (the owner's mockup of 2026-12-16, as Wordle's): green, the ingredient in its place;
             /// yellow, in the recipe elsewhere; grey, not in it; the empty place's cream well, and the jar's pink glow:
             /// <c>minigame.nectar.*</c>.
@@ -982,6 +992,10 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.garden.gem.j"] = GardenGemJ,
                 ["minigame.garden.gem.s"] = GardenGemS,
                 ["minigame.garden.gem.z"] = GardenGemZ,
+                ["minigame.garden.carve_deep"] = GardenCarveDeep,
+                ["minigame.garden.carve"] = GardenCarve,
+                ["minigame.garden.carve_light"] = GardenCarveLight,
+                ["minigame.garden.earth"] = GardenEarth,
                 ["minigame.nectar.right"] = NectarRight,
                 ["minigame.nectar.elsewhere"] = NectarElsewhere,
                 ["minigame.nectar.absent"] = NectarAbsent,

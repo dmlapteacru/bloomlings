@@ -68,7 +68,7 @@ namespace Bloomlings.Playtest.Preview
                 Film(SprigGardenLook.LandedAfter() + 0.5f);
             }
 
-            Film(SprigGardenLook.ClearedDelay + 1f);
+            Film(SprigGardenPassage.Seconds + 0.4f);
         }
 
         /// <summary>
@@ -349,7 +349,7 @@ namespace Bloomlings.Playtest.Preview
             app.Meta.SkipTo(31);
             Film(1.6f);
 
-            // Sprig's Garden: each shape dug out, then Next.
+            // Sprig's Garden: each shape dug out, then its passage.
             Open(app.OpenGarden);
             SprigGardenSession garden = app.Garden;
             garden.Game.AddShovels(30);
@@ -366,9 +366,8 @@ namespace Bloomlings.Playtest.Preview
                 Film(0.9f);
             }
 
-            Film(SprigGardenLook.LandedAfter() + SprigGardenLook.ClearedDelay + 0.4f);
-            Tap(p, p.Hits.Last(h => h.Box.Width > p.U(200f)).Box);
-            Film(1.6f);
+            // The passage to the second garden, its bar scrolling on.
+            Film(SprigGardenLook.LandedAfter() + SprigGardenPassage.Seconds + 0.6f);
 
             // Bloom's Nectar: a mix with the ingredients turned round, then the recipe, then Next.
             Open(app.OpenNectar);

@@ -58,6 +58,7 @@ bool globeMotion = false;
 bool barsMotion = false;
 bool gardenMotion = false;
 (string Folder, string Part)? gardenDig = null;
+(string Folder, int Garden, int Rewards)? gardenPassage = null;
 bool balloonMotion = false;
 bool twigMotion = false, slingshotMotion = false, slingshotQuick = false, slingshotDrafts = false;
 bool teamMotion = false;
@@ -356,6 +357,14 @@ for (int i = 0; i < args.Length; i++)
         gardenDig = (Path.GetFullPath(args[i + 1]), args[i + 2]);
         i += 2;
     }
+    else if (args[i] == "--garden-passage" && i + 1 < args.Length)
+    {
+        // --garden-passage <out dir> [garden [rewards]]: the passage out of a garden (1 to 5, the first when none is named), 60 frames a second at half size, with 1 to 5 made-up rewards a garden when asked (GardenPassageFilm)
+        int Number(int at, int none) => at < args.Length && int.TryParse(args[at], out int n) ? n : none;
+        int garden = Number(i + 2, 0), rewards = garden > 0 ? Number(i + 3, 0) : 0;
+        gardenPassage = (Path.GetFullPath(args[i + 1]), Math.Max(1, garden), rewards);
+        i += rewards > 0 ? 3 : garden > 0 ? 2 : 1;
+    }
     else if (args[i] == "--balloon-motion")
     {
         balloonMotion = true;
@@ -589,6 +598,12 @@ if (balloonMotion)
 if (gardenDig is (string digFolder, string digPart))
 {
     Fixtures.GardenDig(content, digFolder, digPart);
+    return 0;
+}
+
+if (gardenPassage is (string passageFolder, int passageGarden, int passageRewards))
+{
+    Fixtures.GardenPassageFilm(content, passageFolder, passageGarden, passageRewards);
     return 0;
 }
 

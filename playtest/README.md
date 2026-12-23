@@ -211,6 +211,11 @@ For a quick desktop comparison of the three oversized boards, run
 one or five quick taps, the beds at the phone's own pixels at 60 frames a second (`<part>/NNNN.png`), and the first dig every 1/30 s close
 up (`<part>.png`); a part a run, so the three may run at once.
 
+`-- --garden-passage <out dir> [garden [rewards]]` films the passage out of one of Sprig's gardens (1 to 5, the first when none is named) into the next
+(`playtest/preview/GardenPassageFilm.cs`): from the last gem's landing on "Find:" until everything rests, 60 frames a second at half size
+(`NNNN.png`, frame n at n / 60 s), and how long the page took to draw, frame by frame; about a minute and a half. With a number of
+rewards (1 to 5) every garden gives that many made-up ones.
+
 Slingshot+'s things have review tools of their own (`playtest/preview/SlingshotReview.cs`, `SlingshotPhysicsTiming.cs`):
 `--slingshot-lineup <out.png> [Kind,Kind]` every kind large and at the game's size in seven turns, with each form's numbers;
 `--slingshot-check <samples|game> <out dir> [Kind,Kind]` each form in hundreds of turns against a true depth picture: what
