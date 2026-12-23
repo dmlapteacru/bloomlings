@@ -114,7 +114,7 @@ namespace Bloomlings.Client.UI.Design
             return new SlingshotPassagePose(x, y, press * (1f - (h.Stretch * 0.6f)), press * (1f + h.Stretch), h.Turn);
         }
 
-        /// <summary>The board in the target's middle, turning over about its upright axis: with the next rewards until <paramref name="eye"/> is true, then the red and yellow eye.</summary>
+        /// <summary>The board in the target's middle, turning over about its level axis, top to bottom: with the next rewards until <paramref name="eye"/> is true, then the red and yellow eye.</summary>
         public static SlingshotPassagePose Middle(SlingshotPassageScene s, SlingshotPassageTimes times, float p, out bool eye)
         {
             eye = false;
@@ -128,7 +128,7 @@ namespace Bloomlings.Client.UI.Design
             float u = Span(p, times.FlipAt, FlipFor), w = Cos(Pi * Smooth(u)), press = Press(times, p);
             float k = (1f + (0.06f * Sin(Pi * u)) + Ring(p - times.FlipAt - FlipFor, 0.045f, 16f, 45f, 1.57f)) * press * press * s.K;
             eye = w <= 0f;
-            return new SlingshotPassagePose(x, y, k * (1f - (h.Stretch * 0.6f)) * Math.Max(Math.Abs(w), 0.05f), k * (1f + h.Stretch), h.Turn);
+            return new SlingshotPassagePose(x, y, k * (1f - (h.Stretch * 0.6f)), k * (1f + h.Stretch) * Math.Max(Math.Abs(w), 0.05f), h.Turn);
         }
 
         /// <summary>Under the words on the middle board, "Next reward" and its rewards' middle (px of the target, from its middle), the words' letters' height and how wide they may be.</summary>

@@ -77,7 +77,7 @@ namespace Bloomlings.Client.Tests
             {
                 Assert.That(new[] { t.LeapAt, t.LandAt, t.CheckAt, t.StageTurnAt, t.SinkAt, t.FallAt, t.ScrollAt, t.CatchAt, t.RiseAt, t.RisenAt, t.GoOnAt, t.FlipAt, t.HitAt, t.BurstAt, t.LoadAt(0), t.LoadAt(1), t.LoadAt(2), t.TapsAt, t.Ends }, Is.Ordered.Ascending);
                 Assert.That(t.FallAt, Is.GreaterThan(t.LandAt), "the won reward is in its checkpoint before the target falls");
-                Assert.That(t.RiseAt, Is.GreaterThanOrEqualTo(t.SunkAt), "the earth shuts over the empty table before the next one comes up");
+                Assert.That(t.RiseAt, Is.GreaterThanOrEqualTo(t.SunkAt), "the empty table is under the ground before the next one comes up");
                 Assert.That(t.GoOnAt, Is.InRange(t.RisenAt, t.FlipAt), "the game goes on while the target hangs still");
                 Assert.That(t.GoOnAt, Is.GreaterThan(t.SunkAt + 0.05f), "the empty table is gone by then");
                 Assert.That(t.FlipAt - t.ReadableAt, Is.GreaterThanOrEqualTo(0.8f), "time to read the number and the reward");
@@ -241,7 +241,7 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheTables_GoDownAndComeUp_ThroughTheirHoles()
+        public void TheTables_GoDownAndComeUp_BehindTheGrass_ThatNeverStandsStill()
         {
             foreach (SlingshotPassageTimes t in All)
             {
@@ -263,17 +263,34 @@ namespace Bloomlings.Client.Tests
                     }
                 }
 
-                // A hole is open while a table passes through it, and shut at both ends.
+                // The grass is up while a table goes through the ground, and lies flat before and after.
                 foreach (bool shared in new[] { true, false })
                 {
-                    Assert.That(Way.Hole(t, t.SinkAt, 0, false, shared), Is.EqualTo(0f));
-                    Assert.That(Way.Hole(t, t.SinkAt + 0.2f, 0, false, shared), Is.EqualTo(1f).Within(0.02f));
-                    Assert.That(Way.Hole(t, t.FlipAt, 0, false, shared), Is.EqualTo(0f));
-                    Assert.That(Way.Hole(t, t.RiseAt + 0.05f, 0, false, shared) > 0.9f, Is.EqualTo(shared), "one hole for both where one table follows one");
+                    Assert.That(Way.Grass(t, t.SinkAt - 0.06f, 0, false, shared), Is.EqualTo(0f));
+                    Assert.That(Way.Grass(t, t.SinkAt + 0.06f, 0, false, shared), Is.GreaterThan(0.9f), "up before the table is cut by the ground");
+                    Assert.That(Way.Grass(t, t.SunkAt, 0, false, shared), Is.GreaterThan(0.9f));
+                    Assert.That(Way.Grass(t, t.FlipAt, 0, false, shared), Is.EqualTo(0f));
+                    Assert.That(Way.Grass(t, t.RiseAt + 0.15f, 0, false, shared) > 0.9f, Is.EqualTo(shared), "the same grass where one table follows one");
                 }
 
-                Assert.That(Way.Hole(t, t.RiseAt + 0.05f, 0, true, false), Is.GreaterThan(0.9f));
-                Assert.That(Way.Hole(t, t.FlipAt, 1, true, false), Is.EqualTo(0f));
+                for (int j = 0; j < 2; j++)
+                {
+                    Assert.That(Way.Grass(t, t.RiseAt + (Way.SecondTable * j), j, true, false), Is.GreaterThan(0.9f));
+                    Assert.That(Way.Grass(t, t.FlipAt, j, true, false), Is.EqualTo(0f));
+                }
+
+                // It rustles in every frame it shows: nothing at a table's foot ever halts while the tables change.
+                for (float p = t.SinkAt - 0.03f; p < t.RisenAt - 0.02f; p += 1f / 60f)
+                {
+                    float before = Way.Grass(t, p, 0, false, true), after = Way.Grass(t, p + (1f / 60f), 0, false, true);
+                    float moved = Enumerable.Range(0, Way.GrassLayers).Max(l =>
+                    {
+                        SlingshotPassagePose a = Way.GrassAt(540f, 1700f, 1f, before, p, l, 1f), b = Way.GrassAt(540f, 1700f, 1f, after, p + (1f / 60f), l, 1f);
+                        return Math.Abs(b.X - a.X) + (110f * Math.Abs(b.ScaleY - a.ScaleY));
+                    });
+                    Assert.That(moved, Is.GreaterThan(0.6f), "the grass stands still at " + p);
+                }
+
                 (float old, float tables, float things) = Way.Shades(t, 0f, 2);
                 Assert.That((old, tables, things), Is.EqualTo((1f, 0f, 0f)));
                 (old, tables, things) = Way.Shades(t, t.FlipAt, 2);
@@ -283,11 +300,11 @@ namespace Bloomlings.Client.Tests
                 Assert.That(Way.Ground(t, t.SinkAt) == 0f && Way.Ground(t, t.RisenAt) == 1f && Way.Shaded(t, t.LoadAt(0) + 0.05f) == 1f, Is.True);
             }
 
-            // The circle a table is cut to is the near edge of its hole.
+            // The circle a table is cut to is where the grass grows from.
             (float cx, float cy, float radius) = Way.Edge(540f, 1700f, 1f, 1f);
             Assert.That(cx, Is.EqualTo(540f));
-            Assert.That(cy + radius, Is.EqualTo(1700f + Sheet.HoleB).Within(3f));
-            Assert.That(radius, Is.GreaterThan(4f * Sheet.HoleA));
+            Assert.That(cy + radius, Is.EqualTo(1700f + Sheet.GrassB).Within(3f));
+            Assert.That(radius, Is.GreaterThan(4f * Sheet.GrassA));
         }
 
         [Test]
@@ -407,16 +424,16 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheDust_AndTheClods_AreGone_BeforeTheTargetBursts()
+        public void TheDust_AndTheLeaves_AreGone_BeforeTheTargetBursts()
         {
             foreach (SlingshotPassageTimes t in All)
             {
                 var feet = new[] { (300f, 1700f, 0.7f), (800f, 1720f, 0.8f) };
                 var dust = new SlingshotPassageDust(t, feet.Take(1).ToArray(), feet, 1f);
-                Assert.That(dust.Puffs > 0 && dust.Clods > 0, Is.True);
-                for (int i = 0; i < dust.Clods; i++)
+                Assert.That(dust.Puffs > 0 && dust.Leaves > 0, Is.True);
+                for (int i = 0; i < dust.Leaves; i++)
                 {
-                    Assert.That(dust.ClodAt(i, t.RiseAt + 0.4f, out _).Shows || dust.ClodAt(i, 0f, out _).Shows, Is.False);
+                    Assert.That(dust.LeafAt(i, t.HitAt, out _).Shows || dust.LeafAt(i, 0f, out _).Shows, Is.False);
                 }
 
                 for (int i = 0; i < dust.Puffs; i++)

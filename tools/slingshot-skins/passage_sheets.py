@@ -1,6 +1,6 @@
 """The prepared pictures of Twig's Slingshot+'s passage between two tables, "the bull's eye" (the owner's word of 2026-12-23: "a custom
 passage for each mini-game", his choice "slingshot 3"): the round wooden target, its middle board with the next reward's cream bed and with
-the red, cream and yellow eye, the boards and halves they break into, and two sheets of small things (rope, hole, clods, splinters; flash,
+the red, cream and yellow eye, the boards and halves they break into, and two sheets of small things (rope, grass, leaves, splinters; flash,
 cracks, glow, shades, dust). All painted here, no source picture. Nothing about a reward, a number or a table is in them: those are drawn live
 (the flowered sign, the acorn, the chest and the glint are pictures the game has already). The motion is SlingshotPassage in the kit.
 
@@ -237,25 +237,33 @@ def rope(W=42, H=960):
     return resize(np.dstack([np.clip(c, 0, 1), m]), W, H)
 
 
-EARTH = np.float32([(0, .20, .10, .045), (.18, .42, .24, .11), (.38, .66, .43, .22), (.58, .82, .60, .345), (.76, .925, .755, .50), (.90, .975, .85, .62), (1, 1, .93, .76)])
-def earth(l): return np.dstack([np.interp(l, EARTH[:, 0], EARTH[:, i]) for i in (1, 2, 3)]).astype(np.float32)
-HOLE = (696, 150, 348, 62, 262, 44)                         # the hole's canvas, its middle, its half axes
+GRASS = (640, 176, 320, 112, 262, 44)                       # a strip of grass: its canvas, where the middle of the table's foot is on it, and the half axes of the foot's near edge it follows
 
 
-def hole():
-    """A round hole in the trodden earth: a low neat rim of the same earth, its far wall in the light, dark below."""
-    W, H, cx, cy, a, b = HOLE; q = 2; yy, xx = np.mgrid[0:H * q, 0:W * q].astype(np.float32); x, y = (xx + .5) / q - cx, (yy + .5) / q - cy; h_, w_ = H * q, W * q
-    wob = 1 + .012 * noise(h_, w_, 90 * q, 30 * q, 2) + .008 * noise(h_, w_, 30 * q, 12 * q, 3); k = np.hypot(x / a, y / b) * wob; ang = np.arctan2(y / b, x / a); low = (np.sin(ang) + 1) / 2
-    away = (k - 1) * b; wide = 6.5 + 9.5 * low ** 1.5
-    u = np.clip(away / wide, 0, 1); lumps = noise(h_, w_, 26 * q, 12 * q, 7, 2)
-    ridge = np.sin(np.clip(u, 0, 1) ** .7 * math.pi) * (7 + 5 * low) * (1 + .35 * lumps); m = np.clip((wide * (1 + .22 * lumps) - away) * q * .6 + .5, 0, 1) * np.clip((k - 1) * 160 + .5, 0, 1)
-    c = shade(earth(np.clip(.70 + .10 * noise(h_, w_, 40 * q, 16 * q, 9, 3), 0, 1)), blur(ridge, 1.2 * q) * q, .8, .10)
-    rim = np.dstack([np.clip(c, 0, 1), blur(m, .8)])
-    sh = np.dstack([np.full((h_, w_, 3), (.36, .20, .08), np.float32), np.clip(blur(shift(m, 2 * q, 6 * q), 6 * q) * .45, 0, 1)])
-    back = -b * np.sqrt(np.clip(1 - (x / a) ** 2, 0, 1)); deep = np.clip((y - back) / 58, 0, 1)
-    lay = np.interp(deep, [0, .10, .36, .7, 1], [.50, .42, .26, .12, .06]) * (1 + .16 * noise(h_, w_, 46 * q, 8 * q, 8, 2) + .07 * np.sin((y - back) / 3.4 + noise(h_, w_, 60 * q, 12 * q, 12) * 3))
-    wall = np.dstack([earth(np.clip(lay, 0, 1)) * np.float32([.96, .86, .80]), blur(np.clip((1.03 - k) * 40, 0, 1), 1)])
-    return scaled(over(over(sh, wall), rim), 1 / q)
+def grass(seed, tall, tones, daisies=()):
+    """A strip of tall fresh grass along the near edge of a table's foot, for a table to go down behind and come up from: blade by blade, dark at its foot, its tips in the light."""
+    W, H, cx, cy, a, b = GRASS; q = 4; im = np.zeros((H * q, W * q, 4), np.float32); rs = np.random.RandomState(seed); reach = a + 40
+    def edge(x): return cy + b * math.sqrt(max(0, 1 - (x / (reach + 6)) ** 2))
+    def paint(pts, col):
+        m = Image.new('L', (W * q, H * q)); ImageDraw.Draw(m).polygon([(px * q, py * q) for px, py in pts], fill=255); x0, y0, x1, y1 = m.getbbox() or (0, 0, 0, 0)
+        if x1 > x0: k = np.asarray(m.crop((x0, y0, x1, y1)), np.float32)[..., None] / 255; im[y0:y1, x0:x1] = im[y0:y1, x0:x1] * (1 - k) + np.float32([*col, 1]) * k
+    xs = np.linspace(-reach, reach, 86) + rs.uniform(-4, 4, 86); rs.shuffle(xs); dark, mid, light = [np.float32(t) for t in tones]
+    for i, x in enumerate(xs):
+        far = abs(x) / reach; h = tall * rs.uniform(.62, 1.05) * (1 - .62 * far ** 2.6); w = rs.uniform(9, 14) * (1 - .3 * far); lean = rs.uniform(-.34, .34) * h + .18 * x / reach * h
+        x0, y0 = cx + x, edge(x) + rs.uniform(4, 13) * (1 - .5 * far); tone = rs.uniform(-.07, .07); spine = []
+        for j in range(19): t = j / 18; spine.append((x0 + lean * t ** 1.7, y0 - h * t, w / 2 * (1 - t) ** .75 * (1 + .5 * t) * min(1, .35 + t * 9)))
+        for j in range(18):
+            (ax, ay, aw), (bx, by, bw) = spine[j], spine[j + 1]; t = (j + .5) / 18; col = (dark * (1 - t / .45) + mid * (t / .45) if t < .45 else mid * (1 - (t - .45) / .55) + light * ((t - .45) / .55)) * (1 + tone)
+            paint([(ax - aw, ay + .3), (ax + aw * .15, ay + .3), (bx + bw * .15, by), (bx - bw, by)], np.clip(col * 1.09, 0, 1)); paint([(ax + aw * .05, ay + .3), (ax + aw, ay + .3), (bx + bw, by), (bx + bw * .05, by)], np.clip(col * .93, 0, 1))
+    for x, up, r in daisies:
+        x0, y0 = cx + x, edge(x) - up
+        for j in range(9):
+            t = j * 2 * math.pi / 9 + .3; px, py = x0 + math.cos(t) * r * .62, y0 + math.sin(t) * r * .56; ring = [(px + math.cos(v) * r * .40, py + math.sin(v) * r * .36) for v in np.linspace(0, 6.2, 14)]
+            paint(ring, (.985, .975, .93) if math.sin(t) < .45 else (.90, .90, .86))
+        paint([(x0 + math.cos(v) * r * .36, y0 + math.sin(v) * r * .33) for v in np.linspace(0, 6.2, 16)], (.995, .76, .18))
+    m = im[..., 3:]; own = np.dstack([im[..., :3] / np.maximum(m, 1e-4), m]); low = np.zeros((H * q, W * q), np.float32); xx = (np.arange(W * q) + .5) / q - cx
+    for i, x in enumerate(xx): y = int((edge(x) + 9) * q); low[y - 7 * q:y + 4 * q, i] = max(0, 1 - (abs(x) / reach) ** 3)
+    return resize(over(np.dstack([np.full((H * q, W * q, 3), (.33, .26, .07), np.float32), blur(low, 3.5 * q) * .42]), own), W, H)
 
 
 def puff(seed, n=150):
@@ -270,13 +278,18 @@ def puff(seed, n=150):
     return scaled(np.dstack([c, a * .92])[38:218], q)
 
 
-def clod(seed, n=46):
-    """A small lump of the trodden earth."""
-    q = 6; s = n * q; yy, xx = np.mgrid[0:s, 0:s].astype(np.float32); x, y = (xx + .5) / s * 2 - 1, (yy + .5) / s * 2 - 1; rs = np.random.RandomState(seed); th = np.arctan2(y, x)
-    r = .78 + .09 * np.sin(th * 2 + rs.uniform(0, 6)) + .07 * np.sin(th * 3 + rs.uniform(0, 6)) + .04 * np.sin(th * 5 + rs.uniform(0, 6)); d = np.hypot(x, y * 1.18) / r
-    h = np.sqrt(np.clip(1 - d * d, 0, 1)) * s * .30 + noise(s, s, s / 4, s / 5, seed, 2) * s * .05
-    c = shade(earth(np.full((s, s), .56, np.float32) + .05 * noise(s, s, s / 5, s / 6, seed + 3)), blur(h, q * .8), 1.0, .2)
-    return scaled(np.dstack([np.clip(c, 0, 1), np.clip((1 - d) * s * .4, 0, 1)]), 1 / q)
+def leaf(i, n=46):
+    """What a table tears off the grass: two bent blades and a daisy's head."""
+    q = 8; im = np.zeros((n * q, n * q, 4), np.float32)
+    def paint(pts, col):
+        m = Image.new('L', (n * q, n * q)); ImageDraw.Draw(m).polygon([(px * q, py * q) for px, py in pts], fill=255); k = np.asarray(m, np.float32)[..., None] / 255; im[:] = im * (1 - k) + np.float32([*col, 1]) * k
+    if i < 2:
+        sp = [(4 + 38 * t, 23 + (9 if i else -11) * math.sin(math.pi * t) * (1 if i else .9), 5.2 * math.sin(math.pi * min(1, .12 + t * .88)) ** .8) for t in np.linspace(0, 1, 15)]
+        for (ax, ay, aw), (bx, by, bw), t in zip(sp, sp[1:], np.linspace(0, 1, 14)): c = np.float32([.42, .60, .14]) * (1 - t) + np.float32([.74, .89, .33]) * t; paint([(ax, ay - aw), (bx, by - bw), (bx, by), (ax, ay)], np.clip(c * 1.08, 0, 1)); paint([(ax, ay), (bx, by), (bx, by + bw), (ax, ay + aw)], c * .92)
+    else:
+        for j in range(9): t = j * 2 * math.pi / 9 + .2; px, py = n / 2 + math.cos(t) * 11.5, n / 2 + math.sin(t) * 10.5; paint([(px + math.cos(v) * 7.4, py + math.sin(v) * 6.6) for v in np.linspace(0, 6.2, 16)], (.985, .975, .93) if math.sin(t) < .45 else (.90, .90, .86))
+        paint([(n / 2 + math.cos(v) * 6.8, n / 2 + math.sin(v) * 6.2) for v in np.linspace(0, 6.2, 18)], (.995, .76, .18))
+    m = im[..., 3:]; return resize(np.dstack([im[..., :3] / np.maximum(m, 1e-4), m]), n, n)
 
 
 def chip(i):
@@ -303,7 +316,7 @@ def flash(m=320):
 
 
 def crack(m=330):
-    """The boards giving way round the blow: dark splintering lines with a pale lower lip, longer along the grain."""
+    """The boards giving way at the blow: one long split across the eye, along which it breaks in two (halves), and two short ones off it; dark, with a pale lower lip."""
     s = 660; q = 2; im = Image.new('L', (s * q, s * q)); d = ImageDraw.Draw(im); rs = np.random.RandomState(12)
     def branch(x, y, a, L, w, deep):
         n = 6; p = [(x, y)]
@@ -311,7 +324,7 @@ def crack(m=330):
         for i in range(n): w0, w1 = w * (1 - i / n), w * (1 - (i + 1) / n); a2 = math.atan2(p[i + 1][1] - p[i][1], p[i + 1][0] - p[i][0]) + math.pi / 2; c_, s_ = math.cos(a2), math.sin(a2); d.polygon([((p[i][0] + c_ * w0) * q, (p[i][1] + s_ * w0) * q), ((p[i + 1][0] + c_ * w1) * q, (p[i + 1][1] + s_ * w1) * q), ((p[i + 1][0] - c_ * w1) * q, (p[i + 1][1] - s_ * w1) * q), ((p[i][0] - c_ * w0) * q, (p[i][1] - s_ * w0) * q)], fill=255)
         if deep:
             for i in (2, 3): branch(p[i][0], p[i][1], a + rs.choice([-1, 1]) * rs.uniform(.5, .9), L * .45, w * .55, 0)
-    for i, a in enumerate((-1.45, -.75, .1, .8, 1.5, 2.3, 3.2, 3.95)): branch(s / 2 + math.cos(a) * 26, s / 2 + math.sin(a) * 26, a, (300 if abs(math.sin(a)) > .8 else 210) * rs.uniform(.85, 1.0), 8.5, 1)
+    for a, L, w, deep in ((-1.86, 318, 9.5, 1), (1.12, 318, 9.5, 1), (-.28, 176, 6.5, 0), (2.72, 132, 5.5, 0)): branch(s / 2 - math.cos(a) * 4, s / 2 - math.sin(a) * 4, a, L, w, deep)
     dark = np.asarray(im.resize((s, s), Image.BOX), np.float32) / 255; lip = np.clip(shift(dark, 3, 4) - dark, 0, 1)
     a = np.maximum(dark, lip); c = np.float32([.20, .06, .03]) * dark[..., None] + np.float32([1, .90, .66]) * (a - dark)[..., None]
     return resize(np.dstack([c / np.maximum(a, 1e-4)[..., None], a]), m, m)
@@ -384,13 +397,13 @@ def code():
              '        public static readonly (int Width, int Height)[] Sizes = { %s };' % ', '.join('(%d, %d)' % SIZES['slingshot-passage-' + n] for n in names), '',
              "        /// <summary>The target's radius and its middle board's bed's (px of a 1080 px page).</summary>",
              '        public const float Radius = %sf, Bed = %sf;' % (fl(R), fl(BED)), '',
-             "        /// <summary>The hole in the earth: its middle from its cell's corner and its half axes.</summary>",
-             '        public const float HoleX = %sf, HoleY = %sf, HoleA = %sf, HoleB = %sf;' % tuple(fl(v) for v in HOLE[2:]), '']
+             "        /// <summary>The grass a table goes down and comes up behind: where the middle of the table's foot is from its cells' corner, and the half axes of the foot's near edge it follows.</summary>",
+             '        public const float GrassX = %sf, GrassY = %sf, GrassA = %sf, GrassB = %sf;' % tuple(fl(v) for v in GRASS[2:]), '']
     for n, c in sorted(CELLS.items()):
         x, y, w, h = c['box']; mid = c.get('mid', [0, 0])
         lines.append('        public static readonly SlingshotPassageCell %s = new SlingshotPassageCell(%d, new Box(%df, %df, %df, %df), %sf, %sf, %sf);' % (n.capitalize(), names.index(c['sheet'][18:]), x, y, x + w, y + h, fl(c['scale']), fl(mid[0]), fl(mid[1])))
     def row(name, count, many): return '        public static readonly SlingshotPassageCell[] %s = { %s };' % (many, ', '.join(name + str(i) for i in range(count)))
-    lines += ['', row('Piece', 8, 'Pieces'), '', row('Half', 2, 'Halves'), '', row('Puff', 2, 'Puffs'), '', row('Clod', 3, 'Clods'), '', row('Chip', 5, 'Chips'), '    }', '}', '']
+    lines += ['', row('Piece', 8, 'Pieces'), '', row('Half', 2, 'Halves'), '', row('Puff', 2, 'Puffs'), '', row('Leaf', 3, 'Leaves'), '', row('Grass', 2, 'Grass'), '', row('Chip', 5, 'Chips'), '    }', '}', '']
     return '\n'.join(lines)
 
 
@@ -400,7 +413,8 @@ def main():
     eye, flat, mx, my = medal('eye'); a = scaled(eye, 1 / Q); save('slingshot-passage-eye', a); CELLS['eye'] = dict(sheet='slingshot-passage-eye', box=[0, 0, a.shape[1], a.shape[0]], scale=round(M / a.shape[1], 5))
     p = [('piece%d' % i, a, 1 / PIECE, (mx_, my_)) for i, (a, mx_, my_) in enumerate(pieces(front, alpha, idx, x, y))] + [('half%d' % i, a, 1 / HALF, (mx_, my_)) for i, (a, mx_, my_) in enumerate(halves(flat, mx, my))]
     save('slingshot-passage-pieces', pack('slingshot-passage-pieces', p, 900))
-    s = [('rope', np.rot90(rope(), 1).copy(), 1, None), ('hole', hole(), 1, None)] + [('clod%d' % i, clod(5 + i), 1, None) for i in range(3)] + [('chip%d' % i, chip(i), 1, None) for i in range(5)]
+    s = [('rope', np.rot90(rope(), 1).copy(), 1, None), ('grass0', grass(31, 92, ((.34, .49, .12), (.52, .70, .18), (.70, .86, .30))), 1, None),
+         ('grass1', grass(47, 70, ((.40, .56, .13), (.60, .78, .21), (.80, .93, .40)), ((-176, 47, 13), (58, 60, 14), (214, 36, 11))), 1, None)] + [('leaf%d' % i, leaf(i), 1, None) for i in range(3)] + [('chip%d' % i, chip(i), 1, None) for i in range(5)]
     save('slingshot-passage-bits', pack('slingshot-passage-bits', s, 966), clear=90)
     f = [('puff%d' % i, puff(60 + i), round(260 / 150, 5), None) for i in range(2)] + [('flash', flash(), 2, None), ('crack', crack(), 2, None), ('streak', streak(), 2, None), ('glow', soft(128, (1, .95, .72), lambda r: np.clip(1 - r, 0, 1) ** 2 * (1 + 2 * np.clip(r, 0, 1))), 2, None),
          ('shade', soft(128, (.07, .10, .10), lambda r: np.clip((1 - r) / .20, 0, 1) ** 2 * (3 - 2 * np.clip((1 - r) / .20, 0, 1))), 8, None), ('ground', soft(96, (.19, .14, .05), lambda r: np.clip(1 - r, 0, 1) ** 1.2), 4, None)]
