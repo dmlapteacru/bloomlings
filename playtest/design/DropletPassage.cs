@@ -364,7 +364,7 @@ namespace Bloomlings.Playtest.Design
             return t < 0f || checkpoint != s.PassageFrom || s.Acknowledged != checkpoint ? -1f : Way.Count(s.PassageTimes(checkpoint), t);
         }
 
-        /// <summary>How big the points left stand on the bar: they go with the reached checkpoint's count, and are there again, counting up, as the leaf has passed them.</summary>
+        /// <summary>How big the points left stand on the bar: they go with the checkpoint's old count as the first reward lands, and are there again, counting up, as the leaf has passed them.</summary>
         private static float PassagePoints(DropletDropSession s, float now)
         {
             float t = s.Passage(now);
@@ -441,7 +441,7 @@ namespace Bloomlings.Playtest.Design
                 WonRewards(p, show, t, DropletDropLook.Mouth(PotBox(r, s, now, s.PotOf(s.PassageFrom))));
             }
 
-            if (t >= at.Land && t < at.Over2)
+            if (t >= at.Breath && t < at.Over2)
             {
                 scene.Mist(Layer, t);
                 Lay(p, MistPicture);
@@ -533,7 +533,7 @@ namespace Bloomlings.Playtest.Design
                 p.PopClip();
             }
 
-            (float y, float scale) = scene.Words(t);
+            (float y, float scale, float alpha) = scene.Words(t);
             if (from >= show.Width || scale <= 0f)
             {
                 return;
@@ -544,14 +544,24 @@ namespace Bloomlings.Playtest.Design
                 p.PushClip(new Box(from, 0f, show.Width, show.Height));
             }
 
+            if (alpha < 1f)
+            {
+                p.PushAlpha(alpha);
+            }
+
             Say(p, show.Words, NavigationSkin.Balance, scene.Places.WindowX, y, DropletPassagePlaces.WordsSize * show.Unit, scale, show.Width * 0.8f);
+            if (alpha < 1f)
+            {
+                p.PopAlpha();
+            }
+
             if (from > 0f)
             {
                 p.PopClip();
             }
         }
 
-        /// <summary>The rewards won, up out of the struck pot's <paramref name="mouth"/> behind its lip and into their checkpoint one after another, each with its count.</summary>
+        /// <summary>The rewards won, up out of the struck pot's <paramref name="mouth"/> behind its lip, several in a fan in the air, and into their checkpoint one after another, each with its count.</summary>
         private static void WonRewards(IPainter p, PassageShow show, float t, (float X, float Y, float Rx, float Ry) mouth)
         {
             DropletPassageScene scene = show.Scene;

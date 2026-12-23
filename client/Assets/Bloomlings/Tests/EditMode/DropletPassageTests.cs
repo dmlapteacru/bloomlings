@@ -89,24 +89,26 @@ namespace Bloomlings.Client.Tests
                     {
                         var at = new DropletPassageTimes(won, coming, Written(stage));
                         string what = "into stage " + stage + ", " + won + " won, " + coming + " next";
-                        float more = DropletPassageTimes.RestMore * Math.Max(0, coming - 2);
-                        Assert.That(at.Taps - DropletPassageTimes.Hold, Is.InRange(1.8f, 2.5f + more), what + ": the next drop at most 2.5 s after the first motion, a tenth later for each reward beyond the second");
-                        float risen = at.Burst + 0.014f + (DropletPassageTimes.RiseGap * (coming - 1)) + 0.125f;
+                        float more = DropletPassageTimes.RestMore * Math.Max(0, coming - 2), seen = won == 1 ? 0f : DropletPassageTimes.Hang + ((DropletPassageTimes.FanGap + DropletPassageTimes.Gap) * (won - 1));
+                        Assert.That(at.Taps - DropletPassageTimes.Hold, Is.InRange(1.8f, 2.5f + more + seen), what + ": the next drop at most 2.5 s after the first motion, later only by the time more rewards take to be seen and read");
+                        float risen = at.Burst + 0.15f;
                         Assert.That(at.Come - at.Written, Is.GreaterThan(0.85f + more), what + ": the words stand still long enough to be read");
                         Assert.That(at.Come - risen, Is.GreaterThan(0.63f + more), what + ": and so do all the rewards with them");
                         Assert.That(at.Bow2 - risen, Is.GreaterThan(0.88f + more), what + ": the rewards stand on while the leaf wipes the words away");
                         float[] order = { DropletPassageTimes.Hold, at.Out, at.Out + at.Rise, at.First, at.Land + 0.001f, at.Turn, at.Zone, at.Covered, at.Come, at.Over1, at.Bow2, at.Over2, at.Seconds };
                         Assert.That(order.Zip(order.Skip(1), (a, b) => b - a).All(d => d > 0f), Is.True, what + ": in order");
+                        Assert.That(at.Breath, Is.InRange(at.Land - 0.051f, at.Land), what + ": the breath as the last reward is all but there");
+                        Assert.That(won == 1 || at.Leave - (at.Out + at.Rise + at.Fly + (DropletPassageTimes.FanGap * (won - 1))) >= 0.269f, Is.True, what + ": several hang together before the first leaves");
                         Assert.That(at.Rise, Is.GreaterThanOrEqualTo((3f * Frame) - 1e-4f), what + ": a reward is seen coming out of the pot for three frames");
-                        Assert.That(at.Go >= at.Land - 0.011f && at.Go < at.Write && at.Written - 0.01f <= at.Drop && at.Drop < at.Burst, Is.True, what + ": the writing");
+                        Assert.That(at.Go >= at.Breath && at.Go < at.Write && at.Written - 0.01f <= at.Drop && at.Drop < at.Burst, Is.True, what + ": the writing");
                         Assert.That(at.Burst - at.Written, Is.InRange(0.085f, 0.11f), what + ": the window opens a moment after the number is written");
                         Assert.That(at.Covered, Is.LessThan(at.Burst), what + ": the glass shut while the next milestone comes on");
                         Assert.That(Way.Check(at, at.Land - 0.001f), Is.EqualTo(0f), what + ": no check before the last reward lands");
                         Assert.That(Way.Check(at, at.Zone), Is.EqualTo(1f).Within(0.001f), what + ": whole before its clear place mists over");
                         Assert.That(at.Turn + DropletPassageTimes.TurnFor, Is.LessThan(at.Zone), what + ": and the plaque turned");
-                        Assert.That(Way.Count(at, at.Land), Is.EqualTo(1f), what + ": the checkpoint's count until then");
-                        Assert.That(Way.Count(at, at.Land + 0.08f), Is.EqualTo(0f), what + ": gone as the check comes");
-                        Assert.That(Enumerable.Range(0, 90).Select(i => Way.Count(at, at.Land + (i * 0.001f))).All(k => k == 0f || k >= 0.59f), Is.True, what + ": never a speck");
+                        Assert.That(Way.Count(at, at.First), Is.EqualTo(1f), what + ": the checkpoint's old count until the first reward lands");
+                        Assert.That(Way.Count(at, at.First + 0.08f), Is.EqualTo(0f), what + ": gone with it");
+                        Assert.That(Enumerable.Range(0, 90).Select(i => Way.Count(at, at.First + (i * 0.001f))).All(k => k == 0f || k >= 0.59f), Is.True, what + ": never a speck");
                         Assert.That(Enumerable.Range(0, won).All(i => Way.Landed(at, at.First + (DropletPassageTimes.Gap * i) + 0.001f) == i + 1 && Way.Landed(at, at.First + (DropletPassageTimes.Gap * i) - 0.001f) == i), Is.True, what + ": counted in one by one");
                         Assert.That(Enumerable.Range(0, won - 1).All(i => Way.Bump(at, at.First + (DropletPassageTimes.Gap * i) + 0.035f) > 1.15f), Is.True, what + ": the checkpoint bumps for each");
                         Assert.That(Way.Bump(at, at.First), Is.EqualTo(1f).Within(0.001f));
@@ -209,7 +211,8 @@ namespace Bloomlings.Client.Tests
                 DropletPassageScene s = c.Scene;
                 for (int i = 0; i < s.Slots.Length; i++)
                 {
-                    Assert.That(s.Next(i, s.At.Burst), Is.Null, c.Name + ": none before the drop opens the glass");
+                    Assert.That(s.Next(i, s.At.Burst - 0.001f), Is.Null, c.Name + ": none before the drop opens the glass");
+                    Assert.That(s.Next(i, s.At.Burst)!.Value.Scale, Is.EqualTo(0.5f).Within(0.02f), c.Name + ": in the window from its first frame, at half its size as the window is");
                     Assert.That(s.Next(i, s.At.Over2), Is.Null, c.Name);
                     for (float t = s.At.Come - DropletPassageTimes.Rest + 0.05f; t < s.At.Bow2; t += Frame)
                     {
@@ -221,16 +224,23 @@ namespace Bloomlings.Client.Tests
                         Assert.That(s.WindowTo(t), Is.EqualTo(s.Page.Width), c.Name + ": all of the window there, the leaf's first bow over the words");
                         if (t < s.At.Over1)
                         {
-                            Assert.That(s.Words(t), Is.EqualTo((s.Places.WordsY, 1f)), c.Name + ": \"Next reward\" stands too");
+                            Assert.That(s.Words(t), Is.EqualTo((s.Places.WordsY, 1f, 1f)), c.Name + ": \"Next reward\" stands too");
                         }
                     }
                 }
 
-                for (float t = s.At.Burst - 0.02f; t < s.At.Over1; t += 0.004f)
+                float before = 0f;
+                int frames = 0;
+                for (float t = s.At.Burst - 0.02f; t < s.At.Over1; t += Frame)
                 {
-                    float scale = s.Words(t).Scale;
+                    (float _, float scale, float alpha) = s.Words(t);
                     Assert.That(scale == 0f || scale >= 0.7f, Is.True, c.Name + ": the words never as a speck, " + scale + " at " + t);
+                    Assert.That(alpha - before, Is.InRange(0f, 0.45f), c.Name + ": and never there at once, " + alpha + " at " + t);
+                    frames += alpha > 0f && alpha < 1f ? 1 : 0;
+                    before = alpha;
                 }
+
+                Assert.That(frames, Is.InRange(4, 5), c.Name + ": they come in over a few frames");
             }
         }
 
@@ -306,7 +316,7 @@ namespace Bloomlings.Client.Tests
                 DropletPassageScene s = c.Scene;
                 for (int i = 0; i < s.At.Won; i++)
                 {
-                    float from = s.At.Out + (DropletPassageTimes.Gap * i), up = from + s.At.Rise, to = up + s.At.Fly;
+                    float from = s.At.Out + (DropletPassageTimes.FanGap * i), up = from + s.At.Rise, to = s.At.First + (DropletPassageTimes.Gap * i);
                     Assert.That(s.Won(i, from - 0.001f, coin: true), Is.Null);
                     Assert.That(s.Won(i, to + DropletPassageTimes.Meet + 0.001f, coin: true), Is.Null, c.Name + ": the checkpoint's own from then on");
                     DropletPassageScene.Flying first = s.Won(i, from + 0.002f, coin: true)!.Value, last = s.Won(i, to - 0.0005f, coin: true)!.Value, met = s.Won(i, to + 0.02f, coin: true)!.Value;
@@ -333,6 +343,66 @@ namespace Bloomlings.Client.Tests
                     }
 
                     Assert.That(most, Is.GreaterThan(0.9f), c.Name + ": its count seen in the air");
+                }
+
+                // Several hang together in their fan, all with their counts, before the first of them leaves for the bar.
+                for (float t = s.At.Leave - DropletPassageTimes.Hang + 0.001f; s.At.Won > 1 && t < s.At.Leave; t += Frame)
+                {
+                    DropletPassageScene.Flying[] all = Enumerable.Range(0, s.At.Won).Select(i => s.Won(i, t, coin: false)!.Value).ToArray();
+                    for (int i = 0; i < all.Length; i++)
+                    {
+                        (float x, float y) = s.Fanned(i);
+                        Assert.That(Math.Abs(all[i].X - x) + Math.Abs(all[i].Y - y), Is.LessThan(24f * s.Page.Unit), c.Name + ": reward " + i + " in its place at " + t);
+                        Assert.That(all[i].Count, Is.EqualTo(1f).Within(0.16f), c.Name + ": with its count");
+                        Assert.That(all[i].X - (all[i].Side * 0.63f) > 0f && all[i].X + (all[i].Side * 0.63f) < s.Page.Width, Is.True, c.Name + ": on the screen with it");
+                        Assert.That(i == 0 || all[i].X - all[i - 1].X > (all[i].Side + all[i - 1].Side) * 0.5f, Is.True, c.Name + ": and clear of the one before it");
+                    }
+                }
+            }
+        }
+
+        /// <summary>The leaf's turn wipes a strip whose edge is round where it leaves the bow, and never farther down than the leaf has come.</summary>
+        [Test]
+        public void TheTurn_LeavesARoundEdge_AndNeverRunsAheadOfTheLeaf()
+        {
+            foreach (Case c in Plain)
+            {
+                DropletPassageScene s = c.Scene;
+                float u = s.Page.Unit, w = s.Page.Width;
+                for (float t = s.At.Over1; t < s.At.Bow2; t += 0.004f)
+                {
+                    for (float x = w - (90f * u); x < w; x += 15f * u)
+                    {
+                        Assert.That(s.Edge(x, t), Is.LessThan(DropletPassageLeaf.Under(s.Leaf.Pose(t)!.Value, x)), c.Name + ": hidden by the leaf at " + t + ", " + x);
+                    }
+                }
+
+                float before = 0f, last = 0f;
+                int steeper = 0;
+                for (float x = w * 0.5f; x < w; x += 8f * u)
+                {
+                    float y = s.Edge(x, s.At.Bow2), step = y - last;
+                    if (last > 0f && y < s.Places.Bow(x) + (300f * u))
+                    {
+                        Assert.That(step, Is.GreaterThan(before - (1f * u)), c.Name + ": bending down more and more at " + x);
+                        Assert.That(step, Is.LessThan(150f * u), c.Name + ": with no corner at " + x);
+                        steeper += step > before + (0.5f * u) ? 1 : 0;
+                        before = step;
+                    }
+
+                    last = y;
+                }
+
+                Assert.That(steeper, Is.GreaterThan(6), c.Name + ": round");
+            }
+
+            foreach (Case c in Cases)
+            {
+                DropletPassagePlaces p = c.Scene.Places;
+                for (float x = p.WindowX; x < p.WindowX + p.WindowAcross; x += 4f * p.Unit)
+                {
+                    float top = p.WindowY - (p.WindowDown * (float)Math.Pow(1d - Math.Pow((x - p.WindowX) / p.WindowAcross, p.WindowPower), 1d / p.WindowPower));
+                    Assert.That(top - c.Scene.Edge(x, c.Scene.At.Bow2 + 0.05f), Is.GreaterThan(30f * p.Unit), c.Name + ": clear of the window, which stands whole, at " + x);
                 }
             }
         }
@@ -516,9 +586,9 @@ namespace Bloomlings.Client.Tests
                 foreach (float late in new[] { 0f, 0.4f, 0.8f })
                 {
                     // Whatever moment of a frame the passage began at.
-                    float before = Misted(s, mesh, s.At.Land);
-                    Assert.That(before, Is.EqualTo(0f).Within(0.001f), c.Name + ": clear until the last reward has landed");
-                    for (float t = s.At.Land + (2f * Frame) + (late * Frame); t < s.At.Come; t += Frame)
+                    float before = Misted(s, mesh, s.At.Breath);
+                    Assert.That(before, Is.EqualTo(0f).Within(0.001f), c.Name + ": clear until the last reward is all but there");
+                    for (float t = s.At.Breath + (2f * Frame) + (late * Frame); t < s.At.Come; t += Frame)
                     {
                         float now = Misted(s, mesh, t);
                         Assert.That(now, before >= 0.9995f ? Is.EqualTo(1f).Within(0.001f) : Is.GreaterThan(before + 0.0002f), c.Name + ": the mist spreads at " + t + " (" + before + ")");
@@ -706,7 +776,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(((mist[at + 7] << 8) | mist[at + 8], (mist[at + 5] << 8) | mist[at + 6]), Is.EqualTo((Sheet.MistWidth, Sheet.MistHeight)));
 
             var all = new Box(0f, 0f, Sheet.Width, Sheet.Height);
-            Box[] cells = new[] { Sheet.Drip, Sheet.Glint, Sheet.Lane, Sheet.LeafShade, Sheet.Rim, Sheet.Ring, Sheet.Runner, Sheet.Soft, Sheet.Trail }.Concat(Sheet.Beads).Concat(Sheet.SmallBeads).Concat(Sheet.Glyphs.Select(g => g.Cell)).ToArray();
+            Box[] cells = new[] { Sheet.Glint, Sheet.LeafShade, Sheet.Rim, Sheet.Ring, Sheet.Soft, Sheet.Trail }.Concat(Sheet.Beads).Concat(Sheet.SmallBeads).Concat(Sheet.Glyphs.Select(g => g.Cell)).ToArray();
             for (int i = 0; i < cells.Length; i++)
             {
                 Assert.That(Inside(cells[i], all, 0f), Is.True, "cell " + i);

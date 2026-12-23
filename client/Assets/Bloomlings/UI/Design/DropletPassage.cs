@@ -49,9 +49,9 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// The moments of one passage, in seconds after its milestone was reached. The more rewards were won, the closer the flights, the writing
-    /// and the leaf come together, so that the next drop may fall at most 2.5 s after the first motion whatever they are, and 0.1 s later for
-    /// each next reward beyond the second: that many more take longer to read.
+    /// The moments of one passage, in seconds after its milestone was reached. The next drop may fall at most 2.5 s after the first motion, and
+    /// later only by the time that more rewards take to be seen: several won hang together in the air for a moment (<see cref="Hang"/>) and land
+    /// one after another, and each next one beyond the second is given 0.1 s to be read.
     /// </summary>
     public sealed class DropletPassageTimes
     {
@@ -61,31 +61,38 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The plaque turns over; the breath spreads over the page, a place mists over in; the clear place round the checkpoint closes in.</summary>
         public const float TurnFor = 0.16f, BreathFor = 0.20f, FadeFor = 0.12f, ZoneFor = 0.16f;
 
-        /// <summary>The time from one won reward to the next, how long one that has landed is seen going into its checkpoint, and the time from one next reward's rise in the window to another's.</summary>
-        public const float Gap = 0.05f, Meet = 0.06f, RiseGap = 0.004f;
+        /// <summary>
+        /// Several won rewards: the time from one out of the pot to the next, how long all of them hang together in the air, the time from one landing
+        /// to the next; and how long one that has landed is seen going into its checkpoint.
+        /// </summary>
+        public const float FanGap = 0.022f, Hang = 0.27f, Gap = 0.04f, Meet = 0.06f;
 
         /// <param name="won">How many rewards the milestone gave.</param>
         /// <param name="coming">How many the next one gives.</param>
         /// <param name="writing">What the drop writes.</param>
         public DropletPassageTimes(int won, int coming, DropletPassageWriting writing)
         {
-            float k = DropletPassage.Clamp((won - 1) / 4f), quick = DropletPassage.Mix(1f, 0.92f, Math.Min(1f, 1.6f * k));
             Won = Math.Max(1, won);
-            Out = Hold + DropletPassage.Mix(0.045f, 0.03f, k);
-            Rise = DropletPassage.Mix(0.065f, 0.05f, k);
-            Fly = DropletPassage.Mix(0.285f, 0.22f, k);
-            First = Out + Rise + Fly;
+            bool several = Won > 1;
+            float quick = several ? 0.92f : 1f;
+            Out = Hold + (several ? 0.03f : 0.045f);
+            Rise = several ? 0.05f : 0.065f;
+            Fly = several ? 0.17f : 0.285f;
+            Leave = Out + Rise + (several ? Fly + (FanGap * (Won - 1)) + Hang : 0f);
+            Dive = several ? 0.19f : Fly;
+            First = Leave + Dive;
             Land = First + (Gap * (Won - 1));
             Turn = Land + 0.06f;
             Zone = Land + 0.27f;
-            Write = Land + DropletPassage.Mix(0.11f, 0.10f, k);
-            Written = Write + DropletPassage.Mix(0.60f, 0.56f, k);
-            Go = Write - 0.11f;
+            Breath = Land - (several ? 0.05f : 0f);
+            Write = Breath + 0.11f;
+            Written = Write + (several ? 0.56f : 0.60f);
+            Go = Breath;
             Drop = Written - 0.005f;
-            Burst = Written + DropletPassage.Mix(0.10f, 0.09f, k);
+            Burst = Written + (several ? 0.09f : 0.10f);
             Come = Burst + 0.135f + Rest + (RestMore * Math.Max(0, coming - 2));
             Over1 = Come + (0.235f * quick);
-            Bow2 = Over1 + (0.05f * quick);
+            Bow2 = Over1 + (0.06f * quick);
             Over2 = Bow2 + (0.20f * quick);
         }
 
@@ -93,14 +100,22 @@ namespace Bloomlings.Client.UI.Design
         public int Won { get; }
 
         /// <summary>
-        /// The first won reward begins to rise out of the pot, how long it rises behind the pot's lip, how long it flies then, when the first
-        /// one lands and the last one: the check comes with that, and the mist after it.
+        /// The first won reward begins to rise out of the pot, how long it rises behind the pot's lip, how long it flies then: to the bar, or, one of
+        /// several, to its place in their fan.
         /// </summary>
         public float Out { get; }
 
         public float Rise { get; }
 
         public float Fly { get; }
+
+        /// <summary>
+        /// The first of several leaves the fan for the bar (a single one flies on without a halt), how long each takes there, when the first one lands
+        /// and the last one: the check comes with that.
+        /// </summary>
+        public float Leave { get; }
+
+        public float Dive { get; }
 
         public float First { get; }
 
@@ -110,6 +125,9 @@ namespace Bloomlings.Client.UI.Design
         public float Turn { get; }
 
         public float Zone { get; }
+
+        /// <summary>The breath comes over the glass, once nothing but the last reward's last bit of way is left.</summary>
+        public float Breath { get; }
 
         /// <summary>A drop lets go of the branch, writes (the glass under it has misted over by then), has written.</summary>
         public float Go { get; }
@@ -145,7 +163,8 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// Droplet Drop's passage from one milestone to the next, "the misted glass" (the owner's words of 2026-12-23: "a custom passage for each
     /// mini-game"; of three shown for the drops he took the second), engine-free. The reward won leaps out of the pot the last drop fell into
-    /// and lands in its checkpoint, which takes its check; then the greenhouse's glass mists over, the garden's colours shining through it,
+    /// (several fan out in the air first and hang there together) and lands in its checkpoint, which takes its check; then the greenhouse's glass
+    /// mists over, the garden's colours shining through it,
     /// and a drop from the branch writes "Stage 2" on it with a finger's stroke. A drop runs off the g and opens a clear window with the next
     /// reward under "Next reward". Then a big wet leaf wipes the glass in two bows, the words with the first one, the window and the reward
     /// with the second: nothing shrinks or closes by itself (the owner's word of 2026-12-23 on such a covering). The reward's checkpoint
@@ -214,7 +233,7 @@ namespace Bloomlings.Client.UI.Design
             float k = 0.16f * Smooth(Span(t, DropletPassageTimes.Hold, 0.055f)) * (1f - Smooth(Span(t, at.Out + (0.4f * at.Rise), 0.07f)));
             for (int i = 0; i < at.Won; i++)
             {
-                k -= Spring(t - at.Out - (0.6f * at.Rise) - (DropletPassageTimes.Gap * i), i == 0 ? 0.15f : 0.06f, 10f, 22f);
+                k -= Spring(t - at.Out - (0.6f * at.Rise) - (DropletPassageTimes.FanGap * i), i == 0 ? 0.15f : 0.02f, 10f, 22f);
             }
 
             return (1f + (0.75f * k), 1f - k);
@@ -235,10 +254,10 @@ namespace Bloomlings.Client.UI.Design
             return 1f + (0.20f * bump);
         }
 
-        /// <summary>How big the checkpoint's count still is, and the milestone's points beside it, nought left of them: they draw in as the check comes and are gone behind it, never a speck.</summary>
+        /// <summary>How big the checkpoint's count still is, and the milestone's points beside it, nought left of them: they draw in as the first reward lands on them, never a speck.</summary>
         public static float Count(DropletPassageTimes at, float t)
         {
-            float v = Span(t, at.Land, 0.075f);
+            float v = Span(t, at.First, 0.075f);
             return v >= 1f ? 0f : 1f - (0.4f * Smooth(v));
         }
     }
