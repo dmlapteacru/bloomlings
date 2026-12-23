@@ -106,6 +106,11 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>When set, every picture asked for (a made one's key and size, an owner's name, a mask's id and size) is noted in it: what a phone's frame would wait for.</summary>
         public HashSet<string>? Asked { get; set; }
 
+        /// <summary>When set, what is asked for only as idle work (<see cref="Warm"/>) is noted in it instead: no frame waits for that.</summary>
+        public HashSet<string>? Idle { get; set; }
+
+        private HashSet<string>? Asking => _sink != null && Idle != null ? Idle : Asked;
+
         /// <summary>Every touch target of the frame, in screen pixels.</summary>
         public List<Box> Targets { get; } = new List<Box>();
 
@@ -483,7 +488,7 @@ namespace Bloomlings.Playtest.Preview
 
         private void RecordMade(MeshTexture texture)
         {
-            Asked?.Add(texture.Key ?? "sprite/" + texture.SpriteName);
+            Asking?.Add(texture.Key ?? "sprite/" + texture.SpriteName);
             if (texture.Key == null || texture.Render == null || texture.Width <= 0 || texture.Height <= 0)
             {
                 return;
@@ -518,7 +523,7 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>A mesh's picture: the owner's (decoded once) or a made one (made once at its size, kept with the pictures).</summary>
         private SKImage? MeshImage(MeshTexture texture)
         {
-            Asked?.Add(texture.Key ?? "sprite/" + texture.SpriteName);
+            Asking?.Add(texture.Key ?? "sprite/" + texture.SpriteName);
             if (texture.SpriteName != null)
             {
                 DrawnSprites.Add(texture.SpriteName);
@@ -595,7 +600,7 @@ namespace Bloomlings.Playtest.Preview
         private void DrawMask(MaskKind kind, string key, Func<float, float, float>? sdf, Box box, Rgba color)
         {
             int size = ShapeRaster.Quantize(Math.Max(box.Width, box.Height));
-            Asked?.Add("mask/" + key + "/" + size);
+            Asking?.Add("mask/" + key + "/" + size);
             if (!Masks.TryGetValue((kind, key, size), out SKImage? image))
             {
                 Func<float, float, float> shape = kind switch
@@ -742,7 +747,7 @@ namespace Bloomlings.Playtest.Preview
 
             int w = PictureSize(box.Width);
             int h = PictureSize(box.Height);
-            Asked?.Add(UiRaster.CacheKey(key, w, h));
+            Asking?.Add(UiRaster.CacheKey(key, w, h));
             SKImage image;
             lock (Pictures)
             {
@@ -922,7 +927,7 @@ namespace Bloomlings.Playtest.Preview
 
         public override bool HasSprite(string name)
         {
-            Asked?.Add("sprite/" + name);
+            Asking?.Add("sprite/" + name);
             if (IsHeroFrame(name))
             {
                 lock (HeroFrames)
@@ -969,7 +974,7 @@ namespace Bloomlings.Playtest.Preview
 
         public override (int Width, int Height)? SpriteSize(string name)
         {
-            Asked?.Add("sprite/" + name);
+            Asking?.Add("sprite/" + name);
             SKImage? image = LoadSprite(name);
             return image == null ? null : (image.Width, image.Height);
         }
@@ -1009,7 +1014,7 @@ namespace Bloomlings.Playtest.Preview
 
         public override void SpritePart(string name, Box source, Box box)
         {
-            Asked?.Add("sprite/" + name);
+            Asking?.Add("sprite/" + name);
             DrawnSprites.Add(name);
             SKImage? image = LoadSprite(name);
             if (image == null)
@@ -1023,7 +1028,7 @@ namespace Bloomlings.Playtest.Preview
 
         public override void Sprite(string name, Box box)
         {
-            Asked?.Add("sprite/" + name);
+            Asking?.Add("sprite/" + name);
             DrawnSprites.Add(name);
             SKImage? image = LoadSprite(name);
             if (image == null)

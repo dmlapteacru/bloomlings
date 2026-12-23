@@ -29,21 +29,11 @@ namespace Bloomlings.Playtest.Design
         internal SlingshotPassageWorld? PassageWorld { get; private set; }
 
         /// <summary>
-        /// Each table's rewards, a list a table (the owner's word of 2026-12-23: the rewards and how many a table gives can be changed freely; 1 to
-        /// <see cref="Way.Most"/>): today the one its checkpoint shows. Read through <see cref="RewardsOf"/> alone.
+        /// The rewards table <paramref name="stage"/> gives, from its data (<see cref="SlingshotStage.All"/>; the owner's word of 2026-12-23: the
+        /// rewards and how many a table gives can be changed freely, 1 to <see cref="Way.Most"/>): what springs up over it once it is empty, and what
+        /// the target before it shows.
         /// </summary>
-        public IReadOnlyList<IReadOnlyList<SlingshotStage>>? Rewards { get; set; }
-
-        /// <summary>The rewards table <paramref name="stage"/> gives: what springs up over it once it is empty, and what the target before it shows.</summary>
-        public IReadOnlyList<SlingshotStage> RewardsOf(int stage)
-        {
-            if (Rewards == null)
-            {
-                Rewards = Checkpoints.All.Select(c => (IReadOnlyList<SlingshotStage>)new[] { c.Reward }).ToArray();
-            }
-
-            return Rewards[Math.Max(0, Math.Min(Rewards.Count - 1, stage))];
-        }
+        public IReadOnlyList<SlingshotStage> RewardsOf(int stage) => Checkpoints.Next(stage).Reward.All;
 
         /// <summary>The moments of the passage on.</summary>
         public SlingshotPassageTimes PassageTimes => Way.Times(PassageFrom < 0 ? 1 : RewardsOf(PassageFrom).Count);
@@ -588,7 +578,7 @@ namespace Bloomlings.Playtest.Design
             ProgressBars.Plaque(p, ProgressBarLook.Parts(SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f)).Bar), StageText(s.Game.Stage + 1, s.Checkpoints.Count));
         };
 
-        /// <summary>The passage's sheets, the plank, the acorn, the glint, the check, and the icons of the rewards of table <paramref name="from"/> and the next one; before the last table its chest's too.</summary>
+        /// <summary>The passage's sheets, the plank, the acorn, the glint, the check, and the icons of the rewards of table <paramref name="from"/> and the next one.</summary>
         private static void AskForPictures(IPainter p, SlingshotPhysicsSession s, int from)
         {
             foreach (string name in PassagePictures)
@@ -600,12 +590,6 @@ namespace Bloomlings.Playtest.Design
             p.HasSprite(PassageAcorn);
             p.HasSprite(SprigGardenScreen.DigSheet);
             p.HasSprite(PainterBase.DecorPrefix + OwnerPictures.CheckRound);
-            if (from + 2 >= s.Game.StageCount)
-            {
-                // The last table's page has its chest's opening ready from its first frame.
-                ChestOpeningView.Warm(p, s.Chest.Plan);
-            }
-
             for (int stage = from; stage < Math.Min(s.Game.StageCount, from + 2); stage++)
             {
                 IReadOnlyList<SlingshotStage> rewards = s.RewardsOf(stage);
@@ -1119,6 +1103,7 @@ namespace Bloomlings.Playtest.Design
             {
                 p.PushSquash(count, count, box.CenterX, box.Bottom - (box.Height * CountAt));
                 Count(p, box, CountText(checkpoint.Reward));
+                More(p, box, checkpoint.Reward.All.Count - 1);
                 p.PopTransform();
             }
 

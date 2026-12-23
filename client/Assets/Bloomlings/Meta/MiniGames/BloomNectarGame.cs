@@ -109,7 +109,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             new NectarRecipe(4, new[] { NectarIngredient.Hibiscus, NectarIngredient.Blueberries, NectarIngredient.Lemon, NectarIngredient.Honeycomb, NectarIngredient.Mint }, 43u, 2, Reward(SlingshotRewardKind.Coins, 100)),
             new NectarRecipe(4, new[] { NectarIngredient.Coconut, NectarIngredient.Ginger, NectarIngredient.Pomegranate, NectarIngredient.Vanilla, NectarIngredient.Raspberry }, 59u, 2, Reward(SlingshotRewardKind.Booster, 1, "extra_slot")),
             new NectarRecipe(5, new[] { NectarIngredient.Hibiscus, NectarIngredient.Blueberries, NectarIngredient.Lemon, NectarIngredient.Honeycomb, NectarIngredient.Mint }, 71u, 2, Reward(SlingshotRewardKind.CoinRush, 60)),
-            new NectarRecipe(5, new[] { NectarIngredient.Lavender, NectarIngredient.Daisy, NectarIngredient.Raspberry, NectarIngredient.Coconut, NectarIngredient.Honeycomb, NectarIngredient.Vanilla }, 83u, 2, Reward(SlingshotRewardKind.Chest, 300)),
+            new NectarRecipe(5, new[] { NectarIngredient.Lavender, NectarIngredient.Daisy, NectarIngredient.Raspberry, NectarIngredient.Coconut, NectarIngredient.Honeycomb, NectarIngredient.Vanilla }, 83u, 2, Reward(SlingshotRewardKind.Chest, 300).And(Reward(SlingshotRewardKind.Booster, 1, "shuffle"), Reward(SlingshotRewardKind.Booster, 1, "extra_slot"))),
         };
 
         /// <summary>The rewards of the recipes, in order (the progress bar's checkpoints).</summary>

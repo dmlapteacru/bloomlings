@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
@@ -78,17 +79,65 @@ namespace Bloomlings.Playtest.Design
             return name;
         }
 
-        /// <summary>Asks for the opening's pictures ahead (while the last stage is played), so the show never waits for one.</summary>
-        public static void Warm(IPainter p, ChestPlan plan)
+        /// <summary>
+        /// Whether a picture of the chests' openings is drawn far below its size (a chest on its bar, the coins and the games' little things
+        /// flying): a painter keeps such pictures smooth with mipmaps.
+        /// </summary>
+        public static bool Shrinks(string name) => Small.Contains(name);
+
+        private static readonly HashSet<string> Small = new HashSet<string>(
+            ChestPlan.All.SelectMany(plan => plan.Things.Select(thing => thing.Picture).Append(plan.Rig.Picture)).Append(OwnerPictures.ChestOpening).Select(picture => PainterBase.DecorPrefix + picture), StringComparer.Ordinal);
+
+        /// <summary>
+        /// Asks for all the opening's pictures ahead, "Play again" and the <paramref name="rewards"/> too, so the show never waits for one: every
+        /// frame while the last stage is played and through the show, as idle work the page does not wait for where the painter can.
+        /// </summary>
+        public static void Warm(IPainter p, ChestPlan plan, IReadOnlyList<SlingshotStage> rewards)
         {
-            _ = p.SpriteSize(NameOf(plan.Rig.Picture));
-            _ = p.SpriteSize(Fx);
-            _ = p.SpriteSize(DigSheet);
-            _ = p.SpriteSize(NameOf(SkinSlices.SignFlowers.Picture));
+            if (p is IPictureWarmer warmer && warmer.WarmsPictures)
+            {
+                (s_warmed, s_plan, s_rewards) = (p, plan, rewards);
+                warmer.Warm(s_warm);
+            }
+            else
+            {
+                Pictures(p, plan);
+            }
+        }
+
+        /// <summary>What the pictures are warmed for, and the asking itself, made once and not every frame.</summary>
+        private static IPainter? s_warmed;
+
+        private static ChestPlan? s_plan;
+
+        private static IReadOnlyList<SlingshotStage>? s_rewards;
+
+        private static readonly Action s_warm = () =>
+        {
+            IPainter p = s_warmed!;
+            Pictures(p, s_plan!);
+            float side = p.U(ChestOpening.IconSize);
+            for (int i = 0; i < s_rewards!.Count; i++)
+            {
+                RewardIcon(p, s_rewards[i], new Box(0f, 0f, side, side));
+            }
+        };
+
+        private static void Pictures(IPainter p, ChestPlan plan)
+        {
+            p.HasSprite(NameOf(plan.Rig.Picture));
+            p.HasSprite(Fx);
+            p.HasSprite(DigSheet);
+            p.HasSprite(NameOf(SkinSlices.SignFlowers.Picture));
             for (int i = 0; i < plan.Things.Count; i++)
             {
-                _ = p.SpriteSize(NameOf(plan.Things[i].Picture));
+                p.HasSprite(NameOf(plan.Things[i].Picture));
             }
+
+            // "Play again" (Kit.PrimaryButton): the button's picture, the skin it asks for and the pill it takes.
+            p.HasSprite(PrimaryActionDesign.Plain);
+            p.HasSprite(NameOf(SkinSlices.Green.Picture));
+            p.HasSprite(NameOf(SkinSlices.PillGreen.Picture));
         }
 
         /// <summary>The chest shut in its box at the end of a progress bar or on a card.</summary>
@@ -220,7 +269,8 @@ namespace Bloomlings.Playtest.Design
             var lit = new Box(l.X - half, l.Ground - ((rig.FootY - rig.TopOpen) * l.Scale(rig)), l.X + half, l.Ground + (70f * l.V));
             var chest = new ExplainItem(PlaytestText.T("minigame.explain.chest")) { CaptionUnits = 48f };
             chest.At(l.X, l.RewardY - (30f * l.V)).Spot(lit, 8f, 60f).ArrowTo(lit, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            var ex = new Explainer { Logo = logo, LogoBox = logoBox, TapY = Math.Max(l.ButtonY, l.TapY + (90f * l.V)) };
+            // "Tap to continue" in the strip between the lit chest and what stands under it: "Tap to open", then "Play again".
+            var ex = new Explainer { Logo = logo, LogoBox = logoBox, TapY = l.Ground + (130f * l.V) };
             ex.Items.Add(chest);
             return ex;
         }
@@ -563,14 +613,17 @@ namespace Bloomlings.Playtest.Design
         {
             float half = ChestOpening.IconSize * l.V / 2f;
             Push(p, new ChestPose(x, y, sx / l.V, sy / l.V, turn));
-            var box = new Box(-half, -half, half, half);
+            RewardIcon(p, reward, new Box(-half, -half, half, half));
+            Pop(p);
+        }
+
+        private static void RewardIcon(IPainter p, SlingshotStage reward, Box box)
+        {
             SlingshotScreen.RewardIcon(p, reward, box);
             if (reward.Reward == SlingshotRewardKind.CoinRush)
             {
                 RewardCards.Stopwatch(p, box);
             }
-
-            Pop(p);
         }
 
         private static void Count(IPainter p, in ChestOpeningLayout l, SlingshotStage reward, in ChestPose pose, int i, int count, float tau)
@@ -658,7 +711,10 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>"Play again" on the game's green pill, popping up into its place.</summary>
+        /// <summary>
+        /// "Play again" on the game's green pill, popping up into its place; its first taps do nothing (<see cref="ChestOpening.AgainFrom"/>), as it
+        /// comes where "Tap to open" was tapped.
+        /// </summary>
         private static void Again(IPainter p, in ChestOpeningLayout l, float tau, int rewards, Action? again)
         {
             (float scale, float under) = ChestOpening.Again(tau, rewards);
@@ -670,9 +726,11 @@ namespace Bloomlings.Playtest.Design
             Box box = l.Button;
             float w = ChestOpening.ButtonWidth * l.U, h = ChestOpening.ButtonHeight * l.U;
             p.PushTransform(0f, under * l.V, scale * l.V / l.U, box.CenterX, box.CenterY);
-            Kit.PrimaryButton(p, Box.FromCenter(box.CenterX, box.CenterY, w, h), PlaytestText.T("minigame.slingshot.again"), again, ChestOpening.AgainType, letters: ChestOpening.AgainLook, lift: PrimaryActionDesign.PlayTextLift);
+            Kit.PrimaryButton(p, Box.FromCenter(box.CenterX, box.CenterY, w, h), PlaytestText.T("minigame.slingshot.again"), again == null || tau >= ChestOpening.AgainFrom(rewards) ? again : s_none, ChestOpening.AgainType, letters: ChestOpening.AgainLook, lift: PrimaryActionDesign.PlayTextLift);
             p.PopTransform();
         }
+
+        private static readonly Action s_none = () => { };
 
         // ---- The quick opening --------------------------------------------------------------------------------------------
 

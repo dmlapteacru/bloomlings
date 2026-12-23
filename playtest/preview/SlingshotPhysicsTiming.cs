@@ -273,6 +273,7 @@ namespace Bloomlings.Playtest.Preview
                 for (; frames < 400 && (session.PassageFrom != s || session.Passage(app.Now) != null || session.Game.Stage == s); frames++)
                 {
                     var now = new HashSet<string>(StringComparer.Ordinal);
+                    p.Idle = new HashSet<string>(StringComparer.Ordinal);
                     Page(now);
                     // Neither holds the page: Twig's frames, asked for ahead of his motion, and the bar's fill, which shows its nearest made size as it grows.
                     foreach (string key in now.Where(k => !k.Contains(OwnerPictures.TwigSling, StringComparison.Ordinal) && !k.StartsWith("ui.minigame.progress.fill", StringComparison.Ordinal) && known.Add(k)))
@@ -285,7 +286,11 @@ namespace Bloomlings.Playtest.Preview
                         late[$"{held - forms} forms in the passage out of table {s + 1}"] = $"built during the show, {at:0.00} s after its first motion, never by the table's preparation";
                         forms = held;
                     }
+
+                    known.UnionWith(p.Idle);
                 }
+
+                p.Idle = null;
 
                 if (session.Game.Stage != s + 1)
                 {

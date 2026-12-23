@@ -182,6 +182,14 @@ same numbers).
   game's own drawing, a rounded crystal with a bevel of eight lit faces, a table of four planes and the light gathered in its
   far corner, in the kit's seven gem colours read from `DesignTokens.cs`, its tones on one OKLCH ladder; the script also writes
   the cells' boxes and the colours, `SprigGardenGemSheet.cs`, and gives the same bytes every time.
+  The passage's pictures (`garden-passage-earth.jpg`, `garden-passage-ring.png`, `garden-passage.png`, the owner's word of
+  2026-12-23, "a custom passage made for this mini-game", his choice "passage 1") by `tools/sprig-garden/passage_sheets.py`:
+  the earth's face, the lip round the hole, the clods, the heap, the welt and the crumbs a height field lit from the upper left
+  over a soil in the four tones of the owner's tile; the sign's board and post from the bars of his wooden frame, its plank and
+  flowers from his skins' plank and flowered sign, the leaves from Droplet Drop's leaf, the buried crystals from the gems, the
+  trowel his own, stood upright, with its shade, and the chest his wooden sprout chest of Earth Day; the roots, the sprouts and
+  the worm drawn here; the script also writes the cells and their anchors, `SprigGardenPassageSheet.cs`, and gives the same
+  bytes every time.
 - The mini-games' last chests (the owner's words of 2026-12-23: "a proper opening animation of the chest at the end"; of the drafts
   shown he took "the chest from the bar"; then "the same chest everywhere", "a little simpler in the mini-games"), by
   `tools/mini-chests/gen_chest.py` from his own pictures in this repo. The chests: Sprig's Garden's (`chest-sprout.png`) from his
@@ -196,14 +204,6 @@ same numbers).
   with grass drawn here, the coin's eight half-turn cells and the coin lying from the game's coin with an edge of its own colours;
   the glow, the flash, a ray, a ring, two puffs, the dusk and the coin's plain disc drawn here. The script also writes the cells'
   boxes and the chests' lines, `ChestOpeningSheet.cs`, and gives the same bytes every time.
-  The passage's pictures (`garden-passage-earth.jpg`, `garden-passage-ring.png`, `garden-passage.png`, the owner's word of
-  2026-12-23, "a custom passage made for this mini-game", his choice "passage 1") by `tools/sprig-garden/passage_sheets.py`:
-  the earth's face, the lip round the hole, the clods, the heap, the welt and the crumbs a height field lit from the upper left
-  over a soil in the four tones of the owner's tile; the sign's board and post from the bars of his wooden frame, its plank and
-  flowers from his skins' plank and flowered sign, the leaves from Droplet Drop's leaf, the buried crystals from the gems, the
-  trowel his own, stood upright, with its shade, and the chest his wooden sprout chest of Earth Day; the roots, the sprouts and
-  the worm drawn here; the script also writes the cells and their anchors, `SprigGardenPassageSheet.cs`, and gives the same
-  bytes every time.
 - Bloom's Nectar (the owner's mockup and pictures of 2026-12-16, "the next mini-game, Nectar"), by
   `tools/bloom-nectar/prepare_nectar.py` (originals in `tools/bloom-nectar/source/`, the twelve ingredients from the owner's
   `blooms_nectar_ingredients.zip` in `ingredients/`, the mockup for reference only): every picture's alpha cleaned (the faint

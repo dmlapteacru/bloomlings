@@ -6,8 +6,8 @@ namespace Bloomlings.Playtest.Design
     /// <summary>
     /// Sprig's Garden's end (the owner's word of 2026-12-23: "a proper opening animation of the chest at the end", his choice "the chest from
     /// the bar"): the last garden done, its page's things drop away and the chest at the bar's end leaps down into the turned earth, waits
-    /// for a tap and opens (the kit's <see cref="ChestOpening"/>, drawn by <see cref="ChestOpeningView"/>), instead of the card the other
-    /// gardens end with.
+    /// for a tap and opens (the kit's <see cref="ChestOpening"/>, drawn by <see cref="ChestOpeningView"/>), where the other
+    /// gardens have their passage.
     /// </summary>
     public static partial class SprigGardenScreen
     {
@@ -45,7 +45,7 @@ namespace Bloomlings.Playtest.Design
                 ChestOpeningView.PopPanel(p);
             }
 
-            ChestOpeningView.Draw(p, show, s.Chest.Rewards(s.Checkpoints.All[s.Checkpoints.Count - 1].Reward), () => s.Restart(app.Now));
+            ChestOpeningView.Draw(p, show, ChestEnd.Rewards(s.Checkpoints.Chest.Reward), () => s.Restart(app.Now));
         }
     }
 }

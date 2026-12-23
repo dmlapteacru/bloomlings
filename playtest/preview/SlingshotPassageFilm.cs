@@ -48,7 +48,7 @@ namespace Bloomlings.Playtest.Preview
             s.Show(table - 1);
             if (rewards > 0)
             {
-                s.Rewards = MadeUpRewards(rewards);
+                s.Checkpoints = MadeUpRewards(rewards);
             }
 
             Run(app, p, 1.5f);
@@ -93,13 +93,16 @@ namespace Bloomlings.Playtest.Preview
             }
         }
 
-        /// <summary><paramref name="count"/> made-up rewards for every table: long counts and a chest among them.</summary>
-        private static IReadOnlyList<IReadOnlyList<SlingshotStage>> MadeUpRewards(int count)
+        /// <summary>The bar's checkpoints with every table giving <paramref name="count"/> made-up rewards: long counts and a chest among them.</summary>
+        private static SlingshotPhysicsCheckpoints MadeUpRewards(int count)
         {
-            SlingshotStage[] some = new[] { (SlingshotRewardKind.Coins, 1000, (string?)null), (SlingshotRewardKind.Booster, 10, "shuffle"), (SlingshotRewardKind.Chest, 1, null), (SlingshotRewardKind.CoinRush, 120, null), (SlingshotRewardKind.Booster, 1, "return") }
-                .Take(count).Select(r => new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), r.Item1, r.Item2, r.Item3)).ToArray();
-            return PhysicsItems.Stages.Select(_ => (IReadOnlyList<SlingshotStage>)some).ToArray();
+            SlingshotStage[] some = new[] { SlingshotStage.Of(SlingshotRewardKind.Coins, 1000), SlingshotStage.Of(SlingshotRewardKind.Booster, 10, "shuffle"), SlingshotStage.Of(SlingshotRewardKind.Chest, 0), SlingshotStage.Of(SlingshotRewardKind.CoinRush, 120), SlingshotStage.Of(SlingshotRewardKind.Booster, 1, "return") };
+            return TablesGive(PhysicsItems.Stages.Select(_ => some.Take(count).ToArray()).ToArray());
         }
+
+        /// <summary>The bar's checkpoints with the first tables giving <paramref name="given"/>, a list of rewards a table, and the rest their own.</summary>
+        private static SlingshotPhysicsCheckpoints TablesGive(params SlingshotStage[][] given) =>
+            new SlingshotPhysicsCheckpoints(PhysicsItems.Stages.Select((stage, i) => i < given.Length ? given[i][0].And(given[i].Skip(1).ToArray()) : stage.Reward).ToArray());
 
         /// <summary>
         /// Shoots the page's table empty, the last things on the page's own clock as a player does, and stops on the frame the passage begins

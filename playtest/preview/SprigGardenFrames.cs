@@ -333,19 +333,21 @@ namespace Bloomlings.Playtest.Preview
                 Expect(other.Game.Stage == 2 && heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Dig, SoundCue.Tap, SoundCue.Dig, SoundCue.Dig }), "the reward's landing, the earth, the sign, the two stabs");
             });
 
-            yield return new Fixture(509, "garden-passage-rewards", "The passage's sign with several rewards (the owner's word of 2026-12-23: rewards, how many a stage gives and the stages can be changed freely), a made-up list: 1000 coins, Bloom Burst ×10 and a Coin Rush of 120 minutes in a row with their counts under them; the two won before them landed one after another", (p, data) =>
+            yield return new Fixture(509, "garden-passage-rewards", "The passage's sign with several rewards (the owner's word of 2026-12-23: rewards, how many a stage gives and the stages can be changed freely), a made-up list: 1000 coins, Bloom Burst ×10 and a Coin Rush of 120 minutes in a row with their counts under them; the two won before them (a Coin Rush of 120 minutes and Bloom Burst ×10) landed one after another", (p, data) =>
             {
-                static SlingshotStage Made(SlingshotRewardKind kind, int amount, string? booster = null) => new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), kind, amount, booster);
-                SlingshotStage coins = Made(SlingshotRewardKind.Coins, 1000), burst = Made(SlingshotRewardKind.Booster, 10, "bloom_burst"), rush = Made(SlingshotRewardKind.CoinRush, 120), chest = Made(SlingshotRewardKind.Chest, 1);
+                SlingshotStage coins = SlingshotStage.Of(SlingshotRewardKind.Coins, 1000), burst = SlingshotStage.Of(SlingshotRewardKind.Booster, 10, "bloom_burst"), rush = SlingshotStage.Of(SlingshotRewardKind.CoinRush, 120);
                 DesignApp app = Open(p, data);
                 SprigGardenSession s = app.Garden;
-                s.Rewards = new[] { new[] { coins, burst }, new[] { coins, burst, rush }, new[] { chest, coins, burst, rush }, new[] { rush, coins, burst, chest, coins } };
+                void Give(params SlingshotStage[] next) =>
+                    s.Checkpoints = new SlingshotPhysicsCheckpoints(GardenStages.Rewards(GardenStages.All).Select((own, i) => i == 0 ? rush.And(burst) : i == 1 ? next[0].And(next.Skip(1).ToArray()) : own).ToArray());
+                int Times(SlingshotStage reward) => p.Texts.Count(t => t.Text == SlingshotPhysicsScreen.CountText(reward));
+                Give(coins, burst, rush);
                 DigOut(app, p, 0.70f);
-                Expect(Shows(p, SlingshotPhysicsScreen.CountText(coins)) && Shows(p, SlingshotPhysicsScreen.CountText(burst)), "both won rewards in the air with their counts");
+                Expect(Times(rush) == 2 && Times(burst) == 1 && Shows(p, PlaytestText.F("minigame.reward.more", 1)), "both won rewards in the air with their counts, the first's on the bar too with the \"+1\"");
                 ToPassage(app, p, SprigGardenPassage.LandAt + 0.04f);
-                Expect(!Shows(p, SlingshotPhysicsScreen.CountText(coins)) && Shows(p, SlingshotPhysicsScreen.CountText(burst)) && Shows(p, SlingshotPhysicsScreen.CountText(s.Checkpoints.All[0].Reward)), "the first landed, the second still flying, the checkpoint not reached yet");
+                Expect(Times(rush) == 1 && Times(burst) == 1, "the first landed, the second still flying, the checkpoint not reached yet");
                 ToPassage(app, p, SprigGardenPassage.LandAt + SprigGardenPassage.Late(2) + 0.02f);
-                Expect(!Shows(p, SlingshotPhysicsScreen.CountText(burst)) && !Shows(p, SlingshotPhysicsScreen.CountText(s.Checkpoints.All[0].Reward)), "reached as the last lands");
+                Expect(Times(rush) == 0 && Times(burst) == 0, "reached as the last lands");
                 ToPassage(app, p, SprigGardenPassage.ShutAt + 0.05f);
                 Expect(s.Game.Stage == 0, "the earth held back for the second one");
 
@@ -353,7 +355,7 @@ namespace Bloomlings.Playtest.Preview
                 float at = 1.60f;
                 foreach (int count in new[] { 1, 2, 4, 5, 3 })
                 {
-                    s.Rewards = new[] { new[] { coins, burst }, new[] { coins, burst, rush, coins, burst }.Take(count).ToArray() };
+                    Give(new[] { coins, burst, rush, coins, burst }.Take(count).ToArray());
                     ToPassage(app, p, at += 0.06f);
                     float u = p.U(1f), cx = p.Width / 2f, cy = (p.Height * 0.735f) + (SprigGardenPassage.BoardY * u);
                     var board = new Box(cx - (316f * u), cy - (216f * u), cx + (316f * u), cy + (216f * u));
@@ -640,7 +642,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 SprigGardenSession s = app.Garden;
                 int coins = app.Meta.Economy.Petals;
-                s.Chest.Gifts = ChestGifts(ChestOpening.MaxRewards);
+                s.Checkpoints = LastGives(GardenStages.Rewards(GardenStages.All), ChestOpening.MaxRewards);
                 SprigGardenRegions r = LastChest(app, p, ChestOpening.ReadyAt + 0.3f);
                 Expect(app.Back() && app.Overlays.Count == 0, "left while it waits");
                 Run(app, p, 2f);
@@ -657,7 +659,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.4f);
                 Expect(app.Now > left + 6f && Shows(p, PlaytestText.T("minigame.slingshot.again")) && app.Meta.Economy.Petals == coins, "back: open, Play again, nothing credited");
                 var counts = new List<Box>();
-                foreach (SlingshotStage gift in s.Chest.Gifts!)
+                foreach (SlingshotStage gift in s.Checkpoints.Chest.Reward.Contents)
                 {
                     string text = SlingshotPhysicsScreen.CountText(gift.Reward, gift.Amount);
                     Expect(Shows(p, text), "the count " + text);

@@ -154,6 +154,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>From when a tap opens the chest: the words are on their way.</summary>
         public const float TapFrom = WordsAt;
 
+        /// <summary>From when "Play again" takes a tap, after a chest of <paramref name="rewards"/>: a player still tapping the chest open does not start the game over.</summary>
+        public static float AgainFrom(int rewards) => ButtonAt + Later(rewards) + 0.6f;
+
         // ---- Sizes (reference units) --------------------------------------------------------------------------------------
 
         /// <summary>The chest's width on the ground; on the bar its width and its foot's height over the box's bottom in shares of its box there.</summary>
@@ -166,7 +169,7 @@ namespace Bloomlings.Client.UI.Design
         /// The most rewards a chest gives, and where they stand for each number of them: from a lone reward's place (show units), and their size.
         /// The owner's word of 2026-12-23: any reward, any count, as many as we like, and the animation still works.
         /// </summary>
-        public const int MaxRewards = 5;
+        public const int MaxRewards = Meta.MiniGames.SlingshotStage.Most;
 
         internal static readonly (float X, float Y, float Size)[][] Slots =
         {
@@ -445,7 +448,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// When the lid's outside becomes the open picture's: at its farthest swing, where the least of it shows, under the short flash
-        /// (<see cref="Flash"/>).
+        /// (<see cref="AddFlash"/>).
         /// </summary>
         public const float SwapAt = OpenAt + 0.165f;
 

@@ -21,7 +21,7 @@ namespace Bloomlings.Playtest.Design
         public BloomNectarGame Game { get; private set; } = new BloomNectarGame();
 
         /// <summary>The bar's checkpoints: one a recipe, each its own reward, the chest at the end.</summary>
-        public SlingshotPhysicsCheckpoints Checkpoints { get; } = new SlingshotPhysicsCheckpoints(NectarRecipes.Rewards(NectarRecipes.All));
+        public SlingshotPhysicsCheckpoints Checkpoints { get; set; } = new SlingshotPhysicsCheckpoints(NectarRecipes.Rewards(NectarRecipes.All));
 
         /// <summary>When the recipe on came on, and when it showed guessed (its last mix's marks all shown; −1 before).</summary>
         public float StageAt { get; private set; }
@@ -148,7 +148,12 @@ namespace Bloomlings.Playtest.Design
             float now = app.Now;
             if (game.Stage + 1 >= game.StageCount)
             {
-                ChestOpeningView.Warm(p, s.Chest.Plan);
+                ChestOpeningView.Warm(p, s.Chest.Plan, ChestEnd.Rewards(s.Checkpoints.Chest.Reward));
+                if (app.DrawingCovered)
+                {
+                    s.Chest.Hold(now);
+                }
+
                 if (s.Chest.Runs(now))
                 {
                     LastChest(p, app, screen, safe, r, s);
@@ -223,7 +228,7 @@ namespace Bloomlings.Playtest.Design
             Progress(p, r, s, now);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
             ChestOpeningView.Dim(p, show);
-            ChestOpeningView.Draw(p, show, s.Chest.Rewards(s.Checkpoints.All[s.Checkpoints.Count - 1].Reward), () => s.Restart(app.Now));
+            ChestOpeningView.Draw(p, show, ChestEnd.Rewards(s.Checkpoints.Chest.Reward), () => s.Restart(app.Now));
         }
 
         /// <summary>The owner's market garden behind the page, covering it (the drawn sky and lawn while it is missing).</summary>

@@ -18,12 +18,12 @@ namespace Bloomlings.Playtest.Preview
     {
         private static IEnumerable<Fixture> SlingshotPassages(ContentSet content)
         {
-            // The page on table <stage> (from 0) with <rewards> a table (null: its checkpoint's), at rest.
-            DesignApp Open(SkiaPainter p, string data, int stage, IReadOnlyList<IReadOnlyList<SlingshotStage>>? rewards = null)
+            // The page on table <stage> (from 0) with other data's checkpoints or the game's own, at rest.
+            DesignApp Open(SkiaPainter p, string data, int stage, SlingshotPhysicsCheckpoints? checkpoints = null)
             {
                 DesignApp app = SlingshotPage(content, p, data);
                 app.SlingshotPhysics.Show(stage);
-                app.SlingshotPhysics.Rewards = rewards;
+                app.SlingshotPhysics.Checkpoints = checkpoints ?? app.SlingshotPhysics.Checkpoints;
                 Run(app, p, 1f);
                 return app;
             }
@@ -49,25 +49,27 @@ namespace Bloomlings.Playtest.Preview
 
             yield return new Fixture(454, "slingshot-passage-target", "The target hanging on its ropes, read, with several rewards (the owner's word of 2026-12-23: rewards, how many a table gives and the tables can be changed freely), a made-up list: \"Table 3\" on the owner's flowered plank, \"Next reward\" over 1000 coins, Bloom Burst ×10, a Coin Rush of 120 minutes, the chest and Return in two rows; the two stands coming up behind it", (p, data) =>
             {
-                static SlingshotStage Made(SlingshotRewardKind kind, int amount, string? booster = null) => new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), kind, amount, booster);
-                SlingshotStage coins = Made(SlingshotRewardKind.Coins, 1000), burst = Made(SlingshotRewardKind.Booster, 10, "bloom_burst"), rush = Made(SlingshotRewardKind.CoinRush, 120), chest = Made(SlingshotRewardKind.Chest, 1), back = Made(SlingshotRewardKind.Booster, 2, "return");
-                SlingshotStage[] five = { coins, burst, rush, chest, back }, two = { coins, burst };
-                DesignApp app = Open(p, data, 1, new[] { two, two, five });
+                SlingshotStage coins = SlingshotStage.Of(SlingshotRewardKind.Coins, 1000), burst = SlingshotStage.Of(SlingshotRewardKind.Booster, 10, "bloom_burst"), rush = SlingshotStage.Of(SlingshotRewardKind.CoinRush, 120), chest = SlingshotStage.Of(SlingshotRewardKind.Chest, 0), back = SlingshotStage.Of(SlingshotRewardKind.Booster, 2, "return");
+                SlingshotStage[] five = { coins, burst, rush, chest, back }, two = { SlingshotStage.Of(SlingshotRewardKind.Coins, 500), SlingshotStage.Of(SlingshotRewardKind.Booster, 3, "shuffle") };
+                DesignApp app = Open(p, data, 1, TablesGive(two, two, five));
                 SlingshotPhysicsSession s = app.SlingshotPhysics;
                 ShootEmpty(app, p);
                 SlingshotPassageTimes times = s.PassageTimes;
                 Expect(times.Won == 2 && times.LandAt > times.FirstLandAt, "the two won rewards land one after the other");
+                int Times(SlingshotStage reward) => p.Texts.Count(t => t.Text == Count(reward));
+                ToSlingshotPassage(app, p, times.FirstLandAt - 0.02f);
+                Expect(Times(two[0]) == 2 && Times(two[1]) == 1, "both in the air, the first one's count on the bar still");
                 ToSlingshotPassage(app, p, times.LandAt - 0.02f);
-                Expect(!Shows(p, Count(coins)) && Shows(p, Count(burst)), "the first landed, the second still flying");
-                ToSlingshotPassage(app, p, times.LandAt + 0.02f);
-                Expect(!Shows(p, Count(burst)), "both landed");
+                Expect(Times(two[0]) == 1 && Times(two[1]) == 1, "the first landed, the second still flying");
+                ToSlingshotPassage(app, p, times.LandAt + 0.03f);
+                Expect(Times(two[0]) == 0 && Times(two[1]) == 0, "both landed, the count gone from the bar");
                 ToSlingshotPassage(app, p, times.ReadableAt);
 
                 // One to five on the middle board, each count inside it; the frame shows five.
                 float at = times.ReadableAt + 0.02f, u = p.U(1f);
                 foreach (int count in new[] { 1, 2, 3, 4, 5 })
                 {
-                    s.Rewards = new[] { two, two, five.Take(count).ToArray() };
+                    s.Checkpoints = TablesGive(two, two, five.Take(count).ToArray());
                     p.Slots.Clear();
                     ToSlingshotPassage(app, p, at += 0.07f);
                     SlingshotRegions r = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), u);

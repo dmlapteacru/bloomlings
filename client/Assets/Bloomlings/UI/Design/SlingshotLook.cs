@@ -309,7 +309,7 @@ namespace Bloomlings.Client.UI.Design
             SlingshotRewardKind.Coins => "minigame.reward.coins",
             SlingshotRewardKind.Booster => "minigame.reward.booster",
             SlingshotRewardKind.CoinRush => "minigame.reward.coin_rush",
-            _ => "minigame.reward.chest",
+            _ => "minigame.reward.coins",
         };
     }
 }

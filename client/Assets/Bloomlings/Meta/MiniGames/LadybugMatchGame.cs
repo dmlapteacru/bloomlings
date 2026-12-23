@@ -72,7 +72,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             new LadybugStage(3, 4, true, 19u, Reward(SlingshotRewardKind.Booster, 1, "shuffle")),
             new LadybugStage(4, 4, true, 29u, Reward(SlingshotRewardKind.Coins, 100)),
             new LadybugStage(4, 5, true, 43u, Reward(SlingshotRewardKind.Booster, 1, "extra_slot")),
-            new LadybugStage(4, 6, true, 61u, Reward(SlingshotRewardKind.Chest, 300)),
+            new LadybugStage(4, 6, true, 61u, Reward(SlingshotRewardKind.Chest, 300).And(Reward(SlingshotRewardKind.Booster, 1, "shuffle"), Reward(SlingshotRewardKind.Booster, 1, "extra_slot"))),
         };
 
         /// <summary>The rewards of the layouts, in order (the progress bar's checkpoints).</summary>

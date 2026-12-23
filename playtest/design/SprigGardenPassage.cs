@@ -27,17 +27,11 @@ namespace Bloomlings.Playtest.Design
         public int PassageFrom { get; private set; } = -1;
 
         /// <summary>
-        /// Each garden's rewards, a list a garden (the owner's word of 2026-12-23: the rewards and how many a stage gives can be changed
-        /// freely; 1 to <see cref="RewardRow.Most"/>): today the one its checkpoint shows. Read through <see cref="RewardsOf"/> alone.
+        /// The rewards garden <paramref name="stage"/> gives, from its data (<see cref="SlingshotStage.All"/>; the owner's word of 2026-12-23: the
+        /// rewards and how many a stage gives can be changed freely, 1 to <see cref="RewardRow.Most"/>): what springs out of its beds once it is
+        /// done, and what the sign before it shows.
         /// </summary>
-        public IReadOnlyList<IReadOnlyList<SlingshotStage>>? Rewards { get; set; }
-
-        /// <summary>The rewards garden <paramref name="stage"/> gives: what springs out of its beds once it is done, and what the sign before it shows.</summary>
-        public IReadOnlyList<SlingshotStage> RewardsOf(int stage)
-        {
-            Rewards ??= Checkpoints.All.Select(c => (IReadOnlyList<SlingshotStage>)new[] { c.Reward }).ToArray();
-            return Rewards[Math.Max(0, Math.Min(Rewards.Count - 1, stage))];
-        }
+        public IReadOnlyList<SlingshotStage> RewardsOf(int stage) => Checkpoints.Next(stage).Reward.All;
 
         /// <summary>How many rewards the garden left has won.</summary>
         private int WonRewards => PassageFrom < 0 ? 1 : RewardsOf(PassageFrom).Count;

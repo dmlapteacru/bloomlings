@@ -183,7 +183,7 @@ namespace Bloomlings.Client.UI.Design
     public static partial class SlingshotPassage
     {
         /// <summary>How many rewards a table gives at most.</summary>
-        public const int Most = 5;
+        public const int Most = Meta.MiniGames.SlingshotStage.Most;
 
         /// <summary>The empty table stands still from the passage's beginning to its first motion.</summary>
         public const float Hold = 0.28f;
