@@ -334,7 +334,7 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         private static void LastChest(IPainter p, DesignApp app, Box screen, Box safe, SlingshotRegions r, SlingshotPhysicsSession s)
         {
-            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, screen, safe, r.Bar, ChestOpening.SignPlace(r.Timer, p.U(1f)), (pp, _) => SlingshotPhysicsArt.Garden(pp, r, pp.Width, pp.Height), BeforeTable(r));
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, app.Now, screen, safe, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, p.U(1f)), (pp, _) => SlingshotPhysicsArt.Garden(pp, r, pp.Width, pp.Height), BeforeTable(r));
             Scene(p, r, s);
             Puffs(p, r, s.Game);
             Debris(p, r, s.Game);
@@ -347,7 +347,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             Sounds(app, s);
-            ChestOpeningView.Taps(p, app, s.Chest, screen);
+            ChestOpeningView.Taps(p, s.Chest, app.Now, screen);
             Header(p, app, r);
             Progress(p, r, s, app.Now);
             ChestOpeningView.Dim(p, show);
@@ -431,7 +431,7 @@ namespace Bloomlings.Playtest.Design
             SlingshotRegions r = SlingshotPhysicsLook.Page(safe, u);
             if (s.Chest.Runs(app.Now))
             {
-                return ChestOpeningView.Guide(p, s.Chest.Plan, DrawLogo, r.Title, r.Bar, ChestOpening.SignPlace(r.Timer, u), BeforeTable(r));
+                return ChestOpeningView.Guide(p, s.Chest.Plan, DrawLogo, r.Title, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, u), BeforeTable(r));
             }
 
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Title };
@@ -572,30 +572,22 @@ namespace Bloomlings.Playtest.Design
             PlaytestText.F("minigame.stage", Math.Max(1, Math.Min(count, stage + 1)), count);
 
         /// <summary>
-        /// A checkpoint's picture on the bar: a booster's icon (the owner's <c>Icons/booster-*.png</c>), the coin, or the chest
-        /// (the owner's <c>Album/chest.png</c>, the coin while it is missing), and until it is reached its count over its foot
+        /// A checkpoint's picture on the bar: a booster's icon (the owner's <c>Icons/booster-*.png</c>), the coin, or the game's own chest
+        /// (<paramref name="end"/>'s, <see cref="ChestPlan"/>), and until it is reached its count over its foot
         /// (the owner's word of 2026-12-15, "numbers by the boosters and the coins, ×1, as we do in the game": "×1" a booster,
-        /// the coins' amount, a Coin Rush's minutes; none on the chest); <see cref="ProgressBars"/> adds the check once it is
-        /// reached. A game whose last chest opens at its end (<paramref name="end"/>) has that chest there instead of the album's. While the stage's
-        /// rewards fly into it one by one, <paramref name="landed"/> of them are in ("+4", "+3" and so on), and as the check comes its count goes
-        /// (<paramref name="count"/>, 1 to 0 of its size; less than none: there until it is reached).
+        /// the coins' amount, a Coin Rush's minutes; none on the chest), with how many more it gives (<see cref="More"/>); <see cref="ProgressBars"/>
+        /// adds the check once it is reached. While the stage's rewards fly into it one by one, <paramref name="landed"/> of them are in ("+4", "+3"
+        /// and so on), and as the check comes its count goes (<paramref name="count"/>, 1 to 0 of its size; less than none: there until it is reached).
         /// </summary>
-        internal static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached, ChestEnd? end = null, int landed = 0, float count = -1f)
+        internal static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached, ChestEnd end, int landed = 0, float count = -1f)
         {
             p.Mark(checkpoint.Chest ? "ui.minigame.chest" : "ui.minigame.checkpoint");
-            if (checkpoint.Chest && end != null)
+            if (checkpoint.Chest)
             {
                 // The game's own chest, shut: the one its opening opens (ChestOpening); once that runs the last one's place is the show's.
                 if (!checkpoint.Final || !end.Runs(p.Now))
                 {
-                    ChestOpeningView.Rest(p, end.Plan.Rig, box);
-                }
-            }
-            else if (checkpoint.Chest)
-            {
-                if (!Kit.OwnerPicture(p, PainterBase.AlbumPrefix + Bloomlings.Client.Meta.Album.AlbumCatalog.ChestPicture, box))
-                {
-                    Kit.Petal(p, box.Inset(box.Width * 0.12f));
+                    ChestOpeningView.Rest(p, checkpoint.Final ? end.Plan.Rig : end.Plan.Small, box);
                 }
             }
             else
@@ -633,7 +625,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The pill's height, and how far its middle stands beyond the icon's right edge and over its foot (shares of the icon's).</summary>
-        private const float MoreShare = 0.36f, MoreAcross = 0.02f, MoreUp = 0.52f;
+        private const float MoreShare = 0.36f, MoreAcross = 0.07f, MoreUp = 0.50f;
 
         /// <summary>A reward's count on its icon: "×1" a booster's charges, the coins' amount, a Coin Rush's minutes ("60m").</summary>
         internal static string CountText(SlingshotStage reward) => CountText(reward.Reward, reward.Amount);
@@ -783,7 +775,8 @@ namespace Bloomlings.Playtest.Design
 
             if (row == 1)
             {
-                Checkpoint(p, app.SlingshotPhysics.Checkpoints.Chest, Box.FromCenter(art.CenterX, art.CenterY, side, side), reached: false);
+                p.Mark("ui.minigame.chest");
+                ChestOpeningView.Rest(p, app.SlingshotPhysics.Chest.Plan.Rig, Box.FromCenter(art.CenterX, art.CenterY, side, side));
                 return;
             }
 

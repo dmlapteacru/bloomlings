@@ -19,6 +19,32 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How long it takes until the last of <paramref name="rewards"/> rewards is up and counted; after it the open chest stays with a soft glow.</summary>
         public static float QuickSeconds(int rewards) => Math.Max(0.8f, QuickRewardAt + ((CountAt - RewardAt + CountSeconds + Later(rewards)) / QuickPace));
 
+        /// <summary>
+        /// A stage's chest from its place on the progress bar (the owner's choice "the chest from the bar", small): how long it flies to where it
+        /// opens, and how long it goes away again at the end of its stay.
+        /// </summary>
+        public const float FetchSeconds = 0.36f, LeaveSeconds = 0.16f;
+
+        /// <summary>When the opened chest of <paramref name="rewards"/> rewards is back on the bar with its check, after it left it.</summary>
+        public static float FetchedBackAt(int rewards) => FetchSeconds + QuickSeconds(rewards) + 0.05f;
+
+        /// <summary>
+        /// The box of a stage's chest <paramref name="t"/> seconds after it left its place on the bar (<paramref name="bar"/>) for the place it opens in
+        /// (<paramref name="to"/>), growing on its way along a small arc.
+        /// </summary>
+        public static Box Fetched(Box bar, Box to, float t)
+        {
+            double w = Clamp(t / FetchSeconds), k = Smooth(w), side = Mix(bar.Width, to.Width, k), swing = Bump(w) * 0.16 * (to.CenterY - bar.CenterY);
+            return Box.FromCenter((float)(Mix(bar.CenterX, to.CenterX, k) + ((bar.CenterX < to.CenterX ? -1.0 : 1.0) * swing)), (float)Mix(bar.CenterY, to.CenterY, k), (float)side, (float)side);
+        }
+
+        /// <summary>The opened chest and its rewards going away, by its foot, <paramref name="left"/> seconds before they are gone: their scale.</summary>
+        public static float Leaving(float left) => left >= LeaveSeconds ? 1f : (float)(1.0 - In(1.0 - Clamp(left / LeaveSeconds)));
+
+        /// <summary>The opened chest coming back up in its place on the bar and its check, <paramref name="since"/> seconds after (<see cref="FetchedBackAt"/>): their scales.</summary>
+        public static (float Chest, float Check) FetchedBack(float since) =>
+            since <= 0f ? (0f, 0f) : ((float)Mix(0.3, 1.0, Back(since / 0.24, 2.4)), since > 0.12f ? (float)Back((since - 0.12) / 0.22, 2.6) : 0f);
+
         /// <summary>The show round a chest that stands in <paramref name="box"/>: its unit from the chest's width, the rewards just over the open lid.</summary>
         public static ChestOpeningLayout QuickLayout(Box box)
         {

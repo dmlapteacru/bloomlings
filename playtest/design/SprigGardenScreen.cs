@@ -801,7 +801,7 @@ namespace Bloomlings.Playtest.Design
             SprigGardenRegions r = SprigGardenLook.Page(safe, u, game.Width, game.Height, game.FitColumns, game.FitRows);
             if (app.Garden.Chest.Runs(app.Now))
             {
-                return ChestOpeningView.Guide(p, app.Garden.Chest.Plan, DrawLogo, r.Logo, r.Bar, r.Find);
+                return ChestOpeningView.Guide(p, app.Garden.Chest.Plan, DrawLogo, r.Logo, ProgressBarLook.Parts(r.Bar).Final, r.Find);
             }
 
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };

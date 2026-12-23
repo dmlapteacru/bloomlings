@@ -255,7 +255,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!app.IsOpen(Overlay.MiniGameStages), "the close shuts it");
             }
 
-            yield return new Fixture(537, "stages-butterfly", "Butterfly Catch in its second meadow, its bar tapped: the stages popup as tall as its three rows, Stage 2/3 on the pill, the first claimed (the check alone), the second current, his crowned chest ahead with the padlock", (p, data) =>
+            yield return new Fixture(537, "stages-butterfly", "Butterfly Catch in its second meadow, its bar tapped: the stages popup as tall as its three rows, Stage 2/3 on the pill, the first claimed (the check alone), the second current, the last chest's rewards ahead with the padlock", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:butterfly", Overlay.MiniGameButterfly);
                 app.Butterfly.Game.AddNets(20);

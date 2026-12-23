@@ -125,11 +125,7 @@ namespace Bloomlings.Playtest.Design
         internal static RewardCards.Item Reward(IPainter p, SlingshotStage reward) => reward.Reward switch
         {
             SlingshotRewardKind.Booster => RewardCards.BoosterItem(reward.Booster ?? "shuffle", reward.Amount).Scaled(0.92f),
-            SlingshotRewardKind.CoinRush => new RewardCards.Item((pp, box) =>
-            {
-                SlingshotScreen.RewardIcon(pp, reward, box);
-                RewardCards.Stopwatch(pp, box);
-            }, PlaytestText.F("bloompass.minutes", reward.Amount), 0.01f, 0.99f).Scaled(0.88f),
+            SlingshotRewardKind.CoinRush => new RewardCards.Item((pp, box) => SlingshotScreen.RewardIcon(pp, reward, box), PlaytestText.F("bloompass.minutes", reward.Amount), 0.01f, 0.99f).Scaled(0.88f),
             _ => RewardCards.CoinsItem(p, reward.Amount),
         };
     }

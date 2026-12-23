@@ -60,6 +60,7 @@ bool barsMotion = false;
 bool gardenMotion = false;
 (string Folder, string Part)? gardenDig = null;
 (string Folder, string? What, int Rewards, string Game)? chestFilm = null;
+(string File, string Game)? chestPassage = null;
 (string Folder, int Garden, int Rewards)? gardenPassage = null;
 bool balloonMotion = false;
 bool twigMotion = false, slingshotMotion = false, slingshotQuick = false, slingshotDrafts = false;
@@ -373,9 +374,15 @@ for (int i = 0; i < args.Length; i++)
         Fixtures.ChestQuick(Path.GetFullPath(args[i + 1]));
         return 0;
     }
+    else if (args[i] == "--chest-passage" && i + 2 < args.Length)
+    {
+        // --chest-passage <out png> butterfly|flowerpop: a stage's chest opening by itself inside a passage, ten moments on one picture (ChestFilm)
+        chestPassage = (Path.GetFullPath(args[i + 1]), args[i + 2]);
+        i += 2;
+    }
     else if (args[i] == "--chest-film" && i + 1 < args.Length)
     {
-        // --chest-film <out dir> [all|wait|open|<times>] [<rewards>] [garden|slingshot|nectar|droplet]: a mini-game's last chest leaping off the bar and opening, 60 frames a second at half size, or stills at moments (ChestFilm)
+        // --chest-film <out dir> [all|wait|open|<times>] [<rewards>] [garden|slingshot|nectar|droplet|ladybug|butterfly|flowerpop]: a mini-game's last chest leaping off the bar and opening, 60 frames a second at half size, or stills at moments (ChestFilm)
         string? what = i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? args[i + 2] : null;
         string? given = what != null && i + 3 < args.Length && !args[i + 3].StartsWith("--", StringComparison.Ordinal) ? args[i + 3] : null, played = given != null && i + 4 < args.Length && !args[i + 4].StartsWith("--", StringComparison.Ordinal) ? args[i + 4] : null;
         chestFilm = (Path.GetFullPath(args[i + 1]), what, given != null ? int.Parse(given, System.Globalization.CultureInfo.InvariantCulture) : 0, played ?? "garden");
@@ -616,6 +623,12 @@ if (explainerMotion)
 if (balloonMotion)
 {
     Fixtures.BalloonMotion(content, Path.Combine(outDir, "balloon-motion"));
+    return 0;
+}
+
+if (chestPassage is (string passageFile, string passageGame))
+{
+    Fixtures.ChestPassage(content, passageFile, passageGame);
     return 0;
 }
 

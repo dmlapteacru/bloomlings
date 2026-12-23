@@ -212,19 +212,6 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>One of the owner's pictures as a reward (a chest) with its words.</summary>
-        internal static Item PictureItem(IPainter p, string picture, string count)
-        {
-            (float head, float foot) = Seen(p, picture);
-            return new Item((pp, box) =>
-            {
-                if (!Kit.OwnerPicture(pp, picture, box))
-                {
-                    Kit.Petal(pp, box.Scale(0.8f, 0.8f));
-                }
-            }, count, head, foot);
-        }
-
         /// <summary>Where a picture trimmed to its figure shows in a square box it is fitted into: its top and bottom as shares of the box.</summary>
         private static (float Head, float Foot) Seen(IPainter p, string picture)
         {
@@ -248,11 +235,18 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The stopwatch at the top right corner of a reward that lasts some minutes (<paramref name="box"/> its icon).</summary>
+        /// <summary>
+        /// The stopwatch at the top right corner of a reward that lasts some minutes (<paramref name="box"/> its icon), as big beside a small icon as
+        /// it needs to be seen. Its picture is made at a few sizes only, so an icon that breathes asks for no new one every frame.
+        /// </summary>
         public static void Stopwatch(IPainter p, Box box)
         {
-            float w = box.Width * 0.42f;
-            p.Picture("ui.offer.stopwatch", Box.FromCenter(box.Right - (w * 0.3f), box.Top + (w * 0.4f), w, w), (pw, ph) => UiRaster.Stopwatch(Math.Max(pw, ph), C.MedalGold, C.CreamFace, C.InkBrown));
+            float w = box.Width * 0.46f, made = Math.Max(16f, (float)Math.Ceiling(w / 16f) * 16f);
+            p.PushTransform(box.Right - (w * 0.32f), box.Top + (w * 0.36f), w / made, 0f, 0f);
+            // A dark rim under it, so its gold stands off the coin's.
+            p.FillCircle(0f, made * 0.07f, made * 0.45f, C.InkBrown);
+            p.Picture("ui.offer.stopwatch", Box.FromCenter(0f, 0f, made, made), (pw, ph) => UiRaster.Stopwatch(Math.Max(pw, ph), C.MedalGold, C.CreamFace, C.InkBrown));
+            p.PopTransform();
         }
 
         /// <summary>

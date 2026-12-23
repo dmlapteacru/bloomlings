@@ -205,7 +205,7 @@ namespace Bloomlings.Playtest.Design
         private static void LastChest(IPainter p, DesignApp app, Box screen, Box safe, BloomNectarRegions r, BloomNectarSession s)
         {
             float now = app.Now;
-            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, screen, safe, r.Bar, ChestOpening.SignPlace(r.Timer, p.U(1f)), Backdrop);
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, app.Now, screen, safe, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, p.U(1f)), Backdrop);
             if (ChestOpeningView.PushDrop(p, show, new Box(r.Frame.Left, r.Tray.Top, r.Frame.Right, r.Mix.Bottom), -0.03f, -4f))
             {
                 TrayRow(p, app, r, s, false);
@@ -223,7 +223,7 @@ namespace Bloomlings.Playtest.Design
                 ChestOpeningView.PopDrop(p);
             }
 
-            ChestOpeningView.Taps(p, app, s.Chest, screen);
+            ChestOpeningView.Taps(p, s.Chest, app.Now, screen);
             Header(p, app, r);
             Progress(p, r, s, now);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
@@ -727,7 +727,7 @@ namespace Bloomlings.Playtest.Design
             BloomNectarRegions r = Regions(p, game);
             if (app.Nectar.Chest.Runs(app.Now))
             {
-                return ChestOpeningView.Guide(p, app.Nectar.Chest.Plan, DrawLogo, r.Logo, r.Bar, ChestOpening.SignPlace(r.Timer, u));
+                return ChestOpeningView.Guide(p, app.Nectar.Chest.Plan, DrawLogo, r.Logo, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, u));
             }
 
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
