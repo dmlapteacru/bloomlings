@@ -56,7 +56,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             Reward(SlingshotRewardKind.Coins, 100),
             Reward(SlingshotRewardKind.Booster, 1, "extra_slot"),
             Reward(SlingshotRewardKind.CoinRush, 60),
-            Reward(SlingshotRewardKind.Chest, 300),
+            Reward(SlingshotRewardKind.Chest, 300).And(Reward(SlingshotRewardKind.Booster, 1, "shuffle"), Reward(SlingshotRewardKind.Booster, 1, "extra_slot")),
         };
 
         /// <summary>Whether leaf row <paramref name="row"/> has a leaf at lane place <paramref name="x"/> (six on the lanes' middles in the even rows, five between them in the odd ones).</summary>

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.UI.Design;
 using T = Bloomlings.Client.UI.Design.DesignTokens.Type;
@@ -43,28 +44,18 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The open game's stages <paramref name="now"/>, as its bar shows them.</summary>
         internal static MiniGameStagesView View(IPainter p, DesignApp app, MiniGameKind kind, float now) => kind switch
         {
-            MiniGameKind.Garden => new MiniGameStagesView("minigame.garden.title", Rows(p, app.Garden.Checkpoints, app.Garden.Chest), SprigGardenScreen.Reached(app.Garden)),
-            MiniGameKind.Nectar => new MiniGameStagesView("minigame.nectar.title", Rows(p, app.Nectar.Checkpoints, app.Nectar.Chest), BloomNectarScreen.Reached(app.Nectar, now)),
-            MiniGameKind.Droplet => new MiniGameStagesView("minigame.droplet.title", Rows(p, app.Droplet.Checkpoints, app.Droplet.Chest), DropletDropScreen.Reached(app.Droplet, now)),
-            MiniGameKind.Ladybug => new MiniGameStagesView("minigame.ladybug.title", Rows(p, app.Ladybug.Checkpoints), LadybugMatchScreen.Reached(app.Ladybug)),
+            MiniGameKind.Garden => new MiniGameStagesView("minigame.garden.title", Rows(p, app.Garden.Checkpoints.All.Select(c => c.Reward)), SprigGardenScreen.Reached(app.Garden)),
+            MiniGameKind.Nectar => new MiniGameStagesView("minigame.nectar.title", Rows(p, app.Nectar.Checkpoints.All.Select(c => c.Reward)), BloomNectarScreen.Reached(app.Nectar, now)),
+            MiniGameKind.Droplet => new MiniGameStagesView("minigame.droplet.title", Rows(p, app.Droplet.Checkpoints.All.Select(c => c.Reward)), DropletDropScreen.Reached(app.Droplet, now)),
+            MiniGameKind.Ladybug => new MiniGameStagesView("minigame.ladybug.title", Rows(p, app.Ladybug.Checkpoints.All.Select(c => c.Reward)), LadybugMatchScreen.Reached(app.Ladybug)),
             MiniGameKind.Butterfly => ButterflyCatchScreen.Stages(p, app.Butterfly),
             MiniGameKind.FlowerPop => FlowerPopScreen.Stages(p, app.FlowerPop),
-            _ => new MiniGameStagesView("minigame.slingshot_physics.title", Rows(p, app.SlingshotPhysics.Checkpoints, app.SlingshotPhysics.Chest), SlingshotPhysicsScreen.Reached(app.SlingshotPhysics)),
+            _ => new MiniGameStagesView("minigame.slingshot_physics.title", Rows(p, app.SlingshotPhysics.Checkpoints.All.Select(c => c.Reward)), SlingshotPhysicsScreen.Reached(app.SlingshotPhysics)),
         };
 
-        /// <summary>A row for each checkpoint of a weekly game's bar; the last one's chest is the game's own where it has one (<paramref name="chest"/>).</summary>
-        private static MiniGameStageRow[] Rows(IPainter p, SlingshotPhysicsCheckpoints checkpoints, ChestEnd? chest = null)
-        {
-            var rows = new MiniGameStageRow[checkpoints.Count];
-            for (int i = 0; i < rows.Length; i++)
-            {
-                SlingshotStage reward = checkpoints.All[i].Reward;
-                rows[i] = new MiniGameStageRow(i + 1, new[] { chest != null && reward.Reward == SlingshotRewardKind.Chest
-                    ? new RewardCards.Item((pp, box) => ChestOpeningView.Rest(pp, chest.Plan.Rig, box), AmountText(reward), 0.02f, 0.98f) : Reward(p, reward) });
-            }
-
-            return rows;
-        }
+        /// <summary>A row for each stage with all the rewards it gives, a chest's opened: what it holds (<see cref="SlingshotStage.Contents"/>).</summary>
+        internal static MiniGameStageRow[] Rows(IPainter p, IEnumerable<SlingshotStage> stages) =>
+            stages.Select((stage, i) => new MiniGameStageRow(i + 1, stage.Contents.Select(reward => Reward(p, reward)).ToArray())).ToArray();
 
         /// <summary>
         /// The bar as a touch target on its game's page (<paramref name="bar"/>, and the plaque standing over its top, down to
@@ -130,26 +121,16 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>A weekly game's stage's reward: the coin heap, a booster, a Coin Rush's coin with the stopwatch or the chest, with its amount.</summary>
+        /// <summary>One of a stage's rewards: the coin heap, a booster, or a Coin Rush's coin with the stopwatch, with its amount.</summary>
         internal static RewardCards.Item Reward(IPainter p, SlingshotStage reward) => reward.Reward switch
         {
-            SlingshotRewardKind.Coins => RewardCards.CoinsItem(p, reward.Amount),
             SlingshotRewardKind.Booster => RewardCards.BoosterItem(reward.Booster ?? "shuffle", reward.Amount).Scaled(0.92f),
             SlingshotRewardKind.CoinRush => new RewardCards.Item((pp, box) =>
             {
                 SlingshotScreen.RewardIcon(pp, reward, box);
                 RewardCards.Stopwatch(pp, box);
-            }, AmountText(reward), 0.01f, 0.99f).Scaled(0.88f),
-            _ => new RewardCards.Item((pp, box) => SlingshotScreen.RewardIcon(pp, reward, box), AmountText(reward), 0.02f, 0.98f),
-        };
-
-        /// <summary>A reward's amount on its card: the coins "+N", a booster's charges "×N", a Coin Rush's minutes "60m", the chest's words.</summary>
-        internal static string AmountText(SlingshotStage reward) => reward.Reward switch
-        {
-            SlingshotRewardKind.Coins => PlaytestText.F("bloompass.plus", NumberText.Group(reward.Amount)),
-            SlingshotRewardKind.Booster => PlaytestText.F("offer.times", reward.Amount),
-            SlingshotRewardKind.CoinRush => PlaytestText.F("bloompass.minutes", reward.Amount),
-            _ => SlingshotScreen.RewardText(reward),
+            }, PlaytestText.F("bloompass.minutes", reward.Amount), 0.01f, 0.99f).Scaled(0.88f),
+            _ => RewardCards.CoinsItem(p, reward.Amount),
         };
     }
 }

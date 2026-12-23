@@ -7,13 +7,16 @@ namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
     /// What a mini-game's session keeps of its last chest (<see cref="ChestOpening"/>): its plan, when its show began and when the chest was
-    /// tapped, both on the page's own clock, what it gives, and the sounds played so far. All the rest follows from the clock, so a page
+    /// tapped, both on the page's own clock, and the sounds played so far. All the rest follows from the clock, so a page
     /// left and opened again shows where the opening is by then.
     /// </summary>
     public sealed class ChestEnd
     {
         /// <summary>How early a sound sets out (a phone takes longer to sound than to show), and how late it may still be played.</summary>
         private const float Early = 0.04f, Late = 0.25f;
+
+        /// <summary>How long after the page is seen again a held show begins (<see cref="Hold"/>).</summary>
+        private const float HoldSeconds = 0.1f;
 
         /// <summary>
         /// The sounds in their order, each from the show's beginning or from the tap: the landing, the lid, the first reward's count, and the
@@ -25,7 +28,6 @@ namespace Bloomlings.Client.UI.Design
             (true, ChestOpening.CoinDown(0), SoundCue.Clear), (true, ChestOpening.CoinDown(1), SoundCue.Clear), (true, ChestOpening.CoinDown(2), SoundCue.Clear),
         };
 
-        private IReadOnlyList<SlingshotStage>? _given;
         private int _played;
 
         public ChestEnd(ChestPlan plan)
@@ -40,27 +42,11 @@ namespace Bloomlings.Client.UI.Design
 
         public float TappedAt { get; private set; } = -1f;
 
-        /// <summary>The chest's list, if another than its game's own (<see cref="Rewards"/>).</summary>
-        public IReadOnlyList<SlingshotStage>? Gifts { get; set; }
-
         /// <summary>
-        /// What the chest gives: the one place its opening takes it from, one to <see cref="ChestOpening.MaxRewards"/> rewards of any kind and
-        /// amount (shown, not credited). By itself a chest holds the coins of the last stage's reward <paramref name="last"/>.
+        /// What the chest gives: what the last stage's data say it holds (<paramref name="last"/>, <see cref="SlingshotStage.Contents"/>), one to
+        /// <see cref="ChestOpening.MaxRewards"/> rewards of any kind and amount (shown, not credited).
         /// </summary>
-        public IReadOnlyList<SlingshotStage> Rewards(SlingshotStage last)
-        {
-            if (Gifts != null)
-            {
-                return Gifts;
-            }
-
-            if (_given == null || _given[0].Amount != last.Amount)
-            {
-                _given = new[] { last.Reward == SlingshotRewardKind.Chest ? new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), SlingshotRewardKind.Coins, last.Amount) : last };
-            }
-
-            return _given;
-        }
+        public static IReadOnlyList<SlingshotStage> Rewards(SlingshotStage last) => last.Contents;
 
         /// <summary>The show begins at <paramref name="at"/> (once: a later call changes nothing until <see cref="Reset"/>).</summary>
         public void Start(float at)
@@ -68,6 +54,18 @@ namespace Bloomlings.Client.UI.Design
             if (StartedAt < 0f)
             {
                 StartedAt = Math.Max(0f, at);
+            }
+        }
+
+        /// <summary>
+        /// While something lies over the page at <paramref name="now"/> (a popup, the explainer) a show that has not begun waits, so its leap is
+        /// not missed and an explainer does not change under the player; one that is on goes on.
+        /// </summary>
+        public void Hold(float now)
+        {
+            if (StartedAt >= 0f && Since(now) < HoldSeconds)
+            {
+                StartedAt = Math.Max(StartedAt, now + HoldSeconds);
             }
         }
 

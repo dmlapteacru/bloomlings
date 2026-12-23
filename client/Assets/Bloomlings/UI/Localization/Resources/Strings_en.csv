@@ -649,7 +649,8 @@ minigame.count,× {0}
 minigame.reward.coins,{0}
 minigame.reward.booster,× {0}
 minigame.reward.coin_rush,Coin Rush {0} min
-minigame.reward.chest,{0} + boosters
+minigame.reward.more,+{0}
+minigame.reward.and_more,{0} +{1}
 minigame.prototype_note,"Prototype: rewards are shown, not credited"
 minigame.tap_open,Tap to open
 minigame.explain.chest,"Every *stage* done:|the ^chest^ is yours"

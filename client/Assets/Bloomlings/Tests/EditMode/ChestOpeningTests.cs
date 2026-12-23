@@ -481,17 +481,35 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheChestGives_ItsStagesCoins_OrAnyList()
+        public void UnderAPopup_AShowNotBegunWaits_AndOneThatIsOnGoesOn()
         {
-            SlingshotStage last = GardenStages.All[GardenStages.All.Count - 1].Reward;
-            var end = new ChestEnd(ChestPlan.Garden);
-            IReadOnlyList<SlingshotStage> given = end.Rewards(last);
-            Assert.That(given.Select(q => (q.Reward, q.Amount)), Is.EqualTo(new[] { (SlingshotRewardKind.Coins, last.Amount) }));
-            Assert.That(end.Rewards(last), Is.SameAs(given), "no new list a frame");
-            var booster = new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), SlingshotRewardKind.Booster, 3, "shuffle");
-            Assert.That(end.Rewards(booster), Is.EqualTo(new[] { booster }), "a last stage without a chest's coins gives what it says");
-            end.Gifts = new[] { booster, last };
-            Assert.That(end.Rewards(last), Is.SameAs(end.Gifts));
+            var end = new ChestEnd(ChestPlan.Nectar);
+            end.Hold(5f);
+            Assert.That(end.StartedAt, Is.EqualTo(-1f), "nothing to hold before the last stage is won");
+            end.Start(10f);
+            end.Hold(9f);
+            Assert.That(end.StartedAt, Is.EqualTo(10f), "one still to come is never brought forward");
+            for (float now = 9.5f; now < 14f; now += 1f / 60f)
+            {
+                end.Hold(now);
+                Assert.That(end.Runs(now), Is.False, "the popup is open at " + now);
+            }
+
+            Assert.That(end.StartedAt, Is.InRange(14f, 14.15f), "it begins just after the popup is gone");
+            float began = end.StartedAt;
+            end.Hold(began + 0.2f);
+            Assert.That(end.StartedAt, Is.EqualTo(began), "a show the player has seen begin goes on");
+        }
+
+        [Test]
+        public void PlayAgain_TakesNoTapAtFirst()
+        {
+            for (int rewards = 1; rewards <= ChestOpening.MaxRewards; rewards++)
+            {
+                float from = ChestOpening.AgainFrom(rewards);
+                Assert.That(ChestOpening.Again(from - 0.55f, rewards).Scale, Is.GreaterThan(0f), "it shows");
+                Assert.That(from - (ChestOpening.ButtonAt + ChestOpening.Later(rewards)), Is.EqualTo(0.6f).Within(1e-3f), "and answers a moment later: it comes where \"Tap to open\" was tapped");
+            }
         }
 
         [Test]
@@ -559,7 +577,7 @@ namespace Bloomlings.Client.Tests
                 Assert.That(AssetSlots.All.Any(s => s.Id == OwnerPictures.SlotOf(picture)), Is.True, file);
             }
 
-            Assert.That(painter, Does.Contain("ChestOpeningView.Fx").And.Contain("ChestOpeningView.Sprout").And.Contain("ChestOpeningView.Purple").And.Contain("ChestOpeningView.Red"), "mipmaps on the phone: the chest is small on the bar");
+            Assert.That(painter, Does.Contain("ChestOpeningView.Shrinks("), "mipmaps on the phone for the sheets and every plan's things: the chest is small on the bar, and the things that fly out of it are small");
         }
     }
 }

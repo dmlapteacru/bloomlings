@@ -21,8 +21,8 @@ namespace Bloomlings.Playtest.Design
 
         public SprigGardenGame Game { get; private set; } = new SprigGardenGame();
 
-        /// <summary>The bar's checkpoints: one a garden, each its own reward, the chest at the end.</summary>
-        public SlingshotPhysicsCheckpoints Checkpoints { get; } = new SlingshotPhysicsCheckpoints(GardenStages.Rewards(GardenStages.All));
+        /// <summary>The bar's checkpoints: one a garden, each its own rewards, the chest at the end. The page takes every reward from them (<see cref="RewardsOf"/>).</summary>
+        public SlingshotPhysicsCheckpoints Checkpoints { get; set; } = new SlingshotPhysicsCheckpoints(GardenStages.Rewards(GardenStages.All));
 
         /// <summary>When the garden on came on, when it was done (−1 before), and when a tap found no shovel (−1 never).</summary>
         public float StageAt { get; private set; }
@@ -189,15 +189,20 @@ namespace Bloomlings.Playtest.Design
             Box screen = new Box(0f, 0f, p.Width, p.Height);
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             SprigGardenRegions r = SprigGardenLook.Page(safe, p.U(1f), game.Width, game.Height, game.FitColumns, game.FitRows);
+            if (game.Stage + 1 >= game.StageCount && s.Passage(app.Now) < 0f)
+            {
+                ChestOpeningView.Warm(p, s.Chest.Plan, ChestEnd.Rewards(s.Checkpoints.Chest.Reward));
+            }
+
+            if (app.DrawingCovered)
+            {
+                s.Chest.Hold(app.Now);
+            }
+
             if (s.Chest.Runs(app.Now))
             {
                 LastChest(p, app, screen, safe, r, s);
                 return;
-            }
-
-            if (game.Stage + 1 >= game.StageCount)
-            {
-                ChestOpeningView.Warm(p, s.Chest.Plan);
             }
 
             p.Hit(screen, () => { });

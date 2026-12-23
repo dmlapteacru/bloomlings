@@ -25,7 +25,7 @@ namespace Bloomlings.Client.UI.Design
     public static class RewardRow
     {
         /// <summary>How many rewards a stage gives at most.</summary>
-        public const int Most = 5;
+        public const int Most = Meta.MiniGames.SlingshotStage.Most;
 
         /// <summary>One reward's letters, the most its count takes across, and the gap to it, as shares of the panel's height; and how much of its box an icon's picture fills.</summary>
         private const float Letters = 0.49f, Widest = 0.87f, Gap = 0.133f, Seen = 0.94f;

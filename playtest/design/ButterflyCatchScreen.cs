@@ -1058,20 +1058,10 @@ namespace Bloomlings.Playtest.Design
         internal static int Reached(ButterflyCatchSession s) =>
             s.FinalAt != ButterflyCatchSession.Never ? s.Game.Meadows.Count : s.PassageAt != ButterflyCatchSession.Never ? s.PassageFrom + 1 : s.Game.Meadow;
 
-        /// <summary>The stages popup of the page's bar (the owner's word of 2026-12-21: "make such a popup for Butterfly Catch and Flower Pop too"): a row a meadow, the last his final chest, on the dew blue well of his night.</summary>
+        /// <summary>The stages popup of the page's bar (the owner's word of 2026-12-21: "make such a popup for Butterfly Catch and Flower Pop too"): a row a meadow with its rewards.</summary>
         internal static MiniGameStagesView Stages(IPainter p, ButterflyCatchSession s)
         {
-            IReadOnlyList<ButterflyMeadow> meadows = s.Game.Meadows;
-            var rows = new MiniGameStageRow[meadows.Count];
-            for (int i = 0; i < rows.Length; i++)
-            {
-                SlingshotStage reward = meadows[i].Reward;
-                rows[i] = new MiniGameStageRow(i + 1, new[]
-                {
-                    reward.Reward == SlingshotRewardKind.Chest ? RewardCards.PictureItem(p, Ui("final"), MiniGameStagesCard.AmountText(reward)) : MiniGameStagesCard.Reward(p, reward),
-                });
-            }
-
+            MiniGameStageRow[] rows = MiniGameStagesCard.Rows(p, ButterflyMeadows.Rewards(s.Game.Meadows));
             int reached = Reached(s);
             return new MiniGameStagesView("minigame.butterfly.title", rows, reached, PlaytestText.F("minigame.stage", Math.Min(rows.Length, reached + 1), rows.Length));
         }
