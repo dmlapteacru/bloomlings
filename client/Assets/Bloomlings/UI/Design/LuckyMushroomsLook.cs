@@ -197,11 +197,11 @@ namespace Bloomlings.Client.UI.Design
         // ---- The passage between glades: the owner's rock walls ----------------------------------------------------------------
 
         /// <summary>
-        /// The passage's moments after "Next glade" (seconds; the owner's preview: the walls close in 0.55 s, ease-in-out): the
+        /// The passage's moments after "Next glade" (seconds; the owner's preview closed the walls in 0.55 s, ease-in-out, 0.7 s since his word of 2026-12-23 from the phone, the passages "a bit smoother, a bit slower"): the
         /// walls closing over the whole page; closed, the next glade's sign popping in, held to be read and fading, the next glade
         /// laid under them; the walls opening on it, which then waits for its basket.
         /// </summary>
-        public const float CloseSeconds = 0.55f, ShowSeconds = 1.3f, SignSeconds = 0.18f, OpenSeconds = 0.55f;
+        public const float CloseSeconds = 0.70f, ShowSeconds = 1.35f, SignSeconds = 0.26f, OpenSeconds = 0.70f;
 
         public const float ClosedAt = CloseSeconds, OpenAt = ClosedAt + ShowSeconds, PassageSeconds = OpenAt + OpenSeconds;
 

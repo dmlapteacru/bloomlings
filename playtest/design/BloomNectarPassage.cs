@@ -13,8 +13,8 @@ using Way = Bloomlings.Client.UI.Design.BloomNectarPassage;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// The session's part in the passage between two recipes (<see cref="Way"/>, the owner's word of 2026-12-23): it begins as the last
-    /// place of the solving mix shows green, and the game goes on to the next recipe once, as the nectar stands over the board, whatever
+    /// The session's part in the passage between two recipes (<see cref="Way"/>, the owner's word of 2026-12-23): as the last
+    /// place of the solving mix shows green the bar shows what the recipe gave (<see cref="StageReward"/>), then the passage plays, and the game goes on to the next recipe once, as the nectar stands over the board, whatever
     /// the clock says when the page is drawn again (closed meanwhile, it comes back to the recipe the clock says). After the last recipe
     /// no passage plays.
     /// </summary>
@@ -22,33 +22,39 @@ namespace Bloomlings.Playtest.Design
     {
         private int _passageCue;
 
-        /// <summary>When the passage on (or the last one) began, −1 for none; and the recipe it leaves.</summary>
+        /// <summary>When the recipe left (or the last one) was solved, −1 for none: the bar shows its rewards from then on, and the passage follows; and which recipe that is.</summary>
         public float PassageAt { get; private set; } = -1f;
 
         public int PassageFrom { get; private set; } = -1;
 
         /// <summary>
         /// The rewards recipe <paramref name="stage"/> gives (<see cref="SlingshotStage.All"/>, one to <see cref="RewardRow.Most"/>; the owner's word
-        /// of 2026-12-23: they, how many a stage gives and how many stages there are can be changed freely): what springs out of the jar once
+        /// of 2026-12-23: they, how many a stage gives and how many stages there are can be changed freely): what comes off the bar once
         /// it is guessed, and what the sign before it shows. The passage takes every reward from here.
         /// </summary>
         public IReadOnlyList<SlingshotStage> RewardsOf(int stage) => Checkpoints.Next(stage).Reward.All;
 
-        /// <summary>The moments of the passage on (or the last one), by how many rewards its recipe won and the next stage gives.</summary>
-        public Moments Moments { get; private set; } = new Moments(1, 1);
+        /// <summary>The moments of the passage on (or the last one), by how many rewards the next stage gives.</summary>
+        public Moments Moments { get; private set; } = new Moments(1);
 
-        /// <summary>The seconds since the passage on began at <paramref name="now"/>, or −1 when none plays.</summary>
+        /// <summary>How many rewards the recipe left has won.</summary>
+        public int WonRewards => PassageFrom < 0 ? 1 : RewardsOf(PassageFrom).Count;
+
+        /// <summary>
+        /// The passage's own time at <paramref name="now"/> (<see cref="Moments.Pace"/>), or −1 when none plays: nought, nothing of it moving yet, while the
+        /// bar shows what the recipe gave.
+        /// </summary>
         public float Passage(float now)
         {
-            float t = now - PassageAt;
-            return PassageAt < 0f || t < 0f || t >= Moments.Ends ? -1f : t;
+            float t = PassageAt < 0f || now < PassageAt ? -1f : Math.Max(0f, Moments.Pace.Own(now - PassageAt - StageReward.Seconds(WonRewards)));
+            return t >= Moments.Ends ? -1f : t;
         }
 
-        /// <summary>The seconds since the last won reward landed in its checkpoint (below 0 before it has).</summary>
-        public float SinceLanded(float now) => now - PassageAt - Moments.Landed;
+        /// <summary>When the passage's own clock stands at <paramref name="t"/>, in seconds after <see cref="PassageAt"/>.</summary>
+        public float AfterDone(float t) => StageReward.Seconds(WonRewards) + Moments.Pace.Real(t);
 
         /// <summary>When the bar goes on to the next recipe's window: so that it scrolls as its plaque turns over, while the sign stands.</summary>
-        public float BarOnAt => PassageAt + Moments.StageTurn - SlingshotPhysicsCheckpoints.ScrollDelay;
+        public float BarOnAt => PassageAt + AfterDone(Moments.StageTurn) - SlingshotPhysicsCheckpoints.ScrollDelay;
 
         /// <summary>Begins the passage once a recipe with another after it is guessed, and brings the next recipe on once the nectar covers the board (the page's clock).</summary>
         public void Pass(float now)
@@ -57,11 +63,11 @@ namespace Bloomlings.Playtest.Design
             {
                 PassageAt = SolvedAt;
                 PassageFrom = Game.Stage;
-                Moments = new Moments(RewardsOf(PassageFrom).Count, RewardsOf(PassageFrom + 1).Count);
+                Moments = new Moments(RewardsOf(PassageFrom + 1).Count);
                 _passageCue = 0;
             }
 
-            if (PassageAt >= 0f && PassageFrom == Game.Stage && now - PassageAt >= Moments.Covered)
+            if (PassageAt >= 0f && PassageFrom == Game.Stage && now - PassageAt >= AfterDone(Moments.Covered))
             {
                 Game.NextRecipe();
                 Reset(BarOnAt);
@@ -75,7 +81,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The passage's sounds as the page's clock comes to them, each once: the last won reward landing on the bar, the jar throwing its
+        /// The passage's sounds as the page's clock comes to them, each once: what the recipe gave coming off the bar, the jar throwing its
         /// nectar out, the sign breaking the surface, the clean board. One long past (the page was closed) stays silent.
         /// </summary>
         public void PassageSounds(float now, Action<SoundCue> play)
@@ -85,10 +91,10 @@ namespace Bloomlings.Playtest.Design
             {
                 (float at, SoundCue cue) = _passageCue switch
                 {
-                    0 => (Moments.Landed, SoundCue.Key),
-                    1 => (Moments.Spill, SoundCue.Booster),
-                    2 => (Moments.SignUp, SoundCue.Tap),
-                    _ => (Moments.Empty - 0.1f, SoundCue.Clear),
+                    0 => (StageReward.OutAt, SoundCue.Key),
+                    1 => (AfterDone(Moments.Spill), SoundCue.Booster),
+                    2 => (AfterDone(Moments.SignUp), SoundCue.Tap),
+                    _ => (AfterDone(Moments.Empty) - 0.1f, SoundCue.Clear),
                 };
                 if (t < at)
                 {
@@ -148,6 +154,7 @@ namespace Bloomlings.Playtest.Design
                 NectarRecipe done = Recipes[from], next = Recipes[from + 1];
                 BloomNectarRegions a = BloomNectarLook.Page(safe, u, done.Slots, done.Kinds.Length, game.FitSlots), b = BloomNectarLook.Page(safe, u, next.Slots, next.Kinds.Length, game.FitSlots);
                 Bar = ProgressBarLook.Parts(a.Bar);
+                Spot = StageRewardView.Spot(a.Bar, s.Checkpoints, from);
                 // The solved row where its mix stands on the grid (the page may be opened again when the game is past it: the grid's last row then).
                 int mixes = game.Stage == from ? game.Guesses.Count : a.Rows, at = Math.Max(0, mixes - 1 - BloomNectarLook.Shown(a.Rows, mixes, open: false).FirstMix);
                 NectarIngredient[] secret = BloomNectarGame.Secret(done);
@@ -160,12 +167,10 @@ namespace Bloomlings.Playtest.Design
                     row[i] = (secret[i], cell.CenterX / u, cell.CenterY / u, BloomNectarLook.Icon(cell, PlaceIcon).Height / u);
                 }
 
-                Scene = new NectarPassageScene(s.Moments, p.Width / u, p.Height / u, Units(b.Jar, u), Units(a.Timer, u), a.Bar.CenterY / u, Bar.X(s.Checkpoints.Track.At(from, s.Checkpoints.First(from))) / u,
-                    b.TrayTiles[1].Bottom / u, row, done.Kinds, next.Kinds);
+                Scene = new NectarPassageScene(s.Moments, p.Width / u, p.Height / u, Units(b.Jar, u), Units(a.Timer, u), b.TrayTiles[1].Bottom / u, row, done.Kinds, next.Kinds);
                 Panel = Units(b.Panel, u);
                 Won = s.RewardsOf(from);
                 Next = s.RewardsOf(from + 1);
-                WonCounts = Counts(Won);
                 NextCounts = Counts(Next);
                 Number = PlaytestText.F("minigame.nectar.recipe", from + 2);
                 Words = PlaytestText.T(Next.Count > 1 ? "minigame.passage.next_rewards" : "minigame.next_reward");
@@ -199,12 +204,13 @@ namespace Bloomlings.Playtest.Design
             /// <summary>The board's cream panel (reference units).</summary>
             public Box Panel { get; }
 
-            /// <summary>The rewards won and the next recipe's, each with its count's words (none for a chest).</summary>
+            /// <summary>The checkpoint of the recipe left on the bar (px): what it gave comes off it.</summary>
+            public Box Spot { get; }
+
+            /// <summary>The rewards won and the next recipe's, those with their counts' words (none for a chest).</summary>
             public IReadOnlyList<SlingshotStage> Won { get; }
 
             public IReadOnlyList<SlingshotStage> Next { get; }
-
-            public string[] WonCounts { get; }
 
             public string[] NextCounts { get; }
 
@@ -248,11 +254,7 @@ namespace Bloomlings.Playtest.Design
             {
                 warmer.Warm(() =>
                 {
-                    foreach (SlingshotStage reward in show.Won)
-                    {
-                        RewardPicture(p, reward, Box.FromCenter(0f, 0f, show.Bar.Checkpoint, show.Bar.Checkpoint));
-                    }
-
+                    StageRewardView.Warm(p, show.Won, show.Spot, RewardPicture);
                     for (int i = 0; i < show.Next.Count; i++)
                     {
                         RewardPicture(p, show.Next[i], Box.FromCenter(0f, 0f, show.Places[i].Side * show.Unit, show.Places[i].Side * show.Unit));
@@ -372,36 +374,24 @@ namespace Bloomlings.Playtest.Design
         /// <summary>How much of the jar's soft glow shows: all of it when no passage plays.</summary>
         private static float JarGlow(BloomNectarSession s, float now) => s.Passage(now) is float t && t >= 0f && s_show is PassageShow show ? Way.JarGlow(show.Scene, t) : 1f;
 
-        /// <summary>The bar's checkpoint the won rewards fly to: it gives as each of them lands on it, one less to come, and its count shrinks away as its check comes.</summary>
-        private static void WonSpot(IPainter p, BloomNectarSession s, SlingshotCheckpoint checkpoint, Box box, float now)
-        {
-            float t = s.Passage(now), squash = s_show is PassageShow show ? Way.SpotSquash(show.Scene, t) : 0f;
-            p.PushSquash(1f + (0.7f * squash), 1f - squash, box.CenterX, box.Bottom);
-            SlingshotPhysicsScreen.Checkpoint(p, checkpoint, box, s.SinceLanded(now) >= 0f, s.Chest, s.Moments.LandedBy(t), Way.SpotCount(s.SinceLanded(now)));
-            p.PopTransform();
-        }
-
         /// <summary>
-        /// What the bar shows in the passage: the checkpoint is reached as the last won reward lands in it, wherever the fill's own run is
-        /// (it starts when the page is first drawn), with its pop and its check, the one before keeping its own until then; the plaque
-        /// turns over to the next stage and the window scrolls on while the sign stands, whenever the game went on to that recipe.
+        /// What the bar shows in the passage: the checkpoint reached and its check as what it gave comes off it (<see cref="StageRewardView.OnBar"/>);
+        /// the plaque turns over to the next stage and the window scrolls on while the sign stands, whenever the game went on to that recipe.
         /// </summary>
-        private static ProgressBarState PassageBar(BloomNectarSession s, float now, int stage, float filled)
+        private static ProgressBarState PassageBar(BloomNectarSession s, float now, float filled)
         {
-            float since = s.SinceLanded(now);
-            bool landed = since >= 0f;
-            (float turn, bool turned) = Way.StageTurn(s.Passage(now) - s.Moments.StageTurn);
-            return new ProgressBarState
+            float t = s.Passage(now);
+            (float turn, bool turned) = Way.StageTurn(t - s.Moments.StageTurn);
+            var state = new ProgressBarState
             {
                 Track = s.Checkpoints.Track,
                 Label = ProgressLabel.Plaque,
                 Text = SlingshotPhysicsScreen.StageText(turned ? s.PassageFrom + 1 : s.PassageFrom, s.Checkpoints.Count),
                 TextScaleY = turn,
-                Progress = landed ? Math.Max(filled, s.PassageFrom + 1f) : Math.Min(filled, stage + 0.999f),
-                Offset = landed ? s.Checkpoints.Offset(s.PassageFrom + 1, now - s.BarOnAt) : s.Checkpoints.Offset(s.PassageFrom, now - s.StageAt),
-                SinceReached = landed ? since : -1f,
-                CheckScale = landed ? Way.Check(since) : 1f,
+                Progress = filled,
+                Offset = now >= s.BarOnAt ? s.Checkpoints.Offset(s.PassageFrom + 1, now - s.BarOnAt) : s.Checkpoints.Offset(s.PassageFrom, 1000f),
             };
+            return StageRewardView.OnBar(state, s.PassageFrom, now - s.PassageAt, s.WonRewards);
         }
 
         // ---- The passage over the page ----------------------------------------------------------------------------------------------
@@ -413,7 +403,11 @@ namespace Bloomlings.Playtest.Design
             NectarPassageScene scene = show.Scene;
             NectarSurface? surface = Way.Floods(scene, t) ? show.Surface : null;
             float u = show.Unit;
-            p.Mark("ui.minigame.nectar.passage");
+            if (t > 0f)
+            {
+                p.Mark("ui.minigame.nectar.passage");
+            }
+
             if (surface != null)
             {
                 Flood(p, show, surface, t);
@@ -434,26 +428,12 @@ namespace Bloomlings.Playtest.Design
             }
 
             Answer(p, show, s, t, now);
-            int won = show.Won.Count;
-            for (int i = 0; i < won; i++)
-            {
-                WonReward(p, show, i, t);
-            }
-
-            for (int i = 0; i < won; i++)
-            {
-                LayDig(p, DigCells.Light, Way.Flash(scene, t, i), u);
-            }
-
-            for (int i = 0; i < Way.LandingStars; i++)
-            {
-                LayDig(p, DigCells.Glint, Way.LandingStar(scene, t, i), u);
-            }
-
             for (int i = 0; i < Way.BoardStars; i++)
             {
                 LayDig(p, DigCells.Glint, Way.BoardStar(scene, show.Panel, t, i), u);
             }
+
+            StageRewardView.Draw(p, show.Won, now - s.PassageAt, show.Spot, RewardPicture);
         }
 
         /// <summary>Everything of the flood, from its surface's back edge down.</summary>
@@ -651,41 +631,6 @@ namespace Bloomlings.Playtest.Design
             }
 
             SlingshotScreen.RewardIcon(p, reward, box);
-        }
-
-        /// <summary>Won reward <paramref name="i"/>, out of the jar's neck and into the recipe's checkpoint, its count over its foot.</summary>
-        private static void WonReward(IPainter p, PassageShow show, int i, float t)
-        {
-            NectarPassageScene scene = show.Scene;
-            NectarPose at = Way.Won(scene, t, i);
-            if (!at.Shows)
-            {
-                return;
-            }
-
-            float u = show.Unit, side = show.Bar.Checkpoint;
-            p.Mark("ui.minigame.nectar.passage.reward");
-            for (int k = 0; k < Way.WonStars(show.Won.Count); k++)
-            {
-                LayDig(p, DigCells.Glint, Way.WonStar(scene, t, i, k), u);
-            }
-
-            LayDig(p, DigCells.Light, Way.WonLight(scene, t, i), u);
-            p.PushClip(new Box(0f, 0f, p.Width, Way.WonCut(scene, t, i) * u));
-            Begin(p, at, u);
-            RewardPicture(p, show.Won[i], Box.FromCenter(at.X * u, at.Y * u, side, side));
-            float words = Way.WonCountScale(t, i);
-            if (words > 0.02f && show.WonCounts[i].Length > 0)
-            {
-                float x = at.X * u, y = (at.Y * u) + (Way.WonCountY * side);
-                p.Mark("font.shop");
-                p.PushTransform(0f, 0f, words, x, y);
-                p.Text(show.WonCounts[i], x, y, OfferLook.CountType, CountLetters.FillTop, side * 1.5f, Way.WonCount * side / p.U(OfferLook.CountType.Size), CountLetters);
-                p.PopTransform();
-            }
-
-            End(p, at);
-            p.PopClip();
         }
 
         /// <summary>The next checkpoint answers as the sign goes under: a soft light behind it, its picture a little larger over it, a few glints.</summary>

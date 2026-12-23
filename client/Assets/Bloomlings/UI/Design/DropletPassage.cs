@@ -49,84 +49,51 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// The moments of one passage, in seconds after its milestone was reached. The next drop may fall at most 2.5 s after the first motion, and
-    /// later only by the time that more rewards take to be seen: several won hang together in the air for a moment (<see cref="Hang"/>) and land
-    /// one after another, and each next one beyond the second is given 0.1 s to be read.
+    /// The moments of one passage, in seconds of its own clock (<see cref="Pace"/> says how fast it runs). Several next rewards take longer to be
+    /// read: each one beyond the second is given 0.1 s.
     /// </summary>
     public sealed class DropletPassageTimes
     {
-        /// <summary>The reached milestone stands still first; how long the words and the rewards stand still together, and how much longer for each reward beyond the second.</summary>
-        public const float Hold = 0.27f, Rest = 0.66f, RestMore = 0.10f;
+        /// <summary>How long the words and the rewards stand still together, and how much longer for each reward beyond the second.</summary>
+        public const float Rest = 0.66f, RestMore = 0.10f;
 
         /// <summary>The plaque turns over; the breath spreads over the page, a place mists over in; the clear place round the checkpoint closes in.</summary>
         public const float TurnFor = 0.16f, BreathFor = 0.20f, FadeFor = 0.12f, ZoneFor = 0.16f;
 
-        /// <summary>
-        /// Several won rewards: the time from one out of the pot to the next, how long all of them hang together in the air, the time from one landing
-        /// to the next; and how long one that has landed is seen going into its checkpoint.
-        /// </summary>
-        public const float FanGap = 0.022f, Hang = 0.27f, Gap = 0.04f, Meet = 0.06f;
+        /// <summary>The drop that writes swells on its branch for so long before it lets go.</summary>
+        public const float PenSwellFor = 0.12f;
 
-        /// <param name="won">How many rewards the milestone gave.</param>
-        /// <param name="coming">How many the next one gives.</param>
+        /// <param name="coming">How many rewards the next milestone gives.</param>
         /// <param name="writing">What the drop writes.</param>
-        public DropletPassageTimes(int won, int coming, DropletPassageWriting writing)
+        public DropletPassageTimes(int coming, DropletPassageWriting writing)
         {
-            Won = Math.Max(1, won);
-            bool several = Won > 1;
-            float quick = several ? 0.92f : 1f;
-            Out = Hold + (several ? 0.03f : 0.045f);
-            Rise = several ? 0.05f : 0.065f;
-            Fly = several ? 0.17f : 0.285f;
-            Leave = Out + Rise + (several ? Fly + (FanGap * (Won - 1)) + Hang : 0f);
-            Dive = several ? 0.19f : Fly;
-            First = Leave + Dive;
-            Land = First + (Gap * (Won - 1));
-            Turn = Land + 0.06f;
-            Zone = Land + 0.27f;
-            Breath = Land - (several ? 0.05f : 0f);
-            Write = Breath + 0.11f;
-            Written = Write + (several ? 0.56f : 0.60f);
+            Turn = 0.02f;
+            Breath = PenSwellFor;
+            Zone = Breath + 0.27f;
             Go = Breath;
+            Write = Breath + 0.11f;
+            Written = Write + 0.60f;
             Drop = Written - 0.005f;
-            Burst = Written + (several ? 0.09f : 0.10f);
+            Burst = Written + 0.10f;
             Come = Burst + 0.135f + Rest + (RestMore * Math.Max(0, coming - 2));
-            Over1 = Come + (0.235f * quick);
-            Bow2 = Over1 + (0.06f * quick);
-            Over2 = Bow2 + (0.20f * quick);
+            Over1 = Come + 0.235f;
+            Bow2 = Over1 + 0.06f;
+            Over2 = Bow2 + 0.20f;
+            Pace = new PassagePace((0f, 1.4f), (Written, 1.4f), (Burst + 0.2f, 1f), (Come - 0.12f, 1f), (Come + 0.04f, 2.3f), (Over2, 2.3f), (Seconds, 1.4f));
         }
 
-        /// <summary>How many rewards were won.</summary>
-        public int Won { get; }
-
         /// <summary>
-        /// The first won reward begins to rise out of the pot, how long it rises behind the pot's lip, how long it flies then: to the bar, or, one of
-        /// several, to its place in their fan.
+        /// How fast the passage plays (the owner's word of 2026-12-23, from the phone: smoother and slower, or it ripples): the leaf's two bows, which
+        /// wipe the whole screen, are slowed the most, the reading not at all.
         /// </summary>
-        public float Out { get; }
-
-        public float Rise { get; }
-
-        public float Fly { get; }
-
-        /// <summary>
-        /// The first of several leaves the fan for the bar (a single one flies on without a halt), how long each takes there, when the first one lands
-        /// and the last one: the check comes with that.
-        /// </summary>
-        public float Leave { get; }
-
-        public float Dive { get; }
-
-        public float First { get; }
-
-        public float Land { get; }
+        public PassagePace Pace { get; }
 
         /// <summary>The plaque begins to turn over; the clear place round the checkpoint and the plaque begins to close.</summary>
         public float Turn { get; }
 
         public float Zone { get; }
 
-        /// <summary>The breath comes over the glass, once nothing but the last reward's last bit of way is left.</summary>
+        /// <summary>The breath comes over the glass.</summary>
         public float Breath { get; }
 
         /// <summary>A drop lets go of the branch, writes (the glass under it has misted over by then), has written.</summary>
@@ -162,16 +129,16 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// Droplet Drop's passage from one milestone to the next, "the misted glass" (the owner's words of 2026-12-23: "a custom passage for each
-    /// mini-game"; of three shown for the drops he took the second), engine-free. The reward won leaps out of the pot the last drop fell into
-    /// (several fan out in the air first and hang there together) and lands in its checkpoint, which takes its check; then the greenhouse's glass
+    /// mini-game"; of three shown for the drops he took the second), engine-free. The bar shows what the milestone gave
+    /// (<see cref="StageReward"/>); then the greenhouse's glass
     /// mists over, the garden's colours shining through it,
     /// and a drop from the branch writes "Stage 2" on it with a finger's stroke. A drop runs off the g and opens a clear window with the next
     /// reward under "Next reward". Then a big wet leaf wipes the glass in two bows, the words with the first one, the window and the reward
     /// with the second: nothing shrinks or closes by itself (the owner's word of 2026-12-23 on such a covering). The reward's checkpoint
     /// answers with a soft light as the leaf uncovers it, the next milestone's points count up, six new drops swell on the branch, and the
-    /// next one may fall 2.5 s after the first motion. No
+    /// next one may fall as the leaf leaves, about three seconds after the breath. No
     /// popup and no button between milestones; any rewards, 1 to 5 of them, and any number of stages.
-    /// Everything is a function of the seconds since the milestone was reached and of the page's boxes (<see cref="DropletPassageScene"/>), in
+    /// Everything is a function of the seconds of its own clock and of the page's boxes (<see cref="DropletPassageScene"/>), in
     /// surface pixels, y down; the pictures are <see cref="DropletPassageSheet"/>'s.
     /// </summary>
     public static class DropletPassage
@@ -212,53 +179,11 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- What the page itself draws -----------------------------------------------------------------------------------
 
-        /// <summary>How big the check on the checkpoint is: popping in as the last reward lands on it.</summary>
-        public static float Check(DropletPassageTimes at, float t) => t < at.Land ? 0f : Math.Max(0f, Back(Span(t, at.Land + 0.02f, 0.17f), 2.6f));
-
         /// <summary>The bar's plaque turning over: its words' height, and whether they are the next stage's already.</summary>
         public static (float Tall, bool Next) Turn(DropletPassageTimes at, float t)
         {
             float v = (t - at.Turn) / DropletPassageTimes.TurnFor;
             return v <= 0f ? (1f, false) : v < 0.42f ? (1f - (In2(v / 0.42f) * 0.98f), false) : (Math.Max(0.02f, Back(Clamp((v - 0.42f) / 0.58f), 1.6f)), true);
-        }
-
-        /// <summary>The struck pot's gulp about its foot: down in a few frames, then up as each reward leaves it.</summary>
-        public static (float X, float Y) Pot(DropletPassageTimes at, float t)
-        {
-            if (t <= DropletPassageTimes.Hold || t > at.Land + 0.8f)
-            {
-                return (1f, 1f);
-            }
-
-            float k = 0.16f * Smooth(Span(t, DropletPassageTimes.Hold, 0.055f)) * (1f - Smooth(Span(t, at.Out + (0.4f * at.Rise), 0.07f)));
-            for (int i = 0; i < at.Won; i++)
-            {
-                k -= Spring(t - at.Out - (0.6f * at.Rise) - (DropletPassageTimes.FanGap * i), i == 0 ? 0.15f : 0.02f, 10f, 22f);
-            }
-
-            return (1f + (0.75f * k), 1f - k);
-        }
-
-        /// <summary>How many won rewards have reached their checkpoint.</summary>
-        public static int Landed(DropletPassageTimes at, float t) => t < at.First ? 0 : Math.Min(at.Won, 1 + (int)(((t - at.First) / DropletPassageTimes.Gap) + 1e-4f));
-
-        /// <summary>How big the checkpoint is as the rewards before the last go into it, one bump each (the last one's is the bar's own pop).</summary>
-        public static float Bump(DropletPassageTimes at, float t)
-        {
-            float bump = 0f;
-            for (int i = 0; i + 1 < at.Won; i++)
-            {
-                bump = Math.Max(bump, Sin(Pi * Span(t, at.First + (DropletPassageTimes.Gap * i), 0.07f)));
-            }
-
-            return 1f + (0.20f * bump);
-        }
-
-        /// <summary>How big the checkpoint's count still is, and the milestone's points beside it, nought left of them: they draw in as the first reward lands on them, never a speck.</summary>
-        public static float Count(DropletPassageTimes at, float t)
-        {
-            float v = Span(t, at.First, 0.075f);
-            return v >= 1f ? 0f : 1f - (0.4f * Smooth(v));
         }
     }
 }

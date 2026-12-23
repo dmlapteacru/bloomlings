@@ -12,24 +12,23 @@ using Way = Bloomlings.Client.UI.Design.SprigGardenPassage;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// The session's part in the passage between two gardens (<see cref="Way"/>, the owner's word of 2026-12-23): it begins as the last
-    /// gem lands on "Find:", and the game goes on to the next garden once, as the earth covers the page, whatever the clock says
+    /// The session's part in the passage between two gardens (<see cref="Way"/>, the owner's word of 2026-12-23): as the last gem lands on
+    /// "Find:" the bar shows what the garden gave (<see cref="StageReward"/>), then the passage plays, and the game goes on to the next garden once, as the earth covers the page, whatever the clock says
     /// when the page is drawn again (closed meanwhile, it comes back to the garden the clock says). After the last garden no passage
     /// plays.
     /// </summary>
     public sealed partial class SprigGardenSession
     {
         private int _passageCue;
-        private int _arrived;
 
-        /// <summary>When the passage on (or the last one) began, −1 for none; and the garden it leaves.</summary>
+        /// <summary>When the garden left (or the last one) was done, −1 for none: the bar shows its rewards from then on, and the passage follows; and which garden that is.</summary>
         public float PassageAt { get; private set; } = -1f;
 
         public int PassageFrom { get; private set; } = -1;
 
         /// <summary>
         /// The rewards garden <paramref name="stage"/> gives, from its data (<see cref="SlingshotStage.All"/>; the owner's word of 2026-12-23: the
-        /// rewards and how many a stage gives can be changed freely, 1 to <see cref="RewardRow.Most"/>): what springs out of its beds once it is
+        /// rewards and how many a stage gives can be changed freely, 1 to <see cref="RewardRow.Most"/>): what comes off the bar once it is
         /// done, and what the sign before it shows.
         /// </summary>
         public IReadOnlyList<SlingshotStage> RewardsOf(int stage) => Checkpoints.Next(stage).Reward.All;
@@ -39,15 +38,18 @@ namespace Bloomlings.Playtest.Design
 
         private int NextRewards => PassageFrom < 0 ? 1 : RewardsOf(PassageFrom + 1).Count;
 
-        /// <summary>The passage's own time at <paramref name="now"/> (<see cref="Way.Tale"/>), or −1 when none plays.</summary>
+        /// <summary>
+        /// The passage's own time at <paramref name="now"/> (<see cref="Way.Tale"/>), or −1 when none plays: nought, nothing of it moving yet, while the bar
+        /// shows what the garden gave.
+        /// </summary>
         public float Passage(float now)
         {
-            float t = PassageAt < 0f || now < PassageAt ? -1f : Way.Tale(now - PassageAt, WonRewards, NextRewards);
+            float t = PassageAt < 0f || now < PassageAt ? -1f : Math.Max(0f, Way.Tale(now - PassageAt - StageReward.Seconds(WonRewards), NextRewards));
             return t >= Way.Seconds ? -1f : t;
         }
 
-        /// <summary>The time on the clock of the last won reward (it lands at <see cref="Way.LandAt"/>, and the check with it): behind the page's by what it comes later than a lone one.</summary>
-        public float LastReward(float now) => now - PassageAt - Way.Late(WonRewards);
+        /// <summary>When the passage's own clock stands at <paramref name="t"/>, in seconds after <see cref="PassageAt"/>.</summary>
+        public float AfterDone(float t) => StageReward.Seconds(WonRewards) + Way.At(t, NextRewards);
 
         /// <summary>How long after what lay over the page is gone a passage it held up begins.</summary>
         private const float HeldFor = 0.1f;
@@ -65,7 +67,6 @@ namespace Bloomlings.Playtest.Design
                 PassageAt = ClearedAt;
                 PassageFrom = Game.Stage;
                 _passageCue = 0;
-                _arrived = 0;
             }
 
             if (PassageAt < 0f || PassageFrom != Game.Stage)
@@ -79,9 +80,10 @@ namespace Bloomlings.Playtest.Design
                 ClearedAt = PassageAt;
             }
 
-            if (Way.Tale(now - PassageAt, WonRewards, NextRewards) >= Way.ShutAt)
+            if (now - PassageAt >= AfterDone(Way.ShutAt))
             {
-                float on = PassageAt + Way.Late(WonRewards) + Way.Rest(NextRewards) + Way.StageOnAt;
+                // The bar begins to scroll on as its plaque turns over.
+                float on = PassageAt + AfterDone(Way.StageTurnAt) - SlingshotPhysicsCheckpoints.ScrollDelay;
                 Game.NextStage();
                 Reset(on);
             }
@@ -94,36 +96,26 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The passage's sounds in its own time: the last won reward landing on the bar (each before it a small pluck), the earth coming down, a low
+        /// The passage's sounds, in seconds after the garden was done: its rewards coming off the bar, the earth coming down, a low
         /// rumble from where it is in view that swells to the sign's landing, that landing, which is the blow that is felt, and the
         /// blade's two stabs.
         /// </summary>
-        private static readonly (float At, SoundCue Cue)[] PassageCues =
+        private (float At, SoundCue Cue) PassageCue(int i) => i switch
         {
-            (Way.LandAt, SoundCue.Key), (Way.SignHitAt - (float)ToneSynth.SlideSeconds, SoundCue.Slide), (Way.SignHitAt, SoundCue.Dig), (Way.StabAt, SoundCue.Dig), (Way.Stab2At, SoundCue.Dig),
+            0 => (StageReward.OutAt, SoundCue.Key),
+            1 => (AfterDone(Way.SignHitAt) - (float)ToneSynth.SlideSeconds, SoundCue.Slide),
+            2 => (AfterDone(Way.SignHitAt), SoundCue.Dig),
+            3 => (AfterDone(Way.StabAt), SoundCue.Dig),
+            _ => (AfterDone(Way.Stab2At), SoundCue.Dig),
         };
 
         /// <summary>Plays each once as the clock comes to it; one longer than <paramref name="late"/> past stays silent.</summary>
         private void PassageSounds(float now, float late, Action<SoundCue> play)
         {
-            if (PassageAt < 0f || now < PassageAt)
+            for (; PassageAt >= 0f && _passageCue < 5; _passageCue++)
             {
-                return;
-            }
-
-            float since = now - PassageAt;
-            for (; _arrived < WonRewards - 1 && since >= Way.LandsAt(_arrived, WonRewards); _arrived++)
-            {
-                if (since < Way.LandsAt(_arrived, WonRewards) + late)
-                {
-                    play(SoundCue.Clear);
-                }
-            }
-
-            float t = Way.Tale(since, WonRewards, NextRewards);
-            for (; _passageCue < PassageCues.Length; _passageCue++)
-            {
-                float past = (_passageCue == 0 ? LastReward(now) : t) - PassageCues[_passageCue].At;
+                (float at, SoundCue cue) = PassageCue(_passageCue);
+                float past = now - PassageAt - at;
                 if (past < 0f)
                 {
                     break;
@@ -131,7 +123,7 @@ namespace Bloomlings.Playtest.Design
 
                 if (past < late)
                 {
-                    play(PassageCues[_passageCue].Cue);
+                    play(cue);
                 }
             }
         }
@@ -176,15 +168,12 @@ namespace Bloomlings.Playtest.Design
                 float u = p.U(1f);
                 (From, Width, Height, Safe, Unit) = (from, p.Width, p.Height, safe, u);
                 Stages = s.Game.Stages;
-                GardenStage done = s.Game.Stages[from], next = s.Game.Stages[from + 1];
-                SprigGardenRegions a = SprigGardenLook.Page(safe, u, done.Width, done.Height, s.Game.FitColumns, s.Game.FitRows);
+                GardenStage next = s.Game.Stages[from + 1];
                 SprigGardenRegions b = SprigGardenLook.Page(safe, u, next.Width, next.Height, s.Game.FitColumns, s.Game.FitRows);
-                ProgressBarParts bar = ProgressBarLook.Parts(a.Bar);
-                float spot = bar.X(s.Checkpoints.Track.At(from, s.Checkpoints.First(from)));
-                Scene = new PassageScene(p.Width / u, p.Height / u, Units(b.Board, u), Units(a.Board, u), spot / u, a.Bar.CenterY / u, bar.Checkpoint / u, Units(b.Shovel, u), Units(SprigGardenLook.Tool(b.Shovel).Icon, u));
+                Spot = StageRewardView.Spot(b.Bar, s.Checkpoints, from);
+                Scene = new PassageScene(p.Width / u, p.Height / u, Units(b.Board, u), Units(b.Shovel, u), Units(SprigGardenLook.Tool(b.Shovel).Icon, u));
                 Won = s.RewardsOf(from);
                 Next = s.RewardsOf(from + 1);
-                WonCounts = Counts(Won);
                 NextCounts = Counts(Next);
                 Number = PlaytestText.F("minigame.garden.number", from + 2);
                 Words = PlaytestText.T(Next.Count > 1 ? "minigame.passage.next_rewards" : "minigame.next_reward");
@@ -212,12 +201,13 @@ namespace Bloomlings.Playtest.Design
 
             public PassageScene Scene { get; }
 
-            /// <summary>The rewards won and the next garden's, each with its count's words (none for a chest).</summary>
+            /// <summary>The checkpoint of the garden left on the bar (px): what it gave comes off it.</summary>
+            public Box Spot { get; }
+
+            /// <summary>The rewards won and the next garden's, those with their counts' words (none for a chest).</summary>
             public IReadOnlyList<SlingshotStage> Won { get; }
 
             public IReadOnlyList<SlingshotStage> Next { get; }
-
-            public string[] WonCounts { get; }
 
             public string[] NextCounts { get; }
 
@@ -277,10 +267,10 @@ namespace Bloomlings.Playtest.Design
                 warmer.Warm(() =>
                 {
                     p.Picture(show.CarveKey, CarveBox(show), show.Carve);
-                    Box box = Box.FromCenter(0f, 0f, show.Scene.SpotSize * show.Unit, show.Scene.SpotSize * show.Unit);
-                    foreach (SlingshotStage reward in show.Won.Concat(show.Next))
+                    StageRewardView.Warm(p, show.Won, show.Spot, RewardPicture);
+                    foreach (SlingshotStage reward in show.Next)
                     {
-                        RewardPicture(p, reward, box);
+                        RewardPicture(p, reward, show.Spot);
                     }
                 });
             }
@@ -349,9 +339,20 @@ namespace Bloomlings.Playtest.Design
         private static void Passage(IPainter p, SprigGardenSession s, Box safe, float t, float now)
         {
             PassageShow show = Show(p, s, safe);
+            float since = now - s.PassageAt;
+            if (t > 0f)
+            {
+                Earth(p, show, s, t);
+            }
+
+            StageRewardView.Draw(p, show.Won, since, show.Spot, RewardPicture);
+        }
+
+        /// <summary>The earth over the page, the sign in it and the trowel, from the slide's first moment on.</summary>
+        private static void Earth(IPainter p, PassageShow show, SprigGardenSession s, float t)
+        {
             PassageScene scene = show.Scene;
-            float u = show.Unit, since = now - s.PassageAt;
-            int won = show.Won.Count;
+            float u = show.Unit;
             p.Mark("ui.minigame.garden.passage");
             bool shut = Way.Shut(t), before = t < Way.BiteAt;
             if (before)
@@ -425,17 +426,6 @@ namespace Bloomlings.Playtest.Design
             for (int i = 0; i < scene.Crumbs.Length; i++)
             {
                 LayDig(p, DigCells.Crumbs[scene.Crumbs[i].Kind], Way.Crumb(scene, i, t), u);
-            }
-
-            // The stars behind the rewards: none lies over a count.
-            for (int i = 0; i < Way.Stars; i++)
-            {
-                LayDig(p, DigCells.Glint, Way.Star(scene, i, since, won), u);
-            }
-
-            for (int i = 0; i < won; i++)
-            {
-                WonReward(p, show, i, since);
             }
 
             for (int i = 0; i < Way.CardStars; i++)
@@ -652,49 +642,6 @@ namespace Bloomlings.Playtest.Design
 
             (float pop, float own) = Way.Reward(t, late, chest, count: true);
             LayWords(p, show.NextCounts[i], OfferLook.CountType, SignLetters, count.Height, sign.On(count.CenterX, count.CenterY, own, pop), u, count.Width);
-        }
-
-        /// <summary>Won reward <paramref name="i"/>, out of the beds and into the garden's checkpoint, its count over its foot as on the bar; <paramref name="t"/> in seconds after the last gem.</summary>
-        private static void WonReward(IPainter p, PassageShow show, int i, float t)
-        {
-            PassagePose at = Way.Won(show.Scene, t, i, show.Won.Count);
-            if (!at.Shows)
-            {
-                return;
-            }
-
-            p.Mark("ui.minigame.garden.passage.reward");
-            float u = show.Unit, side = show.Scene.SpotSize * u;
-            (PassagePose shade, PassagePose light) = Way.WonGround(show.Scene, t, i, show.Won.Count);
-            LayDig(p, DigCells.Shade, shade, u);
-            LayDig(p, DigCells.Light, light, u);
-            Begin(p, at, u);
-            RewardPicture(p, show.Won[i], Box.FromCenter(at.X * u, at.Y * u, side, side));
-            float count = Way.WonCount(t, i, show.Won.Count);
-            if (count > 0f && show.WonCounts[i].Length > 0)
-            {
-                float y = (at.Y * u) + (side * 0.4f);
-                p.PushSquash(count, count, at.X * u, y);
-                p.Mark("font.shop");
-                p.Text(show.WonCounts[i], at.X * u, y, OfferLook.CountType, SignLetters.FillTop, side * (show.Won.Count > 1 ? 1f : 1.5f), side * 0.46f / p.U(OfferLook.CountType.Size), SignLetters);
-                p.PopTransform();
-            }
-
-            End(p, at);
-        }
-
-        /// <summary>The glow behind the garden's checkpoint as its rewards land in it, <paramref name="t"/> seconds after the last gem: under the icon the bar draws next.</summary>
-        private static void LandingGlow(IPainter p, float t)
-        {
-            if (s_show is PassageShow show)
-            {
-                for (int i = 0; i < show.Won.Count; i++)
-                {
-                    PassagePose glow = Way.Flash(show.Scene, t, i, show.Won.Count);
-                    LayDig(p, DigCells.Light, glow, show.Unit);
-                    LayDig(p, DigCells.Light, Sized(glow, 0.7f), show.Unit);
-                }
-            }
         }
 
         /// <summary>

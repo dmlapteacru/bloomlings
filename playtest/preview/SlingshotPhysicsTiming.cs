@@ -270,7 +270,7 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotPhysicsSession session = app.SlingshotPhysics;
                 Fixtures.EmptyTable(session);
                 int forms = VolumeForms.Held().Count, frames = 0;
-                for (; frames < 400 && (session.PassageFrom != s || session.Passage(app.Now) != null || session.Game.Stage == s); frames++)
+                for (; frames < 700 && (session.PassageFrom != s || session.Passage(app.Now) != null || session.Game.Stage == s); frames++)
                 {
                     var now = new HashSet<string>(StringComparer.Ordinal);
                     p.Idle = new HashSet<string>(StringComparer.Ordinal);
@@ -278,7 +278,7 @@ namespace Bloomlings.Playtest.Preview
                     // Neither holds the page: Twig's frames, asked for ahead of his motion, and the bar's fill, which shows its nearest made size as it grows.
                     foreach (string key in now.Where(k => !k.Contains(OwnerPictures.TwigSling, StringComparison.Ordinal) && !k.StartsWith("ui.minigame.progress.fill", StringComparison.Ordinal) && known.Add(k)))
                     {
-                        late[key] = $"the passage out of table {s + 1}, {app.Now - session.PassageAt - SlingshotPassage.Hold:0.00} s after its first motion";
+                        late[key] = $"the passage out of table {s + 1}, {app.Now - session.PassageAt:0.00} s after it began";
                     }
 
                     if (session.PassageAt >= 0f && session.Passage(app.Now) is float at && VolumeForms.Held().Count is int held && held > forms)

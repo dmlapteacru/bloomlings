@@ -69,7 +69,7 @@ namespace Bloomlings.Playtest.Preview
             MixAt(app, secret);
             ToPassage(app, p, 0f);
 
-            int frames = (int)Math.Round((s.Moments.Ends + 0.4f) * 60f);
+            int frames = (int)Math.Round((s.AfterDone(s.Moments.Ends) + 0.4f) * 60f);
             var took = new (double Ms, float At)[frames];
             for (int i = 0; i < frames; i++)
             {
@@ -88,8 +88,8 @@ namespace Bloomlings.Playtest.Preview
                 + string.Join(", ", took.OrderByDescending(t => t.Ms).Take(5).Select(t => t.At.ToString("0.00", CultureInfo.InvariantCulture) + " s " + N(t.Ms) + " ms")));
             foreach ((string part, float from, float to) in new[]
             {
-                ("the reward", 0f, s.Moments.Landed), ("the jar and the pour", s.Moments.Landed, s.Moments.Rise), ("the flood rising", s.Moments.Rise, s.Moments.SignUp),
-                ("the sign", s.Moments.SignUp, s.Moments.Drain), ("the nectar running out", s.Moments.Drain, s.Moments.Empty), ("the page again", s.Moments.Empty, 9f),
+                ("the reward", 0f, s.AfterDone(0f)), ("the jar and the pour", s.AfterDone(0f), s.AfterDone(s.Moments.Rise)), ("the flood rising", s.AfterDone(s.Moments.Rise), s.AfterDone(s.Moments.SignUp)),
+                ("the sign", s.AfterDone(s.Moments.SignUp), s.AfterDone(s.Moments.Drain)), ("the nectar running out", s.AfterDone(s.Moments.Drain), s.AfterDone(s.Moments.Empty)), ("the page again", s.AfterDone(s.Moments.Empty), 99f),
             })
             {
                 double[] ms = took.Where(t => t.At >= from && t.At < to).Select(t => t.Ms).OrderBy(v => v).ToArray();
@@ -121,15 +121,12 @@ namespace Bloomlings.Playtest.Preview
             s.Sync(app.Now);
         }
 
-        /// <summary>Runs the page in its own small steps to <paramref name="t"/> seconds after the solving mix's last place showed green.</summary>
+        /// <summary>Runs the page in its own small steps until the passage's own clock stands at <paramref name="t"/>; to the solving mix's last place showing green, when its reward's turn comes, for nought.</summary>
         private static void ToPassage(DesignApp app, SkiaPainter p, float t)
         {
             BloomNectarSession s = app.Nectar;
             Step(app, p, 0.001f);
-            for (float left = s.PassageAt + t - app.Now; left > 0.0005f; left = s.PassageAt + t - app.Now)
-            {
-                Step(app, p, Math.Min(1f / 60f, left));
-            }
+            RunUntil(app, p, s.PassageAt + (t <= 0f ? 0f : s.AfterDone(t)));
         }
     }
 }

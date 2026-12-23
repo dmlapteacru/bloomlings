@@ -330,16 +330,9 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.garden.progress");
             ProgressBars.Draw(p, r.Bar, state, "ui.minigame.garden.progress", (pp, k, box) =>
             {
-                // While the garden's rewards fly into its checkpoint it answers each: a bump, "+N" one less, and with the last its count shrinks into the check.
-                float t = k == s.PassageFrom && k == s.Game.Stage && s.PassageAt >= 0f ? now - s.PassageAt : -1f;
-                float bump = t < 0f ? 1f : SprigGardenPassage.Bump(t, s.WonRewards);
-                if (t >= 0f)
-                {
-                    LandingGlow(pp, t);
-                }
-
-                SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], Box.FromCenter(box.CenterX, box.CenterY, box.Width * bump, box.Height * bump), k < state.Reached, s.Chest,
-                    t < 0f ? 0 : SprigGardenPassage.Landed(t, s.WonRewards), t < 0f ? -1f : SprigGardenPassage.CountLeft(t, s.WonRewards));
+                // As the copies of what the garden gave come off its checkpoint, its count goes with them.
+                bool left = k == s.PassageFrom && k == s.Game.Stage && s.PassageAt >= 0f && now >= s.PassageAt;
+                SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest, left ? StageReward.Count(now - s.PassageAt) : -1f);
             });
         }
 
@@ -352,23 +345,21 @@ namespace Bloomlings.Playtest.Design
             float found = game.Shapes.Count == 0 ? 0f : s.Landed(now) / (float)game.Shapes.Count;
             float passage = s.Passage(now), filled = s.Fill.Shown(stage + found, now);
             (float wide, float tall, bool turned) = SprigGardenPassage.StageTurn(passage);
-            float last = s.LastReward(now);
             // (Under a popup the passage waits with all the shapes in: nothing is reached yet.)
-            bool left = stage == s.PassageFrom, landed = passage >= 0f && last >= SprigGardenPassage.LandAt, waiting = left && now < s.PassageAt;
-            return s.Chest.OnBar(new ProgressBarState
+            bool left = stage == s.PassageFrom && s.PassageAt >= 0f;
+            var state = new ProgressBarState
             {
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
-                // The plaque turns over to the next garden's stage as it shows. The checkpoint is reached as the last reward lands in it,
-                // wherever the fill's own run is (it starts when the page is first drawn); the one before keeps its check until then.
+                // The plaque turns over to the next garden's stage as it shows.
                 Text = SlingshotPhysicsScreen.StageText(passage >= 0f && !left && !turned ? stage - 1 : stage, bar.Count),
                 TextScaleX = wide,
                 TextScaleY = tall,
-                Progress = waiting ? Math.Min(filled, stage + 0.999f) : passage < 0f || !left ? filled : landed ? Math.Max(filled, stage + 1f) : Math.Min(filled, stage + 0.999f),
+                Progress = filled,
                 Offset = bar.Offset(stage, now - s.StageAt),
-                SinceReached = passage >= 0f && left ? (landed ? last - SprigGardenPassage.LandAt : -1f) : game.StageCleared && now >= s.ClearedAt ? s.Fill.SinceReached(stage + 1, now) : -1f,
-                CheckScale = left && landed ? SprigGardenPassage.Check(last) : 1f,
-            }, now);
+                SinceReached = game.StageCleared && now >= s.ClearedAt ? s.Fill.SinceReached(stage + 1, now) : -1f,
+            };
+            return left ? StageRewardView.OnBar(state, stage, now - s.PassageAt, s.WonRewards) : s.Chest.OnBar(state, now);
         }
 
         /// <summary>

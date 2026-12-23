@@ -87,9 +87,8 @@ namespace Bloomlings.Client.Tests
             Assert.That(LadybugMatchLook.Curtain(LadybugMatchLook.ClosedAt), Is.EqualTo(1f), "closed");
             Assert.That(LadybugMatchLook.Curtain(LadybugMatchLook.OpenAt - 0.01f), Is.EqualTo(1f));
             Assert.That(LadybugMatchLook.Curtain(LadybugMatchLook.PassageSeconds), Is.EqualTo(0f), "open again");
-            Assert.That(LadybugMatchLook.CloseSeconds, Is.EqualTo(0.52f), "the owner's demo");
-            Assert.That(LadybugMatchLook.OpenSeconds, Is.EqualTo(0.53f), "the owner's demo");
-            Assert.That(LadybugMatchLook.PassageSeconds, Is.InRange(1.5f, 2.5f), "the addendum's 1.5–2.5 s for a new map");
+            Assert.That((LadybugMatchLook.CloseSeconds, LadybugMatchLook.OpenSeconds), Is.EqualTo((0.70f, 0.70f)), "slower than the owner's demo (0.52 s and 0.53 s) since his word of 2026-12-23 from the phone");
+            Assert.That(LadybugMatchLook.PassageSeconds, Is.InRange(2.5f, 3.2f));
             float last = 0f;
             for (int i = 0; i <= 20; i++)
             {

@@ -12,15 +12,15 @@ using Way = Bloomlings.Client.UI.Design.SlingshotPassage;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// The session's part in the passage between two tables (<see cref="Way"/>, the owner's words of 2026-12-23): it begins a moment after the
-    /// table is empty and still, and the game goes on to the next table once, behind the show, whatever the clock says when the page is drawn again
+    /// The session's part in the passage between two tables (<see cref="Way"/>, the owner's words of 2026-12-23): a moment after the
+    /// table is empty and still the bar shows what it gave (<see cref="StageReward"/>), then the passage plays, and the game goes on to the next table once, behind the show, whatever the clock says when the page is drawn again
     /// (closed meanwhile, it comes back to the table the clock says). After the last table no passage plays.
     /// </summary>
     public sealed partial class SlingshotPhysicsSession
     {
         private int _passageCue;
 
-        /// <summary>When the passage on (or the last one) began on the page's clock, −1 for none; and the table it leaves.</summary>
+        /// <summary>When the bar began to show what the table left (or the last one) gave, on the page's clock, −1 for none; the passage follows; and which table that is.</summary>
         public float PassageAt { get; private set; } = -1f;
 
         public int PassageFrom { get; private set; } = -1;
@@ -30,22 +30,39 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The rewards table <paramref name="stage"/> gives, from its data (<see cref="SlingshotStage.All"/>; the owner's word of 2026-12-23: the
-        /// rewards and how many a table gives can be changed freely, 1 to <see cref="Way.Most"/>): what springs up over it once it is empty, and what
+        /// rewards and how many a table gives can be changed freely, 1 to <see cref="Way.Most"/>): what comes off the bar once it is empty, and what
         /// the target before it shows.
         /// </summary>
         public IReadOnlyList<SlingshotStage> RewardsOf(int stage) => Checkpoints.Next(stage).Reward.All;
 
         /// <summary>The moments of the passage on.</summary>
-        public SlingshotPassageTimes PassageTimes => PassageFrom < 0 ? Way.Times(1, 1) : Way.Times(RewardsOf(PassageFrom).Count, RewardsOf(PassageFrom + 1).Count);
+        public SlingshotPassageTimes PassageTimes => PassageFrom < 0 ? Way.Times(1) : Way.Times(RewardsOf(PassageFrom + 1).Count);
+
+        /// <summary>The fill has run to the checkpoint while the last things fell: the reward's clock (<see cref="StageReward"/>) begins that much on.</summary>
+        private const float Filled = StageReward.OutAt - 0.06f;
+
+        /// <summary>The seconds of the reward's clock at <paramref name="now"/>.</summary>
+        public float RewardTime(float now) => now - PassageAt + Filled;
+
+        /// <summary>When the passage's own clock stands at <paramref name="t"/>, in seconds after <see cref="PassageAt"/>.</summary>
+        public float AfterDone(float t) => StageReward.Seconds(PassageFrom < 0 ? 1 : RewardsOf(PassageFrom).Count) - Filled + PassageTimes.Pace.Real(t);
 
         /// <summary>Whether the table on is empty and another one comes after it: its reward has still to land in its checkpoint, and no card shows.</summary>
         public bool PassageDue => Game.StageCleared && Game.Stage + 1 < Game.StageCount;
 
-        /// <summary>The seconds since the passage's first motion at <paramref name="now"/> (from −<see cref="Way.Hold"/> on), or null when none plays: also once the player shoots at the next table.</summary>
+        /// <summary>
+        /// The passage's own time at <paramref name="now"/> (<see cref="SlingshotPassageTimes.Pace"/>), <see cref="Way.Waits"/> while the bar shows what the table
+        /// gave, or null when none plays: also once the player shoots at the next table.
+        /// </summary>
         public float? Passage(float now)
         {
-            float p = now - PassageAt - Way.Hold;
-            return PassageAt < 0f || p < -Way.Hold - 0.001f || p >= PassageTimes.Ends || (PassageFrom != Game.Stage && (Game.Busy || Game.Shots.Count > 0)) ? (float?)null : p;
+            if (PassageAt < 0f || now < PassageAt - 0.001f || (PassageFrom != Game.Stage && (Game.Busy || Game.Shots.Count > 0)))
+            {
+                return null;
+            }
+
+            float t = PassageTimes.Pace.Own(now - PassageAt - AfterDone(0f));
+            return t >= PassageTimes.Ends ? (float?)null : t < 0f ? Way.Waits : t;
         }
 
         /// <summary>
@@ -54,7 +71,7 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public void Pass(float now, bool covered = false)
         {
-            if (PassageDue && PassageFrom != Game.Stage && !covered && !Game.Busy && !Game.Falling && Game.Time - LastBreakAt >= Way.Quiet - Way.Hold)
+            if (PassageDue && PassageFrom != Game.Stage && !covered && !Game.Busy && !Game.Falling && Game.Time - LastBreakAt >= Way.Quiet)
             {
                 PassageAt = now;
                 PassageFrom = Game.Stage;
@@ -68,7 +85,7 @@ namespace Bloomlings.Playtest.Design
                 waiting.Fill(this);
             }
 
-            if (PassageAt >= 0f && PassageFrom == Game.Stage && now - PassageAt - Way.Hold >= PassageTimes.GoOnAt)
+            if (PassageAt >= 0f && PassageFrom == Game.Stage && now - PassageAt >= AfterDone(PassageTimes.GoOnAt))
             {
                 Game.NextStage();
                 WindUp.Reset();
@@ -94,21 +111,20 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The passage's sounds: the last reward landing on the bar, the ropes catching the target, the old table going under, the next reward up on the bar, the
-        /// acorn's blow, and the first and the last of the next table's loads.
+        /// The passage's sounds, in seconds after <see cref="PassageAt"/>: what the table gave coming off the bar, the ropes catching the target, the old table
+        /// going under, the acorn's blow, and the first and the last of the next table's loads.
         /// </summary>
         private (float At, SoundCue Cue) PassageCue(int i)
         {
             SlingshotPassageTimes times = PassageTimes;
             return i switch
             {
-                0 => (times.LandAt, SoundCue.Key),
-                1 => (times.CatchAt, SoundCue.Tap),
-                2 => (times.SunkAt, SoundCue.Dig),
-                3 => (times.FliesInAt(times.Next - 1), SoundCue.Tap),
-                4 => (times.HitAt, SoundCue.Clear),
-                5 => (times.LoadAt(0), SoundCue.Refused),
-                6 => (times.LoadAt(2), SoundCue.Refused),
+                0 => (StageReward.OutAt - Filled, SoundCue.Key),
+                1 => (AfterDone(times.CatchAt), SoundCue.Tap),
+                2 => (AfterDone(times.SunkAt), SoundCue.Dig),
+                3 => (AfterDone(times.HitAt), SoundCue.Clear),
+                4 => (AfterDone(times.LoadAt(0)), SoundCue.Refused),
+                5 => (AfterDone(times.LoadAt(2)), SoundCue.Refused),
                 _ => (float.MaxValue, SoundCue.Tap),
             };
         }
@@ -116,9 +132,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Plays each once as the clock comes to it; one longer than a quarter of a second past stays silent.</summary>
         internal void PassageSounds(float now, Action<SoundCue> play)
         {
-            for (float p = now - PassageAt - Way.Hold; PassageAt >= 0f && p >= PassageCue(_passageCue).At; _passageCue++)
+            for (float since = now - PassageAt; PassageAt >= 0f && since >= PassageCue(_passageCue).At; _passageCue++)
             {
-                if (p < PassageCue(_passageCue).At + 0.25f)
+                if (since < PassageCue(_passageCue).At + 0.25f)
                 {
                     play(PassageCue(_passageCue).Cue);
                 }
@@ -434,11 +450,10 @@ namespace Bloomlings.Playtest.Design
                 (From, Regions, Width, Height, Unit, Stages, World) = (from, r, p.Width, p.Height, u, s.Game.Stages, s.PassageWorld);
                 Won = s.RewardsOf(from);
                 Next = s.RewardsOf(from + 1);
-                Times = Way.Times(Won.Count, Next.Count);
+                Times = Way.Times(Next.Count);
                 View = SlingshotPhysicsLook.View(r);
-                ProgressBarParts bar = ProgressBarLook.Parts(r.Bar);
-                float spot = bar.X(s.Checkpoints.Track.At(from, s.Checkpoints.First(from)));
-                Scene = new SlingshotPassageScene(r, p.Width, u, spot, r.Bar.CenterY, bar.Checkpoint, Way.Pouch(r, s.WindUp.Animation));
+                Spot = StageRewardView.Spot(r.Bar, s.Checkpoints, from);
+                Scene = new SlingshotPassageScene(r, p.Width, u, Way.Pouch(r, s.WindUp.Animation));
                 Old = Boards(from);
                 New = Boards(from + 1);
                 Shared = Old.Length == 1 && New.Length == 1;
@@ -450,7 +465,6 @@ namespace Bloomlings.Playtest.Design
 
                 (float X, float Y, float Half)[] Feet((PhysicsBoard Board, float X, float Y, float Half)[] of) => Array.ConvertAll(of, b => (b.X, b.Y, b.Half));
                 Dust = new SlingshotPassageDust(Times, Feet(Old), Feet(New), u);
-                WonCounts = Counts(Won);
                 NextCounts = Counts(Next);
                 Number = new PassageWords(p, PlaytestText.F("minigame.slingshot.table", from + 2), Way.SignLetters, Way.SignWidest);
                 (_, float letters, float widest) = Way.Words(Next.Count);
@@ -491,11 +505,12 @@ namespace Bloomlings.Playtest.Design
 
             public bool Shared { get; }
 
+            /// <summary>The emptied table's checkpoint on the bar (px): what it gave comes off it.</summary>
+            public Box Spot { get; }
+
             public IReadOnlyList<SlingshotStage> Won { get; }
 
             public IReadOnlyList<SlingshotStage> Next { get; }
-
-            public string[] WonCounts { get; }
 
             public string[] NextCounts { get; }
 
@@ -683,7 +698,7 @@ namespace Bloomlings.Playtest.Design
                 p.FillRect(screen, C.SlingshotVeil.WithAlpha(veil));
             }
 
-            // The target falls and breaks behind the page's header, as the next table's things do; only the rewards fly over it.
+            // The target falls and breaks behind the page's header, as the next table's things do; only what the table gave flies over it.
             Lay(p, Cells.Shade, Way.Shade(scene, times, t));
             Ropes(p, show, t);
             Target(p, show, t);
@@ -694,7 +709,6 @@ namespace Bloomlings.Playtest.Design
             SlingshotPassagePose streak = Way.Streak(scene, times, t);
             Lay(p, Cells.Streak, streak, ax: 1f);
             LayWhole(p, PassageAcorn, Way.AcornSide, Way.AcornSide, Way.Acorn(scene, times, t));
-            SpotLights(p, r, s, show, t);
             Header(p, app, r);
             PassageBar(p, r, s, show, t, app.Now);
             Kit.SecondaryButton(p, r.Test, PlaytestText.F("minigame.slingshot.test", SlingshotGame.TestAcorns), () => game.AddAcorns(SlingshotGame.TestAcorns));
@@ -704,8 +718,7 @@ namespace Bloomlings.Playtest.Design
                 p.Hit(SlingshotPhysicsLook.ShelvesArea(r), () => Tap(app, r, p.TapPoint.X, p.TapPoint.Y));
             }
 
-            WonRewards(p, show, t);
-            NextRewards(p, r, s, show, t);
+            StageRewardView.Draw(p, show.Won, s.RewardTime(app.Now), show.Spot, RewardPicture);
 
             // With no acorn left the page says so before and after; not while Twig shoots.
             float hint = game.Acorns > 0 ? 0f : Math.Max(1f - Way.Clamp(t / 0.25f), Way.Clamp((t - times.TapsAt) / 0.2f));
@@ -1051,177 +1064,42 @@ namespace Bloomlings.Playtest.Design
 
         // ---- The bar and the rewards ----------------------------------------------------------------------------------------------
 
-        /// <summary>The light behind the bar: on the checkpoint as the last reward lands in it, with its glints, and on the next one as its rewards fly in off the target.</summary>
-        private static void SpotLights(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s, PassageShow show, float t)
-        {
-            SlingshotPassageScene scene = show.Scene;
-            (float scale, float alpha) = Way.LandLight(show.Times, t, behind: true);
-            Light(p, scene.SpotX, scene.SpotY, scale * scene.SpotSize, alpha);
-            float glow = Way.NextSpot(show.Times, t).Glow;
-            if (glow > 0f)
-            {
-                Box next = NextSpot(r, s, show, t);
-                Light(p, next.CenterX, next.CenterY, 1.75f * next.Width, glow);
-            }
-
-            for (int i = 0; i < Way.Glints; i++)
-            {
-                LayGlint(p, Way.LandGlint(scene, show.Times, t, i));
-            }
-        }
-
-        /// <summary>A soft round light as wide as <paramref name="size"/> of the pictures a checkpoint's 136 px were made for.</summary>
-        private static void Light(IPainter p, float x, float y, float size, float alpha) => Lay(p, Cells.Glow, new SlingshotPassagePose(x, y, size / 136f, size / 136f, 0f, alpha));
-
-        /// <summary>Where the next table's checkpoint is on the bar now: a step, or the chest at its end.</summary>
-        private static Box NextSpot(SlingshotRegions r, SlingshotPhysicsSession s, PassageShow show, float t)
-        {
-            ProgressBarParts bar = ProgressBarLook.Parts(r.Bar);
-            SlingshotPhysicsCheckpoints all = s.Checkpoints;
-            return show.From + 1 >= all.Track.Final ? bar.Final : Box.FromCenter(bar.X(all.At(show.From + 1, Offset(all, show.From, show.Times, t))), r.Bar.CenterY, bar.Checkpoint, bar.Checkpoint);
-        }
-
         private static float Offset(SlingshotPhysicsCheckpoints all, int from, SlingshotPassageTimes times, float t) => Way.Mix(all.First(from), all.First(from + 1), Way.Scroll(times, t));
 
         /// <summary>
-        /// The bar's state in the passage at <paramref name="t"/>: the checkpoint is reached as the last won reward lands in it, whatever its fill does; the
-        /// plaque turns over, and the window scrolls on by one behind the falling target.
+        /// The bar's state in the passage at <paramref name="t"/> of its clock: the checkpoint reached and its check as what the table gave comes off it
+        /// (<see cref="StageRewardView.OnBar"/>); the plaque turns over, and the window scrolls on by one behind the falling target.
         /// </summary>
         internal static ProgressBarState PassageBar(SlingshotPhysicsSession s, float t, float now)
         {
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
             SlingshotPassageTimes times = s.PassageTimes;
             int from = s.PassageFrom;
-            bool landed = Way.Landed(times, t);
-            float filled = s.Fill.Shown(from + 1f, now);
             (float wide, float tall, bool next) = Way.StageTurn(times, t);
-            return new ProgressBarState
+            var state = new ProgressBarState
             {
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
                 Text = StageText(next ? from + 1 : from, bar.Count),
                 TextScaleX = wide,
                 TextScaleY = tall,
-                Progress = landed ? Math.Max(filled, from + 1f) : Math.Min(filled, from + 0.999f),
+                Progress = s.Fill.Shown(from + 1f, now),
                 Offset = Offset(bar, from, times, t),
-                CheckScale = landed ? Way.Check(times, t) : 1f,
             };
+            return StageRewardView.OnBar(state, from, s.RewardTime(now), s.RewardsOf(from).Count);
         }
 
-        /// <summary>The bar in the passage (<see cref="PassageBar(SlingshotPhysicsSession, float, float)"/>), the checkpoint the rewards land in drawn as it takes them, the next one knocked by those that fly into it from the target.</summary>
+        /// <summary>The bar in the passage (<see cref="PassageBar(SlingshotPhysicsSession, float, float)"/>); the emptied table's checkpoint loses its count as what it gave comes off it.</summary>
         private static void PassageBar(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s, PassageShow show, float t, float now)
         {
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
-            int from = show.From;
             ProgressBarState state = PassageBar(s, t, now);
             p.Mark("ui.minigame.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.progress", (pp, k, box) =>
-            {
-                if (k == from)
-                {
-                    WonSpot(pp, s, show, bar.All[k], box, t);
-                }
-                else if (k == from + 1)
-                {
-                    (float scale, float glow) = Way.NextSpot(show.Times, t);
-                    Light(pp, box.CenterX, box.CenterY + (6f * show.Unit), 0.80f * box.Width, glow);
-                    pp.PushTransform(0f, 0f, scale, box.CenterX, box.CenterY);
-                    Checkpoint(pp, bar.All[k], box, false, s.Chest);
-                    pp.PopTransform();
-                }
-                else
-                {
-                    Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest);
-                }
-            });
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.progress", (pp, k, box) => Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest, k == show.From ? StageReward.Count(s.RewardTime(now)) : -1f));
         }
 
-        /// <summary>The checkpoint the won rewards land in: dim while they fly, knocked by each, its count gone as the first comes and "+4" ticking down with every other one.</summary>
-        private static void WonSpot(IPainter p, SlingshotPhysicsSession s, PassageShow show, SlingshotCheckpoint checkpoint, Box box, float t)
-        {
-            (float scale, float light) = Way.LandLight(show.Times, t, behind: false);
-            Light(p, box.CenterX, box.CenterY, scale * box.Width, light);
-            (float alpha, float x, float y, float count) = Way.Spot(show.Times, t);
-            p.Mark("ui.minigame.checkpoint");
-            p.PushAlpha(alpha);
-            p.PushSquash(x, y, box.CenterX, box.CenterY);
-            Checkpoint(p, checkpoint, box, reached: true, s.Chest);
-            if (count > 0.02f && !checkpoint.Chest)
-            {
-                p.PushSquash(count, count, box.CenterX, box.Bottom - (box.Height * CountAt));
-                Count(p, box, CountText(checkpoint.Reward));
-                p.PopTransform();
-            }
-
-            if (!checkpoint.Chest)
-            {
-                More(p, box, checkpoint.Reward.All.Count - Math.Max(1, show.Times.LandedBy(t)));
-            }
-
-            p.PopTransform();
-            p.PopAlpha();
-        }
-
-        /// <summary>The rewards the table gave, on their way into their checkpoint, the first one in front.</summary>
-        private static void WonRewards(IPainter p, PassageShow show, float t)
-        {
-            Lay(p, Cells.Glow, Way.WonLight(show.Scene, show.Times, t));
-            for (int i = 0; i < Way.Glints; i++)
-            {
-                LayGlint(p, Way.WonGlint(show.Scene, t, i));
-            }
-
-            for (int i = show.Won.Count - 1; i >= 0; i--)
-            {
-                SlingshotPassagePose at = Way.Won(show.Scene, show.Times, t, i);
-                if (!at.Shows)
-                {
-                    continue;
-                }
-
-                p.Mark("ui.minigame.slingshot.passage.reward");
-                Begin(p, at);
-                Reward(p, show.Won[i], show.WonCounts[i], at.X, at.Y, Way.Place(i, show.Won.Count).Size, Way.FlyingCount(Way.WonWay(show.Times, t, i)));
-                End(p, at);
-            }
-        }
-
-        /// <summary>The next rewards on their way from the target's board, which turns over once the last one is off it, up to their checkpoint on the bar, the first one in front.</summary>
-        private static void NextRewards(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s, PassageShow show, float t)
-        {
-            if (t < show.Times.LiftAt || t >= show.Times.FliesInAt(show.Next.Count - 1))
-            {
-                return;
-            }
-
-            Box spot = NextSpot(r, s, show, t);
-            for (int i = show.Next.Count - 1; i >= 0; i--)
-            {
-                SlingshotPassagePose at = Way.Fly(show.Scene, show.Times, t, i, spot.CenterX, spot.CenterY, spot.Width);
-                if (at.Shows)
-                {
-                    p.Mark("ui.minigame.slingshot.passage.reward");
-                    Begin(p, at);
-                    Reward(p, show.Next[i], show.NextCounts[i], at.X, at.Y, Way.Place(i, show.Next.Count).Size, Way.FlyingCount(Way.FlyWay(show.Times, t, i)));
-                    End(p, at);
-                }
-            }
-        }
-
-        /// <summary>A reward's icon <paramref name="size"/> px big with its count over its foot, <paramref name="counted"/> of its size, under the painter's transform; a chest is the closed one.</summary>
-        private static void Reward(IPainter p, SlingshotStage reward, string count, float x, float y, float size, float counted)
-        {
-            RewardIcon(p, reward, x, y, size);
-            if (counted <= 0.03f)
-            {
-                return;
-            }
-
-            float foot = y + Way.Count(size).Down;
-            p.PushSquash(counted, counted, x, foot);
-            RewardCount(p, count, x, y, size);
-            p.PopTransform();
-        }
+        /// <summary>A reward's picture as large as <paramref name="box"/>.</summary>
+        private static void RewardPicture(IPainter p, SlingshotStage reward, Box box) => RewardIcon(p, reward, box.CenterX, box.CenterY, box.Width);
 
         private static void RewardIcon(IPainter p, SlingshotStage reward, float x, float y, float size)
         {
@@ -1275,11 +1153,11 @@ namespace Bloomlings.Playtest.Design
                 for (int i = 0; i < count; i++)
                 {
                     (float x, float y, float size) = Way.Place(i, count);
-                    Lay(p, Cells.Ground, new SlingshotPassagePose(middle.X + x, middle.Y + rewards + y + (size * 0.46f), size / 320f, size / 1100f, 0f, 0.55f * (1f - Way.Clamp(Way.FlyWay(times, t, i) * 4f))));
+                    Lay(p, Cells.Ground, new SlingshotPassagePose(middle.X + x, middle.Y + rewards + y + (size * 0.46f), size / 320f, size / 1100f, 0f, 0.55f));
                 }
 
-                // The icons, then every count: none lies under the next reward's icon. Once they lift off they are NextRewards', on their way to the bar.
-                for (int pass = 0; pass < 2 && t < times.LiftAt; pass++)
+                // The icons, then every count: none lies under the next reward's icon. They turn away with their board.
+                for (int pass = 0; pass < 2; pass++)
                 {
                     for (int i = 0; i < count; i++)
                     {

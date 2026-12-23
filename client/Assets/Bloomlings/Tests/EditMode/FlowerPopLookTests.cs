@@ -107,7 +107,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(FlowerPopLook.Bloom(FlowerPopLook.BloomSeconds), Is.EqualTo(1f));
             Assert.That(Enumerable.Range(1, 20).Max(k => FlowerPopLook.Bloom(FlowerPopLook.BloomSeconds * k / 21f)), Is.GreaterThan(1f), "a small overshoot");
             Assert.That(FlowerPopLook.PassageDelay, Is.EqualTo(0.42f), "his 0.42 s after the last ray");
-            Assert.That(FlowerPopLook.PassageSeconds, Is.EqualTo(2.1f), "his 2.1 s pass");
+            Assert.That(FlowerPopLook.PassageSeconds, Is.EqualTo(3.2f), "his 2.1 s pass, slower since his word of 2026-12-23 from the phone");
             (float px, float _, float _) = FlowerPopLook.WavePetal(3, 0.5f);
             Assert.That(px, Is.InRange(-39f, 936f));
         }

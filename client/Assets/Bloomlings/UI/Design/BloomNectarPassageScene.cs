@@ -101,18 +101,16 @@ namespace Bloomlings.Client.UI.Design
 
         private readonly List<(float At, float Front)> _falls = new List<(float At, float Front)>();
 
-        /// <param name="at">The passage's moments, by how many rewards were won and come next.</param>
+        /// <param name="at">The passage's moments, by how many rewards come next.</param>
         /// <param name="width">The page's width and height.</param>
         /// <param name="height">The page's height.</param>
         /// <param name="jar">The jar standing on the frame.</param>
         /// <param name="timer">The time left's pill: the flood stops short of it.</param>
-        /// <param name="barY">The bar's middle, and the checkpoint reached along it.</param>
-        /// <param name="spotX">The checkpoint's middle.</param>
         /// <param name="tray">The next recipe's tray tiles' foot.</param>
         /// <param name="row">The solved row's ingredients with their places' middles and their size there.</param>
         /// <param name="kinds">The solved recipe's ingredients: what drifts in the nectar.</param>
         /// <param name="next">The next recipe's: what is tucked behind the sign's rim.</param>
-        public NectarPassageScene(NectarMoments at, float width, float height, Box jar, Box timer, float barY, float spotX, float tray, IReadOnlyList<(NectarIngredient Kind, float X, float Y, float Size)> row,
+        public NectarPassageScene(NectarMoments at, float width, float height, Box jar, Box timer, float tray, IReadOnlyList<(NectarIngredient Kind, float X, float Y, float Size)> row,
             IReadOnlyList<NectarIngredient> kinds, IReadOnlyList<NectarIngredient> next)
         {
             At = at;
@@ -121,8 +119,6 @@ namespace Bloomlings.Client.UI.Design
             JarX = jar.CenterX;
             JarFoot = jar.Bottom;
             JarHeight = jar.Height;
-            MouthX = JarX;
-            MouthY = jar.Top + (0.078f * jar.Height);
             Level = timer.Bottom + UnderTimer;
             Low = height + 150f;
             JarSinks = Level + 60f - jar.Top;
@@ -131,8 +127,6 @@ namespace Bloomlings.Client.UI.Design
             UnderSign = SignY + BloomNectarPassageSheet.SignRadius + 40f;
             Bed = height - 10f;
             Fruit = Math.Min(1f, Math.Max(0.70f, (Bed - UnderSign) / 900f));
-            SpotX = spotX;
-            BarY = barY;
             FallPull = 1.60f * (height - (jar.Bottom - (JarMiddle * jar.Height))) / (NectarMoments.FallFor * NectarMoments.FallFor);
             Next = next;
             Deep = Clear(kinds);
@@ -185,10 +179,6 @@ namespace Bloomlings.Client.UI.Design
 
         public float JarHeight { get; }
 
-        public float MouthX { get; }
-
-        public float MouthY { get; }
-
         /// <summary>How far the jar goes under in the flood: all of it beneath the surface.</summary>
         public float JarSinks { get; }
 
@@ -208,11 +198,6 @@ namespace Bloomlings.Client.UI.Design
         public float Bed { get; }
 
         public float Fruit { get; }
-
-        /// <summary>The checkpoint the won rewards fly to, and the bar's middle.</summary>
-        public float SpotX { get; }
-
-        public float BarY { get; }
 
         /// <summary>What pulls the thrown nectar down (reference units a second, a second): it reaches the page's foot as the flood comes up there.</summary>
         public float FallPull { get; }

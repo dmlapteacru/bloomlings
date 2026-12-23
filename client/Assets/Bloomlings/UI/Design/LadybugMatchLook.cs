@@ -162,12 +162,16 @@ namespace Bloomlings.Client.UI.Design
         // ---- The passage between layouts: the curtains (the owner's curtain demo of 2026-12-18) -------------------------------
 
         /// <summary>
-        /// The passage's moments after the last pair matched (seconds; the owner's demo: the curtains close in 0.52 s and open in
-        /// 0.53 s, its easing <see cref="Ease"/>): the last pair's turn and pop seen first; the two curtains closing over the whole
+        /// The passage's moments (seconds; the owner's demo closed the curtains in 0.52 s and opened them in 0.53 s; since his word of 2026-12-23 from the
+        /// phone, the passages "a bit smoother, a bit slower", they take 0.7 s; its easing <see cref="Ease"/>): the last pair's turn and pop seen first, and what the
+        /// layout gave at the bar (<see cref="StageReward"/>, before this clock runs on); the two curtains closing over the whole
         /// page from its sides; closed, the next scene, its reward and the caption popping in, held to be read and fading; the
-        /// curtains opening on the next layout, which then takes taps. 2.5 s in all, the addendum's 1.5–2.5 s for a new map.
+        /// curtains opening on the next layout, which then takes taps.
         /// </summary>
-        public const float HoldSeconds = 0.25f, CloseSeconds = 0.52f, ShowSeconds = 1.2f, PrizeSeconds = 0.18f, OpenSeconds = 0.53f;
+        public const float HoldSeconds = 0.25f, CloseSeconds = 0.70f, ShowSeconds = 1.35f, PrizeSeconds = 0.26f, OpenSeconds = 0.70f;
+
+        /// <summary>How long the last pair is seen, turned up and popping, before the bar fills and shows what the layout gave.</summary>
+        public const float PairSeconds = 0.40f;
 
         /// <summary>When the curtains are closed: the next layout lies under them from here.</summary>
         public const float ClosedAt = HoldSeconds + CloseSeconds;
@@ -203,7 +207,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The two curtains' boxes over <paramref name="screen"/> when <paramref name="closed"/> (<see cref="MiniGameDoors.Boxes"/>).</summary>
         public static (Box Left, Box Right) Doors(Box screen, float closed) => MiniGameDoors.Boxes(screen, closed);
 
-        /// <summary>The scene's card on the closed curtains at <paramref name="t"/>: its alpha and scale (the demo's .7 to 1 in 0.18 s, the same back before they open).</summary>
+        /// <summary>The scene's card on the closed curtains at <paramref name="t"/>: its alpha and scale (the demo's .7 to 1, over <see cref="PrizeSeconds"/>, the same back before they open).</summary>
         public static (float Alpha, float Scale) Prize(float t)
         {
             float a;

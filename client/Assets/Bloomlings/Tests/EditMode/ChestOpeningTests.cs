@@ -305,10 +305,10 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheQuickOpening_TakesAboutEightTenths_WithoutAJump_AndRestsOpen()
+        public void TheQuickOpening_TakesUnderASecond_WithoutAJump_AndRestsOpen()
         {
-            Assert.That(ChestOpening.QuickSeconds(1), Is.EqualTo(0.8f).Within(0.03f), "one reward");
-            Assert.That(ChestOpening.QuickSeconds(3), Is.InRange(ChestOpening.QuickSeconds(1), 1.1f), "a few more");
+            Assert.That(ChestOpening.QuickSeconds(1), Is.InRange(0.8f, 1f), "one reward");
+            Assert.That(ChestOpening.QuickSeconds(3), Is.InRange(ChestOpening.QuickSeconds(1), 1.3f), "a few more");
             foreach (ChestRig rig in ChestRig.All)
             {
                 foreach (float width in new[] { 200f, 300f })
@@ -551,7 +551,10 @@ namespace Bloomlings.Client.Tests
                 Assert.That(ChestOpening.FetchedBackAt(rewards), Is.GreaterThan(open));
             }
 
-            Assert.That((ButterflyCatchLook.PassageSeconds, FlowerPopLook.PassageSeconds), Is.EqualTo((2.2f, 2.1f)), "the passages keep their length");
+            float seen = ChestOpening.FetchSeconds + ChestOpening.QuickCountAt;
+            Assert.That(ButterflyCatchLook.PanFrom - ButterflyCatchLook.ChestAt - seen, Is.GreaterThan(0.6f), "what a meadow's chest gave is seen before the page pans on (the owner's word of 2026-12-23 from the phone)");
+            Assert.That(FlowerPopLook.ChestGone - FlowerPopLook.ChestAt - seen, Is.GreaterThan(1f), "and a pond's while the wave passes");
+            Assert.That(ButterflyCatchLook.PanTo - ButterflyCatchLook.PanFrom, Is.GreaterThanOrEqualTo(1.5f), "the page pans slowly");
             Assert.That(ButterflyCatchLook.ChestGone, Is.LessThan(ButterflyCatchLook.PassageSeconds));
             Assert.That(FlowerPopLook.ChestGone, Is.LessThan(FlowerPopLook.PassageSeconds));
             Assert.That((ChestOpening.Leaving(1f), ChestOpening.Leaving(0f), ChestOpening.FetchedBack(0f).Chest), Is.EqualTo((1f, 0f, 0f)));

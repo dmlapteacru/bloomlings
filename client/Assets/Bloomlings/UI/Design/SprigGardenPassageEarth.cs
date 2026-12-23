@@ -73,7 +73,7 @@ namespace Bloomlings.Client.UI.Design
             return Hole(s, t) is Box h ? new Box(h.Left - FaceFrom - 2f, h.Top - FaceFrom - 2f, h.Right + FaceFrom + 2f, h.Bottom + FaceFrom + 2f) : (Box?)null;
         }
 
-        /// <summary>The whole earth's shake: the sign's landing, the blade's stabs and the bites.</summary>
+        /// <summary>The whole earth's shake: the sign's landing, the blade's stabs and the bites; small, for the whole screen goes with it (<see cref="Shaken"/>).</summary>
         public static (float X, float Y) Jolt(float t)
         {
             float x = Shake(t, SignHitAt, 2f, 1.2f, 62f) + Shake(t, StabAt, -10f, 1.2f, 62f) + Shake(t, BiteAt, 8f, 1.2f, 62f) + Shake(t, Stab2At, 6f, 1.2f, 62f) + Shake(t, Bite2At, 6f, 1.2f, 62f);
@@ -81,7 +81,10 @@ namespace Bloomlings.Client.UI.Design
             return (x, y);
         }
 
-        private static float Shake(float t, float at, float size, float phase, float speed) => t > at && t < at + 0.4f ? Wave(t - at, size, 13f, speed, phase) : 0f;
+        private static float Shake(float t, float at, float size, float phase, float speed) => t > at && t < at + 0.4f ? Wave(t - at, size * Shaken, 13f, speed, phase) : 0f;
+
+        /// <summary>How much of the blows' first size the shake has: a third since the owner's word of 2026-12-23 from the phone, "it ripples a lot".</summary>
+        private const float Shaken = 0.33f;
 
         /// <summary>
         /// The earth's face: the upper left corner of its picture and its scale. It covers the screen with a little to spare for the shake,
@@ -399,7 +402,7 @@ namespace Bloomlings.Client.UI.Design
         public const float BeetleThin = 0.45f;
 
         /// <summary>A star that lights a buried crystal now and then while the sign is read: when, where in the earth's picture (its pixels), and how big.</summary>
-        private static readonly (float At, float X, float Y, float Size)[] Lights = { (1.685f, 205f, 440f, 1.5f), (1.925f, 972f, 975f, 1.4f), (2.125f, 840f, 475f, 1.5f), (1.825f, 402f, 2180f, 1.3f) };
+        private static readonly (float At, float X, float Y, float Size)[] Lights = { (0.765f, 205f, 440f, 1.5f), (1.005f, 972f, 975f, 1.4f), (1.205f, 840f, 475f, 1.5f), (0.905f, 402f, 2180f, 1.3f) };
 
         public const int CrystalLights = 4;
 

@@ -293,9 +293,9 @@ namespace Bloomlings.Playtest.Preview
 
                 Expect(other.Game.Stage == 1, "and only the next one");
 
-                // Out of the second table: each of its sounds once, the first checkpoint's check kept until the reward lands, and the second takes its own
+                // Out of the second table: each of its sounds once, the first checkpoint's check kept until the reward comes off the next, and the second takes its own
                 // then, also on a page opened again just before that, whose fill has not run yet.
-                foreach (float opened in new[] { 0f, 0.35f })
+                foreach (float opened in new[] { 0f, 0.05f })
                 {
                     var bars = new SlingshotPhysicsSession();
                     bars.Show(1);
@@ -303,17 +303,16 @@ namespace Bloomlings.Playtest.Preview
                     EmptyTable(bars);
                     bars.Pass(5f);
                     heard.Clear();
-                    SlingshotPassageTimes own = bars.PassageTimes;
-                    for (float now = 5f + SlingshotPassage.Hold + opened; bars.Passage(now) is float at; now += 1f / 60f)
+                    for (float now = 5f + opened; bars.Passage(now) is float at; now += 1f / 60f)
                     {
                         bars.Pass(now);
                         bars.PassageSounds(now, heard.Add);
                         ProgressBarState state = SlingshotPhysicsScreen.PassageBar(bars, at, now);
-                        bool landed = at >= own.LandAt;
+                        bool landed = bars.RewardTime(now) >= StageReward.OutAt;
                         Expect(state.Reached == (landed ? 2 : 1) && (landed || state.CheckScale == 1f), "the checkpoint reached and its check at " + at + ", opened at " + opened);
                     }
 
-                    Expect(bars.Game.Stage == 2 && heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Tap, SoundCue.Dig, SoundCue.Tap, SoundCue.Clear, SoundCue.Refused, SoundCue.Refused }), "the reward's landing, the ropes, the earth, the next reward on the bar, the blow, the first and the last load: " + string.Join(", ", heard));
+                    Expect(bars.Game.Stage == 2 && heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Tap, SoundCue.Dig, SoundCue.Clear, SoundCue.Refused, SoundCue.Refused }), "the reward, the ropes, the earth, the blow, the first and the last load: " + string.Join(", ", heard));
                     bars.Game.Dispose();
                 }
 

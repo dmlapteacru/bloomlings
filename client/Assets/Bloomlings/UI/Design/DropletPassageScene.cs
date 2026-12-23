@@ -22,13 +22,13 @@ namespace Bloomlings.Client.UI.Design
         private readonly float _zoneX, _zoneY, _zoneAcross, _zoneDown;
         private readonly float _startX, _startY;
 
-        public DropletPassageScene(DropletPassageAnchors page, DropletPassageWriting? writing, int won, int coming)
+        public DropletPassageScene(DropletPassageAnchors page, DropletPassageWriting? writing, int coming)
         {
             Page = page;
             // Words with no strokes of their own keep the time of "Stage 2".
             Writing = writing ?? DropletPassageWriting.Of("Stage 2")!;
             Written = writing != null;
-            At = new DropletPassageTimes(won, coming, Writing);
+            At = new DropletPassageTimes(coming, Writing);
             Places = new DropletPassagePlaces(page, Writing, coming);
             Leaf = new DropletPassageLeaf(At, Places);
             Slots = Places.Slots();
@@ -375,7 +375,7 @@ namespace Bloomlings.Client.UI.Design
         {
             if (t < At.Come)
             {
-                return lane == PenLane && t > At.Go - PenSwellFor ? 0f : 1f;
+                return lane == PenLane && t > At.Go - DropletPassageTimes.PenSwellFor ? 0f : 1f;
             }
 
             float v = Way.Span(t, _swell[lane], SwellFor);

@@ -177,19 +177,19 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.butterfly.empty")), "none left");
             });
 
-            yield return new Fixture(677, "butterfly-passage", "The passage: the first meadow's four caught, its purple chest off the bar under Meadow 1 done!, opened by itself, its 50 coins over it, the camera panning to Meadow 2 (six butterflies, two bees) as the meadow left slides out", (p, data) =>
+            yield return new Fixture(677, "butterfly-passage", "The passage: the first meadow's four caught, its purple chest off the bar under Meadow 1 done!, opened by itself, its 50 coins seen over it, and only then the camera starting to pan to Meadow 2 (six butterflies, two bees)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ButterflyCatchSession s = app.Butterfly;
                 ButterflyClearMeadow(p, app);
                 Expect(s.PassageAt != ButterflyCatchSession.Never, "the passage starts once the last catch landed");
+                SlingshotStage given = s.Game.Meadows[0].Reward;
+                Run(app, p, ButterflyCatchLook.PanFrom - 0.05f - (s.Clock - s.PassageAt));
+                Expect(given.Contents.All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))) && p.Slots.Contains("ui.minigame.chest_opening.reward") && s.Game.Meadow == 0, "the meadow's chest open over what it gives before the page pans on (the owner's word of 2026-12-23 from the phone)");
+                Expect(((Silence)app.Sound).Cues.TakeLast(2).SequenceEqual(new[] { SoundCue.Key, SoundCue.Clear }), "its lid and its count sound once");
                 Run(app, p, ButterflyCatchLook.PanFrom + ((ButterflyCatchLook.PanTo - ButterflyCatchLook.PanFrom) * 0.45f) - (s.Clock - s.PassageAt));
                 Expect(s.Game.Meadow == 1 && s.Leaving != null && s.Busy(s.Clock), "Meadow 2 sliding in, taps waiting");
                 Expect(p.Slots.Contains("ui.minigame.butterfly.passage"), "the passage's banner");
-                SlingshotStage given = s.Game.Meadows[0].Reward;
-                Run(app, p, ButterflyCatchLook.PanTo - 0.3f - (s.Clock - s.PassageAt));
-                Expect(given.Contents.All(reward => Shows(p, SlingshotPhysicsScreen.CountText(reward))) && p.Slots.Contains("ui.minigame.chest_opening.reward"), "the meadow's chest open over what it gives, before the pan ends");
-                Expect(((Silence)app.Sound).Cues.TakeLast(2).SequenceEqual(new[] { SoundCue.Key, SoundCue.Clear }), "its lid and its count sound once");
                 int nets = s.Game.Nets;
                 Run(app, p, ButterflyCatchLook.PassageSeconds);
                 Expect(!s.Busy(s.Clock) && s.Game.Nets == nets && s.Game.Butterflies == 6, "playable at once, no net spent");
@@ -197,7 +197,7 @@ namespace Bloomlings.Playtest.Preview
                 s.Restart();
                 Run(app, p, 2.5f);
                 ButterflyClearMeadow(p, app);
-                Run(app, p, ButterflyCatchLook.PanTo - 0.45f - (s.Clock - s.PassageAt));
+                Run(app, p, ButterflyCatchLook.PanFrom + 0.12f - (s.Clock - s.PassageAt));
             });
 
             yield return new Fixture(678, "butterfly-final", "The end: every meadow cleared, the tray dropped away, the red chest leapt off the bar onto the grass and tapped open: its rewards, the meadow's flowers beside it, All butterflies caught! on the sign, Play again (tapped here first into a fresh first meadow, then all of it once more)", (p, data) =>

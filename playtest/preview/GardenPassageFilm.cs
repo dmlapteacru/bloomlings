@@ -93,8 +93,8 @@ namespace Bloomlings.Playtest.Preview
             }
 
             int won = s.RewardsOf(garden - 1).Count, next = s.RewardsOf(garden).Count;
-            float late = SprigGardenPassage.Late(won), all = late + SprigGardenPassage.Rest(next);
-            int frames = (int)Math.Round((SprigGardenPassage.Seconds + all + 0.4f) * 60f);
+            float At(float t) => s.AfterDone(t);
+            int frames = (int)Math.Round((At(SprigGardenPassage.Seconds) + 0.4f) * 60f);
             var took = new (double Ms, float At, double Screens, int Pictures)[frames];
             for (int i = 0; i < frames; i++)
             {
@@ -113,14 +113,14 @@ namespace Bloomlings.Playtest.Preview
             }
 
             string N(double v) => v.ToString("0.0", CultureInfo.InvariantCulture);
-            Console.WriteLine("won " + won + ", next " + next + ": the slide from " + N2(SprigGardenPassage.SlideAt + late) + " s, the first bite at " + N2(SprigGardenPassage.BiteAt + all) + " s, taps from " + N2(SprigGardenPassage.TapsAt + all) + " s");
+            Console.WriteLine("won " + won + ", next " + next + ": the slide from " + N2(At(SprigGardenPassage.SlideAt)) + " s, the first bite at " + N2(At(SprigGardenPassage.BiteAt)) + " s, taps from " + N2(At(SprigGardenPassage.TapsAt)) + " s");
             Console.WriteLine("the passage out of garden " + garden + ": " + took.Length + " frames; drawing a frame took " + N(took.Average(t => t.Ms)) + " ms on average, the slowest at "
                 + string.Join(", ", took.OrderByDescending(t => t.Ms).Take(5).Select(t => t.At.ToString("0.00", CultureInfo.InvariantCulture) + " s " + N(t.Ms) + " ms")));
             foreach ((string part, float from, float to) in new[]
             {
-                ("the page at rest", 0f, SprigGardenPassage.HoldEnds), ("the reward", SprigGardenPassage.HoldEnds, SprigGardenPassage.SlideAt + late), ("the slide", SprigGardenPassage.SlideAt + late, SprigGardenPassage.ShutAt + late),
-                ("the sign", SprigGardenPassage.ShutAt + late, SprigGardenPassage.BiteAt + all), ("the first bite", SprigGardenPassage.BiteAt + all, SprigGardenPassage.Bite2At + all), ("the second bite", SprigGardenPassage.Bite2At + all, SprigGardenPassage.OpenAt + all),
-                ("the page again", SprigGardenPassage.OpenAt + all, 9f),
+                ("the reward", 0f, At(SprigGardenPassage.SlideAt)), ("the slide", At(SprigGardenPassage.SlideAt), At(SprigGardenPassage.ShutAt)),
+                ("the sign", At(SprigGardenPassage.ShutAt), At(SprigGardenPassage.BiteAt)), ("the first bite", At(SprigGardenPassage.BiteAt), At(SprigGardenPassage.Bite2At)), ("the second bite", At(SprigGardenPassage.Bite2At), At(SprigGardenPassage.OpenAt)),
+                ("the page again", At(SprigGardenPassage.OpenAt), 99f),
             })
             {
                 double[] ms = took.Where(t => t.At >= from && t.At < to).Select(t => t.Ms).OrderBy(v => v).ToArray();

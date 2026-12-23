@@ -5,13 +5,13 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// The quick opening of a chest won in the middle of a game (the owner's word of 2026-12-23, the same chests in the other mini-games
     /// too), without a tap: a crouch, the lid flies open with a little light, a few pieces hop out, and the rewards come up over it and
-    /// settle, about 0.8 s in all. The chest stands in any box of a page, shut there before it as on a progress bar
+    /// settle, about a second in all. The chest stands in any box of a page, shut there before it as on a progress bar
     /// (<see cref="AtRest"/>). Everything is a function of the seconds since it began.
     /// </summary>
     public static partial class ChestOpening
     {
         /// <summary>When the lid flies open, when the first reward sets out, and how much faster than at a game's end the rewards come.</summary>
-        public const float QuickOpenAt = 0.12f, QuickRewardAt = 0.16f, QuickPace = 1.3f;
+        public const float QuickOpenAt = 0.12f, QuickRewardAt = 0.16f, QuickPace = 1.05f;
 
         /// <summary>When the first reward's count pops.</summary>
         public const float QuickCountAt = QuickRewardAt + ((CountAt - RewardAt) / QuickPace);
@@ -26,7 +26,7 @@ namespace Bloomlings.Client.UI.Design
         /// A stage's chest from its place on the progress bar (the owner's choice "the chest from the bar", small): how long it flies to where it
         /// opens, and how long it goes away again at the end of its stay.
         /// </summary>
-        public const float FetchSeconds = 0.36f, LeaveSeconds = 0.16f;
+        public const float FetchSeconds = 0.50f, LeaveSeconds = 0.26f;
 
         /// <summary>When the opened chest of <paramref name="rewards"/> rewards is back on the bar with its check, after it left it.</summary>
         public static float FetchedBackAt(int rewards) => FetchSeconds + QuickSeconds(rewards) + 0.05f;

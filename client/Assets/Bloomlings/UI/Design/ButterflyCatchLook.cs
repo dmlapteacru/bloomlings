@@ -156,17 +156,20 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The bee's two wings' rest angles in degrees (his README: −19° and −49°).</summary>
         public static readonly float[] BeeWingRest = { -19f, -49f };
 
-        /// <summary>How long the passage to the next meadow takes, how long the last catch is held before it, and when the camera pans.</summary>
-        public const float PassageSeconds = 2.2f;
+        /// <summary>
+        /// How long the passage to the next meadow takes, how long the last catch is held before it, and when the camera pans: only once the meadow's
+        /// chest has opened and what it held has been seen, and slowly (the owner's word of 2026-12-23 from the phone).
+        /// </summary>
+        public const float PassageSeconds = 4.3f;
 
         public const float PassageHold = 0.35f;
 
-        public const float PanFrom = 0.45f;
+        public const float PanFrom = 2.25f;
 
-        public const float PanTo = 1.65f;
+        public const float PanTo = 3.80f;
 
         /// <summary>When the meadow's chest leaves the bar in the passage, once the fill has come to it, and when it is gone again from the page.</summary>
-        public const float ChestAt = 0.08f, ChestGone = 1.88f;
+        public const float ChestAt = 0.08f, ChestGone = 2.45f;
 
         /// <summary>The next net coming into the hand after a throw.</summary>
         public const float NetInSeconds = 0.25f;
