@@ -57,6 +57,7 @@ bool passMotion = false;
 bool globeMotion = false;
 bool barsMotion = false;
 bool gardenMotion = false;
+(string Folder, string Part)? gardenDig = null;
 bool balloonMotion = false;
 bool twigMotion = false, slingshotMotion = false, slingshotQuick = false, slingshotDrafts = false;
 bool teamMotion = false;
@@ -349,6 +350,12 @@ for (int i = 0; i < args.Length; i++)
     {
         gardenMotion = true;
     }
+    else if (args[i] == "--garden-dig" && i + 2 < args.Length)
+    {
+        // --garden-dig <out dir> gem|plain|crowd: Sprig's Garden's digging at the phone's own pixels, 60 frames a second, and one dig close up on a sheet (GardenDigFilm)
+        gardenDig = (Path.GetFullPath(args[i + 1]), args[i + 2]);
+        i += 2;
+    }
     else if (args[i] == "--balloon-motion")
     {
         balloonMotion = true;
@@ -576,6 +583,12 @@ if (explainerMotion)
 if (balloonMotion)
 {
     Fixtures.BalloonMotion(content, Path.Combine(outDir, "balloon-motion"));
+    return 0;
+}
+
+if (gardenDig is (string digFolder, string digPart))
+{
+    Fixtures.GardenDig(content, digFolder, digPart);
     return 0;
 }
 

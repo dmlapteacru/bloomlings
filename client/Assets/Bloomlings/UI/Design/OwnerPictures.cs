@@ -173,6 +173,13 @@ namespace Bloomlings.Client.UI.Design
         public const string GardenShovel = "garden-shovel";
 
         /// <summary>
+        /// The garden's digging sheet (the owner's word of 2026-12-22): the pits, the clod, the cracks and the crumbs, cut and
+        /// shaded from his soil tile and his frame's soil by <c>tools/sprig-garden/dig_sheet.py</c> (its cells
+        /// <c>SprigGardenDigSheet</c>); without it a dug bed is a plain shade.
+        /// </summary>
+        public const string GardenDig = "garden-dig";
+
+        /// <summary>
         /// The garden's cards (the shovel's and the shapes' in the "Find:" panel): the offers' orange frame without the leaves and
         /// the flower at its bottom corners (the owner's word of 2026-12-15, "remove the little flower from the plate"), rebuilt
         /// from the frame's own bars by <c>tools/sprig-garden/prepare_garden.py</c>; the offers' frame stands in while it is missing.
@@ -853,6 +860,7 @@ namespace Bloomlings.Client.UI.Design
             GardenTile => "ui.minigame.garden.bed",
             GardenBubble => "ui.home.bubble.garden",
             GardenShovel => "ui.minigame.garden.tool.shovel",
+            GardenDig => "ui.minigame.garden.dig",
             GardenCard => "ui.minigame.garden.card",
             NectarBackground => "ui.minigame.nectar.ground",
             NectarLogo => "ui.minigame.nectar.logo",

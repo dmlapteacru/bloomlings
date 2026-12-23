@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Playtest.Design;
@@ -9,7 +10,7 @@ using Bloomlings.Playtest.Design;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Sprig's Garden (the owner's mockup and pictures of 2026-12-15; frames 480–486): Home's garden bubble opening the page,
+    /// Sprig's Garden (the owner's mockup and pictures of 2026-12-15; frames 480–488): Home's garden bubble opening the page,
     /// the first garden fresh, the mockup's garden (7 × 6, four shapes) mid-dig with a shape found, no shovel left, a garden
     /// done with its card, and the page's explainer.
     /// </summary>
@@ -98,7 +99,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes it");
             });
 
-            yield return new Fixture(482, "garden-digging", "The mockup's garden (7 × 6, four shapes, the fourth) mid-dig: plain soil and gems dug, the L found and checked on Find:, a bed lifting off with crumbs", (p, data) =>
+            yield return new Fixture(482, "garden-digging", "The mockup's garden (7 × 6, four shapes, the fourth) mid-dig: plain soil and gems dug, the L found and checked on Find:, a bed levered up by the trowel", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ToStage(app, p, 3);
@@ -136,7 +137,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(found.Found && game.FoundOrder.Count == 1, "the first shape found");
                 Expect(p.Slots.Contains("ui.minigame.garden.gem") && !p.Slots.Contains("ui.minigame.garden.radar"), "the gems, no radar");
 
-                // One more bed caught mid-lift.
+                // One more bed caught as the blade levers it up.
                 for (int y = game.Height - 1; y >= 0; y--)
                 {
                     int x = game.Width - 1;
@@ -147,7 +148,8 @@ namespace Bloomlings.Playtest.Preview
                     }
                 }
 
-                Run(app, p, 0.12f);
+                Run(app, p, SprigGardenDig.FreeAt - 0.03f);
+                Expect(p.Slots.Contains("ui.minigame.garden.dig") && p.Slots.Contains("ui.minigame.garden.pit"), "the trowel digging, the pits of the dug beds");
             });
 
             yield return new Fixture(483, "garden-no-shovels", "No shovel left: a tap on a bed digs nothing, the shovel shakes and the page says so; a tap on the shovel gets more (the prototype's test); only the shovel at the bottom (no bomb, no radar: the owner's word of 2026-12-15)", (p, data) =>
@@ -247,9 +249,54 @@ namespace Bloomlings.Playtest.Preview
                     Run(app, p, 0.06f);
                 }
 
-                Run(app, p, (SprigGardenLook.DigSeconds * 0.6f) + SprigGardenLook.FlightStart(2) + (SprigGardenLook.FlySeconds * 0.45f));
+                Run(app, p, SprigGardenDig.GemOutAt + SprigGardenLook.FlightStart(2) + (SprigGardenLook.FlySeconds * 0.45f));
                 Expect(shape.Found && s.Landed(app.Now) == 0, "the shape found, its blocks still on their way");
                 Expect(p.Slots.Contains("ui.minigame.garden.flight") && p.Slots.Contains("ui.minigame.garden.silhouette"), "the gems in flight over the silhouettes");
+            });
+
+            yield return new Fixture(488, "garden-dig", "Digging the beds (the owner's word of 2026-12-22, \"a small animation of digging the bed with the trowel\"): beds tapped one after another, each at its own moment: the trowel swinging in, stabbed in with the crust cracked, levering a clod up, the clod thrown and a gem hopping out of the earth, the clod's crumbs on the seam, an empty pit", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                ToStage(app, p, 3);
+                SprigGardenSession s = app.Garden;
+                SprigGardenGame game = s.Game;
+                SprigGardenRegions r = Page(p, game);
+                game.AddShovels(14);
+                Expect(!p.HasSprite(SprigGardenScreen.DigSheet) || p.SpriteSize(SprigGardenScreen.DigSheet) == ((int)SprigGardenDigSheet.Width, (int)SprigGardenDigSheet.Height), "the digging sheet its own size");
+                (int X, int Y) Bed(bool gem, int from) => Enumerable.Range(from, game.Width * game.Height).Select(i => i % (game.Width * game.Height)).Select(i => (X: i % game.Width, Y: i / game.Width))
+                    .First(b => b.X > 0 && b.X < game.Width - 1 && b.Y > 0 && game.ShapeAt(b.X, b.Y) >= 0 == gem && !game.IsDug(b.X, b.Y) && game.Digs.All(d => Math.Abs(d.X - b.X) + Math.Abs(d.Y - b.Y) > 1));
+
+                // Each tap waits for none: seven beds open within a second.
+                foreach ((bool gem, int from, float wait) in new[] { (false, 8, 0.36f), (true, 30, 0.15f), (true, 10, 0.15f), (true, 24, 0.12f), (false, 36, 0.15f), (true, 12, 0.12f), (false, 20, 0.08f) })
+                {
+                    (int x, int y) = Bed(gem, from);
+                    int before = game.Digs.Count;
+                    TapBed(p, r, x, y);
+                    Run(app, p, wait);
+                    Expect(game.Digs.Count == before + 1, "a tap digs its bed while others are still being dug");
+                }
+
+                Expect(app.Now - s.DigAt(0) > SprigGardenDig.Seconds && app.Now - s.DigAt(1) < SprigGardenDig.Seconds, "the first done, six at once");
+                Expect(p.Slots.Contains("ui.minigame.garden.dig") && p.Slots.Contains("ui.minigame.garden.pit"), "the digging and the pits");
+                Expect(p.DrawnSprites.Contains(SprigGardenScreen.DigSheet) == p.HasSprite(SprigGardenScreen.DigSheet), "the owner's soil, cut for the digging, when the build carries it");
+
+                // The sounds come with the blade and the gem, each once; those of a page closed meanwhile stay silent.
+                var other = new SprigGardenSession();
+                GardenShape shape = other.Game.Shapes[0];
+                var heard = new List<SoundCue>();
+                other.Game.Dig(shape.Cells[0].X, shape.Cells[0].Y);
+                other.Sync(1f);
+                other.Sounds(1f, heard.Add);
+                Expect(heard.Count == 0, "no sound before the blade is in");
+                other.Sounds(1f + SprigGardenDig.HitAt, heard.Add);
+                other.Sounds(1f + SprigGardenDig.HitAt + 0.02f, heard.Add);
+                Expect(heard.SequenceEqual(new[] { SoundCue.Dig }), "the digging as the blade goes in, once");
+                other.Sounds(1f + SprigGardenDig.GemPopAt, heard.Add);
+                Expect(heard.SequenceEqual(new[] { SoundCue.Dig, SoundCue.Clear }), "the gem as it hops out");
+                other.Game.Dig(shape.Cells[1].X, shape.Cells[1].Y);
+                other.Sync(3f);
+                other.Sounds(60f, heard.Add);
+                Expect(heard.Count == 2, "nothing late");
             });
 
             yield return new Fixture(486, "garden-big", "The last garden (8 × 8, six shapes, the chest's) mid-dig: its board fills the room, its beds the size of the first garden's (every garden its own size: the owner's word of 2026-12-15)", (p, data) =>

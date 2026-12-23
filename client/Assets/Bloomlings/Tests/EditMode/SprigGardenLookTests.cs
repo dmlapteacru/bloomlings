@@ -169,18 +169,8 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheMotion_StartsAndSettles()
         {
-            Assert.That(SprigGardenLook.Lift(-1f), Is.EqualTo((1f, 1f, 0f)), "a bed at rest");
-            Assert.That(SprigGardenLook.Lift(SprigGardenLook.DigSeconds).Alpha, Is.EqualTo(0f).Within(1e-5f), "gone once lifted");
-            Assert.That(SprigGardenLook.GemPop(-0.1f), Is.EqualTo(0f));
-            Assert.That(SprigGardenLook.GemPop(SprigGardenLook.GemPopSeconds), Is.EqualTo(1f));
-            Assert.That(SprigGardenLook.GemPop(SprigGardenLook.GemPopSeconds * 0.6f), Is.GreaterThan(0.9f), "a little past full on its way");
             Assert.That(SprigGardenLook.FoundGlow(SprigGardenLook.FoundSeconds + 0.1f), Is.EqualTo(0f));
             Assert.That(SprigGardenLook.FoundGlow(SprigGardenLook.FoundSeconds * 0.25f), Is.GreaterThan(0.5f));
-            for (int i = 0; i < SprigGardenLook.Crumbs; i++)
-            {
-                Assert.That(SprigGardenLook.Crumb(i, 0.1f).Alpha, Is.GreaterThan(0f));
-                Assert.That(SprigGardenLook.Crumb(i, SprigGardenLook.DigSeconds * 2f).Alpha, Is.EqualTo(0f));
-            }
         }
 
         [Test]
@@ -211,6 +201,7 @@ namespace Bloomlings.Client.Tests
                 (OwnerPictures.GardenBubble, OwnerPictures.GardenBubble + ".png"),
                 (OwnerPictures.GardenShovel, OwnerPictures.GardenShovel + ".png"),
                 (OwnerPictures.GardenCard, OwnerPictures.GardenCard + ".png"),
+                (OwnerPictures.GardenDig, OwnerPictures.GardenDig + ".png"),
             })
             {
                 Assert.That(File.Exists(Path.Combine(folder, file)), Is.True, file);

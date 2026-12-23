@@ -16,6 +16,8 @@ namespace Bloomlings.Playtest.Design
     {
         private readonly List<float> _digAt = new List<float>();
         private readonly List<float> _foundAt = new List<float>();
+        private int _hits;
+        private int _pops;
 
         public SprigGardenGame Game { get; private set; } = new SprigGardenGame();
 
@@ -64,9 +66,8 @@ namespace Bloomlings.Playtest.Design
 
             while (_foundAt.Count < game.FoundOrder.Count)
             {
-                // A shape is found once its last bed has lifted.
+                // A shape is found once the gem of its last bed is out of the earth.
                 float last = now;
-                GardenShape shape = game.Shapes[game.FoundOrder[_foundAt.Count]];
                 foreach (GardenDig dig in game.Digs)
                 {
                     if (dig.Shape == game.FoundOrder[_foundAt.Count])
@@ -75,13 +76,36 @@ namespace Bloomlings.Playtest.Design
                     }
                 }
 
-                _foundAt.Add(last + (SprigGardenLook.DigSeconds * 0.6f));
-                _ = shape;
+                _foundAt.Add(last + SprigGardenDig.GemOutAt);
             }
 
             if (game.StageCleared && ClearedAt < 0f)
             {
                 ClearedAt = _foundAt.Count > 0 ? LandedAt(_foundAt.Count - 1) : now;
+            }
+        }
+
+        /// <summary>
+        /// The digs' sounds as the page's clock comes to them: the trowel going in (<see cref="SprigGardenDig.HitAt"/>) and a gem
+        /// hopping out (<see cref="SprigGardenDig.GemPopAt"/>), each once; one long past (the page was closed) stays silent.
+        /// </summary>
+        public void Sounds(float now, Action<SoundCue> play)
+        {
+            const float late = 0.25f;
+            for (; _hits < _digAt.Count && now >= _digAt[_hits] + SprigGardenDig.HitAt; _hits++)
+            {
+                if (now < _digAt[_hits] + SprigGardenDig.HitAt + late)
+                {
+                    play(SoundCue.Dig);
+                }
+            }
+
+            for (; _pops < _digAt.Count && now >= _digAt[_pops] + SprigGardenDig.GemPopAt; _pops++)
+            {
+                if (Game.Digs[_pops].Shape >= 0 && now < _digAt[_pops] + SprigGardenDig.GemPopAt + late)
+                {
+                    play(SoundCue.Clear);
+                }
             }
         }
 
@@ -103,6 +127,8 @@ namespace Bloomlings.Playtest.Design
         {
             _digAt.Clear();
             _foundAt.Clear();
+            _hits = 0;
+            _pops = 0;
             StageAt = now;
             ClearedAt = -1f;
             EmptyAt = -1f;
@@ -114,12 +140,12 @@ namespace Bloomlings.Playtest.Design
     /// beds, and under them are shapes, gems, as in Tetris; collect shovels and dig by tapping a bed"): the owner's garden
     /// behind it, the header (the blue info button opening the explainer, the owner's logo, the red round close), the
     /// checkpoints' bar with each garden's reward and the chest, the time left, the "Find:" panel with the garden's shapes
-    /// (each checked once found), the beds in the owner's wooden frame (the owner's soil tiles; a dug bed lifts off with
-    /// crumbs, a gem's block pops in where a shape lies, a found shape glows), and the shovel at the bottom with its count and
+    /// (each checked once found), the beds in the owner's wooden frame (the owner's soil tiles; the trowel digs a tapped one,
+    /// <c>SprigGardenBeds.cs</c>, a gem's block hops out where a shape lies, a found shape glows), and the shovel at the bottom with its count and
     /// its "+" (no bomb and no radar: the owner's word of 2026-12-15). A tap on a bed digs it for one shovel. The garden
     /// done, its card shows the checkpoint's reward and the next garden. Rewards are shown, not credited.
     /// </summary>
-    public static class SprigGardenScreen
+    public static partial class SprigGardenScreen
     {
         /// <summary>The owner's pictures by the painter's names (the Decor folder).</summary>
         public static readonly string Background = PainterBase.DecorPrefix + OwnerPictures.GardenBackgroundFile;
@@ -135,6 +161,7 @@ namespace Bloomlings.Playtest.Design
             SprigGardenSession s = app.Garden;
             SprigGardenGame game = s.Game;
             s.Sync(app.Now);
+            s.Sounds(app.Now, app.Sound.Play);
             p.Mark("ui.minigame.garden");
             Box screen = new Box(0f, 0f, p.Width, p.Height);
             p.Hit(screen, () => { });
@@ -393,101 +420,6 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>
-        /// The beds in the owner's frame: a bed not dug its soil tile (lifting off with crumbs for a moment after its dig), a
-        /// dug one a shade in the soil with a gem's block popping in where a shape lies, a found shape glowing.
-        /// </summary>
-        private static void Board(IPainter p, SprigGardenRegions r, SprigGardenSession s, float now)
-        {
-            SprigGardenGame game = s.Game;
-            DrawFrame(p, r);
-            p.Mark("ui.minigame.garden.bed");
-            float cell = r.Cell;
-            var digOf = new int[game.Width, game.Height];
-            for (int y = 0; y < game.Height; y++)
-            {
-                for (int x = 0; x < game.Width; x++)
-                {
-                    digOf[x, y] = -1;
-                }
-            }
-
-            foreach (GardenDig dig in game.Digs)
-            {
-                digOf[dig.X, dig.Y] = dig.Order;
-            }
-
-            // The dug beds' shades and gems first, the tiles (and those still lifting) over them.
-            for (int y = 0; y < game.Height; y++)
-            {
-                for (int x = 0; x < game.Width; x++)
-                {
-                    int order = digOf[x, y];
-                    if (order < 0 || now < s.DigAt(order))
-                    {
-                        continue;
-                    }
-
-                    Box bed = SprigGardenLook.Cell(r, x, y);
-                    p.FillRound(bed.Inset(cell * 0.06f), cell * 0.16f, C.InkBrown.WithAlpha(0.22f));
-                    int shape = game.ShapeAt(x, y);
-                    int found = shape >= 0 ? IndexOf(game.FoundOrder, shape) : -1;
-                    if (found >= 0 && now - s.FoundAt(found) >= SprigGardenLook.FlightStart(BlockOf(game.Shapes[shape], x, y)))
-                    {
-                        continue;
-                    }
-
-                    if (shape >= 0)
-                    {
-                        float gemSince = now - s.DigAt(order) - (SprigGardenLook.DigSeconds * 0.35f);
-                        float scale = SprigGardenLook.GemPop(gemSince);
-                        if (scale > 0f)
-                        {
-                            int n = IndexOf(game.FoundOrder, shape);
-                            float glow = n >= 0 ? SprigGardenLook.FoundGlow(now - s.FoundAt(n)) : 0f;
-                            Box block = bed.Inset(cell * SprigGardenLook.GemInset);
-                            Gem(p, Box.FromCenter(block.CenterX, block.CenterY, block.Width * scale, block.Height * scale), game.Shapes[shape].Kind, glow);
-                        }
-                    }
-                }
-            }
-
-            for (int y = 0; y < game.Height; y++)
-            {
-                for (int x = 0; x < game.Width; x++)
-                {
-                    int order = digOf[x, y];
-                    Box bed = SprigGardenLook.Cell(r, x, y);
-                    float digSince = order < 0 ? -1f : now - s.DigAt(order);
-                    if (order >= 0 && digSince >= SprigGardenLook.DigSeconds)
-                    {
-                        continue;
-                    }
-
-                    (float scale, float alpha, float rise) = SprigGardenLook.Lift(digSince);
-                    Box tile = bed.Inset(cell * SprigGardenLook.TileInset);
-                    tile = Box.FromCenter(tile.CenterX, tile.CenterY - (rise * cell), tile.Width * scale, tile.Height * scale);
-                    if (alpha < 1f)
-                    {
-                        p.PushAlpha(alpha);
-                    }
-
-                    DrawTile(p, tile);
-
-                    if (alpha < 1f)
-                    {
-                        p.PopAlpha();
-                    }
-
-                    if (order >= 0)
-                    {
-                        Crumbs(p, bed, digSince, cell);
-                    }
-                }
-            }
-
-        }
-
         /// <summary>The owner's wooden frame round the soil (a 9-slice: its corner blocks whole, its bars and soil stretched), else a drawn frame.</summary>
         private static void DrawFrame(IPainter p, SprigGardenRegions r)
         {
@@ -551,19 +483,6 @@ namespace Bloomlings.Playtest.Design
             if (glow > 0f)
             {
                 p.FillRound(box.Inset(-box.Width * 0.06f * glow), r * 1.1f, C.CreamTop.WithAlpha(0.6f * glow));
-            }
-        }
-
-        /// <summary>The crumbs of soil a bed throws when dug.</summary>
-        private static void Crumbs(IPainter p, Box bed, float since, float cell)
-        {
-            for (int i = 0; i < SprigGardenLook.Crumbs; i++)
-            {
-                (float dx, float dy, float size, float alpha) = SprigGardenLook.Crumb(i, since);
-                if (alpha > 0f)
-                {
-                    p.FillCircle(bed.CenterX + (dx * cell), bed.CenterY + (dy * cell), size * cell, C.WoodDark.WithAlpha(alpha));
-                }
             }
         }
 
@@ -727,11 +646,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            if (game.Dig(bx, by))
-            {
-                app.Sound.Play(game.ShapeAt(bx, by) >= 0 ? SoundCue.Clear : SoundCue.Tap);
-            }
-            else if (game.Shovels <= 0)
+            if (!game.Dig(bx, by) && game.Shovels <= 0)
             {
                 s.EmptyAt = app.Now;
                 app.Sound.Play(SoundCue.Refused);

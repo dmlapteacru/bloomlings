@@ -15,8 +15,8 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// Sprig's Garden's page (the owner's mockup of 2026-12-15), engine-free: its layout from the safe area, the beds' boxes
-    /// and taps, the owner's frame's 9-slice numbers, the gems' colours and the moments of its motion (a bed lifting off with
-    /// crumbs of soil, a gem popping in, a found shape glowing).
+    /// and taps, the owner's frame's 9-slice numbers, the gems' colours and the moments of its motion (a found
+    /// shape glowing and flying into its silhouette; the digging is <see cref="SprigGardenDig"/>).
     /// </summary>
     public static class SprigGardenLook
     {
@@ -224,59 +224,8 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- Motion -------------------------------------------------------------------------------------------------------
 
-        /// <summary>A bed's lift-off after it is dug (seconds), a gem's pop, a found shape's glow, the wait before the garden's card.</summary>
-        public const float DigSeconds = 0.34f, GemPopSeconds = 0.3f, FoundSeconds = 0.9f, ClearedDelay = 0.6f;
-
-        /// <summary>
-        /// The dug tile <paramref name="since"/> seconds after its dig: its scale (up a little), alpha (fading out) and rise
-        /// (beds); gone (alpha 0) after <see cref="DigSeconds"/>.
-        /// </summary>
-        public static (float Scale, float Alpha, float Rise) Lift(float since)
-        {
-            if (since < 0f)
-            {
-                return (1f, 1f, 0f);
-            }
-
-            float t = Math.Min(1f, since / DigSeconds);
-            return (1f + (0.18f * t), (1f - t) * (1f - t), 0.25f * t);
-        }
-
-        /// <summary>The crumbs of soil a dug bed throws: how many, and crumb <paramref name="i"/>'s offset from the bed's middle (beds), its size (beds) and alpha <paramref name="since"/> seconds after the dig.</summary>
-        public const int Crumbs = 7;
-
-        public static (float Dx, float Dy, float Size, float Alpha) Crumb(int i, float since)
-        {
-            if (since < 0f || since > DigSeconds * 1.6f)
-            {
-                return (0f, 0f, 0f, 0f);
-            }
-
-            double angle = (-Math.PI / 2.0) + ((i - ((Crumbs - 1) / 2.0)) * 0.42);
-            float speed = 1.4f + (0.25f * (i % 3));
-            float t = since;
-            float dx = (float)Math.Cos(angle) * speed * t;
-            float dy = ((float)Math.Sin(angle) * speed * t) + (4.5f * t * t);
-            float alpha = 1f - (since / (DigSeconds * 1.6f));
-            return (dx, dy, 0.09f + (0.03f * (i % 2)), alpha);
-        }
-
-        /// <summary>A gem's scale <paramref name="since"/> seconds after its bed was dug: from small, a little past full, back to full.</summary>
-        public static float GemPop(float since)
-        {
-            if (since < 0f)
-            {
-                return 0f;
-            }
-
-            if (since >= GemPopSeconds)
-            {
-                return 1f;
-            }
-
-            float t = since / GemPopSeconds;
-            return 0.55f + (0.45f * t) + (0.16f * (float)Math.Sin(Math.PI * t));
-        }
+        /// <summary>A found shape's glow (seconds) and the wait before the garden's card; a bed's digging is <see cref="SprigGardenDig"/>.</summary>
+        public const float FoundSeconds = 0.9f, ClearedDelay = 0.6f;
 
         // ---- The find's flight (the owner's word of 2026-12-16: "after the find, the shape flies out of the beds and plops into
         // its place in the find section") -------------------------------------------------------------------------------------
