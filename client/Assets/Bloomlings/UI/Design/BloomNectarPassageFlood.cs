@@ -40,13 +40,13 @@ namespace Bloomlings.Client.UI.Design
                 return;
             }
 
-            float last = Pow(Clamp((t - spill) / NectarMoments.SpillFor), Early), tears = Span(t, s.At.Stop - 0.01f, 0.18f);
+            float last = Pow(Clamp((t - spill) / NectarMoments.SpillFor), Early), tears = Span(t, s.At.Stop - 0.01f, 0.18f), comes = Span(t, spill, 0.03f);
             for (int row = 0; row < Rows; row++)
             {
                 float along = last * row / (Rows - 1), left = spill + (NectarMoments.SpillFor * Pow(along, 1f / Early));
                 Along[row] = 1f - along;
                 // Once the jar gives no more its tail is a film so thin that it is gone but for the drops.
-                float film = 1f - (tears * Smooth(Clamp((along - 1f + (0.50f * tears)) / 0.42f)));
+                float film = comes - (tears * Smooth(Clamp((along - 1f + (0.50f * tears)) / 0.42f)));
                 (float x, float y, float acrossX, float acrossY) = Neck(s, left);
                 for (int lane = 0; lane < Lanes; lane++)
                 {
@@ -255,7 +255,7 @@ namespace Bloomlings.Client.UI.Design
 
         private static readonly int[] RowOfThree = { 0, 1, 2 }, RowOfFour = { 0, 4, 3, 1 }, RowOfFive = { 0, 3, 2, 4, 1 };
 
-        private static readonly float[] FarX = { 0.112f, 0.888f, 0.39f, 0.125f, 0.875f, 0.52f }, FarY = { -30f, 150f, 0.60f, 0.50f, 0.52f, 0.88f }, FarSize = { 0.80f, 0.74f, 0.70f, 0.84f, 0.88f, 0.62f }, FarTurn = { 20f, -30f, 10f, 60f, -14f, 40f }, FarSpin = { 18f, -16f, 14f, -15f, 16f, -14f };
+        private static readonly float[] FarX = { 0.112f, 0.888f, 0.42f, 0.125f, 0.875f, 0.52f }, FarY = { -30f, 150f, 0.57f, 0.50f, 0.52f, 0.88f }, FarSize = { 0.80f, 0.74f, 0.70f, 0.84f, 0.88f, 0.62f }, FarTurn = { 20f, -30f, 10f, 60f, -14f, 40f }, FarSpin = { 18f, -16f, 14f, -15f, 16f, -14f };
 
         /// <summary>The side of a floating ingredient's picture (reference units) at its size 1.</summary>
         private const float FruitSize = 236f;

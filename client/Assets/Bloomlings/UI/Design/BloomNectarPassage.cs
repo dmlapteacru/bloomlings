@@ -356,7 +356,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Ingredient <paramref name="tile"/> of the next recipe's tray hopping in, a little before the surface has left it: its scale (0 before), from <see cref="TileFrom"/> on.</summary>
         public static float Tile(NectarPassageScene scene, float t, int tile)
         {
-            float u = Span(t, scene.TrayPassedAt - 0.055f + (0.022f * tile), TileFor);
+            float u = Span(t, scene.TrayPassedAt - 0.055f + (0.014f * tile), TileFor);
             return u <= 0f ? 0f : Mix(TileFrom, 1f, Back(u, 2.4f));
         }
 
@@ -453,7 +453,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float a = (k * Pi * 2f / LandingStars) + 0.5f, size = 1.25f * Sin(Pi * f);
-            return new NectarPose(scene.SpotX + (Cos(a) * Mix(56f, 150f, Out3(f))), scene.BarY + (Sin(a) * Mix(50f, 128f, Out3(f))), size, size, 70f * f);
+            return new NectarPose(scene.SpotX + (Cos(a) * Mix(56f, 124f, Out3(f))), scene.BarY + (Sin(a) * Mix(50f, 92f, Out3(f))), size, size, 70f * f);
         }
 
         // ---- The next checkpoint's answer, as the sign goes under -------------------------------------------------------------------

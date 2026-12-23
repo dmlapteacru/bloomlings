@@ -68,7 +68,7 @@ namespace Bloomlings.Playtest.Preview
             MixAt(app, secret);
             ToPassage(app, p, 0f);
 
-            int frames = (int)Math.Round((BloomNectarPassage.Seconds + 0.4f) * 60f);
+            int frames = (int)Math.Round((s.Moments.Ends + 0.4f) * 60f);
             var took = new (double Ms, float At)[frames];
             for (int i = 0; i < frames; i++)
             {
@@ -87,8 +87,8 @@ namespace Bloomlings.Playtest.Preview
                 + string.Join(", ", took.OrderByDescending(t => t.Ms).Take(5).Select(t => t.At.ToString("0.00", CultureInfo.InvariantCulture) + " s " + N(t.Ms) + " ms")));
             foreach ((string part, float from, float to) in new[]
             {
-                ("the page at rest", 0f, BloomNectarPassage.HoldEnds), ("the jar, the reward and the pour", BloomNectarPassage.HoldEnds, BloomNectarPassage.RiseAt), ("the flood rising", BloomNectarPassage.RiseAt, BloomNectarPassage.SignUpAt),
-                ("the sign", BloomNectarPassage.SignUpAt, BloomNectarPassage.DrainAt), ("the nectar running out", BloomNectarPassage.DrainAt, BloomNectarPassage.EmptyAt), ("the page again", BloomNectarPassage.EmptyAt, 9f),
+                ("the reward", 0f, s.Moments.Landed), ("the jar and the pour", s.Moments.Landed, s.Moments.Rise), ("the flood rising", s.Moments.Rise, s.Moments.SignUp),
+                ("the sign", s.Moments.SignUp, s.Moments.Drain), ("the nectar running out", s.Moments.Drain, s.Moments.Empty), ("the page again", s.Moments.Empty, 9f),
             })
             {
                 double[] ms = took.Where(t => t.At >= from && t.At < to).Select(t => t.Ms).OrderBy(v => v).ToArray();

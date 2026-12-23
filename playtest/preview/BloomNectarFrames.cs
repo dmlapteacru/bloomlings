@@ -449,7 +449,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(heard.Count == 4 && closed.Game.Stage == 1, "nothing late");
 
                 // Closed while the solving mix still turned over, and back under the sign: the checkpoint is reached all the same.
+                s.Game.AddDrops(7);
+                int drops = s.Game.Drops;
                 s.Restart(app.Now);
+                Expect(s.Game.Drops == drops && s.Game.Stage == 0, "Play again keeps the drops left");
                 Run(app, p, 0.5f);
                 MixAt(app, s.Game.SecretRecipe);
                 Step(app, p, 0.1f);
