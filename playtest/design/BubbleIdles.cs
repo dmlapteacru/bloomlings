@@ -111,7 +111,7 @@ namespace Bloomlings.Playtest.Design
             float bright = BubbleIdle.Brightness(light, u);
             if (light.Kind == BubbleLightKind.Glint)
             {
-                int index = rig?.IndexOf(light.Part) ?? -1;
+                int index = rig == null || light.Part == null ? -1 : rig.IndexOf(light.Part);
                 if (index >= 0)
                 {
                     Glint(p, act, rig!, box, rig!.Parts[index], light.With, u, t);
