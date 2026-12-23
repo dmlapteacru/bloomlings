@@ -486,7 +486,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   samples a second, the actions found and brought to the Home Pose, a lossless processed take, reports in
   `tools/home-team/reports/` and side-by-side previews; `tools/home-team/README.md`) and `HomeTeamTakeData.cs` (keyed by the key colour's
   share of a pixel, the half-clear edge in the figure's own colours: no dark outline, the owner's word of 2026-12-17); preview frames 560–570,
-  `--team-motion`; `HomeTeamTests`. Unity keeps the stock heroes until it is ported.
+  `--team-motion`; `HomeTeamTests`. Since the owner's word of 2026-12-22 ("I want to compare the 3D model beside the one we have
+  now, and their animations; put it on Home as the fifth") a fifth hero "Sprig 3D" stands beside the video Sprig: the owner's FBX
+  (`tools/home-team/model3d/`, its README) rendered offline to `playtest/herovideo/team-sprig-3d-*.webp` in the takes' format
+  (`HomeTeamModelData.cs`; no model at runtime), added and removed in "My Glade" as the others, its card with a third button, Wave
+  (`TeamSkin.WaveKey`, `HeroVideoAction.Wave`); five stand in two rows (`HomeTeamLineup`), an older saved team gets it switched on;
+  a comparison until the owner decides, preview frames 555–557. Live 3D heroes wait for the full move to Unity (the owner, 2026-12-22: "not now"). Unity keeps the stock heroes until it is ported.
 - The profile page (spec 005 FR-037, the owner, 2026-10-05; after the reference game's): Home's avatar opens it (no
   bottom menu), and its "Edit profile" card picks the avatar, frame, badge and name. The owner's 14 avatar pictures are
   opaque 384 px JPEG in `client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/` (`AvatarCatalog`: four free, ten for

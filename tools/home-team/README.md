@@ -18,6 +18,7 @@ pictures. The rule they follow is `product/design/Bloomlings-home-heroes-and-ani
   blue and red (the owner's word of 2026-12-17: "the same buttons as save, only other colours"):
   `python3 -I tools/home-team/pill_colours.py <Decor>/ui9-pill-green.png <Decor>/ui9-pill-blue.png <Decor>/ui9-pill-red.png`.
 - `takes.json`: where each take is cut (frame numbers of the source video, from 1), its key colour and scale.
+- `model3d/`: the owner's 3D model of Sprig (2026-12-22), Home's fifth hero for his comparison; its own README.
 
 Import (needs ffmpeg and the heroanim tool's `pngjs`: `npm install` in `tools/heroanim`):
 

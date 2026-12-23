@@ -264,7 +264,7 @@ namespace Bloomlings.Playtest.Design
             {
                 TeamPlace place = farToNear[i];
                 Box box = place.Box;
-                Box part = HomeScreen.Clear(Kit.Touch(p, new Box(box.Left + (box.Width * 0.08f), box.Top + (box.Height * 0.04f), box.Right - (box.Width * 0.08f), box.Bottom)), covered);
+                Box part = HomeScreen.Clear(Kit.Touch(p, new Box(box.Left + (box.Width * 0.08f), box.Top + (box.Height * 0.04f), box.Right - (box.Width * 0.08f), box.Bottom)), covered, min);
                 if (part.Width < min || part.Height < min)
                 {
                     continue;
@@ -305,8 +305,8 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The tapped hero's card over its head, its tail toward the hero, popping in, in the look chosen
-        /// (<see cref="CardLook"/>, <see cref="ButtonLook"/>): its name, its Special and its Joy (each plays once from the pose;
-        /// a busy hero takes none); a tap anywhere else closes it.
+        /// (<see cref="CardLook"/>, <see cref="ButtonLook"/>): its name, its Special and its Joy, and its Wave where its take has
+        /// one (each plays once from the pose; a busy hero takes none); a tap anywhere else closes it.
         /// </summary>
         public static void HeroCard(IPainter p, ReferenceHomeRegions r, DesignApp app)
         {
@@ -329,7 +329,8 @@ namespace Bloomlings.Playtest.Design
             float buttonH = Math.Max(p.U(DesignTokens.Size.TouchMin), p.U(64f));
             float rowH = buttons == 2 ? buttonH * 2.3f : buttonH;
             float titleH = p.U(60f);
-            float width = Math.Min(r.Safe.Width * 0.86f, p.U(buttons == 2 ? 600f : 640f));
+            bool waves = skin.WaveKey != null;
+            float width = Math.Min(r.Safe.Width * (waves ? 0.94f : 0.86f), p.U((buttons == 2 ? 600f : 640f) * (waves ? 1.42f : 1f)));
             float height = (pad * 2f) + titleH + rowH + gap;
             float tailX = Math.Clamp(place.X, r.Safe.Left + (width * 0.2f), r.Safe.Right - (width * 0.2f));
             float left = Math.Clamp(place.X - (width / 2f), r.Safe.Left, r.Safe.Right - width);
@@ -343,12 +344,15 @@ namespace Bloomlings.Playtest.Design
             TextLook? title = look == 3 ? new TextLook(Rgba.White, info.Pale, info.Color.Darken(0.45f), 0.12f, 0.06f, 0.25f) : null;
             p.Text(PlaytestText.T(info.NameKey), card.CenterX, y + (titleH / 2f), T.Title, ink, card.Width - (pad * 2f), Fit(p, T.Title, 40f * k), title);
             y += titleH + gap;
-            float half = (card.Width - (pad * 2f) - gap) / 2f;
+            int count = waves ? 3 : 2;
+            float half = (card.Width - (pad * 2f) - (gap * (count - 1))) / count;
             var special = new Box(card.Left + pad, y, card.Left + pad + half, y + rowH);
-            var joy = new Box(special.Right + gap, y, card.Right - pad, y + rowH);
+            var joy = new Box(special.Right + gap, y, special.Right + gap + half, y + rowH);
+            var wave = new Box(joy.Right + gap, y, joy.Right + gap + half, y + rowH);
             Action? doSpecial = busy ? null : () => Act(app, hero, HeroVideoAction.Special);
             Action? doJoy = busy ? null : () => Act(app, hero, HeroVideoAction.Joy);
-            string specialText = PlaytestText.T(skin.SpecialKey), joyText = PlaytestText.T("team.act.joy");
+            Action? doWave = busy ? null : () => Act(app, hero, HeroVideoAction.Wave);
+            string specialText = PlaytestText.T(skin.SpecialKey), joyText = PlaytestText.T("team.act.joy"), waveText = waves ? PlaytestText.T(skin.WaveKey!) : string.Empty;
             switch (buttons)
             {
                 case 1:
@@ -367,6 +371,22 @@ namespace Bloomlings.Playtest.Design
                     Pill(p, special, specialText, doSpecial, SkinSlices.PillBlue, T.ButtonSecondary);
                     Pill(p, joy, joyText, doJoy, SkinSlices.PillBlue, T.ButtonSecondary);
                     break;
+            }
+
+            if (waves)
+            {
+                switch (buttons)
+                {
+                    case 2:
+                        ActionTile(p, wave, waveText, doWave, player?.Look, HeroVideoAction.Wave, k);
+                        break;
+                    case 3:
+                        Kit.SecondaryButton(p, wave, waveText, doWave, style: T.ButtonSecondary);
+                        break;
+                    default:
+                        Pill(p, wave, waveText, doWave, SkinSlices.PillBlue, T.ButtonSecondary);
+                        break;
+                }
             }
 
             p.PopTransform();
@@ -596,16 +616,17 @@ namespace Bloomlings.Playtest.Design
                 p.StrokeCircle(badge.CenterX, badge.CenterY, rr - (3f * k), 5f * k, selected ? Rgba.FromHex("#FFE863") : Rgba.FromHex("#F9EDCA"));
                 if (!on && p.HasSprite(GameNavigationDesign.Plus))
                 {
-                    p.Sprite(GameNavigationDesign.Plus, Box.FromCenter(badge.CenterX + (40f * k), badge.CenterY + (38f * k), 54f * k, 54f * k));
+                    p.Sprite(GameNavigationDesign.Plus, Box.FromCenter(badge.CenterX + (rr * 0.71f), badge.CenterY + (rr * 0.68f), rr * 0.96f, rr * 0.96f));
                 }
 
                 if (selected)
                 {
                     p.FillPolygon(new[] { badge.CenterX - (15f * k), badge.Bottom + (1f * k), badge.CenterX + (15f * k), badge.Bottom + (1f * k), badge.CenterX, badge.Bottom + (17f * k) }, 3, Rgba.FromHex("#FFF7C2"));
-                    Star(p, badge.CenterX - (46f * k), badge.CenterY - (45f * k), 15f * k);
+                    Star(p, badge.CenterX - (rr * 0.71f), badge.CenterY - (rr * 0.69f), 15f * k);
                 }
 
-                p.Hit(Box.FromCenter(g.Badges[i].CenterX, g.Badges[i].CenterY, 138f * k, 150f * k), () => Choose(app, hero));
+                float apart = g.Badges.Count > 1 ? g.Badges[1].CenterX - g.Badges[0].CenterX : 150f * k;
+                p.Hit(Box.FromCenter(g.Badges[i].CenterX, g.Badges[i].CenterY, Math.Min(138f * k, apart - (4f * k)), 150f * k), () => Choose(app, hero));
             }
         }
 

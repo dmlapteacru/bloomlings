@@ -19,6 +19,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The hero's joy (03 Joy), picked by the player, and played once on the win screen.</summary>
         Joy,
+
+        /// <summary>A wave: the 3D-model Sprig's extra clip (the owner's comparison of 2026-12-22), picked by the player.</summary>
+        Wave,
     }
 
     /// <summary>

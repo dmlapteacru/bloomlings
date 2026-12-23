@@ -13,12 +13,56 @@ namespace Bloomlings.Client.Tests
     /// </summary>
     public class HomeTeamTests
     {
+        /// <summary>The mockup's four: the team without the fifth, the owner's 3D model of Sprig (2026-12-22).</summary>
+        private static HomeTeam Four()
+        {
+            HomeTeam team = HomeTeam.Default();
+            team.Set(4, false);
+            return team;
+        }
+
+        [Test]
+        public void TheFifth_ComesToAnOlderTeam_AndStandsBesideTheVideoSprig()
+        {
+            HomeTeam old = HomeTeam.Parse("on=1011;skin=2,0,1,0;order=2103");
+            Assert.That(old.Active, Is.EqualTo(new[] { 0, 2, 3, 4 }), "an older line keeps its heroes and gets the fifth");
+            Assert.That(old.SkinOf(0) == 2 && old.SkinOf(2) == 1 && old.SkinOf(4) == 0 && old.PlaceOf(2) == 0 && old.PlaceOf(4) == 4, Is.True);
+            Assert.That(HomeTeam.Parse(old.Format()), Is.EqualTo(old));
+            HomeTeam gone = HomeTeam.Default();
+            gone.Set(4, false);
+            Assert.That(HomeTeam.Parse(gone.Format()).IsOn(4), Is.False, "taken off, it stays off");
+
+            foreach (bool edit in new[] { false, true })
+            {
+                IReadOnlyList<TeamSpot> five = HomeTeamLineup.Spots(HomeTeam.Default(), edit);
+                Assert.That(five.Select(s => s.Hero), Is.EqualTo(new[] { 0, 1, 2, 3, 4 }));
+                Assert.That(five[4].Y == five[0].Y && five[4].Height == five[0].Height && five[4].X > five[0].X, Is.True, "side by side, the same size");
+                Assert.That(five.Skip(1).Take(3).All(s => s.Y < five[0].Y), Is.True, "the others behind");
+            }
+
+            HomeTeam pair = HomeTeam.Default();
+            pair.Set(1, false);
+            IReadOnlyList<TeamSpot> without = HomeTeamLineup.Spots(pair, false);
+            Assert.That(without.Select(s => s.Hero), Is.EqualTo(new[] { 0, 2, 3, 4 }));
+            Assert.That(without[0].Y == without[3].Y && without[0].Height == without[3].Height, Is.True, "with Bloom gone the two stay side by side");
+            pair.Set(2, false);
+            pair.Set(3, false);
+            Assert.That(HomeTeamLineup.Spots(pair, false).Select(s => s.Hero), Is.EqualTo(new[] { 0, 4 }), "the two Sprigs alone: the video one at the left");
+            HomeTeam swapped = HomeTeam.Default();
+            swapped.Swap(0, 4);
+            Assert.That(HomeTeamLineup.Spots(swapped, false).Select(s => s.Hero), Is.EqualTo(new[] { 4, 1, 2, 3, 0 }));
+
+            HeroVideoLook model = HomeTeamTakes.Find("team-sprig-3d")!;
+            Assert.That(model.Actions, Is.EqualTo(new[] { HeroVideoAction.Special, HeroVideoAction.Joy, HeroVideoAction.Wave }));
+            Assert.That(HomeTeamCatalog.Heroes[4].Skins.Single().WaveKey, Is.Not.Null, "its card offers the wave");
+        }
+
         [Test]
         public void TheTeam_StartsWithEveryone_AndKeepsItsLine()
         {
             HomeTeam team = HomeTeam.Default();
-            Assert.That(team.Active, Is.EqualTo(new[] { 0, 1, 2, 3 }));
-            Assert.That(team.Format(), Is.EqualTo("on=1111;skin=0,0,0,0;order=0123"));
+            Assert.That(team.Active, Is.EqualTo(new[] { 0, 1, 2, 3, 4 }));
+            Assert.That(team.Format(), Is.EqualTo("on=11111;skin=0,0,0,0,0;order=01234"));
             Assert.That(HomeTeam.Parse("on=1111;skin=0,0,0,0"), Is.EqualTo(team), "an older line keeps the mockup's places");
             Assert.That(HomeTeam.Parse("on=1111;skin=0,0,0,0;order=0113"), Is.EqualTo(HomeTeam.Default()), "places are a permutation");
             Assert.That(team.Set(1, false), Is.True);
@@ -35,7 +79,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheLastHero_StaysOnHome()
         {
-            HomeTeam team = HomeTeam.Default();
+            HomeTeam team = Four();
             Assert.That(team.Set(0, false) && team.Set(1, false) && team.Set(2, false), Is.True);
             Assert.That(team.Set(3, false), Is.False);
             Assert.That(team.Active, Is.EqualTo(new[] { 3 }));
@@ -44,7 +88,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheLineup_FollowsTheMockupsSchemes()
         {
-            HomeTeam team = HomeTeam.Default();
+            HomeTeam team = Four();
             foreach (bool edit in new[] { false, true })
             {
                 IReadOnlyList<TeamSpot> four = HomeTeamLineup.Spots(team, edit);
@@ -53,14 +97,14 @@ namespace Bloomlings.Client.Tests
                 Assert.That(four[2].X > four[0].X && four[3].X < four[0].X, Is.True);
             }
 
-            HomeTeam three = HomeTeam.Default();
+            HomeTeam three = Four();
             three.Set(1, false);
             Assert.That(HomeTeamLineup.Spots(three, false).Select(s => s.Hero), Is.EqualTo(new[] { 0, 3, 2 }), "the triangle keeps Drop at the left, as the mockup's");
-            HomeTeam two = HomeTeam.Default();
+            HomeTeam two = Four();
             two.Set(0, false);
             two.Set(1, false);
             Assert.That(HomeTeamLineup.Spots(two, false).Select(s => s.Hero), Is.EqualTo(new[] { 3, 2 }), "Drop before Twig");
-            HomeTeam solo = HomeTeam.Default();
+            HomeTeam solo = Four();
             solo.Set(0, false);
             solo.Set(1, false);
             solo.Set(2, false);
@@ -70,7 +114,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void ASwap_ExchangesTwoHeroesPlaces_OnEveryScheme()
         {
-            HomeTeam team = HomeTeam.Default();
+            HomeTeam team = Four();
             team.Swap(0, 2);
             Assert.That(team.PlaceOf(2), Is.EqualTo(0));
             Assert.That(HomeTeamLineup.Spots(team, false).Select(s => s.Hero), Is.EqualTo(new[] { 2, 1, 0, 3 }), "Twig in front, Sprig at the right");
@@ -118,7 +162,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheEditor_WorksOnACopy_UntilDone()
         {
-            HomeTeam saved = HomeTeam.Default();
+            HomeTeam saved = Four();
             var editor = new HomeTeamEditor(saved);
             editor.Open(2);
             Assert.That(editor.Selected, Is.EqualTo(2));
@@ -145,10 +189,10 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void EveryHero_HasItsTake_WithThePoseAndTheThreeActions()
         {
-            Assert.That(HomeTeamCatalog.Heroes.Select(h => h.Family), Is.EqualTo(new[] { Core.Variants.Family.Sprig, Core.Variants.Family.Bloom, Core.Variants.Family.Twig, Core.Variants.Family.Drop }));
+            Assert.That(HomeTeamCatalog.Heroes.Select(h => h.Family), Is.EqualTo(new[] { Core.Variants.Family.Sprig, Core.Variants.Family.Bloom, Core.Variants.Family.Twig, Core.Variants.Family.Drop, Core.Variants.Family.Sprig }));
             string frames = Path.Combine(Application.dataPath, "..", "..", "playtest", "herovideo");
-            Assert.That(HomeTeamCatalog.Heroes.Select(h => h.Skins.Count), Is.EqualTo(new[] { 5, 6, 4, 4 }),
-                "each hero's everyday skin, its Valentine's and its Easter's (2026-12-17), then the takes of 2026-12-18");
+            Assert.That(HomeTeamCatalog.Heroes.Select(h => h.Skins.Count), Is.EqualTo(new[] { 5, 6, 4, 4, 1 }),
+                "each hero's everyday skin, its Valentine's and its Easter's (2026-12-17), then the takes of 2026-12-18; the 3D model has the one");
             foreach (TeamHero hero in HomeTeamCatalog.Heroes)
             {
                 Assert.That(hero.Skins.Select(s => s.Take).Distinct().Count(), Is.EqualTo(hero.Skins.Count), "a take a skin");
@@ -158,7 +202,7 @@ namespace Bloomlings.Client.Tests
                     Assert.That(look, Is.Not.Null, skin.Take);
                     Assert.That(look.Family, Is.EqualTo(hero.Family));
                     Assert.That(look.Pose.HasValue, Is.True, "the Home Pose");
-                    Assert.That(look.Actions, Is.EqualTo(new[] { HeroVideoAction.Special, HeroVideoAction.Joy }), "Special and Joy to pick, in the take's order");
+                    Assert.That(look.Actions, Is.EqualTo(skin.WaveKey == null ? new[] { HeroVideoAction.Special, HeroVideoAction.Joy } : new[] { HeroVideoAction.Special, HeroVideoAction.Joy, HeroVideoAction.Wave }), "Special and Joy to pick, in the take's order");
                     Assert.That(look.Clip(HeroVideoAction.Idle).Frames.Count, Is.GreaterThan(look.Fps / 4), "an idle (Twig at the beach only blinks, 0.3 s)");
                     foreach (HeroVideoFrame frame in look.AllFrames().Append(look.Pose!.Value))
                     {
@@ -190,7 +234,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheWin_TakesAHeroOfTheTeam_NeverThreeRunning()
         {
-            HomeTeam team = HomeTeam.Default();
+            HomeTeam team = Four();
             team.Set(1, false);
             var recent = new List<int>();
             for (int level = 1; level <= 300; level++)
@@ -205,7 +249,7 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(new[] { 0, 2, 3 }.All(h => recent.Count(x => x == h) > 60), Is.True, "the same release about as often");
-            HomeTeam solo = HomeTeam.Default();
+            HomeTeam solo = Four();
             solo.Set(0, false);
             solo.Set(1, false);
             solo.Set(2, false);
