@@ -146,6 +146,7 @@ namespace Bloomlings.Playtest.Design
             Tuned = false;
             StageAt = now;
             ReachedAt = -1f;
+            Chest.Reset();
         }
 
         /// <summary>A round that starts at table <paramref name="stage"/> (from 0) of the game's or of <paramref name="stages"/>, for the review tools.</summary>
@@ -195,6 +196,9 @@ namespace Bloomlings.Playtest.Design
         private const string TwigSlingFile = "decor/" + OwnerPictures.TwigSlingData;
 
         private bool _cleared;
+
+        /// <summary>The last chest's opening (the owner's word of 2026-12-23, "the same chest everywhere"): it begins once the last table's card would be up.</summary>
+        public ChestEnd Chest { get; } = new ChestEnd(ChestPlan.Slingshot);
 
         /// <summary>
         /// Whether the cleared table's card is up: a moment after the last thing went or broke on the ground. Once up it stays: what lands
@@ -263,6 +267,20 @@ namespace Bloomlings.Playtest.Design
             p.Hit(screen, () => { });
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             SlingshotRegions r = SlingshotPhysicsLook.Page(safe, p.U(1f));
+            if (game.Stage + 1 >= game.StageCount)
+            {
+                ChestOpeningView.Warm(p, s.Chest.Plan);
+                if (s.Cleared())
+                {
+                    s.Chest.Start(app.Now);
+                }
+
+                if (s.Chest.Runs(app.Now))
+                {
+                    LastChest(p, app, screen, safe, r, s);
+                    return;
+                }
+            }
 
             SlingshotPhysicsArt.Garden(p, r, p.Width, p.Height);
             Header(p, app, r);
@@ -306,11 +324,37 @@ namespace Bloomlings.Playtest.Design
             }
 
             Sounds(app, s);
+        }
 
-            if (!s.PassageDue && s.Cleared())
+        /// <summary>The near edge of the earth the table stands on: where the last chest lands, before the table's foot.</summary>
+        private static float BeforeTable(SlingshotRegions r)
+        {
+            (_, _, float middle, _, float half) = SlingshotPhysicsLook.Ground(r);
+            return middle + half;
+        }
+
+        /// <summary>
+        /// The page once the last table is cleared (<see cref="ChestOpening"/>): Twig and his acorns drop away, the chest leaps down onto the
+        /// grass before the empty table, waits for a tap and opens; no shots until "Play again".
+        /// </summary>
+        private static void LastChest(IPainter p, DesignApp app, Box screen, Box safe, SlingshotRegions r, SlingshotPhysicsSession s)
+        {
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, screen, safe, r.Bar, ChestOpening.SignPlace(r.Timer, p.U(1f)), (pp, _) => SlingshotPhysicsArt.Garden(pp, r, pp.Width, pp.Height), BeforeTable(r));
+            Scene(p, r, s);
+            Debris(p, r, s.Game);
+            if (ChestOpeningView.PushDrop(p, show, new Box(screen.Left, r.Sling.Top, screen.Right, screen.Bottom), 0f, 0f))
             {
-                SlingshotScreen.ClearedCard(p, s.Checkpoints.Next(game.Stage).Reward, last: true, () => s.Restart(app.Now), table: true);
+                Sling(p, r, s, app.Now);
+                AcornPile(p, r, s.Game.Acorns);
+                ChestOpeningView.PopDrop(p);
             }
+
+            Sounds(app, s);
+            ChestOpeningView.Taps(p, app, s.Chest, screen);
+            Header(p, app, r);
+            Progress(p, r, s, app.Now);
+            ChestOpeningView.Dim(p, show);
+            ChestOpeningView.Draw(p, show, s.Chest.Rewards(s.Checkpoints.All[s.Checkpoints.Count - 1].Reward), () => s.Restart(app.Now));
         }
 
         /// <summary>
@@ -388,6 +432,11 @@ namespace Bloomlings.Playtest.Design
             float u = p.U(1f);
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             SlingshotRegions r = SlingshotPhysicsLook.Page(safe, u);
+            if (s.Chest.Runs(app.Now))
+            {
+                return ChestOpeningView.Guide(p, s.Chest.Plan, DrawLogo, r.Title, r.Bar, ChestOpening.SignPlace(r.Timer, u), BeforeTable(r));
+            }
+
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Title };
 
             // 1. The bar: lit whole, its caption at the right under the row under it (the test button's), a short arrow up onto
@@ -501,7 +550,7 @@ namespace Bloomlings.Playtest.Design
 
             int placed = Math.Max(1, game.Current.Pieces.Count);
             float table = game.StageCleared ? 1f : Math.Max(0f, Math.Min(1f, 1f - (game.Items.Count / (float)placed)));
-            var state = new ProgressBarState
+            ProgressBarState state = s.Chest.OnBar(new ProgressBarState
             {
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
@@ -510,9 +559,9 @@ namespace Bloomlings.Playtest.Design
                 Progress = s.PassageDue ? Math.Min(s.Fill.Shown(game.Stage + table, now), game.Stage + 0.999f) : s.Fill.Shown(game.Stage + table, now),
                 Offset = bar.Offset(game.Stage, now - s.StageAt),
                 SinceReached = game.StageCleared && !s.PassageDue ? s.Fill.SinceReached(game.Stage + 1, now) : -1f,
-            };
+            }, now);
             p.Mark("ui.minigame.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.progress", (pp, k, box) => Checkpoint(pp, bar.All[k], box, k < state.Reached));
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.progress", (pp, k, box) => Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest));
         }
 
         /// <summary>The tables cleared, as the stages popup counts them (<see cref="MiniGameStagesCard"/>).</summary>
@@ -531,12 +580,20 @@ namespace Bloomlings.Playtest.Design
         /// (the owner's <c>Album/chest.png</c>, the coin while it is missing), and until it is reached its count over its foot
         /// (the owner's word of 2026-12-15, "numbers by the boosters and the coins, ×1, as we do in the game": "×1" a booster,
         /// the coins' amount, a Coin Rush's minutes; none on the chest); <see cref="ProgressBars"/> adds the check once it is
-        /// reached.
+        /// reached. A game whose last chest opens at its end (<paramref name="end"/>) has that chest there instead of the album's.
         /// </summary>
-        internal static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached)
+        internal static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached, ChestEnd? end = null)
         {
             p.Mark(checkpoint.Chest ? "ui.minigame.chest" : "ui.minigame.checkpoint");
-            if (checkpoint.Chest)
+            if (checkpoint.Chest && end != null)
+            {
+                // The game's own chest, shut: the one its opening opens (ChestOpening); once that runs the bar's place is the show's.
+                if (!end.Runs(p.Now))
+                {
+                    ChestOpeningView.Rest(p, end.Plan.Rig, box);
+                }
+            }
+            else if (checkpoint.Chest)
             {
                 if (!Kit.OwnerPicture(p, PainterBase.AlbumPrefix + Bloomlings.Client.Meta.Album.AlbumCatalog.ChestPicture, box))
                 {
@@ -556,11 +613,13 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>A reward's count on its icon: "×1" a booster's charges, the coins' amount, a Coin Rush's minutes ("60m").</summary>
-        internal static string CountText(SlingshotStage reward) => reward.Reward switch
+        internal static string CountText(SlingshotStage reward) => CountText(reward.Reward, reward.Amount);
+
+        internal static string CountText(SlingshotRewardKind kind, int amount) => kind switch
         {
-            SlingshotRewardKind.Booster => PlaytestText.F("offer.times", reward.Amount),
-            SlingshotRewardKind.CoinRush => PlaytestText.F("minigame.slingshot_physics.rush_count", reward.Amount),
-            _ => PlaytestText.F("minigame.reward.coins", reward.Amount),
+            SlingshotRewardKind.Booster => PlaytestText.F("offer.times", amount),
+            SlingshotRewardKind.CoinRush => PlaytestText.F("minigame.slingshot_physics.rush_count", amount),
+            _ => PlaytestText.F("minigame.reward.coins", amount),
         };
 
         /// <summary>A count over the foot of an icon in <paramref name="box"/>: the game's counts, white Lilita One letters in a dark brown outline.</summary>

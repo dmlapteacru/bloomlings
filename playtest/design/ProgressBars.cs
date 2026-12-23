@@ -37,6 +37,7 @@ namespace Bloomlings.Playtest.Design
             float end = track != null
                 ? parts.X(track.Fill(state.Progress, state.Offset))
                 : parts.Well.Left + (parts.Well.Width * Math.Max(0f, Math.Min(1f, state.Progress)));
+            end += (parts.Well.Right - end) * Math.Max(0f, Math.Min(1f, state.Past));
             ChannelAndFill(p, parts.Channel, end, state.Tint, key);
             if (state.Label == ProgressLabel.OnBar && !string.IsNullOrEmpty(state.Text))
             {

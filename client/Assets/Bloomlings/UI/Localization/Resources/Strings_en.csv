@@ -651,6 +651,8 @@ minigame.reward.booster,× {0}
 minigame.reward.coin_rush,Coin Rush {0} min
 minigame.reward.chest,{0} + boosters
 minigame.prototype_note,"Prototype: rewards are shown, not credited"
+minigame.tap_open,Tap to open
+minigame.explain.chest,"Every *stage* done:|the ^chest^ is yours"
 minigame.slingshot_physics.title,Twig's Slingshot+
 minigame.slingshot_physics.combo,Combo ×{0}!
 minigame.slingshot_physics.acorns,{0}
@@ -659,9 +661,8 @@ minigame.garden.bubble,Garden
 minigame.garden.find,Find:
 minigame.garden.count,{0}
 minigame.garden.empty,"No shovels left: win levels to get more"
-minigame.garden.cleared,Garden cleared!
+minigame.garden.number,Garden {0}
 minigame.garden.all_done,All gardens done!
-minigame.garden.next,Next garden
 minigame.next_reward,Next reward
 minigame.garden.explain.find,"Dig up these *shapes*|for ^rewards^"
 minigame.garden.explain.dig,"Tap a *bed* to dig it:|one ^shovel^ each"
@@ -693,9 +694,7 @@ minigame.droplet.explain.points,"Fill the bar with *points*|for ^rewards^"
 minigame.droplet.explain.drop,"Tap a *drop*: it bounces down|the leaves, one ^drop^ each"
 minigame.droplet.explain.pots,"Each *pot* gives its points:|^50^ in the middle"
 minigame.slingshot_physics.rush_count,{0}m
-minigame.slingshot_physics.cleared,Table cleared!
 minigame.slingshot_physics.all_done,All tables cleared!
-minigame.slingshot_physics.next,Next table
 minigame.slingshot.table,Table {0}
 minigame.slingshot_physics.info.title,How to play
 minigame.slingshot_physics.info.shoot,Tap a thing to shoot an acorn at it

@@ -360,6 +360,12 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The seconds since the last checkpoint was reached (its pop), negative when none just was.</summary>
         public float SinceReached { get; set; } = -1f;
 
+        /// <summary>
+        /// How far (0–1) the fill runs on from where it stands to the channel's own end: while the final prize is off the bar (a chest
+        /// opening on the page, <see cref="ChestOpening"/>), so no empty end shows in its place.
+        /// </summary>
+        public float Past { get; set; }
+
         /// <summary>How big the check on the last checkpoint reached is, 1 its own size: a screen that pops it in says so here.</summary>
         public float CheckScale { get; set; } = 1f;
 

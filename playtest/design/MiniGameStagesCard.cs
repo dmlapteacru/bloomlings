@@ -43,22 +43,24 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The open game's stages <paramref name="now"/>, as its bar shows them.</summary>
         internal static MiniGameStagesView View(IPainter p, DesignApp app, MiniGameKind kind, float now) => kind switch
         {
-            MiniGameKind.Garden => new MiniGameStagesView("minigame.garden.title", Rows(p, app.Garden.Checkpoints), SprigGardenScreen.Reached(app.Garden)),
-            MiniGameKind.Nectar => new MiniGameStagesView("minigame.nectar.title", Rows(p, app.Nectar.Checkpoints), BloomNectarScreen.Reached(app.Nectar, now)),
-            MiniGameKind.Droplet => new MiniGameStagesView("minigame.droplet.title", Rows(p, app.Droplet.Checkpoints), DropletDropScreen.Reached(app.Droplet, now)),
+            MiniGameKind.Garden => new MiniGameStagesView("minigame.garden.title", Rows(p, app.Garden.Checkpoints, app.Garden.Chest), SprigGardenScreen.Reached(app.Garden)),
+            MiniGameKind.Nectar => new MiniGameStagesView("minigame.nectar.title", Rows(p, app.Nectar.Checkpoints, app.Nectar.Chest), BloomNectarScreen.Reached(app.Nectar, now)),
+            MiniGameKind.Droplet => new MiniGameStagesView("minigame.droplet.title", Rows(p, app.Droplet.Checkpoints, app.Droplet.Chest), DropletDropScreen.Reached(app.Droplet, now)),
             MiniGameKind.Ladybug => new MiniGameStagesView("minigame.ladybug.title", Rows(p, app.Ladybug.Checkpoints), LadybugMatchScreen.Reached(app.Ladybug)),
             MiniGameKind.Butterfly => ButterflyCatchScreen.Stages(p, app.Butterfly),
             MiniGameKind.FlowerPop => FlowerPopScreen.Stages(p, app.FlowerPop),
-            _ => new MiniGameStagesView("minigame.slingshot_physics.title", Rows(p, app.SlingshotPhysics.Checkpoints), SlingshotPhysicsScreen.Reached(app.SlingshotPhysics)),
+            _ => new MiniGameStagesView("minigame.slingshot_physics.title", Rows(p, app.SlingshotPhysics.Checkpoints, app.SlingshotPhysics.Chest), SlingshotPhysicsScreen.Reached(app.SlingshotPhysics)),
         };
 
-        /// <summary>A row for each checkpoint of a weekly game's bar.</summary>
-        private static MiniGameStageRow[] Rows(IPainter p, SlingshotPhysicsCheckpoints checkpoints)
+        /// <summary>A row for each checkpoint of a weekly game's bar; the last one's chest is the game's own where it has one (<paramref name="chest"/>).</summary>
+        private static MiniGameStageRow[] Rows(IPainter p, SlingshotPhysicsCheckpoints checkpoints, ChestEnd? chest = null)
         {
             var rows = new MiniGameStageRow[checkpoints.Count];
             for (int i = 0; i < rows.Length; i++)
             {
-                rows[i] = new MiniGameStageRow(i + 1, new[] { Reward(p, checkpoints.All[i].Reward) });
+                SlingshotStage reward = checkpoints.All[i].Reward;
+                rows[i] = new MiniGameStageRow(i + 1, new[] { chest != null && reward.Reward == SlingshotRewardKind.Chest
+                    ? new RewardCards.Item((pp, box) => ChestOpeningView.Rest(pp, chest.Plan.Rig, box), AmountText(reward), 0.02f, 0.98f) : Reward(p, reward) });
             }
 
             return rows;

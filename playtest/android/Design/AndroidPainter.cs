@@ -1837,12 +1837,13 @@ namespace Bloomlings.Playtest.Droid
                         Android.Util.Log.Warn("Bloomlings", SpriteResource(name) + " is not in the APK; drawing the stand-in");
                     }
                     else if (name.StartsWith(IconPrefix, StringComparison.Ordinal) || name.StartsWith(AvatarPrefix, StringComparison.Ordinal) || name.StartsWith(SlingshotPrefix, StringComparison.Ordinal)
-                        || name.StartsWith(DecorPrefix + OwnerPictures.SlingshotPassagePrefix, StringComparison.Ordinal) || name == SprigGardenScreen.DigSheet || name == SprigGardenScreen.Gems || name == SprigGardenScreen.ShovelPicture || name == SprigGardenScreen.Tile)
+                        || name == SprigGardenScreen.DigSheet || name == SprigGardenScreen.Gems || name == SprigGardenScreen.PassageSheet || name == SprigGardenScreen.PassageRing || name == SprigGardenScreen.ShovelPicture || name == SprigGardenScreen.Tile
+                        || name.StartsWith(DecorPrefix + OwnerPictures.SlingshotPassagePrefix, StringComparison.Ordinal) || name == ChestOpeningView.Fx || name == ChestOpeningView.Sprout || name == ChestOpeningView.Purple || name == ChestOpeningView.Red)
                     {
                         // The owner's icons are drawn far below their size (a 512 px icon on a 60 px tile), and so are
                         // the avatars in the edit card's grid, the jar's labels and lids on Slingshot+'s volumes and
-                        // Sprig's Garden's trowel, clods and crumbs, turning as they fly, and so do the pieces of Slingshot+'s
-                        // target: mipmaps keep them smooth.
+                        // Sprig's Garden's trowel, clods and crumbs, turning as they fly, the pieces of Slingshot+'s
+                        // target, and the last chests, small on their bars, with their flying coins: mipmaps keep them smooth.
                         bitmap.HasMipMap = true;
                     }
                 }

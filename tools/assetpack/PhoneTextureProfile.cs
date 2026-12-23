@@ -24,8 +24,11 @@ public static class PhoneTextureProfile
             _ when logical.StartsWith("Assets/decor/slingshot-", StringComparison.Ordinal) => int.MaxValue,
             // The owner's frames of Twig shooting his slingshot (twig-sling.00, .01, …: the 1120 x 1200 canvas at half size), kept as made.
             _ when logical.StartsWith("Assets/decor/twig-sling.", StringComparison.Ordinal) => int.MaxValue,
-            // Sprig's Garden's sheets: their cells are read in their own pixels (SprigGardenDigSheet, SprigGardenGemSheet), so they are never resized.
+            // Sprig's Garden's sheets: their cells are read in their own pixels (SprigGardenDigSheet, SprigGardenGemSheet, SprigGardenPassageSheet), so they are never resized.
             "Assets/decor/garden-dig.png" or "Assets/decor/garden-gems.png" => int.MaxValue,
+            // The mini-games' last chests and their opening (ChestSproutSheet, ChestPurpleSheet, ChestRedSheet, ChestOpeningSheet): cells in their own pixels too.
+            "Assets/decor/chest-sprout.png" or "Assets/decor/chest-purple.png" or "Assets/decor/chest-red.png" or "Assets/decor/chest-opening.png" => int.MaxValue,
+            "Assets/decor/garden-passage.png" or "Assets/decor/garden-passage-ring.png" or "Assets/decor/garden-passage-earth.jpg" => int.MaxValue,
             // Heart Week's map (the owner's four 1080 x 2400 tiles of 2026-12-15): drawn across the screen's width, kept as made.
             _ when logical.StartsWith("Assets/decor/heartweek-map-", StringComparison.Ordinal) => int.MaxValue,
             // The profile frames (1254 px pictures laid over a 1254-unit canvas, so their pixel size is free) show at most about

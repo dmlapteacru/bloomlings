@@ -98,9 +98,14 @@ namespace Bloomlings.Client.UI.Design
                 return _to;
             }
 
-            float t = Math.Max(0f, Math.Min(1f, (now - _start) / Seconds));
-            float eased = 1f - ((1f - t) * (1f - t) * (1f - t));
-            return _from + ((_to - _from) * eased);
+            return _from + ((_to - _from) * Eased(now - _start));
+        }
+
+        /// <summary>How far a run has come (0–1) <paramref name="since"/> seconds after it began: quick at first, settling.</summary>
+        public static float Eased(float since)
+        {
+            float t = 1f - Math.Max(0f, Math.Min(1f, since / Seconds));
+            return 1f - (t * t * t);
         }
     }
 }

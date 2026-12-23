@@ -31,6 +31,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The bar's fill in motion (<see cref="ProgressMotion"/>, the owner's word of 2026-12-16: the filling animated).</summary>
         public ProgressMotion Fill { get; } = new ProgressMotion();
 
+        /// <summary>The last chest's opening (the owner's word of 2026-12-23, "the same chest everywhere"): it begins where the last recipe's card came.</summary>
+        public ChestEnd Chest { get; } = new ChestEnd(ChestPlan.Nectar);
+
         /// <summary>When a mix found no drop, and when one found the row not full (−1 never).</summary>
         public float EmptyAt { get; set; } = -1f;
 
@@ -67,6 +70,10 @@ namespace Bloomlings.Playtest.Design
             if (game.Solved && SolvedAt < 0f)
             {
                 SolvedAt = MixAt(game.Guesses.Count - 1) + BloomNectarLook.RevealSeconds(game.Slots);
+                if (game.Stage + 1 >= game.StageCount)
+                {
+                    Chest.Start(SolvedAt + BloomNectarLook.BrewedDelay);
+                }
             }
         }
 
@@ -92,6 +99,7 @@ namespace Bloomlings.Playtest.Design
             SolvedAt = -1f;
             EmptyAt = -1f;
             FillAt = -1f;
+            Chest.Reset();
         }
     }
 
@@ -138,6 +146,15 @@ namespace Bloomlings.Playtest.Design
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             BloomNectarRegions r = Regions(p, game);
             float now = app.Now;
+            if (game.Stage + 1 >= game.StageCount)
+            {
+                ChestOpeningView.Warm(p, s.Chest.Plan);
+                if (s.Chest.Runs(now))
+                {
+                    LastChest(p, app, screen, safe, r, s);
+                    return;
+                }
+            }
 
             Backdrop(p, screen);
             Header(p, app, r);
@@ -172,19 +189,41 @@ namespace Bloomlings.Playtest.Design
 
             if (game.Solved && s.SolvedAt >= 0f && now - s.SolvedAt >= BloomNectarLook.BrewedDelay)
             {
-                bool last = game.Stage + 1 >= game.StageCount;
-                BrewedCard(p, s.Checkpoints.Next(game.Stage).Reward, last, () =>
-                {
-                    if (last)
-                    {
-                        s.Restart(app.Now);
-                    }
-                    else
-                    {
-                        s.Next(app.Now);
-                    }
-                });
+                BrewedCard(p, s.Checkpoints.Next(game.Stage).Reward, () => s.Next(app.Now));
             }
+        }
+
+        /// <summary>
+        /// The page once the last recipe is brewed (<see cref="ChestOpening"/>): the tray with Mix and the drops, then the board with its jar
+        /// drop away, and the chest leaps down onto the stone floor, waits for a tap and opens.
+        /// </summary>
+        private static void LastChest(IPainter p, DesignApp app, Box screen, Box safe, BloomNectarRegions r, BloomNectarSession s)
+        {
+            float now = app.Now;
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, screen, safe, r.Bar, ChestOpening.SignPlace(r.Timer, p.U(1f)), Backdrop);
+            if (ChestOpeningView.PushDrop(p, show, new Box(r.Frame.Left, r.Tray.Top, r.Frame.Right, r.Mix.Bottom), -0.03f, -4f))
+            {
+                TrayRow(p, app, r, s, false);
+                Mix(p, app, r, s, false, now);
+                Drops(p, app, r, s, now);
+                ChestOpeningView.PopDrop(p);
+            }
+
+            if (ChestOpeningView.PushDrop(p, show, new Box(r.Frame.Left, r.Jar.Top, r.Frame.Right, r.Frame.Bottom), 0f, 2.2f))
+            {
+                DrawFrame(p, r);
+                DrawJar(p, r, s, now);
+                Title(p, r);
+                Grid(p, r, s, now);
+                ChestOpeningView.PopDrop(p);
+            }
+
+            ChestOpeningView.Taps(p, app, s.Chest, screen);
+            Header(p, app, r);
+            Progress(p, r, s, now);
+            OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
+            ChestOpeningView.Dim(p, show);
+            ChestOpeningView.Draw(p, show, s.Chest.Rewards(s.Checkpoints.All[s.Checkpoints.Count - 1].Reward), () => s.Restart(app.Now));
         }
 
         /// <summary>The owner's market garden behind the page, covering it (the drawn sky and lawn while it is missing).</summary>
@@ -251,7 +290,7 @@ namespace Bloomlings.Playtest.Design
 
             bool shown = game.Solved && s.SolvedAt >= 0f && now >= s.SolvedAt;
             float within = shown ? 1f : 0.85f * right / Math.Max(1, game.Slots);
-            var state = new ProgressBarState
+            ProgressBarState state = s.Chest.OnBar(new ProgressBarState
             {
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
@@ -259,9 +298,9 @@ namespace Bloomlings.Playtest.Design
                 Progress = s.Fill.Shown(stage + within, now),
                 Offset = bar.Offset(stage, now - s.StageAt),
                 SinceReached = shown ? s.Fill.SinceReached(stage + 1, now) : -1f,
-            };
+            }, now);
             p.Mark("ui.minigame.nectar.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.nectar.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached));
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.nectar.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest));
         }
 
         /// <summary>The owner's jar standing on the frame in a soft pink glow, hopping and sparkling once the recipe is guessed (a drawn jar while it is missing).</summary>
@@ -652,12 +691,12 @@ namespace Bloomlings.Playtest.Design
             p.Text(text, box.CenterX, box.CenterY, OfferLook.CountType, look.FillTop, box.Width * 1.2f, box.Height * 0.92f / p.U(OfferLook.CountType.Size), look);
         }
 
-        /// <summary>The recipe's card: "Nectar brewed!" (or every recipe brewed) with the checkpoint's reward and the next recipe (or again).</summary>
-        private static void BrewedCard(IPainter p, SlingshotStage reward, bool last, Action next)
+        /// <summary>The recipe's card: "Nectar brewed!" with the checkpoint's reward and the next recipe (after the last one the chest opens instead, <see cref="LastChest"/>).</summary>
+        private static void BrewedCard(IPainter p, SlingshotStage reward, Action next)
         {
             p.Mark("ui.minigame.reward");
-            string title = PlaytestText.T(last ? "minigame.nectar.all_done" : "minigame.nectar.cleared");
-            string button = PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.nectar.next");
+            string title = PlaytestText.T("minigame.nectar.cleared");
+            string button = PlaytestText.T("minigame.nectar.next");
             CardRegions card = Kit.Card(p, 560f, title, null);
             Box body = card.Body;
             float icon = p.U(190f);
@@ -681,6 +720,11 @@ namespace Bloomlings.Playtest.Design
             float u = p.U(1f);
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             BloomNectarRegions r = Regions(p, game);
+            if (app.Nectar.Chest.Runs(app.Now))
+            {
+                return ChestOpeningView.Guide(p, app.Nectar.Chest.Plan, DrawLogo, r.Logo, r.Bar, ChestOpening.SignPlace(r.Timer, u));
+            }
+
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
 
             var recipe = new ExplainItem(PlaytestText.T("minigame.nectar.explain.recipe")) { CaptionUnits = 48f };

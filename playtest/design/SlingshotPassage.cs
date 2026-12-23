@@ -588,7 +588,7 @@ namespace Bloomlings.Playtest.Design
             ProgressBars.Plaque(p, ProgressBarLook.Parts(SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f)).Bar), StageText(s.Game.Stage + 1, s.Checkpoints.Count));
         };
 
-        /// <summary>The passage's sheets, the plank, the acorn, the glint, the check, and the icons of the rewards of table <paramref name="from"/> and the next one.</summary>
+        /// <summary>The passage's sheets, the plank, the acorn, the glint, the check, and the icons of the rewards of table <paramref name="from"/> and the next one; before the last table its chest's too.</summary>
         private static void AskForPictures(IPainter p, SlingshotPhysicsSession s, int from)
         {
             foreach (string name in PassagePictures)
@@ -600,6 +600,12 @@ namespace Bloomlings.Playtest.Design
             p.HasSprite(PassageAcorn);
             p.HasSprite(SprigGardenScreen.DigSheet);
             p.HasSprite(PainterBase.DecorPrefix + OwnerPictures.CheckRound);
+            if (from + 2 >= s.Game.StageCount)
+            {
+                // The last table's page has its chest's opening ready from its first frame.
+                ChestOpeningView.Warm(p, s.Chest.Plan);
+            }
+
             for (int stage = from; stage < Math.Min(s.Game.StageCount, from + 2); stage++)
             {
                 IReadOnlyList<SlingshotStage> rewards = s.RewardsOf(stage);
@@ -1087,12 +1093,12 @@ namespace Bloomlings.Playtest.Design
                     (float scale, float glow) = Way.NextSpot(show.Times, t);
                     Light(pp, box.CenterX, box.CenterY + (6f * show.Unit), 0.80f * box.Width, glow);
                     pp.PushTransform(0f, 0f, scale, box.CenterX, box.CenterY);
-                    Checkpoint(pp, bar.All[k], box, false);
+                    Checkpoint(pp, bar.All[k], box, false, s.Chest);
                     pp.PopTransform();
                 }
                 else
                 {
-                    Checkpoint(pp, bar.All[k], box, k < state.Reached);
+                    Checkpoint(pp, bar.All[k], box, k < state.Reached, s.Chest);
                 }
             });
         }

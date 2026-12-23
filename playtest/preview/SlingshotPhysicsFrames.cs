@@ -244,7 +244,7 @@ namespace Bloomlings.Playtest.Preview
                 ExpectWindow(app, p, app.SlingshotPhysics.Checkpoints.First(2));
             });
 
-            yield return new Fixture(372, "slingshot-physics-next", "Twig's Slingshot+: the first table shot empty, and the next one on after the passage (the owner's word of 2026-12-23): no card and no button between them, the checkpoint reached with its check, \"Stage 2/6\", the pyramid taking taps; the card stays after the last table alone", (p, data) =>
+            yield return new Fixture(372, "slingshot-physics-next", "Twig's Slingshot+: the first table shot empty, and the next one on after the passage (the owner's word of 2026-12-23): no card and no button between them, the checkpoint reached with its check, \"Stage 2/6\", the pyramid taking taps; after the last table the chest (ChestOpening)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
@@ -254,7 +254,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Takes(p, scene) && Takes(p, bar), "the scene and the bar take taps before");
                 ShootEmpty(app, p);
                 int acorns = game.Acorns;
-                Expect(s.PassageFrom == 0 && !Shows(p, PlaytestText.T("minigame.slingshot_physics.cleared")) && !Shows(p, PlaytestText.T("minigame.slingshot_physics.next")), "no card and no button after the first table");
+                Expect(s.PassageFrom == 0 && !p.Slots.Contains("ui.minigame.reward") && !p.Slots.Contains("ui.card"), "no card after the first table");
                 Expect(!Takes(p, scene) && !Takes(p, bar), "in the passage the scene and the bar take no taps");
                 SlingshotPassageTimes times = s.PassageTimes;
                 ToSlingshotPassage(app, p, times.GoOnAt - 0.03f);
@@ -317,11 +317,11 @@ namespace Bloomlings.Playtest.Preview
                     bars.Game.Dispose();
                 }
 
-                // After the last table no passage: its card, once everything has landed.
+                // After the last table no passage: the chest, once everything has landed.
                 other.Show(PhysicsItems.Stages.Count - 1);
                 EmptyTable(other);
                 other.Pass(100f);
-                Expect(!other.PassageDue && other.PassageFrom < 0 && other.Cleared(), "the last table's card, no passage");
+                Expect(!other.PassageDue && other.PassageFrom < 0 && other.Cleared(), "the last chest is due, no passage");
                 other.Game.Dispose();
             });
 
