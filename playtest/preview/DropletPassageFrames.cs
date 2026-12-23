@@ -109,7 +109,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.minigame.droplet.passage.writing") && Shows(p, SlingshotPhysicsScreen.StageText(1, DropletBoard.Milestones.Count)) && !Shows(p, PlaytestText.F("minigame.droplet.left", 0)) && !Shows(p, PlaytestText.F("minigame.droplet.left", DropletBoard.Milestones[1] - s.Game.Points)), "the writing, Stage 2/6 and no points");
             });
 
-            yield return new Fixture(408, "droplet-passage-window", "The words read, standing still: \"Stage 2\" on the misted glass, \"Next reward\" and the reward with its count in the clear window a drop opened; drops running down by the edges; the page not drawn under it, the info button working", (p, data) =>
+            yield return new Fixture(408, "droplet-passage-window", "The words read, standing still: \"Stage 2\" on the misted glass, \"Next reward\" and the reward with its count in the clear window a drop opened; a few drops slipping down over the words; the page not drawn under it, the info button working", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 DropletDropSession s = app.Droplet;

@@ -165,7 +165,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How far down the turn has wiped the glass at <paramref name="x"/>: round from the bow into the way down, never farther than the leaf has come, which hides the end of it.</summary>
         private float Turned(float x, float t)
         {
-            if (t <= At.Over1 - TurnAhead)
+            if (t < At.Over1)
             {
                 return 0f;
             }
@@ -174,16 +174,11 @@ namespace Bloomlings.Client.UI.Design
             return v <= 0f ? 0f : Math.Min(TurnedDown(x, t), v >= 1f ? float.MaxValue : CornerDown * (1f - (float)Math.Sqrt(1f - (v * v))));
         }
 
-        /// <summary>How far under the bow the turn has come at <paramref name="x"/>: to just over the leaf's under side there.</summary>
+        /// <summary>How far under the bow the turn has come at <paramref name="x"/>: to just over the leaf's under side there, which is over the bow yet (below nought) as the turn begins.</summary>
         private float TurnedDown(float x, float t)
         {
-            float u = Page.Unit, down = TurnedTo * u * Way.Span(t, At.Over1 - TurnAhead, TurnAhead), full = Page.Height - Places.BowY;
-            if (t >= At.Bow2)
-            {
-                return full;
-            }
-
-            return t > At.Over1 && Leaf.Pose(t) is DropletLeafPose leaf ? Math.Max(down, Math.Min(full, DropletPassageLeaf.Under(leaf, x) - Places.Bow(x) - (24f * u))) : down;
+            float full = Page.Height - Places.BowY;
+            return t < At.Bow2 && Leaf.Pose(t) is DropletLeafPose leaf ? Math.Min(full, DropletPassageLeaf.Under(leaf, x) - Places.Bow(x) - (24f * Page.Unit)) : full;
         }
 
         /// <summary>The points across the page the lower part's upper edge is laid through, from the left: along the bow, round the corner, along the strip's end.</summary>
@@ -194,9 +189,6 @@ namespace Bloomlings.Client.UI.Design
                 : i <= BowColumns + CornerColumns ? from + (CornerAcross * Way.Sin(Way.Pi / 2f * (i - BowColumns) / CornerColumns))
                 : side + past + ((Page.Width - side - past) * (i - BowColumns - CornerColumns - 1) / (LowerColumns - BowColumns - CornerColumns - 1));
         }
-
-        /// <summary>How long before the first bow's end the leaf begins to turn down, and how far it has wiped by then (units).</summary>
-        private const float TurnAhead = 0.03f, TurnedTo = 40f;
 
         /// <summary>
         /// The misted glass the leaf has left: above the upper bow what lies right of the leaf's middle line, under it all of the page until the
@@ -410,6 +402,6 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>The page shows down to here under the first bow: nothing below need be drawn (the whole page once the leaf turns to the second one).</summary>
-        public float ShownTo(float t) => t >= At.Come && t < At.Over1 - TurnAhead ? Math.Min(Page.Height, Places.Bow(0f) + (40f * Page.Unit)) : Page.Height;
+        public float ShownTo(float t) => t >= At.Come && t < At.Over1 ? Math.Min(Page.Height, Places.Bow(0f) + (40f * Page.Unit)) : Page.Height;
     }
 }

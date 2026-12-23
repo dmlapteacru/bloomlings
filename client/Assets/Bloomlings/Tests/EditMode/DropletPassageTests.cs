@@ -369,11 +369,11 @@ namespace Bloomlings.Client.Tests
             {
                 DropletPassageScene s = c.Scene;
                 float u = s.Page.Unit, w = s.Page.Width;
-                for (float t = s.At.Over1 - 0.03f; t < s.At.Bow2; t += 0.004f)
+                for (float t = s.At.Over1; t < s.At.Bow2; t += 0.004f)
                 {
                     for (float x = w - (90f * u); x < w; x += 15f * u)
                     {
-                        Assert.That(s.Edge(x, t), Is.LessThan(Math.Max(DropletPassageLeaf.Under(s.Leaf.Pose(t)!.Value, x), s.Places.Bow(x) + (41f * u))), c.Name + ": hidden by the leaf at " + t + ", " + x);
+                        Assert.That(s.Edge(x, t), Is.LessThan(DropletPassageLeaf.Under(s.Leaf.Pose(t)!.Value, x)), c.Name + ": hidden by the leaf at " + t + ", " + x);
                     }
                 }
 
