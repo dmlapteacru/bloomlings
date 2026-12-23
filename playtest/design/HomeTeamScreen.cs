@@ -20,6 +20,9 @@ namespace Bloomlings.Playtest.Design
         private readonly Dictionary<string, TeamHeroPlayer> _players = new Dictionary<string, TeamHeroPlayer>();
         private readonly Dictionary<int, HeroVideoFrame> _shown = new Dictionary<int, HeroVideoFrame>();
 
+        /// <summary>Whether the heroes keep still: Home is drawn under a loading screen (<see cref="DesignApp.DrawingAhead"/>).</summary>
+        internal bool Still { get; set; }
+
         public HomeTeamSession(string? folder)
         {
             _folder = folder;
@@ -804,7 +807,11 @@ namespace Bloomlings.Playtest.Design
             }
 
             HeroVideoLook look = player.Look;
-            player.Update(now);
+            if (!s.Still)
+            {
+                player.Update(now);
+            }
+
             HeroVideoPose pose = player.Pose(now);
             float x = place.X, y = place.Y, w = place.Width, h = place.Height;
             p.Mark("ui.team.shadow");

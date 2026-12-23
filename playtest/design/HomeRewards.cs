@@ -170,7 +170,7 @@ namespace Bloomlings.Playtest.Design
                 return normal;
             }
 
-            float landAt = (reward.StartAt < 0f ? app.Now + LotusIris.TransitionSeconds : reward.StartAt) + HomeRewardFlight.BarLandAt;
+            float landAt = (reward.StartAt < 0f ? app.TransitionEndsAt : reward.StartAt) + HomeRewardFlight.BarLandAt;
             return Math.Max(normal, landAt - app.Now);
         }
 

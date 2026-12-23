@@ -39,8 +39,8 @@ namespace Bloomlings.Playtest.Design
     /// <summary>How a finale gives way to Home (<see cref="DesignApp.HomeAfterWin"/>).</summary>
     public enum WinExit
     {
-        /// <summary>The lotus iris closes, waits and opens on Home.</summary>
-        Iris,
+        /// <summary>A loading screen fades in, waits and gives way to Home (<see cref="HeroLoading"/>).</summary>
+        Loading,
 
         /// <summary>Home comes in under the finale, which fades (it stands in Home's garden already).</summary>
         Fade,
@@ -83,7 +83,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>How long the level still draws under the finale coming in.</summary>
         public static float FadeSeconds => Shown == WinLook.Circle ? CoverSeconds : EndCards.WinFadeSeconds;
 
-        public static WinExit Exit => Shown == WinLook.Home ? WinExit.Fade : Shown == WinLook.Circle ? WinExit.Open : WinExit.Iris;
+        public static WinExit Exit => Shown == WinLook.Home ? WinExit.Fade : Shown == WinLook.Circle ? WinExit.Open : WinExit.Loading;
 
         private static readonly TextLook Gold = new TextLook(C.OfferLogoGoldTop, C.OfferLogoGold, C.OfferLogoOutline, 0.11f, 0.07f, 0.3f);
         private static readonly TextLook Navy = new TextLook(Rgba.White, C.ParchmentTop, C.OfferLogoOutline, 0.11f, 0.07f, 0.3f);
@@ -410,7 +410,7 @@ namespace Bloomlings.Playtest.Design
         private static void InTheCircle(IPainter p, ILevelEnd s, float since)
         {
             float closing = Visuals.Clamp01(since / CoverSeconds);
-            LotusPainter.Draw(p, LotusPose.Bare(1f - (closing * closing)), string.Empty, false);
+            LotusPainter.Cover(p, 1f - (closing * closing));
             if (closing >= 1f)
             {
                 InTheRing(p, s, since);

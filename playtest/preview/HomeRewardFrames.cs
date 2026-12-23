@@ -57,10 +57,10 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.5f);
                 app.Meta.CompleteLevel(level, difficulty, 0);
                 app.HomeAfterWin(level, difficulty);
-                Run(app, p, LotusIris.SwitchAt + 0.2f);
-                Expect(app.Screen == Screen.Home && Shows(p, PlaytestText.T("splash.loading")), "the lotus closed on Loading..., Home under it");
-                Expect(app.HomeReward is { StartAt: > 0f } waiting && waiting.FromLevel == level && waiting.ToLevel == level + 1 && HomeRewards.Time(app) == null, "the hand-out waits for the iris to open");
-                Run(app, p, LotusIris.TransitionSeconds - LotusIris.SwitchAt);
+                Run(app, p, HeroLoading.SwitchAt + 0.2f);
+                Expect(app.Screen == Screen.Home && Shows(p, PlaytestText.T("loading.word")), "the loading shows, Home under it");
+                Expect(app.HomeReward is { StartAt: > 0f } waiting && waiting.FromLevel == level && waiting.ToLevel == level + 1 && HomeRewards.Time(app) == null, "the hand-out waits for the loading to go");
+                Run(app, p, HeroLoading.TransitionSeconds - HeroLoading.SwitchAt);
                 HomeReward reward = app.HomeReward ?? throw new InvalidOperationException("no hand-out");
                 Run(app, p, Math.Max(Frame, reward.StartAt + t - app.Now));
                 return app;
@@ -69,7 +69,7 @@ namespace Bloomlings.Playtest.Preview
             int Tokens(DesignApp app) =>
                 app.SlingshotPhysics.Game.Acorns + app.Garden.Game.Shovels + app.Nectar.Game.Drops + app.Droplet.Game.Drops;
 
-            yield return new Fixture(580, "reward-continue", "A round level won on the main run: the win's button says Continue (back to Home, not on to the next level); its tap starts the lotus (closing on \"Loading...\", opening on Home) and every mini-game gets its token at once", (p, data) =>
+            yield return new Fixture(580, "reward-continue", "A round level won on the main run: the win's button says Continue (back to Home, not on to the next level); its tap starts a loading screen, then Home and every mini-game gets its token at once", (p, data) =>
             {
                 const int Level = 31;
                 DesignApp app = App(data, Level);
@@ -157,7 +157,7 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// The whole way after a win (<c>--reward-motion</c>): Level 31 won through its saved solution, a second of the win,
-        /// Continue, the lotus closing on "Loading..." and opening on Home, and the hand-out to its end, as half-size PNG frames
+        /// Continue, the loading screen, Home, and the hand-out to its end, as half-size PNG frames
         /// at 30 a second into <paramref name="folder"/>.
         /// </summary>
         public static void RewardMotionVideo(string root, string folder)
@@ -216,7 +216,7 @@ namespace Bloomlings.Playtest.Preview
 
             int n = 0;
             const float WinShown = 1f;
-            float end = WinShown + LotusIris.TransitionSeconds + HomeRewardFlight.Duration(MiniGameTokens.Prototype.Count) + 0.4f;
+            float end = WinShown + HeroLoading.TransitionSeconds + HomeRewardFlight.Duration(MiniGameTokens.Prototype.Count) + 0.4f;
             for (float t = 0f; t < end; t += Frame)
             {
                 if (t >= WinShown && !app.Transitioning && app.Screen == Screen.RoundLevel)

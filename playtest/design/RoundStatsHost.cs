@@ -9,7 +9,7 @@ namespace Bloomlings.Playtest.Design
     /// <summary>
     /// The full playtest's round statistics (the owner's word of 2026-12-18): every attempt at a round level, kept in the app's
     /// data folder (<see cref="RoundStatsLog.FileName"/>, on the phone across launches until cleared). An attempt starts when a
-    /// level's screen is open under no lotus and ends as won (the win shows), restarted, left (Home, a dev jump, another level)
+    /// level's screen is open under no loading and ends as won (the win shows), restarted, left (Home, a dev jump, another level)
     /// or closed (the app closed in the middle: the open attempt is written beside the log every second and when the app goes
     /// to the background, and recovered at the next start). Its times run on a real monotonic clock (<see cref="Clock"/>; the
     /// app's own clock gains at most 0.1 s a frame, and a level at rest draws no frames), stopped while the app is in the

@@ -135,15 +135,14 @@ namespace Bloomlings.Playtest.Preview
                 foreach (string picture in new[] { "gameplay-daylight", "gameplay-pond", "gameplay-orchard", "gameplay-moonlit", "gameplay-fern", "gameplay-willow", "gameplay-pear", "gameplay-citrus", "gameplay-plum", OwnerPictures.Win })
                     Expect(p.HasSprite(PainterBase.BackgroundPrefix + picture), "theme and victory assets are bundled: " + picture);
 
-                // The new garden cover must reveal the incoming screen, rather than
-                // painting the full background back into the iris opening.
+                // The library finale's cover must reveal the incoming screen through its hole.
                 p.BeginFrame();
                 p.FillRect(new Box(0, 0, p.Width, p.Height), new Rgba(210, 17, 35));
-                LotusPainter.Draw(p, LotusIris.Splash(2.5f, 1f, 2f), PlaytestText.T("splash.loading"), true);
+                LotusPainter.Cover(p, .7f);
                 using (var pixels = SkiaSharp.SKBitmap.Decode(p.Png()))
                 {
-                    var revealed = pixels.GetPixel((int)(p.Width * .95f), (int)(p.Height * .5f));
-                    Expect(revealed.Red > 180 && revealed.Green < 50 && revealed.Blue < 70, "the opening iris preserves the screen underneath its garden cover");
+                    var revealed = pixels.GetPixel((int)(p.Width * .75f), (int)(p.Height * .5f));
+                    Expect(revealed.Red > 180 && revealed.Green < 50 && revealed.Blue < 70, "the opening iris preserves the screen underneath its cover");
                 }
                 app.GoHome(); CloseAll(app); Run(app, p, .4f);
             });
@@ -480,12 +479,13 @@ namespace Bloomlings.Playtest.Preview
             });
             yield return new Fixture(1, "splash", "Splash", (p, data) =>
             {
-                // The lotus loader (spec 005 FR-039): the ring half full.
+                // The first of the four loading screens (the owner's word of 2026-12-23) with the logo, its bar half full.
                 DesignApp app = App(data, splash: true);
-                Run(app, p, 1.05f);
+                Run(app, p, .8f);
                 Expect(app.Screen == Design.Screen.Splash && !app.SplashOpening, "the splash still loads");
-                Expect(Shows(p, PlaytestText.T("splash.loading")), "the splash says it is loading");
-                Expect(p.Slots.Contains("ui.lotus_iris") && p.Slots.Contains("currency.petal") && p.Slots.Contains("brand.wordmark"), "the parchment, the lotus and the logo");
+                Expect(Shows(p, PlaytestText.T("loading.word")), "the splash says it is loading");
+                Expect(p.Slots.Contains("ui.loading") && p.Slots.Contains("brand.wordmark") && !p.Slots.Contains("ui.lotus_iris"), "the loading screen and the logo, no lotus");
+                Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix + HeroLoading.Screens[0].Frame), "Sprig on the first launch");
             });
 
             yield return new Fixture(2, "home-early", "Home (early levels)", (p, data) =>
@@ -1710,20 +1710,20 @@ namespace Bloomlings.Playtest.Preview
             });
         }
 
-        /// <summary>The lotus iris (spec 005 FR-039): the splash opening on the first screen, and the win's Next to the next level.</summary>
+        /// <summary>The loading screens (the owner's word of 2026-12-23): the splash fading out on the first screen, and the way to the next level.</summary>
         public static IEnumerable<Fixture> Loading(ContentSet content)
         {
             DesignApp App(string data, bool splash = false) => new DesignApp(data, content, new Silence(), splash);
-            yield return new Fixture(44, "splash-opening", "Extra: the splash's lotus iris opening on Level 1 (spec 005 FR-039)", (p, data) =>
+            yield return new Fixture(44, "splash-opening", "Extra: the splash fading out on Level 1", (p, data) =>
             {
                 DesignApp done = App(Directory.CreateDirectory(Path.Combine(data, "done")).FullName, splash: true);
-                Run(done, p, LotusIris.SplashFillFrom + LotusIris.SplashFillSeconds + LotusIris.SplashOpenSeconds + 0.2f);
-                Expect(!done.SplashOpening && done.Screen == Design.Screen.Level, "the iris is gone once open");
+                Run(done, p, HeroLoading.SplashSeconds + HeroLoading.OpenSeconds + 0.2f);
+                Expect(!done.SplashOpening && done.Screen == Design.Screen.Level, "the splash is gone once it has faded");
 
-                // The frame: half open.
+                // The frame: half way.
                 DesignApp app = App(data, splash: true);
-                Run(app, p, LotusIris.SplashFillFrom + LotusIris.SplashFillSeconds + 0.3f);
-                Expect(app.SplashOpening && app.Screen == Design.Screen.Level && app.Level!.Level == 1, "the first launch opens on Level 1 through the iris");
+                Run(app, p, HeroLoading.SplashSeconds + 0.2f);
+                Expect(app.SplashOpening && app.Screen == Design.Screen.Level && app.Level!.Level == 1, "the first launch opens on Level 1 under the fading splash");
             });
 
             DesignApp Won(string data, SkiaPainter p)
@@ -1739,18 +1739,18 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 1.1f);
                 Expect(app.Level!.Won && app.Meta.CurrentLevel == 13, "Level 12 won");
                 app.Level.Next();
-                Expect(app.Transitioning, "Next starts the lotus iris");
+                Expect(app.Transitioning, "Next starts a loading");
                 return app;
             }
 
-            yield return new Fixture(45, "next-closing", "Extra: the win's Next, the lotus iris closing (spec 005 FR-039)", (p, data) =>
+            yield return new Fixture(45, "next-closing", "Extra: the win's Next, the loading fading in", (p, data) =>
             {
                 DesignApp app = Won(data, p);
-                Run(app, p, 0.3f);
-                Expect(app.Level!.Level == 12, "the win stays under the closing iris");
+                Run(app, p, 0.1f);
+                Expect(app.Level!.Level == 12, "the win stays under the loading fading in");
             });
 
-            // The closed and the opening iris need no win under them: Next's transition from Level 12's board.
+            // The loading and its fading out need no win under them: Next's transition from Level 12's board.
             DesignApp Next(string data, SkiaPainter p)
             {
                 DesignApp app = App(data);
@@ -1763,25 +1763,24 @@ namespace Bloomlings.Playtest.Preview
                 return app;
             }
 
-            yield return new Fixture(46, "next-closed", "Extra: the lotus iris closed, \"Level 13\" (spec 005 FR-039)", (p, data) =>
+            yield return new Fixture(46, "next-closed", "Extra: the loading between two levels", (p, data) =>
             {
                 DesignApp app = Next(data, p);
                 Run(app, p, 1.05f);
                 Expect(app.Level!.Level == 13, "the next level starts under the closed cover");
-                Expect(Shows(p, PlaytestText.F("common.level", 13)), "the cover says Level 13");
-                Expect(p.Slots.Contains(LotusIris.PetalShape), "the ring of petals");
+                Expect(Shows(p, PlaytestText.T("loading.word")) && p.Slots.Contains("ui.loading"), "the loading shows");
             });
 
-            yield return new Fixture(47, "next-opening", "Extra: the lotus iris opening on Level 13 (spec 005 FR-039)", (p, data) =>
+            yield return new Fixture(47, "next-opening", "Extra: the loading fading out on Level 13", (p, data) =>
             {
                 DesignApp done = Next(Directory.CreateDirectory(Path.Combine(data, "done")).FullName, p);
-                Run(done, p, LotusIris.TransitionSeconds + 0.1f);
-                Expect(!done.Transitioning && done.Screen == Design.Screen.Level && done.Level!.Level == 13, "the iris is gone once open");
+                Run(done, p, HeroLoading.TransitionSeconds + 0.1f);
+                Expect(!done.Transitioning && done.Screen == Design.Screen.Level && done.Level!.Level == 13, "the loading is gone at its end");
 
-                // The frame: half open.
+                // The frame: half way.
                 DesignApp app = Next(data, p);
-                Run(app, p, LotusIris.OpenAt + 0.32f);
-                Expect(app.Transitioning && app.Level!.Level == 13, "the iris opens on Level 13");
+                Run(app, p, HeroLoading.OpenAt + 0.18f);
+                Expect(app.Transitioning && app.Level!.Level == 13, "the loading fades out on Level 13");
             });
         }
 

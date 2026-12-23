@@ -248,9 +248,8 @@ namespace Bloomlings.Playtest.Design
     public sealed class DesignApp : IDisposable
     {
         /// <summary>
-        /// When the splash's lotus iris started to open on the first screen (spec 005 FR-039), or −1 while it loads: the
-        /// splash fills its ring of petals as the first screen's pictures are made (<see cref="SplashLoaded"/>), then the
-        /// iris opens from the lotus. It never waits for a tap (spec 002 FR-016).
+        /// When the splash started to fade on the first screen, or −1 while it loads: its bar fills as the first screen's
+        /// pictures are made (<see cref="SplashLoaded"/>), then it gives way. It never waits for a tap (spec 002 FR-016).
         /// </summary>
         private float _splashOpenSince = -1f;
 
@@ -277,12 +276,15 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// How far the splash's loading has come (0–1): with a warming painter (<see cref="IPictureWarmer"/>, the APK's)
-        /// the share of the first screen's pictures made, so its ring fills as they are and the first screen then opens
+        /// the share of the first screen's pictures made, so its bar fills as they are and the first screen then opens
         /// without a stall (when its resources are ready); without one, everything is loaded.
         /// </summary>
         public float SplashLoaded { get; private set; } = 1f;
 
-        /// <summary>When the lotus iris between two levels started (the win's Next, spec 005 FR-039), or −1.</summary>
+        /// <summary>Whose turn it is among the four loading screens (the owner's word of 2026-12-23).</summary>
+        public LoadingTurn Loading { get; }
+
+        /// <summary>When the loading between two screens started (Play, the win's Continue), or −1.</summary>
         private float _transitionSince = -1f;
 
         /// <summary>The level the transition shows ("Level N") and starts under its closed cover.</summary>
@@ -299,13 +301,89 @@ namespace Bloomlings.Playtest.Design
         private RoundLevelScreen? _leftWin;
         private float _leftWinSince;
 
-        private LotusPose TransitionPose
+        /// <summary>Whether the pictures of the screen coming up under the loading are made (or it has waited long enough).</summary>
+        private bool _transitionReady;
+        private float _switchedAt;
+
+        /// <summary>Whether the painter was making other pictures when the next screen came up.</summary>
+        private bool _busyBefore;
+
+        /// <summary>Whether a library finale leads Home by itself (<see cref="WinExit"/>), without a loading screen.</summary>
+        private bool LeavesBare => _transitionHome && _transitionExit != WinExit.Loading;
+
+        private float TransitionOpenAt => LeavesBare ? LotusIris.OpenAt : HeroLoading.OpenAt;
+
+        /// <summary>When the running transition ends (on Home the hand-out then starts), the app's clock.</summary>
+        public float TransitionEndsAt => _transitionSince + (LeavesBare ? LotusIris.TransitionSeconds : HeroLoading.TransitionSeconds);
+
+        /// <summary>Whether the screen coming up under a loading is being drawn for its pictures only: nothing on it may start.</summary>
+        public bool DrawingAhead { get; private set; }
+
+        /// <summary>The running transition over the screen: the loading screen, or a library finale's bare cover opening.</summary>
+        private void DrawTransition(IPainter p)
         {
-            get
+            float t = Now - _transitionSince;
+            if (!LeavesBare)
             {
-                float t = Now - _transitionSince;
-                return !_transitionHome || _transitionExit == WinExit.Iris ? LotusIris.Transition(t)
-                    : LotusPose.Bare(_transitionExit == WinExit.Fade ? 1f : LotusIris.Transition(t).Open);
+                HeroLoadingPainter.Draw(p, this, HeroLoading.Cover(t));
+            }
+            else if (_transitionExit == WinExit.Open)
+            {
+                LotusPainter.Cover(p, LotusIris.Transition(t).Open);
+            }
+            else
+            {
+                p.Hit(new Box(0f, 0f, p.Width, p.Height), () => { });
+            }
+        }
+
+        /// <summary>
+        /// While the loading covers the screen, the screen coming up under it is drawn for its pictures, and the loading waits
+        /// for them (<see cref="HeroLoading.LongestWait"/> at most): it would else stop on the phone's kept frame as it opens.
+        /// </summary>
+        private void PrepareUnderLoading(IPainter p, IPictureWarmer? warmer)
+        {
+            if (!_transitionSwitched || _transitionReady || Now <= _switchedAt)
+            {
+                return;
+            }
+
+            if (warmer == null || LeavesBare || (Screen != Screen.Home && Screen != Screen.RoundLevel))
+            {
+                _transitionReady = true;
+                return;
+            }
+
+            void Coming()
+            {
+                if (Screen == Screen.Home)
+                {
+                    HomeScreen.Draw(p, this);
+                }
+                else
+                {
+                    Round!.Draw(p);
+                }
+            }
+
+            // Drawn in passing under the full cover, not warmed: what it asks for is made before an idle menu's own work.
+            DrawingAhead = Team.Still = true;
+            if (p is ITransientPictures passing)
+            {
+                passing.Transient(Coming);
+            }
+            else
+            {
+                warmer.Warm(Coming);
+            }
+
+            DrawingAhead = Team.Still = false;
+            // The painter only knows when everything asked for is made: with other work on (the slingshot's first table) the
+            // loading waits a short while only.
+            _transitionReady = warmer.WarmProgress >= 1f || Now - _switchedAt >= (_busyBefore ? HeroLoading.BusyWait : HeroLoading.LongestWait);
+            if (!_transitionReady && Now - _transitionSince > HeroLoading.OpenAt)
+            {
+                _transitionSince = Now - HeroLoading.OpenAt;
             }
         }
 
@@ -353,6 +431,7 @@ namespace Bloomlings.Playtest.Design
             Stats = new RoundStatsHost(dataFolder);
             Team = new HomeTeamSession(dataFolder);
             BubbleSwitches = new HomeBubbleSwitches(dataFolder);
+            Loading = new LoadingTurn(dataFolder);
             EventPlaces = new EventPlaces(dataFolder);
             Rooftop = new RooftopRomanceSession(dataFolder);
             EarthDay = new EarthDaySession(dataFolder);
@@ -387,6 +466,11 @@ namespace Bloomlings.Playtest.Design
                 (_, __, done) => done(new AccountPanelReply("account.panel.unavailable")))));
             _firstLaunch = Meta.FirstLaunch;
             Screen = showSplash ? Screen.Splash : Screen.Home;
+            if (showSplash)
+            {
+                Loading.Start();
+            }
+
             StartHomeMotion();
             _serverEconomy?.Synchronize();
             if (!showSplash)
@@ -788,8 +872,8 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The win's Next (spec 005 FR-039): the lotus iris closes over the win, the next level starts under its closed
-        /// cover with "Level N" on it, and the iris opens on the level.
+        /// On to the next level: a loading screen (<see cref="HeroLoading"/>) fades in, the level starts under it, and it
+        /// fades out on the level once its pictures are made.
         /// </summary>
         public void NextLevel()
         {
@@ -808,6 +892,8 @@ namespace Bloomlings.Playtest.Design
             _transitionSince = Now;
             _transitionLevel = Meta.CurrentLevel;
             _transitionSwitched = false;
+            _transitionReady = false;
+            Loading.Start();
             Sound.Play(SoundCue.Click);
         }
 
@@ -815,10 +901,10 @@ namespace Bloomlings.Playtest.Design
         /// The win's Continue on a level of the main run (the owner's word and video of 2026-12-18: "after the rounds we go
         /// to Home, not on; the player starts the next level from there, and gets what he earned for the bubbles"): every
         /// mini-game gets its tokens for the win at once (<see cref="MiniGameTokens.ForWin"/>; the prototype has all four
-        /// open), the lotus iris closes over the win and opens on Home, and Home hands the rewards out
+        /// open), a loading screen fades in over the win and out on Home, and Home hands the rewards out
         /// (<see cref="HomeRewards"/>): Play's level turning, the bar's token, the tokens flying into their bubbles.
         /// </summary>
-        public void HomeAfterWin(int wonLevel, DifficultyClass difficulty, WinExit exit = WinExit.Iris)
+        public void HomeAfterWin(int wonLevel, DifficultyClass difficulty, WinExit exit = WinExit.Loading)
         {
             if (Transitioning)
             {
@@ -840,9 +926,9 @@ namespace Bloomlings.Playtest.Design
 
             HomeReward = new HomeReward(wonLevel, Meta.CurrentLevel, tokens, games, amounts);
             // A finale that stands in Home's garden or on the closed cover goes straight to the opening (WinLooks).
-            _transitionSince = exit == WinExit.Iris ? Now : Now - LotusIris.OpenAt;
+            _transitionSince = exit == WinExit.Loading ? Now : Now - LotusIris.OpenAt;
             _transitionExit = exit;
-            _leftWin = exit == WinExit.Iris ? null : Round;
+            _leftWin = exit == WinExit.Loading ? null : Round;
             if (exit == WinExit.Fade)
             {
                 Team.ArriveFromWin(Now);
@@ -851,20 +937,22 @@ namespace Bloomlings.Playtest.Design
             _leftWinSince = Round != null ? Round.UiNow - Round.EndShownAt : 0f;
             _transitionLevel = Meta.CurrentLevel;
             _transitionSwitched = false;
+            _transitionReady = false;
             _transitionHome = true;
+            if (exit == WinExit.Loading)
+            {
+                Loading.Start();
+            }
+
             Sound.Play(SoundCue.Click);
         }
 
-        /// <summary>What the lotus shows while it is closed: "Level N" before a level, "Loading..." on the way Home.</summary>
-        private string TransitionText =>
-            _transitionHome ? PlaytestText.T("splash.loading") : PlaytestText.F("common.level", _transitionLevel);
-
-        /// <summary>Whether the lotus iris between two levels shows.</summary>
+        /// <summary>Whether a loading between two screens shows.</summary>
         public bool Transitioning => _transitionSince >= 0f;
 
         public bool PreparingLevel => _runtimePreparation && Screen == Screen.Level && !_levelPrepared;
 
-        /// <summary>Whether the splash's iris is opening on the first screen.</summary>
+        /// <summary>Whether the splash is fading out on the first screen.</summary>
         public bool SplashOpening => _splashOpenSince >= 0f;
 
         public void LoadLevel(int levelNumber)
@@ -2257,7 +2345,16 @@ namespace Bloomlings.Playtest.Design
             OnlineRoutines.Tick();
             Now += Math.Max(0f, Math.Min(0.1f, dt));
             Kit.MotionDrawn = false;
-            TeamReady = HomeScreen.Mock(p) && HomeTeamScreen.Ready(p);
+            if ((Screen == Screen.Splash || Transitioning) && p is ITransientPictures passing)
+            {
+                // Asked in passing: a loading screen never waits for Home's pictures.
+                passing.Transient(() => TeamReady = HomeScreen.Mock(p) && HomeTeamScreen.Ready(p));
+            }
+            else
+            {
+                TeamReady = HomeScreen.Mock(p) && HomeTeamScreen.Ready(p);
+            }
+
             IPictureWarmer? warmer = p is IPictureWarmer w && w.WarmsPictures ? w : null;
             _runtimePreparation = warmer != null;
             if (Screen == Screen.Splash && warmer != null)
@@ -2267,13 +2364,13 @@ namespace Bloomlings.Playtest.Design
                 SplashLoaded = _splashFrames < 2 ? 0f : warmer.WarmProgress;
             }
 
-            if (Screen == Screen.Splash && LotusIris.SplashFull(Now, SplashLoaded))
+            if (Screen == Screen.Splash && HeroLoading.SplashFull(Now, SplashLoaded))
             {
-                // The ring is full: the first screen comes up under the cover and the iris opens on it.
+                // The bar is full: the first screen comes up under the splash, which fades out on it.
                 _splashOpenSince = Now;
                 AfterSplash();
             }
-            else if (SplashOpening && LotusIris.SplashDone(Now, _splashOpenSince))
+            else if (SplashOpening && Now - _splashOpenSince >= HeroLoading.OpenSeconds)
             {
                 _splashOpenSince = -1f;
             }
@@ -2281,29 +2378,40 @@ namespace Bloomlings.Playtest.Design
             if (Transitioning)
             {
                 float since = Now - _transitionSince;
-                if (!_transitionSwitched && since >= LotusIris.SwitchAt)
+                if (!_transitionSwitched && since >= HeroLoading.SwitchAt)
                 {
                     _transitionSwitched = true;
+                    _switchedAt = Now;
+                    _busyBefore = warmer != null && warmer.WarmProgress < 1f;
                     if (_transitionHome)
                     {
                         GoHome();
-                        if (HomeReward != null)
-                        {
-                            // The hand-out starts once the iris is open on Home.
-                            HomeReward.StartAt = _transitionSince + LotusIris.TransitionSeconds;
-                        }
                     }
                     else
                     {
                         LoadLevel(_transitionLevel);
                     }
                 }
-                else if (since >= LotusIris.TransitionSeconds && (warmer == null || _levelPrepared || _transitionHome))
+                else if (Now >= TransitionEndsAt && _transitionReady && (warmer == null || _levelPrepared || _transitionHome))
                 {
                     _transitionSince = -1f;
                     _transitionHome = false;
                     _leftWin = null;
                 }
+            }
+
+            if (Transitioning)
+            {
+                PrepareUnderLoading(p, warmer);
+                if (HomeReward != null && _transitionHome && _transitionSwitched)
+                {
+                    // The hand-out starts once Home is clear of the loading.
+                    HomeReward.StartAt = TransitionEndsAt;
+                }
+            }
+            else if (Screen != Screen.Splash)
+            {
+                HeroLoadingPainter.Warm(p, Loading);
             }
 
             if (HomeReward != null && HomeReward.StartAt >= 0f && (Screen != Screen.Home || Now - HomeReward.StartAt >= HomeReward.Duration))
@@ -2321,15 +2429,15 @@ namespace Bloomlings.Playtest.Design
                 _levelPrepared = warmer.WarmProgress >= 1f;
                 if (!_levelPrepared)
                 {
-                    if (Transitioning && Now - _transitionSince > LotusIris.OpenAt)
-                        _transitionSince = Now - LotusIris.OpenAt;
-                    LotusPainter.Draw(p, LotusIris.Transition(LotusIris.OpenAt), PlaytestText.F("common.level", Level.Level), false);
+                    if (Transitioning && Now - _transitionSince > HeroLoading.OpenAt)
+                        _transitionSince = Now - HeroLoading.OpenAt;
+                    HeroLoadingPainter.Draw(p, this, 1f);
                     return;
                 }
             }
-            if (Transitioning && _leftWin == null && TransitionPose.Open <= 0f)
+            if (Transitioning && !LeavesBare && HeroLoading.Cover(Now - _transitionSince) >= 1f)
             {
-                LotusPainter.Draw(p, TransitionPose, TransitionText, false);
+                DrawTransition(p);
                 return;
             }
 
@@ -2522,15 +2630,15 @@ namespace Bloomlings.Playtest.Design
             }
             if (SplashOpening)
             {
-                LotusPainter.Draw(p, LotusIris.Splash(Now, 1f, _splashOpenSince), PlaytestText.T("splash.loading"), splash: true);
+                HeroLoadingPainter.Draw(p, this, HeroLoading.Cover(HeroLoading.OpenAt + Now - _splashOpenSince), 1f);
             }
 
             if (Transitioning)
             {
-                LotusPainter.Draw(p, TransitionPose, TransitionText, splash: false);
+                DrawTransition(p);
                 if (_leftWin != null)
                 {
-                    WinLooks.Leave(p, _leftWin, _leftWinSince, Now - _transitionSince - LotusIris.OpenAt);
+                    WinLooks.Leave(p, _leftWin, _leftWinSince, Now - _transitionSince - TransitionOpenAt);
                 }
             }
         }

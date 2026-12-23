@@ -688,7 +688,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The win's button label (the legacy levels go on to the next level).</summary>
         public string NextLabel => PlaytestText.T("common.next");
 
-        /// <summary>NEXT on the win card: the milestone card when this level had one, else the next level through the lotus iris.</summary>
+        /// <summary>NEXT on the win card: the milestone card when this level had one, else the next level through a loading screen.</summary>
         public void Next()
         {
             if (!ShowingMilestone && Payout?.Milestone != null)

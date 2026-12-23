@@ -24,17 +24,15 @@ namespace Bloomlings.Playtest.Design
     }
 
     /// <summary>
-    /// The splash of frame 1 (spec 002 FR-016 as amended by spec 005 FR-039, contracts/look.md §6.13): the lotus loader.
-    /// The logo and the lotus stand over the Home courtyard while the ring of petals round the lotus fills, "Loading..." under
-    /// it; once it is full the first screen comes up under it and the lotus iris opens on it (<see cref="DesignApp"/>). It
-    /// shows while the game starts and never waits for a tap.
+    /// The splash of frame 1 (spec 002 FR-016; the owner's word of 2026-12-23, contracts/look.md §6.28): one of the four
+    /// loading screens with the logo over its hero and a bar of what is made under "Loading"; once it is full the first
+    /// screen comes up under it and it fades out (<see cref="DesignApp"/>). It never waits for a tap.
     /// </summary>
     public static class SplashScreen
     {
         public static void Draw(IPainter p, DesignApp app)
         {
-            float progress = LotusIris.SplashProgress(app.Now, app.SplashLoaded);
-            LotusPainter.Draw(p, LotusIris.Splash(app.Now, progress), PlaytestText.T("splash.loading"), splash: true);
+            HeroLoadingPainter.Draw(p, app, 1f, HeroLoading.SplashProgress(app.Now, app.SplashLoaded));
         }
     }
 
@@ -161,7 +159,7 @@ namespace Bloomlings.Playtest.Design
 
             if (mock && next.HasValue)
             {
-                ProgressBar(p, r, meta, next.Value.Level, next.Value.WinsToGo, HomeRewards.BarDelay(app, HomeFillDelay));
+                ProgressBar(p, r, meta, next.Value.Level, next.Value.WinsToGo, app.DrawingAhead ? -1f : HomeRewards.BarDelay(app, HomeFillDelay));
                 // A tap on the bar opens its rewards (the owner's mockup "Bloom Rewards" of 2026-12-19).
                 p.Hit(Kit.Touch(p, HomeBubbles.Bar(r)), app.OpenBloomRewards);
             }
@@ -1151,8 +1149,9 @@ namespace Bloomlings.Playtest.Design
             // starts the new span from its start.
             // After a win it waits for the bar's token to land (HomeRewards.BarDelay).
             ProgressMotion motion = s_homeFill.GetValue(meta, _ => new ProgressMotion { Delay = HomeFillDelay });
+            // Drawn only for its pictures (a negative delay) it must not start.
             motion.Delay = delay;
-            float shown = Math.Max(0f, Math.Min(span, motion.Shown(previous + done, p.Now) - previous));
+            float shown = delay < 0f ? done : Math.Max(0f, Math.Min(span, motion.Shown(previous + done, p.Now) - previous));
             Box bar = HomeBubbles.Bar(r);
             p.Mark("ui.home.progress");
             // The owner's word of 2026-12-14: a channel in a thick outline (no wooden plank), the fill a volumetric tube, and
