@@ -76,31 +76,36 @@ namespace Bloomlings.Client.Tests
         public void TheMoments_ComeInOrder_AndTheWhole_IsShort()
         {
             SlingshotPassageTimes one = Way.Times(1, 1);
-            Assert.That(one.TapsAt, Is.LessThanOrEqualTo(2.58f), "from the first motion to the next shot");
+            Assert.That(one.TapsAt, Is.LessThanOrEqualTo(2.56f), "from the first motion to the next shot");
             Assert.That(Way.Hold, Is.LessThan(0.1f), "no standstill before it");
             Assert.That(Way.Quiet, Is.LessThan(SlingshotPhysicsLook.ClearedDelay - 0.2f), "nor after the last thing went");
             foreach (SlingshotPassageTimes t in All)
             {
                 string name = t.Won + " won, " + t.Next + " next";
-                Assert.That(new[] { t.LeapAt, t.LandAt, t.CheckAt, t.StageTurnAt, t.FallAt, t.ScrollAt, t.CatchAt, t.RiseAt, t.RisenAt, t.GoOnAt, t.FlipAt, t.DrawAt, t.ReleaseAt, t.HitAt, t.BurstAt, t.LoadAt(0), t.LoadAt(1), t.LoadAt(2), t.TapsAt, t.Ends }, Is.Ordered.Ascending, name);
-                Assert.That(new[] { t.GrassAt, t.SinkAt, t.SunkAt, t.RiseAt }, Is.Ordered.Ascending, name);
-                Assert.That(t.GrassAt, Is.GreaterThanOrEqualTo(t.LeapAt + (t.Step * (t.Won - 1)) - 0.011f), "the grass grows as the last reward leaves the table");
-                Assert.That(t.SinkAt - t.GrassAt, Is.InRange(6f / 60f, 9.1f / 60f), "from nothing to its height, frame by frame, before the table moves");
+                Assert.That(new[] { t.LeapAt, t.LandAt, t.CheckAt, t.StageTurnAt, t.CatchAt, t.ScrollAt, t.LiftAt, t.FlipAt, t.DrawAt, t.ReleaseAt, t.HitAt, t.BurstAt, t.LoadAt(0), t.LoadAt(1), t.LoadAt(2), t.TapsAt, t.Ends }, Is.Ordered.Ascending, name);
+                Assert.That(new[] { t.GrassAt, t.SinkAt, t.SunkAt, t.RiseAt, t.RisenAt, t.GoOnAt }, Is.Ordered.Ascending, name);
+                float last = t.LeapAt + (t.Step * (t.Won - 1));
+                Assert.That(t.LeapAt - Way.WonFor, Is.InRange(0.17f, 0.36f), name + ": the won rewards stand at their full size to be seen, longer for more");
+                Assert.That(t.SinkAt, Is.InRange(last, last + 0.05f), name + ": the table goes once the last reward has left it");
+                Assert.That(t.SinkAt - t.GrassAt, Is.InRange(6f / 60f, 9.1f / 60f), "the grass from nothing to its height, frame by frame, before the table moves");
                 Assert.That(t.RiseAt, Is.GreaterThanOrEqualTo(t.SunkAt), "the empty table is under the ground before the next one comes up");
-                Assert.That(t.GoOnAt, Is.InRange(t.RisenAt, t.FlipAt), "the game goes on while the target only sways");
-                Assert.That(t.FlipAt - t.ReadableAt, Is.EqualTo(0.62f + (0.1f * Math.Max(0, t.Next - 2))).Within(1e-4f), "time to read the number and the rewards, more for more of them");
+                Assert.That(t.GoOnAt, Is.InRange(t.RisenAt, t.LiftAt), name + ": the game goes on while the target only sways");
+                Assert.That(t.LiftAt - t.CatchAt, Is.GreaterThanOrEqualTo(0.5f), name + ": time to read the number and the rewards");
+                Assert.That(t.FlipAt - t.FliesOffAt(t.Next - 1), Is.InRange(0.06f, 0.09f), name + ": the board turns once the last reward is off it");
+                Assert.That(t.Next == 1 || t.FliesOffAt(0) - t.LiftAt >= 0.05f, Is.True, name + ": they lift off together before the first flies");
                 Assert.That(t.DrawAt, Is.GreaterThanOrEqualTo(t.FlipAt + Way.FlipFor - 1e-5f), "Twig draws once the eye is open");
                 Assert.That(t.ReleaseAt - t.DrawAt, Is.GreaterThanOrEqualTo(0.3f), "and it is open 0.3 s before the acorn flies");
-                Assert.That(t.FliesInAt(t.Next - 1), Is.LessThan(t.HitAt), "every next reward is off the target before it is hit");
+                Assert.That(t.FliesInAt(t.Next - 1), Is.LessThan(t.ReleaseAt), "every next reward is on the bar before he lets go");
+                Assert.That(t.BurstAt - t.HitAt, Is.LessThanOrEqualTo(3.1f / 60f), "it bursts while it is still knocked back");
                 Assert.That(t.LoadAt(0) - Way.LoadFor, Is.GreaterThan(t.BurstAt + 0.04f), "the boards are flying before the first things come");
                 Assert.That(t.LoadAt(2), Is.LessThan(t.TapsAt), "everything stands when taps are taken");
                 Assert.That(t.Ends - t.TapsAt, Is.LessThanOrEqualTo(0.55f), "little settles after that");
-                Assert.That(t.TapsAt - one.TapsAt, Is.EqualTo((t.Step * (t.Won - 1)) - (t.Won > 1 ? 0.02f : 0f) + (0.1f * Math.Max(0, t.Next - 2))).Within(1e-3f), "several rewards take only the time to see each");
                 Assert.That(Enumerable.Range(0, t.Won).Select(t.LandsAt).Max(), Is.EqualTo(t.LandAt).Within(1e-5f));
                 Assert.That(t.Won == 1 || (t.Step >= 5f / 60f && t.Step <= 6f / 60f), Is.True, "five or six frames from one arrival to the next");
                 Assert.That((t.LandedBy(t.FirstLandAt - 1e-4f), t.LandedBy(t.FirstLandAt + 1e-4f), t.LandedBy(t.LandAt + 1e-4f)), Is.EqualTo((0, 1, t.Won)));
             }
 
+            Assert.That(Way.Times(5, 5).TapsAt, Is.LessThan(3.25f), "five rewards and five: the time to see each, no more");
             Assert.That(Way.Times(0, 0), Is.SameAs(one));
             Assert.That(Way.Times(99, 99), Is.SameAs(Way.Times(Way.Most, Way.Most)));
         }
@@ -125,7 +130,8 @@ namespace Bloomlings.Client.Tests
                     Assert.That(Corners(text).Max(Far), Is.LessThanOrEqualTo(Sheet.Bed + 30f), count + " rewards: the longest count of " + i + " reaches its turned ring at the most");
                     Assert.That(icon.Top, Is.GreaterThan(high + (tall * 0.35f)), count + " rewards: under the words");
                     Assert.That(icons.All(o => Math.Abs(o.CenterX - icon.CenterX) >= size - 1f || Math.Abs(o.CenterY - icon.CenterY) >= size - 1f), Is.True, count + " rewards: apart");
-                    Assert.That(counts.All(o => o.Left >= text.Right + 16f || o.Right <= text.Left - 16f || o.Top >= text.Bottom || o.Bottom <= text.Top), Is.True, count + " rewards: no two counts touch, \"1000\" beside \"×10\"");
+                    float digit = 0.6f * letters;
+                    Assert.That(counts.All(o => o.Left >= text.Right + digit || o.Right <= text.Left - digit || o.Top >= text.Bottom || o.Bottom <= text.Top), Is.True, count + " rewards: a digit's width between two counts, \"1000\" and \"×10\" are two things");
                     icons.Add(icon);
                     counts.Add(text);
                 }
@@ -156,15 +162,51 @@ namespace Bloomlings.Client.Tests
                         Assert.That(moved, Is.GreaterThan(0.9f * s.K), c.Name + ": it halts at " + p);
                     }
 
-                    // The blow takes its height, not its width: it tips away from its upper edge and swings aside.
-                    SlingshotPassagePose before = Way.Target(s, t, t.HitAt), back = Way.Target(s, t, t.BurstAt - 1e-4f);
+                    // The blow takes its height, not its width: it tips away from its upper edge and swings aside, and bursts while it still does.
+                    SlingshotPassagePose before = Way.Target(s, t, t.HitAt), back = Way.Target(s, t, t.BurstAt - 1e-4f), going = Way.Target(s, t, t.BurstAt - (1f / 60f));
+                    Assert.That(going.ScaleY - back.ScaleY, Is.GreaterThan(0.012f * s.K), c.Name + ": it never settles in the shortened shape");
                     Assert.That(Math.Abs((back.ScaleX / before.ScaleX) - 1f), Is.LessThan(0.004f), c.Name);
                     Assert.That(back.ScaleY / before.ScaleY, Is.InRange(0.84f, 0.9f), c.Name);
                     Assert.That(Math.Abs(back.Turn - before.Turn), Is.GreaterThan(4f), c.Name);
                 }
             }
 
-            Assert.That(Far((Sheet.StrikeX, Sheet.StrikeY)), Is.InRange(50f, 105f), "struck off the rings' middle, in the yellow");
+        }
+
+        [Test]
+        public void TheMiddleBoard_TurnsAsABoard_WithAnEdgeAndAShadow_NothingBeforeIt()
+        {
+            foreach (SlingshotPassageTimes t in Even)
+            {
+                SlingshotPassageScene s = Cases[0].Scene;
+                Assert.That((Way.Body(t, t.FlipAt), Way.MiddleShade(s, t, t.FlipAt).Shows), Is.EqualTo((0f, false)), "flat until it turns");
+                Assert.That(Math.Abs(Way.Body(t, t.DrawAt)), Is.LessThan(0.01f), "and flat again");
+                Assert.That(Way.MiddleShade(s, t, t.DrawAt).Shows, Is.False);
+                Assert.That(Enumerable.Range(1, 8).Max(i => Math.Abs(Way.Body(t, t.FlipAt + (i / 60f)))), Is.GreaterThan(30f), "its edge is seen as it turns");
+                (float x, float y) = (Cases[0].Page.Bar.CenterX + (90f * Cases[0].U), Cases[0].Page.Bar.CenterY);
+                SlingshotPassagePose first = Way.Middle(s, t, t.FlipAt - (1f / 60f), out _);
+                (float bx, float by) = (first.X, first.Y);
+                for (float p = t.FlipAt; p < t.HitAt; p += Frame)
+                {
+                    SlingshotPassagePose middle = Way.Middle(s, t, p, out bool eye);
+                    // The middle of its thickness, half way from the face to the back.
+                    (float mx, float my) = (middle.X, middle.Y + (0.5f * Way.Body(t, p) * s.K));
+                    Assert.That(Math.Abs(mx - bx) + Math.Abs(my - by), Is.LessThan(4f * s.K), "it turns in its place, at " + p);
+                    (bx, by) = (mx, my);
+                    if (Math.Abs(middle.ScaleY / middle.ScaleX) > 0.9f && !eye)
+                    {
+                        continue;
+                    }
+
+                    // From where it plainly turns on: every reward is over the board's ring.
+                    for (int i = 0; i < t.Next; i++)
+                    {
+                        SlingshotPassagePose reward = Way.Fly(s, t, p, i, x, y, s.SpotSize);
+                        float foot = reward.Y + (0.6f * Way.Place(i, t.Next).Size * reward.ScaleY);
+                        Assert.That(!reward.Shows || foot < s.Y - (0.78f * Sheet.Rim * s.K), Is.True, t.Next + " next: reward " + i + " hangs before the turning board at " + (p - t.FlipAt));
+                    }
+                }
+            }
         }
 
         [Test]
@@ -178,10 +220,10 @@ namespace Bloomlings.Client.Tests
                     (float x, float y, float size) = (c.Page.Bar.CenterX + (90f * c.U), c.Page.Bar.CenterY, s.SpotSize);
                     for (int i = 0; i < t.Next; i++)
                     {
-                        Assert.That(Way.Fly(s, t, t.FlipAt - 1e-4f, i, x, y, size).Shows, Is.False, "on the board until it turns");
+                        Assert.That(Way.Fly(s, t, t.LiftAt - 1e-4f, i, x, y, size).Shows, Is.False, "on the board until they lift off");
                         (float ox, float oy, float side) = Way.Place(i, t.Next);
-                        (float bx, float by) = Way.Boards(s, Way.Hang(s, t, t.FlipAt), ox, Way.RewardsY(t.Next) + oy);
-                        SlingshotPassagePose first = Way.Fly(s, t, t.FlipAt + 1e-4f, i, x, y, size), last = Way.Fly(s, t, t.FliesInAt(i) - 1e-4f, i, x, y, size);
+                        (float bx, float by) = Way.Boards(s, Way.Hang(s, t, t.LiftAt), ox, Way.RewardsY(t.Next) + oy);
+                        SlingshotPassagePose first = Way.Fly(s, t, t.LiftAt + 1e-4f, i, x, y, size), last = Way.Fly(s, t, t.FliesInAt(i) - 1e-4f, i, x, y, size);
                         Assert.That(Math.Abs(first.X - bx) + Math.Abs(first.Y - by), Is.LessThan(2f * c.U), c.Name + ": from its place on the board");
                         Assert.That(first.ScaleX, Is.EqualTo(s.K).Within(0.02f * s.K));
                         Assert.That(Math.Abs(last.X - x) + Math.Abs(last.Y - y), Is.LessThan(4f * c.U), c.Name + ": into its checkpoint");
@@ -346,7 +388,7 @@ namespace Bloomlings.Client.Tests
                 Assert.That(Way.StageTurn(t, t.StageTurnAt + Way.StageTurnFor), Is.EqualTo((1f, 1f, true)));
                 Assert.That(Way.Scroll(t, t.LandAt + 0.1f), Is.EqualTo(0f), "the checkpoint takes its check where it stands");
                 Assert.That(Way.Scroll(t, t.ScrollAt + Way.ScrollFor), Is.EqualTo(1f));
-                Assert.That(t.ScrollAt + Way.ScrollFor, Is.LessThan(t.FlipAt), "the next checkpoint stands before its rewards fly to it");
+                Assert.That(t.ScrollAt + Way.ScrollFor, Is.LessThan(t.LiftAt), "the next checkpoint stands before its rewards fly to it");
                 Assert.That(Way.Spot(t, t.FirstLandAt).Count, Is.EqualTo(0f), "its count is gone as the first reward comes");
                 (float alpha, float x, float y, float count) = Way.Spot(t, 0f);
                 Assert.That((alpha, x, y, count), Is.EqualTo((1f, 1f, 1f, 1f)), "the checkpoint as the page draws it");
@@ -418,7 +460,7 @@ namespace Bloomlings.Client.Tests
                 Assert.That((old, tables, things), Is.EqualTo((0f, 1f, 0f)));
                 (old, tables, things) = Way.Shades(t, t.LoadAt(2), 2);
                 Assert.That(old == 0f && tables < 1e-4f && things > 0.9999f, Is.True, "the shade of the whole at the end");
-                Assert.That(Way.Ground(t, t.SinkAt) == 0f && Way.Ground(t, t.RisenAt) == 1f && Way.Shaded(t, t.LoadAt(0) + 0.05f) == 1f, Is.True);
+                Assert.That(Way.Ground(t, t.SinkAt) == 0f && Way.Ground(t, t.GoOnAt) == 1f, Is.True);
             }
 
             // The grass is as wide as the table's top on the page, whatever the table, with no gap in it; and a table is cut along it.
@@ -478,12 +520,12 @@ namespace Bloomlings.Client.Tests
                     Box box = SlingshotPhysicsLook.TwigFrameBox(c.Page, Twig);
                     SlingshotPassagePose lies = Way.InPouch(t, t.ReleaseAt - 1e-4f, Twig.ReleaseFrame - 1, box);
                     SlingshotPassagePose leaving = Way.Acorn(c.Scene, t, t.ReleaseAt + 1e-5f), hit = Way.Acorn(c.Scene, t, t.HitAt - 1e-5f);
-                    (float ex, float ey) = Way.Boards(c.Scene, Way.Hang(c.Scene, t, t.HitAt), Sheet.StrikeX, Sheet.StrikeY);
+                    (float ex, float ey) = Way.Boards(c.Scene, Way.Hang(c.Scene, t, t.HitAt), 0f, 0f);
                     Assert.That(Way.InPouch(t, t.DrawAt + 0.03f, Twig.EntryFrame, box).Shows && !Way.InPouch(t, t.DrawAt - 0.03f, 0, box).Shows && !Way.InPouch(t, t.ReleaseAt, Twig.ReleaseFrame, box).Shows, Is.True, c.Name + ": in the pouch from his draw's start until he lets go");
                     Assert.That(Math.Abs(leaving.X - lies.X) + Math.Abs(leaving.Y - lies.Y), Is.LessThan(2f * c.U), c.Name + ": it leaves from where it lay");
                     Assert.That(leaving.ScaleX, Is.EqualTo(lies.ScaleX).Within(0.01f * lies.ScaleX), c.Name + ": as big as it lay there");
                     Assert.That(Math.Abs(leaving.X - c.Scene.PouchX) + Math.Abs(leaving.Y - c.Scene.PouchY), Is.LessThan(2f * c.U), c.Name + ": from his pouch");
-                    Assert.That(Math.Abs(hit.X - ex) + Math.Abs(hit.Y - ey), Is.LessThan(12f * c.U), c.Name + ": onto the line the eye breaks along");
+                    Assert.That(Math.Abs(hit.X - ex) + Math.Abs(hit.Y - ey), Is.LessThan(12f * c.U), c.Name + ": into the middle of the yellow");
                 }
             }
         }
@@ -513,7 +555,7 @@ namespace Bloomlings.Client.Tests
                 const float High = 60f;
                 SlingshotPassageLoad[] loads = Enumerable.Range(0, 2).SelectMany(j => Enumerable.Range(0, SlingshotPassageStack.Beats).Select(b => new SlingshotPassageLoad(b, j, 200f + (400f * j), 500f + (400f * j), 1500f - (200f * b), t.LoadAt(b) + (SlingshotPassageStack.SecondLate * j)))).ToArray();
                 var stack = new SlingshotPassageStack(loads, new[] { 1800f, 1800f }, High);
-                Assert.That(loads.Min(o => o.LandsAt) - Way.LoadFor, Is.GreaterThanOrEqualTo(t.HitAt + 0.12f), "they come once the acorn has struck and the boards fly");
+                Assert.That(loads.Min(o => o.LandsAt) - Way.LoadFor, Is.GreaterThanOrEqualTo(t.HitAt + 0.10f), "they come once the acorn has struck and the boards fly");
                 for (int i = 0; i < loads.Length; i++)
                 {
                     Assert.That(stack.Load(i, loads[i].LandsAt - Way.LoadFor, out _, out _), Is.False, "not there before it falls");
@@ -533,6 +575,14 @@ namespace Bloomlings.Client.Tests
                 }
 
                 Assert.That(Math.Abs(stack.Table(0, t.Ends)), Is.LessThan(1e-3f));
+                Assert.That((stack.FirstLandsAt(0), stack.FirstLandsAt(1), stack.FirstLandsAt(7)), Is.EqualTo((t.LoadAt(0), t.LoadAt(0) + SlingshotPassageStack.SecondLate, t.LoadAt(0))));
+                Assert.That(Way.Shaded(stack, t.LoadAt(0) - 1e-3f, 0) || !Way.Shaded(stack, t.LoadAt(0), 0), Is.False, "a table takes its things' shade as they stand on it, at once");
+                foreach (SlingshotPassageLoad load in loads)
+                {
+                    Assert.That(Way.LoadShade(load, load.LandsAt - 0.06f, 1f).Shows || Way.LoadShade(load, load.LandsAt, 1f).Shows, Is.False, "their soft shade on its top is there for the last frames alone");
+                    Assert.That(Way.LoadShade(load, load.LandsAt - 0.012f, 1f).Shows, Is.EqualTo(load.Beat == 0));
+                }
+
                 (float sx, float sy) = Way.Shake(stack, t, t.Ends, 1f);
                 Assert.That(Math.Abs(sx) + Math.Abs(sy), Is.LessThan(0.1f), "nothing trembles at the end");
                 Assert.That(Way.Shake(stack, t, t.HitAt, 1f), Is.EqualTo((0f, 0f)), "nor before the blow");

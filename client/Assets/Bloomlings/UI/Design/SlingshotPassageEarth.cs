@@ -58,8 +58,18 @@ namespace Bloomlings.Client.UI.Design
             return (1f - Smooth(Span(p, times.SinkAt + 0.04f, 0.26f)), In2(up) * (1f - things), things);
         }
 
-        /// <summary>How much of the shade the things keep from their tables there is: it comes with the first load.</summary>
-        public static float Shaded(SlingshotPassageTimes times, float p) => Span(p, times.LoadAt(0) - 0.05f, 0.07f);
+        /// <summary>
+        /// Whether table <paramref name="table"/> has the shade its things keep from it: from the moment the first of them stand on it and hide where it falls, all at
+        /// once (a table fading from the bare one to the shaded one is seen through, grey and dirty).
+        /// </summary>
+        public static bool Shaded(SlingshotPassageStack stack, float p, int table) => p >= stack.FirstLandsAt(table);
+
+        /// <summary>The soft shade of a table's first load on its top, in the last frames before it lands: under it, as wide as it is, nothing beside or before the top.</summary>
+        public static SlingshotPassagePose LoadShade(in SlingshotPassageLoad load, float p, float u)
+        {
+            float near = Span(p, load.LandsAt - 0.055f, 0.055f);
+            return load.Beat > 0 || near <= 0f || near >= 1f ? default : new SlingshotPassagePose((load.Left + load.Right) / 2f, load.Foot - (13f * u), (load.Right - load.Left) * Mix(0.8f, 1.02f, near) / 384f, 34f * u / 384f, 0f, 0.62f * near * near);
+        }
 
         // ---- The grass -----------------------------------------------------------------------------------------------------------
 
