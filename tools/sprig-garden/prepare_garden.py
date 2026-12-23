@@ -24,6 +24,9 @@ Writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/garden-frame.png, gard
 bubble-garden.png, garden-shovel.png, garden-card.png and garden-background.jpg, and prints their hashes for the source
 record.
 
+The digging's sheet (garden-dig.png) is cut from garden-tile.png, garden-frame.png and garden-shovel.png by dig_sheet.py:
+run that again after this script.
+
 Usage: python3 -I tools/sprig-garden/prepare_garden.py
 """
 import hashlib, os

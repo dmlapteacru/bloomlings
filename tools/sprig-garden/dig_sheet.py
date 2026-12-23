@@ -6,13 +6,14 @@ One sheet, client/Assets/Bloomlings/Art/Decor/Resources/Decor/garden-dig.png, it
 SprigGardenDigSheet.cs. A bed's cells are the tile's own 256 x 253, so each lies on its bed exactly as the tile does:
 
   pit 1-3   the hole a dug bed leaves: the tile's own rim in its place, a little darker, a ragged edge lit from above, the far wall,
-            the floor of the frame's soil in the walls' shade, a few crumbs;
+            the floor of the frame's soil in the walls' shade, three crumbs on it;
   cracks    what runs through the crust as the blade goes in;
   flat      the piece the blade lifts, as it lies in the bed (the crust past the slit), and corner a, b, the two bits left behind it;
   clod      the same piece in the air: rounder, darker round its edge (no light of its own, so it may turn), and under, its dark
             earth below, seen as its thickness;
   crumb 1-6 small angular bits of the crust and of the dark earth;
-  shade, light, dust  three soft blobs: a shadow on the ground, the light on a clod, a puff.
+  trowel shade  the trowel's own shadow on the beds;
+  shade, light, dust  three soft blobs: a shadow on the ground, the light on a clod, a puff; and a glint, a small star.
 
 Usage: python3 -I tools/sprig-garden/dig_sheet.py
 """
@@ -26,7 +27,7 @@ DECOR = os.path.join(REPO, 'client', 'Assets', 'Bloomlings', 'Art', 'Decor', 'Re
 KIT = os.path.join(REPO, 'client', 'Assets', 'Bloomlings', 'UI', 'Design', 'SprigGardenDigSheet.cs')
 N, TH = 256, 253                 # a bed's canvas (a square; the tile fills its top 253 rows)
 MARGIN = 4                       # clear pixels round every cell
-# The slit the blade cuts, from the canvas' middle (px), and the way up the handle there (SprigGardenDig.Slit*, Handle*).
+# The slit the blade cuts, from the canvas' middle (px), and the way up the handle there (written to the kit too).
 SLIT, HANDLE = (27.0, -33.0), (0.513, -0.858)
 YY, XX = np.mgrid[0:N, 0:N].astype(np.float64)
 X, Y = XX + .5 - N / 2, YY + .5 - TH / 2
@@ -167,10 +168,10 @@ def pit(seed, crumbs):
     return out
 
 
-# (crumb, x, y, size, turn): small ones on the near rim and in the floor's near corners; a gem covers those on the floor.
-PITS = [pit(11, [(1, -62, 74, 26, 10), (3, -38, 84, 17, 60), (5, 66, 78, 21, -20), (0, -96, 98, 15, 0), (4, 112, 30, 13, 40)]),
-        pit(47, [(5, 60, 72, 27, 0), (1, 34, 84, 16, 30), (3, -70, 80, 19, 80), (2, 90, 106, 15, 20), (0, -113, -24, 13, 0)]),
-        pit(83, [(3, -20, 80, 25, 0), (1, -72, 66, 18, 40), (5, 72, 82, 18, 20), (4, 24, 112, 15, 0), (2, 113, -52, 12, 60)])]
+# (crumb, x, y, size, turn): in the floor's near corners, none on the rim: a gem at rest covers them whole.
+PITS = [pit(11, [(1, -62, 74, 26, 10), (3, -38, 84, 17, 60), (5, 66, 78, 21, -20)]),
+        pit(47, [(5, 60, 72, 27, 0), (1, 34, 84, 16, 30), (3, -70, 80, 19, 80)]),
+        pit(83, [(3, -20, 80, 25, 0), (1, -72, 66, 18, 40), (5, 72, 82, 18, 20)])]
 
 # The three holes' common part, a little inside them: the crust that breaks loose, and the slit across it.
 LOOSE = np.minimum(np.minimum(hole_distance(11), hole_distance(47)), hole_distance(83)) - 2.5 + noise(5, 13) * 1.6
@@ -224,7 +225,7 @@ def cracks():
     # The slit itself, both ways, then the cracks off it.
     line(cx, cy, deg, 78, 7, 6, .22)
     line(cx, cy, deg + 180, 104, 7, 7, .22)
-    for t, turn, length, wide in ((-56, 104, 92, 5.5), (-18, 122, 124, 6), (22, 86, 108, 5.5), (50, 58, 70, 4), (-6, -76, 46, 4)):
+    for t, turn, length, wide in ((-56, 104, 92, 5.5), (-18, 122, 124, 6), (22, 86, 108, 5.5), (50, 58, 70, 4)):
         line(cx + vx * t, cy + vy * t, deg + turn, length, wide, 7)
     m = np.asarray(im.resize((N, N), Image.BOX), float) / 255 * TA
     lit = np.clip(shift(m, 1, 2) - m, 0, 1) * .55
@@ -240,10 +241,29 @@ def blob(rgb, a, size=96):
     return picture(np.ones((size, size, 3)) * np.array(rgb) / 255, d * a)
 
 
+def trowel_shade():
+    """The trowel's shadow on the beds: its silhouette, softened, as large as the trowel's own picture."""
+    im = Image.open(os.path.join(DECOR, 'garden-shovel.png')).convert('RGBA')
+    a = Image.new('L', (N, TH))
+    a.paste(im.getchannel('A').resize((N, TH), Image.LANCZOS))
+    m = np.zeros((N, N))
+    m[:TH] = np.asarray(a.filter(ImageFilter.GaussianBlur(3.5)), float) / 255
+    return picture(np.zeros((N, N, 3)) + np.array([60, 40, 20]) / 255, m)
+
+
+def glint(size=64):
+    """A small four-pointed star."""
+    pts = []
+    for i in range(8):
+        a, r = i * math.pi / 4, (size / 2 - 2) * (1 if i % 2 == 0 else .27)
+        pts.append((size / 2 + math.sin(a) * r, size / 2 - math.cos(a) * r))
+    return picture(np.ones((size, size, 3)) * np.array([255, 251, 240]) / 255, polygon(pts, size))
+
+
 CELLS = [('Pit1', PITS[0]), ('Pit2', PITS[1]), ('Pit3', PITS[2]), ('Cracks', cracks()),
-         ('Flat', FLAT), ('Clod', CLOD), ('Under', UNDER), ('CornerA', CORNER_A), ('CornerB', CORNER_B),
+         ('Flat', FLAT), ('Clod', CLOD), ('Under', UNDER), ('CornerA', CORNER_A), ('CornerB', CORNER_B), ('TrowelShade', trowel_shade()),
          ('Shade', blob((70, 20, 0), .66)), ('Light', blob((255, 176, 104), .42)), ('Dust', blob((240, 172, 112), .60))] \
-    + [('Crumb%d' % (i + 1), c) for i, c in enumerate(CRUMBS)]
+    + [('Crumb%d' % (i + 1), c) for i, c in enumerate(CRUMBS)] + [('Glint', glint())]
 
 
 def sheet():
@@ -275,6 +295,8 @@ def code(boxes, size):
              '        public const int Width = %d, Height = %d;' % size, '']
     for name, (x, y, w, h) in boxes.items():
         lines.append('        public static readonly Box %s = new Box(%df, %df, %df, %df);' % (name, x, y, x + w, y + h))
+    lines += ['', '        /// <summary>The slit the blade cuts, from a bed\'s middle (beds), and the way up the handle there: the piece\'s upper edge lies along it.</summary>',
+              '        public const float SlitX = %df / %df, SlitY = %df / %df, HandleX = %.3ff, HandleY = %.3ff;' % (SLIT[0], N, SLIT[1], N, HANDLE[0], HANDLE[1])]
     lines += ['', '        public static readonly Box[] Pits = { Pit1, Pit2, Pit3 };', '',
               '        public static readonly Box[] Crumbs = { Crumb1, Crumb2, Crumb3, Crumb4, Crumb5, Crumb6 };', '    }', '}', '']
     return '\n'.join(lines)
@@ -287,7 +309,7 @@ def main():
     with open(KIT, 'w', encoding='utf-8', newline='\n') as f:
         f.write(code(boxes, (out.shape[1], out.shape[0])))
     print('garden-dig.png', out.shape[1], 'x', out.shape[0], os.path.getsize(path), 'bytes')
-    for src in ('garden-tile.png', 'garden-frame.png'):
+    for src in ('garden-tile.png', 'garden-frame.png', 'garden-shovel.png'):
         print('  from', src, hashlib.sha256(open(os.path.join(DECOR, src), 'rb').read()).hexdigest())
     print('  output', hashlib.sha256(open(path, 'rb').read()).hexdigest())
 

@@ -23,6 +23,8 @@ public static class PhoneTextureProfile
             _ when logical.StartsWith("Assets/decor/slingshot-", StringComparison.Ordinal) => int.MaxValue,
             // The owner's frames of Twig shooting his slingshot (twig-sling.00, .01, …: the 1120 x 1200 canvas at half size), kept as made.
             _ when logical.StartsWith("Assets/decor/twig-sling.", StringComparison.Ordinal) => int.MaxValue,
+            // Sprig's Garden's digging sheet: its cells are read in its own pixels (SprigGardenDigSheet), so it is never resized.
+            "Assets/decor/garden-dig.png" => int.MaxValue,
             // Heart Week's map (the owner's four 1080 x 2400 tiles of 2026-12-15): drawn across the screen's width, kept as made.
             _ when logical.StartsWith("Assets/decor/heartweek-map-", StringComparison.Ordinal) => int.MaxValue,
             // The profile frames (1254 px pictures laid over a 1254-unit canvas, so their pixel size is free) show at most about

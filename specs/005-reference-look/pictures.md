@@ -292,10 +292,10 @@ drawn garden, the drawn table or the wooden title sign shows.
 | K1 | `garden-background.jpg` | 896 × 1755, JPEG | Sprig's Garden: a garden with a shed, a sack, a watering can and a market stall over a lawn, covering the page (`tools/sprig-garden/prepare_garden.py`) | `ui.minigame.garden.ground` |
 | K2 | `garden-logo.png` | 768 × 336 | "Sprig's Garden" on a wooden sign: the page's title | `ui.minigame.garden.logo` |
 | K3 | `garden-frame.png` | 1024 × 974 | the board's wooden frame round its soil, drawn as a 9-slice round the beds | `ui.minigame.garden.frame` |
-| K4 | `garden-tile.png` | 256 × 253 | a bed's soil tile with pebbles, lifting off when dug | `ui.minigame.garden.bed` |
-| K6 | `garden-shovel.png` | 384 × 385 | the shovel's icon: a trowel with a blue blade and an orange handle, on its card at the page's bottom | `ui.minigame.garden.tool.shovel` |
+| K4 | `garden-tile.png` | 256 × 253 | a bed's soil tile with pebbles, giving as the trowel goes in; the pits and the clod are cut from it (K8) | `ui.minigame.garden.bed` |
+| K6 | `garden-shovel.png` | 384 × 385 | the shovel's icon: a trowel with a blue blade and an orange handle, on its card at the page's bottom, and digging the beds (`SprigGardenDig`) | `ui.minigame.garden.tool.shovel` |
 | K7 | `garden-card.png` | 1093 × 1356 | the cards under the shovel and each shape of the Find: panel: the offers' orange frame without its corner flowers (a 9-slice as the popups') | `ui.minigame.garden.card` |
-| K8 | `garden-dig.png` | 1320 × 626 | the digging's sheet: three pits, the cracks, the clod, the corners, a shadow, a light, a puff and six crumbs, cut from K4 and the frame's soil by `tools/sprig-garden/dig_sheet.py` | `ui.minigame.garden.dig` |
+| K8 | `garden-dig.png` | 1320 × 626 | the digging's sheet: three pits, the cracks, the clod, the corners, the trowel's shadow, a shadow, a light, a puff, six crumbs and a glint, cut from K4, K6 and the frame's soil by `tools/sprig-garden/dig_sheet.py` | `ui.minigame.garden.dig` |
 | K5 | `bubble-garden.png` | 512 × 406 | a garden bed with a sprout and a trowel: Home's garden bubble | `ui.home.bubble.garden` |
 | N1 | `nectar-background.jpg` | 941 × 1672, JPEG | Bloom's Nectar: a market garden with a blossoming tree, an awning, a windmill, honey and berries over a stone floor, covering the page | `ui.minigame.nectar.ground` |
 | N2 | `nectar-logo.png` | 768 × 298 | "Bloom's Nectar" on a wooden sign: the page's title | `ui.minigame.nectar.logo` |

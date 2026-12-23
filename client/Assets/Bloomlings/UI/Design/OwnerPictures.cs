@@ -169,7 +169,7 @@ namespace Bloomlings.Client.UI.Design
 
         public const string GardenBubble = "bubble-garden";
 
-        /// <summary>The garden's shovel (the owner's trowel of 2026-12-15) on its tile at the page's bottom; the drawn trowel stands in.</summary>
+        /// <summary>The garden's shovel (the owner's trowel of 2026-12-15) on its card at the page's bottom, and the trowel that digs the beds (<see cref="SprigGardenDig"/>); the drawn trowel stands in.</summary>
         public const string GardenShovel = "garden-shovel";
 
         /// <summary>

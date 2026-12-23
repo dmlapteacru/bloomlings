@@ -20,6 +20,11 @@ namespace Bloomlings.Playtest.Preview
         /// </summary>
         public static void GardenDig(ContentSet content, string folder, string part)
         {
+            if (part != "gem" && part != "plain" && part != "crowd")
+            {
+                throw new ArgumentException("--garden-dig films gem, plain or crowd, not " + part, nameof(part));
+            }
+
             const float step = 1f / 60f;
             string film = Path.Combine(folder, part);
             Directory.CreateDirectory(film);

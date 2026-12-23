@@ -12,7 +12,8 @@ namespace Bloomlings.Playtest.Preview
     /// <summary>
     /// Sprig's Garden (the owner's mockup and pictures of 2026-12-15; frames 480–488): Home's garden bubble opening the page,
     /// the first garden fresh, the mockup's garden (7 × 6, four shapes) mid-dig with a shape found, no shovel left, a garden
-    /// done with its card, and the page's explainer.
+    /// done with its card, a found shape flying into Find:, the beds dug with the trowel, each at its own moment, and the page's
+    /// explainer.
     /// </summary>
     public static partial class Fixtures
     {
@@ -29,6 +30,8 @@ namespace Bloomlings.Playtest.Preview
 
             SprigGardenRegions Page(SkiaPainter p, SprigGardenGame game) =>
                 SprigGardenLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f), game.Width, game.Height, game.FitColumns, game.FitRows);
+
+            static int IndexIn(IReadOnlyList<int> list, int value) => Enumerable.Range(0, list.Count).First(i => list[i] == value);
 
             DesignApp Open(SkiaPainter p, string data)
             {
@@ -132,7 +135,8 @@ namespace Bloomlings.Playtest.Preview
 
                 (int ox, int oy) = game.Shapes[1].Cells[0];
                 TapBed(p, r, ox, oy);
-                Run(app, p, 0.5f);
+                Run(app, p, SprigGardenDig.GemOutAt + SprigGardenLook.LandedAfter() + SprigGardenLook.SlotPopSeconds);
+                Expect(s.Landed(app.Now) == 1, "the first shape in its silhouette, checked on Find:");
 
                 Expect(found.Found && game.FoundOrder.Count == 1, "the first shape found");
                 Expect(p.Slots.Contains("ui.minigame.garden.gem") && !p.Slots.Contains("ui.minigame.garden.radar"), "the gems, no radar");
@@ -185,6 +189,8 @@ namespace Bloomlings.Playtest.Preview
                     game.Dig(i % game.Width, game.Height - 1 - (i / game.Width));
                 }
 
+                // Those beds dug and still, then the tap that finds no shovel.
+                Run(app, p, SprigGardenDig.Seconds + 0.1f);
                 TapBed(p, r, game.Width - 2, 1);
                 Run(app, p, 0.15f);
             });
@@ -235,7 +241,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.garden.cleared")), "the third garden done, its card over the page");
             });
 
-            yield return new Fixture(487, "garden-flight", "A shape found (the owner's word of 2026-12-16): its gems flying out of the beds one after another into its silhouette on Find:, the first ones already plopped in; the other shapes' silhouettes turned as they lie on the beds", (p, data) =>
+            yield return new Fixture(487, "garden-flight", "A shape found (the owner's word of 2026-12-16): its gems flying out of the beds one after another into its silhouette on Find:, the first one almost in its place; the other shapes' silhouettes turned as they lie on the beds", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SprigGardenSession s = app.Garden;
@@ -254,7 +260,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.minigame.garden.flight") && p.Slots.Contains("ui.minigame.garden.silhouette"), "the gems in flight over the silhouettes");
             });
 
-            yield return new Fixture(488, "garden-dig", "Digging the beds (the owner's word of 2026-12-22, \"a small animation of digging the bed with the trowel\"): beds tapped one after another, each at its own moment: the trowel swinging in, stabbed in with the crust cracked, levering a clod up, the clod thrown and a gem hopping out of the earth, the clod's crumbs on the seam, an empty pit", (p, data) =>
+            yield return new Fixture(488, "garden-dig", "Digging the beds (the owner's word of 2026-12-22, \"a small animation of digging the bed with the trowel\"): beds tapped one after another, each at its own moment: the trowel swinging in, stabbed in with the crust cracked, levering a clod up, the clod thrown and a gem hopping out of the earth, the clod's crumbs on the bed beside it, an empty pit", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ToStage(app, p, 3);
@@ -280,13 +286,37 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.minigame.garden.dig") && p.Slots.Contains("ui.minigame.garden.pit"), "the digging and the pits");
                 Expect(p.DrawnSprites.Contains(SprigGardenScreen.DigSheet) == p.HasSprite(SprigGardenScreen.DigSheet), "the owner's soil, cut for the digging, when the build carries it");
 
+                // A clod falls neither on the wooden frame nor on a gem, also on one whose bed is tapped just after its own.
+                var beside = new SprigGardenSession();
+                beside.Game.AddShovels(90);
+                float at = 1f;
+                for (int y = 0; y < beside.Game.Height; y++)
+                {
+                    for (int x = beside.Game.Width - 1; x >= 0; x--)
+                    {
+                        beside.Game.Dig(x, y);
+                        beside.Sync(at);
+                        at += 0.1f;
+                    }
+                }
+
+                foreach (GardenDig dig in beside.Game.Digs)
+                {
+                    (float lx, float ly) = SprigGardenScreen.LandingOf(beside, dig.Order);
+                    int tx = dig.X + (int)Math.Round(lx), ty = dig.Y + (int)Math.Round(ly);
+                    Expect(beside.Game.InRange(tx, ty), "the clod comes down in the garden");
+                    GardenDig? under = beside.Game.Digs.Where(d => d.X == tx && d.Y == ty).Select(d => (GardenDig?)d).FirstOrDefault();
+                    bool open = under is GardenDig u && u.Shape >= 0 && beside.DigAt(u.Order) < beside.DigAt(dig.Order) + SprigGardenDig.FreeAt;
+                    Expect(!open || beside.FoundAt(IndexIn(beside.Game.FoundOrder, under!.Value.Shape)) < beside.DigAt(dig.Order) + SprigGardenDig.LandAt || Math.Abs(Math.Abs(lx) - 0.5f) < 0.01f, "and never on an open gem");
+                }
+
                 // The sounds come with the blade and the gem, each once; those of a page closed meanwhile stay silent.
                 var other = new SprigGardenSession();
                 GardenShape shape = other.Game.Shapes[0];
                 var heard = new List<SoundCue>();
                 other.Game.Dig(shape.Cells[0].X, shape.Cells[0].Y);
                 other.Sync(1f);
-                other.Sounds(1f, heard.Add);
+                other.Sounds(1.02f, heard.Add);
                 Expect(heard.Count == 0, "no sound before the blade is in");
                 other.Sounds(1f + SprigGardenDig.HitAt, heard.Add);
                 other.Sounds(1f + SprigGardenDig.HitAt + 0.02f, heard.Add);

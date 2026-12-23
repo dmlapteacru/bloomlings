@@ -1836,11 +1836,12 @@ namespace Bloomlings.Playtest.Droid
                     {
                         Android.Util.Log.Warn("Bloomlings", SpriteResource(name) + " is not in the APK; drawing the stand-in");
                     }
-                    else if (name.StartsWith(IconPrefix, StringComparison.Ordinal) || name.StartsWith(AvatarPrefix, StringComparison.Ordinal) || name.StartsWith(SlingshotPrefix, StringComparison.Ordinal))
+                    else if (name.StartsWith(IconPrefix, StringComparison.Ordinal) || name.StartsWith(AvatarPrefix, StringComparison.Ordinal) || name.StartsWith(SlingshotPrefix, StringComparison.Ordinal)
+                        || name == SprigGardenScreen.DigSheet || name == SprigGardenScreen.ShovelPicture || name == SprigGardenScreen.Tile)
                     {
                         // The owner's icons are drawn far below their size (a 512 px icon on a 60 px tile), and so are
-                        // the avatars in the edit card's grid and the jar's labels and lids on Slingshot+'s volumes:
-                        // mipmaps keep them smooth.
+                        // the avatars in the edit card's grid, the jar's labels and lids on Slingshot+'s volumes and
+                        // Sprig's Garden's trowel, clods and crumbs, turning as they fly: mipmaps keep them smooth.
                         bitmap.HasMipMap = true;
                     }
                 }

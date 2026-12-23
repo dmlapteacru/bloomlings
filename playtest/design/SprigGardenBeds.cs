@@ -29,7 +29,7 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.garden.bed");
 
             // Asked for in every frame, so the first dig on a phone never waits for it.
-            bool sheet = p.SpriteSize(DigSheet) != null;
+            bool sheet = p.SpriteSize(DigSheet) != null, tile = p.HasSprite(Tile);
             float bed = r.Cell * (1f - (2f * SprigGardenLook.TileInset));
             var digOf = new int[game.Width, game.Height];
             foreach (GardenDig dig in game.Digs)
@@ -53,11 +53,11 @@ namespace Bloomlings.Playtest.Design
                     if (t < 0f)
                     {
                         (float px, float py) = Pushed(s, live, now, x, y);
-                        DrawTile(p, box.Inset(r.Cell * SprigGardenLook.TileInset).Offset(px * bed, py * bed));
+                        DrawTile(p, box.Inset(r.Cell * SprigGardenLook.TileInset).Offset(px * bed, py * bed), tile);
                     }
                     else
                     {
-                        Ground(p, box, bed, x, y, t, sheet);
+                        Ground(p, box, bed, x, y, t, sheet, tile);
                     }
                 }
             }
@@ -97,7 +97,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>A dug bed's ground: its tile giving as the blade goes in, then its pit with the corners left behind the slit slumping in.</summary>
-        private static void Ground(IPainter p, Box box, float bed, int x, int y, float t, bool sheet)
+        private static void Ground(IPainter p, Box box, float bed, int x, int y, float t, bool sheet, bool picture)
         {
             (float gx, float gy, float drop) = SprigGardenDig.Give(t);
             bool gives = gx != 1f || gy != 1f;
@@ -110,9 +110,9 @@ namespace Bloomlings.Playtest.Design
             float tile = SprigGardenDig.Tile(t);
             if (tile < 1f)
             {
+                p.Mark("ui.minigame.garden.pit");
                 if (sheet)
                 {
-                    p.Mark("ui.minigame.garden.pit");
                     Cell(p, Sheet.Pits[(int)(SprigGardenDig.Vary(x, y, 3) * 2.999f)], cx, cy, bed, new DigPose(0f, 0f, 0f, 1f));
                     Cell(p, Sheet.CornerA, cx, cy, bed, SprigGardenDig.Corner(0, t), SprigGardenDig.CornerX(0), SprigGardenDig.CornerY(0));
                     Cell(p, Sheet.CornerB, cx, cy, bed, SprigGardenDig.Corner(1, t), SprigGardenDig.CornerX(1), SprigGardenDig.CornerY(1));
@@ -125,7 +125,9 @@ namespace Bloomlings.Playtest.Design
 
             if (tile > 0f)
             {
-                Faded(p, tile, () => DrawTile(p, Box.FromCenter(cx, cy, bed, bed)));
+                p.PushAlpha(tile);
+                DrawTile(p, Box.FromCenter(cx, cy, bed, bed), picture);
+                p.PopAlpha();
             }
 
             if (gives)
@@ -134,30 +136,37 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>Whether a gem still lies open in bed (<paramref name="x"/>, <paramref name="y"/>) as dig <paramref name="order"/>'s clod comes down.</summary>
+        /// <summary>
+        /// Whether a gem lies open in bed (<paramref name="x"/>, <paramref name="y"/>) as dig <paramref name="order"/>'s clod comes
+        /// down: one dug before the clod left the blade (a later one opens only once the clod is down, so the answer holds from
+        /// then on) and not flown to the "Find:" panel yet.
+        /// </summary>
         private static bool GemLies(SprigGardenSession s, int x, int y, int order)
         {
             SprigGardenGame game = s.Game;
-            if (x < 0 || y < 0 || x >= game.Width || y >= game.Height || game.ShapeAt(x, y) < 0)
+            int shape = game.ShapeAt(x, y);
+            if (shape < 0)
             {
                 return false;
             }
 
-            bool before = false;
-            for (int i = 0; i < order; i++)
+            for (int i = 0; i < game.Digs.Count; i++)
             {
-                before |= game.Digs[i].X == x && game.Digs[i].Y == y;
+                if (game.Digs[i].X == x && game.Digs[i].Y == y)
+                {
+                    int n = s.DigAt(i) < s.DigAt(order) + SprigGardenDig.FreeAt ? IndexOf(game.FoundOrder, shape) : -2;
+                    return n == -1 || (n >= 0 && s.FoundAt(n) + SprigGardenLook.FlightStart(BlockOf(game.Shapes[shape], x, y)) > s.DigAt(order) + SprigGardenDig.LandAt);
+                }
             }
 
-            int shape = game.ShapeAt(x, y), n = before ? IndexOf(game.FoundOrder, shape) : -1;
-            return before && (n < 0 || s.FoundAt(n) + SprigGardenLook.FlightStart(BlockOf(game.Shapes[shape], x, y)) > s.DigAt(order) + SprigGardenDig.LandAt);
+            return false;
         }
 
-        /// <summary>Where dig <paramref name="order"/>'s clod comes down.</summary>
-        private static (float X, float Y) LandingOf(SprigGardenSession s, int order)
+        /// <summary>Where dig <paramref name="order"/>'s clod comes down, from its bed's middle (beds).</summary>
+        internal static (float X, float Y) LandingOf(SprigGardenSession s, int order)
         {
             GardenDig dig = s.Game.Digs[order];
-            return SprigGardenDig.Landing((dx, dy) => GemLies(s, dig.X + dx, dig.Y + dy, order));
+            return SprigGardenDig.Landing((dx, dy) => !s.Game.InRange(dig.X + dx, dig.Y + dy), (dx, dy) => GemLies(s, dig.X + dx, dig.Y + dy, order));
         }
 
         /// <summary>What a dig leaves on the ground round it: the clod's shadow, then its puff and bits as it comes down (under the gems).</summary>
@@ -165,7 +174,7 @@ namespace Bloomlings.Playtest.Design
         {
             GardenDig dig = s.Game.Digs[order];
             float t = now - s.DigAt(order);
-            if (!sheet || t < SprigGardenDig.FreeAt - 0.05f)
+            if (!sheet || t < SprigGardenDig.FreeAt - 0.03f)
             {
                 return;
             }
@@ -177,6 +186,18 @@ namespace Bloomlings.Playtest.Design
             Blob(p, Sheet.Shade, box, bed, sx, sy, width, width * 0.6f, alpha);
             (float dx, float dy, float dust, float puff) = SprigGardenDig.Dust(1, t, landing);
             Blob(p, Sheet.Dust, box, bed, dx, dy, dust, dust * 0.7f, puff);
+            DigPose splat = SprigGardenDig.Splat(t, landing);
+            if (splat.Alpha > 0f)
+            {
+                // Flattened on the ground, whichever way it came down, its thickness going with it.
+                float x = box.CenterX + (splat.X * bed), y = box.CenterY + (splat.Y * bed), thick = SprigGardenDig.Thick(t) * splat.Scale * bed;
+                var lying = new DigPose(splat.X, splat.Y, splat.Turn, splat.Scale, 1f, 1f, splat.Alpha);
+                p.PushSquash(splat.SquashX, splat.SquashY, x, y);
+                Cell(p, Sheet.Under, box.CenterX, box.CenterY + thick, bed, lying, SprigGardenDig.PieceX, SprigGardenDig.PieceY);
+                Cell(p, Sheet.Clod, box.CenterX, box.CenterY, bed, lying, SprigGardenDig.PieceX, SprigGardenDig.PieceY);
+                p.PopTransform();
+            }
+
             for (int i = 0; i < SprigGardenDig.Burst; i++)
             {
                 Crumb(p, box, bed, SprigGardenDig.BurstCrumb(i, t, dig.X, dig.Y, landing));
@@ -197,7 +218,14 @@ namespace Bloomlings.Playtest.Design
                 float size = r.Cell * (1f - (2f * SprigGardenLook.GemInset)), glow = found >= 0 ? SprigGardenLook.FoundGlow(now - s.FoundAt(found)) : 0f;
                 float cx = box.CenterX + (gem.X * bed), cy = box.CenterY + (gem.Y * bed);
                 Box block = Box.FromCenter(cx, cy, size * gem.Scale, size * gem.Scale);
-                float shade = SprigGardenDig.GemShade(t);
+                float shade = SprigGardenDig.GemShade(t), gap = SprigGardenDig.GemGap(t);
+                if (gap > 0f)
+                {
+                    // The dark gap between the gem and its pit: one even edge, whatever the pit's ragged one does under it.
+                    Box dark = Box.FromCenter(box.CenterX, box.CenterY, size * 1.05f, size * 1.05f);
+                    p.FillRound(dark, dark.Width * 0.21f, C.InkBrown.WithAlpha(0.7f * gap));
+                }
+
                 bool moves = t < SprigGardenDig.Seconds;
                 if (moves)
                 {
@@ -205,14 +233,12 @@ namespace Bloomlings.Playtest.Design
                     p.PushSquash(gem.SquashX, gem.SquashY, cx, cy);
                 }
 
-                Faded(p, gem.Alpha, () =>
+                Gem(p, block, game.Shapes[dig.Shape].Kind, glow);
+                if (shade > 0f)
                 {
-                    Gem(p, block, game.Shapes[dig.Shape].Kind, glow);
-                    if (shade > 0f)
-                    {
-                        p.FillRound(block, block.Width * 0.2f, C.InkBrown.WithAlpha(0.34f * shade));
-                    }
-                });
+                    p.FillRound(block, block.Width * 0.2f, C.InkBrown.WithAlpha(0.34f * shade));
+                }
+
                 if (moves)
                 {
                     p.PopTransform();
@@ -230,7 +256,10 @@ namespace Bloomlings.Playtest.Design
                 for (int i = 0; i < SprigGardenDig.Glints && dig.Shape >= 0; i++)
                 {
                     (float gx, float gy, float size) = SprigGardenDig.Glint(i, t);
-                    Glint(p, box.CenterX + (gx * bed), box.CenterY + (gy * bed), size * bed);
+                    if (size > 0.005f)
+                    {
+                        p.SpritePart(DigSheet, Sheet.Glint, Box.FromCenter(box.CenterX + (gx * bed), box.CenterY + (gy * bed), size * bed * 2.1f, size * bed * 2.1f));
+                    }
                 }
             }
         }
@@ -250,7 +279,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             float next = order + 1 < s.Game.Digs.Count ? now - s.DigAt(order + 1) : -1f;
-            Trowel(p, box, bed, SprigGardenDig.TrowelTime(t, next));
+            Trowel(p, box, bed, SprigGardenDig.TrowelTime(t, next), sheet);
             if (!sheet)
             {
                 return;
@@ -309,7 +338,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The owner's trowel (the shovel's icon) at work, its tip where the kit says, its shadow on the beds.</summary>
-        private static void Trowel(IPainter p, Box box, float bed, float t)
+        private static void Trowel(IPainter p, Box box, float bed, float t, bool sheet)
         {
             DigPose pose = SprigGardenDig.Trowel(t);
             if (pose.Alpha <= 0f)
@@ -321,11 +350,13 @@ namespace Bloomlings.Playtest.Design
             float tx = box.CenterX + (pose.X * bed), ty = box.CenterY + (pose.Y * bed), high = SprigGardenDig.TrowelHeight(t);
             Box picture = new Box(tx - (SprigGardenDig.TipX * k), ty - (SprigGardenDig.TipY * k), tx - (SprigGardenDig.TipX * k) + size, ty - (SprigGardenDig.TipY * k) + (size * 385f / 384f));
             p.PushAlpha(pose.Alpha);
-            if (high > 0.02f && p.HasSprite(ShovelPicture))
+            if (high > 0.02f && sheet)
             {
                 p.PushTransform(bed * 0.05f * high, bed * 0.13f * high, 1f, tx, ty);
                 p.PushRotate(pose.Turn, tx, ty);
-                p.SpriteTint(ShovelPicture, picture, C.GardenShadow.WithAlpha(0.26f * high));
+                p.PushAlpha(0.3f * high);
+                p.SpritePart(DigSheet, Sheet.TrowelShade, picture);
+                p.PopAlpha();
                 p.PopTransform();
                 p.PopTransform();
             }
@@ -352,7 +383,9 @@ namespace Bloomlings.Playtest.Design
             float x = cx + (pose.X * bed), y = cy + (pose.Y * bed);
             float w = bed * pose.Scale * pose.SquashX, h = bed * TileAspect * pose.Scale * pose.SquashY;
             Box box = new Box(x - ((0.5f + px) * w), y - (h / 2f) - (py * bed * pose.Scale * pose.SquashY), x + ((0.5f - px) * w), y + (h / 2f) - (py * bed * pose.Scale * pose.SquashY));
-            Turned(p, pose, x, y, () => p.SpritePart(DigSheet, cell, box));
+            Begin(p, pose, x, y);
+            p.SpritePart(DigSheet, cell, box);
+            End(p, pose);
         }
 
         /// <summary>A crumb of the sheet, its size its own width in beds.</summary>
@@ -365,7 +398,9 @@ namespace Bloomlings.Playtest.Design
             }
 
             float x = bedBox.CenterX + (pose.X * bed), y = bedBox.CenterY + (pose.Y * bed), size = pose.Scale * bed / CrumbShare;
-            Turned(p, pose, x, y, () => p.SpritePart(DigSheet, Sheet.Crumbs[crumb.Crumb], Box.FromCenter(x, y, size, size)));
+            Begin(p, pose, x, y);
+            p.SpritePart(DigSheet, Sheet.Crumbs[crumb.Crumb], Box.FromCenter(x, y, size, size));
+            End(p, pose);
         }
 
         /// <summary>One of the sheet's soft blobs (a shadow, a light, a puff), its middle and size in beds.</summary>
@@ -373,56 +408,37 @@ namespace Bloomlings.Playtest.Design
         {
             if (alpha > 0.004f && width > 0f)
             {
-                Faded(p, alpha, () => p.SpritePart(DigSheet, cell, Box.FromCenter(bedBox.CenterX + (x * bed), bedBox.CenterY + (y * bed), width * bed, height * bed)));
+                p.PushAlpha(alpha);
+                p.SpritePart(DigSheet, cell, Box.FromCenter(bedBox.CenterX + (x * bed), bedBox.CenterY + (y * bed), width * bed, height * bed));
+                p.PopAlpha();
             }
         }
 
-        private static void Turned(IPainter p, DigPose pose, float x, float y, Action draw)
+        /// <summary>A pose's turn and alpha on the painter, until <see cref="End"/>.</summary>
+        private static void Begin(IPainter p, DigPose pose, float x, float y)
         {
             if (pose.Turn != 0f)
             {
                 p.PushRotate(pose.Turn, x, y);
             }
 
-            Faded(p, pose.Alpha, draw);
+            if (pose.Alpha < 1f)
+            {
+                p.PushAlpha(pose.Alpha);
+            }
+        }
+
+        private static void End(IPainter p, DigPose pose)
+        {
+            if (pose.Alpha < 1f)
+            {
+                p.PopAlpha();
+            }
+
             if (pose.Turn != 0f)
             {
                 p.PopTransform();
             }
-        }
-
-        private static void Faded(IPainter p, float alpha, Action draw)
-        {
-            if (alpha < 1f)
-            {
-                p.PushAlpha(Math.Max(0f, alpha));
-            }
-
-            draw();
-            if (alpha < 1f)
-            {
-                p.PopAlpha();
-            }
-        }
-
-        /// <summary>A small four-pointed glint on a gem just out of the earth.</summary>
-        private static void Glint(IPainter p, float x, float y, float size)
-        {
-            if (size < 0.6f)
-            {
-                return;
-            }
-
-            var points = new float[16];
-            for (int i = 0; i < 8; i++)
-            {
-                double a = i * Math.PI / 4.0;
-                float reach = i % 2 == 0 ? size : size * 0.28f;
-                points[2 * i] = x + ((float)Math.Sin(a) * reach);
-                points[(2 * i) + 1] = y - ((float)Math.Cos(a) * reach);
-            }
-
-            p.FillPolygon(points, 8, C.CreamTop.WithAlpha(0.95f));
         }
     }
 }

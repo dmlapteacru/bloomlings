@@ -36,7 +36,7 @@ namespace Bloomlings.Client.UI.Design
     /// trowel, so it is nicer to look at; now it simply disappears"), engine-free: one clean scoop in <see cref="Seconds"/>. The
     /// owner's trowel swings back a little and stabs into the bed (<see cref="HitAt"/>), the crust cracks and comes loose, the
     /// blade levers the piece in front of it up with the dark earth under it and throws it (<see cref="FreeAt"/>), the clod
-    /// tumbles over onto the seam between the beds and falls to crumbs (<see cref="LandAt"/>); a pit with its own rim stays, and
+    /// tumbles over a seam onto the bed beside it (<see cref="Landing"/>) and falls to crumbs (<see cref="LandAt"/>); a pit with its own rim stays, and
     /// a gem, half in the earth, hops out of it (<see cref="GemPopAt"/>). Everything is a function of the seconds since the tap
     /// (and of the bed, for small differences), so taps never wait and any number of beds may be dug at once. Lengths are in
     /// beds, y down; the pictures are the cells of <see cref="SprigGardenDigSheet"/>.
@@ -47,22 +47,22 @@ namespace Bloomlings.Client.UI.Design
         public const float HitAt = 0.125f, DeepAt = 0.175f, LooseAt = 0.15f, LiftAt = 0.215f, FreeAt = 0.365f, TrowelGoneAt = 0.56f, LandAt = 0.61f, Seconds = 0.92f;
 
         /// <summary>A gem's: it shows between the earth, hops out, and is all there (a shape counts as found then).</summary>
-        public const float GemPeekAt = 0.33f, GemPopAt = 0.42f, GemOutAt = 0.52f;
+        public const float GemPeekAt = 0.30f, GemPopAt = 0.42f, GemOutAt = 0.52f;
 
         /// <summary>
-        /// The slit the blade cuts, from the bed's middle, and the way up the trowel's handle as it goes in: the piece's upper
-        /// edge in the sheet lies along it (<c>tools/sprig-garden/dig_sheet.py</c>, SLIT and HANDLE).
+        /// The slit the blade cuts, from the bed's middle, and the way up the trowel's handle as it goes in: the sheet's, whose
+        /// piece has its upper edge along it.
         /// </summary>
-        public const float SlitX = 27f / 256f, SlitY = -33f / 256f, HandleX = 0.513f, HandleY = -0.858f;
+        public const float SlitX = SprigGardenDigSheet.SlitX, SlitY = SprigGardenDigSheet.SlitY, HandleX = SprigGardenDigSheet.HandleX, HandleY = SprigGardenDigSheet.HandleY;
 
         /// <summary>
-        /// The owner's trowel (<c>garden-shovel.png</c>, 384 × 385): its blade's tip and the way up its handle in its own pixels,
-        /// and its size on the page (beds across the picture).
+        /// The owner's trowel (<c>garden-shovel.png</c>, 384 × 385): its blade's tip in its own pixels and its size on the page
+        /// (beds across the picture).
         /// </summary>
-        public const float TrowelPixels = 384f, TipX = 13f, TipY = 371f, AxisX = 0.693f, AxisY = -0.721f, TrowelBeds = 1.02f;
+        public const float TrowelPixels = 384f, TipX = 13f, TipY = 371f, TrowelBeds = 1.02f;
 
         /// <summary>The trowel's turn as it goes in: its picture's handle leans 45°, the slit's 31° from upright.</summary>
-        private const float InTurn = -14.9f;
+        private const float InTurn = -14.3f;
 
         // ---- Small tools ------------------------------------------------------------------------------------------------
 
@@ -213,28 +213,23 @@ namespace Bloomlings.Client.UI.Design
         public const float PieceX = -0.05f, PieceY = 0.09f;
 
         /// <summary>
-        /// Where a clod comes down, from the dug bed's middle (beds): on the seams round the bed, the left one first, the first
-        /// one with no gem lying open on either side of it (<paramref name="gem"/>: whether one lies in the bed so many beds
-        /// across and down), so it never falls on a gem.
+        /// Where a clod comes down, from the dug bed's middle (beds): past a seam round the bed, the left one first, where the bed
+        /// on its other side is in the garden (<paramref name="outside"/>: whether the place so many beds across and down is not)
+        /// and no gem lies open in it (<paramref name="gem"/>), so it falls neither on a gem nor on the wooden frame; with a gem on
+        /// every side, onto a corner where four beds meet, which the gems' own round corners leave free.
         /// </summary>
-        public static (float X, float Y) Landing(Func<int, int, bool> gem)
+        public static (float X, float Y) Landing(Func<int, int, bool> outside, Func<int, int, bool> gem)
         {
-            if (!gem(-1, 0))
+            for (int side = 0; side < 4; side++)
             {
-                return (-0.64f, 0.16f);
+                int dx = side == 0 ? -1 : side == 3 ? 1 : 0, dy = side == 1 ? -1 : side == 2 ? 1 : 0;
+                if (!outside(dx, dy) && !gem(dx, dy))
+                {
+                    return side == 0 ? (-0.74f, 0.16f) : side == 1 ? (-0.16f, -0.70f) : side == 2 ? (-0.20f, 0.74f) : (0.74f, 0.20f);
+                }
             }
 
-            if (!gem(0, -1))
-            {
-                return (-0.20f, -0.60f);
-            }
-
-            if (!gem(0, 1))
-            {
-                return (-0.24f, 0.62f);
-            }
-
-            return !gem(1, 0) ? (0.62f, 0.22f) : (-0.52f, -0.52f);
+            return (outside(-1, 0) ? 0.5f : -0.5f, outside(0, -1) ? 0.5f : -0.5f);
         }
 
         /// <summary>
@@ -257,8 +252,26 @@ namespace Bloomlings.Client.UI.Design
             float k = Span(t, FreeAt, LandAt), way = Mix(k, Out(k), 0.3f), arc = 4f * k * (1f - k);
             float high = landing.Y < -0.3f ? 0.34f : 0.50f;
             float spin = landing.X > 0f ? 1f : -1f;
-            float thin = 1f - (0.30f * (float)Math.Pow(Math.Sin(Math.PI * k), 2.0));
-            return new DigPose(Mix(from.X, landing.X, way), Mix(from.Y, landing.Y, k) - (high * arc), from.Turn + (spin * 190f * Out(k, 1.3f)), Mix(from.Scale, 0.60f, Out(k, 1.5f)), 1f, thin);
+            float thin = 1f - (0.10f * (float)Math.Pow(Math.Sin(Math.PI * k), 2.0));
+            return new DigPose(Mix(from.X, landing.X, way), Mix(from.Y, landing.Y, k) - (high * arc), from.Turn + (spin * 190f * Out(k, 1.3f)), Mix(from.Scale, ClodDown, k), 1f, thin);
+        }
+
+        /// <summary>The clod's size as it comes down.</summary>
+        private const float ClodDown = 0.68f;
+
+        /// <summary>The clod on the ground: it flattens (its squash upright, however it lies) and falls apart in <see cref="SplatSeconds"/> as its crumbs burst out of it.</summary>
+        public const float SplatSeconds = 0.06f;
+
+        public static DigPose Splat(float t, (float X, float Y) landing)
+        {
+            if (t < LandAt || t >= LandAt + SplatSeconds)
+            {
+                return new DigPose(landing.X, landing.Y, 0f, ClodDown, 1f, 1f, 0f);
+            }
+
+            float k = (t - LandAt) / SplatSeconds;
+            DigPose down = Clod(LandAt - 1e-4f, landing);
+            return new DigPose(landing.X, landing.Y + (0.06f * k), down.Turn, ClodDown * (1f - (0.12f * k)), 1f + (0.24f * k), 1f - (0.42f * k), 1f - In(k, 3f));
         }
 
         /// <summary>The piece lying in the bed or up on the blade: fixed to the trowel while it levers.</summary>
@@ -284,14 +297,14 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The clod's shadow on the ground: where it lies, its width (beds) and its strength.</summary>
         public static (float X, float Y, float Width, float Alpha) Shadow(float t, (float X, float Y) landing)
         {
-            if (t < FreeAt - 0.05f || t >= LandAt + 0.05f)
+            if (t < FreeAt - 0.03f || t >= LandAt + 0.05f)
             {
                 return (0f, 0f, 0f, 0f);
             }
 
             DigPose clod = Clod(Math.Min(t, LandAt - 0.001f), landing);
             float k = Span(t, FreeAt, LandAt), arc = 4f * k * (1f - k);
-            float fade = Span(t, FreeAt - 0.05f, FreeAt + 0.06f) * (1f - Span(t, LandAt, LandAt + 0.05f));
+            float fade = Span(t, FreeAt - 0.03f, FreeAt + 0.06f) * (1f - Span(t, LandAt, LandAt + 0.05f));
             return (clod.X, Mix(PieceY + 0.1f, landing.Y + 0.05f, k), 0.95f * clod.Scale, fade * (0.8f - (0.4f * arc)));
         }
 
@@ -306,7 +319,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The earth the blade pushes up along its slit: it rides on the piece's edge, then falls off it. Alpha 0 when none.</summary>
         public static (DigPose Pose, int Crumb) MoundCrumb(int i, float t, int x, int y)
         {
-            float up = Span(t, HitAt + (0.006f * i), HitAt + 0.05f + (0.006f * i));
+            float up = Span(t, HitAt - 0.012f + (0.003f * i), HitAt + 0.028f + (0.003f * i));
             if (up <= 0f || t >= FreeAt + 0.06f)
             {
                 return (new DigPose(0f, 0f, 0f, 0f, 1f, 1f, 0f), 0);
@@ -318,7 +331,7 @@ namespace Bloomlings.Client.UI.Design
             (float px, float py) = Turn(SlitX - PieceX + (-HandleY * along) + (HandleX * off), SlitY - PieceY + (HandleX * along) + (HandleY * off), piece.Turn);
             float fall = In(Span(t, LiftAt + 0.03f + (0.012f * i), FreeAt + 0.03f));
             float size = MoundAt[n + 2] * Back(up, 1.6f) * (1f - In(Span(t, FreeAt - 0.04f, FreeAt + 0.06f)));
-            return (new DigPose(piece.X + (px * piece.Scale) + (0.05f * fall), piece.Y + (py * piece.Scale) + (0.34f * fall), MoundAt[n + 3] + (90f * fall), size), (int)MoundAt[n + 4]);
+            return (new DigPose(piece.X + (px * piece.Scale) + (0.05f * fall), piece.Y + (py * piece.Scale) + (0.34f * fall), MoundAt[n + 3] + (40f * fall), size), (int)MoundAt[n + 4]);
         }
 
         /// <summary>The crumbs the blade throws up as it goes in: a fan to both sides of it.</summary>
@@ -331,9 +344,9 @@ namespace Bloomlings.Client.UI.Design
             }
 
             bool left = i % 2 == 0;
-            float reach = (left ? -1f : 1f) * (0.16f + (0.13f * (i / 2)) + (0.08f * Vary(x, y, 10 + i)));
-            float up = 0.22f + (0.17f * Vary(x, y, 20 + i)), size = 0.095f + (0.05f * Vary(x, y, 30 + i));
-            return (new DigPose(SlitX + (reach * 0.35f) + (reach * Out(k, 1.5f)), SlitY + (reach * 0.2f) - (4f * up * k * (1f - k)) + (0.20f * k * k), (left ? -240f : 240f) * k, size * Mix(0.6f, 1f, Clamp(k * 6f)) * (1f - In(Span(k, 0.68f, 1f)))), (i * 5) % 6);
+            float reach = (left ? -1f : 1f) * (0.13f + (0.17f * (i / 2)) + (0.06f * Vary(x, y, 10 + i)));
+            float up = 0.20f + (0.09f * (i / 2)) + (0.10f * Vary(x, y, 20 + i)), size = 0.095f + (0.05f * Vary(x, y, 30 + i));
+            return (new DigPose(SlitX + (reach * 0.35f) + (reach * Out(k, 1.5f)), SlitY + (reach * 0.2f) - (4f * up * k * (1f - k)) + (0.20f * k * k), (left ? -70f : 70f) * k, size * Mix(0.6f, 1f, Clamp(k * 6f)) * (1f - In(Span(k, 0.68f, 1f)))), (i * 5) % 6);
         }
 
         /// <summary>The crumbs the clod sheds as it flies.</summary>
@@ -348,7 +361,7 @@ namespace Bloomlings.Client.UI.Design
             DigPose clod = Clod(start, landing);
             float side = Vary(x, y, 60 + i) - 0.5f;
             float px = clod.X + (0.22f * side) + ((landing.X - PieceX) * 0.28f * k), py = clod.Y + 0.14f + (0.62f * k * k) - (0.10f * k);
-            return (new DigPose(px, py, 260f * k * (side < 0f ? -1f : 1f), (0.09f + (0.05f * Vary(x, y, 70 + i))) * (1f - In(Span(k, 0.62f, 1f)))), (i + 1) % 6);
+            return (new DigPose(px, py, 80f * k * (side < 0f ? -1f : 1f), (0.09f + (0.05f * Vary(x, y, 70 + i))) * (1f - In(Span(k, 0.62f, 1f)))), (i + 1) % 6);
         }
 
         // Across (−1 to 1), down, size (beds), how far it rolls, crumb.
@@ -371,19 +384,19 @@ namespace Bloomlings.Client.UI.Design
             float ax = BurstAt[n], ay = BurstAt[n + 1], vary = Vary(x, y, 80 + i), way = Out(k, 2.8f);
             float far = 0.11f + ((BurstAt[n + 3] + (0.05f * vary)) * way), hop = Clamp(k * 2.6f);
             float gone = In(Span(k, 0.42f + (0.22f * Vary(x, y, 90 + i)), 1f), 1.6f);
-            return (new DigPose(landing.X + (ax * far), landing.Y + 0.03f + (ay * far * 0.72f) - (0.30f * (0.5f + vary) * hop * (1f - hop)), ((vary - 0.5f) * 80f) + (150f * ax * way), BurstAt[n + 2] * (0.9f + (0.2f * vary)) * (1f - gone)), (int)BurstAt[n + 4]);
+            return (new DigPose(landing.X + (ax * far), landing.Y + 0.03f + (ay * far * 0.72f) - (0.30f * (0.5f + vary) * hop * (1f - hop)), ((vary - 0.5f) * 50f) + (45f * ax * way), BurstAt[n + 2] * (0.9f + (0.2f * vary)) * (1f - gone)), (int)BurstAt[n + 4]);
         }
 
         /// <summary>The puffs of dry earth, one at the slit (0) and one where the clod lands (1): their middle, width (beds) and alpha.</summary>
         public static (float X, float Y, float Width, float Alpha) Dust(int i, float t, (float X, float Y) landing)
         {
-            float k = (t - (i == 0 ? HitAt : LandAt - 0.01f)) / 0.30f;
+            float k = (t - (i == 0 ? HitAt : LandAt - 0.02f)) / 0.30f;
             if (k <= 0f || k >= 1f)
             {
                 return (0f, 0f, 0f, 0f);
             }
 
-            float alpha = (float)Math.Pow(1f - k, 1.4) * Clamp(k * 9f);
+            float alpha = (float)Math.Pow(1f - k, 1.4) * Clamp(k * 20f);
             return i == 0 ? (SlitX, SlitY - (0.05f * k), Mix(0.35f, 0.75f, Out(k)), 0.8f * alpha) : (landing.X, landing.Y + 0.03f - (0.05f * k), Mix(0.40f, 0.95f, Out(k)), alpha);
         }
 
@@ -406,16 +419,19 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float peek = Out(Span(t, GemPeekAt, GemPopAt)), pop = Span(t, GemPopAt, GemPopAt + 0.26f);
-            float size = Mix(0.50f, 0.60f, peek) + (0.40f * Back(Out(pop, 1.5f), 2.6f) * (pop > 0f ? 1f : 0f));
+            float size = Mix(0.44f, 0.60f, peek) + (0.40f * Back(Out(pop, 1.5f), 2.6f) * (pop > 0f ? 1f : 0f));
             if (pop <= 0f)
             {
-                return new DigPose(-0.01f, Mix(0.07f, 0.03f, peek), Mix(-16f, -11f, peek), size, 1f, 1f, Clamp((t - GemPeekAt) / 0.03f));
+                return new DigPose(-0.01f, Mix(0.07f, 0.03f, peek), Mix(-16f, -11f, peek), size);
             }
 
             float hop = (float)Math.Sin(Math.PI * Span(t, GemPopAt, GemPopAt + 0.20f));
             float land = Span(t, GemPopAt + 0.17f, GemPopAt + 0.30f), flat = (float)Math.Sin(Math.PI * land) * 0.05f, stretch = 0.06f * hop;
             return new DigPose(-0.01f * (1f - pop), (0.03f * (1f - pop)) - (0.10f * hop), -11f * (1f - Out(pop)), size, 1f - stretch + flat, 1f + stretch - flat);
         }
+
+        /// <summary>How dark the gap between the gem and its pit's edge is (0 in the earth, 1 once it sits in the pit).</summary>
+        public static float GemGap(float t) => Span(t, GemPopAt, GemOutAt);
 
         /// <summary>How deep the earth's shade lies on the gem (1 in the earth, 0 out).</summary>
         public static float GemShade(float t) => 1f - Span(t, GemPopAt - 0.02f, GemPopAt + 0.07f);
@@ -447,7 +463,7 @@ namespace Bloomlings.Client.UI.Design
 
             float off = Span(t, GemPopAt - 0.01f + (0.006f * i), GemPopAt + 0.20f + (0.01f * i)), e = Out(off);
             float px = Mix(CoverAt[n], CoverAt[n + 2], e), py = Mix(CoverAt[n + 1], CoverAt[n + 3], e) - (0.16f * 4f * off * (1f - off) * (0.5f + vary));
-            return (new DigPose(px, py, CoverAt[n + 5] + (140f * e * (px < 0f ? -1f : 1f)), size * (1f - (0.35f * e)) * (1f - In(Span(t, GemPopAt + 0.18f, GemPopAt + 0.36f))), 1f, 1f, show), crumb);
+            return (new DigPose(px, py, CoverAt[n + 5] + (45f * e * (px < 0f ? -1f : 1f)), size * (1f - (0.35f * e)) * (1f - In(Span(t, GemPopAt + 0.18f, GemPopAt + 0.36f))), 1f, 1f, show), crumb);
         }
 
         /// <summary>The glints on a gem just out: how many, and each one's place and size (beds).</summary>

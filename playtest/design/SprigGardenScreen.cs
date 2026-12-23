@@ -87,11 +87,13 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The digs' sounds as the page's clock comes to them: the trowel going in (<see cref="SprigGardenDig.HitAt"/>) and a gem
-        /// hopping out (<see cref="SprigGardenDig.GemPopAt"/>), each once; one long past (the page was closed) stays silent.
+        /// hopping out (<see cref="SprigGardenDig.GemPopAt"/>), each once and a little early, as a phone takes longer to sound than to
+        /// show; one long past (the page was closed) stays silent.
         /// </summary>
         public void Sounds(float now, Action<SoundCue> play)
         {
-            const float late = 0.25f;
+            const float early = 0.04f, late = 0.25f;
+            now += early;
             for (; _hits < _digAt.Count && now >= _digAt[_hits] + SprigGardenDig.HitAt; _hits++)
             {
                 if (now < _digAt[_hits] + SprigGardenDig.HitAt + late)
@@ -452,9 +454,9 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>A bed's soil tile: the owner's, else a drawn soft brown square with pebbles.</summary>
-        private static void DrawTile(IPainter p, Box tile)
+        private static void DrawTile(IPainter p, Box tile, bool picture)
         {
-            if (p.HasSprite(Tile))
+            if (picture)
             {
                 p.Sprite(Tile, tile);
                 return;
@@ -469,10 +471,15 @@ namespace Bloomlings.Playtest.Design
         /// A gem's block (the mockup's candy blocks): a rounded square of the shape's colour, lighter on top, a darker rim and
         /// a white gloss at its top left; <paramref name="glow"/> lays white over it (a found shape's pulse).
         /// </summary>
-        internal static void Gem(IPainter p, Box box, GardenShapeKind kind, float glow)
+        internal static void Gem(IPainter p, Box at, GardenShapeKind kind, float glow)
         {
             p.Mark("ui.minigame.garden.gem");
             ColorSet set = ColorSet.From("garden.gem." + kind, SprigGardenLook.GemColor(kind));
+
+            // Drawn at one size under a scale, so a growing or flying gem asks the painter for no new gradient in each frame.
+            const float side = 100f;
+            p.PushSquash(at.Width / side, at.Height / side, at.CenterX, at.CenterY);
+            Box box = Box.FromCenter(at.CenterX, at.CenterY, side, side);
             float r = box.Width * 0.2f;
             p.FillRound(box, r, set.Line);
             Box face = box.Inset(box.Width * 0.06f);
@@ -484,6 +491,8 @@ namespace Bloomlings.Playtest.Design
             {
                 p.FillRound(box.Inset(-box.Width * 0.06f * glow), r * 1.1f, C.CreamTop.WithAlpha(0.6f * glow));
             }
+
+            p.PopTransform();
         }
 
         /// <summary>

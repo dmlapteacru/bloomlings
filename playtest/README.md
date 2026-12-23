@@ -207,6 +207,10 @@ the kit's animations draw the pictures of their first frame and that the picture
 For a quick desktop comparison of the three oversized boards, run
 `dotnet run --project playtest/preview -- --frames 50,51,52 --shape 19.5x9`.
 
+`-- --garden-dig <out dir> gem|plain|crowd` films Sprig's Garden's digging (`playtest/preview/GardenDigFilm.cs`): a bed with a gem, an empty
+one or five quick taps, the beds at the phone's own pixels at 60 frames a second (`<part>/NNNN.png`), and the first dig every 1/30 s close
+up (`<part>.png`); a part a run, so the three may run at once.
+
 Slingshot+'s things have review tools of their own (`playtest/preview/SlingshotReview.cs`, `SlingshotPhysicsTiming.cs`):
 `--slingshot-lineup <out.png> [Kind,Kind]` every kind large and at the game's size in seven turns, with each form's numbers;
 `--slingshot-check <samples|game> <out dir> [Kind,Kind]` each form in hundreds of turns against a true depth picture: what
