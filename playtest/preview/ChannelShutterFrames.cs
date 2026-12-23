@@ -16,7 +16,7 @@ namespace Bloomlings.Playtest.Preview
     /// 2026-11-05; frames 277–281). There are no published levels with them yet (the wave L101–L150 is still being built), so
     /// the frames play two dev levels made here from published pictures, as the look mock did: Level 76's airship with a
     /// spring behind three green cubes of its top edge, an exit in a pocket in its cream middle and one by its nose (shown as
-    /// "Level 101"), and Level 91's picture with a shutter over a block of 8 × 5 cubes counting 30 green ones (shown as
+    /// "Level 101"), and Level 91's picture with a shutter over a block of 8 × 5 cubes counting 30 orange ones (shown as
     /// "Level 121"). Every frame is the game's own screen, played by the rules: the channel waiting (both routes dotted), ready
     /// (the exits calling), chosen by a tap on its exit with a walker riding the stream in its bubble; the shutter counting
     /// with a spark flying to its tag, and opening.
@@ -112,7 +112,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(riding, "a walker from the chosen exit rides the stream");
             });
 
-            yield return new Fixture(280, "shutters-counting", "Wooden shutters: the crate lid, its tag counting the green cubes, a spark flying to it (spec 006 FR-070)", (p, data) =>
+            yield return new Fixture(280, "shutters-counting", "Wooden shutters: the crate lid, its tag counting the orange cubes, a spark flying to it (spec 006 FR-070)", (p, data) =>
             {
                 (DesignApp app, RoundLevelScreen s) = Open(p, data, ShutterLevel(Rounds()));
                 Expect(p.Slots.Contains(ShutterLook.Slot), "the shutter is drawn");
@@ -131,7 +131,7 @@ namespace Bloomlings.Playtest.Preview
                     counting = left <= 22 && left >= 16 && at != RoundAnimator.Before && s.Animator.Now - at > 150_000 && s.Animator.Now - at < 280_000;
                 }
 
-                Expect(counting, "the tag counts the green cubes cleared anywhere");
+                Expect(counting, "the tag counts the orange cubes cleared anywhere");
                 Expect(s.Animator.ShutterClosed(0) && s.Play.Timeline.State.ShutterLeft(0) == s.Animator.ShutterLeft(0), "the tag shows the rules' count");
             });
 
@@ -315,14 +315,14 @@ namespace Bloomlings.Playtest.Preview
             return DevLevel(src, 101, rows, tray, channel: channel, introduction: introduction);
         }
 
-        /// <summary>The shutters' dev level (frames 280–281): Level 91's picture with a shutter over 8 × 5 cubes counting 30 green ones, shown as Level 121.</summary>
+        /// <summary>The shutters' dev level (frames 280–281): Level 91's picture (redrawn on 2026-12-21) with a shutter over 8 × 5 cubes counting 30 orange ones, shown as Level 121.</summary>
         private static RoundLevel ShutterLevel(RoundContentSet rounds, RoundIntroduction? introduction = null)
         {
             RoundLevel src = rounds.GetLevel(91);
             var cells = new List<int>();
-            for (int y = 5; y <= 9; y++)
+            for (int y = 6; y <= 10; y++)
             {
-                for (int x = 13; x <= 20; x++)
+                for (int x = 16; x <= 23; x++)
                 {
                     cells.Add(CellTop(src, x, y));
                 }
@@ -331,11 +331,11 @@ namespace Bloomlings.Playtest.Preview
             cells.Sort();
             (char, int)[][] tray =
             {
-                new[] { ('G', 36), ('M', 23), ('Y', 51), ('C', 52) },
-                new[] { ('M', 23), ('G', 36), ('C', 52), ('Y', 51) },
-                new[] { ('D', 25), ('O', 27), ('G', 36), ('Y', 50) },
+                new[] { ('E', 50), ('W', 51), ('C', 36) },
+                new[] { ('O', 46), ('E', 50), ('Y', 44) },
+                new[] { ('E', 50), ('O', 46), ('S', 40) },
             };
-            return DevLevel(src, 121, RowsTop(src), tray, shutters: new[] { new RoundShutter(cells, 'G', 30) }, introduction: introduction);
+            return DevLevel(src, 121, RowsTop(src), tray, shutters: new[] { new RoundShutter(cells, 'O', 30) }, introduction: introduction);
         }
     }
 }
