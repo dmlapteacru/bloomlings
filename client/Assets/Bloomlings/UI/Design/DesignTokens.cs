@@ -300,7 +300,6 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba FlowerPopFoamTail = Rgba.FromHex("#42E4DA");
             public static readonly Rgba FlowerPopShadow = Rgba.FromHex("#0A092E");
             public static readonly Rgba FlowerPopRipple = Rgba.FromHex("#D8FFF6");
-            public static readonly Rgba FlowerPopVeil = Rgba.FromHex("#021122");
             /// <summary>
             /// Bloom Rewards, the popup of Home's bar (the owner's mockup of 2026-12-19): his well's green (its stand-in), his lime
             /// green (the track's fill and a granted node's stand-in) and the track's pale green ahead; then the mini-games' neutral
@@ -1110,7 +1109,6 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.flowerpop.foam_tail"] = FlowerPopFoamTail,
                 ["minigame.flowerpop.shadow"] = FlowerPopShadow,
                 ["minigame.flowerpop.ripple"] = FlowerPopRipple,
-                ["minigame.flowerpop.veil"] = FlowerPopVeil,
                 ["ui.bloomrewards.well"] = BloomRewardsWell,
                 ["ui.bloomrewards.track"] = BloomRewardsTrack,
                 ["ui.bloomrewards.track_pale"] = BloomRewardsTrackPale,

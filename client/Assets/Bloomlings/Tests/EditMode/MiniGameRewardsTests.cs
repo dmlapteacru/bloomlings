@@ -134,6 +134,40 @@ namespace Bloomlings.Client.Tests
             }
         }
 
+        [Test]
+        public void ThePagesOwnBars_TakeAnyNumberOfChests([Values(1, 2, 3, 4, 6, 8)] int stages)
+        {
+            var butterfly = Enumerable.Range(0, stages).Select(m => ButterflyCatchLook.CheckpointShare(m, stages)).ToArray();
+            float[] pond = FlowerPopLook.CheckpointShares(Enumerable.Repeat(true, stages).ToArray());
+            foreach ((float[] at, float width, float size) in new[] { (butterfly, 694f, 98f * ButterflyCatchLook.ChestScale(stages)), (pond.Select(FlowerPopLook.ChestPlace).ToArray(), 656f, 92f * FlowerPopLook.ChestScale(stages)) })
+            {
+                for (int i = 1; i < stages; i++)
+                {
+                    Assert.That((at[i] - at[i - 1]) * width, Is.GreaterThan(size * 0.98f), stages + " chests: " + i + " and " + (i + 1) + " apart");
+                }
+
+                Assert.That(at[0] > 0f && at[stages - 1] < 1f, Is.True);
+            }
+
+            for (int m = 0; m < stages; m++)
+            {
+                Assert.That(ButterflyCatchLook.Progress(m, 1, 1, stages), Is.EqualTo(m == stages - 1 ? 1f : butterfly[m]).Within(1e-4f), "the fill comes to each");
+            }
+
+            Assert.That(FlowerPopLook.CheckpointShares(new[] { false, true, false, true, false, true }), Is.EqualTo(FlowerPopLook.CheckpointShares(6)), "his places for his three");
+        }
+
+        [Test]
+        public void FlowerPopsChests_CreditWhatTheirListHolds()
+        {
+            var chest = new FlowerPopReward(Chest(80).And(Booster("shuffle", 2), Booster("return"), Rush(30)));
+            Assert.That((chest.Coins, chest.Boosters.ExtraSlot, chest.Boosters.Shuffle, chest.Boosters.Return, chest.Boosters.BloomBurst), Is.EqualTo((80, 0, 2, 1, 0)));
+            Assert.That(chest.Given.Contents.Count, Is.EqualTo(4), "the Coin Rush shown too");
+            Assert.That(Enumerable.Range(0, 7).Select(s => FlowerPopPlanData.Reward(s)?.Coins ?? 0), Is.EqualTo(new[] { 0, 50, 0, 100, 0, 250, 0 }));
+            FlowerPopReward royal = FlowerPopPlanData.Reward(5)!;
+            Assert.That((royal.Royal, royal.Boosters.ExtraSlot, royal.Boosters.Shuffle, royal.Boosters.Return, royal.Boosters.BloomBurst), Is.EqualTo((true, 1, 1, 1, 1)));
+        }
+
         /// <summary>The games' data today: every game's last chest holds 300 coins, Shuffle and Extra Slot (the "+ boosters" its popup had always promised), and every stage a list a screen can show.</summary>
         [Test]
         public void EveryGamesLastChest_HoldsWhatWasPromised()

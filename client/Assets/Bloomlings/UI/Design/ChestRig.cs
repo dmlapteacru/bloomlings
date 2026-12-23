@@ -115,12 +115,12 @@ namespace Bloomlings.Client.UI.Design
             ChestSproutSheet.Front, ChestSproutSheet.Lid, ChestSproutSheet.LidOpen, ChestSproutSheet.Back, ChestSproutSheet.Pile, ChestSproutSheet.Halo,
             ChestSproutSheet.FootX, ChestSproutSheet.FootY, ChestSproutSheet.Rim, ChestSproutSheet.Seam, ChestSproutSheet.Hinge, ChestSproutSheet.Lip, ChestSproutSheet.TopShut, ChestSproutSheet.TopOpen, ChestSproutSheet.HalfWidth, ChestSproutSheet.Clasped);
 
-        /// <summary>The owner's purple chest with gold bands and a purple gem hanging from its lid: Slingshot+'s, Bloom's Nectar's and Droplet Drop's.</summary>
+        /// <summary>The owner's purple chest with gold bands and a purple gem hanging from its lid: Slingshot+'s, Bloom's Nectar's, Droplet Drop's and Ladybug Match's, and the chests on the way in Butterfly Catch and Flower Pop.</summary>
         public static readonly ChestRig Purple = new ChestRig(OwnerPictures.ChestPurple,
             ChestPurpleSheet.Front, ChestPurpleSheet.Lid, ChestPurpleSheet.LidOpen, ChestPurpleSheet.Back, ChestPurpleSheet.Pile, ChestPurpleSheet.Halo,
             ChestPurpleSheet.FootX, ChestPurpleSheet.FootY, ChestPurpleSheet.Rim, ChestPurpleSheet.Seam, ChestPurpleSheet.Hinge, ChestPurpleSheet.Lip, ChestPurpleSheet.TopShut, ChestPurpleSheet.TopOpen, ChestPurpleSheet.HalfWidth, ChestPurpleSheet.Clasped);
 
-        /// <summary>The same in red with a red gem, for the games that end in a red chest (Butterfly Catch, Flower Pop).</summary>
+        /// <summary>The same in red with a red gem: the last one of Butterfly Catch and Flower Pop.</summary>
         public static readonly ChestRig Red = new ChestRig(OwnerPictures.ChestRed,
             ChestRedSheet.Front, ChestRedSheet.Lid, ChestRedSheet.LidOpen, ChestRedSheet.Back, ChestRedSheet.Pile, ChestRedSheet.Halo,
             ChestRedSheet.FootX, ChestRedSheet.FootY, ChestRedSheet.Rim, ChestRedSheet.Seam, ChestRedSheet.Hinge, ChestRedSheet.Lip, ChestRedSheet.TopShut, ChestRedSheet.TopOpen, ChestRedSheet.HalfWidth, ChestRedSheet.Clasped);
@@ -147,22 +147,28 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// What a game's chest opening is made of, as data (<see cref="ChestOpening"/>; the owner's word of 2026-12-23, "the same chest everywhere"): the
-    /// chest, the ground it stands on (the garden's turned earth, else only its shade), the game's little things among the coins, the title, and
-    /// whether the sign with it turns over out of a panel of the page or drops in. The rewards come from the game's session
+    /// chest, the ground it stands on (the garden's turned earth, a big lily pad on the pond, else only its shade), the game's little things
+    /// among the coins, the title, whether the sign with it turns over out of a panel of the page or drops in, and the chest its stages on the
+    /// way give, opening by itself (<see cref="ChestOpening.QuickSeconds"/>), where the game has them. The rewards come from the game's session
     /// (<see cref="ChestEnd.Rewards"/>), the place from its page (<see cref="ChestOpening.Layout"/>).
     /// </summary>
     public sealed class ChestPlan
     {
-        public ChestPlan(ChestRig rig, string titleKey, IReadOnlyList<ChestThing> things, bool earth = false, bool turns = false)
+        public ChestPlan(ChestRig rig, string titleKey, IReadOnlyList<ChestThing> things, bool earth = false, bool turns = false, string? pad = null, ChestRig? small = null)
         {
             Rig = rig;
             TitleKey = titleKey;
             Things = things;
             Earth = earth;
             Turns = turns;
+            Pad = pad;
+            Small = small ?? rig;
         }
 
         public ChestRig Rig { get; }
+
+        /// <summary>The chest of a stage on the way.</summary>
+        public ChestRig Small { get; }
 
         public string TitleKey { get; }
 
@@ -170,6 +176,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>Whether the chest lands in the garden's patch of turned earth.</summary>
         public bool Earth { get; }
+
+        /// <summary>The lily pad (its picture, <see cref="OwnerPictures"/>) the chest lands on where the ground is water: rings spread from under it, no dust. None on land.</summary>
+        public string? Pad { get; }
 
         /// <summary>Whether the page has a panel that turns over into the sign.</summary>
         public bool Turns { get; }
@@ -192,9 +201,28 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Droplet Drop's: drops of water.</summary>
         public static readonly ChestPlan Droplet = new ChestPlan(ChestRig.Purple, "minigame.droplet.all_done", new[] { new ChestThing(OwnerPictures.DropletDrop, 104f) });
 
-        public static IReadOnlyList<ChestPlan> All { get; } = new[] { Garden, Slingshot, Nectar, Droplet };
+        /// <summary>Ladybug Match's: a few of its cards' pictures.</summary>
+        public static readonly ChestPlan Ladybug = new ChestPlan(ChestRig.Purple, "minigame.ladybug.all_done", new[]
+        {
+            Card(Meta.MiniGames.LadybugItem.Star), Card(Meta.MiniGames.LadybugItem.Cherries), Card(Meta.MiniGames.LadybugItem.Mushroom), Card(Meta.MiniGames.LadybugItem.Strawberry), Card(Meta.MiniGames.LadybugItem.Lemon),
+        });
+
+        /// <summary>Butterfly Catch's: the meadow's flowers; a purple chest a meadow on the way.</summary>
+        public static readonly ChestPlan Butterfly = new ChestPlan(ChestRig.Red, "minigame.butterfly.all", new[]
+        {
+            Card(Meta.MiniGames.LadybugItem.Daisy), Card(Meta.MiniGames.LadybugItem.Tulip), Card(Meta.MiniGames.LadybugItem.Sunflower),
+        }, small: ChestRig.Purple);
+
+        /// <summary>Flower Pop's: its flowers, on a lily pad; a purple chest at the ponds on the way that have one.</summary>
+        public static readonly ChestPlan FlowerPop = new ChestPlan(ChestRig.Red, "minigame.flowerpop.done", new[] { Flower('P'), Flower('B'), Flower('Y'), Flower('V') }, pad: OwnerPictures.FlowerPopUi("pad"), small: ChestRig.Purple);
+
+        public static IReadOnlyList<ChestPlan> All { get; } = new[] { Garden, Slingshot, Nectar, Droplet, Ladybug, Butterfly, FlowerPop };
 
         private static ChestThing Gem(Box cell) => new ChestThing(OwnerPictures.GardenGems, 88f, cell);
+
+        private static ChestThing Card(Meta.MiniGames.LadybugItem item) => new ChestThing(OwnerPictures.LadybugItemPicture(item), 112f);
+
+        private static ChestThing Flower(char letter) => new ChestThing(OwnerPictures.FlowerPopFlower(letter), 116f);
 
         private static ChestThing Ingredient(Meta.MiniGames.NectarIngredient kind) => new ChestThing(OwnerPictures.NectarIngredientPicture(kind), 108f);
     }

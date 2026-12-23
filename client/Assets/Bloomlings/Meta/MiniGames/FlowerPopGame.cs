@@ -290,8 +290,41 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
     }
 
-    /// <summary>What a stage's chest gives (test data: the owner's README leaves the thresholds and rewards to telemetry).</summary>
-    public sealed record FlowerPopReward(int Coins, BoosterGrant Boosters, bool Royal);
+    /// <summary>
+    /// What a stage's chest gives (test data: the owner's README leaves the thresholds and rewards to telemetry): one to five rewards of any
+    /// kind (<see cref="SlingshotStage.Contents"/>), and what of them the save can hold, credited when the pond is cleared
+    /// (<see cref="Coins"/>, <see cref="Boosters"/>; a Coin Rush is only shown, the save has no timed boosters).
+    /// </summary>
+    public sealed class FlowerPopReward
+    {
+        public FlowerPopReward(SlingshotStage given, bool royal = false)
+        {
+            Given = given;
+            Royal = royal;
+            int extraSlot = 0, shuffle = 0, back = 0, burst = 0;
+            foreach (SlingshotStage reward in given.Contents)
+            {
+                int amount = reward.Reward == SlingshotRewardKind.Booster ? reward.Amount : 0;
+                Coins += reward.Reward == SlingshotRewardKind.Coins ? reward.Amount : 0;
+                extraSlot += reward.Booster == "extra_slot" ? amount : 0;
+                shuffle += reward.Booster == "shuffle" ? amount : 0;
+                back += reward.Booster == "return" ? amount : 0;
+                burst += reward.Booster == "bloom_burst" ? amount : 0;
+            }
+
+            Boosters = new BoosterGrant(extraSlot, shuffle, back, burst);
+        }
+
+        /// <summary>The chest: a stage's reward as every mini-game's.</summary>
+        public SlingshotStage Given { get; }
+
+        /// <summary>Whether it is the last one, the royal chest.</summary>
+        public bool Royal { get; }
+
+        public int Coins { get; }
+
+        public BoosterGrant Boosters { get; }
+    }
 
     /// <summary>
     /// Flower Pop's plan (the owner's README: "the cost, the thresholds and the pay for the main levels to be set after telemetry";
@@ -311,14 +344,17 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The event's id in the reward keys.</summary>
         public const string EventId = "flowerpop";
 
-        /// <summary>The chest a stage's clearing opens (by its index, 0-based), or null for a stage without one.</summary>
-        public static FlowerPopReward? Reward(int stage) => stage switch
+        /// <summary>Each stage's chest, null for a stage without one.</summary>
+        public static readonly IReadOnlyList<FlowerPopReward?> Rewards = new[]
         {
-            1 => new FlowerPopReward(50, new BoosterGrant(0, 1, 0, 0), false),
-            3 => new FlowerPopReward(100, new BoosterGrant(1, 0, 1, 0), false),
-            5 => new FlowerPopReward(250, new BoosterGrant(1, 1, 1, 1), true),
-            _ => null,
+            null, new FlowerPopReward(Chest(50, "shuffle")), null, new FlowerPopReward(Chest(100, "extra_slot", "return")), null, new FlowerPopReward(Chest(250, "extra_slot", "shuffle", "return", "bloom_burst"), royal: true),
         };
+
+        private static SlingshotStage Chest(int coins, params string[] boosters) =>
+            SlingshotStage.Of(SlingshotRewardKind.Chest, coins).And(Array.ConvertAll(boosters, id => SlingshotStage.Of(SlingshotRewardKind.Booster, 1, id)));
+
+        /// <summary>The chest a stage's clearing opens (by its index, 0-based), or null for a stage without one.</summary>
+        public static FlowerPopReward? Reward(int stage) => stage >= 0 && stage < Rewards.Count ? Rewards[stage] : null;
 
         /// <summary>The stage (0-based) whose chest is the next to open after <paramref name="stage"/>, or −1 past the last.</summary>
         public static int NextChest(int stage)
