@@ -219,24 +219,30 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, "Tap to continue") || p.Slots.Contains("ui.explainer.tap"), "everything shown");
             });
 
-            yield return new Fixture(609, "ladybug-done", "Every layout done: the curtains showed Bravo!, the chest and You won the grand prize!, then opened on the last layout open, All pairs found! and Play again (the prototype's)", (p, data) =>
+            yield return new Fixture(609, "ladybug-done", "Every layout done: the curtains showed Bravo!, the chest and You won the grand prize!, then opened on the bare stage, where the purple chest leapt down off the bar and was tapped open: its rewards, a few of the cards' pictures on the boards, All pairs found! on the sign, Play again (tapped here first into a fresh first layout, then all of it once more)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 LadybugMatchSession s = app.Ladybug;
-                while (!s.Game.Finished)
+                for (int round = 0; round < 2; round++)
                 {
-                    SolveLayout(p, app);
-                    if (!s.Game.Finished)
+                    s.Game.AddLeaves(20);
+                    while (!s.Game.Finished)
                     {
-                        Run(app, p, LadybugMatchLook.PassageSeconds + 0.6f);
+                        SolveLayout(p, app);
+                        if (!s.Game.Finished)
+                        {
+                            Run(app, p, LadybugMatchLook.PassageSeconds + 0.6f);
+                        }
                     }
-                }
 
-                Run(app, p, LadybugMatchLook.ClosedAt + 0.6f - (app.Now - s.PassageAt));
-                Expect(Shows(p, PlaytestText.T("minigame.ladybug.bravo")) && Shows(p, PlaytestText.T("minigame.ladybug.grand")), "the curtains' last card");
-                Run(app, p, LadybugMatchLook.PassageSeconds + 1f - (app.Now - s.PassageAt));
-                Expect(Shows(p, PlaytestText.T("minigame.ladybug.all_done")) && Shows(p, PlaytestText.T("minigame.slingshot.again")), "all done, play again");
-                Expect(LadybugMatchScreen.Reached(s) == LadybugStages.All.Count, "every checkpoint reached");
+                    Run(app, p, LadybugMatchLook.ClosedAt + 0.6f - (app.Now - s.PassageAt));
+                    Expect(Shows(p, PlaytestText.T("minigame.ladybug.bravo")) && Shows(p, PlaytestText.T("minigame.ladybug.grand")) && !s.Chest.Runs(app.Now), "the curtains' last card, no chest yet");
+                    Expect(LadybugMatchScreen.Reached(s) == LadybugStages.All.Count, "every checkpoint reached");
+                    Run(app, p, LadybugMatchLook.PassageSeconds + 0.05f - (app.Now - s.PassageAt));
+                    Expect(p.Slots.Contains("ui.minigame.ladybug.stage") == p.HasSprite(LadybugMatchScreen.Background) && !Shows(p, PlaytestText.F("minigame.ladybug.find", 12, 12)), "the curtains open on the bare stage");
+                    OpenLastChest(app, p, s.Chest, () => app.Now, LadybugStages.All[LadybugStages.All.Count - 1].Reward.Contents, again: round == 0);
+                    Expect(round > 0 || (s.Game.Stage == 0 && !s.Game.Finished), "the first layout again");
+                }
             });
 
             yield return new Fixture(610, "ladybug-final-curtains", "After the last layout: the curtains closed with Bravo!, Grand prize over the chest on its medallion and You won the grand prize!", (p, data) =>

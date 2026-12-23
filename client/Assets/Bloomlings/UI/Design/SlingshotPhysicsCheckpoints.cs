@@ -6,22 +6,26 @@ namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
     /// One checkpoint of Slingshot+'s progress bar: the table (0-based) whose clearing reaches it, and its reward as the
-    /// screens show it (<see cref="SlingshotStage"/>: the table's own, coins, a Coin Rush or a booster's charge, or the chest
-    /// at the bar's end).
+    /// screens show it (<see cref="SlingshotStage"/>: the table's own, coins, a Coin Rush or a booster's charge, with more rewards
+    /// beside it or without, or a chest), and whether it is the final prize at the bar's end.
     /// </summary>
     public readonly struct SlingshotCheckpoint
     {
-        public SlingshotCheckpoint(int stage, SlingshotStage reward)
+        public SlingshotCheckpoint(int stage, SlingshotStage reward, bool final = false)
         {
             Stage = stage;
             Reward = reward;
+            Final = final;
         }
 
         public int Stage { get; }
 
         public SlingshotStage Reward { get; }
 
-        /// <summary>Whether it is the final prize, the chest.</summary>
+        /// <summary>Whether it is the final prize, the chest at the bar's end.</summary>
+        public bool Final { get; }
+
+        /// <summary>Whether it is a chest: the final prize, and any stage's whose reward is one.</summary>
         public bool Chest => Reward.Reward == SlingshotRewardKind.Chest;
 
         /// <summary>The booster's id of a booster checkpoint (null for coins, a Coin Rush or the chest).</summary>
@@ -51,13 +55,13 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The pop of a checkpoint as it is reached: how long, and how much it grows at its top.</summary>
         public const float PopSeconds = CheckpointTrack.PopSeconds, PopGrowth = CheckpointTrack.PopGrowth;
 
-        /// <summary>The chest's coins when the last table's reward does not say (it says 300 today: "300 + boosters").</summary>
-        public const int ChestCoins = 300;
-
         private readonly SlingshotCheckpoint[] _all;
         private readonly CheckpointTrack _track;
 
-        /// <summary>The checkpoints of the tables whose rewards are <paramref name="rewards"/>, in order (at least one).</summary>
+        /// <summary>
+        /// The checkpoints of the tables whose rewards are <paramref name="rewards"/>, in order (at least one, any number of them): each as it is
+        /// (<see cref="SlingshotStage.All"/>), the last one's always a chest, holding whatever that stage gives (<see cref="SlingshotStage.Contents"/>).
+        /// </summary>
         public SlingshotPhysicsCheckpoints(IReadOnlyList<SlingshotStage> rewards)
         {
             if (rewards == null || rewards.Count == 0)
@@ -69,19 +73,13 @@ namespace Bloomlings.Client.UI.Design
             int last = rewards.Count - 1;
             for (int i = 0; i < rewards.Count; i++)
             {
-                SlingshotStage stage = rewards[i];
-                SlingshotStage reward;
-                if (i == last)
+                SlingshotStage reward = rewards[i];
+                if (i == last && reward.Reward != SlingshotRewardKind.Chest)
                 {
-                    int coins = stage.Reward == SlingshotRewardKind.Chest ? stage.Amount : ChestCoins;
-                    reward = Reward(SlingshotRewardKind.Chest, coins, null);
-                }
-                else
-                {
-                    reward = stage;
+                    reward = SlingshotStage.Of(SlingshotRewardKind.Chest, 0).And(reward);
                 }
 
-                _all[i] = new SlingshotCheckpoint(i, reward);
+                _all[i] = new SlingshotCheckpoint(i, reward, i == last);
             }
 
             _track = new CheckpointTrack(_all.Length, Window, keepReached: true);
@@ -150,8 +148,5 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>A reached checkpoint's pop, <paramref name="since"/> seconds after it was reached: its scale, up and back to 1.</summary>
         public static float Pop(float since) => CheckpointTrack.Pop(since);
-
-        private static SlingshotStage Reward(SlingshotRewardKind kind, int amount, string? booster) =>
-            new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), kind, amount, booster);
     }
 }

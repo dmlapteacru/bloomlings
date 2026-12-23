@@ -20,7 +20,7 @@ namespace Bloomlings.Playtest.Design
         public DropletDropGame Game { get; private set; } = new DropletDropGame();
 
         /// <summary>The bar's checkpoints: one a milestone, each its own reward, the chest at the end.</summary>
-        public SlingshotPhysicsCheckpoints Checkpoints { get; } = new SlingshotPhysicsCheckpoints(DropletBoard.Rewards);
+        public SlingshotPhysicsCheckpoints Checkpoints { get; set; } = new SlingshotPhysicsCheckpoints(DropletBoard.Rewards);
 
         /// <summary>The milestones whose cards were closed; when the bar's window last moved; when a tap found no drop (−1 never).</summary>
         public int Acknowledged { get; private set; }
@@ -47,7 +47,8 @@ namespace Bloomlings.Playtest.Design
 
             if (Acknowledged + 1 >= DropletBoard.Milestones.Count && CardDue(now))
             {
-                Chest.Start(ReachedAt(Acknowledged) + DropletDropLook.ReachedDelay);
+                // Quick taps may pass the last two milestones at once: then the show waits for the other one's card.
+                Chest.Start(Math.Max(StageAt, ReachedAt(Acknowledged) + DropletDropLook.ReachedDelay));
             }
         }
 
@@ -182,7 +183,12 @@ namespace Bloomlings.Playtest.Design
             DropletDropRegions r = Regions(p);
             if (s.Acknowledged + 1 >= DropletBoard.Milestones.Count)
             {
-                ChestOpeningView.Warm(p, s.Chest.Plan);
+                ChestOpeningView.Warm(p, s.Chest.Plan, ChestEnd.Rewards(s.Checkpoints.Chest.Reward));
+                if (app.DrawingCovered)
+                {
+                    s.Chest.Hold(now);
+                }
+
                 if (s.Chest.Runs(now))
                 {
                     LastChest(p, app, screen, safe, r, s);
@@ -223,7 +229,7 @@ namespace Bloomlings.Playtest.Design
 
             if (s.CardDue(now))
             {
-                ReachedCard(p, DropletBoard.Rewards[s.Acknowledged], () => s.Continue(app.Now));
+                ReachedCard(p, s.Checkpoints.Next(s.Acknowledged).Reward, () => s.Continue(app.Now));
             }
         }
 
@@ -234,7 +240,7 @@ namespace Bloomlings.Playtest.Design
         private static void LastChest(IPainter p, DesignApp app, Box screen, Box safe, DropletDropRegions r, DropletDropSession s)
         {
             float now = app.Now;
-            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, screen, safe, r.Bar, ChestOpening.SignPlace(r.Timer, p.U(1f)), Backdrop);
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, app.Now, screen, safe, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, p.U(1f)), Backdrop);
             if (ChestOpeningView.PushDrop(p, show, r.Drops, -0.03f, -7f))
             {
                 DropsCard(p, app, r, s, now);
@@ -251,13 +257,13 @@ namespace Bloomlings.Playtest.Design
                 ChestOpeningView.PopDrop(p);
             }
 
-            ChestOpeningView.Taps(p, app, s.Chest, screen);
+            ChestOpeningView.Taps(p, s.Chest, app.Now, screen);
             Header(p, app, r);
             Progress(p, r, s, now);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
             Flights(p, r, s, now);
             ChestOpeningView.Dim(p, show);
-            ChestOpeningView.Draw(p, show, s.Chest.Rewards(DropletBoard.Rewards[DropletBoard.Rewards.Count - 1]), () => s.Restart(app.Now));
+            ChestOpeningView.Draw(p, show, ChestEnd.Rewards(s.Checkpoints.Chest.Reward), () => s.Restart(app.Now));
         }
 
         /// <summary>The owner's greenhouse behind the page, covering it (the drawn sky and lawn while it is missing).</summary>
@@ -942,7 +948,7 @@ namespace Bloomlings.Playtest.Design
             DropletDropRegions r = Regions(p);
             if (app.Droplet.Chest.Runs(app.Now))
             {
-                return ChestOpeningView.Guide(p, app.Droplet.Chest.Plan, DrawLogo, r.Logo, r.Bar, ChestOpening.SignPlace(r.Timer, u));
+                return ChestOpeningView.Guide(p, app.Droplet.Chest.Plan, DrawLogo, r.Logo, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, u));
             }
 
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };

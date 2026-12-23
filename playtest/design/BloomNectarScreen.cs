@@ -21,7 +21,7 @@ namespace Bloomlings.Playtest.Design
         public BloomNectarGame Game { get; private set; } = new BloomNectarGame();
 
         /// <summary>The bar's checkpoints: one a recipe, each its own reward, the chest at the end.</summary>
-        public SlingshotPhysicsCheckpoints Checkpoints { get; } = new SlingshotPhysicsCheckpoints(NectarRecipes.Rewards(NectarRecipes.All));
+        public SlingshotPhysicsCheckpoints Checkpoints { get; set; } = new SlingshotPhysicsCheckpoints(NectarRecipes.Rewards(NectarRecipes.All));
 
         /// <summary>When the recipe on came on, and when it showed guessed (its last mix's marks all shown; −1 before).</summary>
         public float StageAt { get; private set; }
@@ -148,7 +148,12 @@ namespace Bloomlings.Playtest.Design
             float now = app.Now;
             if (game.Stage + 1 >= game.StageCount)
             {
-                ChestOpeningView.Warm(p, s.Chest.Plan);
+                ChestOpeningView.Warm(p, s.Chest.Plan, ChestEnd.Rewards(s.Checkpoints.Chest.Reward));
+                if (app.DrawingCovered)
+                {
+                    s.Chest.Hold(now);
+                }
+
                 if (s.Chest.Runs(now))
                 {
                     LastChest(p, app, screen, safe, r, s);
@@ -200,7 +205,7 @@ namespace Bloomlings.Playtest.Design
         private static void LastChest(IPainter p, DesignApp app, Box screen, Box safe, BloomNectarRegions r, BloomNectarSession s)
         {
             float now = app.Now;
-            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, screen, safe, r.Bar, ChestOpening.SignPlace(r.Timer, p.U(1f)), Backdrop);
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, app.Now, screen, safe, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, p.U(1f)), Backdrop);
             if (ChestOpeningView.PushDrop(p, show, new Box(r.Frame.Left, r.Tray.Top, r.Frame.Right, r.Mix.Bottom), -0.03f, -4f))
             {
                 TrayRow(p, app, r, s, false);
@@ -218,12 +223,12 @@ namespace Bloomlings.Playtest.Design
                 ChestOpeningView.PopDrop(p);
             }
 
-            ChestOpeningView.Taps(p, app, s.Chest, screen);
+            ChestOpeningView.Taps(p, s.Chest, app.Now, screen);
             Header(p, app, r);
             Progress(p, r, s, now);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
             ChestOpeningView.Dim(p, show);
-            ChestOpeningView.Draw(p, show, s.Chest.Rewards(s.Checkpoints.All[s.Checkpoints.Count - 1].Reward), () => s.Restart(app.Now));
+            ChestOpeningView.Draw(p, show, ChestEnd.Rewards(s.Checkpoints.Chest.Reward), () => s.Restart(app.Now));
         }
 
         /// <summary>The owner's market garden behind the page, covering it (the drawn sky and lawn while it is missing).</summary>
@@ -722,7 +727,7 @@ namespace Bloomlings.Playtest.Design
             BloomNectarRegions r = Regions(p, game);
             if (app.Nectar.Chest.Runs(app.Now))
             {
-                return ChestOpeningView.Guide(p, app.Nectar.Chest.Plan, DrawLogo, r.Logo, r.Bar, ChestOpening.SignPlace(r.Timer, u));
+                return ChestOpeningView.Guide(p, app.Nectar.Chest.Plan, DrawLogo, r.Logo, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, u));
             }
 
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };

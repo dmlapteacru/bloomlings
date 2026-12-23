@@ -54,8 +54,8 @@ namespace Bloomlings.Playtest.Preview
             if (rewards > 0)
             {
                 SlingshotStage[] some = new[] { (SlingshotRewardKind.Coins, 1000, (string?)null), (SlingshotRewardKind.Booster, 10, "shuffle"), (SlingshotRewardKind.Chest, 1, null), (SlingshotRewardKind.CoinRush, 120, null), (SlingshotRewardKind.Booster, 1, "return") }
-                    .Take(rewards).Select(r => new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), r.Item1, r.Item2, r.Item3)).ToArray();
-                s.Rewards = GardenStages.All.Select(_ => (IReadOnlyList<SlingshotStage>)some).ToArray();
+                    .Take(rewards).Select(r => SlingshotStage.Of(r.Item1, r.Item2, r.Item3)).ToArray();
+                s.Checkpoints = new SlingshotPhysicsCheckpoints(GardenStages.All.Select(_ => some[0].And(some.Skip(1).ToArray())).ToArray());
             }
 
             void DigOut()

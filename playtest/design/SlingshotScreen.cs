@@ -435,7 +435,7 @@ namespace Bloomlings.Playtest.Design
             float icon = Math.Min(r.Reward.Width * 0.5f, r.Reward.Height * 0.45f);
             Box iconBox = Box.FromCenter(r.Reward.CenterX, r.Reward.Top + (r.Reward.Height * 0.32f), icon, icon);
             RewardIcon(p, stage, iconBox);
-            // The amount fits the chip: its height's size, smaller for a long one ("300 + boosters" on the last shelf).
+            // The amount fits the chip: its height's size, smaller for a long one ("Coin Rush 60 min").
             string amount = RewardText(stage);
             float scale = r.Reward.Height * 0.17f / p.U(T.Count.Size);
             float wide = p.MeasureText(amount, T.Count, scale);
@@ -450,6 +450,10 @@ namespace Bloomlings.Playtest.Design
                 r.Reward.Height * 0.12f / p.U(T.Caption.Size));
         }
 
+        /// <summary>
+        /// A reward's icon wherever it is shown, a bar, a passage, a chest or a popup: a booster's, the coin, the coin with the stopwatch for a Coin
+        /// Rush (so its "120m" reads as minutes, not as coins), or the album's chest.
+        /// </summary>
         internal static void RewardIcon(IPainter p, SlingshotStage stage, Box box)
         {
             switch (stage.Reward)
@@ -464,19 +468,23 @@ namespace Bloomlings.Playtest.Design
                     }
 
                     break;
+                case SlingshotRewardKind.CoinRush:
+                    Kit.Petal(p, box);
+                    RewardCards.Stopwatch(p, box);
+                    break;
                 default:
                     Kit.Petal(p, box);
                     break;
             }
         }
 
-        internal static string RewardText(SlingshotStage stage) => stage.Reward switch
+        /// <summary>What a stage gives in words: its first reward's amount, a chest's by what lies on top, and how many more there are ("300 +2").</summary>
+        internal static string RewardText(SlingshotStage stage)
         {
-            SlingshotRewardKind.Coins => PlaytestText.F(SlingshotLook.RewardKey(stage), stage.Amount),
-            SlingshotRewardKind.Booster => PlaytestText.F(SlingshotLook.RewardKey(stage), stage.Amount),
-            SlingshotRewardKind.CoinRush => PlaytestText.F(SlingshotLook.RewardKey(stage), stage.Amount),
-            _ => PlaytestText.F(SlingshotLook.RewardKey(stage), stage.Amount),
-        };
+            IReadOnlyList<SlingshotStage> given = stage.Contents;
+            string first = PlaytestText.F(SlingshotLook.RewardKey(given[0]), given[0].Amount);
+            return given.Count == 1 ? first : PlaytestText.F("minigame.reward.and_more", first, given.Count - 1);
+        }
 
         /// <summary>The shelves are empty: the popup card with the shelf's reward and the next shelf (or, after the last, the chest and a new round).</summary>
         private static void Cleared(IPainter p, DesignApp app, SlingshotSession s)

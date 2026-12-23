@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Bloomlings.Client.Meta.MiniGames;
 
 namespace Bloomlings.Client.UI.Design
@@ -70,11 +71,14 @@ namespace Bloomlings.Client.UI.Design
 
         public Box FillSpan => Top(122f, 188f, 656f, 38f);
 
-        /// <summary>A chest over the bar at its share of the fill's span (his chests a little above the bar, the royal at its end), a tenth bigger with the bar.</summary>
-        public Box Chest(float share, bool royal)
+        /// <summary>
+        /// A chest over the bar at its share of the fill's span, <paramref name="scale"/> of his size (<see cref="FlowerPopLook.ChestScale"/>): the
+        /// square box it stands in (<see cref="ChestOpening.AtRest"/>), about as wide and as high as his.
+        /// </summary>
+        public Box Chest(float share, bool royal, float scale = 1f)
         {
-            float w = royal ? 104f : 84f, h = w * (royal ? 295f / 349f : 211f / 260f);
-            return Box.FromCenter(ScreenX(122f + (656f * share)), TopShift + ((royal ? 195f : 201f) * K), w * K, h * K);
+            float side = (royal ? 118f : 104f) * scale * K;
+            return Box.FromCenter(ScreenX(122f + (656f * share)), TopShift + (200f * K), side, side);
         }
 
         /// <summary>The plaque (his pill, 460 × 76 round (450, 287)): the stage, his cut, the flower and the flowers left.</summary>
@@ -227,16 +231,35 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Each stage's chest place on the fill's span (−1 for a stage without one): his chests at 303 and 488, the royal's end.</summary>
         public static float[] CheckpointShares(int stages)
         {
-            var at = new float[stages];
-            int chest = 0;
+            var chests = new bool[stages];
             for (int s = 0; s < stages; s++)
             {
-                FlowerPopReward? reward = FlowerPopPlanData.Reward(s);
-                at[s] = reward == null ? -1f : reward.Royal || s == stages - 1 ? 1f : chest++ == 0 ? (303f - 170f) / 560f : (488f - 170f) / 560f;
+                chests[s] = FlowerPopPlanData.Reward(s) != null;
+            }
+
+            return CheckpointShares(chests);
+        }
+
+        /// <summary>The same for any stages (<paramref name="chests"/>: which have one): the last one's at the end, up to two before it at his places, more evenly apart.</summary>
+        public static float[] CheckpointShares(IReadOnlyList<bool> chests)
+        {
+            var at = new float[chests.Count];
+            int before = 0, chest = 0;
+            for (int s = 0; s < chests.Count - 1; s++)
+            {
+                before += chests[s] ? 1 : 0;
+            }
+
+            for (int s = 0; s < at.Length; s++)
+            {
+                at[s] = !chests[s] ? -1f : s == at.Length - 1 ? 1f : before > 2 ? ChestPlace(1f) * ++chest / (before + 1) : ((chest++ == 0 ? 303f : 488f) - 170f) / 560f;
             }
 
             return at;
         }
+
+        /// <summary>A chest's size on the bar beside his with <paramref name="chests"/> of them, smaller where many stand close.</summary>
+        public static float ChestScale(int chests) => Math.Min(1f, ChestPlace(1f) * 656f / 92f / Math.Max(1, chests));
 
         /// <summary>Where a chest stands on the bar (the royal a little in from the end, his 704).</summary>
         public static float ChestPlace(float share) => share >= 1f ? (704f - 170f) / 560f : share;
@@ -266,6 +289,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The wave's wait after the last ray lands, its pass, and a bud's opening once the foam has gone over its row.</summary>
         public const float PassageDelay = 0.42f, PassageSeconds = 2.1f, BloomSeconds = 0.42f;
+
+        /// <summary>When a stage's chest leaves the bar for the wave, and when it is gone with it (from the wave's start).</summary>
+        public const float ChestAt = 0.06f, ChestGone = 1.85f;
 
         /// <summary>
         /// How much slower than his model times a watering plays on the page (the owner's word of 2026-12-20: "the drop's and the

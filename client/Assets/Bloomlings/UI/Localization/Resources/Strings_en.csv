@@ -649,7 +649,8 @@ minigame.count,× {0}
 minigame.reward.coins,{0}
 minigame.reward.booster,× {0}
 minigame.reward.coin_rush,Coin Rush {0} min
-minigame.reward.chest,{0} + boosters
+minigame.reward.more,+{0}
+minigame.reward.and_more,{0} +{1}
 minigame.prototype_note,"Prototype: rewards are shown, not credited"
 minigame.tap_open,Tap to open
 minigame.explain.chest,"Every *stage* done:|the ^chest^ is yours"
@@ -844,7 +845,6 @@ minigame.butterfly.bee,A bee! The catch flew off
 minigame.butterfly.empty,Tap the nets for 10 more (test)
 minigame.butterfly.done,Meadow {0} done!
 minigame.butterfly.all,All butterflies caught!
-minigame.butterfly.again,Play again
 minigame.butterfly.explain.bar,"Every meadow opens|a ^chest^"
 minigame.butterfly.explain.goal,"Catch every *butterfly*|of the meadow"
 minigame.butterfly.explain.throw,"*Tap* to throw a net:|it snaps shut on the catch"
@@ -856,12 +856,10 @@ minigame.flowerpop.stage,Stage {0}/{1}
 minigame.flowerpop.count,{0}
 minigame.flowerpop.cans,×{0}
 minigame.flowerpop.next,Stage {0}
-minigame.flowerpop.coins,{0}
 minigame.flowerpop.out,Out of water!
 minigame.flowerpop.out_hint,Win levels to fill the can
 minigame.flowerpop.empty,Tap the can for 10 more (test)
 minigame.flowerpop.done,The pond is in bloom!
-minigame.flowerpop.again,Play again
 minigame.flowerpop.explain.bar,"Clear every pond|to reach the ^chests^"
 minigame.flowerpop.explain.pick,"*Tap* a flower to see its rays,|tap it *again* to water it"
 minigame.flowerpop.explain.reach,"The *number* is how far its rays fly:|they set off every flower they meet"

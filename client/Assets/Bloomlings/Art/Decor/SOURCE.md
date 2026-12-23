@@ -182,20 +182,6 @@ same numbers).
   game's own drawing, a rounded crystal with a bevel of eight lit faces, a table of four planes and the light gathered in its
   far corner, in the kit's seven gem colours read from `DesignTokens.cs`, its tones on one OKLCH ladder; the script also writes
   the cells' boxes and the colours, `SprigGardenGemSheet.cs`, and gives the same bytes every time.
-- The mini-games' last chests (the owner's words of 2026-12-23: "a proper opening animation of the chest at the end"; of the drafts
-  shown he took "the chest from the bar"; then "the same chest everywhere", "a little simpler in the mini-games"), by
-  `tools/mini-chests/gen_chest.py` from his own pictures in this repo. The chests: Sprig's Garden's (`chest-sprout.png`) from his
-  closed and open sprout chests of the Earth Day pack (`tools/earth-day/source/Extras`, 2026-12-20), Slingshot+'s, Bloom's Nectar's
-  and Droplet Drop's (`chest-purple.png`) and the red one for the games that end in a red chest (`chest-red.png`) from his purple
-  and red chests of Treasure Trail (`treasure-chest-medium-*.png`, `treasure-chest-grand-*.png`, 2026-12-19). Each closed picture is
-  laid on its open one, both enlarged (the small sprout ones with their edges kept sharp), then cut into the front, the shut lid (the
-  gem's plate hanging from it where it is the lid's), the open lid, the box behind the coins (what the coins hid filled from their
-  neighbours, the box's dark inside drawn), and a light round the clasp; the coins in them are the game's own, drawn aslant from
-  `currency-coin.png`; the purple chest's two side studs on the front's band are painted over, as the shut lid covers half of them.
-  The rest (`chest-opening.png`), shared by every such chest: Sprig's Garden's patch of turned earth from the digging sheet's soil
-  with grass drawn here, the coin's eight half-turn cells and the coin lying from the game's coin with an edge of its own colours;
-  the glow, the flash, a ray, a ring, two puffs, the dusk and the coin's plain disc drawn here. The script also writes the cells'
-  boxes and the chests' lines, `ChestOpeningSheet.cs`, and gives the same bytes every time.
   The passage's pictures (`garden-passage-earth.jpg`, `garden-passage-edges.png`, `garden-passage.png`, the owner's word of
   2026-12-23, "a custom passage made for this mini-game", his choice "passage 1", and of three coverings the slide) by
   `tools/sprig-garden/passage_sheets.py`: the earth's face, its broken edges (the slide's two tongues, the trench's four sides), the
@@ -205,6 +191,20 @@ same numbers).
   trowel his own, stood upright, with its shade, and the chest his wooden sprout chest of Earth Day; the roots, the sprouts and
   the green beetle drawn here; the script also writes the cells and their anchors, `SprigGardenPassageSheet.cs`, and gives the same
   bytes every time.
+- The mini-games' last chests (the owner's words of 2026-12-23: "a proper opening animation of the chest at the end"; of the drafts
+  shown he took "the chest from the bar"; then "the same chest everywhere", "a little simpler in the mini-games"), by
+  `tools/mini-chests/gen_chest.py` from his own pictures in this repo. The chests: Sprig's Garden's (`chest-sprout.png`) from his
+  closed and open sprout chests of the Earth Day pack (`tools/earth-day/source/Extras`, 2026-12-20), Slingshot+'s, Bloom's Nectar's,
+  Droplet Drop's and Ladybug Match's (`chest-purple.png`, also the chests on the way in Butterfly Catch and Flower Pop) and those two games' last, red one (`chest-red.png`) from his purple
+  and red chests of Treasure Trail (`treasure-chest-medium-*.png`, `treasure-chest-grand-*.png`, 2026-12-19). Each closed picture is
+  laid on its open one, both enlarged (the small sprout ones with their edges kept sharp), then cut into the front, the shut lid (the
+  gem's plate hanging from it where it is the lid's), the open lid, the box behind the coins (what the coins hid filled from their
+  neighbours, the box's dark inside drawn), and a light round the clasp; the coins in them are the game's own, drawn aslant from
+  `currency-coin.png`; the purple chest's two side studs on the front's band are painted over, as the shut lid covers half of them.
+  The rest (`chest-opening.png`), shared by every such chest: Sprig's Garden's patch of turned earth from the digging sheet's soil
+  with grass drawn here, the coin's eight half-turn cells and the coin lying from the game's coin with an edge of its own colours;
+  the glow, the flash, a ray, a ring, two puffs, the dusk and the coin's plain disc drawn here. The script also writes the cells'
+  boxes and the chests' lines, `ChestOpeningSheet.cs`, and gives the same bytes every time.
 - Bloom's Nectar (the owner's mockup and pictures of 2026-12-16, "the next mini-game, Nectar"), by
   `tools/bloom-nectar/prepare_nectar.py` (originals in `tools/bloom-nectar/source/`, the twelve ingredients from the owner's
   `blooms_nectar_ingredients.zip` in `ingredients/`, the mockup for reference only): every picture's alpha cleaned (the faint

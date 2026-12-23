@@ -14,7 +14,7 @@ namespace Bloomlings.Playtest.Preview
     public static partial class Fixtures
     {
         /// <summary>
-        /// A mini-game's last chest on film (<c>--chest-film &lt;out dir&gt; [all|wait|open|&lt;times&gt;] [&lt;rewards&gt;] [garden|slingshot|nectar|droplet]</c>; the
+        /// A mini-game's last chest on film (<c>--chest-film &lt;out dir&gt; [all|wait|open|&lt;times&gt;] [&lt;rewards&gt;] [garden|slingshot|nectar|droplet|ladybug|butterfly|flowerpop]</c>; the
         /// owner's words of 2026-12-23, "a proper opening animation of the chest at the end", "the same chest everywhere"): the last stage won on
         /// a 1080 px phone (the garden's last bed dug, unless another game is named), the chest leaping off the bar, the wait, a tap 2.4 s after the show began, the opening, and "Play
         /// again" tapped, at 60 frames a second and half size (<c>NNNN.png</c>); <c>wait</c> writes only the frames up to the tap and <c>open</c>
@@ -43,8 +43,10 @@ namespace Bloomlings.Playtest.Preview
             DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
             CloseAll(app);
             RunTo(app, p, 1.5f);
-            (ChestEnd chest, Action win) = BeforeLastChest(app, p, game);
-            chest.Gifts = rewards > 0 ? ChestGifts(rewards) : null;
+            (ChestEnd chest, Action win) = BeforeLastChest(app, p, game, rewards);
+
+            // The clock the show runs on: the app's, or the page's own.
+            float Clock() => game == "butterfly" ? app.Butterfly.Clock : game == "flowerpop" ? app.FlowerPop.Clock : app.Now;
 
             int n = 0;
             bool keeps = what != "open";
@@ -104,11 +106,11 @@ namespace Bloomlings.Playtest.Preview
                 {
                     bool fromTap = time.StartsWith("tap", StringComparison.Ordinal);
                     float at = fromTap ? tap + (time.Length > 3 ? float.Parse(time.Substring(3), CultureInfo.InvariantCulture) : 0f) : chest.StartedAt + float.Parse(time, CultureInfo.InvariantCulture);
-                    while (p.Now < at - 1e-5f)
+                    while (Clock() < at - 1e-5f)
                     {
-                        float to = Math.Min(at, tapped || at < tap ? p.Now + step : Math.Min(p.Now + step, tap));
-                        Frame(to - p.Now);
-                        if (!tapped && p.Now >= tap - 1e-4f)
+                        float to = Math.Min(at, tapped || at < tap ? Clock() + step : Math.Min(Clock() + step, tap));
+                        Frame(to - Clock());
+                        if (!tapped && Clock() >= tap - 1e-4f)
                         {
                             TapAnywhere();
                             tapped = true;
@@ -124,8 +126,8 @@ namespace Bloomlings.Playtest.Preview
             }
 
             // The frames fall on the show's beginning itself, so the film can be laid beside another of it.
-            Film((float)Math.Floor(Math.Max(0f, chest.StartedAt - p.Now) / step) * step);
-            Frame(Math.Max(0f, chest.StartedAt - p.Now));
+            Film((float)Math.Floor(Math.Max(0f, chest.StartedAt - Clock()) / step) * step);
+            Frame(Math.Max(0f, chest.StartedAt - Clock()));
             Console.WriteLine("The show begins at frame " + n.ToString(CultureInfo.InvariantCulture) + "; the tap comes " + tapAt.ToString("0.00", CultureInfo.InvariantCulture) + " s later");
             Keep();
             Film(tapAt);
@@ -136,14 +138,136 @@ namespace Bloomlings.Playtest.Preview
 
             keeps = true;
             TapAnywhere();
-            Film(ChestOpening.DoneAt + ChestOpening.Later(rewards) + 1.5f);
+            Film(ChestOpening.DoneAt + ChestOpening.Later(ChestOpening.MaxRewards) + 1.5f);
             Tap(p, p.Hits.Last(h => h.Box.Width > p.U(200f)).Box);
             Film(0.6f);
-            Expect(!chest.Runs(app.Now), "Play again: a fresh first stage");
+            Expect(!chest.Runs(Clock()), "Play again: a fresh first stage");
         }
 
         /// <summary>
-        /// The quick opening without a tap (<see cref="ChestOpeningView.Quick"/>, which no page draws yet), the three chests at a dozen moments on one picture
+        /// A page's last chest, whose show has just begun: "Tap to open" waits, a tap opens it, it gives <paramref name="gives"/>, and the purse is as it
+        /// was; with <paramref name="again"/> "Play again" is tapped too, a tap in its first moment doing nothing.
+        /// </summary>
+        private static void OpenLastChest(DesignApp app, SkiaPainter p, ChestEnd chest, Func<float> clock, IReadOnlyList<SlingshotStage> gives, bool again)
+        {
+            int petals = app.Meta.Economy.Petals;
+            Expect(chest.Runs(clock()), "the chest's show");
+            Run(app, p, Math.Max(0f, ChestOpening.ReadyAt + 0.3f - chest.Since(clock())));
+            Expect(Shows(p, PlaytestText.T("minigame.tap_open")) && Shows(p, PlaytestText.T(chest.Plan.TitleKey)) && !Shows(p, PlaytestText.T("minigame.slingshot.again")), "the title on the sign, Tap to open");
+            Box anywhere = Box.FromCenter(p.Width * 0.5f, p.Height * 0.6f, 4f, 4f);
+            Tap(p, anywhere);
+            Run(app, p, ChestOpening.ButtonAt + ChestOpening.Later(gives.Count) + 0.4f);
+            Expect(chest.TappedAt >= 0f && Shows(p, PlaytestText.T("minigame.slingshot.again")), "open, Play again up");
+            Box button = p.Texts.Last(t => t.Text == PlaytestText.T("minigame.slingshot.again")).Box;
+            Tap(p, button);
+            Run(app, p, 0.05f);
+            Expect(chest.TappedAt >= 0f, "its first moment takes no tap");
+            Run(app, p, 0.6f);
+            foreach (SlingshotStage reward in gives)
+            {
+                Expect(Shows(p, SlingshotPhysicsScreen.CountText(reward)), "it gives what the data say (" + reward.Reward + " " + reward.Amount + ")");
+            }
+
+            string picture = PainterBase.DecorPrefix + chest.Plan.Rig.Picture;
+            Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's chest when the build carries it");
+            Expect(app.Meta.Economy.Petals == petals, "nothing credited by the show");
+            if (again)
+            {
+                Tap(p, button);
+                Run(app, p, 0.1f);
+                Expect(!chest.Runs(clock()) && chest.StartedAt < 0f, "Play again: a fresh first stage");
+            }
+        }
+
+        /// <summary>
+        /// A stage's chest opening by itself inside a passage (<see cref="ChestOpeningView.Fetched"/>), ten moments of it on one picture
+        /// (<c>--chest-passage &lt;out&gt; butterfly|flowerpop</c>, a <c>.png</c>), or the whole of it at 60 frames a second and half size in the folder
+        /// named (<c>NNNN.png</c>): Butterfly Catch's first meadow caught, or Flower Pop's fourth pond cleared.
+        /// </summary>
+        public static void ChestPassage(ContentSet content, string file, string game)
+        {
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "chest-passage-" + game);
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            CloseAll(app);
+            RunTo(app, p, 1.5f);
+            Func<float> since;
+            if (game == "butterfly")
+            {
+                app.OpenButterfly();
+                Run(app, p, 0.3f);
+                app.Butterfly.Game.AddNets(30);
+                ButterflyClearMeadow(p, app);
+                since = () => app.Butterfly.Clock - app.Butterfly.PassageAt;
+            }
+            else
+            {
+                app.OpenFlowerPop();
+                Run(app, p, 0.3f);
+                app.FlowerPop.AddCans(60);
+                while (app.FlowerPop.Game.StagesDone < 4)
+                {
+                    FlowerCell[] board = app.FlowerPop.Game.Board.ToArray();
+                    FlowerPopWater(p, app, Enumerable.Range(0, 25).Where(i => board[i].IsFlower).OrderByDescending(i => FlowerPopRules.Plan(board, i).Hits.Count).First(), 0f);
+                    while (app.FlowerPop.Game.StagesDone < 4 ? app.FlowerPop.Busy(app.FlowerPop.Clock) : app.FlowerPop.Plan != null)
+                    {
+                        Run(app, p, Frame);
+                    }
+                }
+
+                since = () => app.FlowerPop.Clock - app.FlowerPop.PassageAt;
+            }
+
+            if (!file.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
+            {
+                Directory.CreateDirectory(file);
+                using var half = new SKBitmap(540, 1170);
+                for (int i = 0; i < 170; i++)
+                {
+                    using SKImage page = p.Snapshot();
+                    using (var canvas = new SKCanvas(half))
+                    {
+                        canvas.DrawImage(page, SKRect.Create(1080, 2340), SKRect.Create(540, 1170), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Nearest));
+                    }
+
+                    using SKImage frame = SKImage.FromBitmap(half);
+                    using SKData kept = frame.Encode(SKEncodedImageFormat.Png, 60);
+                    File.WriteAllBytes(Path.Combine(file, i.ToString("0000", CultureInfo.InvariantCulture) + ".png"), kept.ToArray());
+                    Run(app, p, 1f / 60f);
+                }
+
+                return;
+            }
+
+            float[] times = { 0.02f, 0.2f, 0.36f, 0.5f, 0.6f, 0.75f, 0.95f, 1.3f, 1.62f, 1.9f };
+            using var sheet = new SKBitmap(times.Length * 324, 702);
+            using (var canvas = new SKCanvas(sheet))
+            {
+                for (int i = 0; i < times.Length; i++)
+                {
+                    while (since() < times[i] - 1e-4f)
+                    {
+                        Run(app, p, Math.Min(Frame, times[i] - since()));
+                    }
+
+                    using SKImage page = p.Snapshot();
+                    canvas.DrawImage(page, SKRect.Create(1080, 2340), SKRect.Create(i * 324, 0, 324, 702), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
+                }
+            }
+
+            using SKImage image = SKImage.FromBitmap(sheet);
+            using SKData png = image.Encode(SKEncodedImageFormat.Png, 90);
+            File.WriteAllBytes(file, png.ToArray());
+        }
+
+        /// <summary>
+        /// The quick opening without a tap (<see cref="ChestOpeningView.Quick"/>), the three chests at a dozen moments on one picture
         /// (<c>--chest-quick &lt;out png&gt;</c>).
         /// </summary>
         public static void ChestQuick(string file)
@@ -166,22 +290,26 @@ namespace Bloomlings.Playtest.Preview
             File.WriteAllBytes(file, png.ToArray());
         }
 
-        /// <summary>A chest's list of <paramref name="count"/> rewards of every kind, with a long count among them (the owner's word of 2026-12-23: any reward, any number of them).</summary>
-        private static SlingshotStage[] ChestGifts(int count)
+        /// <summary><paramref name="count"/> rewards of every kind, with a long count among them (the owner's word of 2026-12-23: any reward, any number of them).</summary>
+        private static SlingshotStage[] ChestGifts(int count) => new[]
         {
-            SlingshotStage Gift(SlingshotRewardKind kind, int amount, string? booster = null) => new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), kind, amount, booster);
-            return new[]
-            {
-                Gift(SlingshotRewardKind.Coins, 1000), Gift(SlingshotRewardKind.Booster, 2, "shuffle"), Gift(SlingshotRewardKind.CoinRush, 120),
-                Gift(SlingshotRewardKind.Booster, 10, "extra_slot"), Gift(SlingshotRewardKind.Booster, 1, "bloom_burst"),
-            }.Take(count).ToArray();
-        }
+            SlingshotStage.Of(SlingshotRewardKind.Coins, 1000), SlingshotStage.Of(SlingshotRewardKind.Booster, 2, "shuffle"), SlingshotStage.Of(SlingshotRewardKind.CoinRush, 120),
+            SlingshotStage.Of(SlingshotRewardKind.Booster, 10, "extra_slot"), SlingshotStage.Of(SlingshotRewardKind.Booster, 1, "bloom_burst"),
+        }.Take(count).ToArray();
+
+        /// <summary>A stage giving <paramref name="count"/> rewards of every kind (<see cref="ChestGifts"/>).</summary>
+        private static SlingshotStage Giving(int count) => ChestGifts(1)[0].And(ChestGifts(count).Skip(1).ToArray());
+
+        /// <summary>A game's stages' rewards with another data's last chest: <paramref name="count"/> rewards in it (0: as they are).</summary>
+        private static SlingshotPhysicsCheckpoints LastGives(IReadOnlyList<SlingshotStage> stages, int count) =>
+            new SlingshotPhysicsCheckpoints(count == 0 ? stages : stages.Take(stages.Count - 1).Append(Giving(count)).ToArray());
 
         /// <summary>
         /// Opens <paramref name="game"/>'s page from Home and brings it to its last stage a moment before its end: its chest and what wins the
-        /// stage (the garden's last bed tapped, Slingshot+'s last jar shot, the nectar's last recipe mixed, the last drop let fall).
+        /// stage (the garden's last bed tapped, Slingshot+'s last jar shot, the nectar's last recipe mixed, the last drop let fall). With a number of
+        /// <paramref name="rewards"/> the game's data give that many in its last chest.
         /// </summary>
-        private static (ChestEnd Chest, Action Win) BeforeLastChest(DesignApp app, SkiaPainter p, string game)
+        private static (ChestEnd Chest, Action Win) BeforeLastChest(DesignApp app, SkiaPainter p, string game, int rewards = 0)
         {
             switch (game)
             {
@@ -191,7 +319,7 @@ namespace Bloomlings.Playtest.Preview
                     Run(app, p, 0.4f);
                     SlingshotPhysicsSession s = app.SlingshotPhysics;
                     int last = PhysicsItems.Stages.Count - 1;
-                    var stages = PhysicsItems.Stages.Take(last).Append(new PhysicsStage(new[] { new PhysicsPiece(PhysicsItemKind.Jar, 0f, 0f) }, PhysicsItems.Stages[last].Reward)).ToArray();
+                    var stages = PhysicsItems.Stages.Take(last).Append(new PhysicsStage(new[] { new PhysicsPiece(PhysicsItemKind.Jar, 0f, 0f) }, rewards == 0 ? PhysicsItems.Stages[last].Reward : Giving(rewards))).ToArray();
                     s.Show(last, stages);
                     s.Game.AddAcorns(4);
                     Run(app, p, 1.4f);
@@ -209,6 +337,7 @@ namespace Bloomlings.Playtest.Preview
                     app.OpenNectar();
                     Run(app, p, 0.3f);
                     BloomNectarSession s = app.Nectar;
+                    s.Checkpoints = LastGives(NectarRecipes.Rewards(NectarRecipes.All), rewards);
                     void Fill()
                     {
                         s.Game.AddDrops(1);
@@ -236,6 +365,7 @@ namespace Bloomlings.Playtest.Preview
                     app.OpenDroplet();
                     Run(app, p, 0.3f);
                     DropletDropSession s = app.Droplet;
+                    s.Checkpoints = LastGives(DropletBoard.Rewards, rewards);
                     s.Game.AddDrops(400);
                     IReadOnlyList<int> goals = DropletBoard.Milestones;
                     while (s.Acknowledged + 1 < goals.Count)
@@ -266,12 +396,79 @@ namespace Bloomlings.Playtest.Preview
                     });
                 }
 
+                case "ladybug":
+                {
+                    app.OpenLadybug();
+                    Run(app, p, 0.3f);
+                    LadybugMatchSession s = app.Ladybug;
+                    s.Checkpoints = LastGives(LadybugStages.Rewards(LadybugStages.All), rewards);
+                    void Pairs(int left)
+                    {
+                        int[] cards = Enumerable.Range(0, s.Game.Items.Count).Where(i => s.Game.States[i] == LadybugCardState.Down).GroupBy(i => s.Game.Items[i]).SelectMany(g => g).ToArray();
+                        foreach (int card in cards.Take(cards.Length - (2 * left)))
+                        {
+                            s.Tap(card, app.Now);
+                        }
+                    }
+
+                    while (s.Game.Stage + 1 < s.Game.StageCount)
+                    {
+                        Pairs(0);
+                        Run(app, p, LadybugMatchLook.PassageSeconds + 0.1f);
+                    }
+
+                    Pairs(1);
+                    Run(app, p, LadybugMatchLook.RevealSeconds + 1f);
+                    return (s.Chest, () => Pairs(0));
+                }
+
+                case "butterfly":
+                {
+                    app.OpenButterfly();
+                    Run(app, p, 0.3f);
+                    ButterflyCatchSession s = app.Butterfly;
+                    s.Game.AddNets(60);
+                    while (s.Game.Meadow + 1 < s.Game.Meadows.Count)
+                    {
+                        ButterflyClearMeadow(p, app);
+                        Run(app, p, ButterflyCatchLook.PassageSeconds + 0.3f);
+                    }
+
+                    return (s.Chest, () => ButterflyClearMeadow(p, app));
+                }
+
+                case "flowerpop":
+                {
+                    app.OpenFlowerPop();
+                    Run(app, p, 0.3f);
+                    FlowerPopSession s = app.FlowerPop;
+                    s.AddCans(60);
+                    void Water()
+                    {
+                        FlowerCell[] board = s.Game.Board.ToArray();
+                        FlowerPopWater(p, app, Enumerable.Range(0, 25).Where(i => board[i].IsFlower).OrderByDescending(i => FlowerPopRules.Plan(board, i).Hits.Count).First(), 0f);
+                    }
+
+                    while (s.Game.StagesDone + 1 < FlowerPopPlanData.Stages || s.Game.Flowers > FlowerPopRules.Plan(s.Game.Board.ToArray(), Enumerable.Range(0, 25).Where(i => s.Game.Board[i].IsFlower).OrderByDescending(i => FlowerPopRules.Plan(s.Game.Board.ToArray(), i).Hits.Count).First()).Hits.Count)
+                    {
+                        Water();
+                        Run(app, p, FlowerPopSettled);
+                        while (s.Busy(s.Clock))
+                        {
+                            Run(app, p, 0.1f);
+                        }
+                    }
+
+                    return (s.Chest, Water);
+                }
+
                 default:
                 {
                     app.OpenGarden();
                     Run(app, p, 0.3f);
-                    ToLastFind(app, p, 1);
                     SprigGardenSession s = app.Garden;
+                    s.Checkpoints = LastGives(GardenStages.Rewards(GardenStages.All), rewards);
+                    ToLastFind(app, p, 1);
                     return (s.Chest, () =>
                     {
                         SprigGardenRegions r = SprigGardenLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f), s.Game.Width, s.Game.Height, s.Game.FitColumns, s.Game.FitRows);
@@ -314,7 +511,7 @@ namespace Bloomlings.Playtest.Preview
         /// </summary>
         public static IEnumerable<Fixture> ChestEnds(ContentSet content)
         {
-            Action<SkiaPainter, string> End(string game, int coins, Func<DesignApp, bool> fresh) => (p, data) =>
+            Action<SkiaPainter, string> End(string game, MiniGameKind kind, SlingshotStage last, Func<DesignApp, bool> fresh) => (p, data) =>
             {
                 DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
                 CloseAll(app);
@@ -325,17 +522,33 @@ namespace Bloomlings.Playtest.Preview
                     (ChestEnd chest, Action win) = BeforeLastChest(app, p, game);
                     Expect(!chest.Runs(app.Now), game + ": no chest yet");
                     win();
+                    if (round == 0)
+                    {
+                        // The stages popup opened just as the last stage is won: the chest waits for it, so its leap is seen.
+                        Run(app, p, 0.05f);
+                        app.OpenStages(kind);
+                        Run(app, p, 6f);
+                        Expect(chest.StartedAt >= 0f && !chest.Runs(app.Now) && app.IsOpen(Overlay.MiniGameStages), game + ": the show waits while a popup lies over the page");
+                        Expect(app.Back() && !app.IsOpen(Overlay.MiniGameStages), game + ": the popup closed");
+                    }
+
                     for (int i = 0; i < 900 && !chest.Runs(app.Now); i++)
                     {
                         Run(app, p, Frame);
                     }
 
                     Expect(chest.Runs(app.Now), game + ": the last stage won, the chest's show instead of a card");
+                    Expect(chest.Since(app.Now) < 0.1f, game + ": from its beginning (" + chest.Since(app.Now) + ")");
                     Run(app, p, ChestOpening.ReadyAt + 0.3f);
                     Expect(Shows(p, PlaytestText.T("minigame.tap_open")) && Shows(p, PlaytestText.T(chest.Plan.TitleKey)), game + ": the title on the sign, Tap to open");
                     Tap(p, Box.FromCenter(p.Width * 0.5f, p.Height * 0.6f, 4f, 4f));
                     Run(app, p, ChestOpening.DoneAt + 0.8f);
-                    Expect(Shows(p, PlaytestText.T("minigame.slingshot.again")) && Shows(p, PlaytestText.F("minigame.reward.coins", coins)), game + ": the coins and Play again");
+                    Expect(Shows(p, PlaytestText.T("minigame.slingshot.again")), game + ": Play again");
+                    foreach (SlingshotStage reward in last.Contents)
+                    {
+                        Expect(Shows(p, SlingshotPhysicsScreen.CountText(reward)), game + ": the chest gives what the last stage's data say (" + reward.Reward + " " + reward.Amount + ")");
+                    }
+
                     Expect(p.DrawnSprites.Contains(ChestOpeningView.Purple) == p.HasSprite(ChestOpeningView.Purple), game + ": the owner's purple chest when the build carries it");
                     Expect(app.Meta.Economy.Petals == petals, game + ": shown, not credited");
                     if (round == 0)
@@ -349,9 +562,40 @@ namespace Bloomlings.Playtest.Preview
                 }
             };
 
-            yield return new Fixture(379, "slingshot-physics-chest", "Twig's Slingshot+'s end: the last table empty, the purple chest leapt down before it from the bar and opened: coins and acorns on the grass, the coins' reward, the open chest with its check on the bar, Play again", End("slingshot", PhysicsItems.Stages[PhysicsItems.Stages.Count - 1].Reward.Amount, app => app.SlingshotPhysics.Game.Stage == 0));
-            yield return new Fixture(497, "nectar-chest", "Bloom's Nectar's end: every recipe brewed, the board and the tray dropped away, the purple chest open on the stone floor: coins and a few ingredients round it, the coins' reward, the open chest with its check on the bar, Play again", End("nectar", NectarRecipes.All[NectarRecipes.All.Count - 1].Reward.Amount, app => app.Nectar.Game.Stage == 0));
-            yield return new Fixture(489, "droplet-chest", "Droplet Drop's end: every milestone reached, the branch, the pots and the card dropped away, the purple chest open on the greenhouse's floor: coins and drops round it, the coins' reward, the open chest with its check on the bar, Play again", End("droplet", DropletBoard.Rewards[DropletBoard.Rewards.Count - 1].Amount, app => app.Droplet.Acknowledged == 0));
+            yield return new Fixture(379, "slingshot-physics-chest", "Twig's Slingshot+'s end: the last table empty, the purple chest leapt down before it from the bar and opened: coins and acorns on the grass, the coins and two boosters over it, the open chest with its check on the bar, Play again", End("slingshot", MiniGameKind.Slingshot, PhysicsItems.Stages[PhysicsItems.Stages.Count - 1].Reward, app => app.SlingshotPhysics.Game.Stage == 0));
+            yield return new Fixture(497, "nectar-chest", "Bloom's Nectar's end: every recipe brewed, the board and the tray dropped away, the purple chest open on the stone floor: coins and a few ingredients round it, the coins and two boosters over it, the open chest with its check on the bar, Play again", End("nectar", MiniGameKind.Nectar, NectarRecipes.All[NectarRecipes.All.Count - 1].Reward, app => app.Nectar.Game.Stage == 0));
+            yield return new Fixture(489, "droplet-chest", "Droplet Drop's end: every milestone reached, the branch, the pots and the card dropped away, the purple chest open on the greenhouse's floor: coins and drops round it, the coins and two boosters over it, the open chest with its check on the bar, Play again", (p, data) =>
+            {
+                Burst(p, data);
+                End("droplet", MiniGameKind.Droplet, DropletBoard.Rewards[DropletBoard.Rewards.Count - 1], app => app.Droplet.Acknowledged == 0)(p, data);
+            });
+
+            // Quick taps past the last two milestones at once: the fifth's card first, then the chest's show from its beginning.
+            void Burst(SkiaPainter p, string data)
+            {
+                DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+                CloseAll(app);
+                app.OpenDroplet();
+                Run(app, p, 0.3f);
+                DropletDropSession s = app.Droplet;
+                IReadOnlyList<int> goals = DropletBoard.Milestones;
+                s.Game.AddDrops(400);
+                for (int k = 0; k < goals.Count - 2; k++)
+                {
+                    s.Continue(app.Now);
+                }
+
+                while (s.Game.Points < goals[goals.Count - 1])
+                {
+                    s.Game.Drip(3);
+                }
+
+                Run(app, p, DropletDropLook.CreditedAfter + 5f);
+                Expect(!s.Chest.Runs(app.Now) && Shows(p, PlaytestText.T("minigame.droplet.next")), "droplet: the fifth milestone's card first");
+                s.Continue(app.Now);
+                Run(app, p, Frame);
+                Expect(s.Chest.Runs(app.Now) && s.Chest.Since(app.Now) < 0.1f, "droplet: then the chest's show, from its beginning");
+            }
         }
     }
 }
