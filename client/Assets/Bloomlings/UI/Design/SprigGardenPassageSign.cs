@@ -134,6 +134,17 @@ namespace Bloomlings.Client.UI.Design
             (float x, float y) = SprigGardenPassage.Turned(dx * ScaleX, dy * ScaleY, board.Turn);
             return new PassagePose(board.X + x, board.Y + y, ScaleX * size, ScaleY * (sizeY < 0f ? size : sizeY), board.Turn + own, alpha);
         }
+
+        /// <summary>The small plank, on its own nail.</summary>
+        public PassagePose SmallPlank => Part(0f, SprigGardenPassage.PlankY + Drop, Plank, 60f);
+
+        /// <summary>Something on the small plank, (<paramref name="dx"/>, <paramref name="dy"/>) from its middle: it swings and slips with it.</summary>
+        public PassagePose OnPlank(float dx, float dy)
+        {
+            PassagePose plank = SmallPlank;
+            (float x, float y) = SprigGardenPassage.Turned(dx * ScaleX, dy * ScaleY, plank.Turn);
+            return new PassagePose(plank.X + x, plank.Y + y, ScaleX, ScaleY, plank.Turn);
+        }
     }
 
     /// <summary>The passage's sign with the next garden, the trowel that digs it out, and the won reward's flight to the bar.</summary>
@@ -192,6 +203,13 @@ namespace Bloomlings.Client.UI.Design
 
             float way = Span(t, Bite2At, CardAt - Bite2At), scale = s.Home.At(s.Home.Size, way);
             return new PassageTrowel(s.Home.At(s.Home.X, way), s.Home.At(s.Home.Y, way), s.Home.At(s.Home.Lean, way), scale, 0f, 22f + (70f * scale * (1f - Span(t, CardAt - 0.2f, 0.2f))));
+        }
+
+        /// <summary>Whether the trowel on its way home has come to its card: the card's count and "+" lie over it from then on, as they do once it is there.</summary>
+        public static bool OverCard(PassageScene s, float t)
+        {
+            PassageTrowel at = t < TapsAt - 0.05f ? default : Trowel(s, t);
+            return at.Shows && at.X < s.Card.Right + 60f && at.Y > s.Card.Top - 60f;
         }
 
         /// <summary>The trowel's way home from the second bite: up with the wall it breaks, over and down in one arc, off the beds as they take taps, onto the card.</summary>
@@ -310,17 +328,17 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static float Late(int rewards) => rewards <= 1 ? 0f : LandsAt(rewards - 1, rewards) - LandAt;
 
-        /// <summary>The sign is read a tenth of a second longer for each reward on it beyond the second.</summary>
-        public static float Rest(int rewards) => Math.Max(0, rewards - 2) * 0.1f;
+        /// <summary>The sign is read a fifth of a second longer with several rewards on it, and a tenth more for each beyond the second.</summary>
+        public static float Rest(int rewards) => rewards <= 1 ? 0f : 0.2f + ((rewards - 2) * 0.1f);
 
         /// <summary>The part of the reading the longer rest is spread over.</summary>
-        private const float RestFrom = 1.70f;
+        private const float RestFrom = 1.65f;
 
         /// <summary>
         /// The passage's own time at <paramref name="t"/> seconds after the last gem landed, for a garden that won <paramref name="won"/>
         /// rewards with <paramref name="next"/> on the sign after it: the same to a lone reward's landing, slower until the last has landed and
         /// its check has stood for a moment, <see cref="Late"/> behind from the slide on, a little slower while the sign is read, and
-        /// <see cref="Rest"/> further behind from the trowel's coming on. With one reward won and one or two next the two are one.
+        /// <see cref="Rest"/> further behind from the trowel's coming on. With one reward won and one next the two are one.
         /// </summary>
         public static float Tale(float t, int won, int next = 1)
         {
@@ -350,7 +368,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// Won reward <paramref name="i"/> of <paramref name="rewards"/>, in checkpoint icons (scale 1 is the bar's own), at <paramref name="t"/>
         /// seconds after the last gem (not <see cref="Tale"/>): it springs out of the beds, hangs, crouches and flies in an arc into the
-        /// garden's checkpoint. Nothing once it has landed: the bar's own icon answers then (<see cref="Bump"/>).
+        /// garden's checkpoint, shrinking to about a third over its last three frames. Nothing once it has landed: the bar's own icon answers
+        /// then (<see cref="Bump"/>).
         /// </summary>
         public static PassagePose Won(PassageScene s, float t, int i = 0, int rewards = 1)
         {
@@ -362,13 +381,17 @@ namespace Bloomlings.Client.UI.Design
 
             float u = Span(t, HoldEnds, CrouchAt - HoldEnds), k = Back(u, 2f), f = Span(t, FlyAt, LandAt - FlyAt), crouch = Smooth(Span(t, CrouchAt, FlyAt - CrouchAt)) * (1f - Clamp(f * 6f));
             (float x, float y, float vx) = Flight(s, f, 26f * Smooth(Span(t, CrouchAt, FlyAt - CrouchAt)), WonPlace(s, i, rewards));
-            float air = Sin((float)Math.PI * f), size = Mix(1.9f * WonSize(rewards), 1f, Smooth(f));
+            float air = Sin((float)Math.PI * f), size = Mix(1.9f * WonSize(rewards), 1f, Smooth(f)) * Mix(1f, 0.33f, Span(t, LandAt - ShrinkFor, ShrinkFor - 0.010f));
             y += f <= 0f ? 150f * (1f - Out3(u)) : 0f;
             return new PassagePose(x, y, size * k * (1f + (0.13f * crouch) - (0.10f * air)), size * k * (1f - (0.17f * crouch) + (0.16f * air)), Math.Max(-26f, Math.Min(26f, vx * 0.045f)) * air);
         }
 
-        /// <summary>How big won reward <paramref name="i"/>'s count is beside its icon: it hops out a beat after it.</summary>
-        public static float WonCount(float t, int i = 0) => Back(Span(t - (i * PopApart), HoldEnds + 0.06f, 0.17f), 2.2f);
+        /// <summary>A flying reward shrinks into the bar for so long before it lands; its count is gone by then.</summary>
+        private const float ShrinkFor = 0.055f;
+
+        /// <summary>How big won reward <paramref name="i"/>'s count is beside its icon: it hops out a beat after it, and is dropped on the way, before the reward shrinks into the bar.</summary>
+        public static float WonCount(float t, int i = 0, int rewards = 1) =>
+            Back(Span(t - (i * PopApart), HoldEnds + 0.06f, 0.17f), 2.2f) * (1f - Smooth(Span(Own(t, i, rewards), LandAt - ShrinkFor - 0.06f, 0.06f)));
 
         /// <summary>How many of the won rewards have landed in the checkpoint at <paramref name="t"/> seconds after the last gem.</summary>
         public static int Landed(float t, int rewards)
@@ -417,7 +440,7 @@ namespace Bloomlings.Client.UI.Design
             t = Own(t, i, rewards);
             (float dx, _) = WonPlace(s, i, rewards);
             float m = WonSize(rewards), u = Span(t, HoldEnds, CrouchAt - HoldEnds), k = Back(u, 2f) * m, f = Span(t, FlyAt, LandAt - FlyAt), glow = 5.6f * m * Out2(u) * Mix(1f, 0.5f, f);
-            return (new PassagePose(s.BedsX + 8f + dx, s.BedsY + 92f, 2.7f * k * (1f - f), 0.8f * k * (1f - f), 0f, 0.75f * (1f - Span(f, 0f, 0.6f))), new PassagePose(won.X, won.Y, glow, glow, 0f, 0.55f * (1f - (0.5f * f))));
+            return (new PassagePose(s.BedsX + 8f + dx, s.BedsY + 92f, 2.7f * k * (1f - f), 0.8f * k * (1f - f), 0f, 0.75f * (1f - Span(f, 0f, 0.6f))), new PassagePose(won.X, won.Y, glow, glow, 0f, 0.55f * (1f - Smooth(f))));
         }
 
         /// <summary>
@@ -448,12 +471,12 @@ namespace Bloomlings.Client.UI.Design
             return f <= 0f || f >= 1f ? default : new PassagePose(s.SpotX + (Cos(r) * Mix(60f, 150f, Out3(f))), s.SpotY + (Sin(r) * Mix(50f, 120f, Out3(f))), size, size, 70f * f);
         }
 
-        /// <summary>The light that flashes on the checkpoint as won reward <paramref name="i"/> lands in it, brightest for the last.</summary>
+        /// <summary>The glow behind the checkpoint's icon as won reward <paramref name="i"/> lands in it, brightest for the last: never over it, so the icon keeps its colours.</summary>
         public static PassagePose Flash(PassageScene s, float t, int i = 0, int rewards = 1)
         {
             t = Own(t, i, rewards);
-            float f = Span(t, LandAt, 0.22f), k = Mix(1.6f, 4f, Out3(f));
-            return t < LandAt || f >= 1f ? default : new PassagePose(s.SpotX, s.SpotY, k, k, 0f, (i >= rewards - 1 ? 0.85f : 0.4f) * (1f - f));
+            float f = Span(t, LandAt, 0.22f), k = Mix(2.8f, 4.4f, Out3(f));
+            return t < LandAt || f >= 1f ? default : new PassagePose(s.SpotX, s.SpotY, k, k, 0f, (i >= rewards - 1 ? 1f : 0.7f) * (1f - f));
         }
 
         /// <summary>The stars round the shovel's card as the trowel lands on it.</summary>

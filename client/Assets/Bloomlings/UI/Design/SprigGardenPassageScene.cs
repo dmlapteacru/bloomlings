@@ -151,7 +151,7 @@ namespace Bloomlings.Client.UI.Design
 
             // The dust at the slide's front all the way down, and as it comes to rest at the page's foot.
             float hit = SprigGardenPassage.SignHitAt, bite = SprigGardenPassage.BiteAt, bite2 = SprigGardenPassage.Bite2At, slide = SprigGardenPassage.SlideAt;
-            Puffs = new PassageThrow[9 + Dust + 6];
+            Puffs = new PassageThrow[9 + Dust + 6 + 2];
             int n = 9;
             for (int i = 0; i < Dust; i++)
             {
@@ -163,6 +163,10 @@ namespace Bloomlings.Client.UI.Design
             {
                 Puffs[n++] = new PassageThrow(SprigGardenPassage.ShutAt - 0.03f + (0.006f * i), 0.32f, (60f + (192f * i)) * Wide, height - 40f - (50f * (i % 2)), 0f, 0f, 0, 2.6f, 0f);
             }
+
+            // The heap bursts in dust as the trench breaks through it, gone again before the beds in that are to be seen.
+            Puffs[n++] = new PassageThrow(SprigGardenPassage.BiteAt - 0.012f, 0.095f, FootX - 150f, FootY + 60f, 0f, 0f, 0, 1.7f, 0f);
+            Puffs[n] = new PassageThrow(SprigGardenPassage.BiteAt - 0.012f, 0.10f, In1X + 30f, FootY + 70f, 0f, 0f, 0, 1.8f, 0f);
 
             // The sign's landing and the bites raise dust round the trench, never over the beds in it: the second bite's goes up with the wall it breaks.
             Puffs[0] = new PassageThrow(hit, 0.24f, FootX - 190f, FootY + 20f, 0f, 0f, 0, 1.05f, 0f);
@@ -191,13 +195,14 @@ namespace Bloomlings.Client.UI.Design
             Spray(31u, bite2, In2X - 60f, In2Y - 40f, 22, 3300f, 40f, -116f, 0.12f, 0.19f, 190f, ref n);
             KeepOffTheStones();
 
+            // The leaves off the sign: quick, out over the page's sides, and gone before the trench reaches "Find:".
             r = new Seeds(91u);
             Leaves = new PassageThrow[5];
             for (int i = 0; i < Leaves.Length; i++)
             {
-                float side = i == 0 || i == 3 ? -1f : 1f, time = r.Between(0.36f, 0.42f), x = FootX + (side * r.Between(260f, 420f)), y = FootY - r.Between(520f, 1060f);
-                float vx = side * r.Between(500f, 1100f), vy = -r.Between(700f, 1500f), size = r.Between(0.30f, 0.42f), spin = r.Between(-300f, 300f);
-                Leaves[i] = new PassageThrow(bite + (0.008f * i), time, x, y, vx, vy, 0, size, spin, r.Between(0f, 360f));
+                float side = i == 0 || i == 3 ? -1f : 1f, time = r.Between(0.17f, 0.20f), x = FootX + (side * r.Between(260f, 420f)), y = FootY - r.Between(520f, 1060f);
+                float vx = side * r.Between(1100f, 1900f), vy = -r.Between(500f, 1300f), size = r.Between(0.30f, 0.42f), spin = r.Between(-300f, 300f);
+                Leaves[i] = new PassageThrow(bite + (0.005f * i), time, x, y, vx, vy, 0, size, spin, r.Between(0f, 360f));
             }
         }
 

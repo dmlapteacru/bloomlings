@@ -192,6 +192,8 @@ namespace Bloomlings.Playtest.Design
                 Places = RewardRow.Places(Next.Count, Way.RewardPanel, words);
                 Blocks = Way.CarvedBlocks(new SprigGardenGame(s.Game.Stages, from + 1).Shapes, out float w, out float h);
                 (CarveWidth, CarveHeight) = (w, h);
+                Find = PlaytestText.T("minigame.garden.find");
+                (FindX, CarveX) = Way.PlankRow(p.MeasureText(Find, NavigationSkin.Balance, Way.FindLetters / NavigationSkin.Balance.Size) / u, w);
                 CarveKey = "ui.minigame.garden.passage.carving/" + next.Width + "x" + next.Height + "/" + next.Seed + "/" + string.Join("-", next.Shapes);
                 Carve = (pw, ph) => Way.Carved(pw, ph, Blocks, CarveWidth, C.GardenCarveDeep, C.GardenCarve, C.GardenCarveLight);
             }
@@ -226,6 +228,13 @@ namespace Bloomlings.Playtest.Design
             public string Number { get; }
 
             public string Words { get; }
+
+            /// <summary>The page's own "Find:", before the shapes on the small plank, and where the two are from its middle.</summary>
+            public string Find { get; }
+
+            public float FindX { get; }
+
+            public float CarveX { get; }
 
             public Box[] Blocks { get; }
 
@@ -345,11 +354,6 @@ namespace Bloomlings.Playtest.Design
             int won = show.Won.Count;
             p.Mark("ui.minigame.garden.passage");
             bool shut = Way.Shut(t), before = t < Way.BiteAt;
-            for (int i = 0; i < won; i++)
-            {
-                LayDig(p, DigCells.Light, Way.Flash(scene, since, i, won), u);
-            }
-
             if (before)
             {
                 if (t >= Way.SlideAt)
@@ -377,6 +381,12 @@ namespace Bloomlings.Playtest.Design
                 Face(p, scene, hole, t, u);
                 LayPieces(p, PassageSheet, Way.HeapLeft(scene, hole, t, Pieces), u);
                 LayPieces(p, PassageEdges, Way.Lips(scene, hole, t, Pieces), u);
+                for (int i = 0; i < Way.JointClods; i++)
+                {
+                    Lay(p, Cells.Turves[Way.JointKind(i)], Way.Joint(scene, i, t), u);
+                }
+
+                Lay(p, Cells.Heap, Way.HeapBursts(scene, t), u);
                 Beetle(p, scene, t, u);
                 for (int i = 0; i < Way.LooseClods; i++)
                 {
@@ -396,6 +406,11 @@ namespace Bloomlings.Playtest.Design
             }
 
             Digger(p, scene, t, u);
+            if (Way.OverCard(scene, t))
+            {
+                ShovelCount(p, new Box(scene.Card.Left * u, scene.Card.Top * u, scene.Card.Right * u, scene.Card.Bottom * u), s.Game);
+            }
+
             Sprouts(p, scene, t, u, onTheBulge: true);
             for (int i = 0; i < Way.ThrownClods; i++)
             {
@@ -541,7 +556,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The sign: its post, the small plank with the next garden's shapes carved in it, the board with "Next reward", the reward and its
+        /// The sign: its post, the small plank with "Find:" and the next garden's shapes carved in it, the board with "Next reward", the reward and its
         /// count (the wooden sprout chest for the last garden), and the owner's flowered plank with the garden's number, its flowers swaying.
         /// </summary>
         private static void Sign(IPainter p, PassageShow show, float t)
@@ -557,8 +572,9 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.garden.passage.sign");
             LayDig(p, DigCells.Shade, Way.SignShade(scene, t), u);
             Lay(p, Cells.SignPost, sign.Part(0f, Way.PostY, 0f), u);
-            Lay(p, Cells.SignPlank, sign.Part(0f, Way.PlankY + drop, sign.Plank, 60f), u);
-            PassagePose carved = sign.Part(0f, Way.PlankY + 4f + drop, sign.Plank, 64f);
+            Lay(p, Cells.SignPlank, sign.SmallPlank, u);
+            LayWords(p, show.Find, NavigationSkin.Balance, BoardLetters, Way.FindLetters, sign.OnPlank(show.FindX, 2f), u, Way.FindWidest);
+            PassagePose carved = sign.OnPlank(show.CarveX, 4f);
             p.Mark("ui.minigame.garden.passage.carving");
             Begin(p, carved, u);
             p.Picture(show.CarveKey, CarveBox(show).Offset(carved.X * u, carved.Y * u), show.Carve);
@@ -654,7 +670,7 @@ namespace Bloomlings.Playtest.Design
             LayDig(p, DigCells.Light, light, u);
             Begin(p, at, u);
             RewardPicture(p, show.Won[i], Box.FromCenter(at.X * u, at.Y * u, side, side));
-            float count = Way.WonCount(t, i);
+            float count = Way.WonCount(t, i, show.Won.Count);
             if (count > 0f && show.WonCounts[i].Length > 0)
             {
                 float y = (at.Y * u) + (side * 0.4f);
@@ -665,6 +681,20 @@ namespace Bloomlings.Playtest.Design
             }
 
             End(p, at);
+        }
+
+        /// <summary>The glow behind the garden's checkpoint as its rewards land in it, <paramref name="t"/> seconds after the last gem: under the icon the bar draws next.</summary>
+        private static void LandingGlow(IPainter p, float t)
+        {
+            if (s_show is PassageShow show)
+            {
+                for (int i = 0; i < show.Won.Count; i++)
+                {
+                    PassagePose glow = Way.Flash(show.Scene, t, i, show.Won.Count);
+                    LayDig(p, DigCells.Light, glow, show.Unit);
+                    LayDig(p, DigCells.Light, Sized(glow, 0.7f), show.Unit);
+                }
+            }
         }
 
         /// <summary>

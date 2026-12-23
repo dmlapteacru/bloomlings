@@ -194,6 +194,36 @@ namespace Bloomlings.Client.UI.Design
                 turn + (60f * Span(t, BiteAt, 0.2f) * (late - 0.5f)) + (80f * Span(t, Bite2At, 0.24f) * (x > 0f ? 1f : -1f) * (0.5f + late)));
         }
 
+        /// <summary>
+        /// The clods over the joints of the trench's edges, where one side's straight inner line would run on over the next one's soil: down
+        /// the lower right corner, where the right side lies over the bottom one, and one over each of the others. The corner each lies at
+        /// (-1 the left or upper side, 1 the right or lower one), its place from there (units), size, turn and which of the sheet's five it
+        /// is, the one with grass among them.
+        /// </summary>
+        private static readonly (float X, float Y, float Aside, float Down, float Size, float Turn, int Kind)[] Jointed =
+        {
+            (1f, 1f, 34f, 170f, 0.54f, 38f, 2), (1f, 1f, -74f, 100f, 0.72f, -10f, 3), (1f, 1f, -40f, 14f, 0.56f, -24f, 0),
+            (1f, -1f, 34f, -34f, 0.52f, 20f, 2), (-1f, -1f, -30f, -30f, 0.50f, 15f, 0), (-1f, 1f, -36f, 26f, 0.52f, -30f, 2),
+        };
+
+        public const int JointClods = 6;
+
+        public static int JointKind(int i) => Jointed[i].Kind;
+
+        /// <summary>A clod over a joint of the trench's edges: there with them from the first bite on, and carried off with its corner.</summary>
+        public static PassagePose Joint(PassageScene s, int i, float t)
+        {
+            if (Hole(s, t) is not Box h)
+            {
+                return default;
+            }
+
+            (float x, float y, float aside, float down, float size, float turn, _) = Jointed[i];
+            float k = size * Mix(0.6f, 1f, Span(t, BiteAt, 0.03f));
+            (float jx, float jy) = Jolt(t);
+            return new PassagePose(h.CenterX + (x * h.Width / 2f) + aside + (jx * 0.5f), h.CenterY + (y * h.Height / 2f) + down + (jy * 0.5f), k, k, turn + (12f * Span(t, BiteAt, Bite2At - BiteAt)));
+        }
+
         // ---- What stands in the earth ---------------------------------------------------------------------------------------
 
         /// <summary>The heap the post stands in: it swells round the sign's foot, gives at its landing, rises under the blade and is eaten by the trench, never thrown.</summary>
@@ -209,6 +239,22 @@ namespace Bloomlings.Client.UI.Design
             float e = Back(m, 1.4f), lift = In2(Span(t, LeverAt, BiteAt - LeverAt)) * (1f - Span(t, BiteAt, 0.08f));
             (float jx, float jy) = Jolt(t);
             return new PassagePose(s.FootX + jx - (14f * lift), s.FootY + 34f + jy - (20f * lift), Mix(0.45f, 1f, e) * (1f + (squash * 0.5f)), Math.Max(0.35f, e) * (1f - squash) * (1f + (0.20f * lift)));
+        }
+
+        /// <summary>
+        /// The heap as the first bite bursts it: over the trench's fresh edges for three frames more, heaved up, spreading and thinning, so
+        /// that it gives way to them and is not simply gone.
+        /// </summary>
+        public static PassagePose HeapBursts(PassageScene s, float t)
+        {
+            float m = Span(t, BiteAt, 0.058f);
+            if (t < BiteAt || m >= 1f)
+            {
+                return default;
+            }
+
+            PassagePose at = Heap(s, BiteAt - 0.001f);
+            return new PassagePose(at.X - (16f * m), at.Y - (34f * Out2(m)), at.ScaleX * (1f + (0.20f * Out2(m))), at.ScaleY * (1f + (0.12f * m)), 0f, 1f - (m * m * (0.4f + (0.6f * m))));
         }
 
         /// <summary>
@@ -334,7 +380,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float step = (walked * 17f) + (Math.Max(0f, d) * 46f), turned = Span(d, 0.04f, 0.06f), way = turned < 0.5f ? Mix(1f, BeetleThin, turned * 2f) : -Mix(BeetleThin, 1f, (turned * 2f) - 1f);
-            float start = Sin((float)Math.PI * Span(d, 0f, hopFor)), y = s.FootY - 150f + (10f * Sin((x - from) * 0.02f)) - (Math.Abs(Sin(step)) * 5f) - (34f * start);
+            float start = Sin((float)Math.PI * Span(d, 0f, hopFor)), y = s.FootY - 136f + (10f * Sin((x - from) * 0.02f)) - (Math.Abs(Sin(step)) * 5f) - (34f * start);
             (float jx, float jy) = Jolt(t);
             if (leg < 0)
             {
@@ -353,7 +399,7 @@ namespace Bloomlings.Client.UI.Design
         public const float BeetleThin = 0.45f;
 
         /// <summary>A star that lights a buried crystal now and then while the sign is read: when, where in the earth's picture (its pixels), and how big.</summary>
-        private static readonly (float At, float X, float Y, float Size)[] Lights = { (1.685f, 205f, 440f, 1.5f), (1.925f, 972f, 975f, 1.4f), (2.125f, 806f, 1985f, 1.5f), (1.825f, 402f, 2180f, 1.3f) };
+        private static readonly (float At, float X, float Y, float Size)[] Lights = { (1.685f, 205f, 440f, 1.5f), (1.925f, 972f, 975f, 1.4f), (2.125f, 840f, 475f, 1.5f), (1.825f, 402f, 2180f, 1.3f) };
 
         public const int CrystalLights = 4;
 
@@ -428,7 +474,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float size = c.Size * Math.Min(1f, 0.3f + (u * 6f)) * (1f - Smooth(Span(u, 0.70f, 0.30f)));
-            return new PassagePose(c.X + (c.SpeedX * k), c.Y + (c.SpeedY * k) + (0.5f * 4200f * k * k), size * (0.45f + (0.55f * Math.Abs(Cos((u * 5f) + c.Turn)))), size, c.Turn + (c.Spin * u));
+            return new PassagePose(c.X + (c.SpeedX * k), c.Y + (c.SpeedY * k) + (0.5f * Pull * k * k), size * (0.45f + (0.55f * Math.Abs(Cos((u * 5f) + c.Turn)))), size, c.Turn + (c.Spin * u));
         }
 
         /// <summary>So long the clods ride up on the blade before they fly off it.</summary>
