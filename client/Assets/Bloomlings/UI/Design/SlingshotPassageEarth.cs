@@ -11,13 +11,19 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How far under its place empty table <paramref name="table"/> is (cells), a breath up first, then down for good; and how far it has turned (radians).</summary>
         public static (float Deep, float Turn) Sink(SlingshotPassageTimes times, float p, int table, in PhysicsBoard board)
         {
-            float u = Span(p, times.SinkAt + (0.04f * table), times.SunkAt - times.SinkAt);
+            float u = Span(p, times.SinkAt + (SinkLate * table), times.SunkAt - times.SinkAt);
             float deep = u < 0.22f ? -0.09f * Sin(Pi * u / 0.22f) : (board.Y - PhysicsView.FloorY + 0.22f) * Pow((u - 0.22f) / 0.78f, 1.9f);
             return (deep, 5.2f * Pow(u, 1.8f));
         }
 
+        /// <summary>How much later a second empty table goes.</summary>
+        private const float SinkLate = 0.04f;
+
         /// <summary>Whether anything of the empty tables is still over the ground.</summary>
-        public static bool OldStands(SlingshotPassageTimes times, float p) => p < times.SunkAt + 0.05f;
+        public static bool OldStands(SlingshotPassageTimes times, float p) => p < times.SunkAt + SinkLate + 0.01f;
+
+        /// <summary>How much of what the last shots left lying round the tables still shows: gone before the game goes on to the next one, with which it would vanish at a stroke.</summary>
+        public static float Left(SlingshotPassageTimes times, float p) => 1f - Smooth(Span(p, times.GoOnAt - 0.40f, 0.26f));
 
         /// <summary>How far under its place next table <paramref name="table"/> still is (cells), 0 once it stands; and how far up it has come (0 to 1).</summary>
         public static (float Deep, float Up) Rise(SlingshotPassageTimes times, float p, int table, in PhysicsBoard board)
@@ -54,45 +60,73 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- The grass -----------------------------------------------------------------------------------------------------------
 
-        /// <summary>How wide the grass a table passes behind is, its pictures' size being 1 on a 1080 px page (<paramref name="cell"/> px a cell, <paramref name="u"/> px a unit).</summary>
-        public static float GrassSize(in PhysicsBoard board, float cell, float u) => Math.Min(1f, Math.Max(0.62f, board.Width * cell / u / 2f * 0.86f / SlingshotPassageSheet.GrassA));
-
         /// <summary>
-        /// How tall the grass at a table's foot stands (0 none, 1 its height): it shoots up as the table starts, hides where the table meets the
-        /// ground all the while it goes down or comes up, and lies down again; there is no hole in the earth (the owner's word of 2026-12-23 on the
-        /// garden's, which drew together and stood still). Where one table goes down and one comes up in the same place it stays up for both
-        /// (<paramref name="shared"/>), else each has its own: <paramref name="next"/> for a next one.
+        /// Half the width of the grass a table passes behind (px): a hand wider than its top over the ground on either side, so its ends go down and come
+        /// up behind it too, on the page as <see cref="SlingshotPhysicsLook.Project"/> shows them there.
         /// </summary>
-        public static float Grass(SlingshotPassageTimes times, float p, int table, bool next, bool shared)
+        public static float GrassHalf(SlingshotRegions r, in PhysicsBoard board, float u)
         {
-            float late = SecondTable * table, from = next ? times.RiseAt + late - 0.12f : times.SinkAt + late - 0.05f, to = next ? times.RisenAt + late - 0.20f : shared ? times.RisenAt - 0.20f : times.SunkAt + late + 0.01f;
-            return p < from || p > to + 0.20f ? 0f : Back(Span(p, from, 0.13f), 1.7f) * (1f - In2(Span(p, to, 0.20f)));
+            float middle = SlingshotPhysicsLook.Project(r, board.X, PhysicsView.FloorY, board.Z).X, half = 0f, c = Cos(board.Turn), n = Sin(board.Turn);
+            for (int corner = 0; corner < 4; corner++)
+            {
+                float x = (corner % 2 == 0 ? -0.5f : 0.5f) * board.Width, z = (corner < 2 ? -0.5f : 0.5f) * board.Depth;
+                half = Math.Max(half, Math.Abs(SlingshotPhysicsLook.Project(r, board.X + (x * c) + (z * n), PhysicsView.FloorY, board.Z + (z * c) - (x * n)).X - middle));
+            }
+
+            return half + (22f * u);
         }
 
-        /// <summary>The grass's layers, the taller one behind.</summary>
-        public const int GrassLayers = 2;
-
         /// <summary>
-        /// Layer <paramref name="layer"/> of the grass at a table's foot at (<paramref name="x"/>, <paramref name="y"/>) on the page, <paramref name="tall"/> of its
-        /// height (<see cref="Grass(SlingshotPassageTimes, float, int, bool, bool)"/>): rustling all the while, so it never stands still. Its place is
-        /// <see cref="GrassFoot"/> under its cell's middle of the foot.
+        /// From when the grass at a table's foot grows and from when it lies down again: it is full grown before the table moves, hides where the table meets
+        /// the ground all the while it goes down or comes up; there is no hole in the earth (the owner's word of 2026-12-23 on the garden's, which drew
+        /// together and stood still). Where one table goes down and one comes up in the same place it stays up for both (<paramref name="shared"/>), else
+        /// each has its own: <paramref name="next"/> for a next one.
         /// </summary>
-        public static SlingshotPassagePose GrassAt(float x, float y, float size, float tall, float p, int layer, float u)
+        public static (float From, float To) Grass(SlingshotPassageTimes times, int table, bool next, bool shared)
         {
-            float a = Sin((p * (37f + (9f * layer))) + (2.1f * layer) + (x * 0.01f)), b = Sin((p * (23f + (7f * layer))) + (1.3f * layer) + (x * 0.02f));
-            return tall <= 0f ? default : new SlingshotPassagePose(x + (5f * b * size * u), y + (GrassFoot * size * u), size * u * (1f + (0.012f * a)), size * u * tall * (1f + (0.075f * a)), 0.9f * b, Clamp(tall * 2.2f));
+            float late = (next ? SecondTable : SinkLate) * table;
+            return next ? (times.RiseAt + late - GrassFor, times.RisenAt + late - GrassGone) : (times.GrassAt + late, shared ? times.RisenAt - GrassGone : times.SunkAt + late + 0.01f);
         }
 
-        /// <summary>How far under the middle of the table's foot the grass grows from (px of its pictures).</summary>
-        public const float GrassFoot = 40f;
+        /// <summary>How long the grass takes to lie down again.</summary>
+        private const float GrassGone = 0.20f;
+
+        /// <summary>The grass's rows, the taller one behind, and how many tufts a row <paramref name="half"/> px wide to each side has.</summary>
+        public const int GrassRows = 2;
+
+        public static int Tufts(float half, int row, float u) => Math.Max(3, (int)Math.Ceiling(2f * half / ((row == 0 ? 96f : 88f) * u)) + row);
 
         /// <summary>
-        /// The circle a table on its way through the ground is cut to, so big that its lowest arc is where the grass grows from: its middle and its radius, for grass of
-        /// <paramref name="size"/> at the foot at (<paramref name="x"/>, <paramref name="y"/>) on the page.
+        /// Tuft <paramref name="i"/> of <paramref name="count"/> in a row of the grass at a table's foot at (<paramref name="x"/>, <paramref name="y"/>) on the page:
+        /// each grows from nothing on its own, a moment after another, rustles all the while and lies down again. It stands on its
+        /// <see cref="SlingshotPassageSheet.TuftX"/>, <see cref="SlingshotPassageSheet.TuftY"/>.
         /// </summary>
-        public static (float X, float Y, float Radius) Edge(float x, float y, float size, float u)
+        public static SlingshotPassagePose Tuft(float x, float y, float half, (float From, float To) grass, float p, int row, int i, int count, float u, out SlingshotPassageCell cell)
         {
-            float a = SlingshotPassageSheet.GrassA * Math.Max(0.5f, size) * u, b = SlingshotPassageSheet.GrassB * Math.Max(0.5f, size) * u, r = a * a / b;
+            int seed = (i * 7) + (row * 131) + 3;
+            cell = SlingshotPassageSheet.Tufts[(row * 2) + (row == 0 ? i % 2 : i % 4 == 1 ? 1 : 0)];
+            float up = Back(Span(p, grass.From + Random(seed, 1, 0f, 0.045f), GrassFor - 0.045f), 1.6f) * (1f - In2(Span(p, grass.To + Random(seed, 2, 0f, 0.05f), GrassGone - 0.05f)));
+            if (p < grass.From || up <= 0f)
+            {
+                return default;
+            }
+
+            float side = ((2f * i) / (count - 1)) - 1f, far = Math.Abs(side), foot = Sag(half, u) * (float)Math.Sqrt(Math.Max(0f, 1f - (far * far * 0.84f)));
+            float wide = u * Random(seed, 3, 0.94f, 1.10f) * (1f - (0.22f * far * far * far)), tall = u * up * Random(seed, 4, 0.88f, 1.10f) * (1f - (0.34f * far * far * far)) * (1f + (0.05f * Sin((p * 31f) + (1.9f * i))));
+            float lean = (2.6f * Sin((p * 15f) + (0.9f * i) + (2.1f * row))) + (4f * side * far);
+            return new SlingshotPassagePose(x + (side * (half - (40f * u))), y + foot, (Random(seed, 5, 0f, 1f) < 0.5f && !(row == 1 && i % 4 == 1) ? -wide : wide) * (0.55f + (0.45f * Clamp(up))), tall, lean);
+        }
+
+        /// <summary>How much lower the grass before the middle of a table's foot grows than at its ends: the round of the foot before it.</summary>
+        private static float Sag(float half, float u) => 44f * u * Clamp(half / (262f * u));
+
+        /// <summary>
+        /// The circle a table on its way through the ground is cut to, so big that its lowest arc is where the grass grows from: its middle and its radius, for grass
+        /// <paramref name="half"/> px to each side of the foot at (<paramref name="x"/>, <paramref name="y"/>) on the page.
+        /// </summary>
+        public static (float X, float Y, float Radius) Edge(float x, float y, float half, float u)
+        {
+            float b = Sag(half, u), r = half * half / b;
             return (x, y + b + (2f * u) - r, r);
         }
 
@@ -184,10 +218,10 @@ namespace Bloomlings.Client.UI.Design
         private readonly float _u;
 
         /// <summary>
-        /// The dust of a passage: <paramref name="old"/> and <paramref name="next"/> the tables' feet on the page and how wide the grass there is, and
+        /// The dust of a passage: <paramref name="old"/> and <paramref name="next"/> the tables' feet on the page and half the width of the grass there (px), and
         /// <paramref name="loads"/> as they fall (null while they are not known: their dust is <see cref="Of(SlingshotPassageStack, float)"/>).
         /// </summary>
-        public SlingshotPassageDust(SlingshotPassageTimes times, IReadOnlyList<(float X, float Y, float Wide)> old, IReadOnlyList<(float X, float Y, float Wide)> next, float u)
+        public SlingshotPassageDust(SlingshotPassageTimes times, IReadOnlyList<(float X, float Y, float Half)> old, IReadOnlyList<(float X, float Y, float Half)> next, float u)
         {
             _u = u;
             var earth = new List<Puff>();
@@ -214,19 +248,22 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
-            foreach ((float x, float y, float w) in old)
+            // As wide as the table: its ends raise their own dust, and there is a leaf torn off for every hand of grass.
+            foreach ((float x, float y, float half) in old)
             {
-                Puffs(times.SinkAt + 0.06f, x, y + (22f * u), 318f * w * u, 0.60f * u, 2, 0.40f);
-                Puffs(times.SunkAt - 0.07f, x, y + (20f * u), 262f * w * u, u, 4, 0.50f);
-                Torn(6, times.SunkAt - 0.12f, x, y, w);
+                int many = Math.Max(4, Math.Min(7, (int)Math.Round(half / (85f * u))));
+                Puffs(times.SinkAt + 0.06f, x, y + (22f * u), half, 0.60f * u, 2, 0.40f);
+                Puffs(times.SunkAt - 0.09f, x, y + (20f * u), half * 0.92f, 0.95f * u, many, 0.50f);
+                Torn(many + 2, times.SunkAt - 0.12f, x, y, half / (262f * u));
             }
 
             for (int j = 0; j < next.Count; j++)
             {
-                (float x, float y, float w) = next[j];
+                (float x, float y, float half) = next[j];
                 float late = SlingshotPassage.SecondTable * j;
-                Puffs(times.RiseAt + late, x, y + (20f * u), 300f * w * u, 0.60f * u, 2, 0.46f);
-                Torn(5, times.RiseAt + late + 0.01f, x, y, w);
+                int many = Math.Max(2, Math.Min(5, (int)Math.Round(half / (120f * u))));
+                Puffs(times.RiseAt + late, x, y + (20f * u), half * 0.96f, 0.66f * u, many, 0.46f);
+                Torn(many + 3, times.RiseAt + late + 0.01f, x, y, half / (262f * u));
                 Puffs(times.RisenAt + late - 0.12f, x, y + (26f * u), 150f * u, 0.55f * u, 2, 0.42f);
             }
 

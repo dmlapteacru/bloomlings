@@ -1,6 +1,6 @@
 """The prepared pictures of Twig's Slingshot+'s passage between two tables, "the bull's eye" (the owner's word of 2026-12-23: "a custom
 passage for each mini-game", his choice "slingshot 3"): the round wooden target, its middle board with the next reward's cream bed and with
-the red, cream and yellow eye, the boards and halves they break into, and two sheets of small things (rope, grass, leaves, splinters; flash,
+the red, cream and yellow eye, the boards and halves they break into, and two sheets of small things (rope, grass, leaves, splinters;
 cracks, glow, shades, dust). All painted here, no source picture. Nothing about a reward, a number or a table is in them: those are drawn live
 (the flowered sign, the acorn, the chest and the glint are pictures the game has already). The motion is SlingshotPassage in the kit.
 
@@ -213,10 +213,22 @@ def medal(face):
     return over(np.dstack([np.ones_like(c) * np.float32([.20, .03, .02]), sh]), flat), flat, x, y
 
 
+SPLIT, OFF, BLOW = math.radians(58), -68, -20                # the line the eye breaks along (its lean), how far it passes from the eye's middle, and where along it the acorn strikes (page px)
+LINE = np.arange(-420, 421, 1.0)
+
+
+def jag(): return OFF + zig(LINE, 8, 62, 62, (26, 74)) - 31 + zig(LINE, 6, 12, 12, (8, 21)) + 16 * np.sin(LINE / 118)
+
+
+def strike():
+    """Where the acorn strikes, from the target's middle: on the line it breaks along, off the rings' middle."""
+    o = float(np.interp(BLOW, LINE, jag())); return math.cos(SPLIT) * BLOW - math.sin(SPLIT) * o, math.sin(SPLIT) * BLOW + math.cos(SPLIT) * o
+
+
 def halves(flat, x, y):
     """The eye in two, with pale broken edges."""
-    n = flat.shape[0]; t = math.radians(58); along = math.cos(t) * x + math.sin(t) * y; off = -math.sin(t) * x + math.cos(t) * y
-    line = np.arange(-420, 421, 1.0); jag = zig(line, 5, 30, 30, (12, 34)) - 15 + zig(line, 6, 9, 9, (5, 11)); wob = np.interp(along, line, jag).astype(np.float32); out = []
+    n = flat.shape[0]; along = math.cos(SPLIT) * x + math.sin(SPLIT) * y; off = -math.sin(SPLIT) * x + math.cos(SPLIT) * y
+    wob = np.interp(along, LINE, jag()).astype(np.float32); out = []
     for s in (1, -1):
         d = (off - wob) * s; m = flat[..., 3] * np.clip(d * Q + .5, 0, 1); band = 13 + 7 * noise(n, n, 20 * Q, 20 * Q, 56 + s); k = np.clip((band - d) * Q * .5 + .5, 0, 1)[..., None]
         c = flat[..., :3] * (1 - k) + RAW * (.92 + .16 * noise(n, n, 4 * Q, 40 * Q, 57)[..., None]) * k; c = c * (1 - .35 * np.exp(-np.abs(d - band) / 2.2))[..., None]
@@ -237,33 +249,36 @@ def rope(W=42, H=960):
     return resize(np.dstack([np.clip(c, 0, 1), m]), W, H)
 
 
-GRASS = (640, 176, 320, 112, 262, 44)                       # a strip of grass: its canvas, where the middle of the table's foot is on it, and the half axes of the foot's near edge it follows
+TUFT = (216, 152, 108, 116)                                 # a tuft of grass: its canvas, and where the ground is under its middle there
 
 
-def grass(seed, tall, tones, daisies=()):
-    """A strip of tall fresh grass along the near edge of a table's foot, for a table to go down behind and come up from: blade by blade, dark at its foot, its tips in the light."""
-    W, H, cx, cy, a, b = GRASS; q = 4; im = np.zeros((H * q, W * q, 4), np.float32); rs = np.random.RandomState(seed); reach = a + 40
-    def edge(x): return cy + b * math.sqrt(max(0, 1 - (x / (reach + 6)) ** 2))
+def tuft(seed, tall, tones, daisy=None):
+    """A tuft of tall fresh grass, many of them one beside another a strip as wide as a table's top: blade by blade, dark at its foot, its tips in the light."""
+    W, H, cx, cy = TUFT; q = 4; im = np.zeros((H * q, W * q, 4), np.float32); rs = np.random.RandomState(seed); reach = 74
     def paint(pts, col):
         m = Image.new('L', (W * q, H * q)); ImageDraw.Draw(m).polygon([(px * q, py * q) for px, py in pts], fill=255); x0, y0, x1, y1 = m.getbbox() or (0, 0, 0, 0)
         if x1 > x0: k = np.asarray(m.crop((x0, y0, x1, y1)), np.float32)[..., None] / 255; im[y0:y1, x0:x1] = im[y0:y1, x0:x1] * (1 - k) + np.float32([*col, 1]) * k
-    xs = np.linspace(-reach, reach, 86) + rs.uniform(-4, 4, 86); rs.shuffle(xs); dark, mid, light = [np.float32(t) for t in tones]
-    for i, x in enumerate(xs):
-        far = abs(x) / reach; h = tall * rs.uniform(.62, 1.05) * (1 - .62 * far ** 2.6); w = rs.uniform(9, 14) * (1 - .3 * far); lean = rs.uniform(-.34, .34) * h + .18 * x / reach * h
-        x0, y0 = cx + x, edge(x) + rs.uniform(4, 13) * (1 - .5 * far); tone = rs.uniform(-.07, .07); spine = []
+    xs = np.linspace(-reach, reach, 25) + rs.uniform(-3, 3, 25); rs.shuffle(xs); dark, mid, light = [np.float32(t) for t in tones]
+    for x in xs:
+        far = abs(x) / reach; h = tall * rs.uniform(.66, 1.05) * (1 - .30 * far ** 2); w = rs.uniform(9, 14); lean = rs.uniform(-.30, .30) * h + .16 * x / reach * h
+        x0, y0 = cx + x, cy + rs.uniform(4, 13) - 3 * far; tone = rs.uniform(-.07, .07); spine = []
         for j in range(19): t = j / 18; spine.append((x0 + lean * t ** 1.7, y0 - h * t, w / 2 * (1 - t) ** .75 * (1 + .5 * t) * min(1, .35 + t * 9)))
         for j in range(18):
             (ax, ay, aw), (bx, by, bw) = spine[j], spine[j + 1]; t = (j + .5) / 18; col = (dark * (1 - t / .45) + mid * (t / .45) if t < .45 else mid * (1 - (t - .45) / .55) + light * ((t - .45) / .55)) * (1 + tone)
             paint([(ax - aw, ay + .3), (ax + aw * .15, ay + .3), (bx + bw * .15, by), (bx - bw, by)], np.clip(col * 1.09, 0, 1)); paint([(ax + aw * .05, ay + .3), (ax + aw, ay + .3), (bx + bw, by), (bx + bw * .05, by)], np.clip(col * .93, 0, 1))
-    for x, up, r in daisies:
-        x0, y0 = cx + x, edge(x) - up
+    if daisy:
+        x0, y0, r = cx + daisy[0], cy - daisy[1], daisy[2]
         for j in range(9):
             t = j * 2 * math.pi / 9 + .3; px, py = x0 + math.cos(t) * r * .62, y0 + math.sin(t) * r * .56; ring = [(px + math.cos(v) * r * .40, py + math.sin(v) * r * .36) for v in np.linspace(0, 6.2, 14)]
             paint(ring, (.985, .975, .93) if math.sin(t) < .45 else (.90, .90, .86))
         paint([(x0 + math.cos(v) * r * .36, y0 + math.sin(v) * r * .33) for v in np.linspace(0, 6.2, 16)], (.995, .76, .18))
-    m = im[..., 3:]; own = np.dstack([im[..., :3] / np.maximum(m, 1e-4), m]); low = np.zeros((H * q, W * q), np.float32); xx = (np.arange(W * q) + .5) / q - cx
-    for i, x in enumerate(xx): y = int((edge(x) + 9) * q); low[y - 7 * q:y + 4 * q, i] = max(0, 1 - (abs(x) / reach) ** 3)
+    m = im[..., 3:]; own = np.dstack([im[..., :3] / np.maximum(m, 1e-4), m]); xx = (np.arange(W * q) + .5) / q - cx; low = np.zeros((H * q, W * q), np.float32)
+    low[(cy + 2) * q:(cy + 13) * q] = np.clip(1 - (np.abs(xx) / 92) ** 3, 0, 1)
     return resize(over(np.dstack([np.full((H * q, W * q, 3), (.33, .26, .07), np.float32), blur(low, 3.5 * q) * .42]), own), W, H)
+
+
+BACK, FRONT = ((.34, .49, .12), (.52, .70, .18), (.70, .86, .30)), ((.40, .56, .13), (.60, .78, .21), (.80, .93, .40))
+TUFTS = [(31, 96, BACK), (37, 90, BACK), (47, 72, FRONT), (53, 74, FRONT, (12, 50, 14))]     # two for the row behind, two before it, one with a daisy
 
 
 def puff(seed, n=150):
@@ -304,27 +319,20 @@ def chip(i):
     z = np.clip(cv2.distanceTransform(np.uint8(m > .5), cv2.DIST_L2, 5) / 5, 0, 1); return np.dstack([np.clip(shade(c, blur(z, 1) * 6, 1.0, .4), 0, 1), m])
 
 
-def flash(m=320):
-    """The blow: a star of light, its rays uneven and soft, white at its heart."""
-    s = 640; yy, xx = np.mgrid[0:s, 0:s].astype(np.float32) - (s - 1) / 2; r = np.hypot(xx, yy); th = np.arctan2(yy, xx); rs = np.random.RandomState(4); ray = np.zeros((s, s), np.float32)
-    for i in range(15):
-        a = (i + rs.uniform(-.28, .28)) * 2 * math.pi / 15; L = rs.uniform(175, 312) * (1 if i % 2 else .8); w = rs.uniform(.085, .15); d = np.abs((th - a + math.pi) % (2 * math.pi) - math.pi)
-        ray = np.maximum(ray, np.clip(1 - d * (r + 30) / (w * 230 * np.clip(1 - r / L, 0, 1) ** .8 + 1e-3), 0, 1) * np.clip((1 - r / L) * 2.5, 0, 1))
-    al = blur(np.clip(np.maximum(ray * 1.5, np.clip(1 - r / 175, 0, 1) ** .7 * 1.5), 0, 1), 1.6)
-    k = np.clip(1.15 - r / 215, 0, 1)[..., None]; c = np.float32([1, .70, .20]) * (1 - k) + np.float32([1, .93, .55]) * k; k2 = np.clip(1.5 - r / 90, 0, 1)[..., None]
-    return resize(np.dstack([c * (1 - k2) + np.float32([1, 1, .97]) * k2, al]), m, m)
-
-
 def crack(m=330):
-    """The boards giving way at the blow: one long split across the eye, along which it breaks in two (halves), and two short ones off it; dark, with a pale lower lip."""
-    s = 660; q = 2; im = Image.new('L', (s * q, s * q)); d = ImageDraw.Draw(im); rs = np.random.RandomState(12)
-    def branch(x, y, a, L, w, deep):
-        n = 6; p = [(x, y)]
-        for i in range(n): a2 = a + rs.uniform(-.55, .55); x += math.cos(a2) * L / n; y += math.sin(a2) * L / n; p.append((x, y))
-        for i in range(n): w0, w1 = w * (1 - i / n), w * (1 - (i + 1) / n); a2 = math.atan2(p[i + 1][1] - p[i][1], p[i + 1][0] - p[i][0]) + math.pi / 2; c_, s_ = math.cos(a2), math.sin(a2); d.polygon([((p[i][0] + c_ * w0) * q, (p[i][1] + s_ * w0) * q), ((p[i + 1][0] + c_ * w1) * q, (p[i + 1][1] + s_ * w1) * q), ((p[i + 1][0] - c_ * w1) * q, (p[i + 1][1] - s_ * w1) * q), ((p[i][0] - c_ * w0) * q, (p[i][1] - s_ * w0) * q)], fill=255)
-        if deep:
-            for i in (2, 3): branch(p[i][0], p[i][1], a + rs.choice([-1, 1]) * rs.uniform(.5, .9), L * .45, w * .55, 0)
-    for a, L, w, deep in ((-1.86, 318, 9.5, 1), (1.12, 318, 9.5, 1), (-.28, 176, 6.5, 0), (2.72, 132, 5.5, 0)): branch(s / 2 - math.cos(a) * 4, s / 2 - math.sin(a) * 4, a, L, w, deep)
+    """The boards giving way at the blow: one long jagged split, the very line the eye breaks along (jag), widest where the acorn struck, and two short ones off it; dark, with a pale lower lip."""
+    s = 660; q = 2; im = Image.new('L', (s * q, s * q)); d = ImageDraw.Draw(im); rs = np.random.RandomState(12); sx, sy = strike(); g = jag()
+    def strip(p, w):
+        for (ax, ay), (bx, by), w0, w1 in zip(p, p[1:], w, w[1:]):
+            a = math.atan2(by - ay, bx - ax) + math.pi / 2; c_, s_ = math.cos(a), math.sin(a)
+            d.polygon([((ax + c_ * w0) * q, (ay + s_ * w0) * q), ((bx + c_ * w1) * q, (by + s_ * w1) * q), ((bx - c_ * w1) * q, (by - s_ * w1) * q), ((ax - c_ * w0) * q, (ay - s_ * w0) * q)], fill=255)
+            d.ellipse([(bx - w1) * q, (by - w1) * q, (bx + w1) * q, (by + w1) * q], fill=255)
+    def at(a): o = float(np.interp(a, LINE, g)); return math.cos(SPLIT) * a - math.sin(SPLIT) * o - sx + s / 2, math.sin(SPLIT) * a + math.cos(SPLIT) * o - sy + s / 2
+    along = np.arange(-292, 293, 4.0); strip([at(a) for a in along], [1.2 + 8.5 * max(0, 1 - abs(a - BLOW) / (292 + abs(BLOW))) ** .8 for a in along])
+    for a0, a, L in ((-104, -.38, 190), (64, 2.58, 168), (150, .02, 96)):
+        (x, y), p = at(a0), []
+        for i in range(8): p.append((x, y)); a2 = a + rs.uniform(-.75, .75); x += math.cos(a2) * L / 7; y += math.sin(a2) * L / 7
+        strip(p, [6.5 * (1 - i / 7) for i in range(8)])
     dark = np.asarray(im.resize((s, s), Image.BOX), np.float32) / 255; lip = np.clip(shift(dark, 3, 4) - dark, 0, 1)
     a = np.maximum(dark, lip); c = np.float32([.20, .06, .03]) * dark[..., None] + np.float32([1, .90, .66]) * (a - dark)[..., None]
     return resize(np.dstack([c / np.maximum(a, 1e-4)[..., None], a]), m, m)
@@ -397,13 +405,15 @@ def code():
              '        public static readonly (int Width, int Height)[] Sizes = { %s };' % ', '.join('(%d, %d)' % SIZES['slingshot-passage-' + n] for n in names), '',
              "        /// <summary>The target's radius and its middle board's bed's (px of a 1080 px page).</summary>",
              '        public const float Radius = %sf, Bed = %sf;' % (fl(R), fl(BED)), '',
-             "        /// <summary>The grass a table goes down and comes up behind: where the middle of the table's foot is from its cells' corner, and the half axes of the foot's near edge it follows.</summary>",
-             '        public const float GrassX = %sf, GrassY = %sf, GrassA = %sf, GrassB = %sf;' % tuple(fl(v) for v in GRASS[2:]), '']
+             "        /// <summary>A tuft of the grass a table goes down and comes up behind: where the ground is under its middle, from its cell's corner.</summary>",
+             '        public const float TuftX = %sf, TuftY = %sf;' % tuple(fl(v) for v in TUFT[2:]), '',
+             "        /// <summary>Where on its middle board the acorn strikes the target, from its middle: on the jagged line the board breaks along, off its rings' middle.</summary>",
+             '        public const float StrikeX = %sf, StrikeY = %sf;' % tuple(fl(v) for v in strike()), '']
     for n, c in sorted(CELLS.items()):
         x, y, w, h = c['box']; mid = c.get('mid', [0, 0])
         lines.append('        public static readonly SlingshotPassageCell %s = new SlingshotPassageCell(%d, new Box(%df, %df, %df, %df), %sf, %sf, %sf);' % (n.capitalize(), names.index(c['sheet'][18:]), x, y, x + w, y + h, fl(c['scale']), fl(mid[0]), fl(mid[1])))
     def row(name, count, many): return '        public static readonly SlingshotPassageCell[] %s = { %s };' % (many, ', '.join(name + str(i) for i in range(count)))
-    lines += ['', row('Piece', 8, 'Pieces'), '', row('Half', 2, 'Halves'), '', row('Puff', 2, 'Puffs'), '', row('Leaf', 3, 'Leaves'), '', row('Grass', 2, 'Grass'), '', row('Chip', 5, 'Chips'), '    }', '}', '']
+    lines += ['', row('Piece', 8, 'Pieces'), '', row('Half', 2, 'Halves'), '', row('Puff', 2, 'Puffs'), '', row('Leaf', 3, 'Leaves'), '', row('Tuft', 4, 'Tufts'), '', row('Chip', 5, 'Chips'), '    }', '}', '']
     return '\n'.join(lines)
 
 
@@ -413,10 +423,9 @@ def main():
     eye, flat, mx, my = medal('eye'); a = scaled(eye, 1 / Q); save('slingshot-passage-eye', a); CELLS['eye'] = dict(sheet='slingshot-passage-eye', box=[0, 0, a.shape[1], a.shape[0]], scale=round(M / a.shape[1], 5))
     p = [('piece%d' % i, a, 1 / PIECE, (mx_, my_)) for i, (a, mx_, my_) in enumerate(pieces(front, alpha, idx, x, y))] + [('half%d' % i, a, 1 / HALF, (mx_, my_)) for i, (a, mx_, my_) in enumerate(halves(flat, mx, my))]
     save('slingshot-passage-pieces', pack('slingshot-passage-pieces', p, 900))
-    s = [('rope', np.rot90(rope(), 1).copy(), 1, None), ('grass0', grass(31, 92, ((.34, .49, .12), (.52, .70, .18), (.70, .86, .30))), 1, None),
-         ('grass1', grass(47, 70, ((.40, .56, .13), (.60, .78, .21), (.80, .93, .40)), ((-176, 47, 13), (58, 60, 14), (214, 36, 11))), 1, None)] + [('leaf%d' % i, leaf(i), 1, None) for i in range(3)] + [('chip%d' % i, chip(i), 1, None) for i in range(5)]
+    s = [('rope', np.rot90(rope(), 1).copy(), 1, None)] + [('tuft%d' % i, tuft(*a), 1, None) for i, a in enumerate(TUFTS)] + [('leaf%d' % i, leaf(i), 1, None) for i in range(3)] + [('chip%d' % i, chip(i), 1, None) for i in range(5)]
     save('slingshot-passage-bits', pack('slingshot-passage-bits', s, 966), clear=90)
-    f = [('puff%d' % i, puff(60 + i), round(260 / 150, 5), None) for i in range(2)] + [('flash', flash(), 2, None), ('crack', crack(), 2, None), ('streak', streak(), 2, None), ('glow', soft(128, (1, .95, .72), lambda r: np.clip(1 - r, 0, 1) ** 2 * (1 + 2 * np.clip(r, 0, 1))), 2, None),
+    f = [('puff%d' % i, puff(60 + i), round(260 / 150, 5), None) for i in range(2)] + [('crack', crack(), 2, None), ('streak', streak(), 2, None), ('glow', soft(128, (1, .95, .72), lambda r: np.clip(1 - r, 0, 1) ** 2 * (1 + 2 * np.clip(r, 0, 1))), 2, None),
          ('shade', soft(128, (.07, .10, .10), lambda r: np.clip((1 - r) / .20, 0, 1) ** 2 * (3 - 2 * np.clip((1 - r) / .20, 0, 1))), 8, None), ('ground', soft(96, (.19, .14, .05), lambda r: np.clip(1 - r, 0, 1) ** 1.2), 4, None)]
     save('slingshot-passage-light', pack('slingshot-passage-light', f, 700), colours=False)
     with open(KIT, 'w', encoding='utf-8', newline='\n') as f: f.write(code())

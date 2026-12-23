@@ -665,6 +665,7 @@ minigame.garden.empty,"No shovels left: win levels to get more"
 minigame.garden.number,Garden {0}
 minigame.garden.all_done,All gardens done!
 minigame.next_reward,Next reward
+minigame.passage.next_rewards,Next rewards
 minigame.garden.explain.find,"Dig up these *shapes*|for ^rewards^"
 minigame.garden.explain.dig,"Tap a *bed* to dig it:|one ^shovel^ each"
 minigame.nectar.title,Bloom's Nectar
