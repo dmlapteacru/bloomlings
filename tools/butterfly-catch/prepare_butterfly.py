@@ -11,10 +11,12 @@ Kept in tools/butterfly-catch/source/: his README.md, shapes.json, night.png, th
 its embedded pictures stripped), and in source/nets/ his ten net pictures (each shape's net and its net on the handle): since his
 word of 2026-12-19 ("why is the first net at a slant? remove it; many nets of different shapes, our own interpretation") the game
 draws its own nets (ButterflyNetArt in the kit), so his are kept as his source, not shipped; only his handle goes into the game.
+His two chests (the bar's purple one and the crowned last one) are kept beside them, in source/: since 2026-12-23 the bar shows the
+chests the game opens (ChestOpening in the kit), and the crowned one may come back once he sends it open.
 
 Writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/butterfly-*.png, butterfly-background.jpg and bubble-butterfly.png (his
-ui/home.png, "the main icon without the bubble"), tools/butterfly-catch/source/nets/butterfly-net-*.png, and
-tools/butterfly-catch/assets.json (each picture's source, size and hashes; a kept net's "kept" path instead of "game").
+ui/home.png, "the main icon without the bubble"), tools/butterfly-catch/source/nets/butterfly-net-*.png, the chests in tools/butterfly-catch/source/, and
+tools/butterfly-catch/assets.json (each picture's source, size and hashes; a kept one's "kept" path instead of "game").
 
 Usage: python3 -I tools/butterfly-catch/prepare_butterfly.py <the zip's BC folder>
 """
@@ -29,10 +31,11 @@ DECOR = os.path.join(REPO, 'client', 'Assets', 'Bloomlings', 'Art', 'Decor', 'Re
 COLORS = ['orange', 'blue', 'pink', 'violet', 'green', 'gold']
 NETS = ['circle', 'oval', 'triangle', 'square', 'diamond']
 UI = ['header', 'back', 'info', 'chest', 'final', 'fill', 'track', 'pill', 'stock', 'tray']
+CHESTS_KEPT = ['butterfly-chest.png', 'butterfly-final.png']
 
 
 def copies():
-    """Each copied picture: its path in the zip's BC folder and its name (in the game, or kept in source/nets/ for his nets)."""
+    """Each copied picture: its path in the zip's BC folder and its name (in the game, or kept in source/ for his chests and source/nets/ for his nets)."""
     out = [('insects/body.png', 'butterfly-body.png')]
     for c in COLORS:
         out += [(f'insects/{c}.png', f'butterfly-{c}.png'),
@@ -49,9 +52,11 @@ def copies():
     return out
 
 
-def kept_net(name):
-    """Whether a picture is one of his nets (kept as his source, not shipped; his handle stays in the game)."""
-    return name.startswith('butterfly-net-') and name != 'butterfly-net-handle.png'
+def kept_in(name):
+    """The folder under source/ a picture is kept in as his source, not shipped (his nets but their handle, his chests), or None."""
+    if name.startswith('butterfly-net-') and name != 'butterfly-net-handle.png':
+        return 'nets/'
+    return '' if name in CHESTS_KEPT else None
 
 
 def sha(path):
@@ -67,14 +72,14 @@ def main():
     os.makedirs(NETS_KEPT, exist_ok=True)
     for rel, name in copies():
         src = os.path.join(bc, rel)
-        kept = kept_net(name)
-        dst = os.path.join(NETS_KEPT if kept else DECOR, name)
+        kept = kept_in(name)
+        dst = os.path.join(DECOR if kept is None else os.path.join(SRC, kept), name)
         with open(src, 'rb') as f:
             data = f.read()
         with open(dst, 'wb') as f:
             f.write(data)
         w, h = Image.open(dst).size
-        where = {'kept': 'source/nets/' + name} if kept else {'game': 'Decor/' + name}
+        where = {'game': 'Decor/' + name} if kept is None else {'kept': 'source/' + kept + name}
         record.append({'source': 'BC/' + rel, **where, 'size': [w, h], 'sha256': sha(dst)})
     night = os.path.join(SRC, 'night.png')
     if not os.path.exists(night):

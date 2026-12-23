@@ -398,7 +398,7 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const string ButterflyNetHandle = "butterfly-net-handle";
 
-        /// <summary>The page's own pieces: <c>header</c>, <c>back</c>, <c>info</c>, <c>chest</c>, <c>final</c>, <c>track</c>, <c>fill</c>, <c>pill</c>, <c>stock</c>, <c>tray</c>.</summary>
+        /// <summary>The page's own pieces: <c>header</c>, <c>back</c>, <c>info</c>, <c>track</c>, <c>fill</c>, <c>pill</c>, <c>stock</c>, <c>tray</c>.</summary>
         public static string ButterflyUi(string piece) => ButterflyPrefix + piece;
 
         /// <summary>The slot of one of Butterfly Catch's interface pictures (<see cref="ButterflyUi"/>), else null.</summary>
@@ -414,8 +414,6 @@ namespace Bloomlings.Client.UI.Design
                 case "header": return "ui.minigame.butterfly.header";
                 case "back":
                 case "info": return "ui.minigame.butterfly.button";
-                case "chest":
-                case "final": return "ui.minigame.butterfly.chest";
                 case "track":
                 case "fill": return "ui.minigame.butterfly.bar";
                 case "pill": return "ui.minigame.butterfly.pill";
@@ -602,7 +600,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The page's own pieces: <c>pad</c>, <c>ring</c>, <c>arrow</c>, <c>drop</c>, <c>can</c>, <c>petal</c>, <c>pill</c>,
-        /// <c>title</c>, <c>track</c>, <c>fill</c>, <c>chest</c>, <c>royal</c>, <c>koi-a</c>, <c>koi-b</c>.
+        /// <c>title</c>, <c>track</c>, <c>fill</c>, <c>koi-a</c>, <c>koi-b</c>.
         /// </summary>
         public static string FlowerPopUi(string piece) => FlowerPopPrefix + piece;
 
@@ -633,8 +631,6 @@ namespace Bloomlings.Client.UI.Design
                 case "title": return "ui.minigame.flowerpop.title";
                 case "track":
                 case "fill": return "ui.minigame.flowerpop.bar";
-                case "chest":
-                case "royal": return "ui.minigame.flowerpop.chest";
                 case "koi-a":
                 case "koi-b": return "ui.minigame.flowerpop.koi";
                 default: return null;
