@@ -217,6 +217,12 @@ namespace Bloomlings.Playtest.Design
                 GuidePainter.Draw(p, s, board, r);
             }
 
+            if (s.Won && s.EndShownAt < 0f && WinLooks.Minimal)
+            {
+                // The rules are won, the board still clears: the finale's hero is asked for ahead.
+                HomeTeamScreen.WarmWin(p, s.App, s.Level);
+            }
+
             if (s.Play.Settled && (s.Won || (s.Blocked && !s.JamHidden)) && s.Intro == null)
             {
                 if (s.EndShownAt < 0f)

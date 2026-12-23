@@ -53,8 +53,9 @@ namespace Bloomlings.Playtest.Design
     /// The minimal finales (the owner's word of 2026-12-23: "variants of the level's finale, minimalist; the level's picture
     /// must go; keep the hero with the animation; remove the pause button"): five compositions and his own sixth ("darken the
     /// screen strongly and show just the hero, confetti and a button with the reward", <see cref="WinLook.Dark"/>), each the hero of the team
-    /// playing its Joy (<see cref="HomeTeamScreen.WinHero"/>), the coins won and one way on, nothing else. A library while the
-    /// owner chooses: the game shows <see cref="Shown"/>, which stays the win of spec 005 until then. A milestone's rewards
+    /// playing its Joy (<see cref="HomeTeamScreen.WinHero"/>), the coins won and one way on, nothing else. The owner chose
+    /// his own, <see cref="WinLook.Dark"/> (2026-12-23: "Finale dark is excellent, we use it"); the others stay as a library
+    /// (<see cref="Shown"/>), the legacy levels of the preview keep the win of spec 005. A milestone's rewards
     /// join the row with "Level N" for the title, so no second screen follows; back does what the button does.
     /// </summary>
     public static class WinLooks
@@ -71,10 +72,13 @@ namespace Bloomlings.Playtest.Design
         private const float BoardDim = 0.45f, DarkDim = 0.86f, GlideSeconds = 0.4f, LeaveSeconds = 0.42f;
 
         /// <summary>The finale the game shows.</summary>
-        public static WinLook Shown { get; set; } = WinLook.Picture;
+        public static WinLook Shown { get; set; } = WinLook.Dark;
 
         /// <summary>Whether one of the minimal finales shows (no picture, no Pause, no second milestone screen).</summary>
         public static bool Minimal => Shown != WinLook.Picture;
+
+        /// <summary>Whether <paramref name="s"/>'s win is a minimal finale: a round level's.</summary>
+        public static bool For(ILevelEnd s) => Minimal && s is RoundLevelScreen;
 
         /// <summary>How long the level still draws under the finale coming in.</summary>
         public static float FadeSeconds => Shown == WinLook.Circle ? CoverSeconds : EndCards.WinFadeSeconds;
@@ -86,12 +90,11 @@ namespace Bloomlings.Playtest.Design
         private static readonly TextLook Brown = new TextLook(Rgba.White, C.ParchmentTop, C.InkBrown, 0.1f, 0.05f, 0.25f);
 
         /// <summary>Draws the finale <see cref="Shown"/> <paramref name="since"/> seconds after the board settled.</summary>
-        public static void Draw(IPainter p, ILevelEnd s, float since)
+        public static void Draw(IPainter p, RoundLevelScreen s, float since)
         {
             p.Mark(Slot);
-            // The board is a round level's; the cover opens on Home only, so an event's level takes the stage.
-            var round = s as RoundLevelScreen;
-            WinLook look = ((Shown == WinLook.Board || Shown == WinLook.Dark) && round == null) || (Shown == WinLook.Circle && round?.Browse != null) ? WinLook.Stage : Shown;
+            // The cover opens on Home only, so an event's level takes the stage.
+            WinLook look = Shown == WinLook.Circle && s.Browse != null ? WinLook.Stage : Shown;
             bool fades = look != WinLook.Circle && look != WinLook.Board && look != WinLook.Dark;
             if (fades)
             {
@@ -107,13 +110,13 @@ namespace Bloomlings.Playtest.Design
                     OnTheButton(p, s, since);
                     break;
                 case WinLook.Board:
-                    OnTheBoard(p, (RoundLevelScreen)s, since);
+                    OnTheBoard(p, s, since);
                     break;
                 case WinLook.Circle:
                     InTheCircle(p, s, since);
                     break;
                 case WinLook.Dark:
-                    InTheDark(p, (RoundLevelScreen)s, since);
+                    InTheDark(p, s, since);
                     break;
                 default:
                     Stage(p, s, since);
@@ -305,9 +308,10 @@ namespace Bloomlings.Playtest.Design
             p.FillRect(screen, C.ExplainerVeil.WithAlpha(DarkDim * Smooth(since / EndCards.WinFadeSeconds)));
             p.Hit(screen, () => { });
 
-            float hero = Math.Min(p.Height * 0.36f, p.Width * 0.8f), feet = p.Height * 0.66f;
-            Glow(p, feet - (hero * 0.5f), p.Width * 1.3f, hero * 2.1f, C.TeamGlow.WithAlpha(0.3f * Kit.Ease(since / 0.6f)));
-            Glow(p, feet, hero * 1.1f, hero * 0.15f, C.TeamGlow.WithAlpha(0.4f * Kit.Ease(since / 0.6f)));
+            (float hero, float feet) = DarkHero(p);
+            p.PushAlpha(Kit.Ease(since / 0.6f));
+            DarkLight(p);
+            p.PopAlpha();
             ConfettiBurst(p, since - HeroAt - 0.1f, front: false);
             Hero(p, s, feet, hero, p.Width * 0.8f, since, shadow: false);
             ConfettiBurst(p, since - HeroAt - 0.1f, front: true);
@@ -320,17 +324,43 @@ namespace Bloomlings.Playtest.Design
             Reward(p, s, p.Height * 0.735f, p.Width * 0.12f, p.Width * 0.84f, Navy, since, coins: false);
             int coins = Coins(s);
             float t = since - RewardAt + 0.15f;
-            Box button = Box.FromCenter(p.Width / 2f, p.Height * 0.84f, p.Width * 0.62f, p.Width * 0.19f);
+            Box button = DarkButton(p);
             if (t > 0f)
             {
                 int now = Math.Max(1, (int)Math.Round(coins * Kit.Ease(t / 0.7f)));
-                p.PushAlpha(Kit.Ease(t / 0.15f));
-                p.PushTransform(0f, 0f, Kit.Pop(t), button.CenterX, button.CenterY);
+                // Growing in opaque: half clear, the button's slices would show their seams.
+                p.PushTransform(0f, 0f, Kit.Pop(t) * Math.Max(0.05f, Kit.Ease(t / 0.12f)), button.CenterX, button.CenterY);
                 Kit.PrimaryButton(p, button, coins > 0 ? NumberText.Plus(now) : s.NextLabel, s.Next, T.ButtonLarge with { Size = T.ButtonLarge.Size * 1.15f },
                     iconId: coins > 0 ? "currency.petal" : null, breathe: since > HeroAt + 2.6f);
                 p.PopTransform();
-                p.PopAlpha();
             }
+        }
+
+        private static (float Hero, float Feet) DarkHero(IPainter p) => (Math.Min(p.Height * 0.36f, p.Width * 0.8f), p.Height * 0.66f);
+
+        /// <summary>The button's box: lower on a wide screen, clear of a milestone's boosters over it.</summary>
+        private static Box DarkButton(IPainter p) => Box.FromCenter(
+            p.Width / 2f, Math.Max(p.Height * 0.84f, (p.Height * 0.735f) + (p.Width * 0.175f)), p.Width * 0.62f, p.Width * 0.19f);
+
+        /// <summary>
+        /// The soft light behind the hero and at its feet. Always of one colour, faded by the painter: the colour is in the
+        /// picture's name, so a colour changing frame by frame would be a new picture every frame.
+        /// </summary>
+        private static void DarkLight(IPainter p)
+        {
+            (float hero, float feet) = DarkHero(p);
+            Glow(p, feet - (hero * 0.5f), p.Width * 1.3f, hero * 2.1f, C.TeamGlow.WithAlpha(0.3f));
+            Glow(p, feet, hero * 1.1f, hero * 0.15f, C.TeamGlow.WithAlpha(0.4f));
+        }
+
+        /// <summary>
+        /// The dark finale's own pictures, drawn only to be made ahead (<see cref="IPictureWarmer.Warm"/>) while the won board
+        /// still clears; the hero's frames are <see cref="HomeTeamScreen.WarmWin"/>'s.
+        /// </summary>
+        public static void WarmDark(IPainter p)
+        {
+            DarkLight(p);
+            Kit.PrimaryButton(p, DarkButton(p), NumberText.Plus(1), () => { }, T.ButtonLarge with { Size = T.ButtonLarge.Size * 1.15f }, iconId: "currency.petal");
         }
 
         private static readonly Rgba[] ConfettiColors = { C.OfferLogoGold, C.OfferLogoBlue, C.LotusFill, C.TeamSprig, C.TeamTwig, C.OfferLogoGoldTop };

@@ -691,7 +691,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>NEXT on the win card: the milestone card when this level had one, else the next level through the lotus iris.</summary>
         public void Next()
         {
-            if (!ShowingMilestone && Payout?.Milestone != null && !WinLooks.Minimal)
+            if (!ShowingMilestone && Payout?.Milestone != null)
             {
                 ShowingMilestone = true;
                 EndShownAt = _app.Now;
@@ -1028,7 +1028,7 @@ namespace Bloomlings.Playtest.Design
                     if(_app.Overlays.Count==0) EndCards.Jam(p, this, since);
                 }
 
-                if (Won && !WinLooks.Minimal)
+                if (Won)
                 {
                     // The win and milestone cards' scrim takes every tap off the card; Pause and the speed pill take theirs
                     // through it, as in the Unity client (FR-002), so Home, Restart and Settings stay reachable from the
@@ -1052,7 +1052,7 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         private bool DrawEndScreen(IPainter p)
         {
-            if (!Won || !Animator.Settled || EndShownAt < 0f || (!ShowingMilestone && _app.Now - EndShownAt < WinLooks.FadeSeconds))
+            if (!Won || !Animator.Settled || EndShownAt < 0f || (!ShowingMilestone && _app.Now - EndShownAt < EndCards.WinFadeSeconds))
             {
                 return false;
             }

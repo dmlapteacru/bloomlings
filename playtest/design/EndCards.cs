@@ -84,9 +84,9 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static void Win(IPainter p, ILevelEnd s, float since)
         {
-            if (WinLooks.Minimal)
+            if (WinLooks.Minimal && s is RoundLevelScreen round)
             {
-                WinLooks.Draw(p, s, since);
+                WinLooks.Draw(p, round, since);
                 return;
             }
 

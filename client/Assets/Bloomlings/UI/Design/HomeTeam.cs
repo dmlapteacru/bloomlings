@@ -51,6 +51,21 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
+    /// The takes' large cut for the level's dark finale (the owner's choice of 2026-12-23), where the hero stands about twice
+    /// as tall as on Home: each skin's Home Pose and its 03 Joy only, their edge smoothed (<c>HomeTeamWinData.cs</c>, written by
+    /// the same importer with <c>--win</c>; frames <c>playtest/herovideo/win-*.webp</c>).
+    /// </summary>
+    public static partial class HomeTeamWinTakes
+    {
+        /// <summary>Every large take.</summary>
+        public static IReadOnlyList<HeroVideoLook> Looks => Data;
+
+        /// <summary>The large cut of the take <paramref name="take"/> ("team-..."), or null (the 3D model's has none).</summary>
+        public static HeroVideoLook? Find(string take) =>
+            Array.Find(Data, l => take.StartsWith("team-", StringComparison.Ordinal) && l.Id == "win-" + take.Substring("team-".Length));
+    }
+
+    /// <summary>
     /// Home's heroes and their skins (the owner's mockup of 2026-12-17, <c>tools/home-team/source/mockup/</c>, and his takes of
     /// that day): Sprig, Bloom, Twig and Drop, in the mockup's order, each with its everyday skin, its Valentine's (the mockup's
     /// front pictures) and its Easter's, then the owner's takes of 2026-12-18 (Sprig's planet and surfer, Bloom's mimosa, tulips

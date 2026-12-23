@@ -210,6 +210,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>How many frames ahead a playing hero asks for (decoded before they are due).</summary>
         private const int FramesAhead = 3;
 
+        /// <summary>The win's heroes keep their last frame under their own keys, apart from Home's.</summary>
+        private const int WinKey = 100;
+
         /// <summary>Whether the takes are in (every hero's pose frame), so Home shows the team instead of the four heroes' picture.</summary>
         public static bool Ready(IPainter p)
         {
@@ -885,9 +888,15 @@ namespace Bloomlings.Playtest.Design
                 int at = Math.Min(clip.Frames.Count - 1, (int)Math.Floor((now - (player.EndsAt(now) - (clip.Frames.Count / (float)look.Fps))) * look.Fps));
                 Transient(p, () =>
                 {
+                    // SpriteSize asks for the frame (HasSprite only says that it exists). The Home Pose, where the act ends, stays.
+                    if (look.Pose is HeroVideoFrame rest)
+                    {
+                        p.SpriteSize(PainterBase.HeroMotionPrefix + rest.Name);
+                    }
+
                     for (int ahead = 1; ahead <= FramesAhead && at + ahead < clip.Frames.Count; ahead++)
                     {
-                        p.HasSprite(PainterBase.HeroMotionPrefix + clip.Frames[at + ahead].Name);
+                        p.SpriteSize(PainterBase.HeroMotionPrefix + clip.Frames[at + ahead].Name);
                     }
                 });
             }
@@ -904,7 +913,7 @@ namespace Bloomlings.Playtest.Design
         {
             HomeTeamSession s = app.Team;
             int hero = s.WinHero(level);
-            HeroVideoLook? look = HomeTeamTakes.Find(HomeTeamCatalog.Skin(s.Saved, hero).Take);
+            HeroVideoLook? look = WinTake(p, s, hero);
             if (look == null)
             {
                 return false;
@@ -932,9 +941,42 @@ namespace Bloomlings.Playtest.Design
                 Light(p, "ui.team.shadow", Box.FromCenter(picture.CenterX, feet, w * 0.74f, h * 0.064f), C.TeamShadowCore);
             }
 
-            Take(p, s, 100 + hero, player, pose, picture.CenterX, feet, h, t);
+            Take(p, s, WinKey + hero, player, pose, picture.CenterX, feet, h, t);
             return true;
         }
+
+        /// <summary>
+        /// The take the win shows: its large cut where there is one (<see cref="HomeTeamWinTakes"/>: the hero stands there about
+        /// twice as tall as on Home), else the take of Home.
+        /// </summary>
+        private static HeroVideoLook? WinTake(IPainter p, HomeTeamSession s, int hero)
+        {
+            string take = HomeTeamCatalog.Skin(s.Saved, hero).Take;
+            HeroVideoLook? large = HomeTeamWinTakes.Find(take);
+            return large?.Pose is HeroVideoFrame pose && p.HasSprite(PainterBase.HeroMotionPrefix + pose.Name) ? large : HomeTeamTakes.Find(take);
+        }
+
+        /// <summary>Asks for the win hero's pose and first frames ahead, while the won board still clears.</summary>
+        public static void WarmWin(IPainter p, DesignApp app, int level) => Transient(p, () =>
+        {
+            int hero = app.Team.WinHero(level);
+            if (!Ready(p) || WinTake(p, app.Team, hero) is not HeroVideoLook look || look.Pose is not HeroVideoFrame pose)
+            {
+                return;
+            }
+
+            if (p.SpriteSize(PainterBase.HeroMotionPrefix + pose.Name) != null)
+            {
+                // The Joy starts from the Home Pose: it stands there while a first frame is still being decoded.
+                app.Team.SetShown(WinKey + hero, pose);
+            }
+
+            IReadOnlyList<HeroVideoFrame> joy = look.Clip(HeroVideoAction.Joy).Frames;
+            for (int i = 0; i < Math.Min(FramesAhead, joy.Count); i++)
+            {
+                p.SpriteSize(PainterBase.HeroMotionPrefix + joy[i].Name);
+            }
+        });
 
         /// <summary>How long the Joy of <paramref name="level"/>'s win hero plays, seconds (0 while its take is missing).</summary>
         public static float WinJoySeconds(DesignApp app, int level)

@@ -806,6 +806,7 @@ problems.AddRange(HeroFrameCheck.Run());
 problems.AddRange(PictureChecks.Run());
 problems.AddRange(LoadingChecks.Run(content));
 problems.AddRange(NavigationLoadingChecks.Run(content));
+problems.AddRange(WinLoadingCheck.Run(root));
 Console.WriteLine($"slots used by the playtest screens: {usedSlots.Count} of {AssetSlots.All.Count}");
 if (only == null)
 {

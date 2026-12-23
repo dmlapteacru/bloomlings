@@ -272,6 +272,9 @@ namespace Bloomlings.Playtest.Design
         private LevelScreen? _firstPreparedLevel;
         private LevelScreen? _winWarmedFor;
 
+        /// <summary>The round level whose finale's pictures were made ahead (<see cref="WinLooks.WarmDark"/>).</summary>
+        private RoundLevelScreen? _roundWinWarmedFor;
+
         /// <summary>
         /// How far the splash's loading has come (0–1): with a warming painter (<see cref="IPictureWarmer"/>, the APK's)
         /// the share of the first screen's pictures made, so its ring fills as they are and the first screen then opens
@@ -2606,6 +2609,13 @@ namespace Bloomlings.Playtest.Design
             {
                 _winWarmedFor = Level;
                 warmer.Warm(() => EndCards.Win(p, Level, 10f));
+            }
+
+            if (warmer != null && Screen == Screen.RoundLevel && Round != null && Round.Won && _roundWinWarmedFor != Round && WinLooks.Shown == WinLook.Dark)
+            {
+                // The board of a won round level still clears: its finale's light and button are made meanwhile.
+                _roundWinWarmedFor = Round;
+                warmer.Warm(() => WinLooks.WarmDark(p));
             }
 
             if (warmer == null || Screen == Screen.Splash || Screen == Screen.Level || _overlays.Count > 0 || SplashOpening || Transitioning)
