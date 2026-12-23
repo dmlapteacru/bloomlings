@@ -750,7 +750,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   a level; review our things or stack them more logically, so it looks organic") a stage stands on one table or two
   (`PhysicsBoard`, `PhysicsStage.Boards`: each its place, size, height and turn) and is built of the building set in whole units of
   0.64 (`PhysicsSet`: block, beam, barrel, churn, jar, planter, toadstool, gable, each in the stage's palette with a raised emblem of
-  the four families, `SlingshotFormsSet.cs`): the jam shop (21 things), the pyramid (28), two stands (31, one higher and turned),
+  the four families, the toadstools' caps red with white spots on every table, `SlingshotFormsSet.cs`): the jam shop (21 things), the pyramid (28), two stands (31, one higher and turned),
   the bridge over two tables (37), the arcade (43) and the castle (48) (`SlingshotPhysicsSetStages.cs`), each held to stand awake
   without moving, on a tilt and after a knock; the 22 kinds' six packs of 2026-12-21 are a library (`SlingshotPhysicsTables.cs`,
   `fair` in the tools), the set's eight drafts another (`draft`); a set kind is painted by the game (the owner may give pictures on
@@ -783,7 +783,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   close at the top right doing what back did; the owner's logo about 1.5 times bigger between them; the time to Friday's
   end on a pill under the bar since 2026-12-16) over the checkpoints' progress bar (Home's channel and fill; the kit's
   `SlingshotPhysicsCheckpoints` on the game's checkpoint track, below: each table's own reward, the owner's booster icons and the
-  coin, two at a time, the last cleared one first, scrolling left by one as the next table comes on, the Scene Album's chest
+  coin, two at a time, the last cleared one first, scrolling left by one as the next table comes on, the game's purple chest
   fixed at the bar's end for the last table; since the owner's word of 2026-12-15 the bar 40 % taller with each reward's count
   over its icon, "×1", "50", a Coin Rush's "60m", and no reward card), and puts the table across the page's width, Twig with
   the slingshot and the acorns under it (instead of the acorns' plaque: the owner's sack of acorns by the slingshot,
@@ -837,14 +837,15 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   reward's count and the time left; the Find: panel on the shovel's card with the garden's shapes as silhouettes turned as
   they lie on the beds (the owner's word of 2026-12-16; `SprigGardenLook.FindWell`, `ShapeBlocks(beds, box)`), a found shape's
   gems lifting off the beds after its glow, flying one after another into its silhouette and plopping in, the slot then popping
-  with the check (`FlightStart`, `FlyBox`, `Plop`, `SlotPop`; the bar and the garden's card wait for the landing,
+  with the check (`FlightStart`, `FlyBox`, `Plop`, `SlotPop`; the bar and the passage wait for the landing,
   `SprigGardenSession.LandedAt`); the beds
   in the owner's wooden frame (`Decor/garden-frame.png` as a 9-slice) with the owner's soil tiles (`Decor/garden-tile.png`)
   dug with the owner's trowel since his word of 2026-12-22 ("a small animation of digging the bed with the trowel"; the kit's
   `SprigGardenDig`, everything a function of the seconds since the tap, 0.92 s in all; the playtest's `SprigGardenBeds.cs`; slots
   `ui.minigame.garden.dig`, `ui.minigame.garden.pit`): it swings back and stabs in (0.125 s), the crust cracks, the blade levers up a
   clod and throws it over a seam onto a bed with no open gem, never onto the frame (`Landing`), where it falls to crumbs (0.61 s); a
-  pit with the tile's own rim stays and a gem's candy block in the shape's colour (`minigame.garden.gem.*`) hops out of the earth
+  pit with the tile's own rim stays and a gem, a clear crystal in the shape's colour since 2026-12-23 (the owner's choice "look 3", no longer a candy block;
+  `Decor/garden-gems.png`, `SprigGardenGemSheet`, `tools/sprig-garden/gem_sheet.py`), hops out of the earth
   (0.42 s; a shape counts as found at `GemOutAt`, 0.52 s); taps never wait, any number of beds dug at once; `SoundCue.Dig` comes with
   the blade, the gem's `Clear` as it hops out; the pictures are the sheet `Decor/garden-dig.png`, cut from his tile, frame and trowel
   by `tools/sprig-garden/dig_sheet.py`, which also writes `SprigGardenDigSheet.cs`; a found shape glowing; the owner's shovel (`Decor/garden-shovel.png`) at the bottom with its count on a card
@@ -867,8 +868,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   recipe, the latest mixes shown with the row being filled under them, `BloomNectarLook.Shown`; a put pops in, a mix's
   places turn over one after another, `Flip`; tokens `minigame.nectar.*`), the tray of the recipe's ingredients on the
   owner's plank (`Decor/nectar-tray.png`; the owner's twelve `Decor/nectar-ingredient-*.png`; one known not in the recipe
-  fades), Mix and the drops (the owner's bottle with the count); the recipe guessed, the jar hops and sparkles and its card
-  shows the reward; its (i) the explainer. `tools/bloom-nectar/prepare_nectar.py` cleans and cuts the owner's pictures
+  fades), Mix and the drops (the owner's bottle with the count); the recipe guessed, the jar hops and sparkles and the passage
+  follows (below); its (i) the explainer. `tools/bloom-nectar/prepare_nectar.py` cleans and cuts the owner's pictures
   (originals and the mockup in `tools/bloom-nectar/source/`); `BloomNectarLookTests`; preview frames 490–496.
 - Droplet Drop, the fourth weekly mini-game (the owner's mockup and pictures of 2026-12-16, "the last mini-game"; plan §1.6,
   §4.11: Drop's drip, a pachinko of leaves): Home's drip bubble under the nectar's (`ui.home.bubble.droplet`, the owner's
@@ -891,7 +892,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   2026-12-16, "now the animation of the landing in the pot"); its "+N" pops out of the splash and flies as a drop up into the bar's
   fill end (`Pop`, `Fly`, the owner's word of 2026-12-16: "the +50 must fly beautifully as a drop into the progress bar and
   fill it, so the player sees where they go and why"), splashes there, and the bar and its plaque count up with it
-  (`Counted`, `DropletDropSession.ShownPoints`); a milestone's card once the count crossed it; the drops' card at the bottom (the garden's card); its (i) the explainer.
+  (`Counted`, `DropletDropSession.ShownPoints`); the passage once the count crossed a milestone (below); the drops' card at the bottom (the garden's card); its (i) the explainer.
   `tools/droplet-drop/prepare_droplet.py` cleans and cuts the owner's pictures (originals, the plainer background kept to
   swap in and the mockup in `tools/droplet-drop/source/`); `DropletDropLookTests`; preview frames 500–508, `--droplet-motion`.
 - Ladybug Match, a fifth mini-game (the owner's pictures and preview of 2026-12-18, "we make the mini-game"; catalogue game 05,
@@ -914,8 +915,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   on them the running ladybug bobbing, "Scene N", "Next reward" over the reward on a round medallion with its count and "Find
   M pairs to win it!", the next layout laid under them, then opening in 0.53 s on it, playable at once, 2.5 s in all
   (`HoldSeconds`, `Curtain`, `Doors`, `Prize`, `PrizeCard`, `PassageSeconds`); the bar fills to the checkpoint reached and
-  scrolls on once they open; after the last layout "Bravo!", "Grand prize" over the chest and "You won the grand prize!",
-  then "All pairs found!" and Play again; its (i) the explainer. `tools/ladybug-match/prepare_ladybug.py` cleans and cuts the
+  scrolls on once they open; after the last layout the chest opens on the theatre's stage
+  (`LadybugMatchStage`; the chests' openings, below), then Play again; its (i) the explainer. `tools/ladybug-match/prepare_ladybug.py` cleans and cuts the
   owner's pictures (originals in `tools/ladybug-match/source/`); `LadybugMatchLookTests`; preview frames 600–610,
   `--ladybug-motion`. Unity is not ported.
 - Lucky Mushrooms, a sixth mini-game (the owner's pictures and preview of 2026-12-18; catalogue game 09, addendum 02 §3: "decide
@@ -1121,14 +1122,14 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   flying off angry (`ButterflyMotion.Capture`, `Free`, `ButterflyPose.InNet`, `ButterflyState.Held`). The next tap may throw
   once a net has landed. The page (the kit's
   `ButterflyCatchLook`, `ButterflyRegions`) is his demo's: his night valley, the plank with the title, back and (i), the bar
-  with the meadows' chests and his crowned last one, the goals' plaque (the meadow, its butterfly, n/N), the insects with soft
+  with the meadows' purple chests and the red last one, the goals' plaque (the meadow, its butterfly, n/N), the insects with soft
   shadows (each wing narrowed round the hinge under the body, `SpritePart`; the bees' wings swinging, the bee mirrored flying
   left; clipped to the demo's field on a wide screen), a tap on the meadow throwing the current net there, the tray with the
   stock, the current net glowing and the next one coming into the hand; the nets thrown, the insects under them, the catches
   flying out and the caption drawn over the top and the tray (his demo's order); the plaque's count and colour and the bar's
   fill (`ProgressMotion`) following the catches as they reach the bar; the last butterfly landed, the passage pans by the picture's width to the
   next meadow (2.2 s, no popup; every second meadow his night mirrored, so the pan ends on the next one's picture) with the
-  chest popping and its reward; the end's Play again; its (i) the explainer. A frame builds no string and the flight and the
+  chest popping and its reward; the end the red chest's opening (below) and Play again; its (i) the explainer. A frame builds no string and the flight and the
   insects' drawing allocate nothing. `tools/butterfly-catch/prepare_butterfly.py` copies his pictures as they came (record
   `assets.json`; his README, shapes.json, the brief and the demo's code in `tools/butterfly-catch/source/`);
   `ButterflyCatchLookTests`; preview frames 670–682 (672 a net in the air, 673 squeezing shut, 674 a pair bursting out to the bar,
@@ -1148,7 +1149,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   it (free), the second waters it for one can, the whole chain for that can; six stages (`FlowerPopData`, written with his
   types and timing by `tools/flower-pop/prepare_flowerpop.py`: his play board, his mix and four more drawn by his rules in
   `tools/flower-pop/boards.py`, each cleared in no fewer than 3–5 waterings, no first tap clearing one), a chest at stages 2
-  and 4 and the royal one at 6 (test data: coins and boosters, credited once under its key through `EventRewards` before the
+  and 4 (purple) and the red one at 6 (test data: coins and boosters, credited once under its key through `EventRewards` before the
   wave shows it), five cans to start, a win's tokens giving cans (`MiniGameToken.Can`, the ninth), the empty can's tap giving ten
   (the prototype's test); the state written to `flower-pop.txt` in the data folder before a watering's show (with a `.bak`, as
   Rooftop Romance's), a restart showing the saved pond. The flowers are his parts composed by his compose.js's steps (blades
@@ -1156,7 +1157,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `Decor/flowerpop-flower-<letter>.png`, the number drawn by the game; his back and info are kept in `tools/flower-pop/source/`,
   the game's (i) and red round close in their places. The page (the kit's `FlowerPopLook`, `FlowerPopRegions`: his 900 × 1800
   units scaled evenly, the top hanging from the safe area, the can on its bottom, the pond between): his pond covering the
-  screen, his title plank, his bar with the chests (his places at 303 and 488, the royal at 704) filling as stages clear
+  screen, his title plank, his bar with the chests (his places at 303 and 488, the red one at 704) filling as stages clear
   (`ProgressMotion`), his plaque "Stage n/6 | flower | left", his pads with soft shadows and his two koi gliding under them, the
   chosen flower swelling in his breathing ring with his arrows along its rays, his can tipping as it waters; his drop arcs from
   the spout (320 ms, 270 units up), a hit flower swells and is gone with a ripple and a burst of his petals, his petals fly along
@@ -1166,9 +1167,43 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the chain's "×N" rising over each popped flower from the second on (slot `ui.minigame.flowerpop.chain`); a cleared pond brings the sakura wave 0.42 s after the last ray (2.1 s from
   the top down, slowing in the pond's middle: turquoise foam on a rippling line, his petals along it, his plaque with the chest
   just won and its reward or the next stage and its chest; the next pond's buds opening row by row behind it, the top's plaque
-  turning at the wave's middle; no Next button); out of water his plaque in the middle; the last stage's wave stops in the
-  middle for the end (the royal chest with its reward, Play again); its (i) the explainer. `FlowerPopLookTests`; preview frames
+  turning at the wave's middle; no Next button); out of water his plaque in the middle; the last stage's wave
+  passes on under the red chest, which opens on a lily pad (below), then Play again; its (i) the explainer. `FlowerPopLookTests`; preview frames
   690–699, `--flowerpop-motion`. Unity is not ported.
+- The mini-games' own passages between stages (the owner, 2026-12-23: "a custom passage made for this mini-game", then "for every
+  mini-game that has none"; one draft of three chosen for each; no card and no Next button any more; plan §4.9–§4.11, §4.20):
+  Sprig's Garden's earth slide (`SprigGardenPassage*`: the earth slides down over the page in one motion, a sign stands in it with
+  "Garden N", the next reward and the shapes to find, a green beetle walks by, the trowel digs a trench and the next garden is
+  there), Bloom's Nectar's flood (`BloomNectarPassage*`: the jar tips and throws a wide clear sheet of syrup aside, the page
+  floods, the sign "Recipe N" comes up, the nectar drains), Droplet Drop's misted glass (`DropletPassage*`: the page mists over, a
+  drop writes "Stage N", a clear window shows the next reward, a leaf wipes it all away) and Slingshot+'s bull's eye
+  (`SlingshotPassage*`: a wooden target on ropes with "Table N", the old table gone into tall grass, the rewards leap to the bar,
+  the disc turns, Twig shoots it). Each is pure functions of the seconds since its first motion in the kit, drawn by the playtest's
+  file of the same name; the reward won flies to the bar first; the next stage is put in under the cover once; it never begins
+  under a popup or the explainer, takes no taps for about 2.5–3 s, and a page closed meanwhile opens on the next stage. **The rule
+  for any such show**, from the owner's word on the rejected first garden covering ("it contracts, halts for a split second"):
+  nothing round contracts or puckers, nothing stands still for even a split second, nothing is open to a crude joke (tests hold
+  that the covered and the opened share only grow). Pictures by `passage_sheets.py` in `tools/sprig-garden/`,
+  `tools/bloom-nectar/`, `tools/droplet-drop/`, `tools/slingshot-skins/`; films `--garden-passage`, `--nectar-passage`,
+  `--droplet-passage`, `--slingshot-passage <dir> [stage [rewards]]`; preview frames 509–514 (garden), 498–499 and 527–529
+  (nectar), 406–409 and 436–439 (droplet), 453–459 (slingshot). Unity is not ported.
+- The mini-games' chests and rewards as lists (the owner's words of 2026-12-23: "a proper opening animation of the chest at the
+  end", of the drafts "the chest from the bar", "the same chest everywhere, a little simpler in the mini-games", "can we freely
+  change the rewards and how many there are"; the kit's `ChestOpening*`, `ChestRig`, `ChestPlan`, `ChestEnd`, the playtest's
+  `ChestOpeningView`): after a mini-game's last stage the page's things drop away, the chest leaps off the bar, waits for "Tap to
+  open", opens, its rewards come up and count, and it is back on the bar open with a check, then Play again (which keeps the tokens
+  won on levels in every mini-game). Sprout chest: Sprig's Garden; purple: Slingshot+, Bloom's Nectar, Droplet Drop, Ladybug Match
+  (on the theatre's stage); red: Butterfly Catch, Flower Pop (on a lily pad), with purple chests opening by themselves inside their
+  passages (`ChestOpeningView.Fetched`). A show not begun waits while a popup lies over the page (`ChestEnd.Hold`). Every stage of
+  every mini-game gives one to five rewards of any kind from its data alone (`SlingshotStage.Of`, `And`, `All`; `Contents` for what
+  a chest holds); the bar (the first, with "+N" for the others), the stages popup, a passage's sign and the chest follow it with
+  any number of stages. A Coin Rush is the coin with the stopwatch everywhere (`SlingshotScreen.RewardIcon`). Pictures by
+  `tools/mini-chests/gen_chest.py`; the owner's crowned chests are kept in `tools/butterfly-catch/source/` and
+  `tools/flower-pop/source/` until there is an open one; `ChestOpeningTests`, `MiniGameRewardsTests`; preview frames 379, 489, 497,
+  515–519, 609, 677, 678, 696, 698, with other data 539 and 546; `--chest-film`, `--chest-passage`, `--chest-quick`,
+  `--chest-ahead`. Unity is not ported.
+- An outlined label that fades (or is greyed) is drawn into a layer of its own and fades as one picture in both painters
+  (`PainterBase.FadesWhole`), so it keeps its colours instead of turning brown.
 - Treasure Trail · Pirate Adventure, a mini-game (the owner's pack "V5 Light" of 2026-12-19: his README, his brief
   TreasureTrail_Agent.md written for a Unity agent, Config/expedition.json and layout.json, Scenes.png, his motion demo
   Preview.html with Rotation.html, and 36 pictures; kept in `tools/treasure-trail/source/`; his word with it: "use our navigation
