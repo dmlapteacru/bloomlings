@@ -80,6 +80,42 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>Whether anything is on the ground or on its way there: the world under the table goes on between shots.</summary>
         public bool GroundBusy => _fallen.Count > 0 || _spent.Count > 0;
 
+        /// <summary>
+        /// Whether something off the table is still in the air, or on its way down behind it: it has not touched the ground yet, or stands on an end or
+        /// hops there still, seen over the table's top, as a churn does that does not break. What hangs on a table's foot or flies far over the
+        /// meadow is not waited for longer than <see cref="FallsFor"/> seconds, <see cref="TopplesFor"/> once it has touched the ground.
+        /// </summary>
+        public bool Falling
+        {
+            get
+            {
+                foreach (PhysicsItem item in _fallen)
+                {
+                    bool down = item.Lain >= 0 && (item.Lain * Step >= TopplesFor || item.Y - PhysicsView.FloorY <= 0.6f * Math.Max(item.Height, Math.Max(item.Width, item.Depth)));
+                    if (item.Hp > 0 && !down && item.Away * Step < FallsFor)
+                    {
+                        return true;
+                    }
+                }
+
+                foreach (PhysicsAcorn acorn in _spent)
+                {
+                    if (acorn.Body != null && acorn.Lain < 0 && acorn.Away * Step < AcornFallsFor)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
+
+        /// <summary>The longest a thing off the table is waited for (seconds), and the longest once it has touched the ground.</summary>
+        public const float FallsFor = 1.6f, TopplesFor = 0.8f;
+
+        /// <summary>The longest an acorn is waited for once it is past the table (seconds): down behind it, not off over the meadow.</summary>
+        public const float AcornFallsFor = 0.7f;
+
         /// <summary>A thing is off the table: it goes on, as it goes, in the ground's world.</summary>
         private void Drop(PhysicsItem item)
         {

@@ -505,14 +505,10 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The popup card of a cleared shelf: its reward (shown, not credited) and Next shelf, or after the last one Play again.</summary>
-        internal static void ClearedCard(IPainter p, SlingshotStage stage, bool last, Action next, bool table = false)
+        private static void ClearedCard(IPainter p, SlingshotStage stage, bool last, Action next)
         {
-            string title = table
-                ? PlaytestText.T(last ? "minigame.slingshot_physics.all_done" : "minigame.slingshot_physics.cleared")
-                : PlaytestText.T(last ? "minigame.slingshot.all_done" : "minigame.slingshot.cleared");
-            string button = table
-                ? PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.slingshot_physics.next")
-                : PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.slingshot.next");
+            string title = PlaytestText.T(last ? "minigame.slingshot.all_done" : "minigame.slingshot.cleared");
+            string button = PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.slingshot.next");
             CardRegions card = Kit.Card(p, 560f, title, null);
             Box body = card.Body;
             float icon = p.U(190f);

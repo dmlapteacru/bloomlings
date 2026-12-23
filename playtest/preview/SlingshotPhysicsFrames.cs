@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Playtest.Design;
@@ -15,7 +16,8 @@ namespace Bloomlings.Playtest.Preview
     /// placed under the header (info, close, the bigger logo, the timer) and the checkpoints' bar (three boosters and the
     /// chest), a tap's wind-up (the band drawn back, the ring on the tapped jar; the owner's word of 2026-12-14: no pull), the
     /// acorn striking a jar after the release (its flash and shards), the third table caving in mid-shot with something going
-    /// off the table's back (the bar scrolled on), the first table cleared (its checkpoint reached), the last table as placed
+    /// off the table's back (the bar scrolled on), the next table on after the first one's passage (its checkpoint reached; the passage itself 453–457,
+    /// SlingshotPassageFrames.cs), the last table as placed
     /// and a big collapse on it mid-shot with its combo (the bar at its last window, the chest next), and the How to play
     /// card. Frame 373 is the volumes' sheet (SlingshotPhysicsItemsFrame.cs), frame 376 the skins pilot's (the owner's jar
     /// pictures, SlingshotPhysicsSkinsFrame.cs). The mid-shot frames
@@ -242,55 +244,85 @@ namespace Bloomlings.Playtest.Preview
                 ExpectWindow(app, p, app.SlingshotPhysics.Checkpoints.First(2));
             });
 
-            yield return new Fixture(372, "slingshot-physics-cleared", "Twig's Slingshot+: the first table cleared, its checkpoint reached on the bar, its booster on the card", (p, data) =>
+            yield return new Fixture(372, "slingshot-physics-next", "Twig's Slingshot+: the first table shot empty, and the next one on after the passage (the owner's word of 2026-12-23): no card and no button between them, the checkpoint reached with its check, \"Stage 2/6\", the pyramid taking taps; after the last table the chest (ChestOpening)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
-                SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
-
-                // Every item but the last by the bot, the last by a tap on it (or the bot's last shot took the last ones too).
-                for (int shots = 0; game.Items.Count > 1; shots++)
-                {
-                    Expect(shots < 80, "the simple bot leaves one item within 80 acorns");
-                    game.AddAcorns(1);
-                    (float x, float y) = SlingshotPhysicsBot.Simple(game);
-                    game.FireAt(x, y);
-                    game.RunShot();
-                }
-
+                SlingshotPhysicsSession s = app.SlingshotPhysics;
+                SlingshotPhysicsGame game = s.Game;
+                Box scene = SlingshotPhysicsLook.ShelvesArea(r), bar = SlingshotBarTap(p, r);
+                Expect(Takes(p, scene) && Takes(p, bar), "the scene and the bar take taps before");
+                ShootEmpty(app, p);
+                int acorns = game.Acorns;
+                Expect(s.PassageFrom == 0 && !p.Slots.Contains("ui.minigame.reward") && !p.Slots.Contains("ui.card"), "no card after the first table");
+                Expect(!Takes(p, scene) && !Takes(p, bar), "in the passage the scene and the bar take no taps");
+                SlingshotPassageTimes times = s.PassageTimes;
+                ToSlingshotPassage(app, p, times.GoOnAt - 0.03f);
+                Expect(game.Stage == 0, "the first table still while the next one comes up");
+                ToSlingshotPassage(app, p, times.GoOnAt + 0.02f);
+                Expect(game.Stage == 1 && !game.StageCleared && game.Items.Count == PhysicsItems.Stages[1].Placements.Count, "the second table on, behind the target");
+                Tap(p, r.Info);
                 Run(app, p, 0.1f);
-                for (int i = 0; i < 10 && !game.StageCleared; i++)
-                {
-                    PhysicsItem last = game.Items[0];
-                    (float lu, float lv) = SlingshotPhysicsBot.Visible(game, last, 0f, 0f) ?? SlingshotPhysicsBot.Simple(game);
-                    (float lx, float ly) = SlingshotPhysicsLook.ToScreen(r, lu, lv);
-                    Tap(p, Box.FromCenter(lx, ly, 2f, 2f));
-                    Expect(app.SlingshotPhysics.WindUp.Winding, "a tap on the item winds up a shot at it");
-                    for (int f = 0; f < 500 && (game.Busy || app.SlingshotPhysics.WindUp.Winding); f++)
-                    {
-                        Run(app, p, 1f / 30f);
-                    }
-
-                    if (!game.StageCleared)
-                    {
-                        Run(app, p, 0.1f);
-                    }
-                }
-
-                // The card waits for the last break, however the table was emptied.
-                Expect(game.StageCleared && !game.Busy, "the table is empty");
-                for (int f = 0; f < 120 && !Shows(p, PlaytestText.T("minigame.slingshot_physics.cleared")); f++)
-                {
-                    Run(app, p, 1f / 30f);
-                }
-
-                Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.cleared")), "the cleared card, once the last thing has landed");
-                Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.next")), "its Next table button");
-                SlingshotPhysicsCheckpoints bar = app.SlingshotPhysics.Checkpoints;
+                Expect(app.IsOpen(Overlay.Explainer) && app.Back() && !app.IsOpen(Overlay.Explainer), "the info button works in the passage");
+                p.Slots.Clear();
+                ToSlingshotPassage(app, p, times.Ends + 0.05f);
+                p.Slots.Clear();
+                Run(app, p, 0.1f);
+                Expect(game.Stage == 1 && s.Passage(app.Now) == null && s.PassageWorld == null && game.Acorns == acorns, "once, no acorn spent, and the passage is over");
+                Expect(Shows(p, SlingshotPhysicsScreen.StageText(1, s.Checkpoints.Count)) && Takes(p, scene) && Takes(p, bar), "Stage 2/6, everything taking taps");
+                SlingshotPhysicsCheckpoints all = s.Checkpoints;
                 Expect(SlingshotPhysicsCheckpoints.Reached(0, game.Stage, game.StageCleared) && !SlingshotPhysicsCheckpoints.Reached(1, game.Stage, game.StageCleared), "the first checkpoint reached, the next not yet");
-                Expect(Shows(p, SlingshotScreen.RewardText(bar.All[0].Reward)), "the card shows the first checkpoint's reward (" + SlingshotScreen.RewardText(bar.All[0].Reward) + ")");
                 Expect(!p.HasSprite(PainterBase.DecorPrefix + OwnerPictures.CheckRound) || p.Slots.Contains("ui.check.round"), "the check on it");
-                Run(app, p, 0.4f);
+                Expect(!Shows(p, SlingshotPhysicsScreen.CountText(all.All[0].Reward)), "its count gone");
+
+                // A page closed as the table was emptied and opened a minute later: the next table is on, once, and nothing sounds late.
+                var heard = new List<SoundCue>();
+                var other = new SlingshotPhysicsSession();
+                EmptyTable(other);
+                other.Pass(1f, covered: true);
+                Expect(other.PassageFrom < 0 && other.PassageDue, "the passage waits while something lies over the page");
+                other.Pass(1f);
+                Expect(other.PassageFrom == 0 && other.Game.Stage == 0 && other.Passage(1f) is < 0f, "then it begins");
+                other.Pass(61f);
+                other.PassageSounds(61f, heard.Add);
+                Expect(other.Game.Stage == 1 && other.Passage(61f) == null && heard.Count == 0, "the next table after a long absence, silent");
+                for (int i = 0; i < 5; i++)
+                {
+                    other.Pass(62f + i);
+                }
+
+                Expect(other.Game.Stage == 1, "and only the next one");
+
+                // Out of the second table: each of its sounds once, the first checkpoint's check kept until the reward lands, and the second takes its own
+                // then, also on a page opened again just before that, whose fill has not run yet.
+                foreach (float opened in new[] { 0f, 0.35f })
+                {
+                    var bars = new SlingshotPhysicsSession();
+                    bars.Show(1);
+                    bars.Fill.Shown(1f, 0f);
+                    EmptyTable(bars);
+                    bars.Pass(5f);
+                    heard.Clear();
+                    SlingshotPassageTimes own = bars.PassageTimes;
+                    for (float now = 5f + SlingshotPassage.Hold + opened; bars.Passage(now) is float at; now += 1f / 60f)
+                    {
+                        bars.Pass(now);
+                        bars.PassageSounds(now, heard.Add);
+                        ProgressBarState state = SlingshotPhysicsScreen.PassageBar(bars, at, now);
+                        bool landed = at >= own.LandAt;
+                        Expect(state.Reached == (landed ? 2 : 1) && (landed || state.CheckScale == 1f), "the checkpoint reached and its check at " + at + ", opened at " + opened);
+                    }
+
+                    Expect(bars.Game.Stage == 2 && heard.SequenceEqual(new[] { SoundCue.Key, SoundCue.Dig, SoundCue.Tap, SoundCue.Tap, SoundCue.Clear, SoundCue.Refused, SoundCue.Refused }), "the reward's landing, the earth, the ropes, the next reward on the bar, the blow, the first and the last load: " + string.Join(", ", heard));
+                    bars.Game.Dispose();
+                }
+
+                // After the last table no passage: the chest, once everything has landed.
+                other.Show(PhysicsItems.Stages.Count - 1);
+                EmptyTable(other);
+                other.Pass(100f);
+                Expect(!other.PassageDue && other.PassageFrom < 0 && other.Cleared(), "the last chest is due, no passage");
+                other.Game.Dispose();
             });
 
             yield return new Fixture(374, "slingshot-physics-last", "Twig's Slingshot+: the last table, the castle, as placed: a keep with a gate full of jam between its towers", (p, data) =>
@@ -393,6 +425,11 @@ namespace Bloomlings.Playtest.Preview
                 Expect(s.WindUp.Next != null && p.Slots.Contains("ui.minigame.aim"), "the fourth tapped already, its ring shown");
                 Expect(game.Items.Count(i => i.Moving) >= 2, "things still moving");
             });
+
+            foreach (Fixture f in SlingshotPassages(content))
+            {
+                yield return f;
+            }
 
             foreach (Fixture f in SlingshotPhysicsExplainer(content))
             {

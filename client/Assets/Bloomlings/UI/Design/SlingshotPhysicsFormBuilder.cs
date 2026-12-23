@@ -294,9 +294,25 @@ namespace Bloomlings.Client.UI.Design
             }
 
             Along(_f, ax, ay, az, out float wx, out float wy, out float wz);
-            m.Pieces[m.PieceCount++] = new VolumeModel.Piece { First = _pieceFrom, Count = count, Ax = wx, Ay = wy, Az = wz, Clear = _paint.Clear };
+            var piece = new VolumeModel.Piece { First = _pieceFrom, Count = count, Ax = wx, Ay = wy, Az = wz, Clear = _paint.Clear };
+            if (_on)
+            {
+                piece.On = m.PieceCount;
+                Along(_f, 0f, 0f, -1f, out piece.OnX, out piece.OnY, out piece.OnZ);
+                _on = false;
+            }
+
+            m.Pieces[m.PieceCount++] = piece;
             _pieceFrom = m.Triangles;
         }
+
+        private bool _on;
+
+        /// <summary>
+        /// The next part lies on the one made last, on its side toward the frame's −z: seen from that side it is drawn after it, whatever
+        /// else stands round them (a small raised thing sunk in what carries it, whose order the two's depths would leave to chance).
+        /// </summary>
+        public void On() => _on = _m.PieceCount > 0;
 
         // ================= A turned profile =================
 

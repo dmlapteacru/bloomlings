@@ -694,9 +694,8 @@ minigame.droplet.explain.points,"Fill the bar with *points*|for ^rewards^"
 minigame.droplet.explain.drop,"Tap a *drop*: it bounces down|the leaves, one ^drop^ each"
 minigame.droplet.explain.pots,"Each *pot* gives its points:|^50^ in the middle"
 minigame.slingshot_physics.rush_count,{0}m
-minigame.slingshot_physics.cleared,Table cleared!
 minigame.slingshot_physics.all_done,All tables cleared!
-minigame.slingshot_physics.next,Next table
+minigame.slingshot.table,Table {0}
 minigame.slingshot_physics.info.title,How to play
 minigame.slingshot_physics.info.shoot,Tap a thing to shoot an acorn at it
 minigame.slingshot_physics.info.goal,Clear the table to reach the next reward

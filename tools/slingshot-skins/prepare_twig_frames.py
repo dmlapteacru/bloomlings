@@ -12,13 +12,16 @@ to the fork, sparks at its tips), the follow-through and back to rest. Here:
    frame 0, where Twig hardly moves, are left out and the game plays the rest at PLAY_FPS (2026-12-17: faster shots);
 2. each frame is keyed as the still is (prepare_twig.key: the blue's projection, the left-over length for the alpha, the
    colour un-mixed, the shadow under the feet kept dark, never blue);
-3. the video is cut at its left edge while Twig leans back (the hat and its leaf go out of the picture), so the alpha
-   fades in over its first FEATHER pixels instead of ending in a straight line;
+3. the video is cut at its left edge while Twig leans back (his hat's leaf goes out of the picture; the video has no more
+   of it), so the leaf is given an end of its own there, a tip like the one it has at rest (2026-12-23: the straight cut
+   showed in the very pose he holds; round_leaf), and whatever else reaches the edge fades in over its first FEATHER pixels;
 4. each frame takes the still's exact place and size on the template's 1120 x 1200 canvas (the video's frame 0 is the
    still at 1284 / 1672 of its size), so Twig stands where the approved still stood; the canvas is written at half size
    (560 x 600, its aspect kept: the page fits a frame to the canvas's box, never bigger than about 470 px wide on a
    phone, and 80 full frames would not fit the playtest's picture cache), premultiplied Lanczos;
-5. twig-sling.json: the frames, PLAY_FPS a second, the release frame, the pouch point (where the pouch stands on the
+5. the two frames after the release (SPARKS) wear the video's sparks as torn bits at the fork's tips; the slingshot over
+   the pouch is taken from the next clean frame there, moved to its place (clean_fork, 2026-12-23);
+6. twig-sling.json: the frames, PLAY_FPS a second, the release frame, the pouch point (where the pouch stands on the
    frame before the release, the acorn's start) and the feet line, in the canvas's px.
 
 Writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/twig-sling.00.png ... and twig-sling.json (the still's are
@@ -56,6 +59,13 @@ SKIP_START = 6
 RETURN = 7
 # The left edge's fade (video px).
 FEATHER = 14
+# The frames (as numbered in the game) with torn bits at the fork's tips, and the clean one their slingshot is taken from; the
+# part of the half-size canvas it stands in (left edge over and beside the hat, the hat's row, the right edge) and the row over
+# the pouch's lip where it ends (in the clean frame); lower than EAR's row it begins at its column, clear of Twig's ear.
+SPARKS, CLEAN = (40, 41), 42
+FORK = (190, 246, 196, 470)
+EAR = (296, 264)
+FORK_FOOT = 360
 # The blue over the mean of red and green (0-1) from which a pixel fades, and at which it is gone (despill).
 SPILL_FROM, SPILL_TO = 0.08, 0.35
 # The canvas written at half size.
@@ -125,6 +135,73 @@ def place(rgba, scale, x0, y0):
     return Image.fromarray(np.uint8(np.round(out * 255)), 'RGBA')
 
 
+def round_leaf(rgba, ramp):
+    """The hat's leaf where the video cuts it: shaped to a tip inside the picture, as long as what is cut is high, so it comes and goes
+    with the lean. In place, before the edge's fade (which the leaf no longer needs). Returns whether the leaf was cut."""
+    from scipy import ndimage
+    h, w = rgba.shape[:2]
+    r, g, b, a = rgba[..., 0], rgba[..., 1], rgba[..., 2], rgba[..., 3]
+    green = (a > 0.5) & (g > r * 1.04) & (g > b * 1.2)
+    green[:, w // 3:] = False
+    names, _ = ndimage.label(ndimage.binary_closing(green, iterations=2))
+    at = np.unique(names[:, 1:3])
+    at = [n for n in at if n and (names[:, 1:3] == n).sum() > 8]
+    fade = np.repeat(ramp[None, :], h, axis=0)
+    if not at:
+        rgba[..., 3] *= fade
+        return False
+    leaf = names == max(at, key=lambda n: (names == n).sum())
+    rows = np.nonzero(leaf[:, 1:4].any(axis=1))[0]
+    top, bottom = rows[0], rows[-1] + 1
+    high = bottom - top
+    start, long = 4.0, max(6.0, 0.86 * high)
+    tip = top + 0.47 * high
+    ys = np.arange(h) + 0.5
+    keep = np.ones((h, w))
+    # Its lower edge meets the hat before that: from there on the hat is under it, and nothing is cut.
+    low = next((x for x in range(2, int(start + long)) if leaf[:, x].any() and a[min(h - 1, np.nonzero(leaf[:, x])[0][-1] + 5), x] > 0.3), start + long)
+    for x in range(int(start + long) + 1):
+        own = np.nonzero(leaf[:, max(1, x)])[0]
+        if len(own) == 0:
+            continue
+        s, t = (np.clip((x + 0.5 - start) / n, 0.0, 1.0) for n in (long, max(4.0, low - start)))
+        up = tip - (tip - own[0]) * np.sin(np.pi / 2 * s) ** 0.8
+        down = tip + (own[-1] + 1 - tip) * np.sin(np.pi / 2 * t) ** 0.8 if x < low else h
+        near = (ys > own[0] - 12) & (ys < own[-1] + 13)
+        shape = np.clip(np.minimum(ys - up, down - ys) / 1.6 + 0.5, 0.0, 1.0) * (s > 0)
+        keep[near, x] = shape[near] if s < 1.0 else 1.0
+        fade[near, x] = 1.0
+    rgba[..., 3] *= keep * fade
+    return True
+
+
+def clean_fork(img, clean):
+    """A frame with torn bits at the fork's tips: all of the slingshot over the pouch from the clean frame, moved to where it stands in this
+    one (found by its stem)."""
+    left, beside, hat, right = FORK
+    a, c = np.asarray(img).astype(np.float64), np.asarray(clean).astype(np.float64)
+    # The stem between the fork and the pouch, clean in both.
+    y0, y1, x0, x1 = 210, 300, 300, 326
+    best = min(((np.abs(a[y0:y1, x0:x1, :3] - c[y0 - dy:y1 - dy, x0 - dx:x1 - dx, :3]).mean(), dx, dy) for dx in range(-6, 7) for dy in range(-26, 27)))
+    _, dx, dy = best
+    moved = np.zeros_like(c)
+    H, W = c.shape[:2]
+    moved[max(0, dy):H + min(0, dy), max(0, dx):W + min(0, dx)] = c[max(0, -dy):H - max(0, dy), max(0, -dx):W - max(0, dx)]
+    foot = FORK_FOOT + dy
+    mask = np.zeros((H, W))
+    mask[:hat, left:right] = 1.0
+    mask[hat:foot, beside:right] = 1.0
+    mask[EAR[0] + dy:foot, beside:EAR[1]] = 0.0
+    fade = np.clip((foot - np.arange(H)) / 5.0, 0.0, 1.0)
+    mask *= fade[:, None]
+    pa, pm = a.copy(), moved
+    pa[..., :3] *= pa[..., 3:] / 255.0
+    pm[..., :3] *= pm[..., 3:] / 255.0
+    out = pa * (1 - mask[..., None]) + pm * mask[..., None]
+    out[..., :3] = np.where(out[..., 3:] > 0.5, out[..., :3] / np.maximum(out[..., 3:], 1e-3) * 255.0, 0.0)
+    return Image.fromarray(np.uint8(np.round(np.clip(out, 0, 255))), 'RGBA'), (dx, dy)
+
+
 def clean_edge(img, reach=3):
     """The thin half-clear rim of the figure in the figure's own colours: the key leaves dark and white dashes in it, which show on
     a bright lawn. Each half-clear pixel within `reach` of the solid figure takes the colour of the nearest solid pixel a little
@@ -163,12 +240,20 @@ def main():
     for old in glob.glob(os.path.join(DECOR, 'twig-sling.*.png')):
         os.remove(old)
     edges = []
+    done = {}
     for i, rgb in enumerate(frames):
         rgba, _ = still.key(rgb)
         despill(rgba)
         edges.append(int((rgba[:, 0, 3] > 0.5).sum()))
-        rgba[..., 3] *= ramp[None, :]
-        img = clean_edge(place(rgba, scale, x0, y0))
+        round_leaf(rgba, ramp)
+        done[i] = clean_edge(place(rgba, scale, x0, y0))
+        if i in SPARKS or i == CLEAN:
+            continue
+        done.pop(i).save(os.path.join(DECOR, 'twig-sling.%02d.png' % i), optimize=True)
+    for i in SPARKS:
+        done[i], moved = clean_fork(done[i], done[CLEAN])
+        print('frame', i, "takes the slingshot of frame", CLEAN, 'moved by', moved)
+    for i, img in done.items():
         img.save(os.path.join(DECOR, 'twig-sling.%02d.png' % i), optimize=True)
 
     sw = int(round(w * scale))

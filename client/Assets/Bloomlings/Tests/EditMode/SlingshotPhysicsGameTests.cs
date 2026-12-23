@@ -1747,6 +1747,44 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void Falling_IsWhatIsStillInTheAir_NotWhatLiesOnTheGround()
+        {
+            // A churn never breaks: thrown off the back it lands on an end and hops before it lies down, seen over the table's top.
+            using var game = On(P(PhysicsItemKind.Churn, Mid - 0.8f, 0.6f), P(PhysicsItemKind.Crate, Mid + 0.8f, 0.5f));
+            PhysicsItem churn = game.Items[0];
+            Assert.That(game.Falling, Is.False, "nothing is off the table");
+            game.AddAcorns(1);
+            Assert.That(game.FireAt(Mid + 0.8f, 0.4f), Is.True);
+            churn.Body.SetActivationState(true);
+            churn.Body.Velocity = new JVector(0f, 1.5f, 5f);
+            float away = -1f, last = -1f, touched = -1f;
+            for (int i = 0; i < 600 && (game.Busy || game.GroundBusy); i++)
+            {
+                game.Advance(SlingshotPhysicsGame.Step * 1.0001f);
+                if (!game.Fallen.Contains(churn))
+                {
+                    continue;
+                }
+
+                away = away < 0f ? game.Time : away;
+                touched = touched < 0f && churn.Lain >= 0 ? game.Time : touched;
+                if (touched < 0f)
+                {
+                    Assert.That(game.Falling, Is.True, "in the air");
+                }
+                else if (churn.Y - PhysicsView.FloorY < 0.5f)
+                {
+                    Assert.That(game.Falling && game.Fallen.Count == 1 && game.SpentAcorns.Count == 0, Is.False, "it lies on the ground");
+                }
+
+                last = game.Falling ? game.Time : last;
+            }
+
+            Assert.That(touched, Is.GreaterThan(away), "it lands");
+            Assert.That(last - away, Is.InRange(0.3f, SlingshotPhysicsGame.FallsFor + 0.1f), "waited for, never for long");
+        }
+
+        [Test]
         public void TheTable_IsTheSame_WhateverStillRollsOnTheGround()
         {
             // One player shoots as soon as the table is still, one waits for the ground to clear, one plays at odd frames: the same tables.

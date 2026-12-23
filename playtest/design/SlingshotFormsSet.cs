@@ -66,7 +66,7 @@ namespace Bloomlings.Playtest.Design
             /// <summary>The enamel, the glaze and the hoops.</summary>
             public Rgba Bright { get; }
 
-            /// <summary>The toadstools.</summary>
+            /// <summary>The flower on a gable (the toadstools are red in every palette).</summary>
             public Rgba Cap { get; }
 
             /// <summary>What blooms in an open pot.</summary>
@@ -78,6 +78,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly Rgba Ivory = Rgba.White.Mix(C.CreamTop, 0.45f), Gold = C.MedalGold.Mix(C.ButtonOrange, 0.12f);
         private static readonly Rgba Green = Vivid(C.GardenLeaf1.Mix(C.Foliage, 0.2f));
+        private static readonly Rgba Amanita = Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.12f));
         private static readonly Rgba Teal = Vivid(C.StateLink.Mix(C.GardenGemI, 0.5f));
 
         /// <summary>A paint as bright as paint on a toy: fuller, so it stands out from the fair's green in the shade too.</summary>
@@ -559,7 +560,7 @@ namespace Bloomlings.Playtest.Design
                     Planter(m, Palettes[look], cracked, Open(item) && item.Design < BareDesign);
                     break;
                 case PhysicsItemKind.Toadstool:
-                    Toadstool(m, Palettes[look]);
+                    Toadstool(m);
                     break;
                 case PhysicsItemKind.Gable:
                     Gable(m, Palettes[look], cracked);
@@ -722,16 +723,24 @@ namespace Bloomlings.Playtest.Design
             m.Pop();
         }
 
-        /// <summary>A toadstool's cap: a plump dome over its pale gills, its spots raised on it.</summary>
-        private static void Toadstool(VolumeModelBuilder m, Palette c)
+        /// <summary>How far a toadstool's cap hangs over its unit (cells): nothing on the game's tables stands that near one.</summary>
+        internal const float Overhang = 0.07f;
+
+        /// <summary>
+        /// A toadstool: a broad red cap a quarter wider than the barrel it may stand on, white spots raised on it, over pale gills and a short stout
+        /// stem; always red, whatever the table's palette. (Two narrow pink domes on pale necks on two barrels were a joke nobody meant: the
+        /// review of 2026-12-23.) The physics keeps its unit wide dome: the brim is drawn over it.
+        /// </summary>
+        private static void Toadstool(VolumeModelBuilder m)
         {
-            VolumePaint skin = VolumePaint.Of(VolumeFamily.Porcelain, CapSide, 0.7f, 2).With(c.Cap), light = new VolumePaint(VolumeFamily.Porcelain, Ivory, default, 0f), gills = new VolumePaint(VolumeFamily.Matte, C.CreamFace.Mix(C.MinigameStoneWarm, 0.4f));
-            m.Lathe(new VolumeProfile().Paint(light).To(0f, -H).To(0.17f, -H).Round(0.2f, -H, 0.03f).Curve(0.165f, -0.2f, 0.175f, -0.1f, 3).Paint(gills).To(0.29f, -0.112f)
-                .Paint(skin).Curve(0.32f, -0.105f, 0.317f, -0.05f, 3).Curve(0.305f, 0.13f, 0.2f, 0.24f, 5).Curve(0.12f, 0.32f, 0f, H, 4), 18);
+            const float Brim = (U / 2f) + Overhang, Low = -0.07f;
+            VolumePaint skin = VolumePaint.Of(VolumeFamily.Porcelain, CapSide, 0.7f, 2).With(Amanita), light = new VolumePaint(VolumeFamily.Porcelain, Ivory, default, 0f), gills = new VolumePaint(VolumeFamily.Matte, C.CreamFace.Mix(C.MinigameStoneWarm, 0.4f));
+            m.Lathe(new VolumeProfile().Paint(light).To(0f, -H).To(0.19f, -H).Round(0.225f, -H, 0.035f).Curve(0.185f, -0.22f, 0.19f, -0.13f, 3).Paint(gills).To(0.355f, -0.145f)
+                .Paint(skin).Curve(0.402f, -0.14f, Brim, Low, 3).Curve(0.395f, 0.11f, 0.283f, 0.205f, 5).Curve(0.17f, 0.315f, 0f, H, 5), 22);
 
             // The dome's radius at a height, for the spots to lie on it.
-            static float At(float y) => 0.317f * MathF.Sqrt(Math.Max(0.02f, 1f - MathF.Pow(Math.Max(0f, y + 0.05f) / 0.375f, 2.15f)));
-            foreach ((float turn, float y, float size) in new[] { (-0.12f, 0.06f, 0.1f), (0.98f, -0.02f, 0.07f), (2.05f, 0.06f, 0.095f), (3.2f, 0.0f, 0.08f), (4.2f, 0.07f, 0.085f), (5.3f, -0.01f, 0.08f), (0.8f, 0.2f, 0.055f), (3.0f, 0.2f, 0.055f), (5.2f, 0.19f, 0.05f) })
+            static float At(float y) => Brim * MathF.Sqrt(Math.Max(0.02f, 1f - MathF.Pow(Math.Max(0f, y - Low) / (H - Low), 2f)));
+            foreach ((float turn, float y, float size) in new[] { (-0.12f, 0.06f, 0.115f), (0.98f, -0.01f, 0.08f), (2.05f, 0.06f, 0.11f), (3.2f, 0.01f, 0.09f), (4.2f, 0.07f, 0.1f), (5.3f, 0f, 0.09f), (0.8f, 0.2f, 0.065f), (3.0f, 0.2f, 0.065f), (5.2f, 0.19f, 0.06f) })
             {
                 float r = At(y), lean = MathF.Atan2(At(y - 0.03f) - At(y + 0.03f), 0.06f);
                 m.Push().Turn(0f, 1f, 0f, turn).At(0f, y, -r + 0.004f).Turn(1f, 0f, 0f, lean);
@@ -794,7 +803,7 @@ namespace Bloomlings.Playtest.Design
                 case PhysicsItemKind.Preserve:
                     return new VolumeBreak(C.FxGlass.Mix(JamOf(Look(item)), 0.3f).WithAlpha(0.62f), 0.026f, JamOf(Look(item)), 18);
                 case PhysicsItemKind.Toadstool:
-                    return new VolumeBreak(Ivory, 0.08f, Ivory.Mix(c.Cap, 0.25f), 12, wet: false);
+                    return new VolumeBreak(Ivory, 0.08f, Ivory.Mix(Amanita, 0.25f), 12, wet: false);
                 case PhysicsItemKind.Block:
                     return new VolumeBreak(fresh, 0.08f, C.WoodLight.Mix(C.WoodMid, 0.4f), 12, wet: false, grain: Grains.Block);
                 case PhysicsItemKind.Barrel:

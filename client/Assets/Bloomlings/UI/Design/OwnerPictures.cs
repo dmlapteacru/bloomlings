@@ -152,6 +152,13 @@ namespace Bloomlings.Client.UI.Design
         public const string SlingshotAcornSack = "slingshot-acorn-sack";
 
         /// <summary>
+        /// The pictures of Slingshot+'s passage between tables (the owner's word of 2026-12-23, "a custom passage for each mini-game", the third of
+        /// the three shown; <see cref="SlingshotPassage"/>), drawn for the game by <c>tools/slingshot-skins/passage_sheets.py</c>: the target, its
+        /// middle board's two sides, its broken pieces, the small things and the lights (<see cref="SlingshotPassageSheet.Pictures"/>, in the Decor folder).
+        /// </summary>
+        public const string SlingshotPassagePrefix = "slingshot-passage-";
+
+        /// <summary>
         /// Sprig's Garden's pictures (the owner's of 2026-12-15, prepared by <c>tools/sprig-garden/prepare_garden.py</c>), in the
         /// Decor folder: the page's background (an opaque JPEG, its extension named by <see cref="GardenBackgroundFile"/>), the
         /// logo, the board's wooden frame round its soil (a 9-slice, <see cref="SprigGardenLook"/>), a bed's soil tile and the
@@ -1018,6 +1025,10 @@ namespace Bloomlings.Client.UI.Design
             LooksBubble => "ui.home.bubble.looks",
             _ when picture.StartsWith(TeamWardrobePrefix, System.StringComparison.Ordinal) => "ui.team.wardrobe",
             _ when picture.StartsWith(SlingshotTablePrefix, System.StringComparison.Ordinal) => "ui.minigame.table",
+            SlingshotPassagePrefix + "pieces" => "ui.minigame.slingshot.passage.burst",
+            SlingshotPassagePrefix + "bits" => "ui.minigame.slingshot.passage",
+            SlingshotPassagePrefix + "light" => "ui.minigame.slingshot.passage",
+            _ when picture.StartsWith(SlingshotPassagePrefix, System.StringComparison.Ordinal) => "ui.minigame.slingshot.passage.target",
             _ => throw new System.ArgumentException("Not an owner picture of pictures.md B, C, D or G: " + picture, nameof(picture)),
         };
 

@@ -280,6 +280,19 @@ carrier in the front row. And a gap between two tables as wide as a thing is lon
 `--slingshot-film stall|cans|bricks|jars <u> <v> <out.png>` (playtest/preview) shows a shot at a trial table (or
 a table of the game, `1` to `6`) as twelve moments; `--slingshot-tables <dir>` draws all six as placed.
 
+## The toadstool's cap (2026-12-23)
+
+Drawn 0.07 of a cell wider than its unit on every side, red with white spots in every palette (`SlingshotFormsSet.Toadstool`), so it is plainly a toadstool on the barrels it
+stands on. Its collider, its mass and its place are the same, so nothing above was measured again; a test holds that no thing of a
+table stands under its brim.
+
+## Between two tables (2026-12-23)
+
+The page goes from an emptied table to the next one through its passage (`playtest/design/SlingshotPassage.cs`, the kit's `SlingshotPassage*.cs`), not a
+card: the rules know nothing of it. It begins once the last thing is gone, nothing is on the tables (`Busy` is false) and nothing knocked off is still in the air
+(`Falling`: it has not touched the ground, or hops there still, 1.6 s at the most), calls `NextStage` once, 1.3 s after its first motion, while the target only sways (setting up and settling a table takes 6 to 10 ms here, several times that on a phone), and fires no acorn of the
+game's: the one that strikes the target is the show's own. The numbers here stand as they are.
+
 ## Shots over each other (2026-12-22, `SlingshotPhysicsShots.cs`)
 
 The owner, on the engine's shot ("the physics is insanely good"): one has to wait until everything has broken and fallen; "about a second, and the
