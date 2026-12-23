@@ -56,8 +56,8 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// The moments of one passage, in seconds after its first motion (<see cref="SlingshotPassage.Hold"/> after it began). A table that gives several
-    /// rewards sends them off one after another, five frames apart, and everything after them comes that much later; and three to five next
-    /// rewards hang a little longer to be read.
+    /// rewards sends them off one after another, five frames apart, and everything after them comes that much later; several next rewards leave the
+    /// target one by one before it turns.
     /// </summary>
     public sealed class SlingshotPassageTimes
     {
@@ -66,28 +66,31 @@ namespace Bloomlings.Client.UI.Design
             Won = won;
             Next = next;
             Step = won < 2 ? 0f : 0.085f;
-            LeapAt = won < 2 ? 0.17f : 0.15f;
+
+            // They spring out and stand at their full size to be seen, longer for more of them; the grass grows meanwhile.
+            LeapAt = (won < 2 ? 0.17f : 0.15f) + 0.20f + (0.0375f * (won - 1));
             FirstLandAt = LeapAt + SlingshotPassage.FlightFor;
             LandAt = FirstLandAt + (Step * (won - 1));
             CheckAt = LandAt + 0.02f;
             StageTurnAt = LandAt + 0.04f;
             float gone = LeapAt + (Step * (won - 1));
-            GrassAt = gone - 0.01f;
+            GrassAt = gone - 0.12f;
             SinkAt = GrassAt + SlingshotPassage.GrassFor;
             SunkAt = SinkAt + 0.35f;
-            FallAt = LandAt + 0.05f;
+            FallAt = LandAt - 0.10f;
             CatchAt = FallAt + SlingshotPassage.FallFor;
-            ScrollAt = CatchAt - 0.02f;
-            RiseAt = Math.Max(SunkAt + 0.04f, CatchAt + 0.10f);
-            RisenAt = RiseAt + 0.46f;
-            FlipAt = ReadableAt + 0.62f + (0.1f * Math.Max(0, next - 2));
-            GoOnAt = Math.Max(RisenAt + SlingshotPassage.SecondTable, FlipAt - 0.10f);
-            FlyStep = next < 2 ? 0f : Math.Min(0.08f, 0.24f / (next - 1));
+            ScrollAt = LandAt + 0.22f;
+            RiseAt = SunkAt + 0.02f;
+            RisenAt = RiseAt + 0.40f;
+            LiftAt = CatchAt + (next < 2 ? 0.61f : 0.475f + (0.02f * next));
+            GoOnAt = Math.Max(RisenAt + SlingshotPassage.SecondTable + 0.005f, LiftAt - 0.06f);
+            FlyStep = next < 2 ? 0f : 0.045f;
+            FlipAt = FliesOffAt(next - 1) + (next < 2 ? 0.08f : 0.07f);
             DrawAt = FlipAt + SlingshotPassage.FlipFor;
             ReleaseAt = DrawAt + SlingshotPassage.DrawFor;
             HitAt = ReleaseAt + SlingshotPassage.AcornFor;
-            BurstAt = HitAt + 0.075f;
-            TapsAt = HitAt + 0.57f;
+            BurstAt = HitAt + 0.05f;
+            TapsAt = HitAt + 0.55f;
             Ends = LoadAt(2) + 0.5f;
         }
 
@@ -126,7 +129,7 @@ namespace Bloomlings.Client.UI.Design
 
         public float ScrollAt { get; }
 
-        /// <summary>The grass grows at the empty table's foot, as the last reward leaves; full grown, the table turns down behind it and is gone.</summary>
+        /// <summary>The grass grows at the empty table's foot while the last reward still stands over it; full grown, and the reward gone, the table turns down behind it.</summary>
         public float GrassAt { get; }
 
         public float SinkAt { get; }
@@ -138,8 +141,18 @@ namespace Bloomlings.Client.UI.Design
 
         public float CatchAt { get; }
 
-        /// <summary>From here to <see cref="FlipAt"/> the next table's number and its reward hang to be read, only swaying.</summary>
+        /// <summary>From here to <see cref="LiftAt"/> the next table's number and its rewards hang to be read, only swaying.</summary>
         public float ReadableAt => CatchAt + 0.10f;
+
+        /// <summary>The next rewards lift off the target's middle board, all together, and fly up to their checkpoint one by one, <see cref="FlyStep"/> apart.</summary>
+        public float LiftAt { get; }
+
+        public float FlyStep { get; }
+
+        /// <summary>When next reward <paramref name="i"/> flies off, and when it is in its checkpoint on the bar.</summary>
+        public float FliesOffAt(int i) => LiftAt + (Next < 2 ? 0f : SlingshotPassage.LiftFor) + (FlyStep * i);
+
+        public float FliesInAt(int i) => FliesOffAt(i) + SlingshotPassage.FlyFor;
 
         /// <summary>The next tables come up from behind their grass, behind the target, and stand.</summary>
         public float RiseAt { get; }
@@ -152,13 +165,8 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public float GoOnAt { get; }
 
-        /// <summary>The middle board turns over to the red and yellow eye, the next rewards leaping off it up to their checkpoint, <see cref="FlyStep"/> apart.</summary>
+        /// <summary>With the last of them off it, the middle board turns over to the red and yellow eye.</summary>
         public float FlipAt { get; }
-
-        public float FlyStep { get; }
-
-        /// <summary>When next reward <paramref name="i"/> is in its checkpoint on the bar.</summary>
-        public float FliesInAt(int i) => FlipAt + (FlyStep * i) + SlingshotPassage.FlyFor;
 
         /// <summary>Only with the eye open Twig draws, his acorn in the pouch; he lets go, it strikes the eye, and the target bursts.</summary>
         public float DrawAt { get; }
@@ -176,7 +184,7 @@ namespace Bloomlings.Client.UI.Design
         public float Ends { get; }
 
         /// <summary>When load <paramref name="beat"/> (0 to 2) of the next table's things lands: the first comes into sight once the boards are off the middle.</summary>
-        public float LoadAt(int beat) => HitAt + 0.395f + (0.078f * beat);
+        public float LoadAt(int beat) => HitAt + 0.375f + (0.078f * beat);
     }
 
     /// <summary>The target on its ropes: how far it is from its place (px, up is less), how far the ropes and, under them, the round boards swing (degrees), how much longer the boards hang, and how far they are tipped back from their upper edge (the share of their height it takes).</summary>
@@ -209,10 +217,10 @@ namespace Bloomlings.Client.UI.Design
     /// Twig's Slingshot+'s passage from one table to the next, "the bull's eye" (the owner's words of 2026-12-23: "a custom passage for each
     /// mini-game", his choice of three for the slingshot, "3"), engine-free. The reward the empty table gave springs up over it and flies into its
     /// checkpoint on the bar, which takes its check, and "Stage 1/6" turns over; tall grass grows at the table's foot and it turns down behind it as a
-    /// big round wooden target falls from over the screen on two ropes: the next table's number on its flowered plank, "Next reward" and the one to
-    /// five rewards on its middle board. While they are read the next table comes up behind it; the board turns over to the red and yellow
-    /// eye, the rewards leaping off it up to their checkpoint, and only then Twig draws his slingshot, his acorn in the pouch, and
-    /// shoots: the target, which has swayed on its ropes all the while, is knocked back, splits aside of its middle and bursts into boards thrown aside
+    /// big round wooden target falls from over the screen on two ropes, behind the page's header: the next table's number on its flowered plank, "Next reward" and the one to
+    /// five rewards on its middle board. While they are read the next table comes up behind it; the rewards lift off the board up to their
+    /// checkpoint, the board turns over to the red and yellow eye, and only then Twig draws his slingshot, his acorn in the pouch, and
+    /// shoots: the target, which has swayed on its ropes all the while, is knocked back, splits and bursts into boards thrown aside
     /// and down, the plank springs up on its ropes, and the next table's things fall in from over the screen in three quick loads. No popup and
     /// no button between tables; the next one takes taps 2.5 s after the first motion, a little later when there are several rewards.
     /// Everything is a function of the seconds since the first motion (<see cref="Times"/>) and of the page's regions
@@ -228,14 +236,14 @@ namespace Bloomlings.Client.UI.Design
         public const float Hold = 0.06f;
 
         /// <summary>How long after the last thing went, or broke on the ground, the first motion comes, once nothing falls any more: long enough to see the table empty, no standstill.</summary>
-        public const float Quiet = 0.44f;
+        public const float Quiet = 0.40f;
 
         /// <summary>
         /// How long the won reward takes to spring out and to fly, its check to pop, the plaque to turn, the bar to scroll, the grass to grow, the target to
-        /// fall, its middle board to turn over, a next reward to fly off it to the bar, Twig to draw, his acorn to fly, a load of things to fall; and how
+        /// fall, its middle board to turn over, the next rewards to lift off it and each to fly to the bar, Twig to draw, his acorn to fly, a load of things to fall; and how
         /// much later a second table comes up.
         /// </summary>
-        public const float WonFor = 0.17f, FlightFor = 0.20f, CheckFor = 0.16f, StageTurnFor = 0.20f, ScrollFor = 0.42f, GrassFor = 0.15f, FallFor = 0.25f, FlipFor = 0.15f, FlyFor = 0.24f, DrawFor = 0.317f, AcornFor = 0.13f, LoadFor = 0.27f, SecondTable = 0.07f;
+        public const float WonFor = 0.17f, FlightFor = 0.20f, CheckFor = 0.16f, StageTurnFor = 0.20f, ScrollFor = 0.42f, GrassFor = 0.15f, FallFor = 0.25f, FlipFor = 0.15f, LiftFor = 0.06f, FlyFor = 0.24f, DrawFor = 0.317f, AcornFor = 0.13f, LoadFor = 0.27f, SecondTable = 0.05f;
 
         private static readonly SlingshotPassageTimes[] AllTimes = MakeTimes();
 
@@ -346,7 +354,7 @@ namespace Bloomlings.Client.UI.Design
                 knock += Ring(p - times.FliesInAt(i), i == times.Next - 1 ? 0.32f : 0.22f, 10f, 24f);
             }
 
-            return (1f + knock, Clamp((p - times.FlipAt - (0.6f * FlyFor)) / 0.10f) * (1f - Span(p, times.BurstAt + 0.12f, 0.30f)));
+            return (1f + knock, Clamp((p - times.FliesOffAt(0) - (0.6f * FlyFor)) / 0.10f) * (1f - Span(p, times.BurstAt + 0.12f, 0.30f)));
         }
 
         /// <summary>How dark the page is behind the target: the scene, Twig and his acorns alike, not the header.</summary>
@@ -384,18 +392,21 @@ namespace Bloomlings.Client.UI.Design
                 case 1:
                     return (0f, 0f, 252f);
                 case 2:
-                    return (i == 0 ? -114f : 114f, 0f, 196f);
+                    return (i == 0 ? -114f : 114f, 0f, 192f);
                 case 3:
-                    return ((i - 1) * 180f, 0f, 158f);
+                    return ((i - 1) * 190f, 0f, 150f);
                 case 4:
-                    return (i % 2 == 0 ? -98f : 98f, i < 2 ? -94f : 94f, 156f);
+                    return (i % 2 == 0 ? -98f : 98f, i < 2 ? -94f : 94f, 152f);
                 default:
-                    return i < 3 ? ((i - 1) * 182f, -94f, 152f) : (i == 3 ? -92f : 92f, 94f, 152f);
+                    return i < 3 ? ((i - 1) * 188f, -94f, 148f) : (i == 3 ? -94f : 94f, 94f, 148f);
             }
         }
 
-        /// <summary>A reward's count over the foot of its icon <paramref name="size"/> px big: how far its middle is under the icon's, its letters' height, and how wide it may be (longer ones shrink to it).</summary>
-        public static (float Down, float Letters, float Widest) Count(float size) => (size * 0.42f, size * (size > 200f ? 0.36f : 0.43f), size);
+        /// <summary>
+        /// A reward's count over the foot of its icon <paramref name="size"/> px big: how far its middle is under the icon's, its letters' height, and how wide it may
+        /// be (longer ones shrink to it), so that a digit's width stays free between two neighbours ("1000" and "×10" are two things).
+        /// </summary>
+        public static (float Down, float Letters, float Widest) Count(float size) => (size * 0.42f, size * (size > 200f ? 0.36f : 0.42f), size * (size > 200f ? 1f : 0.9f));
 
         /// <summary>How big a flying reward's count is, <paramref name="v"/> of the way: it is gone before the reward is at the bar, whose own numbers it would lie on.</summary>
         public static float FlyingCount(float v) => 1f - Smooth(Span(v, 0.50f, 0.18f));
@@ -416,39 +427,39 @@ namespace Bloomlings.Client.UI.Design
             }
 
             (float ox, float oy, float side) = Place(i, times.Won);
-            float u = Span(p, 0.012f * i, WonFor), k = Back(u, 1.9f), duck = Smooth(Span(p, leap - 0.06f, 0.06f)) * (1f - Clamp(v * 6f)), wait = i == 0 ? 0f : 0.035f * Sin((p * 19f) + i) * Clamp((p - WonFor) * 8f);
+            float u = Span(p, 0.012f * i, WonFor), k = Back(u, 1.9f), duck = Smooth(Span(p, leap - 0.06f, 0.06f)) * (1f - Clamp(v * 6f)), wait = 0.03f * Sin((p * 17f) + i) * Clamp((p - WonFor) * 8f) * (1f - Clamp(v * 2f));
             float x0 = s.X + (ox * s.K), y0 = s.Y + ((6f + oy) * s.K) + ((1f - Out3(u)) * 190f * s.K) + (30f * s.K * duck);
-            return Flying(s, v, x0, y0, side, s.SpotX, s.SpotY, s.SpotSize * (i == 0 ? 1f : 0.42f), k * (1f + wait) * (1f + (0.12f * duck)), k * (1f + wait) * (1f - (0.14f * duck)));
+            return Flying(s, v, x0, y0, side, s.SpotX, s.SpotY, s.SpotSize * (i == 0 ? 1f : 0.42f), k * (1f + wait) * (1f + (0.12f * duck)), k * (1f - wait) * (1f - (0.14f * duck)));
         }
 
         /// <summary>A reward <paramref name="v"/> of the way from (<paramref name="x0"/>, <paramref name="y0"/>) in an arc up to the bar at (<paramref name="x1"/>, <paramref name="y1"/>), where it is <paramref name="size"/> px big.</summary>
-        private static SlingshotPassagePose Flying(SlingshotPassageScene s, float v, float x0, float y0, float side, float x1, float y1, float size, float wide, float tall)
+        private static SlingshotPassagePose Flying(SlingshotPassageScene s, float v, float x0, float y0, float side, float x1, float y1, float size, float wide, float tall, float ease = 1.35f)
         {
-            float e = Pow(v, 1.35f), q = 1f - e, aside = x1 < s.X ? 1f : -1f, xc = x1 + (6f * aside * s.U), yc = y1 - (120f * s.U);
+            float e = Pow(v, ease), q = 1f - e, aside = x1 < s.X ? 1f : -1f, xc = x1 + (6f * aside * s.U), yc = y1 - (120f * s.U);
             float k = Mix(side * s.K, size, Smooth(Clamp(e * 1.05f))) / side, st = Clamp(v * 5f) * (1f - v);
             return new SlingshotPassagePose((q * q * x0) + (2f * e * q * xc) + (e * e * x1), (q * q * y0) + (2f * e * q * yc) + (e * e * y1), k * wide * (1f - (0.10f * st)), k * tall * (1f + (0.15f * st)), -10f * aside * Sin(Pi * e));
         }
 
         /// <summary>How far next reward <paramref name="i"/> is on its way from the target's board to the bar (0 to 1).</summary>
-        public static float FlyWay(SlingshotPassageTimes times, float p, int i) => Span(p, times.FlipAt + (i * times.FlyStep), FlyFor);
+        public static float FlyWay(SlingshotPassageTimes times, float p, int i) => Span(p, times.FliesOffAt(i), FlyFor);
 
         /// <summary>
-        /// Next reward <paramref name="i"/> as the target's board turns over under it: it leaps off the board toward the player, waits its turn in the
-        /// air and flies up into its checkpoint at (<paramref name="x"/>, <paramref name="y"/>), <paramref name="size"/> px big there (the owner is to see
-        /// that Twig shoots at an eye, not at his prize). Its scale is of its size on the board; not shown before and after.
+        /// Next reward <paramref name="i"/> on its way off the target's board: with the others it lifts toward the player, waits its turn there and flies up into
+        /// its checkpoint at (<paramref name="x"/>, <paramref name="y"/>), <paramref name="size"/> px big there. The board turns to its eye once the last one is off
+        /// it: Twig shoots at an eye, not at his prize. Its scale is of its size on the board; not shown before and after.
         /// </summary>
         public static SlingshotPassagePose Fly(SlingshotPassageScene s, SlingshotPassageTimes times, float p, int i, float x, float y, float size)
         {
             float v = FlyWay(times, p, i);
-            if (p < times.FlipAt || v >= 1f)
+            if (p < times.LiftAt || v >= 1f)
             {
                 return default;
             }
 
             (float ox, float oy, float side) = Place(i, times.Next);
-            float off = Out2(Span(p, times.FlipAt, 0.07f)), big = 1f + (0.12f * off * (1f - v)), wait = 0.03f * Sin((p * 17f) + (1.7f * i)) * off;
+            float off = Out2(Span(p, times.LiftAt, LiftFor)), big = 1f + (0.12f * off * (1f - v)), wait = 0.03f * Sin((p * 17f) + (1.7f * i)) * off;
             (float x0, float y0) = Boards(s, Hang(s, times, p), ox, RewardsY(times.Next) + oy);
-            return Flying(s, v, x0, y0 - (26f * s.K * off), side, x, y, size * (i == 0 ? 1f : 0.42f), big + wait, big - wait);
+            return Flying(s, v, x0, y0 - (26f * s.K * off), side, x, y, size * (i == 0 ? 1f : 0.42f), big + wait, big - wait, 1.1f);
         }
 
         /// <summary>The light behind the won rewards while they stand over the table.</summary>
@@ -553,18 +564,18 @@ namespace Bloomlings.Client.UI.Design
             if (u < 1f)
             {
                 float e = 1f - Pow(1f - u, 1.3f), size = Mix(s.PouchAcorn / AcornSide, big, e);
-                (float x1, float y1) = Boards(s, Hang(s, times, p), SlingshotPassageSheet.StrikeX, SlingshotPassageSheet.StrikeY);
+                (float x1, float y1) = Boards(s, Hang(s, times, p), 0f, 0f);
                 return new SlingshotPassagePose(Mix(s.PouchX, x1, e) - (14f * s.K * Sin(Pi * e)), Mix(s.PouchY, y1, e), size, size * (1f + (0.16f * (1f - u))), 8f * Sin(u * 9f));
             }
 
             if (f < 0f)
             {
-                (float x0, float y0) = Boards(s, Hang(s, times, p), SlingshotPassageSheet.StrikeX, SlingshotPassageSheet.StrikeY);
+                (float x0, float y0) = Boards(s, Hang(s, times, p), 0f, 0f);
                 float flat = Sin(Pi * Span(p, times.HitAt, times.BurstAt - times.HitAt));
                 return new SlingshotPassagePose(x0, y0, big * (1f + (0.14f * flat)), big * (1f - (0.16f * flat)));
             }
 
-            (float x, float y) = Boards(s, Hang(s, times, times.BurstAt), SlingshotPassageSheet.StrikeX, SlingshotPassageSheet.StrikeY);
+            (float x, float y) = Boards(s, Hang(s, times, times.BurstAt), 0f, 0f);
             return new SlingshotPassagePose(x + (2300f * s.Wide * f * s.K), y + (((-900f * f) + (3000f * f * f)) * s.K), big, big, 900f * f, Gone(times, p));
         }
 

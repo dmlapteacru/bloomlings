@@ -169,6 +169,19 @@ namespace Bloomlings.Client.UI.Design
             return true;
         }
 
+        /// <summary>When the first load of table <paramref name="table"/> lands (the first of all where one load lies across both).</summary>
+        public float FirstLandsAt(int table)
+        {
+            float own = float.MaxValue, any = float.MaxValue;
+            for (int k = 0; k < _loads.Length; k++)
+            {
+                any = Math.Min(any, _loads[k].LandsAt);
+                own = _loads[k].Table == table ? Math.Min(own, _loads[k].LandsAt) : own;
+            }
+
+            return own < float.MaxValue ? own : any;
+        }
+
         /// <summary>How much table <paramref name="table"/> gives under its loads at <paramref name="p"/>: a share of its height, about its foot.</summary>
         public float Table(int table, float p) => Give(p, table, -1) * 0.4f;
 

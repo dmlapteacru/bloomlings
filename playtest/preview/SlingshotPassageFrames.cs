@@ -30,7 +30,7 @@ namespace Bloomlings.Playtest.Preview
 
             static string Count(SlingshotStage reward) => SlingshotPhysicsScreen.CountText(reward);
 
-            yield return new Fixture(453, "slingshot-passage-reward", "The passage between two tables (the owner's word of 2026-12-23), its first motion: the booster the second table won just landed in its checkpoint, which takes its check beside the first one's, \"Stage 3/6\" turning over, and the empty table starting down behind the tall grass grown at its foot, as wide as its top", (p, data) =>
+            yield return new Fixture(453, "slingshot-passage-reward", "The passage between two tables (the owner's word of 2026-12-23), its beginning: the booster the second table won has stood over it and is on its way up to its checkpoint on the bar, dim until it is in it, and the empty table starts to turn down behind the tall grass grown at its foot, as wide as its top", (p, data) =>
             {
                 DesignApp app = Open(p, data, 1);
                 SlingshotPhysicsSession s = app.SlingshotPhysics;
@@ -116,22 +116,22 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.HasSprite(chest) == p.DrawnSprites.Contains(chest), "the closed chest when the build carries it");
             });
 
-            yield return new Fixture(458, "slingshot-passage-eye", "The target's middle board turned to its eye, the two next rewards off it and on their way up to their checkpoint on the bar, so nobody thinks Twig shoots at the prize: only now he draws, his acorn in the pouch", (p, data) =>
+            yield return new Fixture(458, "slingshot-passage-eye", "The two next rewards off the target and on their way up to their checkpoint on the bar, one after the other, and only then its middle board turning over to the eye, its wooden edge and its shadow on the planks in sight: nobody thinks Twig shoots at the prize", (p, data) =>
             {
                 SlingshotStage[] two = { SlingshotStage.Of(SlingshotRewardKind.Coins, 500), SlingshotStage.Of(SlingshotRewardKind.Booster, 3, "shuffle") };
                 DesignApp app = Open(p, data, 0, TablesGive(two, two));
                 SlingshotPhysicsSession s = app.SlingshotPhysics;
                 ShootEmpty(app, p);
                 SlingshotPassageTimes times = s.PassageTimes;
-                ToSlingshotPassage(app, p, times.FlipAt + 0.05f);
+                ToSlingshotPassage(app, p, times.LiftAt + 0.05f);
+                Expect(ShowsWords(p, PlaytestText.T("minigame.passage.next_rewards")) && p.Texts.Count(t => t.Text == Count(two[1])) == 1, "both lifted off the board, its words still there");
                 p.Slots.Clear();
-                Expect(p.Texts.Count(t => t.Text == Count(two[1])) == 1, "the second reward's count still on it");
-                ToSlingshotPassage(app, p, times.DrawAt + 0.075f);
-                Expect(p.Slots.Contains("ui.minigame.slingshot.passage.reward") && p.Slots.Contains("ui.minigame.slingshot.passage.target"), "a reward in the air over the target");
-                Expect(!ShowsWords(p, PlaytestText.T("minigame.passage.next_rewards")) && times.ReleaseAt - times.DrawAt >= 0.3f, "the eye open 0.3 s before the acorn flies");
+                ToSlingshotPassage(app, p, times.FlipAt + 0.056f);
+                Expect(p.Slots.Contains("ui.minigame.slingshot.passage.reward") && p.Slots.Contains("ui.minigame.slingshot.passage.target"), "the last reward in the air, the board turning");
+                Expect(times.DrawAt > times.FlipAt && times.ReleaseAt - times.DrawAt >= 0.3f, "the eye open 0.3 s before the acorn flies");
             });
 
-            yield return new Fixture(459, "slingshot-passage-blow", "Twig's acorn on the eye: the target knocked back from its upper edge and swinging aside on its ropes, split along a jagged line off its rings' middle, a moment before it bursts", (p, data) =>
+            yield return new Fixture(459, "slingshot-passage-blow", "Twig's acorn on the eye: the target knocked back from its upper edge and swinging aside on its ropes, split from the middle of the yellow along a jagged line that veers aside, a moment before it bursts", (p, data) =>
             {
                 DesignApp app = Open(p, data, 2);
                 SlingshotPhysicsSession s = app.SlingshotPhysics;

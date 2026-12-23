@@ -213,16 +213,13 @@ def medal(face):
     return over(np.dstack([np.ones_like(c) * np.float32([.20, .03, .02]), sh]), flat), flat, x, y
 
 
-SPLIT, OFF, BLOW = math.radians(58), -68, -20                # the line the eye breaks along (its lean), how far it passes from the eye's middle, and where along it the acorn strikes (page px)
+SPLIT, OFF = math.radians(58), (-92, -64)                   # the line the eye breaks along (its lean), and how far off the eye's middle it runs to either side of the blow (page px)
 LINE = np.arange(-420, 421, 1.0)
 
 
-def jag(): return OFF + zig(LINE, 8, 62, 62, (26, 74)) - 31 + zig(LINE, 6, 12, 12, (8, 21)) + 16 * np.sin(LINE / 118)
-
-
-def strike():
-    """Where the acorn strikes, from the target's middle: on the line it breaks along, off the rings' middle."""
-    o = float(np.interp(BLOW, LINE, jag())); return math.cos(SPLIT) * BLOW - math.sin(SPLIT) * o, math.sin(SPLIT) * BLOW + math.cos(SPLIT) * o
+def jag():
+    """How far off the line through the eye's middle it breaks, along it: from the blow in the middle of the yellow it veers aside both ways, jagged."""
+    away = 1 - np.exp(-(LINE / 96) ** 2); return np.where(LINE < 0, *OFF) * away + (zig(LINE, 8, 62, 62, (26, 74)) - 31 + zig(LINE, 6, 12, 12, (8, 21)) + 16 * np.sin(LINE / 118)) * (1 - np.exp(-(LINE / 30) ** 2))
 
 
 def halves(flat, x, y):
@@ -320,15 +317,15 @@ def chip(i):
 
 
 def crack(m=330):
-    """The boards giving way at the blow: one long jagged split, the very line the eye breaks along (jag), widest where the acorn struck, and two short ones off it; dark, with a pale lower lip."""
-    s = 660; q = 2; im = Image.new('L', (s * q, s * q)); d = ImageDraw.Draw(im); rs = np.random.RandomState(12); sx, sy = strike(); g = jag()
+    """The boards giving way at the blow: one long jagged split, the very line the eye breaks along (jag), widest where the acorn struck in the middle, and short ones off it; dark, with a pale lower lip."""
+    s = 660; q = 2; im = Image.new('L', (s * q, s * q)); d = ImageDraw.Draw(im); rs = np.random.RandomState(12); g = jag()
     def strip(p, w):
         for (ax, ay), (bx, by), w0, w1 in zip(p, p[1:], w, w[1:]):
             a = math.atan2(by - ay, bx - ax) + math.pi / 2; c_, s_ = math.cos(a), math.sin(a)
             d.polygon([((ax + c_ * w0) * q, (ay + s_ * w0) * q), ((bx + c_ * w1) * q, (by + s_ * w1) * q), ((bx - c_ * w1) * q, (by - s_ * w1) * q), ((ax - c_ * w0) * q, (ay - s_ * w0) * q)], fill=255)
             d.ellipse([(bx - w1) * q, (by - w1) * q, (bx + w1) * q, (by + w1) * q], fill=255)
-    def at(a): o = float(np.interp(a, LINE, g)); return math.cos(SPLIT) * a - math.sin(SPLIT) * o - sx + s / 2, math.sin(SPLIT) * a + math.cos(SPLIT) * o - sy + s / 2
-    along = np.arange(-292, 293, 4.0); strip([at(a) for a in along], [1.2 + 8.5 * max(0, 1 - abs(a - BLOW) / (292 + abs(BLOW))) ** .8 for a in along])
+    def at(a): o = float(np.interp(a, LINE, g)); return math.cos(SPLIT) * a - math.sin(SPLIT) * o + s / 2, math.sin(SPLIT) * a + math.cos(SPLIT) * o + s / 2
+    along = np.arange(-292, 293, 4.0); strip([at(a) for a in along], [1.2 + 8.5 * max(0, 1 - abs(a) / 292) ** .8 for a in along])
     for a0, a, L in ((-104, -.38, 190), (64, 2.58, 168), (150, .02, 96)):
         (x, y), p = at(a0), []
         for i in range(8): p.append((x, y)); a2 = a + rs.uniform(-.75, .75); x += math.cos(a2) * L / 7; y += math.sin(a2) * L / 7
@@ -405,10 +402,11 @@ def code():
              '        public static readonly (int Width, int Height)[] Sizes = { %s };' % ', '.join('(%d, %d)' % SIZES['slingshot-passage-' + n] for n in names), '',
              "        /// <summary>The target's radius and its middle board's bed's (px of a 1080 px page).</summary>",
              '        public const float Radius = %sf, Bed = %sf;' % (fl(R), fl(BED)), '',
+             "        /// <summary>The middle board's own radius, its turned ring with it.</summary>",
+             '        public const float Rim = %sf;' % fl(RIM), '',
              "        /// <summary>A tuft of the grass a table goes down and comes up behind: where the ground is under its middle, from its cell's corner.</summary>",
              '        public const float TuftX = %sf, TuftY = %sf;' % tuple(fl(v) for v in TUFT[2:]), '',
-             "        /// <summary>Where on its middle board the acorn strikes the target, from its middle: on the jagged line the board breaks along, off its rings' middle.</summary>",
-             '        public const float StrikeX = %sf, StrikeY = %sf;' % tuple(fl(v) for v in strike()), '']
+             ]
     for n, c in sorted(CELLS.items()):
         x, y, w, h = c['box']; mid = c.get('mid', [0, 0])
         lines.append('        public static readonly SlingshotPassageCell %s = new SlingshotPassageCell(%d, new Box(%df, %df, %df, %df), %sf, %sf, %sf);' % (n.capitalize(), names.index(c['sheet'][18:]), x, y, x + w, y + h, fl(c['scale']), fl(mid[0]), fl(mid[1])))

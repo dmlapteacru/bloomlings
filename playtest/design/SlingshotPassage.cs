@@ -94,7 +94,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The passage's sounds: the last reward landing on the bar, the old table going under, the ropes catching the target, the next reward up on the bar, the
+        /// The passage's sounds: the last reward landing on the bar, the ropes catching the target, the old table going under, the next reward up on the bar, the
         /// acorn's blow, and the first and the last of the next table's loads.
         /// </summary>
         private (float At, SoundCue Cue) PassageCue(int i)
@@ -103,8 +103,8 @@ namespace Bloomlings.Playtest.Design
             return i switch
             {
                 0 => (times.LandAt, SoundCue.Key),
-                1 => (times.SunkAt, SoundCue.Dig),
-                2 => (times.CatchAt, SoundCue.Tap),
+                1 => (times.CatchAt, SoundCue.Tap),
+                2 => (times.SunkAt, SoundCue.Dig),
                 3 => (times.FliesInAt(times.Next - 1), SoundCue.Tap),
                 4 => (times.HitAt, SoundCue.Clear),
                 5 => (times.LoadAt(0), SoundCue.Refused),
@@ -404,8 +404,8 @@ namespace Bloomlings.Playtest.Design
 
     /// <summary>
     /// The passage between Twig's tables drawn as the page (<see cref="Way"/>, the owner's words of 2026-12-23): the kit says where everything is,
-    /// this lays its pictures there, the game's own tables and things among them. The scene is drawn before the page's header here, so the next
-    /// table's things fall in behind it, and the target passes over both, only its ropes behind the header.
+    /// this lays its pictures there, the game's own tables and things among them. The scene and the target are drawn before the page's header
+    /// here, so the next table's things and the target fall in behind it.
     /// </summary>
     public static partial class SlingshotPhysicsScreen
     {
@@ -683,8 +683,17 @@ namespace Bloomlings.Playtest.Design
                 p.FillRect(screen, C.SlingshotVeil.WithAlpha(veil));
             }
 
+            // The target falls and breaks behind the page's header, as the next table's things do; only the rewards fly over it.
             Lay(p, Cells.Shade, Way.Shade(scene, times, t));
             Ropes(p, show, t);
+            Target(p, show, t);
+            Burst(p, show, t);
+            (SlingshotPassagePose glow, SlingshotPassagePose dust) = Way.Blow(scene, times, t);
+            Lay(p, Cells.Puffs[0], dust);
+            Lay(p, Cells.Glow, glow);
+            SlingshotPassagePose streak = Way.Streak(scene, times, t);
+            Lay(p, Cells.Streak, streak, ax: 1f);
+            LayWhole(p, PassageAcorn, Way.AcornSide, Way.AcornSide, Way.Acorn(scene, times, t));
             SpotLights(p, r, s, show, t);
             Header(p, app, r);
             PassageBar(p, r, s, show, t, app.Now);
@@ -696,15 +705,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             WonRewards(p, show, t);
-            Target(p, show, t);
-            Burst(p, show, t);
             NextRewards(p, r, s, show, t);
-            (SlingshotPassagePose glow, SlingshotPassagePose dust) = Way.Blow(scene, times, t);
-            Lay(p, Cells.Puffs[0], dust);
-            Lay(p, Cells.Glow, glow);
-            SlingshotPassagePose streak = Way.Streak(scene, times, t);
-            Lay(p, Cells.Streak, streak, ax: 1f);
-            LayWhole(p, PassageAcorn, Way.AcornSide, Way.AcornSide, Way.Acorn(scene, times, t));
 
             // With no acorn left the page says so before and after; not while Twig shoots.
             float hint = game.Acorns > 0 ? 0f : Math.Max(1f - Way.Clamp(t / 0.25f), Way.Clamp((t - times.TapsAt) / 0.2f));
@@ -785,14 +786,15 @@ namespace Bloomlings.Playtest.Design
                 PaintSinking(p, show, s, list, low, t);
             }
 
-            float shaded = Way.Shaded(times, t);
-            for (int j = 0; j < show.New.Length && shaded < 1f; j++)
+            for (int j = 0; j < show.New.Length; j++)
             {
-                if (Way.Rises(times, t, j))
+                if (Way.Rises(times, t, j) && !Shaded(j))
                 {
-                    NextTable(p, show, world.BareTables[j], t, 1f);
+                    NextTable(p, show, world.BareTables[j], t);
                 }
             }
+
+            bool Shaded(int table) => show.Stack is { } fallen && Way.Shaded(fallen, t, table);
 
             for (int j = 0; j < show.Old.Length; j++)
             {
@@ -821,15 +823,20 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
+            for (int i = 0; i < stack.Loads.Count; i++)
+            {
+                Lay(p, Cells.Ground, Way.LoadShade(stack.Loads[i], t, u));
+            }
+
             SlingshotPassageWorld.Part[] parts = world.Parts;
             for (int i = 0; i < parts.Length; i++)
             {
                 SlingshotPassageWorld.Part part = parts[i];
                 if (part.Load < 0)
                 {
-                    if (shaded > 0f)
+                    if (Shaded(part.Table))
                     {
-                        NextTable(p, show, part, t, shaded);
+                        NextTable(p, show, part, t);
                     }
                 }
                 else if (stack.Load(part.Load, t, out float down, out float squash))
@@ -931,7 +938,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>One of the next tables: still in the ground, or standing and giving under its loads.</summary>
-        private static void NextTable(IPainter p, PassageShow show, SlingshotPassageWorld.Part part, float t, float alpha)
+        private static void NextTable(IPainter p, PassageShow show, SlingshotPassageWorld.Part part, float t)
         {
             (PhysicsBoard board, float x, float y, _) = show.New[part.Table];
             float deep = Way.Rise(show.Times, t, part.Table, board).Deep, down = 0f;
@@ -944,17 +951,7 @@ namespace Bloomlings.Playtest.Design
             float give = show.Stack is { } stack ? stack.Table(stack.Loads.Any(static (o, table) => o.Table == table, part.Table) ? part.Table : 0, t) : 0f;
             p.PushTransform(0f, down, 1f, 0f, 0f);
             p.PushSquash(1f, 1f - give, x, y);
-            if (alpha < 1f)
-            {
-                p.PushAlpha(alpha);
-            }
-
-            part.Paint(p, show.View, kept: alpha >= 1f);
-            if (alpha < 1f)
-            {
-                p.PopAlpha();
-            }
-
+            part.Paint(p, show.View);
             p.PopTransform();
             p.PopTransform();
             if (deep > 0.004f)
@@ -1189,10 +1186,10 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The next rewards on their way from the target's board, which turns over under them, up to their checkpoint on the bar, the first one in front.</summary>
+        /// <summary>The next rewards on their way from the target's board, which turns over once the last one is off it, up to their checkpoint on the bar, the first one in front.</summary>
         private static void NextRewards(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s, PassageShow show, float t)
         {
-            if (t < show.Times.FlipAt || t >= show.Times.FliesInAt(show.Next.Count - 1))
+            if (t < show.Times.LiftAt || t >= show.Times.FliesInAt(show.Next.Count - 1))
             {
                 return;
             }
@@ -1265,6 +1262,8 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.slingshot.passage.target");
             Lay(p, Cells.Target, Way.Target(scene, times, t));
             SlingshotPassagePose middle = Way.Middle(scene, times, t, out bool eye);
+            Lay(p, Cells.Shade, Way.MiddleShade(scene, times, t));
+            Edge(p, middle, Way.Body(times, t) * scene.K);
             Lay(p, eye ? Cells.Eye : Cells.Reward, middle);
             if (!eye)
             {
@@ -1276,11 +1275,11 @@ namespace Bloomlings.Playtest.Design
                 for (int i = 0; i < count; i++)
                 {
                     (float x, float y, float size) = Way.Place(i, count);
-                    Lay(p, Cells.Ground, new SlingshotPassagePose(middle.X + x, middle.Y + rewards + y + (size * 0.46f), size / 320f, size / 1100f, 0f, 0.55f));
+                    Lay(p, Cells.Ground, new SlingshotPassagePose(middle.X + x, middle.Y + rewards + y + (size * 0.46f), size / 320f, size / 1100f, 0f, 0.55f * (1f - Way.Clamp(Way.FlyWay(times, t, i) * 4f))));
                 }
 
-                // The icons, then every count: none lies under the next reward's icon. Once the board turns they are off it, on their way to the bar.
-                for (int pass = 0; pass < 2 && t < times.FlipAt; pass++)
+                // The icons, then every count: none lies under the next reward's icon. Once they lift off they are NextRewards', on their way to the bar.
+                for (int pass = 0; pass < 2 && t < times.LiftAt; pass++)
                 {
                     for (int i = 0; i < count; i++)
                     {
@@ -1312,6 +1311,28 @@ namespace Bloomlings.Playtest.Design
 
             Sign(p, show, t);
             Lay(p, Cells.Crack, Way.Cracks(scene, times, t));
+        }
+
+        /// <summary>The wooden edge of the target's middle board as it turns, <paramref name="body"/> px of it over (below 0) or under its face: a stack of the board's outline, darker away from the face, so a still frame shows a board and not a flat oval.</summary>
+        private static void Edge(IPainter p, SlingshotPassagePose face, float body)
+        {
+            if (!face.Shows || Math.Abs(body) < 0.5f)
+            {
+                return;
+            }
+
+            float radius = Cells.Rim * face.ScaleX;
+            int layers = Math.Max(2, (int)Math.Ceiling(Math.Abs(body) / 3f));
+            Turn(p, face);
+            for (int i = layers; i >= 0; i--)
+            {
+                float y = face.Y + (body * i / layers);
+                p.PushSquash(1f, face.ScaleY / face.ScaleX, face.X, y);
+                p.FillCircle(face.X, y, radius, i == layers ? C.WoodDark : C.WoodDarkTop.Mix(C.ButtonOrange, 0.42f * (1f - ((float)i / layers))));
+                p.PopTransform();
+            }
+
+            Unturn(p, face);
         }
 
         /// <summary>The two ropes, up past the screen's top, behind the header.</summary>

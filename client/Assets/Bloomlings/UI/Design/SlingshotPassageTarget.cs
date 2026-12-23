@@ -70,7 +70,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// How the target hangs at a moment: falling, caught by its ropes in a damped bounce, then swaying like a heavy board on long ropes until it is
         /// hit (it never hangs still: the owner's word of 2026-12-23 on a "halt for a split second"), and then knocked back: it tips away from its upper edge and
-        /// swings aside, struck off its middle.
+        /// swings aside, and bursts while it still does.
         /// </summary>
         public static SlingshotPassageHang Hang(SlingshotPassageScene s, SlingshotPassageTimes times, float p)
         {
@@ -80,13 +80,16 @@ namespace Bloomlings.Client.UI.Design
                 return new SlingshotPassageHang(-s.Away * (1f - Pow(u, 1.9f)), -0.5f * (1f - u), 2f * (1f - u), 0.045f * u);
             }
 
-            float swing = 2f * Pi * t / SwayFor, into = Smooth(Clamp(t / 0.35f)), back = Out2(Span(p, times.HitAt, times.BurstAt - times.HitAt));
-            return new SlingshotPassageHang((Ring(t, 100f, 12.5f, 21.5f) + (3f * into * Sin((2f * swing) - 1.4f))) * s.K, Ring(t, 0.50f, 5.5f, 8.2f) + (0.24f * into * Sin(swing)) + (0.20f * back), Ring(t, 2.3f, 7.5f, 13f) + (1.05f * into * Sin(swing - 1.1f)) - (5.5f * back),
+            float swing = 2f * Pi * t / SwayFor, into = Smooth(Clamp(t / 0.35f)), back = Out2(Span(p, times.HitAt, KnockFor));
+            return new SlingshotPassageHang((Ring(t, 100f, 12.5f, 21.5f) + (3f * into * Sin((2f * swing) - 1.4f))) * s.K, Ring(t, 0.50f, 5.5f, 8.2f) + (0.24f * into * Sin(swing)) + (0.20f * back), Ring(t, 2.3f, 7.5f, 13f) + (1.05f * into * Sin(swing - 1.1f)) - (6f * back),
                 Ring(t, 0.05f, 14f, 30f, 1.57f), 0.13f * back);
         }
 
         /// <summary>One swing of the hanging target, there and back (seconds). It rides up and down a little twice in each, fastest where it turns back, so there is no moment it stands still.</summary>
         private const float SwayFor = 1.3f;
+
+        /// <summary>How long the blow would take to swing it all the way back (seconds): it bursts before.</summary>
+        private const float KnockFor = 0.09f;
 
         /// <summary>Whether the whole target is on the page at <paramref name="p"/>.</summary>
         public static bool Hangs(SlingshotPassageTimes times, float p) => p >= times.FallAt && p < times.BurstAt;
@@ -130,10 +133,32 @@ namespace Bloomlings.Client.UI.Design
 
             SlingshotPassageHang h = Hang(s, times, p);
             (float x, float y) = Boards(s, h, 0f, 0f);
-            float u = Span(p, times.FlipAt, FlipFor), w = Cos(Pi * Smooth(u));
+            float u = Span(p, times.FlipAt, FlipFor), w = Cos(Pi * Smooth(u)), half = Body(times, p) * 0.5f * s.K, a = Radians(h.Turn);
             float k = (1f + (0.06f * Sin(Pi * u)) + Ring(p - times.FlipAt - FlipFor, 0.045f, 16f, 45f, 1.57f)) * s.K;
             eye = w <= 0f;
-            return new SlingshotPassagePose(x, y, k * (1f - (h.Stretch * 0.6f)), k * (1f + h.Stretch) * (1f - h.Tip) * Math.Max(Math.Abs(w), 0.05f), h.Turn);
+            return new SlingshotPassagePose(x + (Sin(a) * half), y - (Cos(a) * half), k * (1f - (h.Stretch * 0.6f)), k * (1f + h.Stretch) * (1f - h.Tip) * Math.Max(Math.Abs(w), 0.02f), h.Turn);
+        }
+
+        /// <summary>How thick the middle board is (px of the target).</summary>
+        private const float Thick = 40f;
+
+        /// <summary>
+        /// How much of the turning middle board's wooden edge shows, and on which side of its face (px of the target: above it below 0, under it over 0; 0 while it lies
+        /// flat): its face nods down, so the edge is over it, and the eye comes up from below with the edge under it.
+        /// </summary>
+        public static float Body(SlingshotPassageTimes times, float p)
+        {
+            float angle = Pi * Smooth(Span(p, times.FlipAt, FlipFor));
+            return Thick * Sin(angle) * (Cos(angle) > 0f ? -1f : 1f);
+        }
+
+        /// <summary>The turning middle board's shadow on the planks behind it, a little under it: narrow as the board stands on its edge.</summary>
+        public static SlingshotPassagePose MiddleShade(SlingshotPassageScene s, SlingshotPassageTimes times, float p)
+        {
+            float off = Sin(Pi * Smooth(Span(p, times.FlipAt, FlipFor)));
+            SlingshotPassagePose middle = Middle(s, times, p, out _);
+            const float Wide = SlingshotPassageSheet.Rim * 2.3f / 1024f;
+            return off < 0.01f ? default : new SlingshotPassagePose(middle.X + (14f * off * s.K), middle.Y + (46f * off * s.K), Wide * middle.ScaleX, Wide * ((middle.ScaleY * 0.94f) + (0.16f * s.K)), middle.Turn, 0.62f * Math.Min(1f, off * 1.6f));
         }
 
         /// <summary>
@@ -168,7 +193,7 @@ namespace Bloomlings.Client.UI.Design
         {
             const float For = 0.30f;
             float from = times.CatchAt + 0.12f + (0.155f * i), v = (p - from) / For;
-            if (v <= 0f || v >= 1f || from + For > times.FlipAt + 0.005f)
+            if (v <= 0f || v >= 1f || from + For > times.FlipAt + 0.02f)
             {
                 return default;
             }
@@ -272,7 +297,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float a = Radians(struck ? -25f - (43f * i) : i % 2 == 0 ? Random(i, 31, -30f, 60f) : Random(i, 31, 120f, 210f)), v = Random(i, 32, struck ? 900f : 1300f, struck ? 1500f : 2600f) * s.Wide * f, from = struck ? 30f : 100f;
-            (float x, float y) = Boards(s, Hang(s, times, struck ? p : times.BurstAt), struck ? SlingshotPassageSheet.StrikeX : 0f, struck ? SlingshotPassageSheet.StrikeY : 0f);
+            (float x, float y) = Boards(s, Hang(s, times, struck ? p : times.BurstAt), 0f, 0f);
             float size = Random(i, 34, 0.8f, 1.35f) * (struck ? 0.55f : 1f) * s.K * (1f - In2(Span(u, 0.7f, 0.3f)));
             return new SlingshotPassagePose(x + (Cos(a) * (from + v) * s.K), y + (((Sin(a) * ((from * 0.9f) + v)) - (300f * f) + (2700f * f * f)) * s.K), size, size, (a * 57f) + (Random(i, 35, -700f, 700f) * f));
         }
@@ -299,12 +324,12 @@ namespace Bloomlings.Client.UI.Design
             }
 
             SlingshotPassageHang h = Hang(s, times, p);
-            (float x, float y) = Boards(s, h, SlingshotPassageSheet.StrikeX, SlingshotPassageSheet.StrikeY);
-            float size = Mix(0.45f, 1f, Out2(Clamp((p - times.HitAt) / 0.055f))) * s.K;
+            (float x, float y) = Boards(s, h, 0f, 0f);
+            float size = Mix(0.45f, 1f, Out2(Clamp((p - times.HitAt) / 0.04f))) * s.K;
             return new SlingshotPassagePose(x, y, size, size * (1f - h.Tip), h.Turn, 0.95f);
         }
 
-        /// <summary>The blow: a small light and a puff of dust off where the acorn struck, gone in an eighth of a second. No star of rays round the rings' middle (the owner's word on the garden's hole).</summary>
+        /// <summary>The blow: a small light and a puff of dust off where the acorn struck, gone in an eighth of a second. No star of rays there (the owner's word on the garden's hole).</summary>
         public static (SlingshotPassagePose Glow, SlingshotPassagePose Dust) Blow(SlingshotPassageScene s, SlingshotPassageTimes times, float p)
         {
             float u = (p - times.HitAt) / 0.12f;
@@ -313,7 +338,7 @@ namespace Bloomlings.Client.UI.Design
                 return default;
             }
 
-            (float x, float y) = Boards(s, Hang(s, times, p), SlingshotPassageSheet.StrikeX, SlingshotPassageSheet.StrikeY);
+            (float x, float y) = Boards(s, Hang(s, times, p), 0f, 0f);
             float glow = Mix(0.7f, 1.05f, Out2(u)) * s.K, dust = Mix(0.45f, 0.95f, Out2(u)) * s.K;
             return (new SlingshotPassagePose(x, y, glow, glow, 0f, 0.8f * (1f - u)), new SlingshotPassagePose(x + (30f * s.K), y - (34f * u * s.K), dust, dust, 20f * u, 0.8f * Pow(1f - u, 1.4f)));
         }
