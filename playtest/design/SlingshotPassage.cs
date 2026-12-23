@@ -660,7 +660,7 @@ namespace Bloomlings.Playtest.Design
             (float dx, float dy) = Way.Shake(show.Stack, times, t, show.Unit);
             p.PushTransform((gx * r.Cell) + dx, (gy * r.Cell) + dy, 1f, 0f, 0f);
             PassageScene(p, show, s, t);
-            float left = s.PassageFrom == game.Stage ? Way.Left(times, t) : 0f;
+            float left = s.PassageFrom == game.Stage ? Way.Left(t) : 0f;
             if (left > 0.004f)
             {
                 p.PushAlpha(left);
@@ -737,21 +737,16 @@ namespace Bloomlings.Playtest.Design
         // ---- The scene: the tables, the grass at their feet, the loads ----------------------------------------------------------------------
 
         /// <summary>
-        /// The scene of the passage. Until the old table goes it is the page's own; then its tables sink with what still lies round them as the
-        /// game has it, cut where they meet the ground, which tall grass hides, the next ones come up, and their things fall onto them.
+        /// The scene of the passage. Until its first motion it is the page's own; then what still lies round the old tables fades, they sink, cut
+        /// where they meet the ground, which tall grass hides, the next ones come up, and their things fall onto them.
         /// </summary>
         private static void PassageScene(IPainter p, PassageShow show, SlingshotPhysicsSession s, float t)
         {
             SlingshotPassageTimes times = show.Times;
             float u = show.Unit;
-            if (t < times.SinkAt)
+            if (t < 0f)
             {
                 Scene(p, show.Regions, s);
-                for (int j = 0; j < show.Old.Length; j++)
-                {
-                    Grass(p, show.Old[j], Way.Grass(times, j, next: false, show.Shared), t, u);
-                }
-
                 return;
             }
 
@@ -759,7 +754,7 @@ namespace Bloomlings.Playtest.Design
             bool old = Way.OldStands(times, t), before = s.PassageFrom == s.Game.Stage;
             float spread = Way.Ground(times, t);
             (float oldShade, float tables, float things) = Way.Shades(times, t, show.New.Length);
-            bool left = before && (s.Game.GroundBusy || s.Game.Hits.Count + s.Game.GroundHits.Count > 0);
+            bool left = before && Way.Left(t) > 0.004f;
             VolumeDrawList? list = null;
             int low = 0;
             if (old || spread < 1f || left)
@@ -872,9 +867,9 @@ namespace Bloomlings.Playtest.Design
 
             if (before)
             {
-                AddItems(renderer, s, game.Items);
-                AddItems(renderer, s, game.Fallen);
-                AddAcorn(renderer, show.Regions, game, s.WindUp.Animation);
+                float left = Way.Left(t);
+                AddItems(renderer, s, game.Fallen, left);
+                AddAcorn(renderer, show.Regions, game, s.WindUp.Animation, left);
                 s.Breaks.Add(renderer, game);
             }
 
@@ -903,7 +898,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The old tables and what lies round them in their own order, each table cut where it meets the ground.</summary>
         private static void PaintSinking(IPainter p, PassageShow show, SlingshotPhysicsSession s, VolumeDrawList list, int low, float t)
         {
-            float left = Way.Left(show.Times, t);
+            float left = Way.Left(t);
             s.Breaks.Begin(p, show.View, s.Game.Time);
             for (int c = low; c < list.Count; c++)
             {
@@ -911,23 +906,19 @@ namespace Bloomlings.Playtest.Design
                 if (table >= 0)
                 {
                     Cut(p, show.Old[table], show.Unit);
-                    PaintOne(p, show, list, c, s.Breaks.Anchor);
+                    PaintOne(p, show, list, c);
                     p.PopClip();
                 }
-                else if (left > 0.004f || SlingshotPassageWorld.TableOf(list, c, show.Stages[show.From].Boards) >= 0)
+                else if (list[c].Op != VolumeOp.Anchor)
                 {
-                    // What lies round the table fades before the game goes on.
-                    bool stays = left >= 1f || SlingshotPassageWorld.TableOf(list, c, show.Stages[show.From].Boards) >= 0;
-                    if (!stays)
-                    {
-                        p.PushAlpha(left);
-                    }
-
+                    PaintOne(p, show, list, c);
+                }
+                else if (left > 0.004f)
+                {
+                    // The shards of what broke last fade with the things on the ground, which carry their own alpha.
+                    p.PushAlpha(left);
                     PaintOne(p, show, list, c, s.Breaks.Anchor);
-                    if (!stays)
-                    {
-                        p.PopAlpha();
-                    }
+                    p.PopAlpha();
                 }
             }
         }

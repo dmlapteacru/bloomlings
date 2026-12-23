@@ -140,10 +140,10 @@ namespace Bloomlings.Client.UI.Design
         /// "Next reward" on the middle board over <paramref name="count"/> rewards: its middle (px of the target, from its middle), its letters' height and how
         /// wide it may be; smaller and higher over two rows of them, which need the room.
         /// </summary>
-        public static (float Y, float Letters, float Widest) Words(int count) => count > 3 ? (-203f, 60f, 372f) : (-144f, 86f, 452f);
+        public static (float Y, float Letters, float Widest) Words(int count) => count > 3 ? (-191f, 60f, 372f) : (-144f, 86f, 452f);
 
         /// <summary>The middle of the next rewards on the middle board, under those words.</summary>
-        public static float RewardsY(int count) => count > 3 ? 38f : count == 3 ? 50f : 72f;
+        public static float RewardsY(int count) => count > 2 ? 50f : 72f;
 
         /// <summary>The sign's words ("Table 2") from its middle, their letters' height and how wide they may be; how wide its picture is.</summary>
         public const float SignWordsY = -4f, SignLetters = 116f, SignWidest = 560f, SignWidth = 790f;

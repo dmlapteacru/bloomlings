@@ -912,13 +912,13 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>Things as their bodies are: on the table, or falling past it and lying on the ground, fading at their end.</summary>
-        internal static void AddItems(VolumeRenderer renderer, SlingshotPhysicsSession s, IReadOnlyList<PhysicsItem> items)
+        internal static void AddItems(VolumeRenderer renderer, SlingshotPhysicsSession s, IReadOnlyList<PhysicsItem> items, float shown = 1f)
         {
             SlingshotPhysicsGame game = s.Game;
             for (int i = 0; i < items.Count; i++)
             {
                 PhysicsItem item = items[i];
-                float alpha = item.Shown * (PictureTables ? SlingshotPhysicsLook.Shown(item.Parts, item.X, item.Y, item.Z, item.Rotation) : 1f);
+                float alpha = item.Shown * shown * (PictureTables ? SlingshotPhysicsLook.Shown(item.Parts, item.X, item.Y, item.Z, item.Rotation) : 1f);
                 if (alpha <= 0.01f)
                 {
                     continue;
@@ -936,18 +936,18 @@ namespace Bloomlings.Playtest.Design
         /// owner's release frame's pouch point, else the drawn band's full draw) to the strike, then where its body is and as it is
         /// turned, going out of sight behind the table as the items do, or into the distance when it flies on past everything.
         /// </summary>
-        private static void AddAcorn(VolumeRenderer renderer, SlingshotRegions r, SlingshotPhysicsGame game, TwigSlingAnimation? twig)
+        private static void AddAcorn(VolumeRenderer renderer, SlingshotRegions r, SlingshotPhysicsGame game, TwigSlingAnimation? twig, float shown = 1f)
         {
             const float Size = SlingshotPhysicsLook.AcornCells;
             IReadOnlyList<PhysicsAcorn> spent = game.SpentAcorns;
             for (int i = 0; i < spent.Count; i++)
             {
-                AddAcorn(renderer, spent[i]);
+                AddAcorn(renderer, spent[i], shown);
             }
 
             for (int i = 0; i < game.Acting.Count; i++)
             {
-                AddAcorn(renderer, game.Acting[i]);
+                AddAcorn(renderer, game.Acting[i], shown);
             }
 
             for (int i = 0; i < game.Shots.Count; i++)
@@ -962,9 +962,9 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        private static void AddAcorn(VolumeRenderer renderer, PhysicsAcorn acorn)
+        private static void AddAcorn(VolumeRenderer renderer, PhysicsAcorn acorn, float shown)
         {
-            float alpha = acorn.Shown * (PictureTables ? SlingshotPhysicsLook.AcornShown(acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsGame.OffZ) : 1f);
+            float alpha = acorn.Shown * shown * (PictureTables ? SlingshotPhysicsLook.AcornShown(acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsGame.OffZ) : 1f);
             if (alpha > 0.01f)
             {
                 SlingshotPhysicsVolumeArt.AddAcorn(renderer, acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsLook.AcornCells * SlingshotPhysicsLook.AcornFar, acorn.Rotation, alpha);

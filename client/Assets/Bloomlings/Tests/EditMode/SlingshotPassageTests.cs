@@ -413,7 +413,7 @@ namespace Bloomlings.Client.Tests
 
                 (float old, float tables, float things) = Way.Shades(t, 0f, 2);
                 Assert.That((old, tables, things), Is.EqualTo((1f, 0f, 0f)));
-                Assert.That((Way.Left(t, t.SinkAt), Way.Left(t, t.SunkAt)), Is.EqualTo((1f, 0f)), "what the shots left lying goes with the table");
+                Assert.That((Way.Left(0f), Way.Left(t.GrassAt + 0.01f)), Is.EqualTo((1f, 0f)), "what the shots left lying is gone as the reward springs up");
                 (old, tables, things) = Way.Shades(t, t.FlipAt, 2);
                 Assert.That((old, tables, things), Is.EqualTo((0f, 1f, 0f)));
                 (old, tables, things) = Way.Shades(t, t.LoadAt(2), 2);

@@ -98,12 +98,23 @@ namespace Bloomlings.Client.Meta.MiniGames
                     }
                 }
 
+                foreach (PhysicsAcorn acorn in _spent)
+                {
+                    if (acorn.Body != null && acorn.Lain < 0 && acorn.Away * Step < AcornFallsFor)
+                    {
+                        return true;
+                    }
+                }
+
                 return false;
             }
         }
 
         /// <summary>The longest a thing off the table is waited for (seconds), and the longest once it has touched the ground.</summary>
         public const float FallsFor = 1.6f, TopplesFor = 0.8f;
+
+        /// <summary>The longest an acorn is waited for once it is past the table (seconds): down behind it, not off over the meadow.</summary>
+        public const float AcornFallsFor = 0.7f;
 
         /// <summary>A thing is off the table: it goes on, as it goes, in the ground's world.</summary>
         private void Drop(PhysicsItem item)

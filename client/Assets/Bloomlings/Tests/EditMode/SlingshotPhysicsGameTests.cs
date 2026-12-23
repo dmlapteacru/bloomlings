@@ -1774,7 +1774,7 @@ namespace Bloomlings.Client.Tests
                 }
                 else if (churn.Y - PhysicsView.FloorY < 0.5f)
                 {
-                    Assert.That(game.Falling && game.Fallen.Count == 1, Is.False, "it lies on the ground");
+                    Assert.That(game.Falling && game.Fallen.Count == 1 && game.SpentAcorns.Count == 0, Is.False, "it lies on the ground");
                 }
 
                 last = game.Falling ? game.Time : last;

@@ -23,10 +23,10 @@ namespace Bloomlings.Client.UI.Design
         public static bool OldStands(SlingshotPassageTimes times, float p) => p < times.SunkAt + SinkLate + 0.01f;
 
         /// <summary>
-        /// How much of what the last shots left lying round the tables still shows: it goes with the empty table and with its own shade, long before the game
-        /// goes on to the next one (it would vanish at a stroke with it).
+        /// How much of what the last shots left lying round the tables still shows: gone as the reward springs up, so nothing sticks up over the table's
+        /// back beside it, and nothing is left hanging when the table and the game go on.
         /// </summary>
-        public static float Left(SlingshotPassageTimes times, float p) => 1f - Smooth(Span(p, times.SinkAt + 0.04f, 0.26f));
+        public static float Left(float p) => 1f - Smooth(Span(p, 0f, WonFor));
 
         /// <summary>How far under its place next table <paramref name="table"/> still is (cells), 0 once it stands; and how far up it has come (0 to 1).</summary>
         public static (float Deep, float Up) Rise(SlingshotPassageTimes times, float p, int table, in PhysicsBoard board)
@@ -55,7 +55,7 @@ namespace Bloomlings.Client.UI.Design
                 things += Span(p, times.LoadAt(i) - 0.11f, 0.11f) * (i == 0 ? 0.5f : 0.25f);
             }
 
-            return (Left(times, p), In2(up) * (1f - things), things);
+            return (1f - Smooth(Span(p, times.SinkAt + 0.04f, 0.26f)), In2(up) * (1f - things), things);
         }
 
         /// <summary>How much of the shade the things keep from their tables there is: it comes with the first load.</summary>
