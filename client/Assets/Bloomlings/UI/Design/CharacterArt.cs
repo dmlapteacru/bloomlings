@@ -110,6 +110,13 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static string WalkerPicture(RoundMaterial material) => "2d/walker-" + char.ToLowerInvariant(material.Code) + "-happy";
 
+        /// <summary>The variants whose walkers the Shop's previews show (<see cref="ClearPreview.VariantAt"/>): a leaf, a flower and a drop.</summary>
+        public static IReadOnlyList<VariantId> CatalogWalkers { get; } = new[] { VariantId.Leaf, VariantId.Flower, VariantId.Water };
+
+        /// <summary>A walker of the Shop's previews, drawn as a level's walkers are but in its variant's colour: <c>2d/walker-leaf-happy</c>.</summary>
+        public static string WalkerPicture(VariantId variant) =>
+            "2d/walker-" + (VariantCatalog.Default.TryGet(variant, out VariantInfo info) ? CharacterIcon(info.IconId) : "leaf") + "-happy";
+
         public static string HeroSlot(Family family) => "char.hero3d." + FamilyName(family);
 
         /// <summary>A family's celebrating hero (spec 005 pictures.md A7, optional, 512 × 576): <c>3d/bloom-cheer</c>.</summary>
@@ -199,6 +206,11 @@ namespace Bloomlings.Client.UI.Design
             foreach (RoundMaterial material in RoundMaterial.All)
             {
                 names.Add(WalkerPicture(material));
+            }
+
+            foreach (VariantId variant in CatalogWalkers)
+            {
+                names.Add(WalkerPicture(variant));
             }
 
             foreach (Family family in Families)

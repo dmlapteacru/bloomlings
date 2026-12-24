@@ -462,8 +462,20 @@ namespace Bloomlings.Client.UI.Design
                         list.Pop();
                     }
 
+                    // A walker bigger than its cube (a round level's, the Shop's) has the crumbs fly out from behind it, or they would
+                    // stick to its face (the owner, 2026-12-24: the quality of the classics in rounds).
+                    float reach = Math.Max(1f, 0.95f * WalkerSize * _pop);
+                    if (reach > 1f)
+                    {
+                        Crumbs(list, tile, u, ColorOf(walk), reach);
+                    }
+
                     Body(list, spot.X, y, WalkerSize, 0f, 0f, 1f + (0.08f * chew) + (0.16f * gulp), 1f - (0.08f * chew) - (0.06f * gulp), 1f, walk.Variant);
-                    Crumbs(list, tile, u, ColorOf(walk));
+                    if (reach <= 1f)
+                    {
+                        Crumbs(list, tile, u, ColorOf(walk), 1f);
+                    }
+
                     return;
                 }
 
@@ -823,7 +835,7 @@ namespace Bloomlings.Client.UI.Design
             return Lerp(left, 0f, Smooth((u - 0.8f) / 0.07f));
         }
 
-        private static void Crumbs(FxList list, Box tile, float u, Rgba color)
+        private static void Crumbs(FxList list, Box tile, float u, Rgba color, float reach)
         {
             float[] at = { 0.32f, 0.56f, 0.8f };
             for (int b = 0; b < at.Length; b++)
@@ -838,9 +850,9 @@ namespace Bloomlings.Client.UI.Design
                 {
                     float dir = ((i - 3f) * 0.42f) + (b == 1 ? 0.3f : b == 2 ? -0.3f : 0f);
                     float vy = 0.35f + (0.3f * (((i * 7) + b) % 4) / 3f);
-                    float x = tile.CenterX + (dir * 0.7f * t);
-                    float y = tile.Bottom - (tile.Height * Bites(at[b])) + ((((i * 5) % 3) - 1f) * 0.06f) - (vy * 1.6f * t) + (1.2f * t * t);
-                    float r = 0.1f * (1f - (0.4f * t));
+                    float x = tile.CenterX + (dir * 0.7f * t * reach);
+                    float y = tile.Bottom - (tile.Height * Bites(at[b])) + ((((i * 5) % 3) - 1f) * 0.06f) - (((vy * 1.6f * t) - (1.2f * t * t)) * reach);
+                    float r = 0.1f * (1f - (0.4f * t)) * Math.Min(1.35f, reach);
                     list.PushAlpha(1f - (t * t));
                     list.PushTurn(t * 300f * (i % 2 == 0 ? 1f : -1f), x, y);
                     list.Round(Box.FromCenter(x, y, r * 2.4f, r * 2.4f), r * 0.6f, Rgba.White);

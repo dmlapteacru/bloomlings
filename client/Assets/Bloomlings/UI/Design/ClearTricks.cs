@@ -219,7 +219,6 @@ namespace Bloomlings.Client.UI.Design
             Rgba color = ColorOf(walk);
 
             // The cube: kicked up, spinning, until the blade; then it hangs whole for a blink with the cut shining across it.
-            const float Cut = 0.36f, Part = 0.50f;
             float cutTurn = side * -45f;
             if (k >= 0f && k < Part && spot.Leg == Leg.Act)
             {
@@ -308,6 +307,9 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
+        /// <summary>Ninja's blade through its cube, and its halves parting, in shares of the act (<see cref="ActTime"/>).</summary>
+        public const float Cut = 0.36f, Part = 0.50f;
+
         // The leap's arc from the crouch to the landing, through the cube at its top.
         private static (float X, float Y) LeapAt(float u, float fromX, float fromY, float toX, float toY, float airY, float w)
         {
@@ -353,10 +355,10 @@ namespace Bloomlings.Client.UI.Design
             // Where the band sits over the eyes, and how wide the figure is there (shares of its picture).
             (float at, float half) = family switch
             {
-                Family.Bloom => (0.445f, 0.405f),
-                Family.Drop => (0.515f, 0.265f),
+                Family.Bloom => (0.405f, 0.40f),
+                Family.Drop => (0.495f, 0.255f),
                 Family.Twig => (0.505f, 0.375f),
-                _ => (0.50f, 0.295f),
+                _ => (0.485f, 0.295f),
             };
             Box body = Box.FromCenter(x, y - (WalkerSize * 0.1f * (_pop > 0f ? _pop : 1f)) - hop, w, w);
             list.PushAlpha(alpha);

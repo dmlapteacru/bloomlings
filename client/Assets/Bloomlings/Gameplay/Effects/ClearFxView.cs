@@ -229,6 +229,10 @@ namespace Bloomlings.Client.Gameplay.Effects
                 {
                     figure.ShowWalker(family, known ? Rgba.FromHex(info.ColorHex) : Rgba.White);
                 }
+                else if (CatalogIcons)
+                {
+                    figure.ShowCatalogWalker(variant);
+                }
                 else
                 {
                     figure.ShowCharacter(variant);

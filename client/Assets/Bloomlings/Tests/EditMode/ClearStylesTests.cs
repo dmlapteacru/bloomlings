@@ -51,14 +51,15 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheCatalog_HasOneFreeAndSevenBoughtStyles_WithIdsAndSlots()
+        public void TheCatalog_HasOneFreeAndNineBoughtStyles_WithIdsAndSlots()
         {
             Assert.That(ClearStyles.Free, Is.EquivalentTo(new[] { ClearStyle.Munchers }));
-            Assert.That(ClearStyles.Bought.Count, Is.EqualTo(7));
+            Assert.That(ClearStyles.Bought.Count, Is.EqualTo(9));
+            Assert.That(ClearStyles.Bought, Does.Contain(ClearStyle.Ninja).And.Contain(ClearStyle.Plane), "the owner's picks of 2026-12-24");
             Assert.That(ClearStyles.Bought[ClearStyles.Bought.Count - 1], Is.EqualTo(ClearStyle.Parade), "the wide Parade card last");
             Assert.That(ClearStyles.Bought, Does.Contain(ClearStyle.Bonk), "Head Bonk, the owner's of 2026-11-04");
             Assert.That(ClearStyles.Bought[0], Is.EqualTo(ClearStyle.Blossom), "Blossom first in the Store");
-            Assert.That(ClearStyles.Drafts, Is.EqualTo(new[] { ClearStyle.Ufo, ClearStyle.Ninja, ClearStyle.Plane }), "in no shop until the owner picks them");
+            Assert.That(ClearStyles.Drafts, Is.EqualTo(new[] { ClearStyle.Ufo }), "in no shop until the owner picks it");
             Assert.That(ClearStyles.Free.Concat(ClearStyles.Bought).Concat(ClearStyles.Drafts), Is.EquivalentTo(Styles));
             foreach (ClearStyle style in Styles)
             {

@@ -282,6 +282,37 @@ namespace Bloomlings.Client.Services.Feedback
                     return Finish(s, 0.18);
                 }
 
+                case ClearSound.NinjaCut:
+                    // The blade: a thin swish falling away, and a koto string plucked under it, bent a little into its note.
+                    s = Buffer(0.4);
+                    Noise(s, 0, 0.07, 5200, 2600, 1.1, 0.006, 0.02, 0.3, 211, false);
+                    Voice(s, 0.012, f * 1.05, f, 0.012, 0.0012, P(1, 1, 0.13), P(2, 0.42, 0.07), P(3, 0.2, 0.04), P(5.02, 0.06, 0.015));
+                    return Finish(s, 0.25);
+                case ClearSound.NinjaLeap:
+                    // A kick and a leap: two short breaths, the second quicker and higher.
+                    s = Buffer(0.24);
+                    Noise(s, 0, 0.09, 500 + (50 * i), 1300 + (90 * i), 1.0, 0.03, 0.03, 0.75, 221 + i, false);
+                    Noise(s, 0.1, 0.12, 900 + (70 * i), 3000 + (150 * i), 1.0, 0.045, 0.035, 1, 231 + i, false);
+                    return Finish(s, 0.11);
+                case ClearSound.PlaneWhistle:
+                    // A soft whistled note that slides up and floats, with a breath of paper as the plane leaves the hand.
+                    s = Buffer(0.4);
+                    Voice(s, 0, f * 0.8, f, 0.035, 0.014, 7.5, 0.012, 0.2, P(1, 1, 0.14), P(2, 0.09, 0.07));
+                    Noise(s, 0, 0.12, 1700, 3400, 1.0, 0.02, 0.04, 0.16, 241, false);
+                    return Finish(s, 0.23);
+                case ClearSound.PlaneFold:
+                {
+                    // A dry sheet creased twice: a few short grains each time.
+                    s = Buffer(0.22);
+                    double[] creases = { 0, 0.018, 0.03, 0.105, 0.121, 0.136 };
+                    for (int k = 0; k < creases.Length; k++)
+                    {
+                        Noise(s, creases[k], 0.026, 3000 + (160 * i) + (220 * (k % 3)), 2300 + (120 * i), 1.3, 0.001, 0.008, 1 - (0.22 * (k % 3)), 251 + (7 * i) + k, false);
+                    }
+
+                    return Finish(s, 0.1);
+                }
+
                 default:
                 {
                     // ParadeHop: a tiny "pip", the second hop higher.

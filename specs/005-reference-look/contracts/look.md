@@ -1542,7 +1542,7 @@ over 0.03); outlines `max(1.1 px, 0.0065)`.
 
 ### 6.12 Clearing styles and their Store cards (both builds; the owner's choices of 2026-10-06, FR-038)
 
-The board's clearing is one of eight styles (`ClearStyles`; Head Bonk since 2026-11-04), drawn from one engine-free display list (`ClearLook` into
+The board's clearing is one of ten styles (`ClearStyles`; Head Bonk since 2026-11-04, Ninja and Paper Plane since 2026-12-24), drawn from one engine-free display list (`ClearLook` into
 `FxList`, in cell units with y down, the grid's top left at 0, 0): the playtest's `ClearPainter` draws it through
 `IPainter`, Unity's `ClearFxView` with pooled Bloomling figures and images (a turn is clockwise on screen, Unity
 turns by its negative; the SDF circles and rounded boxes are drawn ×`ShapeRaster.Margin`). Each item has its kind
@@ -1558,6 +1558,16 @@ the held cube as the board's own cube picture placed as in its cell. *Removed by
 choice in Settings (`settings.walkers`, Classic, Creatures, Heroes of 2026-11-04), the Creatures and Heroes walkers, their
 Trails and Munchers' "in hands" and aside acts, the walker mocks of 2026-11-03 and 2026-11-04 and their preview tools; Classic
 is the only walker.
+
+*Ninja and Paper Plane (the owner, 2026-12-24: of three shown, "ninja and the plane are fine, we add them"; the third, UFO, stays
+a draft in `ClearStyles.Drafts`, in no shop and on no level; preview frame 846):* `ClearLook.Trick` (`ClearTricks.cs`) plays the whole
+trip on a clock in acts (`ActTime`: 0 at the cube, 1 at the act's end, on past it, so a plane still flies while its walker goes home);
+everything is as big as the walker. Their lingers: Ninja 1.05 s, Paper Plane 1.35 s (UFO 1.25 s). In the Shop's box an act goes
+toward the middle and stays inside. *Ninja:* the walker in a red headband (`fx.ninja.band`), at its cube with a sword across its
+back, kicks the cube up, leaps through it with three after-images, the blade's flash (`fx.slash`) at `ClearLook.Cut` 0.36, the
+cube hangs whole until `Part` 0.50, then its halves (`fx.slice`, a lighter cut face) slide apart and fall. *Paper Plane:* the
+walker jumps the cube flat (0.13–0.17), the sheet flips up (0.29), two folds (0.38, 0.47; `fx.fold`), a wind-up and the throw
+(0.60), then the plane (`fx.plane*`) loops the loop with a dashed trail and is off.
 
 Timing (`ClearStyles`): every trip takes `TripSeconds(n) = 1.1 n / WalkSpeedUp + 1.4 / ActSpeedUp` s for a tile `n`
 cells from its arch: `WalkSpeedUp` = 10, Colony Flow's ants' walk of about 9 cells a second (the owner's video of
@@ -1577,6 +1587,9 @@ divided by `WalkSpeedUp`, the fixed seconds by `ActSpeedUp`:
 | Pushers | `fx.clear.pushers` | 0.45n | 0.4 | 0.65n | 1 | it steps behind the tile and pushes it home, the tile tumbling a quarter turn a cell, then hopping from the arch into the slot |
 | Fireworks | `fx.clear.fireworks` | 1.1n | 0.5 | 0 | 0.9 | the tile swells white and pops in a white flash; its sparkles (white and the variant's color) fly in arcs to the slot |
 | Confetti Parade | `fx.clear.parade` | 1.1n | 1.4 | 0 | 0 | smaller walkers; the tile squashes and stretches and pops into confetti (the variant's color, `fx.confetti_pink`, `garden.glow`, white) and a ring, the confetti falling over 1 s |
+| Head Bonk | `fx.clear.bonk` | 0.5n | 1.3 | 0.6n | 0.1 | the held cube tossed and bonked on its head, above |
+| Ninja | `fx.clear.ninja` | 0.5n | 1.3 | 0.6n | 0.1 | the cube kicked up and cut in two in a leap, above |
+| Paper Plane | `fx.clear.plane` | 0.5n | 1.3 | 0.6n | 0.1 | the cube folded into a plane that loops the loop, above |
 
 While a style holds a walker's tile (`ClearLook.Holds`: its Act to its clear) the host leaves the tile off the board,
 so its ground shows; the rules' clear stays at the trip's end (the outcome never depends on the look). A tile landing
@@ -1729,6 +1742,8 @@ route cells to `ClearSounds.Crossed` for the timeline time since the last frame.
 | Pushers | `PushKnock`: the tile landing on each cell on its way home (0.8 of each step back) | `PushPlonk`: a low marimba over a thump | click 1.00 |
 | Fireworks | `FireworkFizz`: the swell (the act's start); `FireworkBang`: a soft "pomf" (the last leg's start) | `FireworkSparkle`: two bell pings an octave apart | click 0.90 |
 | Confetti Parade | `ParadeHop` ×2: the hops (0.275 and 0.55 of the act) | `ParadeBoing`: a spring rising into its note, with a crackle | tick 0.80, then click 0.85 after 40 ms |
+| Ninja (2026-12-24) | `NinjaLeap`: a kick's and a leap's two quick breaths (0.10 of the act) | `NinjaCut`: the blade's thin swish into a plucked koto string on its note | click 0.95 |
+| Paper Plane (2026-12-24) | `PlaneFold`: a dry sheet creased twice (0.29 of the act) | `PlaneWhistle`: a soft whistled note sliding up, over a rustle | tick 0.85 |
 
 | Piece | Recipe |
 |---|---|

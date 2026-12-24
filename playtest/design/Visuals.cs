@@ -76,6 +76,23 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
+        /// A walker of the Shop's previews (the owner, 2026-12-24: the level's real classics): drawn as the level's are, in its
+        /// variant's colour (<see cref="CharacterArt.WalkerPicture(VariantId)"/>); without that picture, the variant's character.
+        /// </summary>
+        public static void CatalogWalker(IPainter p, Box box, VariantId variant)
+        {
+            string name = CharacterArt.WalkerPicture(variant);
+            if (!p.HasSprite(name))
+            {
+                Character(p, box, variant, CharacterMood.Happy);
+                return;
+            }
+
+            p.Mark(CharacterArt.WalkerSlot);
+            p.Sprite(name, box);
+        }
+
+        /// <summary>
         /// A walking Bloomling of a round level and of the Store's clearing previews (spec 006 FR-048): the 2D character of
         /// <paramref name="family"/>'s hero (its leaf, flower, drop or log, flat 2D as every in-level picture) washed with
         /// <paramref name="tint"/>, the material's colour, at <see cref="WalkerTint"/>. Without the picture it is the family

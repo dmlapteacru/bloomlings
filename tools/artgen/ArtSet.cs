@@ -10,15 +10,28 @@ namespace Bloomlings.ArtGen
     /// <summary>Renders any picture of the set by its name (<see cref="CharacterArt"/>) to PNG bytes.</summary>
     public static class ArtSet
     {
+        /// <summary>The cube's colour a walker picture is drawn for, or null for any other picture.</summary>
+        public static string? WalkerColor(string name) =>
+            RoundMaterial.All.FirstOrDefault(m => CharacterArt.WalkerPicture(m) == name)?.ColorHex
+            ?? CharacterArt.CatalogWalkers.Where(v => CharacterArt.WalkerPicture(v) == name).Select(v => VariantCatalog.Default.Get(v).ColorHex).FirstOrDefault();
+
         public static byte[] Render(string name)
         {
+            foreach (VariantId variant in CharacterArt.CatalogWalkers.Where(v => CharacterArt.WalkerPicture(v) == name))
+            {
+                // a walker of the Shop's previews in its variant's colour: 2d/walker-leaf-happy
+                VariantInfo info = VariantCatalog.Default.Get(variant);
+                using SKBitmap shop = Characters2D.Walker(info.IconId, Rgba.FromHex(info.ColorHex));
+                return Png.Encode(shop);
+            }
+
             if (name.StartsWith("2d/walker-", StringComparison.Ordinal))
             {
                 // a round walker in its cube's colour: 2d/walker-{code}-happy
                 char code = char.ToUpperInvariant(name["2d/walker-".Length]);
                 RoundMaterial material = RoundMaterial.All.First(m => m.Code == code);
                 string icon = VariantCatalog.Default.Get(RoundLook.WalkerVariant(material.Family)).IconId;
-                using SKBitmap walker = Characters2D.Render(icon, Characters2D.WalkerBody(RoundLook.ColorOf(material)), CharacterMood.Happy);
+                using SKBitmap walker = Characters2D.Walker(icon, RoundLook.ColorOf(material));
                 return Png.Encode(walker);
             }
 

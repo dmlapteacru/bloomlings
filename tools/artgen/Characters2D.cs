@@ -15,18 +15,40 @@ namespace Bloomlings.ArtGen
     {
         private const float Outline = 3.4f;
 
+        // A walker's outline (half of it shows round the body): 1.4 pixels at the 58 a walker has on most levels, where 3.4 left 0.9.
+        private const float SmallOutline = 6f;
+
         /// <summary>
         /// A round walker's body colour for a cube colour (the owner, 2026-10-31: the walkers are the cubes' colour): the cube's
         /// own, lifted a little when it is so dark that the face would not read (the hue stays).
         /// </summary>
         public static Rgba WalkerBody(Rgba cube)
         {
-            float luma = ((0.2126f * cube.R) + (0.7152f * cube.G) + (0.0722f * cube.B)) / 255f;
-            return luma < 0.32f ? cube.Lighten(0.32f - luma) : cube;
+            float luma = Luma(cube);
+            if (luma >= DarkBody)
+            {
+                return cube;
+            }
+
+            // Every channel by the same factor (the hue and the saturation stay), then the rest with white.
+            float top = Math.Max(cube.R, Math.Max(cube.G, cube.B)), factor = Math.Min(DarkBody / Math.Max(0.02f, luma), 235f / Math.Max(1f, top));
+            factor = 1f + ((factor - 1f) * 0.6f);
+            var lifted = new Rgba((byte)Math.Min(255f, cube.R * factor), (byte)Math.Min(255f, cube.G * factor), (byte)Math.Min(255f, cube.B * factor));
+            return lifted.Lighten(Math.Max(0f, DarkBody - Luma(lifted)) * 0.5f);
         }
 
-        /// <summary>Renders the character <paramref name="icon"/> with <paramref name="body"/> as its body colour.</summary>
-        public static SKBitmap Render(string icon, Rgba body, CharacterMood mood) => Render(icon, new Look(body, mood), mood);
+        /// <summary>
+        /// A walker as the board shows it (the owner, 2026-12-24: "can we improve the quality of these classics in rounds a
+        /// little?"): the same happy character in <paramref name="cube"/>'s colour, drawn for the 40 to 60 pixels it has there. The
+        /// outline is nearly twice as wide and darker, the eyes and the smile half as big again, the body deep and glossy instead of
+        /// milky, a dark one with a light patch under its face.
+        /// </summary>
+        public static SKBitmap Walker(string icon, Rgba cube) => Render(icon, new Look(WalkerBody(cube), CharacterMood.Happy, small: true), CharacterMood.Happy);
+
+        // A body darker than this is lifted, or the face would not read on it.
+        private const float DarkBody = 0.3f;
+
+        private static float Luma(Rgba c) => ((0.2126f * c.R) + (0.7152f * c.G) + (0.0722f * c.B)) / 255f;
 
         /// <summary>Renders one character picture (<see cref="CharacterArt.Size2D"/> square, transparent background).</summary>
         public static SKBitmap Render(VariantInfo variant, CharacterMood mood) => Render(variant.IconId, new Look(variant, mood), mood);
@@ -42,7 +64,15 @@ namespace Bloomlings.ArtGen
             canvas.Scale((size - (2f * margin)) / 100f);
             Draw(canvas, icon, look);
             (float fx, float fy) = CharacterArt.FaceDesign2D(icon);
-            Face(canvas, fx, fy, mood);
+            if (look.Small)
+            {
+                SmallFace(canvas, fx, fy, look);
+            }
+            else
+            {
+                Face(canvas, fx, fy, mood);
+            }
+
             canvas.Flush();
             return bitmap;
         }
@@ -140,13 +170,14 @@ namespace Bloomlings.ArtGen
 
                 case "acorn":
                 {
-                    Rgba cap = k.Tone(k.Raw.Mix(Palette.CapBrown, 0.55f));
+                    // a walker's cap is its cube's colour too, only darker: half its body is cap, and a brown one hid the colour
+                    Rgba cap = k.Small ? k.Raw.Mix(Palette.CapBrown, 0.34f).Darken(0.14f) : k.Tone(k.Raw.Mix(Palette.CapBrown, 0.55f));
                     // Wider and rounder since the owner's note of 2026-10-31 ("narrow and drawn out"): the nut 62 wide, the cap 76.
                     Body(c, k, Path("M19,50 C19,80 34,94 50,94 C66,94 81,80 81,50 Z"));
                     Shine(c, 31, 64, 5, 10, -15);
                     Stroke(c, Path("M50,26 C52,17 56,12 60,9"), cap.Darken(0.3f), 4.4f);
                     using SKPath capPath = Path("M12,53 C12,33 29,24 50,24 C71,24 88,33 88,53 C70,60 30,60 12,53 Z");
-                    Fill(c, capPath, cap, cap.Darken(0.4f), Outline);
+                    Fill(c, capPath, cap, cap.Darken(0.4f), k.Small ? SmallOutline : Outline);
                     Hatch(c, Path("M14,51 C14,35 30,27 50,27 C70,27 86,35 86,51 C68,57 32,57 14,51 Z"), cap.Darken(0.3f).WithAlpha(0.55f));
                     Shine(c, 34, 34, 7.5f, 3.8f, -10, 0.35f);
                     break;
@@ -255,11 +286,79 @@ namespace Bloomlings.ArtGen
             Stroke(c, mouth, Palette.Ink, 2.2f);
         }
 
+        // A walker's face at 40 to 60 pixels: eyes of 5 by 6 pixels instead of 3 by 4, a smile two pixels thick.
+        private static void SmallFace(SKCanvas c, float cx, float cy, Look k)
+        {
+            float dark = Math.Max(0f, Math.Min(1f, (0.62f - Luma(k.Base)) / 0.32f));
+            if (dark > 0f)
+            {
+                using var glow = new SKPaint { IsAntialias = true };
+                Rgba light = k.Base.Lighten(0.55f);
+                using var shader = SKShader.CreateRadialGradient(new SKPoint(cx, cy + 2f), 25f, new[] { Sk(light.WithAlpha(0.85f * dark)), Sk(light.WithAlpha(0.6f * dark)), Sk(light.WithAlpha(0f)) },
+                    new[] { 0f, 0.6f, 1f }, SKShaderTileMode.Clamp, SKMatrix.CreateScale(1f, 0.72f, cx, cy + 2f));
+                glow.Shader = shader;
+                c.DrawOval(cx, cy + 2f, 25f, 18f, glow);
+            }
+
+            foreach (float side in new[] { -1f, 1f })
+            {
+                Oval(c, cx + (side * 19.5f), cy + 7.5f, 5.8f, 3.7f, 0, Palette.Blush.WithAlpha(0.6f));
+                float x = cx + (side * 10.5f);
+                Oval(c, x, cy, 4.9f, 6.3f, 0, Palette.Ink);
+                Oval(c, x + 1.5f, cy - 2.3f, 2.1f, 2.1f, 0, Rgba.White);
+            }
+
+            var mouth = new SKPath();
+            mouth.MoveTo(cx - 5.2f, cy + 8.2f);
+            mouth.QuadTo(cx, cy + 14.2f, cx + 5.2f, cy + 8.2f);
+            Stroke(c, mouth, Palette.Ink, 3.1f);
+        }
+
+        // A walker's body: a dark outline a pixel and a half wide, a saturated body lit from the upper left, its foot in shade with
+        // the ground's light on its edge, and one sharp gloss (the shapes' own Shine).
+        private static void SmallBody(SKCanvas c, Look k, SKPath path)
+        {
+            using (var line = Paint(k.Line))
+            {
+                line.Style = SKPaintStyle.Stroke;
+                line.StrokeWidth = SmallOutline;
+                line.StrokeJoin = SKStrokeJoin.Round;
+                c.DrawPath(path, line);
+            }
+
+            SKRect b = path.Bounds;
+            SKMatrix local = SKMatrix.CreateScale(b.Width, b.Height).PostConcat(SKMatrix.CreateTranslation(b.Left, b.Top));
+            var colors = new[] { Sk(k.Base.Lighten(0.3f)), Sk(k.Base.Lighten(0.06f)), Sk(k.Base), Sk(k.Base.Darken(0.2f)) };
+            using (var shader = SKShader.CreateRadialGradient(new SKPoint(0.36f, 0.3f), 0.86f, colors, new[] { 0f, 0.38f, 0.62f, 1f }, SKShaderTileMode.Clamp, local))
+            using (var fill = new SKPaint { IsAntialias = true, Shader = shader, Style = SKPaintStyle.Fill })
+            {
+                c.DrawPath(path, fill);
+            }
+
+            c.Save();
+            c.ClipPath(path, SKClipOperation.Intersect, true);
+            var rim = new[] { Sk(k.Base.Lighten(0.45f).WithAlpha(0f)), Sk(k.Base.Lighten(0.45f).WithAlpha(0f)), Sk(k.Base.Lighten(0.45f).WithAlpha(0.6f)) };
+            using (var shader = SKShader.CreateRadialGradient(new SKPoint(0.44f, 0.4f), 0.62f, rim, new[] { 0f, 0.86f, 1f }, SKShaderTileMode.Clamp, local))
+            using (var light = new SKPaint { IsAntialias = true, Shader = shader })
+            {
+                c.ClipRect(new SKRect(b.Left, b.Top + (b.Height * 0.55f), b.Right, b.Bottom + 2f));
+                c.DrawPath(path, light);
+            }
+
+            c.Restore();
+        }
+
         // ---- Drawing helpers (design units) ----
 
         /// <summary>The body: its outline, then the radial gradient of the look (center 38%/30% of its bounds, radius 78%).</summary>
         private static void Body(SKCanvas c, Look k, SKPath path)
         {
+            if (k.Small)
+            {
+                SmallBody(c, k, path);
+                return;
+            }
+
             using (var line = Paint(k.Line))
             {
                 line.Style = SKPaintStyle.Stroke;
@@ -414,15 +513,19 @@ namespace Bloomlings.ArtGen
             {
             }
 
-            public Look(Rgba raw, CharacterMood mood)
+            public Look(Rgba raw, CharacterMood mood, bool small = false)
             {
+                Small = small;
                 Mood = mood;
                 Raw = raw;
                 Base = Tone(Raw);
-                Line = Base.Darken(0.38f);
+                Line = Base.Darken(small ? 0.52f : 0.38f);
             }
 
             public CharacterMood Mood { get; }
+
+            /// <summary>Drawn for a level's walkers, a few dozen pixels big (<see cref="Walker"/>).</summary>
+            public bool Small { get; }
 
             /// <summary>The happy body color.</summary>
             public Rgba Raw { get; }

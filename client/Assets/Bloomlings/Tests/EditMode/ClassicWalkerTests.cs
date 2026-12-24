@@ -13,7 +13,7 @@ namespace Bloomlings.Client.Tests
     /// </summary>
     public class ClassicWalkerTests
     {
-        // The styles that play with their cube in the air, over the other walkers: Head Bonk and the three drafts of 2026-12-24.
+        // The styles that play with their cube in the air, over the other walkers: Head Bonk and the three of 2026-12-24 (Ninja, Paper Plane and the draft UFO).
         private static readonly ClearStyle[] Aloft = { ClearStyle.Bonk, ClearStyle.Ufo, ClearStyle.Ninja, ClearStyle.Plane };
 
         [TearDown]
@@ -49,10 +49,10 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheDrafts_PlayWithTheirCubeOverTheOtherWalkers_AndLeaveNothingBehind()
+        public void UfoNinjaAndPlane_PlayWithTheirCubeOverTheOtherWalkers_AndLeaveNothingBehind()
         {
             var points = new List<(float X, float Y)> { (0.5f, 6.5f), (1.5f, 6.5f), (2.5f, 6.5f), (3.5f, 6.5f) };
-            foreach (ClearStyle style in ClearStyles.Drafts)
+            foreach (ClearStyle style in Aloft.Where(ClearLook.IsTrick))
             {
                 ClearStyles.Use(style);
                 ClearWalk walk = ClearWalk.Live(points, 0, RoundLook.WalkerVariant(Family.Sprig), 0f, 0.4f, 0.5f, 0.9f, null, 40f);

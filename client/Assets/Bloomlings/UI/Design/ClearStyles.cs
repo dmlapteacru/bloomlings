@@ -36,10 +36,10 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A little flying saucer lifts the tile into itself in its beam, and nearly the Bloomling too (a draft of 2026-12-24).</summary>
         Ufo,
 
-        /// <summary>The Bloomling in a headband kicks the tile up and cuts it in two in one leap (a draft of 2026-12-24).</summary>
+        /// <summary>The Bloomling in a headband kicks the tile up and cuts it in two in one leap (bought; the owner's pick of 2026-12-24).</summary>
         Ninja,
 
-        /// <summary>The Bloomling folds the tile into a paper plane, which loops the loop and flies off (a draft of 2026-12-24).</summary>
+        /// <summary>The Bloomling folds the tile into a paper plane, which loops the loop and flies off (bought; the owner's pick of 2026-12-24).</summary>
         Plane,
     }
 
@@ -256,14 +256,15 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static IReadOnlyList<ClearStyle> Bought { get; } = new[]
         {
-            ClearStyle.Blossom, ClearStyle.Fireflies, ClearStyle.Bubbles, ClearStyle.Pushers, ClearStyle.Fireworks, ClearStyle.Bonk, ClearStyle.Parade,
+            ClearStyle.Blossom, ClearStyle.Fireflies, ClearStyle.Bubbles, ClearStyle.Pushers, ClearStyle.Fireworks, ClearStyle.Bonk,
+            ClearStyle.Ninja, ClearStyle.Plane, ClearStyle.Parade,
         };
 
         /// <summary>
-        /// Drawn and playable for a review, in no shop and on no level until the owner picks them (the owner's word of 2026-12-24:
-        /// "come up with three more animations and show them"): UFO, Ninja and Paper Plane.
+        /// Drawn and playable for a review, in no shop and on no level until the owner picks it (of the three shown on 2026-12-24
+        /// the owner took Ninja and Paper Plane): UFO.
         /// </summary>
-        public static IReadOnlyList<ClearStyle> Drafts { get; } = new[] { ClearStyle.Ufo, ClearStyle.Ninja, ClearStyle.Plane };
+        public static IReadOnlyList<ClearStyle> Drafts { get; } = new[] { ClearStyle.Ufo };
 
         public static bool IsFree(ClearStyle style) => style == Default;
 

@@ -1496,11 +1496,11 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.StoreTab == 1, "a tap on the Animations tab shows the clearing styles");
                 Run(app, p, 6f);
                 Expect(p.Slots.Contains("ui.card.clearing") && p.Slots.Contains("fx.clear.fireflies"), "the cards' live previews");
-                Expect(new[] { "leaf", "flower", "drop" }.All(icon => p.Slots.Contains(CharacterArt.Slot2D(icon))) && !p.Slots.Any(slot => slot.StartsWith("char.hero", StringComparison.Ordinal)),
+                Expect(p.Slots.Contains(CharacterArt.WalkerSlot) && CharacterArt.CatalogWalkers.All(v => p.DrawnSprites.Contains(CharacterArt.WalkerPicture(v))) && !p.Slots.Any(slot => slot.StartsWith("char.hero", StringComparison.Ordinal)),
                     "their walkers are the level's classic characters, not the 3D heroes (the owner's word of 2026-12-24)");
             });
 
-            yield return new Fixture(48, "store-animations-bonk", "Extra: the Store's Animations scrolled to the Head Bonk (the owner's paid style of 2026-11-04) and the Parade", (p, data) =>
+            yield return new Fixture(48, "store-animations-bonk", "Extra: the Store's Animations scrolled to its end: Head Bonk (the owner's paid style of 2026-11-04), Ninja and Paper Plane (the owner's picks of 2026-12-24) and the Parade", (p, data) =>
             {
                 DesignApp app = Progressed(App(data), content, 44);
                 app.Meta.Economy.Grant(12000, null);
@@ -1516,6 +1516,9 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 2.4f);
                 Expect(p.Slots.Contains("fx.clear.bonk"), "the Head Bonk card's live preview");
                 Expect(Shows(p, PlaytestText.T("clearing.bonk")), "its name on its card");
+                Expect(new[] { ClearStyle.Ninja, ClearStyle.Plane }.All(s => p.Slots.Contains(ClearLook.SlotOf(s)) && Shows(p, PlaytestText.T("clearing." + ClearStyles.Id(s).Substring(6))) && app.Meta.Clearing.PriceOf(s) == 3500),
+                    "Ninja and Paper Plane at the standard price");
+                Expect(!p.Slots.Contains("fx.clear.ufo"), "a draft is in no shop");
             });
 
             yield return new Fixture(43, "store-animations-locked", "Extra: the Store's Animations before Level 40, the previews bright under their padlocks (spec 005 FR-038)", (p, data) =>

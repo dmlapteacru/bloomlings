@@ -84,7 +84,8 @@ namespace Bloomlings.Client.Tests
             IReadOnlyList<string> all = CharacterArt.AllPictures(VariantCatalog.Default.All);
             // Wood shows the acorn's character since the owner removed the log (2026-10-31)
             // plus the round walkers in their materials' colours (2026-10-31; 24 since the owner's palette of 2026-11-01)
-            Assert.That(all.Count, Is.EqualTo(((VariantCatalog.Default.Count - 1) * 4) + Bloomlings.Core.Rounds.RoundMaterial.All.Count + (4 * 2) + 1));
+            Assert.That(all.Count, Is.EqualTo(((VariantCatalog.Default.Count - 1) * 4) + Bloomlings.Core.Rounds.RoundMaterial.All.Count + CharacterArt.CatalogWalkers.Count + (4 * 2) + 1));
+            Assert.That(all, Does.Contain("2d/walker-leaf-happy").And.Contain("2d/walker-flower-happy").And.Contain("2d/walker-drop-happy"), "the Shop's walkers (2026-12-24)");
             Assert.That(all, Does.Contain("2d/walker-c-happy"), "Жемчуг's walker");
             Assert.That(all.Any(n => n.StartsWith("2d/log-", System.StringComparison.Ordinal)), Is.False, "no log");
             Assert.That(CharacterArt.Picture2D(VariantCatalog.Default.Get(VariantId.Wood).IconId, CharacterMood.Happy), Is.EqualTo("2d/acorn-happy"));
@@ -96,6 +97,20 @@ namespace Bloomlings.Client.Tests
             foreach (string name in all)
             {
                 Assert.That(AssetSlots.Find(CharacterArt.SlotOf(name))?.Kind, Is.EqualTo(PlaceholderKind.Generated), name);
+            }
+        }
+
+        [Test]
+        public void EveryWalker_IsDrawnInTodaysPalette()
+        {
+            // The palette of 2026-12-22 left the walkers in the old colours until 2026-12-24: artgen writes the colour each was drawn for.
+            string manifest = File.ReadAllText(Path.Combine(Application.dataPath, "Bloomlings", "Art", "Characters", "Resources", "Characters", "manifest.json"));
+            foreach (Bloomlings.Core.Rounds.RoundMaterial material in Bloomlings.Core.Rounds.RoundMaterial.All)
+            {
+                string name = CharacterArt.WalkerPicture(material) + ".png";
+                int at = manifest.IndexOf("\"" + name + "\"", System.StringComparison.Ordinal), end = at < 0 ? -1 : manifest.IndexOf('}', at);
+                Assert.That(at, Is.GreaterThan(0), name);
+                Assert.That(manifest.Substring(at, end - at), Does.Contain("\"color\": \"" + material.ColorHex + "\""), name + " was drawn for another colour: run tools/artgen build --only 2d");
             }
         }
 
