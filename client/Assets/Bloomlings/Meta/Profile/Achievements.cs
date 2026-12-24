@@ -48,7 +48,8 @@ namespace Bloomlings.Client.Meta.Profile
 
         /// <summary>
         /// The pictures of the round levels won, each by its code with the level it was won on. A code is counted by its key, so
-        /// a picture is one whatever number stands beside it (<see cref="CollectionEntry"/> keeps the retired levels' pictures).
+        /// a picture is one whatever number stands beside it, and a level counts one picture (<see cref="PictureLevels"/>;
+        /// <see cref="CollectionEntry"/> keeps the retired levels' pictures).
         /// </summary>
         public const string PictureGroup = FactPrefix + "picture_explorer";
 
@@ -100,26 +101,21 @@ namespace Bloomlings.Client.Meta.Profile
 
         public static IReadOnlyList<AchievementState> Of(PlayerSave save)
         {
-            var pictures = new HashSet<string>(StringComparer.Ordinal);
-            foreach (CollectionEntry entry in save.Collection) pictures.Add(entry.PictureId);
-            pictures.UnionWith(Facts(save, PictureGroup).Keys);
             var states = new List<AchievementState>(All.Count);
-            foreach (AchievementDef def in All)
-            {
-                long value = def.Kind switch
-                {
-                    AchievementKind.LevelsWon => Math.Min(1, save.Progression.HighestCompletedLevel),
-                    AchievementKind.Pictures => pictures.Count,
-                    AchievementKind.DailyChallenges => Count(save, DailyCounter),
-                    AchievementKind.Prestige => Math.Min(save.Progression.HighestCompletedLevel, def.Tiers[0]),
-                    AchievementKind.Theme => SumGroup(save, ThemePrefix + ThemeOf[def.Id]),
-                    AchievementKind.HeroPicture => HeroCollected(save, def.Id) ? 1 : 0,
-                    _ => SumGroup(save, FactPrefix + def.Id),
-                };
-                states.Add(new AchievementState(def, value));
-            }
+            foreach (AchievementDef def in All) states.Add(new AchievementState(def, ValueOf(save, def)));
             return states;
         }
+
+        private static long ValueOf(PlayerSave save, AchievementDef def) => def.Kind switch
+        {
+            AchievementKind.LevelsWon => Math.Min(1, save.Progression.HighestCompletedLevel),
+            AchievementKind.Pictures => PictureLevels(save).Count,
+            AchievementKind.DailyChallenges => Count(save, DailyCounter),
+            AchievementKind.Prestige => Math.Min(save.Progression.HighestCompletedLevel, def.Tiers[0]),
+            AchievementKind.Theme => SumGroup(save, ThemePrefix + ThemeOf[def.Id]),
+            AchievementKind.HeroPicture => HeroCollected(save, def.Id) ? 1 : 0,
+            _ => SumGroup(save, FactPrefix + def.Id),
+        };
 
         /// <summary>
         /// The level whose win reached <paramref name="state"/>'s last step, read from the facts themselves (each knows its
@@ -167,11 +163,11 @@ namespace Bloomlings.Client.Meta.Profile
             return 0;
         }
 
+        /// <summary>Whether the first step is reached. Only this line is counted: a worn badge asks on every frame of Home.</summary>
         public static bool Unlocked(PlayerSave save, string id)
         {
-            foreach (AchievementState state in Of(save))
-                if (state.Def.Id == id) return state.Tier > 0;
-            return false;
+            AchievementDef? def = ById(id);
+            return def != null && ValueOf(save, def) >= def.Tiers[0];
         }
 
         public static long Count(PlayerSave save, string counter) =>
@@ -198,17 +194,30 @@ namespace Bloomlings.Client.Meta.Profile
         private static SortedDictionary<string, long> Facts(PlayerSave save, string group) =>
             save.Stats.Groups.TryGetValue(group, out SortedDictionary<string, long>? facts) ? facts : NoFacts;
 
-        /// <summary>Every picture won and the first level it was won on: the Collection's and the round levels'.</summary>
+        /// <summary>
+        /// Every picture won and the first level it was won on: the Collection's and the round levels'. A level gives one
+        /// picture, so a round level's code counts only where nothing else stands at its level: not beside the Collection's
+        /// picture of the retired level, nor beside another code (new content redrew the level, and it was won again or on
+        /// another phone).
+        /// </summary>
         private static Dictionary<string, int> PictureLevels(PlayerSave save)
         {
-            var levels = new Dictionary<string, int>(StringComparer.Ordinal);
+            SortedDictionary<string, long> rounds = Facts(save, PictureGroup);
+            var levels = new Dictionary<string, int>(save.Collection.Count + rounds.Count, StringComparer.Ordinal);
+            var told = new HashSet<int>(save.Collection.Count + rounds.Count);
             void Won(string picture, int level)
             {
                 if (!levels.TryGetValue(picture, out int first) || level < first) levels[picture] = level;
             }
 
-            foreach (CollectionEntry entry in save.Collection) Won(entry.PictureId, entry.LevelNumber);
-            foreach (KeyValuePair<string, long> fact in Facts(save, PictureGroup)) Won(fact.Key, (int)fact.Value);
+            foreach (CollectionEntry entry in save.Collection)
+            {
+                Won(entry.PictureId, entry.LevelNumber);
+                told.Add(entry.LevelNumber);
+            }
+
+            foreach (KeyValuePair<string, long> fact in rounds)
+                if (told.Add((int)fact.Value)) Won(fact.Key, (int)fact.Value);
             return levels;
         }
     }

@@ -36,7 +36,8 @@ f54bb0ae6. Preview: frames 860–876, `--memory-motion`.
    With fewer the closest goals fill the row, never the next step of one that stands there new. A new one is an achievement that reached
    a step (first, second, third) the player has not seen.
 5. Opening the Achievements page clears its plaque: the "!" and the new ones go. In their place stand the three unfinished achievements
-   closest to their next step, pale and smaller, under "Next goals"; only ones that today's levels can move.
+   closest to their next step, pale and smaller, under "Next goals"; only ones that today's levels can move. Once every
+   level is won the last three earned stand there instead.
 6. On the page the new ones come first with their ribbon and green "Done!" for that visit. An earned medal is in full colour with the
    check, one not earned is pale with the padlock; "9/27" counts the checks. A tap still wears a medal.
 7. Opening the memories' page clears its plaque's "!"; a photo's own NEW goes when that photo is opened. The "!" on Home's avatar

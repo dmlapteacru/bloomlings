@@ -210,6 +210,7 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 Expect(app.Back() && app.Screen == Design.Screen.Home, "home again");
+                SetFacts(app, ("better_together", 8));
                 NewAwards(app);
                 RunTo(app, p, 0.6f);
                 Tap(p, AvatarOnHome(p));
@@ -335,6 +336,19 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = MemoryApp(content, data);
                 SetFacts(app, ("natural_talent", 10), ("lotus_mind", 1), ("breathing_room", 10), ("tough_bloom", 10), ("key_keeper", 5));
+
+                // Every level won: no goal is left, the latest earned ones stand on the plaque.
+                var seen = new SortedDictionary<string, long>(app.Meta.Save.Stats.Groups[AchievementNews.SeenGroup], StringComparer.Ordinal);
+                int won = app.Meta.Save.Progression.HighestCompletedLevel;
+                app.Meta.Save.Progression.HighestCompletedLevel = app.LastLevel;
+                AchievementNews.MarkSeen(app.Meta.Save);
+                app.OpenProfile();
+                Run(app, p, 1.4f);
+                Expect(app.Memory.Fresh.Count == 0 && app.Memory.Goals.Count == 0 && app.Memory.Shelf.Count == 3 && p.Texts.Count(t => t.Text == PlaytestText.T("profile.done")) == 3 && !Shows(p, PlaytestText.T("profile.next_goals")), "the last three earned");
+                app.Meta.Save.Progression.HighestCompletedLevel = won;
+                app.Meta.Save.Stats.Groups[AchievementNews.SeenGroup] = seen;
+                app.Back();
+                Run(app, p, 0.3f);
                 app.OpenProfile();
                 Run(app, p, 1.4f);
                 Expect(app.Memory.Memories.Count == 0 && !app.Memory.MemoryNews && app.Memory.Fresh.Count == 5 && Shows(p, PlaytestText.F("profile.more_new", 2)), "three new ones and +2");

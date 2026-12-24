@@ -102,7 +102,7 @@ namespace Bloomlings.Playtest.Design
         private static void Awards(IPainter p, PlaqueRegions r, MemoryLaneHost m, float now)
         {
             float since = m.SwapAt < 0f ? 10f : now - m.SwapAt;
-            bool swapping = since < MemoryLaneLook.SwapAt + MemoryLaneLook.SwapSeconds && m.Before.Count > 0 && m.Fresh.Count == 0;
+            bool swapping = since < MemoryLaneLook.SwapAt + MemoryLaneLook.SwapSeconds && m.Before.Count > 0 && m.Fresh.Count == 0 && m.Goals.Count > 0;
             bool goals = m.Fresh.Count == 0 && m.Goals.Count > 0;
             if (goals)
             {
@@ -112,7 +112,7 @@ namespace Bloomlings.Playtest.Design
                 p.PopAlpha();
             }
 
-            float letters = Letters(p, r, m, m.Fresh.Count > 0 || swapping), pale = Letters(p, r, m, false);
+            float letters = swapping ? Letters(p, r, false, m.Before, m.BeforeFill) : goals ? Letters(p, r, true, m.Goals) : Letters(p, r, false, m.Fresh, m.Fill, m.Shelf), pale = swapping ? Letters(p, r, true, m.Goals) : letters;
             for (int i = 0; i < 3; i++)
             {
                 if (swapping)
@@ -135,6 +135,11 @@ namespace Bloomlings.Playtest.Design
                 else if (i < m.Fresh.Count)
                 {
                     New(p, r, m.Fresh[i], i, now, 1f, letters, ribbon: true);
+                }
+                else if (i - m.Fresh.Count < m.Shelf.Count)
+                {
+                    // Every level won: the last earned ones, in colour, nothing glowing.
+                    New(p, r, m.Shelf[i - m.Fresh.Count], i, now, 1f, letters, ribbon: false, glow: false);
                 }
                 else
                 {
@@ -159,25 +164,24 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The three names in one size of letters: the share of their line that lets the longest fit.</summary>
-        private static float Letters(IPainter p, PlaqueRegions r, MemoryLaneHost m, bool fresh)
+        private static float Letters(IPainter p, PlaqueRegions r, bool goals, params IReadOnlyList<AchievementState>[] lists)
         {
             const float share = 0.82f;
             float widest = 1f;
-            for (int i = 0; i < 3; i++)
+            int place = 0;
+            foreach (IReadOnlyList<AchievementState> list in lists)
             {
-                MedalPlace place = MemoryLaneLook.Medal(r, i, !fresh);
-                IReadOnlyList<AchievementState> news = m.Fresh.Count > 0 ? m.Fresh : m.Before, goals = !fresh ? m.Goals : m.Fresh.Count > 0 ? m.Fill : m.BeforeFill;
-                AchievementState? state = fresh && i < news.Count ? news[i] : i - (fresh ? news.Count : 0) is int g && g >= 0 && g < goals.Count ? goals[g] : null;
-                if (state != null)
+                for (int i = 0; i < list.Count && place < 3; i++, place++)
                 {
-                    widest = Math.Max(widest, p.MeasureText(PlaytestText.T(state.Value.Def.NameKey), MemoryLaneLook.Letters, place.Name.Height * share / p.U(MemoryLaneLook.Letters.Size)) / (place.Name.Width * 0.90f));
+                    Box line = MemoryLaneLook.Medal(r, place, goals).Name;
+                    widest = Math.Max(widest, p.MeasureText(PlaytestText.T(list[i].Def.NameKey), MemoryLaneLook.Letters, line.Height * share / p.U(MemoryLaneLook.Letters.Size)) / (line.Width * 0.90f));
                 }
             }
 
             return share / widest;
         }
 
-        private static void New(IPainter p, PlaqueRegions r, AchievementState state, int index, float now, float scale, float letters, bool ribbon)
+        private static void New(IPainter p, PlaqueRegions r, AchievementState state, int index, float now, float scale, float letters, bool ribbon, bool glow = true)
         {
             if (scale < 0.02f)
             {
@@ -188,7 +192,7 @@ namespace Bloomlings.Playtest.Design
             p.PushTransform(0f, 0f, scale, place.Art.CenterX, place.Art.CenterY);
             // A warm light breathing behind a new one.
             float breath = 0.5f + (0.5f * (float)Math.Sin((now * 2.6f) + (index * 0.8f)));
-            for (int g = 4; g >= 1; g--)
+            for (int g = glow ? 4 : 0; g >= 1; g--)
             {
                 p.FillCircle(place.Art.CenterX, place.Art.CenterY, place.Art.Width * (0.34f + (0.05f * g)), C.ProfileGlow.WithAlpha(0.13f + (0.05f * breath)));
             }

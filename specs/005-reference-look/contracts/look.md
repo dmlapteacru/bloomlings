@@ -2051,6 +2051,7 @@ kit's `MemoryLaneLook`, `MemoryCatalog` and `UiRaster.PhotoShadow`, the playtest
   achievements 53.5 % of the height, their parts smaller only under 0.47 W. The whole plaque is the tap.
 - **New achievements**: up to three medals in a warm breathing light under the album's red ribbon, a green "Done!"; more are counted in
   a red "+N" on the third. **Next goals**: 0.88 of the size, 62 % opaque, soft brown names in one size, the light pill filled.
+  With every level won there is no goal: the last three earned stand there in color.
 - **After a visit** to their page the seen ones (and the goals beside them) shrink and the next goals pop in, one place after another
   over 1.0 s, never all empty.
 - **Achievements' page**: the count and its bar on a slab, cards three to a row; earned in full color with the green check, others at

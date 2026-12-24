@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 using Bloomlings.Client.Services.Save;
 using Bloomlings.Content.Rounds;
@@ -10,7 +11,8 @@ namespace Bloomlings.Client.Meta.Profile
     /// Fills in the achievements of the wins made before they were recorded (<see cref="RoundAchievements.Backfill"/>) without
     /// holding the game: the pack of 250 levels takes 0.1 to 0.3 s to read on a desktop and longer on a phone, so it is read on
     /// a background task (<see cref="Start"/>) and its facts are written into the save on the UI thread, by the frame that finds
-    /// them ready (<see cref="Tick"/>). Missing or broken content fills in nothing and is asked again at the next launch.
+    /// them ready (<see cref="Tick"/>). Missing or broken content fills in nothing and is asked again at the next launch; so is
+    /// what a full phone could not save.
     /// Engine-free.
     /// </summary>
     public sealed class RoundPastWins
@@ -78,7 +80,15 @@ namespace Bloomlings.Client.Meta.Profile
                 return false;
             }
 
-            _persist();
+            try
+            {
+                _persist();
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            {
+                // Nobody tapped anything: a phone that cannot write now must still open the game. The facts are in the save in
+                // memory and go out with its next write; without one, the next launch fills them in again.
+            }
 
             // The progress may have moved on meanwhile (a tester's jump).
             Start();

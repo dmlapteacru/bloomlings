@@ -191,6 +191,22 @@ namespace Bloomlings.Client.Tests
             Assert.That(goals.Any(g => g.Complete), Is.False);
         }
 
+        [Test]
+        public void TheNextGoals_AreFewerWhenFewerAreLeft_AndNoneOnceTheLastLevelIsWon()
+        {
+            PlayerSave save = NewSave(LastLevel - 1);
+            foreach (AchievementDef def in Achievements.All.Where(a => a.Kind == AchievementKind.WinFact)) Fact(save, def.Id, 250);
+            for (int n = 1; n <= 100; n++) save.Stats.Increment(Achievements.PictureGroup, "P" + n.ToString("0000"), n);
+            Assert.That(Ids(AchievementNews.NextGoals(save, LastLevel)), Is.EqualTo("garden_master"));
+
+            PlayerSave last = NewSave(LastLevel);
+            Fact(last, "key_keeper", 85);
+            Fact(last, "tough_bloom", 29);
+            Assert.That(AchievementNews.NextGoals(last, LastLevel), Is.Empty, "no level is left to move them");
+            Assert.That(Ids(AchievementNews.NextGoals(last, LastLevel + 50)), Is.EqualTo("key_keeper tough_bloom natural_talent"), "the next levels do again");
+            Assert.That(AchievementNews.NextGoals(NewSave(999), LastLevel), Is.Empty, "a tester's jump past them");
+        }
+
         // ---- The page ----
 
         [Test]

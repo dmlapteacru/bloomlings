@@ -207,6 +207,9 @@ namespace Bloomlings.Playtest
 
         public void Persist() => _saves.Save();
 
+        /// <summary>Goes up with every write of the save: what is read from it need not be read again before it does.</summary>
+        public long SaveVersion => _saves.WriteVersion;
+
         /// <summary>
         /// Writes the save where a failing write must never stop the game (it runs inside a frame or at the launch): on a full disk what
         /// was changed stays in memory and goes with the next save. False when it was not written.

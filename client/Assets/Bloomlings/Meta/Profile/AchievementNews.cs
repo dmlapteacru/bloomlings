@@ -68,15 +68,23 @@ namespace Bloomlings.Client.Meta.Profile
 
         /// <summary>
         /// The unfinished achievements with the largest share of their next step done (the count and the goal the page shows), only
-        /// those today's levels can move (<see cref="RoundAchievements.Moves"/>); equal shares keep the catalog's order.
+        /// those today's levels can move (<see cref="RoundAchievements.Moves"/>); equal shares keep the catalog's order. Fewer than
+        /// <paramref name="count"/> when fewer are left, and none once the last level is won: nothing moves until new levels come.
         /// </summary>
         /// <param name="lastLevel">The last level the build carries.</param>
-        public static IReadOnlyList<AchievementState> NextGoals(PlayerSave save, int lastLevel, int count = 3) =>
-            Achievements.Of(save)
+        public static IReadOnlyList<AchievementState> NextGoals(PlayerSave save, int lastLevel, int count = 3)
+        {
+            if (save.Progression.HighestCompletedLevel >= lastLevel)
+            {
+                return Array.Empty<AchievementState>();
+            }
+
+            return Achievements.Of(save)
                 .Where(state => !state.Complete && RoundAchievements.Moves(state.Def, lastLevel))
                 .OrderByDescending(state => (double)state.Shown / state.Goal)
                 .Take(Math.Max(0, count))
                 .ToList();
+        }
 
         /// <summary>How many achievements reached at least their first step (the page's "9/27").</summary>
         public static int Earned(PlayerSave save) => Achievements.Of(save).Count(state => state.Tier > 0);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Meta.Profile;
 using Bloomlings.Client.Services.Feedback;
+using Bloomlings.Client.Services.Save;
 using Bloomlings.Client.UI.Design;
 using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
@@ -27,7 +28,7 @@ namespace Bloomlings.Playtest.Design
     public sealed class MemoryLaneHost
     {
         private readonly DesignApp _app;
-        private float _refreshedAt = -10f;
+        private long _readVersion = -1;
         private float _quietSince = -1f;
 
         public MemoryLaneHost(DesignApp app)
@@ -48,6 +49,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The closest goals beside fewer than three new ones: never the next step of one that stands there new.</summary>
         public IReadOnlyList<AchievementState> Fill { get; private set; } = Array.Empty<AchievementState>();
 
+        /// <summary>With every level won and no goal left to show: the latest earned ones that are not new, standing in the free places.</summary>
+        public IReadOnlyList<AchievementState> Shelf { get; private set; } = Array.Empty<AchievementState>();
+
         public int Earned { get; private set; }
 
         /// <summary>The kept memories, the last collected first.</summary>
@@ -62,11 +66,11 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Whether Home's avatar wears the "!": something new on either plaque, but not before the photo has landed there.</summary>
         public bool News => (Fresh.Count > 0 || MemoryNews) && (Flying == null || FlightTime >= MemoryLaneLook.MarkAt);
 
-        /// <summary>Reads the save again (a page opened, a win, a chest collected; every second on Home).</summary>
+        /// <summary>Reads the save again (a page opened, a win, a chest collected; on Home after every write of it).</summary>
         public void Refresh()
         {
             var save = _app.Meta.Save;
-            _refreshedAt = _app.Now;
+            _readVersion = _app.Meta.SaveVersion;
             Fresh = AchievementNews.Fresh(save);
             Goals = AchievementNews.NextGoals(save, _app.LastLevel);
             var fill = new List<AchievementState>();
@@ -85,6 +89,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             Fill = fill;
+            Shelf = Goals.Count > 0 || Fresh.Count >= 3 ? Array.Empty<AchievementState>() : Latest(save, 3 - Fresh.Count);
             Earned = AchievementNews.Earned(save);
             var memories = new List<(MemoryDef, EventMemory)>();
             NewIndex = -1;
@@ -101,6 +106,33 @@ namespace Bloomlings.Playtest.Design
             NewIndex = Math.Max(0, NewIndex);
             Memories = memories;
             MemoryNews = EventMemories.HasNews(save, MemoryCatalog.Ids);
+        }
+
+        /// <summary>The last <paramref name="count"/> achievements earned that are not new.</summary>
+        private IReadOnlyList<AchievementState> Latest(PlayerSave save, int count)
+        {
+            var earned = new HashSet<string>(StringComparer.Ordinal);
+            foreach (AchievementState state in Achievements.Of(save))
+            {
+                if (state.Tier > 0)
+                {
+                    earned.Add(state.Def.Id);
+                }
+            }
+
+            foreach (AchievementState state in Fresh)
+            {
+                earned.Remove(state.Def.Id);
+            }
+
+            IReadOnlyList<AchievementState> page = AchievementNews.InPageOrder(save, earned);
+            var last = new List<AchievementState>();
+            for (int i = 0; i < Math.Min(count, earned.Count); i++)
+            {
+                last.Add(page[i]);
+            }
+
+            return last;
         }
 
         /// <summary>The memories of events finished before the profile kept them (<see cref="EventMemories.Find"/>), found when a profile is loaded.</summary>
@@ -370,7 +402,8 @@ namespace Bloomlings.Playtest.Design
                 Flying = null;
             }
 
-            if (_app.Screen == Screen.Home && _app.Now - _refreshedAt >= 1f)
+            // Whatever makes something new is saved with it, so an idle Home counts nothing again.
+            if (_app.Screen == Screen.Home && _app.Meta.SaveVersion != _readVersion)
             {
                 Refresh();
             }
