@@ -13,6 +13,7 @@ levels kept (3.9). The free ones: 3.2. `reads.json` holds every read; a picture'
 | our own | 51 | 79 | 76 | 206 |
 | third-party characters and memes (no level without the owner's word on the rights, `pictures.mjs rights`; so far P0465 alone has it) | 47 | 46 | 37 | 130 |
 
-**The sample.** `svg/P####.svg`: nine of the worst redrawn by `../BRIEF.md` in today's palette (two new blind readers: 1.8 before, 4.6 after).
-To convert: `../draw.py` with `../pal4.json` as `pal.json` and the free pictures as `all.json` (`set` main, `n` the code's number).
-Not approved by the owner yet, not in `content/rounds/pictures/`.
+**The redraws (`volume/`, drafts until the owner approves the sheets).** The first sample, nine frontal icons, the owner called "so-so, flat"; the
+second was approved as the style («Стиль подходит», 2026-12-24): `volume/vox.py` builds a subject of solids, lights it from the upper left, turns it to
+the viewer and lays it out in cells with the palette's tones, then the cells are retouched by hand (`volume/STYLE.md`, `ex/approved.png`). Each picture is
+`volume/pics/P####.py` (its script) and `.json` (its rows). All 155 of our own that need it are being drawn so. Nothing is in `content/rounds/pictures/` yet.
