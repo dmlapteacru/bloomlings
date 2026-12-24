@@ -39,10 +39,10 @@ How to read the columns:
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
 | Cosmetics | 11 | 15 | 26 |
-| Visual effects | 12 | 6 | 18 |
+| Visual effects | 21 | 9 | 30 |
 | Typography | 3 | 0 | 3 |
 | Audio | 13 | 3 | 16 |
-| **All** | **342** | **407** | **749** |
+| **All** | **351** | **410** | **761** |
 
 ## Brand
 
@@ -110,7 +110,7 @@ the fallback when a picture is missing.
 | `char.hero3d.cheer.bloom` | 3D hero celebrating: Bloom (the owner's picture, spec 005 pictures.md A7) | 15, 16 | Win; milestone (the level's main family) | arms up, eyes closed with joy | Large | no | Later | none while the animated hero's frames exist (`char.hero3d.motion.bloom` celebrates instead); without them `3d/bloom-cheer.png`, and the group picture `3d/group.png` without both (not in the game yet) |
 | `char.hero3d.cheer.drop` | 3D hero celebrating: Drop (the owner's picture, spec 005 pictures.md A7) | 15, 16 | Win; milestone (the level's main family) | arms up, eyes closed with joy | Large | no | Later | none while the animated hero's frames exist (`char.hero3d.motion.drop` celebrates instead); without them `3d/drop-cheer.png`, and the group picture `3d/group.png` without both (not in the game yet) |
 | `char.hero3d.cheer.twig` | 3D hero celebrating: Twig (the owner's picture, spec 005 pictures.md A7) | 15, 16 | Win; milestone (the level's main family) | arms up, eyes closed with joy | Large | no | Later | none while the animated hero's frames exist (`char.hero3d.motion.twig` celebrates instead); without them `3d/twig-cheer.png`, and the group picture `3d/group.png` without both (not in the game yet) |
-| `char.v.walker` | Round walker: its family's character drawn in its cube's colour (24, one a material; the owner, 2026-10-31 and 2026-11-01) | 7, 8, 9 | Round levels: the walkers | happy | Small | yes | Launch | `2d/walker-{code}-happy.png` (tools/artgen) |
+| `char.v.walker` | Round walker: its family's character drawn in its cube's colour for the 40 to 60 pixels it has on a level (24, one a material, and the Shop's leaf, flower and drop; the owner, 2026-10-31, 2026-11-01 and 2026-12-24) | 7, 8, 9, 42 | Round levels: the walkers; the Store's previews | happy | Small | yes | Launch | `2d/walker-{code}-happy.png` (tools/artgen) |
 | `char.hero3d.motion.sprig` | 3D hero in motion: Sprig (the owner's animated hero as pre-rendered flat frames, 24/s; spec 005 FR-028) | 2, 3, 15, 16 | Home (around the lotus fountain, a tap makes it react); win and milestone (the level's main family) | idle loop (4 s, breathing and sway); reaction (2 s, from and back to the idle's first pose, cross-fading when tapped mid-loop); outfit layers | Large | no | Launch | `HeroMotion/sprig-idle-NN.png` and `sprig-react-NN.png` (tools/heroanim), decoded when first drawn; while they are missing, the still hero `3d/sprig.png` (Home) or `3d/sprig-cheer.png` (win) |
 | `char.hero3d.motion.bloom` | 3D hero in motion: Bloom (the owner's animated hero as pre-rendered flat frames, 24/s; spec 005 FR-028) | 2, 3, 15, 16 | Home (around the lotus fountain, a tap makes it react); win and milestone (the level's main family) | idle loop (4 s, breathing and sway); reaction (2 s, from and back to the idle's first pose, cross-fading when tapped mid-loop); outfit layers | Large | no | Launch | `HeroMotion/bloom-idle-NN.png` and `bloom-react-NN.png` (tools/heroanim), decoded when first drawn; while they are missing, the still hero `3d/bloom.png` (Home) or `3d/bloom-cheer.png` (win) |
 | `char.hero3d.motion.drop` | 3D hero in motion: Drop (the owner's animated hero as pre-rendered flat frames, 24/s; spec 005 FR-028) | 2, 3, 15, 16 | Home (around the lotus fountain, a tap makes it react); win and milestone (the level's main family) | idle loop (4 s, breathing and sway); reaction (2 s, from and back to the idle's first pose, cross-fading when tapped mid-loop); outfit layers | Large | no | Launch | `HeroMotion/drop-idle-NN.png` and `drop-react-NN.png` (tools/heroanim), decoded when first drawn; while they are missing, the still hero `3d/drop.png` (Home) or `3d/drop-cheer.png` (win) |
@@ -856,6 +856,18 @@ size and inputs give the same pixels. Painted 9-slice art may replace them (spec
 | `fx.clear.fireworks` | Clearing style Fireworks (bought) | 7, 17 | Board (when chosen); the Store's preview | walk; the tile swells white; it pops; four sparkles arc to the slot | Medium | yes | Later | a white flash and a ring of dots, then sparkles (fx.sparkle) with a colored glow on arcs to the slot |
 | `fx.clear.parade` | Clearing style Confetti Parade (bought) | 7, 17 | Board (when chosen); the Store's preview | small walkers with a dot trail; two hops on the tile; squash and stretch; a pop into confetti and a ring | Medium | yes | Later | ten rotating confetti strips (gold, the variant color, pink) with a white edge and a white ring |
 | `fx.clear.bonk` | Clearing style Head Bonk (bought; the owner's of 2026-11-04) | 7, 17 | Board (when chosen); the Store's preview | walk; the tile jumps into its hands (over its head) and grows; a toss, spinning; it bonks on its head and shatters; stars circle; home | Medium | yes | Later | the held tile as the board's own cube, six spinning shards falling, three gold sparkle stars circling the head, the walker squashed by the knock |
+| `fx.clear.ufo` | Clearing style UFO (a draft of 2026-12-24) | 846 | The review film | walk; a saucer swoops in; its beam lifts the tile inside and nearly the walker; the walker plops down; the saucer zips off | Medium | yes | Later | a violet saucer under a glass dome with a green pilot, five blinking lamps in the variant's color, a pale yellow cone of light with rising rings |
+| `fx.clear.ninja` | Clearing style Ninja (bought; the owner's pick of 2026-12-24) | 48 | Board (when chosen); the Store's preview | run; kick the tile up; leap through it with a flash; it hangs whole for a blink; the halves slide apart and fall; home | Medium | yes | Later | the walker in a red headband with streaming tails and a sword on its back, three fading after-images, a white crescent, two halves with a lighter cut face, drops of the color |
+| `fx.clear.plane` | Clearing style Paper Plane (bought; the owner's pick of 2026-12-24) | 48 | Board (when chosen); the Store's preview | walk; jump the tile flat; the sheet flips up; two folds; a wind-up and a throw; a loop with a dashed trail; home | Medium | yes | Later | a sheet, a folded sheet and a paper plane in lighter and darker shades of the variant's color with a dark outline, white dashes behind it |
+| `fx.beam` | The saucer's beam | 846 | Clearing style UFO | opening; closing | Medium | no | Launch | shape `fx.beam` |
+| `fx.slash` | The blade's flash | 48 | Clearing style Ninja | flash | Medium | no | Launch | shape `fx.slash` |
+| `fx.slice` | Half a cube | 48 | Clearing style Ninja | falling | Medium | no | Launch | shape `fx.slice` |
+| `fx.fold` | The folded sheet | 48 | Clearing style Paper Plane | folding | Medium | no | Launch | shape `fx.fold` |
+| `fx.fold_flaps` | The folded sheet's flaps | 48 | Clearing style Paper Plane | folding | Medium | no | Launch | shape `fx.fold_flaps` |
+| `fx.plane` | The paper plane's outline | 48 | Clearing style Paper Plane | held; flying | Medium | no | Launch | shape `fx.plane` |
+| `fx.plane_far` | The paper plane's far wing | 48 | Clearing style Paper Plane | held; flying | Medium | no | Launch | shape `fx.plane_far` |
+| `fx.plane_keel` | The paper plane's keel | 48 | Clearing style Paper Plane | held; flying | Medium | no | Launch | shape `fx.plane_keel` |
+| `fx.plane_near` | The paper plane's near wing | 48 | Clearing style Paper Plane | held; flying | Medium | no | Launch | shape `fx.plane_near` |
 
 ## Typography
 
