@@ -1,4 +1,4 @@
-# Paused on 2026-12-24 at 23:08 (Chisinau) at the owner's word; to go on at 12:30
+# Paused on 2026-12-24 at 23:08 (Chisinau) at the owner's word; to go on at 00:30 on 2026-12-25 (Chisinau)
 
 - State: 82 of the 146 drawn (`../pics/`), plus the nine samples. Batch 1 (sets 00-09): all drawn, all read by the critic, three sets corrected, seven sets'
   corrections cut off. Batch 2 (sets 10-22): most drawn, critics begun. Sets 23-36 not begun. The critics' lists are in `results-so-far.json`.
