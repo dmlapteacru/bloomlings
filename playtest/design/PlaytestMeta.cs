@@ -14,6 +14,7 @@ using Bloomlings.Client.Services.Config;
 using Bloomlings.Client.Services.Economy;
 using Bloomlings.Client.Services.Economy.Online;
 using Bloomlings.Client.Services.Save;
+using Bloomlings.Content.Rounds;
 using Bloomlings.Core.Definitions;
 using Bloomlings.Core.Progression;
 
@@ -33,7 +34,8 @@ namespace Bloomlings.Playtest
     /// <item><description>the Collection (switched off in the menu since spec 007, still recording wins);</description></item>
     /// <item><description>the Scene Album (spec 007);</description></item>
     /// <item><description>the profile decorations (frames and badges; the 3D Wardrobe was removed on 2026-12-09);</description></item>
-    /// <item><description>the profile (avatars, name, joining day).</description></item>
+    /// <item><description>the profile (avatars, name, joining day);</description></item>
+    /// <item><description>the achievements of the round levels, with the wins made before they were recorded.</description></item>
     /// </list>
     /// The playtest only calls them; their rules live in <c>client/</c>.
     /// </summary>
@@ -41,6 +43,8 @@ namespace Bloomlings.Playtest
     {
         private readonly SaveService _saves;
         private readonly GuestWinArchive _guestWins;
+        private IReadOnlyList<AchievementState> _news = Array.Empty<AchievementState>();
+        private long _newsVersion = -1;
 
         public PlaytestMeta(string dataFolder)
             : this(dataFolder, new SystemClock())
@@ -55,7 +59,8 @@ namespace Bloomlings.Playtest
         /// The album's scenes; null: the game's (<see cref="AlbumCatalog"/>). The preview passes an event's scenes (frames
         /// 320+) to show them in the album's look.
         /// </param>
-        public PlaytestMeta(string dataFolder, IClock clock, IAuthoritativeEconomy? authority = null, Func<string, int?>? albumLevels = null, AlbumCatalog? albumCatalog = null)
+        /// <param name="rounds">The build's round levels, whose data tells the achievements of past wins; null: none are filled in.</param>
+        public PlaytestMeta(string dataFolder, IClock clock, IAuthoritativeEconomy? authority = null, Func<string, int?>? albumLevels = null, AlbumCatalog? albumCatalog = null, IRoundLevelSource? rounds = null)
         {
             _saves = new SaveService(Path.Combine(dataFolder, SaveService.FolderName), clock);
             Save = _saves.Load();
@@ -85,6 +90,11 @@ namespace Bloomlings.Playtest
             Progression.LevelCompleted += level => Milestones.OnLevelCompleted(level);
             Progression.Initialize();
             NewUnlocks.Clear();
+
+            // What the player had reached is no news; what the past wins add is.
+            AchievementNews.Seed(Save);
+            PastWins = new RoundPastWins(Save, rounds, _saves.Save);
+            PastWins.Start();
         }
 
         /// <summary>The cosmetic catalog the Unity client ships (embedded from <c>Meta/Wardrobe/Resources</c>).</summary>
@@ -123,6 +133,33 @@ namespace Bloomlings.Playtest
         /// <summary>Events' rewards credited once under their keys (Rooftop Romance's grand chest).</summary>
         public EventRewards Events { get; }
 
+        /// <summary>The achievements of the wins made before they were recorded, read aside; the host ticks it every frame.</summary>
+        public RoundPastWins PastWins { get; }
+
+        /// <summary>
+        /// The achievements that reached a step the player has not seen (<see cref="AchievementNews.Fresh"/>), worked out again
+        /// only after a save, so a page may ask every frame: whatever moves them is saved with them.
+        /// </summary>
+        public IReadOnlyList<AchievementState> NewAchievements
+        {
+            get
+            {
+                if (_newsVersion != _saves.WriteVersion)
+                {
+                    _newsVersion = _saves.WriteVersion;
+                    _news = AchievementNews.Fresh(Save);
+                }
+
+                return _news;
+            }
+        }
+
+        /// <summary>The player looked at the achievements' page: none of them is new any more.</summary>
+        public void MarkAchievementsSeen()
+        {
+            if (AchievementNews.MarkSeen(Save)) _saves.Save();
+        }
+
         /// <summary>Unlocks reached by the last win (the Home and win card mention them).</summary>
         public List<UnlockEntry> NewUnlocks { get; } = new List<UnlockEntry>();
 
@@ -130,8 +167,9 @@ namespace Bloomlings.Playtest
 
         /// <summary>Records a win of the current level and pays it; null when the level was not the current one.</summary>
         /// <param name="definition">The level played: its finished picture joins the Collection (FR-065).</param>
+        /// <param name="round">What a round level's win tells the achievements; they are saved with the win.</param>
         public WinPayout? CompleteLevel(int level, DifficultyClass difficulty, int boostersUsed, LevelDefinition? definition = null,
-            BasePicture? picture = null, AchievementAttempt? achievements = null, string? evidenceJson = null)
+            BasePicture? picture = null, AchievementAttempt? achievements = null, string? evidenceJson = null, RoundWinFacts? round = null)
         {
             NewUnlocks.Clear();
             if (level != Progression.CurrentLevel) return null;
@@ -145,6 +183,8 @@ namespace Bloomlings.Playtest
             using var saveBatch = _saves.Batch();
             if (definition != null && picture != null && achievements != null)
                 achievements.RecordWin(Save, level, definition, picture, boostersUsed);
+            if (round != null)
+                RoundAchievements.Record(Save, round);
             if (!Progression.CompleteLevel(level))
             {
                 return null;
@@ -167,12 +207,16 @@ namespace Bloomlings.Playtest
 
         public void Persist() => _saves.Save();
 
-        /// <summary>Tester control: completes levels up to <paramref name="highestCompleted"/>, with their unlocks and rewards.</summary>
+        /// <summary>
+        /// Tester control: completes levels up to <paramref name="highestCompleted"/>, with their unlocks and rewards. For the
+        /// achievements they are past wins, filled in from the levels' data.
+        /// </summary>
         public void SkipTo(int highestCompleted)
         {
             if (Authority != null) return;
             NewUnlocks.Clear();
             Progression.FastForward(highestCompleted);
+            PastWins.Start();
         }
 
         /// <summary>
@@ -214,7 +258,7 @@ namespace Bloomlings.Playtest
         }
 
         /// <summary>Tester control: deletes the save and starts a brand-new profile (Level 1, nothing unlocked).</summary>
-        public static PlaytestMeta ResetProfile(string dataFolder, Func<string, int?>? albumLevels = null, AlbumCatalog? albumCatalog = null)
+        public static PlaytestMeta ResetProfile(string dataFolder, Func<string, int?>? albumLevels = null, AlbumCatalog? albumCatalog = null, IRoundLevelSource? rounds = null)
         {
             string folder = Path.Combine(dataFolder, SaveService.FolderName);
             if (File.Exists(Path.Combine(folder, SaveService.AuthoritySealName)))
@@ -226,7 +270,7 @@ namespace Bloomlings.Playtest
                 Directory.Delete(folder, recursive: true);
             }
 
-            return new PlaytestMeta(dataFolder, new SystemClock(), null, albumLevels, albumCatalog);
+            return new PlaytestMeta(dataFolder, new SystemClock(), null, albumLevels, albumCatalog, rounds);
         }
 
         private static AlbumCatalog LoadAlbum()

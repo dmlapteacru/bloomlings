@@ -354,6 +354,16 @@ Check(reloaded.CurrentLevel == 3 && reloaded.Progression.IsUnlocked("system.albu
 var fresh = PlaytestMeta.ResetProfile(temp);
 Check(fresh.CurrentLevel == 1 && fresh.Economy.Petals == 0, "reset starts over");
 Directory.Delete(temp, true);
+
+// A round level's win and the wins before it, through the same profile (the achievements' facts).
+IEnumerable<string> roundAchievements = Bloomlings.Playtest.Check.RoundAchievementChecks.Run(Root, out string achievementSummary);
+foreach (string failure in roundAchievements)
+{
+    failures++;
+    Console.WriteLine("FAIL round achievements: " + failure);
+}
+
+Console.WriteLine("round achievements: " + achievementSummary);
 Console.WriteLine(failures == 0 && metaOk ? "ALL OK" : "FAILURES");
 return failures == 0 && metaOk ? 0 : 1;
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Bloomlings.Client.Services.Save;
 using Bloomlings.Core.Progression;
 
@@ -35,7 +36,8 @@ namespace Bloomlings.Client.Meta.Profile
 
     /// <summary>
     /// The game's badge catalog. Level facts are stored per level, so replaying a win and merging offline saves cannot
-    /// double-count it. Old saves can reconstruct first win, collection, daily and prestige; mastery begins with this build.
+    /// double-count it. Old saves can reconstruct first win, collection, daily and prestige; a round level's win adds its facts
+    /// through <see cref="RoundAchievements"/>, which also fills in the wins made before that.
     /// </summary>
     public static class Achievements
     {
@@ -43,6 +45,12 @@ namespace Bloomlings.Client.Meta.Profile
         public const string LevelsCounter = "levelsWon";
         public const string FactPrefix = "achievement.";
         public const string ThemePrefix = "achievement.theme.";
+
+        /// <summary>
+        /// The pictures of the round levels won, each by its code with the level it was won on. A code is counted by its key, so
+        /// a picture is one whatever number stands beside it (<see cref="CollectionEntry"/> keeps the retired levels' pictures).
+        /// </summary>
+        public const string PictureGroup = FactPrefix + "picture_explorer";
 
         private static AchievementDef Def(string id, AchievementKind kind, params long[] tiers) =>
             new AchievementDef(id, kind, "profile.achievement." + id, tiers);
@@ -94,6 +102,7 @@ namespace Bloomlings.Client.Meta.Profile
         {
             var pictures = new HashSet<string>(StringComparer.Ordinal);
             foreach (CollectionEntry entry in save.Collection) pictures.Add(entry.PictureId);
+            pictures.UnionWith(Facts(save, PictureGroup).Keys);
             var states = new List<AchievementState>(All.Count);
             foreach (AchievementDef def in All)
             {
@@ -110,6 +119,52 @@ namespace Bloomlings.Client.Meta.Profile
                 states.Add(new AchievementState(def, value));
             }
             return states;
+        }
+
+        /// <summary>
+        /// The level whose win reached <paramref name="state"/>'s last step, read from the facts themselves (each knows its
+        /// level); 0 when no step is reached or nothing tells the level (the Daily Challenge's wins are only counted).
+        /// </summary>
+        public static int ReachedAt(PlayerSave save, AchievementState state)
+        {
+            if (state.Tier == 0) return 0;
+            AchievementDef def = state.Def;
+            long goal = def.Tiers[state.Tier - 1];
+            var facts = new List<(int Level, long Amount)>();
+            switch (def.Kind)
+            {
+                case AchievementKind.LevelsWon:
+                case AchievementKind.Prestige:
+                    return (int)goal;
+                case AchievementKind.HeroPicture:
+                    foreach (HeroMilestone hero in HeroMilestones.All)
+                        if (hero.PictureId == def.Id) return hero.Level;
+                    return 0;
+                case AchievementKind.DailyChallenges:
+                    return 0;
+                case AchievementKind.Pictures:
+                    foreach (int level in PictureLevels(save).Values) facts.Add((level, 1));
+                    break;
+                case AchievementKind.Theme:
+                    Dictionary<string, int> levels = PictureLevels(save);
+                    foreach (KeyValuePair<string, long> fact in Facts(save, ThemePrefix + ThemeOf[def.Id]))
+                        facts.Add((levels.TryGetValue(fact.Key, out int won) ? won : 0, fact.Value));
+                    break;
+                default:
+                    foreach (KeyValuePair<string, long> fact in Facts(save, FactPrefix + def.Id))
+                        facts.Add((int.TryParse(fact.Key, NumberStyles.None, CultureInfo.InvariantCulture, out int at) ? at : 0, fact.Value));
+                    break;
+            }
+
+            facts.Sort((a, b) => a.Level.CompareTo(b.Level));
+            long sum = 0;
+            foreach ((int level, long amount) in facts)
+            {
+                sum += amount;
+                if (sum >= goal) return level;
+            }
+
+            return 0;
         }
 
         public static bool Unlocked(PlayerSave save, string id)
@@ -133,10 +188,28 @@ namespace Bloomlings.Client.Meta.Profile
 
         private static long SumGroup(PlayerSave save, string group)
         {
-            if (!save.Stats.Groups.TryGetValue(group, out SortedDictionary<string, long>? facts)) return 0;
             long sum = 0;
-            foreach (long value in facts.Values) sum += value;
+            foreach (KeyValuePair<string, long> fact in Facts(save, group)) sum += fact.Value;
             return sum;
+        }
+
+        private static readonly SortedDictionary<string, long> NoFacts = new SortedDictionary<string, long>(StringComparer.Ordinal);
+
+        private static SortedDictionary<string, long> Facts(PlayerSave save, string group) =>
+            save.Stats.Groups.TryGetValue(group, out SortedDictionary<string, long>? facts) ? facts : NoFacts;
+
+        /// <summary>Every picture won and the first level it was won on: the Collection's and the round levels'.</summary>
+        private static Dictionary<string, int> PictureLevels(PlayerSave save)
+        {
+            var levels = new Dictionary<string, int>(StringComparer.Ordinal);
+            void Won(string picture, int level)
+            {
+                if (!levels.TryGetValue(picture, out int first) || level < first) levels[picture] = level;
+            }
+
+            foreach (CollectionEntry entry in save.Collection) Won(entry.PictureId, entry.LevelNumber);
+            foreach (KeyValuePair<string, long> fact in Facts(save, PictureGroup)) Won(fact.Key, (int)fact.Value);
+            return levels;
         }
     }
 }

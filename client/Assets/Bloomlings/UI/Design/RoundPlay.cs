@@ -61,6 +61,15 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How many booster commands this attempt used.</summary>
         public int BoostersUsed { get; private set; }
 
+        /// <summary>
+        /// The most places taken at once in this attempt. Only a command can take one, so it is read right after each: a place a
+        /// pod leaves within the same frame still counted.
+        /// </summary>
+        public int PeakPlaces { get; private set; }
+
+        /// <summary>The latches this attempt has opened with their keys.</summary>
+        public int LatchesOpened => Level.Latches.Count - Timeline.State.LatchedLeft;
+
         /// <summary>Auto (FR-011, FR-044): every column is empty and no bridge is left to choose; the rest shows at ×2.</summary>
         public bool Auto => Timeline.Tail;
 
@@ -128,6 +137,7 @@ namespace Bloomlings.Client.UI.Design
                     BoostersUsed++;
                 }
 
+                PeakPlaces = Math.Max(PeakPlaces, Timeline.State.Slots.Length - Timeline.State.FreeSlots);
                 _fresh.AddRange(result.Events);
                 Animator.Observe(result.Events, IdleUs);
                 Animator.Sync(Timeline);
@@ -146,6 +156,7 @@ namespace Bloomlings.Client.UI.Design
             _inputs.Clear();
             _fresh.Clear();
             BoostersUsed = 0;
+            PeakPlaces = 0;
             Animator.Reset(Timeline, clock);
         }
     }
