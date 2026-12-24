@@ -27,51 +27,85 @@ s.add(T(at(ball(.4),.1,2.15,0)),Mat('ER',share=(.3,.7),line='E'))
 # --- painted in cells after the model: the case a turned disc with its side at the right, the cone tilted along the needle ---
 from set01 import P,finish
 import numpy as np
-p=P(38,38);X,Y=p.X,p.Y
-cx,cy,rx,ry=12.4,24.6,10.9,11.8
-face=p.ell(cx,cy,rx,ry);back=p.ell(cx+3.4,cy+.4,rx,ry);case=face|back|p.ell(cx+1.7,cy+.2,rx,ry)
-p.put(case,'O');p.put(case&(Y>cy+.55*(X-cx)+1),'A')
-p.put(back&~p.ell(cx+1.2,cy-1.4,rx+.6,ry+.6),'A')
+p=P(40,40);X,Y=p.X,p.Y;xi,yi=X.astype(int),Y.astype(int)
+nx,ny=13,25;cx,cy,rx,ry=13.1,25.5,12.1,12.1                              # the hub's cell; the case's face
+face=p.ell(cx,cy,rx,ry);case=face
+for q in np.linspace(0,1,8): case=case|p.ell(cx+3.0*q,cy,rx,ry-.1*q)
+p.put(case,'O');p.put(case&(Y>cy+.45*(X-cx-6)+3.5),'A')
 # the rim: light above and at the left, darker below at the right, its inner wall the other way round
-p.put(face,'Y');p.put(face&~p.ell(cx-2.0,cy-2.0,rx+.6,ry+.6),'O')
-inn=p.ell(cx+.3,cy,rx-2.9,ry-2.9);p.put(inn,'A')
-dial=p.ell(cx+.9,cy+.7,rx-3.6,ry-3.6)&inn;p.put(dial,'C')
+p.put(face,'Y');p.put(face&~p.ell(cx-2.0,cy-2.4,rx+.7,ry+.7),'O')
+dx,dy=nx+.5,ny+.5
+p.put(p.ell(dx,dy,9.4,9.4),'A')
+dial=p.ell(dx,dy,8.4,8.4);p.put(dial,'C');p.put(dial&~p.ell(dx+1.3,dy+1.5,8.4,8.4),'Z')
 p.rim(case,'E')
-p.put(p.arc(cx,cy,rx-1.4,ry-1.4,188,250,1.2),'C',on=face&~inn)
-# the four marks
-for x,y in((cx+.9,cy-7.4),(cx+.9,cy+8.0)): p.put(p.line([(x,y-.8),(x,y+.8)],1.9),'A',on=dial)
-for x,y in((cx-5.7,cy+.6),(cx+7.0,cy+.6)): p.put(p.line([(x-.7,y),(x+.7,y)],1.9),'A',on=dial)
+p.put(p.arc(cx,cy,rx-1.5,ry-1.5,192,248,1.3),'C',on=face)
+# the four marks, clear of the ring
+for x,y,w,h in ((nx-1,ny-7,3,2),(nx-1,ny+6,3,2),(nx-7,ny-1,2,3),(nx+6,ny-1,2,3)): p.g[y:y+h,x:x+w]='A'
 # the needle: a slim rhombus along the diagonal, each half with its lit side
-nx,ny=13,24
-for y in range(38):
-    for x in range(38):
-        a,q=(x-nx)-(y-ny),(x-nx)+(y-ny)
-        if abs(a)<=11 and abs(q)<=3.4*(1-abs(a)/13): p.g[y,x]=('R' if q>-2 else 'P') if a>0 else ('N' if q>0 else 'B')
-p.lay(nx-1,ny-1,".Y. YYY .Y.")
-# the ice cream by hand, standing where the needle points
-p.lay(19,2,"""
+for y in range(40):
+    for x in range(40):
+        a,q=(x-nx)-(y-ny),(x-nx)+(y-ny);k=abs(a)
+        if k<=11 and abs(q)<=(2 if k<6 else 1 if k<10 else 0): p.g[y,x]=('R' if q>=0 else 'P') if a>0 else ('N' if q>0 else 'B')
+p.lay(nx-1,ny-1,"YYY YYO YOO")
+# the ice cream, standing where the needle points
+cone=p.poly([(24.4,12.5),(35.6,12.5),(29.2,24.6),(27.2,24.6)])
+p.rim(cone,'E');p.put(cone,'Y')
+p.put(cone&p.poly([(32.4,12),(37,12),(30,25),(28.6,25)]),'O')
+p.put(cone&(((xi+yi)%6==45%6)|((xi-yi)%6==13%6)),'A')
+p.put(p.poly([(23,12),(37,12),(37,14.2),(23,14.2)])&cone,'A')
+p.lay(22,1,"""
 .....EEEEEE.....
 ...EEPPPPPPEE...
-..EPPKKKPPPPPE..
-.EPPKKKKPPPPPRE.
-.EPKKKKPPPPPPRE.
-EPPKKKPPPPPPPRRE
-EPPKKPPPPPPPPRRE
+..EPPPPPPPPPPE..
+.EPPCCCPPPPPPPE.
+.EPCCCCPPPPPPRE.
+EPPCCCPPPPPPPRRE
+EPPCCPPPPPPPPRRE
+EPPPPPPPPPPPPRRE
 EPPPPPPPPPPPRRRE
-EPPPPPPPPPPPRRRE
-ERPPPRPPPPRRRRRE
-.ERPRERPPREERRE.
-..EREAERRAYOEE..
-..EYYAYAAYOOAE..
-..EAYYAYYAOAOE..
-...EAAYYYAAOE...
-...EYAYYAYOAE...
-....EYAAYYAE....
-....EYYAYAOE....
-.....EAYAOE.....
-.....EYAYAE.....
-......EYAE......
-......EYOE......
-.......EE.......
-""")
-finish('P0405',s,p,31,31)
+ERPPPPPPPPPRRRRE
+ERRPPPPPPRRRRRRE
+ERRREPRRRREERRRE
+.EEE.ERRRE..EEE.
+......EEE.......""")
+# --- the cells gone over by hand ---
+ART="""
+ 1 ............................EEEEEE......
+ 2 ..........................EEPPPPPPEE....
+ 3 .........................EPPPPPPPPPPE...
+ 4 ........................EPPCCCPPPPPPPE..
+ 5 ........................EPCCCCPPPPPPRE..
+ 6 .......................EPPCCCPPPPPPPRRE.
+ 7 .......................EPPCCPPPPPPPPRRE.
+ 8 .......................EPPPPPPPPPPPPRRE.
+ 9 .......................EPPPPPPPPPPPRRRE.
+10 .......................ERPPPPPPPPPRRRRE.
+11 .......................ERRPPPPPPRRRRRRE.
+12 .......................ERRREPPRRREERRRE.
+13 .........EEEEEEEEEEEEE..EEEAERRREAAEEE..
+14 .......EEYYYYYYYYYYOOOEE.EAAAEEEAAAAE...
+15 ......EYYCCYYYYYYYYYYOOOEEYYYAYAOOOE....
+16 .....EYCCCYYAAAAAYYYYYOOOEYYYYAYOOE.....
+17 ....EYCCYYAAZZZZZAAYYYYOOOEYYAYAOOE.....
+18 ...EYCCYAAZZZAAAZZZAAYYYOOEYAYYOAE......
+19 ...EYCYAAZZZCAAACCCCAAYYOOEAYYYOOE......
+20 ..EYCCYAZZCCCCCCCCPRCAYYYOEYAYYOE.......
+21 ..EYCYAZZCCCCCCCCPRRCCAYYOEYYAYAE.......
+22 .EYCCYAZZCCCCCCPPRRCCCAYYOOEYYAE........
+23 .EYCYAZZCCCCCCPPRRCCCCCAYOOEYAYE........
+24 .EYYYAZAACCCCYYYRRCCAACAYOOEAYE.........
+25 .EYYYAZAACCCBYYORCCCAACAYOOOEE..........
+26 .EYYYAZAACCBBYOOCCCCAACAOOOOOE..........
+27 .EYYYAZCCCCBBNNCCCCCCCCAOOOOOE..........
+28 .EYYYYAZCCBBNNCCCCCCCCAOOOOOOE..........
+29 ..EYYYAZCBBNCCCCCCCCCCAOOOOOOE..........
+30 ..EYYYYACBNCCCCCCCCCCAOOOOOOE...........
+31 ...EYYYAACCCCAAACCCCAAOOOAOOE...........
+32 ...EYYYYAACCCAAACCCAAOOOAAAE............
+33 ....EYYYYYAACCCCCAAOOOOAAAE.............
+34 .....EYYYYYYAAAAAOOOOOAAAE..............
+35 ......EOOYYYYYYOOOOOOAAAE...............
+36 .......EEOOOOOOOOOOAAAEE................
+37 .........EEEEEEEEEEEEE..................
+"""
+run('P0405',s,31,31,art=ART)

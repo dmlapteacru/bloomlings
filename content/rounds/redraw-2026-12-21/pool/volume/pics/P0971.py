@@ -1,84 +1,97 @@
-"""P0971: a thick blue snowflake on a wide gold spring that stands on a wound-up drum with a round pink key."""
+"""P0971: a thick blue snowflake, turned a little, standing in the open top of a wide gold spring, a round pink key in its side."""
 import sys;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
 from vox import *
 blue=Mat('NBS',share=(.25,.55,.2),line='N',gloss=.1);cream=Mat('ZC',share=(.3,.7),line='N')
-gold=Mat('AYC',share=(.3,.52,.18),line='E');drum=Mat('RPK',share=(.3,.55,.15),line='E');key=Mat('RPK',share=(.3,.55,.15),line='E')
-s=Scene(yaw=-20,pitch=17)
-Y0,Y1,RS,RT,TURNS=1.05,3.05,1.30,.235,2.75
-pts=[(RS*math.cos(a),Y0+(Y1-Y0)*i/40,RS*math.sin(a)) for i in range(41) for a in [2*math.pi*TURNS*i/40+2.2]]
-s.add(tube(pts,RT,n=84),gold)
-s.add(at(cyl(1.62,.46,.16),0,.46,0),drum)
-s.add(cap((1.5,.5,.3),(2.35,.5,.3),.16),gold)
-def loop(P): return np.maximum(ln(P[:,:2])-.52,np.abs(P[:,2])-.16)*.9
-s.add(at(cut(melt(.12,at(cyl(.56,.18,.1,axis='z'),0,.52,0),at(cyl(.56,.18,.1,axis='z'),0,-.52,0)),at(cyl(.2,1,axis='z'),0,.56,0),at(cyl(.2,1,axis='z'),0,-.56,0)),2.75,.8,.3,ry=20,s=1.15),key)
-def flake(R=2.55):
+gold=Mat('AYC',share=(.3,.52,.18),line='E');key=Mat('RPK',share=(.3,.55,.15),line='E')
+s=Scene(yaw=0,pitch=22)
+RS,RT,PT,TURNS,YB=1.5,.27,.80,3.0,.30
+pts=[]
+for i in range(0,61): a=2*math.pi*TURNS*i/60;pts.append((RS*math.cos(a+math.pi),YB+PT*a/(2*math.pi),RS*math.sin(a+math.pi)))
+top=pts[-1][1]
+for i in range(1,25): a=2*math.pi*i/24;pts.append((RS*math.cos(a+math.pi),top+.25*min(1,i/8),RS*math.sin(a+math.pi)))
+s.add(tube(pts,RT,n=len(pts)*1),gold)
+s.add(cap((1.2,1.35,.5),(2.7,1.35,.5),.17),gold)
+def ring(y): return cut(at(cyl(.74,.20,.12,axis='z'),0,y,0),at(cyl(.27,1,axis='z'),0,y,0))
+s.add(at(join(ring(.66),ring(-.66)),3.2,1.35,.5,ry=-24),key)
+def flake(R=1.95):
     A=[];T=[]
     for k in range(6):
         a=math.radians(90+60*k);u=np.array([math.cos(a),math.sin(a),0]);v=np.array([-math.sin(a),math.cos(a),0])
-        A.append(cap((0,0,0),u*(R-.25),.34,.34))
-        for q in(-1,1): A.append(cap(u*R*.50,u*R*.50+(u*.62+q*v*.78)*.82,.26,.26))
-        T.append(at(ball(.46),*(u*R)))
-    A.append(at(cyl(.80,.34,.2,axis='z'),0,0,0));return melt(.12,*A),join(*T)
-a,t=flake();F=dict(x=0,y=5.75,z=0,rz=0)
-s.add(at(a,**F),blue);s.add(at(t,**F),cream);s.add(at(ell(.52,.52,.2),F['x'],F['y'],.36),cream)
-s.parts=[(at(f,0,-4.4,0),m,q) for f,m,q in s.parts]
-# The hand: the flake, the coils, the drum and the key drawn as masks in cells after the model.
+        A.append(at(box(R*.5,.30,.26,.12),*(u*R*.5),rz=90+60*k))
+        for q in(-1,1):
+            m=u*R*.52+(u*.5+q*v*.866)*.36;A.append(at(box(.40,.22,.26,.10),*m,rz=90+60*k+q*60))
+        T.append(at(ball(.45),*(u*R)))
+    A.append(at(cyl(.62,.30,.15,axis='z'),0,0,0));return join(*A),join(*T)
+a,t=flake();F=dict(x=0,y=5.0,z=0,ry=-26)
+s.add(at(a,**F),blue);s.add(at(t,**F),cream);s.add(at(at(ell(.42,.42,.25),0,0,.3),**F),cream)
+s.parts=[(at(f,0,-3.4,0),m,q) for f,m,q in s.parts]
+# The hand: the flake is a thick plate turned a little (its nearer, right side lower): each arm has its own lit line, the gaps between the arms are
+# one dark; the spring is laid in as bowed near coils with the far ones seen between them, its top coil open; the key has two equal rings.
 from paint import C as Cells
-from set04 import setc
-def draw(W=46,H=48):
-    c=Cells(W,H);X,Y=c.X,c.Y;CX,CY=17.5,15.5;none=np.zeros(X.shape,bool)
-    # ---- the drum
-    bx,by,rx,ry,h=17.5,36.2,9.6,2.6,3.2
-    top=c.ell(bx,by,rx,ry);side=(np.abs(X-bx)<=rx)&(Y>by)&(Y<by+h+ry*np.sqrt(np.clip(1-((X-bx)/rx)**2,0,1)))
-    dr=top|side;c.rim(dr,'E');c.put(dr,'P');u=(X-bx)/rx
-    c.put(side&(u>.45),'R');c.put(side&(u<-.55)&(u>-.8)&(Y<by+h+.6),'C')
+from set04 import setc,stamp
+def draw(W=46,H=50):
+    c=Cells(W,H);X,Y=c.X,c.Y;OX,OY=1,0                       # the drawing's own zero
+    x0=OX+15.5
     # ---- the key
-    kx,ky=33.5,33.5
-    sh=(X<kx-3)&(np.abs(Y-ky-1)<1.6)&(X>bx+rx);c.rim(sh,'E');c.put(sh,'Y');c.put(sh&(Y>ky+1.5),'A')
-    lo=[c.ell(kx,ky+d,3.9,3.9) for d in(-3.5,3.5)];k=lo[0]|lo[1]
-    c.rim(k,'E');c.put(k,'P')
-    for d in(-3.5,3.5):
-        c.put(k&~c.ell(kx-.9,ky+d-.9,3.6,3.6)&(((X-kx)+(Y-ky-d))>1),'R');c.put(k&c.ell(kx-1.9,ky+d-2.0,1.5,.9,-45),'C')
-        c.put((np.abs(X-kx)<1)&(np.abs(Y-ky-d)<1),'E')
-    # ---- the spring: the coils' backs, then their fronts
-    RX,P,Y0,SL=8.2,4.7,25.4,1.5
-    def coil(yc,sg,w):
-        u=(X-CX)/RX;bow=sg*1.5*np.sqrt(np.clip(1-u*u,0,1));q=Y-(yc+bow+sg*u*SL);return (np.abs(u)<=1)&(np.abs(q)<=w*np.clip(1-np.abs(u)**9,0,1)**.5),u,q
-    c.put((np.abs(X-CX)<RX-2)&(Y>Y0-1)&(Y<Y0+2*P+2),'E')
-    for n in range(2): m,u,q=coil(Y0+(n+.5)*P,-1,1.1);c.put(m,'A')
-    for n in(2,1,0): m,u,q=coil(Y0+n*P,1,1.6);c.rim(m,'E')
-    for n in(2,1,0): m,u,q=coil(Y0+n*P,1,1.6);c.put(m,'Y');c.put(m&((q>.6)|(u>.68)),'A');c.put(m&(q<-.3)&(u<-.2)&(u>-.8),'C')
-    g=[list(r) for r in c.rows()];from set04 import stamp
-    stamp(g,3,1,FLAKE);return trim([''.join(r) for r in g])
+    kx,ky=OX+34.5,OY+35.
+    sh=(X<kx)&(X>x0+6)&(np.abs(Y-ky-.5)<1.6);c.rim(sh,'E');c.put(sh,'Y');c.put(sh&(Y>ky+1.),'A')
+    lo=[c.ell(kx,ky+d,3.75,3.75) for d in(-3.5,3.5)];k=lo[0]|lo[1];c.rim(k,'E');c.put(k,'P')
+    for q,d in zip(lo,(-3.5,3.5)):
+        c.put(q&~c.ell(kx-1.1,ky+d-1.1,3.75,3.75),'R');c.put(q&~c.ell(kx+1.,ky+d+1.,3.75,3.75)&(X-kx<.6)&(Y-ky-d<.6),'C')
+        e=(np.abs(X-kx)<1.6)&(np.abs(Y-ky-d)<1.6);c.put(e,'E');c.put(e&(X>kx-.6)&(Y>ky+d-.6),'.')
+    # ---- the spring
+    RX,RY,Y0,PT,T,SL=8.6,2.7,OY+27.4,4.8,1.55,1.5;v=(X-x0)/RX
+    def tube(pts,w):
+        d=np.full(X.shape,1e9);o=np.zeros(X.shape)
+        for a,b in zip(pts,pts[1:]):
+            e=np.array([b[0]-a[0],b[1]-a[1]]);t=np.clip(((X-a[0])*e[0]+(Y-a[1])*e[1])/max(1e-9,e@e),0,1);qx=X-a[0]-t*e[0];qy=Y-a[1]-t*e[1];r=np.hypot(qx,qy);k=r<d;d[k]=r[k];o[k]=qy[k]
+        return d<=w,o
+    arc=lambda y,s,sl:[(x0-RX*math.cos(a),y+sl*(a/math.pi-.5)*2+s*RY*math.sin(a)) for a in np.linspace(0,math.pi,40)]
+    F=[tube(arc(Y0+n*PT,1,SL if n<2 else 0),T) for n in(0,1,2)];B=[tube(arc(Y0+(n-.5)*PT,-1,-SL),T) for n in(1,2)];m0,o0=tube(arc(Y0,-1,0),T)
+    hull=m0|c.ell(x0,Y0,RX,RY)
+    for m,o in F+B: hull|=m
+    hull|=(np.abs(v)<.93)&(Y>Y0)&(Y<Y0+2*PT)
+    c.rim(hull,'E');c.put(hull,'E')
+    for m,o in B: c.put(m,'A')
+    c.put(m0,'A');c.put(m0&(o0<-.4),'Y')
+    def coil(m,o):
+        c.put(c.grow(m)&hull,'E');c.put(m,'Y');c.put(m&(v>.80),'A');c.put(m&(o>.95),'A');c.put(m&(o<-.4)&(v<-.05)&(v>-.78),'C')
+    for m,o in F[::-1]: coil(m,o)
+    # ---- the flake, its foot inside the top coil
+    g=c.g;z=g.copy();b=np.full(g.shape,'.');stamp(b,OX,OY,FLAKE);b[b=='N']='.';q=b!='.';e=c.grow(q)|c.shift(q,1,1);hole=~q&~e&c.shift(e,1,0)&c.shift(e,-1,0);g[(e|hole)&~q]='N';g[q]=b[q];m,o=F[0];f=(c.grow(m)&hull&(Y>Y0+.3));g[f]=z[f]
+    return trim(c.rows())
 FLAKE="""
-.............NNN............
-............NCCCN...........
-............NCCCN...........
-............NCCZN...........
-...........NNCCZNN..........
-..........NSSNZNSSN.........
-..NNNN.NN.NBSSNSBBN.NN.NNNN.
-.NCCCCNSSNNNNSBBNNNNSSNCCCCN
-.NCCCCZNSBNNNSBBNNNSBNCCCCZN
-.NCCCZZNSBNNNSBBNNNSBNCCCZZN
-..NZZZNSBBSNNSBBNNSSBBNZZZN.
-...NNNSBBBBBBSSSBBBBBBBNNN..
-....NSBNBBBBSCCSSBBBBNBBN...
-....NNNNNNBBSCCSBBBNNNNNN...
-....NSSNSSBBSSSBBBBBBNSSN...
-...NNNBBSBBBBBBBBBBBBSBNNN..
-..NCCCNSBBSNNSBBNNSSBBNCCCN.
-.NCCCCZNSBNNNSBBNNNSBNCCCCZN
-.NCCCCZNSBNNNSBBNNNSBNCCCCZN
-.NCCCZNSBBNNNSBBNNNSBBNCCZZN
-..NNNNNNNNNSBBNSBBNNNNNNNNN.
-...NNN.NN.NSBNCNBBN.NN.NNN..
-...........NNCCZNN..........
-............NCCCN...........
-............NCCCN...........
-............NCCZN...........
-.............NNN............
+................................
+................................
+..............CCC...............
+.............CCCCZ..............
+.............CCCCZ..............
+.............CCZZZ..............
+............B.....B.............
+....CCC..SB.BBSBBBB.............
+...CCCCZ.SB...SBB...............
+...CCCCZ.SB...SBB...SB.CCC......
+...CCZZZ.SBS..SBB...SB.CCCCZ....
+....ZZZ.BBBSS.SBB...SB.CCCCZ....
+......BBBBBBSSSBB.SSSB.CCZZZ....
+.........BBBBSSBSSSBBBB.ZZZ.....
+...........BBBSBSBBBBBBB........
+............SSBBBSBB............
+...........SSBBBBSS.............
+......BBBSSBBBSBBBBSS...........
+.......SSBBBBBSBBBBBSS..........
+........BBBBB.SBB.BBBBSSB.......
+....CCC..BB...SBB...BBBBB.......
+...CCCCZ.SB...SBB...SBB.CCC.....
+...CCCCZ.SB...SBB...SB.CCCCZ....
+...CCZZZ.SB...SBB...SB.CCCCZ....
+....ZZZ.....BBSBBBB....CCZZZ....
+............B.....B.....ZZZ.....
+..............CCC...............
+.............CCCCZ..............
+.............CCCCZ..............
+.............CCZZZ..............
 """
-FIX='E 19,22 22,22 Y 18-19,23 A 20-21,23 E 22,23 A 17-20,24 E 21,24'
+FIX='Y 12,28 16,32 E 4,33'
 ART='\n'.join(setc(draw(),FIX))
 if __name__=='__main__': run('P0971',s,40,40,art=ART)

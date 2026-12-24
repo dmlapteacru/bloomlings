@@ -26,45 +26,88 @@ def on(p,t):
 for t in(1.3,2.05,2.75,3.45,4.1,4.75): s.add(cap(on(a,t),on(b,t),.19),blue)
 for p,q in(((1.0,.9,-1.2),(-2.9,3.0,-.4)),((-1.6,.9,-1.4),(-.7,3.75,-1.0))):
     s.add(cap(p,q,.2,.2),needle);s.add(at(ball(.4),*q),needle)
-# --- painted in cells after the model: strands in three patches, each tone zone with its own strand and line ---
+# --- painted in cells after the model: the strands are circles on a true ball, three windings crossing one another ---
 from set01 import P,finish
 import numpy as np
-p=P(44,44);X,Y=p.X,p.Y
-bx,by,br=18.,25.,14.9
-def needle(a,b,tip=None):
-    """A golden needle through the ball: its knob at b, its point at tip."""
-    m=p.line([a,b],3.0);k=p.ell(b[0],b[1],3.3,3.3)
-    if tip is not None: m|=p.line([a,tip],2.6)
-    p.rim(m|k,'E');p.put(m,'O');n=np.array((b[0]-a[0],b[1]-a[1]))/np.hypot(b[0]-a[0],b[1]-a[1]);s_=1 if n[0]>0 else -1
-    p.put(p.line([np.array(a)+(-.75,-.4),np.array(b)+(-.75,-.4)],1.9),'Y',on=m)
-    if tip is not None: p.put(p.line([np.array(a)+(-.75,-.4),np.array(tip)+(-.75,-.4)],1.6),'Y',on=m)
-    p.put(k,'Y');p.put(k&~p.ell(b[0]-1.2,b[1]-1.2,3.3,3.3),'O');p.lay(int(b[0]-1.5),int(b[1]-1.5),'CC C.')
-needle((18,25),(4.5,4.5));needle((18,25),(34.5,4.5),(5.2,39.6))
+p=P(44,46);X,Y=p.X,p.Y
+bx,by,br=18.5,25.0,14.6
+def needle(knob,b,w=2.5):
+    """A golden needle from its small knob to b, seen where the ball does not hide it."""
+    k=np.array(knob)+.5;m=p.line([k,b],w);p.rim(m,'E');p.put(m,'O');p.put(p.line([k+(-.6,-.5),np.array(b)+(-.6,-.5)],1.4),'Y',on=m)
+    p.lay(knob[0]-3,knob[1]-3,"..EEE.. .EYYYE. EYCCYOE EYCYYOE EYYYOOE .EOOOE. ..EEE..")
+needle((3,8),(18,24));needle((31,3),(6.8,39.4))
 b=p.ell(bx,by,br,br)
-light=p.ell(bx-6.6,by-6.6,6.4,6.0,-40)&b;dark=b&~p.ell(bx-2.8,by-2.7,br+.9,br+.9)
-# three patches: the middle one runs round the ball, the strands above and below cross it
-f=lambda x,y0:y0-.50*(x-bx)-.018*(x-bx)**2
-xs=np.linspace(bx-16,bx+16,40);t1,t2=21.5,33.5
-up=Y<f(X,t1);dn=Y>f(X,t2);mid=~up&~dn
-L=np.zeros(b.shape,bool)
-for y0 in np.arange(t1,t2+.1,4): L|=p.line(list(zip(xs,f(xs,y0))),1.15,smooth=0)&(mid|~mid)
-h=np.linspace(0,22,20)
-for x0 in np.arange(bx-15.5,bx+18,4.1): L|=p.line(list(zip(x0-.10*h-.0035*(x0-bx)*h*h,f(x0,t1)-h)),1.15,smooth=0)&up
-for x0 in np.arange(bx-13,bx+22,4.6): L|=p.line(list(zip(x0+.35*h-.004*(x0-bx)*h*h,f(x0,t2)+h)),1.15,smooth=0)&dn
+q=np.stack([(X-bx)/br,-(Y-by)/br,np.zeros(X.shape)],-1);q[...,2]=np.sqrt(np.clip(1-q[...,0]**2-q[...,1]**2,0,1))
+def strands(pole,step,phase=0.,w=.52):
+    """Lines between strands wound round a pole: one cell wide wherever they run."""
+    n=np.array(pole,float);n/=np.linalg.norm(n);c=np.clip(q@n,-1,1);th=np.arccos(c);z=np.maximum(q[...,2],.12)
+    gx=(n[0]-n[2]*q[...,0]/z)/br;gy=(-n[1]+n[2]*-q[...,1]*-1/z)/br                      # how c changes a cell to the right, a cell down
+    gy=(-n[1]+n[2]*q[...,1]/z)/br
+    g=np.hypot(gx,gy)/np.maximum(np.sqrt(1-c*c),.05);f=(th+phase)/step;d=np.abs(f-np.round(f))*step
+    return (d<w*g)&(g*2.6<step),c
+up,_=strands((.80,.42,.42),.29);dn,c=strands((-.48,.62,.62),.27,phase=.05)
+cap=c>math.cos(.27*3-.05);L=(up&cap)|(dn&~cap)|(p.grow(~cap)&cap&b)
+light=p.ell(bx-6.4,by-6.6,6.6,6.0,-40)&b;dark=b&~p.ell(bx-2.8,by-2.9,br+.9,br+.9)
 p.put(b,'P');p.put(b&L,'R');p.put(light,'K');p.put(light&L,'P');p.put(dark,'R');p.put(dark&L,'E')
 p.rim(b,'E')
-# the ladder: two rails of twisted thread hung over the crown, and five rungs
-LP=[(13.4,9.6),(15.4,10.9),(17.6,17),(20.4,25),(23.6,34),(25.6,40)]
-RP=[(22.2,9.2),(24.2,10.5),(26.8,17),(29.8,25),(33.2,34),(35.4,40)]
-def xat(pts,y): return np.interp(y,[q[1] for q in pts],[q[0] for q in pts])
-rungs=[(y,(Y>y)&(Y<y+2)&(X>xat(LP,y))&(X<xat(RP,y))) for y in(12,18,24,30,36)]
-rails=[(q,p.line(q,3.0)) for q in(LP,RP)]
+if 'ball' in sys.argv: sys.argv.remove('ball');finish('P0964',s,p,38,40);sys.exit()
+# the ladder: two rails of twisted thread hung over the crown, four rungs, and the thread's loose end curled at its foot
+LP=[(14.0,9.4),(14.8,10.4),(15.8,13.0),(17.2,20),(19.6,30),(21.6,39.7)]
+RP=[(24.0,9.4),(24.8,10.4),(25.8,13.0),(27.2,20),(29.6,30),(31.2,37.6),(32.8,39.5),(36.2,39.6),(38.6,37.0),(37.6,34.0)]
+def xat(pts,y): return np.interp(y,[q_[1] for q_ in pts[:6]],[q_[0] for q_ in pts[:6]])
+rungs=[(y,(Y>y)&(Y<y+2)&(X>xat(LP,y))&(X<xat(RP,y))) for y in(13,20,27,34)]
+rails=[(q_,p.line(q_,2.3)) for q_ in(LP,RP)]
 allm=rails[0][1]|rails[1][1]
 for _,m in rungs: allm=allm|m
-for y,m in rungs: p.put(p.shift(m,0,2)&b&~allm,'R');p.put(p.shift(m,0,1)&~allm&b,'E')
-p.rim(allm,'N')
-for y,m in rungs: p.put(m,'B');p.put(m&(Y<y+1),'S')
-for q,m in rails:
-    u=X-xat(q,Y);p.put(m,'B');p.put(m&((np.floor(Y+u+.5)%4<1.5))&(u<1.0),'S')
-p.g[34,30]='N';p.put(p.ell(28.5,35,3,.6)&(p.g=='E')&(X>27)&(X<30.6),'R')
-finish('P0964',s,p,38,40)
+gap=(X>xat(LP,Y))&(X<xat(RP,Y))&(Y>11)&(Y<41)&b
+p.put(gap,'R')
+p.rim(rails[0][1]|rails[1][1],'N')
+for y,m in rungs: p.put(p.shift(m,0,1)&~allm,'N');p.put(m,'B');p.put(m&(Y<y+1),'S')
+for q_,m in rails:
+    p.put(m,'B');p.put(m&((np.floor(X)+np.floor(Y))%5<2),'S')
+# --- the cells gone over by hand: every line between two strands one unbroken arc ---
+ART="""
+ 1 ...............................EEE.........
+ 2 ..............................EYYYE........
+ 3 .............................EYCCYOE.......
+ 4 .............................EYCYYOE.......
+ 5 .............................EYYYOOE.......
+ 6 ...EEE.......................EOOOOE........
+ 7 ..EYYYE.....................EYOEEE.........
+ 8 .EYCCYOE......NN........NN.EYYOE...........
+ 9 .EYCYYOE.....NSSN......NSSNEYOOE...........
+10 .EYYYOOE.....NBBBNEEE..NBBBNOOE............
+11 ..EOOOOOE....NBBSNPPPEENBBSNOE.............
+12 ...EEEYYOE..EENSSBNRRRRRNSSBNE.............
+13 ......EYYOEEKPNSBBNRRRRRNSBBN..............
+14 ......EYYEEKPKKNBBSSSSSSSSBBNE.............
+15 .......EEKKKPKKNBSBBBBBBBBBSNPE............
+16 .......EKKKKPKKNSSNNNNNNNNSSNPPE...........
+17 .......EKPKKPKKNSBBNRRRRRNSBBNPE...........
+18 ......EKPKKKPKKKNBBNRRRRRRNBBNPPE..........
+19 .....ERKPKKKPKKKNBSNRRRRRRNBSNPPRE.........
+20 .....ERKKPKKPKKKNSSNRRRRRRNSSNPPRE.........
+21 .....ERKKPKKPKKKNSBSSSSSSSSSBNPPRE.........
+22 ....EPRKKPKKKPKKNBBBBBBBBBBBBBNPRRE........
+23 ....EPRPKPKKKPKKKNBSNNNNNNNNBSNRRRE........
+24 ....EPRRPPKKKPKRRNSSNRRRRRRNSSNRRRE........
+25 ....EPPRRRPKKRRRPNSBNRRRRRRNSBNRRRE........
+26 ....EPPPPPRRRPPPPNBBBNRRRRRNBBBNRRE........
+27 ....EPPPPPPPPPPPPPNBSNRRRRRRNBSNRRE........
+28 ....EPPPPPPPPPPPPPNSSSSSSSSSSSSNRRE........
+29 ....ERRPPPPPPPPPRRNSBBBBBBBBBSBNRRE........
+30 .....EPRRRPPPRRRRPNBBBNNNNNNNBBBNE.........
+31 .....EPPPRRRRPPPPPPNBSNRRRRRRNBSNE.........
+32 .....EPPPPPPPPPPPPPNSSNRRRRRRNSSNE.........
+33 ......ERRRPPPPPPRRRNSBNRRRRRRNSBN.....NN...
+34 .......EPPRRRRRRPPPNBBBNRRRRRNBBN....NSSN..
+35 .......EPPPPPPPPPPPNBBSSSSSSSSBBSN...NSBN..
+36 ........EPPPPPPPPRRRNSSBBBBBBBBSSN...NBBBN.
+37 ........EEEPPPPRRRPPNSBNNNNNNNNSBN...NBBSN.
+38 .......EYOOERRRPPPRRNBBNRRRE..NBBN...NBSSN.
+39 ......EYYOE.EERRRRRRNBBSNEE...NBBSNNNBSSN..
+40 .....EYOOE....EEEERRNBSSN......NSSBBBSSN...
+41 .....EOOE.........EEENBSN.......NBBBSSN....
+42 ......EE..............NN.........NNNNN.....
+"""
+run('P0964',s,38,40,art=ART)

@@ -1,4 +1,5 @@
-"""P0843: a sloth hanging by its four paws under the round rail of a pasta dryer, golden ribbons of pasta over the rail beside it."""
+"""P0843: a sloth hanging by its four paws under the round rail of a pasta dryer, golden ribbons of pasta over the rail beside it.
+The model (hi) set the pose; paint() lays it out in cells, ART is that retouched by hand (face, claws, ribbons, the gap between the paws)."""
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from vox import *
 fur=Mat('EAZ',share=(.24,.60,.16),line='E');mask=Mat('ZC',share=(.25,.75),line='A');patch=Mat('E',line='E');eye=Mat('J',line='J',small=True);claw=Mat('C',line='E');nose=Mat('J',line='J')
@@ -18,7 +19,7 @@ for a,b,c in(((-.6,.5,.9),(-.75,1.9,1.0),(-.55,Y-.1,.45)),((2.4,.4,.5),(2.75,1.8
 def ribbon(x,l,z=.0,w=.46):
     f=lambda P:np.maximum(box(w,l/2,.10,.06)(np.stack([P[:,0]-x,P[:,1]-(Y+.1-l/2),np.abs(P[:,2])-.42-.0+.05*np.sin(P[:,1]*2.2)],-1)),-9)
     return join(f,at(cyl(.50,w,.06,'x'),x,Y,0))
-for x,l in((-2.95,5.2),(3.05,5.6),(.25,6.6)): s.add(ribbon(x,l),pasta)
+for x,l in((-2.95,5.2),(3.05,5.6),(-1.95,6.2)): s.add(ribbon(x,l),pasta)
 def paint():
     """The model in clean cells: the rail and its knobs, the ribbons over it, the far limbs, the body, the near limbs, the head."""
     from hand06 import C,near,smooth,L
@@ -46,7 +47,44 @@ def paint():
     f=c.ell(hx-.4,hy+.9,6.4,5.2);v=((c.X-hx)/6.4*-.6+(hy+.9-c.Y)/5.2*.8);tone(f,v,'ZC',(-.62,))
     for k in(-1,1): c.put(c.ell(hx-.4+k*3.5,hy+.2,2.5,1.75,k*24),'E')
     return c.rows()
-ART=None
+ART="""
+.EEEAAAAAAAAEEEEEEEEEE...EEEEEEEEEEAAAAEE.
+ECCACCCCACCCECACECCACCEEEECACECCACCECCCAZE
+ECCACCCCACCCECACECCACCECCECACECCACCECCCAZE
+ECZAYYYOAYYYEAAAEZAAAAEZZEAAAEZAAAAEYYOAZE
+EZZAYYYOAYYOEAAAEZAAAAEAAEAAAEZAAAAEYYOAAE
+EZZAOOOOAOOOEAAAEZAAEEEEEEAAAEZAAEAOOOOAAE
+.EEAYYYOAYYYEAAAEZAAE....EAAAEZAAEACYYOAE.
+...AYYYOAYYYEAAAEZAAE....EAAAEZAAEACYYOA..
+..ACYYYOAYYYEAAAEZAAE....EAAAEZAAEAYYYOA..
+..ACYYYOACYYEAAAEZAAAE...EAAAEZAAAEYYYOA..
+..ACYYYOACYYEAAAEZAAAE...EAAAEZAAAEYYOOA..
+...ACYYOACYYEAAAEZAAAE...EAAAEZAAAEYYOA...
+...AYYYOACYOEAAAEZAAAE...EAAAEZAAAEYYOA...
+...AYYYOACYYOEAAEZAAAAE..EAAAEZAAAEYYOA...
+...AYYYACYYOOEAAEZAAAAE..EAAAEZAAAEYYOA...
+...ACYYAYYYEEEEEEEAAAAE..EAAAEZAAAEYYYA...
+...ACYOAYEEZZZZZAAEEAAE..EAAAEZAAAEYYYOA..
+..ACCYOAEZZZZZAAAAAAEAAEEEEEEEZAAAEYYYOA..
+..ACYYOEZZZZZAAAAAAAAEAEZZZZZEZAAAECYYOA..
+..AYYYEZZZCCCCCCCAAAAAEEZZZZEZAAAAECYYOA..
+..AYYYEZZCCCCCCCCCCAAAEEZZAAEZAAAEACYYOA..
+..AYYEZZCCCCCCCCCCCCAAAEAAAAEZAAAEECYYOA..
+..AYYEZACEEECCCCEEECAAAEAAAAEZAAAEECYOOA..
+...AYEAAECEEECCECEEEAAAEAAAAEAAAAEAEYOA...
+...AYEAAEEEEECCEEEEEAAAEAAAAEAAAEEAEYOA...
+...ACEAAEEEECEECEEEEAAEAAAAAAEEEEAEYYOA...
+...ACYEACCCCCEECCCCCAEEAAAAAAAAAAAEYYOA...
+...ACYEAPPECCCCCCEPPEEAAAAAAAAAEEEYYYOA...
+...ACYYEAPCEEEEEECPEEEAAAAAAAAEEEEYYYYA...
+...ACYOAEACCCCZZZAEEEAAAAAAAEEEEE.AYYYOA..
+..ACYYOAYEEAAAAAEEEAAAAAAEEEEEE...AYYYOA..
+..AYYYOAYYYEEEEEE..EEEEEEEEEE.....AYYOOA..
+...AAAAAYYYOA.....................AAAAA...
+........ACYYOA............................
+........ACYYOA............................
+.........AAAA.............................
+"""
 if __name__=='__main__':
     if 'paint' in sys.argv:
         from hand06 import show

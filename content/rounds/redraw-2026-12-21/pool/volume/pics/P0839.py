@@ -26,52 +26,98 @@ J=(.05,5.1,0)
 s.add(tube([(CXS[0],3.35,0),(CXS[0]+.12,4.2,0),(-.7,4.8,0),J],.21,.22),stem);s.add(tube([(CXS[1],3.35,0),(CXS[1]-.15,4.2,0),(.8,4.8,0),J],.21,.22),stem)
 s.add(at(ell(1.05,.22,.62),1.2,5.12,.25,rz=6,rx=38),leaf);s.add(at(ball(.3),*J),stem)
 for f in(-98,-48): s.add(at(ball(.25),CXS[0]+1.62*math.sin(math.radians(f)),1.30,1.62*math.cos(math.radians(f))),lamp)
-# The hand: two true circles; windows, stripe and lamps are laid on them by the ball's own angles, so they bend with it.
+# The hand: two true circles; the stripe is laid on them by the ball's own angles, the windows are stamps bowed with the ball (WL, WR ...).
 from paint import C as Cells
 from set04 import setc,stamp
-def draw(W=46,H=46):
-    c=Cells(W,H);X,Y=c.X,c.Y
+WHEEL="""
+..EEEEE..
+.EYYYYYE.
+EYYAAAYAE
+EYACCCAAE
+EYACCCAAE
+EYACCYAAE
+EYYAAAYAE
+.EYYYAAE.
+..EEEEE..
+"""
+LAMP="""
+..EEE..
+.ECCCE.
+ECCCCYE
+ECCCCYE
+ECCCYYE
+.EYYYE.
+..EEE..
+"""
+WFL="""
+.CCCCCCC.
+CSSSSSSBC
+CSSSSSBBC
+CSSSSBBBC
+CSSSBBBBC
+CSSBBBBBC
+.CCCCCCC.
+"""
+WFR="""
+.CCCCC.
+CSSSSBC
+CSSSBBC
+CSSBBBC
+CSBBBBC
+CBBBBBC
+.CCCCC.
+"""
+WRL="""
+.CCCCCC.
+CSSSSBBC
+CSSSBBBC
+CSSBBBBC
+CSBBBBBC
+CBBBBBBC
+.CCCCCC.
+"""
+WRR="""
+.CCCC.
+CSSSBC
+CSSBBC
+CSBBBC
+CBBBBC
+CBBBBC
+.CCCC.
+"""
+def draw(W=48,H=48):
+    c=Cells(W,H);X,Y=c.X,c.Y;g=c.g
     def ball(cx,cy,rx,ry,pit=15):
         nx=(X-cx)/rx;ny=-(Y-cy)/ry;m=nx*nx+ny*ny<=1;nz=np.sqrt(np.clip(1-nx*nx-ny*ny,0,1));p=math.radians(pit)
         y=ny*math.cos(p)+nz*math.sin(p);z=-ny*math.sin(p)+nz*math.cos(p)
-        return m,np.degrees(np.arctan2(nx,z)),np.degrees(np.arcsin(np.clip(y,-1,1))),(-.55*nx+.72*ny+.62*nz)/1.098
-    # ---- the rail and the frame under the wheels
-    rl=c.poly([(3,40.2),(43,36.4),(43,38.4),(3,42.2)]);c.put(rl,'E');c.put(rl&~c.shift(rl,0,-1),'E');c.put(rl&c.shift(rl,0,-1),'A')
-    c.put(c.poly([(4,33),(22,30),(40,29.5),(40,34),(22,35.5),(5,37)]),'E')
-    # ---- stems
-    a=c.line([(13,16.5),(13.6,12),(17,8.6),(22.5,7.2)],3.2);b=c.line([(32,14),(31,10.8),(27.8,8.2),(22.5,7.2)],3.2)
-    def cherry(cx,cy,rx,ry,panes):
-        m,f,l,v=ball(cx,cy,rx,ry);c.rim(m,'E');c.put(m,'R');c.put(m&(v>.76),'P');c.put(m&(v<-.27),'E')
-        st=m&(l<-19)&(l>-29);c.put(st,'Y');c.put(st&(v>.28),'C')
-        q=np.zeros(m.shape,bool)
-        for f0,f1 in panes: k=m&((np.abs(f-(f0+f1)/2)/((f1-f0)/2))**8+(np.abs(l-17)/15.5)**8<1);q|=k
-        fr=(c.grow(q)|(c.shift(q,1,1)|c.shift(q,-1,-1))|(m&(l>1)&(l<35)&(f>panes[0][0])&(f<panes[-1][1])))&m;c.put(fr,'C');c.put(q,'B')
-        for f0,f1 in panes: k=q&(f>f0)&(f<f1);x0=X[k].min();y0=Y[k].min();c.put(k&((X-x0)+(Y-y0)<4.2),'S')
-        c.put(c.ell(cx+.3,cy-ry*.93,3.2,1.5)&(Y>cy-ry-1),'E')
-    cherry(32,21.5,10.,9.5,[(-54,-25),(-13,16),(28,60)])
+        return m,np.degrees(np.arctan2(nx,z)),np.degrees(np.arcsin(np.clip(y,-1,1)))
+    fr=c.poly([(5,34),(39,30.6),(39,32.8),(5,36.2)]);c.rim(fr,'E');c.put(fr,'A');c.put(fr&~c.shift(fr,0,1)&(X<30),'Y')
+    def cherry(cx,cy,rx,ry,panes,dim):
+        m,f,l=ball(cx,cy,rx,ry);c.rim(m,'E');c.put(m,'R')
+        c.put(m&~c.ell(cx+1.9,cy+1.9,rx,ry)&(Y<cy+4),'P')              # the light, a crescent on the upper left
+        c.put(m&~c.ell(cx-.9,cy-1.1,rx,ry),'E')                        # the shade along the lower right and under the belly
+        c.put(c.ell(cx-rx*.50,cy-ry*.68,2.3,1.0,-36),'C')
+        st=m&(l<-19)&(l>-29);c.put(st,'Y');c.put(st&(f>-62)&(f<-8),'C');c.put(st&(f>48),'A')
+        for x0,y0,txt in panes:
+            r=txt.split()
+            for a in range(len(r[0])):
+                u=(x0+a+.5-cx)/rx;k=int(round(2.7*(1-math.sqrt(max(0,1-u*u)))))
+                for j in range(len(r)):
+                    y=y0+j-k
+                    if r[j][a]!='.' and m[y,x0+a]: g[y,x0+a]=r[j][a]
+        c.put(c.ell(cx+dim,cy-ry*.90,3.2,1.4)&(Y>cy-ry-.6),'E')
+    # ---- the stems, the balls, the leaf
+    b=c.line([(30.6,14),(30.3,11.4),(27.6,8.8),(21.5,7)],3.1);a=c.line([(13.5,15.5),(13.7,12.4),(16.2,8.6),(21.5,7)],3.2)
+    cherry(30,22,10.,9.6,[(24,19,WRL),(33,19,WRR)],.6)
     c.rim(b,'M');c.put(b,'G');c.put(b&~c.shift(b,-1,0),'M')
-    cherry(13,24,10.6,10.,[(-74,-18),(-7,23),(34,64)])
+    cherry(12.5,24,10.6,10.,[(3,21,WFL),(14,21,WFR)],1.)
     c.rim(a,'M');c.put(a,'G');c.put(a&~c.shift(a,-1,-1),'M')
-    leaf=c.poly([(22,7.2),(24.2,3.6),(28.5,1.6),(34,1.8),(42.5,3.4),(37.5,6.2),(32,7.2),(27,7.4)],smooth=6)
-    c.rim(leaf,'M');c.put(leaf,'G');c.put(leaf&~c.shift(leaf,0,-1),'M');c.put(c.line([(24,6),(29,4.6),(38,4.2)],1.)&leaf,'M')
-    for x,y in((3.6,29.8),(9.8,31.2)): q=c.ell(x,y,1.6,1.6);c.rim(q,'E');c.put(q,'C');c.put(q&(X+Y>x+y+1),'Y')
-    # ---- the wheels
-    for x,y in((37,33),(28.6,33.8),(18.5,35.8),(9.5,37)):
-        w=c.ell(x+.8,y-.2,3.3,3.5);c.rim(w,'E');c.put(w,'A');w=c.ell(x,y,3.3,3.5);c.put(w,'Y')
-        c.put(w&~c.ell(x-.8,y-.8,3.3,3.5),'A');c.put((np.abs(X-x)<1.1)&(np.abs(Y-y)<1.1),'E');c.put(w&c.ell(x-1.5,y-1.9,1.2,.8,-40),'C')
+    leaf=c.poly([(21.5,6.6),(22.8,3.8),(26,1.8),(31,1.2),(35.8,2),(39.8,4.6),(36.4,7.),(31.5,8.4),(25.8,8.4)],smooth=6)
+    c.rim(leaf,'M');c.put(leaf,'G');c.put(leaf&~c.shift(leaf,-1,-1),'M');c.put(c.line([(23,6.4),(27,5.2),(33,4.5)],1.)&leaf,'M')
+    # ---- the lamps and the wheels
+    stamp(g,3,28,LAMP)
+    for x,y in((37,34),(28,35),(17,36),(8,37)): stamp(g,x-4,y-4,WHEEL)
     return trim(c.rows())
-LEAF="""
-____________________________________________
-________________________MMMMMMMMMMMM________
-_______________________MGGGGGGGGGGGGMMM_____
-______________________MGGGGGGGGGGGGGGGGMM___
-______________________MGGGMMMMMMMMMMMGGM____
-__________________MMMMMGMMGGGGGGGGGGMMM_____
-________________MMGGGMMMGGGGGGGGMMMM________
-................................_____.......
-"""
-FIX="""C 7-8,15 6-7,16 26-27,14 25,15 11,26 18,26 E 23,26 21,28 21,29 27,29 31,29 6,32 12,32 Y 8,33 _ 42,36 E 5,37 15,37 25,35 26,36 34,35 7,39 11,39 A 8-10,39 E 9,40 Y 10,31 E 23,28 23-24,29 14-15,38 _ 3-5,40 3-9,41 42,37 41-42,38 M 32,7 R 7,32"""
-def hand():
-    g=[list('.'+r+'.') for r in draw()];stamp(g,0,0,LEAF);return setc([''.join(r) for r in g],FIX)
-ART='\n'.join(hand())
+FIX='R 2,28 8,29 Y 9,30 E 4,33'
+ART='\n'.join(setc(draw(),FIX))
 if __name__=='__main__': run('P0839',s,40,40,art=ART)

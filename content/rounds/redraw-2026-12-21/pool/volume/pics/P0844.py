@@ -5,24 +5,63 @@ from set07 import smooth
 TILT=-9                                                            # the nose (left, towards the viewer) a little up
 L=local(0,1.35,0,rz=TILT)
 def pat(P):
-    q=L(P);a=np.degrees(np.arctan2(q[:,1],q[:,2]))                  # round the long axis, 0 towards the viewer
-    r=np.full(len(P),-1);tooth=np.abs(((a+20)%72)/36-1)             # six pointed sepals
-    r[q[:,0]>2.7-1.9*tooth**1.1]=0
-    for x in(-1.75,.35): r[(np.abs(q[:,0]-x)<.15)]=1
+    q=L(P);r=np.full(len(P),-1)
+    for x in(-1.75,.45): r[(np.abs(q[:,0]-x)<.17)]=0
     return r
-green=Mat('MG',share=(.30,.70),line='M');strap=Mat('ZC',share=(.35,.65),line='A',small=True)
-aub=Mat('JVHW',share=(.09,.66,.21,.04),line='J',pattern=pat,subs=(green,strap))
-fin=Mat('MG',share=(.45,.55),line='M');stem=Mat('MG',share=(.45,.55),line='M')
-cab=Mat('ZC',share=(.35,.65),line='A');keel=Mat('A',line='A');glass=Mat('B',line='B');rim=Mat('A',line='A')
-s=Scene(yaw=26,pitch=13)
+strap=Mat('ZC',share=(.35,.65),line='A',small=True)
+aub=Mat('JVHC',share=(.14,.58,.24,.04),line='J',pattern=pat,subs=(strap,))
+fin=Mat('MGL',share=(.34,.48,.18),line='J');stem=Mat('MGL',share=(.3,.5,.2),line='J');calyx=Mat('MGL',share=(.30,.52,.18),line='J')
+cab=Mat('ZC',share=(.60,.40),line='A');keel=Mat('A',line='A');glass=Mat('BC',share=(.8,.2),line='B');rim=Mat('A',line='A')
+s=Scene(yaw=28,pitch=13)
 def onbody(f,**k): return at(at(f,**k),0,1.35,0,rz=TILT)
 # the body turned round x: nose at -x
-prof=smooth([(.75,-3.2),(1.35,-2.0),(1.78,-.6),(2.12,.9),(2.05,2.1),(1.5,3.0),(.75,3.42),(.05,3.52)])
+prof=smooth([(.75,-3.0),(1.35,-1.9),(1.78,-.6),(2.12,.9),(2.05,2.1),(1.5,3.0),(.75,3.42),(.05,3.52)])
 s.add(onbody(turned(prof,.0),rz=90),aub)
-s.add(onbody(tube([(3.0,0,0),(3.7,.05,0),(4.25,.35,.05)],.42,.36)),stem)
-F=[(-.9,0),(-.35,1.0),(.75,1.75),(1.2,1.7),(1.05,.8),(.75,0)]
-for a in(0,95,180): s.add(onbody(at(plate(F,.25,.2),0,.72,0),x=2.65,rx=a),fin)
-s.add(at(box(1.5,.72,.85,.36),-.35,-1.42,.1),cab);s.add(at(box(1.3,.26,.7,.2),-.35,-2.18,.1),keel)
-for x in(-1.05,.35): s.add(at(cyl(.46,.10,.05,axis='z'),x,-1.42,.95),rim);s.add(at(cyl(.33,.10,.05,axis='z'),x,-1.42,1.03),glass)
-ART=None
+# the calyx: a cap over the thin end with pointed sepals lying on the body, a stub of a stem
+R=lambda x:float(np.interp(-x,[b for a,b in prof],[a for a,b in prof]))
+caps=[at(ell(.55,1.02,1.02),2.85,0,0)]
+for a in range(20,380,60):
+    v=lambda x,k=1.:(x,(R(x)*k+.04)*math.cos(math.radians(a)),(R(x)*k+.04)*math.sin(math.radians(a)))
+    caps.append(cap(v(2.6),v(1.35),.42,.06))
+s.add(onbody(melt(.2,*caps)),calyx)
+s.add(onbody(tube([(3.0,0,0),(3.9,.05,0),(4.5,.45,.05)],.42,.40)),stem)
+F=[(-.75,0),(-.35,1.0),(.75,1.95),(1.5,2.05),(1.55,1.3),(1.05,.5),(.75,0)]
+for a in(0,100,180): s.add(onbody(at(plate(F,.27,.24),0,.62,0),x=2.75,rx=a),fin)
+s.add(at(box(1.55,.78,.85,.36),-.45,-1.42,.1),cab);s.add(at(box(1.35,.26,.7,.2),-.45,-2.24,.1),keel)
+for x in(-1.0,.40): s.add(at(cyl(.50,.10,.05,axis='z'),x,-1.42,.95),rim);s.add(at(cyl(.34,.10,.05,axis='z'),x,-1.42,1.03),glass)
+ART="""
+ 0 ...................................MMM....
+ 1 .........JJJJJJJ.................MMGGMM...
+ 2 ......JJJVVCCVVVJJJJ............MGGGMGM...
+ 3 ....JJVVVVVVCCVVVVVVJJ.........MGGGGMGM...
+ 4 ...JVVVVHHHHCCCHHHHVVCJJ......MGGGGMGGM...
+ 5 ..JVVVHHWWWHHCCHHHHHHCCCJJ....MGGGGMGGM...
+ 6 .JVVVHWWWWHHHCCCHHHHHHCCVVJJ..MGGGMGGGM...
+ 7 .JVVHWWWHHHHHHCCHHHHHHCCCVVVJMGGGMGGGM.M..
+ 8 JVVHWWWHHHHHHHCCHVVVVVVCCVVVJJJGGMGGGMMGM.
+ 9 JVVHWWHHHHHHHVCCVVVVVVVCCVVGGGGMMGGGMMGGMM
+10 JVHHHHHHHHVVVVCCVVVVVVVCCVVMMGGGGMMMMGGGMM
+11 JVHHHHHHVVVVVVCCVVVVVVVCCVVVVMMGGMMGGMMMMM
+12 JVVVVVVVVVVVVVCCVVVVVVVCCVVVVGGGGGMMMMMMM.
+13 JVVVVVVVVVVVVVCCVVVVVVVCCVVGGGGGMMMMMMM...
+14 JVVVVVVVVVVVVVCCVVVVVVVCCVVMGGGMGGGGGM....
+15 JVVVVVVVVVVVVVCCVVVVVVVCCVVVMMMGGGGGGGM...
+16 JVVVVVVVVVVVVZZZVVVVVVZZZVVGGGMGGMMMMGGM..
+17 .JVVVVVVVVVVVZZVVVVVVVZZVVGGGGMMGGGGGMMGM.
+18 ..JJVVVVVVVVZZZVVVVVVVZZJJMMMMGGMMGGGGGM..
+19 ...JJVVVVVVVZZVVVVVVVZZJJJJJMGGGMMMMMMM...
+20 ....JJJVVVVZZZVVVVJJJZZJJJ..MGGGMMMMM.....
+21 .....JJJJJZZZJJJJJJJZZJ.....MGGGGMMMM.....
+22 .......AAAZZAAAAAAAAZZAAA....MGGGMMMM.....
+23 .......AZZZZZZZZZZZZZZZZA....MGGGMMMM.....
+24 .......ACCCCZAAAAAAAAACZA.....MGGMMMM.....
+25 .......ACCCCZAWWBAWWBACZA......MGMMMM.....
+26 .......ACCCCZAWBBAWBBACZA.......MMMMM.....
+27 .......ACCCCZABBBABBBACZA........MMM......
+28 .......ACCCCZABBBABBBACZA.................
+29 .......ACCCCZAAAAAAAAACZA.................
+30 .......AZZZZZZZZZZZZZZZZA.................
+31 ........AAAAAAAAAAAAAAAA..................
+32 ..........AAAAAAAAAAAA....................
+"""
 if __name__=='__main__': run('P0844',s,40,40,art=ART)

@@ -28,40 +28,56 @@ beak=cut(join(at(cyl(1.02,.42,.2),0,L1+.72,0),at(turned([(1.0,-.7),(.9,-.2),(.62
 s.add(at(beak,**AX),pink)
 N=dict(x=-1.75,y=1.75,z=-1.6,ry=-14,rz=8)
 s.add(at(join(at(ell(.62,.47,.36),-.35,-.95,0,rz=22),cap((.12,-.85,0),(.12,1.15,0),.17),plate([(.0,1.3),(.25,1.3),(.6,.85),(1.05,.5),(1.12,-.05),(.92,-.25),(.8,.1),(.3,.35),(.0,.4)],.2,.06)),**N),note)
-# The hand: the pencil lies exactly on the diagonal, so its edges are clean stairs; a runs along it, b across it.
+# The hand: the pencil lies exactly on the diagonal, so its edges are clean stairs; a = x-y runs along it (the point first), b across it (- the lit side).
 def draw():
     from set04 import stamp,outline
-    W=46;g=[['.']*W for _ in range(W)];B0=43;TIP=-31;H=8
-    def half(a):                                            # half the width across at a
-        if a<TIP: return -1
-        if a<16: return min(H,(a-TIP)*.62+1)
-        if a<20: return H+1
-        if a<24: return H-(a>22)
-        if a<30: return H-1-(a-23)*.62
-        return 3.3 if a<35 else 2.3 if a<36 else -1
+    W=48;g=[['.']*W for _ in range(W)];B0=46;TIP=-36;H=8;RING=13;PINK=18
+    def edge(a):                                            # the lit and the shaded edge at a
+        if a<TIP: return 1,-1
+        if a<-16: h=1.4+(H-1.4)*(a-TIP)/21.;return -h,h
+        if a<PINK+5: return -H,H                              # the body; the recorder's head, then its beak cut away from below
+        if a<=37: t=(a-PINK-5)/(32.-PINK);return -H+2.2*t*t-(a==37)*-1,-.5+(H+.5)*(1-t)**3.4-(a==37)
+        return 1,-1
     for y in range(W):
         for x in range(W):
-            a=x-y;b=x+y-B0                                     # b: -8 the lit edge, +8 the shaded one
-            if abs(b)>half(a): continue
-            f=0 if b<-4 else 1 if b<=4 else 2                  # the three facets
-            m=(-6.5,0,6.5)[f];h=(2.2,4.6,2.2)[f];paint=-15.5-3.4*(1-((b-m)/h)**2)
-            if a<-24-(abs(b)<3): c='N' if b>0 else 'B'
-            elif a<paint: c='C' if abs(b+1.5+(a+31)*.16)<1.6 and a<-18 else 'Z'
-            elif a<15: c='CYO'[f] if not(11<=a<=13 and abs(b)<=4) else 'O' if b>2 else 'E'
-            elif a<=16: c='E' if a==16 else 'CYO'[f]
-            elif a<=19: c='C' if b<-3 else 'N' if b>4 else 'X'
+            a=x-y;b=x+y-B0;l,r=edge(a)
+            if not l<=b<=r: continue
+            f=0 if b<-5 else 1 if b<=4 else 2                  # the three facets
+            m=(-6.5,-.5,6.5)[f];h=(2.4,5.,2.6)[f];paint=-14.6-4.8*(1-min(1,((b-m)/h)**2))   # the paint ends in a scallop on each facet
+            if a<-29: c='N' if b>.5 else 'B'
+            elif a<paint: k=b/r;c='C' if k<-.35 and a<paint-2.5 else 'E' if k>.84 and a<paint-3 else 'Z'
+            elif a<RING: c='CYO'[f]
+            elif a<PINK: c='C' if b<-5 else 'E' if b>6 else 'X'
             else:
-                k=b/half(a);c='R' if k>.38 or a==20 else 'C' if -.75<k<-.38 and 21<a<29 else 'P'
+                k=(2*b-l-r)/(r-l);c='R' if k>.40 or a==PINK else 'C' if -.72<k<-.25 and PINK+2<=a<=PINK+13 else 'P'
+                if a in(34,35) and l+1<=b<=r-.6: c='E'
             g[y][x]=c
+    for a0 in(-13,-5,3): hole(g,a0,B0)
+    for y in range(W):
+        for x in range(W):
+            a=x-y;b=x+y-B0
+            if RING-4<=a<=RING-2 and -4<=b<=3: g[y][x]='E'
     outline(g,lambda c:'N' if c in 'NB' else 'E')
-    for x,y in((14,25),(18,21),(22,17)): stamp(g,x,y,HOLE)
-    stamp(g,1,3,NOTE);stamp(g,6,WY,WOOD)
+    stamp(g,1,3,NOTE);stamp(g,32,1,BEAK)
     return [''.join(r) for r in g]
 HOLE="""
-.EE.
-EEEE
-EEEO
-.EO.
+.EE..
+EEEE.
+EEEEC
+.EECC
+..CC.
+"""
+def hole(g,a,B0):
+    from set04 import stamp
+    x=(a+B0-1)//2;y=(B0-1-a)//2
+    stamp(g,x-1,y-1,HOLE)
+BEAK="""
+.....EE_____
+....EPPE____
+...EPEPPE___
+..EPPEEPPE__
+.EPCCPEERE__
+EPCCPPPRE___
 """
 NOTE="""
 .....NNN......
@@ -79,18 +95,6 @@ NBCBBBBBN.....
 NBBBBBBNN.....
 .NBBBBNN......
 ..NNNNN.......
-"""
-WY=27
-WOOD="""
-..CCCC
-.EZCCC
-.EZZCC
-.EZZZZ
-.EZZZZ
-ECZZZZZ
-.CCZZZZ
-..CCZZZ
-...CZZZ
 """
 ART='\n'.join(draw())
 if __name__=='__main__': run('P0340',s,31,31,art=ART)

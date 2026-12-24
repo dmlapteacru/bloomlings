@@ -1,0 +1,1030 @@
+{
+ "wf_dee1d581-703": [
+  {
+   "pictures": [
+    {
+     "code": "P0208",
+     "line": "P0208 42x44 cells 1128 colours 10 {'Y': 279, 'A': 270, 'E': 199, 'C': 101, 'Z': 80, 'M': 52, 'J': 42, 'O': 41, 'G': 36, 'P': 28}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Румяный круглый колобок с тремя надрезами на корочке, блестящими глазами и улыбкой сидит на пеньке с кольцами и корой; фон неба убран, добавлены веточка с листьями и трава (мои оценки, из 10)."
+    },
+    {
+     "code": "P0964",
+     "line": "P0964 41x44 cells 1082 colours 10 {'P': 197, 'N': 168, 'B': 156, 'E': 137, 'R': 119, 'S': 118, 'Y': 74, 'K': 60, 'O': 47, 'C': 6}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Розовый клубок с видимыми витками, две золотые спицы крест-накрест за ним и голубая верёвочная лесенка, спущенная с макушки до земли; отличие от описания: лесенка не заворачивается обратно на клубок, а спицы не служат опорами (мои оценки, из 10)."
+    },
+    {
+     "code": "P0405",
+     "line": "P0405 36x38 cells 772 colours 10 {'Y': 156, 'C': 137, 'E': 120, 'A': 116, 'P': 81, 'O': 81, 'R': 44, 'K': 16, 'B': 13, 'N': 8}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Толстый золотой компас вполоборота, красный конец стрелки смотрит на рожок с розовым шариком и вафельной клеткой; рожок крупный и стоит справа вверху, а не маленький наверху, а сетка 36x38 чуть больше обычной для S при 772 клетках (мои оценки, из 10)."
+    },
+    {
+     "code": "P1095",
+     "line": "P1095 39x43 cells 1039 colours 10 {'E': 337, 'R': 247, 'C': 102, 'Z': 72, 'W': 64, 'P': 63, 'Y': 49, 'B': 45, 'A': 41, 'N': 19}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Кремовый керамический колокольчик с синим пояском и пышным красным бантом слегка качнулся, виден тёмный раструб и свисающий золотой язычок; отличий от названия нет (мои оценки, из 10)."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0322",
+     "line": "P0322 41x41 cells 825 colours 10 {'S': 193, 'N': 180, 'W': 112, 'Y': 92, 'B': 90, 'O': 68, 'C': 32, 'E': 29, 'R': 23, 'Z': 6}",
+     "volume": 7,
+     "reads": 8,
+     "note": "Ледяная снежинка с шестью лучами горит золотой звездой на диагональной красно-кремовой ручке, вокруг пять отдельных золотых искр по 5 клеток, которых в описании не было; снежинка развёрнута почти прямо к зрителю (оценки из 10)."
+    },
+    {
+     "code": "P0967",
+     "line": "P0967 44x42 cells 1130 colours 10 {'B': 235, 'G': 212, 'N': 183, 'M': 170, 'S': 131, 'Y': 104, 'L': 37, 'O': 36, 'P': 16, 'W': 6}",
+     "volume": 9,
+     "reads": 8,
+     "note": "Большая голубая расчёска стоит на зубьях, как мостик, по её спинке идёт золотая тропинка мимо двух цветущих кустов; отличие от описания: расчёска целиком голубая, а не деревянная с синими зубцами, иначе она не читалась (оценки из 10)."
+    },
+    {
+     "code": "P0838",
+     "line": "P0838 44x41 cells 1196 colours 10 {'E': 293, 'W': 180, 'G': 162, 'M': 122, 'R': 110, 'C': 101, 'A': 91, 'Z': 83, 'L': 32, 'P': 22}",
+     "volume": 7,
+     "reads": 9,
+     "note": "Большеголовый добряк в огромном зелёном берете и полосатой кофте рисует кистью крупную клубнику на низком мольберте; отличие от названия: читается как маленький художник, что это великан, ничто не показывает (оценки из 10)."
+    },
+    {
+     "code": "P1099",
+     "line": "P1099 41x39 cells 807 colours 10 {'G': 126, 'M': 121, 'C': 114, 'N': 110, 'L': 90, 'B': 76, 'E': 59, 'S': 41, 'R': 35, 'Z': 35}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Волан лежит по диагонали: круглая кремовая пробка с красным ободком и конус из пяти передних зелёных и синих перьев со светлыми стержнями, за ними видны три дальних пера сверх описания (оценки из 10)."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0351",
+     "line": "P0351 39x43 cells 1195 colours 10 {'E': 294, 'S': 207, 'B': 163, 'Z': 119, 'N': 116, 'A': 107, 'W': 95, 'R': 61, 'Y': 18, 'P': 15}",
+     "volume": 8,
+     "reads": 7,
+     "note": "Деревянный переносной магнитофон с красной ручкой и клавишами, вместо катушек два голубых водяных колеса, вода течёт жёлобом под ними и льётся с края в лужу; жёлоб, водопад, ручка и клавиши добавлены мной, а колёса кто-то может принять за шестерёнки (оценки из 10)."
+    },
+    {
+     "code": "P0975",
+     "line": "P0975 43x40 cells 1091 colours 10 {'P': 267, 'R': 131, 'E': 124, 'C': 123, 'N': 113, 'B': 80, 'K': 73, 'Z': 72, 'S': 62, 'J': 46}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Синий табурет с пухлой розовой подушкой стоит на четырёх кремовых лапах с пальчиками, на передней перекладине большие блестящие глаза; улыбка и румянец добавлены мной (оценки из 10)."
+    },
+    {
+     "code": "P0840",
+     "line": "P0840 41x41 cells 1193 colours 10 {'E': 271, 'O': 228, 'Y': 169, 'A': 140, 'G': 131, 'M': 107, 'C': 62, 'Z': 40, 'L': 31, 'R': 14}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Гамбургер открыт как сундук: верхняя булка с кунжутом откинута, внутри на салате стоит большая золотая корона с красными камнями (камни добавлены мной); само второе дно не показано, только тайник с короной (оценки из 10)."
+    },
+    {
+     "code": "P1109",
+     "line": "P1109 31x35 cells 743 colours 10 {'B': 174, 'N': 120, 'Y': 119, 'E': 91, 'A': 79, 'R': 67, 'S': 42, 'O': 24, 'C': 21, 'Z': 6}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Пара блестящих голубых резиновых сапог, один чуть позади другого, с широкими жёлтыми отворотами, тёмными отверстиями, красной подошвой и круглой кремовой заплаткой, как в описании (оценки из 10)."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0340",
+     "line": "P0340 43x39 cells 665 colours 10 {'E': 127, 'Y': 99, 'C': 97, 'N': 77, 'O': 76, 'B': 60, 'P': 46, 'Z': 41, 'R': 30, 'X': 12}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Толстый гранёный жёлтый карандаш с синим грифелем, тремя отверстиями и прорезью флейты, серебряным кольцом и синей нотой рядом; вместо ластика розовый мундштук блок-флейты, а сетка 43x39 шире обычной для S."
+    },
+    {
+     "code": "P0971",
+     "line": "P0971 36x44 cells 915 colours 10 {'N': 188, 'E': 170, 'C': 107, 'B': 98, 'P': 74, 'Y': 69, 'A': 66, 'S': 61, 'R': 58, 'Z': 24}",
+     "volume": 7,
+     "reads": 8,
+     "note": "Синяя снежинка с кремовыми кончиками стоит на золотой пружине с видимыми витками; добавлено розовое основание, из которого сбоку торчит заводной ключ, а сам ключ с двумя петлями, не с одной круглой."
+    },
+    {
+     "code": "P0839",
+     "line": "P0839 44x42 cells 1201 colours 10 {'E': 279, 'C': 161, 'R': 142, 'M': 140, 'Y': 108, 'G': 106, 'A': 79, 'S': 76, 'B': 63, 'P': 47}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Две круглые вишни стали трамваем с лентой синих окон, фарами и четырьмя золотыми колёсами, черенки сходятся дугой над крышей; город убран, добавлены лист и короткий рельс, клеток 1201 при пределе M 1200."
+    },
+    {
+     "code": "P1105",
+     "line": "P1105 35x44 cells 932 colours 10 {'E': 230, 'R': 98, 'B': 96, 'C': 90, 'G': 87, 'Y': 85, 'A': 79, 'P': 63, 'M': 59, 'N': 45}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Вертушка из четырёх одинаковых лопастей (синяя, красная, золотая, зелёная) с загнутыми к центру блестящими уголками, кремовой кнопкой и короткой толстой коричневой палочкой; расхождений с описанием нет."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0208",
+     "names": "A smiling golden ball / bread bun with sparkly eyes sitting on a tree stump (second guess: a gingerbread bust in a fur collar)",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) Ball and stump merge. The ball's shadow (cols 23-30, rows 22-28) is the same A as the stump, and the E corners at (10-13,26) and (28-32,26) make shoulders, so it reads as a head on a body. Shade the ball mainly in O with at most a 1-2 cell A rim, close its lower contour with a clean E arc along rows 26-28, and keep A for the wood only. 2) The stump's cut top (rows 27-33) is a muddle of C, A, Z and E and looks like a dish or collar. Make one clear ellipse: a C rim closed all round, a Z face, one unbroken A ring and an E contact shadow only right under the ball. Remove the scraps at (12-13,28), (11,29-30), (12-13,31), (29-30,31), (30,28) and (31,29-30). 3) The right root (cols 30-40, rows 36-41) is a dark E lump with torn A bits. Give it an A top and a 1-cell E outline like the left side, and drop the lone E at (30,38) and (29,35). 4) The left cheek breaks the outline: P at (9,21) touches the background. Put E at (8,21), and make both cheeks clean 3x2 ovals. 5) Both plants are ragged one-cell mixes of G and M. Draw the leaf (cols 29-39, rows 30-37) as one G shape with one M vein and an M edge, without the lone cells (34,31), (37,32), (37,33), (38,33), (31,34) and (37,34). Close the grass edge with M at (1,39), (1,40) and (3-4,42)."
+    },
+    {
+     "code": "P0964",
+     "names": "A pink ball of yarn with two knitting needles and a blue ladder leaning on it (second guess at phone size: something with drumsticks or maracas, or a bug with two antennae)",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) The needle heads are far too big (9 cells wide, cols 1-9 and 31-39, rows 1-9) and mirror each other, so they read as maracas or antennae. Cut the knobs to 5-6 cells, make the shafts an even 2-3 cells and longer, and set the two at different heights or angles, as the smooth model does. 2) The ladder is almost a solid blue slab: its windows are only 2 rows high (rows 16-17, 22-23, 28-29, 34-35) between 4-row rungs. Turn the N row above each lower rung (rows 18, 24, 30, 36, between the rails) into R, or use 4 rungs, so the ball shows through 3-4 rows. 3) The ball is not round on the right: the contour runs as a straight stair from (30,14) to (34,23), with a 2-3 cell thick E edge at (32-33,20) and (32-34,23-27). Bulge it out by 2-3 cells between rows 16 and 30 so a real crescent of R yarn with a 1-cell outline shows beside the ladder. 4) It looks like a plastic ladder, not one made of yarn. Let a blue strand run from the top of a rail over the ball (around cols 16-21, rows 9-11), or a loose curled tail lie at the right foot (35-38,40-42), and mark the rails with an even diagonal twist. 5) Lone yarn cells: make the windows plain R (remove P at (24,17), (21-22,17), (25-26,23), (25,29), (28,29)), and clean (7,24), (17,23), (16,36) and the P/R/E scraps along rows 35-40, cols 13-23, into two or three unbroken curved strands."
+    },
+    {
+     "code": "P0405",
+     "names": "A golden compass with a pink ice cream cone, the red needle pointing at the cone",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The dial is a flat cream disc, and its A inner ring exists only on the left and top. On the right, C runs straight into the Y rim (cols 18-21, rows 18-29). Close the ring all round, and add a 1-2 cell Z crescent of rim shadow inside the upper left (from about (8,18) down to (6,26)) so the face sits sunk in the case. 2) The waffle cone (cols 22-31, rows 12-22) is a one-cell A/Y/O checker that turns to noise at phone size. Use a Y body, two or three clean A diagonals each way, an O right side, and a solid A shadow row right under the scoop. 3) The needle is kinked: the R spur at (15,23-24) and N at (14,24) hang beside the hub, and the pink stub at (12-13,21) points the wrong way. Make one straight tapering diamond, R from the hub to (18,18) and B/N from the hub to (8,28), with a clean 3x3 Y hub. 4) The scoop's drips (rows 10-12, cols 20-32) are single R and E cells. Make two or three rounded drips, 2-3 cells wide and 2 high, over the cone with one E line under them. 5) The ticks at 9 o'clock (6-7,23-24) and 12 o'clock (12-13,16-17) melt into the A ring as blobs. Leave one C cell between tick and ring, or draw the ticks in E."
+    },
+    {
+     "code": "P1095",
+     "names": "A cream bell with a blue band, a golden clapper and a big red bow",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The crown is a pointed triangle (rows 15-20, cols 15-23), so the body reads as a cone or party hat. Round the shoulders: widen rows 15-20 by 2-3 cells a side into a dome as in the smooth model, and curve the blue band round it. 2) The bow is flat red with thin pink glints, and its openings are dark E smears (5-12,9-11) and (23-28,6-9), with a second scrap at (23-26,12). Light the upper left half of each loop in solid P as in the approved scarf, keep R for the lower right, and make each opening one clean almond. 3) The right tail (cols 21-31, rows 14-20) is a torn star with notches at (29-31,15-17) and a hair hanging at (27,20). Give both tails the same simple ribbon shape: 4-5 cells wide, straight sides, one V cut at the end. 4) The mouth's inside is one E mass the same colour as the outline and nearly fuses with it on the left, while the right jumps straight to A. Add a 2-cell A band inside the lower left lip (about (8,36) to (17,38)), widen that lip's C to 2 cells, and give the clapper an O half-tone (cols 22-24, rows 33-39) so it is a ball and not a disc. 5) Muddled light on the cream: Z and N lie on the lit left edge as lone cells ((17,15), (16,16), (15,18), (14,20); (13,21), (12,22), (11,23)). Make them C and B. End the W streak (13-15,24-28) two rows above the white rim so the two do not run together."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0284",
+     "line": "P0284 37x33 cells 850 colours 10 {'P': 208, 'V': 129, 'Y': 108, 'H': 93, 'W': 87, 'R': 70, 'K': 50, 'N': 42, 'O': 37, 'J': 26}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Осевший блестящий кубик желе с жёлтым верхом, розовой и фиолетовой гранями и каплями у основания; от описания отличается тем, что добавлены мордочка и блюдце, цвета граней сменены с зелёного и синего, а крупной клетки на гранях нет (оценки по 10-балльной шкале)."
+    },
+    {
+     "code": "P0965",
+     "line": "P0965 44x43 cells 1197 colours 10 {'Y': 216, 'P': 144, 'O': 142, 'R': 126, 'A': 124, 'C': 119, 'B': 117, 'N': 101, 'M': 76, 'G': 32}",
+     "volume": 8,
+     "reads": 7,
+     "note": "Перевёрнутая жёлтая каска с длинным козырьком слева, рёбрами на куполе и синим ремешком с пряжкой, в ней два розовых и один синий цветок с листьями; каску узнают по козырьку, рёбрам и ремешку, но с первого взгляда её ещё можно принять за чашу."
+    },
+    {
+     "code": "P0836",
+     "line": "P0836 43x44 cells 1123 colours 10 {'E': 328, 'Y': 220, 'A': 190, 'C': 170, 'R': 141, 'P': 20, 'M': 19, 'G': 17, 'J': 11, 'L': 7}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Деревянный шахматный конь на точёной подставке несёт за спиной большое красное яблоко, под ним доска из четырёх клеток; две тёмные клетки видны только частично, их закрывают конь и подставка."
+    },
+    {
+     "code": "P1096",
+     "line": "P1096 44x41 cells 1102 colours 10 {'D': 302, 'X': 184, 'E': 140, 'Y': 111, 'O': 111, 'C': 79, 'W': 74, 'B': 37, 'S': 33, 'A': 31}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Оранжевый каток в три четверти с огромным передним вальцом, тёмным задним колесом, кремовой крышей и голубыми окнами; отличия: валец серый стальной, а не сине-серый, вид не строго сбоку, на крыше добавлен маячок."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0045",
+     "line": "P0045 36x35 cells 788 colours 6 {'E': 267, 'Y': 258, 'A': 151, 'C': 62, 'O': 40, 'Z': 10}",
+     "volume": 9,
+     "reads": 10,
+     "note": "Толстое круглое печенье с блестящей шоколадной крошкой, справа снизу зубчатый укус со светлым мякишем и две отлетевшие крошки; крошки добавлены от себя."
+    },
+    {
+     "code": "P0960",
+     "line": "P0960 44x41 cells 1050 colours 10 {'N': 169, 'P': 153, 'F': 145, 'C': 141, 'S': 125, 'Z': 78, 'A': 76, 'K': 61, 'Y': 58, 'B': 44}",
+     "volume": 8,
+     "reads": 7,
+     "note": "Голубая стеклянная призма на круглой кремовой подставке: слева входит короткий золотой луч и светится внутри, справа веером выходят три розовых лепестка; идея сложная, и луч вне призмы всё ещё можно принять за палочку."
+    },
+    {
+     "code": "P0375",
+     "line": "P0375 43x39 cells 818 colours 10 {'E': 165, 'O': 134, 'N': 131, 'Y': 92, 'R': 90, 'B': 82, 'S': 46, 'C': 38, 'G': 25, 'P': 15}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Яркий костёр на трёх восковых мелках: синий целиком спереди, острые концы красного и зелёного выглядывают сзади; зелёный виден мало, а сетка 43x39 шире обычной для S, хотя клеток в норме."
+    },
+    {
+     "code": "P1089",
+     "line": "P1089 36x41 cells 814 colours 8 {'R': 310, 'E': 114, 'C': 97, 'Z': 84, 'W': 61, 'P': 53, 'A': 52, 'S': 43}",
+     "volume": 9,
+     "reads": 10,
+     "note": "Пухлая красная варежка с большим пальцем, рубчатой кремовой манжетой и ровной шестилучевой снежинкой; снежинка бело-голубая, а не синяя, как в описании, чтобы читалась на красном, а сетка 36x41 выше обычной для S."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0322",
+     "names": "Written before reading set-03.md: a snowflake wand, or a snowflake lollipop on a striped candy stick, with a gold star in the middle. 'Snowflake' is instant; 'sparkler' did not come to mind.",
+     "volume": 3,
+     "reads": 3,
+     "fixes": "1) Flat frontal view: the flake faces the viewer square on and is mirror-symmetric, although its own smooth model is tilted. Turn it 20-30 degrees as in the model (disc about 0.85 as wide as tall) and show the rays' thickness as a 2-cell B/N side on their lower right. 2) The six rays have swollen into hearts or petals: solid S blocks 7-8 cells wide at cols 9-16 and 28-35, rows 11-14 and 21-25, and the top and bottom ones at cols 17-27, rows 5-8 and 28-31. Make each ray a round 3-4 cell rod with two clearly separate side twigs and real background notches between them. 3) Nothing burns, so it is a wand and not a sparkler: replace the five identical 5-cell plus signs with 6-8 Y/O spark streaks, 3-5 cells long, flying outward from the centre between the rays at different lengths, and make the white-hot core (cols 19-25, rows 15-21) glow into the ray roots. 4) The handle stops dead against the lower-left ray (cols 8-14, rows 28-31). Run a 3-cell wire (E/Z/C) from the grip up over that ray to the star, and make the grip a little longer; it now looks like a candy cane stuck on behind. 5) Clean the seams between rays: the twin navy bars with a 1-cell slit (rows 17 and 19, cols 8-12 and 32-36) and the 1-cell pinholes at (16,7), (28,7), (16,29), (28,29), (13,17), (31,17). Either close them or open them to 2-3 cells. Take the lower-right rays one step darker (B body), as all six are lit alike now."
+    },
+    {
+     "code": "P0967",
+     "names": "Written before reading set-03.md: a blue comb with a garden of flowering bushes and a path along its back. For the first second it could also be a flower bed on legs, a table or a pier.",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) The two end teeth look like table legs: cols 2-7 and 35-39 are 5-6 cells wide against 3 for the others, and there are only five thin teeth. Cut the end teeth to 4 cells and fit six or seven thin ones, so it says comb and not bench or pier. 2) The bushes are stepped triangles (left cols 5-22, rows 1-12; right cols 25-38, rows 3-13) and read as hills. Build each from 2-3 round balls as in the model: a round top 7-8 cells wide, one L light patch on the upper left of each ball, one M shadow crescent on the lower right. 3) The path is the title but reads as a yellow stripe: its left end is a muddle of Y, O and G (cols 4-9, rows 11-14) and a loose Y patch shows between the bushes (22-24, row 12). Draw one clear winding ribbon 4-5 cells wide that passes in front of one bush and behind the other, with the O edge only on its near side. 4) Teeth ends: single N cells hang like drips at (11,36), (16,37), (21,37), (26,38), (31,38). Finish each tooth with a rounded 2-3 cell tip. Add a dark contact shadow of 1-2 rows on the teeth right under the bar (rows 25-28), where the light S core now runs straight up into it. 5) Right end: a notch at (42,14) between the grass and the navy side, and an outline break at (38,27), with no N on the left side of the last tooth (col 35, rows 28-39). Close the contour, and give the all-navy end face (cols 38-42, rows 15-26) one B plane so it is a lit side and not a dark patch."
+    },
+    {
+     "code": "P0838",
+     "names": "Written before reading set-03.md: a little boy painter in a green beret and a red striped shirt, painting a strawberry on an easel. Nobody would say 'giant'.",
+     "volume": 3,
+     "reads": 4,
+     "fixes": "1) Arm and shirt are a muddle at cols 5-24, rows 25-32: the arm is a red block on a red shirt (cols 16-19), the stripes break off in different places, white scraps sit at (20-21, 28-30), and the hand (21-24, 25-27) has no forearm. Draw one clear bent arm, shoulder to elbow to wrist, 4 cells thick, with its own light and a dark contact shadow on the body. 2) Change the red and white stripes. With the hat they hint at Where's Wally, and they fight the red strawberry and the red brush tip. A plain white smock with Z folds and a green neck bow needs no new colour and leaves the strawberry as the only red. 3) The face is a flat cream mask: C is even across cols 7-19, with only a thin Z strip at cols 20-21. Give it a round Z cheek and jaw shadow on the lower right (3-4 cells wide), a dark shadow under the beret along row 15, and a clearer nose than the 3 faint Z cells at (15-16, 20-21). Lift the mouth one row: its end (16,24) runs into the chin outline at (16,25). 4) The canvas and easel are frontal and look like a board on a stool. Turn the canvas with a sloping top and bottom and a visible 2-3 cell side, make the legs longer and splayed, and add the third leg behind; the legs at cols 25-30 and 36-41, rows 31-37 are stubs with a kink at row 34. The painted strawberry has an outline only on its right, and its cap edge is confetti in rows 12-14: give it a clean leaf edge. 5) The 'little giant' is missing: let him tower over a low easel (beret top well above the canvas, big hands and shoes, short sturdy legs under the shorts, which now sit straight on the shoes at rows 36-37). Clear the pinholes at (22,22), (21,23), (20,24), (25,24)."
+    },
+    {
+     "code": "P1099",
+     "names": "Written before reading set-03.md: a badminton shuttlecock with green and blue feathers, lying diagonally. Second guess: a bunch of leafy greens or leeks tied with a red band.",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) The skirt has no opening, so it looks like a closed bunch of leaves. Show the mouth as a slanted ellipse at the upper right: near feathers with rounded tips in front, the far ones shorter and darker (M/N) behind, and a dark hollow between them. Now the back tips at cols 23-29 rows 2-8, cols 29-35 rows 6-15 and cols 34-39 rows 13-22 are plain blobs without shafts. 2) Add the mark that says shuttlecock: one or two thin C thread rings crossing all feathers about a third and a half of the way up, bent with the cone, plus small V-shaped gaps between the feather tips on the rim. 3) The title says green, but a big navy feather (cols 17-34, rows 18-28) is the heaviest mass. Give it a B body with an S light edge and keep N for its lower edge only, or make it green too, so green and lime clearly lead and blue is the accent. 4) The lowest feather is a shapeless dark strip: M runs of 5-6 cells at cols 19-34, rows 24-30, no shaft and no light. Give it a G body, a C shaft and a clean 1-cell M outline. 5) The cork and band are a little flat: the red band (cols 7-17, rows 20-30) is a straight strip with dark lines on both sides. Bow it round the cork, with an E shadow only at its lower right end; add a small W or lighter glint at about (5-6, 27-28), a Z shadow under the band, and round off the pointed nub at (7-9, 37)."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0351",
+     "names": "A brown suitcase radio / boombox with a red handle, two blue gears or snowflakes on the front and water pouring off a shelf. At phone size also a robot face: two blue eyes, white teeth, a stream of tears. 'Tape recorder with water wheels' is only guessed after a second look.",
+     "volume": 4,
+     "reads": 3,
+     "fixes": "1) The wheels (left disc cols 4-16 rows 11-23, right disc cols 19-31 rows 13-25) read as snowflakes or eyes: the gaps between the blades are pale S, the same tone as the water, so the discs melt into the stream at rows 22-25. Fill the gaps with dark brown E/A, keep the blades B with an N shade side, let the blade tips stick out as teeth past the round edge as in the model, and dip only the lowest blades into the water. 2) The white keys (cols 3-6, 8-11, 13-16, 18-21, rows 30-33) look like teeth and share white W with the foam. Make the caps cream C with a Z front, one tone only, with an even dark gap between keys, and show the red key (cols 23-26, rows 32-34) with a lit top, clear of the waterfall. 3) The right side of the case has no side face: cols 32-36 rows 13-35 are nearly all outline brown E with a one-cell A stripe at col 34. Fill cols 33-35 with A, leave one E column as the outline and one E column as the front edge, so the box has a real lit depth. 4) Ragged top left: a two-cell horn at cols 5-6 row 6 with an empty cell at col 7 row 6 beside the handle. Close it so the top edge runs in one clean slope behind the handle. 5) Puddle and spout muddle: single cells at col 36 row 38 (S), col 36 row 39 (B), col 35 row 40 (S), and one-cell W/S/B stripes at cols 28-34 rows 28-37. Reduce to one white streak, one S body, one B shade side, and a clean oval puddle."
+    },
+    {
+     "code": "P0975",
+     "names": "A cute kawaii footstool / little table: pink cushion, blue body with a smiling face, four cream cat paws. Some would say a blue creature under a pink hat or roof.",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) The far paw (cols 21-30, rows 24-29) hangs right under the chin with no leg, looks like a bib or tongue and runs into the right paw at col 30. Show a short dark blue leg (N) above it, make it smaller, and leave at least 2 empty cells before the right paw. 2) The cushion has no thickness on its left front edge (cols 2-9, rows 9-14, a one-cell R line) while the right has a deep red band, so it reads as a tilted sheet or roof. Carry the red front band round the left corner, 2-3 cells deep, with a clear lit edge between top and side. 3) The near left leg melts into the pale side panel: S on S at cols 9-13 rows 20-25, with the rear left leg only a sliver at cols 5-7 rows 21-23. Draw an N edge under the side panel and give each leg its own lit and shaded side down to its paw. 4) A small ragged background hole between the far paw and the right leg (cols 28-30 rows 23-25). Open it into a clean gap or close it. 5) The eye glints are cream C (cols 18-19 rows 19-20, cols 29-30 rows 17-18) and look yellowish beside the cream paws. Make them white, and give the lone glints at col 20 row 22 and col 31 row 20 two cells or drop them."
+    },
+    {
+     "code": "P0840",
+     "names": "An open hamburger with a gold crown on the lettuce, the top bun lifted like a chest lid. Named at once.",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The brown A patches between the crown's points (cols 14-18 rows 16-20 and cols 23-27 rows 17-20) read as fangs or bits of patty, not as the crown's far rim. Make them dark gold/orange O in a clean curved back rim, or plain dark E. 2) The lettuce is a flat green slab with vertical notches (rows 30-33, cols 6-28), closer to pea pods than a leaf, and its right half (cols 31-38, rows 23-29) has no light. Give it a wavy hanging edge with 3-4 bigger ruffles overlapping the bottom bun, each lit on top and dark under the fold. 3) The bottom bun jumps from orange straight to one big flat brown patch (cols 30-38, rows 30-37). Make the shade a narrower crescent along the lower right so the bun turns round. 4) The single cream cells running down the shade border of the lid (col 29 row 5, col 30 row 6, col 31 row 7, col 33 row 10, col 34 row 11) look like a ragged seam, not sesame. Replace them with two or three 2-cell seeds set inside the orange and the brown. 5) Right end of the lid's rim (cols 32-37, rows 18-20) is cut blunt and thick. Taper it to a round lip. Note for the owner: a crown in a burger calls a well-known burger chain to mind; keep any lettering and that chain's logo colours away from it."
+    },
+    {
+     "code": "P1109",
+     "names": "A pair of blue rubber rain boots with yellow cuffs and red soles, a round cream patch on the front one. Named at once.",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The front boot is a wedge or bag: its shaft is as wide as its foot and the front edge runs in one straight diagonal (cols 16 to 11, rows 16-24). Carve an ankle: keep the shaft narrow for rows 16-19, curve in at the instep, then swell into a round toe, as in the model. 2) The back of the front boot is a dead vertical dark wall (cols 26-28, rows 16-26). Curve it in at the ankle and out at the heel, with the N shade as a crescent instead of a straight strip. 3) The cuff openings (cols 8-17 rows 4-6 and cols 18-26 rows 8-10) are flat on top and pointed below, so they look like mouths. Make them even ovals with a thin lit far rim and the dark inside deepest at the near side. 4) The cream patch (cols 22-26, rows 17-21) touches the dark back edge and reads as an egg or a hole. Move it 1-2 cells left and give it a thin darker blue edge or two stitches. 5) The front boot's sole breaks into stepped brown at the heel (cols 24-29, rows 28-32). Keep an even red band 2-3 cells deep all the way to the heel with a one-cell dark line under it."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0340",
+     "names": "A fat yellow pencil or crayon with a row of holes like a recorder, a pink cap that could be a lipstick or an eraser, and a blue music note beside it: a musical pencil, a pencil flute. (The sheet prints the titles, so none of these four names is fully blind.)",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) The sharpened tip is blunt: the cone's left edge drops straight down (cols 5-7, rows 26-36) and its lower edge runs flat (cols 12-17, rows 34-36), a square corner, so it looks like a marker or a crayon. Make the cone longer and narrower with two straight converging edges, ending in a small lead 3-4 cells wide at about col 3, row 38. 2) The wood cone is almost one flat tan: put C along its upper left, Z as the body, a narrow E or O shade at the lower right, and a scalloped or zigzag border where the paint meets the wood (from about col 8, row 27 to col 18, row 32). 3) The pink end reads as a lipstick or a cap: give it a recorder's beak, flattened at the end with a dark blowing slit of 3-4 cells at cols 36-39, rows 2-4, and step the red shade down its lower right in one clean band. 4) The shaded end of the grey ferrule is a loose navy chip with no brown outline (cols 33-36, rows 14-16): make it a dark tone of the ferrule (E, or X with an E edge) and close the outline round it. 5) The window by the ferrule (cols 23-29, rows 10-16) is a zigzag that joins the brown line beside it: draw one clean parallelogram, clearly wider than the holes, with 2 yellow cells round it. Round the three holes to true ovals with the light lip (C, not O) at the lower right, so they look sunk in."
+    },
+    {
+     "code": "P0971",
+     "names": "A blue snowflake on a gold spring with a pink base and a pink wind-up key: a wind-up toy or a jack-in-the-box. At a glance the spring could be a honey pot or a stack of rings, and the key a bow or two cherries.",
+     "volume": 3,
+     "reads": 4,
+     "fixes": "1) The snowflake, the main thing, is a flat frontal star. Turn it 20-30 degrees like the base, or give the arms real thickness: S along the upper left of each arm, B as the body, one clean N side at the lower right, and a contact shadow round the centre ball. 2) Its inside is a muddle: S, B and N lie in scraps of 1-3 cells (cols 4-8 and 20-24, rows 7-20), and the navy blocks between the arms (cols 9-12 and 16-19, rows 8-10 and 17-20) weigh as much as the arms. Use fewer, thicker arms with one light line each, and either solid even N gaps or open ones. 3) The spring reads as stacked discs: no coil shows its inside. Show the top coil as an open tilted ellipse with a dark inside and its back half visible, and let the back halves show between the coils in A instead of the solid brown bars (rows 27-29 and 32-33). The lowest tip (cols 12-16, rows 22-27) lies in front of the coils: set it down inside the top ring with a shadow. 4) The key's holes are slits of 1 x 2 cells (col 30, rows 29-30 and 36-37), and one ring is pink, the other red: make two equal rings with holes of 3 x 3, both P with an R lower-right crescent and the ring's thickness showing inside the hole. 5) Ragged edge: lone brown cells at (20,23) and (23,23) with the coil's top at cols 19-22 not outlined, and one-cell notches in the snowflake at cols 6, 9, 19 and 22 of rows 7 and 22: close or fill them."
+    },
+    {
+     "code": "P0839",
+     "names": "Two cherries on wheels, a little cherry train or tram. At phone size also two cherries in ski goggles on a cart.",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) The cream band makes goggles: it wraps each cherry almost edge to edge and covers half of it (front cols 3-21, rows 18-26; rear cols 23-41, rows 17-25). Put red between the windows (front cols 10-11 and 17; rear cols 28-29 and 35-36) and keep cream only as a thin lit rim, as separate rounded windows in the smooth model, so the red ball stays whole. 2) The balls are lit like facets: pink left and red right meet in a vertical edge under the stem (front col 14, rows 15-19), and the belly has no shadow. Make the pink a curved crescent at the upper left, the body red, and a narrow dark crescent along the lower right and under the belly. 3) The undercarriage is a brown muddle: outline, chassis and gaps merge into one block (cols 19-27, rows 28-32). Give the chassis a lit A top edge, let the background show between the two pairs of wheels, and run the yellow stripe as one line round both cars (now rows 29-30 in front, 26-27 behind). 4) The wheels have dark square holes and read as doughnuts: give each a round cream or yellow hub (centres about (9,36), (18,35), (28,33), (36,32)). The rail is broken brown steps (rows 37-40): draw one clean slanted rail 2 cells thick, or drop it. 5) The leaf is a flat strip that melts into the stem (cols 14-39, rows 1-8), its long dark line running along the edge: make a plump oval with one short midrib, light above and dark below, and a clear dark edge where it leaves the stem. Tidy the front too: the left lamp (cols 2-4, rows 28-30) sticks out like a stray lump, with two lone red cells at col 6, rows 30-31."
+    },
+    {
+     "code": "P1105",
+     "names": "A four-colour toy pinwheel on a stick.",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The four folds are dead straight dark lines that make a cross (blue col 16, rows 2-11; red row 18, cols 1-11; green row 16, cols 23-33; yellow col 18, rows 23-32), so every blade looks like two flat panels of stained glass. Replace each with a curved lip bending from the outer corner in to the hub, told by tone (light lip, shadow beside it) instead of a brown line. 2) The back halves are large even fills (blue cols 4-13, rows 3-8; red cols 4-12, rows 19-25; green cols 26-32, rows 5-13): give each a clean shadow from the curl over it, widest at the hub. Red has none at all: add a narrow dark band under row 18. 3) The cream glints are four similar hard bars: bend them along the curl, brightest on the blue and red blades at the upper left and smaller or absent on the green and yellow ones, so there is one light. 4) The yellow blade and the stick share their browns and run together (cols 14-20, rows 32-35; the blade leaks into the stick at (15,33)): close the outline at (15,33) and put a contact shadow of 2 rows on the stick under the blade. 5) The hub is a plain cream blob (cols 13-20, rows 14-21): make it a true circle with a glint, a yellow lower-right crescent and a thin shadow on the blades round it."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0284",
+     "names": "A smiling pink and purple cube of jelly (or a slice of cake) with a yellow top, on a plate",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) It does not yet look like jelly rather than cake or cheese. The purple side (cols 22-31, rows 9-22) is an opaque dark slab with two square 2x2 patches at (27-28, 12-13) and (24-25, 17-18). Give it a see-through glow: a lighter H band growing toward the bottom and the right edge, and swap the patches for one or two round bubbles, each a lighter ring with a W glint. 2) The pink front (cols 6-19, rows 11-23) is one flat P tone in the middle. Round it with a soft K or lighter zone at the upper left, and a darker R band 1-2 cells deep along the right edge and above the foot (rows 26-27). 3) There is no shadow where the cube sits on the plate: white W starts right under it (cols 12-25, rows 28-29). Add a contact shadow of H or X, 1-2 cells under the front edge and wider to the right. 4) The plate reads as a white halo. On the left it breaks into scraps at (2-4, 18-21) and (4-8, 26-28). Make one continuous ellipse with an even rim, 2 white cells inside a 1-cell blue edge, and show a little of its back rim on both sides. 5) The drips stick to the cube: the red drop (cols 7-11, rows 28-31) merges with the red foot line, and the purple drop (cols 29-34, rows 26-30) cuts the plate's edge. Separate each by one white cell and round them, with the glint at the upper left."
+    },
+    {
+     "code": "P0965",
+     "names": "A yellow bowl or wicker basket of pink and blue flowers with a blue ribbon; nobody would say hard hat",
+     "volume": 4,
+     "reads": 2,
+     "fixes": "1) The helmet does not read, which is the whole joke. The diagonal cream and orange stripes on the dome (cols 10-26, rows 26-37) look like basket weave or a swirled bowl. Remove them. Draw a smooth yellow dome with the hard hat's own mark: one broad raised centre ridge, 4-5 cells wide with a light left side and a dark right side, running from the rim to the bottom, plus one thinner parallel rib on each side. 2) The rim (rows 21-25) is an even bowl lip. Turn it into a helmet brim: a long peak pushed out and drooping on one side (cols 1-10, 3-4 cells thick, with an orange underside) and almost no brim on the other. Tilt the hat so its opening shows as an ellipse, with a dark inside wall or a white headband between the rim and the flowers. 3) The strap (cols 24-37, rows 26-38) is a flat blue Y glued to the dome, so it reads as a ribbon or a slingshot. Attach its two ends to the rim and let it hang as a loose loop below the brim, clear of the dome, with the buckle in the loop. 4) The two pink flowers merge at cols 14-26, rows 9-16, because the line between the flowers is the same R as the lines between petals. Make the back flower lighter (K petals) or violet, or put a 2-cell dark green gap between them. 5) The greenery is weak: a flat dark slab at cols 18-26, rows 17-20, and two mirrored ragged leaves at (8-14, 2-7) and (30-36, 2-7). Draw 2-3 pointed leaves of different sizes and angles, each with a light half and a dark half, and let one hang over the brim."
+    },
+    {
+     "code": "P0836",
+     "names": "A toy horse or pony bust with a red apple behind its neck, on a wooden tile or open box; chess comes to mind only second",
+     "volume": 4,
+     "reads": 3,
+     "fixes": "1) The chessboard does not read. Its only dark square (cols 16-30, rows 35-38) is the same E as the outline and the base's shadow, so it looks like a hole or an open box. Show four clear squares, two cream and two dark, with the back-left one dark as in the model. Paint the dark squares in A with an E outline, and keep a visible edge between the base and the square. 2) The base does not say chess piece: one low ring (cols 12-30, rows 30-34) half lost in brown. Make a turned foot of two or three stacked rings, each with a cream glint at the left, yellow in the middle and brown at the right, wider than the neck and separated by thin dark lines. Add a collar ring where the neck meets it. 3) The head looks like a fawn or a pony in a brown cap. The muzzle (cols 4-11, rows 7-16) is a pale wedge ending in a point, and the forelock (cols 11-16, rows 4-7) sits like a cap. Give it a blunt, deeper muzzle with a square nose, one nostril and a rounded jaw, and shrink the forelock to a small tuft. 4) The apple is a flat red disc stuck behind the neck: one R tone from col 22 to col 36 with a square pink patch at (24-28, 12-17). Round the highlight and add a darker crescent, 2-3 cells wide, along the right and bottom inside the outline. Add a dimple and a stem at the top (cols 28-31, rows 9-12), where the leaf now floats without one. 5) The mane (cols 21-29, rows 2-16) is a tangle of thin E lines on A that runs into the apple's outline. Use 3-4 big round curls with one light spot each and a clean gap before the apple, so the apple clearly rests on the horse's back."
+    },
+    {
+     "code": "P1096",
+     "names": "An orange road roller with a big grey steel drum",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The drum's end, the rear wheel and the outlines are all the same D, so they fuse into one dark mass at cols 22-33, rows 23-33. Carry the drum's light rim (now only cols 23-26, rows 30-37) all the way round its right side. Lighten the end disc with an X inner area or ring, and keep a clear gap or a brown frame between the drum and the wheel. 2) The roof (cols 13-35, rows 3-11) reads as a chef's hat or a mushroom cap: rounded ends and a lower edge sagging to a point at (23-24, 11). Make it a flat slab as in the model: straight edges, a clear front corner, a cream top and an even 2-cell yellow edge along both visible sides. 3) The drum's barrel is flat grey between the highlight and a stepped dark band (cols 2-12, rows 20-30; the band runs from (1, 30) to (15, 38)). The band is as dark as the outline and seems to bite off the drum's lower left. Thin the outline there to 1 cell, and turn the tone in smooth bands parallel to the drum's axis: white, grey, darker, then a thin reflected light near the bottom. 4) The rear wheel is a flat dark disc with one grey arc (cols 30-36, rows 21-24). Show the tyre's thickness with a lighter tread band along the left and top edge, and a thin ring round the hub. 5) The right window's glints are scattered single cells at (29, 13), (28, 14), (27, 15), (30, 16) and (29, 17). Replace them with one solid diagonal streak 2 cells wide."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0045",
+     "names": "A chocolate chip cookie with a big bite taken out of it and two crumbs beside it. Named at once, even at phone size.",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The bitten end of the left lobe is wrong: the cream dough stops at row 24, and below it (cols 15-18, rows 26-32) the break is a plain brown block with a dead straight dark edge at col 18. Run the cream cut face down to about row 30 with a thin crust line under it, so the bite shows the cookie's full thickness as the model does. 2) The bite is a square corner notch with a flat horizontal ledge (row 19, cols 19-32) and an upright step. Cut two or three clear round tooth scallops instead. 3) The top is one flat yellow from edge to edge. Add a pale highlight patch at the upper left (about cols 7-12, rows 5-9) and a soft orange turn toward the lower right edge, so the disc looks domed and lit. 4) There is a muddle at the right of the cut: the chip at cols 28-31, rows 12-14 hangs over the cream and fuses with the brown cut line, and yellow bits sit inside the cream (cols 27-32, row 17; cols 26-27, row 18). Move or drop that chip and keep the cream band clean with one crust row under it. 5) The upper right chips (cols 24-30, rows 4-7 and cols 28-33, rows 9-11) melt into the dark outline. Pull them one cell inward so yellow shows between chip and edge."
+    },
+    {
+     "code": "P0960",
+     "names": "A blue pyramid, or a slice of blue layer cake with a cream filling, on a round cream plate, with a wooden stick behind it and three pink tulip petals at its side. At phone size it looks like a blue party hat with pink feathers. Nobody would say prism.",
+     "volume": 3,
+     "reads": 2,
+     "fixes": "1) The light does not read as light. The beam at the left (cols 1-10, rows 16-27) has a brown outline and a blunt brown end, so it is a wooden stick. Drop the brown, make it a clean bright yellow wedge with a white or pale core, and put a small star glint where it hits the glass (about col 11, row 18). 2) The band inside (cols 13-24, rows 17-24) has the stand's cream and yellow and slopes the other way, so it reads as cake filling. Make it a thin ray continuing from the entry point to the right face, widening and turning pink there, so the eye follows yellow in, petals out. 3) The prism has no clear solid shape. Its side face is solid navy, the same tone as the outline, with a ragged right edge that spikes out between the petals (cols 24-27, row 15; cols 24-31, rows 21-23), and the teal patch at the top (cols 18-22, rows 5-8) looks like a folded hat tip. Give it a sharp apex, straight edges, a mid-blue side face with navy only as the outline, and one white highlight line down the front ridge. 4) The petals are glued to the prism, and the heavy magenta outlines turn them into tulips or feathers. Fan them from one exit point with a gap of 2-3 cells before each, growing with distance, and cut a clear cherry-blossom notch in all three tips (only the middle one hints at it). 5) The bottom petal (rows 25-34) collides with the stand's right end (cols 26-34, rows 31-35). Lift it or shorten the stand, and give the stand a tone other than the ray's cream."
+    },
+    {
+     "code": "P0375",
+     "names": "A campfire behind a rolled blue sleeping bag or a wrapped blue candy, with a green bottle top or pencil tip at the left and a red cloth or chilli pepper at the right. The fire is named at once; the crayons are only guessed.",
+     "volume": 3,
+     "reads": 3,
+     "fixes": "1) The blue crayon (cols 1-30, rows 26-37) reads as a sleeping bag or a candy. Give it the crayon cues: a straight barrel of even thickness, a pale paper label between two dark bands, a clear shoulder, a short cone with a blunt flat tip, and a round end cap at the right instead of the two loose navy stripes at cols 24-30. 2) The red crayon (cols 26-41, rows 28-37) is a muddle of pink, red and brown cut by dark slashes (cols 28-31, rows 31-35). Redraw it as one solid cylinder with a highlight on top, one band and one clean cone, visibly passing behind the blue one. 3) The green crayon (cols 1-9, rows 18-26) floats at the height of the flames, and only its tip shows. Lower it about 4 rows so it lies on the pile, and show at least 5-6 columns of barrel with a band. 4) The flame is a flat frontal cut-out of nested shapes with nearly upright sides (cols 11-12 and 30-33, rows 17-26). Curve its foot inward, set the cream core off centre, and let one tongue lick in front of the blue crayon so the fire sits inside the pile. 5) The left edge of the flame has a double brown wall (cols 10-11, rows 18-26) that merges with the green crayon's outline. Thin it to one cell and put a yellow or orange glow on the crayons' upper edges to tie the fire and the logs in one light."
+    },
+    {
+     "code": "P1089",
+     "names": "A red winter mitten with a white snowflake and a cream knitted cuff. Named at once, even at phone size.",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The body is one flat red between the highlight and the outline, and the pink highlight ends in a hard upright cut (cols 16-18, rows 2-4). Shape the highlight as a curved patch following the round top, with a small white or pale pink glint inside, and widen the dark edge into a crescent at the lower right (about cols 21-26, rows 22-26), so the palm looks stuffed. 2) The thumb runs into the palm: the dark line between them stops at col 25, row 17. Continue it as a crease 3-4 cells down and to the left, so the thumb stands in front as a separate round form. 3) The thumb's highlight begins one cell from the snowflake's lower right arm (col 24 against col 26, row 19), and the two merge at phone size. Start the highlight at about col 28. 4) The right end of the cuff (cols 18-22, rows 29-38) is split off by a brown upright line at cols 19-20 and reads as a separate plank. Turn that line into the tan rib tone and let the ribs narrow toward the edge, so the cuff rounds away. 5) The cuff sticks out far to the left (cols 1-6, rows 22-32) while the mitten's wrist sits to the right of it. Shift the cuff 2-3 columns right, or bulge its top edge round the wrist, so the hand comes out of the cuff's middle."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0390",
+     "line": "P0390 43x44 cells 1139 colours 6 {'A': 425, 'E': 374, 'Z': 172, 'Y': 114, 'O': 42, 'C': 12}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Круглая деревянная рама арфы с завитком и золотыми кольцами, вместо струн три золотых колоса с крупными зёрнами на стеблях; цветов всего 6, от старой картинки убраны зелёные стебли и фиолетовая подставка (оценки по шкале 1-10)."
+    },
+    {
+     "code": "P0986",
+     "line": "P0986 44x43 cells 1203 colours 10 {'A': 230, 'Y': 174, 'R': 166, 'C': 161, 'M': 124, 'P': 90, 'Z': 77, 'B': 66, 'N': 64, 'G': 51}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Карусель с полосатым шатром на зелёном круге с огоньками, под ним на золотых ложках розовый, синий и кремовый шарики мороженого; шатра в описании не было, он добавлен, чтобы читалась карусель, а ложки в размере телефона похожи скорее на чашечки на ручках; клеток на 3 больше предела M."
+    },
+    {
+     "code": "P0844",
+     "line": "P0844 44x35 cells 963 colours 10 {'V': 259, 'M': 139, 'G': 129, 'A': 88, 'C': 85, 'Z': 77, 'J': 75, 'H': 72, 'W': 21, 'B': 18}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Блестящий фиолетовый баклажан летит носом влево, зелёная чашечка с листьями служит хвостом, на двух кремовых лентах висит кабина с двумя синими окнами; лес, небо и облако убраны, самое пёстрое место - зелёный хвост."
+    },
+    {
+     "code": "P1114",
+     "line": "P1114 33x39 cells 790 colours 10 {'O': 162, 'C': 121, 'A': 117, 'E': 104, 'J': 88, 'M': 61, 'P': 59, 'L': 35, 'G': 35, 'W': 8}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Половинка папайи срезом к зрителю: оранжевая кожура сбоку, кремовый край, оранжевая мякоть с розовым кольцом, углубление с семенами и зелёный лист; семян восемь, и они чёрные блестящие, а не пять золотых, как в описании, потому что так папайя узнаётся сразу."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0208",
+     "line": "P0208 44x44 cells 1157 colours 10 {'A': 245, 'Y': 215, 'E': 194, 'C': 127, 'Z': 107, 'O': 75, 'M': 70, 'G': 59, 'J': 42, 'P': 23}",
+     "volume": 5,
+     "reads": 4,
+     "note": "Улыбчивый золотистый хлебец с тремя надрезами стоит на пеньке с ясным светлым спилом и кольцом; лист и пучок травы у пенька добавлены от себя, в сюжете их нет."
+    },
+    {
+     "code": "P0964",
+     "line": "P0964 43x44 cells 992 colours 10 {'R': 168, 'N': 165, 'P': 155, 'B': 130, 'E': 121, 'S': 110, 'K': 68, 'Y': 36, 'O': 33, 'C': 6}",
+     "volume": 4,
+     "reads": 4,
+     "note": "Розовый клубок с двумя золотыми спицами и синей лесенкой из кручёной нитки со свободным хвостиком внизу; в отличие от сюжета лесенка не вязаная и не заворачивается обратно на вершину, а спускается спереди, и спицы воткнуты в клубок, а не служат опорами."
+    },
+    {
+     "code": "P0405",
+     "line": "P0405 40x39 cells 846 colours 10 {'C': 156, 'Y': 146, 'E': 134, 'A': 120, 'O': 104, 'P': 97, 'R': 45, 'Z': 28, 'B': 10, 'N': 6}",
+     "volume": 5,
+     "reads": 5,
+     "note": "Круглый золотой компас с утопленным циферблатом, красный конец ровной стрелки смотрит на розовое мороженое в вафельном рожке; рожок стоит справа вверху, а не прямо наверху, и размер у самой границы S (846 из 850 клеток)."
+    },
+    {
+     "code": "P1095",
+     "line": "P1095 40x43 cells 1070 colours 10 {'E': 314, 'R': 187, 'C': 167, 'P': 145, 'Z': 89, 'B': 51, 'Y': 50, 'A': 34, 'O': 17, 'N': 16}",
+     "volume": 5,
+     "reads": 5,
+     "note": "Кремовый колокольчик с круглыми плечами, изогнутым синим пояском, золотым язычком-шариком и большим красным бантом с розовым светом на петлях; с названием и сюжетом совпадает."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0391",
+     "line": "P0391 36x44 cells 1200 colours 10 {'E': 312, 'C': 177, 'N': 176, 'A': 134, 'Y': 118, 'B': 97, 'Z': 84, 'R': 59, 'S': 33, 'P': 10}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Голубая кассета с двумя большими катушками, по её верху идёт коричневая лента-рельсы с мёртвой петлёй и красным вагончиком; два пассажира добавлены мной, в описании их нет."
+    },
+    {
+     "code": "P0987",
+     "line": "P0987 44x42 cells 1032 colours 10 {'G': 355, 'M': 276, 'Y': 135, 'L': 90, 'E': 81, 'P': 25, 'A': 20, 'R': 20, 'O': 19, 'K': 11}",
+     "volume": 8,
+     "reads": 7,
+     "note": "Пухлый лист монстеры с золотыми спицами-прожилками на прямой золотой ручке; розовые пятна и синий край из описания убраны, потому что путали, розовыми стали обвязка и кисточка, а сам веер узнаётся слабее, чем лист."
+    },
+    {
+     "code": "P0847",
+     "line": "P0847 44x41 cells 1160 colours 10 {'E': 221, 'A': 181, 'M': 146, 'C': 130, 'Z': 128, 'G': 120, 'R': 85, 'Y': 60, 'P': 49, 'O': 40}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Деревянный штамп с зелёной подушкой навис над кремовым листом, а рядом из зелёного отпечатка выросли розовый, жёлтый и красный тюльпаны; розовый фон старой картинки убран."
+    },
+    {
+     "code": "P1116",
+     "line": "P1116 38x44 cells 1070 colours 10 {'E': 199, 'D': 169, 'B': 142, 'N': 135, 'O': 89, 'S': 87, 'R': 87, 'Y': 74, 'X': 50, 'P': 38}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Красная машинка в три четверти с большими тёмными колёсами поднимает голубую платформу на двух золотых крестах-ножницах; добавлена жёлтая фара, третье колесо чуть видно сзади."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0372",
+     "line": "P0372 44x44 cells 1016 colours 10 {'E': 284, 'Y': 165, 'R': 94, 'B': 86, 'W': 84, 'N': 79, 'O': 73, 'G': 57, 'P': 50, 'M': 44}",
+     "volume": 7,
+     "reads": 6,
+     "note": "Три полосатые хлопушки-конуса с золотыми ободками и заводными ключами, каждая на одной толстой пружине с башмаком, ведущая крупно впереди, вверх летят ленты и конфетти; отличие и риск: пружина у каждой одна, а не ножки парой, конфетти лежит отдельными квадратиками 2x2, это самая пёстрая картинка набора, и две задние хлопушки могут напомнить бокалы."
+    },
+    {
+     "code": "P0979",
+     "line": "P0979 44x44 cells 981 colours 10 {'O': 183, 'R': 153, 'B': 132, 'P': 110, 'N': 100, 'Y': 99, 'E': 84, 'V': 61, 'H': 32, 'W': 27}",
+     "volume": 9,
+     "reads": 8,
+     "note": "Вулкан из трёх толстых пластилиновых колец (синее, фиолетовое, синее) на золотой доске, из кратера выходит толстая розовая спираль; отличие: добавлена оранжевая лава с потёками, чтобы сразу читался вулкан, поэтому верхнее кольцо видно только между потёками."
+    },
+    {
+     "code": "P0843",
+     "line": "P0843 44x38 cells 1200 colours 7 {'A': 444, 'E': 298, 'Y': 163, 'C': 146, 'Z': 79, 'O': 64, 'P': 6}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Улыбающийся ленивец с крупной мордочкой висит на четырёх лапах под деревянной перекладиной с шарами на концах, рядом свисают золотые ленты пасты; отличие: лент три, а не четыре, четвёртая не поместилась."
+    },
+    {
+     "code": "P1111",
+     "line": "P1111 42x44 cells 1024 colours 6 {'O': 340, 'E': 284, 'Y': 184, 'A': 161, 'Z': 48, 'C': 7}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Большой оранжевый дубовый лист по диагонали с пухлыми лопастями и тёмной жилкой, к нижнему углу прижат один глянцевый золотой жёлудь в чешуйчатой шапочке; расхождений с темой нет."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0391",
+     "names": "two little riders with a red cart next to a wicker hoop / wooden wheel, on top of a blue cassette or boombox",
+     "volume": 4,
+     "reads": 3,
+     "fixes": "1) The loop does not read as a coaster: its left limb is a near-solid brown mass (cols 14-19, rows 6-18) with stray tie stubs (17-18,6), (17-18,8), (18,10), (17-18,11), (17-18,14), so it looks like a wicker hoop. Give the left limb the same clean gold rail plus alternating tan/brown ties as the right one (cols 25-33), and widen the hole from cols 20-26 to about 9-10 columns. 2) The cart is glued to the loop: open 2-3 empty columns of background between the cart's right side (cols 13-15, rows 5-17) and the loop, or shift the loop right and narrow it; also drop the brown lump at (14-15, 11-12). 3) The track is only a thin strip (rows 18-22, cols 13-33). Make it a clear rail that visibly runs under the cart's wheels, climbs into the loop and comes out over the right edge; best of all let it start from a reel or slot of the cassette, so the tape is the ride. 4) The two reels (cols 6-14 and 16-24, rows 26-35) nearly touch and their window changes colour half way (mid brown cols 5-15, dark brown cols 16-25), so they read as owl eyes or speakers. Use one dark window tone, 3 columns of it between the reels, smaller reels with 2-3 teeth in the hubs. 5) The riders are square masks with two slits and a bar mouth (cols 2-8 and 10-15, rows 7-10): round the cheeks, make 2x2 eyes with a light dot, turn the mouth bar into a small smile, and raise one arm above the cart."
+    },
+    {
+     "code": "P0987",
+     "names": "a big monstera leaf on a short orange stick with a pink chess pawn or bottle standing under it",
+     "volume": 3,
+     "reads": 3,
+     "fixes": "1) The pink tassel (cols 8-15, rows 30-40) reads as a chess pawn or perfume bottle standing on the ground. Remove it, or hang it clearly from the end knob on a thin cord with a split fringe hem (3-4 strands of uneven length) instead of the solid flared base with a brown line under it at row 40. 2) It is a leaf, not a fan: the handle is a stub (cols 6-13, rows 25-30). Make it about twice as long and thicker, running straight on from the leaf's midrib, with a clear collar, and let the leaf be a wider, symmetrical fan face. 3) The leaf is flat: almost every lobe is the same mid green with a dark rim. Cup it: light lime on the upper left of each lobe, a band of dark green on its lower right side and where a lobe passes under its neighbour, and a visible thickness along the lower edge, above all in the large flat lobe at cols 28-38, rows 5-15. 4) The veins are equal gold lines, and the horizontal one (cols 19-30, row 20) over the dark line of row 21 cuts the leaf in two. Make one thick midrib to the tip, thinner light-green side veins, and break up row 21. 5) Clean the joint: the collar (cols 10-19, rows 20-28) is a muddle of pink, red, gold and brown; the knob (cols 1-7, rows 30-36) fuses with the tassel's outline at cols 8-10, rows 31-34, leaving a one-cell hole at (9,32). Keep the collar to two tones and leave at least 2 clear columns between the knob and anything beside it."
+    },
+    {
+     "code": "P0847",
+     "names": "a wooden hand stamp beside three tulips growing on a sheet of paper",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) The stamp and the pink tulip are fused: brown runs unbroken from the stamp base into the flower's outline (cols 17-20, rows 14-22). Shift the tulips 2 columns right or the stamp left so that paper or background shows between them. 2) The leaves are a green muddle (cols 20-41, rows 23-33): even zigzag stripes like a hedge. Draw 4-5 big separate pointed leaves, each with a lit side and a dark side, with cream paper showing between them, and give the pink and red tulips their own visible stems (only the yellow one has one, at cols 30-31). 3) The tulip tops are thin one-cell spikes, such as (30,1), (27,2), (33,2), (23,10), (20,11), (37,11), (40,12), so they look like crowns. Use three broad rounded petals, the middle one in front, with tips 2-3 cells wide. 4) The red tulip has dark brown vertical bars inside (col 34, cols 38-39, rows 12-22) and looks like a lantern or a cage. Replace them with one curved dark-red petal line and a pink light on the upper left, as on the pink one. 5) The stamp's base (cols 3-19, rows 16-27) is choppy: loose brown strokes at (8,17-19) and (16-17,18-19), and a broken light at (9-13,21) and (14-17,22). Make it a clean block of a light top, a mid front and a dark side, with an even green ink pad 2 rows thick, and show a bit of the green print on the paper so that it is seen to stamp."
+    },
+    {
+     "code": "P1116",
+     "names": "a red toy truck with a scissor lift raising a blue platform",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) The scissor arms are a muddle (cols 7-29, rows 14-28): yellow and orange switch along the same bar and brown fills the gaps, leaving one small hole (cols 16-20, rows 18-19). Make the front pair one yellow and the back pair one orange from end to end, each bar 3 cells thick, and open the diamonds between the crossings so that background shows through in two clear X shapes. 2) The front of the car (cols 28-34, rows 27-37) is dark brown, the same as the outline, so the body looks burnt away there. Paint it as a dark red side plane with a brown outline only at its edge, keep the headlight, and add a bumper line. 3) The rear right wheel (cols 30-36, rows 32-40) is a shapeless dark lump running into the front wheel at row 38. Trim it to a clean partial ellipse with a grey rim edge and a gap from the front wheel. 4) The wheels look like camera lenses: the pale blue glare (5-8, 34-37) and (20-23, 36-39) and the grey crescent on the tyre's outer left side (cols 3-4 and 18-19). Use a round light-grey hub in the middle with a small white light and a plain dark tyre all round. 5) The platform's top and front are the same cyan, so it reads as a mattress. Make the whole top plane (rows 3-7) light blue, the front face mid blue and the right end dark, remove the nub at (9-10,1) and the loose blue piece under it at (26-28,14), and even out the lower edge."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0390",
+     "names": "A wooden harp with golden ears of wheat for strings (the third ear alone could pass for a tulip bud)",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) Ears stick to the frame. The left ear (cols 10-16) touches the pillar at rows 21-26, so move it one column right. The right ear (cols 27-33) runs into the soundbox at rows 14-20: make it 5 wide by dropping its outer outline cells at cols 27 and 33, and keep one clear background column on each side. 2) The right ear has only one tier of grains and a stub stem (rows 10-21), so on its own it looks like a tulip. Give it a second, smaller tier or a longer stem so all three are clearly the same wheat. 3) The two gold bands on the left pillar (cols 3-7 rows 16-18, cols 4-8 rows 23-25) use the ears' own gold and orange right beside the left ear and compete with it. Remove them, or keep one 2-row band in plain peach and brown wood tones. 4) The scroll knob at the top left (cols 1-9, rows 3-9) is a broken C with a lone cell at (8,8), closer to a snout than a carved spiral. Draw a closed dark ring with a brown middle and one 2-cell peach highlight at its upper left, and close the notch at (9,2). 5) The left half of the neck has no light (cols 11-21, rows 3-7 are flat brown) while the right half has a peach ridge. Carry a peach highlight along row 4 from col 11 to col 17, and on along row 5 to col 21, and remove the lone brown cell at (32,8)."
+    },
+    {
+     "code": "P0986",
+     "names": "A fairground carousel with three ice-cream scoops (pink, blue, cream) in gold bowls; the scoops could also be cupcakes or eggs in cups",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) The spoons do not read: the gold parts (rows 30-36) are bowls with no handles, and the three thick straight poles (cols 13-17, 19-24, 27-31) look like temple columns. Narrow the two outer poles to 3 cells and curve them outward into the back of the pink and cream bowls, as in the smooth model, so they become the spoon handles. 2) The green base is a flat strip with vertical cut ends (cols 5 and 39, rows 34-37) and almost no visible top. Move the scoops and spoons up 1-2 rows, make the base a true ellipse with rounded ends, a light green top visible between the spoons, a dark green rim and a dark contact shadow under each spoon. 3) The cream scoop (cols 30-41, rows 18-29) is almost flat: no highlight and only a thin shade. Add a white glint around cols 32-34, rows 20-22, and a peach shade crescent 2-3 cells wide down the right and along the bottom of the ball. 4) The scoops' skirts look like brickwork because of single dark cells at (6,27), (10,27), (33,27), (37,27), (20,30), (24,30). Replace them with three or four rounded melting drips of 3-4 cells each hanging over the bowl's rim. 5) The front red canopy panel (cols 18-26, rows 7-15) is one flat tone although it faces the viewer. Add a pink lit strip down its left side at rows 8-12, and make the scalloped hem even, without the one-cell gaps at (11,15) and (33,15)."
+    },
+    {
+     "code": "P0844",
+     "names": "An eggplant airship / purple blimp with a bunch of leaves (basil or mint) for a tail and a small cabin with a window",
+     "volume": 3,
+     "reads": 4,
+     "fixes": "1) The leafy tail (cols 27-42, rows 1-28) is a muddle: light and dark green alternate almost row by row at rows 8-20, so it reads as a sprig of basil stuck on, and it is as tall as the hull. Redraw it as an eggplant cap hugging the hull's end (cols 26-31) with three or four clearly separate fins (up, back, down) and a short stem stub. Give each fin one lime lit edge, a mid-green body and a dark green shade side, with a dark line between fins. 2) The cabin (cols 8-25, rows 23-33) is a flat frontal box with one house window. Turn it like the smooth model: a lit cream end face at cols 9-13, a peach side face at cols 14-24, a slanted top edge, a rounded or tapered bottom and two separate round portholes. 3) The hull's lower two thirds (rows 13-21) are one flat violet with no shadow side. Bring the lilac light down to about row 14 at the left as a middle tone, thicken the dark underside to a 2-3 cell crescent at rows 19-22 (cols 6-27), and add a thin lilac reflected strip just above it at cols 8-13. 4) The hull-to-tail joint is broken by black wedges at cols 29-31 rows 8-9 and cols 24-28 rows 19-21. Fill them with violet so the hull tapers smoothly into the cap, with only a one-cell outline. 5) Clean the tail's ragged edge: the background hole at (39,8), the lone nubs at (40,8) and (41,18), and the zigzag where the leaves meet the hull at cols 27-30, rows 9-19."
+    },
+    {
+     "code": "P1114",
+     "names": "Half a papaya with black seeds and a green leaf on top",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The narrow end looks chopped off: the leaf lies across it like a lid with a straight horizontal cut (rows 8-9, cols 12-30), and the corner at cols 28-31, rows 9-15 is square. Taper the neck so the cream rim closes in a round arc under the stem at about cols 24-29, rows 6-9, and move the leaf off to the left or behind so it touches only at the stem. 2) The leaf is two flat bands (lime over green, rows 2-8) and looks like a folded cap. Give it a pointed tip, one dark midrib running diagonally from the stem to the tip, a lit upper half and a shaded lower half. 3) The eight seeds are identical crosses, evenly spaced, each with one white cell in the same place, so they look like buttons or eyes. Pile them up: let two or three overlap, vary the size (3 to 5 cells), put the white glint only on the front ones and a grey glint on the rest, and leave more of the dark hollow showing at the upper left. 4) The outer skin at the lower right (rows 23-35) is the same orange as the flesh, so the fruit's thickness gets lost. Make the skin a clear side wall 3-4 cells wide, yellow near the rim and going to brown at the outline. 5) Even out the rims: the cream drops to a single cell at (25,23) and (24,25) and should be 2 cells throughout, and the pink line has a stray bump at (25,15) and ragged one- and two-cell steps on the left at cols 6-8, rows 20-28."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0396",
+     "line": "P0396 44x41 cells 1175 colours 8 {'A': 325, 'Z': 188, 'C': 185, 'S': 176, 'E': 149, 'B': 71, 'N': 58, 'W': 23}",
+     "volume": 9,
+     "reads": 8,
+     "note": "Деревянный куб в три четверти: годовые кольца сверху, волокна и сучок на гранях, крупные капли стекают в голубую лужу; «лёд» передан только таянием, поэтому могут назвать просто «тающий деревянный кубик»."
+    },
+    {
+     "code": "P1005",
+     "line": "P1005 42x44 cells 1037 colours 10 {'E': 289, 'L': 153, 'Y': 143, 'O': 107, 'G': 86, 'A': 62, 'C': 60, 'J': 46, 'P': 46, 'M': 45}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Половинка киви с добрым лицом, коричневой кожурой и розовыми лапками, вместо крыльев две золотые витые пружины, поднятые вверх; пружины видны ясно, но их могут принять за поднятые руки, а не за крылья."
+    },
+    {
+     "code": "P0848",
+     "line": "P0848 43x44 cells 1028 colours 10 {'Y': 225, 'E': 167, 'N': 140, 'H': 110, 'V': 101, 'C': 88, 'O': 82, 'B': 58, 'S': 29, 'Z': 28}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Наполовину очищенный банан бьёт из фиолетовой тучи: низ кожуры вырезан зигзагом молнии с коричневым кончиком, по бокам две капли; фон, волны и глаза у тучи убраны."
+    },
+    {
+     "code": "P1121",
+     "line": "P1121 44x38 cells 1028 colours 10 {'E': 331, 'A': 127, 'G': 92, 'R': 85, 'B': 81, 'Y': 80, 'M': 66, 'P': 62, 'N': 60, 'C': 44}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Объёмная арка в три четверти из семи округлых камней на двух коричневых опорах, проём пустой; порядок цветов изменён на симметричный (синий, зелёный, красный, золотой в центре, красный, зелёный, синий)."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0372",
+     "names": "Three striped party cups or ice-cream cones with streamers and confetti, each standing on one red-booted leg, with a gold bow or pretzel stuck to its side. The parade and the wind-up idea are not named at once. (The sheet's captions show the titles, so none of these four namings was fully blind.)",
+     "volume": 4,
+     "reads": 3,
+     "fixes": "1) Springs (front rows 35-37, cols 18-26; back rows 21-23, cols 6-12 and 31-37): three flat level bars with background showing between them read as a striped sock. Draw 3-4 slanted coils, with a lit white/cyan front strand and a dark blue back strand joining each coil to the next, and make the front leg 3-4 rows taller. 2) Right-hand tangle (rows 24-30, cols 29-37): the back right popper's boot sole runs straight into the top loop of the front key (brown on brown, rows 26-28, cols 31-35). Move the front key 3-4 rows lower or raise that popper, leaving 2 clear cells between them. 3) Keys: at phone size they read as bows. Give each a clear shaft and two round loops with real 2x2 holes of background (the front holes are 2x1 brown slits at rows 29 and 36). The back keys (rows 13-20, cols 1-7 and 36-42) have no shaft and are glued to the cones, so set them 2 cells out on a shaft. 4) No parade: three upright one-legged cups in a mirror-symmetrical group, the back two floating with boots at row 25. Lean all three the same way, bring the back boots down to about rows 30-32, and vary the hop heights. 5) The top is a muddle: thin two-tone streamers and ten 2x2 confetti squares compete with the cones, and the blue square at cols 21-22, rows 13-14 breaks the front rim's outline. Keep 4-5 squares clear of the rims, and give the right cone green/white stripes instead of green/yellow so it separates from its gold rim and key."
+    },
+    {
+     "code": "P0979",
+     "names": "A dessert or jelly cake under melted orange icing with a big pink lollipop stuck in the top, on a wooden board; second guess, a tent with two windows. A volcano comes only third.",
+     "volume": 4,
+     "reads": 3,
+     "fixes": "1) Pink spiral (rows 1-13, cols 16-30): a closed flat disc on a stick is a lollipop. Make it a thick modelling-clay rope rising out of the crater: 2-3 stacked coils seen from slightly above, each with a lit top and red underside, leaning to one side with a loose tapered end and no full circle. 2) There is no crater (rows 14-19): the red behind the rope merges with the red outline and the lava. Draw a clear oval mouth about 14 wide and 4 high, with a lit yellow/orange rim all round and a dark brown inside from which the rope comes. 3) The lava hides the mountain: the two outer drips (cols 8-14 and 30-34, rows 19-29) are straight legs that make an A-frame, and the gaps between them (rows 21-27, cols 15-19 and 24-29) look like windows. Cut it to 3-4 rounded drips of clearly different lengths, none below about row 25, with the outer ones following the bulge of the rings. 4) The three clay rolls the subject needs are lost: the top blue one shows only as scraps at rows 22-23. Show three fat stacked rolls (light blue, purple, blue), each bulging past the one above at both sides, with its own highlight at the upper left and a dark crease below. 5) Board (rows 36-41): yellow pairs every few cells make the front edge look dashed, and its orange is the lava's orange. Use one continuous yellow top edge over one even brown side, 2 rows thick."
+    },
+    {
+     "code": "P0843",
+     "names": "A smiling sloth hanging by its paws from a bar between yellow curtains or bamboo poles. The sloth is named at once; the pasta and the drying rack are not.",
+     "volume": 3,
+     "reads": 4,
+     "fixes": "1) Limbs (rows 4-17, cols 13-23 and 26-35): four dead-straight vertical strips with one light stripe read as wooden planks, the flattest part of the picture. Taper and bend them slightly, shade each across as a tube (light left, mid, dark right), and make the two far limbs darker and a little shorter. 2) Bar and paws (rows 1-5): cream claws, the cream bar and the cream pasta tops form one strip that looks like piano keys. Make the bar one round wooden rod with a light top, dark underside and round end knobs, visible between the paws, and put each paw over it as a brown fist with 2-3 claws hanging in front. 3) Pasta (cols 3-13 and 35-40): it reads as curtains or bamboo, and there are three ribbons, not four. Make them flat ribbons folded over the rod, with a visible loop on top, wavy ruffled edges, an even width and background gaps between them, two on each side. 4) The end below the head (rows 31-36, cols 8-14) looks like a stray foot or drip. End that ribbon above or beside the head, or move it clear to the left. 5) Ragged ribbon outlines: the outer edges jump one cell back and forth (left at cols 3-4, rows 8-32; right at cols 39-40, rows 8-32), and the right ribbon touches the hind leg at col 35 with no gap. Use long smooth steps and leave one clear column. Keep the face as it is."
+    },
+    {
+     "code": "P1111",
+     "names": "An autumn oak leaf with an acorn; both are named at once at phone size.",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) The acorn cap merges with the leaf (rows 22-33, cols 21-31): its light tan is broken by scattered brown dashes, the stalk (rows 22-23, cols 25-28) is lost in the leaf's notch, and the leaf's lines run straight into the cap. Make the cap a clean dome with a light upper left, a mid and a dark right side, a regular 2-cell scale pattern, a full dark outline and a 2-3 cell stalk that stands clear. 2) The leaf's right half looks like a feather: straight level dark bars (row 12, cols 28-36; row 15, cols 30-38; row 19, cols 23-34; row 26, cols 16-24) cut it into slats. Draw rounded lobes with curved notches, and slant the side veins up toward the lobe tips. 3) The halves do not match: the left has thin, broken mid-brown veins (cols 13, 15, 20 and 27), the right thick dark ones. Use one vein style on both sides, one unbroken vein a lobe starting at the central vein. 4) The leaf is still a relief rather than a bent leaf: curl one or two lobe tips (top rows 1-8, or left rows 13-18) to show a darker underside, and lay a soft brown shadow of the acorn on the leaf along rows 23-30. 5) The acorn has the leaf's own yellow and orange (rows 27-41, cols 25-39). Shift the nut to cream/yellow with a brown shaded side, dropping the wide orange band at cols 35-38, and end it in a small pointed tip at rows 41-42."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0351",
+     "line": "P0351 42x42 cells 1190 colours 10 {'E': 331, 'S': 176, 'B': 130, 'Z': 119, 'N': 112, 'A': 87, 'C': 77, 'R': 69, 'Y': 52, 'W': 37}",
+     "volume": 4,
+     "reads": 4,
+     "note": "Деревянный магнитофон-чемоданчик с красной ручкой, светлым верхом и тёмным боком: вместо катушек два голубых водяных колеса со спицами и лопастями, под ними жёлоб с водой, которая льётся с края в лужу, ниже ряд клавиш; клавиши сделаны жёлтыми, а не кремовыми, чтобы не были похожи на зубы, и беглый взгляд может принять корпус за радиоприёмник."
+    },
+    {
+     "code": "P0975",
+     "line": "P0975 44x42 cells 1172 colours 10 {'P': 269, 'R': 181, 'E': 126, 'N': 121, 'C': 113, 'B': 104, 'K': 79, 'S': 71, 'Z': 62, 'J': 46}",
+     "volume": 4,
+     "reads": 4,
+     "note": "Синий табурет с толстой розовой подушкой и светлым кантом стоит на четырёх кремовых лапах, у каждой видна своя ножка, на передней перекладине улыбка и большие глаза; блики в глазах светло-голубые, а не белые, чтобы остаться в десяти цветах."
+    },
+    {
+     "code": "P0840",
+     "line": "P0840 40x42 cells 1192 colours 10 {'E': 298, 'O': 234, 'Y': 176, 'G': 127, 'A': 108, 'M': 98, 'C': 56, 'L': 43, 'Z': 36, 'R': 16}",
+     "volume": 4,
+     "reads": 5,
+     "note": "Гамбургер приоткрыт как сундук: под булкой с кунжутом золотая корона с красными камнями на волнистом салате, свисающем на нижнюю булку; корона в бургере может напомнить известную сеть, поэтому надписей и её логотипа рядом быть не должно."
+    },
+    {
+     "code": "P1109",
+     "line": "P1109 35x36 cells 808 colours 10 {'B': 207, 'N': 132, 'E': 100, 'Y': 90, 'A': 87, 'R': 76, 'S': 44, 'C': 29, 'O': 28, 'P': 15}",
+     "volume": 5,
+     "reads": 5,
+     "note": "Пара синих резиновых сапог с узкой щиколоткой и круглым носком, широкими жёлтыми отворотами, ровной красной подошвой и круглой кремовой заплаткой на переднем; расхождений с названием нет."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0322",
+     "line": "P0322 43x43 cells 802 colours 10 {'N': 199, 'S': 129, 'W': 122, 'B': 96, 'Y': 81, 'O': 61, 'E': 48, 'C': 29, 'R': 20, 'Z': 17}",
+     "volume": 4,
+     "reads": 4.5,
+     "note": "Горящий бенгальский огонь-снежинка: шесть круглых ледяных лучей с веточками, белое раскалённое ядро в золотой вспышке, искры между лучами, проволока и красная ручка с золотыми концами; наклон снежинки совсем лёгкий, объём держится на свете и тени лучей."
+    },
+    {
+     "code": "P0967",
+     "line": "P0967 43x42 cells 1162 colours 10 {'G': 239, 'B': 226, 'M': 218, 'N': 194, 'S': 90, 'Y': 80, 'L': 50, 'O': 28, 'C': 21, 'P': 16}",
+     "volume": 4,
+     "reads": 4,
+     "note": "Синяя расчёска с восемью зубцами, по её спинке золотая тропинка вьётся из-за левого куста и проходит перед правым; расчёска синяя, а не деревянная, как в описании, а торец справа виден лишь узкой полосой."
+    },
+    {
+     "code": "P0838",
+     "line": "P0838 44x44 cells 1193 colours 10 {'E': 309, 'G': 166, 'Z': 156, 'W': 144, 'M': 140, 'A': 101, 'C': 83, 'R': 49, 'L': 28, 'P': 17}",
+     "volume": 4,
+     "reads": 4,
+     "note": "Добрый малыш-великан в большом зелёном берете и белой блузе пишет крупную клубнику на низком повёрнутом мольберте; что он великан, подсказывают крошечная ёлочка у ботинка (её в описании нет) и низкий мольберт, сам по себе он читается скорее как маленький художник."
+    },
+    {
+     "code": "P1099",
+     "line": "P1099 42x41 cells 801 colours 10 {'M': 167, 'C': 120, 'G': 101, 'N': 95, 'L': 69, 'S': 63, 'E': 61, 'B': 55, 'Z': 40, 'R': 30}",
+     "volume": 4.5,
+     "reads": 4.5,
+     "note": "Зелёный волан лежит по диагонали: видно раскрытое жерло с дальними перьями и тёмной глубиной, кремовую нить вокруг юбки, красную ленту и круглую пробку; спереди чередуются зелёное и два голубых пера, зелёный ведёт."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0396",
+     "names": "A square block of wood (a log cube with growth rings) dripping and standing in a puddle; nobody says 'ice' unprompted, but 'a melting wooden cube' comes on a second look.",
+     "volume": 5,
+     "reads": 4,
+     "fixes": "1) The ice half of the joke is weak: the two drops (cols 18-22 rows 15-26; cols 31-35 rows 13-22) hang on a thin 2-cell neck and look like spoons or tags pinned on the wood. Let the melt start at the top rim: a band of S with W glints, 1-2 cells thick, along part of the top face's two front edges, with the drops running down out of it, each neck 3 cells wide at the top. 2) The top face's right corner dissolves into the right side: the outer ring (A) and the side (A) are one brown mass at cols 30-36, rows 10-13. Keep an unbroken 1-cell cream rim from about (36,9) down to (27,14) and end the ring inside it. 3) Give it an ice cube's look: 2-3 W/S frost cells on the top's left corner (about cols 9-11, rows 9-11) and on the top of the front edge (col 24, rows 15-18). 4) The left side is busy at phone size (seven stripes plus the knot at cols 13-17, rows 19-25, right beside the drop). Drop one or two stripes round the knot, or move the knot 2 columns left. Keep the cube, its three tones and the puddle as they are."
+    },
+    {
+     "code": "P1005",
+     "names": "A green kiwi (or avocado) creature with curled ram's horns, or pretzel or crab claws, standing on pink feet; nobody says springs or wings.",
+     "volume": 3,
+     "reads": 3,
+     "fixes": "1) The wings are not springs and not wings: each is a stack of tapering discs of different widths (cols 1-14 and 27-40, rows 6-25) with a hook on top (cols 4-11 and 30-37, rows 1-7), so it reads as horns or pincers. Draw 4 equal slanted loops of one thickness along one axis: the front strand Y with a C glint, the back strand O/A seen behind it, and clear empty gaps between the loops. Remove the hooks. 2) Point the wings out to the sides and slightly up, from the body's shoulders at about rows 18-26, as the smooth model does; now they rise straight up from the top corners, which is what makes them horns. 3) The body is a flat frontal disc: the rind shows only as a 2-3 cell strip at cols 10-13. Turn the slice three-quarters: a rind 5-6 cells wide on the left with a lit band and a dark edge, and a narrower, slightly tilted green oval. 4) The face: the cream glints at (16-17, rows 23-24) and (24-25, rows 23-24) and the lone C at (19,26) and (27,26) sit on the eyes' edges and melt into the lime, so the eyes look bitten. Make each eye a closed black oval with the glint one cell inside. The cream and yellow muzzle (cols 18-25, rows 27-32) turns it into a monkey or a cow: make it the kiwi's pale round core, or remove it, and widen the smile to about 6 cells. 5) The seeds look like whiskers or wrinkles (lone diagonal cells at (17,31), (16,32), (26,31), (27,32)); use an even ring of 8-10 short 1x2 ticks round the oval. It also stands with both feet flat (rows 38-42) though it should fly: make the feet smaller, tuck them up and set one higher."
+    },
+    {
+     "code": "P0848",
+     "names": "At phone size a purple mushroom with a cream stem growing out of a banana peel; closer up, a half-peeled banana under a storm cloud with two raindrops. The lightning is noticed last.",
+     "volume": 4,
+     "reads": 3,
+     "fixes": "1) The mushroom: the cream banana (cols 20-29, rows 4-22) stands in front of the middle of a wide symmetric cloud and becomes its stem. Shorten the banana so its tip starts at about row 10 and covers only the cloud's lowest 2-3 rows, or let the tip vanish behind the cloud, and shift the cloud 4-5 columns off the banana's axis. 2) The banana's tip is a smooth round dome with a pink-tan side, unlike a banana and open to a crude joke. Narrow it to a blunt point with a small brown dot, add one or two long ridge lines and a clear bend. 3) The cloud is a flat cap: diagonal purple shading and a straight double blue base (rows 12-13, cols 5-37) like a hat's brim. Give it 4-5 round puffs of different sizes, each lit at the upper left with a curved shade, and a scalloped underside with a 1-cell outline. 4) The bolt is weak: the left notch (rows 31-33, cols 10-17) is shallow and the right barb (rows 26-29, cols 26-34) is a long thin spike, so it reads as a torn leaf. Make two clear offset steps: a deeper left notch, a barb 3-4 cells shorter and thicker, a slimmer lower blade, and the fat brown end (cols 11-16, rows 40-42) cut to a 2-cell stem. 5) The orange seam (cols 18-20, rows 23-35) wanders; make it follow the zigzag as the edge between a lit left plane and a darker right plane, so the bolt gains thickness too."
+    },
+    {
+     "code": "P1121",
+     "names": "A rainbow arch of toy building blocks on two brown feet; some would say a horseshoe or a bent caterpillar at phone size.",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) The opening pinches shut at the bottom: between the feet only 2-3 empty cells remain (cols 20-23, rows 28-31), so at phone size it closes into a horseshoe. Move the legs apart or make each foot 2-3 columns narrower on its inner side, to at least 6-7 empty cells between the feet. 2) The feet look like boats or shoes: their dark side is the outline colour E (cols 13-20, rows 26-31; cols 35-42, rows 29-34), so the side merges with the outline, and the top is only a 1-cell gold thread. Use Z or lighter brown for the front, A for the side and E only as the outline; make the top face 2-3 rows deep, and the bottom corners squarer. 3) The right red stone's huge pink plane (cols 26-36, rows 4-12) reads as an eighth, pink stone, brighter than the dark green side just below it. Cut the pink to a 2-3 cell band along the outer top edge, as on the left red stone, and keep the rest red. 4) Clean the joints: the right red stone ends in a ragged tail (cols 24-26, rows 14-16, a lone R at (24,16)), and the blue stones poke up in horns at (16,18), (27,22) and (38,21). Make straight wedge joints one cell thick. 5) The same small cream glint on five stones (for example (6-7,13), (5-6,20), (27-28,16), (27-28,23)) makes them jelly or plastic; for stone use a lighter band along each block's upper edge, or keep the glint on two blocks only."
+    }
+   ]
+  }
+ ],
+ "wf_3182b826-75e": [
+  {
+   "pictures": [
+    {
+     "code": "P0856",
+     "line": "P0856 44x41 cells 1397 colours 10 {'E': 259, 'Y': 249, 'B': 212, 'N': 205, 'C': 150, 'S': 85, 'O': 85, 'R': 71, 'J': 42, 'G': 39}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Жёлтая улыбчивая улитка с большими глазами на коротких стебельках везёт открытый синий ланчбокс с двумя треугольными сэндвичами и яблоком; яблоко закрывает часть второго сэндвича, а синий бокс с застёжкой немного похож на рюкзак."
+    },
+    {
+     "code": "P1093",
+     "line": "P1093 38x36 cells 838 colours 10 {'H': 249, 'D': 191, 'M': 86, 'X': 70, 'L': 65, 'G': 65, 'C': 46, 'J': 42, 'Z': 13, 'P': 11}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Пухлая коала с кремовыми ушами, большим тёмным носом и отдельными блестящими глазами обнимает двумя лапами один большой лист, который лежит наискосок под подбородком; шерсть сиренево-серая, а не серо-голубая."
+    },
+    {
+     "code": "P0864",
+     "line": "P0864 44x43 cells 1142 colours 10 {'E': 256, 'A': 208, 'R': 158, 'P': 146, 'O': 141, 'K': 95, 'G': 47, 'Y': 39, 'X': 31, 'M': 21}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Круглый деревянный половник с длинной ручкой, в чаше мох, извилистая золотая дорожка, один серый камень и цветущая сакура; блик на камне розовый, чтобы уложиться в 10 цветов."
+    },
+    {
+     "code": "P1128",
+     "line": "P1128 40x37 cells 839 colours 10 {'J': 158, 'W': 124, 'Y': 104, 'P': 95, 'E': 92, 'R': 74, 'K': 59, 'O': 49, 'N': 44, 'S': 40}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Толстенький золотой шмель вполоборота с двумя тёмными полосами, большими блестящими глазами и воротником из крупных розовых лепестков; крылья белые с голубой тенью и синим контуром вместо кремовых, чтобы не сливались с фоном."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0854",
+     "line": "P0854 44x44 cells 1240 colours 10 {'Y': 358, 'A': 203, 'C': 184, 'O': 157, 'G': 81, 'N': 68, 'E': 65, 'M': 50, 'B': 41, 'S': 33}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Разрезанный лимон в три четверти, в тёмной шахте с деревянной рамой висит на двух тросах с колесом синяя кабина лифта с двумя застеклёнными дверями и стрелками вверх и вниз, сверху зелёный лист; от описания отличаются добавленные колесо, тросы и стрелки (чтобы лифт узнавался), а рейка стала рамой шахты."
+    },
+    {
+     "code": "P1019",
+     "line": "P1019 41x44 cells 1112 colours 10 {'Z': 193, 'E': 178, 'A': 144, 'C': 125, 'Y': 110, 'N': 108, 'B': 95, 'P': 82, 'R': 55, 'S': 22}",
+     "volume": 8,
+     "reads": 7,
+     "note": "Кремовая крапчатая пробка в форме пробки от шампанского с розовым круглым верхом стоит на двух толстых синих пружинах, сбоку большой золотой заводной ключ; завод и пружины видны сразу, а саму пробку могут принять за пуфик или табурет."
+    },
+    {
+     "code": "P0853",
+     "line": "P0853 39x39 cells 1141 colours 10 {'A': 260, 'E': 253, 'Z': 164, 'C': 123, 'Y': 74, 'R': 71, 'P': 70, 'J': 53, 'G': 41, 'M': 32}",
+     "volume": 7,
+     "reads": 7,
+     "note": "Улыбающаяся коричневая квокка с кремовым животом, большим носом и толстым хвостом несёт за спиной половинку персика с косточкой и зелёным листом на розовых лямках; мех теперь коричневый, а не рыжий, и без подписи её могут назвать мишкой."
+    },
+    {
+     "code": "P1127",
+     "line": "P1127 42x40 cells 1195 colours 9 {'R': 518, 'E': 249, 'P': 207, 'M': 72, 'G': 47, 'Y': 43, 'O': 23, 'L': 22, 'C': 14}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Огромный алый гибискус: пять широких волнистых лепестков с розовым светом и складками заходят друг на друга, тёмная середина, толстая золотая тычинка и два зелёных листа снизу; расхождений с названием нет."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0874",
+     "line": "P0874 44x44 cells 1253 colours 10 {'W': 370, 'P': 187, 'R': 134, 'M': 124, 'K': 99, 'B': 92, 'S': 84, 'N': 75, 'G': 70, 'Y': 18}",
+     "volume": 4,
+     "reads": 4,
+     "note": "Круглый розово-белый леденец-завиток на палочке стоит в снегу между двумя ёлками, по спирали съезжают две синие лыжи с жёлтыми креплениями; спираль белая (снежная) вместо кремовой, снег и ёлки добавлены, палочка короткая (оценки из 5)."
+    },
+    {
+     "code": "P1119",
+     "line": "P1119 37x35 cells 845 colours 10 {'E': 161, 'R': 142, 'C': 137, 'B': 119, 'Z': 95, 'N': 93, 'P': 44, 'Y': 26, 'S': 15, 'O': 13}",
+     "volume": 4,
+     "reads": 5,
+     "note": "Синяя вязаная шапка с двумя пушистыми красными помпонами, широким кремовым отворотом в резинку и золотым ромбом; добавлены крупные рубчики вязки, которых в описании не было (оценки из 5)."
+    },
+    {
+     "code": "P0882",
+     "line": "P0882 40x44 cells 917 colours 10 {'P': 251, 'R': 231, 'M': 84, 'E': 73, 'Y': 60, 'K': 58, 'O': 49, 'G': 46, 'C': 34, 'J': 31}",
+     "volume": 5,
+     "reads": 5,
+     "note": "Пухлый розовый фламинго с изогнутой шеей и чёрным кончиком клюва стоит на одной толстой золотой пружине на круглой зелёной площадке; фон убран, клюв кремовый с тёмным концом, а не весь тёмный (оценки из 5)."
+    },
+    {
+     "code": "P1136",
+     "line": "P1136 44x39 cells 991 colours 10 {'D': 217, 'N': 173, 'C': 117, 'B': 114, 'R': 101, 'X': 97, 'Y': 57, 'S': 50, 'P': 39, 'O': 26}",
+     "volume": 4,
+     "reads": 5,
+     "note": "Синий игрушечный снегоход вполоборота с кремовым ветровым стеклом, золотым сиденьем, тёмной гусеницей и двумя загнутыми красными лыжами; добавлены фара и кремовая полоса на борту (оценки из 5)."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0877",
+     "line": "P0877 44x43 cells 1050 colours 10 {'E': 184, 'O': 173, 'N': 159, 'B': 153, 'A': 117, 'C': 114, 'Y': 58, 'S': 38, 'Z': 36, 'P': 18}",
+     "volume": 8,
+     "reads": 7,
+     "note": "Плетёная корзина с двумя ушками, в ней стоит на углу огромная синяя подушка: верхний угол стал кремовой снежной вершиной, сбоку розовая пуговица со складками; на размере телефона гора и корзина читаются сразу, а подушка только по острым углам и пуговице."
+    },
+    {
+     "code": "P1132",
+     "line": "P1132 44x43 cells 1184 colours 10 {'E': 292, 'Y': 275, 'R': 132, 'P': 94, 'V': 93, 'G': 84, 'B': 61, 'C': 61, 'H': 60, 'M': 32}",
+     "volume": 7,
+     "reads": 8,
+     "note": "Фиолетовый обруч с кремовым низом и камнем в золоте, над ним три больших пера с завитыми кончиками (синее, красное, зелёное) в золотой кайме; отличие от задания: обруч замкнутый и стоит, как корона, а не открытая изогнутая лента."
+    },
+    {
+     "code": "P0889",
+     "line": "P0889 44x44 cells 1114 colours 10 {'Y': 225, 'O': 209, 'R': 206, 'E': 137, 'P': 116, 'A': 57, 'C': 52, 'G': 49, 'M': 43, 'L': 20}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Манго, вырезанное золотой лестницей из четырёх толстых ступеней, в красной кожуре с розовым краем, на верхней ступени зелёный лист на черенке, как флажок; отличие: кожура красная с оранжевым румянцем, розовый только её край."
+    },
+    {
+     "code": "P1138",
+     "line": "P1138 37x37 cells 832 colours 8 {'M': 231, 'G': 228, 'D': 144, 'L': 109, 'C': 47, 'J': 42, 'Z': 21, 'W': 10}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Пухлый зелёный богомол с большими блестящими глазами и усиками, две толстые передние лапы сложены под подбородком; отличие: на зрителя смотрит голова, а тело развёрнуто вправо, видны брюшко, тёмно-зелёные крылья и четыре коротких толстых ножки, потому что спереди он выходил похожим на лягушку."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0873",
+     "line": "P0873 44x43 cells 1255 colours 10 {'D': 255, 'X': 242, 'J': 233, 'M': 118, 'Y': 113, 'P': 89, 'C': 83, 'B': 76, 'Z': 35, 'G': 11}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Сидящий серый тапир с кремовым пятном на спине и блестящими глазами обнимает три больших цветка (розовый, жёлтый, синий) и нюхает их; прилавок из описания убран, потому что его не понимали, 1255 клеток чуть больше размера M (оценки из 10)."
+    },
+    {
+     "code": "P1107",
+     "line": "P1107 44x44 cells 1143 colours 10 {'E': 264, 'Y': 256, 'R': 222, 'A': 98, 'O': 94, 'P': 62, 'C': 53, 'M': 41, 'G': 28, 'L': 25}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Три отдельных толстых золотых колоска веером, в каждом пять крупных зёрен, перевязаны большим красным бантом, снизу короткие зелёные стебли; к зёрнам добавлены короткие тонкие ости, чтобы сразу читалась пшеница."
+    },
+    {
+     "code": "P0871",
+     "line": "P0871 44x38 cells 1239 colours 10 {'E': 308, 'C': 284, 'Z': 197, 'O': 111, 'Y': 87, 'B': 80, 'P': 76, 'G': 50, 'N': 33, 'R': 13}",
+     "volume": 7,
+     "reads": 8,
+     "note": "Две толстые кремовые колонны с шарами, между ними распахнутые розовые створки, дорожка и оранжевое солнце за синим холмом; розы убраны, добавлена полоска травы, холм виден только между колоннами, 1239 клеток чуть больше размера M."
+    },
+    {
+     "code": "P1135",
+     "line": "P1135 40x44 cells 1044 colours 10 {'E': 288, 'C': 160, 'R': 148, 'O': 111, 'H': 97, 'Y': 76, 'V': 53, 'G': 51, 'B': 37, 'M': 23}",
+     "volume": 9,
+     "reads": 10,
+     "note": "Детская пирамидка чуть сверху: пять глянцевых колец (красное, оранжевое, жёлтое, зелёное, синее) на круглой кремовой подставке с фиолетовым шариком наверху; с названием не расходится."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0852",
+     "line": "P0852 43x33 cells 1004 colours 10 {'E': 218, 'N': 159, 'Z': 106, 'A': 99, 'P': 97, 'B': 86, 'R': 65, 'W': 63, 'S': 63, 'K': 48}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Две деревянные катушки, розовая и синяя, между ними провисает розово-синяя тканая дорожка, впереди лежит крупная игла; добавлена розовая нитка от катушки в ушко иглы, в описании её не было."
+    },
+    {
+     "code": "P1011",
+     "line": "P1011 43x41 cells 1162 colours 10 {'E': 304, 'C': 276, 'P': 162, 'K': 89, 'G': 82, 'R': 75, 'Z': 61, 'W': 55, 'M': 40, 'Y': 18}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Улыбающийся кремовый зубик с двумя корнями, в широком розовом плаще-лепестке с круглой золотой застёжкой и в зелёных сапожках; глаза тёмно-коричневые, а не чёрные, чтобы уложиться в 10 цветов."
+    },
+    {
+     "code": "P0851",
+     "line": "P0851 41x44 cells 1182 colours 10 {'N': 212, 'M': 210, 'G': 197, 'Y': 124, 'L': 121, 'O': 108, 'B': 98, 'S': 80, 'W': 24, 'J': 8}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Дружелюбный синий павлин смотрит вперёд, его хвост образует круглое окно с оранжевым солнцем и зелёными холмами; павлин сдвинут влево, чтобы солнце и холмы были видны."
+    },
+    {
+     "code": "P1124",
+     "line": "P1124 39x34 cells 819 colours 9 {'Y': 177, 'E': 166, 'C': 159, 'O': 135, 'Z': 56, 'M': 49, 'A': 37, 'G': 27, 'L': 13}",
+     "volume": 8,
+     "reads": 8,
+     "note": "Очищенный мандарин с золотыми дольками в раскрытой оранжевой кожуре из четырёх лепестков, сверху зелёный лист; края кожуры отогнуты наружу и показывают кремовую изнанку, поэтому оранжевое видно в основном снизу."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0842",
+     "line": "P0842 44x44 cells 1293 colours 10 {'E': 291, 'A': 244, 'X': 191, 'D': 177, 'C': 134, 'Z': 111, 'Y': 72, 'N': 31, 'B': 22, 'O': 20}",
+     "volume": 9,
+     "reads": 9,
+     "note": "Круглый каменный колодец с деревянным воротом и ручкой поднимает ведро с большой гранёной золотой звездой, внутри синяя вода; отличие от описания одно: синяя глубина видна только по бокам от ведра. (Оценки по шкале до 10, мои собственные.)"
+    },
+    {
+     "code": "P1007",
+     "line": "P1007 43x40 cells 1192 colours 10 {'P': 254, 'R': 236, 'N': 146, 'B': 145, 'C': 107, 'K': 81, 'A': 76, 'S': 65, 'Y': 53, 'Z': 29}",
+     "volume": 8,
+     "reads": 7,
+     "note": "Синий валун с широкой золотой жилой обёрнут снизу розовой вязаной манжетой с отворотом в резинку и петлями-галочками, сбоку кремовая кисточка; у камня видны грани, на манжете крупная вязка, модель hi показывает более ранний вариант (камень на боку), а слепой зритель может назвать манжету вязаной шапкой или чехлом."
+    },
+    {
+     "code": "P0849",
+     "line": "P0849 38x44 cells 1114 colours 10 {'M': 214, 'O': 213, 'Y': 193, 'G': 154, 'A': 120, 'B': 55, 'N': 52, 'L': 50, 'C': 48, 'S': 15}",
+     "volume": 8,
+     "reads": 9,
+     "note": "Крупный кукурузный початок-башня с синими окнами между золотыми зёрнами, два зелёных листа обнимают основание; добавлена стеклянная дверь внизу, города и фона нет."
+    },
+    {
+     "code": "P1123",
+     "line": "P1123 34x34 cells 835 colours 10 {'D': 195, 'E': 169, 'C': 120, 'Z': 117, 'R': 96, 'A': 43, 'J': 39, 'P': 25, 'X': 21, 'G': 10}",
+     "volume": 7,
+     "reads": 9,
+     "note": "Енотовидная собака с тёмной маской, большими глазами с кремовыми белками, пушистыми щеками и круглыми ушами держит двумя лапами большое красное яблоко под подбородком; сама маска осталась одним ровным тёмным тоном."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0856",
+     "names": "Before reading the title: a yellow snail with big eyes on stalks carrying an open blue lunchbox instead of a shell, with sandwiches and a red apple inside. This matches the title at phone size. It is by far better than the old one.",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The foot breaks in two at column 31. Columns 17-30 lie on rows 34-37, while columns 31-40 jump one row up to rows 33-36. The brown line at column 16, rows 33-36, also cuts the foot off the neck, so it reads as two planks under the box. Open that line so the neck runs into the foot, and draw one smooth taper to the tail tip. Keep one orange shade along the whole underside. 2) The box is almost a flat front view. The rim (rows 20-22) and bottom are straight horizontals and the shaded side is only columns 40-42. Give it the model's turn: a side face 6-7 columns wide in dark blue, with the rim and bottom edge stepping up toward the right. 3) The apple is weak. The leaf (rows 8-10, columns 38-41) floats with a blue row between it and the fruit, and has no stem. Add a 2-cell brown stem from row 12 and seat the leaf on it. The apple body is one red, so add a pink lit patch at its upper left and a darker crescent at its lower right. 4) The second sandwich is a sliver jammed between the first one and the apple (columns 28-36, rows 10-19). Its loose cream 2x2 at columns 35-36, rows 10-11, looks like a chip lying on the apple. Remove that patch and either widen the wedge by 2-3 columns or move the apple right, so there are two clear triangles. 5) The eye rings touch at columns 9-10, rows 8-11. With the yellow capsule body they look like goggles, a faint echo of a known yellow film character. Leave 1-2 empty columns between the eyes and make the stalks 2 rows longer."
+    },
+    {
+     "code": "P1093",
+     "names": "Before reading the title: a lilac koala holding something long and green. My first guess was a corn cob in its husk or a green sash, and only then a big leaf. The koala is certain, the leaf is not.",
+     "volume": 3,
+     "reads": 4,
+     "fixes": "1) The leaf does not read as one leaf. The lime diagonal band (from row 16, column 7 to row 30, column 28) beside a wide mid-green triangle looks like a corn cob or a sash. Its lower edge vanishes behind the paw and spreads into a skirt at rows 29-33. Draw one clean pointed oval as in the model, with both halves about equal, lime on the upper-left part and mid green on the lower right. Use one thin dark midrib and 2-3 slanted side veins instead of the vertical ticks at columns 17, 21 and 25. 2) The koala has no body. Below the right arm (rows 25-33, from column 28 rightward) there is only background, and both feet are squeezed at the left (columns 6-14 and 15-22). Add a lilac and grey belly and flank behind the leaf at about columns 26-32, rows 24-32, and move the second foot to the right of the leaf. 3) The arms are balls. The right one (columns 21-30, rows 18-25) hangs beside the chin with no shoulder. Join it to the new flank and let both paws lie over the leaf's edge with 2-3 finger notches, so that it hugs. 4) The eyes stare like hollow windows, because the cream 2x2 sits in the middle of each black block (rows 9-10, columns 11-12 and 25-26). Make each eye a solid dark oval with a white glint at the upper left and one small cell at the lower right. The nose's black crescent (rows 9-15, columns 16-21) turns the nose into a comma, so make it an even oval with a 1-cell dark edge at the right and bottom. 5) The head is a flat frontal disc of one lilac with a grey sliver at the right. Add a lighter lit patch on the forehead's upper left and a wider shade down the right cheek and under the chin. Remove the thin green spur at rows 14-15, columns 2-8, under the left ear."
+    },
+    {
+     "code": "P0864",
+     "names": "Before reading the title: a wooden ladle, or a smoking pipe, with a pink cauliflower-like bush or a bunch of berries growing out of it, and a green and yellow filling with a grey ball. The ladle and the tree come on the second look, the Japanese garden only after the title.",
+     "volume": 4,
+     "reads": 3,
+     "fixes": "1) The silhouette suggests a tobacco pipe: a deep round bowl with a stem as thick as a branch (6-8 cells, columns 30-41), both melting into one dark brown mass at columns 25-35, rows 26-38. For a family game this must go. Make the handle 4-5 cells thick with a hanging hole or a hooked end. Give it a clear neck where it meets the rim, and make the bowl wider and shallower. Keep dark brown to a 2-3 cell shade. 2) The crown is seven equal balls, each ringed in heavy red, so it reads as a raspberry, a brain or a cauliflower. Use 3-4 big lobes of different sizes lit as one mass from the upper left: pale pink on top, mid pink, and red only in the lower-right shadow and the outer line. Remove the lone cells: red at row 15, column 1, and pink at row 18, column 5, and row 7, column 3. 3) The trunk (columns 7-11, rows 18-28) is brown on the brown inner wall and stands on the rim, so it looks like a second handle. Move it 4-5 columns right so grass shows on both sides, give it a lit left edge, and fork it under the crown. Clean the brown mix at row 18, columns 10-15. 4) The garden is too small (about 15 x 10 cells) and muddled. The zigzag path runs over the front lip at rows 31-32, and the rim breaks at the left front (rows 30-32) and at the lone orange cells (row 30, column 26, and row 32, column 23). Draw one unbroken orange lip 2 cells thick around the whole oval. Enlarge the green and give the path one calm S that ends inside the lip. 5) The stone (columns 21-27, rows 23-29) is a flat grey disc with a pink patch and reads as a ball or a coin. Give it an uneven boulder shape with a flat base, a white or cream top light and a dark grey lower right."
+    },
+    {
+     "code": "P1128",
+     "names": "Before reading the title: a cute bee or bumblebee with a big pink flower-petal collar and white wings. This matches the title at once at phone size.",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The white patch hugging the left eye (row 8, columns 10-13, plus row 9, columns 9 and 13) looks like a white eyebrow or a drawing mistake on one eye. Remove it and put a small cream highlight on the forehead at rows 6-7, columns 10-12, at least one row clear of the eye. 2) The left antenna (rows 1-5, columns 4-11) is a thick black wedge lying on the left wing and reads as an ear or a black cap on the wing. Make both antennae 2 cells thick with a clear round knob, move the left one 2-3 columns right, and lower the wing so there is background between them. 3) The face has lost its outline at rows 15-16. The pink cheeks (columns 8-9 and 20-21) run straight into the petals, and the straight orange band at rows 17-18 looks like a beard. Close the brown face line on both sides, set the cheeks one cell inside it, and turn the orange into a crescent at the lower right of the chin only. 4) The body bands are muddy. Brown patches inside the black (rows 26-27, columns 15-20, and rows 31-32, columns 16-22) dissolve the band edges and the left outline. Use solid black bands of even width that bulge downward round the belly, with yellow lit at the left and orange at the right. Clear the crumbs under the front petal: yellow at row 25, columns 13 and 18, and the red dot at row 26, column 15. 5) The upper right petal (rows 10-13, columns 22-28) is a square box, so round it like the front petals. The body is also slim and limbless for a chunky bumblebee: widen it 2-3 columns to the left and add a small stinger and two stubby feet."
+    }
+   ]
+  },
+  {
+   "pictures": [
+    {
+     "code": "P0854",
+     "names": "A cut lemon (or an orange) with a leaf, and a small blue lift cabin or cabinet hanging on cables inside it",
+     "volume": 4,
+     "reads": 4,
+     "fixes": "1) It reads half as an orange. The solid orange shade fills up to 10 cells (rows 30-41, cols 18-39), and the bottom ends in a blunt 8-cell stub (rows 40-42, cols 18-26). Keep orange to the outer 2-3 cells on the right, leave the rind yellow, and taper the bottom to a 4-5 cell lemon nub in line with the top one. 2) The cabin is a flat plate. Its front field, door gap and right side (cols 21-22, rows 22-31) are all the same dark blue. Make the front mid blue, keep dark blue only for a 2-3 cell side face and the door gap, and leave the pale roof (rows 20-21). 3) The gold arrows (rows 22-23, cols 13-19) are crumbs at phone size. Remove them, or draw one clear up arrow 5 wide and 3 high. 4) The pulp is nibbled, with no clear segments: stray bits at (6-7,27), (26-27,27), (25,17), (25,21), and pith that swells to 6 cells at row 22, cols 25-30. Draw three clean wedges on each side, with straight cream membranes radiating from the shaft and an even 2-cell pith ring. 5) The right edge of the cut starts as loose orange dots at (23,10), (24,11), (26,12), (27,13). Make it one continuous line down to (24,37). The leaf (rows 1-10) is one flat green with a broken vein: add light green on its upper left and one unbroken midrib."
+    },
+    {
+     "code": "P1019",
+     "names": "A wind-up cupcake or mushroom with pink jam on top and a gold key in its side, standing on blue spring legs (or in crumpled blue trousers)",
+     "volume": 4,
+     "reads": 3,
+     "fixes": "1) The top reads as jam or a cherry on a cupcake, not a cork. The pink dome bulges over rows 1-11 with a thick red drip edge. Flatten it to a thin disc: one pink ellipse of about 5 rows plus an even 2-row red rim, sitting on a clearly wider cork head. 2) The springs read as crumpled trousers. The coils touch with no gaps, and each leg ends in a slanted tail (cols 10-13, row 41; cols 20-26, rows 41-42). Draw 3 separate oval rings a leg, with a dark or empty row between them, lit on the left and dark on the right, and close each leg with a full flat bottom ring across cols 4-14 and 17-27. 3) The key lies on the body like a dart, its shaft ending in a point at (20-21, rows 18-20). Give it a dark round socket about 4 x 5 at cols 19-23, rows 16-22, with a blunt shaft going in. Fill the 2-cell backdrop hole at (26-27,16) between the cap and the key. 4) The cream and tan meet in a straight vertical seam at cols 9-10, rows 18-28, so the body looks like two slabs. Curve the seam with the body, and carry the brown shade on the right (cols 21-26) from row 19 down to the base. 5) The base is cut flat at row 30 with a slanted left corner (3-7, rows 28-29). Bow it down in the middle as an ellipse. Cut the speckles to 5-6 bigger oval pores that follow the curve; the even short dashes now look like stitching."
+    },
+    {
+     "code": "P0853",
+     "names": "A brown teddy bear sitting next to half a peach with a leaf",
+     "volume": 3,
+     "reads": 2,
+     "fixes": "1) The face is wrong. The eyes (5 x 6 black blocks at cols 17-21 and 32-35, rows 8-13) and the 7-wide black nose (cols 24-30, rows 10-12) stand on one line and merge into a black bar, like sunglasses. Make the eyes about 3 x 4 at rows 7-10 with one glint each, and drop a 4-5 cell nose to rows 12-14 at the tip of a projecting muzzle. 2) It is a teddy bear, not a quokka. The crown is as wide as the cheeks, the sides are straight, and the round ears sit on the top corners. Use a wedge head with a narrow crown at row 2 and the widest point at the cheeks (rows 14-17), smaller ears set lower and wider (rows 4-8), a wide upturned smile, short forearms, and long hind feet. 3) The body is flat and frontal, mirrored about col 26. The arms and paws form one dark bar (rows 28-31) that pinches the belly to 2 cells (cols 26-27, rows 28-30). Turn it three-quarter: shift the belly right, make the far arm smaller, light the near shoulder, shade the right flank, and leave the belly at least 6 cells wide. 4) The peach is not a backpack. It stands beside the animal, and the pink straps (cols 18-20 and 30-32, rows 21-27) read as waistcoat lapels. Tuck the peach behind the near shoulder and run one clear strap from its top over the shoulder to under the arm, in a colour the ears do not use. 5) The tan forehead patch (rows 3-9, cols 15-30) ends in a hard edge and looks bald: shape it as a rounder light with a mid-tone step. Thin the double dark outline at cols 35-36, rows 9-15, and fill the 1-cell backdrop hole at (5,30)."
+    },
+    {
+     "code": "P1127",
+     "names": "A red hibiscus flower with a yellow stamen and two green leaves",
+     "volume": 4,
+     "reads": 5,
+     "fixes": "1) The five petals fuse into one flat-bottomed dome. Cut the notches between them 3-4 cells deep, near (10,7), (31,7), (5,24), (36,23) and (21,36), so that five round lobes show as in the model. Round the top petal's rim, where the dip at (21-22,2) makes two small horns. 2) The stamen reads as a corn cob: 5-7 cells wide all along (rows 6-21) in a yellow, orange and cream checker. Make a plain stem 3 cells wide (rows 13-21) and a separate round head about 7 x 7 (rows 6-12), with cream on its left, yellow in the middle and orange on its right. 3) The right petal (cols 28-38, rows 13-22) is a flat red patch of about 100 cells. Add a pink rolled rim along its upper edge from (32,12) to (37,16) and one crease from the core to about (33,19). 4) The creases left of the core break into scratches around (18,13), (16,15), (14-15,16) and (17-21, rows 14-16). Replace them with two or three clean tapering lines from the dark star. 5) The leaves are corner wedges with flat bottoms (rows 36-38). Point their tips outward and down, give each a midrib, and light the right leaf on its upper left instead of its right edge."
+    }
+   ]
+  }
+ ]
+}

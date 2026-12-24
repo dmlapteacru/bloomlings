@@ -33,62 +33,103 @@ for sx in(-1,1):
     s.add(at(ell(.36,.50,.22),*p,ry=sx*21,rx=-6),eye)
     v=np.array([sx*.68,-.1,.72]);v/=ln(v);p=C+v*R*.95
     s.add(at(ell(.42,.30,.18),*p,ry=sx*43,rx=8),cheek)
-# --- painted in cells after the model: the loaf a true circle, its tones crescents of the same light ---
+# --- painted in cells after the model: the loaf a true circle, its tones crescents of the same light; the stump's cut top one clear ellipse ---
 from set01 import P,finish
-p=P(42,44);X,Y=p.X,p.Y
-bx,by,br=20.5,14.6,13.3
-# the stump first, the loaf stands on it
-tx,ty=20.5,29.2
-top=p.ell(tx,ty,13.6,5.4)
-side=p.poly([(6.9,29.2),(34.1,29.2),(34.4,33),(35.8,35.8),(39,38),(38.4,40),(35,40.2),(31.8,39.8),(28.6,41.2),(24.6,41.3),(21.6,40.4),(17.6,41.4),(13.4,41.4),(10.6,40),(6.4,40.3),(2.6,40),(2,38.4),(5.2,36),(6.6,33)])
+import numpy as np
+p=P(44,46);X,Y=p.X,p.Y
+bx,by,br=20.5,13.5,12.5
+tx,ty,rx,ry=20.5,26.4,14.6,6.2
+# the trunk: four roots, the ground's edge curved between them
+top=p.ell(tx,ty,rx,ry)
+side=p.poly([(5.9,26.4),(35.1,26.4),(35.0,31),(35.6,34),(36.6,36.4),(38.6,38.0),(38.4,40.0),(35.4,40.4),(32.4,39.0),(30.4,39.6),(28.6,40.9),(23.6,40.9),(21.4,39.2),(19.4,39.2),(17.4,40.9),(12.4,40.9),(10.8,39.2),(7.6,39.8),(5.6,39.4),(3.4,39.0),(3.0,38.2),(4.0,36.6),(5.4,34),(6.0,31)])
 st=side|top
 p.put(st,'A')
-p.put(st&(X>27.5+.35*(Y-32))&~top,'E')
-for pts,w,c in ((((8.4,33.),(8.2,35),(5.4,38.4)),1.9,'Z'),(((13.4,35.8),(13.2,37.5),(12.2,39.9)),1.9,'Z'),(((19.6,36.4),(19.6,38),(18.6,40.4)),1.3,'Z'),
-                (((10.9,34.4),(10.7,37),(8.8,40)),1.1,'E'),(((16.6,35.8),(16.6,38),(15.6,41)),1.1,'E'),(((22.8,35.8),(23,38),(22.6,41)),1.1,'E'),
-                (((29.8,34.8),(30.2,37),(31.4,40)),1.6,'A'),(((33,33),(33.6,35.6),(36.6,38.6)),1.6,'A')):
-    p.put(p.line(pts,w),c,on=st&~top)
-face=p.ell(tx,ty-.3,12.8,4.6)
-p.put(top,'A');p.put(face,'C');r1=p.ell(tx,ty-.3,10.3,3.3);p.put(r1&~p.ell(tx,ty-.3,9.3,2.5),'A')
-sh=p.ell(bx+3.2,28.6,11.4,3.5)&face;p.put(sh&(p.g=='C'),'Z')
-p.put(p.ell(bx+.8,27.2,7.6,1.9)&face,'E')
+bark=st&~top
+dk=p.poly([(30.6,28),(31.0,33),(32.6,36.0),(35.0,38.4),(39,39.2),(39,42),(33.4,40.6),(30.6,38.0),(28.8,34.5),(28.4,30)])
+p.put(dk,'E',on=bark)
+for pts,w,c in ((((9.4,30.4),(9.0,34),(6.8,36.8),(3.6,38.4)),2.0,'Z'),(((15.9,35.6),(15.6,37.5),(14.6,39.8)),1.9,'Z'),(((25.0,34.6),(25.1,36)),1.9,'Z'),(((24.9,37.6),(24.6,39.8)),1.2,'Z'),
+                (((12.5,33.2),(12.3,36),(10.4,39.6)),1.2,'E'),(((20.5,34.8),(20.5,37),(20.4,40)),1.2,'E'),(((17.6,32),(17.6,34.6)),1.1,'E')):
+    p.put(p.line(pts,w),c,on=bark)
+p.put(top,'C');p.put(p.ell(tx,ty,rx-1.9,ry-1.2),'Z')
+r1=p.ell(tx,ty,rx-3.9,ry-2.3);p.put(r1,'A');p.put(p.ell(tx,ty,rx-5.1,ry-3.2),'Z')
+p.put(p.ell(bx+1.2,by+br+.5,6.6,1.7)&top,'E')
 p.rim(st,'E')
 # the loaf
 b=p.ell(bx,by,br,br)
-p.put(b,'Y');p.put(b&~p.ell(bx-3.1,by-3.2,br+.3,br+.3),'O');p.put(b&~p.ell(bx-3.6,by-4.2,br+2.7,br+2.7),'A')
+p.put(b,'Y');p.put(b&~p.ell(bx-3.6,by-4.0,br+.4,br+.4),'O');p.put(b&~p.ell(bx-1.5,by-1.7,br+1.0,br+1.0),'A')
 p.rim(b,'E')
 # three slanting cuts over the crown: the crumb shows in them, the crust curls up along their lower side
-for x,y in ((13.9,7.3),(20.0,5.5),(26.5,6.6)):
+for x,y in ((13.9,6.9),(20.0,5.1),(26.5,6.2)):
     k=(x-20)/14;a=np.array((x+1.8+k,y-2.8));c=np.array((x-1.8+k*.4,y+2.5));mid=(a+c)/2+np.array((-.5,-.2))
     p.put(p.shift(p.poly([a,mid+(1.7,.9),c,mid-(1.5,.9)],smooth=6),1,1),'A',on=b)
     p.put(p.poly([a+(.2,-.2),mid+(1.7,1.),c+(-.2,.3),mid-(1.6,1.)],smooth=6),'C',on=b)
 # the face, turned a little to the left
-for ex in(12.,22.): p.lay(int(ex)-2,13,""".JJJ.
+for ex in(12,22): p.lay(ex-2,12,""".JJJ.
 JCCJJ
 JCCJJ
 JJJJJ
 JJJCJ
 .JJJ.""")
-p.lay(12,20,"""E........E
+p.lay(12,19,"""E........E
 EEEEEEEEEE
 .EPPPPPPE.
 ..EPPPPE..
 ...EEEE...""")
-p.lay(7,18,".PP .PPP .PP");p.lay(25,18,".PPP. PPPPP .PPP.")
-# a sprig on the stump's side and grass at its foot
-p.lay(28,29,"""......MMMM.
-.....MGGGGM
-.MMMMGGGMGM
-MGGGMGMMGM.
-MGMGGMGGM..
-.MGMMMMM...
-..MMM......
-...MM......""")
-p.lay(0,35,"""...M...
-..MGM..
-M.MGMMM
-GMMGMGG
-GGMGGGM
-MGGGGMM
-MMGGMM.""")
-finish('P0208',s,p,34,39)
+p.lay(9,17,"PP PP");p.lay(25,17,".PPP PPPP .PP.")
+# a leaf at the stump's right, a tuft of grass at its left foot
+lf=p.poly([(29.8,37.6),(31.6,32.2),(36.4,29.2),(42.0,28.6),(40.8,33.8),(36.6,37.4),(32.4,38.4)],smooth=8)
+p.put(lf,'G');p.rim(lf,'M',out=False);p.put(p.line([(29.5,38.2),(35.2,33.9),(38.6,31.3)],1.1),'M',on=lf)
+p.lay(0,33,"""....M....
+.M..MM...
+.MM.MGMMM
+MGMMMGMGM
+MGGMGGMGM
+MGGGGGGGM
+.MGGGGGM.
+..MMMMM..""")
+# --- the cells gone over by hand ---
+ART="""
+ 1 ..................EEEEEEE...................
+ 2 ................EEYYYYYYYEE.................
+ 3 ..............EEYYYYYCCYYYYEE...............
+ 4 .............EYYYYYCCCCAYYYYCE..............
+ 5 ............EYCCCYYCCCCAYYCCCCE.............
+ 6 ...........EYCCCCYYCCCAAYCCCCCAE............
+ 7 ..........EYCCCCAYYCCCAYYCCCCAAOE...........
+ 8 ..........EYCCCCAYYCAAYYYCCCAAYOE...........
+ 9 .........EYYCCCAAYYYAYYYYCCAAYYOOE..........
+10 .........EYYYCAAYYYYYYYYYYYAYYYOOE..........
+11 ........EYYYYYYYYYYYYYYYYYYYYYYOOAE.........
+12 ........EYYYYYYYYYYYYYYYYYYYYYYOOAE.........
+13 ........EYYYJJJYYYYYYYJJJYYYYYOOOAE.........
+14 ........EYYJCCJJYYYYYJCCJJYYYYOOOAE.........
+15 ........EYYJCCJJYYYYYJCCJJYYYYOOOAE.........
+16 ........EYYJJJJJYYYYYJJJJJYYYOOOOAE.........
+17 ........EYYJJJCJYYYYYJJJCJYYYOOOOAE.........
+18 .........EPPJJJYYYYYYYJJJYYPPPOOAE..........
+19 .........EPPYYYYYYYYYYYYYYPPPPOOAE..........
+20 ..........EYYEYYYYYYYYEYYYOPPOOAE...........
+21 ..........EYYEEEEEEEEEEYYOOOOOAAE...........
+22 ..........EEOOEPPPPPPEOOOOOOOAAEE...........
+23 .........ECCEOOEPPPPEOOOOOOOAAECCE..........
+24 ........ECCZZEOOEEEEOOOOOOOAAEZZCCE.........
+25 .......ECCZZAAEEOOOOOOOOOAAEEAAZZCCE........
+26 ......ECCZZAZZZZEEAAAAAAAEEEZZZAZZCCE.......
+27 ......ECCZZAZZZZEEEEEEEEEEEEEZZAZZCCE.......
+28 ......ECCZZAAZZZZEEEEEEEEEEEZZAAZZCCE.......
+29 ......EACCZZAAAZZZZZZZZZZZZZAAAZZCCAE...MMM.
+30 ......EAACCCZZZAAAAAAAAAAAAAZZZCCCAAEMMMGGM.
+31 ......EAAZZCCCZZZZZZZZZZZZZZZCCCAAAMMGGGGGM.
+32 ......EAAZZAACCCCCCCCCCCCCCCCCEEAMMGGGMMGGM.
+33 ......EAAZZAAAAAAAECCCCCAAAAAAEEMGGGGMMGGM..
+34 .....MAAAZZAAEAAAAEAAAAAAAAAAAEEMGGGMMGGGM..
+35 ..M..MMAAZZAAEAAAAEAAEAAAZZAAAEMGGMMGGGGM...
+36 ..MM.MGMAMAAAEAAZZAAAEAAAZZAAAEMGMMGGGGM....
+37 .MGMMMGMGMAAEEAAZZAAAEAAAZZAAAAMMMGGGMM.....
+38 .MGGMGGMGMAAEAAAZZAAAEAAAZAAAAAMMMMMMAAE....
+39 .MGGGGGGGMAEEAAZZAAAAEAAAZAAAAAAEEEEEAAAE...
+40 ..MGGGGGMAEEAAAZZAAAEEEAAZAAAAAAEAAAAAAE....
+41 ...MMMMMEE..EAAZAAAE...EAAAAAAEE.EEEEEE.....
+42 .............EEEEEE.....EEEEEE..............
+"""
+run('P0208',s,34,39,art=ART)
