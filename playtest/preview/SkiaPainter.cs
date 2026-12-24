@@ -1074,7 +1074,8 @@ namespace Bloomlings.Playtest.Preview
                 return;
             }
 
-            Canvas.DrawImage(image, Rect(Fit(box, image.Width, image.Height)), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear), Fill(Rgba.White));
+            // The walkers without mipmaps, as the phone draws them (CharacterArt.WalkerSize2D).
+            Canvas.DrawImage(image, Rect(Fit(box, image.Width, image.Height)), new SKSamplingOptions(SKFilterMode.Linear, CharacterArt.IsWalker(name) ? SKMipmapMode.None : SKMipmapMode.Linear), Fill(Rgba.White));
         }
 
         public override void SpriteSkin(string name, Box box, string skinShape, Rgba tint)

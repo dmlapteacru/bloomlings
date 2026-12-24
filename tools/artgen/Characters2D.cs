@@ -43,7 +43,7 @@ namespace Bloomlings.ArtGen
         /// outline is nearly twice as wide and darker, the eyes and the smile half as big again, the body deep and glossy instead of
         /// milky, a dark one with a light patch under its face.
         /// </summary>
-        public static SKBitmap Walker(string icon, Rgba cube) => Render(icon, new Look(WalkerBody(cube), CharacterMood.Happy, small: true), CharacterMood.Happy);
+        public static SKBitmap Walker(string icon, Rgba cube, int size) => Render(icon, new Look(WalkerBody(cube), CharacterMood.Happy, small: true), CharacterMood.Happy, size);
 
         // A body darker than this is lifted, or the face would not read on it.
         private const float DarkBody = 0.3f;
@@ -53,9 +53,8 @@ namespace Bloomlings.ArtGen
         /// <summary>Renders one character picture (<see cref="CharacterArt.Size2D"/> square, transparent background).</summary>
         public static SKBitmap Render(VariantInfo variant, CharacterMood mood) => Render(variant.IconId, new Look(variant, mood), mood);
 
-        private static SKBitmap Render(string icon, Look look, CharacterMood mood)
+        private static SKBitmap Render(string icon, Look look, CharacterMood mood, int size = CharacterArt.Size2D)
         {
-            int size = CharacterArt.Size2D;
             var bitmap = new SKBitmap(new SKImageInfo(size, size, SKColorType.Rgba8888, SKAlphaType.Premul));
             using var canvas = new SKCanvas(bitmap);
             canvas.Clear(SKColors.Transparent);

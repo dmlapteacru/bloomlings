@@ -21,7 +21,7 @@ namespace Bloomlings.ArtGen
             {
                 // a walker of the Shop's previews in its variant's colour: 2d/walker-leaf-happy
                 VariantInfo info = VariantCatalog.Default.Get(variant);
-                using SKBitmap shop = Characters2D.Walker(info.IconId, Rgba.FromHex(info.ColorHex));
+                using SKBitmap shop = Characters2D.Walker(info.IconId, Rgba.FromHex(info.ColorHex), CharacterArt.SizeOf(name).Width);
                 return Png.Encode(shop);
             }
 
@@ -31,7 +31,7 @@ namespace Bloomlings.ArtGen
                 char code = char.ToUpperInvariant(name["2d/walker-".Length]);
                 RoundMaterial material = RoundMaterial.All.First(m => m.Code == code);
                 string icon = VariantCatalog.Default.Get(RoundLook.WalkerVariant(material.Family)).IconId;
-                using SKBitmap walker = Characters2D.Walker(icon, RoundLook.ColorOf(material));
+                using SKBitmap walker = Characters2D.Walker(icon, RoundLook.ColorOf(material), CharacterArt.SizeOf(name).Width);
                 return Png.Encode(walker);
             }
 

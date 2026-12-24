@@ -40,6 +40,16 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The side of a 2D character picture in pixels.</summary>
         public const int Size2D = 256;
 
+        /// <summary>
+        /// The side of a level's walker in pixels: about twice the 50 to 100 it is drawn at, so a painter shrinks it with one plain
+        /// bilinear step, crisp and smooth, and never through mipmaps, whose blend of two smaller copies made it soft (the owner,
+        /// 2026-12-24: "haven't they become more blurry?").
+        /// </summary>
+        public const int WalkerSize2D = 128;
+
+        /// <summary>Whether a picture is a walker, drawn without mipmaps (<see cref="WalkerSize2D"/>; the Shop's, bigger there, are <see cref="Size2D"/>).</summary>
+        public static bool IsWalker(string picture) => picture.StartsWith("2d/walker-", StringComparison.Ordinal);
+
         /// <summary>The 2D drawing's design square (0..100) lies inside this margin of the picture on each side.</summary>
         public const float Margin2D = 0.04f;
 
@@ -225,7 +235,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The pixel size of a picture.</summary>
         public static (int Width, int Height) SizeOf(string picture) =>
-            picture.StartsWith("2d/", StringComparison.Ordinal) ? (Size2D, Size2D) : picture == Group ? (GroupWidth, GroupHeight) : (HeroWidth, HeroHeight);
+            IsWalker(picture) && picture.Length == "2d/walker-g-happy".Length ? (WalkerSize2D, WalkerSize2D) : picture.StartsWith("2d/", StringComparison.Ordinal) ? (Size2D, Size2D) : picture == Group ? (GroupWidth, GroupHeight) : (HeroWidth, HeroHeight);
 
         // ---- Placement (y down) ----
 
