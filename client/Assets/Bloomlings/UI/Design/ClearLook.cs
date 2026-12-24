@@ -178,6 +178,18 @@ namespace Bloomlings.Client.UI.Design
             {
                 list.PushAlpha(spot.GateAlpha);
             }
+            if (IsTrick(style))
+            {
+                Trick(list, style, walk, spot, now);
+                if (gate)
+                {
+                    list.Pop();
+                }
+
+                EndWalker(list);
+                return;
+            }
+
             if (walk.IsLive && style == ClearStyle.Bonk)
             {
                 BonkLive(list, walk, spot);
@@ -304,9 +316,9 @@ namespace Bloomlings.Client.UI.Design
 
             list.Slot = SlotOf(style);
             list.Layer = FxLayer.Board;
-            if (fade.Material >= 0 && style == ClearStyle.Bonk)
+            if ((fade.Material >= 0 && style == ClearStyle.Bonk) || IsTrick(style))
             {
-                // A round level's Bonk plays at the walker's hands, not at the cell: only the slot's ring.
+                // A round level's Bonk plays at the walker's hands, and UFO, Ninja and Paper Plane over the cell: only the slot's ring.
                 if (fade.Seat.HasValue)
                 {
                     Landed(list, fade.Seat.Value, t);

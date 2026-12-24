@@ -225,6 +225,9 @@ namespace Bloomlings.Client.UI.Design
             ClearStyle.Pushers => VariantId.Acorn,
             ClearStyle.Fireworks => VariantId.Water,
             ClearStyle.Bonk => VariantId.Moss,
+            ClearStyle.Ufo => VariantId.Mist,
+            ClearStyle.Ninja => VariantId.Moss,
+            ClearStyle.Plane => VariantId.Dew,
             _ => VariantId.Acorn,
         };
 

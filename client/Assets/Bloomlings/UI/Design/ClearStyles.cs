@@ -32,6 +32,15 @@ namespace Bloomlings.Client.UI.Design
         /// its head and shatters while stars circle (the owner's paid style of 2026-11-04).
         /// </summary>
         Bonk,
+
+        /// <summary>A little flying saucer lifts the tile into itself in its beam, and nearly the Bloomling too (a draft of 2026-12-24).</summary>
+        Ufo,
+
+        /// <summary>The Bloomling in a headband kicks the tile up and cuts it in two in one leap (a draft of 2026-12-24).</summary>
+        Ninja,
+
+        /// <summary>The Bloomling folds the tile into a paper plane, which loops the loop and flies off (a draft of 2026-12-24).</summary>
+        Plane,
     }
 
     /// <summary>
@@ -135,7 +144,14 @@ namespace Bloomlings.Client.UI.Design
         public static float Linger { get; set; } = LiveLinger;
 
         /// <summary>The act's linger after the rules' clear for <paramref name="style"/>: <see cref="HandsLinger"/> for Bonk, else <see cref="LiveLinger"/>.</summary>
-        public static float LingerFor(ClearStyle style) => style == ClearStyle.Bonk ? Math.Max(LiveLinger, HandsLinger) : LiveLinger;
+        public static float LingerFor(ClearStyle style) => style switch
+        {
+            ClearStyle.Bonk => HandsLinger,
+            ClearStyle.Ufo => 1.25f,
+            ClearStyle.Ninja => 1.05f,
+            ClearStyle.Plane => 1.35f,
+            _ => LiveLinger,
+        };
 
         /// <summary>The hosts' switch for a level: plays <paramref name="style"/>'s linger (<see cref="Linger"/>, <see cref="LingerFor"/>).</summary>
         public static void Use(ClearStyle style) => Linger = LingerFor(style);
@@ -243,6 +259,12 @@ namespace Bloomlings.Client.UI.Design
             ClearStyle.Blossom, ClearStyle.Fireflies, ClearStyle.Bubbles, ClearStyle.Pushers, ClearStyle.Fireworks, ClearStyle.Bonk, ClearStyle.Parade,
         };
 
+        /// <summary>
+        /// Drawn and playable for a review, in no shop and on no level until the owner picks them (the owner's word of 2026-12-24:
+        /// "come up with three more animations and show them"): UFO, Ninja and Paper Plane.
+        /// </summary>
+        public static IReadOnlyList<ClearStyle> Drafts { get; } = new[] { ClearStyle.Ufo, ClearStyle.Ninja, ClearStyle.Plane };
+
         public static bool IsFree(ClearStyle style) => style == Default;
 
         /// <summary>The style's id: its save id for a bought one (<c>clear.fireflies</c>), its name key's tail for all.</summary>
@@ -297,6 +319,9 @@ namespace Bloomlings.Client.UI.Design
                 case ClearStyle.Fireworks:
                     return new ClearLegs(Leg(1.1f, 0f, n), Leg(0f, 0.5f, n), 0f, Leg(0f, 0.9f, n));
                 case ClearStyle.Bonk:
+                case ClearStyle.Ufo:
+                case ClearStyle.Ninja:
+                case ClearStyle.Plane:
                     // Out, the toss and the bonk in its hands (the longest act), home, a hop into the arch.
                     return new ClearLegs(Leg(0.5f, 0f, n), Leg(0f, 1.3f, n), Leg(0.6f, 0f, n), Leg(0f, 0.1f, n));
                 default:
@@ -317,6 +342,9 @@ namespace Bloomlings.Client.UI.Design
             ClearStyle.Pushers => "pushers",
             ClearStyle.Fireworks => "fireworks",
             ClearStyle.Bonk => "bonk",
+            ClearStyle.Ufo => "ufo",
+            ClearStyle.Ninja => "ninja",
+            ClearStyle.Plane => "plane",
             _ => "parade",
         };
     }

@@ -58,7 +58,8 @@ namespace Bloomlings.Client.Tests
             Assert.That(ClearStyles.Bought[ClearStyles.Bought.Count - 1], Is.EqualTo(ClearStyle.Parade), "the wide Parade card last");
             Assert.That(ClearStyles.Bought, Does.Contain(ClearStyle.Bonk), "Head Bonk, the owner's of 2026-11-04");
             Assert.That(ClearStyles.Bought[0], Is.EqualTo(ClearStyle.Blossom), "Blossom first in the Store");
-            Assert.That(ClearStyles.Free.Concat(ClearStyles.Bought), Is.EquivalentTo(Styles));
+            Assert.That(ClearStyles.Drafts, Is.EqualTo(new[] { ClearStyle.Ufo, ClearStyle.Ninja, ClearStyle.Plane }), "in no shop until the owner picks them");
+            Assert.That(ClearStyles.Free.Concat(ClearStyles.Bought).Concat(ClearStyles.Drafts), Is.EquivalentTo(Styles));
             foreach (ClearStyle style in Styles)
             {
                 Assert.That(ClearStyles.Parse(ClearStyles.Id(style)), Is.EqualTo(style));

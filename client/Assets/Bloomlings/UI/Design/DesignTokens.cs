@@ -682,6 +682,27 @@ namespace Bloomlings.Client.UI.Design
             /// <summary>The pink confetti (Confetti Parade).</summary>
             public static readonly Rgba FxConfettiPink = Rgba.FromHex("#FF7FB0");
 
+            /// <summary>The flying saucer's hull (UFO), its lit upper side, its outline, its pilot and its beam.</summary>
+            public static readonly Rgba FxUfoHull = Rgba.FromHex("#9C8CF5");
+
+            /// <inheritdoc cref="FxUfoHull"/>
+            public static readonly Rgba FxUfoShine = Rgba.FromHex("#D6CEFF");
+
+            /// <inheritdoc cref="FxUfoHull"/>
+            public static readonly Rgba FxUfoLine = Rgba.FromHex("#40327F");
+
+            /// <inheritdoc cref="FxUfoHull"/>
+            public static readonly Rgba FxUfoPilot = Rgba.FromHex("#8FE86A");
+
+            /// <inheritdoc cref="FxUfoHull"/>
+            public static readonly Rgba FxUfoBeam = Rgba.FromHex("#FFF6A8");
+
+            /// <summary>The ninja's headband and its dark outline and sheath (Ninja).</summary>
+            public static readonly Rgba FxNinjaBand = Rgba.FromHex("#E5324B");
+
+            /// <inheritdoc cref="FxNinjaBand"/>
+            public static readonly Rgba FxNinjaLine = Rgba.FromHex("#33234A");
+
             // ---- The reference look (spec 005 contracts/look.md §1.2) ----
 
             /// <summary>Sign / rim face top.</summary>
@@ -1254,6 +1275,13 @@ namespace Bloomlings.Client.UI.Design
                 ["fx.firefly"] = FxFirefly,
                 ["fx.firefly_glow"] = FxFireflyGlow,
                 ["fx.confetti_pink"] = FxConfettiPink,
+                ["fx.ufo.hull"] = FxUfoHull,
+                ["fx.ufo.shine"] = FxUfoShine,
+                ["fx.ufo.line"] = FxUfoLine,
+                ["fx.ufo.pilot"] = FxUfoPilot,
+                ["fx.ufo.beam"] = FxUfoBeam,
+                ["fx.ninja.band"] = FxNinjaBand,
+                ["fx.ninja.line"] = FxNinjaLine,
                 ["wood.light"] = WoodLight,
                 ["wood.mid"] = WoodMid,
                 ["wood.grain"] = WoodGrain,
