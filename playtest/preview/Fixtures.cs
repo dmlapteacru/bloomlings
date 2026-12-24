@@ -1496,6 +1496,8 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.StoreTab == 1, "a tap on the Animations tab shows the clearing styles");
                 Run(app, p, 6f);
                 Expect(p.Slots.Contains("ui.card.clearing") && p.Slots.Contains("fx.clear.fireflies"), "the cards' live previews");
+                Expect(new[] { "leaf", "flower", "drop" }.All(icon => p.Slots.Contains(CharacterArt.Slot2D(icon))) && !p.Slots.Any(slot => slot.StartsWith("char.hero", StringComparison.Ordinal)),
+                    "their walkers are the level's classic characters, not the 3D heroes (the owner's word of 2026-12-24)");
             });
 
             yield return new Fixture(48, "store-animations-bonk", "Extra: the Store's Animations scrolled to the Head Bonk (the owner's paid style of 2026-11-04) and the Parade", (p, data) =>

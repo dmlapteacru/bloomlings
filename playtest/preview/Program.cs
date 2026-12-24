@@ -55,6 +55,7 @@ bool treasureMotion = false;
 bool rooftopMotion = false;
 bool earthDayMotion = false;
 bool passMotion = false;
+(string Folder, bool End)? shopAnimations = null;
 string? bubblesMotion = null;
 bool barsMotion = false;
 bool gardenMotion = false;
@@ -353,6 +354,13 @@ for (int i = 0; i < args.Length; i++)
     {
         // "board" or "home" after it: only that half (they can run side by side).
         bubblesMotion = i + 1 < args.Length && (args[i + 1] == "board" || args[i + 1] == "home") ? args[++i] : "all";
+    }
+    else if (args[i] == "--shop-animations" && i + 1 < args.Length)
+    {
+        // --shop-animations <out dir> [end]: five seconds of the Shop's Animations tab from its top (or its list's end), every style's live preview, 30 frames a second at half size (ShopAnimationsFilm)
+        bool end = i + 2 < args.Length && args[i + 2] == "end";
+        shopAnimations = (Path.GetFullPath(args[i + 1]), end);
+        i += end ? 2 : 1;
     }
     else if (args[i] == "--pass-motion")
     {
@@ -797,6 +805,13 @@ if (rooftopMotion)
 {
     Fixtures.RooftopMotionVideo(content, Path.Combine(outDir, "rooftop-motion"));
     Console.WriteLine("rooftop-motion: the finale's sound from frame " + Fixtures.RooftopMotionSoundFrame + " (30 a second)");
+    return 0;
+}
+
+if (shopAnimations is (string shopFolder, bool shopEnd))
+{
+    Fixtures.ShopAnimationsFilm(content, shopFolder, shopEnd, 5f);
+    Console.WriteLine("shop-animations: the clearing styles' live previews, 30 frames a second, in " + shopFolder);
     return 0;
 }
 

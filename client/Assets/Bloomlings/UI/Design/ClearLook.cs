@@ -14,8 +14,9 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public readonly struct ClearWalk
     {
-        public ClearWalk(IReadOnlyList<(float X, float Y)> points, VariantId variant, float start, float arrival, Box? seat)
-            : this(points, variant, start, arrival, seat, -1, float.NaN, float.NaN, float.NaN)
+        /// <param name="scale">The walker's size as a share of <see cref="ClearLook.WalkerSize"/> (a Shop preview's is <see cref="ClearPreview.WalkerCubes"/> cubes).</param>
+        public ClearWalk(IReadOnlyList<(float X, float Y)> points, VariantId variant, float start, float arrival, Box? seat, float scale = 1f)
+            : this(points, variant, start, arrival, seat, -1, float.NaN, float.NaN, float.NaN, scale)
         {
         }
 
@@ -69,8 +70,8 @@ namespace Bloomlings.Client.UI.Design
         public float DoneAt { get; }
 
         /// <summary>
-        /// A live walk's walker size as a share of <see cref="ClearLook.WalkerSize"/> (<see cref="ClearStyles.WalkerCubes"/> by the
-        /// board's cubes across; 1 for a legacy walk).
+        /// The walker's size as a share of <see cref="ClearLook.WalkerSize"/> (a live walk's <see cref="ClearStyles.WalkerCubes"/> by
+        /// the board's cubes across, a Shop preview's <see cref="ClearPreview.WalkerCubes"/>; 1 for a legacy walk).
         /// </summary>
         public float LiveScale { get; }
 
@@ -169,7 +170,7 @@ namespace Bloomlings.Client.UI.Design
 
             list.Slot = SlotOf(style);
             list.Material = walk.Material;
-            _pop = walk.IsLive ? walk.LiveScale * spot.GateSize : 1f;
+            _pop = walk.IsLive ? walk.LiveScale * spot.GateSize : walk.LiveScale;
             _liveAct = walk.IsLive;
             _facing = spot.DirX < -0.1f ? -1 : spot.DirX > 0.1f ? 1 : spot.Leg == Leg.Back ? -1 : 1;
             bool gate = walk.IsLive && spot.GateAlpha < 1f;

@@ -17,6 +17,15 @@ namespace Bloomlings.Client.UI.Design
         public const int Columns = 5;
         public const int Rows = 3;
 
+        /// <summary>
+        /// The walkers' size in the Shop's scenes, in cubes: a little over a cube, so both the walker and what it does to its cube
+        /// are seen (a level's 1.4 and more, <see cref="ClearStyles.WalkerCubes"/>, hides the act on a board of five cubes). They are
+        /// the level's own walkers, the flat leaf, flower and drop with a face, happy, each in its cube's colour, never the 3D
+        /// heroes (the owner's word of 2026-12-24: "in the Shop's animations the heroes themselves take part, but in the game not
+        /// they but their classic counterparts; show the real classics").
+        /// </summary>
+        public const float WalkerCubes = 1.15f;
+
         /// <summary>The pause after the last clear before the board is laid again.</summary>
         public const float Rest = 1.8f;
 
@@ -181,7 +190,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 list.Slot=ClearLook.SlotOf(Style);
                 list.Layer=FxLayer.Over;
-                list.Character(Box.FromCenter(DoorAt.X,BoardRows-.8f,.8f,.8f),VariantId.Leaf);
+                list.Character(Box.FromCenter(DoorAt.X,BoardRows-(WalkerCubes*.5f),WalkerCubes,WalkerCubes),VariantId.Leaf);
             }
             foreach (Trip trip in _trips)
             {
@@ -219,7 +228,7 @@ namespace Bloomlings.Client.UI.Design
             _ => VariantId.Acorn,
         };
 
-        private ClearWalk Walk(Trip trip) => new ClearWalk(trip.Points, VariantAt(trip.Column,trip.Row), trip.Start, trip.Arrival, SeatAt);
+        private ClearWalk Walk(Trip trip) => new ClearWalk(trip.Points, VariantAt(trip.Column,trip.Row), trip.Start, trip.Arrival, SeatAt, Colorful ? WalkerCubes / ClearLook.WalkerSize : 1f);
 
         // Nearer tiles first; each walker leaves a line gap after the one before, and late enough that it reaches each
         // cell of its way after that cell's tile is gone (as the boards' timelines schedule them).

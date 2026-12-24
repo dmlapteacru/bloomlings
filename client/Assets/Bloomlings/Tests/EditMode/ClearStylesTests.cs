@@ -203,12 +203,20 @@ namespace Bloomlings.Client.Tests
                 var variants=new HashSet<VariantId>();
                 for(int x=0;x<scene.BoardColumns;x++)for(int y=0;y<scene.BoardRows;y++)variants.Add(scene.VariantAt(x,y));
                 Assert.That(variants.Count,Is.GreaterThan(1),"catalog samples show existing colored symbols");
+                float biggest=0f;
                 for(float t=0;t<scene.Period;t+=.1f)
                 {
                     var fx=new FxList();scene.Draw(fx,t);
                     Assert.That(fx.Items.All(i=>!float.IsNaN(i.X)&&!float.IsNaN(i.Y)),Is.True,style.ToString());
                     Assert.That(fx.Items.All(i=>i.Slot==ClearLook.SlotOf(style)),Is.True,"existing effect slot remains valid");
+                    foreach(FxItem walker in fx.Items.Where(i=>i.Kind==FxKind.Character))
+                    {
+                        Assert.That(variants.Contains(walker.Variant)&&walker.Material<0,Is.True,style+": a walker of its cubes' three colours at "+t);
+                        biggest=Math.Max(biggest,walker.W);
+                    }
                 }
+                // The level's classic walkers, a little over a cube big (the owner's word of 2026-12-24; the Parade's a little smaller).
+                Assert.That(biggest/ClearPreview.WalkerCubes,Is.InRange(.85f,1.15f),style.ToString());
                 Assert.That(scene.Local(scene.Period+1),Is.EqualTo(1).Within(.001f));
             }
         }

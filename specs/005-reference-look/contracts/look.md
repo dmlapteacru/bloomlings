@@ -1611,7 +1611,10 @@ Parade Acorn) in its stone border on its plain ground (`BoardPictures.PlainGroun
 badge), the whole picture (`ClearPreview.Bounds`, 5 × 4.8 cells) centered at most 84% of the well wide and 90% tall;
 its line of walkers clears it as the board is scheduled, then it rests 1.8 s and is laid again. Each card shows its style's own loop (`ClearPreview.At`). The previews loop all the time, never only under a finger: the
 playtest keeps drawing frames while the tab shows (`DesignApp.StoreMoving`, about 30 a second), Unity's
-`ClearPreviewView` follows unscaled time every frame. A tap on Buy asks the purchase confirmation first (§6.14, FR-040,
+`ClearPreviewView` follows unscaled time every frame. Their walkers are the level's own classic ones, the flat leaf, flower and
+drop with a face, each in its cube's colour, `ClearPreview.WalkerCubes` (1.15) cubes big with their shadow, never the 3D heroes
+(the owner, 2026-12-24: "in the Shop's animations the heroes themselves take part, but in the game not they but their classic
+counterparts; show the real classics"; before, the colourful scenes drew the stock heroes). A tap on Buy asks the purchase confirmation first (§6.14, FR-040,
 `ClearingService.Check`) and buys and chooses the style only on its Buy; Choose chooses at once; before L40 a tap says
 from which level (the playtest's toast; Unity's footer line), as it does when Petals are short. The preview's frames
 42 (L45, Fireflies chosen), 43 (L20, the padlocks) and 49 (Bubbles bought on its confirmation, Pushers' open) show it.
