@@ -1575,7 +1575,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   group `achievement.seen`), the closest goals today's levels can move (`NextGoals`; none once the last level is won) and the page's
   order. A new kind of level fact goes into `RoundWinFacts` and `RoundLevelFacts`. Nobody can earn on today's levels: Daily Bloom, Deep
   Roots, Spring Keeper, Chain Reaction (no rule for the live clock), the four hero pictures, the four themes and the level lines from
-  500 up (asked of the owner). Unity records its wins through the same class but has no fill-in and no news yet.
+  500 up (they stay shown, pale with the padlock, until the owner reviews them, his decision of 2026-12-24; the list with each one's
+  reason is `product/OPEN_QUESTIONS.md`, № 21). Unity records its wins through the same class but has no fill-in and no news yet.
   `RoundAchievementsTests`, `AchievementNewsTests`, `playtest/check`.
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
