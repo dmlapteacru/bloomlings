@@ -75,14 +75,16 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Draws <paramref name="items"/> of <paramref name="layer"/>, cell (0, 0)'s top left at (ox, oy), a cell <paramref name="cell"/> wide.</summary>
         /// <param name="heroWalkers">The walkers are the family hero tinted in their colour (spec 006 FR-048: round levels and
         /// the Store's previews); a round item (<see cref="FxItem.Material"/>) always is.</param>
-        public static void DrawItems(IPainter p, IReadOnlyList<FxItem> items, FxLayer layer, float ox, float oy, float cell, bool icons = false, bool heroWalkers = false, BoardCubeLook? cubes = null)
+        /// <param name="ownCubes">Every cube taken stays the board's own cube picture, at its size (the Shop's boxed previews, whose cubes are
+        /// big: the square tile a level's walker holds would jump there); else only a <see cref="FxItem.Lifted"/> one does.</param>
+        public static void DrawItems(IPainter p, IReadOnlyList<FxItem> items, FxLayer layer, float ox, float oy, float cell, bool icons = false, bool heroWalkers = false, BoardCubeLook? cubes = null, bool ownCubes = false)
         {
             if (p is ITransientPictures transient)
-                transient.Transient(() => DrawEffects(p, items, layer, ox, oy, cell, icons, heroWalkers, cubes ?? BoardCubeLook.Default));
-            else DrawEffects(p, items, layer, ox, oy, cell, icons, heroWalkers, cubes ?? BoardCubeLook.Default);
+                transient.Transient(() => DrawEffects(p, items, layer, ox, oy, cell, icons, heroWalkers, cubes ?? BoardCubeLook.Default, ownCubes));
+            else DrawEffects(p, items, layer, ox, oy, cell, icons, heroWalkers, cubes ?? BoardCubeLook.Default, ownCubes);
         }
 
-        private static void DrawEffects(IPainter p, IReadOnlyList<FxItem> items, FxLayer layer, float ox, float oy, float cell, bool icons, bool heroWalkers, BoardCubeLook cubes)
+        private static void DrawEffects(IPainter p, IReadOnlyList<FxItem> items, FxLayer layer, float ox, float oy, float cell, bool icons, bool heroWalkers, BoardCubeLook cubes, bool ownCubes)
         {
             // A held cube and its effects (FxItem.Lifted: Head Bonk's act) come after everything else of the layer, so no other
             // walker hides them.
@@ -129,6 +131,7 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case FxKind.Tile:
                         if (item.Material >= 0 && item.Lifted) BoardCubeAt(p, x, y, w, RoundMaterial.All[item.Material], cubes);
+                        else if (item.Material >= 0 && ownCubes) BoardCubeAt(p, x, y, w / ClearLook.TileSide, RoundMaterial.All[item.Material], cubes);
                         else if (item.Material >= 0) Kit.MaterialTile(p, box, RoundMaterial.All[item.Material], RoundLook.CubeStyle);
                         else Kit.CandyTile(p, box, item.Variant, icons ? TileStyle.MosaicIcon : TileStyle.Mosaic);
                         break;
@@ -175,11 +178,14 @@ namespace Bloomlings.Playtest.Design
 
         // A held cube (Head Bonk's act) is the board's own cube picture, w px wide, placed as the board places a cube in its cell
         // when (x, y) is that cell's middle (its row's middle; the picture from the row's top).
-        private static void BoardCubeAt(IPainter p, float x, float y, float w, RoundMaterial material, BoardCubeLook look)
+        private static void BoardCubeAt(IPainter p, float x, float y, float w, RoundMaterial material, BoardCubeLook look) => Kit.BoardCube(p, CubeAt(x, y, w, look), material, look);
+
+        /// <summary>The picture box of a board's cube <paramref name="w"/> px wide whose cell's middle is (<paramref name="x"/>, <paramref name="y"/>) (<see cref="RoundBoardLayout.CubeBox"/>).</summary>
+        public static Box CubeAt(float x, float y, float w, BoardCubeLook look)
         {
             float reach = w * look.Overlap;
             float top = y - (w * look.RowShare / 2f);
-            Kit.BoardCube(p, new Box(x - (w / 2f) - reach, top, x + (w / 2f) + reach, top + (w * look.PictureShare)), material, look);
+            return new Box(x - (w / 2f) - reach, top, x + (w / 2f) + reach, top + (w * look.PictureShare));
         }
 
         // A cell's center in cell units (y down, the grid's top left at 0, 0).

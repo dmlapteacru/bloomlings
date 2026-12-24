@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Bloomlings.Client.UI.Design;
+using Bloomlings.Core.Rounds;
 using Bloomlings.Core.Variants;
 using NUnit.Framework;
 
@@ -220,6 +221,41 @@ namespace Bloomlings.Client.Tests
                 // The level's classic walkers, a little over a cube big (the owner's word of 2026-12-24; the Parade's a little smaller).
                 Assert.That(biggest/ClearPreview.WalkerCubes,Is.InRange(.85f,1.15f),style.ToString());
                 Assert.That(scene.Local(scene.Period+1),Is.EqualTo(1).Within(.001f));
+            }
+        }
+
+        [Test]
+        public void TheShopsBox_IsLaidOfTheLevelsOwnCubes_FromItsTopToItsFoot()
+        {
+            BoardCubeLook cubes=ClearPreview.BoxCubes;
+            Assert.That(cubes.RowShare,Is.InRange(RoundScreenLook.BoardRowShare,RoundScreenLook.BoardRowMax),"a level's own rows");
+            Assert.That(cubes.FrontPeek,Is.EqualTo(BoardCubeLook.Default.FrontPeek).Within(.001f),"the same band of every front");
+            foreach(ClearStyle style in Enum.GetValues(typeof(ClearStyle)))
+            {
+                ClearPreview scene=ClearPreview.Boxed(style);
+                Assert.That((scene.BoardColumns,scene.BoardRows),Is.EqualTo((ClearPreview.Columns,ClearPreview.Rows)));
+                Assert.That(scene.BoardHeight,Is.InRange(ClearPreview.Rows-.04f,ClearPreview.Rows),"the last row's front ends where three square cells would");
+                var materials=new HashSet<int>();
+                for(int x=0;x<scene.BoardColumns;x++)for(int y=0;y<scene.BoardRows;y++)
+                {
+                    materials.Add(scene.MaterialAt(x,y));
+                    Assert.That(scene.Sway(x,y,3f),Is.Zero,"a level's cubes stand still");
+                }
+
+                Assert.That(materials.OrderBy(m=>m),Is.EqualTo(new[]{RoundMaterial.IndexOf('G'),RoundMaterial.IndexOf('P'),RoundMaterial.IndexOf('B')}.OrderBy(m=>m)));
+                var walkers=0;
+                for(float t=0;t<scene.Period;t+=.1f)
+                {
+                    var fx=new FxList();scene.Draw(fx,t);
+                    foreach(FxItem item in fx.Items.Where(i=>i.Kind==FxKind.Character||i.Kind==FxKind.Tile))
+                    {
+                        Assert.That(materials.Contains(item.Material),Is.True,style+": a level's cube or walker at "+t+", never a tile with an icon");
+                        walkers+=item.Kind==FxKind.Character?1:0;
+                    }
+                }
+
+                Assert.That(walkers,Is.GreaterThan(0),style.ToString());
+                Assert.That(ClearPreview.Catalog(style).MaterialAt(0,0),Is.EqualTo(-1),"the older cards keep their tiles");
             }
         }
 

@@ -3,6 +3,7 @@ using Bloomlings.Client.Meta.Clearing;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Core.Boards;
 using Bloomlings.Core.Definitions;
+using Bloomlings.Core.Rounds;
 using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 using T = Bloomlings.Client.UI.Design.DesignTokens.Type;
 
@@ -20,15 +21,29 @@ namespace Bloomlings.Playtest.Design
         {
             p.Mark("ui.card.clearing");
             // Boxed: the Animations tab's card in the Shop's look (the owner's word of 2026-12-18, "remove that wall"): the
-            // tiles fill the box, no stone border and no arch.
+            // cubes fill the box, no stone border and no arch; since 2026-12-24 they are a level's own (ClearPreview.Cubes).
             catalog |= boxed;
             ClearPreview preview=boxed ? ClearPreview.Boxed(style) : catalog ? ClearPreview.Catalog(style) : ClearPreview.Of(style);
             float t=preview.PreviewTime((float)p.Now);
-            Box bounds = boxed ? new Box(0f, 0f, preview.BoardColumns, preview.BoardRows) : preview.ViewBounds;
+            // The outer cubes' side faces reach a little out of their columns.
+            float side = boxed ? RoundScreenLook.SideShare : 0f;
+            Box bounds = boxed ? new Box(-side, 0f, preview.BoardColumns + side, preview.BoardHeight) : preview.ViewBounds;
             float fill = boxed ? 1f : catalog ? .98f : .84f;
             float cell = Math.Min(well.Width * fill / bounds.Width, well.Height * (boxed ? 1f : catalog ? .98f : .9f) / bounds.Height);
             float ox = well.CenterX - bounds.CenterX*cell;
             float oy = well.CenterY - bounds.CenterY*cell;
+            if (preview.Cubes is BoardCubeLook cubes)
+            {
+                // One smooth surface in the style's own pale colour, a little wider than the cubes: an eaten one leaves it bare, as on a level.
+                p.FillRound(well.Inset(-well.Width * SurfaceRim), well.Width * SurfaceCorner, Visuals.ColorOf(preview.Variant).Lighten(0.55f));
+                LevelCubes(p, preview, cubes, t, ox, oy, cell);
+                var level = new FxList();
+                preview.Draw(level, t);
+                ClearPainter.DrawItems(p, level.Items, FxLayer.Board, ox, oy, cell, cubes: cubes, ownCubes: true);
+                ClearPainter.DrawItems(p, level.Items, FxLayer.Over, ox, oy, cell, cubes: cubes, ownCubes: true);
+                return;
+            }
+
             var grid = new Box(ox, oy, ox + (preview.BoardColumns * cell), oy + (preview.BoardRows * cell));
             if (!boxed) StoneBorder(p, grid, cell);
             Rgba ground = Visuals.ColorOf(preview.Variant).Lighten(0.55f);
@@ -68,6 +83,42 @@ namespace Bloomlings.Playtest.Design
             preview.Draw(list, t);
             ClearPainter.DrawItems(p, list.Items, FxLayer.Board, ox, oy, cell, catalog, heroWalkers: true);
             ClearPainter.DrawItems(p, list.Items, FxLayer.Over, ox, oy, cell, catalog, heroWalkers: true);
+        }
+
+        /// <summary>How far the surface reaches past the room of a preview's cubes, and its corners, as shares of that room's width.</summary>
+        private const float SurfaceRim = 0.026f, SurfaceCorner = 0.068f;
+
+        /// <summary>
+        /// A preview's cubes as a level's board draws its own (<see cref="RoundPainter"/>): the smooth oblique cube in the level's colour, the
+        /// far row first, its side face where the cube beside it is gone; an eaten one leaves the surface bare.
+        /// </summary>
+        private static void LevelCubes(IPainter p, ClearPreview preview, BoardCubeLook look, float t, float ox, float oy, float cell)
+        {
+            bool Stands(int column, int row) => column >= 0 && column < preview.BoardColumns && !preview.Cleared(column, row, t) && !preview.Held(column, row, t);
+            float middle = (preview.BoardColumns - 1) / 2f;
+            for (int row = 0; row < preview.BoardRows; row++)
+            {
+                for (int column = 0; column < preview.BoardColumns; column++)
+                {
+                    if (!Stands(column, row))
+                    {
+                        continue;
+                    }
+
+                    RoundMaterial material = RoundMaterial.All[preview.MaterialAt(column, row)];
+                    (float x, float y) = preview.CenterOf(column, row);
+                    Box cube = ClearPainter.CubeAt(ox + (x * cell), oy + (y * cell), cell, look);
+                    int step = RoundLook.SideStep(column - middle, middle);
+                    if (step != 0 && !Stands(column + Math.Sign(step), row))
+                    {
+                        float hair = cube.Width * (1f - look.Fill) / 2f;
+                        var body = new Box(cube.Left + hair, cube.Top + hair, cube.Right - hair, cube.Bottom - (cell * look.ShadowShare));
+                        SideFace(p, RoundLook.SideBox(body, step, look.CornerShare), material, step < 0, look.TopOfBody);
+                    }
+
+                    BoardCube(p, cube, material, look);
+                }
+            }
         }
 
         /// <summary>

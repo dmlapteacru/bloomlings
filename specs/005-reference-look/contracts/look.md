@@ -1627,7 +1627,13 @@ playtest keeps drawing frames while the tab shows (`DesignApp.StoreMoving`, abou
 `ClearPreviewView` follows unscaled time every frame. Their walkers are the level's own classic ones, the flat leaf, flower and
 drop with a face, each in its cube's colour, `ClearPreview.WalkerCubes` (1.15) cubes big with their shadow, never the 3D heroes
 (the owner, 2026-12-24: "in the Shop's animations the heroes themselves take part, but in the game not they but their classic
-counterparts; show the real classics"; before, the colourful scenes drew the stock heroes). A tap on Buy asks the purchase confirmation first (§6.14, FR-040,
+counterparts; show the real classics"; before, the colourful scenes drew the stock heroes). In the full playtest the box's cubes are the
+level's own too since his word of the same day ("make them smooth"; before, soft tiles with a leaf, a flower or a drop on them):
+`ClearPreview.Boxed` is laid of `BoxCubes`, the board's oblique cube (`BoardCubeLook.Default`) in rows 0.92 of a column apart, so the
+three rows and the last one's front fill the room of three square cells, in the level's green, petal pink and water blue
+(`MaterialAt`: `G`, `P`, `B`), with their side faces and the level's walkers (`Kit.LevelCubes`), on one smooth surface in the style's
+own pale colour, no grid; an eaten cube leaves it bare and no cube sways. A cube
+in a walker's hands stays the board's own cube at its size (`ClearPainter.DrawItems(..., ownCubes)`), so nothing jumps as it is taken. Unity's cards draw their tiles without icons as well. A tap on Buy asks the purchase confirmation first (§6.14, FR-040,
 `ClearingService.Check`) and buys and chooses the style only on its Buy; Choose chooses at once; before L40 a tap says
 from which level (the playtest's toast; Unity's footer line), as it does when Petals are short. The preview's frames
 42 (L45, Fireflies chosen), 43 (L20, the padlocks) and 49 (Bubbles bought on its confirmation, Pushers' open) show it.

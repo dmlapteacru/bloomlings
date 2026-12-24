@@ -20,6 +20,13 @@ namespace Bloomlings.Client.UI.Design
         {
         }
 
+        /// <summary>
+        /// A Shop preview's walk to a level's own cube (<see cref="ClearPreview.Boxed"/>): the style's own legs, no live timeline, its cube
+        /// and its walker of the round <paramref name="material"/> as on a level.
+        /// </summary>
+        public static ClearWalk Scene(IReadOnlyList<(float X, float Y)> points, int material, VariantId variant, float start, float arrival, Box? seat, float scale) =>
+            new ClearWalk(points, variant, start, arrival, seat, material, float.NaN, float.NaN, float.NaN, scale);
+
         private ClearWalk(IReadOnlyList<(float X, float Y)> points, VariantId variant, float start, float arrival, Box? seat, int material, float arriveAt, float clearAt, float doneAt,
             float liveScale = 1f)
         {
@@ -57,7 +64,7 @@ namespace Bloomlings.Client.UI.Design
 
         public Box? Seat { get; }
 
-        /// <summary>The round material of a live walk (<see cref="Live"/>), or -1.</summary>
+        /// <summary>The round material of a live walk (<see cref="Live"/>) and of a Shop preview's (<see cref="Scene"/>), or -1.</summary>
         public int Material { get; }
 
         /// <summary>A live walk's arrival at its cell (NaN for a legacy walk).</summary>
@@ -129,8 +136,8 @@ namespace Bloomlings.Client.UI.Design
 
         private const float ParadeSize = 0.66f;
 
-        // A tile as the board draws it, in cells.
-        private const float TileSide = 0.88f;
+        /// <summary>A tile in a walker's hands or under it, in cells: the square tile as a board draws it.</summary>
+        public const float TileSide = 0.88f;
 
         private enum Leg
         {

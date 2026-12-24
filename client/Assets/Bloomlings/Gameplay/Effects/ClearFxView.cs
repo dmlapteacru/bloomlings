@@ -146,7 +146,7 @@ namespace Bloomlings.Client.Gameplay.Effects
                 case FxKind.Tile:
                     return (item.Material >= 0
                         ? RoundSprites.MaterialTile(item.Material, RoundLook.CubeStyle, 128)
-                        : ProceduralSprites.CandyTile(item.Variant, CatalogIcons ? TileStyle.MosaicIcon : TileStyle.Mosaic), 0f);
+                        : ProceduralSprites.CandyTile(item.Variant, TileStyle.Mosaic), 0f);
                 case FxKind.Ring:
                     return (Ring(item.Line / Math.Max(0.001f, item.W / 2f)), 0f);
                 case FxKind.Round:

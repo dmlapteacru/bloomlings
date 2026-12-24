@@ -229,7 +229,7 @@ passage of Butterfly Catch or Flower Pop, ten moments on one picture (`<out>.png
 (exit code 1).
 
 `-- --shop-animations <out dir> [end]` films five seconds of the Shop's Animations tab from its top, or its list's end: every clearing style's
-live preview with the level's classic walkers, 30 frames a second at half size (`ShopAnimationsFilm.cs`).
+live preview with the level's smooth cubes and classic walkers, 30 frames a second at half size (`ShopAnimationsFilm.cs`).
 
 `-- --garden-passage <out dir> [garden [rewards]]` films the passage out of one of Sprig's gardens (1 to 5, the first when none is named) into the next
 (`playtest/preview/GardenPassageFilm.cs`): from the last gem's landing on "Find:" until everything rests, 60 frames a second at half size

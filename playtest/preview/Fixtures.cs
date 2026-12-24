@@ -1498,8 +1498,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.StoreTab == 1, "a tap on the Animations tab shows the clearing styles");
                 Run(app, p, 6f);
                 Expect(p.Slots.Contains("ui.card.clearing") && p.Slots.Contains("fx.clear.fireflies"), "the cards' live previews");
-                Expect(p.Slots.Contains(CharacterArt.WalkerSlot) && CharacterArt.CatalogWalkers.All(v => p.DrawnSprites.Contains(CharacterArt.WalkerPicture(v))) && !p.Slots.Any(slot => slot.StartsWith("char.hero", StringComparison.Ordinal)),
+                Expect(p.Slots.Contains(CharacterArt.WalkerSlot) && "GPB".All(c => p.DrawnSprites.Contains(CharacterArt.WalkerPicture(global::Bloomlings.Core.Rounds.RoundMaterial.Of(c)))) && !p.Slots.Any(slot => slot.StartsWith("char.hero", StringComparison.Ordinal)),
                     "their walkers are the level's classic characters, not the 3D heroes (the owner's word of 2026-12-24)");
+                Expect(p.Slots.Contains("tile.candy") && p.Slots.Contains(RoundLook.SideSlot) && !p.Slots.Any(slot => slot.StartsWith("tile.icon.", StringComparison.Ordinal) || slot.StartsWith("symbol.", StringComparison.Ordinal)),
+                    "their cubes are the level's smooth ones, no leaf, flower or drop drawn on them (his word of the same day)");
             });
 
             yield return new Fixture(48, "store-animations-bonk", "Extra: the Store's Animations scrolled to its end: Head Bonk (the owner's paid style of 2026-11-04), Ninja and Paper Plane (the owner's picks of 2026-12-24) and the Parade", (p, data) =>
