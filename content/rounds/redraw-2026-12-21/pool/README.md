@@ -16,4 +16,4 @@ levels kept (3.9). The free ones: 3.2. `reads.json` holds every read; a picture'
 **The redraws (`volume/`, drafts until the owner approves the sheets).** The first sample, nine frontal icons, the owner called "so-so, flat"; the
 second was approved as the style («Стиль подходит», 2026-12-24): `volume/vox.py` builds a subject of solids, lights it from the upper left, turns it to
 the viewer and lays it out in cells with the palette's tones, then the cells are retouched by hand (`volume/STYLE.md`, `ex/approved.png`). Each picture is
-`volume/pics/P####.py` (its script) and `.json` (its rows). All 155 of our own that need it are being drawn so. Nothing is in `content/rounds/pictures/` yet.
+`volume/pics/P####.py` (its script) and `.json` (its rows). All 155 of our own that need it are drawn so (2026-12-25) and wait for the owner's word on the sheets. Nothing is in `content/rounds/pictures/` yet.
