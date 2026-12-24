@@ -1,104 +1,38 @@
-"""P0979: a volcano of three fat plasticine rings on a golden board, orange lava over the rings, a thick pink rope curling out of the crater."""
-import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-from vox import *
-blue=Mat('NBS',share=(.26,.62,.12),line='N');vio=Mat('VH',share=(.45,.55),line='V');top=Mat('NBS',share=(.26,.60,.14),line='N')
-pink=Mat('RPK',share=(.20,.62,.18),line='R');lava=Mat('ROY',share=(.18,.62,.20),line='R');board=Mat('AOY',share=(.25,.20,.55),line='E')
-s=Scene(yaw=-27,pitch=23)
-s.add(at(box(3.05,.27,2.5,.2),0,-.27,0),board)
-r1=at(melt(.1,torus(1.80,.74,'y'),cyl(1.8,.5)),0,.70,0,rz=1.5);r2=at(melt(.1,torus(1.25,.68,'y'),cyl(1.2,.4)),0,1.88,0,rz=-3);r3=at(torus(.92,.56,'y'),0,2.96,0,rz=2)
-s.add(at(cyl(.8,.2),0,3.0,0),lava);s.add(r1,blue);s.add(r2,vio);s.add(r3,top)
-hill=melt(.45,r1,r2,r3)
-D=[(-34,2.75,.55),(20,1.15,.50),(66,2.1,.50),(-88,1.3,.46)]   # angle, how far down, half width
-def flow(P):
-    r=np.maximum(ln(P[:,[0,2]]),.05);a=np.degrees(np.arctan2(P[:,0],P[:,2]));lim=np.full(len(P),3.44)
-    for q,d,w in D:
-        u=np.radians((a-q+180)%360-180)*np.minimum(r,1.6)/w;k=np.clip(1-u*u,0,1);lim=np.minimum(lim,3.44-d*k**.42)
-    return np.maximum(hill(P)-.17,(lim-P[:,1])*.35)
-s.add(flow,lava)
-c=(.30,5.02);P=[(0,2.9),(-.05,3.4)]
-for i in range(15):
-    a=-84+i*38;r=1.16-.84*i/14;P.append((c[0]+r*math.cos(math.radians(a)),c[1]+r*math.sin(math.radians(a))))
-s.add(at(tube([(x,y,0) for x,y in P],.46,.40,n=60),0,0,.0,ry=27),pink)
+"""P0979: a volcano of three fat plasticine rolls on a golden board; short orange lava drips, and a thick pink rope curls up out of the crater like smoke."""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from setfx import *
+from vox import trim,save
 def paint():
-    """The model's forms set out in clean cells: the board, the rings, the lava, the rope."""
-    from hand06 import C,near,smooth,L
-    c=C(42,42)
-    # the board
-    a,b,d,e=(1.2,32.6),(12.5,26.2),(41,30.0),(28.5,38.4);th=2.6
-    body=c.poly([a,b,d,(d[0],d[1]+th),(e[0],e[1]+th),(a[0],a[1]+th)]);c.put(body,'O');t=c.poly([a,b,d,e]);c.put(t,'Y');c.rim(body,'E')
-    c.put(c.poly([e,d,(d[0],d[1]+th),(e[0],e[1]+th)])&~t,'E');c.put(c.ell(24.0,31.6,13.6,5.0,3)&t,'O')
-    def ring(cx,cy,R,r,ramp,lo,hi):
-        el=[(cx+R*math.cos(q),cy+R*.39*math.sin(q)) for q in np.linspace(0,2*math.pi,60)]
-        m=(near(c,np.array(el))[0]<=r)|c.ell(cx,cy,R,R*.39)
-        u=np.clip((c.X-cx)/R,-1,1);yc=cy+R*.39*np.sqrt(1-u*u);ny=(yc-c.Y)/r;nx=(c.X-cx)/(R+r);v=-.62*nx+.62*ny
-        e=c.rim(m,ramp[0]);sh=C.shift(e|m,0,1)&~e&~m;c.g[sh&(c.g=='B')]='N';c.put(m,ramp[1]);c.put(m&(v<lo),ramp[0])
-        if len(ramp)>2: c.put(m&(v>hi)&(ny<.95),ramp[2])
-        return m
-    ring(20.5,29.3,9.6,3.9,'NB',-.54,.6)
-    ring(20.5,23.6,6.6,3.5,'VH',-.30,.6)
-    ring(20.5,18.6,4.6,2.9,'NB',-.35,.6)
-    # the lava
-    pool=c.ell(20.5,17.0,7.0,3.0)
-    lava=pool.copy()
-    for pts,w in(([(15,17.6),(12.6,20.5),(11.4,24),(9.3,28.6)],4.8),([(20.3,18.5),(20.6,24.3)],4.6),([(25.5,17.6),(28.0,21.5),(29.2,26.6)],4.8)):
-        lava|=near(c,smooth(pts))[0]<=w/2
-    for m,cc in((C.shift(lava,1,1)|C.shift(lava,1,0),0),):
-        sh=m&~lava;c.g[sh&(c.g=='B')]='N';c.g[sh&(c.g=='H')]='V'
-    c.put(lava,'O');c.put(lava&~C.shift(lava,-1,-1),'R');c.put(lava&~C.shift(lava,1,1)&~C.shift(lava,2,0),'Y')
-    c.g[C.grow(lava)&~lava&(c.g=='.')]='R';c.put(c.ell(20.5,16.2,5.2,2.0),'R')
-    # the rope
-    cx,cy=21.6,8.3;pts=[(19.6,17.0),(19.3,15.6)];W=3.9
-    for q in range(-70,520,14): t=(q+70)/360;r=6.0-3.75*t;pts.append((cx+r*math.cos(math.radians(q)),cy-r*math.sin(math.radians(q))))
-    sp=[(cx+r*math.cos(math.radians(q)),cy-r*math.sin(math.radians(q))) for q in range(-60,420,14) for r in [6.0-3.75*((q+70)/360+.5)] if r>.6]
-    d,T,V=near(c,smooth(pts,4));m=d<=W/2+.1;n=(V@L)/(W/2)
-    c.rim(m,'R');c.put(m,'P');c.put(m&(d>W/2-.75)&(n<0),'R');c.put(m&(n>.38)&(d<W/2-.2)&(T<.72),'W');c.put(near(c,sp)[0]<.52,'R')
-    return c.rows()
-ART="""
-....................RRRRR.................
-..................RRPPPPPRR...............
-.................RPWWWPPPPPR..............
-................RPWWPPPPPPPPR.............
-................RWWPPRRRRPPPR.............
-...............RPWPPRPPPPRPPPR............
-...............RWPPRPWPPPPRPPR............
-...............RWPPRPPRRPPRPPR............
-...............RPPPRRRPPPPRPPR............
-...............RPPPPPPPPPRWPPR............
-................RPPPPPPPRWPPR.............
-................RRRPPPRRWPPPR.............
-..................RRRRRWWPPR..............
-..............RRRRRRPWWPPPRRR.............
-.............RYYYYRPWWPPPROOOR............
-............RYYRRRRPWPPPPRRROOR...........
-...........RYYORRRRPPPPPRRRRROOR..........
-...........RYYOORRRRPPPRRRRROOOR..........
-..........RYYOOOOYYYYYYYYOOOOOOOR.........
-..........RYOOOOOOOOOOOOOOOOOOOOR.........
-.........RYOOORRNNYOOORNNNNNYOOOOR........
-.........RYOOORNBBYOOORNBBBBYOOOOR........
-........RYYOOORNBBYOOORNBBBNYOOOORV.......
-........RYOOORVNNNYOOORNNNNNNYOOORVV......
-.......RYYOOORVHHHYOOORVHHHHHYOOORVV......
-.......RYOOORVHHHHYOOORVHHHHHYOOORVV......
-......RYYOOORVHHHHYOOORVVHHHHROOORVV......
-.....NRYOOORVVHHHHYOOORVVVVVVVRRRVVN......
-.....NRYOOORVVVHHHROOORVVVVVVVVVVBBNE.....
-...EENROOORNNVVVVVVRRRVVVVVVNNNNBBBNYEEE..
-.EEYYNBRRRNNNNNNVVVVVVVVNNNNBBBBBBBNYYYYEE
-EYYYYNBBWWWWBBBBNNNNNNNNBBBBBBBBBBNNOYYYYE
-EYYYYNBBWWBBBBBBBBBBBBBBBBBBBBBBNNNNOOYYEE
-EOYYYYNBBBBBBBBBBBBBBBBBBBBBBBNNNNNOOOYEEE
-EOOOYYYNBBBBBBBBBBBBBBBBBBBBBNNNNNOOOYEEEE
-.EEOOOOYYNNBBBBBBBBBBBBBBBNNNNNNOOOYEEEEE.
-...EEEEOOOOYYNNBBBBBBBBBNNNNNNOOOOYEEEEE..
-.......EEEEOOOOYYNNNNNNNNNNNOOOOOYEEEEE...
-...........EEEEOOOOOYYYYYOOOOOOYEEEEE.....
-...............EEEEEOOOOOYYYYYYEEEEE......
-....................EEEEOOOOOYEEEE........
-........................EEEEEEEE..........
-"""
+    c=P(46,48);X,Y=c.X,c.Y
+    # the modelling board seen from the front and above: a yellow top, one even brown edge
+    top=c.poly([(6.2,29.6),(36.4,29.6),(41.8,39.6),(1.6,39.6)]);body=top|c.shift(top,0,1);c.rim(body,'A');c.put(body,'A');c.put(top,'Y')
+    c.put(c.poly([(24,30),(35,31.0),(36.0,34),(30.4,38.6),(12,38.8)],6)&top,'O')
+    def roll(cx,cy,R,r,ramp,at):
+        """A fat ring of plasticine lying flat: its axis an ellipse, its light a tube's."""
+        q=np.linspace(0,2*np.pi,80);f=np.stack([cx+R*np.cos(q),cy+R*.30*np.sin(q)],-1)
+        m=(near(c,f)[0]<=r)|c.ell(cx,cy,R,R*.30);u=np.clip((X-cx)/(R+.01),-1,1);yc=cy+R*.30*np.sqrt(1-u*u)
+        ny=np.clip((Y-yc)/r,-1,1);nx=np.clip((X-cx)/(R+r),-1,1);nz=np.sqrt(np.clip(1-ny*ny-nx*nx*.8,0,1));w=nx*L3[0]*1.0+ny*L3[1]+nz*L3[2]
+        c.rim(m,ramp[0]);tones(c,m,w,ramp,at);return m
+    roll(20.0,29.8,10.6,4.4,'VB',(-.36,));roll(20.0,23.8,7.8,4.0,'VH',(-.32,));roll(20.0,18.4,5.6,3.6,'VB',(-.36,))
+    c.put(c.line([(6.6,28.8),(8.4,30.8),(11.0,32.0)],1.6),'W');c.put(c.line([(9.4,22.6),(10.6,24.2)],1.5),'W')
+    # the lava over the rim, three drips of different lengths
+    lava=c.ell(20.0,15.6,6.6,2.9)
+    for pts,w in(([(15.0,16.6),(14.2,18.0),(14.0,19.2)],3.0),([(19.6,17.6),(20.0,23.6)],3.4),([(25.0,16.8),(26.2,19.0),(26.5,20.8)],3.0)): lava|=c.line(pts,w)
+    al=c.grow(lava);sh=c.shift(al,1,1)&~al&(Y>20);c.g[sh&((c.g=='B')|(c.g=='H'))]='V'
+    c.rim(lava,'R');c.put(lava,'O');c.put(lava&~c.shift(lava,1,1),'Y')
+    mo=c.ell(20.0,15.1,4.9,1.6);c.put(mo,'A')
+    # the rope: out of the mouth, up and over in an open curl, tapering to a loose end
+    m,v,T=ntube(c,[(19.4,15.8),(18.0,12.8),(20.2,10.8),(25.0,10.0),(28.4,7.4),(27.8,4.0),(23.8,2.6),(19.8,4.2)],4.7,2.8,20)
+    m&=~(c.ell(20.0,21.4,9,4.8));c.rim(m,'R');tones(c,m,v,'RPW',(-.28,.95))
+    # a spare ball of plasticine on the board
+    m=c.ell(36.0,35.5,2.6,2.6);c.rim(m,'R');tones(c,m,nell(c,36.0,35.5,2.6,2.6),'RPW',(-.05,.93))
+    return c
+HAND=[
+ # one long glint along the rope, and its loose end
+ (2,22,'WW'),(3,20,'WW'),(4,19,'WP'),(7,19,'.'),(8,26,'P'),(9,21,'WWWP'),(10,18,'WWWP'),(11,17,'WWP'),(12,16,'W'),
+ # the rolls between the drips
+ (21,16,'B'),(21,22,'B'),(22,12,'V'),(23,16,'V'),(29,11,'V'),(40,16,'YYYYY'),(14,13,'.R'),
+]
 if __name__=='__main__':
-    if 'paint' in sys.argv:
-        from hand06 import show
-        r=trim(paint());show(r);save('P0979',r)
-    else: run('P0979',s,38,40,art=ART)
+    r=trim(paint().rows());r=['.'*(len(r[0])+2)]+['.'+q+'.' for q in r]+['.'*(len(r[0])+2)]
+    r=save('P0979',patch(r,HAND));zoom(r,os.environ.get('O','fxold/P0979-z.png'))

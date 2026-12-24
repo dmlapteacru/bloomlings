@@ -3,28 +3,69 @@ import sys,os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(
 from vox import *
 s=Scene(yaw=-24,pitch=13)
 st=Mat('A',line='E')
-def wound(c,A,w=.30,t=.17):
+def wound(c,A,w=.36,t=.15):
     """Strands: planes across the axis of the patch the point is in."""
     A=[np.array(a,float)/np.linalg.norm(a) for a in A]
     def f(P):
         q=P-np.array(c);n=q/np.maximum(ln(q),1e-6)[:,None];r=np.full(len(P),-1);u=n@A[0];v=n@A[1]
         a=np.where(np.abs(v)<.34,1,0);z=np.where(a==1,v,u);r[np.abs(((z/w)%1)-.5)<t]=0;r[(np.abs(np.abs(v)-.34)<.03)]=0;return r
     return f
-B=[((-1.35,2.05,.55),1.62,[(.5,1,.1),(1,-.6,.2)]),((1.65,2.05,.15),1.72,[(.2,1,.4),(1,-.2,.5)]),((.45,3.75,-.45),1.62,[(1,.5,0),(-.4,1,.3)])]
+B=[((-.95,1.95,.45),1.72,[(.5,1,.1),(1,-.6,.2)]),((2.15,2.0,.15),1.90,[(.2,1,.4),(1,-.2,.5)]),((.95,4.25,-.2),1.80,[(1,.5,0),(-.4,1,.3)])]
 for c,r,A in B: s.add(at(ball(r),*c),Mat('AZC',share=(.12,.30,.58),line='E',pattern=wound(c,A),subs=(st,)))
-s.add(at(ball(.55),3.45,2.6,-.2),Mat('ZC',share=(.4,.6),line='E'))
-leg=Mat('PK',share=(.4,.6),line='E');hoof=Mat('NB',share=(.45,.55),line='N')
-for x,z in((-1.9,1.2),(-.4,1.2),(1.1,1.0),(2.5,.6)):
-    s.add(cap((x,1.2,z),(x,.3,z),.48,.46),leg);s.add(at(cone(.68,.58,.40,.14),x,-.05,z+.06),hoof)
-H=(-1.75,3.05,2.1)
+s.add(at(ball(.62),4.05,2.75,-.1),Mat('ZC',share=(.4,.6),line='E'))
+leg=Mat('PK',share=(.4,.6),line='E');hoof=Mat('B',line='E')
+for x,z in((-1.8,1.2),(-.3,1.3),(1.6,1.1),(3.0,.8)):
+    s.add(cap((x,1.0,z),(x,.3,z),.50,.48),leg);s.add(at(cone(.70,.60,.42,.14),x,-.05,z+.06),hoof)
+H=(-2.75,3.35,2.0)
 face=Mat('PK',share=(.32,.68),line='E')
-s.add(melt(.3,at(ell(1.22,1.25,1.0),*H),at(ell(.98,.74,.74),H[0]-.05,H[1]-.66,H[2]+.62)),face)
-s.add(join(*[at(ball(r),H[0]+x,H[1]+y,H[2]+z) for x,y,z,r in((0,1.2,.1,.72),(-.68,1.0,.1,.55),(.68,1.0,.1,.55),(0,.9,.6,.52))]),Mat('ZC',share=(.35,.65),line='E'))
+s.add(melt(.3,at(ell(1.42,1.42,1.1),*H),at(ell(1.05,.80,.78),H[0]-.05,H[1]-.72,H[2]+.70)),face)
+s.add(join(*[at(ball(r),H[0]+x,H[1]+y,H[2]+z) for x,y,z,r in((0,1.45,.1,.80),(-.80,1.2,.1,.62),(.80,1.2,.1,.62),(0,1.05,.65,.58))]),Mat('ZC',share=(.35,.65),line='E'))
 horn=Mat('AOY',share=(.22,.38,.40),line='E')
 for q in(-1,1):
     c=[];n=9
     for i in range(n):
-        t=i/(n-1);a=math.radians(120-t*400);R=1.12*(1-.62*t);c.append((H[0]+q*(1.72+R*math.cos(a)*1),H[1]+.45+R*math.sin(a),H[2]-.45+.75*t))
-    s.add(tube(c,.52,.28,n=30),horn)
-    s.add(at(ell(.28,.38,.14),H[0]+q*.56,H[1]+.05,H[2]+.92,ry=q*22),Mat('J'))
-if __name__=='__main__': run('P0912',s,40,38)
+        t=i/(n-1);a=math.radians(125-t*400);R=1.30*(1-.62*t);c.append((H[0]+q*(1.80+R*math.cos(a)*1),H[1]+.55+R*math.sin(a),H[2]-.45+.75*t))
+    s.add(tube(c,.62,.32,n=30),horn)
+    s.add(at(ell(.28,.38,.14),H[0]+q*.62,H[1]+.12,H[2]+1.0,ry=q*22),Mat('E'))
+# --- drawn by hand over the model's pose ---
+ART="""
+ 0 ...........................EEEEE..........
+ 1 .........EEEE............EECZCCCEE........
+ 2 ......EEECCCCEE.........EZCCZCCAAAE.......
+ 3 .....ECCZCCCCZCE.......ECZCCZAACCCCE......
+ 4 ...EECCCCZCCZCCEEEEEEEECCZCAACCCCZZAE.....
+ 5 .EEYECCCCZZZCCCEEYYYOYYEEZACCCCZZCCZAE....
+ 6 .EYCECCCZCCCZCEYYCCYOYYYYECCCZZCCCCZAE....
+ 7 EYCCECCZCCCCCEYYCCYYOYYYOOEZZCCCCAAAZE....
+ 8 EYCYECZZCCCCZEYCYYEEEEYOYYEZCCCAACZZZE....
+ 9 EOOEECCCZCCCZEYYYEEEEEEYYYECCCAACCZAZE....
+10 EYYEEZCCZZCCZEOOEEYYYEEYYOECCACCZCZZAE....
+11 EYYEEKZZKKZZKEYYEYCYYYEOOOEAACCCZZZZAE....
+12 EOOYEKKKKKKKKEYOEYYYYEEYYOEACZCCZAZZAE....
+13 .EYYEKKKKKKKKKEEEOYYEEYYOEACCCZZZAAAE.....
+14 .EOOEKKEEKKKEEKEEOYYYYOYOECZEEEEEEEE.EEE..
+15 ..EEKKECEKKECEKKEEOOYYOOEEZZZCZZCCCEECCCE.
+16 ...EKKEEEKKEEEKKPEEEEEEEEECZCCZCCCZCECCCZE
+17 ...EKKKEEKKKEEKKPEAZEEEEEECCCZAAAAAAAECCZE
+18 ..EKKKKPPPPKKKKPECACCCCEEZCAAAACCCCCZZEZE.
+19 ..EKKKKKPPKKKKKPECAZZZZEZAACCCCCCCCCZZZAE.
+20 ..EKKEKKEEKKEKPPECACCCCEACCCCCZZZZZZZAAAE.
+21 ..EKKKEEKKEEKKPPECACCCCECCCZZZCCCCCCZZZZE.
+22 ...EEKKKKKPPPPECZCACZZZECZZCCCCCCCCCZZZZE.
+23 .....EPPPPPPPECCZCCACCCEZCCCCCCAAAAAAAAAE.
+24 ......EEEEEEECACZCCACCCECCCAAAACCCCCZZZAE.
+25 ..........ECCZACCZCCAZZECCAACZCCCZCCZZZAE.
+26 ...........ECCACCZCCACCECAZCCZCCCZCZZAAAE.
+27 ...........ECCCACZCCCACEZACCCZCCCZZZZAAE..
+28 ...........ECCCACCZCCAZEECCCCZCCCZZZAAAE..
+29 ............ECCACCZCZAAEEECCCCZCCZCCAAEE..
+30 .............EZZACZZZAAE.EZZZCZCCZZAAAE...
+31 .............EEAAAAAAEE...EEEAAAAAAAAEE...
+32 .............EKKKPEEKKPE...EKKKPEEKKPE....
+33 .............EKKPPEEBBBBE..EKKPPEEBBBBE...
+34 ............EBBBBBBEBBBBE.EBBBBBBEBBBBE...
+35 ............EBBBEBBEEEEE..EBBBEBBEEEEE....
+36 ............EBBBEBBE......EBBBEBBE........
+37 .............EEEEEE........EEEEEE.........
+"""
+if __name__=='__main__': run('P0912',s,40,36,art=ART)

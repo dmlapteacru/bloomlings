@@ -1,12 +1,9 @@
-# Paused on 2026-12-24 at 23:08 (Chisinau) at the owner's word; to go on at 00:30 on 2026-12-25 (Chisinau)
+# Where the pool pictures stand (2026-12-25, night)
 
-- State: 82 of the 146 drawn (`../pics/`), plus the nine samples. Batch 1 (sets 00-09): all drawn, all read by the critic, three sets corrected, seven sets'
-  corrections cut off. Batch 2 (sets 10-22): most drawn, critics begun. Sets 23-36 not begun. The critics' lists are in `results-so-far.json`.
-- To go on in the same container: Workflow with scriptPath = batch.workflow.js' original and resumeFromRunId `wf_dee1d581-703` (args: sets 00-09) and
-  `wf_3182b826-75e` (sets 10-22); then a new run for sets 23-36 (`../sets.json` holds the codes).
-- In a new container: put this folder's files, `..`'s vox.py, paint.py, sheet.py, review.py, STYLE.md, sets.json, ex/ and pics/ together into
-  `/tmp/claude-0/s/053257380659/scratchpad/mem/volume/` (the paths in batch.workflow.js), then run batch.workflow.js for the sets not corrected yet; an
-  artist whose pictures exist already only finishes them.
-- Then: the crane P0869 turned three quarters again; all pictures checked (size, colours, `tools/rounds/fitness.mjs`), a blind reading, sheets before / after for
-  the owner. Only what he approves goes into `content/rounds/pictures/`.
+- 105 of the 155 are done and on the owner's sheets 1-4 (`../pics/`, brought to nine colours by `../nine.py`, `nine.json`). 50 are left: `plan-rest.json`
+  (e1-e5 simple, c1-c3 harder; the lists are `set-<name>.md`).
+- The owner, 2026-12-24: few agents, not dear ones, but nothing that has to be done over: at most three at a time, about six pictures each, no critics; e1 is a
+  trial on a cheaper model, the other simple sets go to it only if it holds the bar of `ex/good2.png`.
+- Six heroes on trial for the owner (`set-heroes.md`, `pics/H01`-`H06`): old tales and the game's own characters instead of the 130 pictures of others' characters.
+- Then: `check.mjs`, sheets for the owner. Only what he approves goes into `content/rounds/pictures/`.
 - The levels with WALL-E, Pinocchio, Peter Pan, Snow White and Cinderella (55, 154, 199, 207, 220) wait for his «замени героев».

@@ -1,67 +1,48 @@
-"""P0844: an aubergine flying as an airship: the blunt end is the nose, the calyx its tail, a cream cabin with two blue windows under it."""
+"""P0844: an aubergine flying as an airship: the blunt end is the nose, the calyx with its splayed sepals the tail, a cream cabin with two portholes hangs under it."""
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from vox import *
-from set07 import smooth
-TILT=-9                                                            # the nose (left, towards the viewer) a little up
-L=local(0,1.35,0,rz=TILT)
-def pat(P):
-    q=L(P);r=np.full(len(P),-1)
-    for x in(-1.75,.45): r[(np.abs(q[:,0]-x)<.17)]=0
-    return r
-strap=Mat('ZC',share=(.35,.65),line='A',small=True)
-aub=Mat('JVHC',share=(.14,.58,.24,.04),line='J',pattern=pat,subs=(strap,))
-fin=Mat('MGL',share=(.34,.48,.18),line='J');stem=Mat('MGL',share=(.3,.5,.2),line='J');calyx=Mat('MGL',share=(.30,.52,.18),line='J')
-cab=Mat('ZC',share=(.60,.40),line='A');keel=Mat('A',line='A');glass=Mat('BC',share=(.8,.2),line='B');rim=Mat('A',line='A')
-s=Scene(yaw=28,pitch=13)
-def onbody(f,**k): return at(at(f,**k),0,1.35,0,rz=TILT)
-# the body turned round x: nose at -x
-prof=smooth([(.75,-3.0),(1.35,-1.9),(1.78,-.6),(2.12,.9),(2.05,2.1),(1.5,3.0),(.75,3.42),(.05,3.52)])
-s.add(onbody(turned(prof,.0),rz=90),aub)
-# the calyx: a cap over the thin end with pointed sepals lying on the body, a stub of a stem
-R=lambda x:float(np.interp(-x,[b for a,b in prof],[a for a,b in prof]))
-caps=[at(ell(.55,1.02,1.02),2.85,0,0)]
-for a in range(20,380,60):
-    v=lambda x,k=1.:(x,(R(x)*k+.04)*math.cos(math.radians(a)),(R(x)*k+.04)*math.sin(math.radians(a)))
-    caps.append(cap(v(2.6),v(1.35),.42,.06))
-s.add(onbody(melt(.2,*caps)),calyx)
-s.add(onbody(tube([(3.0,0,0),(3.9,.05,0),(4.5,.45,.05)],.42,.40)),stem)
-F=[(-.75,0),(-.35,1.0),(.75,1.95),(1.5,2.05),(1.55,1.3),(1.05,.5),(.75,0)]
-for a in(0,100,180): s.add(onbody(at(plate(F,.27,.24),0,.62,0),x=2.75,rx=a),fin)
-s.add(at(box(1.55,.78,.85,.36),-.45,-1.42,.1),cab);s.add(at(box(1.35,.26,.7,.2),-.45,-2.24,.1),keel)
-for x in(-1.0,.40): s.add(at(cyl(.50,.10,.05,axis='z'),x,-1.42,.95),rim);s.add(at(cyl(.34,.10,.05,axis='z'),x,-1.42,1.03),glass)
-ART="""
- 0 ...................................MMM....
- 1 .........JJJJJJJ.................MMGGMM...
- 2 ......JJJVVCCVVVJJJJ............MGGGMGM...
- 3 ....JJVVVVVVCCVVVVVVJJ.........MGGGGMGM...
- 4 ...JVVVVHHHHCCCHHHHVVCJJ......MGGGGMGGM...
- 5 ..JVVVHHWWWHHCCHHHHHHCCCJJ....MGGGGMGGM...
- 6 .JVVVHWWWWHHHCCCHHHHHHCCVVJJ..MGGGMGGGM...
- 7 .JVVHWWWHHHHHHCCHHHHHHCCCVVVJMGGGMGGGM.M..
- 8 JVVHWWWHHHHHHHCCHVVVVVVCCVVVJJJGGMGGGMMGM.
- 9 JVVHWWHHHHHHHVCCVVVVVVVCCVVGGGGMMGGGMMGGMM
-10 JVHHHHHHHHVVVVCCVVVVVVVCCVVMMGGGGMMMMGGGMM
-11 JVHHHHHHVVVVVVCCVVVVVVVCCVVVVMMGGMMGGMMMMM
-12 JVVVVVVVVVVVVVCCVVVVVVVCCVVVVGGGGGMMMMMMM.
-13 JVVVVVVVVVVVVVCCVVVVVVVCCVVGGGGGMMMMMMM...
-14 JVVVVVVVVVVVVVCCVVVVVVVCCVVMGGGMGGGGGM....
-15 JVVVVVVVVVVVVVCCVVVVVVVCCVVVMMMGGGGGGGM...
-16 JVVVVVVVVVVVVZZZVVVVVVZZZVVGGGMGGMMMMGGM..
-17 .JVVVVVVVVVVVZZVVVVVVVZZVVGGGGMMGGGGGMMGM.
-18 ..JJVVVVVVVVZZZVVVVVVVZZJJMMMMGGMMGGGGGM..
-19 ...JJVVVVVVVZZVVVVVVVZZJJJJJMGGGMMMMMMM...
-20 ....JJJVVVVZZZVVVVJJJZZJJJ..MGGGMMMMM.....
-21 .....JJJJJZZZJJJJJJJZZJ.....MGGGGMMMM.....
-22 .......AAAZZAAAAAAAAZZAAA....MGGGMMMM.....
-23 .......AZZZZZZZZZZZZZZZZA....MGGGMMMM.....
-24 .......ACCCCZAAAAAAAAACZA.....MGGMMMM.....
-25 .......ACCCCZAWWBAWWBACZA......MGMMMM.....
-26 .......ACCCCZAWBBAWBBACZA.......MMMMM.....
-27 .......ACCCCZABBBABBBACZA........MMM......
-28 .......ACCCCZABBBABBBACZA.................
-29 .......ACCCCZAAAAAAAAACZA.................
-30 .......AZZZZZZZZZZZZZZZZA.................
-31 ........AAAAAAAAAAAAAAAA..................
-32 ..........AAAAAAAAAAAA....................
-"""
-if __name__=='__main__': run('P0844',s,40,40,art=ART)
+from setfx import *
+from vox import trim,save
+def paint():
+    c=P(48,46);X,Y=c.X,c.Y
+    hull=c.poly([(1.6,14.6),(3.0,8.8),(8.0,4.6),(15.0,3.4),(23,4.8),(29.4,6.8),(33,10.0),(32.0,13.6),(27.0,16.8),(20.0,20.6),(11.0,22.6),(4.6,20.8)],8)
+    A=-9;c.rim(hull,'J');w=nell(c,16.0,12.8,18.0,10.6,A);tones(c,hull,w,'JVHC',(-.44,.70,.99))
+    c.put(c.line([(5.4,11.6),(6.6,8.8),(9.2,6.8)],1.9),'C')
+    # the two bands: cross-sections of the body, so bent
+    t=np.radians(A);ax=np.array([np.cos(t),np.sin(t)]);nm=np.array([-ax[1],ax[0]])
+    for s,h in((-5.2,10.4),(4.2,8.8)):
+        o=np.array([16.0,12.8])+ax*s;q=np.linspace(-1,1,30);pts=[o+nm*h*k*1.1+ax*2.4*np.sqrt(max(0,1-k*k)) for k in q]
+        m=c.line(pts,2.0,smooth=0)&hull;c.put(m,'C');c.put(m&(w<.30),'Z')
+    # the cabin: its lit end towards us, the side with two portholes
+    end=c.poly([(8.4,28.6),(13.4,30.0),(13.4,40.0),(11.0,39.2),(8.4,36.0)]);side=c.poly([(13.4,30.0),(30.4,26.8),(30.4,33.4),(27.8,37.0),(13.4,40.0)]);roof=c.poly([(8.4,28.6),(13.4,30.0),(30.4,26.8),(25.6,25.8)])
+    for x0,y0,x1,y1 in((11.2,22.0,11.4,29.0),(21.6,19.6,22.6,28.0)): m=c.line([(x0,y0),(x1,y1)],2.0,smooth=0)&~hull;c.rim(m,'A');c.put(m,'Z')
+    cab=end|side|roof;c.rim(cab,'A');c.put(roof,'A');c.put(side,'Z');c.put(end,'C')
+    c.put(cab&~c.shift(cab,0,-1)&(Y>32),'A')
+    for x,y in((18.5,33.6),(25.5,32.3)):
+        c.put(c.ell(x,y,3.0,3.0),'A');m=c.ell(x,y,2.0,2.0);c.put(m,'B');c.put(m&(X<x)&(Y<y),'C')
+    # the calyx: a cap over the thin end, its sepals splayed as fins, the stem behind
+    m,v,T=ntube(c,[(32,10.4),(36.5,10.4),(40.4,8.6)],4.2,3.8);c.rim(m,'M');tones(c,m,v,'MG',(.05,))
+    def sep(pts,rib):
+        m=c.poly(pts,7);c.rim(m,'M');c.put(m,'G');c.put(m&~c.shift(m,-1,-1),'M');r=c.line(rib,1.0);c.put(r&m,'M');return m
+    sep([(28.4,7.0),(29.8,3.4),(33.2,1.6),(38.2,.8),(36.2,4.6),(32.4,7.8)],[(30.4,6.2),(33.4,3.8),(36.4,2.2)])
+    sep([(29.0,13.4),(33.6,13.4),(37.4,16.6),(39.4,21.8),(34.2,20.4),(29.4,17.0)],[(30.8,14.8),(34.4,17.2),(37.6,20.2)])
+    cap=c.poly([(29.6,6.2),(32.4,7.2),(34.0,10.2),(32.8,13.4),(30.0,15.2),(25.0,17.2),(28.0,13.2),(22.0,11.8),(27.6,9.4),(24.6,5.4)],0);c.rim(cap,'M');c.put(cap,'G')
+    c.put(cap&~c.shift(cap,-1,-1),'M')
+    return c
+HAND=[
+ # the body: a clean top edge, the light on the nose, two bands bent round it, the dark underside
+ (3,10,'JJJJJJJJ'),(4,7,'JJJHHHHHHHHJJJJJ'),(5,5,'JJHHCCHHHHHHHCCVVVJJJJ'),(6,4,'JHHCCHCCHHHHHHCCVVVV'),(7,4,'JHCCHHCCHHHHHHHCCVV'),(8,3,'JHCCCHHHCCHHHHHVCCVV'),(9,2,'JHHCCHHHHCCHHHHVVVCCV'),
+ (10,2,'JHCCHHHHHHCCHHVVVVCCVV'),(11,1,'JHHHHHHHHHHCCHVVVVVCC'),(12,1,'JHHHHHHHHHVVCCVVVVVCC'),(13,1,'JHHHHHHHVVVVCCVVVVVCCV'),(14,1,'JHHHHHVVVVVVCCVVVVVZZVVV'),(15,1,'JHHHVVVVVVVVZZVVVVVZZVVVV'),(16,1,'JVVVVVVVVVVVZZVVVVVZZVVV'),
+ (17,1,'JVVVVVVVVVVVZZVVVVVZZVVV'),(18,1,'JVVVVVVVVVVVZZVVVVVZZVVVJJJ'),(19,2,'JVVVVVVVVVVZZVVVVJZZJJJJ'),(20,2,'JVVVVVVVVVVZZVVJJAZZA.'),(21,3,'JVVVVVVVVZZVJJJJAZZA'),(22,4,'JJVVVJJZZJJJJJJAZZA.'),(23,6,'JJJAZZAJJJJ..AZZA'),
+ (24,9,'AZZA......AZZA..'),(25,9,'AZZA......AZZA..'),(26,9,'AZZA......AAAAAAAAAA'),(27,9,'AZZAAAAAAAAA'),
+ # the cabin with two round portholes
+ (31,13,'ZZZZAAAZZZACBBAZZA'),(32,13,'ZZZACBBAZZABBBAZZA'),(33,13,'ZZZABBBAZZABBBAZZA'),(34,13,'ZZZABBBAZZZAAAZZZA'),(35,13,'ZZZZAAAZZZZZZZZZAA'),(36,13,'ZZZZZZZZZZZZZZZAA'),(37,13,'ZZZZZZZZZZZZAAAA'),
+ # the sepals, each with its rib
+ (1,33,'.MMMMM'),(2,31,'MMGGGGGM'),(3,30,'MGGGGMMGM'),(4,29,'MGGGMMGGM'),(5,28,'MGGMMGGGM'),(6,28,'MGMMGGGM.'),(7,30,'MMMMM'),
+ (14,30,'MMMMMM.'),(15,28,'MMMMMGGM.'),(16,28,'MMMMMMGGM.'),(17,29,'MGGGMMGGM'),(18,28,'.MGGGGMMGGM'),(19,29,'.MGGGGMMGM.'),(20,30,'.MMGGGMMGM..'),(21,32,'.MMGGMGGM'),(22,33,'..MMGGGM.'),(23,36,'.MMM.'),
+ (6,7,'HH'),(7,6,'CCHH'),(8,5,'CCHH'),(9,4,'CCH'),(10,4,'CH'),(11,22,'M'),(21,23,'.'),(23,23,'.'),
+ # the pane in the lit end, so that the cabin is a cabin and no face; the shaded foot of the side
+ (31,8,'AAACC'),(32,8,'CBBAC'),(33,8,'BBBAC'),(34,8,'BBBAC'),(35,8,'AAACC'),(36,9,'CCCC'),(37,24,'Z'),(38,18,'ZZZ'),(39,9,'AAAC'),
+]
+if __name__=='__main__':
+    r=trim(paint().rows());r=['.'*(len(r[0])+2)]+['.'+q+'.' for q in r]+['.'*(len(r[0])+2)]
+    r=save('P0844',patch(r,HAND));zoom(r,os.environ.get('O','fxold/P0844-z.png'))

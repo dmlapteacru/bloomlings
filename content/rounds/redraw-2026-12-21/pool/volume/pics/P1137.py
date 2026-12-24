@@ -115,3 +115,5 @@ ART="""
 41 ................DDDDDD.................
 """
 if __name__=='__main__': run('P1137',s,40,40,art=ART)
+
+# after this script the lime rim was turned leaf green by hand in the json (it read as a slice of lime)
