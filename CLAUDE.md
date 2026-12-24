@@ -239,7 +239,10 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (about 10 minutes for the 3D set; `--only 2d` takes a second), `-- check` (must pass before committing art changes),
   `-- sheet` (review sheet in `tools/artgen/out/`), `-- adopt 3d/<file>.png` (records an owner picture as
   `"source": "owner"` with its source record: `build` keeps it, `check` verifies its hash, size and margin instead of
-  re-rendering it). Names and placements come from the kit's `CharacterArt`; Unity loads them with `CharacterSprites`,
+  re-rendering it). A level's walkers (`2d/walker-*`, `Characters2D.Walker`) are drawn for the 40 to 60 px they have there, 128 px
+  pictures never drawn through mipmaps (`CharacterArt.WalkerSize2D`); after every change of the palette (`RoundMaterial.cs`) run
+  `dotnet run --project tools/artgen -- build --only 2d` (`CharacterArtTests.EveryWalker_IsDrawnInTodaysPalette` fails until then).
+  Names and placements come from the kit's `CharacterArt`; Unity loads them with `CharacterSprites`,
   the playtest and preview embed them (`IPainter.Sprite`). A missing picture falls back
   to the spec 002 family silhouette. The art is the project's own work (`tools/artgen/OWNERSHIP.md`). Over the owner's
   layered Home picture, Home and the splash show the owner's animated heroes instead (below; `HomeStage.ShowsHeroes`);
@@ -361,12 +364,13 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   filter lets taps through only inside the holes). A booster's guided use is free (no charge, clean-clear kept, analytics
   `source` `demo`; spec 001 FR-042 as amended). Mechanic and variant demos keep their cards.
 - The clearing styles (spec 005 FR-038, the owner, 2026-10-06; recipes in `contracts/look.md` §6.12): the board clears in
-  one of seven styles, presentation only. The kit's `ClearStyles` (the styles, the free pair by level, one trip time
+  one of ten styles, presentation only. The kit's `ClearStyles` (the styles, the free pair by level, one trip time
   `TripSeconds` split into each style's legs (Colony Flow's ants' walk, 0.11 s a cell, a pod's walkers 0.30 s apart, since the owner's video of 2026-10-08), the walkers' line from each arch) and `ClearLook` (each frame's walkers,
   restores and flights as an `FxList` of items in cell units) are drawn by the playtest's `ClearPainter` and Unity's
   `ClearFxView`, so both builds and the Store's previews (`ClearPreview`; `Kit.ClearingPreview`, `ClearPreviewView`)
   show the same thing. Munchers is the free style and plays on every level (`ClearStyles.Default`, `ForLevel`; the owner,
-  2026-10-11); Blossom, Fireflies, Bubbles, Pushers, Fireworks, Head Bonk (2026-11-04) and Confetti Parade are board cosmetics bought once for Petals from L40 on the Store's
+  2026-10-11); Blossom, Fireflies, Bubbles, Pushers, Fireworks, Head Bonk (2026-11-04), Ninja and Paper Plane
+  (the owner's picks of 2026-12-24, `ClearTricks`; the third shown, UFO, is a draft in `ClearStyles.Drafts`, `--clear-drafts`) and Confetti Parade are board cosmetics bought once for Petals from L40 on the Store's
   Animations tab (`ClearingService`; Remote Config `economy.price.clearing`, the save's `clear.<name>` and
   `cosmetics.equipped.board.clearing`), and a chosen one plays on every level. The rules' clear stays at each trip's
   end; `LevelAnimator` and `TimelinePlayer` keep the same schedule. The walkers are the classic ones only (the owner,
