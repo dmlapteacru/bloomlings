@@ -510,6 +510,44 @@ C# port follows:
   `Kit.RepairOver`, Unity's `RepairView`; the introduction card on L201/L203 (`RoundIntroCards.Repair`, its picture
   `RoundIntroRepair`); preview frames 284–288 on a dev level (Level 7's owl shown as Level 201).
 
+**Bud** (17 §8 «Bloom Закрытый бутон», §9: introductions on 251 and 253, the owner's word of 2026-12-24 «Утверждаю,
+встраивай бутон в движок» after look A; mechanic name `bud`, «закрытый бутон Bloom»; spec 006 FR-072). The engine's
+contract, which the C# port follows:
+
+- *Level data.* `definition.buds` (exported as `board.buds` of `round-level.v1`, each `{cells, count}`) = `[{cells, count},
+  …]`: `cells` sorted cell indices `y*w+x` forming a full rectangle of colour cells (any materials; never an entry or a
+  hidden cell, never under a shutter or another bud; keys, channel cells and latch keys are empty cells, so never under
+  one either); `count` ≥ 1. No material: a bud counts every material. Index `i` is bud `i` of the events. A level
+  without buds has no `buds` key.
+- *Validation* (`R.validate`): `bud` (an empty list, bad cells, not a full rectangle, a cell that is not a colour cell or
+  is an entry, a hidden cell, under a shutter or another bud, a bad count); then, when the rest is sound, `bud count
+  unreachable` from `R.objectsBlocked` (its `buds`: the shutters' fixed point with every cell under a closed bud a wall,
+  and a closed bud opening when the flooded colour cells of every material together are at least its count; no bud
+  waits for its own cells or in a cycle with shutters or other buds). Doses (17 §7–§9) are the builder's.
+- *Blocking.* `state.bud` (a byte per bud, 1 = closed; `null` without buds) and `state.budLeft` (the closed ones). While
+  closed a bud's cells are no targets (`reach()` skips them; colour cells, so never a passage either): their work waits.
+- *Counting and opening* (`R.openBuds(state, events, at)`). Work done = the colour cells on the start board − the colour
+  cells now (a courier's clear, and in the game a Bloom Burst cell), every bud in parallel from the start, so `bud` is a
+  function of the board and the signature is unchanged (`syncBuds` recomputes it at create and on a restored checkpoint).
+  Every closed bud whose count is reached opens, in increasing order, as `{type:'budOpen', bud}` (`at` on the timeline):
+  right after the shutters the same change opens and before the repair, the cell reveals, latches and completes
+  (`settle` after each round's clears; the timeline after a single clear, at its time). Its cells become targets at once
+  (the reach is dropped), so a waiting pod departs at that very moment; the opening clears nothing and spends no quota.
+  `R.budLeft(state, i)` is the count still shown (0 once open), `R.budAt(state, cell)` whether a cell is under a closed
+  bud; `view()` adds `buds` (those counts) on a level with buds. A level without buds plays byte-identically.
+- *Conformance line*: `<µs> budOpen bud=<i>` (`conformance.mjs lineOf`), at the time of the clear that reached its count,
+  right after that clear's `shutterOpen` lines and before its `repair` and `cellReveal` lines; several in increasing order.
+- *Export* (2026-12-24): `round-level.v1` carries `board.buds` (`[{cells, count}]`) and `mechanics` / `introduction.mechanic`
+  `"bud"` (the schema in `specs/006-round-levels-in-game/contracts/` and its copy in `core/src/Bloomlings.Content/Schemas/`);
+  `conformance.mjs engineLevel` turns it back into the engine's `buds`; `export.mjs pilotCatalogHash` includes it, but the
+  pilot's own hash (`tools/gameplay-pilot-v12/build.mjs`) leaves it out, as it leaves out the channel, the shutters and the
+  repair, so pilot results never match a bud level. The pilot does not play buds: a bud wave is confirmed from the
+  playtest APK, not from pilot results.
+- *Builder*: «Bud in the builder» below.
+- *Boosters* (C# only): none opens a bud; Bloom Burst leaves the cells under a closed bud, but the cells it clears count,
+  so a bud may open right after the burst, after its shutters, before its repair and cell reveals.
+- *Tests*: `test/bud.test.mjs` on the hand-made levels of `perf/toys.mjs` (also played by `perf/verify.mjs --fixtures`).
+
 **Channel and shutters in the builder** (2026-11-05; `lib.mjs` `SUPPORTED` lists `canal` and `shutters`; generator
 revision `wave.mjs` `GEN` 2026-11-05). Both are placed once per job in `tune.mjs` `tuneJob`, before the queue is tuned,
 so the quick tests and every check see them; `levels.mjs candidate` copies the board's `channel` / `shutters` into the
@@ -554,8 +592,9 @@ level (`objectsOf`) and refuses a recipe that does not match them.
   over the channel's cells and routes or an accent, never closing another colour cell off (with it as a wall everything
   else stays reachable), 2 cells from another shutter. Its counter (`shutterCounts`): 17 §8's share of the counted
   material's work on the board (Normal 20–35 %, Hard 30–50 %, Super Hard 40–60 %), a multiple of 5, at least 10, the
-  material at least 40 units, the lead at its dose place in the range, an additional one and an introduction at the
-  class's lower bound, at most 85 % of the material's work outside the shutters; preferred a material scarce under the
+  material at least 40 units, the lead drawn by the job's seed in the range (`tune.mjs` places the shutters once per job
+  with no dose place; unlike the bud's, below, their counter does not follow the attempt's place), an additional one and
+  an introduction at the class's lower bound, at most 85 % of the material's work outside the shutters; preferred a material scarce under the
   rectangle. Hidden cells never stand under a shutter; an accent under a shutter is dropped, one over its counted material keeps
   the accent and fits the counter again to that material's recoloured work (`refitShutters`).
 - *Doses and checks* (`dosesOk`, `evaluate`, `place mechOk`, `audit.mjs`): the recipe and the objects agree; shutters'
@@ -588,6 +627,41 @@ level (`objectsOf`) and refuses a recipe that does not match them.
   each at the start, at the spring's readiness and after the solution's exit is chosen, `IslandStills.cs`).
 - *Wave L101–L150* (`content/rounds/runs/L0101-L0150/mechanics.json`, the owner's plan of 2026-11-05): the Super Hards with
   a channel (110, 130, 150) are `by: "hand"` (`channelKind: "single"`: exactly one exit wins), skipped by `place`.
+
+**Bud in the builder** (2026-12-24; `lib.mjs` `SUPPORTED` lists `bud`, generator revision `wave.mjs` `GEN` 2026-12-24). Placed
+once per job in `tune.mjs` `tuneJob` right after the shutters, before the queue is tuned, so the quick tests and every check
+see it; `levels.mjs candidate` copies the board's `buds` into the level (`objectsOf`, `withObjects`, `budsOf`) and refuses a
+recipe that does not match them.
+
+- *Number* (`doses`, `BUD_T`; 17 §7): lead Normal 1, Hard 1–2, Super Hard 2–3 (three types: the lead's lower half), an
+  additional one 1, an introduction 1 (17 §9), a queue under 16 pods 1. `tune.mjs` tries the drawn number first, then the
+  others of the dose (one Hard bud of 5 % N has no shape on a board over 1280 cells, the largest being 8 × 8).
+- *Place* (`placeBuds`, `BUD`; 17 §8): each a full rectangle of colour cells with sides 3–8 and aspect at most 2, of the
+  dose's area (`budDose`: lead Normal 3–8 %, Hard 5–12 %, Super Hard 8–15 % of N, three types the lead's lower half,
+  additional 2–5 %, introduction Normal's 3 %; always a shape inside the range, the 3 × 3 one standing in for a range under
+  9 cells, else no bud; the special recipes 2–4 %, 2–3 % beside shutters; the area drawn by the job's seed in the range), never an entry, a hidden cell, a cell of the channel or its routes, an accent, a
+  shutter or another bud, 2 cells from each shutter and bud, off the start front, mean depth near 45 % of the deepest (in
+  15–80 %), never closing another colour cell off. Preferred: a rectangle holding much of one material (that material at
+  least a quarter of the rectangle, scored by the share of its cells under it), so its pods taken early wait (17 §8
+  «Раскрытие должно менять полезность лотов»; `held` records it).
+- *Counter* (`budCounts`): a share of ALL the work W (the board's colour cells) by class (Normal 20–35 %, Hard 30–50 %,
+  Super Hard 40–60 %; three types the lead's lower half, `budHalf`; a special recipe of 17 §7 with four types, `budSpecial`,
+  10–20 %), a multiple of 5, at least 10, the lead's first bud at the attempt's dose place (`tune.mjs` refits it per attempt
+  with `refitBuds(..., {pos})`, its rectangle the job's; the next buds drawn), an additional one and an introduction at the
+  class's lower bound (an introduction Normal's), at most 85 % of the work outside every bud and shutter; and each
+  shutter's counter still at most 85 % of its material outside them (also when an accent refits it: `refitShutters(...,
+  {also: the buds' cells})`).
+- *With shutters* (17 §8): buds never over a shutter, and the closed area of both kinds together at most 15 / 20 / 25 % N
+  (`CLOSED_MAX`, `closedAreaError`; a special recipe 6 %): placeBuds keeps under it, `dosesOk` and the audit refuse more.
+- *Accents*: an accent under a bud is dropped (it must be seen); on an accent's board the counter is fitted again
+  (`refitBuds`; a recolouring keeps every colour cell, so it normally stays). Hidden cells never stand under a bud.
+- *Doses and checks* (`dosesOk`, `budCountErrors`, `budAreaErrors`, `evaluate`, `place mechOk`, `audit.mjs`): the recipe
+  and the buds agree; the number, each counter and the area by class and role (an additional one and an introduction the
+  lowest counter; the area rounded to whole shapes as placeBuds does; an introduction's area at Normal's minimum in the
+  audit); an introduction has exactly one; the saved solution opens every bud before 80 % W (`measure.mjs budCheck`, `BUD_BY`, recorded as
+  `checks.buds`: each bud's `atW`, `command`, `front` (its cells that are targets at once) and `held`; no new front at the
+  opening and the material it holds are notes). The §5 random test and every other measure are unchanged: the engine plays
+  the bud.
 
 **Picture selection** (the owner, 2026-11-01).
 
@@ -667,7 +741,7 @@ level (`objectsOf`) and refuses a recipe that does not match them.
 
 The engine plays hidden pods, linked pairs, the bridge, hidden cells, the latch with its acorn key, the water channel and
 the wooden shutters (the last two since 2026-11-05, rules and game port only: the builder, the pilot and the look come
-next). Bud, seed, well and stacks need engine and pilot work first (`SUPPORTED` in `lib.mjs` lists what the
-builder builds). The search behind the saved
+next), Twig's repair since 2026-12-13 and Bloom's closed bud since 2026-12-24 (engine, builder and export). Seed, well and
+stacks need engine and pilot work first (`SUPPORTED` in `lib.mjs` lists what the builder builds). The search behind the saved
 solution assumes each action's work settles before the next. A search that runs out of budget means "not checked",
 never "impossible".

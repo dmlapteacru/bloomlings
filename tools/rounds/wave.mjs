@@ -25,7 +25,9 @@ export const recipeFitsPods=(recipe,P)=>P>=16||(recipe||'none').split('+').filte
 export const LATCH_MIN={Normal:3,Hard:2,'Super Hard':2};
 export const latchFits=(recipe,cls,P,cols=3)=>!(recipe||'none').split('+').includes('latch')||P>=cols*(LATCH_MIN[cls]+2);
 // the generator's revision (README «The generator»): banked candidates and placed levels carry it as `gen`; the wave's
-// rebuild (rebuildSet) leaves levels built under it alone. 2026-12-13: Twig's repair of the fifth place ('repair') in the
+// rebuild (rebuildSet) leaves levels built under it alone. 2026-12-24: Bloom's closed bud ('bud') in the builder
+// (levels.mjs placeBuds, budCounts, the combined closed area with shutters; measure.mjs budCheck: every bud open before
+// 80 % W on the saved solution). 2026-12-13: Twig's repair of the fifth place ('repair') in the
 // builder (levels.mjs pickRepair, repairCounts; measure.mjs repairCheck: repaired by 60 % W on the saved solution). 2026-11-07: the water channel's island behind water (17 §8
 // «Остров за водой», levels.mjs placeIsland, fitSpring; a channel candidate without the island check is not placed).
 // 2026-11-05: the Drop water channel ('canal') and the Twig
@@ -37,7 +39,7 @@ export const latchFits=(recipe,cls,P,cols=3)=>!(recipe||'none').split('+').inclu
 // zone 50–65 % (out of it only as a fallback; the dry placement leaves such a position open to build). 2026-11-02b: the owner's decisions of 2026-11-02 (families
 // twice a wave 10 apart, breathers 75–90 % with one light mechanic, accents outside the 10+ window, the regular Normal
 // aimed at the middle of its zone)
-export const GEN='2026-12-13';
+export const GEN='2026-12-24';
 // a breather's light mechanics (17 §5 «Передышка», the owner, 2026-11-02): hidden pods or hidden cells by default (never
 // both), one plain link pair when the share stays above the zone; a recipe of at most one of them
 export const LIGHT=['hidden','cells','links'];

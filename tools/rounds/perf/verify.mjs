@@ -14,6 +14,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {solver} from '../../level-stats/solve.mjs';
 import {REF,FAST,replay,randomGame,calmGame} from './identity.mjs';
 import {keepOf} from './games.mjs';
+import {budCases} from './toys.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,'../../..');
 const ROUNDS=process.env.ROUNDS_DIR?path.resolve(process.env.ROUNDS_DIR):path.join(ROOT,'content/rounds');
 const arg=k=>{const i=process.argv.indexOf(k);return i>=0?process.argv[i+1]:null;};
@@ -24,10 +25,11 @@ for(let n=a;n<=b;n++){const f=path.join(ROUNDS,'levels',`L${String(n).padStart(4
  items.push({name:`L${n}`,level:L.definition,route:L.solution&&L.solution.route,random:L.random});}
 if(bankN){const all=[];for(const f of fs.readdirSync(path.join(ROUNDS,'bank')).sort()){const B=JSON.parse(fs.readFileSync(path.join(ROUNDS,'bank',f),'utf8'));for(const c of B.candidates||[])all.push(c);}
  const step=all.length/bankN;for(let k=0;k<bankN&&k*step<all.length;k++){const c=all[Math.floor(k*step)];items.push({name:c.id,level:c.level,route:c.solution&&c.solution.route,random:c.random});}}
-// the hidden-cell, latch, channel and shutter cases of the C# conformance fixture (small levels and placed levels given cells or latches by a
-// fixed rule; export-reference.cjs), each with its route and 40 random games
+// the hidden-cell, latch, channel, shutter and bud cases of the C# conformance fixture (small levels and placed levels given cells or latches by a
+// fixed rule; export-reference.cjs), each with its route and 40 random games; and the hand-made bud levels of toys.mjs
 if(process.argv.includes('--fixtures')){const F=JSON.parse(fs.readFileSync(path.join(ROOT,'core/tests/Bloomlings.Core.Tests/Rounds/Fixtures/reference-rounds.json'),'utf8'));
- for(const c of [...F.cells,...F.latches,...(F.channels||[]),...(F.shutters||[])])items.push({name:'fixture '+c.name,level:{id:1,...c.definition},route:c.route,random:{seedBase:1,runs:40,wins:null}});}
+ for(const c of [...F.cells,...F.latches,...(F.channels||[]),...(F.shutters||[]),...(F.buds||[])])items.push({name:'fixture '+c.name,level:{id:1,...c.definition},route:c.route,random:{seedBase:1,runs:40,wins:null}});
+ for(const c of budCases())items.push({name:'toy '+c.name,level:c.definition,route:c.route,random:{seedBase:1,runs:40,wins:null}});}
 
 let bad=0,games=0,calms=0,routes=0,solved=0;const t0=performance.now();
 const fail=(it,what,x,y)=>{bad++;console.log(`DIFFERENT ${it.name} ${what}: reference ${JSON.stringify(x)} fast ${JSON.stringify(y)}`);};

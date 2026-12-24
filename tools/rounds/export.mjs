@@ -25,7 +25,7 @@ import {validate} from './schema.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 export const POLICY='17§5 extended: uniform over legal actions + wait before a state event';
 export const FIXTURE_POLICY='17§5 extended';
-const MECHANICS=['hidden','links','bridge','cells','latch','canal','shutters','repair'];
+const MECHANICS=['hidden','links','bridge','cells','latch','canal','shutters','repair','bud'];
 // owner decisions behind a level's exception string (content/rounds/levels keeps them as a note); the rule names the
 // audit failure it excuses, matched on the audit's own wording
 export const OWNER_EXCEPTIONS={
@@ -79,7 +79,9 @@ export function levelV1(L,engine,definitionVersion=1){const d=L.definition,n=L.l
    // the Drop water channel (17 §8, 2026-11-05): the spring and two exits, each with its route (spring … exit) and ride
    ...(d.channel?{channel:{spring:d.channel.spring,exits:d.channel.exits.map(e=>({cell:e.cell,route:e.route.slice(),rideUs:e.rideUs}))}}:{}),
    // the Twig wooden shutters (17 §8, 2026-11-05): each a rectangle of cells, its material and its count
-   ...(d.shutters&&d.shutters.length?{shutters:d.shutters.map(s=>({cells:[...s.cells].sort((a,b)=>a-b),code:s.material,count:s.count}))}:{})},
+   ...(d.shutters&&d.shutters.length?{shutters:d.shutters.map(s=>({cells:[...s.cells].sort((a,b)=>a-b),code:s.material,count:s.count}))}:{}),
+   // Bloom's closed buds (17 §8, 2026-12-24): each a rectangle of cells and its count of all the work
+   ...(d.buds&&d.buds.length?{buds:d.buds.map(b=>({cells:[...b.cells].sort((a,b)=>a-b),count:b.count}))}:{})},
   capacity:d.capacity??5,
   pods:d.pods.map(p=>({code:p.color,count:p.count,...(p.mystery?{mystery:p.mystery}:{}),...(p.group?{group:p.group}:{})})),
   tray:d.tray,
@@ -138,7 +140,7 @@ export function auditCheck(from,to,levels){const report=path.join(ROUNDS,`audit-
 
 // ---- the pilot's catalog hash (tools/gameplay-pilot-v12/build.mjs): did the owner play these very definitions? ----
 function pilotCatalogHash(levelsInOrder){return sha256(JSON.stringify(levelsInOrder.map(L=>{const d=L.definition;
- return {id:L.level,title:d.title,subject:L.picture,w:d.w,h:d.h,rowsBottomFirst:d.rowsBottomFirst,entries:d.entries,capacity:d.capacity,pods:d.pods,tray:d.tray,difficulty:L.cls,...(d.hero?{hero:d.hero}:{}),...(d.hiddenCells?{hiddenCells:d.hiddenCells}:{}),...(d.latches?{latches:d.latches}:{}),...(d.channel?{channel:d.channel}:{}),...(d.shutters?{shutters:d.shutters}:{}),...(d.repair?{repair:d.repair}:{})};})));}
+ return {id:L.level,title:d.title,subject:L.picture,w:d.w,h:d.h,rowsBottomFirst:d.rowsBottomFirst,entries:d.entries,capacity:d.capacity,pods:d.pods,tray:d.tray,difficulty:L.cls,...(d.hero?{hero:d.hero}:{}),...(d.hiddenCells?{hiddenCells:d.hiddenCells}:{}),...(d.latches?{latches:d.latches}:{}),...(d.channel?{channel:d.channel}:{}),...(d.shutters?{shutters:d.shutters}:{}),...(d.repair?{repair:d.repair}:{}),...(d.buds?{buds:d.buds}:{})};})));}
 
 // ---- export ----
 // --repack (the owner, 2026-11-02: «не перегенерировать… записать какое-то исключение»): an already transferred wave,

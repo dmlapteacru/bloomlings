@@ -12,6 +12,7 @@ quick estimate, the opening test, the forced share, the bridge measures and the 
 | `games.mjs`, `pool.mjs`, `worker.mjs` | The games of a test on worker threads (`ROUNDS_THREADS`, default cores − 1; `0` = one thread) | Each game depends only on the level, the test's parameters and its own seed; results are put back in index order |
 | `early.mjs` | Early stopping of the random test against the full test, on placed levels and bank candidates | Off by default (see below) |
 | `bench.mjs`, `verify.mjs`, `identity.mjs` | Timings with a result-by-result comparison; the identity proof | — |
+| `toys.mjs` | Hand-made levels with Bloom's closed bud (2026-12-24) for `verify.mjs --fixtures` and the tests, until the C# fixture has bud cases | — |
 
 The reference engine stays the only fingerprinted engine (conformance fixtures, `export.mjs`, the game's C# port); it is
 not changed here, so the engine fingerprints in levels, proofs and fixtures stay valid. Never change rules in the twin:

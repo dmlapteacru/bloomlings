@@ -94,7 +94,7 @@ test('L18 carries the owner exception in the level format',()=>{const lv=X.level
 
 test('schemas refuse the contract cases',()=>{const lv=X.levelV1(level(1),C.fingerprints());lv.picture.version=1;assert.deepEqual(validate('round-level',lv),[]);
  const bad=f=>{const x=structuredClone(lv);f(x);return validate('round-level',x);};
- assert.ok(bad(x=>x.board.w=49).length);assert.ok(bad(x=>x.capacity=4).length);assert.ok(bad(x=>x.pods[0].count=61).length);assert.ok(bad(x=>x.pods[0].code='Q').length);
+ assert.ok(bad(x=>x.board.w=65).length);assert.ok(bad(x=>x.capacity=4).length);assert.ok(bad(x=>x.pods[0].count=61).length);assert.ok(bad(x=>x.pods[0].code='Q').length);
  assert.ok(bad(x=>x.extra=1).length);assert.ok(bad(x=>delete x.engine).length);});
 
 test('canonical event lines and the extended signature',async()=>{const def=X.levelV1(level(1),C.fingerprints()),tr=await C.solutionTrace(def,level(1).solution.route);

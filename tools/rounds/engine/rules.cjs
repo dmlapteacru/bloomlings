@@ -1,4 +1,4 @@
-/* The round engine rules (tools/rounds/engine.mjs, product/17_LEVEL_GENERATION_RULES.md): grown from the pilot rules below, changed for 17 §1/§2/§8; a bridge anchor is any orthogonal neighbour of its site (§8, 2026-10-28); hidden cells and the latch with its acorn key (§8, 2026-11-01); the Drop water channel and the Twig wooden shutters (§8, 2026-11-05); Twig's repair of the fifth place (§8, 2026-12-13). */
+/* The round engine rules (tools/rounds/engine.mjs, product/17_LEVEL_GENERATION_RULES.md): grown from the pilot rules below, changed for 17 §1/§2/§8; a bridge anchor is any orthogonal neighbour of its site (§8, 2026-10-28); hidden cells and the latch with its acorn key (§8, 2026-11-01); the Drop water channel and the Twig wooden shutters (§8, 2026-11-05); Twig's repair of the fifth place (§8, 2026-12-13); Bloom's closed bud (§8, 2026-12-24). */
 /* Pilot v9 (v8 rules; v8D widened the depth-mystery domain in validate, v9 has 16 colours, 4 per hero). Grid helpers and v5 settled reference rules (not the live v6 engine). Native exact-colour work and atomic admission, with explicit test
  * adapters: 3/4/5 places, pair co-reservation, reveal on reaching the top, bridge.
  * No DOM, timing or runtime randomness. Presentation is in timeline.cjs.
@@ -58,7 +58,15 @@
     // count}; repairStart the cells of that material on the start board; null without
     let repair = null, repairStart = 0;
     if (level.repair) { repair = { material: CHANNELS.indexOf(level.repair.material), count: level.repair.count }; for (const c of board) if (c === repair.material) repairStart++; }
-    const result = { board, neighbours, colours, entries, entrySet, groups, hidden, latches, latchCols, channel, shutters, shutCell, shutStart, repair, repairStart };
+    // Bloom's closed bud (17 §8 «Bloom Закрытый бутон», the owner, 2026-12-24): level.buds = [{cells, count}]; budCell[i] is
+    // the bud over cell i or -1, budStart the colour cells (of every material) on the start board; null without
+    let buds = null, budCell = null, budStart = 0;
+    if (level.buds && level.buds.length) {
+      buds = level.buds.map(b => ({ cells: b.cells.slice(), count: b.count }));
+      budCell = new Int16Array(n).fill(-1); buds.forEach((b, i) => { for (const c of b.cells) if (c >= 0 && c < n) budCell[c] = i; });
+      for (const c of board) if (c >= 0) budStart++;
+    }
+    const result = { board, neighbours, colours, entries, entrySet, groups, hidden, latches, latchCols, channel, shutters, shutCell, shutStart, repair, repairStart, buds, budCell, budStart };
     prepared.set(level, result);
     return result;
   }
@@ -148,6 +156,44 @@
     state.shutLeft = state.shut.reduce((a, b) => a + b, 0);
     state._reach = null;
   }
+  // Bloom's closed bud (17 §8 «Bloom Закрытый бутон», the owner, 2026-12-24). A bud lies over a rectangle of colour cells,
+  // exactly as a shutter, but has no material: it counts the work of ANY material actually done anywhere since the start
+  // (a clear, a burst of the game's booster), every bud in parallel. While it is closed its cells are no targets (their
+  // work waits; they are colour cells, so never a passage either). state.bud[i] = 1 while bud i is closed (null on a level
+  // without buds; state.budLeft counts the ones). Work done = the colour cells on the start board − the colour cells on the
+  // board now, so bud is a function of the board (bud[i] = 0 exactly when that is at least count): the signature leaves it
+  // out. The opening clears nothing and spends no quota. budLeft(state, i) is the count still shown on it (0 once open).
+  function workDone(state) { let left = 0; for (const c of state.board) if (c >= 0) left++; return state.meta.budStart - left; }
+  function budLeft(state,i) {
+    if (!state.bud || !state.bud[i]) return 0;
+    return Math.max(0, state.meta.buds[i].count - workDone(state));
+  }
+  // after every change of the board's colour cells, right after the shutters and before the repair (17 §8: completions,
+  // counters, openings, the repair, then reach and reveals): every closed bud whose count is reached opens, in increasing
+  // bud order, each as {type:'budOpen', bud} (with `at` when the caller gives the model time); its cells become targets
+  // (the reach is dropped). Returns how many opened.
+  function openBuds(state,events,at) {
+    if (!state.bud || !state.budLeft) return 0;
+    const bs = state.meta.buds, done = workDone(state); let opened = 0;
+    for (let i = 0; i < bs.length; i++) {
+      if (!state.bud[i] || done < bs[i].count) continue;
+      state.bud[i] = 0; state.budLeft--; opened++;
+      if (events) events.push(at === undefined ? { type: 'budOpen', bud: i } : { type: 'budOpen', at, bud: i });
+    }
+    if (opened) state._reach = null;
+    return opened;
+  }
+  // bud recomputed from the board (create, a restored checkpoint), silently; drops the reach (targets depend on it)
+  function syncBuds(state) {
+    const bs = state.meta.buds;
+    if (!bs) { state.bud = null; state.budLeft = 0; return; }
+    const done = workDone(state);
+    state.bud = Uint8Array.from(bs, b => done >= b.count ? 0 : 1);
+    state.budLeft = state.bud.reduce((a, b) => a + b, 0);
+    state._reach = null;
+  }
+  // whether cell i is under a closed bud
+  function budAt(state,i) { return !!(state.bud && state.meta.budCell[i] >= 0 && state.bud[state.meta.budCell[i]]); }
   // Twig's repair of the fifth place (17 §8 «Twig Ремонт пятого места», the owner, 2026-12-13). A level with
   // level.repair = {material, count} starts with four places (state.slots has 4 entries); the work of that exact material
   // actually done anywhere since the start (its start cells − its cells on the board now: a clear, a burst of the game's
@@ -252,6 +298,8 @@
     // water channel and shutters (17 §8, 2026-11-05): no exit chosen; every shutter closed (each counts at least 1)
     if (meta.channel) { state.channel = -1; state.springReached = 0; }
     syncShutters(state);
+    // Bloom's closed buds (17 §8, 2026-12-24): every bud closed (each counts at least 1)
+    syncBuds(state);
     syncRepair(state);
     // a latch on top at the start whose key is already reached opens silently (before the tops reveal)
     syncLatches(state);
@@ -264,7 +312,7 @@
 
   function clone(state) {
     return { ...state, board: state.board.slice(), remaining: state.remaining.slice(),
-      heads: state.heads.slice(), slots: state.slots.slice(), ages: state.ages.slice(), revealed: state.revealed.slice(), veiled: state.veiled ? state.veiled.slice() : null, latched: state.latched ? state.latched.slice() : null, ...(state.shut ? { shut: state.shut.slice() } : {}), _reach: state._reach };
+      heads: state.heads.slice(), slots: state.slots.slice(), ages: state.ages.slice(), revealed: state.revealed.slice(), veiled: state.veiled ? state.veiled.slice() : null, latched: state.latched ? state.latched.slice() : null, ...(state.shut ? { shut: state.shut.slice() } : {}), ...(state.bud ? { bud: state.bud.slice() } : {}), _reach: state._reach };
   }
 
   function reach(state) {
@@ -288,6 +336,8 @@
     for (let i = 0; i < n; i++) if (board[i] >= 0) {
       // a cell under a closed shutter is no target (17 §8 «Twig Деревянные створки»)
       if (state.shut && meta.shutCell[i] >= 0 && state.shut[meta.shutCell[i]]) continue;
+      // nor a cell under a closed bud (17 §8 «Bloom Закрытый бутон»)
+      if (state.bud && meta.budCell[i] >= 0 && state.bud[meta.budCell[i]]) continue;
       let best = meta.entrySet.has(i) ? 1 : 32767;
       for (let d = 0; d < 4; d++) {
         const j = meta.neighbours[i * 4 + d];
@@ -381,6 +431,8 @@
       state._reach = null;
       // shutters whose count this round's clears reached (17 §8), before the cell reveals
       openShutters(state, events);
+      // buds whose count this round's clears reached (17 §8 «Bloom Закрытый бутон»), after the shutters, before the repair
+      openBuds(state, events);
       // the fifth place, when this round's clears reached its count (17 §8 «Twig Ремонт пятого места»)
       repairPlace(state, events);
       revealCells(state, events);
@@ -445,7 +497,7 @@
     return {board:state.veiled?Array.from(state.board,(c,i)=>state.veiled[i]?HIDDEN:c):Array.from(state.board),heads:Array.from(state.heads),slots:Array.from(state.slots),remaining:Array.from(state.remaining),
       colours:state.level.pods.map((p,i)=>state.revealed[i]?p.color:null),groups:state.level.pods.map(p=>p.group||null),
       bridge:state.bridge,status:state.status,...(state.latched?{latched:Array.from(state.latched)}:{}),
-      ...(state.meta.channel?{channel:state.channel,channelReady:channelChoices(state).length>0}:{}),...(state.shut?{shutters:state.meta.shutters.map((_,i)=>shutterLeft(state,i))}:{}),...(state.meta.repair?{repair:repairLeft(state)}:{})};
+      ...(state.meta.channel?{channel:state.channel,channelReady:channelChoices(state).length>0}:{}),...(state.shut?{shutters:state.meta.shutters.map((_,i)=>shutterLeft(state,i))}:{}),...(state.meta.repair?{repair:repairLeft(state)}:{}),...(state.bud?{buds:state.meta.buds.map((_,i)=>budLeft(state,i))}:{})};
   }
   function observation(state){return JSON.stringify(view(state));}
   function queueEmpty(state){return state.level.tray.every((s,c)=>state.heads[c]===s.length);}
@@ -556,10 +608,28 @@
         if (typeof sh.material !== 'string' || sh.material.length !== 1 || !CHANNELS.includes(sh.material) || !Number.isInteger(sh.count) || sh.count < 1) { errors.push('shutter'); objectsOk = false; }
       }
     }
-    if (objectsOk && (level.channel !== undefined || level.shutters !== undefined || (level.repair !== undefined && !errors.includes('repair')))) {
+    // Bloom's closed buds (17 §8, 2026-12-24): each a full rectangle of colour cells as a shutter (sorted unique indices;
+    // never an entry or a hidden cell, never under a shutter or another bud; a key, a channel cell or a latch's key is an
+    // empty cell, so never under one either) and a count ≥ 1; then the cheap check that every count can be reached without
+    // the cells under the buds and shutters still closed (objectsBlocked: no bud waits for its own cells or in a cycle)
+    if (level.buds !== undefined) {
+      const bs = level.buds, under = new Set(), hiddenSet = new Set(Array.isArray(level.hiddenCells) ? level.hiddenCells : []);
+      if (Array.isArray(level.shutters)) for (const sh of level.shutters) if (sh && Array.isArray(sh.cells)) for (const c of sh.cells) under.add(c);
+      if (!Array.isArray(bs) || !bs.length) { errors.push('bud'); objectsOk = false; }
+      else for (const bud of bs) {
+        const cs = bud && bud.cells;
+        if (!Array.isArray(cs) || !cs.length || cs.some((c, k) => !Number.isInteger(c) || c < 0 || c >= n || (k > 0 && c <= cs[k - 1]))) { errors.push('bud'); objectsOk = false; continue; }
+        const xs = cs.map(c => c % level.w), ys = cs.map(c => Math.floor(c / level.w)), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        if ((x1 - x0 + 1) * (y1 - y0 + 1) !== cs.length || cs.some(c => !CHANNELS.includes(grid0[c]) || entries0.includes(c) || hiddenSet.has(c) || under.has(c))) { errors.push('bud'); objectsOk = false; }
+        for (const c of cs) under.add(c);
+        if (!Number.isInteger(bud.count) || bud.count < 1) { errors.push('bud'); objectsOk = false; }
+      }
+    }
+    if (objectsOk && (level.channel !== undefined || level.shutters !== undefined || level.buds !== undefined || (level.repair !== undefined && !errors.includes('repair')))) {
       const blocked = objectsBlocked(level);
       if (level.channel !== undefined && !blocked.spring) errors.push('channel spring unreachable');
       if (blocked.shutters.length) errors.push('shutter count unreachable');
+      if (blocked.buds.length) errors.push('bud count unreachable');
       if (level.repair !== undefined && !blocked.repair) errors.push('repair count unreachable');
     }
     if (level.hero) for (const choice of level.hero.choices) {
@@ -578,18 +648,22 @@
   // The same cheap fixed point for every board object (17 §8, 2026-11-05: a shutter never waits for its own cells or in a
   // cycle, the channel's spring can be reached): a cell under a closed shutter is a wall; once the spring is flooded both
   // exits flood too (either may be chosen); a closed shutter opens when the flooded cells of its material (not under a
-  // closed shutter) are at least its count. Without shutters and a channel it is exactly the latch check above. Returns
-  // {latches, shutters} never opened and whether the spring was reached.
+  // closed shutter) are at least its count. Without shutters and a channel it is exactly the latch check above. Bloom's
+  // closed buds (2026-12-24) the same way: a cell under a closed bud is a wall, and a closed bud opens when the flooded
+  // colour cells of every material together are at least its count. Returns {latches, shutters, buds} never opened,
+  // whether the spring was reached and whether the repair's count was.
   function objectsBlocked(level) {
-    const ls = level.latches || [], ss = level.shutters || [], ch = level.channel || null, w = level.w, n = level.w * level.h, grid = level.rowsBottomFirst.join('');
+    const ls = level.latches || [], ss = level.shutters || [], bs = level.buds || [], ch = level.channel || null, w = level.w, n = level.w * level.h, grid = level.rowsBottomFirst.join('');
     const sites = new Set(level.hero ? level.hero.choices.map(c => c.cell) : []), entries = level.entries || [Math.floor(level.w / 2)];
     const open = new Uint8Array(ls.length), opened = new Uint8Array(ss.length), cover = new Int32Array(n).fill(-1);
     ss.forEach((s, k) => { for (const c of s.cells) if (c >= 0 && c < n) cover[c] = k; });
+    const bloomed = new Uint8Array(bs.length), budCover = new Int32Array(n).fill(-1);
+    bs.forEach((b, k) => { for (const c of b.cells) if (c >= 0 && c < n) budCover[c] = k; });
     let spring = false, last = null;
     for (;;) {
       const first = level.tray.map((_, c) => Math.min(Infinity, ...ls.filter((l, i) => !open[i] && l.column === c).map(l => l.depth)));
       const free = new Set();level.tray.forEach((stack, c) => stack.forEach((p, k) => { if (k < first[c]) free.add(level.pods[p].color); }));
-      const pass = i => (cover[i] < 0 || opened[cover[i]]) && (grid[i] === '.' || sites.has(i) || (CHANNELS.includes(grid[i]) && grid[i] !== '.' && grid[i] !== '#' && free.has(grid[i])));
+      const pass = i => (cover[i] < 0 || opened[cover[i]]) && (budCover[i] < 0 || bloomed[budCover[i]]) && (grid[i] === '.' || sites.has(i) || (CHANNELS.includes(grid[i]) && grid[i] !== '.' && grid[i] !== '#' && free.has(grid[i])));
       const seen = new Uint8Array(n), q = [];
       const sources = ch && spring ? [...entries, ...ch.exits.map(e => e.cell)] : entries;
       for (const e of sources) if (e >= 0 && e < n && pass(e) && !seen[e]) { seen[e] = 1; q.push(e); }
@@ -601,12 +675,15 @@
       // a flooded cell is never under a closed shutter, so it counts as clearable work of its material
       ss.forEach((s, k) => { if (opened[k]) return; let got = 0; for (let i = 0; i < n; i++) if (seen[i] && grid[i] === s.material) got++;
         if (got >= s.count) { opened[k] = 1; changed = true; } });
+      // a flooded colour cell is never under a closed bud or shutter, so it counts as clearable work of any material
+      if (bs.length) { let got = 0; for (let i = 0; i < n; i++) if (seen[i] && grid[i] !== '.' && grid[i] !== '#') got++;
+        bs.forEach((b, k) => { if (!bloomed[k] && got >= b.count) { bloomed[k] = 1; changed = true; } }); }
       if (!changed) break;
     }
     // the repair's count (17 §8): the flooded cells of its material at the fixed point
     let repair = true;
     if (level.repair) { let got = 0; for (let i = 0; i < n; i++) if (last[i] && grid[i] === level.repair.material) got++; repair = got >= level.repair.count; }
-    return { latches: ls.map((_, i) => i).filter(i => !open[i]), shutters: ss.map((_, k) => k).filter(k => !opened[k]), spring, repair };
+    return { latches: ls.map((_, i) => i).filter(i => !open[i]), shutters: ss.map((_, k) => k).filter(k => !opened[k]), buds: bs.map((_, k) => k).filter(k => !bloomed[k]), spring, repair };
   }
   // the columns blocked at the start: a latch at depth 0 whose key the start board does not reach
   function startBlocked(level) {
@@ -627,6 +704,6 @@
   }
 
   return { CHANNELS, CAPACITY, OPEN, WALL, HIDDEN, revealCells, syncCells, known, blockAt, openLatches, syncLatches, blockedColumns, latchKeysBlocked, objectsBlocked,
-    openShutters, syncShutters, shutterLeft, shutAt, repairPlace, syncRepair, repairLeft, repairDue, broken, channelChoices, readyChannel, syncChannel, rideOf, create, clone, reach, routeTo, bridgeChoices, topPods,
+    openShutters, syncShutters, shutterLeft, shutAt, openBuds, syncBuds, budLeft, budAt, repairPlace, syncRepair, repairLeft, repairDue, broken, channelChoices, readyChannel, syncChannel, rideOf, create, clone, reach, routeTo, bridgeChoices, topPods,
     legal, check, canTap, compactSlots, step, signature, observation, view, queueEmpty, validate, assertAccounting, settle };
 });
