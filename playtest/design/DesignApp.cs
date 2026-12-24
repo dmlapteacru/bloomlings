@@ -35,6 +35,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The profile page (spec 005 FR-037), opened from Home's avatar.</summary>
         Profile,
 
+        /// <summary>The achievements' own page (the owner's word of 2026-12-24), opened from the profile's plaque.</summary>
+        Achievements,
+
+        /// <summary>Memory Lane: the finished events' final pictures (the owner's word of 2026-12-24), opened from the profile's plaque.</summary>
+        Memories,
+
         /// <summary>The Scene Album page (spec 007-scene-album), a place of the bottom menu in the Collection's place.</summary>
         Album,
 
@@ -64,6 +70,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>The profile's "Edit profile" card (spec 005 FR-037), over the profile page.</summary>
         ProfileEdit,
+
+        /// <summary>A finished event's final picture as a photo card over Memory Lane (the owner's word of 2026-12-24).</summary>
+        MemoryPhoto,
 
         /// <summary>The purchase confirmation (spec 005 FR-040), over whatever asked: nothing is spent until its Buy.</summary>
         Purchase,
@@ -367,23 +376,54 @@ namespace Bloomlings.Playtest.Design
             }
 
             // Drawn in passing under the full cover, not warmed: what it asks for is made before an idle menu's own work.
-            DrawingAhead = Team.Still = true;
-            if (p is ITransientPictures passing)
-            {
-                passing.Transient(Coming);
-            }
-            else
-            {
-                warmer.Warm(Coming);
-            }
-
-            DrawingAhead = Team.Still = false;
+            Ahead(p, warmer, Coming);
             // The painter only knows when everything asked for is made: with other work on (the slingshot's first table) the
             // loading waits a short while only.
             _transitionReady = warmer.WarmProgress >= 1f || Now - _switchedAt >= (_busyBefore ? HeroLoading.BusyWait : HeroLoading.LongestWait);
             if (!_transitionReady && Now - _transitionSince > HeroLoading.OpenAt)
             {
                 _transitionSince = Now - HeroLoading.OpenAt;
+            }
+        }
+
+        /// <summary>Draws <paramref name="coming"/> for its pictures only (nothing on it starts), in passing where the painter can.</summary>
+        private void Ahead(IPainter p, IPictureWarmer? warmer, Action coming)
+        {
+            DrawingAhead = Team.Still = true;
+            if (p is ITransientPictures passing)
+            {
+                passing.Transient(coming);
+            }
+            else
+            {
+                warmer?.Warm(coming);
+            }
+
+            DrawingAhead = Team.Still = false;
+        }
+
+        /// <summary>
+        /// Home drawn for its pictures only, under the finished scene of an event whose picture is about to fly into the avatar
+        /// (<see cref="MemoryLaneHost"/>); true once they are all made (always where the painter makes them as they are drawn).
+        /// </summary>
+        public bool DrawHomeAhead(IPainter p)
+        {
+            IPictureWarmer? warmer = p is IPictureWarmer w && w.WarmsPictures ? w : null;
+            if (warmer == null)
+            {
+                return true;
+            }
+
+            Ahead(p, warmer, () => HomeScreen.Draw(p, this));
+            return warmer.WarmProgress >= 1f;
+        }
+
+        /// <summary>The event's page is left for Home under its finished scene (<see cref="MemoryLaneHost.Covers"/>).</summary>
+        public void HomeUnderMemory()
+        {
+            if (Screen != Screen.Home || _overlays.Count > 0)
+            {
+                EnterHome(click: false);
             }
         }
 
@@ -406,6 +446,12 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>The app is back in front: the round statistics' clock runs on.</summary>
         public void Resume() => Stats.Resume();
+
+        /// <summary>What the profile shows of the achievements and the event memories, the photo's flight and its guide (the owner's word of 2026-12-24).</summary>
+        public MemoryLaneHost Memory { get; }
+
+        /// <summary>The last level this build carries (a level-number achievement past it is no goal yet).</summary>
+        public int LastLevel => Rounds != null ? Rounds.LevelCount : Content.MaxLevel;
 
         private readonly string _dataFolder;
 
@@ -458,6 +504,8 @@ namespace Bloomlings.Playtest.Design
             _album = album;
             _albumLevels = AlbumService.PictureLevels(album ?? PlaytestMeta.AlbumCatalog, album == null ? rounds : null);
             Meta = new PlaytestMeta(dataFolder, new SystemClock(), _serverEconomy, _albumLevels, album);
+            Memory = new MemoryLaneHost(this);
+            Memory.Find();
             Purchase.Changed += PurchaseChanged;
             Account = new AccountPanel(accountGateway ?? (serverEconomy != null ? ServerAccountGateway() : new DelegateAccountPanelGateway(
                 () => new AccountPanelSnapshot(Meta.Save.LocalPlayerId, Meta.Save.UpdatedAt,
@@ -695,8 +743,6 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The Collection page's page of pictures.</summary>
         public int CollectionPage { get; set; }
 
-        /// <summary>The current nine-badge page on the profile.</summary>
-        public int ProfileAchievementPage { get; set; }
         public int ProfileBadgePage { get; set; }
         public float ProfileScrollOffset { get; set; }
 
@@ -800,6 +846,8 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.Explainer)
             || Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds
             || (IsOpen(Overlay.RoundStats) && Now - StatsClearAt < RoundStatsCard.ClearSeconds + 0.1f)
+            || Memory.Fast
+            || Memory.Breathing
             || OnlineRoutines.HasWork
             || IsOpen(Overlay.Purchase)
             || (IsOpen(Overlay.Account) && Account.Busy)
@@ -815,12 +863,13 @@ namespace Bloomlings.Playtest.Design
         public bool Calm =>
             (_overlays.Count == 0 || Now - _overlays[_overlays.Count - 1].OpenedAt >= 0.4f)
             && _homeToastUntil <= Now
+            && !Memory.Fast
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
                 || (Screen == Screen.Home && _overlays.Count == 0 && HomeReward == null && !BubbleTuner && !Transitioning && !SplashOpening && Now - _promoOpenedAt >= HomeSettleSeconds)
                 || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.BalloonBattle) && !IsOpen(Overlay.NoLives) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameEarthDay) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
-                || (Kit.MotionDrawn && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
+                || ((Kit.MotionDrawn || Memory.Breathing) && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
         private string? _homeToast;
         private float _homeToastUntil;
@@ -1492,6 +1541,18 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public bool Back()
         {
+            // The photo on its way into the profile, or the guide leading to it: back waits.
+            if (Memory.HoldsBack)
+            {
+                return true;
+            }
+
+            if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.MemoryPhoto)
+            {
+                CloseMemory();
+                return true;
+            }
+
             // A makeover's finale plays by itself: back does nothing in its first seconds and skips its video once Skip shows (and
             // the event's own overlay closes first).
             if (_overlays.Count > 0 && MakeoverOn(_overlays[_overlays.Count - 1].Overlay) is MakeoverSession makeover && makeover.Back(Now, Sound))
@@ -1536,6 +1597,10 @@ namespace Bloomlings.Playtest.Design
                     return true;
                 case Screen.Profile:
                     CloseProfile();
+                    return true;
+                case Screen.Achievements:
+                case Screen.Memories:
+                    ProfileBack();
                     return true;
                 case Screen.RoundLevel:
                     if (WinLooks.Minimal && Round is { Won: true, EndShownAt: >= 0f } && (Round.Browse == null || Round.Browse.Season))
@@ -2200,9 +2265,56 @@ namespace Bloomlings.Playtest.Design
         {
             Sound.Play(SoundCue.Click);
             ClearOverlays();
-            ProfileAchievementPage = 0;
             Screen = Screen.Profile;
+            Memory.ProfileOpened();
         }
+
+        /// <summary>The profile's Achievements plaque: their own page (the owner's word of 2026-12-24).</summary>
+        public void OpenAchievements()
+        {
+            Sound.Play(SoundCue.Click);
+            ClearOverlays();
+            Screen = Screen.Achievements;
+            Memory.AwardsOpened();
+        }
+
+        /// <summary>The profile's Memory Lane plaque: the finished events' page.</summary>
+        public void OpenMemories()
+        {
+            Sound.Play(SoundCue.Click);
+            ClearOverlays();
+            Screen = Screen.Memories;
+            Memory.LaneOpened();
+        }
+
+        /// <summary>Back from the achievements or Memory Lane to the profile.</summary>
+        public void ProfileBack()
+        {
+            bool awards = Screen == Screen.Achievements;
+            Sound.Play(SoundCue.Click);
+            ClearOverlays();
+            Screen = Screen.Profile;
+            Memory.ProfileReturned(awards);
+        }
+
+        /// <summary>A memory's View: its photo card over the page.</summary>
+        public void OpenMemory(int index)
+        {
+            Memory.PhotoOpened(index);
+            OpenOverlay(Overlay.MemoryPhoto);
+        }
+
+        /// <summary>The photo's close (or the system back): it goes back into its card, then <see cref="MemoryClosed"/>.</summary>
+        public void CloseMemory()
+        {
+            if (Memory.ClosePhoto())
+            {
+                Sound.Play(SoundCue.Click);
+            }
+        }
+
+        /// <summary>The photo is back in its card.</summary>
+        public void MemoryClosed() => _overlays.RemoveAll(o => o.Overlay == Overlay.MemoryPhoto);
 
         /// <summary>Back from the profile page to Home (without reopening the Daily Reward).</summary>
         public void CloseProfile()
@@ -2334,6 +2446,7 @@ namespace Bloomlings.Playtest.Design
             Pass.NewSeason(LocalNow);
             Race.NewRace(LocalNow);
             Balloon.Race.NewRace(LocalNow);
+            Memory.Find();
             HomeToast("New profile");
         }
 
@@ -2446,6 +2559,14 @@ namespace Bloomlings.Playtest.Design
                 HomeMotion.Update(Now);
             }
 
+            Memory.Tick(p);
+            if (Memory.Covers)
+            {
+                // An event's finished scene stands over the whole screen while Home's pictures are made under it.
+                Memory.DrawScene(p);
+                return;
+            }
+
             WarmWhileIdle(p, warmer);
 
             if (Screen != Screen.Splash && PageHidden())
@@ -2486,6 +2607,12 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case Screen.Profile:
                     ProfileScreen.Draw(p, this);
+                    break;
+                case Screen.Achievements:
+                    MemoryLane.AchievementsPage(p, this);
+                    break;
+                case Screen.Memories:
+                    MemoryLane.Page(p, this);
                     break;
                 case Screen.Level:
                     Level!.Advance(dt);
@@ -2540,6 +2667,9 @@ namespace Bloomlings.Playtest.Design
                         ProfileScreen.Edit(p, this, since);
 
                         // The full-page editor owns the vertical catalog gesture; its navigation is fixed.
+                        break;
+                    case Overlay.MemoryPhoto:
+                        MemoryLane.Photo(p, this);
                         break;
                     case Overlay.Purchase:
                         MetaCards.Purchase(p, this, since);
@@ -2623,6 +2753,20 @@ namespace Bloomlings.Playtest.Design
             }
 
             DrawingCovered = false;
+            if (Memory.Flying != null)
+            {
+                // The event's picture over its page (the rewards going), then as a photo over Home into the avatar.
+                if (Memory.FlightTime < 0f)
+                {
+                    Memory.DrawScene(p);
+                }
+                else
+                {
+                    Memory.DrawFlight(p);
+                }
+            }
+
+            Memory.DrawGuide(p);
             if (Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds)
             {
                 // Just closed: the page's buttons wait a moment (the second tap of a quick double tap would land on them).
@@ -2774,7 +2918,7 @@ namespace Bloomlings.Playtest.Design
                     AlbumScreen.Draw(p, this);
                     break;
                 case 4:
-                    ProfileScreen.Draw(p, this);
+                    Memory.WarmPages(p);
                     break;
                 case 5:
                     MenuCards.Settings(p, this, 10f);

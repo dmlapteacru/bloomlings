@@ -2037,3 +2037,30 @@ list offset, back restores the list, and the collection still cannot launch a le
 The profile showcase's arch has an opaque ivory insert and sparse outer foliage to separate it from the garden.
 
 The upper editor summary is the redesigned element; avatar selection retains three items per row. Cubes keep their depth with a 1% internal margin (formerly 3.5%) for narrower seams. In-game booster prices are larger green buttons sharing one touch target with their booster and stay above the source pods.
+
+### 6.30 Memory Lane and the achievements' plaque in the profile (the owner, 2026-12-24; playtest, Unity not ported)
+
+"The final pictures of the reconstruction events must be kept in the user's profile ... a mini guide ... achievements on their own page,
+a plaque ... new achievements must appear on the plaque, at least a couple of them, and once looked at they leave it." The plan with its
+rules is `product/plans/event-memories-2026-12-24.md`; his choice of the draft: the white photo card, cream plaques, "Memory Lane". The
+kit's `MemoryLaneLook`, `MemoryCatalog` and `UiRaster.PhotoShadow`, the playtest's `MemoryLane` and `MemoryLaneHost`; tokens
+`ui.memory.*`, `ui.profile.count`, `soft`, `goals`, `glow`, `bar*`, `done*`; slots `ui.profile.plaque`, `ui.memory.*`.
+
+- **Plaques** under the player's card, 0.60 W tall, 0.05 W apart, on the profile's cream slab: icon, title, count on a pill, the round
+  blue arrow, a sunk well of three places; the "!" (0.066 W) over the top right corner. On a short phone closer together, the
+  achievements 53.5 % of the height, their parts smaller only under 0.47 W. The whole plaque is the tap.
+- **New achievements**: up to three medals in a warm breathing light under the album's red ribbon, a green "Done!"; more are counted in
+  a red "+N" on the third. **Next goals**: 0.88 of the size, 62 % opaque, soft brown names in one size, the light pill filled.
+- **After a visit** to their page the seen ones shrink and the goals pop in, one place after another over 1.0 s, never all empty.
+- **Achievements' page**: the count and its bar on a slab, cards three to a row; earned in full color with the green check, others at
+  45 % with the padlock; new ones first, with their ribbon and "Done!" for this visit; the worn one in the green rim.
+- **Memory Lane**: cards 0.54 W tall, the photo at the left (0.342 W, tilted -4° or 3°, a strip of tape once it was opened), the name in
+  the event's color in one size (a long one on two lines), the day, the green View; last the next event's card with a dashed place.
+- **Photo card**: white paper, rim 0.042 W, foot 0.185 W with the name, the day and a round stamp with the year; the red close over its
+  top right corner; behind it its own blurred picture at 62 %. It grows out of its card in 0.52 s with its cut (`Growing`), the close pops
+  in at 0.60 s, a shine crosses at 0.75 s; closing takes 0.46 s back into the card.
+- **The flight** after Collect: the finished scene sharp in 0.4 s, held 1.05 s at least (2.8 s at most, while Home's pictures are made
+  under it), swelling 1.8 % a second; a soft flash, a white photo of 0.58 W by 0.60 s, a slow drift, off at 1.85 s in an arc into the
+  avatar (sparkles behind it), there at 2.85 s: a ring, sparkles, the "!" at 3.0 s. A tap sends it off at once.
+- **The guide**, once in a life after the first event: the spotlight with the owner's glove on the avatar, then Memory Lane's plaque
+  (after 1.35 s of the page), then View with the whole first card lit (after 0.95 s, the rest only 62 % dark). Only the lit place taps.

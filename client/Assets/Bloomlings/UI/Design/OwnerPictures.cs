@@ -757,6 +757,9 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const string RooftopFinaleStill = "rooftop-finale-still", RooftopFinaleBlur = "rooftop-finale-blur";
 
+        /// <summary>The profile's event photos (<see cref="MemoryCatalog"/>): <c>memory-rooftop.jpg</c>, its <c>-small</c> and <c>-blur</c>, …, cut from the owner's finale videos.</summary>
+        public const string MemoryPrefix = "memory-";
+
         /// <summary>The owner's pencil sketch of the finished terrace (2026-12-21, 862 x 1825, a JPEG), shown in the sketch's card.</summary>
         public const string RooftopSketch = "rooftop-sketch";
 
@@ -1016,6 +1019,7 @@ namespace Bloomlings.Client.UI.Design
             RooftopHeart => "ui.minigame.rooftop.heart",
             RooftopChest => "ui.minigame.rooftop.chest",
             RooftopGrandChest => "ui.minigame.rooftop.chest",
+            _ when picture.StartsWith(MemoryPrefix, System.StringComparison.Ordinal) => "ui.memory.photo",
             RooftopFinaleStill => "ui.minigame.rooftop.finale",
             RooftopFinaleBlur => "ui.minigame.rooftop.finale",
             RooftopSketch => "ui.minigame.rooftop.preview",

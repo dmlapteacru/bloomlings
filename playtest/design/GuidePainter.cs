@@ -351,6 +351,33 @@ namespace Bloomlings.Playtest.Design
             p.PopTransform();
         }
 
+        /// <summary>
+        /// A step of the event memories' guide (the kit's <see cref="MemoryStep"/>; the owner's word of 2026-12-24): the screen dark but
+        /// for the lit place, the ring round what is to be tapped, the message on the same parchment, the owner's glove tapping it.
+        /// The taps are the caller's (<see cref="MemoryLaneHost.DrawGuide"/>).
+        /// </summary>
+        public static void Memory(IPainter p, MemoryStep step, string message, float t)
+        {
+            p.PushAlpha(Visuals.Clamp01(t / FadeSeconds));
+            p.PushAlpha(step.Dark / Spotlight.ScrimAlpha);
+            Scrim(p, new List<Box> { step.Lit }, step.RadiusUnits);
+            p.PopAlpha();
+            Ring(p, step.Ring, Math.Min(p.U(step.RadiusUnits), Math.Min(step.Ring.Width, step.Ring.Height) / 2f), t);
+            BubbleFrame(p, step.Bubble, step.TailDown, step.TailX);
+            MemoryLane.Label(p, Box.FromCenter(step.Bubble.CenterX, step.Bubble.CenterY, step.Bubble.Width * 0.88f, step.Bubble.Height * 0.72f), message, ShopBodyDesign.Maroon, share: 0.92f);
+
+            // The glove: its fingertip on the place, tapping.
+            string glove = PainterBase.DecorPrefix + OwnerPictures.RooftopHand;
+            float up = 0.5f + (0.5f * (float)Math.Sin(t * 6f)), size = p.U(MemoryLaneLook.GloveUnits) * (1f + (0.05f * up)), lift = p.U(16f) * up;
+            float left = step.HandX - (size * MemoryLaneLook.GloveTipX) + (lift * 0.5f), top = step.HandY - (size * MemoryLaneLook.GloveTipY) + lift;
+            if (p.SpriteSize(glove) is (int gw, int gh) && gw > 0)
+            {
+                p.Sprite(glove, new Box(left, top, left + size, top + (size * gh / gw)));
+            }
+
+            p.PopAlpha();
+        }
+
         private static void Ring(IPainter p, Box hole, float radius, float t)
         {
             float pulse = Spotlight.Pulse(t);
@@ -358,18 +385,24 @@ namespace Bloomlings.Playtest.Design
             p.StrokeRound(hole.Inset(-grow), radius + grow, p.U(6f), C.GardenGlow.WithAlpha(0.95f - (0.45f * pulse)));
         }
 
+        /// <summary>The parchment bubble with its tail toward the lit place.</summary>
+        private static void BubbleFrame(IPainter p, Box b, bool tailDown, float tailX)
+        {
+            float tail = p.U(Spotlight.TailUnits) * 1.3f;
+            float edge = tailDown ? b.Bottom : b.Top;
+            p.PushRotate(45f, tailX, edge);
+            Box diamond = Box.FromCenter(tailX, edge, tail, tail);
+            p.FillRound(diamond, p.U(6f), tailDown ? C.ParchmentBottom : C.ParchmentTop);
+            p.StrokeRound(diamond, p.U(6f), p.U(DesignTokens.Garden.OutlineWidth) * 0.8f, C.ParchmentLine);
+            p.PopTransform();
+            Kit.CardFrame(p, b);
+        }
+
         private static void Bubble(IPainter p, SpotlightLayout layout, GuideStep step, (string Text, bool Strong)[] lines, Func<Box, bool> tileIcon)
         {
             Box b = layout.Bubble;
             float pad = p.U(Spotlight.BubblePadUnits);
-            float tail = p.U(Spotlight.TailUnits) * 1.3f;
-            float edge = layout.TailDown ? b.Bottom : b.Top;
-            p.PushRotate(45f, layout.TailX, edge);
-            Box diamond = Box.FromCenter(layout.TailX, edge, tail, tail);
-            p.FillRound(diamond, p.U(6f), layout.TailDown ? C.ParchmentBottom : C.ParchmentTop);
-            p.StrokeRound(diamond, p.U(6f), p.U(DesignTokens.Garden.OutlineWidth) * 0.8f, C.ParchmentLine);
-            p.PopTransform();
-            Kit.CardFrame(p,b);
+            BubbleFrame(p, b, layout.TailDown, layout.TailX);
 
             // The icon at the left: the booster, or the tile that blocks the way.
             float left = b.Left + pad;

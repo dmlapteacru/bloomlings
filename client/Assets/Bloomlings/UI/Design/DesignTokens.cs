@@ -580,6 +580,44 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba HeartWeekTipShadow = Rgba.FromHex("#7C2450");
 
             /// <summary>
+            /// The profile's two plaques and the achievements' page (the owner's word of 2026-12-24): a plaque's count on its pill, the
+            /// soft brown of what is not earned yet and of "Next goals", the warm light behind a new achievement, the progress pill
+            /// (its track, line and light green fill) and the green one of a step reached.
+            /// </summary>
+            public static readonly Rgba ProfileCount = Rgba.FromHex("#F3D7A6");
+            public static readonly Rgba ProfileCountLine = Rgba.FromHex("#D9A866");
+            public static readonly Rgba ProfileSoft = Rgba.FromHex("#8A5A34");
+            public static readonly Rgba ProfileGoals = Rgba.FromHex("#A87443");
+            public static readonly Rgba ProfileGlow = Rgba.FromHex("#FFE27A");
+            public static readonly Rgba ProfileBar = Rgba.FromHex("#F1D6A4");
+            public static readonly Rgba ProfileBarLine = Rgba.FromHex("#C08A4E");
+            public static readonly Rgba ProfileBarTop = Rgba.FromHex("#B9EE6B");
+            public static readonly Rgba ProfileBarFill = Rgba.FromHex("#79CB35");
+            public static readonly Rgba ProfileDoneTop = Rgba.FromHex("#9BE83A");
+            public static readonly Rgba ProfileDone = Rgba.FromHex("#46A814");
+
+            /// <summary>
+            /// The profile's Memory Lane (the owner's choice of 2026-12-24: the white photo card): a photo's paper, its foot and edge,
+            /// the shadow under it, the next one's dashed place, the round stamp, the section icon's two little photos, and each event's
+            /// colour (the tape) with the deep one round its name and in its stamp.
+            /// </summary>
+            public static readonly Rgba MemoryPaper = Rgba.FromHex("#FFFDF8");
+            public static readonly Rgba MemoryPaperLow = Rgba.FromHex("#F4ECDD");
+            public static readonly Rgba MemoryPaperEdge = Rgba.FromHex("#D9C9AC");
+            public static readonly Rgba MemoryShadow = Rgba.FromHex("#331B0C");
+            public static readonly Rgba MemoryPlace = Rgba.FromHex("#FBE3B8");
+            public static readonly Rgba MemoryPlaceLine = Rgba.FromHex("#C08A4E");
+            public static readonly Rgba MemoryStamp = Rgba.FromHex("#FFF6DD");
+            public static readonly Rgba MemorySky = Rgba.FromHex("#8FD9FF");
+            public static readonly Rgba MemorySkyDeep = Rgba.FromHex("#4BA7F0");
+            public static readonly Rgba MemorySun = Rgba.FromHex("#FFD9A0");
+            public static readonly Rgba MemoryRose = Rgba.FromHex("#FF9EB8");
+            public static readonly Rgba MemoryRooftop = Rgba.FromHex("#F0457C");
+            public static readonly Rgba MemoryRooftopDeep = Rgba.FromHex("#8E1444");
+            public static readonly Rgba MemoryEarthDay = Rgba.FromHex("#4CB648");
+            public static readonly Rgba MemoryEarthDayDeep = Rgba.FromHex("#1C6630");
+
+            /// <summary>
             /// The Scene Album's All Scenes (the owner's mockup of 2026-12-16): a card's count on a light lime pill in a darker
             /// lime line, and the bright green line round a scene that is collected and seen.
             /// </summary>
@@ -973,6 +1011,32 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.heartweek.tip_bottom"] = HeartWeekTipBottom,
                 ["ui.heartweek.tip_line"] = HeartWeekTipLine,
                 ["ui.heartweek.tip_shadow"] = HeartWeekTipShadow,
+                ["ui.profile.count"] = ProfileCount,
+                ["ui.profile.count_line"] = ProfileCountLine,
+                ["ui.profile.soft"] = ProfileSoft,
+                ["ui.profile.goals"] = ProfileGoals,
+                ["ui.profile.glow"] = ProfileGlow,
+                ["ui.profile.bar"] = ProfileBar,
+                ["ui.profile.bar_line"] = ProfileBarLine,
+                ["ui.profile.bar_top"] = ProfileBarTop,
+                ["ui.profile.bar_fill"] = ProfileBarFill,
+                ["ui.profile.done_top"] = ProfileDoneTop,
+                ["ui.profile.done"] = ProfileDone,
+                ["ui.memory.paper"] = MemoryPaper,
+                ["ui.memory.paper_low"] = MemoryPaperLow,
+                ["ui.memory.paper_edge"] = MemoryPaperEdge,
+                ["ui.memory.shadow"] = MemoryShadow,
+                ["ui.memory.place"] = MemoryPlace,
+                ["ui.memory.place_line"] = MemoryPlaceLine,
+                ["ui.memory.stamp"] = MemoryStamp,
+                ["ui.memory.sky"] = MemorySky,
+                ["ui.memory.sky_deep"] = MemorySkyDeep,
+                ["ui.memory.sun"] = MemorySun,
+                ["ui.memory.rose"] = MemoryRose,
+                ["ui.memory.rooftop"] = MemoryRooftop,
+                ["ui.memory.rooftop_deep"] = MemoryRooftopDeep,
+                ["ui.memory.earthday"] = MemoryEarthDay,
+                ["ui.memory.earthday_deep"] = MemoryEarthDayDeep,
                 ["ui.album.pill"] = AlbumPill,
                 ["ui.album.pill_line"] = AlbumPillLine,
                 ["ui.album.done"] = AlbumDone,

@@ -156,6 +156,12 @@ namespace Bloomlings.Playtest.Design
             AvatarItem avatar = meta.Profile.Avatar;
             Kit.Avatar(p,avatarBox,avatar,profile.Frame,null,null,sceneFrame:true);
             if(profile.Badge!=null)ProfileGamePainter.Badge(p,AvatarLook.Badge(avatarBox),profile.Badge);
+            if (app.Memory.News)
+            {
+                // Something new waits on the profile's plaques: an achievement, an event's picture (the owner's word of 2026-12-24).
+                Kit.AlertBadge(p, MemoryLaneLook.AvatarAlert(avatarBox, r.Safe.Width));
+            }
+
             p.Hit(GameNavigationDesign.ProfileBounds(avatarBox),app.OpenProfile);
 
             if (mock && next.HasValue)

@@ -1,10 +1,12 @@
 using System;
-using System.Collections.Generic;
 using Bloomlings.Client.Meta.Profile;
 
 namespace Bloomlings.Client.UI.Design
 {
-    /// <summary>The profile page of the owner's mockup of 2026-12-18 (<see cref="ProfilePageLook.Page"/>).</summary>
+    /// <summary>
+    /// The player's part of the profile page after the owner's mockup of 2026-12-18 (<see cref="ProfilePageLook.Page"/>); under its card stand
+    /// the two plaques of 2026-12-24 (<see cref="MemoryLaneLook.Plaques"/>).
+    /// </summary>
     public sealed record ProfilePageRegions(
         Box Safe,
         float W,
@@ -15,12 +17,7 @@ namespace Bloomlings.Client.UI.Design
         Box Edit,
         Box Level,
         Box Id,
-        Box Joined,
-        Box Title,
-        Box Previous,
-        Box Next,
-        IReadOnlyList<Box> Tiles,
-        Box Note);
+        Box Joined);
 
     /// <summary>
     /// Edit profile as a popup over the profile page (<see cref="ProfilePageLook.Edit"/>), laid out on the popup's card as the
@@ -43,9 +40,9 @@ namespace Bloomlings.Client.UI.Design
     /// The profile page and its Edit profile popup after the owner's mockups of 2026-12-18 ("the Shop and the profile pages need
     /// redoing"), the full playtest's; Unity keeps <see cref="ProfileGameDesign"/> until it is ported. The page, on the owner's blue
     /// page with rows of sprouts: the header with back and the "Profile" sign; the player's cream card (the avatar in its frame, the
-    /// name with the green pencil, the yellow "Level N" pill, the ID and the joining month); "Achievements" in white between two
-    /// round blue arrows; the achievements three by three on cream cards (the medallion, the name, the progress pill with the
-    /// padlock or the check; the badge worn in a green rim); the page's navy note. Edit profile is a popup card over the page: the
+    /// name with the green pencil, the yellow "Level N" pill, the ID and the joining month); under it the two plaques of
+    /// <see cref="MemoryLaneLook"/> (until 2026-12-24 the achievements three by three stood here; their card's parts below now serve
+    /// their own page). Edit profile is a popup card over the page: the
     /// avatar, the name and the Level pill, the tabs (<see cref="PageTabs"/>), a cream well holding the tab's grid (four avatars,
     /// three frames or four badges to a row; the name's field) and Save. Everything in shares of the safe width W. Engine-free.
     /// </summary>
@@ -55,20 +52,19 @@ namespace Bloomlings.Client.UI.Design
         public static readonly TypeStyle LevelType = new TypeStyle("type.shop.page_level", 58, true, false, 0, 18);
         public static readonly TypeStyle InfoType = new TypeStyle("type.shop.page_info", 44, true, false, 0, 16);
         public static readonly TypeStyle TitleType = new TypeStyle("type.shop.page_title", 88, true, false, 0, 24);
-        public static readonly TypeStyle ItemType = new TypeStyle("type.shop.page_item", 42, true, false, 0, 16);
-        public static readonly TypeStyle ProgressType = new TypeStyle("type.shop.page_progress", 34, true, false, 0, 16);
+        /// <summary>An avatar's price on its tag in Edit profile.</summary>
+        public static readonly TypeStyle PriceType = new TypeStyle("type.shop.page_progress", 34, true, false, 0, 16);
         public static readonly TypeStyle NoteType = new TypeStyle("type.shop.page_note", 40, true, false, 0, 16);
         /// <summary>Edit profile's Save (or Buy for N), as big as the mockup's.</summary>
         public static readonly TypeStyle SaveType = new TypeStyle("type.shop.page_save", 76, true, false, 0, 24);
 
-        /// <summary>An achievement card's height over its width (the mockup's 1.18), and the least it may squeeze to on a short phone.</summary>
-        public const float TileAspect = 1.178f, TileAspectMin = 1.0f;
+        /// <summary>An achievement card's height over its width (the mockup's 1.18).</summary>
+        public const float TileAspect = 1.178f;
 
         /// <summary>
-        /// The page in the mockup's measures, in shares of W below the header's sign: the card 0.0505 under it and 0.3826 tall,
-        /// "Achievements" and its arrows 0.1086 under the card, the grid 0.2077 under it (three rows of 0.3099 × 0.365 cards 0.0141
-        /// apart), the note 0.0294 under the grid and 0.0774 tall. Where the screen is shorter the three gaps give first (to
-        /// about half), then the cards' height (to square), then the cards' width.
+        /// The page in the mockup's measures, in shares of W: the card 0.0505 under the header's sign and 0.3826 tall. Where the
+        /// screen is too short for the two plaques under it at their full height (<see cref="MemoryLaneLook.PlaqueShare"/>), the gap over the
+        /// card gives first, down to a half.
         /// </summary>
         public static ProfilePageRegions Page(float width, float height, Insets insets)
         {
@@ -76,30 +72,9 @@ namespace Bloomlings.Client.UI.Design
             Box safe = store.Safe;
             float w = store.W;
             float sign = store.Header.Row.Bottom - w * 0.0066f;
-            float cardGap = w * 0.0505f, cardHeight = w * 0.3826f, titleGap = w * 0.2077f, noteGap = w * 0.0294f, noteHeight = w * 0.0774f;
-            float tileWidth = w * 0.3099f, tileHeight = tileWidth * TileAspect, gap = w * 0.0141f;
-            float available = safe.Bottom - w * 0.008f - sign;
-            float deficit = cardGap + cardHeight + titleGap + tileHeight * 3f + gap * 2f + noteGap + noteHeight - available;
-            if (deficit > 0)
-            {
-                // The gaps first, down to about half.
-                float slack = cardGap * 0.5f + titleGap * 0.2f + noteGap * 0.5f, take = Math.Min(1f, deficit / slack);
-                cardGap -= cardGap * 0.5f * take; titleGap -= titleGap * 0.2f * take; noteGap -= noteGap * 0.5f * take;
-                deficit -= slack * take;
-            }
-
-            if (deficit > 0)
-            {
-                // Then the cards' height, down to square, then their width too.
-                float squeeze = Math.Min(deficit / 3f, tileHeight - tileWidth * TileAspectMin);
-                tileHeight -= squeeze;
-                deficit -= squeeze * 3f;
-                if (deficit > 0)
-                {
-                    tileHeight -= deficit / 3f;
-                    tileWidth = tileHeight / TileAspectMin;
-                }
-            }
+            float cardGap = w * 0.0505f, cardHeight = w * 0.3826f;
+            float deficit = cardGap + cardHeight + w * (0.055f + 2f * MemoryLaneLook.PlaqueShare + 0.05f + 0.03f) - (safe.Bottom - sign);
+            cardGap -= Math.Min(cardGap * 0.5f, Math.Max(0f, deficit));
 
             float top = sign + cardGap;
             Box card = new Box(safe.CenterX - w * 0.4718f, top, safe.CenterX + w * 0.4718f, top + cardHeight);
@@ -114,21 +89,7 @@ namespace Bloomlings.Client.UI.Design
             Box level = new Box(textLeft, card.Top + w * 0.136f, textLeft + w * 0.37f, card.Top + w * 0.215f);
             Box id = new Box(textLeft + w * 0.015f, card.Top + w * 0.2364f, card.Right - w * 0.04f, card.Top + w * 0.2844f);
             Box joined = new Box(textLeft + w * 0.015f, card.Top + w * 0.2833f, card.Right - w * 0.04f, card.Top + w * 0.3313f);
-            float titleY = card.Bottom + titleGap * (0.1086f / 0.2077f);
-            Box title = Box.FromCenter(safe.CenterX, titleY, w * 0.58f, w * 0.10f);
-            Box previous = Box.FromCenter(safe.CenterX - w * 0.373f, titleY, w * 0.10f, w * 0.10f);
-            Box next = Box.FromCenter(safe.CenterX + w * 0.373f, titleY, w * 0.10f, w * 0.10f);
-            float gridTop = card.Bottom + titleGap;
-            float left = safe.CenterX - (tileWidth * 3f + gap * 2f) / 2f;
-            var tiles = new List<Box>();
-            for (int i = 0; i < ReferenceProfileRegions.AchievementCount; i++)
-            {
-                float x = left + (i % 3) * (tileWidth + gap), y = gridTop + (i / 3) * (tileHeight + gap);
-                tiles.Add(new Box(x, y, x + tileWidth, y + tileHeight));
-            }
-
-            Box note = Box.FromCenter(safe.CenterX, tiles[tiles.Count - 1].Bottom + noteGap + noteHeight / 2f, w * 0.563f, noteHeight);
-            return new ProfilePageRegions(safe, w, store.Header, card, avatar, name, edit, level, id, joined, title, previous, next, tiles, note);
+            return new ProfilePageRegions(safe, w, store.Header, card, avatar, name, edit, level, id, joined);
         }
 
         /// <summary>The pencil drawn right after a name <paramref name="nameWidth"/> wide, at most at its place at the card's right (<see cref="ProfilePageRegions.Edit"/>).</summary>
@@ -151,23 +112,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The name right under the medallion.</summary>
         public static Box TileLabel(Box tile) => In(tile, 0.04f, 0.643f, 0.96f, 0.763f);
 
-        /// <summary>An achievement card's progress pill along its foot, the mark's knob at its right end.</summary>
-        public static Box TilePill(Box tile) => In(tile, 0.095f, 0.794f, 0.932f, 0.926f);
-
-        /// <summary>The padlock's knob or the check's ball over the pill's right end, its right edge the pill's.</summary>
-        public static Box TileMark(Box tile)
-        {
-            Box pill = TilePill(tile);
-            float side = Math.Min(tile.Width * 0.2227f, pill.Height * 1.5f);
-            return Box.FromCenter(pill.Right - side / 2f, pill.CenterY - pill.Height * 0.08f, side, side);
-        }
-
-        /// <summary>The count's box in the pill, left of the mark.</summary>
-        public static Box TileCount(Box tile)
-        {
-            Box pill = TilePill(tile);
-            return new Box(pill.Left + pill.Height * 0.35f, pill.Top, TileMark(tile).Left, pill.Bottom);
-        }
+        /// <summary>An achievement card's progress pill along its foot.</summary>
+        public static Box TilePill(Box tile) => Box.FromCenter(tile.CenterX, tile.Top + tile.Height * 0.86f, tile.Width * 0.787f, tile.Height * 0.116f);
 
         /// <summary>The popup's card in a share of the safe width and its height in W (the mockup's 0.936 × 1.402 drawn).</summary>
         public const float EditWidthShare = 0.936f, EditHeightShare = 1.402f;

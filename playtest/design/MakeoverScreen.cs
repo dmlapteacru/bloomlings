@@ -58,6 +58,13 @@ namespace Bloomlings.Playtest.Design
                     return;
             }
 
+            if (stage == MakeoverStage.Back && app.Memory.Flying != null)
+            {
+                // Its picture sets out for the profile over this screen: the done scene is not shown again (nor its buttons made).
+                ChestScreen(p, app, r, s, now, fading: true);
+                return;
+            }
+
             // The scene, the finale's first five seconds over it, or the chest screen fading off it after Collect.
             float t = stage == MakeoverStage.Sequence ? s.FinaleTime(now) : -1f;
             bool live = t < 0f;
@@ -538,6 +545,11 @@ namespace Bloomlings.Playtest.Design
             {
                 EventCredit? credit = s.Collect(app.Now, app.Meta.Events, app.Meta.Save.LocalPlayerId);
                 app.Sound.Play(credit == EventCredit.Credited || credit == EventCredit.Already ? SoundCue.Win : SoundCue.Refused);
+                if (credit != null)
+                {
+                    // Everything goes, and the finished scene flies into the profile over Home (the owner's word of 2026-12-24).
+                    app.Memory.Collected(s.Plan.EventId);
+                }
             } : (Action?)null);
             p.PopTransform();
             if (s.FailedAt > MakeoverSession.Never && !fading && app.Now - s.FailedAt < 3f)
@@ -1343,6 +1355,7 @@ namespace Bloomlings.Playtest.Design
                 p.Hit(Kit.Touch(p, test), () =>
                 {
                     s.Restart(app.Now);
+                    app.Memory.ForgetGuide();
                     app.Sound.Play(SoundCue.Click);
                 });
             }

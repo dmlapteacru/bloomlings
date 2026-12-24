@@ -934,3 +934,18 @@ lives.none.note,A life comes back every {0} minutes
 minigame.earthday.sketch_note,"Finish the park before|the event ends to keep it|and win amazing rewards!"
 minigame.rooftop.sketch_note,"Finish the terrace before|the event ends to keep it|and win amazing rewards!"
 minigame.rooftop.explain.magnifier,"Tap the *magnifier*|to see the terrace|as it will be"
+profile.next_goals,Next goals
+profile.done,Done!
+profile.new,NEW
+profile.more_new,+{0}
+profile.badge_hint,Tap a badge to wear it
+memories.title,Memory Lane
+memories.view,View
+memories.next_title,Next event
+memories.next_note,"Finish it to keep|its picture here"
+memories.unknown,?
+memories.date,"MMM d, yyyy"
+memories.month,MMM yyyy
+memories.guide.avatar,Your picture is saved here!
+memories.guide.plaque,Tap to open your memories!
+memories.guide.view,Tap to see your picture!

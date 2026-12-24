@@ -88,8 +88,15 @@ namespace Bloomlings.Playtest.Preview
             // The sign of Bloom's Nectar's passage comes up from under the page and goes down with the nectar, its words with it (afloat, it is checked as any page).
             string floats = PlaytestText.T("minigame.next_reward"), several = PlaytestText.T("minigame.passage.next_rewards");
             bool sinks = p.Slots.Contains("ui.minigame.nectar.passage.sign") && p.Texts.Any(t => t.Text == floats || t.Text == several);
+            // The achievements' page and Memory Lane scroll on under the screen's bottom, their cards' words with them.
+            bool lists = p.Slots.Contains("ui.achievement") || p.Slots.Contains("ui.memory.card");
             foreach ((Box box, string text) in p.Texts)
             {
+                if (lists && box.Bottom > safe.Bottom && box.Left >= safe.Left && box.Right <= safe.Right)
+                {
+                    continue;
+                }
+
                 if (sinks && box.Bottom > safe.Bottom && box.Left >= safe.Left && box.Right <= safe.Right)
                 {
                     continue;

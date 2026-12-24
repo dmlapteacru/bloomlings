@@ -57,7 +57,7 @@ bool earthDayMotion = false;
 bool passMotion = false;
 (string Folder, bool End)? shopAnimations = null;
 (string Folder, float Seconds)? clearDrafts = null;
-string? memoryLab = null, memoryFilm = null;
+bool memoryMotion = false, memoryLoading = false;
 string? bubblesMotion = null;
 bool barsMotion = false;
 bool gardenMotion = false;
@@ -370,15 +370,15 @@ for (int i = 0; i < args.Length; i++)
 
         return 0;
     }
-    else if (args[i] == "--memory-lab" && i + 1 < args.Length)
+    else if (args[i] == "--memory-loading")
     {
-        // --memory-lab <out dir>: the draft of the profile's event memories (MemoryLab), its frames alone, quickly
-        memoryLab = Path.GetFullPath(args[++i]);
+        // --memory-loading: only the check that an event's picture reaches the profile on a slow phone without holding the page (it runs with every board too)
+        memoryLoading = true;
     }
-    else if (args[i] == "--memory-film" && i + 1 < args.Length)
+    else if (args[i] == "--memory-motion")
     {
-        // --memory-film <out dir>: the same draft's film, 30 frames a second (BLOOMLINGS_FRAME_EVERY to skip)
-        memoryFilm = Path.GetFullPath(args[++i]);
+        // --memory-motion: an event's picture from Collect into the profile, its guide and photo card, 30 frames a second (BLOOMLINGS_FRAME_EVERY / FROM / UNTIL to share the work)
+        memoryMotion = true;
     }
     else if (args[i] == "--clear-drafts" && i + 1 < args.Length)
     {
@@ -840,15 +840,20 @@ if (rooftopMotion)
     return 0;
 }
 
-if (memoryFilm != null)
+if (memoryLoading)
 {
-    Fixtures.MemoryFilm(content, memoryFilm);
-    return 0;
+    string[] held = MemoryLoadingCheck.Run(content).ToArray();
+    foreach (string line in held)
+    {
+        Console.WriteLine("FAIL " + line);
+    }
+
+    return held.Length > 0 ? 1 : 0;
 }
 
-if (memoryLab != null)
+if (memoryMotion)
 {
-    Fixtures.MemoryLabSheets(content, memoryLab);
+    Fixtures.MemoryMotionVideo(content, Path.Combine(outDir, "memory-motion"));
     return 0;
 }
 
@@ -927,7 +932,7 @@ if (perf)
 var usedSlots = new HashSet<string>(StringComparer.Ordinal);
 var problems = new List<string>();
 var sheetImages = new List<(int Number, string Title, SKImage Image)>();
-foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.WinLookFrames(root)).Concat(Fixtures.LoadingScreens(content)).Concat(Fixtures.Bubbles(content)).Concat(ClearDraftsFilm.Frames()).Concat(Fixtures.Memories(content)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
+foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.WinLookFrames(root)).Concat(Fixtures.LoadingScreens(content)).Concat(Fixtures.Bubbles(content)).Concat(ClearDraftsFilm.Frames()).Concat(Fixtures.MemoryLaneFrames(content)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
 {
     if (only != null && !only.Contains(frame.Number))
     {
@@ -986,6 +991,7 @@ problems.AddRange(LoadingChecks.Run(content));
 problems.AddRange(NavigationLoadingChecks.Run(content));
 problems.AddRange(WinLoadingCheck.Run(root));
 problems.AddRange(LoadingScreenCheck.Run(root));
+problems.AddRange(MemoryLoadingCheck.Run(content));
 Console.WriteLine($"slots used by the playtest screens: {usedSlots.Count} of {AssetSlots.All.Count}");
 if (only == null)
 {
