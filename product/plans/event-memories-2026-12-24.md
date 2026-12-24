@@ -64,7 +64,8 @@ f54bb0ae6. Preview: frames 860–876, `--memory-motion`.
 
 ## Open, for the owner
 
-- **Achievements nobody can earn on today's levels**, pale with the padlock and never a next goal: Daily Bloom (the challenge is off),
+- **Achievements nobody can earn on today's levels** stay on the page until the owner reviews them (his word of 2026-12-24: "leave them
+  so I do not forget"; the list with each one's reason is `product/OPEN_QUESTIONS.md`, № 21), pale with the padlock and never a next goal: Daily Bloom (the challenge is off),
   Deep Roots (no layers), Spring Keeper (no fountains), the four hero pictures, Forest Friend, Sweet Life, Sea Stories, Space Garden, and
   the level lines from 500 up. Chain Reaction needs a new rule: 219 of 250 saved solutions would earn it by the old one.
 - **Last steps that wait for more levels** (the most L1–L250 allow): Natural Talent 240 of 250, Tough Bloom 29 of 50, Lotus Mind 21 of
