@@ -16,6 +16,7 @@ using Bloomlings.Client.Meta.MiniGames;
 // look of BoardCubeLook.Variants; BoardCubeSheet.cs)
 // [--channel-shutters <out dir>] (only the look mock of the water channel and the wooden shutters; ChannelShutterMock.cs)
 // [--repair <out dir>] (only the look mock of Twig's repair of the fifth place; RepairMock.cs)
+// [--bud <out dir>] (only the look mock of Bloom's closed bud; BudMock.cs)
 // [--board-after <published dir> <out dir> <level>...] (only those levels in the game's cube look, after-*.png)
 // [--board-compare <published dir> <level> <out dir> <ref close-up> <its cell px> <ref screen> <x,y,w,h>] (E, E2, reference)
 using System;
@@ -81,6 +82,7 @@ bool roundsPreview = false;
 (string Levels, string Out)? islandStills = null;
 string? channelShutters = null;
 string? repair = null;
+string? bud = null;
 (string Rounds, string Out, int Level, string Tag)? linkStills = null;
 (int Level, float Seconds, string Out, string? Style)? clearVideo = null;
 (string Rounds, int Level, string Out)? boardCubes = null;
@@ -231,6 +233,11 @@ for (int i = 0; i < args.Length; i++)
     {
         // --channel-shutters <out dir>: the look mock of the water channel and the wooden shutters (ChannelShutterMock)
         channelShutters = Path.GetFullPath(args[++i]);
+    }
+    else if (args[i] == "--bud" && i + 1 < args.Length)
+    {
+        // --bud <out dir>: the look mock of Bloom's closed bud (BudMock)
+        bud = Path.GetFullPath(args[++i]);
     }
     else if (args[i] == "--repair" && i + 1 < args.Length)
     {
@@ -626,6 +633,11 @@ if (boardCubes != null)
 if (channelShutters != null)
 {
     return ChannelShutterMock.Write(root, channelShutters);
+}
+
+if (bud != null)
+{
+    return ChannelShutterMock.WriteBud(root, bud);
 }
 
 if (repair != null)

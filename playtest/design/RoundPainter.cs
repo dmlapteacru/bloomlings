@@ -84,6 +84,9 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static Func<IPainter, RoundLevelScreen, int, Box, bool>? MockPlace { get; set; }
 
+        /// <summary>Look mocks only: the shutters' lids and tags are not drawn (a mock draws its own patch over them). False in the game.</summary>
+        public static bool MockHideShutters { get; set; }
+
         /// <summary>Look mocks only: drawn over the pod places (their plate boxes), under the columns. Null in the game.</summary>
         public static Action<IPainter, RoundLevelScreen, IReadOnlyList<Box>>? MockOverPlaces { get; set; }
 
@@ -443,7 +446,7 @@ namespace Bloomlings.Playtest.Design
                 // A shutter's crate lid after the cubes of its bottom row, so the nearer rows stand in front of its edge (FR-070).
                 foreach (ShutterLook lid in cache.Shutters)
                 {
-                    if (lid.BottomRow == y && a.ShutterShown(lid.Index))
+                    if (lid.BottomRow == y && !MockHideShutters && a.ShutterShown(lid.Index))
                     {
                         Kit.ShutterLid(p, lid, ShutterLook.OpenShare(a.ShutterOpenSince(lid.Index)));
                     }
@@ -531,7 +534,7 @@ namespace Bloomlings.Playtest.Design
             // The shutters' tags, sparks and opening bits over the cubes and the lids (FR-070; the owner's look B).
             foreach (ShutterLook lid in cache.Shutters)
             {
-                if (a.ShutterShown(lid.Index))
+                if (!MockHideShutters && a.ShutterShown(lid.Index))
                 {
                     long counted = a.ShutterCountedAt(lid.Index);
                     float sinceCount = counted == RoundAnimator.Before ? -1f : (a.Now - counted) / 1_000_000f;
