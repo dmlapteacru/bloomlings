@@ -206,6 +206,12 @@ namespace Bloomlings.Playtest.Check
                 return "not settled at the end (walkers " + play.Animator.Walkers.Count + ", Auto " + play.Auto + ")";
             }
 
+            if (play.LatchesOpened != level.Latches.Count)
+            {
+                // The achievements count a past win's latches as opened (RoundLevelFacts).
+                return "won with " + play.LatchesOpened + " of " + level.Latches.Count + " latches opened";
+            }
+
             for (int cell = 0; cell < level.CellCount; cell++)
             {
                 if (level.Prepare().Board[cell] >= 0 && play.Animator.ClearedAt(cell) < 0)

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Meta.Profile;
 using Bloomlings.Client.Services.Feedback;
@@ -36,20 +35,8 @@ namespace Bloomlings.Playtest.Design
             _app = app;
         }
 
-        /// <summary>
-        /// Writes what this has put into the save. A write that fails (a full disk) never stops the game: it stays in memory and goes with
-        /// the next save, and what was collected is found again from the chest's grant.
-        /// </summary>
-        private void Persist()
-        {
-            try
-            {
-                _app.Meta.Persist();
-            }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidDataException)
-            {
-            }
-        }
+        /// <summary>Writes what this has put into the save; where that fails, what was collected is found again from the chest's grant.</summary>
+        private void Persist() => _app.Meta.TryPersist();
 
         // ---- What is new ----
 

@@ -10,6 +10,7 @@ using Bloomlings.Client.Gameplay.Slots;
 using Bloomlings.Client.Gameplay.Themes;
 using Bloomlings.Client.Gameplay.Tray;
 using Bloomlings.Client.Meta.Clearing;
+using Bloomlings.Client.Meta.Profile;
 using Bloomlings.Client.Meta.Wardrobe;
 using Bloomlings.Client.Services.Ads;
 using Bloomlings.Client.Services.Analytics;
@@ -702,6 +703,14 @@ namespace Bloomlings.Client.Gameplay.Rounds
             RoundLevelCore core = _core!;
             RoundAttempt attempt = _attempt!;
             GameFlow? flow = Flow;
+            PlayerSave? save = Service<PlayerSave>();
+            if (save != null && attempt.LevelNumber == save.Progression.CurrentLevel)
+            {
+                // Before the progress saves the win, so both go into one write.
+                RoundPlay play = core.Play;
+                RoundAchievements.Record(save, RoundWinFacts.Of(attempt.LevelNumber, core.Round, play.LatchesOpened, play.BoostersUsed, core.DemoBoosterUses, play.PeakPlaces));
+            }
+
             if (flow != null && flow.OnLevelWon(attempt.LevelNumber, LeaderboardClient.CommandLogHash(core.Inputs)) && Economy != null)
             {
                 _reward = Economy.GrantLevelReward(attempt.LevelNumber, core.Difficulty, core.BoostersPaid);

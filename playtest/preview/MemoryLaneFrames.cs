@@ -25,7 +25,14 @@ namespace Bloomlings.Playtest.Preview
             DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
             CloseAll(app);
             app.Meta.Save.LocalPlayerId = MemoryPlayer;
-            // Some way into the achievements: what was reached before counts as seen.
+            // Some way into the achievements, the same whatever the levels hold: the past wins' facts are read, then these stand in their
+            // place; what was reached before counts as seen.
+            app.Meta.PastWins.Tick(wait: true);
+            foreach (string group in app.Meta.Save.Stats.Groups.Keys.Where(k => k.StartsWith(Achievements.FactPrefix, StringComparison.Ordinal) && k != AchievementNews.SeenGroup).ToList())
+            {
+                app.Meta.Save.Stats.Groups.Remove(group);
+            }
+
             SetFacts(app, ("tough_bloom", 7), ("breathing_room", 4), ("better_together", 8), ("key_keeper", 3), ("chain_reaction", 3));
             AchievementNews.MarkSeen(app.Meta.Save);
             app.Memory.Refresh();

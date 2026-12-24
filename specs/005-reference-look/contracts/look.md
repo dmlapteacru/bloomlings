@@ -2051,11 +2051,13 @@ kit's `MemoryLaneLook`, `MemoryCatalog` and `UiRaster.PhotoShadow`, the playtest
   achievements 53.5 % of the height, their parts smaller only under 0.47 W. The whole plaque is the tap.
 - **New achievements**: up to three medals in a warm breathing light under the album's red ribbon, a green "Done!"; more are counted in
   a red "+N" on the third. **Next goals**: 0.88 of the size, 62 % opaque, soft brown names in one size, the light pill filled.
-- **After a visit** to their page the seen ones shrink and the goals pop in, one place after another over 1.0 s, never all empty.
+- **After a visit** to their page the seen ones (and the goals beside them) shrink and the next goals pop in, one place after another
+  over 1.0 s, never all empty.
 - **Achievements' page**: the count and its bar on a slab, cards three to a row; earned in full color with the green check, others at
-  45 % with the padlock; new ones first, with their ribbon and "Done!" for this visit; the worn one in the green rim.
+  45 % with the padlock; new ones first, with their ribbon and "Done!" for this visit; the worn one in the green rim. Scrolled, the cards go under the
+  slab; what a tap says stands in the note's place at the bottom, never over the badge.
 - **Memory Lane**: cards 0.54 W tall, the photo at the left (0.342 W, tilted -4° or 3°, a strip of tape once it was opened), the name in
-  the event's color in one size (a long one on two lines), the day, the green View; last the next event's card with a dashed place.
+  the event's color in one size (a long one on two lines), the day, the green View (a tap on the card opens it too); last the next event's card with a dashed place.
 - **Photo card**: white paper, rim 0.042 W, foot 0.185 W with the name, the day and a round stamp with the year; the red close over its
   top right corner; behind it its own blurred picture at 62 %. It grows out of its card in 0.52 s with its cut (`Growing`), the close pops
   in at 0.60 s, a shine crosses at 0.75 s; closing takes 0.46 s back into the card.
@@ -2064,3 +2066,5 @@ kit's `MemoryLaneLook`, `MemoryCatalog` and `UiRaster.PhotoShadow`, the playtest
   avatar (sparkles behind it), there at 2.85 s: a ring, sparkles, the "!" at 3.0 s. A tap sends it off at once.
 - **The guide**, once in a life after the first event: the spotlight with the owner's glove on the avatar, then Memory Lane's plaque
   (after 1.35 s of the page), then View with the whole first card lit (after 0.95 s, the rest only 62 % dark). Only the lit place taps.
+  At View the dark gives way to the growing photo, the page never flashing up between. On a short phone the glove points from beside the
+  new photo, never over it.

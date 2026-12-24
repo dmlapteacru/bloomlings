@@ -503,7 +503,7 @@ namespace Bloomlings.Playtest.Design
             _serverEconomy = serverEconomy == null ? null : new ServerEconomy(serverEconomy, OnlineRoutines.Run, activateServerEconomy);
             _album = album;
             _albumLevels = AlbumService.PictureLevels(album ?? PlaytestMeta.AlbumCatalog, album == null ? rounds : null);
-            Meta = new PlaytestMeta(dataFolder, new SystemClock(), _serverEconomy, _albumLevels, album);
+            Meta = new PlaytestMeta(dataFolder, new SystemClock(), _serverEconomy, _albumLevels, album, rounds);
             Memory = new MemoryLaneHost(this);
             Memory.Find();
             Purchase.Changed += PurchaseChanged;
@@ -2441,7 +2441,7 @@ namespace Bloomlings.Playtest.Design
         public void ResetProfile()
         {
             if (ServerClient != null) return;
-            Meta = PlaytestMeta.ResetProfile(_dataFolder, _albumLevels, _album);
+            Meta = PlaytestMeta.ResetProfile(_dataFolder, _albumLevels, _album, Rounds);
             Treasure.NewRun(LocalNow);
             Pass.NewSeason(LocalNow);
             Race.NewRace(LocalNow);
@@ -2470,6 +2470,7 @@ namespace Bloomlings.Playtest.Design
 
             IPictureWarmer? warmer = p is IPictureWarmer w && w.WarmsPictures ? w : null;
             _runtimePreparation = warmer != null;
+            Meta.PastWins.Tick(wait: warmer == null);
             if (Screen == Screen.Splash && warmer != null)
             {
                 _splashFrames++;

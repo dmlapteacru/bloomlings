@@ -21,19 +21,20 @@ f54bb0ae6. Preview: frames 860–876, `--memory-motion`.
 1. Collect: the rewards go, the finished scene stands sharp over the screen while Home is made ready under it (about a second).
 2. A soft flash makes it a white photo over Home; it hangs there for a second and flies into the avatar, which keeps the "!".
 3. The guide: the avatar ("Your picture is saved here!"), Memory Lane's plaque ("Tap to open your memories!"), View ("Tap to see your
-   picture!"). Only the lit place takes a tap; on the profile's pages the system back waits (on Home it leaves the
-   app, as always).
+   picture!"). Only the lit place takes a tap; on the profile's pages the system back waits (on Home it leaves the app, as always).
 4. The small photo grows into the photo card with the red cross at its top right. The guide is over.
 
 ## Rules
 
 1. The guide runs once in a player's life, after the first finished event, and is offered at most twice. It waits for a quiet Home (no
    loading, no win hand-out, no open card) and, left half way, starts from the avatar again. The prototype's start over in an event lets
-   it run again after the next Collect.
+   it run again after the next Collect. A player who taps the avatar before the first step goes on with the second; one who opened a
+   photo alone gets no guide.
 2. Later events: only the photo's flight, the "!" on the avatar and the plaque, and the NEW ribbon. Home is not dimmed again.
 3. A memory belongs to an event's launch: next year's launch gives a photo of its own. Start over and Watch Again add none.
-4. The Achievements plaque shows up to three new achievements, the latest first; with more, a red "+N" on the third counts the rest. A new one is an
-   achievement that reached a step (first, second, third) the player has not seen.
+4. The Achievements plaque shows up to three new achievements, the latest first; with more, a red "+N" on the third counts the rest.
+   With fewer the closest goals fill the row, never the next step of one that stands there new. A new one is an achievement that reached
+   a step (first, second, third) the player has not seen.
 5. Opening the Achievements page clears its plaque: the "!" and the new ones go. In their place stand the three unfinished achievements
    closest to their next step, pale and smaller, under "Next goals"; only ones that today's levels can move.
 6. On the page the new ones come first with their ribbon and green "Done!" for that visit. An earned medal is in full colour with the
@@ -65,4 +66,6 @@ f54bb0ae6. Preview: frames 860–876, `--memory-motion`.
 - **Achievements nobody can earn on today's levels**, pale with the padlock and never a next goal: Daily Bloom (the challenge is off),
   Deep Roots (no layers), Spring Keeper (no fountains), the four hero pictures, Forest Friend, Sweet Life, Sea Stories, Space Garden, and
   the level lines from 500 up. Chain Reaction needs a new rule: 219 of 250 saved solutions would earn it by the old one.
+- **Last steps that wait for more levels** (the most L1–L250 allow): Natural Talent 240 of 250, Tough Bloom 29 of 50, Lotus Mind 21 of
+  25, Key Keeper 85 of 100.
 - The event's video in the photo card, later; the picture's lower right corner is kept free for its button.
