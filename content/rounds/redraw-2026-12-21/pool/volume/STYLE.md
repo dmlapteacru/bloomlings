@@ -30,7 +30,8 @@ A script ends with `run('P0906', s, W, H, art=ART)`; rows of ART may carry the r
 
 ## Limits (save() prints them)
 - At most 44 x 44 with the one empty cell save() puts round the subject, so W, H at most 40 for the model.
-- 6 to 10 colours (11 only when nothing else works), each on at least 6 cells. Only palette letters: G leaf green, P pink, B blue, A amber brown, C cream, D dark slate,
+- **6 to 9 colours, never 10** (the game's levels allow no more than nine), each on at least 8 cells: plan the ramps so that parts share tones (one dark for
+  every outline, one white for every glint, the shadow of one hue as the body of another). Only palette letters: G leaf green, P pink, B blue, A amber brown, C cream, D dark slate,
   V violet, Y yellow, O orange, L lime, M dark green, R red, K light pink, N navy, S sky, E dark brown, T teal, U olive, F magenta, H lilac, X grey, W white, Z tan, J near-black.
 - Size by the list: S 620-850 cells (a grid of about 30-33), M 850-1200 (about 35-40), L 1200-1450 (up to 44 a side, may be a small scene on its own ground).
 - No background; a small ground or a little water under the subject only when it helps.
@@ -43,3 +44,6 @@ A script ends with `run('P0906', s, W, H, art=ART)`; rows of ART may carry the r
 - White next to cream barely differs: use Z or X between them.
 - A loop or ring seen face on is flat: tilt it, show its thickness inside the hole too.
 - What a thing is made of (straw, wool, wicker, stone) needs its own marks that bend with the form, and must stay visible under icing or snow.
+- The subject a third smaller than the grid, or a scene of small things: one big thing is better.
+- A fruit or vehicle cut by a strange edge (a melon slice like a sail, a squash like a pile): keep the known silhouette first, the idea second.
+`ex/good.png` shows forty finished ones: the bar for every new picture.

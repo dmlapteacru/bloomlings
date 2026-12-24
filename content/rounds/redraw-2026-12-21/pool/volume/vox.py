@@ -219,7 +219,7 @@ def save(key,rows):
     """Writes vol/<key>.json (one empty cell round the picture) and prints its counts."""
     r=trim(rows);w=len(r[0]);r=['.'*(w+2)]+['.'+q+'.' for q in r]+['.'*(w+2)];c=collections.Counter(''.join(r));c.pop('.')
     json.dump(dict(rows=r),open(f'{H}/pics/{key}.json','w'));few={k:v for k,v in c.items() if v<6}
-    print(key,f'{len(r[0])}x{len(r)} cells {sum(c.values())} colours {len(c)}',dict(c.most_common()),'| FEW '+str(few) if few else '','| TOO BIG' if len(r)>44 or len(r[0])>44 else '','| TOO MANY COLOURS' if len(c)>11 else '');return r
+    print(key,f'{len(r[0])}x{len(r)} cells {sum(c.values())} colours {len(c)}',dict(c.most_common()),'| FEW '+str(few) if few else '','| TOO BIG' if len(r)>44 or len(r[0])>44 else '','| TOO MANY COLOURS' if len(c)>9 else '');return r
 def run(key,scene,W=39,Hh=39,art=None,hi=True,**kw):
     """The end of a picture's script. `python3 P0906.py base` prints the model's cells as rows of letters (with a ruler) and writes pics/<key>-base.json;
     `hi` writes pics/<key>-hi.png, the smooth model; with neither, the finished rows (`art`, a text of rows you retouched) are saved, or the base while art is None."""
