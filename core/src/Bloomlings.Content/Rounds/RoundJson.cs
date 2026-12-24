@@ -43,7 +43,7 @@ namespace Bloomlings.Content.Rounds
 
         private static readonly Regex Date = new Regex("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", RegexOptions.CultureInvariant);
 
-        private static readonly string[] Mechanics = { "hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair" };
+        private static readonly string[] Mechanics = { "hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair", "bud" };
 
         // ---------------------------------------------------------------- round-level.v1
 
@@ -77,7 +77,7 @@ namespace Bloomlings.Content.Rounds
 
             string boardPath = JsonDoc.Join(path, "board");
             JObject board = JsonDoc.Object(JsonDoc.Required(root, path, "board"), boardPath);
-            JsonDoc.AllowOnly(board, boardPath, "w", "h", "rowsBottomFirst", "entries", "hero", "overlay", "hiddenCells", "recolor", "channel", "shutters");
+            JsonDoc.AllowOnly(board, boardPath, "w", "h", "rowsBottomFirst", "entries", "hero", "overlay", "hiddenCells", "recolor", "channel", "shutters", "buds");
             int w = JsonDoc.Int(JsonDoc.Required(board, boardPath, "w"), JsonDoc.Join(boardPath, "w"), 7, RoundLevel.MaxSide);
             int h = JsonDoc.Int(JsonDoc.Required(board, boardPath, "h"), JsonDoc.Join(boardPath, "h"), 8, RoundLevel.MaxSide);
             string rowsPath = JsonDoc.Join(boardPath, "rowsBottomFirst");
@@ -257,6 +257,36 @@ namespace Bloomlings.Content.Rounds
                 }
             }
 
+            // Bloom's closed buds (rules 17 §8, 2026-12-24): [{cells, count}]; absent means none. That the cells form a rectangle
+            // of material cells under no shutter or other bud and the counts can be reached is the validator's.
+            List<RoundBud>? buds = null;
+            JToken? budsToken = JsonDoc.Optional(board, "buds");
+            if (budsToken != null)
+            {
+                string budsPath = JsonDoc.Join(boardPath, "buds");
+                JArray budArray = JsonDoc.Array(budsToken, budsPath, minItems: 1);
+                buds = new List<RoundBud>(budArray.Count);
+                for (int i = 0; i < budArray.Count; i++)
+                {
+                    string at = JsonDoc.Index(budsPath, i);
+                    JObject bud = JsonDoc.Object(budArray[i], at);
+                    JsonDoc.AllowOnly(bud, at, "cells", "count");
+                    string cellsPath = JsonDoc.Join(at, "cells");
+                    JArray cellArray = JsonDoc.Array(JsonDoc.Required(bud, at, "cells"), cellsPath, minItems: 1);
+                    var cellList = new int[cellArray.Count];
+                    for (int k = 0; k < cellList.Length; k++)
+                    {
+                        cellList[k] = Cell(cellArray[k], JsonDoc.Index(cellsPath, k), w * h);
+                        if (k > 0 && cellList[k] <= cellList[k - 1])
+                        {
+                            throw new ContentFormatException(JsonDoc.Index(cellsPath, k), "bud cells must be sorted ascending and unique");
+                        }
+                    }
+
+                    buds.Add(new RoundBud(cellList, JsonDoc.Int(JsonDoc.Required(bud, at, "count"), JsonDoc.Join(at, "count"), min: 1)));
+                }
+            }
+
             // Twig's repair of the fifth place (rules 17 §8, 2026-12-13): {code, count}; absent means none. That the material is
             // on the board and the count reachable is the validator's.
             RoundRepair? repair = null;
@@ -390,7 +420,8 @@ namespace Bloomlings.Content.Rounds
                 latches,
                 channel,
                 shutters,
-                repair);
+                repair,
+                buds);
         }
 
         public static string WriteLevel(RoundLevel level, bool indented = true) => CanonicalJson.Write(ToJObject(level), indented);
@@ -488,6 +519,19 @@ namespace Bloomlings.Content.Rounds
                 }
 
                 board["shutters"] = shutters;
+            }
+
+            if (level.Buds.Count > 0)
+            {
+                var buds = new JArray();
+                foreach (RoundBud bud in level.Buds)
+                {
+                    var cells = new List<int>(bud.Cells);
+                    cells.Sort();
+                    buds.Add(new JObject { ["cells"] = new JArray(ToArray(cells)), ["count"] = bud.Count });
+                }
+
+                board["buds"] = buds;
             }
 
             var pods = new JArray();

@@ -139,6 +139,9 @@ namespace Bloomlings.Core.Rounds
             // Shutters (17 §8, 2026-11-05): all closed at the start (each counts at least 1), before any reach is taken.
             SyncShutters(state);
 
+            // Bloom's closed buds (17 §8, 2026-12-24): all closed at the start (each counts at least 1; reference syncBuds).
+            SyncBuds(state);
+
             // Twig's repair (17 §8): broken at the start (its count is at least 1; reference syncRepair).
             state.Broken = level.Repair != null;
             SyncRepair(state);
@@ -341,10 +344,79 @@ namespace Bloomlings.Core.Rounds
         }
 
         /// <summary>
+        /// Opens every closed bud whose count is reached (reference <c>openBuds</c>, rules 17 §8 «Bloom Закрытый бутон»,
+        /// 2026-12-24): the work done of every material together (the colour cells on the start board minus those now) is at
+        /// least its count. Called after every change of the board's colour cells (a clear, a burst), right after the shutters
+        /// it opens and before the repair, the cell reveals, latches and the channel; the buds come in increasing order, each
+        /// as a <see cref="RoundEventType.BudOpen"/> at <paramref name="at"/> when <paramref name="events"/> is given. Their
+        /// cells become targets (the cached reach is dropped). The opening clears nothing and spends no quota. Returns how
+        /// many opened.
+        /// </summary>
+        public static int OpenBuds(RoundState state, List<RoundEvent>? events, long at = 0)
+        {
+            bool[]? closed = state.BudClosed;
+            if (closed == null || state.BudsClosed == 0)
+            {
+                return 0;
+            }
+
+            int done = state.WorkDone;
+            int opened = 0;
+            IReadOnlyList<RoundBud> buds = state.Level.Buds;
+            for (int i = 0; i < buds.Count; i++)
+            {
+                if (!closed[i] || done < buds[i].Count)
+                {
+                    continue;
+                }
+
+                closed[i] = false;
+                state.BudsClosed--;
+                opened++;
+                events?.Add(RoundEvent.BudOpened(at, i));
+            }
+
+            if (opened > 0)
+            {
+                state.BoardChanged();
+            }
+
+            return opened;
+        }
+
+        /// <summary>Recomputes the buds from the board (reference <c>syncBuds</c>; a fresh state or a restored snapshot), silently.</summary>
+        public static void SyncBuds(RoundState state)
+        {
+            IReadOnlyList<RoundBud> buds = state.Level.Buds;
+            if (buds.Count == 0)
+            {
+                state.BudClosed = null;
+                state.BudsClosed = 0;
+                return;
+            }
+
+            int done = state.WorkDone;
+            var closed = new bool[buds.Count];
+            int count = 0;
+            for (int i = 0; i < buds.Count; i++)
+            {
+                closed[i] = done < buds[i].Count;
+                if (closed[i])
+                {
+                    count++;
+                }
+            }
+
+            state.BudClosed = closed;
+            state.BudsClosed = count;
+            state.BoardChanged();
+        }
+
+        /// <summary>
         /// Repairs the fifth place when its count is reached (reference <c>repairPlace</c>, rules 17 §8 «Twig Ремонт пятого
         /// места», 2026-12-13): a place is added at the right end of the row (-1; every pod keeps its place, nothing
         /// compacts) with a <see cref="RoundEventType.Repair"/> at <paramref name="at"/> naming it. Called after every board
-        /// change, right after the shutters it opens (before the cell reveals, latches and the channel). No tap and no free
+        /// change, right after the shutters and buds it opens (before the cell reveals, latches and the channel). No tap and no free
         /// place needed. Returns whether it repaired.
         /// </summary>
         public static bool RepairPlace(RoundState state, List<RoundEvent>? events, long at = 0)

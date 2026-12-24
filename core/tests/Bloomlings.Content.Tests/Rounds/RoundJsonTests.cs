@@ -600,6 +600,73 @@ namespace Bloomlings.Content.Tests.Rounds
             });
         }
 
+        // Bloom's closed bud over the G square (30, 31, 37, 38), counting 3 units of any work (the sample's P cells).
+        private const string BudsJson = "[{\"cells\": [30, 31, 37, 38], \"count\": 3}]";
+
+        [Test]
+        public void Level_WithABud_RoundTrips()
+        {
+            // 17 §8 «Bloom Закрытый бутон» (the owner, 2026-12-24; spec 006 FR-072): board.buds; mechanic "bud".
+            JObject root = JObject.Parse(LevelSample);
+            root["board"]!["buds"] = JArray.Parse(BudsJson);
+            root["mechanics"] = new JArray("bud");
+            string json = root.ToString();
+
+            RoundLevel level = RoundJson.ReadLevel(json);
+            string written = RoundJson.WriteLevel(level);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(ContractSchemas.IsValidRoundLevel(json), Is.True);
+                Assert.That(ContractSchemas.IsValidRoundLevel(written), Is.True);
+                Assert.That(level.Buds.Select(x => (string.Join(",", x.Cells), x.Count)), Is.EqualTo(new[] { ("30,31,37,38", 3) }));
+                Assert.That(level.Mechanics, Is.EqualTo(new[] { "bud" }));
+                Assert.That(RoundValidatorErrors(level), Is.Empty);
+                Assert.That(RoundJson.WriteLevel(RoundJson.ReadLevel(written)), Is.EqualTo(written));
+                Assert.That(JObject.Parse(written)["board"]!["buds"]!.ToString(Newtonsoft.Json.Formatting.None), Is.EqualTo("[{\"cells\":[30,31,37,38],\"count\":3}]"));
+                Assert.That(RoundJson.ReadLevel(LevelSample).Buds, Is.Empty);
+                Assert.That(JObject.Parse(RoundJson.WriteLevel(RoundJson.ReadLevel(LevelSample)))["board"]!["buds"], Is.Null, "absent means none");
+            });
+        }
+
+        [Test]
+        public void Level_ABudIntroduction_IsRead()
+        {
+            JObject root = JObject.Parse(LevelSample);
+            root["board"]!["buds"] = JArray.Parse(BudsJson);
+            root["mechanics"] = new JArray("bud");
+            root["introduction"] = JObject.Parse("{\"mechanic\": \"bud\", \"second\": false}");
+            string json = root.ToString();
+
+            Assert.That(ContractSchemas.IsValidRoundLevel(json), Is.True);
+            Assert.That(RoundJson.ReadLevel(json).Introduction!.Mechanic, Is.EqualTo("bud"));
+        }
+
+        [TestCase("[{\"cells\": [30, 31], \"count\": 0}]", true, TestName = "BudCountZero_IsRejectedByBoth")]
+        [TestCase("[{\"cells\": [30, 31]}]", true, TestName = "BudWithoutCount_IsRejectedByBoth")]
+        [TestCase("[{\"cells\": [30, 31], \"count\": 1, \"code\": \"P\"}]", true, TestName = "BudWithAMaterial_IsRejectedByBoth")]
+        [TestCase("[{\"cells\": [], \"count\": 1}]", true, TestName = "BudWithoutCells_IsRejectedByBoth")]
+        [TestCase("[]", true, TestName = "BudsEmpty_IsRejectedByBoth")]
+        [TestCase("[{\"cells\": [31, 30], \"count\": 1}]", false, TestName = "BudCellsUnsorted_IsRejectedByTheReader")]
+        [TestCase("[{\"cells\": [30, 999], \"count\": 1}]", false, TestName = "BudCellOffTheBoard_IsRejectedByTheReader")]
+        public void Level_BadBuds_AreRejected(string value, bool bySchema)
+        {
+            JObject root = JObject.Parse(LevelSample);
+            root["board"]!["buds"] = JToken.Parse(value);
+            root["mechanics"] = new JArray("bud");
+            string text = root.ToString();
+
+            Assert.Multiple(() =>
+            {
+                if (bySchema)
+                {
+                    Assert.That(ContractSchemas.IsValidRoundLevel(text), Is.False, "schema");
+                }
+
+                Assert.Throws<ContentFormatException>(() => RoundJson.ReadLevel(text), "reader");
+            });
+        }
+
         [Test]
         public void Proof_WithAChannelCommand_RoundTrips()
         {

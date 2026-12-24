@@ -45,15 +45,15 @@ Validation:
 | `number` | the game position (1 …) |
 | `definitionVersion` | integer ≥ 1; bumps on any change after first publish |
 | `class` | Normal, Hard, Super Hard (calendar of 17 §5) |
-| `introduction` | none, hidden, links, bridge, cells (L51/L53, no card), latch (L61/L63), canal (L101/L103), shutters (L121/L123), repair (L201/L203); plus `second: true` on the second meeting |
+| `introduction` | none, hidden, links, bridge, cells (L51/L53, no card), latch (L61/L63), canal (L101/L103), shutters (L121/L123), repair (L201/L203), bud (L251/L253); plus `second: true` on the second meeting |
 | `picture` | `{id, version}` of an approved RoundPicture |
-| `board` | `{w, h, rowsBottomFirst, entries, hero?, overlay?}`: rows with the frame ring and wall, bottom first; `entries` cell indices (one gate, bottom middle); `hero.choices[] = {cell, anchor, label}` for the Sprig bridge; `overlay = {walls: [[x, y]…], sites: [[x, y]…]}` in picture coordinates (x from the left, y from the top): a strip laid over the picture (17 §8 "Где стоит мост", 2026-10-28), its walls `#`, its sites `b`; `channel? = {spring, exits: [{cell, route, rideUs} × 2]}` (the Drop water channel, FR-069: spring and exits empty non-entry cells, each route the drawn channel from the spring to its exit, `rideUs` the ride in whole ms); `shutters? = [{cells, code, count}]` (the wooden shutters, FR-070: sorted cells of a full rectangle of material cells, the material counted, the count ≥ 1) |
+| `board` | `{w, h, rowsBottomFirst, entries, hero?, overlay?}`: rows with the frame ring and wall, bottom first; `entries` cell indices (one gate, bottom middle); `hero.choices[] = {cell, anchor, label}` for the Sprig bridge; `overlay = {walls: [[x, y]…], sites: [[x, y]…]}` in picture coordinates (x from the left, y from the top): a strip laid over the picture (17 §8 "Где стоит мост", 2026-10-28), its walls `#`, its sites `b`; `channel? = {spring, exits: [{cell, route, rideUs} × 2]}` (the Drop water channel, FR-069: spring and exits empty non-entry cells, each route the drawn channel from the spring to its exit, `rideUs` the ride in whole ms); `shutters? = [{cells, code, count}]` (the wooden shutters, FR-070: sorted cells of a full rectangle of material cells, the material counted, the count ≥ 1); `buds? = [{cells, count}]` (Bloom's closed buds, FR-072, `RoundBud`: sorted cells of a full rectangle of material cells under no shutter or other bud, the count ≥ 1 units of work of any material) |
 | `capacity` | 5 (the full row; a level with `repair` starts with four places) |
 | `pods[]` | `{code, count ≥ 1, mystery?: "depth", group?: "A".."Z…"}` |
 | `tray[]` | columns (2–6) of pod indices, top first |
 | `latches?` | latch + acorn key (17 §8, 2026-11-01): `[{column, depth, key}]`, `depth` the pods of that column before the latch (at least one behind it), `key` an empty non-entry cell `y*w+x` of the rows; index `i` is latch `i` of `latchOpen`; absent means none |
 | `repair?` | Twig's repair of the fifth place (17 §8, 2026-12-13, FR-071): `{code, count}`, the material whose work counts and the units that repair the fifth place; absent means none |
-| `mechanics` | subset of hidden, links, bridge, cells, latch, canal, shutters, repair |
+| `mechanics` | subset of hidden, links, bridge, cells, latch, canal, shutters, repair, bud |
 | `exception?` | `{rule, reason, decidedBy, decidedAt}`, e.g. L18: rule "one deciding bridge from the second introduction", reason "owner kept both winning bridges" |
 | `engine` | reference fingerprints (rules, timeline, palette, clock) |
 
@@ -67,8 +67,9 @@ Validation (all must hold; reference `rules.cjs validate` plus 17):
 - latches: each column exists and its depth is `0 ≤ depth < column length`, one latch per depth of a column; each key an empty `.` non-entry cell, all keys different; no key can never be reached (`LatchKeysBlocked`); at most `max(1, columns − 2)` columns blocked at the start;
 - channel: the spring and two exits, each an empty `.` non-entry cell of its own, never a latch key; each route from the spring to its exit by orthogonal steps without a repeat; each ride whole ms, 1 ms–10 s; the spring can be reached (`ObjectsBlocked`);
 - shutters: each a full rectangle of material cells (sorted, never an entry or a hidden cell, never under another shutter), a material code and a count ≥ 1; every count can be reached without the cells under the shutters still closed (`ObjectsBlocked`);
+- buds: each a full rectangle of material cells (sorted, never an entry or a hidden cell, never under a shutter or another bud) and a count ≥ 1; every count can be reached without the cells under the buds and shutters still closed (`ObjectsBlocked`, the flooded colour cells of every material together);
 - repair: a material code with cells on the board and a count from 1 to its cells; the count can be reached (`ObjectsBlocked`);
-- `mechanics` match the pods, hero, hidden cells, latches, channel, shutters and repair;
+- `mechanics` match the pods, hero, hidden cells, latches, channel, shutters, buds and repair;
 - `class` matches the calendar;
 - introductions follow 17 §9;
 - the board is the picture's board (`boardOf`) with the overlay laid: every strip cell on the picture's edge closes the ring cell outward, each site's anchor is its one neighbour the entry reaches while every site is a wall, sites in reading order;
@@ -91,6 +92,7 @@ Validation (all must hold; reference `rules.cjs validate` plus 17):
 | `latched[]` | per latch: closed (null without latches); a pod at or behind its column's first closed latch is no top pod; recomputed from heads and board on restore |
 | `channel` | the chosen channel exit or -1 (in the signature on a channel level); the chosen exit is an active entry; `springReached` follows from the board and the choice |
 | `shut[]` | per shutter: closed (null without shutters); its cells are no targets; recomputed from the board on restore (open when the material's start cells minus its cells now reach the count) |
+| `budClosed[]` | per bud: closed (null without buds; `budsClosed` the closed ones); its cells are no targets; recomputed from the board on restore (open when the colour cells on the start board minus those now, `workDone`, reach the count); `budLeft(i)` the count still shown, `budAt(cell)` |
 | `broken` | a repair level whose fifth place is not repaired yet; restored from the saved places (refused when they disagree with the board) |
 | `serial` | commit counter |
 
@@ -108,8 +110,9 @@ Validation (all must hold; reference `rules.cjs validate` plus 17):
 
 Transitions:
 - **commit(tap / bridge / booster, at)**: check legality, apply, reveal tops, dispatch.
-- **advance(Δµs)**: process due steps in order; a `clear` frees its cell, a `return` ends its job, a `release` empties
-  the group's slots; dispatch after each moment.
+- **advance(Δµs)**: process due steps in order; a `clear` frees its cell, then at its time the shutters it opens
+  (`shutterOpen`), the buds (`budOpen`), the repair (`repair`), the cell reveals, latches and the channel's readiness; a
+  `return` ends its job, a `release` empties the group's slots; dispatch after each moment.
 - **Status** while steps are pending: Playing (shown as working). With no steps: Won, Jammed or Stuck as in research R3.
 - **Tail** (Auto) when every column is empty and no bridge is left to choose. It is a flag for presentation only.
 
@@ -127,7 +130,7 @@ Invariants, checked after every transition:
 | `extraSlot` | Playing, not used yet | capacity becomes 6 at once; the new slot is last |
 | `return(pod)` | the pod is in a slot with remaining > 0 and no courier in flight; for a link, both members satisfy this | the pod goes to the top of its original column with its remaining count; its slot frees; its pending check step is dropped |
 | `shuffle` | Playing, a column has 2+ pods | the column pods reorder (seeded); links stay paired at equal depth in different columns; hidden stay hidden; the patient solver must find a win, else no change |
-| `bloomBurst(code)` | the code is revealed and still has cells | every unreserved cell of the code clears; the code's pods lose that many remaining (slots by age, then columns from the top); pods at 0 release normally |
+| `bloomBurst(code)` | the code is revealed and still has cells outside closed shutters and buds | every unreserved cell of the code not under a closed shutter or bud clears (then the shutters, buds and repair it reached open, before its cell reveals); the code's pods lose that many remaining (slots by age, then columns from the top); pods at 0 release normally |
 
 Each is recorded with its µs time and replays deterministically. None is used in a proof.
 

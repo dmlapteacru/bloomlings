@@ -547,6 +547,11 @@ contract, which the C# port follows:
 - *Boosters* (C# only): none opens a bud; Bloom Burst leaves the cells under a closed bud, but the cells it clears count,
   so a bud may open right after the burst, after its shutters, before its repair and cell reveals.
 - *Tests*: `test/bud.test.mjs` on the hand-made levels of `perf/toys.mjs` (also played by `perf/verify.mjs --fixtures`).
+- *C#* (2026-12-24, spec 006 FR-072): `RoundBud` / `RoundLevel.Buds`, `RoundState.BudClosed` / `BudsClosed` / `WorkDone` /
+  `BudLeft` / `BudAt`, `RoundRules.OpenBuds` after the shutters and before the repair in the clear and in Bloom Burst
+  (`SyncBuds` at create and on restore), the event line `budOpen bud=<i>`, `RoundLevelValidator` (`Bud`, `BudCountUnreachable`
+  in `ObjectsBlocked`, introduction 251/253), `RoundJson` (`board.buds`). The reference fixture's `buds` (the six toys of
+  `perf/toys.mjs budCases` and L5, L13, L28 given a bud by a fixed rule) are replayed by `RoundBudTests`; the look comes later.
 
 **Channel and shutters in the builder** (2026-11-05; `lib.mjs` `SUPPORTED` lists `canal` and `shutters`; generator
 revision `wave.mjs` `GEN` 2026-11-05). Both are placed once per job in `tune.mjs` `tuneJob`, before the queue is tuned,

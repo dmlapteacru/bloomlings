@@ -819,6 +819,26 @@ namespace Bloomlings.Client.Tests
             Assert.That(RoundIntroCards.ToShow(new RoundIntroduction("hidden", true), seen.Contains)!.Kind, Is.EqualTo(RoundIntroKind.Reminder));
         }
 
+        /// <summary>
+        /// Every mechanic the validator lets a level introduce (17 §9) has its two cards, but hidden cells, which have none
+        /// by the owner's word of 2026-11-01, and a mechanic whose card comes with its look (FR-045): Bloom's bud (FR-072)
+        /// until its look is built. A new introduction without a card fails here instead of playing with no popup unnoticed.
+        /// </summary>
+        [Test]
+        public void EveryIntroducedMechanic_HasItsCards_OrIsKnownToHaveNone()
+        {
+            var noCard = new[] { "cells" };
+            var cardWithTheLook = new[] { "bud" };
+            foreach (var (mechanic, _, _) in RoundLevelValidator.IntroductionTable)
+            {
+                bool none = noCard.Contains(mechanic) || cardWithTheLook.Contains(mechanic);
+                foreach (bool second in new[] { false, true })
+                    Assert.That(RoundIntroCards.For(mechanic, second) == null, Is.EqualTo(none), mechanic + (second ? " reminder" : " explanation"));
+                Assert.That(RoundIntroCards.Mechanics.Contains(mechanic), Is.EqualTo(!none), mechanic);
+            }
+            Assert.That(RoundIntroCards.Mechanics.All(m => RoundLevelValidator.IntroductionTable.Any(t => t.Mechanic == m)), Is.True, "every card's mechanic is introduced");
+        }
+
         [Test]
         public void EveryIntroductionString_IsInTheEnglishTable()
         {

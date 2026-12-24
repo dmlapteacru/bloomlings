@@ -62,7 +62,7 @@ namespace Bloomlings.Client.Meta.Stats
 
         public int Pods { get; set; }
 
-        /// <summary>The level's mechanics joined by '+' (hidden, links, bridge, cells, latch, canal, shutters, repair), or empty.</summary>
+        /// <summary>The level's mechanics joined by '+' (hidden, links, bridge, cells, latch, canal, shutters, repair, bud), or empty.</summary>
         public string Mechanics { get; set; } = string.Empty;
 
         /// <summary>Which attempt at this level of this set it is (1 the first; every earlier attempt counts, whatever its end).</summary>

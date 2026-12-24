@@ -42,6 +42,11 @@ namespace Bloomlings.Core.Rounds
     /// cells of the repair's material are work done, so the burst may repair it (right after its shutter openings, before
     /// its cell reveals). Extra Slot on a level whose fifth place is still broken adds its place at the right end of the
     /// four (five places, the broken one still drawn after them); the repair then adds the sixth.
+    ///
+    /// Bloom's closed bud (rules 17 §8, 2026-12-24; spec 006 FR-072): no booster opens a bud. Bloom Burst leaves the cells
+    /// under a closed bud (they are no work yet; the material's pods keep that many unsent), but every cell it clears is work
+    /// done of its material, so a bud may open right after the burst (after its shutter openings, before its repair and cell
+    /// reveals). Return, Shuffle and Extra Slot change no colour cell, so they open none.
     /// </summary>
     public static class RoundBoosters
     {
@@ -302,7 +307,7 @@ namespace Bloomlings.Core.Rounds
             int[] reserved = t.ReservedArray;
             for (int c = 0; c < s.Board.Length; c++)
             {
-                if (s.Board[c] == material && reserved[c] < 0 && !s.ShutAt(c))
+                if (s.Board[c] == material && reserved[c] < 0 && !s.ShutAt(c) && !s.BudAt(c))
                 {
                     return RoundRefusal.None;
                 }
@@ -341,8 +346,8 @@ namespace Bloomlings.Core.Rounds
             var cells = new List<int>();
             for (int c = 0; c < s.Board.Length; c++)
             {
-                // A cell under a closed shutter is no work yet (17 §8, 2026-11-05): the burst leaves it.
-                if (s.Board[c] == material && reserved[c] < 0 && !s.ShutAt(c))
+                // A cell under a closed shutter or a closed bud is no work yet (17 §8): the burst leaves it.
+                if (s.Board[c] == material && reserved[c] < 0 && !s.ShutAt(c) && !s.BudAt(c))
                 {
                     cells.Add(c);
                 }
@@ -366,6 +371,9 @@ namespace Bloomlings.Core.Rounds
 
             // Shutters (17 §8): the burst's cells are work done; a shutter whose count it reached opens first.
             RoundRules.OpenShutters(s, t.EventLog, t.Now);
+
+            // Bloom's closed buds (17 §8): the burst's cells are work done of any material; a bud whose count it reached opens next.
+            RoundRules.OpenBuds(s, t.EventLog, t.Now);
 
             // Twig's repair (17 §8): the burst's cells of its material count; the fifth place it reached comes next.
             RoundRules.RepairPlace(s, t.EventLog, t.Now);

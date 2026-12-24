@@ -377,6 +377,10 @@ namespace Bloomlings.Core.Rounds
                         // Shutters (17 §8): the ones whose count this clear reached open at its time, before its reveals.
                         RoundRules.OpenShutters(s, _events, Now);
 
+                        // Bloom's closed buds (17 §8): the ones whose count this clear reached open at its time, after the
+                        // shutters and before the repair.
+                        RoundRules.OpenBuds(s, _events, Now);
+
                         // Twig's repair (17 §8): the fifth place this clear's count reached, at its time, before its reveals.
                         RoundRules.RepairPlace(s, _events, Now);
 
@@ -869,6 +873,9 @@ namespace Bloomlings.Core.Rounds
 
             // Shutters (17 §8): recomputed from the board (reference syncShutters), before the cells and latches.
             RoundRules.SyncShutters(fresh);
+
+            // Bloom's closed buds (17 §8): recomputed from the board (reference syncBuds), after the shutters.
+            RoundRules.SyncBuds(fresh);
             RoundRules.SyncCells(fresh);
 
             // Latch + key (17 §8): recomputed from heads and board (reference syncLatches); a latch the snapshot had open
@@ -985,7 +992,7 @@ namespace Bloomlings.Core.Rounds
 
         public int Bridge { get; }
 
-        /// <summary>The chosen channel exit or -1 (17 §8, 2026-11-05); the shutters and the spring are recomputed on restore.</summary>
+        /// <summary>The chosen channel exit or -1 (17 §8, 2026-11-05); the shutters, the buds and the spring are recomputed on restore.</summary>
         public int Channel { get; }
 
         public RoundStatus Status { get; }

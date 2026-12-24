@@ -1,6 +1,6 @@
 // Small hand-made levels with Bloom's closed bud (17 §8 «Bloom Закрытый бутон», the owner, 2026-12-24; README «Bud»),
-// shared by test/bud.test.mjs, test/perf.test.mjs and verify.mjs --fixtures: the fast twin must play them exactly as the
-// reference until the C# conformance fixture carries bud cases of its own.
+// shared by test/bud.test.mjs, test/perf.test.mjs and verify.mjs --fixtures (the fast twin must play them exactly as the
+// reference), and by the C# conformance fixture's bud cases (core/tests/.../Fixtures/export-reference.cjs, RoundBudTests).
 //
 // The board (picture rows top first): R on top, B under it, then a G rectangle (2×5) between two A columns at the bottom,
 // by the open ring round the picture that the entry opens onto. The G rectangle touches that ring, so without a bud its
