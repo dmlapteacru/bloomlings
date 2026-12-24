@@ -1,0 +1,16 @@
+"""P0900: a big pink and blue eraser rubs the snow off a hill: grass and one red flower come out behind it."""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from vox import *
+s=Scene(yaw=-24,pitch=24)
+bound=lambda P:np.where(P[:,0]>-.2+.5*np.sin(P[:,2]*1.3),0,-1)
+gr=Mat('MGL',share=(.25,.6,.15),line='M');snow=Mat('SW',share=(.35,.65),line='N',pattern=bound,subs=[gr])
+s.add(at(ell(6,1.7,4.2),0,-2,0),snow)
+two=lambda P:np.where(local(1.0,2.6,0,rz=38)(P)[:,0]>.6,0,-1)
+bl=Mat('NBS',share=(.35,.5,.15),line='N')
+er=Mat('RPK',share=(.35,.5,.15),line='N',pattern=two,subs=[bl])
+s.add(at(box(4.2,1.7,1.9,.35),1.0,2.6,0,rz=38),er)
+red=Mat('RP',share=(.7,.3),line='M');yl=Mat('Y',line='A')
+for i in range(6): a=math.radians(60*i);s.add(at(ell(.95,.75,.4),4.3+1.15*math.cos(a),.6+1.15*math.sin(a),3.0,rz=60*i),red)
+s.add(at(ball(.65),4.3,.6,3.2),yl);s.add(cap((4.3,-.6,2.9),(4.2,-2.2,2.8),.35),Mat('M'))
+for x,y,r in((-4.6,-.2,1.5),(-4.6,1.7,1.05)): s.add(at(ball(r),x,y,1.6),Mat('SW',share=(.35,.65),line='N'))
+if __name__=='__main__': run('P0900',s,40,38)
