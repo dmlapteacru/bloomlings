@@ -121,6 +121,20 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void ALevelRedrawnByNewContent_StillGivesOnePicture()
+        {
+            PlayerSave save = NewSave(9);
+            RoundAchievements.Record(save, Win(9));
+            RoundAchievements.Record(save, Win(10));
+            RoundAchievements.Record(save, Win(10, picture: "P0310"));
+            Assert.That(Value(save, "picture_explorer"), Is.EqualTo(2), "a tester went back and won the redrawn L10");
+
+            PlayerSave other = NewSave(10);
+            foreach (int n in new[] { 9, 10 }) RoundAchievements.Record(other, Win(n, picture: "P04" + n.ToString("00")));
+            Assert.That(Value(SaveMerge.Merge(save, other), "picture_explorer"), Is.EqualTo(2), "another phone won the same two levels in other pictures");
+        }
+
+        [Test]
         public void TwoSavesMerged_CountEveryLevelOnce()
         {
             PlayerSave local = NewSave(12);
@@ -169,6 +183,54 @@ namespace Bloomlings.Client.Tests
             Assert.That(facts, Is.EqualTo(new RoundWinFacts(12, RoundClass.Normal, "P0003", false, 0, 1, true, 1)), "one of the two boosters was a demo's");
         }
 
+        [Test]
+        public void ThePeakOfPlaces_HoldsWithBoosters_LinksAndTheRepair()
+        {
+            // Random play with boosters on levels with links, latches and the broken fifth place: the peak must equal the one
+            // counted from the rules' own events.
+            RoundContentSet levels = RoundContentLoader.ReadFolder(RoundContentLoader.RepositoryPublishedFolder);
+            var random = new Random(5);
+            var used = new HashSet<RoundInputType>();
+            bool repaired = false;
+            foreach (int n in new[] { 70, 201, 203, 201, 203, 70 })
+            {
+                RoundLevel level = levels.GetLevel(n);
+                var play = new RoundPlay(level);
+                int taken = 0;
+                int peak = 0;
+                void Count(IReadOnlyList<RoundEvent> events)
+                {
+                    foreach (RoundEvent e in events)
+                    {
+                        taken += e.Type == RoundEventType.Commit ? 1 : e.Type == RoundEventType.Complete || e.Type == RoundEventType.Recall ? -1 : 0;
+                        peak = Math.Max(peak, taken);
+                    }
+
+                    Assert.That(taken, Is.EqualTo(play.Timeline.State.Slots.Count(p => p >= 0)));
+                }
+
+                for (int step = 0; step < 400 && (play.Status == RoundStatus.Playing || play.Timeline.Pending); step++)
+                {
+                    RoundTimeline now = play.Timeline;
+                    List<RoundAction> legal = now.Legal();
+                    int returned = now.State.Slots.Where(p => p >= 0 && RoundBoosters.CanReturn(now, p) == RoundRefusal.None).DefaultIfEmpty(-1).First();
+                    if (step == 3 && RoundBoosters.CanExtraSlot(now) == RoundRefusal.None) play.Apply(RoundInput.ExtraSlot(0));
+                    else if (step % 9 == 5 && returned >= 0) play.Apply(RoundInput.Return(returned, 0));
+                    else if (step % 40 == 20 && RoundBoosters.CanShuffle(now) == RoundRefusal.None) play.Apply(RoundInput.Shuffle(0));
+                    else if (legal.Count > 0 && random.Next(3) == 0) play.Commit(legal[random.Next(legal.Count)]);
+                    else play.Advance(random.NextDouble() * 1.5, 1);
+                    Count(play.Fresh);
+                }
+
+                used.UnionWith(play.Inputs.Select(i => i.Type));
+                repaired |= level.Repair != null && !play.Timeline.State.Broken;
+                Assert.That(play.PeakPlaces, Is.EqualTo(peak), "L" + n);
+            }
+
+            Assert.That(used, Is.SupersetOf(new[] { RoundInputType.Tap, RoundInputType.ExtraSlot, RoundInputType.Return, RoundInputType.Shuffle }));
+            Assert.That(repaired, Is.True, "a fifth place was repaired on the way");
+        }
+
         // ---- The wins made before they were recorded ----
 
         [Test]
@@ -181,6 +243,18 @@ namespace Bloomlings.Client.Tests
             Assert.That(past.Tick(wait: true), Is.True);
             Assert.That(Values(save), Is.EqualTo("tough_bloom=4 lotus_mind=2 key_keeper=4 better_together=15 picture_explorer=30"));
             Assert.That((saved, RoundAchievements.Filled(save), past.Reading), Is.EqualTo((1, 30, false)));
+        }
+
+        [Test]
+        public void ARetiredLevelsWin_KeepsItsOwnFacts_AndIsNotCountedAgain()
+        {
+            // L1 to L20 won in the retired catalog: their pictures in the Collection, two of them Hard.
+            PlayerSave save = NewSave(30);
+            for (int n = 1; n <= 20; n++) save.Collection.Add(new CollectionEntry("old-" + n, 1, "a", n));
+            foreach (string n in new[] { "7", "14" }) save.Stats.Increment(Achievements.FactPrefix + "tough_bloom", n);
+            Assert.That(RoundAchievements.Backfill(save, RoundAchievements.Read(new Levels(250), 1, 30)), Is.True);
+            Assert.That(Values(save), Is.EqualTo("tough_bloom=3 lotus_mind=1 key_keeper=2 better_together=5 picture_explorer=30"), "thirty wins, thirty pictures; L25 and L30, the links and latches of L21 to L30");
+            Assert.That(RoundAchievements.Filled(save), Is.EqualTo(30), "and none is asked for again");
         }
 
         [Test]
@@ -280,6 +354,16 @@ namespace Bloomlings.Client.Tests
             broken.Start();
             Assert.That(broken.Tick(wait: true), Is.True);
             Assert.That(RoundAchievements.Filled(save), Is.EqualTo(12));
+        }
+
+        [Test]
+        public void APhoneThatCannotSave_StillOpensTheGame()
+        {
+            PlayerSave save = NewSave(12);
+            var past = new RoundPastWins(save, new Levels(250), () => throw new IOException("no space left"));
+            past.Start();
+            Assert.That(past.Tick(wait: true), Is.True, "the frame that writes the facts goes on");
+            Assert.That((RoundAchievements.Filled(save), past.Reading), Is.EqualTo((12, false)), "the save's next write carries them");
         }
 
         [Test]

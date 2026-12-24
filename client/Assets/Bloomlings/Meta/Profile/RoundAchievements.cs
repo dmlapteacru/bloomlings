@@ -103,16 +103,20 @@ namespace Bloomlings.Client.Meta.Profile
         /// <summary>
         /// Fills in wins made before they were recorded, from the levels' data (<paramref name="past"/>, in order): the class, the
         /// links, the latches and the picture. Never Natural Talent nor Breathing Room: nobody knows how those levels were won.
-        /// Each level is filled in once, none past the save's progress. True when it added any.
+        /// Each level is filled in once, none past the save's progress. A level in the Collection was won in the retired catalog
+        /// and <see cref="AchievementAttempt"/> wrote that win's own facts: today's level of its number adds none. True when the
+        /// mark moved.
         /// </summary>
         public static bool Backfill(PlayerSave save, IReadOnlyList<RoundLevelFacts> past)
         {
             int before = Filled(save);
             int filled = before;
+            var retired = new HashSet<int>();
+            foreach (CollectionEntry entry in save.Collection) retired.Add(entry.LevelNumber);
             foreach (RoundLevelFacts facts in past)
             {
                 if (facts.Level != filled + 1 || facts.Level > save.Progression.HighestCompletedLevel) continue;
-                RecordLevel(save, facts.Level, facts.Class, facts.Picture, facts.Linked, facts.Latches);
+                if (!retired.Contains(facts.Level)) RecordLevel(save, facts.Level, facts.Class, facts.Picture, facts.Linked, facts.Latches);
                 filled++;
             }
 

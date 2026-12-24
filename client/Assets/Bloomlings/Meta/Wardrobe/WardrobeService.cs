@@ -68,48 +68,55 @@ namespace Bloomlings.Client.Meta.Wardrobe
         /// Owned items: the listed ones in catalog order (the free ones among them), the reached achievement badges, then
         /// the generated level badges and markers by level (unknown ids, such as a removed hero outfit's, are skipped).
         /// </summary>
-        public IReadOnlyList<CosmeticItem> Owned
-        {
-            get
-            {
-                var owned = new List<CosmeticItem>();
-                foreach (CosmeticItem item in _catalog.Items)
-                {
-                    if (Owns(item))
-                    {
-                        owned.Add(item);
-                    }
-                }
+        public IReadOnlyList<CosmeticItem> Owned => ListOwned(achievements: true);
 
+        /// <param name="achievements">
+        /// Whether to list the achievement badges, which counts every achievement's facts: not for a frame of Home.
+        /// </param>
+        private List<CosmeticItem> ListOwned(bool achievements)
+        {
+            var owned = new List<CosmeticItem>();
+            foreach (CosmeticItem item in _catalog.Items)
+            {
+                if (Owns(item))
+                {
+                    owned.Add(item);
+                }
+            }
+
+            if (achievements)
+            {
                 foreach (AchievementState state in Achievements.Of(_save))
                 {
                     if (state.Tier > 0 && _catalog.TryGet(state.Def.BadgeId, out CosmeticItem? badge))
                         owned.Add(badge!);
                 }
-
-                var generated = new List<CosmeticItem>();
-                foreach (string id in _save.Cosmetics.Owned)
-                {
-                    CosmeticItem? item = CosmeticCatalog.Generated(id);
-                    if (item?.MilestoneLevel != null)
-                    {
-                        generated.Add(item);
-                    }
-                }
-
-                generated.Sort((a, b) => a.MilestoneLevel!.Value != b.MilestoneLevel!.Value
-                    ? a.MilestoneLevel.Value.CompareTo(b.MilestoneLevel.Value)
-                    : a.Kind.CompareTo(b.Kind));
-                owned.AddRange(generated);
-                return owned;
             }
+
+            var generated = new List<CosmeticItem>();
+            foreach (string id in _save.Cosmetics.Owned)
+            {
+                CosmeticItem? item = CosmeticCatalog.Generated(id);
+                if (item?.MilestoneLevel != null)
+                {
+                    generated.Add(item);
+                }
+            }
+
+            generated.Sort((a, b) => a.MilestoneLevel!.Value != b.MilestoneLevel!.Value
+                ? a.MilestoneLevel.Value.CompareTo(b.MilestoneLevel.Value)
+                : a.Kind.CompareTo(b.Kind));
+            owned.AddRange(generated);
+            return owned;
         }
 
         /// <summary>Owned items of one kind, in <see cref="Owned"/> order.</summary>
-        public IReadOnlyList<CosmeticItem> OwnedOf(CosmeticKind kind)
+        public IReadOnlyList<CosmeticItem> OwnedOf(CosmeticKind kind) => ListOwnedOf(kind, achievements: kind == CosmeticKind.Badge);
+
+        private IReadOnlyList<CosmeticItem> ListOwnedOf(CosmeticKind kind, bool achievements)
         {
             var items = new List<CosmeticItem>();
-            foreach (CosmeticItem item in Owned)
+            foreach (CosmeticItem item in ListOwned(achievements))
             {
                 if (item.Kind == kind)
                 {
@@ -213,8 +220,9 @@ namespace Bloomlings.Client.Meta.Wardrobe
                 return item;
             }
 
-            // Every player owns the free items, so the default stays the newest earned or bought one (none at first).
-            IReadOnlyList<CosmeticItem> owned = OwnedOf(kind);
+            // Every player owns the free items, so the default stays the newest earned or bought one (none at first). Home asks
+            // on every frame, so the achievement badges are not even counted.
+            IReadOnlyList<CosmeticItem> owned = ListOwnedOf(kind, achievements: false);
             for (int i = owned.Count - 1; i >= 0; i--)
             {
                 if (!owned[i].Free && !owned[i].Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix, StringComparison.Ordinal))

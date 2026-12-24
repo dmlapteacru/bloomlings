@@ -6,6 +6,7 @@ using Bloomlings.Client.App.Progression;
 using Bloomlings.Client.Art.Variants;
 using Bloomlings.Client.Gameplay.Themes;
 using Bloomlings.Client.Meta.Collection;
+using Bloomlings.Client.Meta.Profile;
 using Bloomlings.Client.Meta.Wardrobe;
 using Bloomlings.Client.Services.Config;
 using Bloomlings.Client.Services.Content;
@@ -14,6 +15,7 @@ using Bloomlings.Client.Services.Save;
 using Bloomlings.Content.Json;
 using Bloomlings.Content.Packs;
 using Bloomlings.Core.Definitions;
+using Bloomlings.Core.Rounds;
 using Bloomlings.Core.Variants;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -118,6 +120,30 @@ namespace Bloomlings.Client.Tests
             Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.daisy"));
             Assert.That(save.Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.daisy"));
             Assert.That(SaveSerializer.Read(SaveSerializer.Write(save)).Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.daisy"));
+        }
+
+        [TestCase(null)]
+        [TestCase("tough_bloom")]
+        public void TheProfileOnHome_CostsAFrameTheSame_HoweverManyLevelsAreWon(string? worn)
+        {
+            // Home asks for the frame, the badge and the marker on every frame it draws: a long player's facts must not be
+            // counted for it.
+            PlayerSave save = PlayerSave.CreateNew("p1", DateTime.UtcNow);
+            var wardrobe = new WardrobeService(save, Catalog, () => { });
+            RoundAchievements.Record(save, new RoundWinFacts(1, RoundClass.Hard, "P0001", true, 1, 0, false, 3));
+            if (worn != null) Assert.That(wardrobe.Show(CosmeticCatalog.AchievementBadgePrefix + worn), Is.True);
+            long Cost()
+            {
+                for (int i = 0; i < 3; i++) Assert.That(wardrobe.Profile.Badge?.Id, Is.EqualTo(worn == null ? null : CosmeticCatalog.AchievementBadgePrefix + worn));
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < 100; i++) _ = wardrobe.Profile;
+                return (GC.GetAllocatedBytesForCurrentThread() - before) / 100;
+            }
+
+            long first = Cost();
+            for (int n = 2; n <= 250; n++) RoundAchievements.Record(save, new RoundWinFacts(n, RoundClass.Hard, "P" + n.ToString("0000"), true, 1, 0, false, 3));
+            Assert.That(Cost(), Is.LessThanOrEqualTo(first + 512));
+            Assert.That(wardrobe.OwnedOf(CosmeticKind.Badge).Select(b => b.Id), Does.Contain("badge.achievement.better_together"), "the profile's own list still has them");
         }
 
         [Test]
