@@ -53,6 +53,13 @@ namespace Bloomlings.Playtest.Preview
             public List<int> Cells = new List<int>();
             public List<Rgba> Colors = new List<Rgba>();
             public float Seconds = 1.8f;
+
+            // The state sheet (--bud-sheet): a fixed state instead of the play's.
+            public float? ForceQ;
+            public int? ForceLeft;
+            public float ForceSince = 99f;
+            public float? ForceTime;
+            public bool FakeSparks;
         }
 
         public static int WriteBud(string root, string outDir)
@@ -91,13 +98,126 @@ namespace Bloomlings.Playtest.Preview
                 int start = BudDone(rig.S, a0.ShutterOpenedAt(0)).Done;
                 Console.WriteLine($"bud: the rules open the patch when {start} cubes of any material are done");
 
-                string only = Environment.GetEnvironmentVariable("BLOOMLINGS_MOCK_ONLY") ?? string.Empty;
+                // The owner chose A on 2026-12-24; B and C stay drawable with BLOOMLINGS_MOCK_ONLY=ABC.
+                string only = Environment.GetEnvironmentVariable("BLOOMLINGS_MOCK_ONLY") ?? "A";
                 foreach (string variant in new[] { "A", "B", "C" })
                 {
-                    if (only.Length == 0 || only.Contains(variant, StringComparison.Ordinal))
+                    if (only.Contains(variant, StringComparison.Ordinal))
                     {
                         Bud(rig, level, new BudState { Variant = variant, Start = start, Live = true, Cells = cells });
                     }
+                }
+
+                app.Dispose();
+                return 0;
+            }
+            finally
+            {
+                RoundPainter.MockOverCubes = null;
+                RoundPainter.MockHideShutters = false;
+                if (Directory.Exists(data))
+                {
+                    Directory.Delete(data, true);
+                }
+            }
+        }
+
+        /// <summary>
+        /// <c>--bud-sheet &lt;out dir&gt;</c>: the bud's look (<see cref="BudArt"/>) in fixed states, fast, for drawing it: the
+        /// level opened once, then each state drawn at 2160 px and cropped round the patch (<c>NN-name.png</c>), one phone frame of
+        /// the closed bud (<c>phone.png</c>) and all the crops on one labelled sheet (<c>sheet.png</c>). About 20 s.
+        /// </summary>
+        public static int WriteBudSheet(string root, string outDir)
+        {
+            _out = outDir;
+            Directory.CreateDirectory(outDir);
+            string folder = Path.Combine(root, "content/game/rounds/published");
+            RoundContentSet rounds = RoundContentSet.Read(path =>
+            {
+                string file = Path.Combine(folder, path);
+                return File.Exists(file) ? File.ReadAllBytes(file) : null;
+            });
+            var empty = new ContentSet(0, 0, Array.Empty<Bloomlings.Core.Definitions.LevelDefinition>(), Array.Empty<Bloomlings.Core.Definitions.BasePicture>());
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-bud-sheet-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                using var painter = new SkiaPainter(1080, 2340, new Insets(110, 63));
+                using var big = new SkiaPainter(2160, 4680, new Insets(220, 126));
+                var app = new DesignApp(data, empty, new Silence(), false, rounds: rounds);
+                app.Meta.Save.Progression.HighestCompletedLevel = 250;
+                var rig = new Rig(app, painter, big);
+                RoundLevel level = BudLevel(rounds.GetLevel(91), out List<int> cells);
+                RoundPainter.MockHideShutters = true;
+                var m = new BudState { Variant = "A", Start = 52, Live = true, Cells = cells };
+                RoundPainter.MockOverCubes = (p, s, b) => BudOver(p, s, b, m);
+                rig.Open(level);
+                m.Colors = LevelColors(rig.S);
+                rig.Run(0.6f);
+                RoundBoardLayout board = rig.Board;
+                Box area = BudArea(board, m);
+                var crop = new Box(area.Left - (board.Cell * 5f), area.Top - (board.Cell * 4f), area.Right + (board.Cell * 5f), area.Bottom + (board.Cell * 3f));
+                (string Name, float? Q, int Left, float Since, float Time, bool Sparks)[] states =
+                {
+                    ("closed", null, 52, 99f, 0f, false),
+                    ("closed-breath", null, 52, 99f, 0.65f, false),
+                    ("counting", null, 17, 0.06f, 1.3f, true),
+                    ("open-0.10", 0.10f, 0, 99f, 0f, false),
+                    ("open-0.25", 0.25f, 0, 99f, 0f, false),
+                    ("open-0.40", 0.40f, 0, 99f, 0f, false),
+                    ("open-0.55", 0.55f, 0, 99f, 0f, false),
+                    ("open-0.70", 0.70f, 0, 99f, 0f, false),
+                    ("open-0.88", 0.88f, 0, 99f, 0f, false),
+                };
+                var shots = new List<(string, SKBitmap)>();
+                for (int i = 0; i < states.Length; i++)
+                {
+                    var st = states[i];
+                    m.ForceQ = st.Q ?? -1f;
+                    m.ForceLeft = st.Left;
+                    m.ForceSince = st.Since;
+                    m.ForceTime = st.Time;
+                    m.FakeSparks = st.Sparks;
+                    if (i == 0)
+                    {
+                        painter.BeginFrame();
+                        app.Draw(painter, 0f);
+                        File.WriteAllBytes(Path.Combine(outDir, "phone.png"), painter.Png());
+                    }
+
+                    big.Now = painter.Now;
+                    big.BeginFrame();
+                    app.Draw(big, 0f);
+                    using SKImage image = big.Snapshot();
+                    var r = SKRectI.Create((int)(crop.Left * 2f), (int)(crop.Top * 2f), (int)(crop.Width * 2f), (int)(crop.Height * 2f));
+                    r.Intersect(SKRectI.Create(0, 0, image.Width, image.Height));
+                    using SKImage part = image.Subset(r);
+                    using SKData png = part.Encode(SKEncodedImageFormat.Png, 100);
+                    string name = $"{i + 1:00}-{st.Name}";
+                    File.WriteAllBytes(Path.Combine(outDir, name + ".png"), png.ToArray());
+                    shots.Add((name, SKBitmap.Decode(png)));
+                }
+
+                // One sheet: three to a row, each crop at half size under its name.
+                int cw = shots[0].Item2.Width / 2, ch = shots[0].Item2.Height / 2, label = 44, gap = 12;
+                using (var sheet = new SKBitmap((3 * cw) + (4 * gap), (3 * (ch + label)) + (4 * gap)))
+                using (var c = new SKCanvas(sheet))
+                using (var text = new SKPaint { IsAntialias = true, Color = new SKColor(255, 244, 220), TextSize = 30 })
+                {
+                    c.Clear(new SKColor(40, 34, 30));
+                    for (int i = 0; i < shots.Count; i++)
+                    {
+                        int x = gap + ((i % 3) * (cw + gap)), y = gap + ((i / 3) * (ch + label + gap));
+                        c.DrawText(shots[i].Item1, x, y + 32, text);
+                        c.DrawBitmap(shots[i].Item2, new SKRect(x, y + label, x + cw, y + label + ch));
+                    }
+
+                    using SKData data2 = SKImage.FromBitmap(sheet).Encode(SKEncodedImageFormat.Png, 100);
+                    File.WriteAllBytes(Path.Combine(outDir, "sheet.png"), data2.ToArray());
+                }
+
+                foreach ((string _, SKBitmap bmp) in shots)
+                {
+                    bmp.Dispose();
                 }
 
                 app.Dispose();
@@ -309,7 +429,7 @@ namespace Bloomlings.Playtest.Preview
         private static void BudOver(IPainter p, RoundLevelScreen s, RoundBoardLayout b, BudState m)
         {
             RoundAnimator a = s.Animator;
-            float q = BudOpen(a, m);
+            float q = m.ForceQ ?? BudOpen(a, m);
             if (q >= 1f)
             {
                 return;
@@ -318,23 +438,54 @@ namespace Bloomlings.Playtest.Preview
             SKCanvas cv = ((SkiaPainter)p).Canvas;
             Box area = BudArea(b, m);
             (int done, float since) = BudDone(s, a.Now);
+            if (m.ForceLeft.HasValue)
+            {
+                done = m.Start - m.ForceLeft.Value;
+                since = m.ForceSince;
+            }
+
             int left = Math.Max(0, m.Start - done);
             float bump = 1f + (0.18f * (float)Math.Sin(Clamp01(1f - (since / 0.25f)) * Math.PI));
-            float t = (float)p.Now;
+            float t = m.ForceTime ?? (float)p.Now;
+            if (m.Variant == "A")
+            {
+                var frame = new BudFrame { Area = area, Cell = b.Cell, RowPitch = b.RowPitch, Q = q, Left = left, Start = m.Start, Done = done, SinceCount = since, Time = t, Colors = m.Colors };
+                if (m.FakeSparks)
+                {
+                    // The sheet's sparks: four cubes from the board's lower half at four moments of their flight.
+                    int[] cells = { CellTop(s.Round, 9, 33), CellTop(s.Round, 28, 31), CellTop(s.Round, 14, 36), CellTop(s.Round, 24, 35) };
+                    float[] ks = { 0.2f, 0.4f, 0.6f, 0.8f };
+                    for (int i = 0; i < cells.Length; i++)
+                    {
+                        int mat = a.OriginalMaterial(cells[i]);
+                        frame.Sparks.Add(new BudSpark(b.CellBox(cells[i]), ks[i], mat >= 0 ? RoundLook.ColorOf(mat) : Rgba.White));
+                    }
+                }
+                else if (q < 0f)
+                {
+                    for (int c = 0; c < b.Width * b.Height; c++)
+                    {
+                        int mat = a.OriginalMaterial(c);
+                        if (mat < 0 || a.MaterialAt(c) >= 0)
+                        {
+                            continue;
+                        }
+
+                        float k = (a.Now - a.ClearedAt(c)) / 600_000f;
+                        if (k >= 0f && k <= 1f)
+                        {
+                            frame.Sparks.Add(new BudSpark(b.CellBox(c), k, RoundLook.ColorOf(mat)));
+                        }
+                    }
+                }
+
+                BudArt.Draw(p, cv, frame);
+                return;
+            }
+
             Box counter;
             switch (m.Variant)
             {
-                case "A":
-                {
-                    Leaves(cv, area, b.Cell, q);
-                    float baseY = area.Bottom - (area.Height * 0.07f);
-                    float h = area.Height * 0.9f;
-                    float w = Math.Min(area.Width * 0.9f, h * 0.78f);
-                    BigBud(cv, area.CenterX, baseY, w, h, q, t);
-                    counter = Box.FromCenter(area.CenterX, baseY - (h * 0.36f), w * 0.44f, w * 0.44f);
-                    break;
-                }
-
                 case "B":
                 {
                     Tiles(cv, area, b, q);
