@@ -297,6 +297,15 @@ namespace Bloomlings.Client.Gameplay.Board
             {
                 _budPictures ??= ProceduralSprites.Ahead();
                 _buds.Add(BudView.Create(_decor, look, layout.Grid, _budPictures));
+
+                // The cubes under it too: a material found nowhere else would first be made as it opens.
+                int sideWide = UiRaster.Quantize(Mathf.Max(2f, layout.SideBox(look.Bud.Cells[0]).Width));
+                foreach (int material in look.Materials)
+                {
+                    RoundSprites.BoardCube(material, _pixels, CubePixelsTall(), CubeLook);
+                    RoundSprites.SideFace(material, true, layout.SideTopShare, sideWide, CubePixelsTall());
+                    RoundSprites.SideFace(material, false, layout.SideTopShare, sideWide, CubePixelsTall());
+                }
             }
 
             foreach (RoundGate gate in layout.Gates)

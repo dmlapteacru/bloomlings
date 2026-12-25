@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Bloomlings.Client.UI.Design;
+using Bloomlings.Core.Rounds;
 using Bloomlings.Core.Variants;
 
 namespace Bloomlings.Playtest.Design
@@ -183,7 +184,11 @@ namespace Bloomlings.Playtest.Design
         {
             (IPainter p, BudLook look, int _) = s_budWarmed;
             float size = look.SpriteSize;
-            p.Picture(BudLook.TwinkleKey(Rgba.White), BudLook.TwinkleBox(0f, 0f, size), (w, h) => BudLook.TwinklePicture(w, h, Rgba.White));
+            foreach (Rgba color in BudArt.TwinkleColors)
+            {
+                p.Picture(BudLook.TwinkleKey(color), BudLook.TwinkleBox(0f, 0f, size), (w, h) => BudLook.TwinklePicture(w, h, color));
+            }
+
             foreach (Rgba color in look.BeadColors)
             {
                 p.Picture(look.SparkTailKey(color), look.SparkTailBox, (w, h) => look.SparkTailPicture(w, h, color));
@@ -192,6 +197,35 @@ namespace Bloomlings.Playtest.Design
         };
 
         private static (IPainter Painter, BudLook Look, int From) s_budWarmed;
+
+        /// <summary>
+        /// Asks for the cubes lying under the closed bud <paramref name="look"/> ahead, their side faces too: a material found nowhere
+        /// else on <paramref name="board"/> is first drawn as the bud opens.
+        /// </summary>
+        public static void WarmBudCubes(IPainter p, BudLook look, RoundBoardLayout board)
+        {
+            if (p is IPictureWarmer warmer && warmer.WarmsPictures)
+            {
+                s_budCubes = (p, look, board);
+                warmer.Warm(s_budWarmCubes);
+            }
+        }
+
+        private static (IPainter Painter, BudLook Look, RoundBoardLayout Board) s_budCubes;
+
+        private static readonly Action s_budWarmCubes = () =>
+        {
+            (IPainter p, BudLook look, RoundBoardLayout board) = s_budCubes;
+            foreach (int cell in look.Bud.Cells)
+            {
+                int material = board.MaterialOf(cell);
+                if (material >= 0)
+                {
+                    BoardCube(p, board.CubeBox(cell), RoundMaterial.All[material], board.Look);
+                    SideFace(p, board.SideBox(cell), RoundMaterial.All[material], board.SideStepOf(cell) < 0, board.SideTopShare);
+                }
+            }
+        };
 
         private static readonly Action s_budWarm = () =>
         {
@@ -203,11 +237,6 @@ namespace Bloomlings.Playtest.Design
             Visuals.Hero(p, hero, Family.Bloom);
             float size = look.SpriteSize;
             p.Picture(BudLook.HeartKey, BudLook.HeartBox(0f, 0f, size), (w, h) => BudLook.HeartPicture(w, h));
-            foreach (Rgba color in new[] { Rgba.White, new Rgba(255, 200, 220) })
-            {
-                p.Picture(BudLook.TwinkleKey(color), BudLook.TwinkleBox(0f, 0f, size), (w, h) => BudLook.TwinklePicture(w, h, color));
-            }
-
             for (int i = from; i < look.Frames; i++)
             {
                 (Box box, string key, Func<int, int, byte[]> render) = look.OpenFrame(i);

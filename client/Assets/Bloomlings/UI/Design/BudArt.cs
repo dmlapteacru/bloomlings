@@ -94,6 +94,12 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The counted cubes in flight to the counter.</summary>
         public List<BudSpark> Sparks = new List<BudSpark>();
 
+        /// <summary>The counter's least radius (a readable number on a small patch), 0 for none.</summary>
+        public float CounterLeast;
+
+        /// <summary>Where Bloom may stand (the board's box): beside a patch at its right edge he comes from the left. Null: anywhere.</summary>
+        public Box? Room;
+
         /// <summary>The parts drawn (<see cref="BudLayers.All"/>: the whole look).</summary>
         public BudLayers Layers = BudLayers.All;
 
@@ -399,6 +405,23 @@ namespace Bloomlings.Client.UI.Design
 
             // A row's height over a column's width: the board's oblique view squashes what lies flat on it.
             public float Ys;
+
+            // Bloom's place (BudFrame.Room).
+            public Box? Room;
+        }
+
+        /// <summary>
+        /// The bud's width and height and its counter's radius on <paramref name="area"/> for cells of <paramref name="cell"/>. A
+        /// patch under eight rows gives the bud up to 0.6 of a cell more height, its tip over the leaves' own overhang; the
+        /// counter is at least <paramref name="counterLeast"/>, but no wider than the patch carries.
+        /// </summary>
+        public static (float W, float H, float Counter) SizeOf(Box area, float cell, float counterLeast)
+        {
+            float low = Clamp01((8f - (area.Height / cell)) / 4f);
+            float h = (area.Height * 0.80f) + (low * cell * 0.6f);
+            float w = Math.Min(area.Width * 0.62f, h * 0.70f);
+            float least = Math.Min(counterLeast, Math.Min(area.Width, area.Height) * 0.32f);
+            return (w, h, Math.Max(w * 0.30f, least));
         }
 
         private static Geo Layout(BudFrame f)
@@ -406,11 +429,10 @@ namespace Bloomlings.Client.UI.Design
             Box a = f.Area;
             float c = Math.Max(4f, f.Cell);
             var g = new Geo { A = a, C = c, Cx = a.CenterX, Cy = a.CenterY };
-            g.H = a.Height * 0.80f;
-            g.W = Math.Min(a.Width * 0.62f, g.H * 0.70f);
+            (g.W, g.H, g.Mr) = SizeOf(a, c, f.CounterLeast);
+            g.Room = f.Room;
             g.Bx = a.CenterX;
             g.By = a.Bottom - (a.Height * 0.13f);
-            g.Mr = g.W * 0.30f;
             g.Mx = g.Bx;
             g.My = g.By - (g.H * 0.27f);
             g.Ys = f.RowPitch > 0f && f.Cell > 0f ? Math.Max(0.6f, Math.Min(1f, f.RowPitch / f.Cell)) : 0.88f;
@@ -618,7 +640,10 @@ namespace Bloomlings.Client.UI.Design
                 (a.Right - (c * 1.1f), a.Top + (c * 1.0f), 0.56f, true),
                 (a.Left + (c * 0.9f), a.Bottom - (c * 3.4f), 0.6f, true),
             };
-            for (int i = 0; i < spots.Length; i++)
+
+            // On a low patch the third one would lie on the first.
+            int blossoms = a.Height < c * 7f ? 2 : spots.Length;
+            for (int i = 0; i < blossoms; i++)
             {
                 var s = spots[i];
                 float sway = (float)Math.Sin((t * 1.3f) + (i * 1.7f)) * 6f;
@@ -787,6 +812,13 @@ namespace Bloomlings.Client.UI.Design
             {
                 float d = along[i] * per;
                 VPoint pt, n, tg;
+
+                // On a small patch these leaves would reach far past a corner: kept a leaf's length inside their edge.
+                if (Math.Min(a.Width, a.Height) < c * 9f)
+                {
+                    d = OffCorners(d, a, c * 1.5f);
+                }
+
                 if (d < a.Width)
                 {
                     pt = new VPoint(a.Left + d, a.Top);
@@ -846,6 +878,25 @@ namespace Bloomlings.Client.UI.Design
             Front(g.Bx - (c * 0.3f), g.Bx - (g.W * 0.86f), g.By + (c * 0.45f), c * 1.15f, -0.12f, 1);
             Front(g.Bx + (c * 0.3f), g.Bx + (g.W * 0.88f), g.By + (c * 0.40f), c * 1.15f, 0.12f, 2);
             return list;
+        }
+
+        /// <summary>The place <paramref name="d"/> along the patch's outline (clockwise from its top left) kept <paramref name="room"/> from the ends of its edge.</summary>
+        private static float OffCorners(float d, Box a, float room)
+        {
+            float from = 0f;
+            for (int edge = 0; edge < 4; edge++)
+            {
+                float length = edge % 2 == 0 ? a.Width : a.Height;
+                if (d < from + length || edge == 3)
+                {
+                    float r = Math.Min(room, length * 0.5f);
+                    return Math.Max(from + r, Math.Min(from + length - r, d));
+                }
+
+                from += length;
+            }
+
+            return d;
         }
 
         /// <summary>A leaf from its base to its tip, shaded in the game's light: a soft shadow under it, the lit half lighter,
@@ -1923,7 +1974,7 @@ namespace Bloomlings.Client.UI.Design
         {
             float c = g.C;
             var k = new VPoint(g.Mx, my);
-            float len = g.H * 0.33f;
+            float len = Math.Max(g.H * 0.33f, g.Mr * 1.25f);
             float wd = g.W * 0.13f;
             var end = new VPoint(g.Mx + (side * g.W * 0.34f), my + len);
             var path = new VPath();
@@ -2364,6 +2415,12 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The motes' colour.</summary>
         public static readonly Rgba MoteColor = new Rgba(255, 250, 220);
 
+        /// <summary>The pink twinkles' colour as Bloom pops away.</summary>
+        public static readonly Rgba HeroTwinkle = new Rgba(255, 200, 220);
+
+        /// <summary>Every colour a twinkle sprite is asked for in: a host makes them all ahead.</summary>
+        public static readonly IReadOnlyList<Rgba> TwinkleColors = new[] { Rgba.White, MoteColor, HeroTwinkle };
+
         /// <summary>The closed bud's drifting twinkles at <paramref name="f"/>'s time (none while it opens), for a host that draws them itself.</summary>
         public static void MoteItems(BudFrame f, List<BudSprite> into)
         {
@@ -2556,7 +2613,18 @@ namespace Bloomlings.Client.UI.Design
         {
             Box area = g.A;
             float cell = g.C;
-            float size = cell * 4.4f;
+
+            // Smaller on a narrow patch and more beside it, so the flower stays in view; from the left where the right has no room.
+            float narrow = Clamp01((8f - (area.Width / cell)) / 4f);
+            float size = cell * (4.4f - (1.2f * narrow));
+            float inside = size * (0.25f - (0.5f * narrow));
+            float side = 1f;
+            if (g.Room is Box room)
+            {
+                float right = room.Right - (area.Right - inside + (size * 0.5f)), left = area.Left + inside - (size * 0.5f) - room.Left;
+                side = right < 0f && left > right ? -1f : 1f;
+            }
+
             float into = Clamp01(q / 0.17f);
             float arc = (float)Math.Sin(into * Math.PI) * size * 0.35f;
             float land = Bell(q, 0.16f, 0.19f, 0.25f);
@@ -2566,7 +2634,7 @@ namespace Bloomlings.Client.UI.Design
             float leave = Clamp01((q - 0.76f) / 0.16f);
             float hopOut = (float)Math.Sin(Math.Min(1f, leave * 1.4f) * Math.PI * 0.5f) * size * 0.45f;
             float poof = Smooth((leave - 0.45f) / 0.55f);
-            float hx = area.Right - (size * 0.25f) + ((1f - EaseOut(into)) * size * 1.4f) + (leave * size * 0.35f) - (tap * size * 0.12f);
+            float hx = (side > 0f ? area.Right : area.Left) + (side * (((1f - EaseOut(into)) * size * 1.4f) + (leave * size * 0.35f) - (tap * size * 0.12f) - inside));
             float bottom = area.Bottom + (size * 0.02f) - arc - hopOut - (cheer * size * 0.22f);
             float squash = land + cheerLand;
             float stretch = Bell(q, 0.0f, 0.08f, 0.16f) + (0.6f * cheer);
@@ -2607,7 +2675,7 @@ namespace Bloomlings.Client.UI.Design
                     float ta = 1f - (k * k);
                     if (tr > 0.5f && ta > 0f)
                     {
-                        items.Add(new BudSprite(BudSpriteKind.Twinkle, hx + ((float)Math.Cos(a) * d), cy + ((float)Math.Sin(a) * d), tr, ta, i % 2 == 0 ? Rgba.White : new Rgba(255, 200, 220)));
+                        items.Add(new BudSprite(BudSpriteKind.Twinkle, hx + ((float)Math.Cos(a) * d), cy + ((float)Math.Sin(a) * d), tr, ta, i % 2 == 0 ? Rgba.White : HeroTwinkle));
                     }
                 }
             }

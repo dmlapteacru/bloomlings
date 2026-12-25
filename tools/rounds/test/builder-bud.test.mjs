@@ -112,11 +112,11 @@ test('candidate: the board\'s buds go into the level; the recipe must match them
  assert.ok(k>0,'a budOpen line');assert.match(lines[k-1],/ clear id=/);assert.equal(lines[k].split(' ')[0],lines[k-1].split(' ')[0],'at the clear\'s time');
  assert.equal(C.lineOf({type:'budOpen',bud:1,at:2.5},0),'2500 budOpen bud=1');});
 
-test('the area dose holds on a big board: one Hard bud of 5 % N has no shape over 1280 cells, two do; the area is checked',()=>{
- // a 40 × 36 picture (N = 1440): the largest shape is 8 × 8 = 64 cells = 4.4 % N, under Hard's 5 %
+test('the area dose holds on a big board: one Hard bud or two take 5–12 % N, a big one with sides up to 12; the area is checked',()=>{
+ // a 40 × 36 picture (N = 1440): Hard's 5 % is 72 cells, over 8 × 8
  const big={id:'BIG',title:'big',rows:Array.from({length:36},(_,y)=>Array.from({length:40},(_,x)=>x<20?(y<18?'G':'B'):(y<18?'R':'Y')).join(''))};
  const b=L.boardOf(big),n=N(b);assert.equal(n,1440);
- assert.equal(LV.placeBuds(b,{n:1,cls:'Hard',role:'lead',r:rnd(5)}),null,'no bud below the dose');
+ const one=LV.placeBuds(b,{n:1,cls:'Hard',role:'lead',r:rnd(5)});assert.ok(one&&one[0].cells.length>=.05*n&&one[0].cells.length<=.12*n);assert.ok(Math.max(one[0].rect[2],one[0].rect[3])<=12);
  const two=LV.placeBuds(b,{n:2,cls:'Hard',role:'lead',r:rnd(5)});assert.ok(two);const A=two.reduce((k,x)=>k+x.cells.length,0);assert.ok(A>=.05*n&&A<=.12*n,`${A} of ${n}`);
  // the check: a lone 8 × 8 Hard bud is under the dose, the two above are in it; an additional one 2–5 %, an introduction Normal's minimum
  const rect=(x0,y0,w,h)=>{const c=[];for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)c.push(y*b.w+x);return c;};

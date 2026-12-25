@@ -38,16 +38,23 @@ namespace Bloomlings.Playtest.Preview
             });
             foreach (int late in new[] { WinLoadingCheck.PhonePictures.PictureDraws, 1_000_000 })
             {
-                string folder = Path.Combine(Path.GetTempPath(), "bloomlings-bud-loading-" + Guid.NewGuid().ToString("N"));
-                try
+                foreach ((string what, RoundLevel level) in new[]
                 {
-                    Play(set, folder, late, failures);
-                }
-                finally
+                    (string.Empty, Fixtures.BudLevel(set)),
+                    (" (four small buds)", Fixtures.SmallBudsLevel(set, 20, Fixtures.SmallBuds)),
+                })
                 {
-                    if (Directory.Exists(folder))
+                    string folder = Path.Combine(Path.GetTempPath(), "bloomlings-bud-loading-" + Guid.NewGuid().ToString("N"));
+                    try
                     {
-                        Directory.Delete(folder, true);
+                        Play(set, folder, late, level, what, failures);
+                    }
+                    finally
+                    {
+                        if (Directory.Exists(folder))
+                        {
+                            Directory.Delete(folder, true);
+                        }
                     }
                 }
             }
@@ -55,16 +62,18 @@ namespace Bloomlings.Playtest.Preview
             return failures;
         }
 
-        private static void Play(RoundContentSet set, string folder, int late, List<string> failures)
+        private static void Play(RoundContentSet set, string folder, int late, RoundLevel level, string what, List<string> failures)
         {
             bool never = late > 10_000;
-            string name = never ? "bud loading, no new picture ever made" : "bud loading, new pictures " + late + " draws late";
+            string name = "bud loading" + what + (never ? ", no new picture ever made" : ", new pictures " + late + " draws late");
             using var painter = new SkiaPainter(540, 1170, new Insets(55, 32), draw: false);
             IPainter proxy = DispatchProxy.Create<IPainter, WinLoadingCheck.PhonePictures>();
             var phone = (WinLoadingCheck.PhonePictures)(object)proxy;
             phone.Painter = painter;
             phone.PicturesLate = late;
-            RoundLevel level = Fixtures.BudLevel(set);
+
+            // The opening's frames are dozens: never all made by the time the level shows.
+            phone.LateAlways = BudLook.OpenKeys;
             var app = new DesignApp(folder, new ContentSet(0, 0, Array.Empty<LevelDefinition>(), Array.Empty<BasePicture>()), new Silence(), false, rounds: set);
             app.Meta.Save.Progression.HighestCompletedLevel = level.Number - 1;
             while (app.Overlays.Count > 0)
@@ -94,17 +103,20 @@ namespace Bloomlings.Playtest.Preview
                 phone.Begin();
                 app.Draw(proxy, Step);
                 draws++;
-                if (phone.Held.Any(k => k.Contains(BudLook.Slot, StringComparison.Ordinal)))
+                float since = s.Animator.BudOpenSince(0);
+
+                // The bud's own pictures at any time, and as it opens the cubes that lay under it.
+                bool Bad(string k) => k.Contains(BudLook.Slot, StringComparison.Ordinal) || (since >= 0f && k.Contains("tile.round", StringComparison.Ordinal));
+                if (phone.Held.Any(Bad))
                 {
                     held++;
-                    names.UnionWith(phone.Held);
+                    names.UnionWith(phone.Held.Where(Bad));
                 }
 
-                float since = s.Animator.BudOpenSince(0);
                 if (since >= 0f && since < BudLook.EmptyFrom * BudLook.Seconds)
                 {
                     opening++;
-                    own += phone.Shown.Any(k => k.StartsWith(BudLook.Slot + "/open/", StringComparison.Ordinal)) ? 1 : 0;
+                    own += phone.Shown.Any(k => k.StartsWith(BudLook.OpenKeys, StringComparison.Ordinal)) ? 1 : 0;
                 }
             }
 

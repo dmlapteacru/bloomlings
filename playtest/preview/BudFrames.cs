@@ -125,6 +125,27 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!a.BudShown(0) && !a.UnderClosedBud(s.Round.Buds[0].Cells[0]), "the bud is gone, its cells are targets");
             });
 
+            yield return new Fixture(296, "bud-small", "Bloom's closed bud at the sizes the round builder makes: 5×5, 4×4, 8×4 and 4×8 at the board's edge, each counter readable (spec 006 FR-072)", (p, data) =>
+            {
+                (DesignApp app, RoundLevelScreen s) = Open(p, data, SmallBudsLevel(Rounds(), 125, SmallBuds));
+                Run(app, p, 1.0f);
+                Expect(s.Animator.BudCount == SmallBuds.Length && s.Animator.BudClosed(3), "four closed buds");
+            });
+
+            yield return new Fixture(297, "bud-small-tap", "Bloom's closed bud, small ones: Bloom beside each patch, from the left at the board's right edge (spec 006 FR-072)", (p, data) =>
+            {
+                (DesignApp app, RoundLevelScreen s) = Open(p, data, SmallBudsLevel(Rounds(), 20, SmallBuds));
+                PlayUntil(app, p, s, () => s.Animator.BudOpenSince(0) >= BudLook.Seconds * 0.24f);
+                Expect(s.Animator.BudOpening, "their openings play");
+            });
+
+            yield return new Fixture(298, "bud-small-open", "Bloom's closed bud, small ones: the lotuses open (spec 006 FR-072)", (p, data) =>
+            {
+                (DesignApp app, RoundLevelScreen s) = Open(p, data, SmallBudsLevel(Rounds(), 20, SmallBuds));
+                PlayUntil(app, p, s, () => s.Animator.BudOpenSince(0) >= BudLook.Seconds * 0.5f);
+                Expect(s.Animator.BudOpening, "their openings play");
+            });
+
             yield return new Fixture(294, "bud-intro", "Bloom's closed bud: its introduction card on its first level (L251; spec 006 FR-072)", (p, data) =>
             {
                 (DesignApp app, RoundLevelScreen s) = Open(p, data, BudLevel(Rounds(), new RoundIntroduction(RoundIntroCards.Bud, false)), intro: true);
@@ -141,6 +162,34 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("round.intro.bud.title")), "the card shows its title");
             });
         }
+
+        /// <summary>
+        /// The dev level with small buds of the sizes the round builder makes (each: its left column, its top row, its width and height on
+        /// Level 91's picture), all counting <paramref name="count"/> cubes: 5×5, 4×4, 8×4, and 4×8 at the board's right edge.
+        /// </summary>
+        internal static RoundLevel SmallBudsLevel(RoundContentSet rounds, int count, params (int X, int Y, int W, int H)[] places)
+        {
+            RoundLevel big = BudLevel(rounds);
+            var buds = new List<RoundBud>();
+            foreach ((int x0, int y0, int w, int h) in places)
+            {
+                var cells = new List<int>();
+                for (int y = y0; y < y0 + h; y++)
+                {
+                    for (int x = x0; x < x0 + w; x++)
+                    {
+                        cells.Add(CellTop(big, x, y));
+                    }
+                }
+
+                cells.Sort();
+                buds.Add(new RoundBud(cells, count));
+            }
+
+            return new RoundLevel(big.Number, big.Width, big.Height, big.RowsBottomFirst, big.Pods, big.Tray, big.Entries, pictureId: big.PictureId, pictureVersion: big.PictureVersion, buds: buds.ToArray());
+        }
+
+        internal static readonly (int X, int Y, int W, int H)[] SmallBuds = { (17, 17, 5, 5), (4, 17, 4, 4), (16, 29, 8, 4), (33, 16, 4, 8) };
 
         // Taps the top pod of tray column <paramref name="column"/> if the rules take it now.
         internal static void TapColumn(RoundLevelScreen s, int column)

@@ -640,8 +640,8 @@ recipe that does not match them.
 
 - *Number* (`doses`, `BUD_T`; 17 §7): lead Normal 1, Hard 1–2, Super Hard 2–3 (three types: the lead's lower half), an
   additional one 1, an introduction 1 (17 §9), a queue under 16 pods 1. `tune.mjs` tries the drawn number first, then the
-  others of the dose (one Hard bud of 5 % N has no shape on a board over 1280 cells, the largest being 8 × 8).
-- *Place* (`placeBuds`, `BUD`; 17 §8): each a full rectangle of colour cells with sides 3–8 and aspect at most 2, of the
+  others of the dose.
+- *Place* (`placeBuds`, `BUD`; 17 §8): each a full rectangle of colour cells with sides 3–12 and aspect at most 2, of the
   dose's area (`budDose`: lead Normal 3–8 %, Hard 5–12 %, Super Hard 8–15 % of N, three types the lead's lower half,
   additional 2–5 %, introduction Normal's 3 %; always a shape inside the range, the 3 × 3 one standing in for a range under
   9 cells, else no bud; the special recipes 2–4 %, 2–3 % beside shutters; the area drawn by the job's seed in the range), never an entry, a hidden cell, a cell of the channel or its routes, an accent, a

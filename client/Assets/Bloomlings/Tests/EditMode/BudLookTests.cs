@@ -267,6 +267,52 @@ namespace Bloomlings.Client.Tests
             Assert.That(looks.Select(l => l.OpenFrame(0).Key).Distinct().Count(), Is.EqualTo(1), "buds of one size share their pictures");
         }
 
+        // The shapes the round builder makes, on the biggest board: the counter stays readable and inside its patch, Bloom beside the flower, on the board.
+        [TestCase(3, 3)]
+        [TestCase(4, 4)]
+        [TestCase(5, 5)]
+        [TestCase(4, 8)]
+        [TestCase(8, 4)]
+        [TestCase(8, 8)]
+        public void ASmallBudsCounter_IsReadable_AndBloomStandsBesideTheFlower(int bw, int bh)
+        {
+            BudLook look = PhoneLook(Wide(bw, bh), out RoundBoardLayout board);
+            Box counter = BudArt.CounterBox(look.Frame(-1f, 40, 99f, 0f));
+            float least = Math.Min(look.Area.Width, look.Area.Height) * 0.64f;
+            Assert.That(counter.Height, Is.GreaterThanOrEqualTo(Math.Min(least, board.Outer.Width * BudLook.CounterLeastShare * 2f) - 0.01f));
+            Assert.That(counter.Left >= look.Area.Left && counter.Right <= look.Area.Right && counter.Top >= look.Area.Top && counter.Bottom <= look.Area.Bottom, Is.True);
+            (Box _, Box hero, float _, bool shown) = look.Hero(0.4f, new List<BudSprite>());
+            Assert.That(shown, Is.True);
+            Assert.That(hero.Left, Is.GreaterThan(look.Area.CenterX), "the flower's middle stays in view");
+            Assert.That(hero.Right, Is.LessThanOrEqualTo(board.Outer.Right));
+        }
+
+        [Test]
+        public void TheOpening_IsMadeAhead_WhereOneBurstCouldReachTheCount()
+        {
+            BudLook wide = PhoneLook(Wide(), out _);
+            Assert.That(wide.Near(wide.Bud.Count), Is.True, "one colour outside the bud holds more than its whole count");
+            Assert.That(wide.Materials.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void EveryTwinkleTheBudShows_IsOneOfTheColoursMadeAhead()
+        {
+            BudLook look = PhoneLook(Toy(30), out _);
+            var items = new List<BudSprite>();
+            var colors = new HashSet<Rgba>();
+            for (float t = 0f; t < 6f; t += 0.25f)
+            {
+                look.Motes(t, items);
+                colors.UnionWith(items.Where(i => i.Kind == BudSpriteKind.Twinkle).Select(i => i.Color));
+                look.Hero(t / 6f, items);
+                colors.UnionWith(items.Where(i => i.Kind == BudSpriteKind.Twinkle).Select(i => i.Color));
+            }
+
+            Assert.That(colors.Count, Is.GreaterThan(1));
+            Assert.That(colors.IsSubsetOf(BudArt.TwinkleColors), Is.True);
+        }
+
         [Test]
         public void ThePictures_AreDeterministic_AndTheNearShareStartsTheirMaking()
         {
@@ -279,8 +325,9 @@ namespace Bloomlings.Client.Tests
             Assert.That(fk, Is.Not.EqualTo(look.OpenFrame(11).Key));
             byte[] frame = fr(UiRaster.Quantize(fb.Width), UiRaster.Quantize(fb.Height));
             Assert.That(frame.Where((b, i) => i % 4 == 3 && b > 0).Count(), Is.GreaterThan(100), "a frame of the opening shows the flower");
-            Assert.That(look.Near(30), Is.False);
-            Assert.That(look.Near(15), Is.True);
+            BudLook far = PhoneLook(Toy(60), out _);
+            Assert.That(far.Near(60) || far.Near(46), Is.False, "neither its share nor one burst (18 A cubes) is near");
+            Assert.That(far.Near(45), Is.True);
             Assert.That(look.Near(12), Is.True);
             BudPose rest = look.Pose(0f, 30, 99f);
             BudPose later = look.Pose(1.1f, 30, 99f);

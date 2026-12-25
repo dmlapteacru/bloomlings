@@ -1496,17 +1496,20 @@ namespace Bloomlings.Playtest.Droid
         private static void QueuePicture(string key, int w, int h, Func<int, int, byte[]> render, bool urgent)
         {
             int bytes = checked(w * h * 4);
+
+            // A bud's opening is dozens of large frames shown once: on the disk they would push out what every launch needs.
+            PictureStore? store = key.StartsWith(BudLook.OpenKeys, StringComparison.Ordinal) ? null : s_store;
             s_pictureWork.Request(UiRaster.CacheKey(key, w, h), bytes, () =>
             {
                 // Disk reads, rasterization, premultiplication and upload all belong to the producer.
-                byte[] rgba = s_store != null && s_store.Has(key, w, h) ? new byte[bytes] : Array.Empty<byte>();
-                bool stored = rgba.Length == bytes && s_store!.TryRead(key, w, h, 4, rgba);
+                byte[] rgba = store != null && store.Has(key, w, h) ? new byte[bytes] : Array.Empty<byte>();
+                bool stored = rgba.Length == bytes && store!.TryRead(key, w, h, 4, rgba);
                 if (!stored)
                 {
                     rgba = render(w, h);
                     if (rgba.Length != bytes) throw new ArgumentException("Invalid picture size: " + key);
                     Premultiply(rgba);
-                    s_store?.Write(key, w, h, rgba, bytes);
+                    store?.Write(key, w, h, rgba, bytes);
                 }
                 return WarmBitmap(rgba, bytes, w, h);
             }, urgent);

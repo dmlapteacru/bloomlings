@@ -664,10 +664,10 @@ export const shuttersOf=list=>list.map(s=>({cells:s.cells.slice(),material:s.mat
 // a multiple of 5, at least 10, an additional bud and an introduction at the class's lower bound (an introduction Normal's);
 // at most `outMax` of the work outside every bud and shutter (so it opens while that work goes on). The closed area of the
 // lead buds 3–8 / 5–12 / 8–15 % N, an additional one 2–5 % N, an introduction Normal's minimum; each a rectangle with sides
-// 3–8, aspect at most 2, `gap` from every other bud and shutter; every bud opens on the saved solution before `by` of W
+// 3–12 (the owner approved the look on a 10 × 12 one), aspect at most 2, `gap` from every other bud and shutter; every bud opens on the saved solution before `by` of W
 // (measure.mjs budCheck).
-export const BUD={area:{lead:[[.03,.08],[.05,.12],[.08,.15]],add:[[.02,.05],[.02,.05],[.02,.05]]},count:[[.2,.35],[.3,.5],[.4,.6]],special:[.1,.2],specialArea:[[.02,.04],[.02,.03]],specialCap:.06,minCount:10,step:5,side:[3,8],outMax:.85,depth:[.15,.8],gap:2,by:.8,hold:.25};
-// the areas of a bud's admissible shapes (sides 3–8, aspect at most 2), smallest first
+export const BUD={area:{lead:[[.03,.08],[.05,.12],[.08,.15]],add:[[.02,.05],[.02,.05],[.02,.05]]},count:[[.2,.35],[.3,.5],[.4,.6]],special:[.1,.2],specialArea:[[.02,.04],[.02,.03]],specialCap:.06,minCount:10,step:5,side:[3,12],outMax:.85,depth:[.15,.8],gap:2,by:.8,hold:.25};
+// the areas of a bud's admissible shapes (sides 3–12, aspect at most 2), smallest first
 export const BUD_SHAPES=(()=>{const s=new Set();for(let a=BUD.side[0];a<=BUD.side[1];a++)for(let b=BUD.side[0];b<=BUD.side[1];b++)if(Math.max(a,b)<=2*Math.min(a,b))s.add(a*b);return [...s].sort((u,v)=>u-v);})();
 // with shutters on the same level the closed area of both kinds together (17 §8): at most 15 / 20 / 25 % N by class
 export const CLOSED_MAX=[.15,.2,.25];
@@ -716,7 +716,7 @@ export function budHeld(g,cells){const vol={},inR={};for(const c of g)if(CODES.i
 // the bounding rectangle [x, y, w, h] of a list of cells (a shutter's, for the gap between objects)
 const rectOf=(cells,w)=>{const xs=cells.map(c=>c%w),ys=cells.map(c=>Math.floor(c/w)),x=Math.min(...xs),y=Math.min(...ys);return [x,y,Math.max(...xs)-x+1,Math.max(...ys)-y+1];};
 // Places `n` buds on a board (17 §7, §8), after its shutters (board.shutters): each a full rectangle of colour cells (sides
-// 3–8, aspect at most 2, the area of the dose, with shutters the combined area at most CLOSED_MAX of N), never an entry, a
+// 3–12, aspect at most 2, the area of the dose, with shutters the combined area at most CLOSED_MAX of N), never an entry, a
 // hidden cell, a cell of `avoid` (board indices: a channel's cells and routes, accents) or a cell under a shutter or another
 // bud, `gap` from each of them, off the start front (every cell at access depth 1+), its mean depth near 45 % of the
 // deepest colour cell's (in depth[0]–depth[1]), never closing another colour cell off; preferred a rectangle holding much of
@@ -733,8 +733,7 @@ export function placeBuds(board,{n=1,cls='Normal',role='lead',intro=false,pos=nu
  let share=intro?aLo:aLo+(aHi-aLo)*(pos??r());const area=Math.min(Math.max(9,share*N/n),cap/n);if(area<9)return null;
  // the shapes nearest the area, inside the dose's range and the combined cap where one fits
  let shapes=[];for(let a=BUD.side[0];a<=BUD.side[1];a++)for(let b=BUD.side[0];b<=BUD.side[1];b++)if(Math.max(a,b)<=2*Math.min(a,b)&&a*b*n<=cap+1e-9)shapes.push([a,b,Math.abs(a*b-area)/area]);
- // (a dose under the smallest shape takes the 3 × 3 one; none in the dose, e.g. one Hard bud of 5 % on a board over 1280
- // cells, whose largest shape is 8 × 8: no bud, the caller tries another number)
+ // (a dose under the smallest shape takes the 3 × 3 one; none in the dose: no bud, the caller tries another number)
  shapes=shapes.filter(s=>s[0]*s[1]*n>=aLo*N-1e-9&&(s[0]*s[1]*n<=aHi*N+1e-9||s[0]*s[1]===BUD_SHAPES[0]));if(!shapes.length)return null;
  shapes.sort((u,v)=>u[2]-v[2]);const near=shapes.filter(s=>s[2]<=shapes[0][2]+.15).slice(0,4);
  const placed=[],under=new Set(shut.flatMap(s=>s.cells)),near2=(rc,o)=>rc[0]<o[0]+o[2]+BUD.gap&&o[0]<rc[0]+rc[2]+BUD.gap&&rc[1]<o[1]+o[3]+BUD.gap&&o[1]<rc[1]+rc[3]+BUD.gap;

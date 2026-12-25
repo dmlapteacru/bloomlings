@@ -26,7 +26,6 @@ namespace Bloomlings.Client.Gameplay.Board
     public sealed class BudView
     {
         private static readonly IReadOnlyList<(Box From, float Since, Rgba Color)> NoSparks = Array.Empty<(Box, float, Rgba)>();
-        private static readonly Rgba HeroTwinkle = new Rgba(255, 200, 220);
 
         private readonly PicturesAhead<Sprite> _pictures;
         private readonly bool _loops;
@@ -408,7 +407,7 @@ namespace Bloomlings.Client.Gameplay.Board
         private void Small(BudLook look)
         {
             float size = look.SpriteSize;
-            foreach (Rgba color in new[] { Rgba.White, HeroTwinkle })
+            foreach (Rgba color in BudArt.TwinkleColors)
             {
                 Rgba c = color;
                 _twinkles[c] = Still(BudLook.TwinkleKey(c), BudLook.TwinkleBox(0f, 0f, size), (w, h) => BudLook.TwinklePicture(w, h, c));

@@ -24,7 +24,7 @@
 - `bud-A.mp4` — ролик партии от начала до раскрытия, ×2-кадры `bud-A-*-x2.png` с подписями, `contact-sheet.png`.
 - `states-sheet.png` — девять состояний крупно: закрыт, дыхание, счёт, раскрытие на 0.10–0.88; `state-*.png` — отдельные
   кадры; `phone-closed.png` — закрытый бутон на экране телефона.
-- Код вида — `playtest/preview/BudArt.cs`; кадры — `dotnet run -c Release --project playtest/preview -- --bud-sheet <dir>`
+- Код вида — `client/Assets/Bloomlings/UI/Design/BudArt.cs` (до 25.12.2026 — `playtest/preview/BudArt.cs`); кадры — `dotnet run -c Release --project playtest/preview -- --bud-sheet <dir>`
   (7 с) и `-- --bud <dir>` (ролик, около 4 минут).
 
 Что утвердить: вид бутона, раскрытие и искры. После этого — правила бутона в движке и распределение по уровням L251–L300.

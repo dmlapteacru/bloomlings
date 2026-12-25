@@ -603,6 +603,7 @@ namespace Bloomlings.Playtest.Design
                     cache.BudFrames[i] = -1;
                     int left = a.BudLeft(i);
                     Kit.BudClosed(p, look, left, sinceCount, BudLook.IdleSeconds(s.ShowSeconds, i), sparks);
+                    Kit.WarmBudCubes(p, look, board);
                     if (look.Near(left))
                     {
                         Kit.WarmBudOpening(p, look);

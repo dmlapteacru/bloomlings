@@ -158,6 +158,9 @@ namespace Bloomlings.Playtest.Preview
             /// <summary>False: everything comes at once (the level's own play); true: what is new comes late.</summary>
             public bool Late;
 
+            /// <summary>What comes late whatever <see cref="Late"/> says: keys starting with this (null: none).</summary>
+            public string? LateAlways;
+
             /// <summary>Whether the workers make something else all the time.</summary>
             public bool Busy;
 
@@ -240,8 +243,9 @@ namespace Bloomlings.Playtest.Preview
                     {
                         if (!_due.TryGetValue(key, out int due))
                         {
-                            due = _draw + (!Late ? 0 : sprite ? SpriteDraws : PicturesLate);
-                            Waited += Late ? 1 : 0;
+                            bool late = Late || (LateAlways != null && asked.StartsWith(LateAlways, StringComparison.Ordinal));
+                            due = _draw + (!late ? 0 : sprite ? SpriteDraws : PicturesLate);
+                            Waited += late ? 1 : 0;
                             _due.Add(key, due);
                         }
 

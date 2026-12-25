@@ -31,6 +31,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The asset slot of the bud's pictures.</summary>
         public const string Slot = "board.bud";
 
+        /// <summary>What the opening frames' keys start with (<see cref="OpenFrame"/>): shown once, never worth keeping on the disk.</summary>
+        public const string OpenKeys = Slot + "/open/";
+
         /// <summary>How long the opening plays (seconds of display time, <see cref="RoundAnimator.BudOpenUs"/>).</summary>
         public const float Seconds = RoundAnimator.BudOpenUs / 1_000_000f;
 
@@ -42,6 +45,11 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The bytes the openings of all of a level's buds may take together (up to three on a Super Hard level; they may all be near at once).</summary>
         public const long LevelBudgetBytes = 48L * 1024 * 1024;
+
+        /// <summary>The counter's least radius as a share of the board's width (37 px on the 1080 px reference: its digits about as big as the shutter tag's).</summary>
+        public const float CounterLeastShare = 0.035f;
+
+        private float CounterLeast => _board.Outer.Width * CounterLeastShare;
 
         /// <summary>The opening's frame rates tried, fastest first, and the least share of the screen's resolution a frame keeps.</summary>
         public static readonly float[] FrameRates = { 30f, 24f, 20f };
@@ -68,9 +76,10 @@ namespace Bloomlings.Client.UI.Design
         private readonly string _geometry;
         private readonly IReadOnlyList<Rgba> _colors;
 
-        private BudLook(RoundBoardLayout board, RoundBud bud, int index, IReadOnlyList<Rgba> colors, Box? clip = null, int buds = 1)
+        private BudLook(RoundBoardLayout board, RoundBud bud, int index, IReadOnlyList<Rgba> colors, Box? clip = null, int buds = 1, int burstMost = 0)
         {
             _board = board;
+            _burstMost = burstMost;
             BudgetBytes = Math.Min(FrameBudgetBytes, LevelBudgetBytes / Math.Max(1, buds));
             Bud = bud;
             Index = index;
@@ -89,12 +98,11 @@ namespace Bloomlings.Client.UI.Design
             Rows = (y0, y1);
             Area = AreaOf(board, bud.Cells);
             float c = board.Cell;
-            (float lx, float ly) = LightMiddle(Area);
+            (float lx, float ly) = LightMiddle(Area, c);
 
             // The petal shower flies a fixed number of cells from the bud's middle, the open lotus spreads with the bud's size,
             // the light with the patch's width (BudArt: Shower, OpenPose, Flash).
-            float budH = Area.Height * 0.8f;
-            float budW = Math.Min(Area.Width * 0.62f, budH * 0.7f);
+            (float budW, float budH, float _) = BudArt.SizeOf(Area, c, CounterLeast);
             float ox = Area.CenterX, oy = Area.Bottom - (Area.Height * 0.41f);
             float flower = (((0.3f * budW) + (0.55f * budH)) * 1.1f) + (c * 2.9f);
             float half = Math.Max(Math.Max(c * ShowerAcross, (Area.Width / 2f) + (c * LeavesOut)), Math.Max(flower, Area.Width * LightReach));
@@ -145,9 +153,10 @@ namespace Bloomlings.Client.UI.Design
             }
 
             IReadOnlyList<Rgba> colors = Colors(level);
+            int burst = BurstMost(level);
             for (int i = 0; i < level.Buds.Count; i++)
             {
-                list.Add(new BudLook(board, level.Buds[i], i, colors, buds: level.Buds.Count));
+                list.Add(new BudLook(board, level.Buds[i], i, colors, buds: level.Buds.Count, burstMost: burst));
             }
 
             return list;
@@ -158,6 +167,31 @@ namespace Bloomlings.Client.UI.Design
         /// <paramref name="colors"/>; with <paramref name="clip"/> (a card's picture) its opening's frames are cut to it.
         /// </summary>
         public static BudLook Of(RoundBoardLayout board, RoundBud bud, int index, IReadOnlyList<Rgba> colors, Box? clip = null) => new BudLook(board, bud, index, colors, clip);
+
+        /// <summary>The most cubes one Bloom Burst can count at once: the largest colour's cells outside every bud on the start board.</summary>
+        private static int BurstMost(RoundLevel level)
+        {
+            var under = new HashSet<int>();
+            foreach (RoundBud bud in level.Buds)
+            {
+                under.UnionWith(bud.Cells);
+            }
+
+            IReadOnlyList<sbyte> cells = level.Prepare().Board;
+            var volume = new int[RoundMaterial.All.Count];
+            int most = 0;
+            for (int i = 0; i < cells.Count; i++)
+            {
+                if (cells[i] >= 0 && !under.Contains(i))
+                {
+                    most = Math.Max(most, ++volume[cells[i]]);
+                }
+            }
+
+            return most;
+        }
+
+        private readonly int _burstMost;
 
         private static Box Cut(Box box, Box clip) => new Box(Math.Max(box.Left, clip.Left), Math.Max(box.Top, clip.Top), Math.Max(Math.Max(box.Left, clip.Left) + 1f, Math.Min(box.Right, clip.Right)), Math.Max(Math.Max(box.Top, clip.Top) + 1f, Math.Min(box.Bottom, clip.Bottom)));
 
@@ -208,7 +242,7 @@ namespace Bloomlings.Client.UI.Design
         public Box EarlyBox { get; }
 
         /// <summary>The middle of the opening's light (the drawing's <c>B(0, 0.3)</c>) for the patch <paramref name="area"/>.</summary>
-        private static (float X, float Y) LightMiddle(Box area) => (area.CenterX, area.Bottom - (area.Height * 0.13f) - (area.Height * 0.8f * 0.3f));
+        private static (float X, float Y) LightMiddle(Box area, float cell) => (area.CenterX, area.Bottom - (area.Height * 0.13f) - (BudArt.SizeOf(area, cell, 0f).H * 0.3f));
 
         public float Cell => _board.Cell;
 
@@ -247,6 +281,8 @@ namespace Bloomlings.Client.UI.Design
                 Area = Area,
                 Cell = _board.Cell,
                 RowPitch = _board.RowPitch,
+                CounterLeast = CounterLeast,
+                Room = _board.Outer,
                 Q = q,
                 Left = left,
                 Start = Bud.Count,
@@ -260,8 +296,34 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The opening's share 0–1 at <paramref name="since"/> seconds after the event (-1 before it).</summary>
         public static float Progress(float since) => since < 0f ? -1f : Math.Min(1f, since / Seconds);
 
-        /// <summary>Whether the bud is near its count with <paramref name="left"/> still to do (its opening is made ahead from then on).</summary>
-        public bool Near(int left) => left <= Math.Max(NearLeast, (int)Math.Ceiling(Bud.Count * NearShare));
+        /// <summary>
+        /// Whether the bud is near its count with <paramref name="left"/> still to do (its opening is made ahead from then on): by
+        /// its share, or where one Bloom Burst could take the count to zero at once.
+        /// </summary>
+        public bool Near(int left) => left <= Math.Max(Math.Max(NearLeast, _burstMost + NearLeast), (int)Math.Ceiling(Bud.Count * NearShare));
+
+        /// <summary>
+        /// The materials lying under the bud on the start board, each once: a host has their cubes' pictures made while the bud is
+        /// closed, as a material found nowhere else is first drawn at the opening.
+        /// </summary>
+        public IReadOnlyList<int> Materials => _materials ??= MaterialsUnder();
+
+        private IReadOnlyList<int>? _materials;
+
+        private IReadOnlyList<int> MaterialsUnder()
+        {
+            var list = new List<int>();
+            foreach (int cell in Bud.Cells)
+            {
+                int m = _board.MaterialOf(cell);
+                if (m >= 0 && !list.Contains(m))
+                {
+                    list.Add(m);
+                }
+            }
+
+            return list;
+        }
 
         // ------------------------------------------------------------------------------------------------ the closed bud
 
@@ -314,15 +376,13 @@ namespace Bloomlings.Client.UI.Design
                     return new Box(a.Left - (c * 2.2f), a.Top - (c * 2.2f), a.Right + (c * 2.2f), a.Bottom + (c * 2.4f));
                 case BudLayers.Bud:
                 {
-                    float h = a.Height * 0.80f;
-                    float w = Math.Min(a.Width * 0.62f, h * 0.70f);
+                    (float w, float h, float _) = BudArt.SizeOf(a, c, CounterLeast);
                     return new Box(pose.FootX - (w * 0.85f) - (c * 1.4f), pose.FootY - (h * 1.12f) - (c * 1.4f), pose.FootX + (w * 0.85f) + (c * 1.8f), pose.FootY + (c * 2.2f));
                 }
 
                 default:
                 {
-                    float h = a.Height * 0.80f;
-                    float r = Math.Min(a.Width * 0.62f, h * 0.70f) * 0.30f;
+                    float r = BudArt.SizeOf(a, c, CounterLeast).Counter;
                     return new Box(pose.CounterX - (r * 3.4f) - c, pose.RestCounterY - (r * 2.2f) - c, pose.CounterX + (r * 3.4f) + c, pose.RestCounterY + (r * 3.6f) + c);
                 }
             }
@@ -606,7 +666,7 @@ namespace Bloomlings.Client.UI.Design
             var box = new Box(pic.Left, pic.Top, pic.Left + (pic.Width * s), pic.Top + (pic.Height * s));
             BudFrame f = Frame(q, 0, 99f, 0f);
             f.Layers = OpenLayers;
-            string key = Slot + "/open/" + _geometry + "/" + FrameRate.ToString("0", CultureInfo.InvariantCulture) + "/" + s.ToString("0.000", CultureInfo.InvariantCulture) + "/" + frame.ToString(CultureInfo.InvariantCulture);
+            string key = OpenKeys + _geometry + "/" + FrameRate.ToString("0", CultureInfo.InvariantCulture) + "/" + s.ToString("0.000", CultureInfo.InvariantCulture) + "/" + frame.ToString(CultureInfo.InvariantCulture);
             return (box, key, (w, h) => Render(f, pic, w, h));
         }
 

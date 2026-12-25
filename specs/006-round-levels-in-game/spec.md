@@ -319,11 +319,9 @@ owner sees the same behaviour as in the playtest app.
 - **FR-044**: When Auto starts, the whole HUD MUST disappear and leave the board. The normal speed-up control stays
   available until then.
 - **FR-045**: The first introduction of each mechanic with a card (hidden pods, links, bridge, the latch since FR-068, the
-  channel since FR-069, the shutters since FR-070 and the repair since FR-071) MUST show
+  channel since FR-069, the shutters since FR-070, the repair since FR-071 and the bud since FR-072) MUST show
   its explanation popup. The second introduction shows a short reminder. Hidden cells (FR-066) have no popup at all (the
-  owner, 2026-11-01: the player sees the «?» and the cells reveal by themselves). The bud (FR-072) gets its card and
-  reminder with its look; until then a level introducing it (L251, L253) plays without a popup, so its card must be built
-  before such a level is transferred. A hidden pod that has just revealed glows briefly.
+  owner, 2026-11-01: the player sees the «?» and the cells reveal by themselves). A hidden pod that has just revealed glows briefly.
 - **FR-046**: The class badge (Hard, Super Hard), the finished picture in the win screen and Collection, and the rewards
   by class MUST work for round levels as for today's levels.
 - **FR-047**: Every pair of the 24 round colours MUST pass the game's readability test under normal vision: the
@@ -622,12 +620,13 @@ owner sees the same behaviour as in the playtest app.
   - Boosters: no booster opens a bud. Bloom Burst leaves the cells under a closed bud (the material's pods keep that work),
     but every cell it clears counts: a bud may open right after the burst, after its shutter openings and before its
     repair and cell reveals. Return, Shuffle and Extra Slot change no colour cell.
-  - Look (to come: the owner's look A of 2026-12-24, `product/previews/bud-A-2026-12-24/`; the mock's drawing in
-    `playtest/preview/BudArt.cs`): a glossy closed bud on a leaf cushion over the rectangle with a gold rosette counter,
+  - Look (the owner's look A of 2026-12-24, `product/previews/bud-A-2026-12-24/`; the kit's `BudLook` / `BudArt`, see
+    `contracts/presentation.md`): a glossy closed bud on a leaf cushion over the rectangle with a gold rosette counter,
     sparks flying to it at each counted cube of any material; at `budOpen` Bloom hops in and taps, the bud opens as a
-    lotus, petals fall, the leaves draw back (1.8 s). Until it is built the clients play the rules without the look.
-  - Popup (with the look, FR-045): its first meeting (L251) shows an explanation card, its second (L253) a short reminder;
-    the clients have no bud card yet (`RoundIntroCards.For("bud", …)` is null).
+    lotus, petals fall, the leaves draw back (1.8 s, `RoundAnimator.BudOpenUs`). The counter MUST stay readable on every
+    size the builder makes (sides 3–12), and Bloom MUST NOT hide the flower on a small one.
+  - Popup (FR-045): its first meeting (L251) shows an explanation card, its second (L253) a short reminder
+    (`RoundIntroCards.Bud`, `RoundIntroBud`).
 
 **Transfer path**
 
