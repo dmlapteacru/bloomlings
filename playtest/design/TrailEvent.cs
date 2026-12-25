@@ -220,7 +220,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// The pictures the page may show at any moment (the logo, what moves over the map, the bar's icons), by the painter's names, made
         /// once (<see cref="Decor"/>). The page asks for them, its tiles and the lists below on every frame without waiting for one, so
-        /// nothing is asked for first when it is due.
+        /// nothing is asked for first when it is due: from its first whole frame on the page is never held, and a picture that is late is
+        /// left out until it is there. The preview's loading check (<c>TrailLoadingCheck</c>) fails on one that was not asked for in time.
         /// </summary>
         public abstract IReadOnlyList<string> Pictures { get; }
 
@@ -231,12 +232,10 @@ namespace Bloomlings.Playtest.Design
         public virtual IReadOnlyList<string> GrandPictures => Array.Empty<string>();
 
         /// <summary>
-        /// Draws, never shown, what the page may show later that the game makes (a tooltip's icons, a check, "Collect"), so that a worker makes
-        /// it as the page opens (<see cref="IPictureWarmer.Warm"/>).
+        /// Draws, never shown, what the page may show later that is not in the lists above (a tooltip's icons, "Collect", the avatars), so that a
+        /// worker makes it once the page stands (<see cref="IPictureWarmer.Warm"/>). The default tooltips' pictures by default.
         /// </summary>
-        public virtual void WarmPictures(IPainter p, TrailRegions r, TrailSession s)
-        {
-        }
+        public virtual void WarmPictures(IPainter p, TrailRegions r, TrailSession s) => TrailScreen.WarmTips(p, s);
 
         /// <summary>A Decor picture's name for the painter: made once, kept by the event.</summary>
         protected static string Decor(string name) => PainterBase.DecorPrefix + name;

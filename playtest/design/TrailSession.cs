@@ -125,6 +125,18 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Whether the win shown now reached a stop.</summary>
         public bool ReachedNew => Cut.Reached(Wins) > Cut.Reached(WinsBefore);
 
+        /// <summary>
+        /// Whether the page has shown a whole frame since it opened: the clock stands while a frame waits for its pictures, so it has once the
+        /// clock moved between two of its frames. From then on it is never held (<see cref="TrailScreen"/>).
+        /// </summary>
+        internal bool Whole { get; private set; }
+
+        /// <summary>The page's clock at its last frame, NaN before its first.</summary>
+        private float _drawnAt = float.NaN;
+
+        /// <summary>Whether the pictures it may show later were asked for since it opened.</summary>
+        internal bool Warmed { get; set; }
+
         // The page's taps and pictures of the bar, made once: a frame makes no delegate for them.
         internal Action CloseTip { get; }
 
@@ -194,6 +206,9 @@ namespace Bloomlings.Playtest.Design
             Clock = now;
             OpenedAt = now;
             View = float.NaN;
+            Whole = false;
+            _drawnAt = float.NaN;
+            Warmed = false;
             Forget(now);
             FocusStop = Cut.Next(WinsBefore);
             if (Game.Unseen)
@@ -207,6 +222,17 @@ namespace Bloomlings.Playtest.Design
                 _grandDue = open ? now - Event.GrandEnterSeconds : now + Event.GrandDelay;
                 GrandOpenAt = open ? now - Event.GrandOpenSeconds : Never;
             }
+        }
+
+        /// <summary>
+        /// The view the page will open on when the player comes back from the level won just now, for its pictures (<see cref="TrailScreen.Ahead"/>);
+        /// <see cref="Returned"/> starts from anew.
+        /// </summary>
+        internal void Prepare(TrailRegions r)
+        {
+            WinsBefore = Game.Seen;
+            WonAt = LongAgo;
+            View = TrailLook.Focus(r, Cut.Next(WinsBefore));
         }
 
         /// <summary>What a failed write left undone, tried again: the event's file and the reached stops' rewards.</summary>
@@ -437,6 +463,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The page's clock moves on and the view with a glide (eased; a drag stops it).</summary>
         internal void Tick(TrailRegions r, float now)
         {
+            Whole |= now > _drawnAt;
+            _drawnAt = now;
             Clock = now;
             if (float.IsNaN(View))
             {

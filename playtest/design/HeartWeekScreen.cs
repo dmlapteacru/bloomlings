@@ -64,6 +64,17 @@ namespace Bloomlings.Playtest.Design
 
         public override IReadOnlyList<string> Pictures => s_pictures;
 
+        /// <summary>The tooltip's icons, in its own size.</summary>
+        public override void WarmPictures(IPainter p, TrailRegions r, TrailSession s)
+        {
+            Box icon = HeartWeekLook.Tip(r, r.Level, 1).Icons[0];
+            Kit.Petal(p, icon);
+            foreach (string booster in new[] { "return", "shuffle", "extra_slot", "bloom_burst" })
+            {
+                Kit.BoosterIcon(p, booster, icon);
+            }
+        }
+
         /// <summary>The clouds drifting across, the hot-air balloons rising and the heart balloons bobbing, all slowly, behind the chests.</summary>
         public override void DrawBehind(IPainter p, TrailRegions r, TrailSession s, float clock)
         {
@@ -183,9 +194,8 @@ namespace Bloomlings.Playtest.Design
 
             p.Mark("ui.heartweek.tip");
             p.Hit(r.Screen, s.CloseTip);
-            _prizes[chest] ??= TrailLook.Prizes(Plan.Chests[chest]);
-            IReadOnlyList<HeartWeekPrize> prizes = _prizes[chest]!;
-            HeartWeekTipRegions t = HeartWeekLook.Tip(r, TrailLook.StopBox(r, s.View, chest), prizes.Count);
+            (HeartWeekPrize Prize, string Amount)[] prizes = Prizes(chest);
+            HeartWeekTipRegions t = HeartWeekLook.Tip(r, TrailLook.StopBox(r, s.View, chest), prizes.Length);
             Box b = t.Bubble;
             float tailY = t.Below ? b.Top : b.Bottom;
             p.PushTransform(0f, 0f, HeartWeekLook.TipPop(now - s.Tip.At), t.TailX, tailY + (t.Below ? -t.Tail / 2f : t.Tail / 2f));
@@ -207,18 +217,18 @@ namespace Bloomlings.Playtest.Design
             p.FillRound(inner, p.U(4f), tailFace);
             p.PopTransform();
             p.Hit(b, s.CloseTip);
-            for (int i = 0; i < prizes.Count; i++)
+            for (int i = 0; i < prizes.Length; i++)
             {
-                HeartWeekPrize prize = prizes[i];
+                (HeartWeekPrize prize, string amount) = prizes[i];
                 if (prize.Coins)
                 {
                     Kit.Petal(p, t.Icons[i]);
-                    ProfileGamePainter.Label(p, t.Texts[i], NumberText.Group(prize.Amount), ProfileGameDesign.Name, heightShare: .95f);
+                    ProfileGamePainter.Label(p, t.Texts[i], amount, ProfileGameDesign.Name, heightShare: .95f);
                 }
                 else
                 {
                     Kit.BoosterIcon(p, prize.Booster!, t.Icons[i]);
-                    ProfileGamePainter.Label(p, t.Texts[i], PlaytestText.F("album.chest.count", prize.Amount), ProfileGameDesign.Name, heightShare: .95f);
+                    ProfileGamePainter.Label(p, t.Texts[i], amount, ProfileGameDesign.Name, heightShare: .95f);
                 }
             }
 
@@ -231,7 +241,24 @@ namespace Bloomlings.Playtest.Design
             p.PopTransform();
         }
 
-        private readonly IReadOnlyList<HeartWeekPrize>?[] _prizes = new IReadOnlyList<HeartWeekPrize>?[TrailPlans.HeartWeek.Stops];
+        private readonly (HeartWeekPrize Prize, string Amount)[]?[] _prizes = new (HeartWeekPrize, string)[]?[TrailPlans.HeartWeek.Stops];
+
+        /// <summary>A chest's prizes with their amounts as the tooltip writes them, made once.</summary>
+        private (HeartWeekPrize Prize, string Amount)[] Prizes(int chest)
+        {
+            if (_prizes[chest] == null)
+            {
+                var made = new List<(HeartWeekPrize, string)>();
+                foreach (HeartWeekPrize prize in TrailLook.Prizes(Plan.Chests[chest]))
+                {
+                    made.Add((prize, prize.Coins ? NumberText.Group(prize.Amount) : PlaytestText.F("album.chest.count", prize.Amount)));
+                }
+
+                _prizes[chest] = made.ToArray();
+            }
+
+            return _prizes[chest]!;
+        }
     }
 
     /// <summary>Heart Week's heart: the Level button's number in it, and its outline for Rooftop Romance's.</summary>

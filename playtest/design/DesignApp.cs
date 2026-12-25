@@ -2690,6 +2690,12 @@ namespace Bloomlings.Playtest.Design
                 case Screen.RoundLevel:
                     Round!.Advance(dt);
                     Round.Draw(p);
+                    if (Round.Won && Round.Browse?.Trail is TrailSession ahead)
+                    {
+                        // Back on its map in a moment: the pictures are asked for while the board clears and the win shows.
+                        TrailScreen.Ahead(p, this, ahead);
+                    }
+
                     break;
             }
 
@@ -2942,6 +2948,10 @@ namespace Bloomlings.Playtest.Design
                 // The board of a won round level still clears: its finale's light and button are made meanwhile.
                 _roundWinWarmedFor = Round;
                 warmer.Warm(() => WinLooks.WarmDark(p));
+                if (Round.Browse?.Trail is TrailSession trail)
+                {
+                    TrailScreen.Ahead(p, this, trail, warmer);
+                }
             }
 
             if (warmer == null || Screen == Screen.Splash || Screen == Screen.Level || _overlays.Count > 0 || SplashOpening || Transitioning)
