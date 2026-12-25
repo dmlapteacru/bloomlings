@@ -27,8 +27,8 @@ namespace Bloomlings.Playtest.Preview
 
         private readonly List<(string Name, int From)> _parts = new List<(string, int)>();
 
-        /// <summary>A film in <paramref name="folder"/> of a fresh app with <paramref name="wins"/> levels won, at <paramref name="fps"/> frames a second, its frames <paramref name="width"/> pixels wide; <paramref name="shape"/> another phone's (16x9, 19.5x9, 21x9) or a tablet's (4x3) screen.</summary>
-        public Film(ContentSet content, string folder, string name, int wins = 57, int fps = 60, int width = 720, string? shape = null)
+        /// <summary>A film in <paramref name="folder"/> of the app <paramref name="app"/> makes in its own empty data folder, at <paramref name="fps"/> frames a second, its frames <paramref name="width"/> pixels wide; <paramref name="shape"/> another phone's (16x9, 19.5x9, 21x9) or a tablet's (4x3) screen.</summary>
+        public Film(string folder, string name, Func<string, SkiaPainter, DesignApp> app, int fps = 60, int width = 720, string? shape = null)
         {
             _folder = folder;
             Fps = fps;
@@ -48,7 +48,13 @@ namespace Bloomlings.Playtest.Preview
             (int w, int h, Insets insets) = shape switch { "16x9" => (1080, 1920, new Insets(63, 0)), "21x9" => (1080, 2520, new Insets(120, 70)), "4x3" => (1536, 2048, new Insets(48, 32)), _ => (1080, 2340, new Insets(110, 63)) };
             P = new SkiaPainter(w, h, insets);
             (_width, _height) = (width, (int)Math.Round(width * h / (float)w / 2f) * 2);
-            App = Fixtures.FilmApp(data, content, wins, P);
+            App = app(data, P);
+        }
+
+        /// <summary>A film of a fresh app with <paramref name="wins"/> levels won, Home shown and at rest.</summary>
+        public Film(ContentSet content, string folder, string name, int wins = 57, int fps = 60, int width = 720, string? shape = null)
+            : this(folder, name, (data, p) => Fixtures.FilmApp(data, content, wins, p), fps, width, shape)
+        {
         }
 
         public SkiaPainter P { get; }
@@ -87,7 +93,10 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>Films the next <paramref name="seconds"/>; <paramref name="part"/> names them in the report.</summary>
-        public void Shoot(float seconds, string? part = null)
+        public void Shoot(float seconds, string? part = null) => During(seconds, null, part);
+
+        /// <summary>Films the next <paramref name="seconds"/>, doing <paramref name="each"/> before every frame (a finger that scrolls, a view that glides).</summary>
+        public void During(float seconds, Action? each, string? part = null)
         {
             if (part != null)
             {
@@ -98,6 +107,7 @@ namespace Bloomlings.Playtest.Preview
             int count = (int)Math.Round(seconds * Fps);
             for (int i = 1; i <= count; i++)
             {
+                each?.Invoke();
                 Until(start + (i / (float)Fps));
                 Keep(Path.Combine(_folder, Frames.ToString("00000", CultureInfo.InvariantCulture) + ".jpg"), _width, _height);
                 Frames++;

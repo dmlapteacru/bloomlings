@@ -138,7 +138,7 @@ def rose(c, R, col, face=(0, -.8, .6), spin=0.0):
 
 
 # ---------------------------------------------------------------- stone
-def pebble(c, size, col='#C9BDC6', seed=0, moss=False, heap=None):
+def pebble(c, size, col='#C9BDC6', seed=0, moss=False):
     """A small round-cornered stone, a little uneven; `moss` greens its top."""
     r = np.random.default_rng(seed); k = r.normal(0, 1, (4, 3)); ph = r.uniform(0, 6.28, 4)
     def w(D): return 1 + .05 * sum(np.sin(D @ k[i] * 2.2 + ph[i]) for i in range(4)) - .10 * np.abs(D[:, 0] * D[:, 2])
@@ -356,7 +356,7 @@ def cottage_blue():
     rosettes([(-.62, -1.12, .0, .8), (1.68, -.60, .0, .7), (-1.74, -.62, .0, .6)], 8); flowers([(-.64, -1.20, .16, .15, PINK), (1.70, -.68, .13, .13, PINK), (-1.76, -.70, .10, .10, WHITE), (-.12, -1.32, .05, .085, WHITE)], 9)
 
 
-def turned(profile, col, name='turned', nu=140, fine=8, gloss=.15, sweep=None):
+def turned(profile, col, name='turned', nu=140, fine=8, gloss=.15):
     """A lathe whose `col` may be a function of its points (n x 3)."""
     P = np.asarray(profile, float); q = np.linspace(0, len(P) - 1, (len(P) - 1) * fine + 1); R, Z = np.maximum(_sp(P[:, 0], q), 0), _sp(P[:, 1], q); a = np.linspace(0, 2 * np.pi, nu, endpoint=False); V = np.stack([R[:, None] * np.sin(a), -R[:, None] * np.cos(a), np.broadcast_to(Z[:, None], (len(q), nu))], -1).reshape(-1, 3); return mesh(name, V, grid(nu, len(q)), col(V) if callable(col) else col, gloss)
 
@@ -456,7 +456,7 @@ def egg_small(c, h, col, dots=None, tilt=(0, 0, 0), seed=1):
 
 def straw(c, rx, ry, n=90, h=.10, seed=3, r_=.018):
     """A heap of straw, an oval ring of bent stems round `c`."""
-    r = np.random.default_rng(seed); H = Heap(); cs = ['#F5C85A', '#E9AE3E', '#FFDE86', '#D9942E', '#F0BC4C']; T = Heap()
+    r = np.random.default_rng(seed); H = Heap(); cs = ['#F5C85A', '#E9AE3E', '#FFDE86', '#D9942E', '#F0BC4C']
     for i in range(n): a = r.uniform(0, 6.28); L = r.uniform(.5, 1.0); t = np.linspace(-.5, .5, 7) * L; q = r.uniform(.80, 1.08); V, F = tube(np.column_stack([rx * q * np.sin(a + t * 1.3), -ry * q * np.cos(a + t * 1.3), r.uniform(0, h) + r.normal(0, .05) * t / L + .02 * np.cos(t * 3)]), r_ * r.uniform(.8, 1.2), 6, caps=False); H.add(V + c, F[0], tone(cs[r.integers(5)], r.uniform(-.12, .10)), .1)
     return [ball(np.asarray(c, float) - [0, 0, .02], (rx * .95, ry * .95, h * .7), '#C98A2B', 'bed', 24, .0), H.done('straw')]
 
@@ -521,9 +521,9 @@ def stage_():
 
 # ---------------------------------------------------------------- the table
 SPAN = 3.6                                     # every scene is this wide before the camera, whatever its size on the map
-def prop(build, px, size=1.0, **more):
+def prop(build, px, size=1.0, marks=None, **more):
     """A row of the table for `build`, modelled at 1 = 100 px; `px` is about its larger side on the map,
-    `size` enlarges the finished thing."""
+    `size` enlarges the finished thing; `marks` are points of the model (its own units) whose places in the picture the shelf writes down."""
     k = SPAN / px * 100
     def small(b):
         def go():
@@ -533,7 +533,7 @@ def prop(build, px, size=1.0, **more):
                 if o.type == 'MESH': o.matrix_basis = M @ o.matrix_basis
         return go
     parts = {n: small(b) for n, b in build.items()} if isinstance(build, dict) else None
-    return dict(ppu=100 / k * size, **({'parts': parts} if parts else {'build': small(build)}), **more)
+    return dict(ppu=100 / k * size, **({'parts': parts} if parts else {'build': small(build)}), **({'marks': {n: tuple(q * k for q in m) for n, m in marks.items()}} if marks else {}), **more)
 
 
 PROPS = {
@@ -542,7 +542,7 @@ PROPS = {
     'stage': prop(stage_, 900),
     'cottage-pink': prop(cottage_pink, 470),
     'cottage-blue': prop(cottage_blue, 470),
-    'mill': prop({'': mill_body, 'sails': mill_sails}, 560, 1.05),
-    'arch': prop(arch, 330),
-    'hen-house': prop(hen_house, 310),
+    'mill': prop({'': mill_body, 'sails': mill_sails}, 560, 1.05, marks={'hub': HUB}),
+    'arch': prop(arch, 330, .965),
+    'hen-house': prop(hen_house, 310, .925),
 }

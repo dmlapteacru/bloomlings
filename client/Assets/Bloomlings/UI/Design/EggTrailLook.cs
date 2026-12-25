@@ -237,6 +237,27 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A wing's beat (degrees up): slow while it waits, two strong ones as the egg opens.</summary>
         public static float Wing(float s, float open) => (3.5f * (float)Math.Sin(s * 4.2f)) + Motion.Ring(open, 20f, 2.2f, 1.6f);
 
+        // ---- the golden egg's page, in the safe area ----
+
+        /// <summary>Where the golden egg stands forward: its middle and its size (screen pixels an egg unit).</summary>
+        public static (float X, float Y, float Unit) GoldPlace(Box safe) => (safe.CenterX, safe.Top + (0.665f * safe.Height), Math.Min(0.245f * safe.Width, 0.122f * safe.Height));
+
+        /// <summary>Reward <paramref name="i"/> of <paramref name="count"/> over the open golden egg: a row that bows a little.</summary>
+        public static Box GoldReward(Box safe, int i, int count)
+        {
+            float side = Math.Min(0.165f * safe.Width, 0.082f * safe.Height), step = Math.Min(0.19f * safe.Width, (safe.Width - side) / Math.Max(1, count)), off = i - ((count - 1) / 2f);
+            return Box.FromCenter(safe.CenterX + (off * step), safe.Top + ((0.445f + (0.010f * Math.Abs(off))) * safe.Height), side, side);
+        }
+
+        /// <summary>Avatar <paramref name="i"/> of <paramref name="count"/> to choose, over the rewards.</summary>
+        public static Box GoldAvatar(Box safe, int i, int count)
+        {
+            float size = Math.Min(0.27f * safe.Width, 0.135f * safe.Height);
+            return Box.FromCenter(safe.CenterX + ((i - ((count - 1) / 2f)) * size * 1.42f), safe.Top + (0.262f * safe.Height), size, size);
+        }
+
+        public static Box GoldCollect(Box safe) => Box.FromCenter(safe.CenterX, safe.Bottom - (0.075f * safe.Height), Math.Min(0.52f * safe.Width, 0.26f * safe.Height), 0.070f * safe.Height);
+
         // ---- what moves over the map ----
 
         /// <summary>The butterflies: how many there are over the whole map.</summary>

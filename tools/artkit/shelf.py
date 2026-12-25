@@ -8,6 +8,7 @@ A module of props (tools/<feature>/props_*.py) has a table
 by what was built, so nothing can be cut off (older tables' `size` and `at` are ignored). `line` is the outline's width, `loose=True` lets pieces
 lie apart. A prop with moving parts gives `parts={'': build, 'sails': build_sails}` instead:
 each part is rendered through the same camera, so they lie on one another exactly (<name>.png, <name>-sails.png; never trimmed apart).
+`marks={'hub': (x, y, z)}` writes where those points of the model are in the picture (what a moving part turns about) into `shelf.json`.
 
     <blender python> tools/artkit/shelf.py <module.py> <out dir> [name ...] [--draft]      render (all by default; name@m: facing the other way)
     python3 tools/artkit/shelf.py --look <out dir> [sheet.png]                              lay them out: on grass, on magenta, at a third
@@ -67,7 +68,7 @@ def main(argv):
         for part, q in pics.items(): path = os.path.join(out, n + (part and '-' + part) + '.png'); toy.save(q[y0:y1, x0:x1], path); rec[part] = hashlib.sha256(open(path, 'rb').read()).hexdigest()
         import fcntl
         with open(f + '.lock', 'w') as lk:
-            fcntl.flock(lk, fcntl.LOCK_EX); table = json.load(open(f)) if os.path.exists(f) else {}; table[n] = dict(size=[int(x1 - x0), int(y1 - y0)], foot=foot, parts=list(parts), sha256=rec, **({'draft': True} if draft else {})); json.dump(table, open(f, 'w'), indent=1, sort_keys=True)
+            fcntl.flock(lk, fcntl.LOCK_EX); table = json.load(open(f)) if os.path.exists(f) else {}; table[n] = dict(size=[int(x1 - x0), int(y1 - y0)], foot=foot, parts=list(parts), sha256=rec, **{k: [round(foot[0] + ppu * m[0] * (-1 if n.endswith('@m') else 1), 1), round(foot[1] - ppu * (m[2] * math.cos(a) + m[1] * math.sin(a)), 1)] for k, m in p.get('marks', {}).items()}, **({'draft': True} if draft else {})); json.dump(table, open(f, 'w'), indent=1, sort_keys=True)
         print(f'{n}: {x1 - x0} x {y1 - y0}, foot {foot}, {time.time() - t:.0f} s', flush=True)
 
 

@@ -527,8 +527,8 @@ namespace Bloomlings.Playtest.Design
             float tapped = s.GrandOpenAt == TrailSession.Never ? -1f : now - s.GrandOpenAt, open = tapped < 0f ? -1f : tapped - EggTrailLook.GoldBreaks;
             p.FillRect(screen, C.EggTrailDusk.WithAlpha(0.82f * near));
             (float x0, float y0, _, float egg0) = Place(r, s.View, Map.Last);
-            float w = safe.Width, h = safe.Height, large = Math.Min(0.245f * w, 0.122f * h);
-            float x = Motion.Mix(x0, safe.CenterX, near), y = Motion.Mix(y0, safe.Top + (0.665f * h), near), egg = Motion.Mix(egg0, large, near), unit = egg / EggTrailData.GoldUnit;
+            (float gx, float gy, float large) = EggTrailLook.GoldPlace(safe);
+            float w = safe.Width, h = safe.Height, x = Motion.Mix(x0, gx, near), y = Motion.Mix(y0, gy, near), egg = Motion.Mix(egg0, large, near), unit = egg / EggTrailData.GoldUnit;
             float mouth = y - (0.35f * egg);
             Light(p, x, mouth, 7.2f * egg, 0.62f * near, now * 9f);
             if (open >= 0f)
@@ -573,16 +573,14 @@ namespace Bloomlings.Playtest.Design
             MakeoverChest chest = Plan.Grand;
             IReadOnlyList<RewardCards.Item> held = Held(p, Map.Last);
             int plain = held.Count - chest.Avatars.Count - (chest.Frame == null ? 0 : 1);
-            float side = Math.Min(0.165f * w, 0.082f * h), step = Math.Min(0.19f * w, (w - side) / Math.Max(1, plain));
             for (int i = 0; i < plain; i++)
             {
-                float a = open - 0.08f - (EggTrailLook.RewardEvery * i), k = Motion.Smooth(a / EggTrailLook.RewardRises), off = i - ((plain - 1) / 2f);
-                float x1 = safe.CenterX + (off * step), y1 = safe.Top + (0.445f * h) + (Math.Abs(off) * 0.010f * h);
-                Reward(p, held[i], Motion.Mix(x0, x1, k), Motion.Mix(y0, y1, k) - (0.03f * h * (float)Math.Sin(Math.PI * k)) + (0.0028f * h * k * (float)Math.Sin((a * 2.6f) + i)), side,
+                Box at = EggTrailLook.GoldReward(safe, i, plain);
+                float a = open - 0.08f - (EggTrailLook.RewardEvery * i), k = Motion.Smooth(a / EggTrailLook.RewardRises);
+                Reward(p, held[i], Motion.Mix(x0, at.CenterX, k), Motion.Mix(y0, at.CenterY, k) - (0.03f * h * (float)Math.Sin(Math.PI * k)) + (0.0028f * h * k * (float)Math.Sin((a * 2.6f) + i)), at.Width,
                     a <= 0f ? 0f : 0.16f + (0.84f * Motion.Back(a / 0.62f, 1.5f)), Motion.Clamp01(a / 0.1f) * there);
             }
 
-            float size = Math.Min(0.27f * w, 0.135f * h), row = safe.Top + (0.262f * h);
             for (int i = 0; i < chest.Avatars.Count; i++)
             {
                 float a = open - EggTrailLook.GoldAvatars - (0.22f * i);
@@ -591,8 +589,8 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                float k = Motion.Smooth(a / 0.62f), x1 = safe.CenterX + ((i - ((chest.Avatars.Count - 1) / 2f)) * size * 1.42f);
-                float x = Motion.Mix(x0, x1, k), y = Motion.Mix(y0, row, k) - (0.04f * h * (float)Math.Sin(Math.PI * k));
+                Box place = EggTrailLook.GoldAvatar(safe, i, chest.Avatars.Count);
+                float k = Motion.Smooth(a / 0.62f), size = place.Width, x = Motion.Mix(x0, place.CenterX, k), y = Motion.Mix(y0, place.CenterY, k) - (0.04f * h * (float)Math.Sin(Math.PI * k));
                 Box tile = Box.FromCenter(x, y, size, size);
                 bool picked = s.Picked == i;
                 p.PushAlpha(Motion.Clamp01(a / 0.1f) * there);
@@ -627,14 +625,14 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            Box collect = Box.FromCenter(safe.CenterX, safe.Bottom - (0.075f * h), Math.Min(0.52f * w, 0.26f * h), 0.070f * h);
-            bool ready = live && s.CanCollect(now);
-            p.PushTransform(0f, 0f, button, collect.CenterX, collect.CenterY);
-            Kit.PrimaryButton(p, collect, T("collect"), ready ? () =>
+            Box collect = EggTrailLook.GoldCollect(safe);
+            Action? take = !live || !s.CanCollect(now) ? null : () =>
             {
                 EventCredit? credit = s.Collect(app.Now);
                 app.Sound.Play(credit == EventCredit.Credited || credit == EventCredit.Already ? SoundCue.Win : SoundCue.Refused);
-            } : (Action?)null);
+            };
+            p.PushTransform(0f, 0f, button, collect.CenterX, collect.CenterY);
+            Kit.PrimaryButton(p, collect, T("collect"), take);
             p.PopTransform();
             Failed(p, s, now, safe.CenterX, collect.Bottom + (0.018f * h), w, h);
         }
