@@ -193,6 +193,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             _boosters.Places = _hud.BoosterCells;
             _tray.Grid = _hud.PodGrid;
             _board.BridgeTapped += OnBridgeTapped;
+            _board.ExitTapped += OnExitTapped;
             _board.CellTapped += OnCellTapped;
             _places.PlaceTapped += OnPlaceTapped;
 
