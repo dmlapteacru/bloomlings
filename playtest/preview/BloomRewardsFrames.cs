@@ -160,6 +160,22 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Texts.Any(t => t.Text.Contains("rewards", StringComparison.Ordinal)), "the next card's caption");
                 Expect(Shows(p, PlaytestText.T("explainer.tap")), "Tap to continue");
             });
+
+            yield return new Fixture(736, "bloomrewards-card-tip", "Bloom Rewards at Level 161, its cards tapped (the owner's word of 2026-12-25): a granted milestone's says that its rewards were claimed, then the next one's what wins it, on the tooltip over the card", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 160, 1.4f);
+                IReadOnlyList<BloomStep> steps = BloomRewardsCard.Steps(app);
+                int current = BloomRewardsLook.CurrentIndex(steps);
+                BloomRewardsRegions r = BloomRewardsCard.Regions(p, app, steps.Count, current);
+                Tap(p, r.Rows[current - 1]);
+                Run(app, p, 0.4f);
+                Expect(Shows(p, PlaytestText.T("rewardtip.claimed")) && p.Slots.Contains("ui.reward.tip"), "a granted milestone's card says so");
+                Tap(p, r.Rows[current]);
+                Run(app, p, 0.4f);
+                string key = BloomRewardsCard.Rewards(p, steps[current].Grant!).Count > 1 ? "rewardtip.level_many" : "rewardtip.level";
+                Expect(PlaytestText.F(key, NumberText.Group(steps[current].Level)).Split('|').All(line => Shows(p, line)), "the next milestone's card says what wins it");
+                Expect(app.IsOpen(Overlay.BloomRewards), "the popup stays");
+            });
         }
     }
 }

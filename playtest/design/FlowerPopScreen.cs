@@ -980,7 +980,7 @@ namespace Bloomlings.Playtest.Design
 
             if (!s.Chest.Runs(now))
             {
-                MiniGameStagesCard.TrackHit(p, app, new Box(r.Track.Left, Kit.Touch(p, r.Close).Bottom + r.K, r.Track.Right, r.Pill.Bottom), MiniGameKind.FlowerPop);
+                MiniGameStagesCard.TrackHit(p, app, new Box(r.Track.Left, Kit.Touch(p, r.Close).Bottom + r.K, r.Track.Right, r.Pill.Bottom), MiniGameKind.FlowerPop, Enumerable.Range(0, stages).Where(i => FlowerPopPlanData.Reward(i) != null).Select(i => ChestBox(r, i)));
             }
 
             // The plaque: the stage of the pond on show (the next one from the wave's middle), his cut, the flower and the count.
@@ -1001,8 +1001,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The stages popup of the page's bar (the owner's word of 2026-12-21: "make such a popup for Butterfly Catch and Flower
-        /// Pop too"): a row for each stage with a chest, its node the stage's number, its card what the chest gives, on the berry
-        /// red well.
+        /// Pop too"): a row for each stage with a chest, its node the stage's number, its card the chest.
         /// </summary>
         internal static MiniGameStagesView Stages(IPainter p, FlowerPopSession s)
         {
@@ -1015,7 +1014,7 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                rows.Add(new MiniGameStageRow(i + 1, reward.Given.Contents.Select(given => MiniGameStagesCard.Reward(p, given)).ToArray()));
+                rows.Add(MiniGameStagesCard.ChestRow(p, i + 1, reward.Given, i == stages - 1 ? s.Chest.Plan.Rig : s.Chest.Plan.Small));
                 reached += done > i ? 1 : 0;
             }
 

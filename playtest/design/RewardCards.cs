@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Bloomlings.Client.Services.Save;
+using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
 using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
@@ -182,6 +183,9 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         internal sealed record Item(Action<IPainter, Box> Draw, string Count, float Head, float Foot)
         {
+            /// <summary>The chest it is (null: another reward).</summary>
+            public ChestRig? Rig { get; init; }
+
             /// <summary>The same reward drawn <paramref name="scale"/> big about its box's middle.</summary>
             public Item Scaled(float scale) => new Item((p, box) => Draw(p, box.Scale(scale, scale)), Count, 0.5f + ((Head - 0.5f) * scale), 0.5f + ((Foot - 0.5f) * scale));
         }
@@ -219,7 +223,26 @@ namespace Bloomlings.Playtest.Design
             return (0.5f - half, 0.5f + half);
         }
 
-        /// <summary>A card's rewards, each with its count lying a little over its foot.</summary>
+        /// <summary>
+        /// A chest as a reward (the owner's word of 2026-12-25: "a chest must be shown", not what it holds): the game's own chest, shut, with no
+        /// count; what it holds is on its tooltip (<see cref="RewardTips"/>).
+        /// </summary>
+        internal static Item ChestItem(ChestRig rig)
+        {
+            (float head, float foot) = ChestOpening.RestSpan(rig);
+            return new Item((p, box) => Chest(p, rig, box), string.Empty, head, foot) { Rig = rig };
+        }
+
+        private static void Chest(IPainter p, ChestRig rig, Box box)
+        {
+            p.Mark("ui.minigame.chest");
+            ChestOpeningView.Rest(p, rig, box);
+        }
+
+        /// <summary>How tall a chest alone on its card is, a share of the card's height.</summary>
+        private const float ChestShare = 0.74f;
+
+        /// <summary>A card's rewards, each with its count lying a little over its foot; a chest alone big in the card's middle.</summary>
         internal static void Rewards(IPainter p, Box row, IReadOnlyList<Item> rewards)
         {
             if (rewards.Count == 0)
@@ -227,11 +250,20 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
+            if (rewards.Count == 1 && rewards[0].Rig is { } chest)
+            {
+                Chest(p, chest, ChestOpening.RestIn(chest, row, ChestShare));
+                return;
+            }
+
             IReadOnlyList<(Box Icon, Box Count)> slots = BloomRewardsLook.Settle(row, BloomRewardsLook.Row(row, rewards.Count).Slots, rewards.Select(i => (i.Head, i.Foot)).ToArray());
             for (int i = 0; i < rewards.Count; i++)
             {
                 rewards[i].Draw(p, slots[i].Icon);
-                Count(p, rewards[i].Count, slots[i].Count);
+                if (rewards[i].Count.Length > 0)
+                {
+                    Count(p, rewards[i].Count, slots[i].Count);
+                }
             }
         }
 
@@ -339,12 +371,13 @@ namespace Bloomlings.Playtest.Design
         /// track with its lime fill climbing to the current node, each card cream with its rewards (<paramref name="content"/>) and the
         /// padlock over a later one's corner, a reached one light green with only the check in its middle, and the nodes (a reached one
         /// popping as the fill passes, the current one bigger and breathing with its card). The sparkles, the gold cards and the
-        /// divider are the pass' alone (the owner's word of 2026-12-22).
+        /// divider are the pass' alone (the owner's word of 2026-12-22). Every card is a little smaller under the finger, and a tap opens its
+        /// tooltip (<paramref name="tip"/>; the owner's word of 2026-12-25), which <see cref="Tip"/> draws over the popup.
         /// </summary>
         /// <param name="reached">How many rows from the bottom are reached (the next one is the current one).</param>
         /// <param name="number">A row's node's text.</param>
         /// <param name="content">Draws a row's rewards on its card (as drawn: breathing).</param>
-        public static void Road(IPainter p, BloomRewardsRegions r, RewardTheme theme, int reached, float since, Func<int, string> number, Action<int, Box> content)
+        public static void Road(IPainter p, BloomRewardsRegions r, RewardTheme theme, int reached, float since, Func<int, string> number, Action<int, Box> content, RewardTip tip, DesignApp app)
         {
             float radius = BloomRewardsLook.WellRadius * r.K;
             (Rgba well, Rgba track) = theme == RewardTheme.Sand ? (C.RewardsSandWell, C.RewardsSandTrack) : (C.BloomRewardsWell, C.BloomRewardsTrackPale);
@@ -375,7 +408,19 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                Box row = i == reached ? r.Rows[i].Scale(breath, breath) : r.Rows[i];
+                float grown = i == reached ? breath : 1f;
+                if (!app.DrawingCovered && RewardTips.Touch(p, r.Rows[i], r.View, tip) is Box touch)
+                {
+                    int card = i;
+                    grown *= RewardTips.Press(p, touch, since, tip, app.Now);
+                    p.Hit(touch, () =>
+                    {
+                        tip.Tap(card, app.Now);
+                        app.Sound.Play(SoundCue.Click);
+                    });
+                }
+
+                Box row = r.Rows[i].Scale(grown, grown);
                 p.Mark("ui.bloomrewards.row");
                 Face(p, row, i < reached ? s_claimed : s_cream, false, -1f);
                 BloomRowParts parts = BloomRewardsLook.Row(row, 0);
@@ -413,6 +458,29 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.PopClip();
+        }
+
+        /// <summary>
+        /// The road's open tooltip over the popup: what card <c>i</c> says (<paramref name="said"/>), or for a card with a chest that is not taken yet
+        /// what the chest holds (<paramref name="chest"/>, null for the others).
+        /// </summary>
+        public static void Tip(IPainter p, BloomRewardsRegions r, RewardTip tip, DesignApp app, Func<int, string> said, Func<int, IReadOnlyList<Item>?> chest)
+        {
+            float margin = p.U(14f);
+            var room = new Box(r.Card.Left + margin, r.Well.Top, r.Card.Right - margin, r.Card.Bottom - margin);
+            RewardTips.Draw(p, tip, app.Now,
+                i => chest(i) is { } held ? RewardTipLook.Rewards(r.Rows[i], room, p.U(1f), held.Count) : RewardTips.Words(p, said(i), r.Rows[i], room),
+                (i, t) =>
+                {
+                    if (chest(i) is { } held)
+                    {
+                        RewardTips.RewardsOn(p, held, t);
+                    }
+                    else
+                    {
+                        RewardTips.WordsOn(p, said(i), t);
+                    }
+                });
         }
     }
 }

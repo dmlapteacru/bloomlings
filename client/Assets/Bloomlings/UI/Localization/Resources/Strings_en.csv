@@ -889,6 +889,11 @@ minigame.treasure.explain.fork,"At a *fork*: left gives ^coins^,|right gives *bo
 minigame.treasure.explain.chest,"Every region ends|at a ^chest^"
 minigame.treasure.explain.map,"The *map* shows|the whole expedition"
 settings.bubbles,Bubbles on Home
+rewardtip.stage,Complete stage {0}|to win this reward!
+rewardtip.stage_many,Complete stage {0}|to win these rewards!
+rewardtip.level,Complete level {0}|to win this reward!
+rewardtip.level_many,Complete level {0}|to win these rewards!
+rewardtip.claimed,Reward claimed!
 bloomrewards.title,Bloom Rewards
 bloomrewards.togo,{0} wins to go
 bloomrewards.togo_one,1 win to go

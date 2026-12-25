@@ -76,6 +76,10 @@ full playtest also compiles the designed screens of `playtest/design/` and the h
     2026-12-24, `contracts/look.md` §6.30; the kit's `MemoryLaneLook`, `design/MemoryLane.cs`, `design/MemoryLaneHost.cs`): after an
     event's Collect its picture flies into the avatar and the guide leads to it once; `--memory-motion` writes the whole way's video
     frames (`BLOOMLINGS_FRAME_FROM` / `_UNTIL` / `_EVERY` share the work between processes);
+  - every card of the mini-games' stages popup and of Bloom Rewards gives under the finger and opens a tooltip, a chest stands on its
+    card as a chest with what it holds on its tooltip, and a tap on a chest on a mini-game's bar opens the same (the owner's word of
+    2026-12-25, `contracts/look.md` §6.31; the kit's `RewardTipLook`, `design/RewardTips.cs`; `--stages-motion [garden|butterfly]`
+    writes the video frames);
   - Home in the reference layout (spec 005 FR-024, `contracts/look.md` §6.4) in its early look (frame 2) and, once the
     features unlock, the progressed look (frame 3): the header row on top (the owner's request of 2026-10-04: Settings
     at the left, the large Petals pill centered with the Play button's leaves and flower on its corners, the profile

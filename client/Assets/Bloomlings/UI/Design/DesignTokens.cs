@@ -329,6 +329,11 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba RewardsSandWell = Rgba.FromHex("#CBAC7E");
             public static readonly Rgba RewardsSandTrack = Rgba.FromHex("#AF8E60");
 
+            /// <summary>A reward card's tooltip (<see cref="RewardTipLook"/>, the owner's word of 2026-12-25): its cream face, its thick caramel line and its words.</summary>
+            public static readonly Rgba RewardTipFace = Rgba.FromHex("#FFF3DC");
+            public static readonly Rgba RewardTipLine = Rgba.FromHex("#B8601F");
+            public static readonly Rgba RewardTipInk = Rgba.FromHex("#8A3F12");
+
             /// <summary>
             /// The Bloom Pass page (the owner's mockup of 2026-12-20): the cream panel under the scene and its warm rim, his well's
             /// deep red (its stand-in), the track's pale rose ahead and its gold over the reached tiers, the gold line under the last
@@ -1225,6 +1230,9 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.popup.face"] = PopupFace,
                 ["ui.bloomrewards.sand_well"] = RewardsSandWell,
                 ["ui.bloomrewards.sand_track"] = RewardsSandTrack,
+                ["ui.reward.tip_face"] = RewardTipFace,
+                ["ui.reward.tip_line"] = RewardTipLine,
+                ["ui.reward.tip_ink"] = RewardTipInk,
                 ["ui.bloompass.panel"] = BloomPassPanel,
                 ["ui.bloompass.panel_rim"] = BloomPassPanelRim,
                 ["ui.bloompass.well"] = BloomPassWell,

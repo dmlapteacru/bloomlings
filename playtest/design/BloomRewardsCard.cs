@@ -53,7 +53,7 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.bloomrewards");
             p.PushTransform(0f, 0f, Kit.Pop(since), r.Card.CenterX, r.Card.CenterY);
             RewardCards.Panel(p, r.Card);
-            p.Hit(r.Card, () => { });
+            p.Hit(r.Card, () => app.CardTip.Close(app.Now));
             Bar(p, app, r, since);
             Pill(p, app, r);
             RewardCards.Road(p, r, RewardTheme.Leaf, current, since, i => NumberText.Group(steps[i].Level), (i, row) =>
@@ -62,17 +62,22 @@ namespace Bloomlings.Playtest.Design
                 {
                     RewardCards.Rewards(p, row, Rewards(p, grant));
                 }
-            });
+            }, app.CardTip, app);
             Title(p, r);
             Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
+            RewardCards.Tip(p, r, app.CardTip, app, i => RewardTips.Said("level", steps[i].Level, steps[i].Grant is { } grant ? Rewards(p, grant).Count : 1, i < current), _ => null);
             p.PopTransform();
 
             // A drag over the well scrolls the rows (a finger moving down shows the ones above).
             float max = r.MaxScroll, scroll = app.BloomRewardsScroll ?? BloomRewardsLook.Focus(BloomRewardsLook.Layout(p.Width, Area(p), steps.Count), current);
             if (!app.DrawingCovered)
             {
-                p.VerticalScroll(r.View, dy => app.BloomRewardsScroll = Math.Max(0f, Math.Min(max, (app.BloomRewardsScroll ?? scroll) + dy)));
+                p.VerticalScroll(r.View, dy =>
+                {
+                    app.CardTip.Close(app.Now);
+                    app.BloomRewardsScroll = Math.Max(0f, Math.Min(max, (app.BloomRewardsScroll ?? scroll) + dy));
+                });
             }
         }
 

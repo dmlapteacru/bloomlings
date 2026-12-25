@@ -425,6 +425,21 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The chest standing in its box at a progress bar's end (or on a card), <paramref name="box"/>: as it is before its opening.</summary>
         public static ChestPose AtRest(ChestRig rig, Box box) => new ChestPose(box.CenterX, box.Bottom - (BarFootShare * box.Height), BarShare * box.Width / rig.Width, BarShare * box.Width / rig.Width);
 
+        /// <summary>Where the shut chest standing in a square box (<see cref="AtRest"/>) begins and ends, shares of the box's height from its top.</summary>
+        public static (float Head, float Foot) RestSpan(ChestRig rig)
+        {
+            float foot = 1f - BarFootShare;
+            return (foot - (BarShare * (rig.FootY - rig.TopShut) / rig.Width), foot);
+        }
+
+        /// <summary>The square box in which the shut chest stands in the middle of <paramref name="card"/>, <paramref name="share"/> of its height tall.</summary>
+        public static Box RestIn(ChestRig rig, Box card, float share)
+        {
+            (float head, float foot) = RestSpan(rig);
+            float side = share * card.Height / (foot - head);
+            return Box.FromCenter(card.CenterX, card.CenterY + (side * (0.5f - ((head + foot) / 2f))), side, side);
+        }
+
         private static ChestPose Squashed(double x, double y, double scale, double high, double turn) => new ChestPose(x, y, scale * (1.0 - ((high - 1.0) * 0.72)), scale * high, turn);
 
         /// <summary>
