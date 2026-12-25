@@ -132,7 +132,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Pass.Game.Claimable == 3, "three free rewards waiting");
             });
 
-            yield return new Fixture(751, "bloompass-open", "The pass opened from its bubble on a new season, 0.35 s in: his scene with Bloom the cupid, his logo, 14 days left, the bar empty at 0/10 with tier 1's gold node, Free and Premium with the green \"Unlock · $9.99\", tier 1 being earned (its node gold and breathing), every premium card with the album's padlock", (p, data) =>
+            yield return new Fixture(751, "bloompass-open", "The pass opened from its bubble on a new season, 0.35 s in: his scene with Bloom the cupid, his logo, 14 days left, the bar empty at 0/10 with tier 1's gold node, Free and Premium with the green \"Unlock · $9.99\", tier 1 being earned (its node gold), every premium card with the album's padlock", (p, data) =>
             {
                 DesignApp app = Open(p, data, 0, 0.35f);
                 Expect(app.Pass.Game.EndsUtcTicks > 0 && app.Pass.TimerText(app.LocalNow).StartsWith("13d", StringComparison.Ordinal), "the season started on the first open: " + app.Pass.TimerText(app.LocalNow));
@@ -206,7 +206,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(r.Line == null, "no line once all are reached");
                 Expect(r.Free[19].Bottom <= r.View.Bottom + 1f, "the last tier in view on opening");
                 string avatar = BloomPassPlan.Tiers[19].Premium.Avatar!;
-                Tap(p, BloomPassLook.Card(r.Premium[19].Scale(BloomPassLook.Breath(app.Now), BloomPassLook.Breath(app.Now)), false).Claim);
+                Tap(p, BloomPassLook.Card(r.Premium[19], false).Claim);
                 Run(app, p, 0.2f);
                 Expect(g.IsClaimed(20, BloomPassTrack.Premium), "tier 20's premium reward claimed");
                 Expect(app.Meta.Save.Cosmetics.Owned.Contains(avatar), "the Heart King avatar owned");
@@ -264,13 +264,62 @@ namespace Bloomlings.Playtest.Preview
                 BloomPassRegions r = BloomPassScreen.Regions(p, app);
                 Expect(r.Free[3].Top >= r.View.Top && r.Free[3].Bottom <= r.View.Bottom, "tier 4 in view");
                 int before = app.Meta.Save.Boosters.Get(BoosterKind.Return);
-                float breath = BloomPassLook.Breath(app.Now - app.Pass.OpeningAt);
-                Tap(p, BloomPassLook.Card(r.Free[3].Scale(breath, breath), true).Claim);
+                Tap(p, BloomPassLook.Card(r.Free[3], true).Claim);
                 Expect(app.Pass.Game.IsClaimed(4, BloomPassTrack.Free) && app.Meta.Save.Boosters.Get(BoosterKind.Return) == before + 1, "its Return credited");
                 p.Slots.Clear();
                 Run(app, p, 0.25f);
                 Expect(p.Slots.Contains("ui.bloompass.fx"), "the copy leaping up with its stars");
                 Expect(p.Slots.Contains("ui.album.padlock") && p.Slots.Contains("ui.bloompass.divider"), "the padlocks and the divider");
+            });
+
+            yield return new Fixture(802, "bloompass-card-tip", "The mockup's state, tier 9's premium card tapped (the owner's word of 2026-12-25: the pass' cards as the reward popups'): \"Unlock Premium and reach tier 9 to win this reward!\" over it, its padlock swaying in front; before it a claimed card, the free card of the tier being earned, and the same card tapped twice", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 86, 1.2f, claimed: 8);
+                BloomPassRegions r = BloomPassScreen.Regions(p, app);
+                bool Says(string words) => words.Split('|').All(line => Shows(p, line));
+                float Node() => p.Texts.Last(t => t.Text == "9" && t.Box.CenterY > r.View.Top).Box.Width;
+                float still = Node();
+                Run(app, p, 0.4f);
+                Expect(Math.Abs(Node() - still) < 0.01f, "the current tier's node no longer pulses");
+                Tap(p, r.Free[7]);
+                Run(app, p, 0.4f);
+                Expect(Says(PlaytestText.T("rewardtip.claimed")) && p.Slots.Contains("ui.reward.tip"), "a claimed card says so");
+                Tap(p, r.Free[8]);
+                Run(app, p, 0.4f);
+                Expect(Says(PlaytestText.F("rewardtip.tier", "9")) && !Says(PlaytestText.T("rewardtip.claimed")), "the tier being earned: reach it");
+                Tap(p, r.Free[8]);
+                Run(app, p, 0.3f);
+                Expect(app.CardTip.Shown < 0, "tapped again it closes");
+                Tap(p, r.Premium[8]);
+                Run(app, p, 0.12f);
+                Expect(Math.Abs(app.CardTip.Sway(BloomPassScreen.CardIndex(9, BloomPassTrack.Premium), app.Now)!.Value.Turn) > 7f, "its padlock sways");
+                Expect(Says(PlaytestText.F("rewardtip.premium_tier", "9")), "what stands between the player and it");
+                Expect(app.Pass.Game.Claimable == 0 && app.IsOpen(Overlay.BloomPass), "nothing claimed, nothing bought");
+            });
+
+            yield return new Fixture(803, "bloompass-gift-tip", "The same page, tier 10's gift chest tapped: what it holds on the tooltip clear of its card, the coins and a charge of every booster joined by \"+\"; before it a card pressed and a drag that lets its tooltip go", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 86, 1.2f, claimed: 8);
+                BloomPassRegions r = BloomPassScreen.Regions(p, app);
+                string count = PlaytestText.F("bloompass.minutes", 15);
+                float Wide() => p.Texts.Last(t => t.Text == count).Box.Width;
+                float before = Wide();
+                p.TouchDown(r.Premium[8].CenterX, r.Premium[8].CenterY);
+                Run(app, p, 0.15f);
+                Expect(Wide() / before > 0.92f && Wide() / before < 0.96f, "the card about 0.94 of itself under the finger (" + (Wide() / before) + ")");
+                p.TouchUp(r.Premium[8].CenterX, r.Premium[8].CenterY);
+                Run(app, p, 0.2f);
+                Expect(app.CardTip.Shown == BloomPassScreen.CardIndex(9, BloomPassTrack.Premium), "its tooltip once the finger lifts");
+                Drag(p, r.View.CenterX, r.View.Bottom - 40f, r.View.CenterX, r.View.Bottom - 240f);
+                Run(app, p, 0.2f);
+                Expect(app.CardTip.Shown < 0, "dragging the rows lets it go");
+                r = BloomPassScreen.Regions(p, app);
+                BloomPassReward gift = BloomPassPlan.Tiers[9].Free;
+                Expect(gift.Kind == BloomPassRewardKind.Gift, "tier 10's free reward is a gift chest");
+                Tap(p, r.Free[9]);
+                Run(app, p, 0.4f);
+                string coins = PlaytestText.F("bloompass.plus", NumberText.Group(gift.Amount));
+                Expect(p.Texts.Any(t => t.Text == coins && !t.Box.Overlaps(r.Free[9])) && p.Texts.Count(t => t.Text == PlaytestText.F("offer.times", 1) && !t.Box.Overlaps(r.Free[9])) >= 4, "its coins and a charge of every booster");
             });
 
             yield return new Fixture(801, "bloompass-opening-skip", "The same opening tapped 0.5 s in, as the bar fills: the tap skips it to its end, the rows on tier 6 being earned with the divider under tier 5, 7/10 on the bar, the Claims of tiers 4 and 5 at once, the hearts written as seen; an older state's file without the seen line opens with no opening", (p, data) =>
@@ -344,8 +393,7 @@ namespace Bloomlings.Playtest.Preview
             Tap(p, HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, BloomPassScreen.BubbleKey));
             Shoot(app.Pass.Opening!.Total + 0.6f);
             BloomPassRegions r = BloomPassScreen.Regions(p, app);
-            float breath = BloomPassLook.Breath(app.Now - app.Pass.OpeningAt);
-            Tap(p, BloomPassLook.Card(r.Free[3].Scale(breath, breath), true).Claim);
+            Tap(p, BloomPassLook.Card(r.Free[3], true).Claim);
             Shoot(1.3f);
         }
     }

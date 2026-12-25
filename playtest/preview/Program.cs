@@ -58,6 +58,7 @@ bool treasureMotion = false;
 bool rooftopMotion = false;
 bool earthDayMotion = false;
 bool passMotion = false;
+string? stagesMotion = null;
 (string Folder, bool End)? shopAnimations = null;
 (string Folder, float Seconds)? clearDrafts = null;
 bool memoryMotion = false, memoryLoading = false;
@@ -414,6 +415,11 @@ for (int i = 0; i < args.Length; i++)
         bool end = i + 2 < args.Length && args[i + 2] == "end";
         shopAnimations = (Path.GetFullPath(args[i + 1]), end);
         i += end ? 2 : 1;
+    }
+    else if (args[i] == "--stages-motion")
+    {
+        // --stages-motion [garden|butterfly|pass]: the stages popup's presses and tooltips on one of two games' pages, or the Bloom Pass' (the garden's without a name)
+        stagesMotion = i + 1 < args.Length && args[i + 1] is ("garden" or "butterfly" or "pass") ? args[++i] : "garden";
     }
     else if (args[i] == "--pass-motion")
     {
@@ -904,6 +910,13 @@ if (shopAnimations is (string shopFolder, bool shopEnd))
 {
     Fixtures.ShopAnimationsFilm(content, shopFolder, shopEnd, 5f);
     Console.WriteLine("shop-animations: the clearing styles' live previews, 30 frames a second, in " + shopFolder);
+    return 0;
+}
+
+if (stagesMotion != null)
+{
+    Fixtures.StagesMotionVideo(content, Path.Combine(outDir, "stages-motion-" + stagesMotion), stagesMotion);
+    Console.WriteLine("stages-motion-" + stagesMotion + ": the reward cards' presses and tooltips, 30 frames a second");
     return 0;
 }
 

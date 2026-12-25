@@ -437,6 +437,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The layouts done, as the stages popup counts them (<see cref="MiniGameStagesCard"/>).</summary>
         internal static int Reached(LadybugMatchSession s) => Math.Min(s.Checkpoints.Count, s.Game.Stage);
 
+        /// <summary>How much of the layout on is done, as the bar shows it: the stages popup's way to the next stage.</summary>
+        internal static float Part(LadybugMatchSession s) => s.Game.Finished || s.Game.Pairs == 0 ? 0f : s.Game.Found / (float)s.Game.Pairs;
+
         /// <summary>The checkpoints' bar (the game's, <see cref="ProgressBars"/>): a layout a checkpoint with its reward and count, the chest at the end; the fill grows with the pairs found.</summary>
         private static void Progress(IPainter p, LadybugRegions r, LadybugMatchSession s, float now, float t)
         {
@@ -444,8 +447,7 @@ namespace Bloomlings.Playtest.Design
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
             RewardCards.Warm(p, bar);
             int stage = Math.Min(game.Stage, game.StageCount - 1);
-            float found = game.Finished || game.Pairs == 0 ? 0f : game.Found / (float)game.Pairs;
-            float target = Math.Min(game.Stage, game.StageCount) + found;
+            float target = Math.Min(game.Stage, game.StageCount) + Part(s);
             int reached = game.Stage;
             bool left = false;
             if (s.PassageFrom is LadybugBoard from && t >= 0f && t < LadybugMatchLook.OpenAt)

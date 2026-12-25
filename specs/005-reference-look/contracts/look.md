@@ -2075,3 +2075,38 @@ kit's `MemoryLaneLook`, `MemoryCatalog` and `UiRaster.PhotoShadow`, the playtest
   (after 1.35 s of the page), then View with the whole first card lit (after 0.95 s, the rest only 62 % dark). Only the lit place taps.
   At View the dark gives way to the growing photo, the page never flashing up between. On a short phone the glove points from beside the
   new photo, never over it.
+
+### 6.31 The reward cards' press and tooltip, the chests on them (the owner, 2026-12-25; playtest, Unity not ported)
+
+"In the mini-games with chests, when the progress bar opens, the rewards are shown there instead of the chest. The chest must be shown, and
+on a press a tooltip with the rewards in it. And all the cards in the progress must have the press effect", with a recording of how it moves
+and what the tooltips say. The kit's `RewardTipLook`, `ChestOpening.RestIn`, the playtest's `RewardTips`, `RewardCards.Road` / `Tip` and
+`MiniGameStagesCard`, `BloomPassScreen`; tokens `ui.reward.tip_face`, `_line`, `_ink`; slot `ui.reward.tip`; texts `rewardtip.*`. The mini-games' stages popup
+and Bloom Rewards share it; the chests on the mini-games' own bars have the tooltip too.
+
+- **A chest on its card**: the game's own chest, shut, in the card's middle, 0.74 of its height, no count. The last stage's is the big one
+  the bar ends with, whatever its data holds; a chest on the way is the small one. Taken, the card is the light green one with the check.
+- **The press**: the card is 0.94 of itself under the finger and springs back over 0.22 s (`HomePromo.PressScale`, as Home's bubbles), with
+  a click. Only what shows of a card in the well, clear of an open tooltip, takes the finger, and nothing less than 132 u tall.
+- **The padlock** over the corner of every card not taken yet, the current one's too (his next word that day: "the padlock must be there"). A
+  tap on such a card makes it sway ("it must jerk, as if reminding of itself", then "smoother and slower"): about its shackle, up to
+  11 degrees, side to side two times and a half in 1.2 s and dying away softly, a touch bigger meanwhile (`RewardTipLook.Sway`); a tap
+  meanwhile goes on from where it hangs. Swaying, and over an open tooltip, it hangs in front of the bubble and the well's rim.
+- **The current card is still** ("it must not pulse endlessly"): it and its gold node swell once by 4 % as the climbing lime gets there
+  (`BloomRewardsLook.Arrive`), then nothing moves until a tap.
+- **The track** ("the progress must reflect everything correctly"): lime from the well's foot over the nodes done, then as far toward the next
+  node as the game's own bar has it (`MiniGameStagesView.Part`; Bloom Rewards: the wins of the 25), between the two circles' edges, so every
+  bit shows and the next node is touched only once it is done. Nothing done, no lime.
+- **The words**, over the card: "Complete stage 4 / to win this reward!" ("these rewards" for several; "level 175" in Bloom Rewards); a
+  taken one says "Reward claimed!".
+- **What a chest holds**, under it: the rewards with their counts over their feet, up to three a row, "+" between two; no words.
+- **The bubble**: cream in a 7 u amber-brown line, corner 30 u, a tail of 32 u on the middle of what was tapped (kept off the corner), a
+  soft shadow, under a chest's card clear of it; on the other side where it has no room, always inside the popup (on a bar, inside the safe area). It grows out of its tail's
+  tip in 0.22 s (0.34, 1.08, 1) and shrinks back in 0.12 s. It stays until the same card, another, the bubble or anything beside it is
+  tapped, or the cards are dragged.
+- **The Bloom Pass** has the same press, tooltips and padlock through the same code (`RewardCards.Touched`, `Lock`, `Tip`; "in the pass too,
+  everywhere there are popups of this kind"): "Reach tier 9 / to win this reward!", "Unlock Premium and reach / tier 9 to win this reward!",
+  "Ready to claim!", a gift chest what it holds; the card's own Claim presses alone. Its current node and its claimable cards are still too; the
+  gold cards keep their shimmer, beam and motes (2026-12-21).
+- **On a mini-game's bar** the chest is a touch target of its own inside the bar's: its tooltip opens under it over the page, the page taking
+  no tap until it is closed; the rest of the bar and its plaque open the popup. None while a passage or the chest's show runs.

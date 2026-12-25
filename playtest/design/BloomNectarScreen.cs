@@ -334,6 +334,28 @@ namespace Bloomlings.Playtest.Design
             return Math.Min(s.Checkpoints.Count, game.Stage >= game.StageCount ? game.StageCount : game.Stage + (shown ? 1 : 0));
         }
 
+        /// <summary>How much of the recipe on is done, as the bar shows it: the stages popup's way to the next stage.</summary>
+        internal static float Part(BloomNectarSession s, float now) =>
+            s.Game.Stage >= s.Game.StageCount || (s.Game.Solved && s.SolvedAt >= 0f && now >= s.SolvedAt) ? 0f : Close(s.Game);
+
+        /// <summary>How close the best mix is: its places found right, short of the whole recipe.</summary>
+        private static float Close(BloomNectarGame game)
+        {
+            int right = 0;
+            foreach (NectarGuess guess in game.Guesses)
+            {
+                int n = 0;
+                foreach (NectarMark mark in guess.Marks)
+                {
+                    n += mark == NectarMark.Right ? 1 : 0;
+                }
+
+                right = Math.Max(right, n);
+            }
+
+            return 0.85f * right / Math.Max(1, game.Slots);
+        }
+
         /// <summary>The checkpoints' bar (the game's, <see cref="ProgressBars"/>): a recipe a checkpoint with its reward and count, the chest at the end; the fill grows with the places found right.</summary>
         private static void Progress(IPainter p, BloomNectarRegions r, BloomNectarSession s, float now)
         {
@@ -354,20 +376,8 @@ namespace Bloomlings.Playtest.Design
             BloomNectarGame game = s.Game;
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
             int stage = Math.Min(game.Stage, game.StageCount - 1);
-            int right = 0;
-            foreach (NectarGuess guess in game.Guesses)
-            {
-                int n = 0;
-                foreach (NectarMark mark in guess.Marks)
-                {
-                    n += mark == NectarMark.Right ? 1 : 0;
-                }
-
-                right = Math.Max(right, n);
-            }
-
             bool shown = game.Solved && s.SolvedAt >= 0f && now >= s.SolvedAt;
-            float within = shown ? 1f : 0.85f * right / Math.Max(1, game.Slots), filled = s.Fill.Shown(stage + within, now);
+            float within = shown ? 1f : Close(game), filled = s.Fill.Shown(stage + within, now);
             if (s.Passage(now) >= 0f)
             {
                 return PassageBar(s, now, filled);

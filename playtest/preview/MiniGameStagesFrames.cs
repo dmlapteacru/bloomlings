@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Playtest.Design;
+using SkiaSharp;
 
 namespace Bloomlings.Playtest.Preview
 {
@@ -13,7 +15,9 @@ namespace Bloomlings.Playtest.Preview
     /// over the page, with every stage from the first at the bottom to the chest at the top; the garden two stages in, the
     /// fill climbing on opening, the nectar fresh, the drip with its points a stage, Slingshot+'s, every stage done, and the
     /// list scrolled up to the chest and back; since his word of 2026-12-21 Butterfly Catch's three meadows and Flower Pop's three
-    /// chests (537, 538); 546 and 539 a bar and its popup with other data, eight stages of one to five rewards (his word of 2026-12-23).
+    /// chests (537, 538); 546 and 539 a bar and its popup with other data, eight stages of one to five rewards (his word of 2026-12-23);
+    /// since his word of 2026-12-25 the chests stand on their cards and the cards take a press: a chest's tooltip with what it holds (547),
+    /// a card under the finger (548), the words of a card ahead (549), and the chests on the pages' own bars (550, 551); 552 a stage part way, its padlock swaying after a tap.
     /// </summary>
     public static partial class Fixtures
     {
@@ -93,7 +97,7 @@ namespace Bloomlings.Playtest.Preview
                 int current = Math.Min(5, reached);
                 Expect(app.StagesScroll != null || (r.Rows[current].Top >= r.View.Top && r.Rows[current].Bottom <= r.View.Bottom), "the current stage in view until the player drags");
                 int shown = 0;
-                bool done = false, later = false;
+                bool done = false, ahead = false;
                 for (int i = 0; i < 6; i++)
                 {
                     if (r.Rows[i].Top < r.View.Top || r.Rows[i].Bottom > r.View.Bottom)
@@ -105,15 +109,17 @@ namespace Bloomlings.Playtest.Preview
                     Expect(Shows(p, (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)), "stage " + (i + 1) + "'s number on its node");
                     BloomRowState state = MiniGameStagesLook.State(i, reached);
                     done |= state == BloomRowState.Claimed;
-                    later |= state == BloomRowState.Later;
-                    foreach (RewardCards.Item item in view.Rows[i].Rewards)
+                    ahead |= state != BloomRowState.Claimed;
+                    foreach (RewardCards.Item item in view.Rows[i].Rewards.Where(item => item.Count.Length > 0))
                     {
                         Expect(state == BloomRowState.Claimed || Shows(p, item.Count), "stage " + (i + 1) + "'s reward: " + item.Count);
                     }
+
+                    Expect(i < 5 || state == BloomRowState.Claimed || (view.Rows[i].Chest != null && p.Slots.Contains("ui.minigame.chest")), "the last stage's card shows the chest");
                 }
 
                 Expect(shown >= 3, "at least three whole cards in view (" + shown + ")");
-                Expect(!later || p.Slots.Contains("ui.album.padlock"), "the album's padlock on the stages ahead");
+                Expect(ahead == p.Slots.Contains("ui.album.padlock"), "the album's padlock on every stage not done yet, the one being played too");
                 Expect(!done || p.Slots.Contains("ui.check.round") || p.Slots.Contains("ui.badge.ball/green"), "the check on the stages claimed");
             }
 
@@ -126,7 +132,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!app.IsOpen(Overlay.MiniGameStages) && app.IsOpen(page), "the close shuts the popup and leaves the page");
             }
 
-            yield return new Fixture(530, "stages-garden", "Sprig's Garden two gardens in, its bar tapped: the cream stages popup with the time left on its pill and cream cards on the neutral sand well, scrolled to the third stage: the first two claimed (light green, only the check in the card's middle, no reward), the third breathing by its gold node, the rest with padlocks", (p, data) =>
+            yield return new Fixture(530, "stages-garden", "Sprig's Garden two gardens in, its bar tapped: the cream stages popup with the time left on its pill and cream cards on the neutral sand well, scrolled to the third stage: the first two claimed (light green, only the check in the card's middle, no reward), the third by its gold node, still, with its padlock as the rest (the owner's word of 2026-12-25), the fill only up to the second", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:garden", Overlay.MiniGameGarden);
                 Gardens(app, p, 2);
@@ -156,7 +162,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data, "minigame:nectar", Overlay.MiniGameNectar);
                 TapBar(app, p, BloomNectarScreen.Regions(p, app.Nectar.Game).Bar, 1.4f);
                 ExpectStages(app, p, "minigame.nectar.title", 0);
-                Expect(BloomRewardsLook.Fill(Drawn(app, p, 0), 0, 2f) == null, "no fill while nothing is done");
+                Expect(MiniGameStagesCard.View(p, app, MiniGameKind.Nectar, app.Now).Part == 0f && BloomRewardsLook.Fill(Drawn(app, p, 0), 0, 0f, 2f) == null, "no fill while nothing is done");
             });
 
             yield return new Fixture(533, "stages-droplet", "Droplet Drop two milestones in, its bar tapped: the same cream cards on the sand well, each stage's reward, no points", (p, data) =>
@@ -240,13 +246,14 @@ namespace Bloomlings.Playtest.Preview
                 BloomRewardsRegions r = MiniGameStagesCard.Regions(p, app, 3, reached, 10f);
                 Expect(r.MaxScroll == 0f && r.Card.Height < p.Height * MiniGameStagesLook.ScreenShare, "as tall as three rows, no scroll");
                 Expect(p.Slots.Contains("ui.album.padlock") && !p.Slots.Contains("ui.bloompass.divider") && !p.Slots.Contains("ui.bloompass.fx"), "the padlocks ahead, no divider and no sparkles");
+                Expect(p.Slots.Contains("ui.minigame.chest"), "the chests on the cards");
                 for (int i = 0; i < 3; i++)
                 {
                     Expect(Shows(p, view.Rows[i].Number.ToString(System.Globalization.CultureInfo.InvariantCulture)), "the node of stage " + view.Rows[i].Number);
-                    foreach (RewardCards.Item item in view.Rows[i].Rewards)
+                    Expect(view.Rows[i].Chest is { Count: > 0 } && view.Rows[i].Rewards.Count == 1, "row " + (i + 1) + "'s card is a chest that holds something");
+                    foreach (RewardCards.Item item in view.Rows[i].Chest!)
                     {
-                        bool inRow = p.Texts.Any(t => t.Text == item.Count && t.Box.CenterY > r.Rows[i].Top && t.Box.CenterY < r.Rows[i].Bottom);
-                        Expect(inRow == (i >= reached), "the reward " + item.Count + " of row " + (i + 1) + (i >= reached ? " shown" : " gone once claimed"));
+                        Expect(!p.Texts.Any(t => t.Text == item.Count && t.Box.Within(r.Rows[i])), "what the chest of row " + (i + 1) + " holds is not on its card (" + item.Count + ")");
                     }
                 }
 
@@ -255,7 +262,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!app.IsOpen(Overlay.MiniGameStages), "the close shuts it");
             }
 
-            yield return new Fixture(537, "stages-butterfly", "Butterfly Catch in its second meadow, its bar tapped: the stages popup as tall as its three rows, Stage 2/3 on the pill, the first claimed (the check alone), the second current, the last chest's rewards ahead with the padlock", (p, data) =>
+            yield return new Fixture(537, "stages-butterfly", "Butterfly Catch in its second meadow, its bar tapped: the stages popup as tall as its three rows, Stage 2/3 on the pill, the first claimed (the check alone), the second's chest current, the red one ahead with the padlock", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:butterfly", Overlay.MiniGameButterfly);
                 app.Butterfly.Game.AddNets(20);
@@ -268,7 +275,7 @@ namespace Bloomlings.Playtest.Preview
                 TapBar(app, p, track, 1.4f);
             });
 
-            yield return new Fixture(538, "stages-flowerpop", "Flower Pop two ponds in, its bar tapped: the stages popup as tall as its three chests (stages 2, 4 and 6), Stage 3/6 on the pill, the first chest claimed (the check alone), the next one's coins and boosters, the royal's ahead with the padlock", (p, data) =>
+            yield return new Fixture(538, "stages-flowerpop", "Flower Pop two ponds in, its bar tapped: the stages popup as tall as its three chests (stages 2, 4 and 6), Stage 3/6 on the pill, the first chest claimed (the check alone), the next one purple, the red one ahead with the padlock", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:flowerpop", Overlay.MiniGameFlowerPop);
                 Run(app, p, 0.5f);
@@ -286,7 +293,8 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 Expect(s.Game.StagesDone == 2, "two ponds cleared");
-                Box track = FlowerPopScreen.Regions(p).Track;
+                // A chest stands in the bar's middle and takes a tap of its own: the plaque under the bar opens the popup.
+                Box track = FlowerPopScreen.Regions(p).Pill;
                 TapBar(app, p, track, 1.4f);
                 Expect(app.StagesGame == MiniGameKind.FlowerPop, "Flower Pop's stages");
                 ExpectThree(app, p, "minigame.flowerpop.title", 1, 3, 6);
@@ -332,13 +340,13 @@ namespace Bloomlings.Playtest.Preview
                 }
             });
 
-            yield return new Fixture(539, "stages-any-rewards", "The stages popup of the same eight tables: every reward of each on its card, one big, two and three side by side, four and five in two rows, a chest's by what it holds", (p, data) =>
+            yield return new Fixture(539, "stages-any-rewards", "The stages popup of the same eight tables: every reward of each on its card, one big, two and three side by side, four and five in two rows, a chest as the chest itself", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:slingshot", Overlay.MiniGamePhysics);
                 TapBar(app, p, Tables(app, p, 3).Bar, 1.4f);
                 SlingshotStage[] mixed = Mixed();
                 MiniGameStagesView view = MiniGameStagesCard.View(p, app, app.StagesGame, app.Now);
-                Expect(view.Rows.Select(row => row.Rewards.Count).SequenceEqual(new[] { 3, 2, 1, 5, 2, 4, 1, 4 }), "a card for each of the eight tables with all its rewards");
+                Expect(view.Rows.Select(row => row.Rewards.Count).SequenceEqual(new[] { 3, 2, 1, 5, 1, 4, 1, 1 }) && view.Rows[4].Chest is { Count: 2 } && view.Rows[7].Chest is { Count: 4 } && view.Rows.Count(row => row.Rewards[0].Rig != null) == 2, "a card for each of the eight tables with all its rewards (" + string.Join(",", view.Rows.Select(row => row.Rewards.Count + (row.Chest == null ? "" : "c" + row.Chest.Count))) + ")");
                 BloomRewardsRegions r = MiniGameStagesCard.Regions(p, app, 8, 3, 10f);
                 for (int i = 3; i < 8; i++)
                 {
@@ -347,12 +355,295 @@ namespace Bloomlings.Playtest.Preview
                         continue;
                     }
 
-                    foreach (RewardCards.Item item in view.Rows[i].Rewards)
+                    foreach (RewardCards.Item item in view.Rows[i].Rewards.Where(item => item.Count.Length > 0))
                     {
                         Expect(p.Texts.Any(t => t.Text == item.Count && t.Box.Within(r.Rows[i])), "table " + (i + 1) + "'s card shows " + item.Count);
                     }
                 }
             });
+
+            // The words a reward tooltip shows, "|" parting its lines.
+            bool Says(SkiaPainter p, string words) => words.Split('|').All(line => Shows(p, line));
+
+            DesignApp GardenStages(SkiaPainter p, string data)
+            {
+                DesignApp app = Open(p, data, "minigame:garden", Overlay.MiniGameGarden);
+                Gardens(app, p, 2);
+                app.OpenStages(MiniGameKind.Garden);
+                Run(app, p, 1.5f);
+                return app;
+            }
+
+            yield return new Fixture(547, "stages-chest-tip", "The garden's stages scrolled up, the last card tapped: only the sprout chest on the card, and what it holds on the tooltip that popped out under it, the rewards with their counts joined by \"+\"", (p, data) =>
+            {
+                DesignApp app = GardenStages(p, data);
+                BloomRewardsRegions r = Drawn(app, p, 2);
+                Drag(p, r.View.CenterX, r.View.Top + (r.View.Height * 0.2f), r.View.CenterX, r.View.Bottom - (r.View.Height * 0.05f));
+                Run(app, p, 0.4f);
+                r = Drawn(app, p, 2);
+                MiniGameStagesView view = MiniGameStagesCard.View(p, app, MiniGameKind.Garden, app.Now);
+                IReadOnlyList<RewardCards.Item> held = view.Rows[5].Chest!;
+                Expect(held.Count >= 2 && held.All(item => !p.Texts.Any(t => t.Text == item.Count && t.Box.Within(r.Rows[5]))), "the card shows the chest, not what it holds");
+                Tap(p, r.Rows[5]);
+                Run(app, p, 0.4f);
+                Expect(app.CardTip.Shown == 5 && p.Slots.Contains("ui.reward.tip"), "a tap on the chest's card opens its tooltip");
+                Expect(held.All(item => p.Texts.Any(t => t.Text == item.Count && t.Box.Top > r.Rows[5].Bottom - (0.1f * r.Rows[5].Height))), "what it holds, on the tooltip under the card");
+                Tap(p, r.Rows[5]);
+                Run(app, p, 0.3f);
+                Expect(app.CardTip.Shown < 0 && app.IsOpen(Overlay.MiniGameStages), "a second tap closes it, the popup stays");
+                Tap(p, r.Rows[5]);
+                Run(app, p, 0.2f);
+                Drag(p, r.View.CenterX, r.View.Bottom - (r.View.Height * 0.05f), r.View.CenterX, r.View.Bottom - (r.View.Height * 0.3f));
+                Run(app, p, 0.2f);
+                Expect(app.CardTip.Shown < 0, "scrolling the cards closes it");
+                Drag(p, r.View.CenterX, r.View.Top + (r.View.Height * 0.2f), r.View.CenterX, r.View.Bottom - (r.View.Height * 0.05f));
+                Run(app, p, 0.4f);
+                Tap(p, Drawn(app, p, 2).Rows[5]);
+                Run(app, p, 0.4f);
+            });
+
+            yield return new Fixture(548, "stages-pressed", "The garden's fourth card under the finger: the card a little smaller, no tooltip until the finger lifts", (p, data) =>
+            {
+                DesignApp app = GardenStages(p, data);
+                MiniGameStagesView view = MiniGameStagesCard.View(p, app, MiniGameKind.Garden, app.Now);
+                BloomRewardsRegions r = Drawn(app, p, 2);
+                string count = view.Rows[3].Rewards[0].Count;
+                float Wide() => p.Texts.Last(t => t.Text == count && t.Box.CenterY > r.Rows[3].Top && t.Box.CenterY < r.Rows[3].Bottom).Box.Width;
+                float before = Wide();
+                p.TouchDown(r.Rows[3].CenterX, r.Rows[3].CenterY);
+                Run(app, p, 0.15f);
+                float share = Wide() / before;
+                Expect(share > 0.92f && share < 0.96f, "the card about 0.94 of itself under the finger (" + share + ")");
+                Expect(app.CardTip.Shown < 0, "no tooltip while it is held");
+            });
+
+            yield return new Fixture(549, "stages-card-tip", "The garden's fourth card tapped: \"Complete stage 4 / to win this reward!\" on the tooltip over the card; a claimed card's says that its reward was claimed", (p, data) =>
+            {
+                DesignApp app = GardenStages(p, data);
+                BloomRewardsRegions r = Drawn(app, p, 2);
+                Tap(p, r.Rows[1]);
+                Run(app, p, 0.4f);
+                Expect(app.CardTip.Shown == 1 && Says(p, PlaytestText.T("rewardtip.claimed")), "a claimed stage's card says so");
+                Tap(p, r.Rows[3]);
+                Run(app, p, 0.4f);
+                Expect(app.CardTip.Shown == 3 && Says(p, PlaytestText.F("rewardtip.stage", "4")), "the fourth stage's card says what wins it");
+                Expect(!Shows(p, PlaytestText.T("rewardtip.claimed")), "the other card's tooltip gone");
+            });
+
+            yield return new Fixture(552, "stages-part-way", "The garden's third stage with one of its shapes found, its card tapped a moment ago: the fill as far toward the third node as the page's bar has it, its padlock swaying to the side, the tooltip over the card", (p, data) =>
+            {
+                DesignApp app = Open(p, data, "minigame:garden", Overlay.MiniGameGarden);
+                Gardens(app, p, 2);
+                DigShape(app, p);
+                float bar = SprigGardenScreen.BarState(app.Garden, app.Now).Progress - 2f;
+                app.OpenStages(MiniGameKind.Garden);
+                Run(app, p, 1.5f);
+                MiniGameStagesView view = MiniGameStagesCard.View(p, app, MiniGameKind.Garden, app.Now);
+                Expect(view.Reached == 2 && view.Part > 0.2f && Math.Abs(view.Part - bar) < 0.01f, "the popup's way to stage 3 is the bar's (" + view.Part + ", " + bar + ")");
+                BloomRewardsRegions r = Drawn(app, p, 2);
+                Expect(BloomRewardsLook.Fill(r, 2, view.Part, 2f) is Box fill && fill.Top < r.Nodes[1].Top && fill.Top > r.Nodes[2].CenterY, "the fill between the second node and the third");
+                Tap(p, r.Rows[2]);
+                Run(app, p, 0.12f);
+                float turn = app.CardTip.Sway(2, app.Now)?.Turn ?? 0f;
+                Expect(Math.Abs(turn) > 7f, "the tapped card's padlock sways (" + turn + " degrees)");
+            });
+
+            yield return new Fixture(550, "bar-chest-tip-butterfly", "Butterfly Catch's own bar, its second purple chest tapped: what it holds on the tooltip under it, over the page; the rest of the bar still opens the stages", (p, data) =>
+            {
+                DesignApp app = Open(p, data, "minigame:butterfly", Overlay.MiniGameButterfly);
+                Run(app, p, 0.5f);
+                MiniGameStagesView view = MiniGameStagesCard.View(p, app, MiniGameKind.Butterfly, app.Now);
+                Box[] chests = app.BarChests.Drawn.ToArray();
+                Expect(chests.Length == 3, "three chests on the bar (" + chests.Length + ")");
+                foreach (int k in new[] { 2, 1 })
+                {
+                    Tap(p, chests[k]);
+                    Run(app, p, 0.4f);
+                    Expect(!app.IsOpen(Overlay.MiniGameStages) && app.BarChests.Tip.Shown == k && p.Slots.Contains("ui.reward.tip"), "a tap on chest " + (k + 1) + " opens its tooltip, not the popup");
+                    Expect(view.Rows[k].Chest!.All(item => p.Texts.Any(t => t.Text == item.Count && t.Box.Top > chests[k].Bottom)), "what it holds, under the chest");
+                    Tap(p, Box.FromCenter(p.Width * 0.5f, p.Height * 0.6f, 10f, 10f));
+                    Run(app, p, 0.3f);
+                    Expect(app.BarChests.Tip.Shown < 0 && app.Butterfly.Game.Nets == ButterflyCatchGame.StartNets, "a tap on the page closes it and throws no net");
+                }
+
+                Tap(p, chests[1]);
+                Run(app, p, 0.4f);
+            });
+
+            yield return new Fixture(551, "bar-chest-tip-garden", "Sprig's Garden's own bar, the sprout chest at its end tapped: what it holds on the tooltip under it", (p, data) =>
+            {
+                DesignApp app = Open(p, data, "minigame:garden", Overlay.MiniGameGarden);
+                Gardens(app, p, 2);
+                Run(app, p, 3f);
+                Box[] chests = app.BarChests.Drawn.ToArray();
+                Expect(chests.Length == 1, "the chest on the bar (" + chests.Length + ")");
+                Tap(p, chests[0]);
+                Run(app, p, 0.4f);
+                IReadOnlyList<RewardCards.Item> held = MiniGameStagesCard.View(p, app, MiniGameKind.Garden, app.Now).Rows[5].Chest!;
+                Expect(app.BarChests.Tip.Shown == 0 && held.All(item => p.Texts.Any(t => t.Text == item.Count && t.Box.Top > chests[0].Bottom)), "what the chest holds, under it");
+            });
+        }
+
+        /// <summary>The first shape of the garden on dug out with taps on its beds, and its gems in their silhouette.</summary>
+        private static void DigShape(DesignApp app, SkiaPainter p)
+        {
+            SprigGardenGame game = app.Garden.Game;
+            SprigGardenRegions r = SprigGardenLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f), game.Width, game.Height, game.FitColumns, game.FitRows);
+            game.AddShovels(game.Shapes[0].Cells.Count);
+            foreach ((int x, int y) in game.Shapes[0].Cells.ToArray())
+            {
+                Tap(p, SprigGardenLook.Cell(r, x, y).Scale(0.4f, 0.4f));
+                Run(app, p, 0.1f);
+            }
+
+            Run(app, p, 4f);
+        }
+
+        /// <summary>
+        /// The popup's presses and tooltips on film (<c>--stages-motion</c>; the owner's word and recording of 2026-12-25), 30 frames a second at two
+        /// thirds of the size with the finger's ring: the garden two gardens in, the chest on its bar tapped, the bar tapped, a claimed card, the third and the
+        /// fourth, the cards dragged up, the chest's card, and a drag that lets its tooltip go; or a chest on Butterfly Catch's bar and its popup; or the
+        /// Bloom Pass' cards: a claimed one, the tier being earned, its premium one, the gift chest, a drag (<paramref name="what"/>: garden, butterfly or pass).
+        /// </summary>
+        public static void StagesMotionVideo(ContentSet content, string folder, string what)
+        {
+            bool garden = what == "garden", pass = what == "pass";
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            int n = 0;
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "stages-motion-" + what);
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(720, 1560, new Insets(73, 42));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            CloseAll(app);
+            if (pass)
+            {
+                app.Pass.Ensure(app.LocalNow);
+                app.Pass.AddHearts(86);
+                for (int tier = 1; tier <= 7; tier++)
+                {
+                    app.Pass.Claim(tier, BloomPassTrack.Free, -10f);
+                }
+
+                app.Pass.SeenAll();
+            }
+
+            RunTo(app, p, 1.5f);
+            Tap(p, HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, garden ? "minigame:garden" : pass ? BloomPassScreen.BubbleKey : "minigame:butterfly"));
+            Run(app, p, 1f);
+            if (garden)
+            {
+                SprigGardenSession s = app.Garden;
+                for (int i = 0; i < 2; i++)
+                {
+                    s.Game.AddShovels(s.Game.Shapes.Sum(shape => shape.Cells.Count));
+                    foreach ((int x, int y) in s.Game.Shapes.SelectMany(shape => shape.Cells).ToArray())
+                    {
+                        s.Game.Dig(x, y);
+                    }
+
+                    s.Next(app.Now);
+                }
+
+                // One of the third garden's shapes found, so that the bar and the popup's track are part way.
+                Run(app, p, 3f);
+                DigShape(app, p);
+            }
+
+            (float X, float Y)? finger = null;
+            void Shoot(float seconds)
+            {
+                for (float t = 0f; t < seconds - 0.001f; t += Frame)
+                {
+                    Run(app, p, Frame);
+                    using SKImage image = p.Snapshot();
+                    using SKBitmap shot = SKBitmap.FromImage(image);
+                    if (finger is (float x, float y))
+                    {
+                        using var canvas = new SKCanvas(shot);
+                        using var paint = new SKPaint { IsAntialias = true, Color = new SKColor(255, 255, 255, 120) };
+                        canvas.DrawCircle(x, y, 34f, paint);
+                        paint.Style = SKPaintStyle.Stroke;
+                        paint.StrokeWidth = 3f;
+                        paint.Color = new SKColor(40, 60, 110, 190);
+                        canvas.DrawCircle(x, y, 34f, paint);
+                    }
+
+                    using SKData png = shot.Encode(SKEncodedImageFormat.Png, 40);
+                    File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+                }
+            }
+
+            void Press(Box at, float after)
+            {
+                finger = (at.CenterX, at.CenterY);
+                p.TouchDown(at.CenterX, at.CenterY);
+                Shoot(0.2f);
+                p.TouchUp(at.CenterX, at.CenterY);
+                finger = null;
+                Shoot(after);
+            }
+
+            void Pull(float x, float from, float to, float after)
+            {
+                finger = (x, from);
+                p.TouchDown(x, from);
+                Shoot(Frame);
+                for (int i = 1; i <= 12; i++)
+                {
+                    float at = from + ((to - from) * i / 12f);
+                    finger = (x, at);
+                    p.TouchMove(x, at);
+                    Shoot(Frame);
+                }
+
+                p.TouchUp(x, to);
+                finger = null;
+                Shoot(after);
+            }
+
+            if (pass)
+            {
+                BloomPassRegions Page() => BloomPassScreen.Regions(p, app);
+                Shoot(2f);
+                Press(Page().Free[6], 1.2f);
+                Press(Page().Free[8], 1.4f);
+                Press(Page().Premium[8], 1.8f);
+                Press(Page().Free[9], 1.8f);
+                Pull(p.Width * 0.5f, Page().View.Bottom - (Page().View.Height * 0.1f), Page().View.Bottom - (Page().View.Height * 0.5f), 0.8f);
+                return;
+            }
+
+            int rows = garden ? 6 : 3, reached = garden ? 2 : 0;
+            BloomRewardsRegions Popup() => MiniGameStagesCard.Regions(p, app, rows, reached, 10f);
+            Shoot(0.5f);
+            Press(app.BarChests.Drawn.ToArray()[garden ? 0 : 1], 1.5f);
+            Press(Box.FromCenter(p.Width * 0.5f, p.Height * 0.62f, 10f, 10f), 0.5f);
+            app.OpenStages(garden ? MiniGameKind.Garden : MiniGameKind.Butterfly);
+            Shoot(1.6f);
+            if (garden)
+            {
+                Press(Popup().Rows[1], 1.2f);
+                Press(Popup().Rows[2], 1.4f);
+                Press(Popup().Rows[3], 1.6f);
+                Pull(p.Width * 0.6f, Popup().View.Top + (Popup().View.Height * 0.2f), Popup().View.Bottom - (Popup().View.Height * 0.1f), 0.6f);
+                Press(Popup().Rows[5], 1.8f);
+                Pull(p.Width * 0.6f, Popup().View.Bottom - (Popup().View.Height * 0.15f), Popup().View.Top + (Popup().View.Height * 0.35f), 0.8f);
+            }
+            else
+            {
+                Press(Popup().Rows[0], 1.5f);
+                Press(Popup().Rows[2], 1.8f);
+            }
         }
     }
 }

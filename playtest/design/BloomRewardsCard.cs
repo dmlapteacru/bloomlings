@@ -16,8 +16,8 @@ namespace Bloomlings.Playtest.Design
     /// blue (i) and the red round close over its corners, Home's bar (the wins toward the next milestone, its fill running from
     /// empty as it opens), the wins to go on the cream pill, and his green well with the milestones from the oldest at the bottom,
     /// laid out as the Bloom Pass' rows since his word of 2026-12-21, on his cream cards since 2026-12-22 (<see cref="RewardCards.Road"/>): the last two granted (his green
-    /// node, his light green card with only the check in its middle), the next one (his gold node with leaves, breathing) and the
-    /// ones further on (his cream node, the padlock over the corner), each card the milestone's rewards as the
+    /// node, his light green card with only the check in its middle), the next one (his gold node with leaves, still since his word of 2026-12-25) and the
+    /// ones further on (his cream node), the padlock over the corner of each not granted yet, the track filled as far toward the next as Home's bar, each card the milestone's rewards as the
     /// win's milestone card grants them, the coins "+N", the boosters and the item "×N". The rows scroll. Nothing is granted here:
     /// the milestones pay on the win, as before.
     /// </summary>
@@ -53,26 +53,32 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.bloomrewards");
             p.PushTransform(0f, 0f, Kit.Pop(since), r.Card.CenterX, r.Card.CenterY);
             RewardCards.Panel(p, r.Card);
-            p.Hit(r.Card, () => { });
+            p.Hit(r.Card, () => app.CardTip.Close(app.Now));
             Bar(p, app, r, since);
             Pill(p, app, r);
-            RewardCards.Road(p, r, RewardTheme.Leaf, current, since, i => NumberText.Group(steps[i].Level), (i, row) =>
+            (int done, int span) = Span(app);
+            RewardCards.Road(p, r, RewardTheme.Leaf, current, done / (float)Math.Max(1, span), since, i => NumberText.Group(steps[i].Level), (i, row) =>
             {
                 if (steps[i].Grant is { } grant)
                 {
                     RewardCards.Rewards(p, row, Rewards(p, grant));
                 }
-            });
+            }, app.CardTip, app);
             Title(p, r);
             Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
+            RewardCards.Tip(p, r, app.CardTip, app, i => RewardTips.Said("level", steps[i].Level, steps[i].Grant is { } grant ? Rewards(p, grant).Count : 1, i < current), _ => null);
             p.PopTransform();
 
             // A drag over the well scrolls the rows (a finger moving down shows the ones above).
             float max = r.MaxScroll, scroll = app.BloomRewardsScroll ?? BloomRewardsLook.Focus(BloomRewardsLook.Layout(p.Width, Area(p), steps.Count), current);
             if (!app.DrawingCovered)
             {
-                p.VerticalScroll(r.View, dy => app.BloomRewardsScroll = Math.Max(0f, Math.Min(max, (app.BloomRewardsScroll ?? scroll) + dy)));
+                p.VerticalScroll(r.View, dy =>
+                {
+                    app.CardTip.Close(app.Now);
+                    app.BloomRewardsScroll = Math.Max(0f, Math.Min(max, (app.BloomRewardsScroll ?? scroll) + dy));
+                });
             }
         }
 

@@ -72,12 +72,12 @@ namespace Bloomlings.Playtest.Preview
 
                 Expect(shown >= 3, "at least three whole rows in view (" + shown + ")");
                 Expect(!claimed || p.Slots.Contains("ui.check.round") || p.Slots.Contains("ui.badge.ball/green"), "the check on a granted milestone");
-                Expect(!later || p.Slots.Contains("ui.album.padlock"), "the padlock on the milestones ahead");
+                Expect(p.Slots.Contains("ui.album.padlock"), "the padlock on the next milestone and the ones ahead (" + later + ")");
                 Expect(!p.Slots.Contains("ui.bloompass.divider") && !p.Slots.Contains("ui.bloompass.fx"), "no divider and no sparkles: the pass' alone");
                 return r;
             }
 
-            yield return new Fixture(730, "bloomrewards", "Home at Level 30, its progress bar tapped (the popup closed by its red close and opened again): Bloom Rewards, the game's wooden sign with the blue (i) and the red close, Home's bar at 4/25, \"21 wins to go\", Level 25 granted at the bottom (light green, only the check in its middle), Level 50 next breathing (its coins and the Daisy Frame), the ones further on with padlocks, all on cream cards", (p, data) =>
+            yield return new Fixture(730, "bloomrewards", "Home at Level 30, its progress bar tapped (the popup closed by its red close and opened again): Bloom Rewards, the game's wooden sign with the blue (i) and the red close, Home's bar at 4/25, \"21 wins to go\", Level 25 granted at the bottom (light green, only the check in its middle), Level 50 next (its coins and the Daisy Frame), it and the ones further on with padlocks, the track filled 4 wins of 25 of the way to it, all on cream cards", (p, data) =>
             {
                 DesignApp app = Open(p, data, 29, 0.4f);
                 BloomRewardsRegions r = BloomRewardsCard.Regions(p, app, BloomRewardsCard.Steps(app).Count, 1);
@@ -96,7 +96,8 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data, 3, 1.4f);
                 BloomRewardsRegions r = ExpectPopup(app, p, 3);
                 Expect(BloomRewardsCard.Steps(app)[0].State == BloomRowState.Current, "the first row the next milestone");
-                Expect(BloomRewardsLook.Fill(r, 0, 2f) == null, "no fill while nothing is granted");
+                (int done, int span) = BloomRewardsCard.Span(app);
+                Expect(BloomRewardsLook.Fill(r, 0, done / (float)span, 2f) is Box fill && fill.Top > r.Nodes[0].CenterY, "the fill three wins of the way to the first milestone");
             });
 
             yield return new Fixture(732, "bloomrewards-deep", "Bloom Rewards at Level 161: Levels 125 and 150 granted at the bottom, 175 next, 200 further on with all its rewards (its coins, a charge of every booster, the item)", (p, data) =>
@@ -122,7 +123,7 @@ namespace Bloomlings.Playtest.Preview
                 IReadOnlyList<BloomStep> steps = BloomRewardsCard.Steps(app);
                 int current = BloomRewardsLook.CurrentIndex(steps);
                 BloomRewardsRegions r = BloomRewardsCard.Regions(p, app, steps.Count, current);
-                Expect(BloomRewardsLook.Fill(r, current, BloomRewardsLook.ClimbSeconds * 0.45f) is Box fill && fill.Top > r.Rows[current].Bottom, "the fill on its way up");
+                Expect(BloomRewardsLook.Fill(r, current, 0.4f, BloomRewardsLook.ClimbSeconds * 0.45f) is Box fill && fill.Top > r.Rows[current].Bottom, "the fill on its way up");
             });
 
             yield return new Fixture(734, "bloomrewards-scrolled", "Bloom Rewards at Level 161 dragged down: the rows scrolled to the top, Level 350 the last one shown with its padlock", (p, data) =>
@@ -159,6 +160,22 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Texts.Any(t => t.Text.Contains("fill the bar", StringComparison.Ordinal)), "the bar's caption");
                 Expect(p.Texts.Any(t => t.Text.Contains("rewards", StringComparison.Ordinal)), "the next card's caption");
                 Expect(Shows(p, PlaytestText.T("explainer.tap")), "Tap to continue");
+            });
+
+            yield return new Fixture(736, "bloomrewards-card-tip", "Bloom Rewards at Level 161, its cards tapped (the owner's word of 2026-12-25): a granted milestone's says that its rewards were claimed, then the next one's what wins it, on the tooltip over the card", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 160, 1.4f);
+                IReadOnlyList<BloomStep> steps = BloomRewardsCard.Steps(app);
+                int current = BloomRewardsLook.CurrentIndex(steps);
+                BloomRewardsRegions r = BloomRewardsCard.Regions(p, app, steps.Count, current);
+                Tap(p, r.Rows[current - 1]);
+                Run(app, p, 0.4f);
+                Expect(Shows(p, PlaytestText.T("rewardtip.claimed")) && p.Slots.Contains("ui.reward.tip"), "a granted milestone's card says so");
+                Tap(p, r.Rows[current]);
+                Run(app, p, 0.4f);
+                string key = BloomRewardsCard.Rewards(p, steps[current].Grant!).Count > 1 ? "rewardtip.level_many" : "rewardtip.level";
+                Expect(PlaytestText.F(key, NumberText.Group(steps[current].Level)).Split('|').All(line => Shows(p, line)), "the next milestone's card says what wins it");
+                Expect(app.IsOpen(Overlay.BloomRewards), "the popup stays");
             });
         }
     }

@@ -45,8 +45,9 @@ namespace Bloomlings.Client.Tests
             // Nectar's recipes (minigame.nectar.sign_ink, .sign_words, .flood) and the dusk of the one between Twig's tables
             // (minigame.slingshot.veil; the owner's words of 2026-12-23), and the 7 of the draft clearing styles (fx.ufo.*, fx.ninja.*;
             // the owner's word of 2026-12-24), and the 26 of the profile's plaques and Memory Lane (ui.profile.count, .count_line, .soft,
-            // .goals, .glow, .bar*, .done*, ui.memory.*: the photos' paper, tape, inks, places and stamps; the owner's word of 2026-12-24).
-            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(497));
+            // .goals, .glow, .bar*, .done*, ui.memory.*: the photos' paper, tape, inks, places and stamps; the owner's word of 2026-12-24), and the 3 of a reward
+            // card's tooltip (ui.reward.tip_*: its face, line and letters; the owner's word of 2026-12-25).
+            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(500));
             Assert.That(DesignTokens.Colors.All.Keys, Has.Member("wood.light").And.Member("stone.face").And.Member("parchment.line").And.Member("ray.light").And.Member("foliage.deep"));
             Assert.That(DesignTokens.Type.All.Select(t => t.Name).Distinct().Count(), Is.EqualTo(DesignTokens.Type.All.Count));
             Assert.That(DesignTokens.Type.All.All(t => t.Min > 0f && t.Min <= t.Size), Is.True);

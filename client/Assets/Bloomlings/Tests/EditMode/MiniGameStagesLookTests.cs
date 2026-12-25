@@ -48,7 +48,7 @@ namespace Bloomlings.Client.Tests
                 }
 
                 Assert.That(r.Track.Top, Is.EqualTo(r.Nodes[5].CenterY).Within(0.01f), at + ": the track from the last node");
-                Assert.That(r.Track.Bottom, Is.EqualTo(r.Nodes[0].CenterY).Within(0.01f), at + ": down to the first");
+                Assert.That(r.Track.Bottom, Is.EqualTo(r.Well.Bottom).Within(0.01f), at + ": down past the first to the well's foot");
             }
         }
 
@@ -106,18 +106,18 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheFill_ClimbsToTheCurrentStage_OrToTheTrackTopOnceEveryStageIsDone()
+        public void TheFill_ClimbsOverTheStagesDone_AndToTheTrackTopOnceEveryStageIsDone()
         {
             BloomRewardsRegions r = MiniGameStagesLook.Layout(1080f, 2340f, new Insets(110f, 63f), 6);
-            Assert.That(BloomRewardsLook.Fill(r, 0, 5f), Is.Null, "no fill while nothing is done");
-            Box full = BloomRewardsLook.Fill(r, 3, 5f)!.Value;
-            Assert.That(full.Top, Is.EqualTo(r.Nodes[3].CenterY).Within(0.5f), "up to the current stage");
-            Assert.That(full.Bottom, Is.EqualTo(r.Nodes[0].CenterY).Within(0.01f), "from the first node");
-            Assert.That(BloomRewardsLook.Fill(r, 6, 5f)!.Value.Top, Is.EqualTo(r.Nodes[5].CenterY).Within(0.01f), "up to the chest");
+            Assert.That(BloomRewardsLook.Fill(r, 0, 0f, 5f), Is.Null, "no fill while nothing is done");
+            Box full = BloomRewardsLook.Fill(r, 3, 0f, 5f)!.Value;
+            Assert.That(full.Top, Is.EqualTo(r.Nodes[2].CenterY).Within(0.5f), "up to the last stage done: the current one is not");
+            Assert.That(full.Bottom, Is.EqualTo(r.Well.Bottom).Within(0.01f), "from the well's foot, so the first stage's way shows too");
+            Assert.That(BloomRewardsLook.Fill(r, 6, 0f, 5f)!.Value.Top, Is.EqualTo(r.Nodes[5].CenterY).Within(0.01f), "up to the chest");
             float last = r.Track.Bottom;
             for (float t = 0.02f; t <= BloomRewardsLook.ClimbSeconds; t += 0.05f)
             {
-                float top = BloomRewardsLook.Fill(r, 3, t)!.Value.Top;
+                float top = BloomRewardsLook.Fill(r, 3, 0.5f, t)!.Value.Top;
                 Assert.That(top, Is.LessThanOrEqualTo(last), "the fill only climbs");
                 last = top;
             }

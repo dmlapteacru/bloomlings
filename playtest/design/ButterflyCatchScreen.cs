@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
@@ -1049,7 +1050,7 @@ namespace Bloomlings.Playtest.Design
 
             if (!s.Chest.Runs(now))
             {
-                MiniGameStagesCard.TrackHit(p, app, new Box(r.Track.Left, Math.Max(r.Header.Bottom, Math.Max(Kit.Touch(p, r.Back).Bottom, Kit.Touch(p, r.Info).Bottom)) + r.K, r.Track.Right, r.Goal.Bottom), MiniGameKind.Butterfly);
+                MiniGameStagesCard.TrackHit(p, app, new Box(r.Track.Left, Math.Max(r.Header.Bottom, Math.Max(Kit.Touch(p, r.Back).Bottom, Kit.Touch(p, r.Info).Bottom)) + r.K, r.Track.Right, r.Goal.Bottom), MiniGameKind.Butterfly, Enumerable.Range(0, meadows).Select(i => ChestBox(r, i, meadows)));
             }
 
             // The goals' plaque: the meadow, the butterfly flying in (else the next one free) and the catches landed.
@@ -1071,12 +1072,14 @@ namespace Bloomlings.Playtest.Design
         internal static int Reached(ButterflyCatchSession s) =>
             s.FinalAt != ButterflyCatchSession.Never ? s.Game.Meadows.Count : s.PassageAt != ButterflyCatchSession.Never ? s.PassageFrom + 1 : s.Game.Meadow;
 
-        /// <summary>The stages popup of the page's bar (the owner's word of 2026-12-21: "make such a popup for Butterfly Catch and Flower Pop too"): a row a meadow with its rewards.</summary>
+        /// <summary>The stages popup of the page's bar (the owner's word of 2026-12-21: "make such a popup for Butterfly Catch and Flower Pop too"): a row a meadow with its chest.</summary>
         internal static MiniGameStagesView Stages(IPainter p, ButterflyCatchSession s)
         {
-            MiniGameStageRow[] rows = MiniGameStagesCard.Rows(p, ButterflyMeadows.Rewards(s.Game.Meadows));
+            SlingshotStage[] rewards = ButterflyMeadows.Rewards(s.Game.Meadows).ToArray();
+            MiniGameStageRow[] rows = rewards.Select((reward, i) => MiniGameStagesCard.ChestRow(p, i + 1, reward, i == rewards.Length - 1 ? s.Chest.Plan.Rig : s.Chest.Plan.Small)).ToArray();
             int reached = Reached(s);
-            return new MiniGameStagesView("minigame.butterfly.title", rows, reached, PlaytestText.F("minigame.stage", Math.Min(rows.Length, reached + 1), rows.Length));
+            float part = reached == s.Game.Meadow && reached < rows.Length ? s.Landed / (float)Math.Max(1, s.Game.Meadows[reached].Butterflies) : 0f;
+            return new MiniGameStagesView("minigame.butterfly.title", rows, reached, part, PlaytestText.F("minigame.stage", Math.Min(rows.Length, reached + 1), rows.Length));
         }
 
         /// <summary>The goal's butterfly: the one flying in to it, else the first still free, else the meadow's first.</summary>

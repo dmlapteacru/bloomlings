@@ -319,7 +319,7 @@ namespace Bloomlings.Client.UI.Design
                 Pill = Box.FromCenter(card.CenterX, card.Top + ((bar ? PillY : PlainPillY) * k), PillWidth * k, (bar ? PillHeight : PlainPillHeight) * k),
                 Well = well,
                 View = well,
-                Track = new Box(nodeX - (TrackWidth * k / 2f), bar || count == 0 ? well.Top : nodes[count - 1].CenterY, nodeX + (TrackWidth * k / 2f), bar || count == 0 ? well.Bottom : nodes[0].CenterY),
+                Track = new Box(nodeX - (TrackWidth * k / 2f), bar || count == 0 ? well.Top : nodes[count - 1].CenterY, nodeX + (TrackWidth * k / 2f), well.Bottom),
                 Rows = rows,
                 Nodes = nodes,
                 MaxScroll = max,
@@ -436,9 +436,31 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How long the lime fill takes to climb the track to the current node when the popup opens (seconds).</summary>
         public const float ClimbSeconds = 0.6f;
 
-        /// <summary>Where the track's fill ends with <paramref name="reached"/> rows reached: the current row's node, or the track's top once all are.</summary>
-        private static float ClimbTo(BloomRewardsRegions r, int reached) =>
-            reached <= 0 ? r.Track.Bottom : reached >= r.Nodes.Count ? r.Track.Top : Math.Max(r.Track.Top, Math.Min(r.Track.Bottom, r.Nodes[reached].CenterY));
+        /// <summary>
+        /// Where the track's fill ends with <paramref name="reached"/> rows reached and <paramref name="part"/> of the way to the next one done
+        /// (the owner's word of 2026-12-25: "the progress must reflect everything correctly"): the last reached node, then from its edge up to the
+        /// edge of the next one, which it touches only as that row is reached; the track's top once all are. The first row's way starts at the track's foot.
+        /// </summary>
+        private static float ClimbTo(BloomRewardsRegions r, int reached, float part)
+        {
+            float end;
+            if (reached >= r.Nodes.Count)
+            {
+                end = r.Track.Top;
+            }
+            else if (part <= 0f)
+            {
+                end = reached <= 0 ? r.Track.Bottom : r.Nodes[reached - 1].CenterY;
+            }
+            else
+            {
+                float circle = r.Nodes[reached].Width * BloomPassLook.ChipCircleShare / 2f;
+                float from = reached <= 0 ? r.Track.Bottom : r.Nodes[reached - 1].CenterY - circle, to = r.Nodes[reached].CenterY + (circle * CurrentNodeScale);
+                end = from + ((to - from) * Math.Min(1f, part));
+            }
+
+            return Math.Max(r.Track.Top, Math.Min(r.Track.Bottom, end));
+        }
 
         /// <summary>
         /// The share of its way up the fill has climbed <paramref name="since"/> seconds after the popup opens (0 to 1, quick then
@@ -450,27 +472,30 @@ namespace Bloomlings.Client.UI.Design
             return 1f - ((1f - u) * (1f - u) * (1f - u));
         }
 
-        /// <summary>The track's lime fill from its foot up to the current node, climbing over <see cref="ClimbSeconds"/> after the popup opens; null before it starts and while nothing is reached.</summary>
-        public static Box? Fill(BloomRewardsRegions r, int reached, float since)
+        /// <summary>
+        /// The track's lime fill from its foot up over the reached nodes and <paramref name="part"/> of the way to the next one, climbing over
+        /// <see cref="ClimbSeconds"/> after the popup opens; null before it starts and while nothing is done.
+        /// </summary>
+        public static Box? Fill(BloomRewardsRegions r, int reached, float part, float since)
         {
             float share = ClimbShare(since);
-            if (share <= 0f || reached <= 0 || r.Rows.Count == 0)
+            if (share <= 0f || (reached <= 0 && part <= 0f) || r.Rows.Count == 0)
             {
                 return null;
             }
 
-            return new Box(r.Track.Left, r.Track.Bottom - ((r.Track.Bottom - ClimbTo(r, reached)) * share), r.Track.Right, r.Track.Bottom);
+            return new Box(r.Track.Left, r.Track.Bottom - ((r.Track.Bottom - ClimbTo(r, reached, part)) * share), r.Track.Right, r.Track.Bottom);
         }
 
         /// <summary>When the climbing fill passes a reached node (seconds after opening): its pop starts then.</summary>
-        public static float PassedAt(BloomRewardsRegions r, int index, int reached)
+        public static float PassedAt(BloomRewardsRegions r, int index, int reached, float part)
         {
             if (r.Rows.Count == 0 || r.Track.Height <= 0f)
             {
                 return 0f;
             }
 
-            float span = Math.Max(1f, r.Track.Bottom - ClimbTo(r, reached));
+            float span = Math.Max(1f, r.Track.Bottom - ClimbTo(r, reached, part));
             float share = Math.Max(0f, Math.Min(1f, (r.Track.Bottom - r.Nodes[index].CenterY) / span));
 
             // The inverse of ClimbShare's ease-out cubic.
@@ -488,7 +513,20 @@ namespace Bloomlings.Client.UI.Design
             return 1f + (0.12f * (float)Math.Sin(Math.PI * t / 0.3f));
         }
 
-        /// <summary>The next row's node and card breathing: 1 ± 3 % over 1.6 s.</summary>
-        public static float Breath(float t) => 1f + (0.03f * (float)Math.Sin(2.0 * Math.PI * Math.Max(0f, t) / 1.6));
+        /// <summary>
+        /// The next row's node and card as the climbing fill gets to them: one soft swell of 4 % over 0.6 s, then still for good (the owner's word
+        /// of 2026-12-25: "the next stage's plaque must not pulse endlessly").
+        /// </summary>
+        public static float Arrive(float since)
+        {
+            float u = (since - (ClimbSeconds * 0.7f)) / 0.6f;
+            if (u <= 0f || u >= 1f)
+            {
+                return 1f;
+            }
+
+            float swell = (float)Math.Sin(Math.PI * u);
+            return 1f + (0.04f * swell * swell);
+        }
     }
 }

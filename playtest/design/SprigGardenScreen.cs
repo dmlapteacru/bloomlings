@@ -321,6 +321,12 @@ namespace Bloomlings.Playtest.Design
         internal static int Reached(SprigGardenSession s) =>
             Math.Min(s.Checkpoints.Count, s.Game.Stage >= s.Game.StageCount ? s.Game.StageCount : s.Game.Stage + (s.Game.StageCleared ? 1 : 0));
 
+        /// <summary>How much of the garden on is done, as the bar shows it: the stages popup's way to the next stage.</summary>
+        internal static float Part(SprigGardenSession s, float now) => s.Game.StageCleared || s.Game.Stage >= s.Game.StageCount ? 0f : Found(s, now);
+
+        /// <summary>The share of the garden's shapes in their silhouettes.</summary>
+        private static float Found(SprigGardenSession s, float now) => s.Game.Shapes.Count == 0 ? 0f : s.Landed(now) / (float)s.Game.Shapes.Count;
+
         /// <summary>The checkpoints' bar (the game's, <see cref="ProgressBars"/>): a garden a checkpoint with its reward and count, the sprout chest at the end; the fill grows with the shapes found.</summary>
         private static void Progress(IPainter p, SprigGardenRegions r, SprigGardenSession s, float now)
         {
@@ -342,8 +348,7 @@ namespace Bloomlings.Playtest.Design
             SprigGardenGame game = s.Game;
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
             int stage = Math.Min(game.Stage, game.StageCount - 1);
-            float found = game.Shapes.Count == 0 ? 0f : s.Landed(now) / (float)game.Shapes.Count;
-            float passage = s.Passage(now), filled = s.Fill.Shown(stage + found, now);
+            float passage = s.Passage(now), filled = s.Fill.Shown(stage + Found(s, now), now);
             (float wide, float tall, bool turned) = SprigGardenPassage.StageTurn(passage);
             // (Under a popup the passage waits with all the shapes in: nothing is reached yet.)
             bool left = stage == s.PassageFrom && s.PassageAt >= 0f;

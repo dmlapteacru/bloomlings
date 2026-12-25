@@ -980,7 +980,7 @@ namespace Bloomlings.Playtest.Design
 
             if (!s.Chest.Runs(now))
             {
-                MiniGameStagesCard.TrackHit(p, app, new Box(r.Track.Left, Kit.Touch(p, r.Close).Bottom + r.K, r.Track.Right, r.Pill.Bottom), MiniGameKind.FlowerPop);
+                MiniGameStagesCard.TrackHit(p, app, new Box(r.Track.Left, Kit.Touch(p, r.Close).Bottom + r.K, r.Track.Right, r.Pill.Bottom), MiniGameKind.FlowerPop, Enumerable.Range(0, stages).Where(i => FlowerPopPlanData.Reward(i) != null).Select(i => ChestBox(r, i)));
             }
 
             // The plaque: the stage of the pond on show (the next one from the wave's middle), his cut, the flower and the count.
@@ -1001,12 +1001,12 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The stages popup of the page's bar (the owner's word of 2026-12-21: "make such a popup for Butterfly Catch and Flower
-        /// Pop too"): a row for each stage with a chest, its node the stage's number, its card what the chest gives, on the berry
-        /// red well.
+        /// Pop too"): a row for each stage with a chest, its node the stage's number, its card the chest.
         /// </summary>
         internal static MiniGameStagesView Stages(IPainter p, FlowerPopSession s)
         {
-            int stages = FlowerPopPlanData.Stages, done = Done(s), reached = 0;
+            int stages = FlowerPopPlanData.Stages, done = Done(s), reached = 0, from = 0;
+            float part = 0f;
             var rows = new List<MiniGameStageRow>();
             for (int i = 0; i < stages; i++)
             {
@@ -1015,11 +1015,14 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                rows.Add(new MiniGameStageRow(i + 1, reward.Given.Contents.Select(given => MiniGameStagesCard.Reward(p, given)).ToArray()));
+                rows.Add(MiniGameStagesCard.ChestRow(p, i + 1, reward.Given, i == stages - 1 ? s.Chest.Plan.Rig : s.Chest.Plan.Small));
+                // The ponds cleared since the last chest are its way to the next one, as on the bar.
+                part = done > i ? 0f : rows.Count == reached + 1 ? (done - from) / (float)(i + 1 - from) : part;
                 reached += done > i ? 1 : 0;
+                from = i + 1;
             }
 
-            return new MiniGameStagesView("minigame.flowerpop.title", rows, reached, PlaytestText.F("minigame.stage", Math.Min(stages, done + 1), stages));
+            return new MiniGameStagesView("minigame.flowerpop.title", rows, reached, part, PlaytestText.F("minigame.stage", Math.Min(stages, done + 1), stages));
         }
 
         /// <summary>The flowers left on show: the pond before a watering minus those already hit, the cleared pond's none until the wave's middle.</summary>

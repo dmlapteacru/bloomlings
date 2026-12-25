@@ -1969,6 +1969,7 @@ namespace Bloomlings.Playtest.Design
         public void OpenPass()
         {
             PassScroll = null;
+            CardTip.Reset();
             Pass.Ensure(LocalNow);
             OpenOverlay(Overlay.BloomPass);
 
@@ -2082,6 +2083,7 @@ namespace Bloomlings.Playtest.Design
         {
             StagesGame = kind;
             StagesScroll = null;
+            CardTip.Reset();
             OpenOverlay(Overlay.MiniGameStages);
         }
 
@@ -2089,8 +2091,15 @@ namespace Bloomlings.Playtest.Design
         public void OpenBloomRewards()
         {
             BloomRewardsScroll = null;
+            CardTip.Reset();
             OpenOverlay(Overlay.BloomRewards);
         }
+
+        /// <summary>The tooltip of the open rewards or stages popup's cards.</summary>
+        public RewardTip CardTip { get; } = new RewardTip();
+
+        /// <summary>The chests on the bar of the mini-game's page drawn now, and their tooltip.</summary>
+        public BarChests BarChests { get; } = new BarChests();
 
         /// <summary>How far the player has scrolled the rewards popup's rows up (pixels), or null while it shows the next milestone.</summary>
         public float? BloomRewardsScroll { get; set; }
@@ -2754,6 +2763,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             DrawingCovered = false;
+            MiniGameStagesCard.BarTip(p, this);
             if (Memory.Flying != null)
             {
                 // The event's picture over its page (the rewards going), then as a photo over Home into the avatar.
