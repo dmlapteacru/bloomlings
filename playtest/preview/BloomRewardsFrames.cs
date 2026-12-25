@@ -77,7 +77,7 @@ namespace Bloomlings.Playtest.Preview
                 return r;
             }
 
-            yield return new Fixture(730, "bloomrewards", "Home at Level 30, its progress bar tapped (the popup closed by its red close and opened again): Bloom Rewards, the game's wooden sign with the blue (i) and the red close, Home's bar at 4/25, \"21 wins to go\", Level 25 granted at the bottom (light green, only the check in its middle), Level 50 next breathing (its coins and the Daisy Frame), it and the ones further on with padlocks, the track filled 4 wins of 25 of the way to it, all on cream cards", (p, data) =>
+            yield return new Fixture(730, "bloomrewards", "Home at Level 30, its progress bar tapped (the popup closed by its red close and opened again): Bloom Rewards, the game's wooden sign with the blue (i) and the red close, Home's bar at 4/25, \"21 wins to go\", Level 25 granted at the bottom (light green, only the check in its middle), Level 50 next (its coins and the Daisy Frame), it and the ones further on with padlocks, the track filled 4 wins of 25 of the way to it, all on cream cards", (p, data) =>
             {
                 DesignApp app = Open(p, data, 29, 0.4f);
                 BloomRewardsRegions r = BloomRewardsCard.Regions(p, app, BloomRewardsCard.Steps(app).Count, 1);

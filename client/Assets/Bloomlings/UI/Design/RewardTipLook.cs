@@ -139,22 +139,25 @@ namespace Bloomlings.Client.UI.Design
             return (bubble, Math.Max(bubble.Left + corner, Math.Min(bubble.Right - corner, anchor.CenterX)), below);
         }
 
-        /// <summary>How long a tapped card's padlock jerks (seconds) and how far it turns at first (degrees).</summary>
-        public const float RattleSeconds = 0.55f, RattleTurn = 17f;
+        /// <summary>How long a tapped card's padlock sways (seconds), how many times and how far it turns (degrees).</summary>
+        public const float SwaySeconds = 1.2f, Sways = 2.5f, SwayTurn = 16f;
 
         /// <summary>
-        /// The padlock of a tapped card <paramref name="since"/> seconds after the tap (the owner's word of 2026-12-25: "the padlock must jerk, as
-        /// if reminding of itself"): its turn about its shackle, side to side three times and dying away, and its size, a little bigger meanwhile.
+        /// The padlock of a tapped card <paramref name="since"/> seconds after the tap, as if reminding of itself: its turn about its shackle, side
+        /// to side, starting and dying away softly, and its size, a touch bigger meanwhile (the owner's words of 2026-12-25: "it must jerk", then "smoother and
+        /// slower"). <paramref name="from"/> is where an earlier tap's sway had it: it goes on from there, never with a jump.
         /// </summary>
-        public static (float Turn, float Scale) Rattle(float since)
+        public static (float Turn, float Scale) Sway(float since, float from = 0f)
         {
-            if (since <= 0f || since >= RattleSeconds)
+            if (since >= SwaySeconds)
             {
                 return (0f, 1f);
             }
 
-            float u = since / RattleSeconds, left = 1f - u;
-            return (RattleTurn * left * (float)Math.Sin(2.0 * Math.PI * 3.0 * u), 1f + (0.14f * (float)Math.Sin(Math.PI * Math.Min(1f, u * 1.6f))));
+            float u = Math.Max(0f, since) / SwaySeconds, left = 1f - u, before = Math.Max(0f, 1f - (Math.Max(0f, since) / 0.3f));
+            float bump = (float)Math.Sin(Math.PI * u), start = Math.Min(1f, Math.Max(0f, since) / 0.16f);
+            start *= start * (3f - (2f * start));
+            return ((SwayTurn * start * left * left * (float)Math.Sin(2.0 * Math.PI * Sways * u)) + (from * before * before * (3f - (2f * before))), 1f + (0.05f * bump * bump));
         }
 
         /// <summary>

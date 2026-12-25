@@ -513,7 +513,20 @@ namespace Bloomlings.Client.UI.Design
             return 1f + (0.12f * (float)Math.Sin(Math.PI * t / 0.3f));
         }
 
-        /// <summary>The next row's node and card breathing: 1 ± 3 % over 1.6 s.</summary>
-        public static float Breath(float t) => 1f + (0.03f * (float)Math.Sin(2.0 * Math.PI * Math.Max(0f, t) / 1.6));
+        /// <summary>
+        /// The next row's node and card as the climbing fill gets to them: one soft swell of 4 % over 0.6 s, then still for good (the owner's word
+        /// of 2026-12-25: "the next stage's plaque must not pulse endlessly").
+        /// </summary>
+        public static float Arrive(float since)
+        {
+            float u = (since - (ClimbSeconds * 0.7f)) / 0.6f;
+            if (u <= 0f || u >= 1f)
+            {
+                return 1f;
+            }
+
+            float swell = (float)Math.Sin(Math.PI * u);
+            return 1f + (0.04f * swell * swell);
+        }
     }
 }

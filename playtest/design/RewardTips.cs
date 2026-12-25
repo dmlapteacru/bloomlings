@@ -18,24 +18,35 @@ namespace Bloomlings.Playtest.Design
 
         public float GoneAt { get; private set; }
 
-        /// <summary>The card tapped last (−1: none) and when: its padlock jerks (<see cref="RewardTipLook.Rattle"/>).</summary>
-        public int Tapped { get; private set; } = -1;
-
-        public float TappedAt { get; private set; }
+        /// <summary>The cards tapped within the last <see cref="RewardTipLook.SwaySeconds"/>: when, and how far their padlock was turned then.</summary>
+        private readonly List<(int Index, float At, float From)> _sways = new List<(int, float, float)>();
 
         /// <summary>
-        /// The padlock of the tapped card this frame while it jerks or its tooltip is open (null: none): <see cref="RewardCards.Tip"/> draws it over
-        /// the bubble and the well's rim, which would cut its swing.
+        /// The padlocks drawn over the popup this frame, over a bubble and the well's rim, which would cut their swing (<see cref="RewardCards.Tip"/>):
+        /// those swaying and the one of the card whose tooltip is open.
         /// </summary>
-        internal Box? Padlock { get; set; }
+        internal List<(Box Box, float Turn, float Scale)> Padlocks { get; } = new List<(Box, float, float)>();
 
-        /// <summary>Whether card <paramref name="index"/>'s padlock is drawn over the popup now.</summary>
-        internal bool Lifts(int index, float now) => Tapped == index && (Shown == index || now - TappedAt < RewardTipLook.RattleSeconds);
+        /// <summary>How card <paramref name="index"/>'s padlock hangs now (<see cref="RewardTipLook.Sway"/>), or null where it hangs still with no tooltip open.</summary>
+        internal (float Turn, float Scale)? Sway(int index, float now)
+        {
+            foreach ((int tapped, float at, float from) in _sways)
+            {
+                if (tapped == index && now - at < RewardTipLook.SwaySeconds)
+                {
+                    return RewardTipLook.Sway(now - at, from);
+                }
+            }
 
-        /// <summary>A tap on card <paramref name="index"/>: its tooltip opens in place of another's, or closes, and its padlock jerks.</summary>
+            return Shown == index ? (0f, 1f) : ((float, float)?)null;
+        }
+
+        /// <summary>A tap on card <paramref name="index"/>: its tooltip opens in place of another's, or closes, and its padlock sways.</summary>
         public void Tap(int index, float now)
         {
-            (Tapped, TappedAt) = (index, now);
+            float from = Sway(index, now)?.Turn ?? 0f;
+            _sways.RemoveAll(s => s.Index == index || now - s.At >= RewardTipLook.SwaySeconds);
+            _sways.Add((index, now, from));
             bool open = Shown != index;
             Close(now);
             if (open)
@@ -58,7 +69,11 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>Forgets both at once (the popup opens, the page is on something else).</summary>
-        public void Reset() => (Shown, Gone, Tapped, _drawnAt) = (-1, -1, -1, -1f);
+        public void Reset()
+        {
+            (Shown, Gone, _drawnAt) = (-1, -1, -1f);
+            _sways.Clear();
+        }
 
         private Box _bubble;
 

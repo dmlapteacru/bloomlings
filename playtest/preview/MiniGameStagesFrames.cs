@@ -17,7 +17,7 @@ namespace Bloomlings.Playtest.Preview
     /// list scrolled up to the chest and back; since his word of 2026-12-21 Butterfly Catch's three meadows and Flower Pop's three
     /// chests (537, 538); 546 and 539 a bar and its popup with other data, eight stages of one to five rewards (his word of 2026-12-23);
     /// since his word of 2026-12-25 the chests stand on their cards and the cards take a press: a chest's tooltip with what it holds (547),
-    /// a card under the finger (548), the words of a card ahead (549), and the chests on the pages' own bars (550, 551); 552 a stage part way, its padlock jerking after a tap.
+    /// a card under the finger (548), the words of a card ahead (549), and the chests on the pages' own bars (550, 551); 552 a stage part way, its padlock swaying after a tap.
     /// </summary>
     public static partial class Fixtures
     {
@@ -132,7 +132,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!app.IsOpen(Overlay.MiniGameStages) && app.IsOpen(page), "the close shuts the popup and leaves the page");
             }
 
-            yield return new Fixture(530, "stages-garden", "Sprig's Garden two gardens in, its bar tapped: the cream stages popup with the time left on its pill and cream cards on the neutral sand well, scrolled to the third stage: the first two claimed (light green, only the check in the card's middle, no reward), the third breathing by its gold node with its padlock as the rest (the owner's word of 2026-12-25), the fill only up to the second", (p, data) =>
+            yield return new Fixture(530, "stages-garden", "Sprig's Garden two gardens in, its bar tapped: the cream stages popup with the time left on its pill and cream cards on the neutral sand well, scrolled to the third stage: the first two claimed (light green, only the check in the card's middle, no reward), the third by its gold node, still, with its padlock as the rest (the owner's word of 2026-12-25), the fill only up to the second", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:garden", Overlay.MiniGameGarden);
                 Gardens(app, p, 2);
@@ -430,7 +430,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!Shows(p, PlaytestText.T("rewardtip.claimed")), "the other card's tooltip gone");
             });
 
-            yield return new Fixture(552, "stages-part-way", "The garden's third stage with one of its shapes found, its card tapped a moment ago: the fill as far toward the third node as the page's bar has it, its padlock jerking to the side, the tooltip over the card", (p, data) =>
+            yield return new Fixture(552, "stages-part-way", "The garden's third stage with one of its shapes found, its card tapped a moment ago: the fill as far toward the third node as the page's bar has it, its padlock swaying to the side, the tooltip over the card", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:garden", Overlay.MiniGameGarden);
                 Gardens(app, p, 2);
@@ -443,9 +443,9 @@ namespace Bloomlings.Playtest.Preview
                 BloomRewardsRegions r = Drawn(app, p, 2);
                 Expect(BloomRewardsLook.Fill(r, 2, view.Part, 2f) is Box fill && fill.Top < r.Nodes[1].Top && fill.Top > r.Nodes[2].CenterY, "the fill between the second node and the third");
                 Tap(p, r.Rows[2]);
-                Run(app, p, 0.07f);
-                float turn = RewardTipLook.Rattle(app.Now - app.CardTip.TappedAt).Turn;
-                Expect(app.CardTip.Tapped == 2 && Math.Abs(turn) > 8f, "the tapped card's padlock jerks (" + turn + " degrees)");
+                Run(app, p, 0.12f);
+                float turn = app.CardTip.Sway(2, app.Now)?.Turn ?? 0f;
+                Expect(Math.Abs(turn) > 7f, "the tapped card's padlock sways (" + turn + " degrees)");
             });
 
             yield return new Fixture(550, "bar-chest-tip-butterfly", "Butterfly Catch's own bar, its second purple chest tapped: what it holds on the tooltip under it, over the page; the rest of the bar still opens the stages", (p, data) =>

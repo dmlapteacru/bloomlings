@@ -162,10 +162,9 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>A tapped card's padlock <paramref name="since"/> seconds after the tap, jerking about its shackle (<see cref="RewardTipLook.Rattle"/>).</summary>
-        private static void Rattling(IPainter p, Box box, float since)
+        /// <summary>A tapped card's padlock swaying about its shackle (<see cref="RewardTipLook.Sway"/>).</summary>
+        private static void Padlock(IPainter p, Box box, float turn, float scale)
         {
-            (float turn, float scale) = RewardTipLook.Rattle(since);
             float x = box.CenterX, y = box.Top + (box.Height * 0.2f);
             p.PushRotate(turn, x, y);
             p.PushTransform(0f, 0f, scale, x, y);
@@ -382,15 +381,15 @@ namespace Bloomlings.Playtest.Design
         /// A reward popup's well (<see cref="BloomRewardsRegions"/>, the rows running up): the theme's well with round corners, the
         /// track with its lime fill climbing over the reached nodes and as far toward the next one as is done (<paramref name="part"/>), each card
         /// cream with its rewards (<paramref name="content"/>) and the padlock over its corner until it is reached, the current one's too (the
-        /// owner's word of 2026-12-25), jerking when its card is tapped, a reached one light green with only the check in its middle, and the nodes (a reached one
-        /// popping as the fill passes, the current one bigger and breathing with its card). The sparkles, the gold cards and the
+        /// owner's word of 2026-12-25), swaying when its card is tapped, a reached one light green with only the check in its middle, and the nodes (a reached one
+        /// popping as the fill passes, the current one bigger, swelling once with its card as the fill gets there, then still). The sparkles, the gold cards and the
         /// divider are the pass' alone (the owner's word of 2026-12-22). Every card is a little smaller under the finger, and a tap opens its
         /// tooltip (<paramref name="tip"/>; the owner's word of 2026-12-25), which <see cref="Tip"/> draws over the popup.
         /// </summary>
         /// <param name="reached">How many rows from the bottom are reached (the next one is the current one).</param>
         /// <param name="part">How much of the way to the next row is done (0 to 1), as the game's bar has it.</param>
         /// <param name="number">A row's node's text.</param>
-        /// <param name="content">Draws a row's rewards on its card (as drawn: breathing).</param>
+        /// <param name="content">Draws a row's rewards on its card as drawn.</param>
         public static void Road(IPainter p, BloomRewardsRegions r, RewardTheme theme, int reached, float part, float since, Func<int, string> number, Action<int, Box> content, RewardTip tip, DesignApp app)
         {
             float radius = BloomRewardsLook.WellRadius * r.K;
@@ -414,8 +413,8 @@ namespace Bloomlings.Playtest.Design
             }
 
             int count = r.Rows.Count;
-            float breath = BloomRewardsLook.Breath(since);
-            tip.Padlock = null;
+            float swell = BloomRewardsLook.Arrive(since);
+            tip.Padlocks.Clear();
             for (int i = 0; i < count; i++)
             {
                 if (r.Rows[i].Bottom < r.View.Top || r.Rows[i].Top > r.View.Bottom)
@@ -423,7 +422,7 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                float grown = i == reached ? breath : 1f;
+                float grown = i == reached ? swell : 1f;
                 if (!app.DrawingCovered && RewardTips.Touch(p, r.Rows[i], r.View, tip) is Box touch)
                 {
                     int card = i;
@@ -447,9 +446,9 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 content(i, row);
-                if (tip.Lifts(i, app.Now))
+                if (tip.Sway(i, app.Now) is (float turn, float scale))
                 {
-                    tip.Padlock = parts.Padlock;
+                    tip.Padlocks.Add((parts.Padlock, turn, scale));
                 }
                 else
                 {
@@ -468,7 +467,7 @@ namespace Bloomlings.Playtest.Design
                 float scale = state switch
                 {
                     BloomRowState.Claimed => BloomRewardsLook.NodePop(since - BloomRewardsLook.PassedAt(r, i, reached, part)),
-                    BloomRowState.Current => BloomRewardsLook.CurrentNodeScale * breath,
+                    BloomRowState.Current => BloomRewardsLook.CurrentNodeScale * swell,
                     _ => 1f,
                 };
                 p.Mark("ui.bloomrewards.node");
@@ -500,11 +499,14 @@ namespace Bloomlings.Playtest.Design
                         RewardTips.WordsOn(p, said(i), t);
                     }
                 });
-            if (tip.Padlock is Box padlock)
+            if (tip.Padlocks.Count > 0)
             {
-                // The tapped card's padlock, over the bubble's edge and the well's rim as it jerks.
                 p.PushClip(new Box(r.Card.Left, r.View.Top, r.Card.Right, r.View.Bottom));
-                Rattling(p, padlock, app.Now - tip.TappedAt);
+                foreach ((Box padlock, float turn, float scale) in tip.Padlocks)
+                {
+                    Padlock(p, padlock, turn, scale);
+                }
+
                 p.PopClip();
             }
         }

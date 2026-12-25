@@ -205,6 +205,17 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheNextCard_SwellsOnceAsTheFillGetsThere_ThenStaysStill()
+        {
+            Assert.That(BloomRewardsLook.Arrive(0f), Is.EqualTo(1f));
+            Assert.That(Enumerable.Range(0, 60).Max(i => BloomRewardsLook.Arrive(i / 50f)), Is.InRange(1.03f, 1.05f));
+            for (float t = 1.1f; t < 12f; t += 0.13f)
+            {
+                Assert.That(BloomRewardsLook.Arrive(t), Is.EqualTo(1f), "no endless pulse (the owner's word of 2026-12-25)");
+            }
+        }
+
+        [Test]
         public void SettledRewards_HaveTheirCountsOverTheirFeet_OnOneLine_InTheCardsMiddle()
         {
             var card = new Box(0f, 0f, BloomRewardsLook.RowWidth, BloomRewardsLook.RowHeight);

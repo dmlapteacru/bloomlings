@@ -105,15 +105,25 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ATappedCardsPadlock_JerksSideToSide_AndDiesAway()
+        public void ATappedCardsPadlock_SwaysSoftly_AndDiesAway()
         {
-            Assert.That(RewardTipLook.Rattle(0f), Is.EqualTo((0f, 1f)));
-            Assert.That(RewardTipLook.Rattle(RewardTipLook.RattleSeconds), Is.EqualTo((0f, 1f)));
-            float[] turns = Enumerable.Range(1, 109).Select(i => RewardTipLook.Rattle(i * RewardTipLook.RattleSeconds / 110f).Turn).ToArray();
-            Assert.That(turns.Take(20).Max(), Is.GreaterThan(12f), "a clear jerk at once");
-            Assert.That(turns.Min(), Is.LessThan(-8f), "and to the other side");
-            Assert.That(turns.Skip(90).Max(t => System.Math.Abs(t)), Is.LessThan(3.5f), "dying away");
-            Assert.That(Enumerable.Range(1, turns.Length - 1).Count(i => turns[i - 1] * turns[i] < 0f), Is.InRange(4, 6), "three swings");
+            Assert.That(RewardTipLook.Sway(0f), Is.EqualTo((0f, 1f)));
+            Assert.That(RewardTipLook.Sway(RewardTipLook.SwaySeconds), Is.EqualTo((0f, 1f)));
+            const float frame = 1f / 60f;
+            float[] turns = Enumerable.Range(0, 73).Select(i => RewardTipLook.Sway(i * frame).Turn).ToArray();
+            Assert.That(turns.Max(), Is.GreaterThan(9f), "it can be seen");
+            Assert.That(turns.Min(), Is.LessThan(-5f), "to the other side too");
+            Assert.That(turns.Skip(54).Max(t => System.Math.Abs(t)), Is.LessThan(1.2f), "dying away");
+            Assert.That(Enumerable.Range(1, turns.Length - 1).Max(i => System.Math.Abs(turns[i] - turns[i - 1])), Is.LessThan(3.4f), "softly: a few degrees a frame at most");
+            Assert.That(Enumerable.Range(1, turns.Length - 1).Count(i => turns[i - 1] * turns[i] < 0f), Is.InRange(3, 4), "two swings and a half in more than a second");
+        }
+
+        [Test]
+        public void TappedAgain_ThePadlockSwaysOn_FromWhereItWas()
+        {
+            float was = RewardTipLook.Sway(0.1f).Turn;
+            Assert.That(RewardTipLook.Sway(0f, was).Turn, Is.EqualTo(was).Within(0.01f));
+            Assert.That(RewardTipLook.Sway(0.35f, was).Turn, Is.EqualTo(RewardTipLook.Sway(0.35f).Turn).Within(0.01f));
         }
 
         [Test]

@@ -16,7 +16,7 @@ namespace Bloomlings.Playtest.Design
     /// blue (i) and the red round close over its corners, Home's bar (the wins toward the next milestone, its fill running from
     /// empty as it opens), the wins to go on the cream pill, and his green well with the milestones from the oldest at the bottom,
     /// laid out as the Bloom Pass' rows since his word of 2026-12-21, on his cream cards since 2026-12-22 (<see cref="RewardCards.Road"/>): the last two granted (his green
-    /// node, his light green card with only the check in its middle), the next one (his gold node with leaves, breathing) and the
+    /// node, his light green card with only the check in its middle), the next one (his gold node with leaves, still since his word of 2026-12-25) and the
     /// ones further on (his cream node), the padlock over the corner of each not granted yet, the track filled as far toward the next as Home's bar, each card the milestone's rewards as the
     /// win's milestone card grants them, the coins "+N", the boosters and the item "×N". The rows scroll. Nothing is granted here:
     /// the milestones pay on the win, as before.
