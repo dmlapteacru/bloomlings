@@ -41,10 +41,29 @@ table `PROPS = {'barrow': dict(build=barrow, ppu=85)}`. Then
     ... the same without --draft                                                                                   # clean edges, once it is right
     python3 tools/artkit/shelf.py --look <out>                                                                      # all on grass, on magenta, at a third
 
-`toy.py`'s head says how it works: Blender gives light only; the colours are laid over it by the game's own ladder of tones, so shades turn to a
-deeper neighbour hue and never grey. Its forms: `mesh lathe tube box ball leaf bloom blades plate lettering`, raised patterns `star disc heart
-rosette`; `turn` turns points, `ladder` gives a colour's lighter and darker tones. The runner frames a thing by its own geometry, checks that
-nothing is cut or floating, and writes `shelf.json` (size, foot).
+Blender gives light only; the colours are laid over it by the game's own ladder of tones, so shades turn to a deeper neighbour hue and never grey.
+**Look for a ready form before making one**; each file's head lists its own, and each says what it returns:
+
+| File | Has |
+|---|---|
+| `toy.py` | the renderer; `mesh lathe tube box ball bloom plate lettering`, raised patterns `star disc heart rosette`, `ladder` |
+| `forms.py` | groups (`moved`, `place`), `Heap` (hundreds of small forms as one mesh), smooth bodies (`blend` of `egg_d`, `rod_d`: animals, figures; `land`, `smile`), boards and grain, `turned`, `rope`, `bow`, `wheel`, `tray`, `hoop` |
+| `garden.py` | `lens` (every leaf, blade and petal), `flower`, `rose`, `tuft`, `skirt` (the fringe where a thing meets grass), `turf`, `foliage`, `garland`, tree parts, `boulder` |
+| `buildings.py` | walls, doors, windows, tiled roofs, chimneys, cut stone; `prop` (model at 1 = 100 px of the map) |
+
+A form needed twice moves there. After moving one, build the old and the new and compare the meshes: nothing already drawn may change.
+The runner frames a thing by its own geometry, checks that nothing is cut or floating, and writes `shelf.json` (size, foot, `marks`).
+
+**Numbers that save an evening**
+
+- A face toward us comes out one step darker and warmer than its base: take bases a step lighter (yellow `#FFE24D`, not `#FFCF2B`, which turns orange;
+  cream `#FFF0D2`; white petals `#F5F1FC`, or they melt together; grass greener than you think, `#6BC734`: yellow-greens turn olive).
+- Gloss: plaster, stone, bark, leaves .05–.12; wood .2–.3; chocolate .4; petals .3–.55; painted metal, eggs, knobs .8–1. More on a flat face gives white blots.
+- Outline `line`: 2.2 at 300 px and over, 2.0 at 200, 1.8 at 100, 1.5 at 45, 1.4 for grass.
+- A scene is 3–4 units wide whatever the picture's size (the lamps stand near); the size is `ppu`. Seams of tubes and hoops at the back.
+- 16° from above the ground is only .28 as deep as wide: what goes away from us must also climb; a flat round stone is tipped 10–13° toward the eye.
+- `loose=True` only for what is meant to lie apart. A stray part *over* the thing is not caught: look. Stop at the first failed build, or you look at an old picture.
+- Draft 5–25 s, final 10–150 s a picture with one thread: finals in the background.
 
 **The style** (approved by the owner with Egg Trail's eggs): plump, chunky, exaggerated; edges thick and round; patterns *raised*, not printed;
 gold hoops, buttons, bows; clean saturated colours; crisp glints; a thin outline in each part's own dark tone. Light from the upper left, seen
@@ -62,8 +81,8 @@ and became pointed ones)? Does it look like a toy or like bare plastic?
    gaps. A big thing also shown tiny (on a bar) gets a small copy of its own.
 2. A line in `tools/assetpack/PhoneTextureProfile.cs`: a sheet's cells are read in its own pixels, so it must not be shrunk (`int.MaxValue`), nor a
    map's tile. A sheet drawn below its size also in `AndroidPainter`'s mipmap list (the preview smooths everything, the phone only those).
-3. Records: slot in `AssetSlots`, row with sha256 in `Art/Decor/SOURCE.md`, row in `client/THIRD_PARTY_NOTICES.md` ("The project's own work"),
-   `-- --inventory`. Tests check them.
+3. Records: `artkit/records.py`, called at the end of the feature's `sheets.py`, writes `Art/Decor/SOURCE.md` and `client/THIRD_PARTY_NOTICES.md`
+   with the hashes; a slot in `AssetSlots`; `-- --inventory`. Tests check them.
 4. No text, number or reward inside a picture: those are drawn live. A logo is the exception.
 5. The page asks ahead for every picture; the phone holds its last frame until a picture is there (skill `bloomlings-motion` §4).
 

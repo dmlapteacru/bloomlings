@@ -1,117 +1,13 @@
 """Egg Trail's plants, stones and small things: blossom trees, bushes, daffodils, tulips, daisies, grass, path stones, mossy boulders with
 painted eggs, eggs hidden in the grass and a butterfly in parts. Toys of `tools/artkit/toy.py`.
 
-Everything with many small parts (a crown's petals, a bush's leaves) is gathered in a `Heap` and becomes one mesh; nearly every leaf, blade and
-petal is one form, `lens`: a plump closed strip about a bent spine."""
+Their leaves, petals, trunks and boulders are the shared ones of `tools/artkit/garden.py`."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'artkit'))
-from toy import *
-from toy import _spline as _sp
+from garden import *
+from forms import _sp
 
-PINK, SKY, SUN, LILAC, ORANGE, WHITE = '#FF77AE', '#2C9FF2', '#FFCF2B', '#9660E8', '#FF8B34', '#FFFFFF'
-LEAF, GRASS, GRASS2, HEART, LEMON = '#5FBF2E', '#4DB52C', '#86D336', '#FFB81E', '#FFE24D'
-
-
-# ---------------------------------------------------------------- the shared tools
-class Heap:
-    """Many small parts as one mesh."""
-    def __init__(self): self.V, self.Q, self.T, self.C, self.G, self.k = [], [], [], [], [], 0
-
-    def add(self, V, F, col, gloss=.5):
-        V = np.asarray(V, float).reshape(-1, 3); n = len(V)
-        for f in (F if isinstance(F, list) else [F]): (self.Q if f.shape[1] == 4 else self.T).append(np.asarray(f) + self.k)
-        self.V.append(V); self.C.append(np.broadcast_to(rgb(col) if isinstance(col, str) else np.asarray(col, float).reshape(-1, 3), (n, 3))); self.G.append(np.broadcast_to(np.asarray(gloss, float), (n,))); self.k += n
-
-    def put(self, name='heap'):
-        F = ([np.vstack(self.Q)] if self.Q else []) + ([np.vstack(self.T)] if self.T else []); return mesh(name, np.vstack(self.V), F, np.vstack(self.C), np.concatenate(self.G))
-
-
-def unit(v): v = np.asarray(v, float); return v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-12)
-def tint(col, t): return ladder(np.broadcast_to(rgb(col) if isinstance(col, str) else col, np.shape(t) + (3,)), t)
-def lab(c): return oklab(rgb(c) if isinstance(c, str) else c)
-
-
-def cloud(P, seed=0, f=2.0, n=7):
-    """A soft noise about -1 to 1 at the points `P`."""
-    r = np.random.default_rng(seed); K = unit(r.normal(size=(n, 3))) * f * r.uniform(.6, 1.7, (n, 1)); return np.sin(np.asarray(P) @ K.T * 2 * np.pi / 2 + r.uniform(0, 6.28, n)).sum(-1) / n ** .5 / 1.4
-
-
-_TOP = np.array([1, .86, .60, .30, .10, 0, -.10, -.30, -.60, -.86, -1]); _LOW = np.array([-.80, -.40, 0, .40, .80])
-_WW = np.concatenate([_TOP, _LOW]); _TH = np.concatenate([np.sqrt(np.clip(1 - _TOP ** 2, 0, 1)), -np.sqrt(1 - _LOW ** 2)])
-
-
-def lens(H, P, N, W, T, col, fold=0.0, gloss=.5, rib=None, curl=0.0):
-    """A plump closed strip along the points `P` (m x 3), its upper side toward `N` (one or one a point), `W` half wide and `T` half thick at each;
-    `fold` lifts its edges (a leaf folded along its rib), `col` a colour, one a point, or `f(u, w)` of the way along and across; `rib` lightens the middle;
-    `curl` bends its sides back, round what it covers (a tulip's petal)."""
-    P = np.asarray(P, float); m = len(P); u = np.linspace(0, 1, m); D = unit(np.gradient(P, axis=0)); N = np.broadcast_to(np.asarray(N, float), (m, 3)); N = unit(N - D * (N * D).sum(-1, keepdims=True)); S = np.cross(D, N)
-    W, T = [np.broadcast_to(np.asarray(x, float), (m,))[:, None] for x in (W, T)]
-    V = P[:, None] + S[:, None] * (W * _WW)[..., None] + N[:, None] * (T * _TH + fold * W * np.abs(_WW) - curl * W * _WW ** 2)[..., None]; w = np.broadcast_to(_WW, V.shape[:2]); uu = np.broadcast_to(u[:, None], V.shape[:2])
-    c = col(uu, w) if callable(col) else np.broadcast_to((rgb(col) if isinstance(col, str) else np.asarray(col, float)).reshape(-1, 1, 3), V.shape)
-    if rib: c = ladder(c, .62 + rib * np.exp(-(w / .12) ** 2) * (np.broadcast_to(_TH, w.shape) > 0) - .05)
-    k = len(_WW); g = grid(k, m); H.add(V, g, c, gloss)
-
-
-def arc(a, b, lift, m=10, up=(0, 0, 1)):
-    """A bow of `m` points from `a` to `b`, `lift` its height in the middle."""
-    a, b = np.asarray(a, float), np.asarray(b, float); u = np.linspace(0, 1, m)[:, None]; return a + (b - a) * u + np.asarray(up, float) * lift * 4 * u * (1 - u)
-
-
-def leafy(H, a, b, W, col, N=(0, -.6, .8), lift=.0, fold=.22, plump=.22, gloss=.55, rib=.24, m=12, tone=0.0):
-    """A leaf from `a` to `b`, pointed, plump, its rib lighter, its root a little deeper."""
-    P = arc(a, b, lift, m); u = np.linspace(0, 1, m); w = W * np.sin(np.pi * np.clip(u ** .80, 0, 1)) ** .75 * (1 - .10 * u) + 1e-3; c0 = rgb(col) if isinstance(col, str) else np.asarray(col)
-    lens(H, P, N, w, np.minimum(w * plump, .5 * w + 1e-3), lambda uu, ww: ladder(np.broadcast_to(c0, uu.shape + (3,)), np.clip(.50 + tone + .16 * uu, 0, 1)), fold, gloss, rib)
-
-
-def blade(H, a, d, L, W, col, droop=.4, plump=.42, tone=0.0, m=10, face=(0, -1, .25)):
-    """A fat blade of grass from `a`: it goes up and bows toward `d` (x, y), `L` long, deeper at its root."""
-    u = 1 - (1 - np.linspace(0, 1, m)) ** 1.5; d = np.array([d[0], d[1], 0.]); P = np.asarray(a, float) + np.array([0, 0, 1.]) * (L * (u - .38 * droop * u ** 2))[:, None] + d * (L * (.25 * u + droop * u ** 2))[:, None]; w = W * np.clip(1 - u ** 2.2, 0, 1) ** .62 * (.62 + .50 * np.sin(np.pi * np.minimum(u * 1.15, 1))) + 1e-3; c0 = rgb(col)
-    lens(H, P, face, w, w * plump, lambda uu, ww: ladder(np.broadcast_to(c0, uu.shape + (3,)), np.clip(.44 + tone + .30 * uu, 0, 1)), .22, .35, .16)
-
-
-def tuft(H, c, h, n=8, wide=.5, seed=1, cols=('#5CBF2C', '#A2DE45', '#7ED035'), W=.12, spread=.62, y0=.5):
-    """A tuft of `n` fat blades fanning from `c`: the tall ones in the middle at the back, the low ones at the sides and in front."""
-    r = np.random.default_rng(seed); q = np.linspace(-1, 1, n)
-    for i in r.permutation(n):
-        x = q[i] + r.uniform(-.08, .08); L = h * (1 - .34 * x * x) * r.uniform(.84, 1.1); back = r.uniform(-.12, .12) - (1 - x * x) * .9; blade(H, np.asarray(c, float) + [x * wide * .42, back * wide * y0 * .7, -.02], (x * spread * 1.2, -.12 * abs(x) - .1), L, W * h * r.uniform(.85, 1.15), cols[r.integers(len(cols))], .16 + .42 * abs(x) ** 1.4, tone=r.uniform(-.06, .08))
-
-
-def skirt(H, a, b, h, step=.115, W=.085, seed=1, y=0.0, cols=('#5CBF2C', '#A2DE45', '#7ED035'), span=1.75, x0=0.0):
-    """A close fringe of low blades round the near side of an oval `a` by `b`, two rows deep, no two alike: what a plant or a rock stands in."""
-    r = np.random.default_rng(seed)
-    for row, (k, hh) in enumerate(((.86, 1.25), (1.0, .85))):
-        n = max(3, int(2 * span * k * (a + b) / 2 / step))
-        for i, t in enumerate(np.linspace(-span, span, n) + r.uniform(-.03, .03, n)):
-            x = math.sin(t); blade(H, (x0 + a * k * x, y - b * k * math.cos(t), -.03), (x * .75 + r.uniform(-.22, .22), -.18 * math.cos(t)), h * hh * r.uniform(.60, 1.30), W * r.uniform(.85, 1.2), cols[(i + row + (r.random() < .35)) % len(cols)], .28 + .30 * abs(x), tone=-.10 * (row == 0))
-
-
-def flower(H, c, R, col, face=(0, -.72, .69), petals=5, spin=0.0, heart=HEART, cup=.10, plump=.30, root=None, point=0.0, wide=1.0, m=9, gloss=.55, button=.27):
-    """An open flower: `petals` plump petals about a domed button; `root` the petals' colour at the middle, `point` 0 round to 1 pointed tips."""
-    f = unit(face); x = unit(np.cross([0, 0, 1.] if abs(f[2]) < .97 else [0, 1., 0], f)); y = np.cross(f, x); u = np.linspace(0, 1, m); c = np.asarray(c, float); s = (1 - np.cos(np.pi * u)) / 2
-    wmax = R * min(.62 * math.tan(math.pi / petals) * 1.04, .55) * wide; round_ = np.sqrt(np.clip(1 - (2 * s - 1) ** 2, 0, 1)) ** .85 * (.55 + .60 * s ** 1.2); sharp = np.sin(np.pi * s ** .8) ** .9; w = wmax * (round_ * (1 - point) + sharp * point) + 1e-3; a0, b0 = lab(col), lab(root or ('#FFC531' if col == LEMON else tint(col, np.array(.40))))
-    for i in range(petals):
-        t = 2 * math.pi * i / petals + math.radians(spin) + math.pi / 2; d = x * math.cos(t) + y * math.sin(t); P = c + d * (R * (.06 + .94 * s))[:, None] + f * (R * (cup * s ** 2 + .015 * (i % 2)))[:, None]
-        def paint(uu, ww): k = np.clip(1 - uu / .62, 0, 1)[..., None] ** 1.3; cc = unlab(a0 * (1 - k) + b0 * k); return ladder(cc, .64 + .10 * np.clip(uu, 0, 1) - .34 * np.clip(np.abs(ww) - .62, 0, 1) / .38 * (uu < .93) - .5 * (_TH < 0))
-        lens(H, P, f, w, np.minimum(R * plump * .5, w * .75), paint, 0, gloss)
-    dome(H, c + f * R * .08, f, R * button, R * button * .85, heart)
-
-
-def dome(H, c, f, r, h, col, gloss=1.0, n=14):
-    """A button: half a ball looking toward `f`."""
-    f = unit(f); x = unit(np.cross([0, 0, 1.] if abs(f[2]) < .97 else [0, 1., 0], f)); y = np.cross(f, x); v = np.linspace(-.35, np.pi / 2 - .02, 8)[:, None]; a = np.linspace(0, 2 * np.pi, n, endpoint=False); V = np.asarray(c, float) + (r * np.cos(v) * np.cos(a))[..., None] * x + (r * np.cos(v) * np.sin(a))[..., None] * y + (h * np.sin(v) * np.ones(n))[..., None] * f
-    H.add(V, grid(n, 8), tint(col, .46 + .26 * np.clip(np.sin(v), 0, 1) * np.ones(n)), gloss)
-
-
-def orb(H, c, r, col, n=24, warp=None, gloss=.4, tone=None, floor=None):
-    """A ball in a heap; `warp(D)` its radius a direction, `tone(D)` its light a direction."""
-    v = np.linspace(1e-3, np.pi - 1e-3, n); a = np.linspace(0, 2 * np.pi, 2 * n, endpoint=False); D = np.stack([np.sin(v)[:, None] * np.sin(a), -np.sin(v)[:, None] * np.cos(a), np.broadcast_to(-np.cos(v)[:, None], (n, 2 * n))], -1).reshape(-1, 3); V = D * np.asarray(r, float); V = V * warp(D)[:, None] if warp else V
-    if floor is not None: V[:, 2] = np.maximum(V[:, 2], floor)
-    H.add(V + np.asarray(c, float), grid(2 * n, n), tint(col, tone(D)) if tone else col, gloss)
-
-
-def sphere(n):
-    """`n` even directions."""
-    i = np.arange(n) + .5; z = 1 - 2 * i / n; a = np.pi * (1 + 5 ** .5) * i; q = np.sqrt(1 - z * z); return np.stack([q * np.cos(a), q * np.sin(a), z], -1)
+GRASS, GRASS2 = '#4DB52C', '#86D336'
 
 
 # ---------------------------------------------------------------- painted eggs without a hoop
@@ -187,16 +83,6 @@ def hidden(design, seed, lean=8, side=1, col=WHITE, second=None):
 
 
 # ---------------------------------------------------------------- bushes
-def scales(balls, step, front=.40, inside=.93, floor=.02, seed=1):
-    """Places all over some balls (centre, half sizes): (place, its normal, which ball, a random number), about `step` apart, none behind or inside another ball."""
-    r = np.random.default_rng(seed); out = []
-    for b, (c, q) in enumerate(balls):
-        c, q = np.asarray(c, float), np.broadcast_to(np.asarray(q, float), (3,)); n = int(4 * np.pi * (q.mean() / step) ** 2); D = sphere(n); D = D @ np.linalg.qr(r.normal(size=(3, 3)))[0]
-        for d in D:
-            p = c + d * q; f = unit(d / q)
-            if f[1] > front or p[2] < floor or any(np.linalg.norm((p - np.asarray(c2)) / q2) < inside for k, (c2, q2) in enumerate(balls) if k != b): continue
-            out.append((p, f, b, r.random()))
-    return out
 
 
 def bush(balls, tones, flowers, seed=3, size=.50):
@@ -217,32 +103,6 @@ def bush(balls, tones, flowers, seed=3, size=.50):
 
 
 # ---------------------------------------------------------------- spring flowers
-def stem(H, a, b, r=.05, bow=(0, 0, 0), col='#5CB531', m=14):
-    a, b, bow = [np.asarray(x, float) for x in (a, b, bow)]; u = np.linspace(0, 1, m)[:, None]; P = a + (b - a) * u + bow * 4 * u * (1 - u); V, F = tube(P, r, 10); H.add(V, F, tint(col, np.concatenate([np.repeat(np.linspace(.45, .70, m), 10), [.5, .6]])), .4); return P
-
-
-def strap(H, a, d, L, W, col, droop=.35, tone=0.0): blade(H, a, d, L, W, col, droop, .30, tone, 14)
-
-
-def daffodil(H, c, R, face, spin=0.0):
-    """Six broad pointed petals and a ruffled orange trumpet."""
-    f = unit(face); flower(H, c, R, '#FFE14A', f, 6, spin, '#F28A12', .10, .26, '#FFC21F', .80, 1.12, 16, .6, .20); x = unit(np.cross([0, 0, 1.], f)); y = np.cross(f, x); nu = 72; a = np.linspace(0, 2 * np.pi, nu, endpoint=False)
-    # the trumpet: its outside to the lip, over the lip and down inside
-    prof = [(.25, .02, .40), (.29, .12, .52), (.31, .26, .60), (.335, .40, .66), (.40, .50, .72), (.465, .54, .70), (.455, .58, .74), (.39, .56, .60), (.31, .44, .50), (.25, .28, .34), (.20, .12, .22), (.001, .06, .14)]; q = np.linspace(0, len(prof) - 1, 45); pr = np.stack([_sp(np.array([p[k] for p in prof]), q) for k in range(3)], -1); ruff = np.exp(-((pr[:, 0] - .46) / .085) ** 2)[:, None]
-    rad = R * pr[:, :1] * (1 + .11 * ruff * np.cos(9 * a)); hi = R * (pr[:, 1:2] + .035 * ruff * np.cos(9 * a + 1.2)); V = np.asarray(c, float) + (rad * np.cos(a))[..., None] * x + (rad * np.sin(a))[..., None] * y + (hi * np.ones(nu))[..., None] * f
-    H.add(V, grid(nu, 45), tint('#FF8D16', np.clip(pr[:, 2:] - .06 * np.cos(9 * a) * ruff, 0, 1)), .8); dome(H, np.asarray(c, float) + f * R * .20, f, R * .10, R * .20, '#FFE66B', .6)
-
-
-def tulip(H, c, R, col, lean=(0, 0), spin=0.0):
-    """A plump cup of six petals, `R` half wide, its foot at `c`."""
-    c = np.asarray(c, float); ax = unit([lean[0], lean[1], 1.]); x = unit(np.cross([0, 1., 0], ax)); y = np.cross(ax, x); m = 16; u = np.linspace(0, 1, m)
-    def petal(t, big, out, tone, flare=0.0):
-        d = x * math.sin(t) - y * math.cos(t); prof = np.sin(np.pi * np.clip(.06 + .62 * u, 0, 1)) ** .8; rad = R * out * prof * (1 - .10 * u) + R * flare * u ** 4; h = R * 2.15 * big * u; P = c + d * rad[:, None] + ax * h[:, None]; N = unit(np.gradient(P, axis=0)); N = np.cross(N, np.cross(d, N)); N = np.where((N @ d)[:, None] < 0, -N, N)
-        w = R * .74 * np.sin(np.pi * np.clip(u * .90 + .055, 0, 1) ** .92) ** .62 + 1e-3; w[-1] = 1e-3; lens(H, P, N, w, np.minimum(R * .11, w * .5), lambda uu, ww: ladder(np.broadcast_to(rgb(col), uu.shape + (3,)), np.clip(tone + .16 * uu - .16 * np.clip(np.abs(ww) - .6, 0, 1) / .4 + .10 * np.exp(-(ww / .12) ** 2) - .12 * (_TH < 0), 0, 1)), 0, .8, curl=.42)
-    s0 = math.radians(spin)
-    for k in (math.pi, math.pi / 3, -math.pi / 3): petal(s0 + k, 1.0, .84, .46)
-    for k in (2 * math.pi / 3, -2 * math.pi / 3): petal(s0 + k, .97, .96, .52, .04)
-    petal(s0, .92, 1.0, .60, .02); orb(H, c + ax * R * .10, R * .40, '#6CC238', 16)
 
 
 def daffodils():
@@ -265,19 +125,6 @@ def tulips():
 
 
 # ---------------------------------------------------------------- stones of the meadow
-def boulder(c, q, col, seed, moss=.55, n=100, faces=13, hard=22, rot=0.0, marks=()):
-    """A boulder: a ball cut by planes, its edges worn round, each face its own tone; moss lies on what looks up."""
-    r = np.random.default_rng(seed); M = sphere(faces) @ np.linalg.qr(r.normal(size=(3, 3)))[0]; h = r.uniform(.84, 1.0, faces); tone = r.permutation(np.linspace(-.085, .085, faces)); v = np.linspace(1e-3, np.pi - 1e-3, n); a = np.linspace(0, 2 * np.pi, 2 * n, endpoint=False); D = np.stack([np.sin(v)[:, None] * np.sin(a), -np.sin(v)[:, None] * np.cos(a), np.broadcast_to(-np.cos(v)[:, None], (n, 2 * n))], -1).reshape(-1, 3)
-    k = np.clip(D @ M.T / h, 0, None) ** hard; R = k.sum(-1) ** (-1 / hard); R = .75 * R + .25 * np.median(R); k = k ** 2; face = (k * tone).sum(-1) / k.sum(-1); V = D * R[:, None]; V = turn(V, 0, 0, rot); q = np.asarray(q, float); n1, n2 = cloud(V, seed + 1, 1.2), cloud(V, seed + 2, 5.0); V = V * (1 + .012 * n1 + .004 * n2)[:, None]
-    g = grid(2 * n, n); nb = np.zeros_like(V); e1, e2 = V[g[:, 1]] - V[g[:, 0]], V[g[:, 3]] - V[g[:, 0]]; fn = np.cross(e1, e2)
-    for i in range(4): np.add.at(nb, g[:, i], fn)
-    nb = unit(nb); nb = np.where((nb * D).sum(-1, keepdims=True) < 0, -nb, nb); light = .60 + face * 1.6 + .04 * n1 + .025 * n2
-    for z in unit(r.normal(size=(26, 3))): h = np.exp(-(np.linalg.norm(D - z, axis=1) / r.uniform(.045, .10)) ** 4); light = light - .07 * h * (1 if r.random() < .6 else -1); V = V - nb * (h * .012)[:, None]
-    # a crack and a few chips on its near side: a dark hollow, a bright lower lip
-    for x0, z0, x1, z1, w in marks: x, z = V[:, 0], V[:, 2]; t = np.clip(((x - x0) * (x1 - x0) + (z - z0) * (z1 - z0)) / ((x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1); jag = .045 * (np.abs((t * 2.2) % 2 - 1) - .5); d = np.hypot(x - x0 - t * (x1 - x0) - jag, z - z0 - t * (z1 - z0)) / (w * (1.15 - .8 * t)); e = np.where(V[:, 1] < 0, np.exp(-d ** 4), 0); d2 = np.hypot(x - x0 - t * (x1 - x0) - jag - .6 * w, z - z0 - t * (z1 - z0) + .9 * w) / w; light = light - .34 * e + .15 * np.where(V[:, 1] < 0, np.exp(-d2 ** 4), 0) * (1 - e); V = V - nb * (e * .035)[:, None]
-    cc = tint(col, np.clip(light, 0, 1)); gl = np.full(len(V), .05)
-    if moss: d = nb[:, 2] * .6 + V[:, 2] * .5 + .16 * cloud(V, seed + 5, 2.4) + .02 * cloud(V, seed + 6, 6) - moss; e = np.clip(d / .13, 0, 1); lift = .055 * np.sqrt(1 - (1 - e) ** 2) + .022 * e * cloud(V, seed + 8, 8.0); m = np.clip(d / .02 + .5, 0, 1)[:, None]; V = V + nb * lift[:, None]; mc = tint('#8FD038', np.clip(.58 + .10 * cloud(V, seed + 9, 7) + .10 * e - .22 * (1 - np.clip(d / .09, 0, 1)), 0, 1)); cc = cc * (1 - m) + mc * m; gl = gl * (1 - .6 * m[:, 0])
-    return mesh('boulder', V * q + np.asarray(c, float), g, cc, gl)
 
 
 STONE, STONE2 = '#ACA5BB', '#BDB2B8'
@@ -298,36 +145,6 @@ def rock_eggs():
 
 
 # ---------------------------------------------------------------- blossom trees
-def limb(H, P, R, lobes=5, twist=1.4, flare=0.0, amp=.12, col='#A9683A', nu=96, m=70, knot=None, seed=1, phase=None):
-    """A bough or a trunk along `P`: its section lobed and twisting as it climbs (a sinew a lobe), its foot spreading into roots by `flare`."""
-    P = np.asarray(P, float); q = np.linspace(0, len(P) - 1, m); C = np.stack([_sp(P[:, k], q) for k in range(3)], -1); R = _sp(np.asarray(R, float), q); u = np.linspace(0, 1, m); D = unit(np.gradient(C, axis=0)); X = unit(np.cross([0, 1., 0], D)); Y = np.cross(D, X); a = np.linspace(0, 2 * np.pi, nu, endpoint=False); A, U = np.meshgrid(a, u)
-    foot = np.exp(-(U / .16) ** 1.5) * flare; ph = lobes * (A - twist * U * 2 * np.pi / lobes * 1.6) + (seed if phase is None else phase); ridge = np.cos(ph); r = R[:, None] * (1 + amp * ridge + foot * (.55 + .85 * np.clip(ridge, -.2, 1))); fine = np.sin(ph * 2 + 9 * U + 1.5 * np.sin(7 * U)); r = r * (1 + .015 * fine); t = .56 + .15 * ridge - .11 * (fine > .86) + .05 * cloud(np.stack([np.cos(A), np.sin(A), U * 4], -1), seed, 1.2) - .16 * np.clip(1 - U / .10, 0, 1) * (flare > 0)
-    if knot: a0, u0, w = knot; L = np.linalg.norm(np.diff(C, axis=0), axis=1).sum(); dx = ((A - a0 + np.pi) % (2 * np.pi) - np.pi) * R[:, None]; dy = (U - u0) * L; d = np.hypot(dx, dy * .80) / w; k = np.exp(-(d / 1.0) ** 6); r = r + k * w * .22 * np.cos(np.clip(d, 0, 1) * 2 * np.pi * 1.0 + np.pi); t = t * (1 - k) + k * (.50 + .20 * np.cos(np.clip(d, 0, 1.0) * 2 * np.pi * 1.5 + np.pi))
-    V = C[:, None] + (r * np.cos(A))[..., None] * X[:, None] + (r * np.sin(A))[..., None] * Y[:, None]; H.add(V, grid(nu, m), tint(col, np.clip(t, 0, 1)), .10)
-
-
-def crown(H, clumps, cols, deep, blossoms, hearts, step=.150, size=.30, seed=2, leaves=False, low=.30):
-    """A blossom crown: soft clumps, each a rosette of round petals about its own front, small whole flowers standing on them."""
-    r = np.random.default_rng(seed)
-    for c, q in clumps: orb(H, c, np.asarray(q) * .95, deep, 20, gloss=.1)
-    # whole flowers, evenly over what is seen, some with a leaf or two tucked under them
-    spots = [(p, f, t) for p, f, b, t in scales(clumps, .40, .05, 1.13, seed=seed + 5) if f[2] > -.30]
-    pole = unit([-.18, -.60, .78])
-    for p, f, b, t in scales(clumps, step, .45, seed=seed):
-        away = f - pole * (f @ pole); away = away - f * (away @ f); d = unit(away + unit(np.cross(f, pole)) * r.uniform(-.5, .5)); L = size * r.uniform(.85, 1.15); light = np.clip(.5 + .5 * (f @ pole), 0, 1); own = np.clip((p[2] - (clumps[b][0][2] - clumps[b][1][2])) / (2 * clumps[b][1][2]), 0, 1); m = 9; u = np.linspace(0, 1, m); s = (1 - np.cos(np.pi * u)) / 2; w = L * .44 * np.sqrt(np.clip(1 - (2 * s - 1) ** 2, 0, 1)) * (.60 + .55 * s) + 1e-3
-        P = p - d * L * .5 + (d * L * s[:, None]) + f * (.02 + .10 * s ** 2 * L / .3)[:, None]; k = int(np.clip((own * .8 + light * .2) * len(cols) + r.uniform(-.55, .55), 0, len(cols) - 1)); tone = low + (.66 - low) * own ** .8 + r.uniform(-.03, .03); lens(H, P, f, w, np.minimum(L * .13, w * .7), lambda uu, ww, k=k, tone=tone: ladder(np.broadcast_to(rgb(cols[k]), uu.shape + (3,)), np.clip(tone + .16 * uu - .10 * np.clip(np.abs(ww) - .6, 0, 1) / .4, 0, 1)), 0, .30)
-    for i, (p, f, t) in enumerate(spots):
-        R = .155 * (.85 + .35 * t); side = unit(np.cross(f, [0, 0, 1.])); down = np.cross(side, f)
-        for g in ((), (.5 + t,), (2.4 + t, .1 - t))[i % 3] if leaves else (): d = side * math.cos(g) - down * math.sin(g) * .8; leafy(H, p + f * .11 + d * R * .3, p + f * .13 + d * R * 2.1, .105, '#7ACB3A', f, .03, .2, .26, .2, .26, 10)
-        flower(H, p + f * .145, R, blossoms[i % len(blossoms)], unit(f + [0, -.35, .1]), 5, 360 * t, hearts, .14, .40, m=9, button=.30)
-
-
-def cushion(H, a, b, seed=1, high=.26):
-    """The grass a tree stands in: a low mound, light on its top, fat blades hanging over its near edge."""
-    r = np.random.default_rng(seed); orb(H, (0, 0, 0), (a, b, high), '#78CC34', 30, lambda D: 1 + .035 * cloud(D, seed, 3), .10, lambda D: np.clip(.56 + .08 * cloud(D, seed + 1, 4) + .16 * D[:, 2], 0, 1), 0.0)
-    skirt(H, a * 1.0, b, .27, seed=seed, W=.085, span=1.45)
-    for x, y, L in ((-.72, -.20, .30), (-.55, -.34, .24), (.80, -.16, .30), (.60, -.30, .24), (-.86, .0, .22), (.34, -.44, .24), (-.05, -.52, .22), (-.30, -.46, .2)):
-        for k in (-1, 0, 1): blade(H, (a * x + .05 * k, b * y - .02 * (k == 0), .16 - .10 * x * x), (k * .8, -.1), L * (1 - .25 * abs(k)), .07, ('#5CBF2C', '#A2DE45', '#7ED035')[k + 1], .3)
 
 
 def tree_pink():

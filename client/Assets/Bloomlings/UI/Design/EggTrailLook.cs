@@ -71,7 +71,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 bool gold = k == spots.Length - 1;
                 float x = EggTrailData.Stops[2 * k], up = EggTrailData.Stops[(2 * k) + 1];
-                spots[k] = gold ? new TrailSpot(x, up + 122f, 350f, 290f, false) : new TrailSpot(x, up + 76f, 224f, 188f, false);
+                spots[k] = gold ? new TrailSpot(x, up + 112f, 350f, 262f, false) : new TrailSpot(x, up + 76f, 224f, 188f, false);
             }
 
             return spots;

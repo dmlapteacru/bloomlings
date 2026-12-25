@@ -194,7 +194,7 @@ eggtrail.test,+1 win (test)
 eggtrail.reset,Start over (test)
 eggtrail.explain.bar,"Win *Egg Trail* levels|to go up the trail"
 eggtrail.explain.chest,"Every egg hides ^prizes^:|tap one to see them"
-eggtrail.explain.level,"Play the next level|with the *orange button*"
+eggtrail.explain.level,"Play the next level|with *this button*"
 eggtrail.tap_open,Tap to open
 eggtrail.complete,Egg Trail complete!
 eggtrail.pick,Choose your avatar

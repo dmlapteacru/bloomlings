@@ -80,12 +80,35 @@ def stand(paper, name, x, up, k=1.0, mirror=False, dark=.34, over=True):
     paper.lay(im, x - fx, Y(up) - fy, over)
 
 
+def fine(paper, strokes, k=3, band=600, high=48):
+    """Small painted strokes laid smooth: polygons (points, colour with alpha) in their order, drawn `k` times larger band by band, then brought down."""
+    from sheet import fit
+    for y0 in range(0, H, band):
+        mine = [(p, c) for p, c in strokes if y0 <= max(y for _, y in p) < y0 + band]
+        if not mine: continue
+        top = y0 - high; im = Image.new('RGBA', (W * k, (band + high) * k)); d = ImageDraw.Draw(im)
+        for p, c in mine: d.polygon([(x * k, (y - top) * k) for x, y in p], fill=c)
+        paper.lay(fit(im, 1 / k), 0, top)
+
+
 def tufts(paper, base, r, pts, lo, hi, light=.5):
     """Blades of painted grass in the ground's own tones."""
-    d = ImageDraw.Draw(paper.im, 'RGBA')
+    out = []
     for x, y in sorted(pts, key=lambda p: p[1]):
         n, s, up = r.integers(3, 6), r.uniform(lo, hi), r.random() < light; q = np.clip(base[int(min(H - 1, max(0, y))), int(min(W - 1, max(0, x)))] * (1.15 if up else .83) + (10 if up else -4), 0, 255)
-        for j in range(n): o = (j - (n - 1) / 2) * s * .34; lean = o * .9 + r.uniform(-.15, .15) * s; h = s * r.uniform(.75, 1.15); d.polygon([(x + o - s * .13, y), (x + o + s * .13, y), (x + o + lean, y - h)], fill=(int(q[0]), int(q[1]), int(q[2]), 215))
+        for j in range(n): o = (j - (n - 1) / 2) * s * .34; lean = o * .9 + r.uniform(-.15, .15) * s; h = s * r.uniform(.75, 1.15); out.append(([(x + o - s * .13, y), (x + o + s * .13, y), (x + o + lean * .5 + s * .05, y - h * .55), (x + o + lean, y - h), (x + o + lean * .5 - s * .07, y - h * .55)], (int(q[0]), int(q[1]), int(q[2]), 255)))
+    fine(paper, out)
+
+
+def ripples(paper, brook, seed, count=30):
+    """Light and deep strokes along the stream, tapering at both ends: the water runs."""
+    r = np.random.default_rng(seed); P = spline([(x, Y(u)) for x, u in brook]); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))]); out = []
+    at = lambda q: np.array([np.interp(q, L, P[:, 0]), np.interp(q, L, P[:, 1])])
+    for i in range(count):
+        q = (i + r.uniform(.1, .9)) / count * L[-1]; o = r.uniform(-36, 36); n = r.uniform(34, 92); w = r.uniform(2.2, 4.6); bend = r.uniform(-5, 5); lit = r.random() < .62; mid = []
+        for t in np.linspace(-.5, .5, 13): a, b = at(q + t * n), at(q + t * n + 3); d = (b - a) / (np.hypot(*(b - a)) + 1e-6); mid.append((a + np.array([-d[1], d[0]]) * (o + bend * (1 - 4 * t * t)), np.array([-d[1], d[0]]), w * math.sqrt(max(0, 1 - 4 * t * t)) / 2))
+        out.append(([tuple(m + v * h) for m, v, h in mid] + [tuple(m - v * h) for m, v, h in mid[::-1]], (214, 247, 255, 235) if lit else (17, 128, 208, 150)))
+    fine(paper, sorted(out, key=lambda s: s[1][3]))
 
 
 def painted(trail):
@@ -95,7 +118,7 @@ def painted(trail):
     for q, b in enumerate(BROOKS):
         d = away(spline([(x, Y(u)) for x, u in b])) + 9 * noise(40, 20 + q)
         paper.wash('#4F8A24', np.clip((84 - d) / 6, 0, 1) * .5); paper.wash('#F7E2A6', np.clip((74 - d) / 3, 0, 1)); paper.wash('#D9B36A', np.clip((63 - d) / 3, 0, 1)); deep = np.clip(1 - d / 58, 0, 1)
-        paper.wash(mix(np.broadcast_to(hexa('#7FE3FF'), a.shape), np.broadcast_to(hexa('#1FA3EE'), a.shape), np.clip(deep * 1.5, 0, 1)), np.clip((58 - d) / 3, 0, 1)); paper.wash('#FFFFFF', np.clip(1 - np.abs(d - 53) / 3.2, 0, 1) * .85)
+        paper.wash(mix(np.broadcast_to(hexa('#7FE3FF'), a.shape), np.broadcast_to(hexa('#1FA3EE'), a.shape), np.clip(deep * 1.5, 0, 1)), np.clip((58 - d) / 3, 0, 1)); paper.wash('#FFFFFF', np.clip(1 - np.abs(d - 53) / 3.2, 0, 1) * .85); ripples(paper, b, 30 + q)
     d = dist + 10 * noise(22, 41) + 5 * noise(9, 42)
     paper.wash('#3F7E17', np.clip((R + 14 - dist - 6 * noise(14, 44)) / 7, 0, 1) * .5); paper.wash('#BE8340', np.clip((R + 3 - d) / 2.5, 0, 1)); paper.wash('#E3AE66', np.clip((R - 3 - d) / 3, 0, 1))
     paper.wash(mix(np.broadcast_to(hexa('#F3CB87'), a.shape), np.broadcast_to(hexa('#FFE7B4'), a.shape), np.clip(1 - dist / R, 0, 1) ** .8) * (1 + .09 * noise(34, 45) + .05 * noise(8, 46))[..., None], np.clip((R - 9 - d) / 3, 0, 1))

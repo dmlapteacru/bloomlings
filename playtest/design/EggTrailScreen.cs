@@ -250,6 +250,13 @@ namespace Bloomlings.Playtest.Design
                 float open = stop.Since - EggTrailLook.Breaks;
                 EggPose pose = stop.State == TrailStopState.Reached ? (stop.Since >= TrailStop.Settled ? EggTrailLook.Opened : EggTrailLook.Opening(stop.Since))
                     : stop.State == TrailStopState.Next ? EggTrailLook.Idle(stop.Clock) : default;
+                if (open >= 0f && stop.Since < TrailStop.Settled)
+                {
+                    (float alpha, float size) = EggTrailLook.Light(open);
+                    Light(p, x, y - (0.35f * egg), 5.6f * egg * size, alpha, open * 24f);
+                }
+
+                p.Mark("ui.eggtrail.egg");
                 Egg(p, stop.Index, x, y, unit, egg, pose.IsOpen || stop.State != TrailStopState.Ahead ? pose : new EggPose(0f, 0f, -1f));
                 if (stop.State == TrailStopState.Reached)
                 {
@@ -343,7 +350,7 @@ namespace Bloomlings.Playtest.Design
 
                 float x0 = x + (line[2 * i] * egg), y0 = y - (line[(2 * i) + 1] * egg);
                 float x1 = Motion.Mix(x0, x + (line[(2 * i) + 2] * egg), k), y1 = Motion.Mix(y0, y - (line[(2 * i) + 3] * egg), k);
-                p.Line(x0, y0 + (0.020f * egg), x1, y1 + (0.020f * egg), 0.030f * egg, C.CreamFace.WithAlpha(0.8f));
+                p.Line(x0, y0 + (0.020f * egg), x1, y1 + (0.020f * egg), 0.030f * egg, C.CreamFace);
                 p.Line(x0, y0, x1, y1, 0.030f * egg, C.EggTrailCrack);
             }
         }
@@ -358,8 +365,6 @@ namespace Bloomlings.Playtest.Design
             }
 
             (float x, float y, float unit, float egg) = Place(r, s.View, k);
-            (float alpha, float size) = EggTrailLook.Light(open);
-            Light(p, x, y - (0.35f * egg), 5.6f * egg * size, alpha, open * 24f);
             Burst(p, k, x, y, unit, egg, open, 40 + k, 1f);
             IReadOnlyList<RewardCards.Item> held = Held(p, k);
             float zoom = Camera(r, s, now).Zoom, side = EggTrailLook.RewardSize * egg;
