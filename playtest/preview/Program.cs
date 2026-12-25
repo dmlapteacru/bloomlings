@@ -881,7 +881,7 @@ if (shopAnimations is (string shopFolder, bool shopEnd))
 if (stagesMotion != null)
 {
     Fixtures.StagesMotionVideo(content, Path.Combine(outDir, "stages-motion-" + stagesMotion), stagesMotion == "garden");
-    Console.WriteLine("stages-motion-" + stagesMotion + ": the stages popup's presses and tooltips, the chests on the bars, 60 frames a second");
+    Console.WriteLine("stages-motion-" + stagesMotion + ": the stages popup's presses and tooltips, the chests on the bars, 30 frames a second");
     return 0;
 }
 

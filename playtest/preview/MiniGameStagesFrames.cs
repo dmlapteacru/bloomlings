@@ -500,7 +500,7 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>
-        /// The popup's presses and tooltips on film (<c>--stages-motion</c>; the owner's word and recording of 2026-12-25), 60 frames a second at two
+        /// The popup's presses and tooltips on film (<c>--stages-motion</c>; the owner's word and recording of 2026-12-25), 30 frames a second at two
         /// thirds of the size with the finger's ring: the garden two gardens in, the chest on its bar tapped, the bar tapped, a claimed card, the third and the
         /// fourth, the cards dragged up, the chest's card, and a drag that lets its tooltip go; or (<paramref name="garden"/> false) a chest on Butterfly Catch's bar and its popup.
         /// </summary>
@@ -548,9 +548,9 @@ namespace Bloomlings.Playtest.Preview
             (float X, float Y)? finger = null;
             void Shoot(float seconds)
             {
-                for (float t = 0f; t < seconds - 0.001f; t += 1f / 60f)
+                for (float t = 0f; t < seconds - 0.001f; t += Frame)
                 {
-                    Run(app, p, 1f / 60f);
+                    Run(app, p, Frame);
                     using SKImage image = p.Snapshot();
                     using SKBitmap shot = SKBitmap.FromImage(image);
                     if (finger is (float x, float y))
@@ -583,13 +583,13 @@ namespace Bloomlings.Playtest.Preview
             {
                 finger = (x, from);
                 p.TouchDown(x, from);
-                Shoot(1f / 60f);
-                for (int i = 1; i <= 24; i++)
+                Shoot(Frame);
+                for (int i = 1; i <= 12; i++)
                 {
-                    float at = from + ((to - from) * i / 24f);
+                    float at = from + ((to - from) * i / 12f);
                     finger = (x, at);
                     p.TouchMove(x, at);
-                    Shoot(1f / 60f);
+                    Shoot(Frame);
                 }
 
                 p.TouchUp(x, to);
