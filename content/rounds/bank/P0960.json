@@ -90,6 +90,14 @@
   "Normal|links+hidden|regular": {
    "trap": true,
    "offset": -2.77
+  },
+  "Normal|links+shutters|regular": {
+   "trap": true,
+   "t": 0.65,
+   "cols": 4,
+   "offset": 1.11,
+   "quick": 0.65,
+   "at": "2026-12-25"
   }
  }
 }
