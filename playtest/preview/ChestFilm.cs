@@ -295,7 +295,7 @@ namespace Bloomlings.Playtest.Preview
                     using SKImage frame = SKImage.FromBitmap(half);
                     using SKData kept = frame.Encode(SKEncodedImageFormat.Png, 60);
                     File.WriteAllBytes(Path.Combine(file, i.ToString("0000", CultureInfo.InvariantCulture) + ".png"), kept.ToArray());
-                    Run(app, p, 1f / 60f);
+                    Step(app, p, 1f / 60f);
                 }
 
                 return;
