@@ -43,7 +43,10 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   (`usedBy`, read from `content/rounds/levels/`; `pictures.mjs status`).
   Since 2026-10-27 levels come in waves of 50 led by the skill `bloomlings-round-wave` (`tools/rounds/rounds.mjs plan/run/review`;
   17 §13: pictures ordered by the wave plan, mostly SVG drafts through `svg2cells.mjs` and `screen.mjs`, every picture
-  approved on a sheet; quality layers A mandatory, B `content/rounds/quality.json`, C the owner's sample of ~10; the owner's
+  approved on a sheet, new ones drawn in the volume style the owner approved on 2026-12-24
+  (`content/rounds/redraw-2026-12-21/pool/volume/STYLE.md`: a model of plump solids lit from the upper left, then the cells by
+  hand): on 2026-12-25 the owner accepted 155 free pool pictures redrawn so and six heroes of our own, P1186–P1191; heroes are of old
+  tales or our own, the pool's 130 pictures of others' characters stay unused; quality layers A mandatory, B `content/rounds/quality.json`, C the owner's sample of ~10; the owner's
   notes log `content/rounds/owner-notes.md`).
   `bloomlings-round-levels` builds approved pictures into solved levels, measures the class with the §5 random test
   (100 runs, 400 when the Wilson interval crosses a border) and places them by the calendar: every 15th level Super
