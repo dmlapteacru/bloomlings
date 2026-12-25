@@ -47,26 +47,26 @@ script: your part is to run it in order, read the reports, and talk to the owner
      attempts; every one must match. A changed owner outcome is a fixture error: report it to the owner.
    - Then `node tools/rounds/transfer-log.mjs exported content/game/rounds/export/L####-L####`.
 3. **Import and validate** (C#):
-   - `dotnet build core/Bloomlings.sln`
-   - `dotnet run --no-build --project core/src/Bloomlings.Pipeline -- rounds import content/game/rounds/export/L####-L####`
-   - `dotnet run --no-build --project core/src/Bloomlings.Pipeline -- rounds validate` (about 1 minute per 20
-     levels): schemas, definition and placement rules, picture ↔ board, proof completeness, the palette's
+   - `dotnet build core/Bloomlings.sln -c Release` (every command below with `-c Release`: the replays take a third of the
+     time, and `rounds validate` and `publish` spread them over the cores)
+   - `dotnet run --no-build -c Release --project core/src/Bloomlings.Pipeline -- rounds import content/game/rounds/export/L####-L####`
+   - `dotnet run --no-build -c Release --project core/src/Bloomlings.Pipeline -- rounds validate` (about 5 minutes for 300
+     levels on four cores): schemas, definition and placement rules, picture ↔ board, proof completeness, the palette's
      readability, and the conformance replay of every solution window, every random game and every owner attempt.
      It must end with 0 errors.
    - `node tools/rounds/transfer-log.mjs validated <from> <to> --note "…"`.
 4. **Diff** against the last published content:
-   `dotnet run --no-build --project core/src/Bloomlings.Pipeline -- rounds diff --from content/game/rounds/published
+   `dotnet run --no-build -c Release --project core/src/Bloomlings.Pipeline -- rounds diff --from content/game/rounds/published
    --to content/game/rounds`. A changed published level needs a higher `definitionVersion`, a changed picture a
    higher `version`; a removed published level is an error.
 5. **Publish**:
-   `dotnet run --no-build --project core/src/Bloomlings.Pipeline -- rounds publish --out content/game/rounds/published`
+   `dotnet run --no-build -c Release --project core/src/Bloomlings.Pipeline -- rounds publish --out content/game/rounds/published`
    (refuses on any validate error; the content version goes up when the packs change).
 6. **Tests**, then commit `content/game/rounds/` (export, levels, pictures, proofs, conformance, published,
    readability report, transfers.jsonl) and push:
-   - `dotnet test core/Bloomlings.sln` (compare with `specs/006-round-levels-in-game/checklists/baseline.md`),
-   - `dotnet test client/DotnetCheck/Bloomlings.Client.DotnetCheck.csproj` (every round level wins through the
-     client's flow),
-   - `dotnet run --project playtest/check`.
+   - `node tools/checks/run.mjs`, whole: every suite, the client's check (every round level wins through the client's flow),
+     `playtest/check` and the preview's screens, against `tools/checks/known-failures.json` (the failures of
+     `specs/006-round-levels-in-game/checklists/baseline.md`). It must end with "OK: nothing new fails".
 7. **APK**: run the manual workflow `android-apk.yml` (Actions → Run workflow, the full playtest) on the branch, or
    build locally. Never add a push, pull_request or schedule trigger. The build packs `content/game/rounds/published/`
    and fails clearly without it.

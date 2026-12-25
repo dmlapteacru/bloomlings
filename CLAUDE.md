@@ -82,7 +82,7 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   round levels only (`RoundPlay`, `RoundAnimator`, `RoundBoardLayout`, `LinkTube` in the kit; Daily off, "new levels
   soon" after the last level). After a change of `palette.cjs` or another engine file all seven waves are exported again (`--repack` for an
   unchanged one) and imported as one set (one folder with every wave's `levels`, `pictures`, `proofs`, `conformance` and an `export.json` of
-  `[1, 300]`); `rounds validate` and `rounds publish` then take 20–40 minutes each. Since the owner's word of 2026-12-22 ("the cleaner ones for every
+  `[1, 300]`); `rounds validate` and `rounds publish` then take about 5 minutes each in Release on four cores (they took 20–40). Since the owner's word of 2026-12-22 ("the cleaner ones for every
   round", "the tones not too close to each other, or it is hard to play"; content v16) 113 of L1–L250 stand on redrawn, cleaner pictures, each number
   with its class, recipe and slot, and the 24 colours are at least ΔE2000 20 apart (were 14; `tools/rounds/engine/palette.cjs`, `RoundMaterial.cs`);
   the redraws, the colour tools and the rebuild scripts are `content/rounds/redraw-2026-12-21/` (its README). Event pictures keep their own colours,
@@ -120,6 +120,12 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
 
 Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/artifacts/`).
 
+- **`node tools/checks/run.mjs` runs every local check at once** (the owner's word of 2026-12-25: the runs took too long;
+  `tools/checks/README.md`): one Release build, all suites, `playtest/check` and every preview screen spread over the
+  cores, compared with `tools/checks/known-failures.json`; exit code 0 means nothing new fails. Before a push use
+  `--changed origin/<the branch you started from>`, which leaves out only what the changes cannot reach (300 level replays for
+  a change of a screen); before a transfer, a merge of rules or levels, or an APK run it whole. The parts below still run by
+  themselves; give them `-c Release` (two to three times faster). Never add a known failure to get a change through.
 - `dotnet build core/Bloomlings.sln` builds the shared libraries, tools and tests.
 - `dotnet test core/Bloomlings.sln` runs the core, content, solver and generator tests.
 - `dotnet test client/DotnetCheck/Bloomlings.Client.DotnetCheck.csproj` compiles the Unity client scripts against
@@ -210,7 +216,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `CiBuild.ApplyIcons`) and both playtest APKs' launcher mipmaps (`playtest/icon/`, adaptive, round and legacy).
 - Open `client/` with Unity 6.3 LTS for the game client; see `client/README.md` for the first-open steps.
 - CI: **every workflow is manual only for now** (Actions → Run workflow), so pushes and pull requests spend no
-  Actions minutes (the owner's budget rule). Run the tests above locally before every push instead.
+  Actions minutes (the owner's budget rule). Run `node tools/checks/run.mjs` locally before every push instead.
   `core-tests.yml` builds and tests `core/` and the client check; `content-validate.yml` validates content and diffs
   it against `main`; `catalog-nightly.yml` certifies the whole catalog. `android-apk.yml` builds the temporary
   playtest APKs (.NET for Android on the shared core, no secrets): the full playtest (`playtest/android`) and the level

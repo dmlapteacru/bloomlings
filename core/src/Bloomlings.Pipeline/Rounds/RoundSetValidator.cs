@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using Bloomlings.Content.Rounds;
@@ -55,6 +56,8 @@ namespace Bloomlings.Pipeline.Rounds
         public static RoundValidation Validate(RoundContent content, RoundValidationOptions options)
         {
             var issues = new List<RoundIssue>(content.Issues);
+
+            Dictionary<int, IReadOnlyList<string>> replays = options.RunConformance ? Replays(content, options.Conformance) : new Dictionary<int, IReadOnlyList<string>>();
 
             // Levels 1..N, no gaps: the game plays them in sequence.
             List<int> numbers = content.Levels.Keys.ToList();
@@ -141,7 +144,7 @@ namespace Bloomlings.Pipeline.Rounds
                         issues.AddRange(Fixture(where, proof, fixture));
                         if (options.RunConformance)
                         {
-                            foreach (string message in options.Conformance.Check(level, proof, fixture))
+                            foreach (string message in replays[entry.Key])
                             {
                                 issues.Add(new RoundIssue(where, "conformance", message));
                             }
@@ -352,6 +355,29 @@ namespace Bloomlings.Pipeline.Rounds
             {
                 yield return new RoundIssue(where, "proof", $"the level has an exception ({level.Exception.Rule}), but the audit says 'OK'", IsError: false);
             }
+        }
+
+        /// <summary>
+        /// Every level's replay, on all the computer's cores (by far the longest part of a validation); a replay reads its own
+        /// level and changes nothing, so only the time differs, and the issues are reported in the levels' order.
+        /// </summary>
+        private static Dictionary<int, IReadOnlyList<string>> Replays(RoundContent content, IRoundConformance conformance)
+        {
+            var levels = new List<(int Number, RoundLevel Level, RoundProof Proof, RoundConformanceFixture Fixture)>();
+            foreach (int number in content.Levels.Keys)
+            {
+                if (content.Levels[number].Value is RoundLevel level
+                    && content.Proofs.TryGetValue(number, out RoundFile<RoundProof>? proof) && proof.Value != null
+                    && content.Fixtures.TryGetValue(number, out RoundFile<RoundConformanceFixture>? fixture) && fixture.Value != null)
+                {
+                    levels.Add((number, level, proof.Value, fixture.Value));
+                }
+            }
+
+            // One level at a time to each core: the levels differ by a factor of thirty.
+            return Partitioner.Create(levels, EnumerablePartitionerOptions.NoBuffering).AsParallel()
+                .Select(l => (l.Number, Errors: conformance.Check(l.Level, l.Proof, l.Fixture)))
+                .ToDictionary(l => l.Number, l => l.Errors);
         }
 
         /// <summary>The fixture's structure against its proof (the replay itself is <see cref="IRoundConformance"/>'s).</summary>

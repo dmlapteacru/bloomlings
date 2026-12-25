@@ -43,6 +43,11 @@ string outDir = Path.Combine(root, "playtest", "preview", "out");
 bool inventory = false;
 string? before = null;
 HashSet<int>? only = null;
+bool checkOnly = false; // --check: every frame drawn and checked, no picture encoded or written
+bool quick = false; // --quick: the frames alone, without the loading and picture checks after them
+(int Index, int Count) part = (0, 1); // --shard i/n: every n-th frame from the i-th; the checks after the frames are shard 0's
+string? slotsFile = null; // --slots <file>: the slots this shard drew, for --coverage
+string? timesFile = null; // --times <file>: what each frame took
 bool sounds = false;
 bool promoMotion = false;
 bool progressMotion = false;
@@ -309,6 +314,39 @@ for (int i = 0; i < args.Length; i++)
     else if (args[i] == "--packed-assets" && i + 1 < args.Length)
     {
         PlaytestFiles.Source = new PackedAssetFiles(args[++i]);
+    }
+    else if (args[i] == "--check")
+    {
+        checkOnly = true;
+    }
+    else if (args[i] == "--quick")
+    {
+        quick = true;
+    }
+    else if (args[i] == "--shard" && i + 1 < args.Length)
+    {
+        int[] of = args[++i].Split('/').Select(int.Parse).ToArray();
+        part = (of[0], of[1]);
+    }
+    else if (args[i] == "--slots" && i + 1 < args.Length)
+    {
+        slotsFile = Path.GetFullPath(args[++i]);
+    }
+    else if (args[i] == "--times" && i + 1 < args.Length)
+    {
+        timesFile = Path.GetFullPath(args[++i]);
+    }
+    else if (args[i] == "--coverage")
+    {
+        // The shards' slots together, against the registry: the check a whole run makes at its end.
+        string[] unused = Coverage.Check(args.Skip(i + 1).SelectMany(File.ReadAllLines).ToHashSet(StringComparer.Ordinal), root).ToArray();
+        foreach (string line in unused)
+        {
+            Console.WriteLine("FAIL " + line);
+        }
+
+        Console.WriteLine(unused.Length == 0 ? "checks: OK" : $"checks: {unused.Length} failed");
+        return unused.Length == 0 ? 0 : 1;
     }
     else if (args[i] == "--inventory")
     {
@@ -981,9 +1019,11 @@ if (perf)
 var usedSlots = new HashSet<string>(StringComparer.Ordinal);
 var problems = new List<string>();
 var sheetImages = new List<(int Number, string Title, SKImage Image)>();
+var times = new List<string>();
+int turn = 0;
 foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Buds(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.WinLookFrames(root)).Concat(Fixtures.LoadingScreens(content)).Concat(Fixtures.Bubbles(content)).Concat(ClearDraftsFilm.Frames()).Concat(Fixtures.MemoryLaneFrames(content)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
 {
-    if (only != null && !only.Contains(frame.Number))
+    if (only != null && !only.Contains(frame.Number) || turn++ % part.Count != part.Index)
     {
         continue;
     }
@@ -998,6 +1038,7 @@ foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(con
         }
 
         Directory.CreateDirectory(data);
+        var watch = System.Diagnostics.Stopwatch.StartNew();
         try
         {
             frame.Render(painter, data);
@@ -1008,11 +1049,21 @@ foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(con
             continue;
         }
 
-        string file = Path.Combine(outDir, frame.Number.ToString("00") + "-" + frame.Slug + "-" + shapeName + ".png");
-        File.WriteAllBytes(file, painter.Png());
+        long drawn = watch.ElapsedMilliseconds;
+        if (checkOnly)
+        {
+            painter.Snapshot().Dispose();
+        }
+        else
+        {
+            string file = Path.Combine(outDir, frame.Number.ToString("00") + "-" + frame.Slug + "-" + shapeName + ".png");
+            File.WriteAllBytes(file, painter.Png());
+        }
+
+        times.Add($"{drawn}\t{watch.ElapsedMilliseconds - drawn}\t{frame.Number}-{frame.Slug}-{shapeName}");
         usedSlots.UnionWith(painter.Slots);
         problems.AddRange(Checks.Run(painter, frame, shapeName));
-        if (shapeName == "19.5x9")
+        if (shapeName == "19.5x9" && !checkOnly)
         {
             sheetImages.Add((frame.Number, frame.Title, painter.Snapshot()));
         }
@@ -1029,21 +1080,34 @@ if (sheetImages.Count > 0)
     }
 }
 
-Console.WriteLine($"frames: {sheetImages.Count}, images in {outDir}");
-(int heroDecoded, long heroBytes) = SkiaPainter.HeroFrameStats;
-Console.WriteLine($"hero frames: {heroDecoded} decoded on first use, {heroBytes / (1024.0 * 1024.0):0.0} MB held");
-problems.AddRange(HeroFrameCheck.Run());
+Console.WriteLine($"frames: {times.Count} drawn" + (checkOnly ? string.Empty : ", images in " + outDir));
+if (timesFile != null)
+{
+    File.WriteAllLines(timesFile, times);
+}
 
-// Animations draw the pictures their first frame made, and the APK's picture store gives back what it kept (PictureChecks).
-problems.AddRange(PictureChecks.Run());
-problems.AddRange(LoadingChecks.Run(content));
-problems.AddRange(NavigationLoadingChecks.Run(content));
-problems.AddRange(WinLoadingCheck.Run(root));
-problems.AddRange(BudLoadingCheck.Run(root));
-problems.AddRange(LoadingScreenCheck.Run(root));
-problems.AddRange(MemoryLoadingCheck.Run(content));
+if (!quick && part.Index == 0)
+{
+    (int heroDecoded, long heroBytes) = SkiaPainter.HeroFrameStats;
+    Console.WriteLine($"hero frames: {heroDecoded} decoded on first use, {heroBytes / (1024.0 * 1024.0):0.0} MB held");
+    problems.AddRange(HeroFrameCheck.Run());
+
+    // Animations draw the pictures their first frame made, and the APK's picture store gives back what it kept (PictureChecks).
+    problems.AddRange(PictureChecks.Run());
+    problems.AddRange(LoadingChecks.Run(content));
+    problems.AddRange(NavigationLoadingChecks.Run(content));
+    problems.AddRange(WinLoadingCheck.Run(root));
+    problems.AddRange(BudLoadingCheck.Run(root));
+    problems.AddRange(LoadingScreenCheck.Run(root));
+    problems.AddRange(MemoryLoadingCheck.Run(content));
+}
+
 Console.WriteLine($"slots used by the playtest screens: {usedSlots.Count} of {AssetSlots.All.Count}");
-if (only == null)
+if (slotsFile != null)
+{
+    File.WriteAllLines(slotsFile, usedSlots.OrderBy(id => id, StringComparer.Ordinal));
+}
+else if (only == null && part.Count == 1)
 {
     problems.AddRange(Coverage.Check(usedSlots, root));
 }

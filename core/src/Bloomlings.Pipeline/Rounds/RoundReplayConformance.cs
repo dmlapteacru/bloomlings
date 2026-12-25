@@ -117,6 +117,14 @@ namespace Bloomlings.Pipeline.Rounds
                     wins++;
                 }
 
+                // A bridge level's class test plays its best bridge only (rules 17 §5 as amended on 2026-10-30).
+                int built = played.Timeline.State.Bridge;
+                if (fixture.RandomBridge is int only && built != -1 && built != only)
+                {
+                    errors.Add($"{id} random game {n} (seed {seed}): builds bridge {built}, only bridge {only} may be built");
+                    return;
+                }
+
                 string outcome = RoundState.StatusText(played.Status);
                 string signature = RoundEvents.SignatureHash(played.Timeline);
                 if (!reported && (outcome != game.Outcome || played.EndUs != game.EndUs || signature != game.FinalSignature))
