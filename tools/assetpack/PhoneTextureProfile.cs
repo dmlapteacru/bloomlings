@@ -37,6 +37,8 @@ public static class PhoneTextureProfile
             "Assets/decor/droplet-passage.png" or "Assets/decor/droplet-passage-leaf.png" or "Assets/decor/droplet-passage-mist.jpg" => int.MaxValue,
             // Heart Week's map (the owner's four 1080 x 2400 tiles of 2026-12-15): drawn across the screen's width, kept as made.
             _ when logical.StartsWith("Assets/decor/heartweek-map-", StringComparison.Ordinal) => int.MaxValue,
+            // Egg Trail's map and sheets (Easter, tools/egg-trail): the map as Heart Week's, the sheets' cells read in their own pixels (EggTrailSheet).
+            _ when logical.StartsWith("Assets/decor/eggtrail-", StringComparison.Ordinal) => int.MaxValue,
             // The event memories' photos (the profile's Memory Lane): the photo card shows them at about their own size, a 1916 px tall
             // picture squeezed to 1536 would be 866 px wide on a card of 975.
             _ when logical.StartsWith("Assets/decor/memory-", StringComparison.Ordinal) => int.MaxValue,

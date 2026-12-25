@@ -12,11 +12,12 @@ namespace Bloomlings.Playtest.Design
     {
         /// <summary>
         /// Each event by the <c>"page"</c> its series names in <c>content/events/events.json</c>: ONE LINE HERE gives that series its map page
-        /// instead of the browsed bubble (a series whose page is not here is browsed). Egg Trail's: <c>("egg_trail", () => new EggTrailEvent())</c>.
+        /// instead of the browsed bubble (a series whose page is not here is browsed).
         /// </summary>
         private static readonly (string Page, Func<TrailEvent> Make)[] Pages =
         {
             ("heartweek", () => new HeartWeekEvent()),
+            ("egg_trail", () => new EggTrailEvent()),
         };
 
         /// <summary>A new event of page <paramref name="page"/>, or null when the build has none.</summary>

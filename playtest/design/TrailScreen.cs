@@ -240,7 +240,8 @@ namespace Bloomlings.Playtest.Design
                 string name = e.TileNames[i];
                 if (p.HasSprite(name))
                 {
-                    p.Sprite(name, new Box(tile.Left, tile.Top, tile.Right, tile.Bottom + 1f));
+                    // Stretched into its box, never fitted: a fitted one leaves a hairline of the sky between two tiles.
+                    p.SpritePart(name, new Box(0f, 0f, r.Map.Width, r.Map.TileHeight), new Box(tile.Left, tile.Top, tile.Right, tile.Bottom + 1f));
                 }
             }
         }
