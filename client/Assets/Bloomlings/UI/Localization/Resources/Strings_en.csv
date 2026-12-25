@@ -184,6 +184,24 @@ heartweek.explain.bar,"Win *Heart Week* levels|to fill the bar"
 heartweek.explain.chest,"Every chest holds ^prizes^:|tap one to see them"
 heartweek.explain.grand,"The *grand chest*|waits at the top"
 heartweek.explain.level,"Play the next level|with the *red button*"
+eggtrail.title,Egg Trail
+eggtrail.bubble,Egg Trail
+eggtrail.level,Level
+eggtrail.sign,Egg Trail {0} / {1}
+eggtrail.count,{0}/{1}
+eggtrail.done,Completed!
+eggtrail.test,+1 win (test)
+eggtrail.reset,Start over (test)
+eggtrail.explain.bar,"Win *Egg Trail* levels|to go up the trail"
+eggtrail.explain.chest,"Every egg hides ^prizes^:|tap one to see them"
+eggtrail.explain.level,"Play the next level|with the *orange button*"
+eggtrail.tap_open,Tap to open
+eggtrail.complete,Egg Trail complete!
+eggtrail.pick,Choose your avatar
+eggtrail.collect,Collect
+eggtrail.retry,Not saved yet: tap Collect again
+eggtrail.avatar.bloom_golden_egg_motion,Golden Egg
+eggtrail.avatar.twig_egg_detective_motion,Egg Detective
 daily.description,"A new puzzle every day, the same challenge for everyone."
 daily.reward,+{0} Coins
 daily.reward_collected,Collected
@@ -737,6 +755,7 @@ stats.summary_more,Won on the first try {0} of {1} · boosters {2} · x2 in {3}
 stats.empty,No rounds played yet
 stats.level_main,L{0}
 stats.level_heartweek,Heart Week {0}
+stats.level_eggtrail,Egg Trail {0}
 stats.level_event,Event {0}
 stats.class_normal,Normal
 stats.outcome_won,Won

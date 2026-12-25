@@ -25,10 +25,11 @@ def ground():
     img = np.zeros((H, W, 3), np.float32); t = np.clip(yy / SKY, 0, 1); img[:] = mix(np.broadcast_to(hexa('#4FB9F7'), img.shape), np.broadcast_to(hexa('#E9F8FF'), img.shape), t ** 1.2)
     crests = [(545, 44, 860, .4, '#A5DE8A', '#7CC868'), (612, 26, 520, 2.1, '#B7E573', '#83CB4C')]; y = 705
     while y < H + 300: crests.append((y, 26 + 16 * rng.random(), 620 + 500 * rng.random(), rng.random() * 6.28, None, None)); y += 430 + 120 * rng.random()
+    land = np.zeros((H, W), np.float32)
     for i, (y0, a, wl, ph, top, bot) in enumerate(crests):
         d = yy - (y0 + a * np.sin(xx / wl * 6.283 + ph) + a * .4 * np.sin(xx / wl * 13.1 + ph * 2.1)); k = i % 3; tc, bc = hexa(top or ('#C4EC54', '#B9E84E', '#CBEE60')[k]), hexa(bot or ('#79C62C', '#70BE2B', '#80CA33')[k])
-        img = mix(img, mix(np.broadcast_to(tc, img.shape), np.broadcast_to(bc, img.shape), np.clip(d / 520, 0, 1) ** .60), np.clip(d / 2.2, 0, 1)); img = mix(img, np.broadcast_to(hexa('#E4F98A'), img.shape), np.clip(1 - np.abs(d - 5) / 6, 0, 1) * .45)
-    f = (1 + .12 * noise(90, 1) + .06 * noise(26, 2))[..., None]; return np.where((yy > SKY - 60)[..., None], img * f, img)
+        img = mix(img, mix(np.broadcast_to(tc, img.shape), np.broadcast_to(bc, img.shape), np.clip(d / 520, 0, 1) ** .60), np.clip(d / 2.2, 0, 1)); land = np.maximum(land, np.clip(d / 2.2, 0, 1)); img = mix(img, np.broadcast_to(hexa('#E4F98A'), img.shape), np.clip(1 - np.abs(d - 5) / 6, 0, 1) * .45)
+    f = (1 + .12 * noise(90, 1) + .06 * noise(26, 2))[..., None]; return img * (1 + (f - 1) * land[..., None])
 
 
 def clouds(im):

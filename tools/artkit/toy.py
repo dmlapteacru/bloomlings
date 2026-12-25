@@ -24,6 +24,11 @@ def oklab(c): return np.cbrt(lin(np.asarray(c)) @ _A.T) @ _B.T
 def unlab(o): return srgb(((o @ _BI.T) ** 3) @ _AI.T)
 
 
+def warmed(col):
+    """Near-white and grey colours tinted toward warm brown, so that their outline is not a dirty grey."""
+    o = oklab(np.clip(col, 0, 1)); C = np.hypot(o[..., 1], o[..., 2]); k = np.clip(1 - C / .05, 0, 1) * np.clip((o[..., 0] - .55) / .2, 0, 1); o = o.copy(); o[..., 1] += .030 * k; o[..., 2] += .055 * k; o[..., 0] -= .10 * k; return unlab(o)
+
+
 def ladder(col, t):
     """`col` (n x 3, sRGB) at the light `t`: 0 the deepest shade, 0.62 the colour itself, 1 its brightest light. Shades turn to the deeper
     neighbour hue (yellow to orange, pink to magenta, green to blue-green, blue to violet) and keep their chroma."""
@@ -48,7 +53,8 @@ def stage(w, h, ppu, cx=0.0, cz=0.0, samples=20, pitch=PITCH):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene; r = s.render
     r.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = samples // (2 if DRAFT else 1); s.cycles.use_denoising = True; s.cycles.seed = 7; s.cycles.use_adaptive_sampling = False
-    s.cycles.max_bounces = 3; s.cycles.diffuse_bounces = 2; s.cycles.pixel_filter_type = 'BLACKMAN_HARRIS'; s.cycles.filter_width = 1.3
+    s.cycles.max_bounces = 3; s.cycles.diffuse_bounces = 2; s.cycles.glossy_bounces = 0;      # no thing mirrors its neighbours: those were white specks
+    s.cycles.pixel_filter_type = 'BLACKMAN_HARRIS'; s.cycles.filter_width = 1.3
     r.resolution_x, r.resolution_y, r.film_transparent = w * SS, h * SS, True
     r.threads_mode = 'FIXED'; r.threads = int(os.environ.get('TOY_THREADS', '2'))
     s.view_settings.view_transform = 'Raw'
@@ -136,18 +142,20 @@ def render(objs=None, line=2.2, contrast=1.0, glint=1.0, hold=()):
     swap(_gloss()); amb = bg.default_value; bg.default_value = 0; gl = _shot(8 * (3 - SS)); bg.default_value = amb
     den = s.cycles.use_denoising; s.cycles.use_denoising = False
     swap(_flat('col')); col = _shot(6 * (3 - SS)); swap(_flat('mask')); msk = _shot(6 * (3 - SS)); s.cycles.use_denoising = den; swap(_clay())
-    c = col[..., :3] / safe[..., None]; m = msk[..., :3] / safe[..., None]
+    # each pass by its own coverage: the passes' edges differ a little, and another's would tint the thin tips
+    own = lambda q: q[..., :3] / np.maximum(np.clip(q[..., 3:], 0, 1), 1e-3)
+    c = own(col); m = own(msk); near_c = nd.distance_transform_edt(col[..., 3] < .02, return_distances=False, return_indices=True); c = np.where((col[..., 3:] < .02), c[near_c[0], near_c[1]], c); m = np.where((col[..., 3:] < .02), m[near_c[0], near_c[1]], m)
     v = light[..., :3].mean(-1) / safe
     # the light's own scale: the sunlit side at about 0.8, the core of the shade at 0.12
     t = np.clip((v - .16) / (1.02 - .16), 0, 1) ** .80; t = .5 + (t - .5) * 1.12 * contrast; metal = m[..., 1]
     t = t * (1 - metal) + metal * np.clip(.5 + 1.15 * (t - .5) + .16 * np.sin(t * 15), 0, 1)
     out = ladder(np.clip(c, 0, 1), np.clip(t, 0, 1))
-    g = np.clip(gl[..., :3].mean(-1) / safe * .55, 0, 3) * m[..., 0]; hard = np.clip((g - .35) / .25, 0, 1); soft = np.clip(g, 0, .35) / .35
+    g = np.clip(gl[..., :3].mean(-1) / np.maximum(np.clip(gl[..., 3], 0, 1), 1e-3) * .55, 0, 3) * m[..., 0]; hard = np.clip((g - .35) / .25, 0, 1); soft = np.clip(g, 0, .35) / .35
     k = np.clip((.80 * hard + .16 * soft) * glint, 0, .96)[..., None]; out = out * (1 - k) + np.array([1, .995, .97]) * k
     line = line * SS
     if line:
         # the outline: the parts' own colour at its deepest, inside the silhouette's edge and a little out of it
-        solid = A > .5; d_in = nd.distance_transform_edt(np.pad(solid, 1))[1:-1, 1:-1]; e = np.clip((line * .62 - d_in) + .5, 0, 1) * A; near = nd.distance_transform_edt(~solid, return_distances=True, return_indices=True); dark = ladder(np.clip(c, 0, 1), np.full(A.shape, .02)) * .80
+        solid = A > .5; d_in = nd.distance_transform_edt(np.pad(solid, 1))[1:-1, 1:-1]; e = np.clip((line * .62 - d_in) + .5, 0, 1) * A; near = nd.distance_transform_edt(~solid, return_distances=True, return_indices=True); dark = ladder(np.clip(warmed(c), 0, 1), np.full(A.shape, .02)) * .80
         out = out * (1 - .85 * e[..., None]) + dark * .85 * e[..., None]
         ii = near[1]; o_c = dark[ii[0], ii[1]]; o_a = np.clip(line * .62 - near[0] + .9, 0, 1); a2 = np.maximum(A, o_a); w = (A / np.maximum(a2, 1e-4))[..., None]; out = out * w + o_c * (1 - w); A = a2
     return halve(np.dstack([np.clip(out, 0, 1), A])) if SS == 2 else np.dstack([np.clip(out, 0, 1), A])

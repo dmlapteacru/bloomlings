@@ -54,9 +54,9 @@ for i, d in enumerate(eggs.EGGS):
     PROPS[f'fly-{i + 1}'] = dict(parts={str(j): top(d, j / (MOMENTS - 1), REST, fine=.6) for j in range(MOMENTS)}, ppu=70, line=1.6)
     PROPS[f'rest-{i + 1}'] = dict(build=top(d, 1, REST), ppu=124)
 G = eggs.GOLD; H = '#FF6FA4'
-PROPS['gold'] = dict(parts={'': lambda: (eggs.egg(G, hoop=H, nu=800, nv=440), eggs.crown()), 'low': lambda: eggs.egg(G, 'low', hoop=H, nu=800, nv=440), 'front': lambda: eggs.egg(G, 'front', hoop=H, nu=800, nv=440)}, ppu=225, line=3.2)
-PROPS['gold-fly'] = dict(parts={str(j): top(G, j / (MOMENTS - 1), GOLD_REST, True, H) for j in range(MOMENTS)}, ppu=112, line=2.2)
-PROPS['wing-left'] = dict(build=wing(-1), ppu=225, line=3.0)
-PROPS['wing-right'] = dict(build=wing(1), ppu=225, line=3.0)
+PROPS['gold'] = dict(parts={'': lambda: (eggs.egg(G, hoop=H, nu=800, nv=440), eggs.crown()), 'low': lambda: eggs.egg(G, 'low', hoop=H, nu=800, nv=440), 'front': lambda: eggs.egg(G, 'front', hoop=H, nu=800, nv=440)}, ppu=260, line=3.6)
+PROPS['gold-fly'] = dict(parts={str(j): top(G, j / (MOMENTS - 1), GOLD_REST, True, H) for j in range(MOMENTS)}, ppu=130, line=2.4)
+PROPS['wing-left'] = dict(build=wing(-1), ppu=260, line=3.4)
+PROPS['wing-right'] = dict(build=wing(1), ppu=260, line=3.4)
 import props_nest
-PROPS['gold-nest'] = dict(parts={'back': lambda: props_nest.straws(False, R=1.06), 'front': lambda: props_nest.near(1.06)}, ppu=225, line=3.0)
+PROPS['gold-nest'] = dict(parts={'back': lambda: props_nest.straws(False, R=1.06), 'front': lambda: props_nest.near(1.06)}, ppu=260, line=3.4)

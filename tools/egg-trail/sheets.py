@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 from sheet import Sheet, kit, fit, fl, DECOR, KIT, sha
 import eggs
 from toy import PITCH
-PROPS, MAP = sys.argv[1], sys.argv[2]; T = json.load(open(os.path.join(PROPS, 'shelf.json'))); UNIT, GOLD, EGG_PPU, NEST_PPU, GOLD_PPU, FLY_PPU, GOLDFLY_PPU = 88, 110, 124, 130, 225, 70, 112
+PROPS, MAP = sys.argv[1], sys.argv[2]; T = json.load(open(os.path.join(PROPS, 'shelf.json'))); UNIT, GOLD, EGG_PPU, NEST_PPU, GOLD_PPU, FLY_PPU, GOLDFLY_PPU = 88, 110, 124, 130, 260, 70, 130
 pic = lambda n, part='': Image.open(os.path.join(PROPS, n + (part and '-' + part) + '.png')).convert('RGBA')
 
 
@@ -52,18 +52,18 @@ for i in range(1, 10):
     for j in range(10): s.add(f'fly{i}-{j}', pic(f'fly-{i}', str(j)), foot(f'fly-{i}'), UNIT / FLY_PPU)
     for j, (x, y, t) in enumerate(((.36, .36, 20), (.62, .30, 80), (.50, .20, 150))): s.add(f'chip{i}-{j}', chip(im, x, y, t), None, u)
     s.write()
-G = GOLD / GOLD_PPU; g = Sheet('eggtrail-gold', 1600); sheets.append(g)
+G = GOLD / GOLD_PPU; g = Sheet('eggtrail-gold', 1900); sheets.append(g)
 for key, n, part in (('gold', 'gold', ''), ('gold-low', 'gold', 'low'), ('gold-front', 'gold', 'front'), ('gold-nest-back', 'gold-nest', 'back'), ('gold-nest-front', 'gold-nest', 'front'), ('wing-left', 'wing-left', ''), ('wing-right', 'wing-right', '')): g.add(key, pic(n, part), foot(n), G)
 for j in range(10): g.add(f'gold-fly-{j}', pic('gold-fly', str(j)), foot('gold-fly'), GOLD / GOLDFLY_PPU)
 g.write()
 m = Sheet('eggtrail-small', 1024, gap=12); sheets.append(m); n1 = NEST_PPU / EGG_PPU
-m.add('nest-back', pic('nest', 'back'), foot('nest'), UNIT / NEST_PPU).add('nest-front', pic('nest', 'front'), foot('nest'), UNIT / NEST_PPU).add('paw-left', paw(-1), None, 1 / 1.5).add('paw-right', paw(1), None, 1 / 1.5).add('glow', soft(128, (255, 244, 190), 1.7), None, 1).add('rays', rays(440), None, 1)
+m.add('nest-back', pic('nest', 'back'), foot('nest'), UNIT / NEST_PPU).add('nest-front', pic('nest', 'front'), foot('nest'), UNIT / NEST_PPU).add('paw-left', paw(-1), None, 1 / 1.5).add('paw-right', paw(1), None, 1 / 1.5).add('glow', soft(128, (255, 244, 190), 1.7), None, 1).add('shade', soft(96, (58, 40, 24), 1.1).resize((96, 34)), None, 1).add('rays', rays(440), None, 1)
 for i in range(1, 6): m.add(f'daisy-{i}', pic(f'daisy-{i}'), None, 1)
 for b in ('butterfly', 'butterfly-b'):
     for part in ('left', 'right', 'body'): m.add(f'{b}-{part}', pic(b, part), foot(b), 1)
 for i in range(1, 10): im, f = together([(pic('nest', 'back'), foot('nest'), 1, 0, 0), (pic(f'egg-{i}'), foot(f'egg-{i}'), n1, 0, 0), (pic('nest', 'front'), foot('nest'), 1, 0, 0)], .50); m.add(f'icon-{i}', im, (im.width / 2, im.height / 2), 1)
-gold = [(pic('gold-nest', 'back'), foot('gold-nest'), 1, 0, 0), (pic('wing-left'), foot('wing-left'), 1, -150, -10), (pic('wing-right'), foot('wing-right'), 1, 150, -10), (pic('gold'), foot('gold'), 1, 0, 0), (pic('gold-nest', 'front'), foot('gold-nest'), 1, 0, 0)]
-im, f = together(gold, .30); m.add('icon-gold', im, (im.width / 2, im.height / 2), 1); im, f = together(gold, .60); m.add('gold-standing', im, f, G / .60); m.write()
+gold = [(pic('gold-nest', 'back'), foot('gold-nest'), 1, 0, 0), (pic('wing-left'), foot('wing-left'), 1, -.67 * GOLD_PPU, .05 * GOLD_PPU), (pic('wing-right'), foot('wing-right'), 1, .67 * GOLD_PPU, .05 * GOLD_PPU), (pic('gold'), foot('gold'), 1, 0, 0), (pic('gold-nest', 'front'), foot('gold-nest'), 1, 0, 0)]
+im, f = together(gold, .26); m.add('icon-gold', im, (im.width / 2, im.height / 2), 1); im, f = together(gold, .52); m.add('gold-standing', im, f, G / .52); m.write()
 for n, out in (('logo', 'eggtrail-logo'), ('balloon', 'eggtrail-balloon')): im = pic(n); p = os.path.join(DECOR, out + '.png'); im.save(p, optimize=True); print(out + '.png', im.size, os.path.getsize(p) // 1024, 'KB', sha(p))
 mill = Sheet('eggtrail-sails', 640); sheets.append(mill); sails = pic('mill', 'sails'); hub = T['mill'].get('hub') or json.load(open(os.path.join(PROPS, 'hub.json'))); mill.add('sails', sails.crop(sails.getbbox()), (hub[0] - sails.getbbox()[0], hub[1] - sails.getbbox()[1]), 1); mill.write()
 
@@ -71,7 +71,7 @@ ten = range(10); nine = range(1, 10)
 kit('EggTrailSheet', __file__, 'Where Egg Trail\'s pictures lie on their sheets (scale: the map\'s pixels).', sheets, [
     ('Whole', [f'whole{i}' for i in nine], 'Each stop\'s egg; its anchor the egg\'s middle, as of all its parts.'), ('Low', [f'low{i}' for i in nine], 'The shell under the crack, its inside showing.'), ('Front', [f'front{i}' for i in nine], 'That shell\'s near wall alone: what rises out of the egg is drawn between the two.'),
     ('Rest', [f'rest{i}' for i in nine], 'The top lying beside the nest, its mouth toward us; its anchor the point it turns about.'), ('Fly', [f'fly{i}-{j}' for i in nine for j in ten], 'The top in flight, ten moments of its turn an egg.'), ('Chips', [f'chip{i}-{j}' for i in nine for j in range(3)], 'Three bits of each shell.'), ('Icons', [f'icon-{i}' for i in nine] + ['icon-gold'], 'The eggs in their nests as the bar shows them.'),
-    ('NestBack', 'nest-back'), ('NestFront', 'nest-front'), ('Paws', ['paw-left', 'paw-right'], 'A hare\'s foot in the sand, toes up.'), ('Glow', 'glow'), ('Rays', 'rays'), ('Blossoms', [f'daisy-{i}' for i in range(1, 6)]), ('Butterflies', [f'{b}-{q}' for b in ('butterfly', 'butterfly-b') for q in ('left', 'right', 'body')], 'Two butterflies: left wing, right wing, body.'),
+    ('NestBack', 'nest-back'), ('NestFront', 'nest-front'), ('Paws', ['paw-left', 'paw-right'], 'A hare\'s foot in the sand, toes up.'), ('Glow', 'glow'), ('Shade', 'shade', 'The soft shade a nest casts on its stone.'), ('Rays', 'rays'), ('Blossoms', [f'daisy-{i}' for i in range(1, 6)]), ('Butterflies', [f'{b}-{q}' for b in ('butterfly', 'butterfly-b') for q in ('left', 'right', 'body')], 'Two butterflies: left wing, right wing, body.'),
     ('GoldStanding', 'gold-standing', 'The golden egg whole in its nest, as it stands on the map.'), ('Gold', 'gold'), ('GoldLow', 'gold-low'), ('GoldFront', 'gold-front'), ('GoldNestBack', 'gold-nest-back'), ('GoldNestFront', 'gold-nest-front'), ('Wings', ['wing-left', 'wing-right']), ('GoldFly', [f'gold-fly-{j}' for j in ten]), ('Sails', 'sails', 'The mill\'s sails, its anchor their hub.')])
 
 th = np.linspace(-math.pi / 2, math.pi / 2, 61); z = eggs.crack(th, 3); a = math.radians(PITCH); line = np.stack([eggs.girth(z) * np.sin(th), z * math.cos(a) - eggs.girth(z) * np.cos(th) * math.sin(a)], -1)
