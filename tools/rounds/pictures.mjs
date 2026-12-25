@@ -19,6 +19,8 @@
 //   picture passes the franchise filters (lib.mjs franchiseBlocked: rounds.mjs, levels.mjs place, audit, export); --clear
 //   takes it back
 // node tools/rounds/pictures.mjs status [--free|--used]   approved pictures by code: free, or the level that uses them
+// node tools/rounds/pictures.mjs remove <ids…>   the owner's word only: takes free pictures out for good (picture, bank, manifest, approved/;
+//   git keeps them, their numbers are not given again); refuses one a level or another picture uses
 // node tools/rounds/pictures.mjs motifs [--status approved] [--max 3]   recurring motifs (fish, lighthouse, watering a
 //   flower …) in titles and subjects, main or secondary; a motif at --max or more is not drawn again unless the owner asks
 // node tools/rounds/pictures.mjs verify <batch.mjs> [--cells a-b] [--colours a-b] [--target n] [--level n] [--out <png>]
@@ -29,7 +31,7 @@
 // may run in any direction (17 §8, 2026-10-28): a stream across, a fence or wall along; each site's anchor is its one
 // neighbour on the near bank (below, left or right), a colour cell, and exactly two sites make the choice.
 import fs from 'node:fs';import path from 'node:path';import {pathToFileURL} from 'node:url';
-import {usage,FIXED_VOLUMES,APPROVED,PICTURES,CODES,PALETTE,manifest,saveManifest,nextSeq,pid,picture,writeJSON,measure,stageOf,fitsStage,sizeBin,png,FONT,rgbOf,arg,flag,motifsOf,boardOf,DIR_RU} from './lib.mjs';
+import {usage,FIXED_VOLUMES,APPROVED,BANK,PICTURES,CODES,PALETTE,manifest,saveManifest,nextSeq,pid,picture,writeJSON,measure,stageOf,fitsStage,sizeBin,png,FONT,rgbOf,arg,flag,motifsOf,boardOf,DIR_RU} from './lib.mjs';
 const cmd=process.argv[2];
 const idsFrom=args=>{const m=manifest(),st=arg('--status');let ids=args.filter((a,i)=>/^P?\d+$/.test(a)&&!(args[i-1]||'').startsWith('--')).map(a=>a.startsWith('P')?a:pid(+a));
  if(!ids.length&&st)ids=m.pictures.filter(p=>p.status===st).map(p=>p.id);if(!ids.length)ids=m.pictures.map(p=>p.id);return ids;};
@@ -163,6 +165,12 @@ else if(cmd==='rights'){const note=arg('--owner'),clear=flag('--clear');if(!clea
   if(clear){delete p.rights;delete p.rightsNote;delete p.rightsAt;}else Object.assign(p,{rights:'owner',rightsNote:note.trim(),rightsAt:new Date().toISOString().slice(0,10)});
   writeJSON(path.join(PICTURES,id+'.json'),p);m.pictures=m.pictures.filter(x=>x.id!==id).concat([entryOf(p)]);console.log(id,p.source||'—',clear?'права сняты':`права владельца: «${p.rightsNote}»`);}
  saveManifest(m);publish();}
+else if(cmd==='remove'){const raw=process.argv.slice(3);if(!raw.length||raw.some(a=>!/^P?\d+$/.test(a)))throw Error('remove: нужны коды картинок (P0425 …)');
+ const m=manifest(),u=usage(),gone=new Set(idsFrom(raw)),top=nextSeq(m)-1;
+ for(const id of gone){const p=picture(id);if(!p)throw Error('нет '+id);if(u[id]||p.locked)throw Error(`${id} в уровне ${u[id]||p.locked}: не удаляется`);if(p.seq===top)throw Error(`${id} — последний номер: его получила бы новая картинка`);}
+ for(const e of m.pictures)if(!gone.has(e.id)){const s=picture(e.id).scene;if(s&&gone.has(s.from))throw Error(`${e.id} сделана из ${s.from}`);}
+ for(const id of gone){fs.rmSync(path.join(PICTURES,id+'.json'));fs.rmSync(path.join(BANK,id+'.json'),{force:true});}
+ m.pictures=m.pictures.filter(e=>!gone.has(e.id));saveManifest(m);console.log('удалено',gone.size,'· approved/:',publish(),'утверждённых');}
 else if(cmd==='motifs'){const st=arg('--status','approved'),max=+arg('--max',3),pics=manifest().pictures.filter(e=>!st||st==='all'||e.status===st).map(e=>picture(e.id)).filter(Boolean);
  const hits={};for(const p of pics){const text=`${p.title} ${p.subject||''}`.toLowerCase();for(const m of motifsOf(p))(hits[m]=hits[m]||[]).push(p.id);}
  const rows=Object.entries(hits).sort((a,b)=>b[1].length-a[1].length);for(const [m,ids] of rows)console.log((ids.length>=max?'ХВАТИТ ':'       ')+m.padEnd(18),String(ids.length).padStart(3),ids.join(' '));
