@@ -1,0 +1,15 @@
+{
+ "picture": "P0340",
+ "candidates": [],
+ "rejected": [],
+ "searched": [],
+ "tune": {
+  "Hard|links+latch+cells|Hard": {
+   "t": 0.98,
+   "cols": 3,
+   "offset": 4.91,
+   "quick": 0.325,
+   "at": "2026-12-25"
+  }
+ }
+}

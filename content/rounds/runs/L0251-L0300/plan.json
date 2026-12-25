@@ -2329,13 +2329,18 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "after-hard",
-   "picture": "P0076",
-   "title": "Паровозик",
-   "N": 906,
+   "picture": "P1136",
+   "title": "Снегоход с красными лыжами",
+   "N": 991,
    "band": "800–1200",
-   "pack": "batch-0061",
-   "hidden": 0,
-   "P": 24
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 5,
+   "P": 26,
+   "swappedFrom": "P0076",
+   "swaps": 1,
+   "tried": [
+    "P0076"
+   ]
   },
   {
    "level": 267,
@@ -2343,14 +2348,19 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P0048",
-   "title": "Чемодан-путешественник",
-   "N": 784,
+   "picture": "P0327",
+   "title": "Журавлик из ночного неба",
+   "N": 763,
    "band": "700–900",
-   "pack": "batch-0011",
-   "hidden": 3,
+   "pack": "packs-0268-0467 · Уютная мистика",
+   "hidden": 2,
    "P": 24,
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0048",
+   "swaps": 1,
+   "tried": [
+    "P0048"
+   ]
   },
   {
    "level": 268,
@@ -2400,13 +2410,18 @@
    "intro": null,
    "recipe": "links",
    "slot": "after-hard",
-   "picture": "P0035",
-   "title": "Остров в облаках",
-   "N": 1153,
+   "picture": "P1176",
+   "title": "Голубая прогулочная коляска",
+   "N": 1176,
    "band": "800–1200",
-   "pack": "batch-0011",
-   "hidden": 2,
-   "P": 30
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 5,
+   "P": 30,
+   "swappedFrom": "P0035",
+   "swaps": 1,
+   "tried": [
+    "P0035"
+   ]
   },
   {
    "level": 272,
@@ -2414,14 +2429,19 @@
    "intro": null,
    "recipe": "latch+links+cells",
    "slot": "regular",
-   "picture": "P0096",
-   "title": "Старый телефон",
-   "N": 773,
+   "picture": "P0028",
+   "title": "Динозаврик из яйца",
+   "N": 750,
    "band": "700–900",
-   "pack": "batch-0061",
-   "hidden": 2,
+   "pack": "batch-0011",
+   "hidden": 0,
    "P": 24,
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0096",
+   "swaps": 1,
+   "tried": [
+    "P0096"
+   ]
   },
   {
    "level": 273,

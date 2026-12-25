@@ -1,6 +1,638 @@
 {
  "picture": "P0326",
- "candidates": [],
+ "candidates": [
+  {
+   "id": "P0326-Nbud+repair-g1224-0",
+   "picture": "P0326",
+   "requested": "Normal",
+   "cls": "Normal",
+   "intro": false,
+   "recipe": "bud+repair",
+   "gen": "2026-12-24",
+   "level": {
+    "id": 1,
+    "title": "Мягкий дорожный конус",
+    "subject": "P0326",
+    "w": 46,
+    "h": 44,
+    "rowsBottomFirst": [
+     "#######################.######################",
+     "#............................................#",
+     "#.................EEE........................#",
+     "#...............EEOAAEEE.....................#",
+     "#............EEEOOOAAAAAEEE..................#",
+     "#..........EEOOOOOOAAAAAAAAEEE...............#",
+     "#........EEOOOOOOOOAAAAAAAAAAAEEE............#",
+     "#.....EEEOOOOOOOOOOAAAAAAAAAAAAAAEEEE........#",
+     "#...EEOOOOOOOOOOOOOAAAAAAAAAAAAAAAAAAEEE.....#",
+     "#..EOOOOOOOOOOOOOYYYYYAAAAAAAAAAAAAAAAAAEEE..#",
+     "#.EOOOOOOOOOOOYYYYYYYYYYYYAAAAAAAAAAAAAAAAAE.#",
+     "#.EOOOOOOOOOYYYYYYYYYOOOOOOOYAAAAAAAAAAAAAAE.#",
+     "#.EOOOOOOYYYYYYYOOOOOOOEEOOOOOOOOAAAAAAAAAAE.#",
+     "#.EOOOOYYYYYYYOOOEEEEEEOOEEEEEEOOOOYAAAAAAAE.#",
+     "#.EOYYYYYYYYOOOEEOOOOOOOOOOOOOOEEOOOOYYYAAAE.#",
+     "#..EYYYYYYYYOOEYOOOOOOOOOOOOOOOOOEOOOYYYYYYE.#",
+     "#...EEEYYYYYEEYYOOOOOOOOOOOOOOOOOAEOYYYYYEE..#",
+     "#......EEYYEOOYYOOOOOOOOOOOOOOOOAAAEYYYEE....#",
+     "#........EEEEOYYWWCCCCCCCCCCCCCCAAAEEEE......#",
+     "#...........EWWWWWCCCCCCCCCCCCCZZZZE.........#",
+     "#............EWWWWWCCCCCCCCCCCCZZZZE.........#",
+     "#............EWWWWWCCCCCCCCCCCCZZZZE.........#",
+     "#.............EWWWWCCOOOOOOCCCCZZZE..........#",
+     "#.............EOYYYOOOOOOOOOOOOAAZE..........#",
+     "#.............EOYYYOOOOOOOOOOOOEEE...EEE.....#",
+     "#..............EOYYYOOOOOOOOOOOE....EOOOE....#",
+     "#..............EOYYYOOOOOOOOOOAE...EOOOAAE...#",
+     "#...............EYYYWCCCCCCCCCZE..EOOOOAAOE..#",
+     "#...............EWWWWWCCCCCCCCZE..EOOOOAAAE..#",
+     "#................EWWWWCCCCCCCZZE..EOOOOAAAE..#",
+     "#................EWWWWWCCCCCCZZE..EOOOOAAAE..#",
+     "#.................EWWWWCCCCCCZZEEEEOOOOAAE...#",
+     "#.................EWWYYOOOOOOAAOOOOOOOAAAE...#",
+     "#..................EYYYOOOOOOAAOOOOOOOAAAE...#",
+     "#..................EOYYYOOOOOAOOOOOOOAAAOE...#",
+     "#...................EEYYOOOOOOOOOOOOOOAAE....#",
+     "#....................EOYYOOOOOOOOOOOOOOOE....#",
+     "#.....................EYYYOOOOOOOOOOOOOOE....#",
+     "#.....................EOYYYOOOOOOOOOOOOE.....#",
+     "#......................EOYYYYYYYYYYOOOOE.....#",
+     "#.......................EEOYYYYYYOOOOEE......#",
+     "#.........................EEOOOOOOEEE........#",
+     "#............................................#",
+     "##############################################"
+    ],
+    "entries": [
+     23
+    ],
+    "repair": {
+     "material": "O",
+     "count": 40
+    },
+    "pods": [
+     {
+      "color": "E",
+      "count": 42
+     },
+     {
+      "color": "E",
+      "count": 42
+     },
+     {
+      "color": "E",
+      "count": 42
+     },
+     {
+      "color": "E",
+      "count": 41
+     },
+     {
+      "color": "O",
+      "count": 40
+     },
+     {
+      "color": "O",
+      "count": 39
+     },
+     {
+      "color": "O",
+      "count": 39
+     },
+     {
+      "color": "O",
+      "count": 39
+     },
+     {
+      "color": "O",
+      "count": 39
+     },
+     {
+      "color": "O",
+      "count": 39
+     },
+     {
+      "color": "O",
+      "count": 39
+     },
+     {
+      "color": "O",
+      "count": 39
+     },
+     {
+      "color": "O",
+      "count": 39
+     },
+     {
+      "color": "O",
+      "count": 39
+     },
+     {
+      "color": "Y",
+      "count": 35
+     },
+     {
+      "color": "Y",
+      "count": 35
+     },
+     {
+      "color": "Y",
+      "count": 34
+     },
+     {
+      "color": "Y",
+      "count": 34
+     },
+     {
+      "color": "A",
+      "count": 34
+     },
+     {
+      "color": "A",
+      "count": 34
+     },
+     {
+      "color": "A",
+      "count": 34
+     },
+     {
+      "color": "A",
+      "count": 33
+     },
+     {
+      "color": "A",
+      "count": 33
+     },
+     {
+      "color": "W",
+      "count": 21
+     },
+     {
+      "color": "W",
+      "count": 21
+     },
+     {
+      "color": "C",
+      "count": 31
+     },
+     {
+      "color": "C",
+      "count": 31
+     },
+     {
+      "color": "C",
+      "count": 31
+     },
+     {
+      "color": "Z",
+      "count": 12
+     },
+     {
+      "color": "Z",
+      "count": 12
+     }
+    ],
+    "tray": [
+     [
+      11,
+      10,
+      9,
+      7,
+      21,
+      14,
+      23
+     ],
+     [
+      13,
+      17,
+      25,
+      8,
+      5,
+      6,
+      4
+     ],
+     [
+      12,
+      3,
+      22,
+      24,
+      19,
+      20,
+      18,
+      2
+     ],
+     [
+      27,
+      26,
+      16,
+      29,
+      15,
+      28,
+      0,
+      1
+     ]
+    ],
+    "recipe": "bud+repair",
+    "buds": [
+     {
+      "cells": [
+       944,
+       945,
+       946,
+       947,
+       948,
+       949,
+       990,
+       991,
+       992,
+       993,
+       994,
+       995,
+       1036,
+       1037,
+       1038,
+       1039,
+       1040,
+       1041,
+       1082,
+       1083,
+       1084,
+       1085,
+       1086,
+       1087,
+       1128,
+       1129,
+       1130,
+       1131,
+       1132,
+       1133,
+       1174,
+       1175,
+       1176,
+       1177,
+       1178,
+       1179,
+       1220,
+       1221,
+       1222,
+       1223,
+       1224,
+       1225,
+       1266,
+       1267,
+       1268,
+       1269,
+       1270,
+       1271,
+       1312,
+       1313,
+       1314,
+       1315,
+       1316,
+       1317,
+       1358,
+       1359,
+       1360,
+       1361,
+       1362,
+       1363,
+       1404,
+       1405,
+       1406,
+       1407,
+       1408,
+       1409,
+       1450,
+       1451,
+       1452,
+       1453,
+       1454,
+       1455
+      ],
+      "count": 280
+     }
+    ]
+   },
+   "N": 1023,
+   "W": 1023,
+   "colours": 7,
+   "P": 30,
+   "columns": 4,
+   "linked": 0,
+   "hidden": 0,
+   "buds": 1,
+   "repair": {
+    "material": "O",
+    "count": 40
+   },
+   "slot": "regular",
+   "inZone": true,
+   "random": {
+    "runs": 100,
+    "wins": 60,
+    "share": 0.6,
+    "wilson95": [
+     0.502,
+     0.691
+    ],
+    "cls": "Normal",
+    "borderline": false,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 21
+     },
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 23
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 17
+     },
+     {
+      "type": "tap",
+      "pod": 25
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     },
+     {
+      "type": "tap",
+      "pod": 27
+     },
+     {
+      "type": "tap",
+      "pod": 26
+     },
+     {
+      "type": "tap",
+      "pod": 12
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 22
+     },
+     {
+      "type": "tap",
+      "pod": 24
+     },
+     {
+      "type": "tap",
+      "pod": 19
+     },
+     {
+      "type": "tap",
+      "pod": 20
+     },
+     {
+      "type": "tap",
+      "pod": 18
+     },
+     {
+      "type": "tap",
+      "pod": 2
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 29
+     },
+     {
+      "type": "tap",
+      "pod": 15
+     },
+     {
+      "type": "tap",
+      "pod": 28
+     },
+     {
+      "type": "tap",
+      "pod": 0
+     },
+     {
+      "type": "tap",
+      "pod": 1
+     }
+    ],
+    "forks": 4,
+    "singleSafe": 4,
+    "unknown": 0,
+    "fast": {
+     "status": "lost",
+     "seconds": 467.1
+    }
+   },
+   "fairness": {
+    "fair": true,
+    "checked": 0
+   },
+   "strategies": {
+    "left-to-right|left": false,
+    "left-to-right|right": false,
+    "right-to-left|left": false,
+    "right-to-left|right": false,
+    "top-down|left": false,
+    "top-down|right": false,
+    "bottom-up|left": false,
+    "bottom-up|right": false,
+    "diagonal|left": true,
+    "diagonal|right": true,
+    "small-first|left": false,
+    "small-first|right": false,
+    "most-now|left": false,
+    "most-now|right": false,
+    "fast-release|left": false,
+    "fast-release|right": false
+   },
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 3.45,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 1.85,
+      "minFree": 0,
+      "fullShare": 0.14,
+      "maxWaiting": 4
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 2.1,
+      "minFree": 0,
+      "fullShare": 0.09,
+      "maxWaiting": 4
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 4.29,
+      "minFree": 4,
+      "fullShare": 0,
+      "maxWaiting": 0
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 4.46,
+      "minFree": 4,
+      "fullShare": 0,
+      "maxWaiting": 0
+     }
+    ],
+    "launchesAfter80": 6,
+    "lastLaunchAtW": 96,
+    "seconds": 1141.8
+   },
+   "dosePos": 0.5,
+   "blend": 0.71,
+   "tune": {
+    "steps": [
+     {
+      "t": 0.64,
+      "q": 0.675
+     },
+     {
+      "t": 0.71,
+      "q": 0.6
+     }
+    ],
+    "seconds": 23
+   },
+   "checks": {
+    "forced": 0.05,
+    "opening": null,
+    "hold": true,
+    "greedyLoses": true,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 1.54,
+     "tight": 0.98
+    },
+    "calm": {
+     "runs": 200,
+     "wins": 140,
+     "share": 0.7,
+     "wilson95": [
+      0.633,
+      0.759
+     ],
+     "borderline": false,
+     "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+     "seedBase": 3
+    },
+    "traps": {
+     "links": 0,
+     "traps": 0,
+     "top": 0
+    },
+    "buds": {
+     "buds": [
+      {
+       "bud": 0,
+       "count": 280,
+       "cells": 72,
+       "held": {
+        "material": "C",
+        "under": 42,
+        "share": 0.452
+       },
+       "atW": 0.274,
+       "command": 10,
+       "front": 16
+      }
+     ],
+     "lastOpenAtW": 0.274,
+     "ok": true,
+     "problems": [],
+     "notes": [
+      "бутон 1 (280): под ним 45 % материала C (42 клеток; §8: раскрытие меняет полезность лотов)"
+     ]
+    },
+    "repair": {
+     "material": "O",
+     "count": 40,
+     "atW": 0.039,
+     "command": 2,
+     "before": {
+      "places": 4,
+      "meanFree": 3.14,
+      "fullShare": 0,
+      "most": 1
+     },
+     "after": {
+      "places": 5,
+      "meanFree": 2.95,
+      "fullShare": 0.06,
+      "most": 5
+     },
+     "fastMost": 5,
+     "ok": true,
+     "problems": [],
+     "notes": []
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+   "seed": 1,
+   "attempt": 0
+  }
+ ],
  "rejected": [],
  "searched": [
   {
@@ -296,6 +928,20 @@
     "быстрая оценка вне зоны после поправок": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|bud+repair||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": 0.71,
+    "attempts": 1,
+    "quick": 2,
+    "evaluated": 1,
+    "seconds": 23
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
@@ -324,6 +970,13 @@
   "Normal|repair+links|regular": {
    "trap": true,
    "offset": 0.64
+  },
+  "Normal|bud+repair|regular": {
+   "t": 0.71,
+   "cols": 4,
+   "offset": 0.53,
+   "quick": 0.6,
+   "at": "2026-12-25"
   }
  }
 }
