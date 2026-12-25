@@ -1440,8 +1440,13 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   pass' format (Bloom Rewards, above): its cream card laid out by `BloomRewardsLook.Layout` without the bar, the game's title on the
   wooden sign, the red round close, the time left on the cream pill, and `RewardCards.Road`, since his word of 2026-12-22 with cream
   cards on the neutral sand well in every game, no gold, no sparkles and no divider (the pass' alone): a claimed stage's card is light
-  green with only the check in its middle (the pass alone keeping its rewards); since
-  that word Butterfly Catch and Flower Pop have it too ("make such a popup for Butterfly Catch and Flower Pop too"; `MiniGameStagesView`,
+  green with only the check in its middle (the pass alone keeping its rewards); since the owner's word and recording of 2026-12-25
+  (look.md §6.31; the kit's `RewardTipLook`, the playtest's `RewardTips`, slot `ui.reward.tip`) a chest stands on its card as the game's
+  own chest, shut (`RewardCards.ChestItem`, `ChestOpening.RestIn`; the last stage's always, a chest on the way the small one), what it
+  holds on the tooltip a tap opens under it, and every card here and in Bloom Rewards is 0.94 of itself under the finger and opens a
+  tooltip with what wins it (`rewardtip.*`); a tap elsewhere or dragging the cards lets it go; a chest on a mini-game's own bar opens the
+  same tooltip over the page (`MiniGameStagesCard.BarTip`), the rest of the bar the popup; the pass is not touched; preview frames 547–551,
+  736, `--stages-motion [garden|butterfly]`; since the word of 2026-12-21 Butterfly Catch and Flower Pop have it too ("make such a popup for Butterfly Catch and Flower Pop too"; `MiniGameStagesView`,
   `ButterflyCatchScreen.Stages`, a row a meadow, `FlowerPopScreen.Stages`, a row for each of its three chests with their
   coins and boosters, "Stage n/y" on the pill as they have no deadline; the popup only as tall as its three rows); before that the owner's words of that day: "big cards and the reward big in the middle", "with an outline, gaps
   from the edge and the progress dots", "a check instead of the reward", "the padlock asset from the new album on the card's
