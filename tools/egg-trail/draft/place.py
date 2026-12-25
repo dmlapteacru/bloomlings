@@ -61,7 +61,7 @@ put('house',790,4230,420); put('cookies',560,4160,190,sh=.7)
 put('tree',240,4830,350); put('hen',470,4720,200,True)
 put('barrow',300,5190,250,True); put('mill',720,5700,440)
 put('can',930,6120,200,True); put('tree',260,6640,360); put('sign',560,6560,190,True)
-put('house2',260,7030,400,True); put('chick',380,7270,180)
+put('house2',260,7030,400,True); put('chick',150,7748,180)
 put('bunny',850,8060,240); put('tree',640,8060,300)
 put('hen',330,8620,270); put('tree',930,8250,300,True); ar=load('arch'); e2=small(EGGS[2],50,0); ar.alpha_composite(e2,(int(ar.width*.512-e2.width/2),int(ar.height*.105-25))); put(ar,822,8450,300,sh=0)
 for i,(x,up) in enumerate(Ch):

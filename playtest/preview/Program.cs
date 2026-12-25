@@ -285,6 +285,16 @@ for (int i = 0; i < args.Length; i++)
     {
         outDir = Path.GetFullPath(args[++i]);
     }
+    else if (args[i] == "--egg-trail-film" && i + 2 < args.Length)
+    {
+        // --egg-trail-film <draft out> <film dir> [part/parts | =seconds]: the draft of Easter's map page in motion, 30 frames a second (EggTrailDraft; the pictures of tools/egg-trail/draft)
+        string draft = Path.GetFullPath(args[i + 1]), film = Path.GetFullPath(args[i + 2]), share = i + 3 < args.Length ? args[i + 3] : "0/1";
+        PlaytestFiles.Source = new PackedAssetFiles(Path.Combine(draft, "pack"));
+        string[] cut = share.TrimStart('=').Split('/');
+        bool one = share.StartsWith('=');
+        EggTrailDraft.Film(draft, film, one ? 0 : int.Parse(cut[0]), one ? 1 : int.Parse(cut[1]), one ? float.Parse(cut[0], System.Globalization.CultureInfo.InvariantCulture) : -1f);
+        return 0;
+    }
     else if (args[i] == "--packed-assets" && i + 1 < args.Length)
     {
         PlaytestFiles.Source = new PackedAssetFiles(args[++i]);

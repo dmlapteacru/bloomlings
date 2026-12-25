@@ -10,3 +10,12 @@ him: a 1080 x 9600 meadow with a sand trail through Heart Week's ten landings, t
 
 `map.png` is the map, `pack/Assets/decor/` the page's pictures under Heart Week's names, so the preview shows them on its page with
 `--packed-assets <out>/pack --frames 470,473,474` (the map cut into four 2400 px tiles `heartweek-map-1..4.jpg` first). Waits for the owner's word.
+
+The film (the owner's "I'd like a video", 2026-12-25): `film_art.py` (after the four above) makes the eggs in parts (whole, the two halves cut
+along a crack, the nest in two layers), the golden one with its wings and crown, the hare's prints with their places along the trail
+(`geo.json`), the calmer logo and the map's tiles; `playtest/preview/EggTrailDraft.cs` draws the page in motion over them:
+
+    python3 tools/egg-trail/draft/film_art.py
+    dotnet run -c Release --project playtest/preview -- --egg-trail-film $EGG_OUT <film dir> [part/parts | =seconds]
+
+(31 s at 30 frames a second, 720 x 1560, about 45 s in four parts side by side.) Preview only: nothing of it is in the game.
