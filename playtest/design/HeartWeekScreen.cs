@@ -14,7 +14,7 @@ namespace Bloomlings.Playtest.Design
     /// bubble), the pink bar and the red Level button with the next level's number in a heart. What moves is the kit's
     /// <see cref="HeartWeekLook"/>.
     /// </summary>
-    public sealed class HeartWeekEvent : TrailEvent
+    public class HeartWeekEvent : TrailEvent
     {
         private static readonly string s_chest = Decor(HeartWeekMap.Chest), s_grandChest = Decor(HeartWeekMap.GrandChest), s_logo = Decor(HeartWeekMap.Logo),
             s_balloon = Decor(HeartWeekMap.Balloon), s_hearts = Decor(HeartWeekMap.Hearts);

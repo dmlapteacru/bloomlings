@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using Bloomlings.Client.Services.Clock;
 using Bloomlings.Client.Services.Economy;
 using Bloomlings.Client.Services.Save;
@@ -22,7 +23,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// An event's reward credited exactly once (the owner's Makeover_Finale.md of 2026-12-18: "on Collect use a unique key of the
     /// player, the event's launch and the reward; save the credit and the COMPLETED mark atomically; on a failure allow a retry with
     /// the same key"). The key is recorded in the save's grant ledger (<see cref="PurchasesData"/>, idempotent by id, research R13)
-    /// together with the coins, the booster charges and the avatar it gives, in one save write (<see cref="SaveService"/> writes
+    /// together with the coins, the booster charges, the avatar and the frame it gives, in one save write (<see cref="SaveService"/> writes
     /// atomically), so that entry is the reward's completed mark: a repeated tap, a retry or a restart finds it and adds nothing.
     /// When the write fails the save in memory already holds the reward once; a retry with the same key writes it again.
     /// </summary>
@@ -46,10 +47,10 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// Credits the reward <paramref name="rewardId"/> under <paramref name="key"/> once: <paramref name="coins"/>,
-        /// <paramref name="boosters"/> and <paramref name="avatar"/> (owned and shown on the profile), with the ledger entry, in one
-        /// save write. A write that throws leaves the reward credited once in memory and the exception to the caller.
+        /// <paramref name="boosters"/>, <paramref name="avatar"/> and <paramref name="frame"/> (owned and shown on the profile), with the
+        /// ledger entry, in one save write. A write that throws leaves the reward credited once in memory and the exception to the caller.
         /// </summary>
-        public EventCredit Credit(string key, string rewardId, int coins, BoosterGrant? boosters, string? avatar)
+        public EventCredit Credit(string key, string rewardId, int coins, BoosterGrant? boosters, string? avatar, string? frame = null)
         {
             if (_economy.IsAuthoritative)
             {
@@ -82,8 +83,30 @@ namespace Bloomlings.Client.Meta.MiniGames
                 _save.Cosmetics.Equipped[CosmeticsData.Slot(CosmeticsData.ProfileOwner, CosmeticsData.AvatarKind)] = avatar;
             }
 
+            if (frame != null)
+            {
+                _save.Cosmetics.Owned.Add(frame);
+                _save.Cosmetics.Equipped[CosmeticsData.Slot(CosmeticsData.ProfileOwner, CosmeticsData.FrameKind)] = frame;
+            }
+
             _persist();
             return EventCredit.Credited;
+        }
+
+        /// <summary>
+        /// <see cref="Credit"/>, or null when the save could not be written: the reward is then held once in memory, and a retry with the same
+        /// key writes it (<see cref="EventCredit.Already"/>) or, after a restart without it on the disk, credits it.
+        /// </summary>
+        public EventCredit? TryCredit(string key, string rewardId, int coins, BoosterGrant? boosters, string? avatar = null, string? frame = null)
+        {
+            try
+            {
+                return Credit(key, rewardId, coins, boosters, avatar, frame);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidDataException)
+            {
+                return null;
+            }
         }
     }
 }

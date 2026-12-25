@@ -325,6 +325,9 @@ namespace Bloomlings.Client.Services.Save
         /// <summary>The profile slot of the chosen avatar picture (spec 005 FR-037): <c>profile.avatar</c>.</summary>
         public const string AvatarKind = "avatar";
 
+        /// <summary>The profile slot of the chosen frame: <c>profile.frame</c>.</summary>
+        public const string FrameKind = "frame";
+
         /// <summary>The owner of the board's slot (the chosen clearing style, spec 005 FR-038).</summary>
         public const string BoardOwner = "board";
 
@@ -336,7 +339,7 @@ namespace Bloomlings.Client.Services.Save
         /// with the 3D-hero Wardrobe on 2026-12-09).
         /// </summary>
         public static string[] KindsOf(string owner) => owner == ProfileOwner
-            ? new[] { "frame", "badge", "marker", AvatarKind }
+            ? new[] { FrameKind, "badge", "marker", AvatarKind }
             : owner == BoardOwner
                 ? new[] { ClearingKind }
                 : System.Array.Empty<string>();

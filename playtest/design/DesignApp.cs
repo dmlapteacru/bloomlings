@@ -496,7 +496,7 @@ namespace Bloomlings.Playtest.Design
             Stats.Ended = a => { if (a.Set == "main" && a.Outcome != Bloomlings.Client.Meta.Stats.RoundOutcome.Won && (a.Taps > 0 || a.Jams > 0)) { Race.Lose(); Balloon.Race.Lose(); } };
             Content = content;
             Rounds = rounds;
-            (Events, Trails) = SplitEvents(events ?? Array.Empty<EventPack>());
+            (Events, Trails) = SplitEvents(events ?? Array.Empty<EventPack>(), dataFolder);
             RoundLook.UsePalette(null, string.Empty);
             Sound = sound;
             ServerClient = serverEconomy;
@@ -504,6 +504,11 @@ namespace Bloomlings.Playtest.Design
             _album = album;
             _albumLevels = AlbumService.PictureLevels(album ?? PlaytestMeta.AlbumCatalog, album == null ? rounds : null);
             Meta = new PlaytestMeta(dataFolder, new SystemClock(), _serverEconomy, _albumLevels, album, rounds);
+            foreach (TrailSession trail in Trails)
+            {
+                trail.Attach(this);
+            }
+
             Memory = new MemoryLaneHost(this);
             Memory.Find();
             Purchase.Changed += PurchaseChanged;
@@ -549,7 +554,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The trail events whose series the build carries (Heart Week, the owner's word of 2026-12-15, first): each with a map page of its
-        /// own, its levels played in order and its wins counted; empty when the build carries none.
+        /// own, its levels played in order, its wins counted and kept and its stops paid; empty when the build carries none.
         /// </summary>
         public IReadOnlyList<TrailSession> Trails { get; }
 
@@ -571,7 +576,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The series with a page of this build and enough levels for its stops (<see cref="TrailEvents"/>) are trail events; the others are browsed.</summary>
-        private static (IReadOnlyList<EventPack> Browsed, IReadOnlyList<TrailSession> Trails) SplitEvents(IReadOnlyList<EventPack> packs)
+        private static (IReadOnlyList<EventPack> Browsed, IReadOnlyList<TrailSession> Trails) SplitEvents(IReadOnlyList<EventPack> packs, string dataFolder)
         {
             var browsed = new List<EventPack>();
             var trails = new List<TrailSession>();
@@ -579,7 +584,7 @@ namespace Bloomlings.Playtest.Design
             {
                 if (TrailEvents.Make(pack.Page) is TrailEvent trail && pack.Rounds.LevelCount >= trail.Plan.Stops)
                 {
-                    trails.Add(new TrailSession(trail, pack));
+                    trails.Add(new TrailSession(trail, pack, dataFolder));
                 }
                 else
                 {
@@ -1694,6 +1699,7 @@ namespace Bloomlings.Playtest.Design
                 MakeoverOn(_overlays[_overlays.Count - 1].Overlay)?.Leave(Now, Sound);
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameTreasure) Treasure.Leave();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.BloomPass) Pass.SeenAll();
+                if (_overlays[_overlays.Count - 1].Overlay == Overlay.Trail) Trail?.Leave();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Account) Account.Close();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Explainer)
                 {
@@ -1717,6 +1723,7 @@ namespace Bloomlings.Playtest.Design
         private void ClearOverlays()
         {
             if (IsOpen(Overlay.BloomPass)) Pass.SeenAll();
+            if (IsOpen(Overlay.Trail)) Trail?.Leave();
             _overlays.Clear();
             Purchase.Close();
             PurchasePicture = null;
@@ -2481,6 +2488,11 @@ namespace Bloomlings.Playtest.Design
             Pass.NewSeason(LocalNow);
             Race.NewRace(LocalNow);
             Balloon.Race.NewRace(LocalNow);
+            foreach (TrailSession trail in Trails)
+            {
+                trail.Ensure();
+            }
+
             Memory.Find();
             HomeToast("New profile");
         }

@@ -723,7 +723,7 @@ namespace Bloomlings.Playtest.Design
             if (Won && Payout == null && Browse != null)
             {
                 // An event bubble's level is only looked at: nothing is recorded or paid. A trail event's level (Heart Week's)
-                // counts on its trail.
+                // counts on its trail, written and its stop paid at once.
                 Payout = new WinPayout(null, null);
                 Browse.Trail?.Won(Browse.Index);
             }

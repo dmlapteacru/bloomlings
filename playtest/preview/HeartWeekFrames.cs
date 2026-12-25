@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Save;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Content.Rounds;
@@ -12,9 +13,9 @@ using Bloomlings.Playtest.Design;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Heart Week (the owner's word and pictures of 2026-12-15; frames 470–477): its map page from Home's bubble at the start,
+    /// Heart Week (the owner's word and pictures of 2026-12-15; frames 470–478): its map page from Home's bubble at the start,
     /// a chest's tooltip, the fifth win reaching the first chest, the trail's middle, the grand chest's tooltip at the top,
-    /// the explainer, a season level (back to the page, a win counted) and Home with the bubble. Its series is Valentine's
+    /// the explainer, a season level (back to the page, a win counted), Home with the bubble, and what a new launch finds and pays. Its series is Valentine's
     /// of <c>content/events/events.json</c>; without its published set the frames are skipped.
     /// </summary>
     public static partial class Fixtures
@@ -194,6 +195,75 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Round?.Browse is { Trail: not null, Index: 2 } && Shows(p, PlaytestText.F("heartweek.sign", 2, 51)), "the next level opens");
             });
 
+            yield return new Fixture(478, "heartweek-kept", "Heart Week kept: 22 wins, four chests paid once; level 23 won and the app closed: a new launch finds it, and its page fills the bar with it", (p, data) =>
+            {
+                TrailPlan plan = TrailPlans.HeartWeek;
+                int Paid(DesignApp a) => a.Meta.Save.Purchases.Ledger.Count(e => e.ProductId.StartsWith("event." + launch, StringComparison.Ordinal));
+                DesignApp app = Open(p, data);
+                TrailSession s = app.TrailOf(launch)!;
+                int coins = app.Meta.Save.Wallet.Petals, back = app.Meta.Save.Boosters.Get(BoosterKind.Return);
+                Wins(app, p, 22);
+                int four = plan.Chests.Take(4).Sum(c => c.Coins);
+                Expect(app.Meta.Save.Wallet.Petals == coins + four && app.Meta.Save.Boosters.Get(BoosterKind.Return) == back + 1, "the four chests' coins and boosters are the player's");
+                Expect(Paid(app) == 4, "each paid once");
+                Tap(p, Page(p).Level);
+                Run(app, p, 0.3f);
+                Expect(s.Won(23) && s.Game.Unseen, "level 23 won in its level, not shown yet");
+
+                app = App(data);
+                app.GoHome();
+                RunTo(app, p, 1.5f);
+                s = app.TrailOf(launch)!;
+                Expect(s.Wins == 23 && s.Game.Unseen, "a new launch finds the 23 wins, the last one to show");
+
+                // A new profile starts the trail fresh and is paid as anyone; the one before leaves it nothing.
+                string other = Path.Combine(data, "profile");
+                DesignApp second = App(other);
+                TrailSession t = second.TrailOf(launch)!;
+                t.Set(26, 0f);
+                second.OpenTrail(t);
+                Expect(Paid(second) == 5, "five chests reached");
+                second.ResetProfile();
+                Expect(t.Wins == 0 && Paid(second) == 0, "a new profile: no wins, nothing paid");
+                Expect(App(other).TrailOf(launch)!.Wins == 0, "nor after a restart");
+                for (int i = 0; i < 5; i++)
+                {
+                    t.AddWin(second.Now);
+                }
+
+                Expect(Paid(second) == 1 && App(other).TrailOf(launch)!.Wins == 5, "its own first chest");
+                t.Set(t.Cut.Levels, second.Now);
+                t.Opened(second.Now);
+                int all = second.Meta.Save.Wallet.Petals;
+                Expect(Paid(second) == 10, "all ten, the grand chest too");
+                t.Restart(second.Now);
+                for (int i = 0; i < t.Cut.Levels; i++)
+                {
+                    t.AddWin(second.Now);
+                }
+
+                Expect(t.Game.Run == 2 && t.Game.Done && second.Meta.Save.Wallet.Petals == all && Paid(second) == 10, "a start over pays nothing again");
+                WaitingGrand(App, Path.Combine(data, "waiting"), pack[0]);
+
+                Tap(p, HomeScreen.BubbleBox(Home(p), app, "heartweek"));
+                Run(app, p, 0.2f);
+                Expect(s.WinsBefore == 22 && Shows(p, PlaytestText.F("heartweek.count", 2, 6)), "the page starts where it was left");
+                Run(app, p, TrailLook.FillDelay + TrailLook.FillSeconds);
+                Expect(!s.Game.Unseen && Shows(p, PlaytestText.F("heartweek.count", 3, 6)), "the bar fills with the win");
+                Expect(app.Meta.Save.Wallet.Petals == coins + four && Paid(app) == 4, "nothing paid again");
+
+                // A file that cannot be written is written as the page opens again.
+                s.FailWrites = true;
+                s.AddWin(app.Now);
+                s.FailWrites = false;
+                Expect(s.Wins == 24 && App(data).TrailOf(launch)!.Wins == 23, "the disk has the win before");
+                Expect(app.Back(), "the page closed");
+                Run(app, p, 0.2f);
+                Tap(p, HomeScreen.BubbleBox(Home(p), app, "heartweek"));
+                Expect(App(data).TrailOf(launch)!.Wins == 24, "written as the page opens again");
+                Run(app, p, 1f);
+            });
+
             yield return new Fixture(477, "heartweek-home", "Heart Week: Home with its bubble at the left's top, the winged chest and the time left", (p, data) =>
             {
                 DesignApp app = App(data);
@@ -202,6 +272,78 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("heartweek.bubble")) == p.HasSprite(PainterBase.DecorPrefix + HeartWeekMap.Bubble), "the bubble with the owner's winged chest");
                 Expect(HomeScreen.Bubbles(app, HomeScreen.Look(app)).First(b => !b.Right).Key == "heartweek", "at the left's top");
             });
+        }
+
+        /// <summary>Heart Week with a grand chest that waits, as Egg Trail's golden egg.</summary>
+        private sealed class WaitingTrail : HeartWeekEvent
+        {
+            public override TrailPlan Plan => TrailPlans.EggTrail;
+
+            public override string FileName => "waiting-trail.txt";
+        }
+
+        /// <summary>A grand stop that waits, by its session alone: it comes forward, a tap opens it, an avatar, a broken disk, Collect once, and what each new launch finds.</summary>
+        private static void WaitingGrand(Func<string, DesignApp> launch, string folder, EventPack pack)
+        {
+            float now = 0f;
+            DesignApp app = null!;
+            TrailSession s = null!;
+            void Launch()
+            {
+                app = launch(folder);
+                s = new TrailSession(new WaitingTrail(), pack, folder);
+                s.Attach(app);
+                now = 0f;
+                s.Opened(now);
+            }
+
+            var r = TrailLook.Page(HeartWeekMap.Map, new Box(0f, 0f, 1080f, 2340f), new Box(0f, 110f, 1080f, 2277f), 1f);
+            void To(float seconds)
+            {
+                for (float end = now + seconds; now < end;)
+                {
+                    now += Frame;
+                    s.Tick(r, now);
+                }
+            }
+
+            int Coins() => app.Meta.Save.Wallet.Petals;
+            Launch();
+            int coins = Coins(), most = TrailPlans.EggTrail.Chests.Take(9).Sum(c => c.Coins);
+            s.Set(s.Cut.Levels - 1, now);
+            s.Opened(now);
+            Expect(Coins() == coins + most && s.GrandAt == TrailSession.Never, "nine stops paid, the grand one not reached");
+            Expect(s.Won(s.Cut.Levels) && Coins() == coins + most, "the last win: the grand stop waits, nothing paid for it");
+            Launch();
+            Expect(s.Game.GrandWaiting && s.Game.Unseen, "its right is kept with the win");
+            To(TrailLook.FillDelay + TrailLook.FillSeconds);
+            Expect(s.GrandAt == TrailSession.Never && !s.FinaleOn(now), "it stands on the map while the bar fills");
+            To(s.Event.GrandDelay + 0.1f);
+            Expect(s.FinaleOn(now) && !s.OpenGrand(now), "it comes forward, no tap opens it yet");
+            To(s.Event.GrandEnterSeconds);
+            s.FailWrites = true;
+            Expect(!s.OpenGrand(now) && s.FailedAt == now && s.Game.Finale == MakeoverFinale.Closed, "an opening that cannot be written has not happened");
+            s.FailWrites = false;
+            Expect(s.OpenGrand(now), "opened");
+            s.Leave();
+            Launch();
+            To(Frame);
+            Expect(s.Game.Finale == MakeoverFinale.Opened && s.FinaleOn(now) && s.Collect(now) == null && !s.CanCollect(now), "a new launch finds it open with everything out; an avatar first");
+            Expect(s.Pick(0) && s.Pick(1) && s.Picked == 1 && s.CanCollect(now), "an avatar, then the other");
+            Expect(s.Collect(now) == EventCredit.Credited && Coins() == coins + most + 500, "Collect pays it");
+            Expect(s.Collect(now) == null && s.FinaleOn(now), "once; it goes back");
+            To(s.Event.GrandBackSeconds + 0.1f);
+            Expect(!s.FinaleOn(now) && app.Meta.Save.Cosmetics.Equipped["profile.frame"] == TrailPlans.EggFrame && app.Meta.Save.Cosmetics.Equipped["profile.avatar"] == TrailPlans.EggAvatars[1], "the frame and the avatar are on");
+            Launch();
+            Expect(s.Game.Finale == MakeoverFinale.Completed && !s.FinaleOn(now), "a new launch finds it collected");
+            s.Restart(now);
+            Expect(s.Wins == 0 && s.Game.Run == 2, "started over");
+            s.Set(s.Cut.Levels, now);
+            s.Opened(now);
+            To(s.Event.GrandDelay + s.Event.GrandEnterSeconds + 0.1f);
+            Expect(s.OpenGrand(now) && s.Pick(0), "it opens again");
+            To(s.Event.GrandOpenSeconds + 0.1f);
+            Expect(s.Collect(now) == EventCredit.Already && Coins() == coins + most + 500, "and pays nothing again");
         }
     }
 }

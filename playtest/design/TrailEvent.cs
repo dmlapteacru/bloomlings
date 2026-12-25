@@ -174,6 +174,9 @@ namespace Bloomlings.Playtest.Design
 
         public virtual bool BubbleRight => false;
 
+        /// <summary>Whether the bubble calls: a grand stop waits to be collected.</summary>
+        public virtual bool Calling(TrailSession s) => s.Game.GrandWaiting;
+
         /// <summary>The bar's tint and the Level button's colours.</summary>
         public abstract ProgressTint Tint { get; }
 
@@ -283,7 +286,10 @@ namespace Bloomlings.Playtest.Design
         /// <summary>How far a stop's drawing reaches out of its box, a share of the box's height (a stop only this much on the screen is still drawn).</summary>
         public virtual float StopReach => 0f;
 
-        /// <summary>A stop, on the screen at least in part.</summary>
+        /// <summary>
+        /// A stop, on the screen at least in part. A <see cref="TrailStopState.Waiting"/> one stands here until it comes forward
+        /// (<see cref="TrailSession.GrandAt"/>), then <see cref="DrawFinale"/> shows it: the event leaves it out here meanwhile.
+        /// </summary>
         public abstract void DrawStop(IPainter p, TrailRegions r, TrailSession s, in TrailStop stop);
 
         /// <summary>What flies over every stop, still under the camera (the rewards out of an open egg).</summary>

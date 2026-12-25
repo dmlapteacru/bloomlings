@@ -48,7 +48,7 @@ namespace Bloomlings.Playtest.Design
             _folder = folder;
             _file = file;
             _prefix = prefix;
-            string[]? lines = folder == null ? null : Read(Path.Combine(folder, file)) ?? Read(Path.Combine(folder, file + ".bak"));
+            string[]? lines = EventFile.Read(folder, file, read => GardenRaceGame.Parse(read) != null);
             Game = lines != null ? GardenRaceGame.Parse(lines) : null;
         }
 
@@ -291,78 +291,8 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>A written state's lines, or null when the file is missing or unreadable (then the backup is read).</summary>
-        private static string[]? Read(string path)
-        {
-            try
-            {
-                if (!File.Exists(path))
-                {
-                    return null;
-                }
-
-                string[] lines = File.ReadAllLines(path);
-                return GardenRaceGame.Parse(lines) != null ? lines : null;
-            }
-            catch (IOException)
-            {
-                return null;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return null;
-            }
-        }
-
         /// <summary>Writes the state (whole, then swapped in with the last one kept beside it); false when it could not be written.</summary>
-        private bool Save()
-        {
-            if (_folder == null || Game == null)
-            {
-                return true;
-            }
-
-            try
-            {
-                if (FailWrites)
-                {
-                    throw new IOException("the preview's broken disk");
-                }
-
-                Directory.CreateDirectory(_folder);
-                string path = Path.Combine(_folder, _file), part = path + ".part";
-                using (var stream = new FileStream(part, FileMode.Create, FileAccess.Write, FileShare.None))
-                using (var writer = new StreamWriter(stream, new System.Text.UTF8Encoding(false)))
-                {
-                    foreach (string line in Game.Format())
-                    {
-                        writer.WriteLine(line);
-                    }
-
-                    writer.Flush();
-                    stream.Flush(true);
-                }
-
-                if (File.Exists(path))
-                {
-                    File.Replace(part, path, path + ".bak");
-                }
-                else
-                {
-                    File.Move(part, path);
-                }
-
-                return true;
-            }
-            catch (IOException)
-            {
-                return false;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return false;
-            }
-        }
+        private bool Save() => Game == null || EventFile.Write(_folder, _file, Game.Format(), FailWrites);
     }
 
     /// <summary>

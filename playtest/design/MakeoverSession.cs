@@ -53,8 +53,7 @@ namespace Bloomlings.Playtest.Design
             _folder = folder;
             Track = MakeoverLook.Track(evt.Plan.Chapters.Count);
             Anchors = step => Event.Anchor(this, step);
-            string? file = folder == null ? null : Path.Combine(folder, evt.FileName);
-            string[]? lines = file == null ? null : Read(file) ?? Read(file + ".bak");
+            string[]? lines = EventFile.Read(folder, evt.FileName, read => Array.Exists(read, l => l.StartsWith("progress=", StringComparison.Ordinal)));
             Game = MakeoverGame.Parse(evt.Plan, lines);
         }
 
@@ -66,29 +65,6 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>The hands' anchors on the scene (the event's <see cref="MakeoverEvent.Anchor"/> for this session), made once.</summary>
         public Func<int, (float X, float Y)> Anchors { get; }
-
-        /// <summary>A written state's lines, or null when the file is missing, unreadable or holds no progress (then the backup is read).</summary>
-        private static string[]? Read(string path)
-        {
-            try
-            {
-                if (!File.Exists(path))
-                {
-                    return null;
-                }
-
-                string[] lines = File.ReadAllLines(path);
-                return Array.Exists(lines, l => l.StartsWith("progress=", StringComparison.Ordinal)) ? lines : null;
-            }
-            catch (IOException)
-            {
-                return null;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return null;
-            }
-        }
 
         public MakeoverGame Game { get; private set; }
 
@@ -790,54 +766,6 @@ namespace Bloomlings.Playtest.Design
         public bool FailWrites { get; set; }
 
         /// <summary>Writes the state (whole, then swapped in); false when it could not be written.</summary>
-        private bool Save()
-        {
-            if (_folder == null)
-            {
-                return true;
-            }
-
-            try
-            {
-                if (FailWrites)
-                {
-                    throw new IOException("the preview's broken disk");
-                }
-
-                Directory.CreateDirectory(_folder);
-                string path = Path.Combine(_folder, Event.FileName), part = path + ".part";
-                using (var stream = new FileStream(part, FileMode.Create, FileAccess.Write, FileShare.None))
-                using (var writer = new StreamWriter(stream, new System.Text.UTF8Encoding(false)))
-                {
-                    foreach (string line in Game.Format())
-                    {
-                        writer.WriteLine(line);
-                    }
-
-                    writer.Flush();
-                    stream.Flush(true);
-                }
-
-                // Swapped in with the last state kept beside it (read back when the main file is lost).
-                if (File.Exists(path))
-                {
-                    File.Replace(part, path, path + ".bak");
-                }
-                else
-                {
-                    File.Move(part, path);
-                }
-
-                return true;
-            }
-            catch (IOException)
-            {
-                return false;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return false;
-            }
-        }
+        private bool Save() => EventFile.Write(_folder, Event.FileName, Game.Format(), FailWrites);
     }
 }
