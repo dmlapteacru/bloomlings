@@ -13,9 +13,9 @@ using Bloomlings.Playtest.Design;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Heart Week (the owner's word and pictures of 2026-12-15; frames 470–478): its map page from Home's bubble at the start,
+    /// Heart Week (the owner's word and pictures of 2026-12-15; frames 470–479): its map page from Home's bubble at the start,
     /// a chest's tooltip, the fifth win reaching the first chest, the trail's middle, the grand chest's tooltip at the top,
-    /// the explainer, a season level (back to the page, a win counted), Home with the bubble, and what a new launch finds and pays. Its series is Valentine's
+    /// the explainer, a season level (back to the page, a win counted), Home with the bubble, what a new launch finds and pays, and the lives (a level left in its middle, none left). Its series is Valentine's
     /// of <c>content/events/events.json</c>; without its published set the frames are skipped.
     /// </summary>
     public static partial class Fixtures
@@ -262,6 +262,49 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, HomeScreen.BubbleBox(Home(p), app, "heartweek"));
                 Expect(App(data).TrailOf(launch)!.Wins == 24, "written as the page opens again");
                 Run(app, p, 1f);
+            });
+
+            yield return new Fixture(479, "heartweek-no-lives", "Heart Week: a level left in its middle by the bar's back costs a life, as by the system's; with none left the red button opens \"Out of lives\" over the page", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                TrailSession s = app.TrailOf(launch)!;
+                TrailRegions r = Page(p);
+                int lives = app.Lives.Count(app.LocalNow);
+                void Level(bool started)
+                {
+                    Tap(p, r.Level);
+                    Run(app, p, 1f);
+                    if (started)
+                    {
+                        TapTop(app.Round!, 0);
+                        Run(app, p, 0.4f);
+                    }
+                }
+
+                void BarBack() => Tap(p, ScreenLayout.RoundGameplay(p.Width, p.Height, p.Insets, app.Round!.Round.Tray.Count, app.Round.Animator.RowPlaces, true, false).Pause);
+                Level(false);
+                BarBack();
+                Run(app, p, 0.2f);
+                Expect(app.IsOpen(Overlay.Trail) && app.Lives.Count(app.LocalNow) == lives, "left before its first tap: no life lost");
+                Level(true);
+                BarBack();
+                Run(app, p, 0.2f);
+                Expect(app.IsOpen(Overlay.Trail) && app.Lives.Count(app.LocalNow) == lives - 1, "left in its middle by the bar's back: a life lost, back on the page");
+                Level(true);
+                Expect(app.Back() && app.Lives.Count(app.LocalNow) == lives - 2, "by the system's back: the same");
+                Expect(s.Wins == 0, "nothing counted");
+                app.Lives.Set(app.LocalNow, 0, TimeSpan.FromMinutes(6));
+                Run(app, p, 0.4f);
+                Tap(p, r.Level);
+                p.Slots.Clear();
+                Run(app, p, 0.6f);
+                Expect(app.IsOpen(Overlay.NoLives) && app.Screen == Screen.Home, "no level: the card");
+                Expect(p.Slots.Contains("ui.heartweek.map") && p.Slots.Contains("ui.heartweek.chest"), "the page still under it");
+                Expect(app.Back() && app.IsOpen(Overlay.Trail), "closed, the page is there");
+                Run(app, p, 0.3f);
+                Tap(p, r.Level);
+                Run(app, p, 0.8f);
+                Expect(app.IsOpen(Overlay.NoLives), "and the card again");
             });
 
             yield return new Fixture(477, "heartweek-home", "Heart Week: Home with its bubble at the left's top, the winged chest and the time left", (p, data) =>
