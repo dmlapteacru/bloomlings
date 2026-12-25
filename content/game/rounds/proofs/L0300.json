@@ -1,0 +1,324 @@
+{
+ "format": "round-proof.v1",
+ "number": 300,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 16075000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 45450000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 94250000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 94250000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 113750000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 184375000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 204500000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 220650000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 274300000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 289300000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 314675000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 328675000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 351725000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 372025000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 381825000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 453200000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 469575000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 477125000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 486325000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 517750000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 527650000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 558325000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 574450000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 602100000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 624000000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 642300000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 75,
+  "share": 0.188,
+  "wilson95": [
+   0.152,
+   0.229
+  ],
+  "classOfShare": "Super Hard",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.23,
+  "opening": {
+   "first": {
+    "openings": 3,
+    "wins": 0
+   },
+   "three": {
+    "openings": 15,
+    "wins": 1,
+    "share": 0.07
+   },
+   "ok": true,
+   "strategies": [
+    "most-now",
+    "fast-release"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.38,
+   "tight": 0.96
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 14,
+   "share": 0.07,
+   "wilson95": [
+    0.042,
+    0.114
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 3,
+   "traps": 3,
+   "top": 3
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 0,
+     "depth": 2,
+     "behind": 6,
+     "key": 381,
+     "atW": 0.044,
+     "command": 2,
+     "waitMs": 7050
+    },
+    {
+     "latch": 1,
+     "column": 1,
+     "depth": 6,
+     "behind": 2,
+     "key": 1597,
+     "atW": 0.709,
+     "command": 21,
+     "waitMs": 24700
+    },
+    {
+     "latch": 2,
+     "column": 2,
+     "depth": 2,
+     "behind": 5,
+     "key": 970,
+     "atW": 0.508,
+     "command": 15,
+     "waitMs": 0
+    }
+   ],
+   "maxBlocked": 1,
+   "limit": 2,
+   "lastOpenAtW": 0.709,
+   "waits": true,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 495,
+     "cells": 56,
+     "held": {
+      "material": "A",
+      "under": 27,
+      "share": 0.54
+     },
+     "atW": 0.469,
+     "command": 14,
+     "front": 8
+    },
+    {
+     "bud": 1,
+     "count": 490,
+     "cells": 56,
+     "held": {
+      "material": "X",
+      "under": 25,
+      "share": 0.391
+     },
+     "atW": 0.464,
+     "command": 14,
+     "front": 14
+    }
+   ],
+   "lastOpenAtW": 0.469,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (495): под ним 54 % материала A (27 клеток; §8: раскрытие меняет полезность лотов)",
+    "бутон 2 (490): под ним 39 % материала X (25 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "V",
+     "name": "Слива",
+     "from": "W",
+     "cells": 2,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 29,
+       "count": 2,
+       "row": 3
+      }
+     ]
+    }
+   ],
+   "cells": 2,
+   "pressure": {
+    "with": 1.38,
+    "without": 1.34
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0251-L0300.md",
+  "notes": [
+   "бутон 1 (495): под ним 54 % материала A (27 клеток; §8: раскрытие меняет полезность лотов)",
+   "бутон 2 (490): под ним 39 % материала X (25 клеток; §8: раскрытие меняет полезность лотов)",
+   "слой Б: стоят без работы 1.38 < 2 (§13, quality.json)",
+   "класс на границе по Wilson 15 %–23 % — нужно решение владельца (§5)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 297.5 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
