@@ -1,8 +1,8 @@
 # Волна L251–L300
 
-Прогон 53 мин. Итог: нарушений обязательных правил — 3 уровней, последовательность — 2.
+Прогон 3 мин. Итог: все обязательные правила соблюдены.
 
-**Не заполнено 2:** L267 Normal, L272 Normal → заказ картинок (`rounds.mjs plan 251 300`).
+Все позиции заполнены.
 
 | Ур. | Класс | Картинка | Механики | Бот | Стоят без работы | Вынужденных | Дебют + цвета | «По цветам» |
 |---|---|---|---|---|---|---|---|---|
@@ -22,10 +22,12 @@
 | 264 | Normal | P0960 «Призма, выпускающая лепестки» | links+shutters (связанных 6) | 62 % | 1.1 | 29 % | — | выигрывает |
 | 265 | Hard | P1188 «Пингвинёнок на льдине» | links+canal+cells (связанных 10) (скрытых клеток 58) | 30 % | 1.63 | 23 % | 0/3 · 29 % | проигрывает |
 | 266 | Normal | P1136 «Снегоход с красными лыжами» | links+hidden (связанных 4) (скрытых 2) | 91 % | 1.39 | 33 % | — | выигрывает |
+| 267 | Normal | P0070 «Сапог с цветком» | links+cells (связанных 6) (скрытых клеток 43) | 65 % | 1.26 | 32 % | — | проигрывает |
 | 268 | Normal | P0326 «Мягкий дорожный конус» | bud+repair | 60 % | 1.54 | 5 % | — | проигрывает |
 | 269 | Normal · передышка | P1104 «Разрезанный инжир с листом» | cells (скрытых клеток 40) | 82 % | 0.86 | 9 % | — | проигрывает |
 | 270 | Super Hard | P1011 «Зубик в плаще из лепестка» | links+bud+hidden (связанных 12) (скрытых 2) | 16 % | 1.54 | 25 % | 0/3 · 0 % | проигрывает |
 | 271 | Normal | P1176 «Голубая прогулочная коляска» | links (связанных 6) | 83 % | 0.92 | 30 % | — | выигрывает |
+| 272 | Normal | P0908 «Тостер для осенних листьев» | latch+links+cells (связанных 2) (скрытых клеток 61) (засовов 1) | 56 % | 1.43 | 9 % | — | выигрывает |
 | 273 | Normal | P0302 «Вулкан попкорна в красном ведёрке» | links+hidden (связанных 8) (скрытых 2) | 52 % | 0.65 | 29 % | — | проигрывает |
 | 274 | Normal | P0904 «Репка-король» | bud+canal | 60 % | 1.23 | 6 % | — | выигрывает |
 | 275 | Hard | P0340 «Флейта-карандаш» | links+latch+cells (связанных 6) (скрытых клеток 34) (засовов 3) | 28 % | 0.93 | 25 % | 0/2 · 0 % | проигрывает |
@@ -43,9 +45,10 @@
 | 287 | Normal | P0390 «Арфа из колосьев» | repair+hidden (скрытых 2) | 56 % | 0.9 | 6 % | — | выигрывает |
 | 288 | Normal | P1128 «Шмель с большим цветочным воротником» | bud+latch (засовов 1) | 63 % | 1.36 | 5 % | — | выигрывает |
 | 289 | Normal | P1197 «Пугало с вороной» | links+cells (связанных 6) (скрытых клеток 50) | 58 % | 0.3 | 26 % | — | проигрывает |
-| 291 | Normal | P0375 «Походный костёр из цветных мелков» | bud+hidden (скрытых 2) | 73 % | 0.72 | 8 % | — | выигрывает |
+| 290 | Super Hard | P1141 «Королевская печать с рубином» | links+canal+shutters (связанных 14) | 9 % | 2.26 | 28 % | 0/3 · 0 % | проигрывает |
+| 291 | Normal | P0375 «Походный костёр из цветных мелков» | bud+hidden (скрытых 2) | 83 % | 1.24 | 6 % | — | выигрывает |
 | 292 | Normal | P0045 «Печенье с шоколадом» | links+shutters (связанных 6) | 60 % | 0.61 | 26 % | — | выигрывает |
-| 293 | Normal | P0872 «Шахта внутри репы» | links+hidden (связанных 8) (скрытых 2) | 61 % | 1.02 | 24 % | — | выигрывает |
+| 293 | Normal | P0872 «Шахта внутри репы» | links+hidden (связанных 8) (скрытых 2) | 54 % | 1.27 | 30 % | — | проигрывает |
 | 294 | Normal | P1212 «Лисёнок-ниндзя» | latch+links+cells (связанных 2) (скрытых клеток 58) (засовов 1) | 54 % | 1.61 | 12 % | — | выигрывает |
 | 295 | Hard | P1167 «Кустик розмарина в каменной чаше» | links+repair+cells (связанных 8) (скрытых клеток 63) | 21 % | 1.14 | 26 % | 0/4 · 0 % | проигрывает |
 | 296 | Normal | P0976 «Дорожный конус с цветочным вихрем» | links+cells (связанных 8) (скрытых клеток 57) | 86 % | 0.22 | 25 % | — | проигрывает |
@@ -56,84 +59,23 @@
 
 ## Распределения
 
-- Классы: Normal — 38; Hard — 5; Super Hard — 4.
-- Рецепты: bud — 3; links+cells — 5; latch+links+hidden — 3; links+bud — 2; links — 4; links+canal — 2; bud+cells — 1; hidden — 2; links+shutters+cells — 1; links+hidden — 6; links+shutters — 2; links+canal+cells — 1; bud+repair — 1; cells — 1; links+bud+hidden — 1; bud+canal — 1; links+latch+cells — 1; links+repair — 1; links+latch+hidden — 1; bud+shutters — 1; repair+hidden — 1; bud+latch — 1; bud+hidden — 1; latch+links+cells — 1; links+repair+cells — 1; canal+cells — 1; bud+links+latch — 1.
-- Размеры: 500–999 — 22; 1000–1400 — 22; 200–499 — 3.
-- Медиана бота обычных Normal: 59 % по волне; в окнах по 20 уровней 58 %–61 %, вне 50–60 % — 1 из 31 окон (L279–L298 61 %…) (§5).
-- «По цветам» проигрывает: L251–L300 — 10 из 23 (нужно около 12, не меньше 11).
+- Классы: Normal — 40; Hard — 5; Super Hard — 5.
+- Рецепты: bud — 3; links+cells — 6; latch+links+hidden — 3; links+bud — 2; links — 4; links+canal — 2; bud+cells — 1; hidden — 2; links+shutters+cells — 1; links+hidden — 6; links+shutters — 2; links+canal+cells — 1; bud+repair — 1; cells — 1; links+bud+hidden — 1; latch+links+cells — 2; bud+canal — 1; links+latch+cells — 1; links+repair — 1; links+latch+hidden — 1; bud+shutters — 1; repair+hidden — 1; bud+latch — 1; links+canal+shutters — 1; bud+hidden — 1; links+repair+cells — 1; canal+cells — 1; bud+links+latch — 1.
+- Размеры: 500–999 — 23; 1000–1400 — 24; 200–499 — 3.
+- Медиана бота обычных Normal: 59 % по волне; в окнах по 20 уровней 57 %–59 %, все окна в 50–60 % (§5).
+- «По цветам» проигрывает: L251–L300 — 12 из 25 (нужно около 13, не меньше 12).
 - Передышки (75–90 %): L259 94 % hidden (ближайшая раскладка вне зоны), L269 82 % cells, L279 91 % bud (ближайшая раскладка вне зоны), L297 91 % hidden (ближайшая раскладка вне зоны).
-- Семьи тем: 33 разных, дважды — «Деревья, листья и плоды» L253, L295; «Спорт и активные игры» L254, L297; «Ярмарки и праздники» L256, L277; «Игрушки и настольные игры» L259, L282; «Походы и отдых на природе» L260, L291; «Десерты и сладости» L261, L273; «Насекомые и маленькие существа» L262, L288; «Фольклор и легенды» L263, L281; «Птицы» L265, L298; «Наземный транспорт» L266, L276; «Лаборатории и изобретения» L268, L286; «Багаж и навигация» L271, L299; «Музыка» L275, L287; «Герои приключений» L289, L300 (не больше двух раз в волне и не ближе 10 уровней, §11).
+- Семьи тем: 34 разных, дважды — «Одежда и аксессуары» L252, L267; «Деревья, листья и плоды» L253, L295; «Спорт и активные игры» L254, L297; «Ярмарки и праздники» L256, L277; «Игрушки и настольные игры» L259, L282; «Походы и отдых на природе» L260, L291; «Десерты и сладости» L261, L273; «Насекомые и маленькие существа» L262, L288; «Фольклор и легенды» L263, L281; «Птицы» L265, L298; «Наземный транспорт» L266, L276; «Лаборатории и изобретения» L268, L286; «Багаж и навигация» L271, L299; «Посуда и кухонные вещи» L272, L285; «Музыка» L275, L287; «Герои приключений» L289, L300 (не больше двух раз в волне и не ближе 10 уровней, §11).
 
 ## Выборка для владельца
 
-L251, L253, L255, L257, L260, L265, L270, L275, L280, L287, L289, L300 — пилот `content/rounds/runs/L0251-L0300/sample/index.html`. После игры: `node tools/rounds/rounds.mjs review <results.json>`.
+L251, L253, L260, L264, L270, L275, L280, L284, L285, L289, L290, L295, L300 — пилот `content/rounds/runs/L0251-L0300/sample/index.html`. После игры: `node tools/rounds/rounds.mjs review <results.json>`.
 
 ## Сборка по позициям (сначала картинка)
 
-Вручную (мосты): L290.
+Вручную (мосты): —.
 
 | Ур. | Класс · позиция | Рецепт | Картинка | Секунд | Попыток | Быстрых замеров | Полных | Принято | Первый, с | Доля |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 251 | Normal · intro | bud | P0038 | 18 | 1 | 1 | 1 | 1 | 18 | 100 % |
-| 252 | Normal · regular | links+cells | P1159 | 6 | 1 | 2 | 1 | 1 | 6 | 59 % |
-| 253 | Normal · intro | bud | P0994 | 20 | 1 | 1 | 1 | 1 | 20 | 100 % |
-| 254 | Normal · regular | latch+links+hidden | P0243 | 231 | 64 | 177 | 14 | 1 | 17 | 52 % |
-| 255 | Hard · Hard | links+bud | P1172 | 73 | 3 | 4 | 3 | 1 | 73 | 33 % |
-| 256 | Normal · after-hard | links | P0372 | 6 | 2 | 3 | 2 | 1 | 6 | 91 % |
-| 257 | Normal · regular | links+canal | P0341 | 195 | 12 | 25 | 6 | 1 | 195 | 55 % |
-| 258 | Normal · regular | bud+cells | P1215 | 604 | 18 | 29 | 16 | 3 | 50 | 57 % |
-| 260 | Super Hard · Super Hard | links+shutters+cells | P0405 | 401 | 8 | 15 | 6 | 1 | 401 | 15 % |
-| 261 | Normal · after-hard | links | P0294 | 51 | 6 | 11 | 6 | 1 | 51 | 94 % |
-| 262 | Normal · regular | links+bud | P0327 | 54 | 4 | 6 | 0 | 0 | — | — |
-| 262 | Normal · regular | links+bud | P1138 (замена P0327) | 44 | 2 | 10 | 1 | 1 | 44 | 59 % |
-| 263 | Normal · regular | links+hidden | P1186 | 153 | 23 | 111 | 14 | 5 | 25 | 59 % |
-| 264 | Normal · regular | links+shutters | P0960 | 130 | 4 | 8 | 2 | 1 | 130 | 62 % |
-| 265 | Hard · Hard | links+canal+cells | P1188 | 184 | 7 | 14 | 6 | 1 | 184 | 30 % |
-| 266 | Normal · after-hard | links+hidden | P0076 | 31 | 4 | 12 | 3 | 0 | — | — |
-| 266 | Normal · after-hard | links+hidden | P1136 (замена P0076) | 8 | 2 | 4 | 2 | 1 | 8 | 91 % |
-| 267 | Normal · regular | links+cells | P0048 | 16 | 4 | 8 | 0 | 0 | — | — |
-| 267 | Normal · regular | links+cells | P0327 (замена P0048) | 8 | 4 | 4 | 0 | 0 | — | — |
-| 267 | Normal · regular | links+cells | P0096 (замена P0327) | 6 | 4 | 4 | 0 | 0 | — | — |
-| 268 | Normal · regular | bud+repair | P0326 | 23 | 1 | 2 | 1 | 1 | 23 | 60 % |
-| 269 | Normal · breather | cells | P1104 | 2 | 1 | 6 | 1 | 1 | 2 | 82 % |
-| 270 | Super Hard · Super Hard | links+bud+hidden | P1011 | 277 | 9 | 20 | 9 | 1 | 277 | 16 % |
-| 271 | Normal · after-hard | links | P0035 | 33 | 3 | 6 | 2 | 0 | — | — |
-| 271 | Normal · after-hard | links | P1176 (замена P0035) | 15 | 4 | 12 | 4 | 1 | 15 | 83 % |
-| 272 | Normal · regular | latch+links+cells | P0096 | 6 | 4 | 4 | 0 | 0 | — | — |
-| 272 | Normal · regular | latch+links+cells | P0028 (замена P0096) | 7 | 4 | 8 | 0 | 0 | — | — |
-| 272 | Normal · regular | latch+links+cells | P0327 (замена P0028) | 4 | 4 | 4 | 0 | 0 | — | — |
-| 273 | Normal · regular | links+hidden | P0302 | 111 | 4 | 20 | 2 | 1 | 111 | 52 % |
-| 274 | Normal · regular | bud+canal | P0957 | 617 | 28 | 51 | 23 | 0 | — | — |
-| 274 | Normal · regular | bud+canal | P0904 (замена P0957) | 572 | 22 | 59 | 19 | 6 | 44 | 63 % |
-| 275 | Hard · Hard | links+latch+cells | P0340 | 214 | 49 | 43 | 15 | 1 | 214 | 28 % |
-| 276 | Normal · after-hard | links+cells | P0958 | 30 | 5 | 14 | 5 | 1 | 30 | 78 % |
-| 277 | Normal · regular | links+repair | P0322 | 21 | 3 | 18 | 1 | 1 | 21 | 55 % |
-| 278 | Normal · regular | links+hidden | P1133 | 39 | 9 | 41 | 4 | 1 | 39 | 55 % |
-| 279 | Normal · breather | bud | P0033 | 11 | 3 | 15 | 2 | 1 | 9 | 91 % |
-| 280 | Super Hard · Super Hard | links+latch+hidden | P0093 | 349 | 64 | 23 | 8 | 0 | — | — |
-| 280 | Super Hard · Super Hard | links+latch+hidden | P1211 (замена P0093) | 498 | 23 | 51 | 15 | 1 | 498 | 6 % |
-| 281 | Normal · after-hard | links | P0208 | 15 | 3 | 9 | 2 | 1 | 15 | 80 % |
-| 282 | Normal · regular | latch+links+hidden | P0284 | 14 | 4 | 9 | 1 | 1 | 14 | 64 % |
-| 283 | Normal · regular | links+canal | P0010 | 601 | 30 | 65 | 14 | 0 | — | — |
-| 283 | Normal · regular | links+canal | P0901 (замена P0010) | 605 | 23 | 68 | 17 | 2 | 513 | 59 % |
-| 284 | Normal · regular | links+cells | P1111 | 26 | 2 | 7 | 1 | 1 | 26 | 63 % |
-| 285 | Hard · Hard | bud+shutters | P0884 | 268 | 39 | 89 | 39 | 1 | 268 | 30 % |
-| 286 | Normal · after-hard | links+hidden | P0396 | 4 | 1 | 1 | 1 | 1 | 4 | 88 % |
-| 287 | Normal · regular | repair+hidden | P0390 | 76 | 23 | 74 | 22 | 6 | 9 | 61 % |
-| 288 | Normal · regular | bud+latch | P1128 | 70 | 4 | 10 | 4 | 1 | 70 | 63 % |
-| 289 | Normal · regular | links+cells | P1197 | 28 | 6 | 22 | 5 | 2 | 15 | 53 % |
-| 291 | Normal · after-hard | bud+hidden | P0375 | 33 | 2 | 4 | 2 | 1 | 33 | 83 % |
-| 292 | Normal · regular | links+shutters | P0045 | 18 | 1 | 4 | 1 | 1 | 18 | 60 % |
-| 293 | Normal · regular | links+hidden | P0984 | 8 | 4 | 4 | 0 | 0 | — | — |
-| 293 | Normal · regular | links+hidden | P0891 (замена P0984) | 51 | 5 | 12 | 2 | 0 | — | — |
-| 293 | Normal · regular | links+hidden | P0872 (замена P0891) | 182 | 15 | 55 | 12 | 6 | 15 | 64 % |
-| 294 | Normal · regular | latch+links+cells | P1212 | 8 | 1 | 4 | 1 | 1 | 8 | 54 % |
-| 295 | Hard · Hard | links+repair+cells | P1167 | 311 | 29 | 65 | 21 | 1 | 311 | 21 % |
-| 296 | Normal · after-hard | links+cells | P0976 | 16 | 2 | 6 | 2 | 1 | 16 | 86 % |
-| 297 | Normal · breather | hidden | P0083 | 29 | 64 | 105 | 58 | 1 | 1 | 91 % |
-| 298 | Normal · regular | canal+cells | P1163 | 537 | 43 | 150 | 34 | 6 | 26 | 62 % |
-| 299 | Normal · regular | latch+links+hidden | P0062 | 7 | 3 | 6 | 0 | 0 | — | — |
-| 299 | Normal · regular | latch+links+hidden | P0048 (замена P0062) | 169 | 64 | 153 | 11 | 4 | 52 | 50 % |
-| 300 | Super Hard · Super Hard | bud+links+latch | P1205 | 141 | 4 | 12 | 4 | 1 | 141 | 19 % |
 
 Проверка правил: [audit.md](audit.md). Лог расстановки: place.log, сборки: build/.
