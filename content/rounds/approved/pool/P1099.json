@@ -2,7 +2,7 @@
  "code": "P1099",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Зелёный бадминтонный волан",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Спорт и активные игры",
@@ -12,81 +12,101 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 30,
- "h": 30,
- "N": 502,
- "colours": 7,
+ "w": 40,
+ "h": 39,
+ "N": 801,
+ "colours": 9,
  "volumes": {
+  "M": {
+   "cells": 167,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
   "C": {
-   "cells": 156,
+   "cells": 160,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
   "G": {
-   "cells": 130,
+   "cells": 101,
    "name": "Лист",
    "hex": "#5AB64C"
   },
-  "B": {
-   "cells": 105,
-   "name": "Вода",
-   "hex": "#00AAD2"
+  "N": {
+   "cells": 95,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "L": {
+   "cells": 69,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
   },
   "S": {
-   "cells": 54,
+   "cells": 63,
    "name": "Небо",
    "hex": "#ACF0FF"
   },
+  "E": {
+   "cells": 61,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 55,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
   "R": {
-   "cells": 34,
+   "cells": 30,
    "name": "Ягода",
    "hex": "#D1283C"
-  },
-  "M": {
-   "cells": 20,
-   "name": "Мох",
-   "hex": "#2B793D"
-  },
-  "D": {
-   "cells": 3,
-   "name": "Земля",
-   "hex": "#394D47"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...............GGG............",
-  "..............GGGG............",
-  ".............GGGGGG.SS........",
-  "............GGGGGGGSSSB.......",
-  "............GGGGGGSSSBBB......",
-  "...........GGGGGSSSSBBBB......",
-  "...........GGGGGSSSBBBBB......",
-  "...........GGGGSSSBBBBBB......",
-  "..........GGGGGSSSBBBBBBGGGG..",
-  "..........GGGGSSSBBBBBGGGGGG..",
-  ".........GGGGSSSBBBBBGGGGGGG..",
-  ".........GGGGSSBBBBBGGGGGGG...",
-  ".........CCCDSBBBBBDGGGGGGG...",
-  "........CCCCCSBBBBGGGGGGGGG...",
-  "........CCCCCCBBGGGGGGGGGGBBB.",
-  ".......CCBBCCCCCGGGGGGGGSSSSSB",
-  ".......CCBCCCCCCGGGGGGDSSSSBBB",
-  "......RCCCCCCCCCGGGGSSSSSBBBBB",
-  ".....RRRRCCCCCCCCGSSSSSBBBBBB.",
-  "....RRRRRRCCCCBBCCSSSBBBBBBBB.",
-  "...CCCRRRRRCCBBBCCSBBBBBBBBM..",
-  "..CCCCCRRRRCBBCCCCBBBBBMMMMM..",
-  ".CCCCCCCRRRRCCCCCCBBMMMGGGGM..",
-  "CCCCCCCCCRRRCCBBBCCMMMMMMMM...",
-  "CCCCCCCCCRRRCCCCCCCMM.........",
-  "CCCCCCCCCCRRCCCCC.............",
-  "CCCCCCCCCCRR..................",
-  ".CCCCCCCCC....................",
-  "..CCCCCCC.....................",
-  "...CCCC......................."
+  "...................MM...................",
+  "..................MGGM..................",
+  ".................MGGGGMMMM..............",
+  ".................MGGGMGGGGM.............",
+  "................MGMMMGGGGGGM............",
+  "................MGNNMMGGGGGM............",
+  "...............MMNSSNNMMGGGMMMM.........",
+  "...............MNSSSBNNMMMMLLLLM........",
+  "...............MNSSCBBNNMMGLLLLLM.......",
+  "..............MNSSCCBBNNNMGGLLLLM.......",
+  "..............MNSSCBBNNNNMMGGLLLLM......",
+  ".............MNSSCBBBNMMMNNMMGGLLM......",
+  ".............MNSSCBBNMLLLMNNMMGMMMMM....",
+  "............MNSSCCBNMLLLLGMNNMMMMGGGM...",
+  "............MNSSCBBNMLLLLCGMNNNMMGGGGM..",
+  "...........MCSSCCBNMLLLLCCGGMNNMMMGGGM..",
+  "...........NCCSCBBMLLLLCCGGGMMMMMMGGGM..",
+  "...........NSCCBBNMLLLLCGGGMMNNNNMMGMMM.",
+  "..........MNSSCCBMLLLLCCGGMMNSSSSNMMGGGM",
+  "..........NSSBBCCMLLLLCGGGMNSSSSCBNMGGGM",
+  ".........MNSSBNMCCLLLCCGGMMNSSSCCBBNMGGM",
+  ".........NSSBBNMLCCLLCGGGMNSSSCCBBNMGGM.",
+  ".......EMNSBBNMLLLCCCCGGMNSSSCCBBNMGGMM.",
+  "......ERENSBNMLLLGGCCGGMMSSSCCBBNNMGM...",
+  ".....ERREENBNMLLGGGMCCMNSSCCBBNNMMMM....",
+  "....EERRREENMLLLGGMMNCCSSCBBBNNMMM......",
+  "...ECERRRREEMLLGGMMNSSCCCBBNNMMM........",
+  "..ECCCERRRREEGGGMMNSSBBCCBNNMM..........",
+  "..ECCCCERRRREEGMMNSBBBNNCCMM............",
+  ".ECCCCCCERRRREEMNSBBNNNMMM..............",
+  ".ECCCCCCCERRRRREENBNNMM.................",
+  "ECCCCCCCCCEERRREEENMM...................",
+  "ECCCCCCCCCCCEEEEE.......................",
+  ".ECCCCCCCCCCCCEE........................",
+  ".ECCCCCCCCCCCCE.........................",
+  ".ECCCCCCCCCCCCE.........................",
+  "..ECCCCCCCCCCE..........................",
+  "...ECCCCCCCEE...........................",
+  "....EEEEEEE............................."
  ]
 }

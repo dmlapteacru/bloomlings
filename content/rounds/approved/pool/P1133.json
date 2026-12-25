@@ -2,7 +2,7 @@
  "code": "P1133",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Улыбчивый сурикат",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Саванна и джунгли",
@@ -12,71 +12,91 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 25,
- "h": 26,
- "N": 458,
- "colours": 6,
+ "w": 31,
+ "h": 39,
+ "N": 847,
+ "colours": 7,
  "volumes": {
-  "C": {
-   "cells": 148,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
   "E": {
-   "cells": 144,
+   "cells": 306,
    "name": "Кора",
    "hex": "#5E3019"
   },
-  "O": {
-   "cells": 116,
-   "name": "Тыква",
-   "hex": "#FC7F00"
-  },
-  "Y": {
-   "cells": 22,
-   "name": "Солнце",
-   "hex": "#EDBC29"
+  "Z": {
+   "cells": 236,
+   "name": "Песок",
+   "hex": "#DCB49B"
   },
   "A": {
-   "cells": 17,
+   "cells": 127,
    "name": "Янтарь",
    "hex": "#A15B0F"
   },
-  "D": {
-   "cells": 11,
-   "name": "Земля",
-   "hex": "#394D47"
+  "C": {
+   "cells": 116,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 10,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 10,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "..........EEE.O..........",
-  ".........OOOOOOOO........",
-  ".......OOOOOOOOOOOE......",
-  "......OOOOOOOOOCCCEE.....",
-  ".....CCCCCOOOOCCEEEEE....",
-  "....EECEECCOOCCEEEEEEAA..",
-  "..EEEEEEEECCOCCECCEEEAAE.",
-  ".EEEEEECCEECCCCEDDCEEAEEE",
-  ".EEEEECCDDECCCCDDECDEEEEE",
-  "EEEEEECCDDECCCCDEECEEEEEE",
-  "EEEEEECCDEECEECCECCEEYYE.",
-  "EEEYEEECEECEEEECCEEEEYYE.",
-  ".EEYYEEEECCCEECCCCCCYYY..",
-  "..EYYYECCCCCCECCCCCCYEY..",
-  "...YYYYCCCCCCECCCCCCEE...",
-  "...YYYCCCCCCCCCCCCCEE....",
-  "....OOOOCCCCCCCCCOOE.....",
-  "......OOOOCCCCCCOOOE.....",
-  ".......OOOCCCCCCCOOE.....",
-  "......OOOOCCCCCCCOOO.....",
-  "......OOOOCCCCCCEAOOO....",
-  ".....OOOOAAAACCEEAAOOO...",
-  ".....OOOOAAEEECEEAAOOO...",
-  "....OOOOOAEEECCEEEOOOO...",
-  "....OOOOOOEEECCCEOOOOOO..",
-  "....OOOOOOOCCCCCCOOOOOO.."
+  "...........EEEEEEE.............",
+  "........EEEZZZZZZZEEE..........",
+  ".......EZZCCCCZZZZZZZE.........",
+  ".....EEZCCCCCZZZZZZZZZE........",
+  "....EZCCCCCZZZZZZZZZZZZE.......",
+  "....EZCCCZZZZZZZZZZZZZZZE......",
+  "...EZCCEECZZZZZZZEEZZZZZAE.....",
+  "..EEZCEEEEEZZZZEEEEEZZZZAEEE...",
+  ".EEZZEEJJJEZZZZEEJJJEZZAAEAAE..",
+  "EAEZEEJWWJJZCCZEJWWJJEZAAAEAE..",
+  "EAEZEEJWWJJCCCZEJWWJJEAAAAEEE..",
+  "EAEZEEJJJWJCCCZEJJJWJEAAAEEEE..",
+  "EEEEEEEJJJECCCCEEJJJEEAAAEEEE..",
+  ".EEEZEEEEECJJJJCEEEEEAAAAEEE...",
+  "....EZEEECCJJJJCCEEEAAAAE......",
+  "....EPPECCCCJJCCCCEPPAAAE......",
+  ".....EPPCCECEECECZPPAAAE.......",
+  "......EZZCCEPPECZAAAEE.........",
+  ".......EZZCCEECZAAAE...........",
+  "........EEEEAAAEEEEEE..........",
+  ".......ECCECEEEZZZEZZE.........",
+  "......ECZZECCCZZZEZZZE.....EE..",
+  ".....ECZZZECCCZZZEZZZZE...EEEE.",
+  ".....EZZZZECCCZZZZEZZZE..EEEEEE",
+  "....EZZZZEECCCZZZEEZZZAE.EEEEEE",
+  "....EZZZEZZECCCZEZZEZAAE.EEEEEE",
+  "....EZZZZZZZECCEZZZZAAAE..EAAAE",
+  "....EZZZZAAAECCEAAAAAAAE..EAAAE",
+  ".....EZAAEAEECCEEAEAAAE...EAAAE",
+  ".....EEEEEEECCCCEEEEEEE...EAAAE",
+  ".....EZZECCCCCCCZZEAAAE...EAAAE",
+  ".....EZZCCCCCCCZZAAAAAEEEZAAAE.",
+  ".....EZZZCCCCCZZZAAAAAEZZZAAAE.",
+  ".....EEEEEECCZZZAEEEEEZZZZAAE..",
+  "....ECCZZZZECZZEECCZZZEZZZAE...",
+  "...ECZZZZZZAEAEZCZZZZZAEZEE....",
+  "...EZZZZZAAAEAEZZZZZAAAEE......",
+  "...EZZZAAAAAEEEEZZAAAAAE.......",
+  "....EEEEEEEE....EEEEEEE........"
  ]
 }

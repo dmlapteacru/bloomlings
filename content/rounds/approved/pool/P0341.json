@@ -2,7 +2,7 @@
  "code": "P0341",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Заводная дискета",
  "theme": "Ретрофутуризм",
  "family": "Ретро-техника и ностальгия",
@@ -12,66 +12,94 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
   "25–60",
   "61+"
  ],
- "w": 21,
- "h": 20,
- "N": 375,
- "colours": 6,
+ "w": 33,
+ "h": 32,
+ "N": 895,
+ "colours": 9,
  "volumes": {
-  "V": {
-   "cells": 192,
-   "name": "Слива",
-   "hex": "#6C489B"
-  },
-  "C": {
-   "cells": 59,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
   "N": {
-   "cells": 44,
+   "cells": 297,
    "name": "Глубина",
    "hex": "#085FA9"
   },
   "S": {
-   "cells": 42,
+   "cells": 129,
    "name": "Небо",
    "hex": "#ACF0FF"
   },
+  "C": {
+   "cells": 123,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "X": {
+   "cells": 85,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "B": {
+   "cells": 82,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
   "Y": {
-   "cells": 24,
+   "cells": 54,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
-  "B": {
-   "cells": 14,
-   "name": "Вода",
-   "hex": "#00AAD2"
+  "W": {
+   "cells": 48,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 45,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 32,
+   "name": "Ягода",
+   "hex": "#D1283C"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "VVVVSSSSSSSSSVV......",
-  "VVVVSSSSNNNSSVVV.....",
-  "VVVVSSSSNNNSSVVVV....",
-  "VVVVSSSSNNNSSVVVVN...",
-  "VVVVSSSSNNNSSVVVVN...",
-  "VVVVSSSSSSSSSVVVVN.Y.",
-  "VVVVVVVVVVVVVVVVVNYYY",
-  "VVVVVVVVVVVVVVVVVNYYY",
-  "VVVVVVVVVVVVVVVVVNYYY",
-  "VVVVVVVVVVVVVVVVYYYY.",
-  "VVVVVVVVVVVVVVVVVNYY.",
-  "VVVVCCCCCCCCCVVVVNYYY",
-  "VVVCCCCCCCCCCCVVVNYYY",
-  "VVVCCBBBBBBBCCVVVN.YY",
-  "VVVCCCCCCCCCCCVVVN...",
-  "VVVCCCCCCCCCCCVVVN...",
-  "VVVCBBBBBBBCCCVVVN...",
-  "VVVVCCCCCCCCCVVVVN...",
-  "VVVVVVVVVVVVVVVVVN...",
-  "NNNNNNNNNNNNNNNNN...."
+  "..........NNNNNNNNN..............",
+  ".NNNNNNNNNSSSSSSSSSNN............",
+  "NSSSSSSSSSSSNNNNNNNNBN...........",
+  "NSSSSSSSNNNNWWXWWWWWNBN..........",
+  "NSSSSNBNWWWWWWWXXXXXNBBN.........",
+  "NSSSSNBNWWWWWXXNNBXXNBNBN........",
+  "NSSSSNBNWWWWXXXNNBXXNBBBNN..NNN..",
+  "NSSSSNBNWWWWXXXNNBXXNBBBNN.NYYON.",
+  "NSSSSNBNWWWXXXXNNBXXNBBBNNNWWYYON",
+  "NSSSSNBNWWWXXXXNNBXXNBBBNNYWYYYOO",
+  "NSSSSNBNWWWXXXXNNBXXNBBBNNYYNNYOO",
+  "NSSSSNBNWWXXXXXXXXXXNBBBNNYYNNNOO",
+  "NSSSSNBNWWXXXXXXXXXXNBBBNNYYNNNOO",
+  "NSSSSNBNWXXXNNNNNNNNBBBBNNYYYYYOO",
+  "NSSSSNBBNNNNBBBBBBBBBBBBNNYYYYOOO",
+  "NSSSSNBBBBBBBBBBBBBNNNNBNONYYOOON",
+  "NSSSSNBBBBBNNNNNNNNRRRRNNONYYOON.",
+  "NSSSSNBNNNNRRRRRRRRRRRRNNONYYYON.",
+  "NSSSSNNRRRRRRRRRRRRCCCCNNONYWYYON",
+  "NSSSSNNRRRRCCCCCCCCCCCCNNNYWWYYOO",
+  "NSSSSNNCCCCCCCCCCCCCCCCNNNYWYYYOO",
+  "NSSSSNNCCCCCCCCXXXXXXCCNNNYYNNNOO",
+  "NSSSSNNCCXXXXXXCCCCCCCCNNNYYNNNOO",
+  "NSSSSNNCCCCCCCCCCCCCCCCNNNYYNNYOO",
+  "NSSSSNNCCCCCCCCXXXXXXCCNNNYYYYOOO",
+  "NSSSSNNCCXXXXXXCCCCCCCCNNNNYYOOON",
+  "NSSSSNNCCCCCCCCCCCCCCCCNNN.NOOON.",
+  "NSSSSNNCCCCCCCCCCCCCNNNNNN..NNN..",
+  ".NSSSNNCCCCCCNNNNNNNNNNNN........",
+  "..NSSNBNNNNNNNNNNNNNNN...........",
+  "...NSNNNNNNNNNN..................",
+  "....NNNN........................."
  ]
 }

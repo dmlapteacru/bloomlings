@@ -2,7 +2,7 @@
  "code": "P1128",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Шмель с большим цветочным воротником",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Насекомые и маленькие существа",
@@ -12,66 +12,97 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 26,
- "h": 26,
- "N": 435,
- "colours": 5,
+ "w": 38,
+ "h": 35,
+ "N": 839,
+ "colours": 9,
  "volumes": {
-  "C": {
-   "cells": 124,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "W": {
+   "cells": 164,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 158,
+   "name": "Уголь",
+   "hex": "#1E181E"
   },
   "Y": {
-   "cells": 107,
+   "cells": 104,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
-  "D": {
-   "cells": 105,
-   "name": "Земля",
-   "hex": "#394D47"
-  },
   "P": {
-   "cells": 71,
+   "cells": 95,
    "name": "Лепесток",
    "hex": "#F96B91"
   },
-  "S": {
-   "cells": 28,
-   "name": "Небо",
-   "hex": "#ACF0FF"
+  "E": {
+   "cells": 92,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 74,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "K": {
+   "cells": 59,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "O": {
+   "cells": 49,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "N": {
+   "cells": 44,
+   "name": "Глубина",
+   "hex": "#085FA9"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "........DD.......D........",
-  "........DD......DDD.......",
-  "..CCCC...DD....DD....CCC..",
-  ".CCCCCC...D....D...CCCCCC.",
-  ".CCSSCCC..DDDDDD..CCCSSCC.",
-  "CCCSSCCCYYYDYYYYYCCCCSSCCC",
-  "CCCCSSCCYYYYYYYYYYCCSSCCCC",
-  "CCCCCSCCYYDYYYYYYYCCSCCCCC",
-  "CCCCCCCYYDDDYYYDDYYCCCCCC.",
-  ".CCSSCDYYDDDYYDDDYYDCSSCC.",
-  "..CCSPPYYDDYYYYDDYYPPSCCC.",
-  "...CPPPPYYYYDDYYYYPPPPCC..",
-  "...CPPPPPYYYYYYYPPPPPPP...",
-  "..CCCPPPPPPPPPPPPPPPPPCC..",
-  ".CCCSSPPPPPPPPPPPPPPSSCCC.",
-  ".CCSSDDPPPPPPPPPPPPDDSSCC.",
-  "..CCCDDYDDDPPPPDDDYDDCCCC.",
-  "..CCCDDYYDDDDDDDDYYDDCCC..",
-  "......DYYYYYDDYYYYYD......",
-  "......DDYYYYYYYYYYDD......",
-  ".......DDDDYYYYDDDD.......",
-  ".......DDDDDDDDDDDD.......",
-  "........YYYDDDDYYY........",
-  ".........YYYYYYYY.........",
-  "...........DDDD...........",
-  "............DD............"
+  "....JJJ.............JJJ...............",
+  "...JJJJJ...........JJJJJ..............",
+  "..NNJJJJJ.........JJJJJJ..............",
+  ".NWWWWJJJJ.......JJJ.JJ...............",
+  "NWWWWWWWJJ.EEEEEEJJ...................",
+  "NWWWWWWWWEEYYYYYYEE............NNNN...",
+  "NWWWWWWWEYYYYYYYYYOE.........NNWWWWN..",
+  "NWWWWWWEYWWWWYYYYYYOE.......NWWWWWWWN.",
+  "NWWWWWWEWJJJWYYYJJJOE......NWWWWWWWWWN",
+  ".NWWWWEYJWWJJYYJWWJJOERRRRRWWWWWWWWWWN",
+  "..NRRWEYJWWJJYYJWWJJOEKKKPPRWWWWWWWWN.",
+  "..RPPREYJJJJJYYJJJJJOEKKKPPRWWWWWWWWN.",
+  ".RKKKKEYJJJWJYYJJJWJOERRRPPRWWWWWWWWN.",
+  ".RKKKKEYYJJJYYYYJJJOOEKPPRRWWWWWWWWN..",
+  ".RPRRRRPPYYYEYYEYYOPPKKKKPPRWWWWWWN...",
+  "..RPKKPPPYYYYEEYOOOPPRKKKKPPRWWWNN....",
+  ".RKKKKPPEOOOOOOOOOOEKPRPPPPPRNNNNN....",
+  ".RKKKKPRKEEOOOOOOEEKKKPRPPPRWWWWWWN...",
+  ".RPPPPRKKKPEEEEEERPKKKPPRRROEWWWWWWN..",
+  ".RPPPRPKKKPRPKKKPPRPKKPPRYYOEWWWWWWWN.",
+  "..RRRRPKKPPRPKKKPPRPPPPPRYYOJEWWWWWWN.",
+  ".....RPPPPPRPKKPPPRRPPPPRYJJJEWWWWWN..",
+  ".....RPPPPRERPPPPRYYRRRRJJJJJEWWWWN...",
+  ".......RRR.ERPPPPRYYYYJJJJJJJENNNN....",
+  "...........EYRPPRYJJJJJJJJJOOE........",
+  "...........EJJREEEEJJJJJJYYOOE........",
+  "...........EJEEEEJJJJJYYYYYOOE........",
+  "............EJJJJJYYYYYYYYYJJE........",
+  "............EYYYYYYYYYYYYJJJJE........",
+  ".............EYYYYYYYYJJJJJJE.........",
+  "..............EJJJEEEJJJJJJJE.........",
+  "...............EEEEEJJJJJOOE..........",
+  "................EJJJJJOOOOE...........",
+  ".................EEOOOOOEE............",
+  "...................EEEEE.............."
  ]
 }

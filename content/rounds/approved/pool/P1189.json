@@ -1,0 +1,111 @@
+{
+ "code": "P1189",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Мышонок с огромным сыром",
+ "theme": "heroes-2026-12-25",
+ "family": "Домашние животные",
+ "direction": "Перевёрнутый масштаб",
+ "subject": "сиреневый мышонок с большими розовыми ушами обнимает кусок сыра больше себя",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 40,
+ "N": 1141,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 299,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "H": {
+   "cells": 175,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "Y": {
+   "cells": 137,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "K": {
+   "cells": 128,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "C": {
+   "cells": 126,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "P": {
+   "cells": 97,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "O": {
+   "cells": 91,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "V": {
+   "cells": 62,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "J": {
+   "cells": 26,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  ".................EE....................",
+  "................ECCEE..................",
+  "...............ECCCCCE.................",
+  "..............ECCCCCCCEE...............",
+  ".............ECCCCEEEECCE..............",
+  "............ECCCCEEOOOOCCEE............",
+  "...........ECCCCCCOOOOCCCCCEE..........",
+  "..........ECCCCCCCCCCCCCCCCCCE.........",
+  "....EEEEE.EYYYYYCEEEEECCCCCCCCE........",
+  "...EHHHHHEEYYYYYEHHHHHECCCCCCCCEE......",
+  "..EHHHHHHHEYYYYEHHHHHHHEYYCCCCCCCE.....",
+  ".EHHHPPPHHHEYYEHHHPPPHHHEYYYYYYCCCE....",
+  "EHHHPPKKKHHVEEHHHPPKKKHHVEYYYYYYOOOE...",
+  "EHHPPKKKKKVVEEHHPPKKKKKVVEYYYYYYOOOE...",
+  "EHHPKKKKKKVVEEHHPKKKKKKVVEYYYYYYOOEE...",
+  "EHHPKKKKKKVVEEHHPKKKKKKVVEYYYYYYOE.....",
+  "EHHHKKKKEEEEHHEEEEKKKKVVVEYYYYYYOE.....",
+  ".EHHHKKEHKKKHHHHHHEKKVVVEYYEEEEYOOEE...",
+  "..EHVVEHKKHHHHHHHHHEVVVEYYEEEEOYOOOE...",
+  "...EVEHHJJHHHHHJJHHHEVEYYYEEOOOYOOOE...",
+  "....EHHJCCJHHHJCCJHHVEYYYYEEOOOYOOOE...",
+  "....EHHJCJJHHHJCJJHVVEYYYYEOOOOYOOOE...",
+  "....EHHJJJJHHHJJJJHVVEYYYYYOOOOYOOOE...",
+  "....EHHHJJHCCPPJJHVVVEYYYYYYYYYYOOOE...",
+  "....EPPHHHCCCPPCCVPPVEEEEYYYYYYYEEEE...",
+  "....EPPHHCCECCCCECPPVEKKPEYYYYYEKKKKE..",
+  ".....EHHHCCCEEEECCVVEKKKPEYYYYYEKPPKPE.",
+  "......EHHHCCCCCCCVVEEKKPPEYYEEEYEEEKPE.",
+  ".....EHEVVVVVVVVVVEEHEPPEEYEEEOYOOEKKPE",
+  "....EHHHEEEEEEEEEEHHHHEEEYYEEOOYOOEKKPE",
+  "...EHHHHHCCCEHHHHHHHHVEYYYYEOOOYOOEKKPE",
+  "...EHHHHCCCEHHHHHHHVVEEYYYYYOOOYOOEKPPE",
+  "..EEEHHHCCCEHHHHHVVVEYYYYYYYYYYYEEKKPE.",
+  "..EKKEHHHCCCEVVVVEEEOOOOOOOOOOOEKKKPE..",
+  ".EKKPEEEEHHEEEEEEOOOOOOOOOOEEEEKKKPE...",
+  "EKKPEPKPPEEPKPPEEEEEEEEEEEEKKKKKPPE....",
+  "EKKEKKKKPEKKKKPPEKKKKKKKKKKKKKPPEE.....",
+  ".EPEPPPPPEPPPPPPEKKKKKKPPPPPPPEE.......",
+  "..EEEPPPPEEPPPPEPPPPPPPEEEEEEE.........",
+  "....EEEEEEEEEEEEEEEEEEE................"
+ ]
+}

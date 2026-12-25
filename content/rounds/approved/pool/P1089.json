@@ -2,7 +2,7 @@
  "code": "P1089",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Красная варежка со снежинкой",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Одежда и аксессуары",
@@ -12,64 +12,96 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 28,
- "h": 29,
- "N": 498,
- "colours": 4,
+ "w": 34,
+ "h": 39,
+ "N": 814,
+ "colours": 8,
  "volumes": {
   "R": {
-   "cells": 290,
+   "cells": 310,
    "name": "Ягода",
    "hex": "#D1283C"
   },
+  "E": {
+   "cells": 114,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
   "C": {
-   "cells": 111,
+   "cells": 97,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
-  "B": {
+  "Z": {
    "cells": 84,
-   "name": "Вода",
-   "hex": "#00AAD2"
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "W": {
+   "cells": 61,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 53,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   },
   "A": {
-   "cells": 13,
+   "cells": 52,
    "name": "Янтарь",
    "hex": "#A15B0F"
+  },
+  "S": {
+   "cells": 43,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "..............RRRR..........",
-  "...........RRRRRRRRRR.......",
-  "..........RRRRRRRRRRRR......",
-  ".........RRRRRRRRRRRRR......",
-  "........RRRRRRRBBRRRRRR.....",
-  ".......RRRRRRRBBBBRRRRR.....",
-  ".......RRBRBRRRBBRRRRRRR....",
-  "......RRRBBBRBBBRRRRRRRR....",
-  ".....RRRRRBBRRBBBRBBBRRR....",
-  ".....RRRRBBBBRBBRRBBBRRR....",
-  ".....RRRRRRRBBBBBBBBBRR.....",
-  "....RRRRBBRRBBBBRRRRRRRRRRR.",
-  "....RRRRRBBBBBBBBRBRRRRRRRRR",
-  "....RRRBBBBRRBBRBBBRRRRRRRRR",
-  "....RRRRRRBRRBBRRBBBRRRRRRRR",
-  "...RRRRRRRRBBBBRRBRBRRRRRRR.",
-  "...RRRRRRRRRBBBBRRRRRRRRRRR.",
-  "..CCCRRRRRRRBBRRRRRRRRRRRR..",
-  ".CCCCCCCRRRRRRRRRRRRRRRRR...",
-  ".CCCCCCCCCRRRRRRRRRRRRR.....",
-  ".CCCCCCCCCCCRRRRRRRRRR......",
-  "CCCCCCCCCCCCCCRRRRR.........",
-  "CCCCCCCCCCCCCCCRRR..........",
-  ".CCCCCCCCCCCCCCCR...........",
-  "..AAACCCCCCCCCCCC...........",
-  "....AAACCCCCCCCCC...........",
-  ".....AAAACCCCCCC............",
-  "........AAACCCCC............",
-  "...........CCC.............."
+  "...............EEEE...............",
+  ".............EEPPRREE.............",
+  "...........EEPPPPRRRRE............",
+  "..........EPPPPPPRRRRREE..........",
+  ".........EPPPPPRRRRRRRRE..........",
+  ".........EPPPPRRRRRRRRRREE........",
+  "........EPPPPPRRWRRRRRRREE........",
+  "........EPPPPWWRWRWWRRRREEE.......",
+  ".......EPPPPRRWWWWWRRRRRREE.......",
+  ".......EPPPRRRRWWWRRRRRRREE.......",
+  ".......EPWWRWRRRWRRRWRSSREE.......",
+  "......ERRRWWWRRWWWRRWSSRREE.......",
+  "......ERRWWWWWRWWWRWSSSSREE.......",
+  "......ERRRRRRWWWWWWSRRRRREEEEEEE..",
+  "......ERRRRRRRWWWWSRRRRRREERRRRRE.",
+  ".....ERRRRRRRWWWWSSSRRRREERRPPPPRE",
+  ".....ERRRWWWWWRWSSRSSSSRERPPPPPRRE",
+  ".....ERRRRWWWRRSSSRRSSSRRPPPPRRRRE",
+  ".....ERRRWWRWRRRSRRRSRSSRPPRRRRRRE",
+  ".....ERRRRRRRRRSSSRRRRRRRRRRRRRREE",
+  ".....ERRRRRRRRSSSSSRRRRRRRRRRRREE.",
+  "...AAERRRRRRRSSRSRSSRRRRRRRRRREE..",
+  "..ACCAERRRRRRRRRSRRRRRRRRRRRREE...",
+  "..ACZCERRRRRRRRRRRRRRRRRRRREE.....",
+  ".ACCZCCERRRRRRRRRRRRRRRRREEE......",
+  ".ACZCCZCERRRRRRRRRRRRREEEEE.......",
+  "ACCZCCZCCEEERRRRRRREEEEEE.........",
+  "ACCZCCZCCCZCEEEEEEEEEEE...........",
+  "ACZCCZCCCZCCCZCEEEEEAA............",
+  "ACZCCZCCCZCCCZCCCZZAZZA...........",
+  "AZZCCZCCCZCCCZCCCZZAZZA...........",
+  "AZCCZCCCZCCCZCCCZZAZZAA...........",
+  ".AZCZCCCZCCCZCCCZZAZZA............",
+  ".AAZZCCCZCCCZCCCZZAZZA............",
+  "...AAZZZZCCCZCCCZZAZZA............",
+  ".....AAAZZZZZCCZZAZZA.............",
+  "........AAAZZZZZZAZZA.............",
+  "...........AAAAZZZZA..............",
+  "...............AAAA..............."
  ]
 }

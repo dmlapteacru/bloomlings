@@ -2,7 +2,7 @@
  "code": "P1149",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Сложенный веер с кисточкой",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Одежда и аксессуары",
@@ -12,66 +12,97 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 30,
- "h": 26,
- "N": 484,
- "colours": 5,
+ "w": 39,
+ "h": 35,
+ "N": 637,
+ "colours": 9,
  "volumes": {
+  "E": {
+   "cells": 169,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
   "C": {
-   "cells": 232,
+   "cells": 108,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
-  "R": {
-   "cells": 97,
-   "name": "Ягода",
-   "hex": "#D1283C"
-  },
   "A": {
-   "cells": 55,
+   "cells": 97,
    "name": "Янтарь",
    "hex": "#A15B0F"
   },
+  "R": {
+   "cells": 73,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Z": {
+   "cells": 56,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
   "V": {
-   "cells": 51,
+   "cells": 43,
    "name": "Слива",
    "hex": "#6C489B"
   },
-  "E": {
-   "cells": 49,
-   "name": "Кора",
-   "hex": "#5E3019"
+  "P": {
+   "cells": 33,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "H": {
+   "cells": 33,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "Y": {
+   "cells": 25,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".............AAAC.............",
-  "..........CCCCCCCCAAA.........",
-  "........CCCCCCCCCCCCCC........",
-  "......CCCCCCCCCRCCCCCCCC......",
-  ".....CCCCCCCCCRRRCCCCCCCCC....",
-  "...AACCCCCCCCRRRRCCCCCCCCCC...",
-  "...ACCCCCCCCRRRRRCCCCCCCCCC...",
-  "..CCCCCCCCCRRRRRRRCCCCCCCCCC..",
-  ".CCCRRCCCCCCRRRRRRCCCCCRRRCCC.",
-  ".CCCRRRRRCCCRRRRRRCCCRRRRRCCC.",
-  "ACCCRRRRRCCCCRRRRCCCRRRRRRCCCA",
-  "ACCCRRRRRRCCCCRRCCCCRRRRRRCCCA",
-  "ACCCRRRRRRCCCCCCCCCCRRRRRRCCCA",
-  "AACCCRRRRRCCCEAAECCCRRRRCCCCAA",
-  "..CCCCCCCCCEAEAAEAECCCCCCCCC..",
-  "....CCCCCCEEAEAAEAEECCCCVV....",
-  "......CCCCEEAEAAAAEAACCVVV....",
-  "........EEEEAAAEEEAAAA..VVV...",
-  ".........EEEEEEEEEEE....VVV...",
-  "...........EEEEEEE......VVVV..",
-  ".............EEEE.......VVVVV.",
-  "............AAAAAA.....VVVVVV.",
-  "............AAAAAA....VVVVVVV.",
-  ".............EEEE....VVVVVVVV.",
-  "......................VVVVVV..",
-  ".......................VVVV..."
+  "...................EEE.................",
+  ".............EEEE.ECCZE.EEEE...........",
+  "............ECCZZECCCZZECCCZE..........",
+  "............ECRRRZCCCZZCCRRZZE.........",
+  "........EEEECRPPRRCCCZZCRPPRZEEEE..EEE.",
+  ".......ECZZZCRPPRRRCCZZRPPRRRCCCCEEAAAE",
+  ".......ECCZZZRPPRRRCCZZRPPRRRCCCCEAAAE.",
+  "......ECCCCZZRPPRRRCCZZRPPRRRCCCEAAAE..",
+  "....EEECCCCZZZRPPRRCCZCRPPRRCCCEAAAE...",
+  "...EZZRRRCCCZZRPPRRCCZCRPPRCCCEAAAE....",
+  "...ECZRPPRRCCZZRPPRCCZCRPRCCCEAAAE.....",
+  ".EEECRPPRRRCCCZCRRZCCZCRRCCCEAAAE......",
+  "EAAEEEPPRRRRCCZZCCZCCZCCZCCEAAAE.......",
+  "EAAAAAEERRRRZCCZZCEAAEEZCCEAAAE........",
+  ".EEAAAAAEEERRZCCEEEAAEAAEEAAAE.........",
+  "...EEEAAAAAEEZZAAEEAAEAAEAAEE..........",
+  "......EEAAAAAEEEAAEAAEAEAAE............",
+  "........EEEAAAAAEAAEEEAAAE.............",
+  "...........EEAAAAAEYYYEAE.VVV..........",
+  ".............EEAAEYCCYYEVVVVEEE........",
+  "...............EEEYCYYYVVV.EYYYE.......",
+  ".................EYYYYAV..EYCCYYE......",
+  "..................EYAAE...EYCYYAE......",
+  "...................EEE.....EYAAE.......",
+  "..........................EHEEEHE......",
+  "..........................EHHHVHE......",
+  "..........................EHVHVHVE.....",
+  ".........................EVHVHVHVE.....",
+  ".........................EVHVHVHHE.....",
+  ".........................EHHVHVVHE.....",
+  ".........................EHHVHVVHVE....",
+  "........................EVHVVHVVHVE....",
+  "........................EVHVVHVVHVE....",
+  ".........................EHVEHVEHE.....",
+  "..........................EE.EE.E......"
  ]
 }

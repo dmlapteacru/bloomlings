@@ -2,7 +2,7 @@
  "code": "P1116",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Красный подъёмник с платформой",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Наземный транспорт",
@@ -12,81 +12,103 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 30,
- "h": 29,
- "N": 613,
- "colours": 7,
+ "w": 36,
+ "h": 42,
+ "N": 1070,
+ "colours": 9,
  "volumes": {
-  "R": {
-   "cells": 169,
-   "name": "Ягода",
-   "hex": "#D1283C"
+  "E": {
+   "cells": 199,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "D": {
-   "cells": 145,
+   "cells": 169,
    "name": "Земля",
    "hex": "#394D47"
   },
-  "Y": {
-   "cells": 137,
-   "name": "Солнце",
-   "hex": "#EDBC29"
-  },
   "B": {
-   "cells": 80,
+   "cells": 142,
    "name": "Вода",
    "hex": "#00AAD2"
   },
   "N": {
-   "cells": 58,
+   "cells": 135,
    "name": "Глубина",
    "hex": "#085FA9"
   },
-  "C": {
-   "cells": 21,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "R": {
+   "cells": 125,
+   "name": "Ягода",
+   "hex": "#D1283C"
   },
   "O": {
-   "cells": 3,
+   "cells": 89,
    "name": "Тыква",
    "hex": "#FC7F00"
+  },
+  "S": {
+   "cells": 87,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Y": {
+   "cells": 74,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "X": {
+   "cells": 50,
+   "name": "Туман",
+   "hex": "#8D8D93"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...BBNNNNBBBNNNNBNNNBBBBNNNN..",
-  "..NBBBBBBBBBBBBBBBBBBBBBBBBNN.",
-  "..NBBBBBBBBBBBBBBBBBBBBBBBNNN.",
-  "..NBBBBBBBBBBBBBBBBBBBBBBBNNN.",
-  "..NNNNNNNNNNNNNNNNNNNNNNNNNN..",
-  "....NNYYYYNN......YYYYYYNN....",
-  "......YYYYYYYY..YYYYYYYY......",
-  "........YYYYYYYYYYYYYY........",
-  "..........YYYYYDYYYY..........",
-  "..........CYYYDDYYYC..........",
-  ".........YYYYYYYYYYYY.........",
-  ".......YYYYYYY..YYYYYYY.......",
-  "......YYYYYYY.....YYYYYY......",
-  "......YDDYYY......YYYDDY......",
-  "......OOOYYYYY..YYYYYYYY......",
-  "..RRRRR.RRYYYYYYYYYYYY........",
-  ".RRRRRRRRRYYYYYDYYYRRRRRRRR...",
-  ".RRRRRRRRRRRRYDDYRRRRRRRRRRR..",
-  ".RRRRRRRRRRRRRRRRRRRRRRRRRRRR.",
-  "RRRRRDDDRRRRRRRRRRRRRRDDDDRRR.",
-  "RRRDDDDDDDRRRRRRRRRRDDDDDDDRRR",
-  "RRDDDDDDDDRRRRRRRRRRDDDDDDDDRR",
-  "RRDDDDCDDDDRRRRRRRRDDDDCDDDDRR",
-  "RRDDDCCCDDDRRRRRRRRDDDCCCDDDDR",
-  "RRDDDCCCDDDRRRRRRRRDDDCCCCDDDR",
-  ".DDDDCCDDDDRRRRRRRRDDDDCCDDDD.",
-  "..DDDDDDDDD........DDDDDDDDD..",
-  "...DDDDDDD..........DDDDDDD...",
-  "....DDDDD.............DDDD...."
+  "........NN..........................",
+  "......NNSSNNNNNNN...................",
+  "....NNSSSSSSSSSSSNNNNNNNN...........",
+  "...NSSSBBBBBBBBBBSSSSSSSSNNNNNNN....",
+  ".NNSSBBBBBBBBBBBBBBBBBBBSSSSSSSSNNN.",
+  "NBSSSSSSSSBBBBBBBBBBBBBBBBBBBBBSSSNN",
+  "NBBBBBBBBBSSSSSSSSBBBBBBBBBBBSSSNNNN",
+  "NBBBBBBBBBBBBBBBBSSSSSSSSBBBSSNNNNNN",
+  "NNBBBBBBBBBBBBBBBBBBBBBBBSSSNNNNNNNN",
+  ".NNNNNNNNNBBBBBBBBBBBBBBBBBNNNNNNNN.",
+  "..NNNNNNNNNNNNNNNBBBBBBBBBBNNNNNNN..",
+  ".........NNNNNNNNNNNNNNNNBBNNNNN....",
+  "...........EEEYDDNNNNNNNNNNNNN......",
+  "..........EEYYYYDDDYOOOEENNN........",
+  ".......EEEYYYYYYDDOOEEE.............",
+  "......EYYYYYYYOOOEEEOOOEE...........",
+  "......EYYYYOOOEEEEEOOOOOOEE.........",
+  "......EOOOOEEEE....EOOOEEEYE........",
+  ".......EEEEOOOOE....EEEYYYYYE.......",
+  "........EEOOOOOOEEEEYYYYYYYOE.......",
+  "..........EOOOEEEYYYYYYYOOOE........",
+  "...........EEEYYDDDYYOOOEEE.........",
+  "........EEEYYYYYDDDOOEEE............",
+  "....EEEEYYYYYYYOODEEEOOEE...........",
+  "...ERREYYYYYOOOEEEOOOOOOOE..........",
+  ".EERRREOOOOOEEEEEEEEOOOOOOEEEEE.....",
+  "ERRRRRRRRREERRRRRREEEOOOOOOOERREE...",
+  "ERRRRRRRRRRRRRRRRRRRREEOOOOOERRREE..",
+  "ERRRRRRRRRRRRRRRRRRRRRRRREEERREEEE..",
+  "ERREEEEEEERRRRRRRRRRRRRRRRRREEEEEE..",
+  "EREEEEEDDDDDRRRRRRRRRRRRRRREEEYYEE..",
+  "EREEXXXXXDDDDRRRRREEEEEEERREYYYYEED.",
+  "EEEXXDDDDDDDDDRRREEEEEDDDDDEYYYYEEDD",
+  "EEXXDSSSDDDDDDRRREEXXXXXDDDDOOOEEEDD",
+  ".EXDSSSXXDDDDDRREEXXDDDDDDDDDEEEEEDD",
+  "..XDSSXXXDDDDDRREXXDSSSDDDDDDEEEEDDD",
+  "..XDSXXXXDDDDDEEEXDSSSXXDDDDDEEEDDDD",
+  "..XDDXXXDDDDD....XDSSXXXDDDDDDDDDDD.",
+  "...DDDDDDDDD.....XDSXXXXDDDD..DDDD..",
+  "....DDDDDD.......XDDXXXDDDDD...DD...",
+  "..................DDDDDDDDD.........",
+  "...................DDDDDD..........."
  ]
 }

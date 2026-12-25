@@ -2,7 +2,7 @@
  "code": "P1145",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Игральный кубик на двух фишках",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Игрушки и настольные игры",
@@ -12,71 +12,101 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
-  "10–24",
-  "25–60",
   "61+"
  ],
- "w": 25,
- "h": 28,
- "N": 560,
- "colours": 5,
+ "w": 41,
+ "h": 41,
+ "N": 1250,
+ "colours": 9,
  "volumes": {
+  "W": {
+   "cells": 248,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 231,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "P": {
+   "cells": 162,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 155,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Z": {
+   "cells": 128,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "X": {
+   "cells": 93,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "B": {
+   "cells": 88,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
   "C": {
-   "cells": 242,
+   "cells": 83,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
   "N": {
-   "cells": 91,
+   "cells": 62,
    "name": "Глубина",
    "hex": "#085FA9"
-  },
-  "R": {
-   "cells": 83,
-   "name": "Ягода",
-   "hex": "#D1283C"
-  },
-  "O": {
-   "cells": 79,
-   "name": "Тыква",
-   "hex": "#FC7F00"
-  },
-  "D": {
-   "cells": 65,
-   "name": "Земля",
-   "hex": "#394D47"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...........CCCCC.........",
-  ".........CCCCDDCCC.......",
-  ".......CCCCCDDDDCCCC.....",
-  ".....CCCCCCCDDDCCCCCC....",
-  "....CCCDDDCCCCCCCCCCCC...",
-  "...CCCDDDDCCCCCCCCCCCC...",
-  "..CCCCCDDDCCDDCCCCCCOO...",
-  "..CCCCCCCCCDDDDCCCCOOO...",
-  "..CCCCCCCCCDDDCCCOOOOO...",
-  "..CCDDCCCCCCCCCCOOODDO...",
-  "..CCDDCCCCCCCCOOOOODDO...",
-  "..CCDDCCCCCCCOOOOOODOO...",
-  "..CCCCCCCCCCCOODDOOOOO...",
-  "..CCCCDDCCCCCOODDOOOOO...",
-  "..CCCCDDDCCCCOOOOOODDOR..",
-  ".RRCCCCDCCCCCOOOOOODDORR.",
-  "RRRCCCCCCDDCCOODDOOOOORRR",
-  "RCCRRCCCCDDDCOODDOOORRCCR",
-  "RCCRRRRCCDDCCOODOOORRRCCR",
-  "RCRRRRRRRCCCCOOOORRRRRRCR",
-  ".RRRRRCCCRRCCOORRCCRRRRRN",
-  "NNRRRRCCCRRRRRRRCCCCRRRNN",
-  "NNNNNRCCCRRRRRRRCCCNNNNNN",
-  "NNNNNCNNNNRRRRRRNNNNNNNNN",
-  "NNNNCCCCNNNNNNNNCCCNNNNNN",
-  ".NNNCCCCNNNNNNNNCCCCNNN..",
-  "...NNCCNNNNNNNNNCCCNNN...",
-  "........NNNNNNNNNNN......"
+  "................EEEEE....................",
+  "..............EEWWWWWEEE.................",
+  ".............EWWWWWWWWWWEEE..............",
+  "...........EEWWWWWWWWWWWWWWEE............",
+  "..........EWWWWWWEEEEWWWWWWWWE...........",
+  ".........EWWWWWWEEEEEEWWWWWWWZE..........",
+  "........EZWWWWWWWEEEEWWWWWWZZZE..........",
+  "........EZCCCWWWWWWWWWWWWZZZEZE..........",
+  "........EZEECCCCWWWWWWWWZZZEEZE..........",
+  "........EZEEECCCCCCWWWZZZZZEEZE..........",
+  "........EZEEECCCCEECCZZZZZZEZZE..........",
+  "........EZCEECCCCEEECZZZZZZZZZE..........",
+  "........EZCCCCCCCEEECWZZZZEZZZE..........",
+  ".......EEZCCCEECCCEECWZZZEEZZZEEE........",
+  ".....EEWEZCCCEEECCCCCWZZZEEZZZEWWEE......",
+  "...EEWWWEZCCCEEECCCCCWZZZEZZZZEWWWWEE....",
+  "..EPPPPREZEECCEECCCCCWZZZZZZZZERRPPPPE...",
+  ".EPPPPRPEZEEECCCCCCCCWZZZZZZZZEPPRPPPPE..",
+  ".EPPPRPPEZEEECCCCEECCWZEZZZZZZERPPRPPPE..",
+  "EWWWRPPPEZZEEZCCCEEECWEEZZZZEERRRRRRWWWE.",
+  "EWWWRPPPPEEZZZZZZEEECWEEZZZERRRRRRPRWWWE.",
+  "EWWWRPPPPPPEEEZZZZEECZEZZEERRRRRPPPRWWWE.",
+  "ERPPPRPPPPPPPPEEEZZZZZZEERRPPPPPPPRPPPXE.",
+  "ERPPPPRPPPPPPPPPPEEEZZEPPPPPPPPPPRPPPPXE.",
+  "ERRPPPPRRPPPPPPPPPPPEEPPPPPPPPPRRPPPPEXE.",
+  "ERRRWWWWWRRRPPPPPPPPPPPPPPPRRRWWWWWRREXEN",
+  "ERRRWXXWWWWPPRRRRRRRRRRRRRRPPWWWWXXRREXEN",
+  ".ERRWWWXXPPPPPPPPWWWWWWPPPPPPPWXXXXRREEBN",
+  ".ERRWWWWWRRRRRPPWWWWWWWPPPRRRRXXXXXRREEXN",
+  ".NERWWWWWRRRRRRRXXXXXXXRRRRRRRXXXXXRREWXN",
+  ".NBEEWWWWRRRRRRRWWWWWWWRRRRRRRXXXXXEEWXXN",
+  ".NBWEEEWWRRRRRRRWWWWWWWRRRRRRRXXXEEBNXXXN",
+  ".NBWWBBEERRRRRRRWWWWWWWRRRRRRRXEEBBNNXXXN",
+  "..NWWBBBBEEEEERRXXXXXXXRRREEEEEWBBBNNXXN.",
+  "..NWWBBBBBBXXXEEEEEEEEEEEEWXXXXXBBBNNXXN.",
+  "...NWBBBBBBWWWWXXBBBBBBBBXXWWXXXBBBNNXN..",
+  "....NNBBBBBWWWWWWBBBBBBBBWWWWXXXBBBNNN...",
+  "......NNBBBWWWWWWBBBBBBBBWWWWXXXBBNN.....",
+  "........NNBWWWWWWBBBBBBBBWWXXXXXNN.......",
+  "..........NNNNNXXBBBBBBBBXXNNNNN.........",
+  "...............NNNNNNNNNNNN.............."
  ]
 }

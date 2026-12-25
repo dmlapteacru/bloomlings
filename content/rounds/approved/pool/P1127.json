@@ -2,7 +2,7 @@
  "code": "P1127",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Алый гибискус с крупной серединой",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Цветы и букеты",
@@ -12,72 +12,99 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 31,
- "h": 30,
- "N": 682,
- "colours": 5,
+ "w": 40,
+ "h": 38,
+ "N": 1195,
+ "colours": 9,
  "volumes": {
   "R": {
-   "cells": 544,
+   "cells": 518,
    "name": "Ягода",
    "hex": "#D1283C"
   },
-  "G": {
-   "cells": 65,
-   "name": "Лист",
-   "hex": "#5AB64C"
-  },
-  "M": {
-   "cells": 32,
-   "name": "Мох",
-   "hex": "#2B793D"
-  },
   "E": {
-   "cells": 22,
+   "cells": 249,
    "name": "Кора",
    "hex": "#5E3019"
   },
+  "P": {
+   "cells": 207,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "M": {
+   "cells": 72,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "G": {
+   "cells": 47,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
   "Y": {
-   "cells": 19,
+   "cells": 43,
    "name": "Солнце",
    "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 23,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "L": {
+   "cells": 22,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "C": {
+   "cells": 14,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".................RRR...........",
-  "...............RRRRRRR.........",
-  ".........RR...RRRRRRRRR........",
-  "......RRRRRR..RRRRRRRRR........",
-  "....RRRRRRRRRRRRRRRRRRRR.......",
-  "...RRRRRRRRRRRRRRRRRRRRR.......",
-  "..RRRRRRRRRRRRRRRYYRRRRR.......",
-  "..RRRRRRRRRRRRRRYYRRRRRRRRRR...",
-  ".RRRRRRRRRRRRRRRYYYRRRRRRRRRR..",
-  ".RRRRRRRRRRRRRRRYYRRRRRRRRRRRR.",
-  "..RRRRRRRRRRRRRRYYYRRRRRRRRRRR.",
-  "..RRRRRRRRRRRRRRYRRRRRRRRRRRRRR",
-  "...RRRRRRRRRREEYYRRRRRRRRRRRRRR",
-  "...RRRRRRRRREEEYERERRRRRRRRRRRR",
-  "..RRRRRRRRRREEYYEEERRRRRRRRRRR.",
-  ".RRRRRRRRRRREEYEEERRRRRRRRRRRR.",
-  ".RRRRRRRRRRRREEEERRRRRRRRRRRR..",
-  "RRRRRRRRRRRRRERRRRRRRRRRRRRR...",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRMM....",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRMMM...",
-  ".RRRRRRRRRRRRRRRRRRRRRRRRRGGG..",
-  "..RRRRRRRRRRRRRRRRRRRRRRRRGGG..",
-  "..RRRRRRRRMRRRRRRRRRRRRRRMGGGG.",
-  ".GGGMMMRMMMMRRRRRRRRRRRRRMGGGG.",
-  ".GGGGMGGMMMMRRRRRRRRRRRRRMGGGG.",
-  ".GGGGGGGGGM..RRRRRRRRRRRMGGGGG.",
-  ".GGGGGGGGG....RRRRRRRRR.MMMGGG.",
-  ".GGGGGGGG.......RRRRRR.....MMM.",
-  ".GGGMMM...........RRR..........",
-  ".G............................."
+  "..................EE..EEE...............",
+  ".................EPPEEPPPE..............",
+  "............EEEEEPPPPPPPPPE.............",
+  "...........EPPPPPPPPPPPPRRRE............",
+  "..........EPPPPPPPPRRRRREEEEE...........",
+  "..........EPPPPPPRRRRRRECYYOEEEE........",
+  ".......EEEPPPRPPPRRRRRREYYOOEPPPEE......",
+  ".....EEPPPEPPRRPPRRRRREECYYCYEPPPPE.....",
+  "....EPPPPPEPPRRPPRRRRRECYYOYYOEPPRE.....",
+  "...EPPPPPREPPRRPRRRRRREYYOOYOOEPPRE.....",
+  "...EPPPPPRREPRRPRRRRREECYYCYEPPPRRRE....",
+  "...EPPRPPPRRERRRRRRRRECYYOYYOEPPRRRRE...",
+  "...EPPRRPPPPRERRRERRREYYOOYOOEPRRRRRRE..",
+  "..EPPPRRRRRPPRERRRERREECYYOEERRRRRRRRE..",
+  ".EPPPPRRRRRRRRRERREREECYYYOEERRRRRRRRE..",
+  ".EPPPRRRRRRRREEREREREECYYYOERRRRRRRRRE..",
+  "..EPRRRRRRRRRRREEREEECYYYOERRRRRRRRRRRE.",
+  "..EPRRRRRRRRRRRRREEEECYYYOERRRRRRRRRRRE.",
+  "..EPPRRRRRRRRRRRRREEECYYOERRRRRRRRRRRRE.",
+  "..EPPRRRRRRRRRRREEEEECYYOEEERRRRRRRRRRE.",
+  ".EPPPRRRRRRRREEEEEEEEEYOEEEEEEEERRRRRRE.",
+  ".EPPPRRRRRRRREEEEEEEEEEEERRRPPPPEERRRE..",
+  "..EPRRRRRRRREERRERREEEERERRRPPPPPPEEE...",
+  "...ERRRRRREEPPRRERRRRERRRERRRRRPPPPE....",
+  "....EEEEEEPPPRRERRRRRERRRRERRRRRRPPRE...",
+  "....EPPPPPPPRRRERRRRREPRRRRERRRRRRRRE...",
+  "....EPPPPPRRPPRERRRRREPRRRRREPPRRRRRE...",
+  "...MEPPPPRRPPRRERRRRREPPRRRREPPPRRRRE...",
+  "..MLEPPPRRPPPRERRRRRREPPRRRRREPPRRREGM..",
+  ".MLLEPPPRRPPRRRRRRRRREPPRRRRRRPPREEGGGM.",
+  ".MLLLEPRRPPRRRRRRRRRREPRRRRRRRRPREGGGGM.",
+  "MLLLLEPRRPRRRRRRRRRRREPRRRRRRRRREGGGGGGM",
+  "MLLLLLEEERRRRRRRRRRRRERRRRRRRRRREMGGGGGM",
+  "MLLLLMGGGERRRRRRRRRRRERRRRRRRREEMMMGGGGM",
+  "MLLMMGGGGGEEEERRRRRREERRRRRRREMMMMMMMGGM",
+  "MLMMGGGGGGM...ERRRRE..ERRRRREMMMMMMMMMGM",
+  "MMMGGGGGGGM....EEEE....EEEEE.MMMMMMMMMMM",
+  "..MMMMMMM......................MMMMMMM.."
  ]
 }

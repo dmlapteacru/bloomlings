@@ -2,7 +2,7 @@
  "code": "P1137",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Лист кувшинки с розовым бутоном",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Цветы и букеты",
@@ -12,78 +12,103 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 31,
- "h": 31,
- "N": 674,
- "colours": 6,
+ "w": 39,
+ "h": 42,
+ "N": 1161,
+ "colours": 9,
  "volumes": {
   "G": {
-   "cells": 412,
+   "cells": 421,
    "name": "Лист",
    "hex": "#5AB64C"
   },
   "M": {
-   "cells": 79,
+   "cells": 296,
    "name": "Мох",
    "hex": "#2B793D"
   },
-  "P": {
-   "cells": 71,
-   "name": "Лепесток",
-   "hex": "#F96B91"
-  },
   "D": {
-   "cells": 49,
+   "cells": 149,
    "name": "Земля",
    "hex": "#394D47"
   },
+  "P": {
+   "cells": 99,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 64,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "L": {
+   "cells": 50,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
   "K": {
-   "cells": 35,
+   "cells": 46,
    "name": "Румянец",
    "hex": "#FFC3E0"
   },
-  "L": {
+  "C": {
    "cells": 28,
-   "name": "Лайм",
-   "hex": "#C3EF2F"
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".......................K.......",
-  "...................PP.KKK......",
-  "..................PPPKKKKK.....",
-  ".................PPPKKKKKKPP...",
-  "................PPPKKKKKKPPPP..",
-  "................PPPKKKKPKKPPP..",
-  "........DDGGGGGDPPPKKKPPPKPPP..",
-  ".......DGGGGGGGMPPPKKPPPPKPPPP.",
-  "....DGGGGGGGGGMMPPGGPPPPPKPPGP.",
-  "...DGGGGGGGGGGMMMMGGPPPPPPPPGD.",
-  "...GGGGGGGGGGGGGMMGGMPPPPDGMGG.",
-  "..GGGGGGGGGGGGGGMMGGMPPPGGGMG..",
-  ".DGGGGGGGGGGGGGGGMMGMPPGGGMMD..",
-  ".DGGGGGGGGGGGGGGGGMMMMMGGMMMM..",
-  ".MGGGGGGGGGGGGGGGGGMMMMMMMMMMD.",
-  "DMGGGGGGGGGGGGGGLGGGGGGGGGGGGM.",
-  "DMGGGGGGGGGGGGLLLGGGGGGGGGGGGMD",
-  "DMGGGGGGGGGGGGLLLGGGGGGGGGGGGMD",
-  "DMGGGGGGGGGGGGGGLLLGGGGGGGGGGGD",
-  "DMGGGGGGGGGGGGGGGLLLLLGGGGGGGMD",
-  ".DGGGGGGGGGGGGGGGLLMMLGGGGGGGMD",
-  ".DGGGGGGGGGGGGGGGGLMMMGGGGGGGM.",
-  ".DGGGGGGGGGGGGGGGGLLDDGGGGGGGD.",
-  "..GGGGGGGGGGGGGGGGLLD..GGGGGG..",
-  "..DGGGGGGGGGGGGGGGGLLD..DMMMD..",
-  "...DGGGGGGGGGGGGGGGLLD...DMD...",
-  "....DMMGGGGGGGGGGGGGLGD........",
-  ".....DMMGGGGGGGGGGGGGGM........",
-  ".......DGGGGGGGGGGGGGMM........",
-  ".........DMMMMMMMMMMMM.........",
-  "............DDDDDDD............"
+  ".............................RR........",
+  "............................RKPR.......",
+  ".......................RR..RKKPPR......",
+  "......................RPPRRKKKPPR......",
+  ".....................RKPPPRKKKPPRRR....",
+  ".....................RKPPPRKKRPPRPPR...",
+  "....................RKKPPPPRRPRPRPPPR..",
+  "....................RKKPPPRKPPPRRPPPR..",
+  "....................RKKPPRKKPPPPRPPPRR.",
+  "....................DKKPPRKWKPPPRRPPRR.",
+  "..............DDDDDDGDKPRKWWKPPPPRPPRR.",
+  "...........DDDGGGGGDGGDRRKWWKPPPPRRPPRD",
+  "........DDDGGGGGGMMDGGDRKKWKPPPPPRRPDGD",
+  ".......DGGGGMMMMMMMDGGGDKWWKPPPPPRRDGGD",
+  ".....DDGGGMMMMMMMMMDGGGDKKKKPPPPRRDGGMD",
+  "....DGGGMMMMMMMMMGGDGGGGDKKPPPPPRDGGGMD",
+  "...DGGMMMMMMGGGCCCGDMGGGDKKPPPPRDGGGMD.",
+  "..DGGMMMMMLLLLLCCCMDMGGGGDKPPPPRDGGGMD.",
+  "..DGMMMMLMMLLLLLCCCMDMGGGDKPPPRDGGGMDD.",
+  ".DGGMMMLLLLMMMLLLCCCMDMMGGDPPRDGGGMDGD.",
+  ".DGMMMGLLLLLLMMLLCCCMMDDMMDDDDGMMMDMGGD",
+  "DGGMMGGLLLLLLLLMMMCCCMMMDDDMMDDDDDMGGGD",
+  "DGGMMGGGLLLLLLLLLMCCCMMMMMMMMMMMMMGGGGD",
+  "DGGMMGGGGGLLLLLLLGMCCCMGMMMMMGGGGGGGGGD",
+  "DGGMMMMMMMMMMMMMMMMCCCMMGGGGGGGGGGGGGGD",
+  "DGGMGGGGGGGGGGGGGGGMCMMMMGGGGGGGGGGGGGD",
+  "DGGMMGGGGGGGGGGGGMMMMMGGMMMMGGGGGGGGGGD",
+  "DGGGMGGGGGGGGGGMMGGGGMMGGGGMMMMGGGGGGMD",
+  "DGGGMGGGGGGGMMMGGGGGGMMMGGGGGGGMMMGGGMD",
+  "DGGGGMGGGGMMGGGGGGGGGMMMMGGGGGGGGGGGMMD",
+  "DGGGGGMGMMGGGGGGGGGGGDMMMMGGGGGGGGGMMMD",
+  ".DGGGGGGMGGGGGGGGGGGGDMMMMMGGGGGGGMMMMD",
+  ".DMGGGGGGMGGGGGGGGGGGDDMMMMMGGGGGMMMMD.",
+  "..DMGGGGGGGGGGGGGGGGGGDDMMMMGGGMMMMMD..",
+  "..DMMGGGGGGGGGGGGGGGGGD.DMMMMMMMMMMMD..",
+  "...DMMGGGGGGGGGGGGGGGGD..DMMMMMMMMMD...",
+  "....DDMMGGGGGGGGGMMMMMD...DMMMMMMMD....",
+  "......DMMMGGGGGGGMMMMMD....DMMMMDD.....",
+  ".......DDMMMMGGGGMMMMMD.....DMDD.......",
+  ".........DDMMMMMMMMMMMD.....DD.........",
+  "...........DDDDDMMMMMMD................",
+  "................DDDDDD................."
  ]
 }

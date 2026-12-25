@@ -2,7 +2,7 @@
  "code": "P1158",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Пухлый оранжевый тритон",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Морские и пресноводные обитатели",
@@ -12,65 +12,97 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "25–60",
   "61+"
  ],
- "w": 26,
- "h": 25,
- "N": 446,
- "colours": 5,
+ "w": 42,
+ "h": 36,
+ "N": 1167,
+ "colours": 9,
  "volumes": {
   "O": {
-   "cells": 333,
+   "cells": 341,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
-  "R": {
-   "cells": 39,
-   "name": "Ягода",
-   "hex": "#D1283C"
+  "E": {
+   "cells": 258,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 167,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 153,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   },
   "C": {
-   "cells": 30,
+   "cells": 80,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
-  "D": {
-   "cells": 24,
-   "name": "Земля",
-   "hex": "#394D47"
+  "Z": {
+   "cells": 63,
+   "name": "Песок",
+   "hex": "#DCB49B"
   },
-  "A": {
-   "cells": 20,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
+  "R": {
+   "cells": 59,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 36,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 10,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "............OOOO..........",
-  ".........OOOOOOOOO........",
-  "......OOOOORRROOOOOO......",
-  ".....OOOOOOOROOOOOOOO.....",
-  "....RRROOOOOOOOOORROOOOO..",
-  "...ORRROORROOOOOORROOOOOO.",
-  "..OOOROOOROOOOOOOOOOOODDD.",
-  "..OOOOOOOOOOOOOOOOOOOODDD.",
-  ".OORROOOCOOOODDDOOOOOODDDO",
-  ".ORRROCCCCOOCDDDDOOOOODDDO",
-  ".OOROCCCCCCOCDDDOOOOOOOOOO",
-  "AOOOOCOOOCCOOCDDOOOOOOOOO.",
-  "AORROCOOOCCOOOOOOOOOOOOO..",
-  "AORROOOOOCCOOOOOOOOOOOO...",
-  "AOOOOOOOOOO..OCCCCCCCOO...",
-  "AOOOOOOOOOA.....OOOOOOOO..",
-  ".OOROOOOOAA.OO......OOOO..",
-  ".OORROOOC..OOOA....OOOOAA.",
-  "..OOOOOOO.OOOOA.....OOAA..",
-  "..OOOORROOOOOAA...........",
-  "...OOORROOOOOO....OOO.....",
-  "....OOOOOORROOOOOOOOO.....",
-  ".....OOOOORROOOOOOOO......",
-  "......OOOOOOOOOOOOO.......",
-  "..........OOAAAA.........."
+  "..........................EEEEE...........",
+  ".......................EEEOOOYYYEE........",
+  "......................EOOOOOOOYYYYE.......",
+  ".......................EEAOOOOOOYYYE......",
+  "........EEEEEE...........EYYOOOOOAYE......",
+  "......EEOOOOOOEE..........EYYOOOOAYYE.....",
+  "....EEOOOOOORRRROE.........EYYOOOOAYYE....",
+  "...EOOYYYYYORRRRROE........EYYOOOOAYYYE...",
+  "..EOYYYYYYOOORRRROOE........EYYOOOAAYYE...",
+  ".EOYYYYYOOOOOORROOOAE.......EYYOOOAAOYE...",
+  ".EOJJOOOOOOOOOJJJOOAE........EYORROAYYYE..",
+  "EOJWWJOOOOOOOJWWJJOAAE.......EYRRRRAAYYYE.",
+  "EOJWWJOOOOOOOJWWJJOAAE.......EORRRRAAYYYYE",
+  "EOJJJJOOOOOOOJJJJJOAAEEEEEEE.EOORROAAYYYYE",
+  "EOJJWJOAOOAOOJJJWJOAAEYYYOOOEEEOOOOAAOYYYE",
+  "EOOJJOOOOOOOOOJJJOEZZEYYOOOOAEEOOOOAAOOYYE",
+  "EOERROOOOOOOORRREECZZEYOOOOOOAEOOOOAAOYYYE",
+  "ECCERROOOOOOORREECZZZEOYORRROAAEOOOAAYYYYE",
+  "ECCCEEEOOOOOEEECCZZZEAYYRRRRROAAEOOAAAYYYE",
+  ".ECCCCCEEEEECCCCZZZEAAYOORRRROAAEOOAAAYYYE",
+  "..ECCCCCCCCCCCCZZZEEAAOOOORROOAAAEOAAAOYE.",
+  "...ECCCCCCCCCZZZZEEEAAAOOOOOOOAAAEOAAAOYE.",
+  "....EEEECCCCZEEEEEAAAAAAOEEEEEEEAEOAAAOYE.",
+  ".....EAAEEEEEZZZZEAAAAAEEYYYOOOAEEOAAAYYYE",
+  ".....EAAEZZZZZZZZEYYOOAEYYYYOOOOAEOOAAYYYE",
+  ".....EOOEZZZZCCCCEYYOOAEYYYOOOOOAEOAAAYYYE",
+  "....EYOOECCCCCCCZEYOOOAAEYYORRROAAEAAAYYYE",
+  "....EYOAECCCCCCCZEOOOOAAEOOORRROAAEAAAYYYE",
+  "....EOOAECCCCCCCZEOOOOAAEOOORRRAAAEAAAYYE.",
+  "....EOOAECCCCCCZZEOOOOAAEOOOOOAAAAEAAOYYE.",
+  "...EOOOAEZCCCCZZZEOOOOAAEOOOOAAAAAEAAYYE..",
+  "..EYYYOOAEZCCZZZZEOOOOOAEOOOAAAAAAEAYYE...",
+  ".EYYYOOOOEEZZZZZEYYYYOOOEAYYYOOOOAEAYE....",
+  ".EOOOOOOAEEEZZZZEOOOOOOAEOOOOOOOOAEYE.....",
+  "..EOEOEAAE..EZZZEOOEOEAAEOOEOOEAAAEE......",
+  "...EEEEEE....EEEEEEEEEEEEEEEEEEEEEE......."
  ]
 }

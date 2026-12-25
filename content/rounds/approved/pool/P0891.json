@@ -2,7 +2,7 @@
  "code": "P0891",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Качалка-арбузная долька",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Мебель и уютные уголки",
@@ -12,99 +12,97 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "25–60",
   "61+"
  ],
- "w": 44,
- "h": 39,
- "N": 1261,
- "colours": 9,
+ "w": 42,
+ "h": 41,
+ "N": 1153,
+ "colours": 8,
  "volumes": {
-  "M": {
-   "cells": 348,
-   "name": "Мох",
-   "hex": "#2B793D"
-  },
   "R": {
-   "cells": 346,
+   "cells": 335,
    "name": "Ягода",
    "hex": "#D1283C"
   },
-  "C": {
-   "cells": 234,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
-  "D": {
-   "cells": 106,
-   "name": "Земля",
-   "hex": "#394D47"
-  },
-  "P": {
-   "cells": 78,
-   "name": "Лепесток",
-   "hex": "#F96B91"
+  "M": {
+   "cells": 186,
+   "name": "Мох",
+   "hex": "#2B793D"
   },
   "G": {
-   "cells": 72,
+   "cells": 185,
    "name": "Лист",
    "hex": "#5AB64C"
   },
-  "E": {
-   "cells": 62,
-   "name": "Кора",
-   "hex": "#5E3019"
+  "P": {
+   "cells": 185,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   },
-  "O": {
-   "cells": 10,
-   "name": "Тыква",
-   "hex": "#FC7F00"
+  "C": {
+   "cells": 133,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   },
-  "Y": {
-   "cells": 5,
-   "name": "Солнце",
-   "hex": "#EDBC29"
+  "J": {
+   "cells": 47,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "L": {
+   "cells": 42,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "K": {
+   "cells": 40,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...............................RRCCCCDD.....",
-  ".............................PPRRRRCCDD.....",
-  "...........................PPPPRRRRCCCMD....",
-  "........................PPPPPPRRRRRCCCMD....",
-  ".......................PPPPPRRRRRRRRCCMD....",
-  "....................PPPPPPRRRRRRRRRRCCMM....",
-  "..................PPPPPPRRRERRRRRRRRCCCM....",
-  "................PPPPPPRRRRREEEERRRRRCCCMD...",
-  ".....EEE.....PPPPPPPRRRRRRREEEEERRRRRCCMM...",
-  "...GGGCCCRRRRPPPPRRRRRRRRRRREEEERRRRRCCMD...",
-  "..DMMMMCCRRRRRRRRRRRRRRRRRRREEEERRRRRCCMM...",
-  "..MGMMMCCCRRRRRRRRRRRREERRRRRRRRRRRRRCCMD...",
-  "..MGMMMCCCRRRRRREERRRREEERRRRRRRRRRRRCCMD...",
-  "..MGMGMMCCRRRRRREEERRREEEERRRRRRRRRRCCCMD...",
-  "..MGMGMMCCCRRRRREEERRREEEEERRRRRRRRRCCCMD...",
-  "..MGMGGMMCCRRRREEEERRRREEERRRRRRRRRRCCCM....",
-  "..DGMGGMMCCCRRRREEERRRRREERRRRRRRRRRCCMM....",
-  "..DMMMGMMCCCCRRREEERRRRRRRRRRRRRRRRCCCMD....",
-  "...MMMGGMMCCCRRRRRRRRRRRRRRRRRRRRRRCCCMDDD..",
-  "...DMMGGMMCCCCRRRRRRRRRRRPPPPPPRRRRRCMMDGGD.",
-  "....MMMGGMCCCCCRRRRRRRPPPPPPPPPPRRRRMMDGGMD.",
-  "....DMMGGMMMCCCCRRRPPPPPPPPPPRRRRRRRMDMMMMM.",
-  ".....MMMMMMMMCCCCRRPPPPPPRRRRRRRRRRDMDMMMMD.",
-  "......MMMMMMMCCCCCCCCRRRRRRRRRRRRCDDDDMMMM..",
-  ".DD...DMMMMMMMMCCCCCCRRRRRRRRRCCCMMDDMMMMD..",
-  "GGGGD.OODMMMMMGGGCCCCRRRRRCCCCCCMMMDDMMMM...",
-  "GGMMMDOO.DMMMMMMMMGCCCCCCCCCCMMMMDDDDMMMD...",
-  "MMMMMMMM...DMMMDMGGMGMMCCMMMMMMMDGGGMMMM....",
-  "MMMMMMMD.....DMOOMMMGGMMMMMMMDDDGGGMMMMD...C",
-  ".MMMMMMMD......YOEDMDMMMMMDDDDDGGGMMMMD....C",
-  "..MMMMMMMMD....YOE......CCCDDGGGMMMMMD....CC",
-  "..DMMMMMMMDD..CYOE.CCCCCCDDGGGMMMMMMD.....CC",
-  "...MMMMMMMMMMMYYOEDDDDDGGGGGGMMMMMMDC.....CC",
-  ".....MMMMMMMMMMMMMGGGGGGGGMMMMMMMDDCCCCC...C",
-  "....CCDMMMMMMMMMMMMMMMMMMMMMMMMMDCCCCCCC..CC",
-  "..CCCCCCMMMMMMMMMMMMMMMMMMMMMMDCCCCCCCC...CC",
-  "..CCCCCCCDDDMMMMMMMMMMMMMMMDDCCCCCCCC.......",
-  "....CCCCCCCCDDDDMMMMMMMMDDCCCCCCC...........",
-  ".......CCCCCCCCCCDDDDDCCCCCCC..............."
+  "......................MMMM................",
+  "..................MMMMGGGGMMM.............",
+  ".................MGLLLLGGGGGGMM...........",
+  ".................MGGGLLLLLGGGGGMM.........",
+  ".................MCCGGGGLLLLGGGGMMM.......",
+  ".................RCCCCGGGGGLLGGGMMMM......",
+  ".................RPPCCCCGGGGGGGGMMMGGM....",
+  ".................RPPPPCCCCGGGGGGGMMGGGM...",
+  "................RKKPPPPPCCCGGCCCCMGGGGGM..",
+  "................RKKKPPPPPPCCCCCCCCCGGGMM..",
+  "................RKKKPPPPPPPCPPPPPCCCGMMMM.",
+  "................RKKKPPPPPPPPRRRRRPPCCMMMM.",
+  "................RKKKPPPPPPPRRRJJRRRPCCMGM.",
+  "................RKKKPPPPPPPRRJJJRRRRPCGGM.",
+  "................RKKKPPPPPPRRRJJJRRRRPCCGGM",
+  "...............RKKKPPPPPPPRRRRJRRRRRRPCGMM",
+  "...............RKKKPPPPPPPRRRRRRRRRRRPCMMM",
+  "...............RPPPPPPPPPPRRRRRRRRRRRPCMMM",
+  "...............RRPPPPPPPPPRRRRRRRRRRRPCGGM",
+  "..RRRRRRRRRRRRRRRRRPPPPPPPRRRRRRRRJJRPCGGM",
+  ".RCCCKKKKKPPPPPPPRRRRPPPPPRRRRRRRJJJRPCGGM",
+  ".MLCCCCKKKKKPPPPPPPRRRRPPRRRRRRRRJJJRPCGMM",
+  ".MLLLCCCCKKKKPPPPPPPPRRRRRRJJRRRRJJRRPCMMM",
+  "MGLLLLLCCCCPPPPPPPPPPPRRRRJJJRRRRRRRRPCMM.",
+  "MGGGLLLLLCCCCPPPPPPPPRRRRRJJJRRRRRRRRPCGM.",
+  "MMMGGGLLLLLCCCRRPPPRRRRRRRJJRRRRRRRRPCCGM.",
+  "MGGMMGGGLLLGMCRRRRRRRRRRRRRRRRRRRRRRPCGGM.",
+  ".MGGGMMGGGGGMCRRRRRRRRRRRRRRRRRRRRRRPCGGM.",
+  ".MLGGGGMMMGGMCRRRRJRRRRRRRRRRRRRRRRPCCMMM.",
+  "..MLLGGGGGMMMCCRRJJJRRRRRRRRJRRRRRRPCMMM..",
+  "..MMMLLGGGGGMCCRRJJJRRRRRRRJJJRRRRPCCGMM..",
+  "...MGMMMGGGGGCCCRRJJRRRRRRRJJJRRRRPCGGM...",
+  "....MGGGMMMGGMCCRRRRRRRRRRRRJJRRRPCCGGM...",
+  ".....MMGGGGMMMCCCRRRRRRRRRRRRRRRPCCGGM....",
+  "......MMMGGGGMGCCCPPRRRRRRRRRRRPCCMGM.....",
+  ".......MMGGMMGGGGCCCPPPPPPPPPPCCCMMM......",
+  ".........MMGGMMGGGMCCCCCCCCCCCCGGMM.......",
+  "...........MMMMGGMMMGCCCCCCCCGGGMM........",
+  ".............MMGGMMMGGGGMMMMGGGMM.........",
+  "...............MMMMGGGGGMMMGGMMM..........",
+  ".................MMMMMMMMMMMMM............"
  ]
 }

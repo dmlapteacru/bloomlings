@@ -2,7 +2,7 @@
  "code": "P1140",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Тыквенный патиссон с листом",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Овощи и урожай",
@@ -12,79 +12,91 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
   "10–24",
   "25–60",
   "61+"
  ],
- "w": 29,
- "h": 26,
- "N": 550,
- "colours": 7,
+ "w": 41,
+ "h": 29,
+ "N": 855,
+ "colours": 9,
  "volumes": {
   "Y": {
-   "cells": 256,
+   "cells": 265,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
   "O": {
-   "cells": 154,
+   "cells": 134,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
-  "G": {
-   "cells": 70,
-   "name": "Лист",
-   "hex": "#5AB64C"
-  },
   "E": {
-   "cells": 30,
+   "cells": 125,
    "name": "Кора",
    "hex": "#5E3019"
   },
+  "A": {
+   "cells": 96,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
   "M": {
-   "cells": 22,
+   "cells": 72,
    "name": "Мох",
    "hex": "#2B793D"
   },
-  "D": {
-   "cells": 9,
-   "name": "Земля",
-   "hex": "#394D47"
+  "C": {
+   "cells": 71,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   },
-  "A": {
-   "cells": 9,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
+  "G": {
+   "cells": 50,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "L": {
+   "cells": 25,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "Z": {
+   "cells": 17,
+   "name": "Песок",
+   "hex": "#DCB49B"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".................OO..........",
-  ".......DGGGD....OOO..........",
-  "....DDGGGGGGG..OOEE..........",
-  "...GGGGGGMMMEEEAAEEEE........",
-  "..GGGGGGGGMMYYEAAEYYYY.......",
-  ".DGGGGMGGGMYYYAAAEEYYYYY.....",
-  ".GGGMMMGGMYYYYAEAEEOYYYYY....",
-  ".GGGMGGGGMYOOOEEEEOOOOYYYY...",
-  ".GGGGGGGGMYYYOOOOOOOYYYYYOO..",
-  ".GGGGGGMMYYYYYYOOOOOYYYYYOO..",
-  "DGGGGGMMYYYYYYYOOYYYYYYYYYOY.",
-  "DGGGGGYYYYYYYYYYYYYYYYYYYYYY.",
-  "DGGGYYYYYYYYYYYYYYYYYYYYYYYY.",
-  "DMMYYYYYYYYYYYYYYYYYYYOYYYYYE",
-  ".MMYYYYYYYYYYYYYYYYYYYOOYYYYE",
-  "..OYYYYOYYYYYYYOYYYYYYYOYYOOE",
-  "..OYYYOOYYYYYYYOYYYYYYYOYYYO.",
-  "..OOYOOOYYYYYYYOYYYYYYYOOOOO.",
-  "..OOOOOYYYYYYYOOYYYYYYYOOOOO.",
-  "..OOOOOYYYYYYYOOOOYYYYYOOOO..",
-  "...OOOOYYYYYYOOOOOOOOOOOOO...",
-  "....OOOYYYYYYOOOOOOOOOOEE....",
-  ".......YYYYYYOOOOOOOOOOE.....",
-  "........OOOOOOOOOOOOOOO......",
-  ".........OOOOOO.OOOOOO.......",
-  "..........EEEE....OO........."
+  "....MMMMMMMM.............................",
+  "..MMGGGGGGGGMM.......EEEE................",
+  ".MGGLLLLLLGGGGM.....EZZAAE...............",
+  "MLLLGGGGGGGGGGGM....EZZAAE...............",
+  ".MMMLLLLLLGGGGGGM..EZZAAAE.EE............",
+  "..MMMMMGGGLLLGGGGM.EZZAAAEEYYEE..........",
+  "...MMMMMGGGGGLLGGM.EZZAAEYYYYYYE.........",
+  "....MMMMMMMGGGGLLGMZZAAAEYYYYAAAEEEEEE...",
+  "...EAAMMMMMMMMMMLLMZZAAAEAAAAYYYYYYYYYE..",
+  "..EYYYAMMMMMMMMMMMLMAAAAAEAYYYYYYYYYYYE..",
+  ".EYYYYYAAAMMMMMMMMMZAAAAAEYOOOOOOOYYOOOE.",
+  "..EAAAAAAAAAAAAAAAEZZAAAEOYYYYYYYYOOOOE..",
+  ".EEYYYYYYYYYYYOOOOOEEEEEOOOYYYYYYYYYYYYE.",
+  "EYYCCYYYYYYYOOYCCYOOOOOOYYYOOYYYYYCCCYYOE",
+  "EYCCCYYYYOOOYYCCYOOCCYOOYYYYYOOOYYCCCYYOE",
+  "EYCCCYYOOYYYYCCYYOYCCYYOYYYYCCYYOOYYYYYOE",
+  "EYYYYYAYYCCCYYYYOAYCYYYOAYYYCCCYYYAYYOOOE",
+  "EOOOOAYYCCCCYYYOAYYYYYYYAYYYCCCYYYOAOOOOE",
+  ".EOOOAYCCCCYYYYAYYCCYYYYYAYCCCYYYYOAOOEE.",
+  "..EEEEYCCCCYYYOAYCCCCCYYYAYYCCYYYYOEEE...",
+  ".....EYCCYYYYOAYYCCCCYYYYOAYYYYYYOOE.....",
+  ".....EYYYYYYOOAYYCCCYYYYOOAYYYYYOOOE.....",
+  "......EYYYOOOOAYYCCYYYYYOOAOYYOOOOE......",
+  ".......EOOOOOEEOYYYYYYYOOEEOOOOOOE.......",
+  "........EEOOEEAEOYYYYOOOEAEEOOEEE........",
+  ".........EEEEAAEEOOOOOOEAAAEEEE..........",
+  "...........EEAOOOEEEEEEAAAEE.............",
+  ".............EAOOOOOOAAAAE...............",
+  "...............EEEEEEEEEEE..............."
  ]
 }

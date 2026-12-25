@@ -2,7 +2,7 @@
  "code": "P0972",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Гриб-садовый распылитель",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Грибы и лесные находки",
@@ -15,98 +15,98 @@
   "25–60",
   "61+"
  ],
- "w": 39,
+ "w": 42,
  "h": 40,
- "N": 1172,
+ "N": 1043,
  "colours": 9,
  "volumes": {
-  "B": {
-   "cells": 243,
-   "name": "Вода",
-   "hex": "#00AAD2"
-  },
   "C": {
-   "cells": 219,
+   "cells": 177,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
-  "G": {
-   "cells": 164,
-   "name": "Лист",
-   "hex": "#5AB64C"
-  },
   "P": {
-   "cells": 155,
+   "cells": 144,
    "name": "Лепесток",
    "hex": "#F96B91"
   },
-  "R": {
-   "cells": 130,
-   "name": "Ягода",
-   "hex": "#D1283C"
-  },
-  "A": {
-   "cells": 105,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
-  },
   "M": {
-   "cells": 70,
+   "cells": 136,
    "name": "Мох",
    "hex": "#2B793D"
   },
   "E": {
-   "cells": 60,
+   "cells": 118,
    "name": "Кора",
    "hex": "#5E3019"
   },
-  "D": {
-   "cells": 26,
-   "name": "Земля",
-   "hex": "#394D47"
+  "Z": {
+   "cells": 102,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "G": {
+   "cells": 101,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 96,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "S": {
+   "cells": 86,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "R": {
+   "cells": 83,
+   "name": "Ягода",
+   "hex": "#D1283C"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "................RRRRRRR................",
-  "..............CCCCCCRRRRR..............",
-  "............PPPCCCCCCPRRRRR............",
-  "...........PPPCCCCCCCPPRRCCC...........",
-  ".........CCPPPCCCCCCPPPPCCCCC..........",
-  "........CCCPPPPPPPPPPPPPPCCCCR.........",
-  "......CCCCPPPPPPPPPPPPPPPPPCCRRR.......",
-  ".....CCCCPPPCCCPPPPPPPCCPPPPRRRRR......",
-  "....RPCPPPPCCCCPPPPPPCCCCCPPPRRCCC.....",
-  "...RRPPPPPCCCCCPPPPPCCCCCCCPPPRCCCC....",
-  "..RCCCCPPPPCCCPPPPPPPCCCCCCPPPPCCCCR...",
-  "..RCCCCPPPPPPPPPPPPPPPPCCPPPPPPRCCCR...",
-  ".RRCCCPPPPPPPPPPPPPPPPPPPPPPPPPRRCCRR..",
-  ".RRRCPPPRRRRRRRRCCCCCCRRRRRRRPPRRRRRR..",
-  ".RRRRRRRRRCCCCCCCCCCCCCCCCAARRRRRRRRR..",
-  ".RRRRRRCCCCCCCCCCEEECCCCCAACAAARRRRRR..",
-  "..RRRAACCABBBDCCBBBBBACADBBBACCAARRRR..",
-  "..RRRAACAABBBBCABBBBBAAABBBBAAAAARRR...",
-  "...RRRRCCBBBBCAABBBBBAACBBBBCCAARRR....",
-  "......RRRBBBBAAABBBBBCAABBBBBRRRR......",
-  "........BBBBBAAABBBBBRRRRBBBBBB........",
-  "........BBBBB..ABBBBBB...BBBBB.........",
-  "..BBB...BBBBB..ABBBBB....BBBBB....BBB..",
-  ".BBBBB.BBBBB...CBBBBBB...BBBBB...BBBB..",
-  ".BBBBB.BBBBB..CCBBBBBB...BBBBBB..BBBB..",
-  "..BBBB.BBBBB..CCBBBBBCC..BBBBBB..BBB...",
-  "....BB.BBBBBB.CCBBBBBCC...BBBBB..B.....",
-  ".......BBBBBMMCCCCBBBCCCMBBBBBB.....BBB",
-  ".BBB.MMBBBBBMMCCCCCBCCCAMMBBBBBMMM..BBB",
-  ".BBB.MMMMBMMMMMCCCCCCCCAMMBBBBMGGGGG...",
-  ".BBDGGGGGMMMGGGGGCCCCCCADMGGBBMGGGGGG..",
-  "..GGGGGGGMMMGGGGGMCCCCGGGGGGGMMMGGGGG..",
-  ".MGGGGGGGGGGGGMMMMMCCMGGGGGGGGMMGGGGGD.",
-  ".MGGGGGGGGGGGGGGGMMCMMMMMGGGGGGGGGGGGD.",
-  ".MGGGGGGGGGGGGMMMMGDDMMMDDDGGGGGGGGGGD.",
-  ".MGGGGGGGGGGGGDMGGGAAAAAEEDGGGGGGGGGEEE",
-  "EEDGGGGGGGGGEEEMGGDAAAAAAEEEDDGGGGGGEEE",
-  "EEEDMMMMMMAAAAEDGEAAAEEEAAAEEEDDDDDDEEE",
-  "..EEEEEEEAAAAAAEEEAAAAAAAAAAAEEEEEEEEE.",
-  ".....EEEEAAAAAAAAAAAAAAAAAAAAEEEE......"
+  "..........SS...SS........SS...SS..........",
+  ".........SBB..SBB........BBS..BBS.........",
+  ".........BB...BB...EEEE...BB...BB.........",
+  "......SS..........ESSBBE..........SS......",
+  ".....SBB....SS....ESSBBE....SS....BBS.....",
+  ".....BB....SBB....ESSBBE....BBS....BB.....",
+  "...........BB...EEESSBBEEE...BB...........",
+  "...S..........EEPPPEEEEPPPEE..........S...",
+  "..SSB...SS...EPPPPPPCCCZZPPPE...SS...BSS..",
+  "..SBB..SBB..EPPCCPPPPZZZPPPPRE..BBS..BBS..",
+  "...B...BB..EPCCCCCPPPPPPPPPPPRE..BB...B...",
+  "..........EPCCCCCCZPPPPPPCCCZRRE..........",
+  "..........EPCCCCCCZPPPPPCCCCZPRE..........",
+  ".S.......EPPCCCCCZZPPPPPCCCCZPRRE.......S.",
+  "SSB..S...EPPPZZZZZPPPPPPCCCCZPRRE...S..BSS",
+  "SBB.SSB.EPPPPPPPPPPPPPPPZZZZZPRRRE.BSS.BBS",
+  ".B..SBB.EPCCPPPPPPPPPPPPPPPPPPPRRE.BBS..B.",
+  ".....B..ECCCZPPPPPPCCCCPPPPPPPCCRE..B.....",
+  "........ECCZZPPPPPCCCCCZPPPPPCCCZE........",
+  ".S.....ECCCZPPPPPPCCCCZZPPPPRCCZZRE.....S.",
+  "SSB....ERRZZRPPPPPPZZZZRRRRRRRZZRRE....BSS",
+  "SBB..S..ERRRRRRRRRRRRRRRRRRRRRRRRE..S..BBS",
+  ".B..SSB..EERRRRRRRRRRRRRRRRRRRREE..BSS..B.",
+  "....SBB....EEEEERRRRRRRRRREEEEE....BBS....",
+  ".....B.........EEEEEEEEEEEE.........B.....",
+  "..S............EZZZZZZZZZZE............S..",
+  ".SSB...........ECCCCCCCZZZE...........BSS.",
+  ".SBB...........ECCCCCCCZZZE...........BBS.",
+  ".MBMMM.........ECCCCCCCZZZE.........MMMBM.",
+  "MGGGGGMMM.....ECCCCCCCCZZZE......MMMGGGGMM",
+  "MGGMGGGGGMMM..ECCCCCCCCZZZZE..MMMGGGGGMMMM",
+  "MGGMMMGGGGGGM.ECCCCCCCCZZZZE.MGGGGGGMMMMMM",
+  ".MGGGMMGGGGGGMECCCCCCCCZZZZEMGGGGGGMMGMMM.",
+  ".MGGGGGMMGGGGGECCCCCCCCZZZZEGGGGGMMGGMMMM.",
+  "..MMGGGGGMMGGECCCCCCCCCZZZZEGGGMMGGGMMMM..",
+  "..MMMGGGGGGMMECCCCCCCCCZZZZZEMMGGGGMMMM...",
+  "...MMMMGGGGGGECCCCCCCCCZZZZZEGGGGMMMMM....",
+  ".....MMMMMMMMECCCCCCCCCZZZZZEMMMMMMMM.....",
+  "......MMMMMMMMECCCCCCCCZZZZEMMMMMMMM......",
+  "........MMMMMMMEEEEEEEEEEEEMMMMMMM........"
  ]
 }

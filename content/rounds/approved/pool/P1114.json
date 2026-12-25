@@ -2,7 +2,7 @@
  "code": "P1114",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Половинка папайи",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Фрукты и ягоды",
@@ -12,77 +12,99 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 27,
- "h": 27,
- "N": 485,
- "colours": 7,
+ "w": 31,
+ "h": 37,
+ "N": 790,
+ "colours": 9,
  "volumes": {
   "O": {
-   "cells": 114,
+   "cells": 162,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
-  "Y": {
-   "cells": 104,
-   "name": "Солнце",
-   "hex": "#EDBC29"
+  "C": {
+   "cells": 129,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   },
-  "R": {
-   "cells": 98,
-   "name": "Ягода",
-   "hex": "#D1283C"
+  "A": {
+   "cells": 117,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
   },
   "E": {
-   "cells": 86,
+   "cells": 104,
    "name": "Кора",
    "hex": "#5E3019"
+  },
+  "J": {
+   "cells": 88,
+   "name": "Уголь",
+   "hex": "#1E181E"
   },
   "M": {
    "cells": 61,
    "name": "Мох",
    "hex": "#2B793D"
   },
-  "A": {
-   "cells": 21,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
+  "P": {
+   "cells": 59,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   },
-  "C": {
-   "cells": 1,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "L": {
+   "cells": 35,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "G": {
+   "cells": 35,
+   "name": "Лист",
+   "hex": "#5AB64C"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "..................MM.......",
-  ".................MMMMMM....",
-  "..............OOOYYMMMMMM..",
-  "............OOYYYYYYMMMMM..",
-  "...........OOOOORROYMMMMMM.",
-  "........RRRRRROOROOYOMMMMM.",
-  "......RRRRRRRROOOOOYOMMMMMM",
-  ".....RRRRRRRREEEOOOYOAMMMMM",
-  "....RRRRRREEEEEEOOOYOAMMMMM",
-  "...YRRRRREEEEYYEOOYYOAMMMMM",
-  "..YYRRRREEEEEYYEOOYYOAMMMMM",
-  "..YYRRREEYYEEEEEORYYOA.MMMM",
-  ".YYRRRREEYYEEEEERRYYOO...M.",
-  ".YYRRREEEEEEYYECRRYYOO.....",
-  "OYRRRREEYEEEYEERRYYYOO.....",
-  "OYRRREEYYEEEEEOOOYYYOO.....",
-  "OYRRREEEEEEEEERROYYOOA.....",
-  "OYRRREEEYEEEEERROYYOOA.....",
-  "OYYRREEYYEEEOORYYYOOOA.....",
-  "OYYRRREEEEEOORRYYYOOO......",
-  ".YYRRREEEERRROOYYOOOO......",
-  ".YYYRRRRRRROOOYYOOOO.......",
-  "..YYYYYRRROOYYYOOOO........",
-  "..AAYYYYYYYYYOOOOOO........",
-  "...AAYYYYYOOOOOOOO.........",
-  "....AAOOOOOOOOOO...........",
-  "......AAAAAAA.............."
+  "...................MMM.........",
+  "................MMMLLLMMM......",
+  "..............MMLLLLLLLLLMM.MM.",
+  ".............MLLLLLLLLLLLLLMGGM",
+  "............MLLLLLMMMMMMMMLMGGM",
+  "...........MLLLMMMGGGGGGGGMGGM.",
+  "..........MLMMMGGGGGGGGGGGGGGM.",
+  "..........MMGGGGGGGMMMMMMMMMMM.",
+  "...........MMMMMMMMCCCCCCCCCCE.",
+  "..............EECCCCOOOOOOOCCE.",
+  "............EECCCOOOOOOOOOOOCCE",
+  "..........EECCCOOOOPPPPOOOOOCCE",
+  "........EECCCOOOPPPEEEEPOOOOCAE",
+  ".......ECCCOOOPPPEEEJJEPOOOCCAE",
+  "......ECCCOOPPEEEEEJCJJPPOOCCAE",
+  ".....ECCOOOPPEEJJEAJJJJPOOOCAE.",
+  "....ECCOOPPEEEJCJJAAJJAPOOCCAE.",
+  "...ECCOOPPJJEEJJJJAAAAAPOOCAAE.",
+  "..ECCOOPPJCJJAAJJAAJJAAPOCCAE..",
+  ".ECCOOPPEJJJJAAAAAJCJJPOOCCAE..",
+  ".ECCOOPEEEJJAJJAAAJJJJPOOCAAE..",
+  ".ECOOPPEEAAAJCJJAAAJJPOOCCAE...",
+  "ECCOOPEEJJAAJJJJAJJAAPOOCOAE...",
+  "ECCOOPEJCJJAAJJAJCJJPOOCCOAE...",
+  "ECCOOPEJJJJAAAAAJJJJPOOCOAAE...",
+  "ECCOOPEAJJAAJJAAAJJPOOCCOAE....",
+  "ECCOOPEAAAAJCJJAAAPOOCCOAAE....",
+  "ECCOOOPAAAAJJJJAAPOOCCOOAE.....",
+  "ECCOOOPPAAAAJJAPPOOOCCOAAE.....",
+  ".ECCOOOOPPPPPPPOOOCCCOAAE......",
+  "..ECCOOOOOOOOOOOOCCOOOAE.......",
+  "..EACCCOOOOOOOOCCCOOOAAE.......",
+  "...EAACCCCCCCCCCOOOOAAE........",
+  "....EAACCCCCCOOOOOAAAE.........",
+  ".....EEAAOOOOOOOAAAEE..........",
+  ".......EEAAAAAAAAEE............",
+  ".........EEEEEEEE.............."
  ]
 }

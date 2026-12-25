@@ -2,7 +2,7 @@
  "code": "P1150",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Зелёный артишок",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Овощи и урожай",
@@ -12,78 +12,103 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 27,
- "h": 30,
- "N": 560,
- "colours": 6,
+ "w": 37,
+ "h": 42,
+ "N": 1086,
+ "colours": 9,
  "volumes": {
+  "G": {
+   "cells": 276,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "D": {
+   "cells": 250,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
   "M": {
-   "cells": 268,
+   "cells": 227,
    "name": "Мох",
    "hex": "#2B793D"
   },
   "L": {
-   "cells": 162,
+   "cells": 147,
    "name": "Лайм",
    "hex": "#C3EF2F"
   },
   "V": {
-   "cells": 65,
+   "cells": 67,
    "name": "Слива",
    "hex": "#6C489B"
   },
-  "G": {
-   "cells": 28,
-   "name": "Лист",
-   "hex": "#5AB64C"
+  "H": {
+   "cells": 58,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "Z": {
+   "cells": 23,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "K": {
+   "cells": 21,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
   },
   "C": {
-   "cells": 20,
+   "cells": 17,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
-  },
-  "D": {
-   "cells": 17,
-   "name": "Земля",
-   "hex": "#394D47"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".............LL............",
-  "...........LLLLLM..........",
-  ".........MMLLLLMMMM........",
-  ".......MMMMLVVVMMMMM.......",
-  ".....GGMMMMVVVVVMMMMMCC....",
-  "....LLGMMMVVVVVVVMMMMLL....",
-  "...LLLLMMMVVVVVVVVMMMLLL...",
-  "...LLLLMMVVVVVVVVVVMLLLLL..",
-  "...LLLLLLLVVVVVVVVLLLLLLL..",
-  "..LLLLLLLLVVVVVVVLLLLLLLL..",
-  "..MLLLLLLLLVVVVVVLLLLLLLLM.",
-  ".MMGGLLLLLLVVVVVLLLLLLLLMM.",
-  ".MMMGLLLMLLLVVVLLLMMLLMMMMM",
-  "GLMMMLLMMMLLVVVLLMMMLLMMMMG",
-  "GLLMMLMMMMMMMLLMMMMMMLMMMLG",
-  "GLLLMMMMMMMMLLLLMMMMMMMLLLG",
-  "GLLMMMMMMMMLLLLLLMMMMMLLMLG",
-  "GLMMMMMMMMLLLLLLLMMMMMMMMLG",
-  ".MMMMMMMMLLLLMMLLLMMMMMMML.",
-  ".MMMMMMMMLLMMMMMMLMMMMMMMM.",
-  "..MMMMMMMLMMMMMMMLMMMMMMM..",
-  "..MMMMMMMMMMMMMMMMMMMMMMM..",
-  "...DMMMMMMMMMMMMMMMMMMMD...",
-  "....DMMMMDMMMMMMMMMMMMM....",
-  ".....MDMMDMMMMMMMDMMDD.....",
-  ".......MDDCCMDMCDDD........",
-  ".........DGCCCCCGG.........",
-  ".........DGCCCCCG..........",
-  "..........GCCCCCG..........",
-  "...........GGGGG..........."
+  ".................VV..................",
+  "................VKHV.................",
+  "...............VKHHHV................",
+  "..........VV..VKKHHHHV..VV...........",
+  ".........VKHV.VKKHHHHVVVHHV..........",
+  ".........VKHHVKKHHHHHVVVHHHVV........",
+  "........VKKHHVKKHHHHHVVHHHHVVV.......",
+  "......D.VKHHHVKKHHDHVVVHHHVVVV.D.....",
+  ".....DLDVKHHVKKHHDLDVVVHHVVVVVDLD....",
+  "....DLLLDDHHVKHHDLLGDVVHVVVVDDDLLD...",
+  "...DLLLGGMDDVHHDLLLGGMDVVVVDLLLGGMD..",
+  "...DLLGGGMMDDVDLLLGGGMMDVVDLLLGGMMMD.",
+  "..DLLGGGGGMMDDLLLGGGGGMMDDLLLGGGMMMD.",
+  "..DLLGGGGGMDDMLLGGGGGGMMDDMLGGGGMMMD.",
+  "..DDMGGGGMDLDDMMGGGGGMMDLDDMGGGMMMMD.",
+  ".DLLDMMMDDLLMDDMMGGGMDDLLMDDMMMMMMDD.",
+  ".DLLGDDDLLLGMMDMMGGGMDLLGMMDDMMMDDGGD",
+  "DLLLGMDLLLGGGMMDMMGMDLLLGGMMDMMDGGGMD",
+  "DLLGGMDLLGGGGGMMDMMDLLLGGGGMMDDGGGMMD",
+  "DLLGGDLLLGGGGGMMDDDDLLGGGGGMMDGGGMMMD",
+  "DLLGGDMLGGGGGGMMDDLDLGGGGGMMMDGGMMMMD",
+  "DLLGGDDMMGGGGMMDDLLDMMGGGGMMDLDGMMMMD",
+  "DLLGGDLDDMGGMMDDLLLGDMMGGMMDLLGDDMMMD",
+  "DLLGDLLGMDDMMDDLLLGGMDDMMMDLLLGGMDMMD",
+  ".DGGDLLGGMMDDDLLLGGGMMDDDDLLLGGMMMDMD",
+  ".DGGDLLGGGMMDMLLGGGGGMMDDMLLGGGMMMDD.",
+  "..DGDLLGGGGMDDMMGGGGGMMDDDMGGGMMMMD..",
+  "...DDLLGGGGMDLDDMMGGMMDDLDDMMGMMMMD..",
+  "....DGLGGGGDLLGMDDMMDDLLGMMDMMMMMD...",
+  "....DGGGGGDLLLGGMMDDLLLGGMMMDMMMMD...",
+  "....DGGGGGDLLGGGGMMDLLGGGGMMDMMMMD...",
+  ".....DGGGGDLLGGGGMMDLLGGGGMMMDMMD....",
+  ".....DGGGGDLGGGGGMMDLGGGGGMMMDMMD....",
+  "......DGGGDGGGGGGMMDGGGGGMMMMDMD.....",
+  ".......DDGDGGGGGGMMDGGGGGMMMMDD......",
+  ".........DDGGGGGMMDDDGGGMMMMDD.......",
+  "...........DDDDDDZZZZDDDDDDD.........",
+  "..............DZZZZZZZZD.............",
+  "..............DCCCCCZZZD.............",
+  ".............DCCCCCCZZZZD............",
+  ".............DCCCCCCZZZZD............",
+  "..............DDDDDDDDDD............."
  ]
 }

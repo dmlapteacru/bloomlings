@@ -2,7 +2,7 @@
  "code": "P1170",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Гороховый стручок с тремя горошинами",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Овощи и урожай",
@@ -12,77 +12,96 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
   "10–24",
   "25–60",
   "61+"
  ],
- "w": 34,
- "h": 29,
- "N": 552,
- "colours": 6,
+ "w": 42,
+ "h": 34,
+ "N": 925,
+ "colours": 9,
  "volumes": {
-  "M": {
-   "cells": 184,
-   "name": "Мох",
-   "hex": "#2B793D"
+  "G": {
+   "cells": 262,
+   "name": "Лист",
+   "hex": "#5AB64C"
   },
   "L": {
-   "cells": 181,
+   "cells": 184,
    "name": "Лайм",
    "hex": "#C3EF2F"
   },
   "D": {
-   "cells": 97,
+   "cells": 182,
    "name": "Земля",
    "hex": "#394D47"
   },
+  "M": {
+   "cells": 129,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
   "V": {
-   "cells": 66,
+   "cells": 46,
    "name": "Слива",
    "hex": "#6C489B"
   },
-  "G": {
-   "cells": 21,
-   "name": "Лист",
-   "hex": "#5AB64C"
+  "H": {
+   "cells": 46,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "C": {
+   "cells": 22,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   },
   "Y": {
-   "cells": 3,
+   "cells": 12,
    "name": "Солнце",
    "hex": "#EDBC29"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".....VVV..........................",
-  "....VVVVV.........................",
-  "...VVVVVV.........................",
-  ".VVVVVVVVVV.......................",
-  ".VVVVVYVVVVV......................",
-  ".VVVVVYYVVVVM.....................",
-  "..VVVVVVVVVMMMM...................",
-  "..MMVVVVVVMMMMMM..................",
-  ".GGMVVVVVMMMGMMMM.................",
-  "MGGMDVVVDDDDGGMMM.................",
-  "MGMGDDDDLLLLDMDMD.................",
-  "MMMGDDDLLLLLLMMM..................",
-  "..MGDDLLLLLLLLDMMMMM..............",
-  "..MGDDLLDLLDLLDDMDDMMMMMMMM.......",
-  "..MMGLLDDLLDLLLLLLLDDDGGGGGG......",
-  "..MMGDLLLLLLLLLLLLLLDDDDDDDDD.....",
-  "..DMGLLLLLLLLLLLLLLLLDDLLLLLDD....",
-  "..DMMLLDLLLLLLLDLLDLLLLLLLLLLDD...",
-  "...MMMLLDDDDLLLDLLDLLLLLLLLLLDDDD.",
-  "...DMMMMMLLDDLLLLLLLDLLDLLDDLDDDMM",
-  "....MMMMMMLLLDLLLLLLDLLDLLLLLDDMMM",
-  "....DMMMMMMMLLLLDLLLDLLLLLLLLLLMM.",
-  ".....MMMMMMMMMLLLLLDDDLLLDDLLLMMD.",
-  "......MMMMMMMMMMMLLLLLLLLLLLMMMD..",
-  ".......MMMMMMMMMMMMMMLLLLMMMMMM...",
-  "........MMMMMMMMMMMMMMMMMMMMMD....",
-  "..........MMMMMMMMMMMMMMMMMMD.....",
-  "............DMMMMMMMMMMMMMD.......",
-  "..................DDDDD..........."
+  "....VVVV..................................",
+  "...VHHHHV.................................",
+  ".VVVHHHHVVV...............................",
+  "VHHHVHHVHHHV..............................",
+  "VHHHVYYVHHHV..............................",
+  "VHHHYYYYHHHV..............................",
+  ".VVVYYYYVVV.............................D.",
+  "..VHVYYVHV.DDDDD...............DDDD....DGD",
+  ".VHHHVVHHHVLLLLLD............DDLLLLDD.DGGD",
+  ".VHHHVVHHHVCCLLLLD..DDDDDD..DLCCLLLLGDDGGD",
+  ".VHHVD.VHHVCCLLLLGDDLLLLLLD.DCCCLLLLGDDGGD",
+  ".DVVMMDDLCJLLLCJGGDLCCLLLLLDLCCJLLLCJGDGGD",
+  "DLLDMMMDLJJLLLJJGDLCCCLLLLLGDLJJLLLJJGDGGD",
+  "DDGLDMMDLJJLLLJJGLLCCJLLLCJGGDJJLLLJJGDGGD",
+  "DDGGDMMDLLLLLLLLDLLLJJLLLJJGGDLLLLLGGGDGGD",
+  ".DGGLDMDLLLJLLJGDLLLJJLLLJJGGDLJLLJGGGDGGD",
+  ".DGGGLDMDLLLJJGGDLLLLLLLLLGGGDLLJJGGGDGGGD",
+  ".DGGGGLDDDGGGGGGDLLLLJLLJGGGGDGGGGGGDGGGGD",
+  "..DGGGGLLDDGGGGGDDLLLLJJGGGGDDDGGGGDGGGGGD",
+  "..DGGGGGGLDDDDDDMMDGGGGGGGGDMMMDDDDLGGGGD.",
+  "...DGGGGGGLLLDDDMMMDGGGGGGDMMMDDDLLGGGGGD.",
+  "...DGGGGGGGGGLLLDDDDDDDDDDDDDDLLLGGGGGGD..",
+  "....DGLLGGGGGGGGLLLLDDDDDDLLLLGGGMMMMMMD..",
+  ".....DLLLGGGGGGGGGGGLLLLLLGGGGGGMMMMMMD...",
+  ".....DGLLLGGGGGGGGGGGGGGGGGGGGGMMMMMMD....",
+  "......DGLLLGGGGGGGGGGGGGGGGGGGMMMMMMD.....",
+  ".......DGLLLLGGGGGGGGGGGGGGGMMMMMMMD......",
+  "........DGMLLLGGGGGGGGGGGGMMMMMMMMD.......",
+  ".........DGGLLMMMMGGGGMMMMMMMMMMMD........",
+  "..........DDMMMMMMMMMMMMMMMMMMMMD.........",
+  "............DDMMMMMMMMMMMMMMMMDD..........",
+  "..............DDMMMMMMMMMMMMDD............",
+  "................DDDDMMMMDDDD..............",
+  "....................DDDD.................."
  ]
 }

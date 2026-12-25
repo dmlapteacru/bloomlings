@@ -2,7 +2,7 @@
  "code": "P0093",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Рыцарский щит",
  "theme": "batch-0061",
  "family": "Фигуры, знаки и эмблемы",
@@ -10,59 +10,98 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
   "25–60",
   "61+"
  ],
- "w": 19,
- "h": 23,
- "N": 359,
- "colours": 4,
+ "w": 30,
+ "h": 36,
+ "N": 856,
+ "colours": 9,
  "volumes": {
+  "E": {
+   "cells": 221,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "C": {
+   "cells": 134,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
   "Y": {
-   "cells": 143,
+   "cells": 123,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
+  "O": {
+   "cells": 95,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 81,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
   "R": {
-   "cells": 85,
+   "cells": 67,
    "name": "Ягода",
    "hex": "#D1283C"
   },
   "N": {
-   "cells": 85,
+   "cells": 59,
    "name": "Глубина",
    "hex": "#085FA9"
   },
-  "C": {
-   "cells": 46,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "B": {
+   "cells": 41,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "P": {
+   "cells": 35,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   }
  },
- "approvedAt": "2026-10-26",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".YYYYYYYYYYYYYYYYY.",
-  "YYYYYYYYYYYYYYYYYYY",
-  "YYRRRRRRRYNNNNNNNYY",
-  "YYRRRRRRRYNNNNNNNYY",
-  "YYRRRRRRRYNNNNNNNYY",
-  "YYRRRRRRRCNNNNNNNYY",
-  "YYRRRRRRRCNNNNNNNYY",
-  "YYRRRRRRCCCNNNNNNYY",
-  "YYRRRRCCCCCCCNNNNYY",
-  "YYRRRCCCCCCCCCNNNYY",
-  "YYRRRRCCCCCCCNNNNYY",
-  "YYRRRRRCCCCCNNNNNYY",
-  "YYYRRRRCCCCCNNNNYYY",
-  ".YYRRRCCCYCCCNNNYY.",
-  ".YYRRRCRRYNNCNNNYY.",
-  ".YYYRRRRRYNNNNNYYY.",
-  "..YYYRRRRYNNNNYYY..",
-  "...YYYRRRYNNNYYY...",
-  "....YYRRRYNNNYY....",
-  ".....YYYRYNYYY.....",
-  "......YYYYYYY......",
-  ".......YYYYY.......",
-  "........YYY........"
+  "....EEEEEE..........EEEEEE....",
+  ".EEECCCCCCEEE....EEEOOOOOOEEE.",
+  "ECCCCYYYYYYCCEEEEOOOOOOOOOOOAE",
+  "ECYYYYYYYYYYYYCOOOOOOOOOOOOOAE",
+  "ECCCYEEEEEEEYYYOOOEEEEEEEOCCAE",
+  "ECCAEPPPPPPPEEYOEEBBBNNNNECAAE",
+  "ECYYEPRRRRRRRPEEBBBBBNNNNEOOAE",
+  "ECYYEPPPRRRRRRRBBBBBBNNNNEOOAE",
+  "ECYYEPPPRRRRRRRBBBBBBBNNNEOOAE",
+  "ECYYEPPPRRRRRRRBBBBBBBNNNEOOAE",
+  "ECYYEPPPRRRREEEEEEBBBNNNNEOOAE",
+  "ECYYEPPPRRRECCCCCCEBBNNNNEOOAE",
+  "ECYYEPPPRRECCCCCCCCEBNNNNEOOAE",
+  "ECYYEPPPEEECCCCCCCYEEENNNEOOAE",
+  "ECYYEPPECCCAYCCCCYACCCENNEOOAE",
+  "ECYYEPECCCCCAAAAAACCCCCENEOOAE",
+  "ECYYEPECCCCCAOYYOOACCCCENEOOAE",
+  "ECYYEPECCCCYAYCYOOAYCCCENEOAAE",
+  ".EYYYEEYCCYAAYYYOOAAYCYEEOOAE.",
+  ".ECYYEBEYYAAAAOOOAAAAYEREOOAE.",
+  ".ECYYEBBEAACCCAAAACCAERREOOAE.",
+  ".ECYYEBBECCCCCAACCCCCERREOAAE.",
+  "..EYYEBBECCCCCEECCCCCEREOOAE..",
+  "..ECYYENEYCCCYEREYCCCEREOOAE..",
+  "..ECYYYENEYYYENRREYYEREOOAAE..",
+  "...EYYYYENEEENNRRREEREOOAAE...",
+  "....EYYYYENNNNNRRRRREOOAAE....",
+  ".....EYYYYENNNNRRRREOOAAE.....",
+  "......EYYYYENNNRRREOOAAE......",
+  ".......EYYYYENNRREOOAAE.......",
+  "........EYYYYENREOOAAE........",
+  ".........EYYYYEEOOAAE.........",
+  "..........EYYYCCAAAE..........",
+  "...........EEYCAAEE...........",
+  ".............EYAE.............",
+  "..............EE.............."
  ]
 }

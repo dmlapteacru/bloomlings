@@ -2,7 +2,7 @@
  "code": "P1138",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Богомол в молитвенной позе",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Насекомые и маленькие существа",
@@ -12,67 +12,92 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 27,
- "h": 27,
- "N": 443,
- "colours": 5,
+ "w": 35,
+ "h": 35,
+ "N": 832,
+ "colours": 8,
  "volumes": {
+  "M": {
+   "cells": 231,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
   "G": {
-   "cells": 142,
+   "cells": 228,
    "name": "Лист",
    "hex": "#5AB64C"
   },
   "D": {
-   "cells": 107,
+   "cells": 144,
    "name": "Земля",
    "hex": "#394D47"
   },
-  "M": {
-   "cells": 91,
-   "name": "Мох",
-   "hex": "#2B793D"
-  },
   "L": {
-   "cells": 60,
+   "cells": 109,
    "name": "Лайм",
    "hex": "#C3EF2F"
   },
   "C": {
-   "cells": 43,
+   "cells": 47,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Z": {
+   "cells": 21,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "W": {
+   "cells": 10,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".....MM.............CC.....",
-  "......MM...........CC......",
-  "........MM.......MM........",
-  ".........MM.....MM.........",
-  ".....DDDDDMDDDDDMDDDDD.....",
-  "....DCCCCCGGLLLLGGCCCCD....",
-  "....DCCCCCGGLLLGGCCCCCD....",
-  "....DCCDDDGGGLGGGDDDCCD....",
-  "....DCCDDDGGGLGGGDDDCCD....",
-  ".....CCDDDGGGGGGGDDDCC.....",
-  ".....DCCCCGGGGGGGCCCCD.....",
-  ".......DGGGGGGGGGGGG.......",
-  "........DGGGGGGGGGD........",
-  "......DD..DGGGGGD..DL......",
-  ".....LLGG..DGGGD..LLLD.....",
-  "....DLGGG.DMGGGGD.GGGLM....",
-  "...DMLGGGGMMLGLLMDGGGLMD...",
-  "...MMLGGGGMMLLLMMGGGGLMMD..",
-  "..DMMLGGGGMMLLLMMGGGGLMMM..",
-  ".DMMMLGGMGMMLLLMGGGDGLMMMD.",
-  ".MMMMDGGMGGLLLLGGGMDGLMMMM.",
-  ".MMMMDGGMGGGLLLGGGMGGLMMMMD",
-  "DMMMMDGGMMGGLLLGGMMLLDMMMMD",
-  "DMMD.DDDDMGGLLLGGGDLDDDMMMD",
-  ".D...DDDDMGDLLLDGGLLDDM..D.",
-  "...DDD..DGG.....GGD..MMM...",
-  "...DDD...D.......D....DDD.."
+  "...MMMMM..........MMMMM............",
+  "..MGGGGGM........MGGGGGM...........",
+  "...MMMGGGM......MGGGMMM............",
+  "......MGGGM....MGGGM...............",
+  "...DDDDMGGMMMMMMGGMDDDD............",
+  ".DDCCCCDDGLLLLLGGDDCCCCDD..........",
+  ".DCCJJJCDGLLLLLGGDCJJJCCD..........",
+  "DCCJWWJJCDLLLLLGDCJWWJJCCD.........",
+  "DCCJWWJJCDLLLLGGDCJWWJJCCD.........",
+  "DCCJJJJJZDLLLLGGDCJJJJJCZD.........",
+  "DCCJJJWJZDGLLGGGDCJJJWJCZD.........",
+  "DCCCJJJZZDGGGGGGDCCJJJCZZD.........",
+  ".DCCCZZZDGGGGGGGGDCCCCZZD..........",
+  ".DDZZZZDDGGGGGGGGDDZZZZDD..........",
+  "...DDDD..MGDGGDGM..DDDD............",
+  "..........MGDDGM...................",
+  "......MMMMMMGGMMMMMM...DDDDDDDD....",
+  ".....MLLDLLMMMMLGDLLMDDMMMMMMMMDD..",
+  "....MLLGDLLGMMLGGDGLLMMMMMMMMMMMMD.",
+  "....MLLGDLLGDLLGGDGLLMMMGGGGGGGGMD.",
+  "...MLLGGDLLGDLLGGDGGLLMGMMMMMMMMMMD",
+  "..MLLGGGDLLGDLLGGDGGGLLMMMMGGGGGMMD",
+  ".MLLGGGGDLLGDLLGGDGGGLLMMMGMMMMMMDD",
+  ".MLLGGGGDLGGDLGGGDGGGGLLMMMMMMMMDDD",
+  ".MLGGGGM.DGGDLGGDMGGGGGLMDDDDDDDDM.",
+  ".MGGGGM..MDGDGGDMMMGGGGGMLLGLLLGGM.",
+  "..MGGM...MMDMDGDMLLMGGGGMLLGLLGGGM.",
+  "...MM....MMMMMDMMLLLMGGMLLGLGGGGM..",
+  ".........MGGMMMDMMLLGMMMGGMGGGMM...",
+  ".........MLGGMMMMGGGGGMMLGMMMMMD...",
+  ".........MLGGMDMMMD...MLGGM.DMMMD..",
+  "........MLGGGMDMMMMD.MLGGGM.DMMMMD.",
+  ".......MLLGGGGMMMMMDMLLGGGGMDMMMMMD",
+  ".......MGGGGGGMDDDD.MGGGGGGM.DDDDD.",
+  "........MMMMMM.......MMMMMM........"
  ]
 }

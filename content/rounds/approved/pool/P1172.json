@@ -2,7 +2,7 @@
  "code": "P1172",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Каравай из сыра на колёсиках",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Блюда и напитки",
@@ -12,70 +12,100 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
-  "25–60",
   "61+"
  ],
- "w": 30,
- "h": 28,
- "N": 669,
- "colours": 5,
+ "w": 40,
+ "h": 40,
+ "N": 1276,
+ "colours": 9,
  "volumes": {
   "Y": {
-   "cells": 365,
+   "cells": 356,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
+  "E": {
+   "cells": 254,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "C": {
+   "cells": 190,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
   "O": {
-   "cells": 143,
+   "cells": 144,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
+  "A": {
+   "cells": 121,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "B": {
+   "cells": 95,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Z": {
+   "cells": 48,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
   "R": {
-   "cells": 115,
+   "cells": 44,
    "name": "Ягода",
    "hex": "#D1283C"
   },
-  "N": {
-   "cells": 41,
-   "name": "Глубина",
-   "hex": "#085FA9"
-  },
-  "D": {
-   "cells": 5,
-   "name": "Земля",
-   "hex": "#394D47"
+  "P": {
+   "cells": 24,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...........OOOOOOOO...........",
-  "......OOOOYYYYYYYYYYOOO.......",
-  "....YYYYYYYYYYYYYYYYYYYYY.....",
-  "...YYYYYOOYYYYYYYYOOYYYYYY....",
-  "..YYYYYOOOOYYYYYYOOOOYYYYYY...",
-  ".YYYYYOOOOOOYYYYYOOOOYYYYYYO..",
-  ".YYYYYYOOOOYYYYYYYOOYYYYYYYO..",
-  "OYYYYYYYYYYYYYYOYYYYYYYYYYYO..",
-  "OYYYYYYYYYYYOYYOOOYYYYYYYYYO..",
-  "OYYYYYYYYYYOOYYOOOYYYYYYYYOO..",
-  "OYYYYYYYYYYYYYYYOOOYYYYYYYOO..",
-  "OYYYYYYYYYYYYYYYYOOYYYYYYYOO..",
-  "OYYYOOOYYYYYYYYYYOOOYOOYYYOO..",
-  "OYYOOOOOYYYYYYYYYOOOOOOOYYOO..",
-  "OYYOOOOOYYYYYYYYYOOOOOOYYYOO..",
-  "OYYOOOOOYYYYYYYYYOYYYYYYYYOO..",
-  ".YYYOOOOYYYYYOYYYOYYYYYYYYOO..",
-  ".YYYYYYYYYYYOOOYYOYYYYYYYYOO..",
-  "..YYYYYYYYYYOOOYYOYYYYYYYRRRR.",
-  "..RRRRRRYYYYYYYYYO..NNYYRRRRRR",
-  ".RRRRRRRYYYYYYYYYONNNNNNRRRRRR",
-  "RRRRRRRRRYYYYYYYYONNNNNNNRRRRR",
-  "RRRDRRRRRNNNNNNNNNNNNNNNDRRRRR",
-  "RRDDRRRRRNNNNNNNNN...RRDRRRRRR",
-  "RRRRRRRRRNN...........RRRRRRR.",
-  ".RRRRRRRR.............RRRRRRR.",
-  "..RRRRRR................RRR...",
-  "...RRRR......................."
+  "...............EEEEEEEEEE...............",
+  "...........EEEEYYYYYYYYYYEEEE...........",
+  "........EEEYYYYCCCCCCCCCCYYYYEEE........",
+  "......EEYYYCCCCCCCCCCCCCCAAYYYYYEE......",
+  ".....EYYCCCCCCCCCCCCCCCAAOOAAYYYYYE.....",
+  "...EEYCCCCCCCCCCCCCYYYAOOOOOOAYYYYYEE...",
+  "..EYYCCCCCCCCCCYYYYYYYOOOOOOOOYYYYYYYE..",
+  ".EYCCCCCCCCCYYYYYYYYYYYOOOOOOYYYYYYYYYE.",
+  ".EYCCCCCCCYYYYYYYYYYYYYYYOOYYYYYYYYYYYE.",
+  "EYCCCCCCCYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE",
+  "EYCCCCCYYAAAYYYYYYYYYYYYYYYYYYYYYYYYYYYE",
+  "EYCCCCCAAOOOAAYYYYYYYYYYYYYYYYYYYYYYYYYE",
+  "EYCCCCAOOOOOOOAYYYYYEYYYYYYYYYYYYYYYYYYE",
+  "EYCCCCOOOOOOOOOYYYYEAEYYYYYYYYYYYYYYYYYE",
+  "EYCCCCOOOOOOOOOYYYEEACEEYYYYYYYYYYYYYYYE",
+  "EYYCCCYOOOOOOOYYYEEZACCEEYYYYYYYYYYYYYAE",
+  "EOYCCCYYYOOOYYYYEEZZACCCCEEYYYYYYYYYYYAE",
+  "EOYYYYYYYYYYYYYEEZZZACCCCCCEEYYYYYYYYAAE",
+  "EOOYYYYYYYYYYYEEZZZZACCCCAAAEEYYYYYAAAAE",
+  "EOOOOYYYYYYYYEEZZZZZACCCAAOOCCEYYYAAAAAE",
+  "EOOOOOYYYYYYEEZZZZZZACCCAOOOOCEYAAAAAAAE",
+  "EOOOOOOOYYYYEEZZZZZZACCCAOOOOCEAAAAAAAAE",
+  "EOOOOAAOOOOYEEZZZZZZECCCAOOOCCEAAAAAAAAE",
+  "EOOOAAAAOOOOEEZZZZZEBEECCOOCCCEAAAAAAAAE",
+  ".EOOAAAAOOOOEEZZZZEBBBBECCCCCCEAAAAAAAE.",
+  ".EOOAAAAOOOOEEZZZEBBBBBBEECCCCEAAAAAAAE.",
+  "..EOOAAOOOOOEEZZEBBBBBBBBBEECCEAAAAAAE..",
+  "...EEOOOOOOOEEZEBBBBBBBBBBBBECEAAAAEE...",
+  "....EEOOOOOOEEEBBBBBBBBBBBBBBEEAAAEE....",
+  ".....EEEEEEEEEBBBBBBBBBBBBBBEEEEEEE.....",
+  "......EEPPPPEEBBBBBBBBBBBBBEPPPPEE......",
+  "......EPPRRRREBBBBBBBBBBBBEPPRRRRE......",
+  ".....EPPEEEERREBBBBBBBBBBEPPEEEERRE.....",
+  ".....EPECCCCEREEEEEEEEEEEEPECCCCERE.....",
+  ".....EPECCCCERE..........EPECCCCERE.....",
+  ".....EPECCCCERE..........EPECCCCERE.....",
+  ".....EPREEEERRE..........EPREEEERRE.....",
+  "......ERRRRRRE............ERRRRRRE......",
+  ".......ERRRRE..............ERRRRE.......",
+  "........EEEE................EEEE........"
  ]
 }

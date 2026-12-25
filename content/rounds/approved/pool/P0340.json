@@ -2,7 +2,7 @@
  "code": "P0340",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Флейта-карандаш",
  "theme": "Музыка",
  "family": "Музыка",
@@ -12,72 +12,104 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
   "25–60",
   "61+"
  ],
- "w": 26,
- "h": 31,
- "N": 373,
- "colours": 5,
+ "w": 41,
+ "h": 42,
+ "N": 681,
+ "colours": 9,
  "volumes": {
-  "Y": {
-   "cells": 205,
-   "name": "Солнце",
-   "hex": "#EDBC29"
-  },
-  "R": {
-   "cells": 57,
-   "name": "Ягода",
-   "hex": "#D1283C"
-  },
-  "N": {
-   "cells": 56,
-   "name": "Глубина",
-   "hex": "#085FA9"
-  },
   "E": {
-   "cells": 36,
+   "cells": 142,
    "name": "Кора",
    "hex": "#5E3019"
   },
   "C": {
-   "cells": 19,
+   "cells": 102,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
+  },
+  "Y": {
+   "cells": 89,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "Z": {
+   "cells": 71,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "N": {
+   "cells": 67,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "B": {
+   "cells": 63,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "O": {
+   "cells": 61,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "P": {
+   "cells": 50,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 36,
+   "name": "Ягода",
+   "hex": "#D1283C"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "..EEE.....................",
-  ".ENNNEEE..................",
-  ".ENNNCCCEE................",
-  ".ENCCCCCCEE...............",
-  ".ECCCCCYYYE...............",
-  ".ECCCYYYYYYY..............",
-  ".ECCYYYYYYYY..............",
-  "EEYYYYYYYYYYY.............",
-  ".EYYYYYNNYYYYY............",
-  ".EYYYYNNNYYYYY............",
-  "..YYYYNNNYYYYYY...........",
-  "..YYYYYYYYYYYYY...........",
-  "...YYYYYYYYYYYYE..........",
-  "...YYYYYYNNNYYYEE.........",
-  "....YYYYYNNNYYYYE.......NN",
-  ".....YYYYNNNYYYYYY....NN.N",
-  ".....YYYYYYYYYYYYY....N..N",
-  "......YYYYYYYYYYYYE...N..N",
-  "......YYYYYYNNNYYYEE..NNNN",
-  ".......EYYYYNNNYYYYE..NNNN",
-  ".......EEYYYNNNYYYYYNNN...",
-  "........EYYYYYYYYYYYNNN...",
-  ".........YYYYYYYYYYYRR....",
-  ".........YYYYYYYYYRRRR....",
-  "..........YYYYYYRRRRRRE...",
-  "..........YYYYYRRRRRRRE...",
-  "...........YYRRRRRRRRRE...",
-  "............RRRRRRRRRR....",
-  "............RRRRRRRRR.....",
-  ".............RRRRRR.......",
-  ".............RRRR........."
+  "....................................EE...",
+  "...................................EPPE..",
+  ".....NNN..........................EPEPPE.",
+  ".....NBBNN.......................EPPEEPPE",
+  ".....NBBBBNN....................EPCCPEERE",
+  ".....NBBBBBBN..................EPCCPPPRE.",
+  ".....NBBNBBBBN...............EEPCCPPRRE..",
+  ".....NBBNNNBBN..............EPPCCCPPRRE..",
+  ".....NBBN..NBN.............EPPPCCPPPRE...",
+  ".....NBBN..NBN............ERPPCCCPPRRE...",
+  ".....NBBN...N............ECCRPCCPPPRRE...",
+  ".NNNNNBBN...............ECCCZRPPPPPRRE...",
+  "NBCCBBBBN..............ECCCZZZRPPPPPRE...",
+  "NBCBBBBBN.............ECCCZZZZZRPPPRRRE..",
+  "NBBBBBBNN............ECCCYYZZZZZRPRRRRE..",
+  ".NBBBBNN............ECCCYEEYZZZZZRRRRRE..",
+  "..NNNNN............ECCCYYEEEYZZZZZRRRE...",
+  "..................ECCCYYYYEEEYZZZZERE....",
+  ".................ECCCYYYYYYEEEYZZEEE.....",
+  "................ECCCYYYEEYYYEYOOEEE......",
+  "...............ECCCYYYEEEEYYYOOOOE.......",
+  "..............ECCCYYYYEEEECYOOOOE........",
+  ".............ECCCYYYYYYEECCOOOOE.........",
+  "............ECCCYYYEEYYYCCOOOOE..........",
+  "...........ECCCYYYEEEEYYYOOOOE...........",
+  "..........ECCCYYYYEEEECYOOOOE............",
+  ".........ECCCYYYYYYEECCOOOOE.............",
+  ".........ECCYYYEEYYYCCOOOOE..............",
+  ".........ECZYYEEEEYYYOOOOE...............",
+  "........EZCZYYEEEECYOOOOE................",
+  "........ECCZYYYEECCOOOOE.................",
+  ".......ECCCZYYYYCCOOOOE..................",
+  ".......ECCZZZZYYZOOOOE...................",
+  "......ECCCZZZZZZOOOOE....................",
+  "......ECCZZZZZZZOOOE.....................",
+  ".....ECCZZZZZZZZEEE......................",
+  ".....NBZZZZZZEEE.........................",
+  "....NBBBZZZEEE...........................",
+  "...NBBBNNZEE.............................",
+  "...NBBNNNE...............................",
+  "...NBNNN.................................",
+  "....NNN.................................."
  ]
 }

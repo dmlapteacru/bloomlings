@@ -2,7 +2,7 @@
  "code": "P1164",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Фиолетовая слива с золотым срезом",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Фрукты и ягоды",
@@ -12,75 +12,96 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 24,
- "h": 25,
- "N": 493,
- "colours": 7,
+ "w": 32,
+ "h": 34,
+ "N": 847,
+ "colours": 9,
  "volumes": {
-  "V": {
-   "cells": 203,
-   "name": "Слива",
-   "hex": "#6C489B"
-  },
-  "Y": {
-   "cells": 120,
-   "name": "Солнце",
-   "hex": "#EDBC29"
-  },
-  "G": {
-   "cells": 61,
-   "name": "Лист",
-   "hex": "#5AB64C"
-  },
-  "M": {
-   "cells": 50,
-   "name": "Мох",
-   "hex": "#2B793D"
-  },
-  "A": {
-   "cells": 29,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
-  },
   "E": {
-   "cells": 23,
+   "cells": 188,
    "name": "Кора",
    "hex": "#5E3019"
   },
-  "B": {
-   "cells": 7,
-   "name": "Вода",
-   "hex": "#00AAD2"
+  "V": {
+   "cells": 175,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "M": {
+   "cells": 116,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "G": {
+   "cells": 84,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 67,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 66,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 62,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "H": {
+   "cells": 61,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "C": {
+   "cells": 28,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".....GGGG..E............",
-  "...GGGGGGMMEE..MGGGGG...",
-  "..GGGGMMMMMEE.MMMMGGGG..",
-  ".GGGGGGMMMMEE.MMMGGGGGG.",
-  ".GGGGGGMMM.EE.MMMGGGMGG.",
-  "MGGGGGVVVVVE...MMMGGMMGM",
-  "MGGGVVVVVVVVVV...MMMMMGM",
-  "MGGGVVVVVVVVVVV.Y..MMMMM",
-  "MM.VVBVVVVVVVVYYYYY...MM",
-  "..VVBBVVVVVVYYYYYYYYY...",
-  ".VVBBVVVVVVYYYYAYYYYY...",
-  ".VVBBVVVVVVYYYYAAAYYYY..",
-  ".VVVVVVVVVYYYYEAAAAYYYY.",
-  "VVVVVVVVVVYYYYEAAAAYYYY.",
-  "VVVVVVVVVVYYYYEAAAAAYYYV",
-  "VVVVVVVVVVYYYYEAAAAAYYYV",
-  "VVVVVVVVVVYYYYYEAAAAYYYV",
-  "VVVVVVVVVVVYYYYEEAAAYYYV",
-  "VVVVVVVVVVVYYYYYEEEEYYYV",
-  ".VVVVVVVVVVVYYYYYYEEYYYV",
-  ".VVVVVVVVVVVVYYYYYYYYYY.",
-  "..VVVVVVVVVVVVYYYYYYYYY.",
-  "...VVVVVVVVVVVVYYYYYYY..",
-  "....VVVVV...VVVVVVVVV...",
-  "..............VVVVV....."
+  "................EE..............",
+  "...............EAAE..MMMMMMMMMM.",
+  "..MMMMMM......EAAAEMMGGGGGGGGGGM",
+  ".MGGGGGGMM...EAAAEMGGGGGGGGYYGMM",
+  "MMGGGGGGGGM..EAAEMGGGGGGGYYGGMMM",
+  ".MMGYYGGGGGMEAAAMGGGGGGYYGGGMMM.",
+  ".MMMGGYYGGGGMAAAMGGGGYYGGGGMMM..",
+  "..MMMGGGYYGGGMAMMGGYYGGGGMMMM...",
+  "...MMMMMGMYYMMAMMMMMMMMMMMMM....",
+  "....MMMMMMMMMMAAMMMMMMMMMMM.....",
+  ".....MMMMMMMMAAAEMMMMMMMM.......",
+  ".....EHHMHHHHEEEVVVEEEEE........",
+  "....EHHHHHHVVVEHVEEVVVVVEE......",
+  "...EHHHHHVVVVVEEEHVEEEEEVVE.....",
+  "...EHHHHVVVVVEEHVEECCCYYEEVE....",
+  "..EHHHCCVVVVVEEHECCCCCYYYYEVE...",
+  "..EHHCCVVVVVVEHECCCCYYYYYYOEVE..",
+  ".EHHHCVVVVVVVEHECCYYOOOOYYYOEVE.",
+  ".EHHHVVVVVVVEHECCYYOAAAAOYYOEVE.",
+  ".EHHHVVVVVVVEHECCYOAAAAAEOYYOEVE",
+  ".EVHHVVVVVVVEHECYYOACCAAEEOYOEVE",
+  ".EVHHVVVVVVVEHECYOAACAAAAEOYOOEE",
+  ".EVHHVVVVVVVEHEYYOAAAAAAAEOYOOEE",
+  ".EVVHVVVVVVVEHEYYYOAAAAAEEEOOOEE",
+  ".EVVVVVVVVVVEHEYYYOAAAAAEEEOOOEE",
+  "..EVVVVVVVVVVEHEYYOAAAAEEEOOOOEE",
+  "..EVVVVVVVVVVEHEYYYOEEEEEEOOOEVE",
+  "...EVVVVVVVVVVEHEYYYOEEEEOOOOEE.",
+  "....EVVVVVVVVVEHVEYYYOOOOOOOEVE.",
+  "....EEVVVVVVVVVEHVEOOOOOOOOEVE..",
+  ".....EEEVVVVVVVVEHVEOOOOOOEVE...",
+  ".......EEEEEEEEEEEEVEEEEEEVE....",
+  ".........EEEEEEEE..EEEVVEEE.....",
+  "......................EE........"
  ]
 }

@@ -2,7 +2,7 @@
  "code": "P1123",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Енотовидная собака с яблоком",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Лесные и горные животные",
@@ -12,68 +12,94 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 23,
- "h": 23,
- "N": 438,
- "colours": 6,
+ "w": 32,
+ "h": 32,
+ "N": 835,
+ "colours": 9,
  "volumes": {
-  "A": {
-   "cells": 140,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
-  },
-  "C": {
-   "cells": 95,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
   "D": {
-   "cells": 86,
+   "cells": 216,
    "name": "Земля",
    "hex": "#394D47"
   },
-  "R": {
-   "cells": 61,
-   "name": "Ягода",
-   "hex": "#D1283C"
-  },
   "E": {
-   "cells": 52,
+   "cells": 169,
    "name": "Кора",
    "hex": "#5E3019"
   },
+  "C": {
+   "cells": 120,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "Z": {
+   "cells": 117,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "R": {
+   "cells": 96,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "A": {
+   "cells": 43,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 39,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 25,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
   "G": {
-   "cells": 4,
+   "cells": 10,
    "name": "Лист",
    "hex": "#5AB64C"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "....AA...........CC....",
-  "...ACAAA...AAA..ACCC...",
-  "..AADDAAAAAAAAAAAADDA..",
-  "..ADDDAAAAAAAAAAADDDA..",
-  "..AADAACCAAAAACCAADAA..",
-  "...AAACCCCAAACCCCCAA...",
-  "..AAACCDDDCAACDDCCAAA..",
-  ".AAACCDDDDCAADDDDDCCAA.",
-  ".AACCDDCDDAAADDCDDDCAA.",
-  "ACCCDDDCDDCDCDDDDDDCCCA",
-  "ACCDDDDCDCDDDCDCDDDDCCA",
-  "ACCDDDDDDCDDDCDDDDDDCCA",
-  ".CCCDDDDCCCDDCCDDDDDCA.",
-  ".AAACCCCCRCEECCCCCCCAA.",
-  "..AAAAARRRREGGGGCAAAA..",
-  "..AAAAARRRRERRRRRAAAA..",
-  "..AACCERRRRRRRRRRCCAAA.",
-  ".AACCEEERRRRRRREEECCAA.",
-  ".AACEEEEERRRRRREEEECCA.",
-  ".ACCEEEEERRRRREEEEEECA.",
-  ".AAAEEEEERRRRRREEEEEAA.",
-  ".AAAEEEERRRRRRREEEEAAA.",
-  "...AAE...RRRRRR..EEAA.."
+  "......EEE.............EEE.......",
+  "....EEZZZEE.........EEZZZEE.....",
+  "...EZZDDDZZEEEEEEEEEZZDDDZZE....",
+  "...EZZDDDDEEZZZZZZZEEEDDDDZE....",
+  "...EZZDDEEZZZZZZZZZZZZEEDDAE....",
+  "...EZZDEZZZZZZZZZZZZZZZZEDAE....",
+  "....EZEZCCCCZZZZZCCCCCZZZEE.....",
+  ".....EZCCCCCCZZZCCCCCCCZZZE.....",
+  "....EZCCDDDDCCZCCDDDDDCCZZE.....",
+  "...EEZCDDDDDDCZCDDDDDDDDCZZE....",
+  "..EZZDDDDDDDDDZDDDDDDDDDDZZZEE..",
+  ".EZZDDDDJJJJDDZDDJJJJDDDDDZZAAE.",
+  "EZZDDDDCJCCJCDZDCJCCJCDDDDDAAAE.",
+  "EZZDDDDCJCJJCDZDCJCJJCDDDDDAAAAE",
+  "EZZDDDDCJJJJCDCDCJJJJCDDDDDAAAAE",
+  ".EZDDDDDCCCCDCCCDCCCCDDDDDAAAAAE",
+  ".ECDDDDDDDDCJJJJJCDDDDDDDCZZZZE.",
+  ".ECCDDDDDCCCCJJJCCCCDDDDCCZZZZE.",
+  "..ECCCCCCCCCCCJCCCCCCCCCCZZZZE..",
+  "..EECCCCCCCCJJCJJCCCCCCCZZZZEE..",
+  "...EEAAAAEEEEEEEEEGGGGEAAAEE....",
+  "..EAAAAEEPPPPEEEGGGGGGEEAAAAE...",
+  "..EDDDEPPPPPPREEEEEEERRREDDDE...",
+  ".EDDDDEPPCCPPREERRRRRRRREDDDDE..",
+  ".EDDDDEPPCPPRRRRRRRRRRRREDDDDE..",
+  ".EDDDDEPPPPRRRRRRRRRRRRREDDDDE..",
+  ".EDDDDDEPPRRRRRRRRRRRRAEDDDDDE..",
+  ".EDDDDDEPRRRRRRRRRRRRRAEDDDDDE..",
+  ".EDDEDDDERRRRRRRRRRRRAEDDDEDDE..",
+  "..EDEDDDERRRRRRRRRRRAAEDDDEDE...",
+  "...EEDDEEERRRRRRRAAAEEEDDEEE....",
+  ".....EEE..EEEERRREEEE..EEE......"
  ]
 }

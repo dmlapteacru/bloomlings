@@ -2,7 +2,7 @@
  "code": "P1143",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Чёрный барашек с белой чёлкой",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Домашние животные",
@@ -12,60 +12,96 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 27,
- "h": 25,
- "N": 445,
- "colours": 4,
+ "w": 39,
+ "h": 34,
+ "N": 844,
+ "colours": 9,
  "volumes": {
+  "J": {
+   "cells": 199,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
   "D": {
-   "cells": 210,
+   "cells": 130,
    "name": "Земля",
    "hex": "#394D47"
   },
-  "C": {
-   "cells": 176,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "W": {
+   "cells": 113,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 91,
+   "name": "Туман",
+   "hex": "#8D8D93"
   },
   "R": {
-   "cells": 51,
+   "cells": 85,
    "name": "Ягода",
    "hex": "#D1283C"
   },
+  "E": {
+   "cells": 83,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 51,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
   "P": {
-   "cells": 8,
+   "cells": 50,
    "name": "Лепесток",
    "hex": "#F96B91"
+  },
+  "A": {
+   "cells": 42,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...........C.CCCC..........",
-  ".........CCCCCCCCCC........",
-  "........CCCCCCCCCCCC.......",
-  ".......CCCCCCCCCCCCCC......",
-  ".....CCCCCCCCCCCCCCCCC.....",
-  ".....CCCCCCCCCCCCCCCCC.....",
-  "....CCCCCCCCCCCCCCCCCCC....",
-  "...DDCCCCCCCCCCCCCCCCCDD...",
-  "..DDDDCDDDCCCCCDDCDDDDDDD..",
-  ".DDDRRDDDDDDCCDDDDDDDDRDDD.",
-  "DDDRRRDDDDDDDDDDDDDDDRRRRD.",
-  "DDPPDDDDCCCDDDDDDDDCDDDPPDD",
-  "DDPPDDDDCDDDDDDDDDDDDDDPPDD",
-  "DDDDDDDDCDDDDDDDDDDDDDDDDDD",
-  ".DDDCCDDCDDDDDDDDDDCDDCDDD.",
-  "...CCCDDDDDDDDDDDDDDDDCC...",
-  "...CCCCDDDDDDDDDDDDDDCCC...",
-  "...CCCCDDDDDDDDDDDDDDCCC...",
-  "....CCCCDDDDDDDDDDDDCCC....",
-  "....CCCRRRDDDDDDDDRRCCC....",
-  ".....CCRRRRRRRRRRRRCCC.....",
-  ".......CRRRRRRRRRRCC.......",
-  ".......CCCRRRRRRRRCC.......",
-  "............RRRRR..........",
-  "..............R............"
+  ".................JJJJJJ................",
+  "............JJJJJDDDDDDJJJJ............",
+  "..........JJDDDDJDXXXDDDJDDJJ..........",
+  ".........JDDXXXDJDXXXDDDJXXDDJ.........",
+  ".........JDXXXDDJWWWWWDDJXXDDJ.........",
+  ".........JDXWWWWWWWWWWWWWWDDDJ.........",
+  "........JJDWWWWWWXWWWWWXWWWDJJJ........",
+  "......JJXXJWWWWWXXWWWWXXWWWXJXXJJ......",
+  "......JXXXJWWWWXXWWWXXXXWWWXXXXDJ......",
+  "......JXXXWWXXXWWWWWXWWWWXWWXDDDJ......",
+  "......JDDDWWWWXWWWWWXWWWWXWWWXDDJ......",
+  "......JDDDWWWWXWWWWXXWWWWXWWXXDJJ......",
+  "......JJDDXWWXXXWWXXEXXWXXEXXJJJJ......",
+  ".....JJJJJDJEAAAAAAZZAAAAAEJJDDDXJJJ...",
+  "...JJXXDDJDJEWJJJAAZZAJJJAEJJDDDDDXXJ..",
+  "..JXXDDDDJDJEWJWWJAZZAJWWJEJJJDPPPDDXJ.",
+  ".JXDDPPPDJDJEWJWJJAZZAJWJJEJJJDDPPPPDXJ",
+  "JXDPPPPDDJDJEWJJJJAZZAJJJJEJJJJDDPPPRDJ",
+  "JDRPPPDDJJJJEAJJJJAZZAJJJJEJDJJJJDRRRDJ",
+  "JDRRRDDJJXDJEAAJJAZZZZAJJAEJXDJJ.JDDDJ.",
+  ".JDDDJJDXXDJJEAAAAZZZZZAAAEJXDDJ..JJJ..",
+  "..JJJ.JDXXDJJEPPAZPPPPZAPPEJXDDJ.......",
+  "......JDDDDDJEAAZZPPPRZZAEJDDDDJ.......",
+  "......JJDDDDDJEAZZZPRZZZEJDDDDJJ.......",
+  ".......JEEEJJJEZZEZZZZEZZEJJJEEEJ......",
+  ".......EPPREJJJEZZEEEEZZEJJERRRRE......",
+  ".......EPPPRREJJEZZZZZZEJJERRRRRE......",
+  ".......ERPPPPRRREEEEEEEERRRRRRRE.......",
+  "........ERRPPPPPRRRRRRRRRRRRRRE........",
+  ".........EERRRPPPPRRRRRRRRRREE.........",
+  "...........EERRRRRRRRRRRRREE...........",
+  ".............EEERRRRRRREEE.............",
+  "................EERRREE................",
+  "..................EEE.................."
  ]
 }

@@ -2,7 +2,7 @@
  "code": "P1176",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Голубая прогулочная коляска",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Багаж и навигация",
@@ -12,83 +12,101 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 30,
- "h": 31,
- "N": 627,
- "colours": 7,
+ "w": 42,
+ "h": 40,
+ "N": 1176,
+ "colours": 9,
  "volumes": {
-  "D": {
-   "cells": 198,
-   "name": "Земля",
-   "hex": "#394D47"
-  },
-  "C": {
-   "cells": 147,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
-  "Y": {
-   "cells": 110,
-   "name": "Солнце",
-   "hex": "#EDBC29"
-  },
-  "K": {
-   "cells": 89,
-   "name": "Румянец",
-   "hex": "#FFC3E0"
-  },
   "N": {
-   "cells": 39,
+   "cells": 339,
    "name": "Глубина",
    "hex": "#085FA9"
   },
+  "D": {
+   "cells": 188,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "B": {
+   "cells": 176,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "C": {
+   "cells": 119,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "X": {
+   "cells": 104,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "W": {
+   "cells": 92,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Z": {
+   "cells": 58,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "S": {
+   "cells": 52,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
   "P": {
-   "cells": 23,
+   "cells": 48,
    "name": "Лепесток",
    "hex": "#F96B91"
-  },
-  "O": {
-   "cells": 21,
-   "name": "Тыква",
-   "hex": "#FC7F00"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "..........PPPPP...............",
-  ".......CCCKKKKKCC.............",
-  ".....CCCCKKKKKKCC.............",
-  "....CCCCCCKKKKKCC.............",
-  "...CCCCCCCCKKKKCC.............",
-  "..KCCCCCCCCKKKKCC........NNNNN",
-  "..KKKCCCCCCCKKKCC.......NNNNNN",
-  "..KKKKCCCCCCKKKCC......NNNNNN.",
-  ".KKKKKKKCCCCCKKCP......NNN....",
-  ".KKKKKKKKCCCCKKCP.....NNN.....",
-  "PKKKKKKKKKKCCKKCP.....NNN.....",
-  "PKKKKKKKKKKKCCKC......NNN.....",
-  "PCCCCKKKKKKKKCCCPPPPPPNNNCC...",
-  "CCCCCCCCCCCCCCCCPPPPPPCCCCC...",
-  ".OOOOCCCCCCCCCCCCCCCCCCCCCO...",
-  ".OYYYYYYYOOOOOOOOOOOOYYYYYO...",
-  ".OYYYYYYYYYYYYYYYYYYYYYYYYO...",
-  "..YYYYYYYYYYYYYYYYYYYYYYYY....",
-  "..YYYYYYYYYYYYYYYYYYYYYYY.....",
-  "...YYDDDDYYYYYYYYYYDDDDDD.....",
-  "...DDDDDDDDYYYYYYDDDDDDDD.....",
-  "..DDDDDDDDDDYYYYYDDDDDDDDD....",
-  "..DDDDDCDDDDYYYYDDDDDCDDDD....",
-  ".DDDDCCCCDDDDNNDDDDDCDCDDDD...",
-  ".DDDDCDDCDDDDNNNDDDCDDDCDDD...",
-  ".DDDDCDDCDDDDNNDDDDCDDDCDDD...",
-  ".DDDDCCCCDDDD...DDDDCCCDDDD...",
-  "..DDDDDDDDDD....DDDDDDDDDD....",
-  "...DDDDDDDDD.....DDDDDDDDD....",
-  "...DDDDDDDD......DDDDDDDD.....",
-  ".....DDDD..........DDDD......."
+  ".............NNNNNNNN.N...................",
+  "...........NNBBNSBBBBNZN..................",
+  ".........NNBBBBNSBBBNCCZN............NNNNN",
+  "........NBBBBBBNSBBBNCCZN..........NNCCCCC",
+  ".......NSSBBBBBNSBBBNCZN..........NCCPPPPP",
+  "......NBNSBBBBBNSSBBNCZN.........NCPPPPPPP",
+  ".....NBBNSSBBBBNSSBNCCZN.........NPPPPPPPN",
+  "....NBBBBNSSBBBNSSBNCZN...........NPPPNNN.",
+  "...NBBBBBNNSBBBNBSBNCZN...........NNNNN...",
+  "...NBBBBBBNSSBBNNSBNCZN...........NDXWN...",
+  "..NSSBBBBBBNSSBBNSNCCZN..........NDDWWN...",
+  "..NNSSSBBBBNNSBBNSNCZN...........NDXWN....",
+  ".NBBBNSSBBBBNSSBNNCCZN...........NDXWN....",
+  ".NBBBBNSSSBBBNSSNNCCZN...........NDWWN....",
+  ".NBBBBBBNSSSBNNBNNCZN..NNNNNNNN.NDDWN.....",
+  ".NBBBBBBBBNSSBNBNCCZNNNCCCCCCCCNNNWWN.....",
+  ".NBBBBBBBBBNNNBNNCCNCCCCCCCCCCCCCZNN......",
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.....",
+  "NCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCN....",
+  "NCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCZZZZZZN....",
+  "NZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZN....",
+  ".NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.....",
+  "..NBBBSSSSSBBBBBBBBBPPBPPBBBBBBNNNNN......",
+  "...NBBSNNNNNBBBBBBBPCPPPPPBBNNNNNNN.......",
+  "...NBNNXXXXDNNBBBBBPPPPPPPNNXXXXDNN.......",
+  "....NXXXDDDDDDNBBBBBPPPPPNXXXDDDDDDN......",
+  "...NXXDDWWWDDDDNBBBBBPPPNXXDDWWWDDDDN.....",
+  "..NXXDWWWWWWWDDDNBNNNNPNXXDWWWWWWWDDDN....",
+  "..NXDWWWDXDWWXDDNNNNNNNNXDWWWDXDWWXDDN....",
+  ".NXXDWWXDXDXWWDDDNNNNNNXXDWWXDXDXWWDDDN...",
+  ".NXDWWDDWWXDDWXDDNNNNXNXDWWDDWWXDDWXDDN...",
+  ".NXDWWXXWWXXXWXDDNXXDDNXDWWXXWWXXXWXDDN...",
+  ".NXDWWDDXXXDDXXDDNDDDDNXDWWDDXXXDDXXDDN...",
+  ".NDDDWWXDXDXWXDDDN....NDDDWWXDXDXWXDDDN...",
+  "..NDDWWWDXDWXXDDN......NDDWWWDXDWXXDDN....",
+  "..NDDDXWWWXXXDDDN......NDDDXWWWXXXDDDN....",
+  "...NDDDDXXXDDDDN........NDDDDXXXDDDDN.....",
+  "....NDDDDDDDDDN..........NDDDDDDDDDN......",
+  ".....NNDDDDDNN............NNDDDDDNN.......",
+  ".......NNNNN................NNNNN........."
  ]
 }

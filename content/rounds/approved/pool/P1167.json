@@ -2,7 +2,7 @@
  "code": "P1167",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Кустик розмарина в каменной чаше",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Деревья, листья и плоды",
@@ -12,83 +12,101 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
-  "25–60",
   "61+"
  ],
- "w": 32,
- "h": 31,
- "N": 670,
- "colours": 7,
+ "w": 42,
+ "h": 41,
+ "N": 1246,
+ "colours": 9,
  "volumes": {
-  "M": {
-   "cells": 212,
-   "name": "Мох",
-   "hex": "#2B793D"
-  },
   "G": {
-   "cells": 145,
+   "cells": 330,
    "name": "Лист",
    "hex": "#5AB64C"
   },
-  "C": {
-   "cells": 98,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
   "D": {
-   "cells": 90,
+   "cells": 302,
    "name": "Земля",
    "hex": "#394D47"
   },
-  "Y": {
-   "cells": 69,
-   "name": "Солнце",
-   "hex": "#EDBC29"
+  "C": {
+   "cells": 169,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   },
-  "S": {
-   "cells": 38,
-   "name": "Небо",
-   "hex": "#ACF0FF"
+  "M": {
+   "cells": 148,
+   "name": "Мох",
+   "hex": "#2B793D"
   },
-  "N": {
-   "cells": 18,
-   "name": "Глубина",
-   "hex": "#085FA9"
+  "L": {
+   "cells": 147,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "Z": {
+   "cells": 76,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "X": {
+   "cells": 35,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "H": {
+   "cells": 30,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "V": {
+   "cells": 9,
+   "name": "Слива",
+   "hex": "#6C489B"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".................M..............",
-  "...............MMM..............",
-  "...............MMM..............",
-  ".............MMMMMMM............",
-  "........GG...MMMMMMM...CC.......",
-  "......MMGG...CMMGMM....GC.M.....",
-  "......MMGM.M.MMGGMMM...GDMM.....",
-  "......MMMMGM.MMMGMGGMMMGMMM.....",
-  ".....GGGMMGM.MMMGDGG.GGMMM......",
-  "......GGGMGM.CMMMMD..MGDDGG.CMM.",
-  ".MMMG..GGGMMMMMMMMD.MMGGGGCMMMM.",
-  ".MMMGM..MGMMMMMGMMM.MMMGGD.MGMMM",
-  "MMMMGMCMMMMMMMMGGMMM.MGGDMMMGMMM",
-  "MGGMMMGGMMMMMDMGGDGGMMGDMMMMGGG.",
-  ".GGGMMGGMMMMMCMMGGGMMDMMMMMGGD..",
-  "..MMMMGGMGDMMGDMGGDMMMMMMGDDDGG.",
-  "...MMMGMMGDDMGGDMGDGGDDDDGDGGGG.",
-  "..MMMGGGMGGGDDGGMMDGGDDGDGGGDD..",
-  "..MMMDDGGGGDDDDGGMGGDMDGGDDD....",
-  "....DDGDMGGDMGDDGGGDDMMGGDGDD...",
-  "...YYDGGMMGMMGGDGGDMMMMGGGGDDC..",
-  "..YYYDDDDMGGDDGGGGMMDDMDDDDYYY..",
-  "..YYYYYYYDDDDDDDDDDDDDDDYYYYYY..",
-  "..YYYYYYYYYYYYYYYYYYYYYYYYYYYN..",
-  "..YCCCYYYYYYYYYYYYYYYYYYYYSSSN..",
-  "...CCCCCCCCCCCCCCCCCCCCCCCSSSN..",
-  "...CCCCCCCCCCCCCCCCCCCCCCSSSS...",
-  "...CCCCCCCCCCCCCCCCCCCCCSSSS....",
-  "....CCCCCCCCCCCCCCCCCCCSSSS.....",
-  "......SSSSSSSSSSSSSSSSSSSS......",
-  "........NNNNNNNNNNNNNNN........."
+  ".................DD.DD.DD.................",
+  "................DLLDLLDGGD................",
+  "................DGGLLLGGMD................",
+  ".................DGGLLGMD.................",
+  "................DLDGLLMDGD................",
+  ".........DD.DD..DGLGLLMGGD..DD.DD.........",
+  ".......DDLLDGGD.DGGLLLGGMD.DLLDLLDD.......",
+  "......DLLLLLGGD.DLGGLLGMGD.DGGLLLGGD......",
+  "......DGGLLLGDDDLGLGGGMGGMDDDGLLGGMD......",
+  ".......DGGLLGGGDDGGLMMGGMDDLLGLLMMD.......",
+  "......DLLGLLGHHDHHGGLGGMDDDGGGLLMGGD......",
+  "......DGGLLLGHHVHHMGGGMDGGDDGLLLGGMD......",
+  "...DD.DDGGLGGGHVHGLMMMMGGMDGGGGGGMDD.DD...",
+  ".DDLLDLDDGGGGMGVDGGLMMGGMDGGMGGMMDDLDLLDD.",
+  "DLLLLLDLLLMGMGGDLLGGLGGMGGHHGHHMGGMDLLLGGD",
+  "DGGLLLGDGGLMGGGDGGLGGGMGGMHHVHHGGMDGLLGGMD",
+  ".DGGLLGGDGGLGGDGDGGLMMGGMDLHVHGMMDGGLLMMD.",
+  "DLLMLLMDLLMGGMGGDDGGLGGMDDGLVMMMGGDMLLMGGD",
+  "DGGLLMGDGGLMMGGDLLDGGGMDGGDGLMMGGMDLMGGGMD",
+  ".DGGGLGGDGGLMGGDGGLMMMMGGMDGGMGGMDGGGGMMD.",
+  "..DDGGGGDDGGGGGGDGGLMMGGMDGGGGMMDDGMMMDD..",
+  ".DLLLHHDHHLMGGMDLLGGLGGMGGDMMMMGGMDMMGGMD.",
+  "..DGGHHVHHGLMMGDGGLGMMMGGMDGMMGGMDGGGGMD..",
+  "...DGGHVHDGGLGGGDGGLMMGGMDGGGGGMDGGGMMD...",
+  "..DLLMGVDLDGGGGDLDGGLGGMDGDMGMMDGDMMMGGD..",
+  "..DGGLLGDGLLMGMDGLDGGGMDGMDMMMGGMDMGGGMD..",
+  "...DGGGLGDGGLMGGDGLMMMMGMDGGMGGMDGGGMMD...",
+  "...DGDGGGDDGGLGGDDGLMMGMDDGGGMMDDGMMDLD...",
+  "...DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD...",
+  "...DCCCCCCCCCCCCCCCCCCCCCCCCCZZZZZZZZZD...",
+  "...DCCCCCCCCCCCCCCCCCCCCCCCCCZZZZZZZZZD...",
+  "...DCCCCCCCCCCCCCCCCCCCCCCCCCZZZZZZZZZD...",
+  "...DCCCCCCCCCCCCCCCCCCCCCCCCCZZZZZZZZZD...",
+  "....DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD....",
+  "......DCCCCCCCCCCCCCCCCZZZZZZZXXXXXD......",
+  "......DCCCCCCCCCCCCCCCZZZZZZZXXXXXXD......",
+  ".......DCCCCCCCCCCCCCZZZZZZZXXXXXXD.......",
+  "........DCCCCCCCCCCCZZZZZZXXXXXXXD........",
+  ".........DDCCCCCCCCZZZZZZXXXXXXDD.........",
+  "...........DCCCCCCZZZZZZZXXXXXD...........",
+  "............DDDDDDDDDDDDDDDDDD............"
  ]
 }

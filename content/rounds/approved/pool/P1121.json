@@ -2,7 +2,7 @@
  "code": "P1121",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Маленькая арка из цветных камней",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Фигуры, знаки и эмблемы",
@@ -12,83 +12,97 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 34,
- "h": 31,
- "N": 622,
- "colours": 7,
+ "w": 42,
+ "h": 36,
+ "N": 1028,
+ "colours": 9,
  "volumes": {
-  "R": {
-   "cells": 133,
-   "name": "Ягода",
-   "hex": "#D1283C"
+  "E": {
+   "cells": 331,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
-  "G": {
-   "cells": 129,
-   "name": "Лист",
-   "hex": "#5AB64C"
+  "A": {
+   "cells": 127,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
   },
   "Y": {
    "cells": 124,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
-  "A": {
-   "cells": 101,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
+  "G": {
+   "cells": 92,
+   "name": "Лист",
+   "hex": "#5AB64C"
   },
-  "E": {
-   "cells": 68,
-   "name": "Кора",
-   "hex": "#5E3019"
+  "R": {
+   "cells": 85,
+   "name": "Ягода",
+   "hex": "#D1283C"
   },
   "B": {
-   "cells": 66,
+   "cells": 81,
    "name": "Вода",
    "hex": "#00AAD2"
   },
-  "C": {
-   "cells": 1,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "M": {
+   "cells": 66,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "P": {
+   "cells": 62,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "N": {
+   "cells": 60,
+   "name": "Глубина",
+   "hex": "#085FA9"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".............AAAAAAAA.............",
-  "............CYYYYYYYYY............",
-  "...........YYYYYYYYYYYY...........",
-  ".......RRRRRYYYYYYYYYYBBBBB.......",
-  "......RRRRRRYYYYYYYYYYBBBBBBB.....",
-  ".....RRRRRRRRYYYYYYYYYBBBBBBB.....",
-  "....RRRRRRRRRYYYYYYYYBBBBBBBBB....",
-  "....RRRRRRRRRYYYYYYYYBBBBBBBBBB...",
-  "....RRRRRRRRRYYYYYYYYBBBBBBBBBB...",
-  "...RRRRRRRRRRRAAAAA..BBBBBBBBBB...",
-  "..GGGGGRRRRRR.........BBBBBGGGGG..",
-  "..GGGGGGGRRR...........BBGGGGGGGG.",
-  ".GGGGGGGGGG............BGGGGGGGGG.",
-  ".GGGGGGGGGG.............GGGGGGGGG.",
-  ".GGGGGGGGGG.............GGGGGGGGG.",
-  ".GGGGGGGGGG.............GGGGGGGGG.",
-  ".GGGGGGGGGG.............GGGGGGGGG.",
-  "..GGGGGGGG..............GRRRRRRR..",
-  "..YYYYYYYY..............RRRRRRRR..",
-  ".AYYYYYYYYA.............RRRRRRRRR.",
-  ".AYYYYYYYYA.............RRRRRRRRR.",
-  ".AYYYYYYYYA.............RRRRRRRRR.",
-  ".AYYYYYYYYA.............RRRRRRRRR.",
-  ".AYYYYYYYYY.............RRRRRRRRR.",
-  ".EEEEEEYAEE............EERRRRRRRE.",
-  "EAAAAAAAAEEE...........EAAAAAAAAEE",
-  "EAAAAAAAAEEE...........AAAAAAAAEEE",
-  "EAAAAAAAAEEE...........AAAAAAAAEEE",
-  "EAAAAAAAAEEE...........AAAAAAAAEEE",
-  "EAAAAAAAEEEE...........AAAAAAAEEEE",
-  ".EEEEEEEEEE............EEEEEEEEEE."
+  ".................EEEEEEE..................",
+  ".............EEEEEYYYYYYEEE...............",
+  "............EPPEEYYYYYYYYYYEE.............",
+  "..........EEPPREYYYYYYYYYEEPPEE...........",
+  ".........EPPRREYYYYYYYYYEPPPPPPE..........",
+  "........EPRRRREYYYYYYYAEPPPPPPPPE.........",
+  ".......EPRRRRREYYYYYYAERPPPPPPPPPE........",
+  "......EERRRRRRREYYYYYAERRRPPPPPPPPE.......",
+  "......EGERRRRRREYYYYYAERYYRPPPPPPPPE......",
+  ".....EGGEERRRRREYYYYAERYRRRRPPPPPPPE......",
+  ".....EGGGEERRRREYYYYAERRRRRRRPPPPEEE......",
+  "....EGGGGGEERRRREYYYAERRRRRRRPPEEMMME.....",
+  "....EGYYGGGEERRREYYAERRRRRRRREEGMMMMME....",
+  "...EGYGGGGGGEEEEMEEEERRRRRRREEGGMMMMME....",
+  "...EGGGGGGGGGMMMME...EERRREEGGGGMMMMME....",
+  "...EGGGGGGGGMMMMME....EREEGYYGGGMMMMMME...",
+  "...EGGGGGGGMMMMEE......EGGYGGGGGMMMMMME...",
+  "...EEEEEEGGMMEENE.......EGGGGGGGMMMMMME...",
+  "...EBBBBBEEEENNNNE......EGGGGGGGMMMMMME...",
+  "..EBYYBBBBBNNNNNNE......EGGGGGGGMMMMMEE...",
+  "..EBYBBBBBBNNNNNNE......EEEGGGGGMMMEENE...",
+  "..EBBBBBBBBNNNNNNE.......EBEEEEEEEENNNNE..",
+  "..EBBBBBBBBNNNNEEEE......EBYYBBBBBNNNNNE..",
+  "..EEEBBBBBBNNEEYYYYE....EBBYBBBBBNNNNNNE..",
+  ".EYYEEEEEEEEEYYYYEEE....EBBBBBBBBNNNNNNE..",
+  "EAAAYYYYYYYYYYEEEEEE....EBBBBBBBBNNNNNEE..",
+  "EAAAAAAAAAAAEEEEEEEE....EEBBBBBBBNNNEEYYE.",
+  "EAAAAAAAAAAAEEEEEEEE...EEEEEEBBBBNEEYYYYEE",
+  "EAAAAAAAAAAAEEEEEEEE..EAYYYYEEEEEEYYYEEEEE",
+  "EAAAAAAAAAAAEEEEEEE...EAAAAAAYYYYYYEEEEEEE",
+  ".EAAAAAAAAAAEEEEE.....EAAAAAAAAAAAEEEEEEEE",
+  "..EEEEAAAAAAEEE.......EAAAAAAAAAAAEEEEEEEE",
+  "......EEEEEEE.........EAAAAAAAAAAAEEEEEEE.",
+  ".......................EAAAAAAAAAAEEEEEE..",
+  "........................EEEEAAAAAAEEEE....",
+  "............................EEEEEEE......."
  ]
 }

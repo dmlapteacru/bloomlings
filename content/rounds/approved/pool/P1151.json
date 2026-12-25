@@ -2,7 +2,7 @@
  "code": "P1151",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Розовая пудреница с зеркалом",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Одежда и аксессуары",
@@ -12,83 +12,103 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 28,
- "h": 31,
- "N": 606,
- "colours": 7,
+ "w": 37,
+ "h": 42,
+ "N": 1012,
+ "colours": 9,
  "volumes": {
   "P": {
-   "cells": 175,
+   "cells": 183,
    "name": "Лепесток",
    "hex": "#F96B91"
   },
-  "S": {
-   "cells": 143,
-   "name": "Небо",
-   "hex": "#ACF0FF"
-  },
-  "C": {
-   "cells": 88,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
   "R": {
-   "cells": 86,
+   "cells": 171,
    "name": "Ягода",
    "hex": "#D1283C"
   },
-  "V": {
-   "cells": 72,
-   "name": "Слива",
-   "hex": "#6C489B"
+  "C": {
+   "cells": 169,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   },
-  "O": {
-   "cells": 27,
-   "name": "Тыква",
-   "hex": "#FC7F00"
+  "E": {
+   "cells": 167,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "H": {
+   "cells": 115,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "S": {
+   "cells": 96,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "K": {
+   "cells": 74,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
   },
   "Y": {
-   "cells": 15,
+   "cells": 20,
    "name": "Солнце",
    "hex": "#EDBC29"
+  },
+  "V": {
+   "cells": 17,
+   "name": "Слива",
+   "hex": "#6C489B"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "................OOOOP.......",
-  "...........PPPPOYYYOPPP.....",
-  "..........PPPPPOOOOPPPPP....",
-  ".........PPPPPCCCCCCCPPPP...",
-  "........PPPPCCSSSSSCCRRPPP..",
-  ".......PPCCCSSSSSSSSSCRRPPR.",
-  "......PPPCCSSSSSSSSSSSCRPPR.",
-  "......PPRCSSSSSSSSSSSSSCPPR.",
-  "......PPRCSSSSSSSSSSSSSCPPPR",
-  "......PPRCSSSSSSSSSSSSSCCRPR",
-  "......PPRCSSSSSSSSSSSSSSCRPR",
-  "......PPRCSSSSSSSSSSSSSSCRPR",
-  "......PPRCSSSSSSSSSSSSSSCRPR",
-  "......PPPPSSSSSSSSSSSSSCPPPR",
-  ".......PPPCSSSSSSSSSSSSCPPP.",
-  "........PPCCCSSSSSSSSSCPPPP.",
-  "........PPPYYYCCCCSSSCPPPP..",
-  "......PPPPPYYYOOOOCCPPPPP...",
-  "....PPPPPPPOOOOOOOPPPPPP....",
-  "..PPPPRRRCCCCCCOOOPPPP......",
-  ".PPPCCCCCVVVVVVCCCCCPPP.....",
-  ".PPCCCVVVVVVVVVVVVCCPPPP....",
-  "RPPCCVVVVVVVVVVVVVVVCPPP....",
-  "RPPCCVVVVVVVVVVVVVVVCPPP....",
-  "RPPCCVVVVVVVVVVVVVVCPPPR....",
-  "RRPPPCCVVVVVVVVVVCCPPPRR....",
-  ".RRRPPPPCCCCCCCCCPPPPRRR....",
-  ".RRRRRPPYYYPPPPPPPRRRRR.....",
-  "..RRRRRRYYYPPPPRRRRRRR......",
-  "....RRRROOORRRRRRRRR........",
-  "........RRRRRRRRR..........."
+  "....................EEEEE............",
+  "..................EEKKKKKEEEE........",
+  "................EEKKKKKPPPPRREE......",
+  "...............EKKKPPRRRRPPPPRRE.....",
+  "..............EKKPRRRCCCRRRPPPRRE....",
+  ".............EKKPRRCCCCCCCRRPPPRRE...",
+  ".............EKPRRCCSSSSSCCCPPPRRRE..",
+  "............EKKRRCSSSSSSSSSCCPPPRRE..",
+  "............EKPRCCSSSSSCCCSHCCPPRRRE.",
+  "...........EKKRRCSSSSSCCCSSHHCPPPRRE.",
+  "...........EKPRCCSSSSCCCSSCSHCCPPRRRE",
+  "...........EKPRCSSSSCCCSSCSSHCCPPRRRE",
+  "...........EKPRCSSSCCCSSCSSSHCCPPRRRE",
+  "...........EKPRCSSCCCSSCSSSSHCCPPRRRE",
+  "...........EKPRCSSCCSSCSSSSSHCCPPRRRE",
+  "...........EKPRCCSSSSCSSSSSHHCCPPRRRE",
+  "...........EKPPRCSSSSSSSSSHHHCPPPRRRE",
+  "............EPPRCCSSSSSSSHHHCCPPRRRE.",
+  "............EPPPRCCSSSSHHHHCCPPPRRRE.",
+  ".............EPPPRCCHHHHHHCCPPPRRRE..",
+  "..............EPPEEEEEEEEEECPPPRRRE..",
+  "..........EEEEEEEYCCEYYEYYEPPPRRRRE..",
+  ".......EEEKKKKKKEYYYEYYEYYEPPRRREE...",
+  ".....EEKKKKPPPPPPEEEEEEEEERRRRRE.....",
+  "...EEKKKPRRRCCCCCCRRRPPPPEEEEEE......",
+  "..EKKKPRRCCCCCCCCCCCCRRRPPPE.........",
+  ".EKKPRRCCCVVVVVVVVVCCCCRRPPE.........",
+  ".EKPRRCCVVVHHHHHHHHHHCCCRRPPE........",
+  "EKKPRCCVVHHHHHHHHHHHHHHCCRPPE........",
+  "EKPRCCVVHHHHHHHHHHHHHHHKCCPPE........",
+  "EKPRCCVHHHHHHHHHHHHHHHHKCCPPE........",
+  "EKPPCCCHHHHHHHHHHHHHHHKKCCPPE........",
+  "EKPPPCCCHHHHHHHHHHHHKKKCCPPRE........",
+  "EPKPPPCCCCHHHHHHHKKKCCCCPPPRE........",
+  "EPPKKPPPCCCCCCCCCCCCCCPPPPRRE........",
+  "EPPPKKKPPPPPCCCCCCPPPPPPRRRRE........",
+  ".EPPPEEEEEEKKKPPPPPPPPRRRRRE.........",
+  ".EPPPEYCCYYEPPPPPPPPRRRRRRRE.........",
+  "..EPPEYYYYYEPPPPPPRRRRRRRRE..........",
+  "...EEREEEEERPPPPRRRRRRRRRE...........",
+  ".....EERRRRRRRRRRRRRRREEE............",
+  ".......EEEEEEEEEEEEEEE..............."
  ]
 }

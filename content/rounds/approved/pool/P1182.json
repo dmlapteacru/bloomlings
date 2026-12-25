@@ -2,7 +2,7 @@
  "code": "P1182",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Белая шахматная ладья с флагом",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Игрушки и настольные игры",
@@ -17,83 +17,99 @@
   "61+"
  ],
  "w": 31,
- "h": 36,
- "N": 675,
- "colours": 7,
+ "h": 42,
+ "N": 878,
+ "colours": 9,
  "volumes": {
+  "A": {
+   "cells": 236,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
   "C": {
    "cells": 232,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
+  "Z": {
+   "cells": 122,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "W": {
+   "cells": 83,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
   "Y": {
-   "cells": 134,
+   "cells": 57,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
-  "A": {
-   "cells": 111,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
-  },
-  "O": {
-   "cells": 89,
-   "name": "Тыква",
-   "hex": "#FC7F00"
-  },
   "R": {
-   "cells": 46,
+   "cells": 50,
    "name": "Ягода",
    "hex": "#D1283C"
   },
-  "B": {
-   "cells": 35,
-   "name": "Вода",
-   "hex": "#00AAD2"
+  "E": {
+   "cells": 49,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
-  "D": {
-   "cells": 28,
-   "name": "Земля",
-   "hex": "#394D47"
+  "P": {
+   "cells": 29,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "O": {
+   "cells": 20,
+   "name": "Тыква",
+   "hex": "#FC7F00"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "..................AA..RRRR.....",
-  "..................AARRRRRRRR...",
-  "..................AARRRRRRRRRR.",
-  "..................AARRRRRRRRRRR",
-  "......AAA..CCCCYY.AARRR.RRRRRR.",
-  "....CCCCA.AYYYYYA.ACCCD..RRRR..",
-  "....CCCAAAAYYYYYA.ACCBBD.......",
-  "....CCCAAAACCCCCAAACCBBD.......",
-  "....CCCAAACCCCCCACCCCBBD.......",
-  "....CCCCCCCCCCCCACCCBBBD.......",
-  "....CCCCCCCCCCCCCCCCBBBD.......",
-  "....CCCCCCCCCCCCCCCCBBDD.......",
-  "....AACCCCCCCCCCCCCDBDD........",
-  ".....AAACCCCCCCCCCCDDD.........",
-  ".....AYYYYYYYYYOOOODDD.........",
-  "......AYYYYYYYYOOOODD..........",
-  "......ACOOOOOAAAADDBD..........",
-  "......ACCCCCCCCCCCBBD..........",
-  "......CCCCCCCCCCCCCBBD.........",
-  "......CCCCCCCCCCCCCBBD.........",
-  "......CCCCCCCCCCCCCBBD.........",
-  ".....ACCCCCCCCCCCCCBBD.........",
-  ".....ACCCCCCCCCCCCCBBB.........",
-  ".....ACCCCCCCCCCCCCCBB.........",
-  "....AACCCCCCCCCCCCCCBBB........",
-  "...YYYCCCCCCCCCCCCCCBDOO.......",
-  "..YYYYYOOOOOOOOOCCCYYOOA.......",
-  "..YOYYYYYYYYYYYYYYYYYYAAA......",
-  ".YYOOOOYYYYYYYYYYYYAAAAAOO.....",
-  "AYYYYOOOOOOOOOOOOAAAAAOOOA.....",
-  "AYYYYYYYYYYYYYYYYYOOOOOOAAA....",
-  "AYYYYYYYYYYYYYYYYYYOOOAAAAA....",
-  "AYYYYYYYYOOOOOOOOOAOOOAAAA.....",
-  ".YYYYYYYYOOOOOOOOOAOOOAAAA.....",
-  "..YYYYYYYOOOOOOOOAAAAAAA.......",
-  "......AAAAAAAAAAAAAA..........."
+  ".............EEEE..............",
+  "............EYEPPEEEE..........",
+  "............EYEPPPPPPEEEE......",
+  "............EYEPPPPPPPPPPEEEE..",
+  "............EYERRRPPPPPPPPPPPE.",
+  "............EYERRRRRRRRRRRRRRRE",
+  ".....AAAA...EYERRRRRRRRRRRRRRE.",
+  "....AWWWWAAAEYERRRRRRRRRREEEE..",
+  "....AZZZZACCEYERRRRRREEEE......",
+  "...AAZZZZAZZEYERREEEEZZAA......",
+  "..AAAAAAAZZAAAAAAZZAAAAAAA.....",
+  ".AAWWWWWAZAWWWWWWAZAWWZZZA.....",
+  ".AACWCCCAZACCCCCCAZACCZZZA.....",
+  ".AACWCCCACACCCCCCACACCZZZA.....",
+  ".AACWCCCAAACCCCCCAAACCZZZA.....",
+  ".ACCWCCCWWCCCCCCCCCZCCZZZA.....",
+  "..ACCCWWWWCCCCCCCCCZZZZZZA.....",
+  "...AAAWWWWCCCCCCCCCZZZAAA......",
+  "....AYAAAAAAAAAAAAAAAAOA.......",
+  ".....AYYYYYYYYYYYYOOOOA........",
+  "......AAAAAAAAAAAAAAAA.........",
+  "......ACCWWWCCCCCZZZZA.........",
+  ".....ACCWWWWCCCCCZZZZZA........",
+  ".....ACCWWWCCCCCCCZZZZA........",
+  ".....ACCWWWCCCCCCCZZZZA........",
+  ".....ACCWWWCCCCCCCZZZZA........",
+  ".....ACCWWWCCCCCCCZZZZA........",
+  "....ACCCWWWCCCCCCCZZZZZA.......",
+  "....ACCCWWWCCCCCCCZZZZZA.......",
+  "...ACAACWWWCCCCCCCZZZAAA.......",
+  "...ACCCAAAAAAAAAAAAAAZZAA......",
+  "..AYACCWWWWCCCCCCCZZZZZAOA.....",
+  "..AYYAAAAWWCCCCCCCZAAAAOOA.....",
+  ".AAYYYYYYAAAAAAAAAAOOOOOOAA....",
+  "ACCAYYYYYYYYYYYYYYYOOOOOAZZA...",
+  "ACCCAAAAYYYYYYYYYYYOAAAAZZZA...",
+  "ACCCCWWWAAAAAAAAAAAAZZZZZZZA...",
+  "ACCCCWWWWWCCCCCCCCCCZZZZZZZA...",
+  "ACCCCWWWWWCCCCCCCCCCZZZZZZZA...",
+  ".AACCWWWWWCCCCCCCCCCZZZZZAA....",
+  "...AAAAAAACCCCCCCCAAAAAAA......",
+  "..........AAAAAAAA............."
  ]
 }

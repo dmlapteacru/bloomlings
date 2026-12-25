@@ -2,7 +2,7 @@
  "code": "P0961",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Гамак из банановой кожуры",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Мебель и уютные уголки",
@@ -15,101 +15,90 @@
   "25–60",
   "61+"
  ],
- "w": 44,
- "h": 43,
- "N": 1033,
- "colours": 9,
+ "w": 41,
+ "h": 37,
+ "N": 1046,
+ "colours": 8,
  "volumes": {
-  "Y": {
-   "cells": 411,
-   "name": "Солнце",
-   "hex": "#EDBC29"
-  },
-  "G": {
-   "cells": 243,
-   "name": "Лист",
-   "hex": "#5AB64C"
-  },
-  "M": {
-   "cells": 151,
-   "name": "Мох",
-   "hex": "#2B793D"
-  },
-  "P": {
-   "cells": 116,
-   "name": "Лепесток",
-   "hex": "#F96B91"
-  },
-  "D": {
-   "cells": 72,
-   "name": "Земля",
-   "hex": "#394D47"
-  },
   "E": {
-   "cells": 20,
+   "cells": 305,
    "name": "Кора",
    "hex": "#5E3019"
   },
-  "C": {
-   "cells": 14,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "A": {
+   "cells": 181,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 180,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "Z": {
+   "cells": 99,
+   "name": "Песок",
+   "hex": "#DCB49B"
   },
   "O": {
-   "cells": 4,
+   "cells": 99,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
-  "A": {
-   "cells": 2,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
+  "C": {
+   "cells": 92,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "P": {
+   "cells": 71,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 19,
+   "name": "Ягода",
+   "hex": "#D1283C"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...........MMMM.............................",
-  "..........GGGGGD............................",
-  "....GG...GGGGGGD.................MMM.....GG.",
-  "...GGGG.GGGGGGD.................GGGGGG..GGGD",
-  "...DGGDDGGGGGGG.................DGGGGGDGGGGD",
-  "...DGGDDGMGGGG...................GGGGMMGGGGD",
-  "...DGGMMMMMMM....................DGGGMMMMMM.",
-  "....MMMMMMDD.......................MMMMMMMD.",
-  ".....MMMYYY..........................MGGM...",
-  ".....DGYYYY..........................GGGM...",
-  ".....DGYYYY..........................MMGG...",
-  ".....DGYYYYYY.......................MMMGG...",
-  ".....DGYYYYYYY.....................EYYYGG...",
-  ".....GGEYYYYYYY....................EYYYGG...",
-  ".....GGEYYYYYYYY...........PPPP...CEYYYGGD..",
-  ".....GGEYYYYYYYYYY.......PPPPPPPPEYYYYYGGD..",
-  ".....GGEYYYYYYYYYYEEE....PPPPPPPPEEYYYYGGG..",
-  ".....GGYYYYYYYYYYYYYYPPPPPPPPPPPPPEYYYYGGGD.",
-  "....GGGYYYYYYYYYYYYYYPPPPPPPPPPPPPYYYYYGGGD.",
-  "....DGMYYYYYYYYYYYYPPPPPPPPPPPPPPYYYYYYGGGD.",
-  "....GGMMYYYYYYYOOYPPPPPPPPPPPPPPYYYYYYYGGGD.",
-  "....GGMMYYYYYYYOOPPPPPPPPPPPPPPPYYYYYYYMGGD.",
-  "....GGMMYYYYYYYYYPPPPPPPPPPPPPYCCYYYYYYMGGD.",
-  "....GGMMYYYYYYYYYYPPPPPPPPPPYYYCYYYYYYMMMGG.",
-  "...DGGMMYYYYYYYYYYYEEEPPPPYYYYYYYYYYYYMMMGGD",
-  "...DGGMMDYYYYYYYYYYYYYYYYYYYYYYYYYYYYYDMMGGD",
-  "...DGGGMDCYYYYYYYYYYYYCCCYYYYYYYYYYYYYDMMGGD",
-  "...DGGGMDCYYYYYYYYYYYYYYYYYYYYYYYYYYY.DMGGGD",
-  "...DGGGMM..YYYYYYYYYYYYYYYYYYYYYYYYY..MMGGGD",
-  "...GGGGMM..YYYYYYYYYYYYYYYYYYYYYYYY...MMGGGD",
-  "...GGGGMM...CYYYYYYYYYYYYYYYYYYYYY...DMMGGGD",
-  ".MDDGGGMM..D..YYYYYYYYYYYYYYYYYYY...MDMMGGGD",
-  ".MDDGGGMMDMM....YYYYYYYYYYYYYYY.....MMMMGGGD",
-  ".MMMMGGGMMMM.....CCYYYYYYYEEEC......MMMMGGGM",
-  ".CMMMGGGMGMDMD....................MMDMMMGGGM",
-  "DDDMMGGGGGMMMM...................DMGDMGGGGGM",
-  "DGGGMGGGGGMMMD....................DGGMGGGGMM",
-  ".DGGMMGGGGMMM......................GGMGGGGMM",
-  "......GGG..............................GGG..",
-  "............................................",
-  "............................................",
-  "............................................",
-  "...................................AA......."
+  "..EEE...............................EEE..",
+  ".EZZZE.............................EZZZE.",
+  "EZZZZZE...........................EZZZZZE",
+  "EZZZAAE...........................EZZZAAE",
+  "EZZAAAE......EE..........EE.......EZZAAAE",
+  ".EEEEE......EPPEEEEEEEEEEPRE.......EEEEE.",
+  "EZZZZZEE....EPPPPPPPPPPPPPRE......EEAAAE.",
+  "EZZZAZZZE....EPCCCCPPPPPPRE......EAAAAAE.",
+  "EZAAAAAZZE...EPCCPPPPPPPRRE.....EAAAAAAE.",
+  ".EAAAAAAAEE..EPPPPPPPPPPRRE...EEAAAAAAEE.",
+  ".EEEAAAAZZZEEEPPPPPPPPPPRREEEEZZZAAAEEAE.",
+  ".EZAEAYAAZZZZEPPPPPPPPPRRREZZZZZAAOEZAAE.",
+  ".EZAAEYYAACCEPPPPPPPPPRRRRRECCCAAOOEZAAE.",
+  ".EZAAEEYYAACEPPEEEEEEEEEERRECCAAYOEEZAAE.",
+  ".EZAAEEYYYAACEECCCCCCCCCCEECCAAYOOEEZAAE.",
+  ".EZAAEEYYYYYACCCCCCCCCCCCCCCAYYYOOEEZAAE.",
+  ".EZAAE.EYYYYYAACCCCCCCCCCCAAYYYYOE.EZAAE.",
+  ".EZAAE.EYAAYYYYAAACCCCCAAAYYYYYOOE.EZAAE.",
+  ".EZAAE.EYYAYYYYYYYAAAAAYYYYYYYOOOE.EZAAE.",
+  ".EZAAE.EEYYYYYYYCYYYYYYOOYYYYYOOEE.EZAAE.",
+  ".EZAAE..EEYYYYYCYYYYYYYYOOYYYOOEE..EZAAE.",
+  ".EZAAE..EEOYYYYCYYYYYYYYOOYYOOOEE..EZAAE.",
+  ".EZAAE..ECEOOYECYYYYYYYYOOEOOOEOE..EZAAE.",
+  ".EZAAE..ECYEOOOECYYAAYYOOEOOOEOOE..EZAAE.",
+  ".EZAAE..ECYYEEOECYYYAYYOOEOEEYOOE..EZAAE.",
+  ".EZAAE..ECYYYYEECYYYYYYOOEEYYYOOE..EZAAE.",
+  ".EZAAE..ECYYAYOOECYYYYYOOEYYYYOOE..EZAAE.",
+  ".EZAAE..ECYAAYOOECYYYYOOECYYYYOOE..EZAAE.",
+  ".EZAAE..ECYYYOOEECYYYYOOEECYYYOOE..EZAAE.",
+  ".EZAAE..ECYYOOE..ECYYYOOE.ECYYOOE..EZAAE.",
+  ".EZAAE..ECOOEE...ECYYOOE...EECOOE..EZAAE.",
+  ".EZAAE.ECOOE.....ECYYOOE.....ECOOE.EZAAE.",
+  ".EZAAE.ECOE.......ECYOOE......ECOE.EZAAE.",
+  "..EEE...EE........ECOOE........EE...EEE..",
+  "...................ECOE..................",
+  "...................ECE...................",
+  "....................E...................."
  ]
 }

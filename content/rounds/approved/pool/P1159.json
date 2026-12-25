@@ -2,7 +2,7 @@
  "code": "P1159",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Большая пряжка ремня-солнце",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Одежда и аксессуары",
@@ -12,73 +12,80 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 29,
- "h": 22,
- "N": 509,
- "colours": 7,
+ "w": 42,
+ "h": 33,
+ "N": 818,
+ "colours": 6,
  "volumes": {
-  "D": {
-   "cells": 135,
-   "name": "Земля",
-   "hex": "#394D47"
-  },
-  "Y": {
-   "cells": 132,
-   "name": "Солнце",
-   "hex": "#EDBC29"
-  },
-  "A": {
-   "cells": 100,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
-  },
-  "C": {
-   "cells": 67,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
-  "R": {
-   "cells": 40,
-   "name": "Ягода",
-   "hex": "#D1283C"
-  },
   "E": {
-   "cells": 32,
+   "cells": 229,
    "name": "Кора",
    "hex": "#5E3019"
   },
+  "A": {
+   "cells": 193,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 189,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
   "O": {
-   "cells": 3,
+   "cells": 134,
    "name": "Тыква",
    "hex": "#FC7F00"
+  },
+  "C": {
+   "cells": 48,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "Z": {
+   "cells": 25,
+   "name": "Песок",
+   "hex": "#DCB49B"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".........CCCCCCCCCCC.........",
-  ".....CCCCDDDDDDDDDDDDDCC.....",
-  "..CCCDDDDDDDDDDDDDDDDDDDDCC..",
-  ".CCDDDDDDDDDDDDDDDDDDDDDDDCC.",
-  ".CDDDDDDDDDDDDDDDDDDDDDDDDDCC",
-  "CCDDDDDDDDDDDYYDDDDDDDDDDDDCC",
-  "ECDDDDDDDDDDAYYYDDDDDDDDDDDCE",
-  "EACCDDDDDYYAAYYYYYYYDDDDDCCAE",
-  "EAAACCCCYYYYYYYYYYYYCCCCCAAAE",
-  "EAAAAAAEEYYYYYYYYYYYEEAAAAAAE",
-  "EAAAAAAEYYYYYRRRYYYYEEAAAAAAE",
-  "EAAAAAYYYAYRRRRRRYYYYYAEAAAAE",
-  "EAAAAAYYYAYRRRRRRRYYYYYEAAAAE",
-  "AAAAAAYYYAYRRRRRRRYYYYEEAAAAA",
-  "CCAAAAEYYAYRRRRRRRYYYEAAAAAAC",
-  ".CCAAAEEYAYRRRRRRYYYYEAAAACC.",
-  "..CCCAEYYYYYRRRRYYYYYEACCCC..",
-  "....CCAYYYYYYYYYYYYYYYCCC....",
-  "......AAAAYYYOOOYYAAAA.......",
-  "..........YYYYYYYYA..........",
-  "..........YYY..YYYA..........",
-  "..........YY....YY..........."
+  "................E.........................",
+  ".......E.......EOE.......E................",
+  ".......EYE....EYOYE....EYE................",
+  ".......EYOE...EYOOE...EOYE................",
+  ".......EYYOE..EYOOE..EYOYE................",
+  "........EYOOE.EYOOE.EYYOE.................",
+  "........EYYOOEYYOOOEYYOOE.................",
+  ".EEEE...EYYOOAAAAAAAYYOOE...EEEE..........",
+  ".EYYYEEE.EYYAYYCCCYYAOOE.EEEYYYE..........",
+  "..EYOOOOEEAACCCCCCCCYAAEEYYYYYE...........",
+  ".EEEYYOOOAYCCYYYYYYYYYOAYYYOOEEEEEE.......",
+  "EZZZEYYYOACCYYEEEEEYYYYAYOOOEZZZZZZE......",
+  "EZAAAEYYACCYYEEEEEEEYYYOAOOEAAAAAAAZEE....",
+  "EZCCAAEAYCYYEEEAAAAAAYYYOAEACCACCACCZZE...",
+  "EZAAAAAEYCYEEAAAAAAAAEEEEEAAAAAAAAAAAAZE..",
+  "EZAAAAAECYCCCCCCCCCCYYYYYYEAAAAEEAAEEAAZE.",
+  "EZAAAAAEOYYYYYYYYYYYYYYYYYOEAAAEEAAEEAAAZE",
+  "EZAAAAAECOOOOOOOOOOOOOOOOOEAAAAEEAAEEAAAE.",
+  "EZCCAAAEYCYEEEEEEEEEEEEEEEAACCACCACCAAAE..",
+  "EZAAAAEAYYYYAAAAAAAAAYOOOAEAAAAAAAAAAAE...",
+  "EZAAAEYYAYYYYAAAAAAAYYOOAYYEAAAAAAAAEE....",
+  "EZAAEYYYOAYYYYAAAAAYYOOAOYYYEAAAAAAE......",
+  ".EEEYYOOOAOYYYYYYYYOOOOAOOOYYEEEEEE.......",
+  "..EYOOOOEEAAOOOOOOOOOAAEEOOOOYE...........",
+  ".EYYYEEE.EYYAOOOOOOOAYYE.EEEYYYE..........",
+  ".EEEE...EYYOOAAAAAAAOOYYE...EEEE..........",
+  "........EYYOOEOOYYYEOOYYE.................",
+  "........EYOOE.EOYYE.EOOYE.................",
+  ".......EYYOE..EOOYE..EOYYE................",
+  ".......EYOE...EOOYE...EOYE................",
+  ".......EYE....EYOYE....EYE................",
+  ".......E.......EOE.......E................",
+  "................E........................."
  ]
 }

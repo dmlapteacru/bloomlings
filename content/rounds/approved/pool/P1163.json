@@ -2,7 +2,7 @@
  "code": "P1163",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Полярная сова с закрытым крылом",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Птицы",
@@ -12,70 +12,99 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 23,
- "h": 25,
- "N": 454,
- "colours": 6,
+ "w": 30,
+ "h": 37,
+ "N": 855,
+ "colours": 9,
  "volumes": {
-  "C": {
-   "cells": 229,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
-  "B": {
-   "cells": 79,
-   "name": "Вода",
-   "hex": "#00AAD2"
-  },
-  "D": {
-   "cells": 58,
-   "name": "Земля",
-   "hex": "#394D47"
-  },
   "N": {
-   "cells": 57,
+   "cells": 211,
    "name": "Глубина",
    "hex": "#085FA9"
   },
+  "C": {
+   "cells": 203,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "W": {
+   "cells": 113,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "B": {
+   "cells": 85,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 78,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 65,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
   "O": {
-   "cells": 24,
+   "cells": 53,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
-  "Y": {
-   "cells": 7,
-   "name": "Солнце",
-   "hex": "#EDBC29"
+  "S": {
+   "cells": 29,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Z": {
+   "cells": 18,
+   "name": "Песок",
+   "hex": "#DCB49B"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".........BBBB..........",
-  "......BBBBBBBBBB.......",
-  "....CCCCCBBBBCCCCC.....",
-  "...CCCCCCCBBCCCCCCC....",
-  "..CCCCCCCCCCCCCCCCC....",
-  "..CCCDDDCCCCCDDDDCCC...",
-  "..CCDYDDDCCCCDDDYDCC...",
-  ".CCCDYDDDCCCCDDDYDCC...",
-  ".CCCDYDDDCOOCDDYYDCCN..",
-  ".CCCCDDDDCOOCDDDDCCCN..",
-  ".NCCCCCCCCOOCCCCCCCNN..",
-  ".NNCCCCCCCCCCCCCCCBBB..",
-  ".BBBCCCCCCCCCCCCCBBBBB.",
-  ".NNBBCCCCCCCCCCCCBBNNB.",
-  "NNBBBCCDDCCCCCDCCBBBNBN",
-  "NBBBBCCDDDCCCDDCNBNBBBN",
-  "NBBBBBCCDCCCCDCCNBNNBBN",
-  ".NBBBBCCCCDDCCCCNBBBBBN",
-  ".NBBBBCCDDCDCDDCCBBBBBN",
-  ".NNNNNCCCDCCCDDCCBBNNN.",
-  "..NNNNCCCCCCCCCCCCNNNN.",
-  "..NNNCCCCCCCCCCCCCCNN..",
-  "...NNCCCCCCCCCCCCCCNN..",
-  "....NCOOOOCCOOOOOCNN...",
-  "......OOOO..OOOOO......"
+  "...........NNNNNNNN...........",
+  ".........NNCCCCCCCCNN.........",
+  "........NCCCCCCCCCCCCN........",
+  "......NNCCCCCWWWWCCCCCNN......",
+  ".....NCCCCCWWWWWWCCCCCCCN.....",
+  ".....NWWWWWWWWWWCCWWWWWWN.....",
+  "....NWWWWWWWWWWCCWWWWWWWWN....",
+  "...NWWYYYYYYWWCCWWYYYYYYWWN...",
+  "...NWYYJJJJYYWCCWYYJJJJYYWN...",
+  "...NYYWWJJJJYYWWYYWWJJJJYYN...",
+  "...NYJWWJJJJJYWWYJWWJJJJJYN...",
+  "..NWYJJJJJJJJYWWYJJJJJJJJYWN..",
+  "...NYJJJJJJJJYWWYJJJJJJJJYN...",
+  "...NYYJJJJJWYYNNYYJJJJJWYYN...",
+  "...NWOYJJJJYONYYNOYJJJJYOWN...",
+  "...NNWOOOOOOWNYONWOOOOOOWWN...",
+  "...NSNWWWWWWWNOONWWWWWWWWNSN..",
+  "..NSSSNWWWWWCCNNCCWWWWWWNSSNN.",
+  "..NSSBBNWWCCCCCCCCCCWWCNSSNNN.",
+  ".NSSBBBNCCCCCCCCCCCCCCNSSBNNN.",
+  ".NSSBBBBNCCCCCCCCCCCCCNSBBBNNN",
+  ".NSBBBBBNCCCCCCCCCCCCCNSBBBNNN",
+  "NSSBBBBBNCCCCCCCCCCCCNSSBBBNNN",
+  "NSSBBNBNNCCNCCCNCCCCCNBBNBNNNN",
+  "NSBBBBNBNCCCNCNCCCCCCNBBBNBNNN",
+  "NSNBNBBBNCCCCNCCCCCCCNBBBBBNNN",
+  ".NBNBBBBNCCCCCCCNCCCNNBBBNNNN.",
+  ".NBBBBBNCCCCCCCCCNCNZZNBBBNNN.",
+  ".NSNBNBNCCCCCCCCCCNCZZNBBBNNN.",
+  "..NBNBBNCCCCCCCCCCZZZZNBBNNN..",
+  "..NBBBNNCCCCCCCCCZZZZZNNBNNN..",
+  "...NBBNYNNCCCCCZZZZZNNYNNNN...",
+  "....NNYYYYNNNNNNNNNNYYYYNN....",
+  ".....NOOOOOOON..NOOOOOOON.....",
+  ".....NOOOOOOON..NOOOOOOON.....",
+  "......NNOOONN....NNOOONN......",
+  "........NNN........NNN........"
  ]
 }

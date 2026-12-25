@@ -2,7 +2,7 @@
  "code": "P1154",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Две дольки розового грейпфрута",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Фрукты и ягоды",
@@ -12,63 +12,79 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 27,
+ "w": 38,
  "h": 27,
- "N": 519,
- "colours": 4,
+ "N": 727,
+ "colours": 7,
  "volumes": {
-  "R": {
-   "cells": 216,
-   "name": "Ягода",
-   "hex": "#D1283C"
-  },
   "C": {
-   "cells": 141,
+   "cells": 201,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
+  "E": {
+   "cells": 119,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 109,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 108,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 101,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
   "O": {
-   "cells": 83,
+   "cells": 62,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
-  "Y": {
-   "cells": 79,
-   "name": "Солнце",
-   "hex": "#EDBC29"
+  "K": {
+   "cells": 27,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...................CC......",
-  ".................RCCCC.....",
-  "..............RRRRRCCY.....",
-  "............RRRRRRRCCYO....",
-  ".........RRRRRRRRRRCCYO....",
-  "......RRRRRRRRRRRRCCCCO....",
-  "...CCRRRRRRRRRRRRRRRCCO....",
-  ".YYCCRRRRRRRRRRRRRRRCYO....",
-  "OYYCCRRRRRRRRRRCRRRRCYO....",
-  "OYYYCCRRRCRRRRRCRRRCCYCCCC.",
-  "OYYYCCCCCRRRRRRRCRCCCRRCCCO",
-  "OOYYYCCCRRRRRRRCCRRRRRRCCCO",
-  "OOOYYYCCCCRRRRRCCRRRRRRCCCO",
-  ".OOOYYCCCCRRRRRRCRRRCRRCCCO",
-  ".OOOOCCCRRRRRRCRRRRRRRCCCCO",
-  "..OOOYCCRRRRRRRRRRRRRRRCCYO",
-  "...OYYCCCRRRRCRRRRRRRRRCCYO",
-  "...OYYYCCRRRRRRRRRCRRRRCCYO",
-  "...OYYYYCCRRCRRRRRCRRRCCCYO",
-  "...OYYYYCCCCRRRRRRRCRCCCYY.",
-  "....OYYYYCCCCRRRRRRCCCCYYY.",
-  "....OOYYYYYCCCCRRRCCCCYYY..",
-  ".....OOYYYYYCCCCCCCCCYYO...",
-  ".....OOOOYYOYYYCCCYYYYOO...",
-  ".......OOOOOOOOYYYYOOO.....",
-  "........OOOOOOOOOOOOO......",
-  "..........OOOOOOOOO........"
+  "............EEEEEEEE..................",
+  "..........EEYYYYYYYYEE................",
+  "........EEYYYYYYYYYYOOEE..............",
+  ".......EYYYYCCCCCCYYOOOOE.............",
+  "......EYYCCCCCCCCCCCYYOOOE............",
+  ".....EYYCCRRRRCRRRRCCYYOOOE...........",
+  "....EYCCCRRPPRCPPPRRCCCYOE............",
+  "...EYCCRRPKKPRCPKPPRCCCOE.............",
+  "..EYYCRCRPKKPRCPKPRCCCOE..............",
+  "..EYCCRRCRPPPRCPPRCCCOE...............",
+  ".EYCCRRPRCRPPRCPRCCCOE................",
+  ".EYCRRPKPRCRPRCRCCCOE.................",
+  "EYYCRPKKKPRCRRCCCCEEEEEEEEEEE.........",
+  "EYCCRPPKPPPRCRCCEEYYYYYYYYYOOEE.......",
+  "EYCCRPPPPPPPRCEEYYYYYYYYYYYOOOOE......",
+  "EYCCCCCCCCCCCEYYYCCCCCCCCYYYOOOOEE....",
+  "EYCCRPPPPPREEYYCCCRRCCRRCCCYYOOOOOE...",
+  "EYCCRPKKPREYYCCCRRRRCCRRRRCCCYYOOOE...",
+  "EYYCRPKPRCEYCCRRPPPRCCPPPPRRCCYOOOOE..",
+  ".EYCRRPRCEYCCCRPPKKRCCPKKPPRCCCYOOOOE.",
+  ".EYCCRRCEYYCRRCRPKKRCCPKPPRCRRCYYOOOE.",
+  "..EYCCCCEYCCRPRCRPPRCCPPPRCPRRCCYOOOOE",
+  "..EYYCCEYYCRPPPRCRPRCCPPRCPPPPRCYYOOOE",
+  "...EYCCEYCCRPKKPRCPRCCPRCPKKPPRCCYOOOE",
+  "....EEEEYCRPPKPPPRCRCCRCPPKPPPPRCYOOOE",
+  ".......EYCCCCCCCCCCCCCCCCCCCCCCCCYOOE.",
+  "........EEEEEEEEEEEEEEEEEEEEEEEEEEEE.."
  ]
 }

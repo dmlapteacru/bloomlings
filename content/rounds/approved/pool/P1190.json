@@ -1,0 +1,110 @@
+{
+ "code": "P1190",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Трёхглазый монстр",
+ "theme": "heroes-2026-12-25",
+ "family": "Волшебные существа",
+ "direction": "Театр эмоций",
+ "subject": "круглый лохматый оранжевый монстр с тремя разными глазами, рожками и лаймовым животом поднял лапы",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 39,
+ "N": 1117,
+ "colours": 9,
+ "volumes": {
+  "O": {
+   "cells": 321,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 320,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "C": {
+   "cells": 108,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "A": {
+   "cells": 101,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 93,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 92,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "L": {
+   "cells": 52,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "G": {
+   "cells": 20,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "R": {
+   "cells": 10,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "...........EE................EE...........",
+  "..........ECCE..............ECCE..........",
+  ".........ECCAE.........EE...ECCAE.........",
+  ".........ECCAE....E...EOOE..ECCAE.........",
+  ".........ECCCAE..EYE.EOOOE.ECCCAE.........",
+  "..........ECCCAEEYYOEOOOOEECCCAE..........",
+  "..........ECCCAEEYYOOOOOOEECCCAE..........",
+  ".EE.EE.EE..ECCAAEYYYOOOOOECCAAE..EE.EE.EE.",
+  "EYYEYYEOOE..EEEEYYYOEEEEOOEEEE..EYYEYOEOOE",
+  "EYYEYOEOOE.EEYYYYYYECCCCEOOOAEE.EYYEOOEOOE",
+  "EYYYYOOOOEEYYYYYYYECCCCCCEOOOAAEEYYOOOOOOE",
+  "EYYYOOOOOEEYEEEEYECCJJJJCCEOOOAEEYOOOOOOAE",
+  "EYYOOOOOAEYECCCCEECJCCJJJCEOEEEAEYOOOOOOAE",
+  ".EYOOOOAEYECCJJCCECJCCJJJCEECCCEAEOOOOOAE.",
+  "..EOOOOAEYECJCJJCECJJJJJJCECCJJCEEOOOOAE..",
+  "..EOOOOAEYECJJJJCECJJJJJJCECJJJCEEOOOOAE..",
+  "...EOOOOAEECCJJCCEECJJJJCEECJJJCEOOOOAE...",
+  "...EYOOOOEYECCCCEOOECCCCEOOECCCEEOOOOAE...",
+  "....EOOOOOOOEEEEOOOOEEEEOOOOEEEOOOOOAE....",
+  ".....EOOOOOOOEOOOOOOOOOOOOOOEOOOOOOAE.....",
+  ".....EOYYOOOEJEOOOOOOOOOOOOEJEOOOOOAE.....",
+  "....EOYYYOOOEJJEEEEEEEEEEEEJJEOOOOAAAE....",
+  "....EYYOOOOOOEJJCCJJJJJJCCJJEOOOOAAAAE....",
+  ".....EEEAAAOOEJJCCJJJJJJCCJJEOOOAAEEE.....",
+  "......EOOOYYOOEJJJJJJJJJJJJEOOOOAAAE......",
+  ".....EOYYYOOOOOEJJJRRRRJJJEOOOOAOOAAE.....",
+  "....EYYYOOOOOOOOEJRRRRRRJEOOOOAAAOOAAE....",
+  ".....EEEEAAAOOOLLEEEEEEEELGOOOAAAEEEE.....",
+  ".......EOOYYOOLLLLLLLLLLLLGGOOAOAAE.......",
+  "......EOYYYOOLLLLLLLLLLLLGGGOOAAOOAE......",
+  ".....EYYYOOOOLLLLLLLLLLLLGGGOAAAAOOAE.....",
+  "......EEEEAAOOLLLLLLLLLLGGGGAAAAEEEE......",
+  "..........EAEEEEEELLLGGGEEEEEEAE..........",
+  "..........EEYYYOOOEGGGGEYYOOOOEE..........",
+  ".........EYYYOOOOOOEEEEYYOOOOOOAE.........",
+  ".........EYOOOOOOOAE..EOOOOOOOAAE.........",
+  ".........EOOOEOOEAAE..EOOOEOOEAAE.........",
+  "..........EAAEAAEAE....EAAEAAEAE..........",
+  "...........EEEEEEE......EEEEEEE..........."
+ ]
+}

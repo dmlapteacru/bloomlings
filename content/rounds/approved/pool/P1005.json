@@ -2,7 +2,7 @@
  "code": "P1005",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Киви с пружинными крыльями",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Фрукты и ягоды",
@@ -15,93 +15,100 @@
   "25–60",
   "61+"
  ],
- "w": 44,
- "h": 35,
- "N": 1038,
+ "w": 40,
+ "h": 42,
+ "N": 1037,
  "colours": 9,
  "volumes": {
-  "L": {
-   "cells": 317,
-   "name": "Лайм",
-   "hex": "#C3EF2F"
-  },
   "E": {
-   "cells": 156,
+   "cells": 289,
    "name": "Кора",
    "hex": "#5E3019"
   },
+  "L": {
+   "cells": 153,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
   "Y": {
-   "cells": 150,
+   "cells": 143,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
-  "A": {
-   "cells": 135,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
-  },
   "G": {
-   "cells": 88,
+   "cells": 131,
    "name": "Лист",
    "hex": "#5AB64C"
   },
-  "C": {
-   "cells": 70,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
   "O": {
-   "cells": 45,
+   "cells": 107,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
-  "D": {
-   "cells": 42,
-   "name": "Земля",
-   "hex": "#394D47"
+  "A": {
+   "cells": 62,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "C": {
+   "cells": 60,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "J": {
+   "cells": 46,
+   "name": "Уголь",
+   "hex": "#1E181E"
   },
   "P": {
-   "cells": 35,
+   "cells": 46,
    "name": "Лепесток",
    "hex": "#F96B91"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...........................CCC..............",
-  ".....EEEE..............EEEEAAAAGG...........",
-  "....YYYYYY...........OOOOOLLLLGGGGG.........",
-  "..YYYYYYYYY........ELLLLLLLLLLLLGGGG........",
-  ".YYYYOOOYYYY......ALLLLLLLLLLLLLLGLGD.......",
-  ".YYYAAAAYYYYY....AALLLLLLLLLLLLLLLLGGG......",
-  "EOYYY..AAOYYYE..AAALLLLLLLLLLLGLLLLGGGD.....",
-  "EOYY....COOYYEEEAALLLLLLLLLLLLGGLLLGGGG.....",
-  "EOYYY.AA.OOOYYEAAALLLLLLLLLLLLLLLLLLLGGD....",
-  "EOYYYYAAAOOOYAAAALLLLLLLLLLLLLLLLLLLLLGG....",
-  ".OYYYYYAYYOOOAAAALLLLLLDLLLLLLLLLLLGGGGGE...",
-  "..YYYYYYYYOOAAAAALLLLLLDLLLLLLLLLLLLLLLGE...",
-  "..YYYYYYYYYOAAAAALLLDDCDDLLLLLLLDDDDLGGGE...",
-  "..YYYCAAAAAEAAAAALLLDCDDDDCLLLLLDDCCLLLGE...",
-  "..YYYCCCCAEEAAAAELLDCCDDDDCCCLCDDDDCDLLGE..Y",
-  "..YYYYYYYEEEAAAAELLDCCDDDDCCCCCCDDDCDLGGEEYY",
-  "..YYYYYYYEEEAAAAELLDCCEEEECEEEDCEEECDLGGEYYY",
-  "....EOOOOEEAAAAAALLLCCCCCCLEEEELCCCCLLLGEECC",
-  "....EOOOCEEEAAAAALLLLCCCLLLEPPELLLGGLGGEECCC",
-  "....EYYYYYEEAAAAALLLLLLLLLLLPLLLLLGGLLGOYYYY",
-  "....EYYYYYEEEAAAALLLLLLLLLLLLLLLLLLLLLLOYYYY",
-  ".....YYYEEEEAAAAAALLLLLGGLLLLLLLLLLLLLLOYYYY",
-  "..........CEEEAEAALLLLGGLLLLLLLLLLLGGGOOCAYY",
-  "...........EEEEEAAALLLLLLGGLLLLLLGLLGGYYAAYY",
-  "...........ECCEEAAAALLLLLGLGLLLLLGGGGGYYYYYY",
-  "..........PCCCCPEAAAALLLLGLGGLLGGGGEEAAYYYYY",
-  "..........PCCCPPEEAAAAAAGGLGLLLGGEEEEAYYEE..",
-  ".........PPPPPPEEEAAAAAAAGGGGEEEEEEYYYYYE...",
-  ".........PPPPEEEEEEEAAAAAEAAAEEEECEOOOOO....",
-  "..........PPPP...EEEEEEEEEEEEEEE...EEEE.....",
-  "....................EEEEECCEEE..............",
-  "......................EPPCCEE...............",
-  "......................PPPPPP................",
-  "......................PPPPP.................",
-  "......................EEEE.................."
+  "........EEE..................EEE........",
+  "......EEOYE..................EOOEE......",
+  "....EEOYYOE..................EYYOOEE....",
+  "...EOYYOOE....................EOYYOOE...",
+  "..EOYOOEE......................EEOYOOE..",
+  ".EOYOEE..EEEE..............EEEE..EEYOOE.",
+  ".EYOEEEEEYYYYE............EYYYYEEEEEYOE.",
+  "EYYYCCCCYYYYOE............EYYYCCCCYYYYOE",
+  "EYYYYYYYYYOOE..............EYYYYYYYYYYOE",
+  "EOYYYYYOOOEE................EEYYYYYYYOOE",
+  ".EEOOOOEEEOOE..............EOOEEEOOOOEE.",
+  "...EEEEOOOEE................EEOOOEEEE...",
+  "...EOOOOEEEEEE............EEEEEEOOOOE...",
+  ".EEEEEEEEEYYYYEEEEEEEEEEEEYYYYEEEEEEEEE.",
+  "EYYYYCCCCYYYYOEEAAGGGGGGEEYYYYCCCCYYYYOE",
+  "EYYYYYYYYYOOOEEAAGGGGGGGGEEYYYYYYYYYYYOE",
+  ".EOYYYYOOOOEEEAAGGGJLLJGGGEEEYYYYYYYOOE.",
+  "..EEOOOEEEOEAAAGGLLJLLJLLGGGEOEEEOOOEE..",
+  "....EEEOOOEAAAGGLLLLLLLLLLLGGEOOOEEE....",
+  "...EOOOOEEAAAGGLLLLLLLLLLLLLGGEEOOOOE...",
+  "..EEEEEEEEAAGGLLLLLLLLLLLLLLGGGEEEEEEE..",
+  "..EYYCCYEAAAGGLLJJLLLLLLJJLLLGEYYCCYOE..",
+  "..EOYYYYEAAAGGLCCJJLLLLCCJJLLGGEYYYYOE..",
+  "...EOOOOEAAGGLLCCJJLLLLCCJJLLGGGEOOOE...",
+  "....EEEEEAAGGLLJJJJLLLLJJJJLLGGGEEEE....",
+  "........EAAGGLLJJJCLLLLJJJCLLGGGE.......",
+  "........EAAGGLLLJJLCCCCLJJLLLGGGE.......",
+  "........EAAGGLPPLLCCCCCCLLPPLGGGE.......",
+  "........EAAGGLPPLCCJCCJCCLPPLGGGE.......",
+  "........EAAAGGLLLCCCJJCCYLLLLGGE........",
+  "........EAAAGGLLJLCCCCCYLJLLGGGE........",
+  ".........EAAAGLJLLLYYYYLLLJLGGGE........",
+  ".........EAAAGGLLLLLLLLLLLLGGGE.........",
+  "..........EAAAGGLLJLLLLJLLGGGGE.........",
+  "...........EAAAGGLJLLLLJLGGGGE..........",
+  "............EAAAGGGGGGGGGGGGE...........",
+  "...........EEEAAAGGGGGGGGGGEEE..........",
+  "...........EPPEEEAAAGGGGEEEPPE..........",
+  "..........EPPPPPEEEEEEEEEPPPPPE.........",
+  ".........EPCCPPPPE.....EPCCPPPPE........",
+  ".........EPPPPPPPE.....EPPPPPPPE........",
+  "..........EEEEEEE.......EEEEEEE........."
  ]
 }
