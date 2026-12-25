@@ -557,8 +557,7 @@ namespace Bloomlings.Playtest.Design
                 s.ReachedAt = now;
             }
 
-            int placed = Math.Max(1, game.Current.Pieces.Count);
-            float table = game.StageCleared ? 1f : Math.Max(0f, Math.Min(1f, 1f - (game.Items.Count / (float)placed)));
+            float table = game.StageCleared ? 1f : Part(s);
             ProgressBarState state = s.Chest.OnBar(new ProgressBarState
             {
                 Track = bar.Track,
@@ -576,6 +575,10 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The tables cleared, as the stages popup counts them (<see cref="MiniGameStagesCard"/>).</summary>
         internal static int Reached(SlingshotPhysicsSession s) =>
             Math.Min(s.Checkpoints.Count, s.Game.Stage + (s.Game.StageCleared ? 1 : 0));
+
+        /// <summary>How much of the table on is done, as the bar shows it: the stages popup's way to the next stage.</summary>
+        internal static float Part(SlingshotPhysicsSession s) =>
+            s.Game.StageCleared ? 0f : Math.Max(0f, Math.Min(1f, 1f - (s.Game.Items.Count / (float)Math.Max(1, s.Game.Current.Pieces.Count))));
 
         /// <summary>
         /// The stage on, on the bar's plaque ("Stage 2/6"; the owner's word of 2026-12-16: "the plaque stage n/y is missing, to

@@ -48,6 +48,7 @@ namespace Bloomlings.Client.Tests
             RewardTipRegions t = RewardTipLook.Rewards(card, Room, 1f, n);
             Assert.That(t.Below, Is.True);
             Assert.That(t.TipY, Is.LessThan(card.Bottom).And.GreaterThan(card.CenterY));
+            Assert.That(t.Bubble.Top, Is.GreaterThan(card.Bottom), "the card's padlock at its corner clear of it");
             Assert.That(t.Bubble.Within(Room), Is.True);
             Assert.That(t.Icons.Length, Is.EqualTo(n));
             Assert.That(t.Counts.Length, Is.EqualTo(n));
@@ -76,7 +77,7 @@ namespace Bloomlings.Client.Tests
         public void AChestOnABar_StaysClearOfItsBubble_AtTheRoomsEdgeToo()
         {
             var chest = new Box(850f, 520f, 1000f, 660f);
-            foreach (RewardTipRegions t in new[] { RewardTipLook.Rewards(chest, Room, 1f, 3, card: false), RewardTipLook.Words(chest, Room, 1f, 320f, 1, card: false) })
+            foreach (RewardTipRegions t in new[] { RewardTipLook.Rewards(chest, Room, 1f, 3), RewardTipLook.Words(chest, Room, 1f, 320f, 1, card: false) })
             {
                 Assert.That(t.Below, Is.True);
                 Assert.That(t.Bubble.Top, Is.GreaterThan(chest.Bottom));
@@ -101,6 +102,18 @@ namespace Bloomlings.Client.Tests
                 Assert.That(scale, Is.LessThan(last));
                 last = scale;
             }
+        }
+
+        [Test]
+        public void ATappedCardsPadlock_JerksSideToSide_AndDiesAway()
+        {
+            Assert.That(RewardTipLook.Rattle(0f), Is.EqualTo((0f, 1f)));
+            Assert.That(RewardTipLook.Rattle(RewardTipLook.RattleSeconds), Is.EqualTo((0f, 1f)));
+            float[] turns = Enumerable.Range(1, 109).Select(i => RewardTipLook.Rattle(i * RewardTipLook.RattleSeconds / 110f).Turn).ToArray();
+            Assert.That(turns.Take(20).Max(), Is.GreaterThan(12f), "a clear jerk at once");
+            Assert.That(turns.Min(), Is.LessThan(-8f), "and to the other side");
+            Assert.That(turns.Skip(90).Max(t => System.Math.Abs(t)), Is.LessThan(3.5f), "dying away");
+            Assert.That(Enumerable.Range(1, turns.Length - 1).Count(i => turns[i - 1] * turns[i] < 0f), Is.InRange(4, 6), "three swings");
         }
 
         [Test]

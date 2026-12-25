@@ -18,9 +18,24 @@ namespace Bloomlings.Playtest.Design
 
         public float GoneAt { get; private set; }
 
-        /// <summary>A tap on card <paramref name="index"/>: its tooltip opens in place of another's, or closes.</summary>
+        /// <summary>The card tapped last (−1: none) and when: its padlock jerks (<see cref="RewardTipLook.Rattle"/>).</summary>
+        public int Tapped { get; private set; } = -1;
+
+        public float TappedAt { get; private set; }
+
+        /// <summary>
+        /// The padlock of the tapped card this frame while it jerks or its tooltip is open (null: none): <see cref="RewardCards.Tip"/> draws it over
+        /// the bubble and the well's rim, which would cut its swing.
+        /// </summary>
+        internal Box? Padlock { get; set; }
+
+        /// <summary>Whether card <paramref name="index"/>'s padlock is drawn over the popup now.</summary>
+        internal bool Lifts(int index, float now) => Tapped == index && (Shown == index || now - TappedAt < RewardTipLook.RattleSeconds);
+
+        /// <summary>A tap on card <paramref name="index"/>: its tooltip opens in place of another's, or closes, and its padlock jerks.</summary>
         public void Tap(int index, float now)
         {
+            (Tapped, TappedAt) = (index, now);
             bool open = Shown != index;
             Close(now);
             if (open)
@@ -43,7 +58,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>Forgets both at once (the popup opens, the page is on something else).</summary>
-        public void Reset() => (Shown, Gone, _drawnAt) = (-1, -1, -1f);
+        public void Reset() => (Shown, Gone, Tapped, _drawnAt) = (-1, -1, -1, -1f);
 
         private Box _bubble;
 

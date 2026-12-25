@@ -1078,7 +1078,8 @@ namespace Bloomlings.Playtest.Design
             SlingshotStage[] rewards = ButterflyMeadows.Rewards(s.Game.Meadows).ToArray();
             MiniGameStageRow[] rows = rewards.Select((reward, i) => MiniGameStagesCard.ChestRow(p, i + 1, reward, i == rewards.Length - 1 ? s.Chest.Plan.Rig : s.Chest.Plan.Small)).ToArray();
             int reached = Reached(s);
-            return new MiniGameStagesView("minigame.butterfly.title", rows, reached, PlaytestText.F("minigame.stage", Math.Min(rows.Length, reached + 1), rows.Length));
+            float part = reached == s.Game.Meadow && reached < rows.Length ? s.Landed / (float)Math.Max(1, s.Game.Meadows[reached].Butterflies) : 0f;
+            return new MiniGameStagesView("minigame.butterfly.title", rows, reached, part, PlaytestText.F("minigame.stage", Math.Min(rows.Length, reached + 1), rows.Length));
         }
 
         /// <summary>The goal's butterfly: the one flying in to it, else the first still free, else the meadow's first.</summary>

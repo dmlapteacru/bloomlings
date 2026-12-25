@@ -2088,11 +2088,17 @@ and Bloom Rewards share it; the chests on the mini-games' own bars have the tool
   the bar ends with, whatever its data holds; a chest on the way is the small one. Taken, the card is the light green one with the check.
 - **The press**: the card is 0.94 of itself under the finger and springs back over 0.22 s (`HomePromo.PressScale`, as Home's bubbles), with
   a click. Only what shows of a card in the well, clear of an open tooltip, takes the finger, and nothing less than 132 u tall.
+- **The padlock** over the corner of every card not taken yet, the current one's too (his next word that day: "the padlock must be there"). A
+  tap on such a card makes it jerk: it turns about its shackle, 17 degrees at first, side to side three times in 0.55 s and dying away, a
+  little bigger meanwhile (`RewardTipLook.Rattle`). Over an open tooltip it hangs in front of the bubble.
+- **The track** ("the progress must reflect everything correctly"): lime from the well's foot over the nodes done, then as far toward the next
+  node as the game's own bar has it (`MiniGameStagesView.Part`; Bloom Rewards: the wins of the 25), between the two circles' edges, so every
+  bit shows and the next node is touched only once it is done. Nothing done, no lime.
 - **The words**, over the card: "Complete stage 4 / to win this reward!" ("these rewards" for several; "level 175" in Bloom Rewards); a
   taken one says "Reward claimed!".
 - **What a chest holds**, under it: the rewards with their counts over their feet, up to three a row, "+" between two; no words.
 - **The bubble**: cream in a 7 u amber-brown line, corner 30 u, a tail of 32 u on the middle of what was tapped (kept off the corner), a
-  soft shadow; on the other side where it has no room, always inside the popup (on a bar, inside the safe area). It grows out of its tail's
+  soft shadow, under a chest's card clear of it; on the other side where it has no room, always inside the popup (on a bar, inside the safe area). It grows out of its tail's
   tip in 0.22 s (0.34, 1.08, 1) and shrinks back in 0.12 s. It stays until the same card, another, the bubble or anything beside it is
   tapped, or the cards are dragged.
 - **On a mini-game's bar** the chest is a touch target of its own inside the bar's: its tooltip opens under it over the page, the page taking

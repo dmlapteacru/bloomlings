@@ -1005,7 +1005,8 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         internal static MiniGameStagesView Stages(IPainter p, FlowerPopSession s)
         {
-            int stages = FlowerPopPlanData.Stages, done = Done(s), reached = 0;
+            int stages = FlowerPopPlanData.Stages, done = Done(s), reached = 0, from = 0;
+            float part = 0f;
             var rows = new List<MiniGameStageRow>();
             for (int i = 0; i < stages; i++)
             {
@@ -1015,10 +1016,13 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 rows.Add(MiniGameStagesCard.ChestRow(p, i + 1, reward.Given, i == stages - 1 ? s.Chest.Plan.Rig : s.Chest.Plan.Small));
+                // The ponds cleared since the last chest are its way to the next one, as on the bar.
+                part = done > i ? 0f : rows.Count == reached + 1 ? (done - from) / (float)(i + 1 - from) : part;
                 reached += done > i ? 1 : 0;
+                from = i + 1;
             }
 
-            return new MiniGameStagesView("minigame.flowerpop.title", rows, reached, PlaytestText.F("minigame.stage", Math.Min(stages, done + 1), stages));
+            return new MiniGameStagesView("minigame.flowerpop.title", rows, reached, part, PlaytestText.F("minigame.stage", Math.Min(stages, done + 1), stages));
         }
 
         /// <summary>The flowers left on show: the pond before a watering minus those already hit, the cleared pond's none until the wave's middle.</summary>

@@ -182,15 +182,25 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheFill_ClimbsToTheCurrentNode_AndPassesTheGrantedNodesInTurn()
+        public void TheFill_ClimbsOverTheGrantedNodesInTurn_AndAsFarTowardTheNextAsIsDone()
         {
             (BloomRewardsRegions r, _, _) = Popups(10).First();
-            Assert.That(BloomRewardsLook.Fill(r, 2, 0f), Is.Null);
-            Assert.That(BloomRewardsLook.Fill(r, 0, 5f), Is.Null, "none while nothing is granted");
-            Assert.That(BloomRewardsLook.Fill(r, 2, BloomRewardsLook.ClimbSeconds)!.Value.Top, Is.EqualTo(r.Nodes[2].CenterY).Within(0.5f), "up to the next one's node");
-            Assert.That(BloomRewardsLook.PassedAt(r, 0, 2), Is.LessThan(BloomRewardsLook.PassedAt(r, 1, 2)));
-            Assert.That(BloomRewardsLook.PassedAt(r, 1, 2), Is.LessThanOrEqualTo(BloomRewardsLook.ClimbSeconds));
-            Box at = BloomRewardsLook.Fill(r, 2, BloomRewardsLook.PassedAt(r, 1, 2))!.Value;
+            Assert.That(BloomRewardsLook.Fill(r, 2, 0.4f, 0f), Is.Null);
+            Assert.That(BloomRewardsLook.Fill(r, 0, 0f, 5f), Is.Null, "none while nothing is done");
+            Assert.That(BloomRewardsLook.Fill(r, 0, 0.5f, 5f)!.Value.Top, Is.LessThan(r.Track.Bottom).And.GreaterThan(r.Nodes[0].CenterY), "some of the way to the first");
+            Assert.That(BloomRewardsLook.Fill(r, 2, 0f, BloomRewardsLook.ClimbSeconds)!.Value.Top, Is.EqualTo(r.Nodes[1].CenterY).Within(0.5f), "no further than the last granted one");
+            float last = r.Nodes[1].CenterY;
+            foreach (float part in new[] { 0.04f, 0.4f, 0.96f, 1f })
+            {
+                float top = BloomRewardsLook.Fill(r, 2, part, BloomRewardsLook.ClimbSeconds)!.Value.Top;
+                Assert.That(top, Is.LessThan(last), part + ": every win shows");
+                Assert.That(top, Is.GreaterThan(r.Nodes[2].CenterY + 1f), part + ": the next one's node not reached");
+                last = top;
+            }
+
+            Assert.That(BloomRewardsLook.PassedAt(r, 0, 2, 0.4f), Is.LessThan(BloomRewardsLook.PassedAt(r, 1, 2, 0.4f)));
+            Assert.That(BloomRewardsLook.PassedAt(r, 1, 2, 0.4f), Is.LessThanOrEqualTo(BloomRewardsLook.ClimbSeconds));
+            Box at = BloomRewardsLook.Fill(r, 2, 0.4f, BloomRewardsLook.PassedAt(r, 1, 2, 0.4f))!.Value;
             Assert.That(at.Top, Is.EqualTo(r.Nodes[1].CenterY).Within(1f), "the fill at node 1 when its pop starts");
         }
 

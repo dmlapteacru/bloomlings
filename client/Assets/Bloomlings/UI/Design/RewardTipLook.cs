@@ -87,16 +87,17 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// A chest's tooltip with its <paramref name="rewards"/> rewards under <paramref name="anchor"/>: the chest's card, or with
-        /// <paramref name="card"/> false the chest itself on a bar, which the bubble leaves clear.
+        /// A chest's tooltip with its <paramref name="rewards"/> rewards under <paramref name="anchor"/>, the chest's card or the chest itself on a
+        /// bar, which the bubble leaves clear.
         /// </summary>
-        public static RewardTipRegions Rewards(Box anchor, Box room, float unit, int rewards, bool card = true)
+        public static RewardTipRegions Rewards(Box anchor, Box room, float unit, int rewards)
         {
             int n = Math.Max(1, rewards), across = n == 4 ? 2 : Math.Min(Across, n), rows = (n + across - 1) / across;
             float pad = Pad * unit, plus = Plus * unit, gap = Gap * unit, rowGap = RowGap * unit, between = plus + (2f * gap);
             float icon = Math.Min(Icon * unit, (room.Width - (2f * pad) - ((across - 1) * between)) / across);
             float w = (2f * pad) + (across * icon) + ((across - 1) * between), h = (1.5f * pad) + (rows * icon) + ((rows - 1) * rowGap);
-            (Box bubble, float tailX, bool below) = Place(anchor, room, unit, w, h, true, card);
+            // Under a card it hangs clear of it, so that the card's padlock at its corner stays in sight.
+            (Box bubble, float tailX, bool below) = Place(anchor, room, unit, w, h, true, false);
             var icons = new Box[n];
             var counts = new Box[n];
             var pluses = new Box[n - rows];
@@ -136,6 +137,24 @@ namespace Bloomlings.Client.UI.Design
             var bubble = new Box(left, top, left + w, top + h);
             float corner = (Radius + Tail) * unit;
             return (bubble, Math.Max(bubble.Left + corner, Math.Min(bubble.Right - corner, anchor.CenterX)), below);
+        }
+
+        /// <summary>How long a tapped card's padlock jerks (seconds) and how far it turns at first (degrees).</summary>
+        public const float RattleSeconds = 0.55f, RattleTurn = 17f;
+
+        /// <summary>
+        /// The padlock of a tapped card <paramref name="since"/> seconds after the tap (the owner's word of 2026-12-25: "the padlock must jerk, as
+        /// if reminding of itself"): its turn about its shackle, side to side three times and dying away, and its size, a little bigger meanwhile.
+        /// </summary>
+        public static (float Turn, float Scale) Rattle(float since)
+        {
+            if (since <= 0f || since >= RattleSeconds)
+            {
+                return (0f, 1f);
+            }
+
+            float u = since / RattleSeconds, left = 1f - u;
+            return (RattleTurn * left * (float)Math.Sin(2.0 * Math.PI * 3.0 * u), 1f + (0.14f * (float)Math.Sin(Math.PI * Math.Min(1f, u * 1.6f))));
         }
 
         /// <summary>

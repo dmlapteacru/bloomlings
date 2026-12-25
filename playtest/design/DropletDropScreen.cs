@@ -426,6 +426,13 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The milestones reached <paramref name="now"/>, as the bar and the stages popup count them (<see cref="MiniGameStagesCard"/>).</summary>
         internal static int Reached(DropletDropSession s, float now) => BarState(s, now).Reached;
 
+        /// <summary>How much of the milestone on is done, as the bar shows it: the stages popup's way to the next stage.</summary>
+        internal static float Part(DropletDropSession s, float now)
+        {
+            ProgressBarState state = BarState(s, now);
+            return Math.Max(0f, Math.Min(1f, state.Progress - state.Reached));
+        }
+
         /// <summary>Where the bar's fill ends <paramref name="now"/> (the flying "+N"'s target).</summary>
         public static (float X, float Y) FillEnd(DropletDropRegions r, DropletDropSession s, float now)
         {
