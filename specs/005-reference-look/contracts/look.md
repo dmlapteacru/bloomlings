@@ -2081,7 +2081,7 @@ kit's `MemoryLaneLook`, `MemoryCatalog` and `UiRaster.PhotoShadow`, the playtest
 "In the mini-games with chests, when the progress bar opens, the rewards are shown there instead of the chest. The chest must be shown, and
 on a press a tooltip with the rewards in it. And all the cards in the progress must have the press effect", with a recording of how it moves
 and what the tooltips say. The kit's `RewardTipLook`, `ChestOpening.RestIn`, the playtest's `RewardTips`, `RewardCards.Road` / `Tip` and
-`MiniGameStagesCard`; tokens `ui.reward.tip_face`, `_line`, `_ink`; slot `ui.reward.tip`; texts `rewardtip.*`. The mini-games' stages popup
+`MiniGameStagesCard`, `BloomPassScreen`; tokens `ui.reward.tip_face`, `_line`, `_ink`; slot `ui.reward.tip`; texts `rewardtip.*`. The mini-games' stages popup
 and Bloom Rewards share it; the chests on the mini-games' own bars have the tooltip too.
 
 - **A chest on its card**: the game's own chest, shut, in the card's middle, 0.74 of its height, no count. The last stage's is the big one
@@ -2104,5 +2104,9 @@ and Bloom Rewards share it; the chests on the mini-games' own bars have the tool
   soft shadow, under a chest's card clear of it; on the other side where it has no room, always inside the popup (on a bar, inside the safe area). It grows out of its tail's
   tip in 0.22 s (0.34, 1.08, 1) and shrinks back in 0.12 s. It stays until the same card, another, the bubble or anything beside it is
   tapped, or the cards are dragged.
+- **The Bloom Pass** has the same press, tooltips and padlock through the same code (`RewardCards.Touched`, `Lock`, `Tip`; "in the pass too,
+  everywhere there are popups of this kind"): "Reach tier 9 / to win this reward!", "Unlock Premium and reach / tier 9 to win this reward!",
+  "Ready to claim!", a gift chest what it holds; the card's own Claim presses alone. Its current node and its claimable cards are still too; the
+  gold cards keep their shimmer, beam and motes (2026-12-21).
 - **On a mini-game's bar** the chest is a touch target of its own inside the bar's: its tooltip opens under it over the page, the page taking
   no tap until it is closed; the rest of the bar and its plaque open the popup. None while a passage or the chest's show runs.

@@ -1969,6 +1969,7 @@ namespace Bloomlings.Playtest.Design
         public void OpenPass()
         {
             PassScroll = null;
+            CardTip.Reset();
             Pass.Ensure(LocalNow);
             OpenOverlay(Overlay.BloomPass);
 

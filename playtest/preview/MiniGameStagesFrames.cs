@@ -502,10 +502,12 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>
         /// The popup's presses and tooltips on film (<c>--stages-motion</c>; the owner's word and recording of 2026-12-25), 30 frames a second at two
         /// thirds of the size with the finger's ring: the garden two gardens in, the chest on its bar tapped, the bar tapped, a claimed card, the third and the
-        /// fourth, the cards dragged up, the chest's card, and a drag that lets its tooltip go; or (<paramref name="garden"/> false) a chest on Butterfly Catch's bar and its popup.
+        /// fourth, the cards dragged up, the chest's card, and a drag that lets its tooltip go; or a chest on Butterfly Catch's bar and its popup; or the
+        /// Bloom Pass' cards: a claimed one, the tier being earned, its premium one, the gift chest, a drag (<paramref name="what"/>: garden, butterfly or pass).
         /// </summary>
-        public static void StagesMotionVideo(ContentSet content, string folder, bool garden)
+        public static void StagesMotionVideo(ContentSet content, string folder, string what)
         {
+            bool garden = what == "garden", pass = what == "pass";
             Directory.CreateDirectory(folder);
             foreach (string old in Directory.GetFiles(folder, "*.png"))
             {
@@ -513,7 +515,7 @@ namespace Bloomlings.Playtest.Preview
             }
 
             int n = 0;
-            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "stages-motion-" + (garden ? "garden" : "butterfly"));
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "stages-motion-" + what);
             if (Directory.Exists(data))
             {
                 Directory.Delete(data, recursive: true);
@@ -523,8 +525,20 @@ namespace Bloomlings.Playtest.Preview
             using var p = new SkiaPainter(720, 1560, new Insets(73, 42));
             DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
             CloseAll(app);
+            if (pass)
+            {
+                app.Pass.Ensure(app.LocalNow);
+                app.Pass.AddHearts(86);
+                for (int tier = 1; tier <= 7; tier++)
+                {
+                    app.Pass.Claim(tier, BloomPassTrack.Free, -10f);
+                }
+
+                app.Pass.SeenAll();
+            }
+
             RunTo(app, p, 1.5f);
-            Tap(p, HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, garden ? "minigame:garden" : "minigame:butterfly"));
+            Tap(p, HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, garden ? "minigame:garden" : pass ? BloomPassScreen.BubbleKey : "minigame:butterfly"));
             Run(app, p, 1f);
             if (garden)
             {
@@ -595,6 +609,18 @@ namespace Bloomlings.Playtest.Preview
                 p.TouchUp(x, to);
                 finger = null;
                 Shoot(after);
+            }
+
+            if (pass)
+            {
+                BloomPassRegions Page() => BloomPassScreen.Regions(p, app);
+                Shoot(2f);
+                Press(Page().Free[6], 1.2f);
+                Press(Page().Free[8], 1.4f);
+                Press(Page().Premium[8], 1.8f);
+                Press(Page().Free[9], 1.8f);
+                Pull(p.Width * 0.5f, Page().View.Bottom - (Page().View.Height * 0.1f), Page().View.Bottom - (Page().View.Height * 0.5f), 0.8f);
+                return;
             }
 
             int rows = garden ? 6 : 3, reached = garden ? 2 : 0;

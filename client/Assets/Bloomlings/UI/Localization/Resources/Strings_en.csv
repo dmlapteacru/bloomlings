@@ -894,6 +894,10 @@ rewardtip.stage_many,Complete stage {0}|to win these rewards!
 rewardtip.level,Complete level {0}|to win this reward!
 rewardtip.level_many,Complete level {0}|to win these rewards!
 rewardtip.claimed,Reward claimed!
+rewardtip.ready,Ready to claim!
+rewardtip.tier,Reach tier {0}|to win this reward!
+rewardtip.premium,Unlock Premium|to win this reward!
+rewardtip.premium_tier,Unlock Premium and reach|tier {0} to win this reward!
 bloomrewards.title,Bloom Rewards
 bloomrewards.togo,{0} wins to go
 bloomrewards.togo_one,1 win to go

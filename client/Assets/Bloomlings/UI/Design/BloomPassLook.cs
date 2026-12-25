@@ -441,9 +441,6 @@ namespace Bloomlings.Client.UI.Design
             return u < 0.3f ? 1f + (0.25f * u / 0.3f) : Math.Max(0f, 1.25f * (1f - ((u - 0.3f) / 0.7f)));
         }
 
-        /// <summary>The breathing of a claimable card's glow and of the node being earned.</summary>
-        public static float Breath(float since) => 1f + (0.04f * (float)Math.Sin(since * 2.0 * Math.PI / 1.6));
-
         /// <summary>
         /// A claim's copy of the reward <paramref name="since"/> s after the tap: its rise (a share of the card's height), its scale
         /// and its alpha; null outside the flight. It leaps fast, slows at the top and fades over its second half.

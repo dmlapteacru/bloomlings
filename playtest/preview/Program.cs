@@ -397,9 +397,8 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--stages-motion")
     {
-        // --stages-motion [garden|butterfly]: the stages popup's presses and tooltips on one of the two games' pages (the garden's without a name)
-        stagesMotion = i + 1 < args.Length && args[i + 1] == "butterfly" ? args[++i] : "garden";
-        i += i + 1 < args.Length && args[i + 1] == "garden" ? 1 : 0;
+        // --stages-motion [garden|butterfly|pass]: the stages popup's presses and tooltips on one of two games' pages, or the Bloom Pass' (the garden's without a name)
+        stagesMotion = i + 1 < args.Length && args[i + 1] is ("garden" or "butterfly" or "pass") ? args[++i] : "garden";
     }
     else if (args[i] == "--pass-motion")
     {
@@ -880,8 +879,8 @@ if (shopAnimations is (string shopFolder, bool shopEnd))
 
 if (stagesMotion != null)
 {
-    Fixtures.StagesMotionVideo(content, Path.Combine(outDir, "stages-motion-" + stagesMotion), stagesMotion == "garden");
-    Console.WriteLine("stages-motion-" + stagesMotion + ": the stages popup's presses and tooltips, the chests on the bars, 30 frames a second");
+    Fixtures.StagesMotionVideo(content, Path.Combine(outDir, "stages-motion-" + stagesMotion), stagesMotion);
+    Console.WriteLine("stages-motion-" + stagesMotion + ": the reward cards' presses and tooltips, 30 frames a second");
     return 0;
 }
 

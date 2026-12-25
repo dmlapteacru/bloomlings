@@ -422,18 +422,7 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                float grown = i == reached ? swell : 1f;
-                if (!app.DrawingCovered && RewardTips.Touch(p, r.Rows[i], r.View, tip) is Box touch)
-                {
-                    int card = i;
-                    grown *= RewardTips.Press(p, touch, since, tip, app.Now);
-                    p.Hit(touch, () =>
-                    {
-                        tip.Tap(card, app.Now);
-                        app.Sound.Play(SoundCue.Click);
-                    });
-                }
-
+                float grown = (i == reached ? swell : 1f) * (app.DrawingCovered ? 1f : Touched(p, app, tip, i, r.Rows[i], r.View, since));
                 Box row = r.Rows[i].Scale(grown, grown);
                 p.Mark("ui.bloomrewards.row");
                 Face(p, row, i < reached ? s_claimed : s_cream, false, -1f);
@@ -446,14 +435,7 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 content(i, row);
-                if (tip.Sway(i, app.Now) is (float turn, float scale))
-                {
-                    tip.Padlocks.Add((parts.Padlock, turn, scale));
-                }
-                else
-                {
-                    Padlock(p, parts.Padlock);
-                }
+                Lock(p, tip, i, parts.Padlock, app.Now);
             }
 
             for (int i = 0; i < count; i++)
@@ -485,9 +467,58 @@ namespace Bloomlings.Playtest.Design
         public static void Tip(IPainter p, BloomRewardsRegions r, RewardTip tip, DesignApp app, Func<int, string> said, Func<int, IReadOnlyList<Item>?> chest)
         {
             float margin = p.U(14f);
-            var room = new Box(r.Card.Left + margin, r.Well.Top, r.Card.Right - margin, r.Card.Bottom - margin);
-            RewardTips.Draw(p, tip, app.Now,
-                i => chest(i) is { } held ? RewardTipLook.Rewards(r.Rows[i], room, p.U(1f), held.Count) : RewardTips.Words(p, said(i), r.Rows[i], room),
+            Tip(p, tip, app.Now, i => r.Rows[i], new Box(r.Card.Left + margin, r.Well.Top, r.Card.Right - margin, r.Card.Bottom - margin), new Box(r.Card.Left, r.View.Top, r.Card.Right, r.View.Bottom), said, chest);
+        }
+
+        // ------------------------------------------------------------ a card's press, padlock and tooltip, shared by every popup and page with reward cards
+
+        /// <summary>
+        /// Makes reward card <paramref name="index"/> at <paramref name="card"/> take the finger where it shows in <paramref name="view"/>: a tap opens
+        /// (or closes) its tooltip with a click. Returns its size under the finger. A <paramref name="button"/> of its own at its foot (the pass'
+        /// Claim) presses alone.
+        /// </summary>
+        internal static float Touched(IPainter p, DesignApp app, RewardTip tip, int index, Box card, Box view, float since, Box? button = null)
+        {
+            if (button is Box foot)
+            {
+                // The card takes the finger down to its button.
+                card = new Box(card.Left, card.Top, card.Right, Math.Min(card.Bottom, Kit.Touch(p, foot).Top));
+            }
+
+            if (!(RewardTips.Touch(p, card, view, tip) is Box touch))
+            {
+                return 1f;
+            }
+
+            p.Hit(touch, () =>
+            {
+                tip.Tap(index, app.Now);
+                app.Sound.Play(SoundCue.Click);
+            });
+            return RewardTips.Press(p, touch, since, tip, app.Now);
+        }
+
+        /// <summary>Card <paramref name="index"/>'s padlock: in its place, or kept for <see cref="Tip(IPainter, RewardTip, float, Func{int, Box}, Box, Box, Func{int, string}, Func{int, IReadOnlyList{Item}?})"/> to draw over everything while it sways or its tooltip is open.</summary>
+        internal static void Lock(IPainter p, RewardTip tip, int index, Box padlock, float now)
+        {
+            if (tip.Sway(index, now) is (float turn, float scale))
+            {
+                tip.Padlocks.Add((padlock, turn, scale));
+            }
+            else
+            {
+                Padlock(p, padlock);
+            }
+        }
+
+        /// <summary>
+        /// The open tooltip over cards laid out by <paramref name="card"/>, inside <paramref name="room"/>: what card <c>i</c> says, or what its chest
+        /// holds; then the tapped card's padlock over the bubble's edge, inside <paramref name="view"/>.
+        /// </summary>
+        internal static void Tip(IPainter p, RewardTip tip, float now, Func<int, Box> card, Box room, Box view, Func<int, string> said, Func<int, IReadOnlyList<Item>?> chest)
+        {
+            RewardTips.Draw(p, tip, now,
+                i => chest(i) is { } held ? RewardTipLook.Rewards(card(i), room, p.U(1f), held.Count) : RewardTips.Words(p, said(i), card(i), room),
                 (i, t) =>
                 {
                     if (chest(i) is { } held)
@@ -501,7 +532,7 @@ namespace Bloomlings.Playtest.Design
                 });
             if (tip.Padlocks.Count > 0)
             {
-                p.PushClip(new Box(r.Card.Left, r.View.Top, r.Card.Right, r.View.Bottom));
+                p.PushClip(view);
                 foreach ((Box padlock, float turn, float scale) in tip.Padlocks)
                 {
                     Padlock(p, padlock, turn, scale);
