@@ -1295,7 +1295,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (`Decor/bloomrewards-card-cream.png`), a granted one's his light green one (`bloomrewards-card-claimed.png`), all still, Bloom Rewards
   keeping his mockup's green well and every mini-game's stages on the same well in neutral sand (`RewardTheme.Sand`,
   `bloomrewards-well-sand.jpg`, `tools/bloom-pass/recolour_cards.py`); a lime fill climbs the track over the granted milestones and
-  the current one's part (the wins of its 25; `BloomRewardsLook.Fill`), never up to a node not reached, as the popup opens, the granted nodes popping, the current one breathing with its card; the
+  the current one's part (the wins of its 25; `BloomRewardsLook.Fill`), never up to a node not reached, as the popup opens, the granted nodes popping, the current one and its card still but for one soft
+  swell as the fill gets there (`BloomRewardsLook.Arrive`, the owner's word of 2026-12-25; the pass' still breathes); the
   rewards are those the win grants (`MilestoneService.Upcoming`; a cadence's items one to each coming milestone; grants nothing); the rows scroll (`DesignApp.BloomRewardsScroll`); its (i) the explainer (the bar,
   the next card). The mockup's fire "×2", gift and timer are not taken: the game has no such multiplier or deadline (the pill
   says the wins to go). Pictures by `tools/bloom-rewards/prepare_bloomrewards.py` (originals and the mockup in
@@ -1446,7 +1447,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   holds on the tooltip a tap opens under it, and every card here and in Bloom Rewards is 0.94 of itself under the finger and opens a
   tooltip with what wins it (`rewardtip.*`); a tap elsewhere or dragging the cards lets it go; a chest on a mini-game's own bar opens the
   same tooltip over the page (`MiniGameStagesCard.BarTip`), the rest of the bar the popup; since his next word that day the padlock
-  stands on every card not taken yet, the current one's too, and jerks when its card is tapped (`RewardTipLook.Rattle`), and the track
+  stands on every card not taken yet, the current one's too, and sways softly for 1.2 s when its card is
+  tapped (`RewardTipLook.Sway`), the current card and its node stand still but for one swell on opening, and the track
   fills over the stages done and the current one's part as the game's own bar has it (`MiniGameStagesView.Part`, `BloomRewardsLook.Fill`),
   never up to a node not reached; the pass is not touched; preview frames 547–552,
   736, `--stages-motion [garden|butterfly]`; since the word of 2026-12-21 Butterfly Catch and Flower Pop have it too ("make such a popup for Butterfly Catch and Flower Pop too"; `MiniGameStagesView`,
