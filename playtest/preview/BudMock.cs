@@ -60,6 +60,12 @@ namespace Bloomlings.Playtest.Preview
             public float ForceSince = 99f;
             public float? ForceTime;
             public bool FakeSparks;
+
+            // The parity check (--bud-parity): the look drawn by the kit's raster into Picture instead of by Skia.
+            public bool Kit;
+            public RgbaImage? Bloom;
+            public Box Picture;
+            public double KitMs;
         }
 
         public static int WriteBud(string root, string outDir)
@@ -479,7 +485,13 @@ namespace Bloomlings.Playtest.Preview
                     }
                 }
 
-                BudArt.Draw(p, cv, frame);
+                if (m.Kit)
+                {
+                    KitBud(p, cv, frame, m);
+                    return;
+                }
+
+                BudArt.Draw(new SkiaVectorCanvas(cv), frame, new PainterBudOverlay(p));
                 return;
             }
 

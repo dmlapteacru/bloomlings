@@ -146,7 +146,7 @@ namespace Bloomlings.Playtest.Preview
         /// The APK's painter in short: a picture is asked for by drawing it or asking its size (a hero's frame not by
         /// <c>HasSprite</c>, which only says that it exists), comes some draws later, and holds the frame unless it was asked for in passing or while warming.
         /// </summary>
-        public class PhonePictures : DispatchProxy, ITransientPictures, IPictureWarmer
+        public class PhonePictures : DispatchProxy, ITransientPictures, IPictureWarmer, IPictureReady
         {
             public const int SpriteDraws = 2, PictureDraws = 5;
 
@@ -164,6 +164,10 @@ namespace Bloomlings.Playtest.Preview
             private readonly Dictionary<string, int> _due = new Dictionary<string, int>(StringComparer.Ordinal);
             private int _draw;
             private bool _passing;
+            private bool _warming;
+
+            /// <summary>The pictures (their keys) shown this draw, without those only warmed.</summary>
+            public HashSet<string> Shown { get; } = new HashSet<string>(StringComparer.Ordinal);
 
             /// <summary>What held the draw.</summary>
             public HashSet<string> Held { get; } = new HashSet<string>(StringComparer.Ordinal);
@@ -178,13 +182,29 @@ namespace Bloomlings.Playtest.Preview
 
             public float WarmProgress => Busy || _due.Values.Any(due => due > _draw) ? 0.5f : 1f;
 
+            /// <summary>Whether the picture has come (<see cref="IPictureReady"/>), without asking for it.</summary>
+            public bool PictureReady(string key, Box box) => _due.TryGetValue("picture/" + key, out int due) && due <= _draw;
+
             public void Begin()
             {
                 _draw++;
                 Held.Clear();
+                Shown.Clear();
             }
 
-            public void Warm(Action draw) => Transient(() => ((IPictureWarmer)Painter).Warm(draw));
+            public void Warm(Action draw)
+            {
+                bool before = _warming;
+                _warming = true;
+                try
+                {
+                    Transient(() => ((IPictureWarmer)Painter).Warm(draw));
+                }
+                finally
+                {
+                    _warming = before;
+                }
+            }
 
             public void Transient(Action draw)
             {
@@ -233,6 +253,11 @@ namespace Bloomlings.Playtest.Preview
                             }
 
                             return exists ? true : null;
+                        }
+
+                        if (!sprite && !_warming)
+                        {
+                            Shown.Add(asked);
                         }
 
                         if (name is nameof(IPainter.Sprite) or nameof(IPainter.SpritePart) && !_passing && PainterBase.IsHeroFrame(asked))

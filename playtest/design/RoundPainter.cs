@@ -65,6 +65,14 @@ namespace Bloomlings.Playtest.Design
 
             /// <summary>The wooden shutters' looks on this board (17 §8, FR-070).</summary>
             public List<ShutterLook> Shutters = new List<ShutterLook>();
+
+            /// <summary>Bloom's closed buds' looks on this board (17 §8, FR-072), and the opening frame each showed last (-1: none).</summary>
+            public List<BudLook> Buds = new List<BudLook>();
+
+            public int[] BudFrames = Array.Empty<int>();
+
+            /// <summary>This frame's counted cubes flying to a bud's counter.</summary>
+            public readonly List<(Box From, float Since, Rgba Color)> BudSparks = new List<(Box, float, Rgba)>();
         }
 
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<RoundLevelScreen, LayoutCache> Caches =
@@ -111,6 +119,9 @@ namespace Bloomlings.Playtest.Design
                 cache.FrameOf = new Box?[s.Round.Pods.Count];
                 cache.Channel = ChannelLook.For(board, s.Round.Channel);
                 cache.Shutters = ShutterLook.For(board, s.Round, ShutterLook.TagMin(p.Width));
+                cache.Buds = BudLook.For(board, s.Round);
+                cache.BudFrames = new int[cache.Buds.Count];
+                Array.Fill(cache.BudFrames, -1);
             }
 
             return cache;
@@ -388,7 +399,7 @@ namespace Bloomlings.Playtest.Design
                     }
 
                     int m = a.MaterialAt(cell);
-                    if (m >= 0 && !held[cell])
+                    if (m >= 0 && !held[cell] && !a.UnderClosedBud(cell))
                     {
                         // Its side face where the neighbour on the side it faces is empty (constitution 1.2.0 VII).
                         int beside = board.SideNeighbour(cell);
@@ -459,7 +470,7 @@ namespace Bloomlings.Playtest.Design
                 float pulse = 0.5f + (0.5f * (float)Math.Sin(p.Now * 6f));
                 for (int cell = 0; cell < board.Width * board.Height; cell++)
                 {
-                    int m = board.KindOf(cell) == RoundCellKind.Material && !a.Veiled(cell) ? a.MaterialAt(cell) : -1;
+                    int m = board.KindOf(cell) == RoundCellKind.Material && !a.Veiled(cell) && !a.UnderClosedBud(cell) ? a.MaterialAt(cell) : -1;
                     if (m >= 0 && !held[cell] && RoundBoosters.CanBloomBurst(s.Play.Timeline, RoundMaterial.All[m].Code) == RoundRefusal.None)
                     {
                         p.Mark("fx.burst");
@@ -542,6 +553,7 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
+            Buds(p, s, cache);
             MockOverCubes?.Invoke(p, s, board);
             foreach (RoundGate gate in board.Gates)
             {
@@ -562,6 +574,44 @@ namespace Bloomlings.Playtest.Design
                         s.BurstCell(cell);
                     }
                 });
+            }
+        }
+
+        /// <summary>
+        /// Bloom's closed buds over the cubes (17 §8, FR-072; the owner's look A of 2026-12-24): closed, the leaf cushion, the bud
+        /// and the counter with the work of any material still to do, every counted cube flying to it as a spark of its colour;
+        /// near its count the opening's frames are made ahead; at its <c>budOpen</c> Bloom hops in and it opens as a lotus.
+        /// </summary>
+        private static void Buds(IPainter p, RoundLevelScreen s, LayoutCache cache)
+        {
+            RoundAnimator a = s.Animator;
+            List<BudLook> buds = cache.Buds;
+            if (buds.Count == 0)
+            {
+                return;
+            }
+
+            RoundBoardLayout board = cache.Board;
+            List<(Box From, float Since, Rgba Color)> sparks = cache.BudSparks;
+            BudLook.Sparks(a, board, sparks);
+            float sinceCount = BudLook.SinceCount(a);
+            foreach (BudLook look in buds)
+            {
+                int i = look.Index;
+                if (a.BudClosed(i))
+                {
+                    cache.BudFrames[i] = -1;
+                    int left = a.BudLeft(i);
+                    Kit.BudClosed(p, look, left, sinceCount, BudLook.IdleSeconds(s.ShowSeconds, i), sparks);
+                    if (look.Near(left))
+                    {
+                        Kit.WarmBudOpening(p, look);
+                    }
+                }
+                else if (a.BudOpenSince(i) >= 0f)
+                {
+                    Kit.BudOpening(p, look, a.BudOpenSince(i), BudLook.IdleSeconds(s.ShowSeconds, i), ref cache.BudFrames[i]);
+                }
             }
         }
 
@@ -1284,6 +1334,24 @@ namespace Bloomlings.Playtest.Design
             p.PopTransform();
         }
 
+        private static int s_introBudShown = -1;
+        private static RoundIntroBud? s_introBud;
+        private static readonly List<(Box From, float Since, Rgba Color)> IntroBudSparks = new List<(Box, float, Rgba)>();
+
+        /// <summary>The bud card's picture for <paramref name="area"/>, kept while the card's area stays (its pictures and frames are made once).</summary>
+        private static RoundIntroBud IntroBud(Box area)
+        {
+            if (s_introBud == null || !SameBox(s_introBud.Area, area))
+            {
+                s_introBud = RoundIntroBud.In(area);
+                s_introBudShown = -1;
+            }
+
+            return s_introBud;
+        }
+
+        private static bool SameBox(Box a, Box b) => Math.Abs(a.Left - b.Left) < 0.01f && Math.Abs(a.Top - b.Top) < 0.01f && Math.Abs(a.Right - b.Right) < 0.01f && Math.Abs(a.Bottom - b.Bottom) < 0.01f;
+
         /// <summary>
         /// The introduction card's picture, made of the level's own pieces (pods, tube, water, plank, cubes; the latch's hero
         /// <see cref="RoundIntroLatch.Hero"/>).
@@ -1394,6 +1462,31 @@ namespace Bloomlings.Playtest.Design
                     look.Sparks(since, RepairSparkBoxes);
                     Kit.RepairSparks(p, RoundIntroRepair.Material, RepairSparkBoxes);
                     Kit.RepairOver(p, look.Broken, RoundIntroRepair.Material, RoundIntroRepair.Count - gone, RoundIntroRepair.SinceCount(since), q);
+                    break;
+                }
+
+                case RoundIntroPicture.Bud:
+                {
+                    // Bloom's closed bud (17 §8, FR-072; the owner's look A of 2026-12-24): the ring's cubes go, whatever their colour,
+                    // each spark flying to the counter, which counts down; at zero Bloom opens the bud, in a loop.
+                    RoundIntroBud look = IntroBud(area);
+                    int gone = RoundIntroBud.Gone(since);
+                    float open = RoundIntroBud.OpenSince(since);
+                    IntroCubes(p, look.Board, cell => Gone(look.Counted, cell, gone) || (open < 0f && look.Look.Covers(cell)));
+                    p.PushClip(area);
+                    if (open < 0f)
+                    {
+                        s_introBudShown = -1;
+                        look.Sparks(since, IntroBudSparks);
+                        Kit.BudClosed(p, look.Look, RoundIntroBud.Count - gone, RoundIntroBud.SinceCount(since), since, IntroBudSparks);
+                        Kit.WarmBudOpening(p, look.Look);
+                    }
+                    else
+                    {
+                        Kit.BudOpening(p, look.Look, open, since, ref s_introBudShown);
+                    }
+
+                    p.PopClip();
                     break;
                 }
 

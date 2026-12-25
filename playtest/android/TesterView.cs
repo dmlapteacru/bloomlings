@@ -1337,6 +1337,32 @@ namespace Bloomlings.Playtest
                 Text(canvas, a.ShutterLeft(i).ToString(System.Globalization.CultureInfo.InvariantCulture), tagBox.CenterX(), tagBox.CenterY(), tag * 0.55f, Color.White);
             }
 
+            // Bloom's closed buds (17 §8, FR-072): a closed one is a leaf-green patch over its cells with a pink bud's disc and the
+            // work of any material still to do on it.
+            for (int i = 0; i < level.Buds.Count; i++)
+            {
+                if (!a.BudClosed(i))
+                {
+                    continue;
+                }
+
+                int x0 = int.MaxValue, x1 = int.MinValue, y0 = int.MaxValue, y1 = int.MinValue;
+                foreach (int c in level.Buds[i].Cells)
+                {
+                    x0 = Math.Min(x0, c % w);
+                    x1 = Math.Max(x1, c % w);
+                    y0 = Math.Min(y0, c / w);
+                    y1 = Math.Max(y1, c / w);
+                }
+
+                var patch = new RectF(ox + (x0 * cell), oy + ((h - 1 - y1) * cell), ox + ((x1 + 1) * cell), oy + ((h - y0) * cell));
+                Fill(canvas, patch, Color.ParseColor("#5FA84E"), cell * 0.35f);
+                float disc = Math.Min(patch.Width(), patch.Height()) * 0.6f;
+                var discBox = new RectF(patch.CenterX() - (disc / 2f), patch.CenterY() - (disc / 2f), patch.CenterX() + (disc / 2f), patch.CenterY() + (disc / 2f));
+                Fill(canvas, discBox, Color.ParseColor("#F07CB4"), disc / 2f);
+                Text(canvas, a.BudLeft(i).ToString(System.Globalization.CultureInfo.InvariantCulture), discBox.CenterX(), discBox.CenterY(), disc * 0.45f, Color.White);
+            }
+
             // The water channel (17 §8, FR-069): both routes dotted until one exit is chosen, then its route as water; the spring
             // and the exits as rings, a choosable exit yellow and taking the tap.
             if (level.Channel != null)

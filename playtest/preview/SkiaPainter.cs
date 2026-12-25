@@ -1126,6 +1126,36 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>Called with each picture's name as it is first decoded (<c>--chest-ahead</c>: what a phone would wait for).</summary>
         public static Action<string>? OnSprite { get; set; }
 
+        /// <summary>
+        /// A sprite's pixels as the painter draws them (premultiplied RGBA), for a look the kit's raster draws
+        /// (<see cref="BudRasterOverlay"/>: Bloom's stock frame), or null when it is not there.
+        /// </summary>
+        public static RgbaImage? SpriteImage(string name)
+        {
+            SKImage? image = LoadSprite(name);
+            if (image == null)
+            {
+                return null;
+            }
+
+            var info = new SKImageInfo(image.Width, image.Height, SKColorType.Rgba8888, SKAlphaType.Premul);
+            var pixels = new byte[image.Width * image.Height * 4];
+            var handle = System.Runtime.InteropServices.GCHandle.Alloc(pixels, System.Runtime.InteropServices.GCHandleType.Pinned);
+            try
+            {
+                if (!image.ReadPixels(info, handle.AddrOfPinnedObject(), image.Width * 4, 0, 0))
+                {
+                    return null;
+                }
+            }
+            finally
+            {
+                handle.Free();
+            }
+
+            return new RgbaImage(image.Width, image.Height, pixels, true);
+        }
+
         private static SKImage? LoadSprite(string name)
         {
             if (IsHeroFrame(name))
