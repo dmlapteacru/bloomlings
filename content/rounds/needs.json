@@ -1,4 +1,61 @@
 {
- "updated": "2026-12-22",
- "needs": []
+ "updated": "2026-12-25",
+ "needs": [
+  {
+   "level": 267,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "recipe": "links+cells"
+  },
+  {
+   "level": 272,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "recipe": "latch+links+cells"
+  }
+ ]
 }

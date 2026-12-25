@@ -1,0 +1,33 @@
+{
+ "picture": "P1212",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|latch+links+cells||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": 0.77,
+    "attempts": 1,
+    "quick": 4,
+    "evaluated": 1,
+    "seconds": 8
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|latch+links+cells|regular": {
+   "t": 0.77,
+   "cols": 4,
+   "offset": 3.12,
+   "quick": 0.625,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P1212-Nlatch+links+cells-g1224-0"
+ ]
+}

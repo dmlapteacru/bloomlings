@@ -1,7 +1,7 @@
 {
  "code": "P0083",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0297",
  "version": 1,
  "title": "Футбольный мяч",
  "theme": "batch-0061",

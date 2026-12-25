@@ -1,0 +1,37 @@
+{
+ "picture": "P0284",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|latch+links+hidden||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": 0.94,
+    "attempts": 4,
+    "quick": 9,
+    "evaluated": 1,
+    "seconds": 14
+   },
+   "tried": 4,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 3,
+    "связки ловушками: очередь сама остаётся выше зоны": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|latch+links+hidden|regular": {
+   "trap": true,
+   "t": 0.94,
+   "cols": 4,
+   "offset": 3.28,
+   "quick": 0.55,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P0284-Nlatch+links+hidden-g1224-3"
+ ]
+}

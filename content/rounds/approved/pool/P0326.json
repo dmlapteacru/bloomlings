@@ -1,7 +1,7 @@
 {
  "code": "P0326",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0268",
  "version": 2,
  "title": "Мягкий дорожный конус",
  "theme": "Обмен свойствами предметов",

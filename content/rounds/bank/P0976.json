@@ -1,0 +1,37 @@
+{
+ "picture": "P0976",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+cells||tune|after-hard|2026-12-24",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.85,
+    "attempts": 2,
+    "quick": 6,
+    "evaluated": 2,
+    "seconds": 16
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "evaluate: не тот класс по быстрой оценке": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links+cells|after-hard": {
+   "trap": true,
+   "t": 0.85,
+   "cols": 5,
+   "offset": -0.99,
+   "quick": 0.9,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P0976-Nlinks+cells-g1224-a-1"
+ ]
+}

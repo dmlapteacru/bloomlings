@@ -1,7 +1,7 @@
 {
  "code": "P0045",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0292",
  "version": 2,
  "title": "Печенье с шоколадом",
  "theme": "batch-0011",

@@ -1,5 +1,36 @@
 {
  "picture": "P0208",
  "candidates": [],
- "rejected": []
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links||tune|after-hard|2026-12-24",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.16,
+    "attempts": 3,
+    "quick": 9,
+    "evaluated": 2,
+    "seconds": 15
+   },
+   "tried": 3,
+   "found": 1,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 1,
+    "быстрая оценка вне зоны после поправок": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links|after-hard": {
+   "t": 0.16,
+   "cols": 4,
+   "offset": 2.32,
+   "quick": 0.875,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P0208-Nlinks-g1224-2"
+ ]
 }

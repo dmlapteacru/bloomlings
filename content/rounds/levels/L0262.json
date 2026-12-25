@@ -1,0 +1,533 @@
+{
+ "level": 262,
+ "cls": "Normal",
+ "intro": null,
+ "gen": "2026-12-24",
+ "picture": "P1138",
+ "candidate": "P1138-Nlinks+bud-g1224-a-1",
+ "recipe": "links+bud",
+ "N": 832,
+ "W": 832,
+ "colours": 9,
+ "P": 24,
+ "columns": 4,
+ "linked": 6,
+ "hidden": 0,
+ "random": {
+  "runs": 400,
+  "wins": 237,
+  "share": 0.593,
+  "wilson95": [
+   0.544,
+   0.64
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 23
+   },
+   {
+    "type": "tap",
+    "pod": 14
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 18
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 20
+   },
+   {
+    "type": "tap",
+    "pod": 19
+   },
+   {
+    "type": "tap",
+    "pod": 21
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   }
+  ],
+  "forks": 2,
+  "singleSafe": 1,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 126
+  }
+ },
+ "fairness": {
+  "fair": true,
+  "checked": 0
+ },
+ "strategies": {
+  "left-to-right|left": false,
+  "left-to-right|right": false,
+  "right-to-left|left": true,
+  "right-to-left|right": true,
+  "top-down|left": true,
+  "top-down|right": true,
+  "bottom-up|left": false,
+  "bottom-up|right": false,
+  "diagonal|left": true,
+  "diagonal|right": true,
+  "small-first|left": false,
+  "small-first|right": false,
+  "most-now|left": false,
+  "most-now|right": false,
+  "fast-release|left": false,
+  "fast-release|right": false
+ },
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 1.51,
+    "minFree": 0,
+    "fullShare": 0.22,
+    "maxWaiting": 4
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 2.5,
+    "minFree": 0,
+    "fullShare": 0.06,
+    "maxWaiting": 4
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 2.41,
+    "minFree": 1,
+    "fullShare": 0,
+    "maxWaiting": 3
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 3.5,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.39,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   }
+  ],
+  "launchesAfter80": 3,
+  "lastLaunchAtW": 95,
+  "seconds": 461.6
+ },
+ "dosePos": 0.8,
+ "checks": {
+  "forced": 0.17,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.37,
+   "tight": 0.9
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 120,
+   "share": 0.6,
+   "wilson95": [
+    0.531,
+    0.665
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 3,
+   "traps": 3,
+   "top": 1
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 170,
+     "cells": 36,
+     "held": {
+      "material": "J",
+      "under": 21,
+      "share": 0.5
+     },
+     "atW": 0.204,
+     "command": 7,
+     "front": 10
+    }
+   ],
+   "lastOpenAtW": 0.204,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (170): под ним 50 % материала J (21 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "G",
+     "cells": 5,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 23,
+       "count": 5,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 5,
+   "pressure": {
+    "with": 1.37,
+    "without": 0.68
+   }
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 262,
+  "title": "Богомол в молитвенной позе",
+  "subject": "P1138",
+  "w": 39,
+  "h": 39,
+  "rowsBottomFirst": [
+   "###################.###################",
+   "#.....................................#",
+   "#.........MMMMMM.......MMMMMM.........#",
+   "#........MGGGGGGMDDDD.MGGGGGGM.DDDDD..#",
+   "#........MLLGGGGMMMMMDMLLGGGGMDMMMMMD.#",
+   "#.........MLGGGMDMMMMD.MLGGGM.DMMMMD..#",
+   "#..........MLGGMDMMMD...MLGGM.DMMMD...#",
+   "#..........MLGGMMMMGGGGGMMLGMMMMMD....#",
+   "#..........MGGMMMDMMLLGMMMGGMGGGMM....#",
+   "#....MM....MMMMMDMMLLLMGGMLLGLGGGGM...#",
+   "#...MGGM...MMDMDGDMLLMGGGGMLLGLLGGGM..#",
+   "#..MGGGGM..MDGDGGDMMMGGGGGMLLGLLLGGM..#",
+   "#..MLGGGGM.DGGDLGGDMGGGGGLMDDDDDDDDM..#",
+   "#..MLLGGGGDLGGDLGGGDGFGGLLMMMMMMMMDDD.#",
+   "#..MLLGGGGDLLGDLLGGDGFGLLMMMGMMMMMMDD.#",
+   "#...MLLGGGDLLGDLLGGDGGGLLMMMMGGGGGMMD.#",
+   "#....MLLGGDLLGDLLGGDGGLLMGMMMMMMMMMMD.#",
+   "#.....MLLGDLLGDLLGGDGLLMMMGGGGGGGGMD..#",
+   "#.....MLLGDLLGMMLGGDGLLMMMMMMMMMMMMD..#",
+   "#......MLLDLLMMMMLGDLLMDDMMMMMMMMDD...#",
+   "#.......MMMMMMGGMMMMMM...DDDDDDDD.....#",
+   "#...........MGDDGM....................#",
+   "#....DDDD..MGDGGDGM..DDDD.............#",
+   "#..DDZZZZDDGGGGGGGGDDZZZZDD...........#",
+   "#..DCCCZZZDGGGFFFGGDCCCCZZD...........#",
+   "#.DCCCJJJZZDGGGGGGDCCJJJCZZD..........#",
+   "#.DCCJJJWJZDGLLGGGDCJJJWJCZD..........#",
+   "#.DCCJJJJJZDLLLLGGDCJJJJJCZD..........#",
+   "#.DCCJWWJJCDLLLLGGDCJWWJJCCD..........#",
+   "#.DCCJWWJJCDLLLLLGDCJWWJJCCD..........#",
+   "#..DCCJJJCDGLLLLLGGDCJJJCCD...........#",
+   "#..DDCCCCDDGLLLLLGGDDCCCCDD...........#",
+   "#....DDDDMGGMMMMMMGGMDDDD.............#",
+   "#.......MGGGM....MGGGM................#",
+   "#....MMMGGGM......MGGGMMM.............#",
+   "#...MGGGGGM........MGGGGGM............#",
+   "#....MMMMM..........MMMMM.............#",
+   "#.....................................#",
+   "#######################################"
+  ],
+  "entries": [
+   19
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "M",
+    "count": 47
+   },
+   {
+    "color": "M",
+    "count": 46
+   },
+   {
+    "color": "M",
+    "count": 46
+   },
+   {
+    "color": "M",
+    "count": 46
+   },
+   {
+    "color": "M",
+    "count": 46
+   },
+   {
+    "color": "G",
+    "count": 45
+   },
+   {
+    "color": "G",
+    "count": 45
+   },
+   {
+    "color": "G",
+    "count": 45,
+    "group": "B"
+   },
+   {
+    "color": "G",
+    "count": 44,
+    "group": "C"
+   },
+   {
+    "color": "G",
+    "count": 44
+   },
+   {
+    "color": "D",
+    "count": 48
+   },
+   {
+    "color": "D",
+    "count": 48
+   },
+   {
+    "color": "D",
+    "count": 48
+   },
+   {
+    "color": "C",
+    "count": 24
+   },
+   {
+    "color": "C",
+    "count": 23
+   },
+   {
+    "color": "L",
+    "count": 37,
+    "group": "C"
+   },
+   {
+    "color": "L",
+    "count": 36,
+    "group": "B"
+   },
+   {
+    "color": "L",
+    "count": 36
+   },
+   {
+    "color": "J",
+    "count": 21,
+    "group": "A"
+   },
+   {
+    "color": "J",
+    "count": 21
+   },
+   {
+    "color": "W",
+    "count": 10
+   },
+   {
+    "color": "Z",
+    "count": 11
+   },
+   {
+    "color": "Z",
+    "count": 10,
+    "group": "A"
+   },
+   {
+    "color": "F",
+    "count": 5
+   }
+  ],
+  "tray": [
+   [
+    2,
+    23,
+    14,
+    5,
+    7,
+    20
+   ],
+   [
+    18,
+    13,
+    1,
+    6,
+    16,
+    19
+   ],
+   [
+    22,
+    12,
+    15,
+    4,
+    17,
+    11
+   ],
+   [
+    10,
+    21,
+    8,
+    3,
+    0,
+    9
+   ]
+  ],
+  "recipe": "links+bud",
+  "recolor": [
+   [
+    12,
+    12,
+    "F"
+   ],
+   [
+    13,
+    12,
+    "F"
+   ],
+   [
+    14,
+    12,
+    "F"
+   ],
+   [
+    19,
+    22,
+    "F"
+   ],
+   [
+    19,
+    23,
+    "F"
+   ]
+  ],
+  "buds": [
+   {
+    "cells": [
+     980,
+     981,
+     982,
+     983,
+     984,
+     985,
+     1019,
+     1020,
+     1021,
+     1022,
+     1023,
+     1024,
+     1058,
+     1059,
+     1060,
+     1061,
+     1062,
+     1063,
+     1097,
+     1098,
+     1099,
+     1100,
+     1101,
+     1102,
+     1136,
+     1137,
+     1138,
+     1139,
+     1140,
+     1141,
+     1175,
+     1176,
+     1177,
+     1178,
+     1179,
+     1180
+    ],
+    "count": 170
+   }
+  ],
+  "difficulty": "Normal"
+ }
+}

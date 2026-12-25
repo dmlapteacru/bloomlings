@@ -1,7 +1,7 @@
 {
  "code": "P1133",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0278",
  "version": 2,
  "title": "Улыбчивый сурикат",
  "theme": "100 простых читаемых картинок — 2026-11-02",

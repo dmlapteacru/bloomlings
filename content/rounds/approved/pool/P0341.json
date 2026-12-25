@@ -1,7 +1,7 @@
 {
  "code": "P0341",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0257",
  "version": 2,
  "title": "Заводная дискета",
  "theme": "Ретрофутуризм",

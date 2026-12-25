@@ -1,0 +1,31 @@
+{
+ "picture": "P1138",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+bud||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 2,
+    "quick": 10,
+    "evaluated": 1,
+    "seconds": 44
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links+bud|regular": {
+   "offset": 0.14
+  }
+ },
+ "placed": [
+  "P1138-Nlinks+bud-g1224-a-1"
+ ]
+}

@@ -71,6 +71,32 @@
    "reasons": {
     "не тот класс по быстрой оценке": 64
    }
+  },
+  {
+   "combo": "Normal|links+shutters||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": 0.85,
+    "attempts": 1,
+    "quick": 4,
+    "evaluated": 1,
+    "seconds": 18
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
+ ],
+ "tune": {
+  "Normal|links+shutters|regular": {
+   "t": 0.85,
+   "cols": 3,
+   "offset": 0.32,
+   "quick": 0.6,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P0045-Nlinks+shutters-g1224-0"
  ]
 }

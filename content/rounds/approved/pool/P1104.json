@@ -1,7 +1,7 @@
 {
  "code": "P1104",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0269",
  "version": 1,
  "title": "Разрезанный инжир с листом",
  "theme": "100 простых читаемых картинок — 2026-11-02",

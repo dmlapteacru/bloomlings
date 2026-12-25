@@ -1,0 +1,33 @@
+{
+ "picture": "P1111",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+cells||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 2,
+    "quick": 7,
+    "evaluated": 1,
+    "seconds": 26
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "быстрая оценка вне зоны после поправок": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links+cells|regular": {
+   "trap": true,
+   "offset": 1.24
+  }
+ },
+ "placed": [
+  "P1111-Nlinks+cells-g1224-a-1"
+ ]
+}

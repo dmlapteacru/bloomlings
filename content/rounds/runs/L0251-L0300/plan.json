@@ -2348,18 +2348,19 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P0327",
-   "title": "Журавлик из ночного неба",
-   "N": 763,
+   "picture": "P0096",
+   "title": "Старый телефон",
+   "N": 773,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Уютная мистика",
+   "pack": "batch-0061",
    "hidden": 2,
    "P": 24,
    "wantLoss": true,
-   "swappedFrom": "P0048",
-   "swaps": 1,
+   "swappedFrom": "P0327",
+   "swaps": 2,
    "tried": [
-    "P0048"
+    "P0048",
+    "P0327"
    ]
   },
   {
@@ -2429,18 +2430,19 @@
    "intro": null,
    "recipe": "latch+links+cells",
    "slot": "regular",
-   "picture": "P0028",
-   "title": "Динозаврик из яйца",
-   "N": 750,
+   "picture": "P0327",
+   "title": "Журавлик из ночного неба",
+   "N": 763,
    "band": "700–900",
-   "pack": "batch-0011",
-   "hidden": 0,
+   "pack": "packs-0268-0467 · Уютная мистика",
+   "hidden": 2,
    "P": 24,
    "wantLoss": true,
-   "swappedFrom": "P0096",
-   "swaps": 1,
+   "swappedFrom": "P0028",
+   "swaps": 2,
    "tried": [
-    "P0096"
+    "P0096",
+    "P0028"
    ]
   },
   {
@@ -2463,14 +2465,19 @@
    "intro": null,
    "recipe": "bud+canal",
    "slot": "regular",
-   "picture": "P0957",
-   "title": "Пуговица превращается в садовую карусель",
-   "N": 1212,
+   "picture": "P0904",
+   "title": "Репка-король",
+   "N": 1206,
    "band": "1200–1500",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 8,
+   "hidden": 7,
    "P": 30,
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0957",
+   "swaps": 1,
+   "tried": [
+    "P0957"
+   ]
   },
   {
    "level": 275,
@@ -2549,13 +2556,18 @@
    "intro": null,
    "recipe": "links+latch+hidden",
    "slot": "Super Hard",
-   "picture": "P0093",
-   "title": "Рыцарский щит",
-   "N": 856,
+   "picture": "P1211",
+   "title": "Хомяк-супергерой",
+   "N": 1190,
    "band": "800–1200",
-   "pack": "batch-0061",
+   "pack": "heroes-2026-12-25",
    "hidden": 8,
-   "P": 25
+   "P": 30,
+   "swappedFrom": "P0093",
+   "swaps": 1,
+   "tried": [
+    "P0093"
+   ]
   },
   {
    "level": 281,
@@ -2591,14 +2603,19 @@
    "intro": null,
    "recipe": "links+canal",
    "slot": "regular",
-   "picture": "P0010",
-   "title": "Дракончик на книге",
-   "N": 1195,
+   "picture": "P0901",
+   "title": "Мастерская шариковых лабиринтов",
+   "N": 1117,
    "band": "800–1200",
-   "pack": "owner-0010",
-   "hidden": 5,
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 8,
    "P": 30,
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0010",
+   "swaps": 1,
+   "tried": [
+    "P0010"
+   ]
   },
   {
    "level": 284,
@@ -2720,14 +2737,20 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0984",
-   "title": "Жёлтый патиссон-подушка",
-   "N": 961,
+   "picture": "P0872",
+   "title": "Шахта внутри репы",
+   "N": 1163,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
-   "P": 25,
-   "wantLoss": true
+   "hidden": 5,
+   "P": 30,
+   "wantLoss": true,
+   "swappedFrom": "P0891",
+   "swaps": 2,
+   "tried": [
+    "P0984",
+    "P0891"
+   ]
   },
   {
    "level": 294,
@@ -2806,14 +2829,19 @@
    "intro": null,
    "recipe": "latch+links+hidden",
    "slot": "regular",
-   "picture": "P0062",
-   "title": "Букет тюльпанов в вазе",
-   "N": 772,
+   "picture": "P0048",
+   "title": "Чемодан-путешественник",
+   "N": 784,
    "band": "700–900",
-   "pack": "batch-0061",
-   "hidden": 0,
+   "pack": "batch-0011",
+   "hidden": 3,
    "P": 24,
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0062",
+   "swaps": 1,
+   "tried": [
+    "P0062"
+   ]
   },
   {
    "level": 300,

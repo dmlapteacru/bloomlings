@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 21 | 9 | 30 |
 | Typography | 3 | 0 | 3 |
 | Audio | 13 | 3 | 16 |
-| **All** | **360** | **410** | **770** |
+| **All** | **361** | **410** | **771** |
 
 ## Brand
 

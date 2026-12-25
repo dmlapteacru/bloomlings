@@ -1,7 +1,7 @@
 {
  "code": "P0100",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0259",
  "version": 1,
  "title": "Шахматный конь",
  "theme": "batch-0061",

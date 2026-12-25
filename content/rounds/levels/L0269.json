@@ -1,0 +1,377 @@
+{
+ "level": 269,
+ "cls": "Normal",
+ "intro": null,
+ "breather": true,
+ "gen": "2026-12-24",
+ "picture": "P1104",
+ "candidate": "P1104-Ncells-g1224-br-0",
+ "recipe": "cells",
+ "N": 511,
+ "W": 511,
+ "colours": 6,
+ "P": 18,
+ "columns": 3,
+ "linked": 0,
+ "hidden": 0,
+ "cells": 40,
+ "random": {
+  "runs": 100,
+  "wins": 82,
+  "share": 0.82,
+  "wilson95": [
+   0.733,
+   0.883
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 14
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 15
+   }
+  ],
+  "forks": 0,
+  "singleSafe": 0,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 51.6
+  }
+ },
+ "fairness": {
+  "checked": 12,
+  "unfair": 0,
+  "unknown": 0,
+  "fair": true,
+  "note": "перестановки материалов двух скрытых клеток разного цвета"
+ },
+ "strategies": {},
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 2.42,
+    "minFree": 1,
+    "fullShare": 0,
+    "maxWaiting": 3
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 1.84,
+    "minFree": 1,
+    "fullShare": 0,
+    "maxWaiting": 3
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 4.35,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 4.39,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.26,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   }
+  ],
+  "launchesAfter80": 2,
+  "lastLaunchAtW": 94,
+  "seconds": 242.2
+ },
+ "dosePos": null,
+ "checks": {
+  "breather": true,
+  "forced": 0.09,
+  "opening": null,
+  "hold": null,
+  "greedyLoses": null,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.86,
+   "tight": 0.83
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 269,
+  "title": "Разрезанный инжир с листом",
+  "subject": "P1104",
+  "w": 30,
+  "h": 30,
+  "rowsBottomFirst": [
+   "###############.##############",
+   "#............................#",
+   "#..........VVVVV.............#",
+   "#.......VVVVVVVVVVVVV........#",
+   "#.....VVVVVVVVVVVVVVVVV......#",
+   "#....VVVVVVVVCCCCCCCCCVV.....#",
+   "#...VVVVVVVCCCCCCCCCCCCVV....#",
+   "#..VVVVVVVCCCRRRRRRRRRCCV....#",
+   "#..VVVVVVCCCRRRRRRRRRRRCVV...#",
+   "#..VVVVVVCCRRRRRRRRRRRRCCV...#",
+   "#.VVVVVVCCRRRYYRRRRYYRRCCV...#",
+   "#.VVVVVVCCRRRYYYRRYYYRRCCV...#",
+   "#.VVVVVVCCRRRRYRRRYRRRRCC....#",
+   "#.VVVVVVCRRRRRRRRRRRRRRCC....#",
+   "#.VVVVVVCRRRYYYRRYYRRRCCMM...#",
+   "#.VVVVVVCRRRYYRRRYYRRRCMMMM..#",
+   "#.VVVVVVCRRRRRRRRRRRRCCMMMM..#",
+   "#..VVVVVCCRRRRYYRRRRCCGGGGMM.#",
+   "#...VVVVCCRRRRYYRRRCCGGGGGGM.#",
+   "#...VVVVVCCRRRRRRRCCGGGGGGGM.#",
+   "#....VVVVCCRRRRRRCCCGGGGGGGM.#",
+   "#.....VVVVCCRRRCCVVGGGGGGGGM.#",
+   "#......VVVCCCCCCVVGGGGGGGGG..#",
+   "#.......VVVCCCVVGGGGGGGGGM...#",
+   "#........VVCCVV.GGGGGGGGGM...#",
+   "#.........VCCV...GGGGGGGGM...#",
+   "#.........VCC......GGGGGGM...#",
+   "#.........VV..........MMM....#",
+   "#............................#",
+   "##############################"
+  ],
+  "entries": [
+   15
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "V",
+    "count": 41
+   },
+   {
+    "color": "V",
+    "count": 41
+   },
+   {
+    "color": "V",
+    "count": 41
+   },
+   {
+    "color": "V",
+    "count": 41
+   },
+   {
+    "color": "M",
+    "count": 12
+   },
+   {
+    "color": "M",
+    "count": 11
+   },
+   {
+    "color": "C",
+    "count": 31
+   },
+   {
+    "color": "C",
+    "count": 31
+   },
+   {
+    "color": "C",
+    "count": 31
+   },
+   {
+    "color": "G",
+    "count": 25
+   },
+   {
+    "color": "G",
+    "count": 24
+   },
+   {
+    "color": "G",
+    "count": 24
+   },
+   {
+    "color": "R",
+    "count": 34
+   },
+   {
+    "color": "R",
+    "count": 33
+   },
+   {
+    "color": "R",
+    "count": 33
+   },
+   {
+    "color": "R",
+    "count": 33
+   },
+   {
+    "color": "Y",
+    "count": 13
+   },
+   {
+    "color": "Y",
+    "count": 12
+   }
+  ],
+  "tray": [
+   [
+    14,
+    13,
+    11,
+    5,
+    2,
+    9
+   ],
+   [
+    17,
+    8,
+    3,
+    10,
+    6,
+    0
+   ],
+   [
+    4,
+    16,
+    12,
+    7,
+    1,
+    15
+   ]
+  ],
+  "recipe": "cells",
+  "hiddenCells": [
+   188,
+   189,
+   190,
+   191,
+   192,
+   218,
+   219,
+   220,
+   221,
+   222,
+   248,
+   249,
+   250,
+   251,
+   252,
+   278,
+   279,
+   280,
+   281,
+   282,
+   309,
+   310,
+   311,
+   312,
+   339,
+   340,
+   341,
+   342,
+   369,
+   370,
+   371,
+   372,
+   399,
+   400,
+   401,
+   402,
+   429,
+   430,
+   431,
+   432
+  ],
+  "difficulty": "Normal"
+ }
+}

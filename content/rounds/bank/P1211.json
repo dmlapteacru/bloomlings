@@ -1,0 +1,43 @@
+{
+ "picture": "P1211",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+latch+hidden||tune|2026-12-24",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.36,
+    "attempts": 23,
+    "quick": 51,
+    "evaluated": 15,
+    "seconds": 498
+   },
+   "tried": 23,
+   "found": 1,
+   "reasons": {
+    "связки: доза снижена до минимума (вынужденные решения)": 8,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 7,
+    "evaluate: ниже 5 %": 6,
+    "evaluate: нет решения": 3,
+    "evaluate: спокойная игра: Super Hard выигрывается в 34 % (не больше 25 %, §5)": 1,
+    "evaluate: дебют + цвета: больше 35 % после трёх запусков (§5)": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 36 % (не больше 25 %, §5)": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 2,
+    "не хватило подов для скрытых": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+latch+hidden|Super Hard": {
+   "t": 0.36,
+   "cols": 5,
+   "offset": 2.31,
+   "quick": 0.125,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P1211-Slinks+latch+hidden-g1224-a-22"
+ ]
+}

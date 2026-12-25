@@ -1,7 +1,7 @@
 {
  "code": "P0405",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0260",
  "version": 2,
  "title": "Компас показывает на мороженое",
  "theme": "Путешествия и походы",
