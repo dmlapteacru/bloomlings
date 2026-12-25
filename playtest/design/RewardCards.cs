@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Bloomlings.Client.Meta.Profile;
 using Bloomlings.Client.Services.Save;
 using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
@@ -226,6 +227,24 @@ namespace Bloomlings.Playtest.Design
                 }
             }
         }
+
+        /// <summary>A profile frame as a reward: the owner's picture of it, its middle open.</summary>
+        internal static Item FrameReward(string id)
+        {
+            const string kind = "frame.";
+            string? picture = ProfileFrameMotion.Of(id.StartsWith(kind, StringComparison.Ordinal) ? id.Substring(kind.Length) : id)?.Picture;
+            string? name = picture == null ? null : PainterBase.DecorPrefix + picture;
+            return new Item((p, box) =>
+            {
+                if (name != null)
+                {
+                    Kit.OwnerPicture(p, name, box);
+                }
+            }, string.Empty, 0f, 1f);
+        }
+
+        /// <summary>A profile avatar as a reward: its picture in its ring.</summary>
+        internal static Item AvatarReward(AvatarItem avatar) => new Item((p, box) => Kit.AvatarPicture(p, box.Scale(0.9f, 0.9f), avatar, ring: true), string.Empty, 0.05f, 0.95f);
 
         /// <summary>Where a picture trimmed to its figure shows in a square box it is fitted into: its top and bottom as shares of the box.</summary>
         private static (float Head, float Foot) Seen(IPainter p, string picture)

@@ -41,7 +41,7 @@ namespace Bloomlings.Playtest
         public static RoundContentSet LoadRounds() => RoundContentSet.Read(path => PlaytestFiles.ReadBytes(RoundPrefix + path));
 
         /// <summary>
-        /// Where a build carries Home's event packs (the owner, 2026-12-09 / 2026-12-10; playtest/Catalog.props):
+        /// Where a build carries the event series (the owner, 2026-12-09 / 2026-12-10; playtest/Catalog.props):
         /// <c>events/events.json</c>, each pack's <c>events/&lt;id&gt;/published/</c> and <c>palette.json</c>, read by the full
         /// playtest's DesignView (Design.EventPack.Read).
         /// </summary>
@@ -49,16 +49,6 @@ namespace Bloomlings.Playtest
 
         /// <summary>A file under <see cref="EventPrefix"/>, or null when the build does not carry it.</summary>
         public static byte[]? ReadEventFile(string path) => PlaytestFiles.Has(EventPrefix + path) ? PlaytestFiles.ReadBytes(EventPrefix + path) : null;
-
-        /// <summary>
-        /// Where a build carries Heart Week's season set (the owner's word of 2026-12-15; playtest/Catalog.props): its published
-        /// round set under <c>season/published/</c> and its pictures' colours in <c>season/palette.json</c>, read by the full
-        /// playtest's DesignView (Design.EventPack.ReadSet).
-        /// </summary>
-        public const string SeasonPrefix = "season/";
-
-        /// <summary>A file under <see cref="SeasonPrefix"/>, or null when the build does not carry it.</summary>
-        public static byte[]? ReadSeasonFile(string path) => PlaytestFiles.Has(SeasonPrefix + path) ? PlaytestFiles.ReadBytes(SeasonPrefix + path) : null;
 
         /// <summary>
         /// The legacy levels (curated L1–10 plus <c>content/catalog/levels</c>) and picture library, as the preview embeds

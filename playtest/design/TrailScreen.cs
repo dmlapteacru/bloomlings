@@ -1,0 +1,356 @@
+using System;
+using System.Collections.Generic;
+using Bloomlings.Client.UI.Design;
+using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
+using T = Bloomlings.Client.UI.Design.DesignTokens.Type;
+
+namespace Bloomlings.Playtest.Design
+{
+    /// <summary>
+    /// A trail event's map page (<see cref="TrailLook"/>, <see cref="TrailEvent"/>; the owner's word and pictures of 2026-12-15 on Heart
+    /// Week, after Squeeze Pop's Rail Rush map): the event's map across the screen's width, scrolled with a finger, what moves over it, a
+    /// stop on each landing (a tap shows what it holds); over it the header (the info button opening its explainer, the logo, the time
+    /// left, the close), the checkpoint bar (the wins toward the next stop on its plaque, the grand one at its end) and the test button; on
+    /// the page's bottom the Level button with the next level's number. A grand stop that waits comes forward over it all.
+    /// </summary>
+    public static class TrailScreen
+    {
+        /// <summary>The top tile's rows (its own pixels) stretched up as the sky above the map's top.</summary>
+        private const float SkyRows = 3f;
+
+        /// <summary>The page's regions on this screen.</summary>
+        public static TrailRegions Regions(IPainter p, TrailEvent e) =>
+            TrailLook.Page(e.Map, new Box(0f, 0f, p.Width, p.Height), ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
+
+        /// <summary>The open event's page (<see cref="DesignApp.Trail"/>).</summary>
+        public static void Draw(IPainter p, DesignApp app)
+        {
+            TrailSession? s = app.Trail;
+            if (s == null)
+            {
+                return;
+            }
+
+            TrailRegions r = Regions(p, s.Event);
+            s.Tick(r, app.Now);
+            s.Event.Tick(app, s, app.Now);
+            Paint(p, app, r, s, app.Now, !app.DrawingCovered);
+        }
+
+        private static void Paint(IPainter p, DesignApp app, TrailRegions r, TrailSession s, float now, bool live)
+        {
+            TrailEvent e = s.Event;
+            p.Mark(e.Slots.Page);
+            p.Hit(r.Screen, s.CloseTip);
+            float clock = now - s.OpenedAt;
+            TrailCamera camera = e.Camera(r, s, now);
+            bool closer = camera.Zoom != 1f;
+            if (closer)
+            {
+                p.PushTransform(0f, 0f, camera.Zoom, camera.X, camera.Y);
+            }
+
+            Map(p, r, s, now);
+            e.DrawTrail(p, r, s, now);
+            e.DrawBehind(p, r, s, clock);
+            Stops(p, r, s, now, clock, live);
+            e.DrawAbove(p, r, s, now);
+            if (closer)
+            {
+                p.PopTransform();
+            }
+
+            if (live)
+            {
+                p.VerticalScroll(r.Screen, dy => s.Scroll(r, dy));
+            }
+
+            Header(p, app, r, s, now, live);
+            e.DrawLevel(p, app, r, s, live);
+            Kit.SecondaryButton(p, r.Test, e.T(s.Game.Done ? "reset" : "test"), live ? () => Test(app, s) : (Action?)null);
+            if (live)
+            {
+                e.DrawTip(p, r, s, now);
+            }
+        }
+
+        /// <summary>The prototype's test button: one more win, or the trail from its start once every level is won.</summary>
+        private static void Test(DesignApp app, TrailSession s)
+        {
+            if (s.Game.Done)
+            {
+                s.Restart(app.Now);
+            }
+            else
+            {
+                s.AddWin(app.Now);
+            }
+        }
+
+        /// <summary>
+        /// The event's map: the tiles in view, one under the other (a pixel's overlap, so no seam shows); above the map's top (the
+        /// view risen past it for the grand stop) the top tile's first rows stretched up, so its sky goes on; a plain sky while
+        /// they are missing.
+        /// </summary>
+        private static void Map(IPainter p, TrailRegions r, TrailSession s, float now)
+        {
+            TrailEvent e = s.Event;
+            p.Mark(e.Slots.Map);
+            p.FillRect(r.Screen, e.Sky);
+            Box first = TrailLook.TileBox(r, s.View, 0);
+            string top = e.TileNames[0];
+            if (first.Top > r.Screen.Top && p.HasSprite(top))
+            {
+                p.SpritePart(top, new Box(0f, 0f, r.Map.Width, SkyRows), new Box(first.Left, r.Screen.Top, first.Right, first.Top + 1f));
+            }
+
+            for (int i = 0; i < r.Map.Tiles.Count; i++)
+            {
+                Box tile = TrailLook.TileBox(r, s.View, i);
+                if (tile.Bottom < r.Screen.Top || tile.Top > r.Screen.Bottom)
+                {
+                    continue;
+                }
+
+                string name = e.TileNames[i];
+                if (p.HasSprite(name))
+                {
+                    p.Sprite(name, new Box(tile.Left, tile.Top, tile.Right, tile.Bottom + 1f));
+                }
+            }
+        }
+
+        /// <summary>A picture moving over the map at its pose, when it is on the screen and its picture is in the build.</summary>
+        public static void Pose(IPainter p, TrailRegions r, float view, TrailPose pose, string sprite, string slot)
+        {
+            if (pose.Alpha <= 0.01f || !p.HasSprite(sprite))
+            {
+                return;
+            }
+
+            float cx = TrailLook.ScreenX(r, pose.X), cy = TrailLook.ScreenY(r, view, pose.Y);
+            float w = pose.Width * r.Scale, h = pose.Height * r.Scale;
+            if (cy + h < r.Screen.Top || cy - h > r.Screen.Bottom)
+            {
+                return;
+            }
+
+            p.Mark(slot);
+            p.PushAlpha(pose.Alpha);
+            p.PushRotate(pose.Degrees, cx, cy);
+            p.Sprite(sprite, Box.FromCenter(cx, cy, w, h));
+            p.PopTransform();
+            p.PopAlpha();
+        }
+
+        /// <summary>
+        /// The stops on their landings: those reached (one reached by this win only once the bar's fill gets there), the next one, those
+        /// ahead; a tap opens a stop's tooltip.
+        /// </summary>
+        private static void Stops(IPainter p, TrailRegions r, TrailSession s, float now, float clock, bool live)
+        {
+            TrailEvent e = s.Event;
+            int last = r.Map.Last, before = s.Cut.Reached(s.WinsBefore), reached = s.ShownReached(now), next = Math.Min(last, reached);
+            float since = s.SinceReached(now);
+            Box area = TrailLook.MapArea(r);
+            for (int k = 0; k <= last; k++)
+            {
+                Box box = TrailLook.StopBox(r, s.View, k);
+                float reach = e.StopReach * box.Height;
+                if (box.Bottom + reach < r.Screen.Top || box.Top - reach > r.Screen.Bottom)
+                {
+                    continue;
+                }
+
+                bool there = k < reached;
+                TrailStopState state = there ? (k == last && s.Game.GrandWaiting ? TrailStopState.Waiting : TrailStopState.Reached)
+                    : k == next ? TrailStopState.Next : TrailStopState.Ahead;
+                Box touch = Kit.Touch(p, box);
+                bool taps = live && touch.Within(area);
+                float press = taps ? RewardTips.Press(p, touch, clock, s.Tip, now) : 1f;
+                e.DrawStop(p, r, s, new TrailStop(k, k == last, box, state, !there ? -1f : k >= before ? since : TrailStop.Settled, clock, press));
+                if (taps)
+                {
+                    p.Hit(touch, s.TapStops[k]);
+                }
+            }
+        }
+
+        /// <summary>
+        /// The header: the owner's blue info button at the top left (the page's explainer), the round close at the top right,
+        /// the logo between them, the time left on a pill at its foot, and the bar under them.
+        /// </summary>
+        private static void Header(IPainter p, DesignApp app, TrailRegions r, TrailSession s, float now, bool live)
+        {
+            TrailEvent e = s.Event;
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, live ? () => app.OpenExplainer(pp => e.Guide(pp, s)) : (Action?)null);
+            Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", live ? app.CardClose : null);
+            e.DrawLogo(p, r.Logo);
+            OfferCards.Timer(p, r.Timer, s.TimerText(app.LocalNow), prefix: false);
+            Bar(p, r, s, now);
+        }
+
+        /// <summary>
+        /// The bar (the owner's word: "the wins to the next chest, and at the bar's end the main chest"): the game's checkpoint
+        /// bar in the event's tint, the stops as its checkpoints (the last reached one first with its check, scrolling left as the next one
+        /// is reached), the grand one fixed at its end, the wins toward the next stop on its plaque ("2/5"). After a win the fill grows; a
+        /// stop it reaches pops, then the window scrolls.
+        /// </summary>
+        private static void Bar(IPainter p, TrailRegions r, TrailSession s, float now)
+        {
+            float since = s.SinceReached(now);
+            (int done, int need) = s.Cut.Toward(s.Fill(now) >= 1f ? s.Wins : s.WinsBefore);
+            var state = new ProgressBarState
+            {
+                Tint = s.Event.Tint,
+                Label = ProgressLabel.Plaque,
+                Text = s.CountText(done, need),
+                Track = s.Track,
+                Progress = s.ShownProgress(now),
+                SinceReached = since,
+            };
+            state.Offset = s.Track.Offset(state.Reached, since >= 0f ? since : 1000f);
+            ProgressBars.Draw(p, r.Bar, state, s.Event.BarKey, s.StopIcon);
+        }
+
+        /// <summary>
+        /// The Level button (the owner's word on Heart Week: "the Level 1 button and so on, the 1 in a heart; the button is red"): "Level"
+        /// and the next level's number in the event's shape, raised on the plate as every button; "Completed!" greyed once all are
+        /// won.
+        /// </summary>
+        public static void LevelButton(IPainter p, DesignApp app, TrailRegions r, TrailSession s, bool live)
+        {
+            TrailEvent e = s.Event;
+            p.Mark(e.Slots.Level);
+            if (s.Game.Done)
+            {
+                Kit.PrimaryButton(p, r.Level, e.T("done"), null, set: e.LevelSet);
+                return;
+            }
+
+            Box box = r.Level;
+            float depth = Kit.Press(p, box, live);
+            bool breathing = depth == 0f && live;
+            if (breathing)
+            {
+                p.PushTransform(0f, 0f, GardenLook.Breathe(p.Now), box.CenterX, box.CenterY);
+            }
+
+            Kit.Squash(p, box, depth);
+            ColorSet set = e.LevelSet;
+            Box f = Kit.RaisedButton(p, box, set, 0.5f, depth, gloss: true);
+            TextLook look = TextLook.OnGloss(set);
+            string label = e.T("level");
+            float tall = f.Height * 0.98f, wide = tall * e.NumberAspect;
+            float textW = p.MeasureText(label, T.Button);
+            float gap = f.Height * 0.16f;
+            float k = Math.Min(1f, (f.Width - (f.Height * 0.9f) - wide - gap) / Math.Max(1f, textW));
+            float start = f.CenterX - (((textW * k) + gap + wide) / 2f);
+            p.Text(label, start + (textW * k / 2f), f.CenterY, T.Button, C.TextOnColor, sizeScale: k, look: look);
+            e.DrawNumber(p, Box.FromCenter(start + (textW * k) + gap + (wide / 2f), f.CenterY + (f.Height * 0.02f), wide, tall), s.NumberOf(s.Cut.NextLevel(s.Wins)));
+            p.PopTransform();
+            if (breathing)
+            {
+                p.PopTransform();
+            }
+
+            if (live)
+            {
+                p.Hit(Kit.Touch(p, box), app.PlayTrail);
+            }
+        }
+
+        /// <summary>The tapped stop's tooltip in the game's own look (<see cref="RewardTips"/>): what it holds, over the stop or under it.</summary>
+        public static void Tip(IPainter p, TrailRegions r, TrailSession s, float now)
+        {
+            if (s.Tip.Shown < 0 && s.Tip.Gone < 0)
+            {
+                return;
+            }
+
+            RewardTips.Draw(p, s.Tip, now,
+                k => RewardTipLook.Rewards(TrailLook.StopBox(r, s.View, k), TrailLook.MapArea(r), p.U(1f), s.Event.Held(p, k).Count),
+                (k, t) => RewardTips.RewardsOn(p, s.Event.Held(p, k), t));
+        }
+
+        /// <summary>
+        /// A trail page's explainer (the owner's word of 2026-12-15: the (i) that shows how a screen works): the logo bright; the
+        /// bar lit, its caption under it (win levels to fill it); the next stop lit, its caption beside it (what it holds, tap
+        /// to see it); the Level button lit, its caption over it (play the next level); "Tap to continue" between.
+        /// </summary>
+        public static Explainer Guide(IPainter p, TrailSession s)
+        {
+            TrailEvent e = s.Event;
+            float u = p.U(1f);
+            TrailRegions r = Regions(p, e);
+            Box safe = r.Safe;
+            var ex = new Explainer { Logo = e.DrawLogo, LogoBox = r.Logo };
+            float margin = p.U(ExplainerLook.MarginUnits);
+
+            var bar = new ExplainItem(e.T("explain.bar")) { CaptionUnits = 46f };
+            (_, float barLine, Box barBlock) = Explainers.Caption(p, bar);
+            float barY = r.Test.Bottom + p.U(34f) + barLine;
+            bar.At(safe.Left + margin + (barBlock.Width / 2f), barY)
+                .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
+                .ArrowTo(r.Bar, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.35f, 0.3f);
+            ex.Items.Add(bar);
+
+            Box chest = TrailLook.StopBox(r, s.View, s.NextStop);
+            var tip = new ExplainItem(e.T("explain.chest")) { CaptionUnits = 44f };
+            (_, float tipLine, Box tipBlock) = Explainers.Caption(p, tip);
+            bool chestLeft = chest.CenterX < safe.CenterX;
+            float tipX = chestLeft ? safe.Right - margin - (tipBlock.Width / 2f) : safe.Left + margin + (tipBlock.Width / 2f);
+            float tipY = Math.Max(barY + (2.6f * barLine) + tipLine, chest.CenterY - (chest.Height * 0.9f));
+            tip.At(tipX, tipY)
+                .Spot(chest, 10f, 40f)
+                .ArrowTo(chest, chestLeft ? ExplainerEdge.Right : ExplainerEdge.Left, ExplainerEdge.Bottom, 0.45f, 0.25f);
+            ex.Items.Add(tip);
+
+            // The Level button's caption over the button; when the next chest stands there (the first one, low on the map), beside
+            // it under the chest's caption, on the same side.
+            var level = new ExplainItem(e.T("explain.level")) { CaptionUnits = 46f };
+            (_, float levelLine, Box levelBlock) = Explainers.Caption(p, level);
+            float levelX = safe.CenterX, levelY = r.Level.Top - p.U(80f) - levelLine, along = 0.3f;
+            if (chest.Bottom > levelY - levelLine - p.U(12f))
+            {
+                levelX = chestLeft ? safe.Right - margin - (levelBlock.Width / 2f) : safe.Left + margin + (levelBlock.Width / 2f);
+                levelY = Math.Max(tipY + tipLine + p.U(110f), chest.CenterY) + levelLine;
+                along = chestLeft ? 0.85f : 0.15f;
+            }
+
+            level.At(levelX, levelY)
+                .Spot(r.Level, 10f, (r.Level.Height / 2f / u) + 10f)
+                .ArrowTo(r.Level, ExplainerEdge.Top, ExplainerEdge.Bottom, along, 0.2f);
+            ex.Items.Add(level);
+
+            // "Tap to continue" in the middle of the widest free band between the bar and the button.
+            var taken = new List<(float Top, float Bottom)>
+            {
+                (barY - barLine, barY + barLine),
+                (tipY - tipLine, tipY + tipLine),
+                (chest.Top, chest.Bottom),
+                (levelY - levelLine, levelY + levelLine),
+            };
+            taken.Sort((a, b) => a.Top.CompareTo(b.Top));
+            float from = r.Test.Bottom, best = -1f;
+            ex.TapY = (r.Test.Bottom + r.Level.Top) / 2f;
+            foreach ((float top, float bottom) in taken)
+            {
+                if (top - from > best)
+                {
+                    best = top - from;
+                    ex.TapY = (from + top) / 2f;
+                }
+
+                from = Math.Max(from, bottom);
+            }
+
+            if (r.Level.Top - from > best)
+            {
+                ex.TapY = (from + r.Level.Top) / 2f;
+            }
+
+            return ex;
+        }
+    }
+}

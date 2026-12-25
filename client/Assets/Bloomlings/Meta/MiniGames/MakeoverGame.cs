@@ -89,19 +89,20 @@ namespace Bloomlings.Client.Meta.MiniGames
 
     /// <summary>
     /// A chest's contents as saved with its right (the owner's "the right to the chest with its contents"): coins, booster charges,
-    /// and avatars the player picks one of (none, or Rooftop Romance's grand chest's two).
+    /// avatars the player picks one of (none, or Rooftop Romance's grand chest's two) and a profile frame (none, or Egg Trail's golden egg's).
     /// </summary>
-    public sealed record MakeoverChest(int Coins, BoosterGrant Boosters, IReadOnlyList<string> Avatars)
+    public sealed record MakeoverChest(int Coins, BoosterGrant Boosters, IReadOnlyList<string> Avatars, string? Frame = null)
     {
-        /// <summary>The contents as one line ("coins:500;extra_slot:2;shuffle:2;return:2;bloom_burst:2;avatars:avatar.a|avatar.b").</summary>
+        /// <summary>The contents as one line ("coins:500;extra_slot:2;shuffle:2;return:2;bloom_burst:2;avatars:avatar.a|avatar.b;frame:frame.a"), the avatars and the frame only where there are.</summary>
         public string Format() =>
             "coins:" + Coins + ";extra_slot:" + Boosters.ExtraSlot + ";shuffle:" + Boosters.Shuffle + ";return:" + Boosters.Return
-            + ";bloom_burst:" + Boosters.BloomBurst + (Avatars.Count > 0 ? ";avatars:" + string.Join("|", Avatars) : string.Empty);
+            + ";bloom_burst:" + Boosters.BloomBurst + (Avatars.Count > 0 ? ";avatars:" + string.Join("|", Avatars) : string.Empty)
+            + (Frame != null ? ";frame:" + Frame : string.Empty);
 
-        /// <summary>The same contents: the coins, the charges and the avatars in order.</summary>
+        /// <summary>The same contents: the coins, the charges, the avatars in order and the frame.</summary>
         public bool Equals(MakeoverChest? other)
         {
-            if (other is null || Coins != other.Coins || Boosters != other.Boosters || Avatars.Count != other.Avatars.Count)
+            if (other is null || Coins != other.Coins || Boosters != other.Boosters || Avatars.Count != other.Avatars.Count || Frame != other.Frame)
             {
                 return false;
             }
@@ -129,6 +130,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             int coins = 0, extra = 0, shuffle = 0, back = 0, burst = 0;
             var avatars = new List<string>();
+            string? frame = null;
             foreach (string part in text!.Split(';'))
             {
                 int colon = part.IndexOf(':');
@@ -151,6 +153,12 @@ namespace Bloomlings.Client.Meta.MiniGames
                     continue;
                 }
 
+                if (key == "frame")
+                {
+                    frame = value.Length > 0 ? value : null;
+                    continue;
+                }
+
                 if (!int.TryParse(value, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int n) || n < 0)
                 {
                     return null;
@@ -167,7 +175,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
             }
 
-            return new MakeoverChest(coins, new BoosterGrant(extra, shuffle, back, burst), avatars);
+            return new MakeoverChest(coins, new BoosterGrant(extra, shuffle, back, burst), avatars, frame);
         }
     }
 
