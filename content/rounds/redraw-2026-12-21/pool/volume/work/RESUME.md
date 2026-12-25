@@ -1,7 +1,7 @@
 # Where the pool pictures stand (2026-12-25, night)
 
 - All 155 and the first six heroes are in the pool since 2026-12-25 (`../../apply.py`, `../../heroes.json`), accepted by the owner on the sheets.
-- 24 more heroes (H07-H30: old tales, animals and our own characters) are being drawn, three agents of eight; then a sheet for the owner, and only after his word a line
+- 24 more heroes (H07-H30: old tales, animals and our own characters; `heroes24.json`) are drawn and on the owner's sheet of 2026-12-25 (`hlist.py`); only after his word a line
   each in `heroes.json`, `apply.py`, `pictures.mjs publish`.
 - The owner, 2026-12-24: few agents, not dear ones, but nothing that has to be done over: at most three at a time, about six pictures each, no critics; the simple sets go to a cheaper
   model with the rule "model first, then retouch its rows"; in the end it needed half of two sets of four done again, so the rest

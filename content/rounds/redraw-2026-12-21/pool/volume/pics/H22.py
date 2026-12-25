@@ -1,0 +1,59 @@
+"""H22: an old troll of the northern tales: a hill of a creature overgrown with moss, a huge soft nose, small kind eyes, big ears, a mushroom and a flower on his back, long arms, a little daisy in his hand."""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from vox import *
+s=Scene(yaw=-24,pitch=12)
+sk=Mat('AZ',share=(.35,.65),line='E');mo=Mat('MGL',share=(.3,.5,.2),line='E');no=Mat('E',line='E');cr=Mat('C',line='E');re=Mat('R',line='E');ye=Mat('Y',line='E')
+s.add(at(ell(3.9,3.6,2.9),0,-1.4,-.6),mo)
+s.add(at(ell(2.5,2.2,1.9),0,1.2,1.0),sk)
+s.add(melt(.4,at(ell(2.9,1.7,2.2),0,2.9,.3),*[cap((x,2.4,1.6),(x*1.15,1.3 if abs(x)>1 else 2.0,2.3),.6,.35) for x in(-2.2,-1.1,0,1.1,2.2)]),mo)
+s.add(at(ell(1.15,1.35,1.2),0,.4,3.1),sk)
+for x in(-1.15,1.15): s.add(at(ball(.3),x,1.35,2.7),no)
+for x in(-1,1): s.add(at(ell(1.5,.85,.4),x*3.3,1.7,.6,rz=x*20),sk)
+s.add(tube([(2.8,-.6,.8),(4.2,-2.4,1.4),(3.3,-4.2,2.0)],.85,.75),mo);s.add(at(ell(.95,.75,.8),3.1,-4.5,2.3),sk)
+s.add(tube([(-2.8,-.6,.8),(-4.3,-2.0,1.8),(-2.6,-2.4,3.4)],.85,.75),mo);s.add(at(ell(.85,.8,.8),-2.2,-2.3,3.8),sk)
+for x in(-1.4,1.4): s.add(at(ell(1.2,.7,1.4),x,-4.5,1.6),sk)
+s.add(cap((-2.2,-2.6,4.3),(-2.2,-.6,4.5),.2),mo);s.add(at(ell(.9,.9,.3),-2.2,-.1,4.6),cr);s.add(at(ball(.35),-2.2,-.1,4.9),ye)
+s.add(cap((1.6,3.9,-.4),(1.8,5.2,-.4),.45),cr);s.add(at(ell(1.3,.8,1.3),1.8,5.4,-.4),re)
+ART='''
+ 0 ........................EEEEEE.........
+ 1 .......................ERRRRRRE........
+ 2 ...........EEE........ERCCRRRRRE.......
+ 3 ..........EYYYEEEEEEEEERCCRRCCRRE......
+ 4 .........EYYRYYELLLLGGERRRRRCCRRE......
+ 5 .........EYRRRYELLLGGERRRRRRRRRRRE.....
+ 6 .........EYYRYYELLGGGGERRRRRRRRRE......
+ 7 ........ELEYYYELLLLLGGGEEEEEEEEE.......
+ 8 .......ELLLEEELLLGGGMGGGECCZZE.........
+ 9 .......ELLLLLLLGGMMMGGGLECCZZEE........
+10 ..E...ELLLLLGGGGGGGGGGLGGEEEEE......E..
+11 .EZEEE.EGGGGGGGGEGGGGGGMMGGMME...EEEZE.
+12 EZZZZZEEGGGGEGGGEGGEEGGGGMMMMEEEEZZZZZE
+13 EZZAZZZZEEEEZEEEZEEZZEGEMMMMMEZZZZZAZZE
+14 .EZAAAAZEZZZZZZZZZZZZZZZEMMMMEZZAAAAZE.
+15 .EZZAAAAECEEZZZZZZZZCEEZZEEEEEAAAAAZZE.
+16 ..EZAAAEZEEEZCZZZZZZEEEZZZAAEZAAAAAZE..
+17 ..EZZAAEZEEEZCZZZZZZEEEZZZAAEZZAAAZZE..
+18 ...EZAAEZZECCCZZZEZZZZZZZZAAEEEEEAZE...
+19 ....EEEEZZECCZZZZZEZZZZZZZAAELLGGEE....
+20 .......EEZEZZZZZZZAEZZZZZAAELLGGGGGE...
+21 ...EEEEEEEZZZZZZZZAEZZZZEZAEGGGGGGGE...
+22 ..ECCZCCEEZZZZZZZAAEZZZEZAEEGGGGGGGGE..
+23 .ECCCZCCCEZZZZZZZAEZZEEZAAEGEGGGGGGGGE.
+24 .ECCYYYCCEEEZZZZZAEEEZZAAEGGEGGGGGGGGE.
+25 .EZZYYYZZEGGEZZZAEAAAAAAEGGGGEGGGLLLGGE
+26 .ECCYYYCCEGGEZAAAEEEEEEEGGGGGGEGLGGGMGE
+27 .ECCCZCCCEGGMEEEEGGGGGLLLGGGGGEGGMMMGGE
+28 ..ECCZCCEGGGMEGLLLGGGLLGGMGGGGGEGGGGGGE
+29 ...EEEEEGGGMEGLLGGMGGGMMMGGGGGGELGGGGGE
+30 ...ELLMMEEEEEGGMMMGGGGGGGLLLLGELLGGGGME
+31 ..EGLGMEZZZZEGGGGGLLLLGGLLGGGGELLGGGGME
+32 ...EGGEZZZZZAEGGGGMMMMGGGGGGEZZZZZEGME.
+33 ...EGGEZZZZAAEEEEEGGGGEEEEEEZZZZZZZEEE.
+34 ....EEGEZZAAEZZZZZEGGEZZZZZEZZZZZZZAEE.
+35 .....EEEEEEEZZZZZZZEEZZZZZZZEZZZZZAAE..
+36 ..........EZZZZZZZAEZZZZZZZAAEZZZAAE...
+37 ...........EZZZZZAAEEZZZZZAAEAAAAAE....
+38 ...........EEZZAAAEEEEZZAAAEEEEEE......
+39 .............EEEEE....EEEEE............
+'''
+if __name__=='__main__': run('H22',s,38,38,art=ART)

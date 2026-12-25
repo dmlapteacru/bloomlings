@@ -1,0 +1,61 @@
+"""H28: a big round shaggy white and light blue yeti with a blue face, two small round ears, a shy smile with two teeth, holding a big cone with a pink and a mint ball."""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from vox import *
+s=Scene(yaw=-10,pitch=12)
+fur=Mat('BSW',share=(.12,.30,.58),line='N');face=Mat('BS',share=(.8,.2),line='N')
+bod=melt(.8,at(ell(3.0,2.5,2.3),-.3,1.4,0),at(ell(3.5,3.0,2.6),-.3,-1.8,0));T=[]
+for a in np.linspace(0,2*math.pi,17)[:-1]+.1:
+    c,q=math.cos(a),math.sin(a);T.append(cap((-.3+c*2.9,-.6+q*3.6,0),(-.3+c*3.95+.3*q,-.8+q*4.55-.3,0),.7,.1))
+s.add(melt(.3,bod,*T),fur)
+s.add(at(ell(1.95,1.5,.8),-.3,1.5,1.9),face)
+for sx in(-1,1):
+    s.add(at(ell(.42,.55,.25),-.3+sx*.85,1.75,2.65,ry=sx*14),Mat('J',line='J'))
+    s.add(at(ball(.75),-.3+sx*2.1,3.7,.2),face)
+    s.add(at(ell(1.2,.6,1.3),-.3+sx*1.6,-5.0,1.0),face)
+s.add(tube([(-3.2,-.4,.4),(-4.2,-1.8,.9),(-3.3,-3.0,1.6)],1.0,.9),fur);s.add(at(ball(.75),-2.9,-3.2,1.9),face)
+s.add(tube([(2.4,-.6,.6),(3.4,-1.8,1.3),(2.7,-2.3,2.3)],1.0,.9),fur);
+s.add(at(cone(.12,1.05,1.7,.1),2.3,-2.6,3.0,rz=-8),Mat('AY',share=(.3,.7),line='A'))
+s.add(at(ball(1.25),2.5,-.3,3.0),Mat('PK',line='A'));s.add(at(ball(1.15),2.75,1.5,2.9),Mat('TS',share=(.75,.25),line='N'))
+s.add(at(ell(.95,.75,.6),2.2,-2.6,3.9),face)
+ART="""
+ 0 .....NN................NN............
+ 1 ....NBBN.....NNN......NBBN...........
+ 2 ...NBSSBN.NNNWWWNNN..NBSBN...........
+ 3 ...NBSSBNNWWNWWWNWWNNNBSBN..NNNN.....
+ 4 ...NBBBNWWWWWWWWWWWWWNBBBNNNTTTTNN...
+ 5 ....NNNWWWWWWWWWWWWWWSNNNNTSSSTTTTN..
+ 6 ....NWWWWWWWWNNNWWWWWWSSNNSWWSSTTTN..
+ 7 ....NWWWWWNNNSSSNNNWWWSSNTSWWSSTTTTN.
+ 8 ...NWWWWNNSSSSBBBSSNNWWSNTSSSSTTTTTN.
+ 9 ..NWWWWNSSSBBBBBBBBBSNWSNTTSSTTTTTTN.
+10 .NWWWWNSSBJJJBBBBBJJJSNSNTTTTTTTTTTN.
+11 .NNWWWNSBJWWJJBBBJWWJJNSNNTTTTTTTTN..
+12 ..NWWNSSBJWWJJBBBJWWJJBNSNTTTTTTTTN..
+13 ..NWWNSBBJJJJJBBBJJJJJBNSSNNTTTTNN...
+14 .NWWWNSBBJJJWJBBBJJJWJBNSNPPNNNNNPN..
+15 NWWWWNSBBBJJJBNNNBJJJBBNNPPPWWWPPPPN.
+16 NNNWWNBPPPBBBBNNNBBBPPPSNPPWWPPPPPPN.
+17 ..NWWWNBPPBJBBBBBBBJBPPSNPPPPPPPPPPN.
+18 .NWWWWNSBBBBJJJJJJJBBBNSNPPPPPPPPPPPN
+19 NWWWWWWBBBBBBBWNWBBBNWSNPPPPPPPPPPPPN
+20 NNNWWWWWNNNBBBBBBBNNWWWSNPPPPPPPPPPPN
+21 ..NWWWWWSSSNNNNNNNSSWWWSNPPPPPPPPPPN.
+22 ..NWWWWWBWWWWWWWWWWWWWBWNNPNNNPPNNNN.
+23 .NWWWWWWWBSWSBSWSBSWSBWWSNNAYNPNAAN..
+24 NWWWWWWWWSBSBWBSBWBSBWWWSNAAYYNAAAN..
+25 NWWWWWWWWSWBWWWBWWWBWWWWSNAYAAYAAAN..
+26 NWWWWWWWWSBWWWWWWWWBBBBBSNYYAAYYAAN..
+27 NWWWWWWWSSBWWWWWWWWBWWWWWWBAYYNAAA...
+28 NWWWWNNNNNBWWWWWWSWBWWWWWWWBNNBNNA...
+29 .NWWNBBBBBNWWWWWSSSBWWWWWWWNBBBBBN...
+30 .NNNBSSBBBNWWWWSSSSBWWWWWWNBSSSBBB...
+31 ..NNBBBBBBNWWWSSSSSSBWWWWWNBBBBBBB...
+32 ...NNBBBBBNSSSSSSSSSSBSSSSSNBBBBBN...
+33 .....NNNNNSSSSSSSSSSSNNNNNN.NNNNNN...
+34 ...NSSSSNSSSNSSSNSSSNSSSN....NYAN....
+35 ...NNSNNNNSNNNSNNNNSNNNSNN...NYAN....
+36 ..NBSSBBBBBBBNN.NBSSBBBBBBBN..NAN....
+37 ...NNBBBBBBBNN...NNBBBBBBNN..........
+38 .....NNNNNNN.......NNNNNN............
+"""
+if __name__=='__main__': run('H28',s,40,40,art=ART)
