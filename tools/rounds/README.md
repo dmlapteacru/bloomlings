@@ -28,6 +28,7 @@ node tools/rounds/pictures.mjs status --free           # approved codes not yet 
 node tools/rounds/pictures.mjs motifs                   # recurring motifs (fish, robots …): «ХВАТИТ» at 3+, not drawn again
 node tools/rounds/pictures.mjs reject 34 --note "too small details"
 node tools/rounds/pictures.mjs rights P0425 P0465 --owner "владелец 01.11.2026: взять в волну 51–100"   # a franchise picture the owner cleared
+node tools/rounds/pictures.mjs remove P#### …   # the owner's word only: free pictures out for good; refuses one in a level
 node tools/rounds/pictures.mjs replace P0034 content/rounds/pictures/src/batch-0031-fix.mjs
 # levels (17 §3–§14)
 node tools/rounds/levels.mjs calendar 1 60
