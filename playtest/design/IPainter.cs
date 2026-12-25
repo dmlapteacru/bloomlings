@@ -161,6 +161,9 @@ namespace Bloomlings.Playtest.Design
 
         void PopClip();
 
+        /// <summary>Whether what is drawn now fades (<see cref="PushAlpha"/>): pieces that overlap would then show where they do.</summary>
+        bool Fading { get; }
+
         /// <summary>Multiplies the alpha of everything drawn until <see cref="PopAlpha"/>.</summary>
         void PushAlpha(float alpha);
 

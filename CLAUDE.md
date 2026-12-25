@@ -1229,7 +1229,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   515–519, 609, 677, 678, 696, 698, with other data 539 and 546; `--chest-film`, `--chest-passage`, `--chest-quick`,
   `--chest-ahead`. Unity is not ported.
 - An outlined label that fades (or is greyed) is drawn into a layer of its own and fades as one picture in both painters
-  (`PainterBase.FadesWhole`), so it keeps its colours instead of turning brown.
+  (`PainterBase.FadesWhole`), so it keeps its colours instead of turning brown; a 9-slice that fades (`IPainter.Fading`) is drawn without its
+  pieces' overlap, which showed as a grid on a button with no action (`Kit.SlicedSprite`).
 - Treasure Trail · Pirate Adventure, a mini-game (the owner's pack "V5 Light" of 2026-12-19: his README, his brief
   TreasureTrail_Agent.md written for a Unity agent, Config/expedition.json and layout.json, Scenes.png, his motion demo
   Preview.html with Rotation.html, and 36 pictures; kept in `tools/treasure-trail/source/`; his word with it: "use our navigation
@@ -1320,7 +1321,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   as a cupid with a letter, `Decor/bloompass-header.jpg`) covering the top with the game's blue (i) and red round close, his logo
   (`bloompass-logo.png`) and the time left on the cream pill; a cream panel with the hearts bar (Rooftop Romance's heart, a tap adding
   ten, the prototype's test, and playing them in; the game's channel in pink with "n/10"; the next tier's gold node);
-  his red well with hearts (`bloompass-well.jpg`) with "Free" on the cream pill, "Premium" with the crown over the green "$9.99" pill
+  his red well with hearts (`bloompass-well.jpg`) with "Free" on a crimson pill (slot `ui.bloompass.free`, `SkinSlices.PillCrimson`, `Decor/bloompass-pill-free.png`), so it does not draw the eye, "Premium" with the crown over the green "$9.99" pill
   ("Unlocked" with the check after), the track down the middle (gold over the reached tiers), each tier Bloom Rewards' node (green reached, gold with leaves being earned, cream ahead) between a cream free card
   and a gold premium card (Bloom Rewards' cards, 9-sliced), the reward with "×N" (minutes for one without limit), a soft glow and Claim
   while it can be claimed, the album's padlock while premium is locked (springing open after the purchase); the rows scroll, opening on
@@ -1350,7 +1351,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `Beam`, `UiRaster.PassMote`, `PassBeam`); since the owner's word of 2026-12-25 ("in the pass too, everywhere there are popups of this kind")
   its cards give under the finger, open the reward tooltips ("Reach tier 9…", "Unlock Premium and reach tier 9…", "Ready to claim!", a gift
   chest what it holds) and sway their padlock through the reward popups' own code (`RewardCards.Touched`, `Lock`, `Tip`), and nothing on it
-  pulses but the gold cards' shimmer, beam and motes (`BloomPassLook.Breath` is gone; one swell on opening, `BloomRewardsLook.Arrive`).
+  pulses but the gold cards' shimmer, beam and motes (`BloomPassLook.Breath` is gone; one swell on opening, `BloomRewardsLook.Arrive`);
+  since his next words that day the price button is shorter and taller (284 × 98 of the page's units) and the hearts bar half as long, in the page's middle.
   Pictures by `tools/bloom-pass/prepare_bloompass.py` (originals and the mockup in
   `tools/bloom-pass/source/`); tokens `ui.bloompass.*`; preview frames 750–759 and 800–803 (758 a burst, 759 the divider growing, 800 a
   claim's leap, 801 a skip, 802 a card's tooltip, 803 the gift chest's), `--pass-motion` writing the opening's and a claim's video frames, `--stages-motion pass` the taps'. Unity is not ported.
