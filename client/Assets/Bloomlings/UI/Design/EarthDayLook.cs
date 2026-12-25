@@ -44,28 +44,11 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public static class EarthDayLook
     {
-        /// <summary>The event's window (Earth Day week 2027, 16 to 23 April), the end excluded.</summary>
-        public static readonly DateTime Starts = new DateTime(2027, 4, 16), Ends = new DateTime(2027, 4, 24);
+        /// <summary>The event's window (Earth Day week 2027, 16 to 23 April), local days.</summary>
+        public static readonly TrailWindow Window = new TrailWindow(new DateTime(2027, 4, 16), new DateTime(2027, 4, 24));
 
-        /// <summary>
-        /// When the event's window closes as the page shows it at <paramref name="localNow"/>: its end inside the window, else the
-        /// playtest's stand-in, the next Monday's start (at least a day away), as Heart Week's (<see cref="HeartWeekLook.EndsAt"/>).
-        /// </summary>
-        public static DateTime EndsAt(DateTime localNow)
-        {
-            if (localNow >= Starts && localNow < Ends)
-            {
-                return Ends;
-            }
-
-            DateTime day = localNow.Date.AddDays(1);
-            while (day.DayOfWeek != DayOfWeek.Monday || (day - localNow).TotalDays < 1d)
-            {
-                day = day.AddDays(1);
-            }
-
-            return day;
-        }
+        /// <summary>When the event's window closes as the page shows it at <paramref name="localNow"/> (<see cref="TrailWindow.EndsAt"/>).</summary>
+        public static DateTime EndsAt(DateTime localNow) => Window.EndsAt(localNow);
 
         // ---- Home's globe (the owner's word of 2026-12-21: "make it a bubble, with a small bounce and spin") ------------------
 

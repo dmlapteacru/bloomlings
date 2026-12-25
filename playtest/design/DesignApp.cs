@@ -203,10 +203,10 @@ namespace Bloomlings.Playtest.Design
         NoLives,
 
         /// <summary>
-        /// Heart Week's map page (<see cref="HeartWeekScreen"/>; the owner's word of 2026-12-15, after Squeeze Pop's Rail Rush
-        /// map), opened from its Home bubble and again after each of its levels.
+        /// A trail event's map page (<see cref="TrailScreen"/>; Heart Week's first, the owner's word of 2026-12-15, after Squeeze Pop's Rail
+        /// Rush map), the one of <see cref="DesignApp.Trail"/>: opened from its Home bubble and again after each of its levels.
         /// </summary>
-        HeartWeek,
+        Trail,
 
         /// <summary>
         /// Earth Day (<see cref="EarthDayScreen"/>; the owner's park of 2026-12-20): the shovels won in levels clear a littered park
@@ -467,11 +467,12 @@ namespace Bloomlings.Playtest.Design
         /// The round levels (spec 006 FR-060): the game builds' only levels; then <paramref name="content"/>'s legacy levels
         /// are never played. Null for the preview's design board frames, which still play the legacy levels.
         /// </param>
+        /// <param name="events">The event series the build carries (<see cref="EventPack.Read"/>): those with a page of this build are <see cref="Trails"/>, the others are browsed.</param>
         /// <param name="album">
         /// The album's scenes; null: the game's. The preview's event scenes (frames 320+) pass an event's catalog, its objects
         /// bound by their level hints (the event levels).
         /// </param>
-        public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IReadOnlyList<EventPack>? events = null, AlbumCatalog? album = null, EventPack? heartWeek = null)
+        public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IReadOnlyList<EventPack>? events = null, AlbumCatalog? album = null)
         {
             _dataFolder = dataFolder;
             Stats = new RoundStatsHost(dataFolder);
@@ -495,8 +496,7 @@ namespace Bloomlings.Playtest.Design
             Stats.Ended = a => { if (a.Set == "main" && a.Outcome != Bloomlings.Client.Meta.Stats.RoundOutcome.Won && (a.Taps > 0 || a.Jams > 0)) { Race.Lose(); Balloon.Race.Lose(); } };
             Content = content;
             Rounds = rounds;
-            Events = events ?? Array.Empty<EventPack>();
-            HeartWeek = heartWeek != null && heartWeek.Rounds.LevelCount >= HeartWeekMap.ChestCount ? new HeartWeekSession(heartWeek) : null;
+            (Events, Trails) = SplitEvents(events ?? Array.Empty<EventPack>());
             RoundLook.UsePalette(null, string.Empty);
             Sound = sound;
             ServerClient = serverEconomy;
@@ -548,38 +548,67 @@ namespace Bloomlings.Playtest.Design
         public IReadOnlyList<EventPack> Events { get; }
 
         /// <summary>
-        /// Heart Week (the owner's word of 2026-12-15): its season's levels and the wins on its trail, in memory (a prototype:
-        /// nothing is saved or paid); null when the build carries no season set.
+        /// The trail events whose series the build carries (Heart Week, the owner's word of 2026-12-15, first): each with a map page of its
+        /// own, its levels played in order and its wins counted; empty when the build carries none.
         /// </summary>
-        public HeartWeekSession? HeartWeek { get; }
+        public IReadOnlyList<TrailSession> Trails { get; }
 
-        /// <summary>Opens Heart Week's map page over Home (its bubble), the next chest in view.</summary>
-        public void OpenHeartWeek()
+        /// <summary>The trail event whose page is open or whose level plays (<see cref="Overlay.Trail"/>), the last one after.</summary>
+        public TrailSession? Trail { get; private set; }
+
+        /// <summary>The trail event of launch <paramref name="eventId"/> (<c>heart_week_2027</c>), or null when the build does not carry it.</summary>
+        public TrailSession? TrailOf(string eventId)
         {
-            if (HeartWeek == null)
+            foreach (TrailSession trail in Trails)
             {
-                return;
+                if (trail.Plan.EventId == eventId)
+                {
+                    return trail;
+                }
             }
 
-            HeartWeek.Opened(Now);
-            OpenOverlay(Overlay.HeartWeek);
+            return null;
         }
 
-        /// <summary>Back from a Heart Week level to its page over Home: a win just counted fills the bar there.</summary>
-        public void ReturnToHeartWeek()
+        /// <summary>The series with a page of this build and enough levels for its stops (<see cref="TrailEvents"/>) are trail events; the others are browsed.</summary>
+        private static (IReadOnlyList<EventPack> Browsed, IReadOnlyList<TrailSession> Trails) SplitEvents(IReadOnlyList<EventPack> packs)
+        {
+            var browsed = new List<EventPack>();
+            var trails = new List<TrailSession>();
+            foreach (EventPack pack in packs)
+            {
+                if (TrailEvents.Make(pack.Page) is TrailEvent trail && pack.Rounds.LevelCount >= trail.Plan.Stops)
+                {
+                    trails.Add(new TrailSession(trail, pack));
+                }
+                else
+                {
+                    browsed.Add(pack);
+                }
+            }
+
+            return (browsed, trails);
+        }
+
+        /// <summary>Opens a trail event's map page over Home (its bubble), the next stop in view.</summary>
+        public void OpenTrail(TrailSession trail)
+        {
+            Trail = trail;
+            trail.Opened(Now);
+            OpenOverlay(Overlay.Trail);
+        }
+
+        /// <summary>Back from a trail event's level to its page over Home: a win just counted fills the bar there.</summary>
+        public void ReturnToTrail(TrailSession trail)
         {
             GoHome();
-            if (HeartWeek == null)
-            {
-                return;
-            }
-
-            HeartWeek.Returned(Now);
-            OpenOverlay(Overlay.HeartWeek);
+            Trail = trail;
+            trail.Returned(Now);
+            OpenOverlay(Overlay.Trail);
         }
 
-        /// <summary>The page's Level button: the season's next level (its levels play in order, a loss replays it).</summary>
-        public void PlayHeartWeek()
+        /// <summary>The page's Level button: the event's next level (its levels play in order, a loss replays it).</summary>
+        public void PlayTrail()
         {
             if (Lives.Count(LocalNow) <= 0)
             {
@@ -587,24 +616,21 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            if (HeartWeek != null && !HeartWeek.Trail.Done(HeartWeek.Wins))
+            if (Trail is TrailSession trail && !trail.Game.Done)
             {
-                OpenEvent(HeartWeek.Pack, HeartWeek.Trail.NextLevel(HeartWeek.Wins), season: true);
+                OpenEvent(trail.Pack, trail.Cut.NextLevel(trail.Wins), trail);
             }
         }
 
-        /// <summary>A Heart Week level won (<paramref name="index"/>, 1-based): counted once, when it is the next one.</summary>
-        public void HeartWeekWon(int index) => HeartWeek?.Won(index);
-
         /// <summary>
         /// Opens level <paramref name="index"/> of <paramref name="pack"/> (1-based, clamped) on the round level screen; a
-        /// <paramref name="season"/> level (Heart Week's) counts its win and goes back to its page.
+        /// <paramref name="trail"/> event's level counts its win and goes back to its page.
         /// </summary>
-        public void OpenEvent(EventPack pack, int index, bool season = false)
+        public void OpenEvent(EventPack pack, int index, TrailSession? trail = null)
         {
             int count = pack.Rounds.LevelCount;
             int number = Math.Max(1, Math.Min(count, index));
-            if (!season)
+            if (trail == null)
             {
                 EventPlaces.Set(pack.Id, number);
             }
@@ -621,7 +647,7 @@ namespace Bloomlings.Playtest.Design
 
             Sound.Play(SoundCue.Click);
             IReadOnlyDictionary<char, string>? palette = picture == null ? null : pack.PaletteOf(picture.Id);
-            ShowRound(new RoundLevelScreen(this, number, level, picture, new RoundBrowse(pack, number, count, palette, pack.Id + "/" + (picture?.Id ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture)), season)));
+            ShowRound(new RoundLevelScreen(this, number, level, picture, new RoundBrowse(pack, number, count, palette, pack.Id + "/" + (picture?.Id ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture)), trail)));
         }
 
         /// <summary>The round level <see cref="Screen.RoundLevel"/> plays (0 when none).</summary>
@@ -836,7 +862,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.MiniGameFlowerPop)
             || IsOpen(Overlay.MiniGameTreasure)
             || IsOpen(Overlay.HomeTeam)
-            || IsOpen(Overlay.HeartWeek)
+            || IsOpen(Overlay.Trail)
             || IsOpen(Overlay.BloomRewards)
             || IsOpen(Overlay.BloomPass)
             || IsOpen(Overlay.GardenRace)
@@ -867,7 +893,7 @@ namespace Bloomlings.Playtest.Design
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
                 || (Screen == Screen.Home && _overlays.Count == 0 && HomeReward == null && !BubbleTuner && !Transitioning && !SplashOpening && Now - _promoOpenedAt >= HomeSettleSeconds)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.BalloonBattle) && !IsOpen(Overlay.NoLives) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameEarthDay) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.BalloonBattle) && !IsOpen(Overlay.NoLives) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameEarthDay) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.Trail) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
                 || ((Kit.MotionDrawn || Memory.Breathing) && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
@@ -1603,7 +1629,7 @@ namespace Bloomlings.Playtest.Design
                     ProfileBack();
                     return true;
                 case Screen.RoundLevel:
-                    if (WinLooks.Minimal && Round is { Won: true, EndShownAt: >= 0f } && (Round.Browse == null || Round.Browse.Season))
+                    if (WinLooks.Minimal && Round is { Won: true, EndShownAt: >= 0f } && (Round.Browse == null || Round.Browse.Trail != null))
                     {
                         // No Pause on these finales: back is their button (an event's picture is left for Home, as before).
                         if (Round.UiNow - Round.EndShownAt >= WinLooks.TapAt)
@@ -1885,8 +1911,8 @@ namespace Bloomlings.Playtest.Design
         public void OpenLucky() => OpenOverlay(Overlay.MiniGameLucky);
 
         /// <summary>
-        /// Whether an open overlay is a page that covers the whole screen with its own picture (the mini-games' pages and Heart
-        /// Week's map): the screen under it is then not drawn at all, a frame's work saved (the owner's lag report of
+        /// Whether an open overlay is a page that covers the whole screen with its own picture (the mini-games' pages and a trail
+        /// event's map): the screen under it is then not drawn at all, a frame's work saved (the owner's lag report of
         /// 2026-12-19: Home's garden, heroes and bubbles were drawn under every mini-game).
         /// </summary>
         public bool PageHidden()
@@ -1910,7 +1936,7 @@ namespace Bloomlings.Playtest.Design
                     case Overlay.BloomPass:
                     case Overlay.GardenRace:
                     case Overlay.BalloonBattle:
-                    case Overlay.HeartWeek:
+                    case Overlay.Trail:
                         return true;
                 }
             }
@@ -1998,9 +2024,9 @@ namespace Bloomlings.Playtest.Design
                 Lives.Lose(LocalNow, Now);
             }
 
-            if (Round?.Browse?.Season == true)
+            if (Round?.Browse?.Trail is TrailSession trail)
             {
-                ReturnToHeartWeek();
+                ReturnToTrail(trail);
             }
             else
             {
@@ -2747,8 +2773,8 @@ namespace Bloomlings.Playtest.Design
                     case Overlay.NoLives:
                         LivesUi.OutOfLives(p, this, since);
                         break;
-                    case Overlay.HeartWeek:
-                        HeartWeekScreen.Draw(p, this, since);
+                    case Overlay.Trail:
+                        TrailScreen.Draw(p, this);
                         break;
                     case Overlay.Explainer:
                         if (_explainer != null)

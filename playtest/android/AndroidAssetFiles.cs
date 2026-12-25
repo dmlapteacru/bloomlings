@@ -45,16 +45,10 @@ namespace Bloomlings.Playtest
                 _folders[folder + "/"] = files;
             }
 
-            // Home's event packs (playtest/Catalog.props): events/events.json and events/<id>/{game/palette.json, published/…},
+            // The event series (playtest/Catalog.props): events/events.json and events/<id>/{game/palette.json, published/…},
             // listed folder by folder down the tree, since their folders come from content/events/events.json.
             Walk(EventsRoot);
-
-            // Heart Week's season set (playtest/Catalog.props): season/palette.json and season/published/…
-            Walk(SeasonRoot);
         }
-
-        /// <summary>The root of Heart Week's season set (<see cref="PlaytestContent.SeasonPrefix"/>), listed recursively.</summary>
-        private const string SeasonRoot = "season";
 
         /// <summary>The root of the event packs' tree of assets, listed recursively (<see cref="Walk"/>).</summary>
         private const string EventsRoot = "events";
