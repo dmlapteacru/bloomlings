@@ -7,8 +7,10 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// A trail event as it is played (<see cref="TrailEvent"/>; the owner's Heart Week of 2026-12-15 first): its levels (<see cref="Pack"/>), its
-    /// state (<see cref="TrailGame"/>) and what the page shows of it (the bar filling after a win, a stop reached opening, the map gliding
-    /// to the next one, a stop's tooltip). In memory only: a prototype, nothing is saved or paid.
+    /// state (<see cref="TrailGame"/>), kept in the event's file of the data folder (<see cref="EventFile"/>), the stops' rewards, paid once each as
+    /// they are reached (<see cref="TrailRewards"/>), and what the page shows of it: the bar filling after a win, a stop reached opening, the
+    /// map gliding to the next one, a stop's tooltip, a grand stop that waits coming forward, opened and collected. What was paid is paid
+    /// before its show: leaving, skipping or closing the app loses only the animation, and a win not shown yet plays on the next open.
     /// </summary>
     public sealed class TrailSession
     {
@@ -18,12 +20,20 @@ namespace Bloomlings.Playtest.Design
         /// <summary><see cref="WonAt"/> with no win to show: long ago.</summary>
         private const float LongAgo = -100f;
 
+        private readonly string? _folder;
+        private readonly TrailRewards _rewards = new TrailRewards();
+        private DesignApp? _app;
+
+        /// <summary>Whether the state in memory is newer than the file (a write that failed is made again with the next one, and as the page opens).</summary>
+        private bool _unwritten;
+
         private Dictionary<int, string>? _counts;
         private int _timerSeconds = -1;
         private string _timerText = string.Empty, _sign = string.Empty, _number = string.Empty;
         private int _signLevel = -1, _numberLevel = -1;
 
-        public TrailSession(TrailEvent evt, EventPack pack)
+        /// <summary>The event <paramref name="evt"/> on its series <paramref name="pack"/>, its state read from its file in <paramref name="folder"/> (null: kept in memory only).</summary>
+        public TrailSession(TrailEvent evt, EventPack pack, string? folder)
         {
             if (evt.Map.Stops.Count != evt.Plan.Stops)
             {
@@ -32,7 +42,10 @@ namespace Bloomlings.Playtest.Design
 
             Event = evt;
             Pack = pack;
-            Game = new TrailGame(evt.Plan, pack.Rounds.LevelCount, string.Empty);
+            _folder = folder;
+            int levels = pack.Rounds.LevelCount;
+            Game = TrailGame.Parse(evt.Plan, levels, EventFile.Read(folder, evt.FileName, lines => TrailGame.Parse(evt.Plan, levels, lines) != null))
+                ?? new TrailGame(evt.Plan, levels, string.Empty);
             Track = new CheckpointTrack(evt.Plan.Stops, CheckpointTrack.DefaultWindow, keepReached: true);
             CloseTip = () => Tip.Close(Clock);
             StopIcon = (p, k, box) => Event.DrawStopIcon(p, k, box, k == Track.Final);
@@ -71,6 +84,22 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The app's clock as the page last had it.</summary>
         public float Clock { get; private set; }
 
+        /// <summary>
+        /// When a grand stop that waits came forward over the page (<see cref="TrailEvent.DrawFinale"/> runs from there), or <see cref="Never"/>
+        /// until it does: it still stands on the map.
+        /// </summary>
+        public float GrandAt { get; private set; } = Never;
+
+        /// <summary>When it is due to come forward (after the last win's fill), or <see cref="Never"/>.</summary>
+        private float _grandDue = Never;
+
+        /// <summary>When it was opened, when it was collected and when a write last failed, or <see cref="Never"/>.</summary>
+        public float GrandOpenAt { get; private set; } = Never;
+
+        public float CollectedAt { get; private set; } = Never;
+
+        public float FailedAt { get; private set; } = Never;
+
         /// <summary>The map's height (its pixels from the bottom) at the screen's bottom; NaN until the page first draws.</summary>
         public float View { get; set; } = float.NaN;
 
@@ -103,6 +132,55 @@ namespace Bloomlings.Playtest.Design
 
         internal ProgressBars.CheckpointArt StopIcon { get; }
 
+        /// <summary>The preview's broken disk: every write of the event's file fails while it is on.</summary>
+        public bool FailWrites { get; set; }
+
+        /// <summary>Ties the session to the app: its player, its save's rewards.</summary>
+        public void Attach(DesignApp app)
+        {
+            _app = app;
+            Ensure();
+        }
+
+        /// <summary>
+        /// The state of the player whose save is loaded: another's is never taken over (a new profile starts the trail fresh), and a grand stop
+        /// collected just before the app was closed is completed.
+        /// </summary>
+        public void Ensure()
+        {
+            if (_app == null)
+            {
+                return;
+            }
+
+            TrailGame game = Game.For(_app.Meta.Save.LocalPlayerId);
+            if (game != Game)
+            {
+                Game = game;
+                Forget(Clock);
+            }
+
+            if (TrailRewards.Reconcile(Game, _app.Meta.Events))
+            {
+                Save();
+            }
+        }
+
+        /// <summary>What the page was showing, forgotten.</summary>
+        private void Forget(float now)
+        {
+            WinsBefore = Game.Seen;
+            WonAt = LongAgo;
+            GlideStop = -1;
+            GrandAt = Never;
+            _grandDue = Never;
+            GrandOpenAt = Never;
+            CollectedAt = Never;
+            FailedAt = Never;
+            Tip.Reset();
+            Event.Reset(this, now);
+        }
+
         /// <summary>Opened from Home: the next stop in view, nothing moving; a win not shown yet plays.</summary>
         public void Opened(float now) => Show(now);
 
@@ -111,24 +189,61 @@ namespace Bloomlings.Playtest.Design
 
         private void Show(float now)
         {
+            Ensure();
+            Retry();
             Clock = now;
             OpenedAt = now;
             View = float.NaN;
-            Tip.Reset();
-            GlideStop = -1;
-            Event.Reset(this, now);
-            WinsBefore = Game.Seen;
-            WonAt = LongAgo;
+            Forget(now);
             FocusStop = Cut.Next(WinsBefore);
             if (Game.Unseen)
             {
-                Game.MarkSeen();
                 ShowWin(now);
+            }
+            else if (Game.GrandWaiting)
+            {
+                // Left before it was collected: it comes forward again, an open one with everything out already.
+                bool open = Game.Finale == MakeoverFinale.Opened;
+                _grandDue = open ? now - Event.GrandEnterSeconds : now + Event.GrandDelay;
+                GrandOpenAt = open ? now - Event.GrandOpenSeconds : Never;
             }
         }
 
-        /// <summary>Level <paramref name="index"/> won (1-based): counted when it is the next one.</summary>
-        public bool Won(int index) => Game.Won(index);
+        /// <summary>What a failed write left undone, tried again: the event's file and the reached stops' rewards.</summary>
+        private void Retry()
+        {
+            if (_unwritten)
+            {
+                Save();
+            }
+
+            CreditReached();
+        }
+
+        private void CreditReached()
+        {
+            if (_app != null)
+            {
+                _rewards.CreditReached(Game, _app.Meta.Events);
+            }
+        }
+
+        /// <summary>
+        /// Level <paramref name="index"/> won (1-based): counted when it is the next one, written, and the stop it reached paid, all before the
+        /// page shows it.
+        /// </summary>
+        public bool Won(int index)
+        {
+            Ensure();
+            if (!Game.Won(index))
+            {
+                return false;
+            }
+
+            Save();
+            CreditReached();
+            return true;
+        }
 
         /// <summary>The test button: one more win at once, shown on the page as a level's would be.</summary>
         public void AddWin(float now)
@@ -141,11 +256,30 @@ namespace Bloomlings.Playtest.Design
 
             WinsBefore = before;
             Game.MarkSeen();
+            Save();
+            CreditReached();
             Tip.Reset();
             ShowWin(now);
         }
 
-        /// <summary>The test button once every level is won: the trail from its start; nothing while the grand stop waits.</summary>
+        /// <summary>The preview's jump: <paramref name="wins"/> wins, all shown, their stops paid as the page opens.</summary>
+        public void Set(int wins, float now)
+        {
+            var game = new TrailGame(Plan, Cut.Levels, Game.Player);
+            while (game.Wins < wins && game.AddWin())
+            {
+            }
+
+            game.MarkSeen();
+            Game = game;
+            Forget(now);
+            Save();
+        }
+
+        /// <summary>
+        /// The test button once every level is won: the trail from its start, its stops paid already (a launch pays each once; a new profile is
+        /// paid again). Nothing while the grand stop waits.
+        /// </summary>
         public void Restart(float now)
         {
             if (!Game.Restart())
@@ -153,13 +287,11 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            WinsBefore = 0;
-            WonAt = LongAgo;
-            Tip.Reset();
+            Save();
+            Forget(now);
             GlideFrom = float.NaN;
             GlideAt = now;
             GlideStop = 0;
-            Event.Reset(this, now);
         }
 
         /// <summary>Starts this win's fill on the page, and when it reached a stop the glide to the next one after what the event shows there.</summary>
@@ -172,6 +304,126 @@ namespace Bloomlings.Playtest.Design
                 GlideAt = now + Event.GlideDelay(Cut.Reached(Wins) - 1);
                 GlideFrom = float.NaN;
             }
+
+            if (Game.GrandWaiting)
+            {
+                _grandDue = now + Event.FillDelay + Event.FillSeconds + Event.GrandDelay;
+            }
+        }
+
+        /// <summary>When this win's show is over: the bar's fill, and after a stop the event's show there and the glide on.</summary>
+        private float ShownBy => WonAt + (ReachedNew ? Event.GlideDelay(Cut.Reached(Wins) - 1) + Event.GlideSeconds : Event.FillDelay + Event.FillSeconds);
+
+        /// <summary>The page has shown every win, or it is left in the middle of a show: written once.</summary>
+        private void SeenAll()
+        {
+            if (Game.Unseen)
+            {
+                Game.MarkSeen();
+                Save();
+            }
+        }
+
+        /// <summary>The page is closed or left for a level: what it was showing counts as seen.</summary>
+        public void Leave() => SeenAll();
+
+        // ---- The grand stop that waits ----------------------------------------------------------------------------------------
+
+        /// <summary>Whether its show lies over the page at <paramref name="now"/> (<see cref="TrailEvent.DrawFinale"/>): the page's own taps wait.</summary>
+        public bool FinaleOn(float now) =>
+            GrandAt != Never && (Game.GrandWaiting || (CollectedAt != Never && now - CollectedAt < Event.GrandBackSeconds));
+
+        /// <summary>Whether a tap opens it now: it has come forward and is still closed.</summary>
+        public bool CanOpenGrand(float now) => Game.Finale == MakeoverFinale.Closed && GrandAt != Never && now - GrandAt >= Event.GrandEnterSeconds;
+
+        /// <summary>
+        /// The tap that opens it, written before its show (closed again, <see cref="FailedAt"/>, when it cannot be written); true when it opens.
+        /// </summary>
+        public bool OpenGrand(float now)
+        {
+            if (!CanOpenGrand(now) || !Written(now, game => game.Open()))
+            {
+                return false;
+            }
+
+            GrandOpenAt = now;
+            return true;
+        }
+
+        /// <summary>A tap on avatar <paramref name="index"/> of the open one: picked (another until Collect) and written.</summary>
+        public bool Pick(int index)
+        {
+            MakeoverChest? chest = Game.Chest;
+            return chest != null && index >= 0 && index < chest.Avatars.Count && Written(Clock, game => game.ChooseAvatar(chest.Avatars[index]));
+        }
+
+        /// <summary>The avatar picked, by its place in the chest (−1: none yet).</summary>
+        public int Picked
+        {
+            get
+            {
+                for (int i = 0; Game.Chest != null && Game.Avatar != null && i < Game.Chest.Avatars.Count; i++)
+                {
+                    if (Game.Chest.Avatars[i] == Game.Avatar)
+                    {
+                        return i;
+                    }
+                }
+
+                return -1;
+            }
+        }
+
+        /// <summary>Whether Collect takes a tap at <paramref name="now"/>: everything out, an avatar picked where there are some.</summary>
+        public bool CanCollect(float now) => Game.CanCollect && GrandOpenAt != Never && now - GrandOpenAt >= Event.GrandOpenSeconds;
+
+        /// <summary>
+        /// Collect: everything it holds credited once under its key in one save write, then the trail completed. Null when it cannot be yet, or
+        /// when the save could not be written (<see cref="FailedAt"/>): Collect stays for another tap.
+        /// </summary>
+        public EventCredit? Collect(float now)
+        {
+            if (_app == null || !CanCollect(now))
+            {
+                return null;
+            }
+
+            EventCredit? credit = _rewards.Collect(Game, _app.Meta.Events);
+            if (credit == null)
+            {
+                FailedAt = now;
+                return null;
+            }
+
+            CollectedAt = now;
+            Save();
+            return credit;
+        }
+
+        /// <summary>A change that counts only once it is written: undone, and the moment kept, when the file cannot be written.</summary>
+        private bool Written(float now, Func<TrailGame, bool> change)
+        {
+            string[] before = Game.Format();
+            if (!change(Game))
+            {
+                return false;
+            }
+
+            if (Save())
+            {
+                return true;
+            }
+
+            Game = TrailGame.Parse(Plan, Cut.Levels, before)!;
+            FailedAt = now;
+            return false;
+        }
+
+        /// <summary>Writes the state; false when it could not be written (tried again with the next write and as the page opens).</summary>
+        private bool Save()
+        {
+            _unwritten = !EventFile.Write(_folder, Event.FileName, Game.Format(), FailWrites);
+            return !_unwritten;
         }
 
         /// <summary>A drag: the map follows the finger (positive <paramref name="dy"/> down shows what is above), any glide stops, a tooltip closes.</summary>
@@ -189,6 +441,16 @@ namespace Bloomlings.Playtest.Design
             if (float.IsNaN(View))
             {
                 View = TrailLook.Focus(r, FocusStop);
+            }
+
+            if (_grandDue != Never && now >= _grandDue)
+            {
+                (GrandAt, _grandDue) = (_grandDue, Never);
+            }
+
+            if (Game.Unseen && now >= ShownBy)
+            {
+                SeenAll();
             }
 
             if (GlideStop < 0 || now < GlideAt)

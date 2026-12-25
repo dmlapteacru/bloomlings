@@ -37,9 +37,13 @@ namespace Bloomlings.Playtest.Design
             Paint(p, app, r, s, app.Now, !app.DrawingCovered);
         }
 
-        private static void Paint(IPainter p, DesignApp app, TrailRegions r, TrailSession s, float now, bool live)
+        /// <summary>How far the header goes up and the buttons go down as the grand stop comes forward (<see cref="TrailEvent.Away"/>), reference units.</summary>
+        private const float AwayUp = 260f, AwayDown = 300f;
+
+        private static void Paint(IPainter p, DesignApp app, TrailRegions r, TrailSession s, float now, bool uncovered)
         {
             TrailEvent e = s.Event;
+            bool finale = s.FinaleOn(now), live = uncovered && !finale;
             p.Mark(e.Slots.Page);
             p.Hit(r.Screen, s.CloseTip);
             float clock = now - s.OpenedAt;
@@ -65,13 +69,40 @@ namespace Bloomlings.Playtest.Design
                 p.VerticalScroll(r.Screen, dy => s.Scroll(r, dy));
             }
 
-            Header(p, app, r, s, now, live);
-            e.DrawLevel(p, app, r, s, live);
-            Kit.SecondaryButton(p, r.Test, e.T(s.Game.Done ? "reset" : "test"), live ? () => Test(app, s) : (Action?)null);
+            float away = e.Away(s, now);
+            if (away <= 0f)
+            {
+                Header(p, app, r, s, now, live);
+                Buttons(p, app, r, s, live);
+            }
+            else if (away < 1f)
+            {
+                // The header up and out, the buttons down and out, fading.
+                p.PushAlpha(1f - away);
+                p.PushTransform(0f, -p.U(AwayUp) * away, 1f, 0f, 0f);
+                Header(p, app, r, s, now, false);
+                p.PopTransform();
+                p.PushTransform(0f, p.U(AwayDown) * away, 1f, 0f, 0f);
+                Buttons(p, app, r, s, false);
+                p.PopTransform();
+                p.PopAlpha();
+            }
+
             if (live)
             {
                 e.DrawTip(p, r, s, now);
             }
+
+            if (finale)
+            {
+                e.DrawFinale(p, app, r, s, now, uncovered);
+            }
+        }
+
+        private static void Buttons(IPainter p, DesignApp app, TrailRegions r, TrailSession s, bool live)
+        {
+            s.Event.DrawLevel(p, app, r, s, live);
+            Kit.SecondaryButton(p, r.Test, s.Event.T(s.Game.Done ? "reset" : "test"), live ? () => Test(app, s) : (Action?)null);
         }
 
         /// <summary>The prototype's test button: one more win, or the trail from its start once every level is won.</summary>

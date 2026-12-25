@@ -747,7 +747,7 @@ namespace Bloomlings.Playtest.Design
                 if (s_hasDecor == null || s_hasDecor(e.BubblePicture))
                 {
                     list.Add(new Bubble(e.BubbleKey, e.T("bubble"), e.BubblePicture, "ui.home.bubble.event",
-                        () => app.OpenTrail(trail), false, e.BubbleRight, e.BubbleRight ? right++ : left++, trail.TimerText(app.LocalNow)));
+                        () => app.OpenTrail(trail), e.Calling(trail), e.BubbleRight, e.BubbleRight ? right++ : left++, trail.TimerText(app.LocalNow)));
                 }
             }
 
