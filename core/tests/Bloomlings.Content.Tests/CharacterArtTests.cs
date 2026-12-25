@@ -26,6 +26,9 @@ namespace Bloomlings.Content.Tests
         /// <summary>The generated 3D set: each hero with and without its face, and the group.</summary>
         private static IEnumerable<string> Set3D => Families.SelectMany(f => new[] { "3d/" + f + ".png", "3d/" + f + "-blank.png" }).Append("3d/group.png");
 
+        /// <summary>The walkers of the Shop's clearing previews (the kit's <c>CharacterArt.CatalogWalkers</c>): a leaf, a flower and a drop.</summary>
+        private static readonly string[] ShopWalkers = { "2d/walker-leaf-happy.png", "2d/walker-flower-happy.png", "2d/walker-drop-happy.png" };
+
         private static string RepositoryRoot
         {
             get
@@ -74,16 +77,18 @@ namespace Bloomlings.Content.Tests
             var paths = new HashSet<string>(entries.Select(e => e.Path), StringComparer.Ordinal);
             Assert.That(paths.Count, Is.EqualTo(entries.Count), "each file listed once");
 
-            // The 68 2D pictures are always generated: 11 characters × 4 (Wood shows the acorn since the owner removed the log
-            // on 2026-10-31) and the 24 round walkers in their materials' colours (the owner's 24 materials of 2026-11-01); the
-            // 9 generated 3D pictures are there, each the tool's or the owner's.
-            Assert.That(entries.Count(e => e.Path.StartsWith("2d/", StringComparison.Ordinal) && !e.Owner), Is.EqualTo(44 + RoundMaterial.All.Count));
-            Assert.That(entries.Count(e => e.Path.StartsWith("2d/walker-", StringComparison.Ordinal)), Is.EqualTo(RoundMaterial.All.Count), "a round walker a material, in its colour");
+            // The 71 2D pictures are always generated: 11 characters × 4 (Wood shows the acorn since the owner removed the log
+            // on 2026-10-31), the 24 round walkers in their materials' colours (the owner's 24 materials of 2026-11-01) and
+            // the three of the Shop's previews (2026-12-24); the 9 generated 3D pictures are there, each the tool's or the
+            // owner's.
+            string[] walkers = RoundMaterial.All.Select(m => "2d/walker-" + char.ToLowerInvariant(m.Code) + "-happy.png").Concat(ShopWalkers).ToArray();
+            Assert.That(entries.Count(e => e.Path.StartsWith("2d/", StringComparison.Ordinal) && !e.Owner), Is.EqualTo(44 + walkers.Length));
+            Assert.That(paths.Where(p => p.StartsWith("2d/walker-", StringComparison.Ordinal)), Is.EquivalentTo(walkers), "a round walker a material, in its colour, and the Shop previews' three");
             Assert.That(paths.Where(p => p.StartsWith("2d/log-", StringComparison.Ordinal)), Is.Empty, "no log");
             Assert.That(entries.Where(e => e.Owner).Select(e => e.Path).Where(p => !p.StartsWith("3d/", StringComparison.Ordinal)), Is.Empty, "owner pictures are 3D heroes in 3d/");
             Assert.That(Set3D.Where(p => !paths.Contains(p)), Is.Empty);
             Assert.That(entries.Where(e => e.Path.StartsWith("3d/", StringComparison.Ordinal) && !e.Owner).Select(e => e.Path).Where(p => !Set3D.Contains(p)), Is.Empty, "the tool generates only the set");
-            Assert.That(entries.Count(e => !e.Owner || Set3D.Contains(e.Path)), Is.EqualTo(53 + RoundMaterial.All.Count));
+            Assert.That(entries.Count(e => !e.Owner || Set3D.Contains(e.Path)), Is.EqualTo(53 + walkers.Length));
             Assert.That(entries.All(e => e.Slot.StartsWith("char.v.", StringComparison.Ordinal) || e.Slot.StartsWith("char.hero3d.", StringComparison.Ordinal)), Is.True);
         }
 
