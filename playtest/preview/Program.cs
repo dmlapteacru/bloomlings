@@ -58,7 +58,7 @@ bool passMotion = false;
 string? stagesMotion = null;
 (string Folder, bool End)? shopAnimations = null;
 (string Folder, float Seconds)? clearDrafts = null;
-bool memoryMotion = false, memoryLoading = false;
+bool memoryMotion = false, memoryLoading = false, trailLoading = false;
 string? bubblesMotion = null;
 bool barsMotion = false;
 bool gardenMotion = false;
@@ -381,6 +381,11 @@ for (int i = 0; i < args.Length; i++)
     {
         // --memory-loading: only the check that an event's picture reaches the profile on a slow phone without holding the page (it runs with every board too)
         memoryLoading = true;
+    }
+    else if (args[i] == "--trail-loading")
+    {
+        // --trail-loading: only every trail event's page on a slow phone (TrailLoadingCheck)
+        trailLoading = true;
     }
     else if (args[i] == "--memory-motion")
     {
@@ -863,6 +868,17 @@ if (memoryLoading)
     return held.Length > 0 ? 1 : 0;
 }
 
+if (trailLoading)
+{
+    string[] late = TrailLoadingCheck.Run(root).ToArray();
+    foreach (string line in late)
+    {
+        Console.WriteLine("FAIL " + line);
+    }
+
+    return late.Length > 0 ? 1 : 0;
+}
+
 if (memoryMotion)
 {
     Fixtures.MemoryMotionVideo(content, Path.Combine(outDir, "memory-motion"));
@@ -1011,6 +1027,7 @@ problems.AddRange(NavigationLoadingChecks.Run(content));
 problems.AddRange(WinLoadingCheck.Run(root));
 problems.AddRange(LoadingScreenCheck.Run(root));
 problems.AddRange(MemoryLoadingCheck.Run(content));
+problems.AddRange(TrailLoadingCheck.Run(root));
 Console.WriteLine($"slots used by the playtest screens: {usedSlots.Count} of {AssetSlots.All.Count}");
 if (only == null)
 {

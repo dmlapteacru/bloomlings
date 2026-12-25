@@ -12,6 +12,9 @@ namespace Bloomlings.Playtest.Design
     /// stop on each landing (a tap shows what it holds); over it the header (the info button opening its explainer, the logo, the time
     /// left, the close), the checkpoint bar (the wins toward the next stop on its plaque, the grand one at its end) and the test button; on
     /// the page's bottom the Level button with the next level's number. A grand stop that waits comes forward over it all.
+    /// It never makes the phone wait: a page of new pictures is held back once, when it opens (and coming back from a won level not even then,
+    /// its pictures are asked for while the board clears); from its first whole frame on everything is drawn in passing, and what it may show next
+    /// is asked for ahead: the neighbouring tiles, the stops a screen away, the event's own pictures (<see cref="TrailEvent.Pictures"/>).
     /// </summary>
     public static class TrailScreen
     {
@@ -32,9 +35,100 @@ namespace Bloomlings.Playtest.Design
             }
 
             TrailRegions r = Regions(p, s.Event);
-            s.Tick(r, app.Now);
-            s.Event.Tick(app, s, app.Now);
-            Paint(p, app, r, s, app.Now, !app.DrawingCovered);
+            float now = app.Now;
+            bool uncovered = !app.DrawingCovered;
+            s.Tick(r, now);
+            s.Event.Tick(app, s, now);
+            if (s.Whole)
+            {
+                Transient(p, () => Paint(p, app, r, s, now, uncovered));
+            }
+            else
+            {
+                Paint(p, app, r, s, now, uncovered);
+            }
+
+            Ask(p, r, s);
+            if (s.Whole && !s.Warmed && p is IPictureWarmer { WarmsPictures: true } warmer)
+            {
+                // Once the page stands: what a tap or the next win brings is made meanwhile.
+                s.Warmed = true;
+                warmer.Warm(() =>
+                {
+                    s.Event.WarmPictures(p, r, s);
+                    if (s.Wins >= s.Cut.Levels - 1)
+                    {
+                        Kit.PrimaryButton(p, r.Level, s.Event.T("done"), null, set: s.Event.LevelSet);
+                    }
+                });
+            }
+        }
+
+        /// <summary>
+        /// The page as the player will come back to it, asked for on every frame of a won level (its tiles there, the event's pictures, the
+        /// stop the win reached), and once drawn unseen, so that a worker makes the rest (<paramref name="warmer"/>).
+        /// </summary>
+        public static void Ahead(IPainter p, DesignApp app, TrailSession s, IPictureWarmer? warmer = null)
+        {
+            TrailRegions r = Regions(p, s.Event);
+            s.Prepare(r);
+            Ask(p, r, s);
+            warmer?.Warm(() => Paint(p, app, r, s, app.Now, true));
+        }
+
+        private static readonly string s_check = PainterBase.DecorPrefix + OwnerPictures.CheckRound;
+
+        /// <summary>Asks for the pictures the page may show next, without waiting for one.</summary>
+        private static void Ask(IPainter p, TrailRegions r, TrailSession s) => Transient(p, () =>
+        {
+            TrailEvent e = s.Event;
+            for (int i = 0; i < r.Map.Tiles.Count; i++)
+            {
+                if (Near(r, TrailLook.TileBox(r, s.View, i), r.Map.TileHeight * r.Scale))
+                {
+                    p.HasSprite(e.TileNames[i]);
+                }
+            }
+
+            p.HasSprite(s_check);
+            Ask(p, e.Pictures);
+            bool grand = s.Game.GrandWaiting || (s.Plan.GrandWaits && s.Game.Reached >= s.Plan.GrandStop);
+            for (int k = 0; k < r.Map.Stops.Count; k++)
+            {
+                if (Near(r, TrailLook.StopBox(r, s.View, k), r.Screen.Height))
+                {
+                    Ask(p, e.StopPictures(k));
+                    grand |= k == r.Map.Last;
+                }
+            }
+
+            if (grand)
+            {
+                Ask(p, e.GrandPictures);
+            }
+        });
+
+        private static void Ask(IPainter p, IReadOnlyList<string> pictures)
+        {
+            for (int i = 0; i < pictures.Count; i++)
+            {
+                p.HasSprite(pictures[i]);
+            }
+        }
+
+        /// <summary>Whether <paramref name="box"/> is on the screen or within <paramref name="reach"/> of it.</summary>
+        private static bool Near(TrailRegions r, Box box, float reach) => box.Bottom >= r.Screen.Top - reach && box.Top <= r.Screen.Bottom + reach;
+
+        private static void Transient(IPainter p, Action draw)
+        {
+            if (p is ITransientPictures passing)
+            {
+                passing.Transient(draw);
+            }
+            else
+            {
+                draw();
+            }
         }
 
         /// <summary>How far the header goes up and the buttons go down as the grand stop comes forward (<see cref="TrailEvent.Away"/>), reference units.</summary>
@@ -303,6 +397,19 @@ namespace Bloomlings.Playtest.Design
             RewardTips.Draw(p, s.Tip, now,
                 k => RewardTipLook.Rewards(TrailLook.StopBox(r, s.View, k), TrailLook.MapArea(r), p.U(1f), s.Event.Held(p, k).Count),
                 (k, t) => RewardTips.RewardsOn(p, s.Event.Held(p, k), t));
+        }
+
+        /// <summary>The default tooltips' pictures, drawn to be made ahead (<see cref="TrailEvent.WarmPictures"/>).</summary>
+        public static void WarmTips(IPainter p, TrailSession s)
+        {
+            float side = p.U(RewardTipLook.Icon);
+            for (int k = 0; k < s.Plan.Stops; k++)
+            {
+                foreach (RewardCards.Item item in s.Event.Held(p, k))
+                {
+                    item.Draw(p, new Box(0f, 0f, side, side));
+                }
+            }
         }
 
         /// <summary>
