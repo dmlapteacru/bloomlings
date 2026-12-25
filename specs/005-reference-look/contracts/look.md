@@ -2114,3 +2114,29 @@ and Bloom Rewards share it; the chests on the mini-games' own bars have the tool
   bar 351 long instead of 702, in the page's middle, its heart 98 instead of 118.
 - **On a mini-game's bar** the chest is a touch target of its own inside the bar's: its tooltip opens under it over the page, the page taking
   no tap until it is closed; the rest of the bar and its plaque open the popup. None while a passage or the chest's show runs.
+
+### 6.32 Egg Trail, Easter's map page, and the toys it is made of (the owner, 2026-12-25; playtest, Unity not ported)
+
+"Assemble it on your map. But the eggs must look better, more game-like, with cartoon textures. The prints seem turned the wrong way: we go from
+below upward. Some things are not drawn whole, a wheel of the barrow." The page is Heart Week's (one code since that day: `TrailScreen`,
+`TrailSession`, `TrailGame`); its own are the kit's `EggTrailLook`, `EggTrailSheet`, `EggTrailData`, the playtest's `EggTrailScreen`, tokens
+`ui.eggtrail.*`, slots `ui.eggtrail*`, pictures by `tools/egg-trail`; how such an event is made: the skill `bloomlings-trail-event`.
+
+- **The toys** (skill `bloomlings-art`): every thing a small model, whole from every side we see, plump, its patterns raised, a gold hoop with a
+  flower, thick rounded edges, a crisp glint, a thin outline in its own dark tone; light from the upper left, seen 16 degrees from above. No hearts:
+  those are Heart Week's.
+- **The map**: 1080 x 9600, a sand trail winding up a meadow past ten landings; cottages, a mill whose sails turn (24 degrees a second), a hen-house, a
+  flowered arch, two brooks with bridges, blossoming trees; at the top a stage under a flowered arch with the golden egg. Over it three egg balloons
+  rising and twelve butterflies.
+- **A win**: a hare's single paws run on up the trail, toes ahead, left and right in turn, from 0.35 s over 0.85 s, each pressed in with a puff of sand;
+  the bar fills with them.
+- **An egg reached**: the camera comes nearer (x1.36) as it rocks two times and a half and a crack runs round it, 0.85 s; it breaks as it swings through
+  its middle: its light behind it, blossoms and bits of its shell thrown up, its top over in one arc (0.9 s) onto the grass beside the nest, rocking out; its
+  rewards rise one after another (0.6 s, 0.16 s apart), hang swaying over a second and fly up off the page from 2.15 s on; the check pops in; the camera draws back on
+  the way to the next egg (1.5 s), nothing stopping between.
+- **The next egg** rocks softly for 1.3 s every 6.5 s; nothing pulses. A tap opens the reward tooltip (§6.31).
+- **The golden egg**, 0.45 s after the last prints: the page darkens (`ui.eggtrail.dusk`, 82 %), the header and the button leave, it comes forward in 1.0 s with rays
+  behind it, its wings beating slowly, and waits: "Tap to open". Tapped, it rocks and cracks for 0.85 s, two strong beats of its wings, its crowned top flies
+  off the page; the coins and the boosters stand in a bowed row over it, 1.05 s later the two avatars in Bunny Trail's frame ("Choose your avatar"), Collect at 2.7 s,
+  taking a tap once one is chosen. A write that fails keeps everything with "Not saved yet: tap Collect again". Collected, it goes back to its stage, open, in 0.8 s.
+- What is won is the player's before its show: a page closed in the middle opens on the next stop, a golden egg not collected comes forward again.

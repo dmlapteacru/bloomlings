@@ -119,11 +119,11 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>An egg at rest, open long ago.</summary>
         public static readonly EggPose Opened = new EggPose(0f, 1f, 100f);
 
-        /// <summary>The egg the prints reached, <paramref name="s"/> seconds after they did.</summary>
+        /// <summary>The egg the prints reached, <paramref name="s"/> seconds after they did: it rocks two times and a half, breaks as it swings through its middle and rings out from there.</summary>
         public static EggPose Opening(float s)
         {
             float open = s - Breaks;
-            float turn = s <= 0f ? 0f : open < 0f ? 6.5f * Motion.Smooth(s / 0.35f) * (float)Math.Sin(2d * Math.PI * 3d * s) : Motion.Ring(open, 5f, 2.6f, 0.9f);
+            float turn = s <= 0f ? 0f : open < 0f ? 6.5f * Motion.Smooth(s / 0.35f) * (float)Math.Sin(2d * Math.PI * 2.5d * s / Breaks) : Motion.Ring(open, -5f, 2.6f, 0.9f);
             return new EggPose(turn, Motion.Smooth(Motion.Span(s, 0.12f, Breaks - 0.17f)), open < 0f ? -1f : open);
         }
 
@@ -220,7 +220,7 @@ namespace Bloomlings.Client.UI.Design
         public static EggPose GoldOpening(float s)
         {
             float open = s - GoldBreaks;
-            float turn = s <= 0f ? 0f : open < 0f ? 4.2f * Motion.Smooth(s / 0.35f) * (float)Math.Sin(2d * Math.PI * 3d * s) : Motion.Ring(open, 3.4f, 2.4f, 1f);
+            float turn = s <= 0f ? 0f : open < 0f ? 4.2f * Motion.Smooth(s / 0.35f) * (float)Math.Sin(2d * Math.PI * 2.5d * s / GoldBreaks) : Motion.Ring(open, -3.4f, 2.4f, 1f);
             return new EggPose(turn, Motion.Smooth(Motion.Span(s, 0.08f, GoldBreaks - 0.13f)), open < 0f ? -1f : open);
         }
 

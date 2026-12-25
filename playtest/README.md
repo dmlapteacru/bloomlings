@@ -80,6 +80,9 @@ full playtest also compiles the designed screens of `playtest/design/` and the h
     card as a chest with what it holds on its tooltip, and a tap on a chest on a mini-game's bar opens the same (the owner's word of
     2026-12-25, `contracts/look.md` §6.31; the kit's `RewardTipLook`, `design/RewardTips.cs`; `--stages-motion [garden|butterfly|pass]`
     writes the video frames);
+  - Egg Trail, Easter's map page (the owner's word of 2026-12-25, `contracts/look.md` §6.32; the shared trail page of Heart Week, frames 880-893;
+    `--egg-trail-motion <dir> 1` films the way down the map and five wins, `2` the golden egg, at the true speed through `Film.cs`; pictures by
+    `tools/egg-trail`; a new event of the kind: the skill `bloomlings-trail-event`);
   - Home in the reference layout (spec 005 FR-024, `contracts/look.md` §6.4) in its early look (frame 2) and, once the
     features unlock, the progressed look (frame 3): the header row on top (the owner's request of 2026-10-04: Settings
     at the left, the large Petals pill centered with the Play button's leaves and flower on its corners, the profile

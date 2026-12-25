@@ -75,6 +75,9 @@ namespace Bloomlings.Playtest.Design
 
         public override IReadOnlyList<string> GrandPictures => GoldPictures;
 
+        /// <summary>Whether the page draws picture <paramref name="name"/> well below its size (everything but the map): the phone keeps smaller copies of it.</summary>
+        public static bool Shrinks(string name) => name.StartsWith(PainterBase.DecorPrefix + "eggtrail-", StringComparison.Ordinal) && !name.StartsWith(PainterBase.DecorPrefix + "eggtrail-map-", StringComparison.Ordinal);
+
         private static string[][] MakeEggs()
         {
             var eggs = new string[EggTrailSheet.Whole.Length][];

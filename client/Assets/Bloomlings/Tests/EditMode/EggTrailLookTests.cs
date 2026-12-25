@@ -128,7 +128,7 @@ namespace Bloomlings.Client.Tests
                 for (int i = 0; i < count; i++)
                 {
                     int reward = i, of = count;
-                    Smooth("reward " + i, s => EggTrailLook.Reward(reward, of, s, 0f).Y, 0.1f + (EggTrailLook.RewardEvery * i), 2.4f, 0.16f);
+                    Smooth("reward " + i, s => EggTrailLook.Reward(reward, of, s, 0f).Y, 0.1f + (EggTrailLook.RewardEvery * i), 2.4f, 0.17f);
                     float seen = 0f;
                     for (float s = 0f; s < 6f; s += Step)
                     {
@@ -194,7 +194,7 @@ namespace Bloomlings.Client.Tests
                 cells.AddRange(some);
             }
 
-            cells.AddRange(new[] { EggTrailSheet.NestBack, EggTrailSheet.NestFront, EggTrailSheet.Glow, EggTrailSheet.Rays, EggTrailSheet.GoldStanding, EggTrailSheet.Gold, EggTrailSheet.GoldLow, EggTrailSheet.GoldFront, EggTrailSheet.GoldNestBack, EggTrailSheet.GoldNestFront, EggTrailSheet.Sails });
+            cells.AddRange(new[] { EggTrailSheet.NestBack, EggTrailSheet.NestFront, EggTrailSheet.Glow, EggTrailSheet.Shade, EggTrailSheet.Rays, EggTrailSheet.GoldStanding, EggTrailSheet.Gold, EggTrailSheet.GoldLow, EggTrailSheet.GoldFront, EggTrailSheet.GoldNestBack, EggTrailSheet.GoldNestFront, EggTrailSheet.Sails });
             Assert.That(EggTrailSheet.Whole.Length, Is.EqualTo(EggTrailLook.Map.Last), "an egg of its own at every stop but the golden one");
             Assert.That(EggTrailSheet.Fly.Length, Is.EqualTo(EggTrailSheet.Whole.Length * EggTrailLook.Moments));
             var sizes = new Dictionary<string, (int W, int H)>();
@@ -214,14 +214,43 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheOwnersRecords_NameEveryPicture()
+        public void EveryPicture_IsRecorded_AsItIsNow()
         {
-            string source = File.ReadAllText(Path.Combine(Decor, "..", "..", "SOURCE.md"));
+            string source = File.ReadAllText(Path.Combine(Decor, "..", "..", "SOURCE.md")), notices = File.ReadAllText(Path.Combine(Application.dataPath, "..", "THIRD_PARTY_NOTICES.md"));
+            int pictures = 0;
             foreach (string file in Directory.GetFiles(Decor, "eggtrail-*"))
             {
                 if (!file.EndsWith(".meta", StringComparison.Ordinal))
                 {
-                    Assert.That(source, Does.Contain(Path.GetFileName(file)));
+                    using var sha = System.Security.Cryptography.SHA256.Create();
+                    string name = Path.GetFileName(file), hash = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(file))).Replace("-", string.Empty).ToLowerInvariant();
+                    Assert.That(source, Does.Contain("| `" + name + "` |").And.Contain("`" + hash + "`"), name + ": run tools/egg-trail/sheets.py");
+                    Assert.That(notices, Does.Contain("Decor/" + name + "` |"), name);
+                    pictures++;
+                }
+            }
+
+            Assert.That(pictures, Is.EqualTo(EggTrailLook.Map.Tiles.Count + EggTrailSheet.Whole.Length + 5), "the map, a sheet an egg, the golden one, the small things, the sails, the balloon, the logo");
+        }
+
+        [Test]
+        public void TheGoldenEggsPage_StandsInTheSafeArea_NothingOverAnother()
+        {
+            foreach (Box safe in new[] { new Box(0f, 110f, 1080f, 2277f), new Box(0f, 0f, 1080f, 1920f), new Box(0f, 120f, 1080f, 2450f), new Box(0f, 48f, 1536f, 2016f) })
+            {
+                (float x, float y, float unit) = EggTrailLook.GoldPlace(safe);
+                Box collect = EggTrailLook.GoldCollect(safe), first = EggTrailLook.GoldAvatar(safe, 0, 2), second = EggTrailLook.GoldAvatar(safe, 1, 2);
+                Assert.That(y + (1.35f * unit), Is.LessThan(collect.Top), "the nest over Collect");
+                Assert.That(x - (1.9f * unit) >= safe.Left && x + (1.9f * unit) <= safe.Right, Is.True, "its wings on the page");
+                Assert.That(collect.Within(safe) && first.Within(safe) && second.Within(safe) && first.Right < second.Left, Is.True);
+                for (int count = 1; count <= 5; count++)
+                {
+                    for (int i = 0; i < count; i++)
+                    {
+                        Box reward = EggTrailLook.GoldReward(safe, i, count);
+                        Assert.That(reward.Within(safe) && reward.Top > first.Bottom && reward.Bottom < y - (0.35f * unit), Is.True, "reward " + i + " of " + count + " between the avatars and the egg");
+                        Assert.That(i == 0 || reward.Left >= EggTrailLook.GoldReward(safe, i - 1, count).Right, Is.True, "beside the one before");
+                    }
                 }
             }
         }

@@ -23,6 +23,7 @@ namespace Bloomlings.Client.Tests
         private static readonly (string Prefix, string StatsSet, TrailPlan Plan)[] Events =
         {
             ("heartweek", "heartweek", TrailPlans.HeartWeek),
+            ("eggtrail", "eggtrail", TrailPlans.EggTrail),
         };
 
         [Test]

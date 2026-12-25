@@ -14,7 +14,10 @@ namespace Bloomlings.Client.Tests
     /// </summary>
     public class TrailLookTests
     {
-        private static readonly (string Name, TrailMap Map, TrailPlan Plan)[] Maps = { ("heartweek", HeartWeekMap.Map, TrailPlans.HeartWeek) };
+        private static readonly (string Name, TrailMap Map, TrailPlan Plan)[] Maps =
+        {
+            ("heartweek", HeartWeekMap.Map, TrailPlans.HeartWeek), ("eggtrail", EggTrailLook.Map, TrailPlans.EggTrail),
+        };
 
         private static readonly (float Width, float Height, Insets Insets)[] Phones =
         {
