@@ -1,0 +1,256 @@
+{
+ "format": "round-proof.v1",
+ "number": 291,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 20775000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 20775000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 37650000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 37650000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 45950000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 65775000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 65775000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 78350000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 104625000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 152500000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 198575000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 209825000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 235800000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 244575000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 264900000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 283650000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 301975000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 313250000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 333050000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 356625000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 376550000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 407425000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 419050000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 432175000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 447925000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 83,
+  "share": 0.83,
+  "wilson95": [
+   0.745,
+   0.891
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.06,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": {
+   "ok": false,
+   "pods": [
+    {
+     "pod": 5,
+     "revealAt": 20,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 9,
+     "revealAt": 22,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.24,
+   "tight": 0.9
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 171,
+   "share": 0.855,
+   "wilson95": [
+    0.8,
+    0.897
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 260,
+     "cells": 56,
+     "held": {
+      "material": "B",
+      "under": 37,
+      "share": 0.451
+     },
+     "atW": 0.318,
+     "command": 10,
+     "front": 15
+    }
+   ],
+   "lastOpenAtW": 0.318,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (260): под ним 45 % материала B (37 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "C",
+     "cells": 3,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 16,
+       "count": 3,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 3,
+   "pressure": {
+    "with": 1.24,
+    "without": 0.93
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0251-L0300.md",
+  "notes": [
+   "бутон 1 (260): под ним 45 % материала B (37 клеток; §8: раскрытие меняет полезность лотов)",
+   "опасных развилок 3 (ориентир 0–2, §5)",
+   "последний запуск при 95 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
