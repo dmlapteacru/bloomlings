@@ -329,13 +329,15 @@ namespace Bloomlings.Playtest.Design
             return ToScreen(box).Contains(x, y) ? Math.Max(0f, Now - at) : -1f;
         }
 
+        public bool Fading => Alpha < 0.996f;
+
         public void PushAlpha(float alpha) => _alpha.Add(Alpha * Math.Max(0f, Math.Min(1f, alpha)));
 
         /// <summary>
         /// Whether a label fading now needs a layer of its own: one of several passes (an outline or a look's shadow, extrusion and fill), which
         /// would show each other through when each fades by itself, the outline turning the letters brown.
         /// </summary>
-        protected bool FadesWhole(TypeStyle style, TextLook? look) => Alpha < 0.996f && (look != null || style.Outline > 0f);
+        protected bool FadesWhole(TypeStyle style, TextLook? look) => Fading && (look != null || style.Outline > 0f);
 
         /// <summary>The box a label's passes stay in, for its layer: the letters with their outline, extrusion and soft shadow round them.</summary>
         protected static Box FadeBox(float left, float baseline, float width, float size)

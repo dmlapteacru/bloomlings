@@ -20,14 +20,15 @@ namespace Bloomlings.Playtest.Design
             float[] sy = { 0, (float)Math.Round(h * sourceY), (float)Math.Round(h * (1 - sourceY)), h };
             float[] dx = { b.Left, (float)Math.Round(b.Left + bx), (float)Math.Round(b.Right - bx), b.Right };
             float[] dy = { b.Top, (float)Math.Round(b.Top + by), (float)Math.Round(b.Bottom - by), b.Bottom };
+            // Inner edges overlap by under a pixel, so the pieces' smoothed edges leave no faint seams; not while the picture fades, when each
+            // piece fades by itself and the overlap would show as a grid (a button with no action).
+            float seam = p.Fading ? 0f : 0.75f;
             for (int y = 0; y < 3; y++)
             {
                 for (int x = 0; x < 3; x++)
                 {
                     if (dx[x + 1] > dx[x] && dy[y + 1] > dy[y])
                     {
-                        // Inner edges overlap by under a pixel, so the pieces' smoothed edges leave no faint seams.
-                        const float seam = 0.75f;
                         p.SpritePart(name, new Box(sx[x], sy[y], sx[x + 1], sy[y + 1]), new Box(dx[x] - (x > 0 ? seam : 0f), dy[y] - (y > 0 ? seam : 0f), dx[x + 1] + (x < 2 ? seam : 0f), dy[y + 1] + (y < 2 ? seam : 0f)));
                     }
                 }
