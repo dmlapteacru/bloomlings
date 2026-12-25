@@ -91,6 +91,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The cream pill in its tan rim (1024 × 280, the purple one turned cream): the left-hand labels and the timers.</summary>
         public static readonly SkinSlice PillCream = new SkinSlice("ui9-pill-cream", 0.14f, 0.45f, 0f, 0.26f, 0.14f, 0.26f, 0.14f);
 
+        /// <summary>The cream pill in the crimson of the Bloom Pass' free cards (1024 × 280; the owner's word of 2026-12-25): "Free" over them.</summary>
+        public static readonly SkinSlice PillCrimson = new SkinSlice("bloompass-pill-free", 0.14f, 0.45f, 0f, 0.26f, 0.14f, 0.26f, 0.14f);
+
         /// <summary>The wooden pill in its cream rim (2002 × 339, the owner's sharper picture at full size): Home's progress bar.</summary>
         public static readonly SkinSlice PillWood = new SkinSlice("ui9-pill-wood", 0.085f, 0.45f, 0f, 0.2f, 0.16f, 0.2f, 0.16f);
 

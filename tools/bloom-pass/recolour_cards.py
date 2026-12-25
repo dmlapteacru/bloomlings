@@ -1,19 +1,21 @@
 """Recolours Bloom Rewards' gold reward card into the reward cards of the Bloom Pass, and Bloom Rewards' green well into the
-neutral sand well of the mini-games' stages popup.
+neutral sand well of the mini-games' stages popup; and the game's cream pill into the crimson one of the pass' "Free".
 
 The owner's word of 2026-12-21 ("can the Free cards be red? and the gold ones more golden"): the free row's card is the
 same card with its rays in crimson, the premium row's in a deeper, more saturated gold than Bloom Rewards' pale one.
 His word of 2026-12-22 ("in the mini-games the cards simply cream, the background more neutral, not tied to an event or the
 pass"): the popups' cards are his own cream and light green ones (tools/bloom-rewards), so the leaf green and dew blue cards
 and the berry red and dew blue wells of the day before are gone, and his green well with its faint leaves comes in sand.
+His word of 2026-12-25 ("paint the Free plaque red, so it does not draw attention to itself"): the cream pill in the free
+cards' crimson, its rim a little lighter than its face.
 Each pixel's brightness over the picture (a card's rim's dark edge to its rays' light middle) is mapped onto a ramp of the
 new colour, the alpha kept, so the rim, the bevel, the rays and the leaves stay as the owner drew them.
 
     python3 -I tools/bloom-pass/recolour_cards.py
 
-reads  tools/bloom-rewards/source/Reward_Active.png and Track_Green.png
+reads  tools/bloom-rewards/source/Reward_Active.png and Track_Green.png, and Decor/ui9-pill-cream.png
 writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/bloompass-card-free.png, bloompass-card-premium.png
-       and bloomrewards-well-sand.jpg
+       and bloomrewards-well-sand.jpg, and bloompass-pill-free.png
 """
 
 import os
@@ -33,6 +35,9 @@ RAMPS = {
     "bloompass-card-free.png": [(0.0, "#5A0518"), (0.45, "#8E0D2B"), (0.65, "#A8123A"), (0.8, "#C41D44"), (0.9, "#DA3157"), (1.0, "#F06282")],
     "bloompass-card-premium.png": [(0.0, "#946600"), (0.45, "#D9A200"), (0.65, "#F2BC00"), (0.8, "#FFD015"), (0.9, "#FFDF3A"), (1.0, "#FFEF85")],
 }
+
+# The cream pill's dark line (0.5), its tan rim (about 0.7) and its cream face (0.93 to 1), by brightness as it is.
+PILL = [(0.0, "#4A0415"), (0.5, "#7A0926"), (0.62, "#96102F"), (0.7, "#C42D51"), (0.8, "#B8234A"), (0.93, "#A8163C"), (1.0, "#B61F47")]
 
 # The wells, from the green well's darkest pixel to its lightest.
 WELLS = {
@@ -80,6 +85,15 @@ def main():
         print("wrote", name, out.size)
 
     wells()
+    pill()
+
+
+def pill():
+    cream = Image.open(os.path.join(DECOR, "ui9-pill-cream.png")).convert("RGBA")
+    out = Image.new("RGBA", cream.size)
+    out.putdata([ramp(PILL, ((0.299 * r) + (0.587 * g) + (0.114 * b)) / 255.0) + (a,) for r, g, b, a in cream.getdata()])
+    out.save(os.path.join(DECOR, "bloompass-pill-free.png"), optimize=True)
+    print("wrote bloompass-pill-free.png", out.size)
 
 
 def wells():

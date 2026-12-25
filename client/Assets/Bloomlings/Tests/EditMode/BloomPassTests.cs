@@ -115,6 +115,12 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Well.Top, Is.GreaterThan(r.Bar.Bottom));
                 Assert.That(r.Well.Bottom, Is.LessThanOrEqualTo(h - insets.Bottom + 0.5f), "the well inside the safe area");
                 Assert.That(r.Unlock.Bottom, Is.LessThan(r.View.Top), "the head row over the rows");
+                Assert.That(r.PremiumLabel.Bottom, Is.LessThanOrEqualTo(r.Unlock.Top + 1f), "\"Premium\" over its price");
+                Assert.That(r.Unlock.CenterX, Is.EqualTo(r.Premium[0].CenterX).Within(1f), "the price in the middle over its cards");
+                Assert.That(r.FreePill.CenterX, Is.EqualTo(r.Free[0].CenterX).Within(1f), "Free in the middle over its cards");
+                Assert.That(r.Unlock.Width, Is.LessThan(r.Premium[0].Width * 0.8f), "the price button short (the owner's word of 2026-12-25)");
+                Assert.That((r.Heart.Left + r.Badge.Right) / 2f, Is.EqualTo(w / 2f).Within(3f), "the hearts bar with its heart and node in the page's middle");
+                Assert.That(r.Bar.Width, Is.LessThan(w * 0.4f), "half as long as it was");
                 Assert.That(r.Free[0].Top, Is.GreaterThanOrEqualTo(r.View.Top));
                 for (int i = 0; i < 20; i++)
                 {

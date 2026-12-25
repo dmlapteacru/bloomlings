@@ -278,6 +278,9 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly string s_freeCard = PainterBase.DecorPrefix + OwnerPictures.BloomPassFreeCard;
 
+        /// <summary>A button under the explainer: it does nothing there, but keeps its look (none would grey it).</summary>
+        private static readonly Action s_covered = () => { };
+
         private static readonly string s_gift = PainterBase.DecorPrefix + OwnerPictures.RooftopChest;
 
         /// <summary>The page laid out now: its rows scrolled where the player left them, or to the tier being earned.</summary>
@@ -698,35 +701,37 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// "Free" on the cream pill, "Premium" with the crown over the green price pill; once bought "Premium" with the crown alone,
+        /// "Free" on a crimson pill as its cards, so it does not draw the eye (the owner's word of 2026-12-25), "Premium" with the crown over the green price pill; once bought "Premium" with the crown alone,
         /// larger, in the price's place (the owner's word of 2026-12-21: "after the purchase do not show Unlocked, just Premium").
         /// </summary>
         private static void Head(IPainter p, DesignApp app, BloomPassRegions r, bool live)
         {
             BloomPassSession s = app.Pass;
             TextLook letters = NavigationSkin.TitleLetters;
-            p.Mark("ui.skin.pill");
-            Box free = r.FreePill;
-            Box freeText = Kit.HasSkin(p, SkinSlices.PillCream) ? Kit.Skin(p, SkinSlices.PillCream, free) : free;
-            if (!Kit.HasSkin(p, SkinSlices.PillCream))
+            p.Mark("ui.bloompass.free");
+            Box free = r.FreePill, freeText = free;
+            if (Kit.HasSkin(p, SkinSlices.PillCrimson))
             {
-                Kit.RaisedRow(p, free, free.Height / 2f);
+                freeText = Kit.Skin(p, SkinSlices.PillCrimson, free);
+            }
+            else
+            {
+                p.FillRound(free, free.Height / 2f, C.BloomPassWell);
             }
 
             p.Mark("font.shop");
-            p.Text(PlaytestText.T("bloompass.free"), free.CenterX, free.CenterY, NavigationSkin.Balance, C.InkBrown, freeText.Width * 0.9f, free.Height * 0.5f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrown));
+            p.Text(PlaytestText.T("bloompass.free"), free.CenterX, free.CenterY, NavigationSkin.Balance, C.BloomPassPanel, freeText.Width * 0.9f, free.Height * 0.5f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.BloomPassPanel));
 
             if (s.Game.Premium)
             {
                 p.Mark("ui.bloompass.unlock");
-                Box place = r.Unlock;
-                PremiumLabel(p, new Box(place.Left, place.Top + (place.Height * 0.1f), place.Right, place.Bottom - (place.Height * 0.1f)), letters);
+                PremiumLabel(p, Box.FromCenter(r.Unlock.CenterX, r.Unlock.CenterY, BloomPassLook.CardWidth * r.K, 66f * r.K), letters);
                 return;
             }
 
             PremiumLabel(p, r.PremiumLabel, letters);
             p.Mark("ui.bloompass.unlock");
-            Kit.PrimaryButton(p, r.Unlock, BloomPassPlan.PriceText, live ? () => Buy(app) : (Action?)null);
+            Kit.PrimaryButton(p, r.Unlock, BloomPassPlan.PriceText, live ? () => Buy(app) : s_covered);
         }
 
         /// <summary>The crown and "Premium" centred in <paramref name="label"/>.</summary>
@@ -831,7 +836,7 @@ namespace Bloomlings.Playtest.Design
             if (claimable && box.Bottom <= r.View.Bottom && box.Top >= r.View.Top)
             {
                 p.Mark("ui.bloompass.card");
-                Kit.PrimaryButton(p, parts.Claim.Scale(claimShown, claimShown), PlaytestText.T("bloompass.claim"), live ? claim : (Action?)null);
+                Kit.PrimaryButton(p, parts.Claim.Scale(claimShown, claimShown), PlaytestText.T("bloompass.claim"), live ? claim : s_covered);
             }
             else if (claimed)
             {
@@ -910,8 +915,8 @@ namespace Bloomlings.Playtest.Design
 
             var bar = new ExplainItem(PlaytestText.T("bloompass.explain.bar")) { CaptionUnits = 44f };
             (_, float barLine, _) = Explainers.Caption(p, bar);
-            bar.At(p.Width * 0.62f, r.Timer.CenterY - (barLine * 0.5f))
-                .Spot(r.Bar.Inset(-r.Heart.Width * 0.5f, 0f), 6f, (r.Bar.Height / 2f / u) + 10f)
+            bar.At(p.Width * 0.7f, r.Timer.CenterY - (barLine * 0.5f))
+                .Spot(new Box(r.Heart.Left, r.Badge.Top, r.Badge.Right, r.Badge.Bottom), 4f, (r.Badge.Height / 2f / u) + 4f)
                 .ArrowTo(r.Bar, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
             ex.Items.Add(bar);
 

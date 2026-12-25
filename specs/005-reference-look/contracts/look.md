@@ -2108,5 +2108,9 @@ and Bloom Rewards share it; the chests on the mini-games' own bars have the tool
   everywhere there are popups of this kind"): "Reach tier 9 / to win this reward!", "Unlock Premium and reach / tier 9 to win this reward!",
   "Ready to claim!", a gift chest what it holds; the card's own Claim presses alone. Its current node and its claimable cards are still too; the
   gold cards keep their shimmer, beam and motes (2026-12-21).
+- **The pass' head** (his words of the same day: "the purchase button shorter but a little taller", "paint the Free plaque red, so it does not
+  draw attention to itself", "the heart a little smaller and the progress bar half as long"): the green price 284 × 98 of the page's 935 units
+  (390 × 82 before), "Free" on a crimson pill of 244 × 76 in cream letters without an outline, both in the middle over their cards; the hearts
+  bar 351 long instead of 702, in the page's middle, its heart 98 instead of 118.
 - **On a mini-game's bar** the chest is a touch target of its own inside the bar's: its tooltip opens under it over the page, the page taking
   no tap until it is closed; the rest of the bar and its plaque open the popup. None while a passage or the chest's show runs.

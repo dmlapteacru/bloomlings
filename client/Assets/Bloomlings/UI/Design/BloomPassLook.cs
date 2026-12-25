@@ -156,15 +156,18 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The logo's centre and width (his picture's aspect kept), the timer pill's centre and size.</summary>
         public const float LogoX = 272f, LogoY = 212f, LogoWidth = 470f, LogoAspect = 1024f / 516f, TimerX = 272f, TimerY = 362f, TimerWidth = 250f, TimerHeight = 62f;
 
-        /// <summary>The bar: its middle's y, the channel's ends and height, the heart and the badge.</summary>
-        public const float BarY = 492f, BarLeft = 110f, BarRight = 812f, BarHeight = 66f, HeartX = 96f, HeartSize = 118f, BadgeX = 822f, BadgeWidth = 140f, BadgeHeight = 108f;
+        /// <summary>The bar in the page's middle: its middle's y, the channel's ends and height, the heart and the badge (the owner's word of 2026-12-25: the bar half as long, the heart a little smaller).</summary>
+        public const float BarY = 492f, BarLeft = 281f, BarRight = 632f, BarHeight = 66f, HeartX = 272f, HeartSize = 98f, BadgeX = 642f, BadgeWidth = 140f, BadgeHeight = 108f;
 
         /// <summary>The well: its top under the panel's top, its side and foot gaps and its corners.</summary>
         public const float WellTop = 560f, WellSide = 14f, WellFoot = 14f, WellRadius = 36f;
 
-        /// <summary>The head row in the well: "Free", "Premium" and Unlock.</summary>
-        public const float FreeX = 238f, FreeY = 96f, FreeWidth = 300f, FreeHeight = 84f, PremiumX = 692f, PremiumY = 36f, PremiumWidth = 300f, PremiumHeight = 50f,
-            UnlockY = 104f, UnlockWidth = 390f, UnlockHeight = 82f, HeadHeight = 162f;
+        /// <summary>
+        /// The head row in the well, each part in the middle over its cards: "Free", "Premium" and Unlock (the owner's word of 2026-12-25: the
+        /// purchase button shorter and a little taller).
+        /// </summary>
+        public const float FreeX = 226f, FreeY = 113f, FreeWidth = 244f, FreeHeight = 76f, PremiumX = 709f, PremiumY = 36f, PremiumWidth = 300f, PremiumHeight = 50f,
+            UnlockY = 113f, UnlockWidth = 284f, UnlockHeight = 98f, HeadHeight = 174f;
 
         /// <summary>The rows: the cards' x, width and height, the pitch, the gaps over the first and under the last.</summary>
         public const float FreeLeft = 40f, PremiumLeft = 523f, CardWidth = 372f, CardHeight = 216f, RowPitch = 260f, RowHead = 14f, RowFoot = 20f;
