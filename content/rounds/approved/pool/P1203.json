@@ -1,0 +1,113 @@
+{
+ "code": "P1203",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Стойкий оловянный солдатик",
+ "theme": "heroes-2026-12-25",
+ "family": "Игрушки и настольные игры",
+ "direction": "Ожившие вещи",
+ "subject": "румяный солдатик в чёрном кивере и красном мундире стоит на одной ноге на подставке с ружьём у плеча",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 34,
+ "h": 42,
+ "N": 1115,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 426,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 176,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 116,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Y": {
+   "cells": 100,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "K": {
+   "cells": 100,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "N": {
+   "cells": 98,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "R": {
+   "cells": 56,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 25,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "P": {
+   "cells": 18,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "............JWWWXJ.........JWWJ...",
+  "......JJJJJJWWWWXXJJJJJJ...JWWWJ..",
+  ".....JJJJJJJWWWWXXJJJJJJJ..JWWWJ..",
+  ".....JJNNJJJWWWWXXJJJJJJJ..JWWWJ..",
+  ".....JJNNJJJJWWWXJJJJJJJJ..JWWWJ..",
+  ".....JJNNJJJJYYYYJJJJJJJJ..JWWWJ..",
+  ".....JNNJJJJYYWYYYJJJJJJJ..JWWXJ..",
+  ".....JNNJJJJYWYYYYJJJJJJJ...JWXJ..",
+  "....JJNNJJJJJYYYYJJJJJJJJJ..JWXJ..",
+  "....JYYYYYYYYYYYYYYYYYYYYJ..JWXJ..",
+  "....JJNNNNNNNNNNNNNNNNNNJJ..JWXJ..",
+  "...JNNNNNNNNNNNNNNNNNNNNNNJ.JWXJ..",
+  "....JJNNNNNNNNNNNNNNNNNNJJ..JWXJ..",
+  ".....JJKKKKKKKKKKKKKKKKJJ...JWXJ..",
+  ".....JKKJJJKKKKKKKKJJJKKJ...JWXJ..",
+  ".....JKKJWJKKKKKKKKJWJKKJ...JWXJ..",
+  ".....JKKJJJKKKPPKKKJJJKKJ...JWXJ..",
+  ".JJJJJPPPKKKKKKKKKKKKPPPJJJJJWXJ..",
+  "JYYYYYPPPKKJKKKKKKJKKPPPYYYYYJXJ..",
+  "JYYYYYYJKKKKJJJJJJKKKKJYYYYYYJXJ..",
+  "JYYYYYYYJKKKKKKKKKKKKJYYYYYYYJXJ..",
+  ".JYYYYJJRJJKKKKKKKKJJRJJYYYYJYYYJ.",
+  ".JJJJJRJRRRJJJJJJJJRRRJRJJJJJYYYJ.",
+  ".JPRRRRJRRRRWWWWWWRRRRJRRRRRJXXXJ.",
+  "JPPRRRJRRRRWWYYYYWWRRRRJRRRRRJXXJ.",
+  "JPJJJJJRRWWWWYWWYWWWWRRJJJJJRJXXJ.",
+  "JJWWWWJWWWWWRYYYYRWWWWWJWWWWJJXXXJ",
+  "JWWWWWJWWWWRRRYYRRRWWWWJWWWWWJXXXJ",
+  "JWWWWWJJJJJJJJJJJJJJJJJJWWWWWJXXXJ",
+  ".JWWWWJJBBBBNNNJBBNNNNJJWWWWJXXXXJ",
+  "..JJJJ.JBBBBNNNJBBNNNNJ.JJJJJXXXXJ",
+  ".......JBBBBNNNJJBNNJJ......JXXJJ.",
+  ".......JBBBBNNNJ.JJJ.........JJ...",
+  ".......JBBBBNNNJ..................",
+  "....JJJJJNJJJJJJJJJJJJJJJJ........",
+  "..JJWWJJJNNJJJJJWWWWWWWWWXJJ......",
+  ".JXWWJJJJJJJJJJJWWWWWWWWWWXXJ.....",
+  ".JXXWJJJJJJJJJJWWWWWWWWWWXXXJ.....",
+  ".JXXXXWWWWWWWWWWWWWWWWXXXXXXJ.....",
+  ".JXXXXXXXXXXXXXXXXXXXXXXXXXXJ.....",
+  "..JJXXXXXXXXXXXXXXXXXXXXXXJJ......",
+  "....JJJJJJJJJJJJJJJJJJJJJJ........"
+ ]
+}

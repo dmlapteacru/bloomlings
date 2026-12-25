@@ -1,0 +1,113 @@
+{
+ "code": "P1198",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Трусливый Лев",
+ "theme": "heroes-2026-12-25",
+ "family": "Герои приключений",
+ "direction": "Театр эмоций",
+ "subject": "пушистый лев из старой книги с испуганными глазами обнимает собственный хвост, бантик в гриве, медаль",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 42,
+ "N": 1179,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 393,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 314,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 237,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 77,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "C": {
+   "cells": 75,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "W": {
+   "cells": 37,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 20,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 14,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 12,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  ".............EEE...EEE..................",
+  ".......E.....ERREEERREE....EE...........",
+  ".....EEYEE..EERRRERRREOE..EYYE..........",
+  "....EYYYYYEEEERREEERREOEEEYYYYE.........",
+  "....EYYYYYEOEEEEOEOEEEOEEYYYYYOE........",
+  "....EYYYYOEOOEOOOOOOOOEOEYYYYYOE........",
+  "....EYYYOOEOOEEEEEEEEOOOOEYYYOE.........",
+  ".....EEOEEOEEYYYYYYYYEEOOOEOOEE.........",
+  "....EOOEOEEYYYEEYYYEEYYEOOEEEOOE........",
+  "....EOOOOEYYEEYYYYYYYEEYEOOOOOOE........",
+  "....EOOOEYYYWWWYYYYYWWWYEOOOOOOE........",
+  "....EOOOEYYWWWWWYYYWWWWWYEOOOOOE........",
+  "....EEEEYYYWJJJWYYYWJJJWYEOOEEEE........",
+  "...EOOOEYYYWJWJWYYYWJWJWOOEOOAAAE.......",
+  "...EOOOEYYYWJJJWYYYWJJJWOOEOOAAAE.......",
+  "...EOOOEYYYYWWWYCCCYWWWOOOEOAAAAE.......",
+  "....EOOEYYYYYYCCJJJCCYOOOOEEAAAE........",
+  "..EEEEEEYYYYYCCCCJCCCCOOOEAAEEE.........",
+  ".EOEEEEOEYYYYCCCEEECCCOOOEAAAAE.........",
+  ".EOOEAEOOEYYYCCECCCECCOOEAAAAAE.........",
+  "EOOAEAAEOOEYYYCCCCCCCOOEEEAAAAE.........",
+  "EOOAAEAAEEEEOOOOOOOOOEEAAEEAAE..........",
+  "EOOAAEAAEEOOEEEEEBBEBBEAAAEEE...........",
+  "EOOAAAEAAEEEEEOEEBBBBBEAAEYYE...........",
+  "EOOAAAEAAEYYYYEEAEBBBEAAEYYYYE..........",
+  ".EOOAAAEAEYYYYOOAEEEEEEYOYYYYE..........",
+  ".EOOAAAEAEYYYYOOEYYYYOEYOYYYYE..........",
+  "..EOOAAAAEYYYYOOEYWYYOEYOYYYYE..........",
+  "...EEOAAEYEEYYOOEYYYOOEYOYYYYEEEEEE.....",
+  ".....EEEYYYYYEEEEEYOOEYEEEEEOEEYYYYEE...",
+  "......EOYYYYEYYYYOEYYYEYYYYOEYYYYYYOEE..",
+  "......EEOOOYEYYYYOEYYYEYYYYOEYYYYYYOEYE.",
+  "......EYEEEEEYEYEOEOOOEYEYEOEYYOOOOEYYOE",
+  ".......EEEOOEEEEEEYYYEYEEEEEOOEEEEEYYYYE",
+  ".......EYYYYYYOEEEOOEEEEYYYYOEEEEEEYYYYE",
+  "......EYCCYCYCYOEYEEYOEYCYCCCCYEEEEYYYOE",
+  "......EYYYCCYYYOEYYOOEYYYYCCYYYOEYYYYYOE",
+  "......EYYCCCCCYOEOOOOEYYYCCCCYOOEYYYYOE.",
+  "......EYYCCCCCOOEOOOOOEYCCCCCOOEYYYOOE..",
+  ".......EYCCCCOOEEEEEEEEYYCCCCOOEOOOOE...",
+  "........EOOOOOE........EEOOOOEEEEEEE....",
+  ".........EEEEE...........EEEE..........."
+ ]
+}

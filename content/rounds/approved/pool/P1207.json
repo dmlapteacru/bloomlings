@@ -1,0 +1,111 @@
+{
+ "code": "P1207",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Замшелый тролль",
+ "theme": "heroes-2026-12-25",
+ "family": "Волшебные существа",
+ "direction": "Уютная мистика",
+ "subject": "добрый тролль, заросший мхом, с огромным носом, мухомором и цветком на голове, в руке ромашка",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 40,
+ "N": 1188,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 328,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 287,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "G": {
+   "cells": 238,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "A": {
+   "cells": 95,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "L": {
+   "cells": 71,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "R": {
+   "cells": 49,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "C": {
+   "cells": 49,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "M": {
+   "cells": 46,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "Y": {
+   "cells": 25,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "........................EEEEEE.........",
+  ".......................ERRRRRRE........",
+  "...........EEE........ERCCRRRRRE.......",
+  "..........EYYYEEEEEEEEERCCRRCCRRE......",
+  ".........EYYRYYELLLLGGERRRRRCCRRE......",
+  ".........EYRRRYELLLGGERRRRRRRRRRRE.....",
+  ".........EYYRYYELLGGGGERRRRRRRRRE......",
+  "........ELEYYYELLLLLGGGEEEEEEEEE.......",
+  ".......ELLLEEELLLGGGMGGGECCZZE.........",
+  ".......ELLLLLLLGGMMMGGGLECCZZEE........",
+  "..E...ELLLLLGGGGGGGGGGLGGEEEEE......E..",
+  ".EZEEE.EGGGGGGGGEGGGGGGMMGGMME...EEEZE.",
+  "EZZZZZEEGGGGEGGGEGGEEGGGGMMMMEEEEZZZZZE",
+  "EZZAZZZZEEEEZEEEZEEZZEGEMMMMMEZZZZZAZZE",
+  ".EZAAAAZEZZZZZZZZZZZZZZZEMMMMEZZAAAAZE.",
+  ".EZZAAAAECEEZZZZZZZZCEEZZEEEEEAAAAAZZE.",
+  "..EZAAAEZEEEZCZZZZZZEEEZZZAAEZAAAAAZE..",
+  "..EZZAAEZEEEZCZZZZZZEEEZZZAAEZZAAAZZE..",
+  "...EZAAEZZECCCZZZEZZZZZZZZAAEEEEEAZE...",
+  "....EEEEZZECCZZZZZEZZZZZZZAAELLGGEE....",
+  ".......EEZEZZZZZZZAEZZZZZAAELLGGGGGE...",
+  "...EEEEEEEZZZZZZZZAEZZZZEZAEGGGGGGGE...",
+  "..ECCZCCEEZZZZZZZAAEZZZEZAEEGGGGGGGGE..",
+  ".ECCCZCCCEZZZZZZZAEZZEEZAAEGEGGGGGGGGE.",
+  ".ECCYYYCCEEEZZZZZAEEEZZAAEGGEGGGGGGGGE.",
+  ".EZZYYYZZEGGEZZZAEAAAAAAEGGGGEGGGLLLGGE",
+  ".ECCYYYCCEGGEZAAAEEEEEEEGGGGGGEGLGGGMGE",
+  ".ECCCZCCCEGGMEEEEGGGGGLLLGGGGGEGGMMMGGE",
+  "..ECCZCCEGGGMEGLLLGGGLLGGMGGGGGEGGGGGGE",
+  "...EEEEEGGGMEGLLGGMGGGMMMGGGGGGELGGGGGE",
+  "...ELLMMEEEEEGGMMMGGGGGGGLLLLGELLGGGGME",
+  "..EGLGMEZZZZEGGGGGLLLLGGLLGGGGELLGGGGME",
+  "...EGGEZZZZZAEGGGGMMMMGGGGGGEZZZZZEGME.",
+  "...EGGEZZZZAAEEEEEGGGGEEEEEEZZZZZZZEEE.",
+  "....EEGEZZAAEZZZZZEGGEZZZZZEZZZZZZZAEE.",
+  ".....EEEEEEEZZZZZZZEEZZZZZZZEZZZZZAAE..",
+  "..........EZZZZZZZAEZZZZZZZAAEZZZAAE...",
+  "...........EZZZZZAAEEZZZZZAAEAAAAAE....",
+  "...........EEZZAAAEEEEZZAAAEEEEEE......",
+  ".............EEEEE....EEEEE............"
+ ]
+}

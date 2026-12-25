@@ -24,4 +24,7 @@ codes and titles, version + 1, `redrawn` 2026-12-25, the old rows in the history
 Hard or Super Hard level P0372 and P0243 are weak (too many colours open at the start).
 
 **The heroes (`heroes.json`).** Instead of the 130 pictures of others' characters, which stay unused: heroes of old tales, ordinary animals and characters of our own, each
-with a look that is not a film's or a cartoon's. The first six (`volume/pics/H01`-`H06`) are P1186-P1191; 24 more are being drawn for the owner's sheet.
+with a look that is not a film's or a cartoon's. All 30 (`volume/pics/H01`-`H30`) were
+accepted on the sheets of 2026-12-25 and are P1186-P1215.
+
+Free since then: 366 approved pictures, 237 of them our own (or with the owner's word on the rights): 35 under 700 cells, 45 of 700-900, 125 of 900-1200, 32 larger.

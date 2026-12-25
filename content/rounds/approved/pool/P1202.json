@@ -1,0 +1,113 @@
+{
+ "code": "P1202",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Гном с фонарём",
+ "theme": "heroes-2026-12-25",
+ "family": "Волшебные существа",
+ "direction": "Фольклорная фантазия",
+ "subject": "гном в синем капюшоне с рыжей бородой в две косы, кирка на плече, горящий фонарь",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 42,
+ "N": 1186,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 351,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 170,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "O": {
+   "cells": 158,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 135,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "C": {
+   "cells": 120,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "Y": {
+   "cells": 75,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "N": {
+   "cells": 64,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "Z": {
+   "cells": 57,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "X": {
+   "cells": 56,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  ".......................EEEEEE.............",
+  "....................EEEBBBBBBEE...........",
+  "...................EBBBBBBBBBBBE..........",
+  "........EEEEE.....EBBBBBBBBBBBBBE.........",
+  "......EECCCCCE..EEBBBBBBBBBNNBBNNE........",
+  ".....ECCCXXXXE.EBBBBBBBBBBNNBBNNNE........",
+  "....ECCXXXXXE..EBBBBBBBBBNNBBBEEE.........",
+  "...ECCXXXXEE..EBBBBBBBBBNNBBBE............",
+  "..ECCXXXXE...EBNNBBBBBBBBBBBBBE...........",
+  ".ECCXXXEE...EBNNBBBBNNNBBBBBBBE...........",
+  ".ECXXXEE....ENNBBNNNZZZNNNBBBBBE..........",
+  ".ECXXEAE...EBBBBNZZOZZZZOONBBBBE..........",
+  "ECCXEAAE...EBBOOOOOOCCCOOOOOOBNE..........",
+  "ECXEEAAE..EBBBOOOOOCCCCCOOOOOBNNE.........",
+  "ECE.EAAE..EBBNCCEEECCCCCEEECZNNNE.........",
+  ".E..EAAAE.EBBNCCECECCCCCECECZNNNE.........",
+  "....EAAAE.EBBNCCEEECCCCCEEEZZZNNE.........",
+  ".....EAAEEBBBNCCEEECACACEEEZZZNNE.........",
+  ".....EAAEEBBBNCCCACCCZZZZACCZNNNE.........",
+  ".....EAAAEBBEEAAAAZZZZZZZAAAAEENE.........",
+  ".....EAAAEBEYAYYYAZZZZZZZAYYOAOEE.........",
+  "......EAAEBEAYYYYYAZZZZZAYYOOOAEE.........",
+  "......EAAEBEAYYYYYOAZZAAYYOOOOAEE.EEE.....",
+  "......EAAEEEOAOOOOOOAAAYOOOOAAOEEECCCE....",
+  "......EAEBBEOOAAOOOOAAOOOOOAAOOEECCCCCE...",
+  "......EEEEBEOOOOAAAAAOAAAAAAOOOEECCCCZE...",
+  "......ECCCEBEOEEEEOOOOOOOEEEOOEBECCCZZE...",
+  ".....ECCCCCEEEYYYOEOOOOOEYYOEOEBBEZZZE....",
+  ".....ECCCCZZEYYYYOOEOOOEYYYOOEBBBEEEEEE...",
+  ".....ECCCZZEEYYOOOOEOOOEYYOOOAEEEXCXXXXE..",
+  "......EZZZZEEOOYYOOEOOOEYYYOAEEXXCCXXXXXE.",
+  ".......EEEEEEEYYYOOEOOOEYYYOOEEEEEEEEEEEE.",
+  "........EAAEEYYYOOOEOOEEYYOOOEEEYYCCCCYYE.",
+  "........EAAEEEYYYOOEEENEYYYOOEAEYCCOCCYYE.",
+  "........EAAEAEBBBBENNNNEBBBBBEAEYCOOOCYYE.",
+  ".........EAEAEBBBBOENNNEBBBBBEAEYCOOOCYYE.",
+  ".........EEAAEOOOOENNNNEOOOOAEAEYCCECCYYE.",
+  ".........EAAAAEOAEAEEEEAEOAAEAAEEEEEEEEEE.",
+  ".........EAAAOOOEAAEEEAAAOOOAAECCCXXXXXXXE",
+  ".........EAAOOAAAEEEEEAAOOAAAEEXXXXXXXXXXE",
+  "..........EEAAAAEEEE..EEAAAAEEEEEEEEEEEEE.",
+  "............EEEEEEE.....EEEEEEE..........."
+ ]
+}

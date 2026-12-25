@@ -1,0 +1,112 @@
+{
+ "code": "P1209",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Попугай-капитан",
+ "theme": "heroes-2026-12-25",
+ "family": "Птицы",
+ "direction": "Обмен ролями",
+ "subject": "красно-синий попугай в капитанской шляпе с сердечком, с повязкой на глазу и подзорной трубой стоит на бочке",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 41,
+ "N": 1192,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 365,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 164,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "C": {
+   "cells": 156,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "N": {
+   "cells": 124,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "R": {
+   "cells": 114,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 101,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "A": {
+   "cells": 95,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "E": {
+   "cells": 42,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "P": {
+   "cells": 31,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  ".............................JJJ.........",
+  "................JJ........JJJCCCJJJ......",
+  "............JJJJBBJJJJ...JCCCCCCCCCJ.....",
+  "..........JJBBBBBBBNNNJJJCCCCCCCCCCCJ....",
+  ".........JBBBBBBNNNNNNNNJJCCCYYYYYCCJ....",
+  ".......JJBBBBBNNCCNCCNNNNNJYYCCCCYYCCJ...",
+  "......JBBBBBNNNCCCCCCCNNNNNJJCCCCCCCCJ...",
+  "....JJBBBBBNNNNCCCCCCCNNNNNNNJJJCCCCCJ...",
+  "...JBBBBBNNNNNNNCCCCCNNNNNNNNNJJCCJCCJ...",
+  ".JBBBBBNNNNNNNNNNCCCNNNNNNNNNNNNJJJCCJ...",
+  "JBBBBBNJJJJJJJJJJJCJJJJJJJNNNNNNNJ.JCJ...",
+  "JYJJJJJYYYYYYYYYYYYYYYYYAJJJJJJJJAJ.J....",
+  "JYYYYYYYYYYYYYYYYYYYYYYYAAAAAAAAAAJ......",
+  ".JYYYYYYJJJJJJJJJJJJJJJJJJAAAAAAAJ.......",
+  "..JJJJJJPPPPPPPPPJJRRRRRRRJJJJJJJ........",
+  ".....JPPPPPPPPPPPJJJRRRRRRRRJ............",
+  ".....JPPCCCPPPJJCCCJJRJCCCJRRJ...........",
+  ".....JPCJJJCCJCCCCCCYJCJJJCREJ...........",
+  ".....JCJCCJJCJCCCCCCYJJJJJJCEJ...........",
+  ".....JCJCCJJCJCJCCJCYJJJJJJCEJ...........",
+  ".....JCJJJJJCJCCCCCCYJJJJJJCEJ...........",
+  ".....JRCJJJCRJCCCCCYYJRJJJCEEJ......JJJ..",
+  ".....JRRCCCRRRJCCCCYYJRCCCEEEJJ...JJYJBJ.",
+  "...JYYJRRRRRRRJCCCYYJRRRREEJYYYJ.JYYYJBCJ",
+  "..JYYYYJRRRRRRRJCCYJJRRREEJYYYYYJYYYYJBBJ",
+  "..JBBBBBJJRRRRRJCCYJRRREEJBBBBBBJYYYYJBBJ",
+  "..JBBBBBBJRRRRRRJJJRRRREJJBBBBBBJYYYAJBBJ",
+  "..JBBBBBBJRRPRRRRRRRRRRJJJBBBBBBJAAAAAJBJ",
+  "..JBBBBBBJRPPRRRRRRRRJJYYJBBBBBBJAAAAJJJ.",
+  "..JNNNNNNJRPPRRRRRRRJYYYYJNNNNNNJAAJJ....",
+  "..JNNNNNNJRRRRRRRRRRJYYYAJNNNNNNJJJ......",
+  "..JNNNNNJJJRRRRRRRREEJJJJJNNNNNJ.........",
+  "...JNNNJJJYYYYYJEEJYYYYYJJJNNNJ..........",
+  "....JJJAAJYJYJYJAAJYJYJYJAEJJJ...........",
+  ".....JYYYJJJJJJJYYJJJJJJJYAAAJ...........",
+  ".....JYYYYYYYYYYYYYYYYYYAAAAAJ...........",
+  ".....JAAAEAAAAAAEAAAAAAEEEEEEJ...........",
+  "....JAAAAEAAAAAAEAAAAAAAEEEEEEJ..........",
+  ".....JYYYYYYYYYYYYYYYYYYAAAAAJ...........",
+  "......JJAAAAAEAAAAEAAAAEEEJJJ............",
+  "........JJJJJJJJJJJJJJJJJJJ.............."
+ ]
+}

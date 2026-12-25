@@ -1,0 +1,112 @@
+{
+ "code": "P1208",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Капибара в горячей ванне",
+ "theme": "heroes-2026-12-25",
+ "family": "Лесные и горные животные",
+ "direction": "Уютный сюрреализм",
+ "subject": "капибара с полотенцем на голове блаженствует в деревянной кадке, рядом жёлтый утёнок и завитки пара",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 41,
+ "N": 1192,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 337,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 199,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "A": {
+   "cells": 144,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 116,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "S": {
+   "cells": 105,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "O": {
+   "cells": 105,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "W": {
+   "cells": 104,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "B": {
+   "cells": 74,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  ".................................BBB..",
+  "...BBB..........................BWWSB.",
+  "..BWWSB........EEEEEEE.........BWWSB..",
+  ".BWWSB......EEEWWWWWWWE........BWWSB..",
+  ".BWWSB.....EWWWWWWWWWWWE.......BWWWSB.",
+  ".BWWWSB....EWWWWWWWWWWWE........BWWWSB",
+  "..BWWWSB...EWWWWWWSSSSSEEEEE.....BWWSB",
+  "...BWWSB...EWWSSSSBBBBBEZZZAE....BWWSB",
+  "..BWWSSB...EWWBBBBSSSSSEZAAAE...BWWSSB",
+  ".BWWSSB....EWWSSSSEEEEEZZAAAE..BWWSSB.",
+  ".BWSSB..EEEEEWEEEEEZZZZZEAAEE..BWWSB..",
+  "..BBB.EEZZZZEEZZZZZZZZZZZEEEE..BWWWSB.",
+  "....EEEEEZZZZZZZZZZZZZZZZZAAE...BWWSSB",
+  "...EEEEEEEZZZZZEZZZZZEZZZZAAAE...BWSSB",
+  "...EEAAEEEZZZZZEEZZZEEZZZZAAAE....BBB.",
+  "...EEEEEEEZZZZZZEEEEEZZZZZZAAE........",
+  "...EZZEZZZZZZZZZPPPPZZZZZZAAAE........",
+  "...EZZEZZZZZZZZZPPPPZZZZEEEEEE........",
+  "...EZZZEEZZZZEZZZZZZZZZEEYYYYEE.......",
+  "...EAZZZZEEEEZZZZZZZZAAEYWWYYYYE......",
+  "...EAAZZZZZZZZZZZZZZAAEEYYYEEYYE......",
+  "...EEAAAAZZZZZZZZAAAAEOOEYYEEYYE......",
+  "..EEEEEAAAAAAAAAAAAEEEOOOYYYYYOEYYE...",
+  ".EYYSSEEEEEEEEEEEEEEEAEEYYYYYOEYYYOE..",
+  "EYYSSSSEZZZZZZZZZZZZAAEYYYYYYYYYYYOE..",
+  "EYSSWSSEZZZZZZZZZZZAAAEYYYYYYYYYYOOEE.",
+  "EYSSSWWSEZZZZZZZZZAAAAEYYYYYYYYYOOEOE.",
+  "EYYSSSSWWSBEEEEEEEEEEEBEOYYYYYOOOEEAE.",
+  "EEYYSSSSSWWWWSSSSSSBBBBBEOOOOOOEEAAEE.",
+  ".EEYYYSSSSSSSWWWWSSSSSBBSEEEEEEAAAEE..",
+  ".EYEEYYYYYSSSSSSSSSSSSSSSOOOOAAAEEAE..",
+  ".EYYYEEEEYYYYYYOOOOOOOOOOOOAEEEEAAAE..",
+  ".EYYYEYYYEEEEEEEEEEEEEEEEEEEEOAAEAAE..",
+  ".EEYYEYYYEOOOOEOOOOOOEOOOOOEOAAAEAEE..",
+  "..EYYEYYYEOOOOEOOOOOOEOOOOOEOAAAEAE...",
+  "..EAAAEYYEOOOOEOOOOOOEOOOOOEOAAEAAE...",
+  "...EAZZZZAAAAAAAAAAAAAAAAAAAAAAAAE....",
+  "...EEEEAAAAAAAAAAAAAAAAAAAAAAAEEEE....",
+  "....EEYYEEEEEEEEEEEEEEEEEEEEOAAEE.....",
+  "......EEEEOOOOEOOOOOOEOOOOOEEEE.......",
+  "..........EEEEEEEEEEEEEEEEE..........."
+ ]
+}

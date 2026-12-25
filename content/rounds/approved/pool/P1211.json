@@ -1,0 +1,111 @@
+{
+ "code": "P1211",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Хомяк-супергерой",
+ "theme": "heroes-2026-12-25",
+ "family": "Домашние животные",
+ "direction": "Обмен ролями",
+ "subject": "золотисто-белый хомяк в синей маске и красном плаще, на груди знак с семечком",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 40,
+ "N": 1190,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 338,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 260,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 162,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 126,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 95,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 78,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "O": {
+   "cells": 58,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 47,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Z": {
+   "cells": 26,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "..........E..............EE..............",
+  "........EEYEE...........EYYEE............",
+  "...EEE.EYYYYYE.........EYYYYYE...........",
+  "..EEYEEEYYYYYOEEEEEEEEEYYYYYYOE..........",
+  ".EYEYEYOEPPPEEYYWWWWYYEEPPPPYOE..........",
+  "EYYYYYYOEPPEYYYYWWWWYYYYEEPPPOE..........",
+  "EYYYYYYOEPEYYYYYWWWWYYYYYOEPYOE..........",
+  "EYYYYYYOEEYYYYYYWWWWWYYYYYOEOOE..........",
+  ".EYYYYOOEYYYYYYYWWWWWYYYYYOEOE...........",
+  ".EEOOOOEEYBBBYYYWWWWWYYBBBBOE............",
+  ".EYEEEEEBBBBBBBYWWWWWBBBBBBBE............",
+  ".EYYYYOEBBBJJJBBBBBBBBBJJJBBBE...........",
+  ".EYYYYOEBBJWWJJBBBBBBBJWWJJBBE...........",
+  ".EYYYYOEBBJWWJJBBBBBBBJWWJJBBE...........",
+  ".EYYYYOEBBJJJJJBBBBBBBJJJJJBBE......EEEE.",
+  ".EYYYYOEBEEEEEEBBYYBBBEEEEEBBE....EEPPPPE",
+  ".EYYYYOEEWWWWWWEYPPPBEWWWWWEEE...ERPPPPPE",
+  ".EYYYYOEWWWWWWWWWPPPWWWWWWWWWEEEERPPPPPPE",
+  ".EYYYYYEWWWWWWWWWWEWWWWWWWWWWZEPPPPPPPPRE",
+  ".EYYYYYOEWWWWWEWWWEWWWEWWWWWWZEPPPPPPPRE.",
+  "..EYYYYYEPPPWWWEEEEEEEWWWWPPPZEEPPPPRRRE.",
+  "..EYYYYYYEPPWWWWWEPEWWWWWWPPZZEEEEERRRRE.",
+  "..EYYYYYYYEWWZZZZZEZZZZZWWWEEERRRRRERRRE.",
+  "...EYYYYYYYEZZEEEEEEEEEZZZEYYEEERRRRERRRE",
+  "....EYYYYYYEEEERRRRRRRREEEYYYYYEERRRERRRE",
+  ".....EYYYYOEPPRRRRRRRRRRREYYYYYYEERRRERRE",
+  "......EYOOOEEEEEEEEEEEEEEEEYYYYYOERRRERRE",
+  ".......EEEEWWEEEYYYYYEEEWZOEYYYYOEERREERE",
+  ".......EYYWWWWEYYYYJYYEWWZZEYYYYOEERRRERE",
+  ".......EOYWWWEYYYYJJJYOEWZEYYYYYOEERRRERE",
+  "........EYWWWEYYYJWJWJOEWEYYYYYOERERREERE",
+  ".........EWWWEYYYJWJWJOEWEYYYYOERRERRERRE",
+  ".........EOWWEYYYJWJWJOEZEYYYOERRREEEERE.",
+  "..........EWWEYYYJWJWJOEZOEOOERRREE...E..",
+  "........EEEEEEEYYYJJJOEEEEEEERRRRE.......",
+  ".......EPPPPPPPEOOOOOEPPPPPPEERRE........",
+  "......EPPPPPPPPPEEEEEPPPPPPPPPEE.........",
+  "......EPPPPPPPPPE...EPPPPPPPPE...........",
+  ".......EEPPPPPEE.....EPPPPPPE............",
+  ".........EEEEE........EEEEEE............."
+ ]
+}

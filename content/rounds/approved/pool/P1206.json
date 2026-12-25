@@ -1,0 +1,110 @@
+{
+ "code": "P1206",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Золотая рыбка в короне",
+ "theme": "heroes-2026-12-25",
+ "family": "Фольклор и легенды",
+ "direction": "Фольклорная фантазия",
+ "subject": "круглая золотая рыбка в короне с вуалевыми плавниками выпрыгивает из синей волны",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 39,
+ "N": 1187,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 267,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 191,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "C": {
+   "cells": 191,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "O": {
+   "cells": 147,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "N": {
+   "cells": 133,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "W": {
+   "cells": 114,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "B": {
+   "cells": 102,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "S": {
+   "cells": 26,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "R": {
+   "cells": 16,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "................E.............EE........",
+  "..........E....EYE...EE...EEEECCE.......",
+  ".........ECEE.EYYYE.EOOEEECCCCCCE...EEE.",
+  ".........ECCCEYYYYEEOOEECCCCOOOCE..ECCCE",
+  "..........ECCYYYYYYOOOECCCOOOOOCE.ECCCE.",
+  "..........ECCYYYYYYOOOECCOOCCOCE.ECOOCE.",
+  "..........ECCRRYRRYOOOECOCCCOOCEECCOOE..",
+  "...........ECRRYRRYOOOEOOCCCOCCECCCOCE..",
+  "...........ECYYYYEEEEEEECCCOOCECCCOCCE..",
+  "..........EYEEEEEYYYYYYYECOOCCECCOOCCE..",
+  "........EEYYYYYYYYYYYOYYOEECCCECCOCCCE..",
+  ".......EEEEYYYYYEEEEYYOOYYOECECCOCCCCE..",
+  "......EWWWWEYYYEWWWWEYYYYYYOEYCOOCCCCCE.",
+  ".....EWEEEWEYYEWEEEEWEYOYYOOEYYOCCOOOCE.",
+  ".....EWEWEWEYYEWEWWEWEEOOOOOOEYYCOOCCCE.",
+  ".....EWEWEWEYYEWEWWEWEEYYYYYYEYYOCCCEE..",
+  ".....EWEEEWEYYEWEEEEWEEYYYYYYOEYCCCE....",
+  ".....EWEEEWEYYEWEEEEWEEYOOYYOOEYCCCE....",
+  "....EEWEEEWEYYEWEEEEWEOOOYOOYOEYOCCCE...",
+  "....ECEWWWWEYYYEWWWWEYYYYYYYYOEYOOOCCE..",
+  "....ECCEEEEYYYYYEEEEYYEEEEEYYOEYCCOOCE..",
+  "....ECCYYYYYYYYYYYYYYECCCCCEEEEYCCCOOCE.",
+  ".....ECYYEEEEYYYYYYYECCCCCCCCCECCCCCOCE.",
+  ".....ECYERRRREYYOYYOEOOOOOOOCCCEEECCCCCE",
+  "......EYERRRREYYOOOOECCCCCCOOCCCE.EEEEE.",
+  "......ENNEEEEYYYYYYYYEOOOOCCCOOCCE......",
+  ".....NNWWNNYYYYYYYYYYYECCOOOOCOOCEE.....",
+  "....NWWWWWWNYYOYYOOYYOOEECCCOOCOOEC.....",
+  "...NWWWBBWWWNOYOOYYOOOOOEECCCOOOEECE....",
+  "..NWWBBBBBBWNEOOOOOOOEEECCEEEENNNNNE....",
+  ".NWWBBBBBBBN..EEEEEEE..ECCCCNNWWWWWN....",
+  ".NWBSSBBBBBN............EENNWWWWWWWWN...",
+  ".NBBSSBBBBBWNNN......NNNNNWWWWBBBBBWWN..",
+  ".NBBSBBBBBBWWWWNNNNNNWWWWWWWBBBBBBBNWWN.",
+  "NNBBSBBBBBBBWWWWWWWWWWWWWWBSSSSBBBBNNWN.",
+  "NBBBBSSSSBBBBBSSSSSSSSSSSSBBBBBBBBBNNNNN",
+  ".NNNNNNNNNBBBBBBBBBBBBBBBBBBBBBBNNNNNNN.",
+  "....NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN...",
+  ".......NNNNNNNNNNNNNNNNNNNNNNNNNNN......"
+ ]
+}

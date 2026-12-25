@@ -1,0 +1,112 @@
+{
+ "code": "P1210",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Медведь-викинг",
+ "theme": "heroes-2026-12-25",
+ "family": "Лесные и горные животные",
+ "direction": "Обмен ролями",
+ "subject": "бурый медведь в рогатом шлеме, с заплетённой рыжей бородой и круглым красно-белым щитом",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 41,
+ "N": 1180,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 367,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 180,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "C": {
+   "cells": 171,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "X": {
+   "cells": 146,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "O": {
+   "cells": 91,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Z": {
+   "cells": 71,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "R": {
+   "cells": 57,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "D": {
+   "cells": 55,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  ".ECE............EEEE............EE.....",
+  ".ECZE........EEEXXXDEEE........ECCE....",
+  "ECCZE......EECCDXXXDXXXEE......ECCE....",
+  "ECCE......ECCCCDXXXDXXXXXE.....ECCZE...",
+  "ECCCE...EECCCCCDXXXDXXXXXXE...EECCZE...",
+  "ECCCCEEEECCCCCCDXXXDXXXXXXEEEECCCCZE...",
+  "ECCCCCCECCCCCCXDXXXDXXXXXXXECCCCCZE....",
+  "..ECCCEEEECCXXXDXXXDXXXXXXEEECCZZE.....",
+  "...ECECCCCEEEEEEEXXEEEEEEEDDDEZEE......",
+  "....EECCCCCCXXXXXEEXXXXDDDDDDDE........",
+  ".....EECCCCCXXXXXXXXXXXDDDDDDE.........",
+  "....EAAEEECCXXXXXXXXXXXDDEEEEAE........",
+  "....EAZEAAEEEEEEEEEEEEEEEJAAEAAE.......",
+  "....EAEAAAJCCJJAAAAAAAJCCJJAEAAE.......",
+  "....EAEAAAJCCJJAAAAAAAJCCJJEEAE........",
+  ".....EEAAAJJJJJEEEEEEAJJJJJEEAE........",
+  "......EAAAAJJJEZJJJJJEAJJJEEEE.........",
+  ".......EEAAAAEZZJCJJJZEAAAEEE..........",
+  ".......EOEAAEZZZZJJJZZEAAEEAE..........",
+  ".......EOOEAEZZZZZJZZZEAEEOAE..........",
+  ".......EOOOEEZEEZZZZEZEEOOOAE..........",
+  "....EEEEEOOOOEZZEEEEZEOOEEEEEEE........",
+  "...ECCCCCEOOOOEEEZZEEOOECCCXXXXEE......",
+  "...ECCCCCZEOOOOOOEEOOOEECCCXXXXXXE.....",
+  "..ECCCCCCZEEOOOOOOOOAEECCCCCRRRXXXE....",
+  "...ECCCCCZCEOOOOOOOAEECCCCCCRRRRXXXE...",
+  "...EEECCZCCEEEEEEEEEECCCCCCCRRRRRXXEE..",
+  "...EAAEEEEEOOOOOOOEECCCCCCEEERRRRREAAE.",
+  "...EAAAAAAEOOOOAAAECCCCCCEXXXERRREAAAAE",
+  "..EAAAAAAAEEOOAAEEECXCCCEXCCXXERREAAAAE",
+  "..EAAAAAAAEOOOOOOOEXXCCCEXCXXDERREAAAAE",
+  "..EAAAAAAAEOOOOAAAEXXRRREXXXXDECCZEAAE.",
+  "..EAAAAAAAEEOOAAEEEXXRRRREDDDDECZZDEE..",
+  "..EAAAAAAAEOOOOOOOEXXRRRRREEEECZZZDDE..",
+  "..EAAAAAAEEOOOOAAAEEXXRRRRRRCCZZZZDDE..",
+  "...EAAAAAEAEOOAAEEAEXXXRRRRRZZZZZDDE...",
+  "..EAEEEEEAAERRRREAAAEXXXRRRRZZZZDDE....",
+  "..EAAZZZZAAEEEEEEAAAAEXXXXRRZDDDDE.....",
+  "..EAAZZZZAAEOOOAEAAAAAEEXXXDDDDDE......",
+  "...EEAAAAEEEOOOAEEEEEEEEEEEEEEEE.......",
+  "....EEEEEE..EEEE......................."
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "code": "P1192",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Змей Горыныч",
+ "theme": "heroes-2026-12-25",
+ "family": "Фольклор и легенды",
+ "direction": "Фольклорная фантазия",
+ "subject": "пухлый зелёный трёхголовый змей из русских сказок: весёлая, сердитая и спящая головы, кремовое брюшко, оранжевые крылья",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 1196,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 375,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 310,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "L": {
+   "cells": 136,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "M": {
+   "cells": 103,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "C": {
+   "cells": 98,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "O": {
+   "cells": 83,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 38,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 34,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 19,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "..............E....EE....E...............",
+  ".............EOE..EOOE..EOE..............",
+  ".............EOOEEEOREEEOOE..............",
+  "..............EOREGGGGEORE...............",
+  "...............EELLGGGGEE................",
+  "..............ELLLGGGGGGME...............",
+  ".E........E...EEELGGGGGEEE...............",
+  "EOE......EOE..ECEEEGGEEECE...............",
+  "EOOEEEEEEOOE..ECCJEEEEJCCE...............",
+  ".EORLLGGGORE..ECCJJGGJJCCE...E........E..",
+  "..ELLGGGGGME..EGCCCGGCCCME..EOE......EOE.",
+  ".ELCCCGCCCGE.ELLLLLLLLLLGME.EOOEEEEEEOOE.",
+  ".EGCJJGCJJGE.ELLELLLLLELGME..EORLLGGORE..",
+  ".EGCJJGCJJGMEELLLLLLLLLLGME..ELLLGGGGGME.",
+  ".EGGCCGGCCGMEEGGLEEEEEELGME..ELGGGGGGGME.",
+  "ELLLLLLLLGGGMEGGEGGGGGGEGME..EGGGGGGGGGME",
+  "ELELLLLLELGGMEEMGGGGGGGGME...EGEGGEGEGGEM",
+  "ELLLLLLLLLGGME.EEEEEEEEEE....EGGEEGGGEEGM",
+  "EGEEEEEEEEEGME.ELGGGGGMME...ELLLLLLLLGGME",
+  ".EGEJJJJJEGME..ELGGGGGMME...ELELLLLLELGME",
+  "..EGERRREGMEE..ELGGGGGGME...ELLLLLLLLLGME",
+  "...EEEEEEEEGGE.ELGGGGGMME..EEGGGEEEEGGGME",
+  "...EEEGGGGGGGGEEGGGGGGGME.ELLEMGGGGGGMME.",
+  "..EOOOEGGGGGGGGLGGGGGGGMGELLGGEEEEEEEEE..",
+  ".EOOOOEGGGGGGLLLLGMMMMGMGGGGGGGMMEOOOOE..",
+  "EOOOOOOEGGGGLLLLMMCCCCMMGGGGGGMMMEOOOOOE.",
+  ".ERROOOOEGEEELLMCCCCCCCYMGGEEEMMEOOORRE..",
+  "..EROOOOEELLGEEMCCCCCCCYMEELGMEEOOOORE...",
+  "..EROORROEGGGGGEYYCCCCYYEGLGGMEORROORE...",
+  "...ERRERREEGGGGGECYYYYCEGGGGMEERRERREOE..",
+  "....EE.EREGEGGGGECCCCCCEGGGMEMERE.EEOORE.",
+  "........EEGGEEEEYYCCCCYYEEEEMMEE...EOORE.",
+  "..........EGGMCCCCYYYYCCYYMMME....EOOORRE",
+  "..........EGGMCCCCCCCCCCYYMMME....EOOORE.",
+  "..........EEEECCYYCCCCYYYYEEEEEEEELEOORE.",
+  "........EEELGGEEECYYYYCEEELGGEEELLLGEEE..",
+  ".......ELLLLGGGGGECCCCELLLLGGGGGEGGGME...",
+  "......EGLLGGGGGGGMECCEGLLGGGGGGGMEGME....",
+  "......EGGGGGGGGMMMECCEGGGGGGGGMMMEME.....",
+  ".......EGGEGGEMMMECCYYEGGEGGEMMMEEE......",
+  "........EEEMMMEEEMMMMMMEEEMMMEEEE........",
+  "...........EEE............EEE............"
+ ]
+}
