@@ -968,16 +968,18 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
 // «по цветам» quota (levels.mjs place, audit.mjs).
 export const BREATHER_N=550;
 async function evaluateBreather(level,{m,tick=()=>{}}){const W=m.N,types=(level.recipe||'none')==='none'?[]:level.recipe.split('+');
- if(types.length>1)return {reason:'передышка: не больше одной механики (§5)'};if(!breatherRecipeOk(level.recipe||'none'))return {reason:`передышка: механика ${level.recipe} не лёгкая (§5: скрытые поды, скрытые клетки или одна связка)`};
+ if(types.length>1)return {reason:'передышка: не больше одной механики (§5)'};if(!breatherRecipeOk(level.recipe||'none'))return {reason:`передышка: механика ${level.recipe} не лёгкая (§5: скрытые поды, скрытые клетки, одна связка или один бутон по плану)`};
  const traps=trapLinks(level),trapN=traps.filter(x=>x.trap).length;if(trapN)return {reason:'передышка: связка-ловушка (§5)'};
  const q=await quickShare(level,40);tick('быстрая оценка '+q);if(q<.6)return {reason:'не тот класс по быстрой оценке',quick:q};
  const sol=await solve(level);tick('решение '+sol.win);if(sol.win!==true||sol.replay!=='won')return {reason:sol.win===null?'решение не найдено за бюджет (не проверено)':'нет решения'};
  const rt=await randomTest(level);tick('случайный тест '+rt.share);if(rt.cls!=='Normal')return {reason:'передышка: случайный тест ниже 50 % (§5)'};
  const dErr=dosesOk(level,'Normal',{breather:true});if(dErr)return {reason:'дозы не подходят: '+dErr};
  const lc=level.latches?await latchCheck(level,sol.route,'Normal'):null;if(lc&&!lc.ok)return {reason:'засов: '+lc.problems[0]};
+ // a breather's closed bud (the owner, 2026-12-25) opens on the saved solution before 80 % W as any bud (17 §8)
+ const bk=level.buds?await budCheck(level,sol.route):null;if(bk&&!bk.ok)return {reason:'бутон: '+bk.problems[0]};
  const fair=level.pods.some(p=>p.mystery)?await fairness(level,sol.route):level.hiddenCells?await cellFairness(level,sol.route):{fair:true,checked:0};if(!fair.fair)return {reason:level.hiddenCells?'честность скрытых клеток не подтверждена':'честность скрытых не подтверждена'};
  return {random:rt,solution:{route:sol.route,forks:sol.decisions.forks,singleSafe:sol.decisions.single,unknown:sol.decisions.unknown,fast:sol.fast},fairness:fair,strategies:{},rhythm:rhythm(sol.trace,W),
-  checks:{breather:true,forced:await forcedShare(level),opening:null,hold:null,greedyLoses:null,hiddenMatters:null,bridgeKind:null,bridgeSingle:null,pressure:await pressure(level,QUALITY.pressure.games),traps:{links:traps.length,traps:0,top:0},...(lc?{latch:lc}:{})}};}
+  checks:{breather:true,forced:await forcedShare(level),opening:null,hold:null,greedyLoses:null,hiddenMatters:null,bridgeKind:null,bridgeSingle:null,pressure:await pressure(level,QUALITY.pressure.games),traps:{links:traps.length,traps:0,top:0},...(lc?{latch:lc}:{}),...(bk?{buds:bk}:{})}};}
 
 // a bridge scene (bridge-scene.mjs, a picture whose record carries scene.win): the queue leans to the winning site and
 // the gate of the other strip stands deep (candidate opts), one of the last three rows of the tray by attempt

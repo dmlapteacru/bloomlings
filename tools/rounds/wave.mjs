@@ -42,11 +42,12 @@ export const latchFits=(recipe,cls,P,cols=3)=>!(recipe||'none').split('+').inclu
 export const GEN='2026-12-24';
 // a breather's light mechanics (17 §5 «Передышка», the owner, 2026-11-02): hidden pods or hidden cells by default (never
 // both), one plain link pair when the share stays above the zone; a recipe of at most one of them
-export const LIGHT=['hidden','cells','links'];
+// (the owner, 2026-12-25: one closed bud too, where the wave plan gives the breather a bud; never a links pair in its place)
+export const LIGHT=['hidden','cells','links','bud'];
 // may a breather carry this recipe? planRecipe (the wave plan's): the same recipe, or one plain link pair in place of a
 // light mechanic (or of none) when hidden information alone cannot bring the share into the zone
 export function breatherRecipeOk(recipe,planRecipe=null){const t=typesOf(recipe);if(t.length>1||t.some(x=>!LIGHT.includes(x)))return false;
- if(planRecipe==null||recipe===(planRecipe||'none'))return true;const pt=typesOf(planRecipe);return recipe==='links'&&pt.length<=1&&pt.every(x=>LIGHT.includes(x));}
+ if(planRecipe==null||recipe===(planRecipe||'none'))return true;const pt=typesOf(planRecipe);return recipe==='links'&&pt.length<=1&&pt.every(x=>x!=='bud'&&LIGHT.includes(x));}
 // the breather's zone of the random test (17 §5, the owner, 2026-11-02; was 75–95 %)
 export const BREATHER_ZONE=[.75,.9];
 

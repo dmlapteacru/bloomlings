@@ -251,7 +251,7 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   // trap links at 30 % cost about 32 points), so the next attempts take them in the Hard style at the top of the dose range
   if(tooEasy>=1&&!trapMode&&cls==='Normal'&&!breather&&!intro&&types.includes('links')&&(slot==='regular'||slot==='after-hard')){trapMode=true;mem.trap=true;tooEasy=0;no('связки ловушками: очередь сама остаётся выше зоны');}
   // a breather with hidden information (or none) above its zone even reversed: one plain link pair from the next attempt
-  if(tooEasy>=1&&breather&&!types.includes('links')){toPair();tooEasy=0;no('передышка: одна обычная связка вместо скрытых (доля выше зоны)');}
+  if(tooEasy>=1&&breather&&!types.includes('links')&&!types.includes('bud')){toPair();tooEasy=0;no('передышка: одна обычная связка вместо скрытых (доля выше зоны)');}
   const stopAt=cls==='Normal'?3:6;if(!landed&&(tooEasy>=stopAt||tooHard>=stopAt)){no(tooEasy>=stopAt?'картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)':'картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)');break;}
   if(!level)continue;
   log(`#${k} кол ${cols} связ ${linkWant} замеры ${steps.map(s=>`t ${s.t}: ${Math.round(s.q*100)} %`).join(', ')}${links&&links.forced!=null?` · вынужд. ${Math.round(links.forced*100)} %`:''}`);

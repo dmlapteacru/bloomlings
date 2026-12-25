@@ -172,7 +172,7 @@ for(let n=from;n<=to;n++){const L=levels[n],bad=[],soft=[];
  // (a miss is the generator's nearest layout: a note), only the mandatory checks (no forced, calm, holding pod, pressure)
  const br=!!L.breather;if(br){const pl=planOf(n);if(L.cls!=='Normal'||slot.intro||n<=3)bad.push('передышка не на обычной позиции Normal (§5)');
   if(!(W<=LV.BREATHER_N||(pl&&pl.breather)))bad.push(`передышка на картинке ${W} клеток без пометки плана (§5: до ~${LV.BREATHER_N})`);
-  if(types.length>1)bad.push(`передышка: механик ${types.length}, допустимо не больше одной (§5)`);else if(!breatherRecipeOk(L.recipe||'none'))bad.push(`передышка: механика ${L.recipe} не лёгкая (§5: скрытые поды, скрытые клетки или одна обычная связка)`);
+  if(types.length>1)bad.push(`передышка: механик ${types.length}, допустимо не больше одной (§5)`);else if(!breatherRecipeOk(L.recipe||'none'))bad.push(`передышка: механика ${L.recipe} не лёгкая (§5: скрытые поды, скрытые клетки, одна обычная связка или один бутон по плану)`);
   if(trapLinks(d).some(x=>x.trap))bad.push('передышка: связка-ловушка (§5)');if(groups.length>1)bad.push(`передышка: связок ${groups.length}, лёгкая механика — одна пара (§5)`);
   if(pl&&!breatherRecipeOk(L.recipe||'none',pl.recipe))soft.push(`передышка: рецепт ${L.recipe}, по плану ${pl.recipe} (§5)`);
   if(L.random.share<BREATHER_ZONE[0]||L.random.share>BREATHER_ZONE[1])soft.push(`передышка: случайный тест ${Math.round(L.random.share*100)} % вне 75–90 % — ближайшая раскладка (§5)`);}
