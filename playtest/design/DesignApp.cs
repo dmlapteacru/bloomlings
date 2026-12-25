@@ -1926,30 +1926,48 @@ namespace Bloomlings.Playtest.Design
         {
             for (int i = 0; i < _overlays.Count; i++)
             {
-                switch (_overlays[i].Overlay)
+                if (IsPage(_overlays[i].Overlay))
                 {
-                    case Overlay.MiniGame:
-                    case Overlay.MiniGamePhysics:
-                    case Overlay.MiniGameGarden:
-                    case Overlay.MiniGameNectar:
-                    case Overlay.MiniGameDroplet:
-                    case Overlay.MiniGameLadybug:
-                    case Overlay.MiniGameLucky:
-                    case Overlay.MiniGameRooftop:
-                    case Overlay.MiniGameEarthDay:
-                    case Overlay.MiniGameButterfly:
-                    case Overlay.MiniGameFlowerPop:
-                    case Overlay.MiniGameTreasure:
-                    case Overlay.BloomPass:
-                    case Overlay.GardenRace:
-                    case Overlay.BalloonBattle:
-                    case Overlay.Trail:
-                        return true;
+                    return true;
                 }
             }
 
             return false;
         }
+
+        /// <summary>
+        /// Whether <paramref name="overlay"/> is such a page. One list for both sides of it: a page the screen under it is left out for goes on
+        /// being drawn under a card of its own (<see cref="DrawnUnderACard"/>), or the card would stand over nothing ("Out of lives" did, over
+        /// Heart Week's map).
+        /// </summary>
+        private static bool IsPage(Overlay overlay)
+        {
+            switch (overlay)
+            {
+                case Overlay.MiniGame:
+                case Overlay.MiniGamePhysics:
+                case Overlay.MiniGameGarden:
+                case Overlay.MiniGameNectar:
+                case Overlay.MiniGameDroplet:
+                case Overlay.MiniGameLadybug:
+                case Overlay.MiniGameLucky:
+                case Overlay.MiniGameRooftop:
+                case Overlay.MiniGameEarthDay:
+                case Overlay.MiniGameButterfly:
+                case Overlay.MiniGameFlowerPop:
+                case Overlay.MiniGameTreasure:
+                case Overlay.BloomPass:
+                case Overlay.GardenRace:
+                case Overlay.BalloonBattle:
+                case Overlay.Trail:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>Whether <paramref name="overlay"/> is still drawn while a card lies over it: a page, Edit profile and "My Glade"; a card under another card is not.</summary>
+        private static bool DrawnUnderACard(Overlay overlay) => IsPage(overlay) || overlay == Overlay.ProfileEdit || overlay == Overlay.HomeTeam;
 
         /// <summary>Rooftop Romance (the owner's scene of 2026-12-18): the terrace's progress and hearts, kept in the data folder.</summary>
         public RooftopRomanceSession Rooftop { get; }
@@ -2023,7 +2041,10 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public bool InMidRound => Screen == Screen.RoundLevel && Round != null && Round.Play.Status == Bloomlings.Core.Rounds.RoundStatus.Playing && Round.Play.Inputs.Count > 0;
 
-        /// <summary>The player leaves the round level himself (the pause card's Home, the system back): a life lost when it is in its middle.</summary>
+        /// <summary>
+        /// The player leaves the round level himself (the pause card's Home, an event level's back, the system back): a life lost when it is in
+        /// its middle. An event's level goes back to its page.
+        /// </summary>
         public void LeaveRound()
         {
             if (InMidRound)
@@ -2678,7 +2699,11 @@ namespace Bloomlings.Playtest.Design
                 float since = Now - openedAt;
                 DrawingCovered = i < _overlays.Count - 1;
                 bool underExplainer = i + 1 < _overlays.Count && _overlays[i + 1].Overlay == Overlay.Explainer;
-                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.MiniGameLadybug && overlay != Overlay.MiniGameLucky && overlay != Overlay.MiniGameRooftop && overlay != Overlay.MiniGameEarthDay && overlay != Overlay.MiniGameButterfly && overlay != Overlay.MiniGameFlowerPop && overlay != Overlay.MiniGameTreasure && overlay != Overlay.BloomPass && overlay != Overlay.GardenRace && overlay != Overlay.BalloonBattle && overlay != Overlay.HomeTeam && !underExplainer) continue;
+                if (DrawingCovered && !underExplainer && !DrawnUnderACard(overlay))
+                {
+                    continue;
+                }
+
                 switch (overlay)
                 {
                     case Overlay.Pause:
