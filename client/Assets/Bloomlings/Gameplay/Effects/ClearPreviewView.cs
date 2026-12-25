@@ -62,7 +62,8 @@ namespace Bloomlings.Client.Gameplay.Effects
                 {
                     // Each tile in a holder pivoted on its bottom middle, so Blossom's sway turns it about its foot.
                     RectTransform holder = UiFactory.CreateRect("Cell", _grid);
-                    CandyTileView tile = UiKit.CandyTile("Tile", holder, _scene.VariantAt(column,row), _catalog ? TileStyle.MosaicIcon : TileStyle.Mosaic);
+                    // Smooth cubes, no icon on them, as a level's (the owner's word of 2026-12-24).
+                    CandyTileView tile = UiKit.CandyTile("Tile", holder, _scene.VariantAt(column,row), TileStyle.Mosaic);
                     _tiles.Add((holder, tile));
                 }
             }

@@ -1,0 +1,113 @@
+{
+ "code": "P1194",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Джинн из лампы",
+ "theme": "heroes-2026-12-25",
+ "family": "Фольклор и легенды",
+ "direction": "Фольклорная фантазия",
+ "subject": "сиреневый джинн в белой чалме с рубином и с закрученными усами поднимается из золотой лампы",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 1032,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 264,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "H": {
+   "cells": 198,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "Y": {
+   "cells": 122,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "E": {
+   "cells": 115,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "V": {
+   "cells": 97,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "O": {
+   "cells": 95,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "W": {
+   "cells": 88,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "K": {
+   "cells": 39,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "R": {
+   "cells": 14,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "..................JJJJJJJ................",
+  ".................JWWWVVVVJ...............",
+  "................JVVVVWWWWVJJ.............",
+  "..............JJWWWWJJWWWWWWJ............",
+  ".............JVVVVVJRRJVWWWWHJ...........",
+  "...........JJWWWWWJKKRRJVVVVHJ...........",
+  "..........JWWWWWWWJRRRRJWWWWJJ...........",
+  "..........JWWWWWWWJRRRRJWWWWWHJ..........",
+  "...........JWWWWWWWJRRJWWWWWHHHJ.........",
+  "............JJJWWWWWJJWWHHHHHHJ..........",
+  "..............JHJJJJHHHHJJJJVJ...........",
+  "..............JHWWWWHHHHWWWWVJ...........",
+  "..........J...JHWJJWHHHHWJJWVJ...J.......",
+  "..........JJ..JHWJJWHHHVWJJWVJ..JJ.......",
+  "..........JJ..JHHWWHHKHHVWWHVJ..JJ.......",
+  "...........JJJJHHHHJJHHJJHHVVJJJJ........",
+  "...........JJJJJJJJJJJJJJJJJJJJJJ........",
+  "............JJJJJJJJJHHJJJJJJJJJ.........",
+  "..............JJJJHHHHHHVVJJJJ...........",
+  "...........JJJJJJJJHHHHVVJJJJJJJJ........",
+  "..........JKKHHHHHVVVVVVVVHHHHHVVJ.......",
+  ".........JKKHHHHHHHHHHHHHHHHHHHHVVJ......",
+  "...JJJJJ.JKHVVVVHHHHHHHHHVVJJJJJVVJ......",
+  "..JKKKKHJJKVKKHHEYEHHVVEEEEKKHHHJVJ......",
+  ".JKKKKKHHJKVKHHHEOEJJJJEYYEKHHHVJVJ......",
+  "JKKHHHHHHJHVHHHJJJJKKHHEYYEHHHHVJVJ......",
+  "JKHHHHHHHJHJJJJKKKHHHHHEOOEHHHVJVVJ......",
+  "JKHVVHHHHJKKKKKHHHHHHVVEEEEJJJJHVVJ......",
+  "JEEEEJHHHHJHHHHHHHVVVJJJHHHHHHHVVJEEEEE..",
+  "EYYYYEJHHHJJVVVVVVJJJVHHHHHHVVVVJJYYYYYE.",
+  "EYYYYYEJHHHJJJJJJJVVVJJJJJJJJJJJJYYYYYYYE",
+  ".EYYYYYEEEHHHHHHHHHHVVVVVVVJJJJJEEYEEYYYE",
+  "..EYYYYYYYEEEEEJJJJJJJJJJJJJJJYYYOE..EYYE",
+  "...EOYYYYYYYYYYYYYYYYYYYYYYYYYYOOOEEEEYYE",
+  "....EOOOYYYYYYYYYYYYYYYYYYYYOOOOOOEOOOOOE",
+  ".....EEOOOOOYYYYYYYYYYYYOOOOOOOOOEOOOOOE.",
+  ".......EEOOOOOOOOOOOOOOOOOOOOOOEEEEOOEE..",
+  ".........EEEOOOOOOOOOOOOOOOOOEE....EE....",
+  "............EEEEEEEEEEEEEEEEE............",
+  ".............EYYYYYYYOOOOOOE.............",
+  "............EYYYYYYYYOOOOOOOE............",
+  ".............EEEEEEEEEEEEEEE............."
+ ]
+}

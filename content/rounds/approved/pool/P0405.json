@@ -2,7 +2,7 @@
  "code": "P0405",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Компас показывает на мороженое",
  "theme": "Путешествия и походы",
  "family": "Походы и отдых на природе",
@@ -12,33 +12,54 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
   "25–60",
   "61+"
  ],
- "w": 21,
- "h": 27,
- "N": 386,
- "colours": 5,
+ "w": 38,
+ "h": 37,
+ "N": 846,
+ "colours": 9,
  "volumes": {
-  "Y": {
-   "cells": 182,
-   "name": "Солнце",
-   "hex": "#EDBC29"
-  },
   "C": {
-   "cells": 122,
+   "cells": 156,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
+  "Y": {
+   "cells": 146,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "E": {
+   "cells": 134,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 120,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "O": {
+   "cells": 104,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
   "P": {
-   "cells": 38,
+   "cells": 97,
    "name": "Лепесток",
    "hex": "#F96B91"
   },
-  "O": {
+  "R": {
+   "cells": 45,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Z": {
    "cells": 28,
-   "name": "Тыква",
-   "hex": "#FC7F00"
+   "name": "Песок",
+   "hex": "#DCB49B"
   },
   "B": {
    "cells": 16,
@@ -46,34 +67,44 @@
    "hex": "#00AAD2"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "........PPPP.........",
-  "......PPPPPPPP.......",
-  "......PPPPPPPP.......",
-  "......PPPPPPPP.......",
-  "......PPPPPPPP.......",
-  ".......OOPPOO........",
-  ".......OOOOOO........",
-  ".....YYYOOOYYYY......",
-  "....YYYYOOOYYYYY.....",
-  "...YYYYYYYYYYYYYYY...",
-  "..YYYYYCCCCCCYYYYY...",
-  ".YYYYYCCCBBCCCCYYYY..",
-  ".YYYYCCCCBBCCCCCYYYY.",
-  "YYYYCCCCCBBCCCCCYYYY.",
-  "YYYCCCCCBBBBCCCCCYYY.",
-  "YYYCCCCCBBBBCCCCCYYY.",
-  "YYYCCCCCBYYBCCCCCYYYY",
-  "YYYCCCCCOYYOCCCCCYYYY",
-  "YYYCCCCCOOOOCCCCCYYY.",
-  "YYYYCCCCCOOCCCCCYYYY.",
-  "YYYYCCCCCOOCCCCCYYYY.",
-  ".YYYYCCCCOOCCCCYYYY..",
-  ".YYYYYCCCCCCCCYYYYY..",
-  "..YYYYYYCCCCYYYYYY...",
-  "...YYYYYYYYYYYYYY....",
-  "....YYYYYYYYYYYY.....",
-  "......YYYYYYYY......."
+  "...........................EEEEEE.....",
+  ".........................EEPPPPPPEE...",
+  "........................EPPPPPPPPPPE..",
+  ".......................EPPCCCPPPPPPPE.",
+  ".......................EPCCCCPPPPPPRE.",
+  "......................EPPCCCPPPPPPPRRE",
+  "......................EPPCCPPPPPPPPRRE",
+  "......................EPPPPPPPPPPPPRRE",
+  "......................EPPPPPPPPPPPRRRE",
+  "......................ERPPPPPPPPPRRRRE",
+  "......................ERRPPPPPPRRRRRRE",
+  "......................ERRREPPRRREERRRE",
+  "........EEEEEEEEEEEEE..EEEAERRREAAEEE.",
+  "......EEYYYYYYYYYYOOOEE.EAAAEEEAAAAE..",
+  ".....EYYCCYYYYYYYYYYOOOEEYYYAYAOOOE...",
+  "....EYCCCYYAAAAAYYYYYOOOEYYYYAYOOE....",
+  "...EYCCYYAAZZZZZAAYYYYOOOEYYAYAOOE....",
+  "..EYCCYAAZZZAAAZZZAAYYYOOEYAYYOAE.....",
+  "..EYCYAAZZZCAAACCCCAAYYOOEAYYYOOE.....",
+  ".EYCCYAZZCCCCCCCCPRCAYYYOEYAYYOE......",
+  ".EYCYAZZCCCCCCCCPRRCCAYYOEYYAYAE......",
+  "EYCCYAZZCCCCCCPPRRCCCAYYOOEYYAE.......",
+  "EYCYAZZCCCCCCPPRRCCCCCAYOOEYAYE.......",
+  "EYYYAZAACCCCYYYRRCCAACAYOOEAYE........",
+  "EYYYAZAACCCBYYORCCCAACAYOOOEE.........",
+  "EYYYAZAACCBBYOOCCCCAACAOOOOOE.........",
+  "EYYYAZCCCCBBBBCCCCCCCCAOOOOOE.........",
+  "EYYYYAZCCBBBBCCCCCCCCAOOOOOOE.........",
+  ".EYYYAZCBBBCCCCCCCCCCAOOOOOOE.........",
+  ".EYYYYACBBCCCCCCCCCCAOOOOOOE..........",
+  "..EYYYAACCCCAAACCCCAAOOOAOOE..........",
+  "..EYYYYAACCCAAACCCAAOOOAAAE...........",
+  "...EYYYYYAACCCCCAAOOOOAAAE............",
+  "....EYYYYYYAAAAAOOOOOAAAE.............",
+  ".....EOOYYYYYYOOOOOOAAAE..............",
+  "......EEOOOOOOOOOOAAAEE...............",
+  "........EEEEEEEEEEEEE................."
  ]
 }

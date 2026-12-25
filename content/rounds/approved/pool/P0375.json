@@ -2,7 +2,7 @@
  "code": "P0375",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Походный костёр из цветных мелков",
  "theme": "Путешествия и походы",
  "family": "Походы и отдых на природе",
@@ -12,73 +12,99 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
   "25–60",
   "61+"
  ],
- "w": 25,
- "h": 27,
- "N": 390,
- "colours": 6,
+ "w": 41,
+ "h": 37,
+ "N": 818,
+ "colours": 9,
  "volumes": {
-  "O": {
-   "cells": 185,
-   "name": "Тыква",
-   "hex": "#FC7F00"
-  },
   "E": {
-   "cells": 66,
+   "cells": 165,
    "name": "Кора",
    "hex": "#5E3019"
   },
+  "O": {
+   "cells": 134,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "N": {
+   "cells": 131,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
   "R": {
-   "cells": 53,
+   "cells": 105,
    "name": "Ягода",
    "hex": "#D1283C"
   },
   "Y": {
-   "cells": 36,
+   "cells": 92,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
   "B": {
-   "cells": 32,
+   "cells": 82,
    "name": "Вода",
    "hex": "#00AAD2"
   },
+  "S": {
+   "cells": 46,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
   "C": {
-   "cells": 18,
+   "cells": 38,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
+  },
+  "G": {
+   "cells": 25,
+   "name": "Лист",
+   "hex": "#5AB64C"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "..............EE.........",
-  "..............EOO........",
-  "..............EOOO.......",
-  "..............EOOOO......",
-  "..............EOOOO......",
-  "..............EOOOOO.....",
-  ".........O....OOOOOOO....",
-  "........OO...OOOOOOOO....",
-  ".......OOOE..OOOOOOOOE...",
-  "......OOOOE.OOOOOOOOOE...",
-  ".....OOOOOEEOOOOOOOOOE...",
-  ".....OOOOOOOYOOOOOOOOE...",
-  "....EOOOOOOYYOOOOOOOOE...",
-  "....EOOOOOYYYOOOOOOOOE...",
-  "....EOOOOYYYYOOOOOOOOE...",
-  "....EOOOOYYYYYOOOOOOOE...",
-  "..EEEOOOOYYYYYYYOOOOOCC..",
-  ".CCCBOOOOYYYYYYYOOOOECCC.",
-  "ECCCBOOOOOYYYYYOOOOEECCCE",
-  "ECCCBBOOOOOOYYOOOORRRCEEE",
-  "EEEBBBBROOOOOOOOOORRREE..",
-  "..EEERRRRREEEEEEBBBBBEE..",
-  ".ERRRRRRRRRRRRRRBBBBBBE..",
-  ".EERRRRRRRRRRRBBBBBBBBE..",
-  "..ERRRRRRRRR..EEEBBBBB...",
-  "...RRRRRRR........EEE....",
-  "....EEE.................."
+  "...................E.....................",
+  "..................ERE....................",
+  "..................ERRE...................",
+  "...................ERRE..................",
+  "...................EORRE.................",
+  "...................EOORRE................",
+  "...................EOORRE................",
+  "...................EOOORRE...............",
+  "..............E....EOOORRE...............",
+  ".............ERE...EOOORRE...E...........",
+  ".............EORE..EOOORRE..ERE..........",
+  ".............EORE..EYOORRE.ERRE..........",
+  "............EOOOREEOYYORRE.EORE..........",
+  "............EOOOREEOOYYRREEOORRE.........",
+  "...........EOOOOREOOOYYOOOOOORRE.........",
+  "...........EOOOOOOOOOYYYOOOOOORRE........",
+  "..........EOOOOOYOOOYYYYOOOOOORRE........",
+  "......EEEEEOOOOOYOOOYYYYOOYOOORRE........",
+  ".....ECCGEEOOOOYYOOYYCYYOYYOOORRE........",
+  "....EECGGEEOOOOYYOYYCCYYOYYOOORRE........",
+  "..EECEGGGEEOOOOYYYYYCCCYYYYYOORRE........",
+  "EECCGEGGGEEOOOYYYYYYCCCYYYYYOORRE........",
+  "EGGGGEGGGEEOOOYYYYYCCCCYYYYYOORRE........",
+  "EEGGGEGGGEEOOYYYYYCCCCCYYYYYORRE.........",
+  "..EEEEEGGEEOOYYYYCCCCCCCYYYYORRE.........",
+  "......EEEEEOOYYYYCCCCCCCNNNNNRRE.........",
+  ".........EEOOYYNNNNNNNNNSSNNSNEE.........",
+  ".......NNNNNNNNSSSSSSSSNNSNNSNEEEE.......",
+  "......NNSSSSNNSSSSSSSSSNNBNNBNRRREE......",
+  "......NSSSBNNSSSBBBBBBBNNBNNBNRRRREE.....",
+  "....NNNSSBBNNBBBBBBBBBBNNBNNBNRRERREEE...",
+  "..NNSSNSSBBNNBBBBBBBBBBNNBNNBNRRERRRRREE.",
+  "NNSSSSNSBBBNNBBBBBBBBBBNNBNNNERREERRRRRRE",
+  "NSSBBBNSBBBNNBBBBBBBBNNNNNNNEERRRERRRRRRE",
+  "NNBBBBNBBBBNNBBBNNNNNNNNNEEEERRRREERRREE.",
+  "..NNNNNNBBBNNNNNNNNNNNEEEEEEEEERREEEEE...",
+  "......NNNNNNNNNNNN.......EEEEEEEEEE......"
  ]
 }

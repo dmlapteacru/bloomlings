@@ -190,9 +190,10 @@ namespace Bloomlings.Playtest.Preview
                 var app = Progressed(App(data), content, 87); CloseAll(app);
                 foreach (var hero in Core.Progression.HeroMilestones.All)
                     app.Meta.Save.Collection.Add(new CollectionEntry(hero.PictureId, 1, "preview", hero.Level));
-                app.OpenProfile(); Run(app, p, .1f);
-                var r = ProfilePage(p);
-                Tap(p, r.Tiles[1]); Run(app, p, .1f);
+                app.OpenProfile(); Run(app, p, .1f); app.OpenAchievements(); Run(app, p, .1f);
+                var r = MemoryLaneLook.Awards(p.Width, p.Height, p.Insets);
+                int medal = app.Memory.Page.ToList().FindIndex(s => s.Def.Id == "hero_sprig");
+                Tap(p, r.Tile(medal, 0f)); Run(app, p, .1f);
                 Expect(app.Meta.Wardrobe.Profile.Badge?.Id == "badge.achievement.hero_sprig", "the completed hero medal can be worn");
             });
 
@@ -1241,9 +1242,8 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.F("profile.default_name", profile.DefaultNumber)), "the default name");
                 Expect(Shows(p, PlaytestText.F("profile.id", profile.ShortId)) && Shows(p, PlaytestText.F("profile.joined", profile.JoinedMonth)), "the ID and the joining month");
                 Expect(Shows(p, PlaytestText.F("common.level", 15)), "the Level plaque");
-                Expect(Achievements.All.Take(3).All(a => Shows(p, PlaytestText.T(a.NameKey))), "the first achievement page by name");
-                Expect(Shows(p, PlaytestText.F("profile.achievement_progress", 0, 1)), "mastery starts with new winning attempts");
-                Expect(p.Slots.Contains(OwnerPictures.AvatarSlot) && p.Slots.Contains("ui.achievement"), "the avatar picture and the achievement tiles");
+                Expect(Shows(p, PlaytestText.T("profile.achievements")) && Shows(p, PlaytestText.T("memories.title")), "the two plaques");
+                Expect(p.Slots.Contains(OwnerPictures.AvatarSlot) && p.Slots.Contains("ui.profile.plaque"), "the avatar picture and the plaques");
                 Expect(p.Slots.Contains("cosmetic.frame.pink"), "the page shows the picked Pink Frame");
             });
             yield return new Fixture(40, "profile-edit", "Extra: profile edit card, avatars (spec 005 FR-037)", (p, data) =>
@@ -1362,8 +1362,9 @@ namespace Bloomlings.Playtest.Preview
                 // As the owner's mockup of 2026-12-18: the Royal Hearts frame and the First Sprout badge worn, its achievement in the green rim.
                 var app=Ready(data);
                 Expect(app.Meta.Wardrobe.Show("frame.royal_hearts")&&app.Meta.Wardrobe.Show("badge.achievement.first_bloom"),"the free Royal Hearts frame and the earned First Sprout badge");
-                Run(app,p,.1f);
-                Expect(p.Slots.Contains("ui.profile.worn"),"the worn badge's achievement in its green rim");
+                Run(app,p,.1f);app.OpenAchievements();Run(app,p,.1f);
+                Expect(p.Slots.Contains("ui.profile.worn"),"the worn badge's achievement in its green rim on their page");
+                app.Back();Run(app,p,1.5f);
             });
             yield return new Fixture(61,"profile-game-avatar-buy","Game profile: purchase button and cancellation",(p,data)=>
             {
@@ -1384,10 +1385,11 @@ namespace Bloomlings.Playtest.Preview
                 string shown=app.Meta.Wardrobe.Profile.Badge!.Id;Expect(app.Back()&&app.Meta.Wardrobe.Profile.Badge!.Id==shown,"back discards pending edits");
                 app.OpenProfileEdit(ProfileTab.Badge);Run(app,p,.1f);PickProfileCell(app,p,count-1);Run(app,p,.1f);
             });
-            yield return new Fixture(63,"profile-game-achievements-last","Game profile: all achievement pages",(p,data)=>
+            yield return new Fixture(63,"profile-game-achievements-last","The achievements' page scrolled to its end",(p,data)=>
             {
-                var app=Ready(data);Run(app,p,.1f);Box next=ProfilePage(p).Next;
-                Tap(p,next);Run(app,p,.1f);Tap(p,next);Run(app,p,.1f);Expect(app.ProfileAchievementPage==2&&Shows(p,PlaytestText.T("profile.achievement.space_garden")),"the final achievement page remains reachable");
+                var app=Ready(data);Run(app,p,.1f);app.OpenAchievements();Run(app,p,.1f);
+                app.Memory.AwardsScroll=99999f;Run(app,p,.1f);
+                Expect(app.Memory.Page.Count==Achievements.All.Count&&Shows(p,PlaytestText.T(app.Memory.Page[app.Memory.Page.Count-1].Def.NameKey)),"the last achievement is reachable");
             });
             yield return new Fixture(65,"profile-game-frame","Game profile: Frame with the same summary as every other tab",(p,data)=>{var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Frame);Run(app,p,.1f);});
             yield return new Fixture(64,"profile-game-store-return","Game profile: shopping retains the edit draft",(p,data)=>
@@ -1496,9 +1498,13 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.StoreTab == 1, "a tap on the Animations tab shows the clearing styles");
                 Run(app, p, 6f);
                 Expect(p.Slots.Contains("ui.card.clearing") && p.Slots.Contains("fx.clear.fireflies"), "the cards' live previews");
+                Expect(p.Slots.Contains(CharacterArt.WalkerSlot) && "GPB".All(c => p.DrawnSprites.Contains(CharacterArt.WalkerPicture(global::Bloomlings.Core.Rounds.RoundMaterial.Of(c)))) && !p.Slots.Any(slot => slot.StartsWith("char.hero", StringComparison.Ordinal)),
+                    "their walkers are the level's classic characters, not the 3D heroes (the owner's word of 2026-12-24)");
+                Expect(p.Slots.Contains("tile.candy") && p.Slots.Contains(RoundLook.SideSlot) && !p.Slots.Any(slot => slot.StartsWith("tile.icon.", StringComparison.Ordinal) || slot.StartsWith("symbol.", StringComparison.Ordinal)),
+                    "their cubes are the level's smooth ones, no leaf, flower or drop drawn on them (his word of the same day)");
             });
 
-            yield return new Fixture(48, "store-animations-bonk", "Extra: the Store's Animations scrolled to the Head Bonk (the owner's paid style of 2026-11-04) and the Parade", (p, data) =>
+            yield return new Fixture(48, "store-animations-bonk", "Extra: the Store's Animations scrolled to its end: Head Bonk (the owner's paid style of 2026-11-04), Ninja and Paper Plane (the owner's picks of 2026-12-24) and the Parade", (p, data) =>
             {
                 DesignApp app = Progressed(App(data), content, 44);
                 app.Meta.Economy.Grant(12000, null);
@@ -1514,6 +1520,9 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 2.4f);
                 Expect(p.Slots.Contains("fx.clear.bonk"), "the Head Bonk card's live preview");
                 Expect(Shows(p, PlaytestText.T("clearing.bonk")), "its name on its card");
+                Expect(new[] { ClearStyle.Ninja, ClearStyle.Plane }.All(s => p.Slots.Contains(ClearLook.SlotOf(s)) && Shows(p, PlaytestText.T("clearing." + ClearStyles.Id(s).Substring(6))) && app.Meta.Clearing.PriceOf(s) == 3500),
+                    "Ninja and Paper Plane at the standard price");
+                Expect(!p.Slots.Contains("fx.clear.ufo"), "a draft is in no shop");
             });
 
             yield return new Fixture(43, "store-animations-locked", "Extra: the Store's Animations before Level 40, the previews bright under their padlocks (spec 005 FR-038)", (p, data) =>

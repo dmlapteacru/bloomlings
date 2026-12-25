@@ -1,0 +1,112 @@
+{
+ "code": "P1186",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Кот в сапогах с красным пером",
+ "theme": "heroes-2026-12-25",
+ "family": "Фольклор и легенды",
+ "direction": "Фольклорная фантазия",
+ "subject": "серо-белый кот из старой сказки в широкой зелёной шляпе с красным пером, высоких красных сапогах и коротком синем плаще",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 41,
+ "N": 1150,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 305,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 168,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "G": {
+   "cells": 117,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "W": {
+   "cells": 104,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "D": {
+   "cells": 101,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "P": {
+   "cells": 100,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "X": {
+   "cells": 99,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "M": {
+   "cells": 79,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "B": {
+   "cells": 77,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "...........................JJJJJJ....",
+  "............MMM...MM.....JJRRPPRRJ...",
+  "...........MGGGMMMGGMM.JJRRPPPRRJRJ..",
+  "..........MGGGGGGGGGGMMRRRPPPRRJRRRJ.",
+  ".....J....MGGGMMMMGGGGMRRPPPRRRRRRRJ.",
+  "....JXJ...MGGGGGMGGGGGMRPPRRRRRRRRJRJ",
+  "....JXXJ.MGGGGGGGGGGGGMRPRRJJJRRRJRRJ",
+  ".MMGJXXPJMGGGGGGGGGGGMMMMJXXXJJJRRRRJ",
+  "MGGGJXXPPMPPPPPGGGGGGMMRMJXPXJMMJRRJ.",
+  ".MGGJXXPPMPPPPPRRRRRRRRRMJXPXJGGMJJ..",
+  "..MGGJJJJJMMMPPRRRRRRRRRMJPPXXJGGGM..",
+  ".JWWJGGGGGMMMMMMMMMMMMMMJJJJJJGGGMM..",
+  "JWWWXJMMGGGGGGGGGGGGGGGGGGGGGGGMMM...",
+  "JWWWXJ.JJJJJJWWWJJJJJJMMMMMMMMM......",
+  "JWWXXJ.JGWJGJWWWJGWJGJXXDDJ..........",
+  "JJJJJ..JGJJGJWWWJGJJGJXXXDJ..........",
+  "JXXDJ.JXJGGJWWWWWJGGJXXXXDJ..........",
+  "JXXDJ.JXXJJWWPPPWWJJXXXXDDDJ.........",
+  "JXXDJ.JXWWWWWWPWWWWWJXXDDDJ..........",
+  "JXXDJ..JWWJWWWJWWWWJWXDDDJ...........",
+  "JXXDJ..JWWWJJJWJJJJWWDDDJDDDDD.......",
+  "JXXXDJ..JJWWWWWWWWWWDDDJDBBBBBDD.....",
+  "JXXXXXXXDDDDDDDDDDDDDDDJJJJBBBBBBD...",
+  ".JXXXXXXDBBBBBBBBBBBDDDXXXJBBDBBBD...",
+  "..JXXXXXXDBBBBBBBBBBDDXXXXDJBBDBBBD..",
+  "...JJJJJJJWDBBBBBBBDDJXXXXDJBBDBBBD..",
+  ".........JWWWDDDDDXJWWWJXXDJBBBDBBBD.",
+  ".........JWWWWWWWWXJWWWWJDDBBBBDBBBBD",
+  "....JJJJJJJJJJJJJJJJWWWWJJDBBBDDDBBBD",
+  "....JPPPPPPRRJJPPPPJJJJRRJDBBDJJJDBD.",
+  "....JPPPPPRRRJJPPPPPPPRRRJ.DDJWWWJ...",
+  "....JJPPPPRRJJ.JPPPPPRRRJJ..JWWWWJ...",
+  ".....JJJJJJJJ..JJJJJJJJJJ...JWWWXJ...",
+  ".....JRPPRRRJ...JRPPRRRRJ...JXXXDJ...",
+  ".....JRPPRRRJ...JRPPRRRRJ...JDDXDJ...",
+  ".....JRPPRRRJ...JRPPRRRRJJJJJXXDDJ...",
+  "..JJJJPPPRRRJ...JRRPPRRRRRJJXXDDDJ...",
+  ".JRWWPPRRRRRJ...JRRWWPPRRRRJJXDDJ....",
+  "JRPPPPRRRRRRJ...JRRPPPPPRRRRJJJJ.....",
+  "JRRRRRRRRRRRJ...JRRRRRRRRRRRJ........",
+  "JJJJJJJJJJJJJ...JJJJJJJJJJJJJ........"
+ ]
+}

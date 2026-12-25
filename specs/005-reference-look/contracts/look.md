@@ -1542,7 +1542,7 @@ over 0.03); outlines `max(1.1 px, 0.0065)`.
 
 ### 6.12 Clearing styles and their Store cards (both builds; the owner's choices of 2026-10-06, FR-038)
 
-The board's clearing is one of eight styles (`ClearStyles`; Head Bonk since 2026-11-04), drawn from one engine-free display list (`ClearLook` into
+The board's clearing is one of ten styles (`ClearStyles`; Head Bonk since 2026-11-04, Ninja and Paper Plane since 2026-12-24), drawn from one engine-free display list (`ClearLook` into
 `FxList`, in cell units with y down, the grid's top left at 0, 0): the playtest's `ClearPainter` draws it through
 `IPainter`, Unity's `ClearFxView` with pooled Bloomling figures and images (a turn is clockwise on screen, Unity
 turns by its negative; the SDF circles and rounded boxes are drawn ×`ShapeRaster.Margin`). Each item has its kind
@@ -1558,6 +1558,16 @@ the held cube as the board's own cube picture placed as in its cell. *Removed by
 choice in Settings (`settings.walkers`, Classic, Creatures, Heroes of 2026-11-04), the Creatures and Heroes walkers, their
 Trails and Munchers' "in hands" and aside acts, the walker mocks of 2026-11-03 and 2026-11-04 and their preview tools; Classic
 is the only walker.
+
+*Ninja and Paper Plane (the owner, 2026-12-24: of three shown, "ninja and the plane are fine, we add them"; the third, UFO, stays
+a draft in `ClearStyles.Drafts`, in no shop and on no level; preview frame 846):* `ClearLook.Trick` (`ClearTricks.cs`) plays the whole
+trip on a clock in acts (`ActTime`: 0 at the cube, 1 at the act's end, on past it, so a plane still flies while its walker goes home);
+everything is as big as the walker. Their lingers: Ninja 1.05 s, Paper Plane 1.35 s (UFO 1.25 s). In the Shop's box an act goes
+toward the middle and stays inside. *Ninja:* the walker in a red headband (`fx.ninja.band`), at its cube with a sword across its
+back, kicks the cube up, leaps through it with three after-images, the blade's flash (`fx.slash`) at `ClearLook.Cut` 0.36, the
+cube hangs whole until `Part` 0.50, then its halves (`fx.slice`, a lighter cut face) slide apart and fall. *Paper Plane:* the
+walker jumps the cube flat (0.13–0.17), the sheet flips up (0.29), two folds (0.38, 0.47; `fx.fold`), a wind-up and the throw
+(0.60), then the plane (`fx.plane*`) loops the loop with a dashed trail and is off.
 
 Timing (`ClearStyles`): every trip takes `TripSeconds(n) = 1.1 n / WalkSpeedUp + 1.4 / ActSpeedUp` s for a tile `n`
 cells from its arch: `WalkSpeedUp` = 10, Colony Flow's ants' walk of about 9 cells a second (the owner's video of
@@ -1577,6 +1587,9 @@ divided by `WalkSpeedUp`, the fixed seconds by `ActSpeedUp`:
 | Pushers | `fx.clear.pushers` | 0.45n | 0.4 | 0.65n | 1 | it steps behind the tile and pushes it home, the tile tumbling a quarter turn a cell, then hopping from the arch into the slot |
 | Fireworks | `fx.clear.fireworks` | 1.1n | 0.5 | 0 | 0.9 | the tile swells white and pops in a white flash; its sparkles (white and the variant's color) fly in arcs to the slot |
 | Confetti Parade | `fx.clear.parade` | 1.1n | 1.4 | 0 | 0 | smaller walkers; the tile squashes and stretches and pops into confetti (the variant's color, `fx.confetti_pink`, `garden.glow`, white) and a ring, the confetti falling over 1 s |
+| Head Bonk | `fx.clear.bonk` | 0.5n | 1.3 | 0.6n | 0.1 | the held cube tossed and bonked on its head, above |
+| Ninja | `fx.clear.ninja` | 0.5n | 1.3 | 0.6n | 0.1 | the cube kicked up and cut in two in a leap, above |
+| Paper Plane | `fx.clear.plane` | 0.5n | 1.3 | 0.6n | 0.1 | the cube folded into a plane that loops the loop, above |
 
 While a style holds a walker's tile (`ClearLook.Holds`: its Act to its clear) the host leaves the tile off the board,
 so its ground shows; the rules' clear stays at the trip's end (the outcome never depends on the look). A tile landing
@@ -1611,7 +1624,16 @@ Parade Acorn) in its stone border on its plain ground (`BoardPictures.PlainGroun
 badge), the whole picture (`ClearPreview.Bounds`, 5 × 4.8 cells) centered at most 84% of the well wide and 90% tall;
 its line of walkers clears it as the board is scheduled, then it rests 1.8 s and is laid again. Each card shows its style's own loop (`ClearPreview.At`). The previews loop all the time, never only under a finger: the
 playtest keeps drawing frames while the tab shows (`DesignApp.StoreMoving`, about 30 a second), Unity's
-`ClearPreviewView` follows unscaled time every frame. A tap on Buy asks the purchase confirmation first (§6.14, FR-040,
+`ClearPreviewView` follows unscaled time every frame. Their walkers are the level's own classic ones, the flat leaf, flower and
+drop with a face, each in its cube's colour, `ClearPreview.WalkerCubes` (1.15) cubes big with their shadow, never the 3D heroes
+(the owner, 2026-12-24: "in the Shop's animations the heroes themselves take part, but in the game not they but their classic
+counterparts; show the real classics"; before, the colourful scenes drew the stock heroes). In the full playtest the box's cubes are the
+level's own too since his word of the same day ("make them smooth"; before, soft tiles with a leaf, a flower or a drop on them):
+`ClearPreview.Boxed` is laid of `BoxCubes`, the board's oblique cube (`BoardCubeLook.Default`) in rows 0.92 of a column apart, so the
+three rows and the last one's front fill the room of three square cells, in the level's green, petal pink and water blue
+(`MaterialAt`: `G`, `P`, `B`), with their side faces and the level's walkers (`Kit.LevelCubes`), on one smooth surface in the style's
+own pale colour, no grid; an eaten cube leaves it bare and no cube sways. A cube
+in a walker's hands stays the board's own cube at its size (`ClearPainter.DrawItems(..., ownCubes)`), so nothing jumps as it is taken. Unity's cards draw their tiles without icons as well. A tap on Buy asks the purchase confirmation first (§6.14, FR-040,
 `ClearingService.Check`) and buys and chooses the style only on its Buy; Choose chooses at once; before L40 a tap says
 from which level (the playtest's toast; Unity's footer line), as it does when Petals are short. The preview's frames
 42 (L45, Fireflies chosen), 43 (L20, the padlocks) and 49 (Bubbles bought on its confirmation, Pushers' open) show it.
@@ -1726,6 +1748,8 @@ route cells to `ClearSounds.Crossed` for the timeline time since the last frame.
 | Pushers | `PushKnock`: the tile landing on each cell on its way home (0.8 of each step back) | `PushPlonk`: a low marimba over a thump | click 1.00 |
 | Fireworks | `FireworkFizz`: the swell (the act's start); `FireworkBang`: a soft "pomf" (the last leg's start) | `FireworkSparkle`: two bell pings an octave apart | click 0.90 |
 | Confetti Parade | `ParadeHop` ×2: the hops (0.275 and 0.55 of the act) | `ParadeBoing`: a spring rising into its note, with a crackle | tick 0.80, then click 0.85 after 40 ms |
+| Ninja (2026-12-24) | `NinjaLeap`: a kick's and a leap's two quick breaths (0.10 of the act) | `NinjaCut`: the blade's thin swish into a plucked koto string on its note | click 0.95 |
+| Paper Plane (2026-12-24) | `PlaneFold`: a dry sheet creased twice (0.29 of the act) | `PlaneWhistle`: a soft whistled note sliding up, over a rustle | tick 0.85 |
 
 | Piece | Recipe |
 |---|---|
@@ -2019,3 +2043,35 @@ list offset, back restores the list, and the collection still cannot launch a le
 The profile showcase's arch has an opaque ivory insert and sparse outer foliage to separate it from the garden.
 
 The upper editor summary is the redesigned element; avatar selection retains three items per row. Cubes keep their depth with a 1% internal margin (formerly 3.5%) for narrower seams. In-game booster prices are larger green buttons sharing one touch target with their booster and stay above the source pods.
+
+### 6.30 Memory Lane and the achievements' plaque in the profile (the owner, 2026-12-24; playtest, Unity not ported)
+
+"The final pictures of the reconstruction events must be kept in the user's profile ... a mini guide ... achievements on their own page,
+a plaque ... new achievements must appear on the plaque, at least a couple of them, and once looked at they leave it." The plan with its
+rules is `product/plans/event-memories-2026-12-24.md`; his choice of the draft: the white photo card, cream plaques, "Memory Lane". The
+kit's `MemoryLaneLook`, `MemoryCatalog` and `UiRaster.PhotoShadow`, the playtest's `MemoryLane` and `MemoryLaneHost`; tokens
+`ui.memory.*`, `ui.profile.count`, `soft`, `goals`, `glow`, `bar*`, `done*`; slots `ui.profile.plaque`, `ui.memory.*`.
+
+- **Plaques** under the player's card, 0.60 W tall, 0.05 W apart, on the profile's cream slab: icon, title, count on a pill, the round
+  blue arrow, a sunk well of three places; the "!" (0.066 W) over the top right corner. On a short phone closer together, the
+  achievements 53.5 % of the height, their parts smaller only under 0.47 W. The whole plaque is the tap.
+- **New achievements**: up to three medals in a warm breathing light under the album's red ribbon, a green "Done!"; more are counted in
+  a red "+N" on the third. **Next goals**: 0.88 of the size, 62 % opaque, soft brown names in one size, the light pill filled.
+  With every level won there is no goal: the last three earned stand there in color.
+- **After a visit** to their page the seen ones (and the goals beside them) shrink and the next goals pop in, one place after another
+  over 1.0 s, never all empty.
+- **Achievements' page**: the count and its bar on a slab, cards three to a row; earned in full color with the green check, others at
+  45 % with the padlock; new ones first, with their ribbon and "Done!" for this visit; the worn one in the green rim. Scrolled, the cards go under the
+  slab; what a tap says stands in the note's place at the bottom, never over the badge.
+- **Memory Lane**: cards 0.54 W tall, the photo at the left (0.342 W, tilted -4° or 3°, a strip of tape once it was opened), the name in
+  the event's color in one size (a long one on two lines), the day, the green View (a tap on the card opens it too); last the next event's card with a dashed place.
+- **Photo card**: white paper, rim 0.042 W, foot 0.185 W with the name, the day and a round stamp with the year; the red close over its
+  top right corner; behind it its own blurred picture at 62 %. It grows out of its card in 0.52 s with its cut (`Growing`), the close pops
+  in at 0.60 s, a shine crosses at 0.75 s; closing takes 0.46 s back into the card.
+- **The flight** after Collect: the finished scene sharp in 0.4 s, held 1.05 s at least (2.8 s at most, while Home's pictures are made
+  under it), swelling 1.8 % a second; a soft flash, a white photo of 0.58 W by 0.60 s, a slow drift, off at 1.85 s in an arc into the
+  avatar (sparkles behind it), there at 2.85 s: a ring, sparkles, the "!" at 3.0 s. A tap sends it off at once.
+- **The guide**, once in a life after the first event: the spotlight with the owner's glove on the avatar, then Memory Lane's plaque
+  (after 1.35 s of the page), then View with the whole first card lit (after 0.95 s, the rest only 62 % dark). Only the lit place taps.
+  At View the dark gives way to the growing photo, the page never flashing up between. On a short phone the glove points from beside the
+  new photo, never over it.

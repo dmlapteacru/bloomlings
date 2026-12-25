@@ -2,7 +2,7 @@
  "code": "P1105",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Разноцветная вертушка на палочке",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Игрушки и настольные игры",
@@ -12,88 +12,104 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
   "10–24",
   "25–60",
   "61+"
  ],
- "w": 28,
- "h": 35,
- "N": 566,
- "colours": 7,
+ "w": 33,
+ "h": 42,
+ "N": 932,
+ "colours": 9,
  "volumes": {
+  "E": {
+   "cells": 230,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
   "G": {
-   "cells": 136,
+   "cells": 146,
    "name": "Лист",
    "hex": "#5AB64C"
   },
-  "N": {
-   "cells": 122,
-   "name": "Глубина",
-   "hex": "#085FA9"
-  },
   "R": {
-   "cells": 113,
+   "cells": 98,
    "name": "Ягода",
    "hex": "#D1283C"
   },
+  "B": {
+   "cells": 96,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "C": {
+   "cells": 90,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
   "Y": {
-   "cells": 70,
+   "cells": 85,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
   "A": {
-   "cells": 54,
+   "cells": 79,
    "name": "Янтарь",
    "hex": "#A15B0F"
   },
-  "O": {
-   "cells": 51,
-   "name": "Тыква",
-   "hex": "#FC7F00"
+  "P": {
+   "cells": 63,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   },
-  "C": {
-   "cells": 20,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "N": {
+   "cells": 45,
+   "name": "Глубина",
+   "hex": "#085FA9"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".......................N....",
-  "......................NNN...",
-  "..RRRRRRRRRRR........NNNNN..",
-  ".RRRRRRRRRRRRR......NNNNNN..",
-  ".RRRRRRRRRRRRRR....NNNNNNNN.",
-  "..RRRRRRRRRRRRRR..NNNNNNNNN.",
-  "...RRRRRRRRRRRRRRNNNNNNNNNN.",
-  "....RRRRRRRRRRRRRNNNNNNNNNN.",
-  ".....RRRRRRRRRRRRNNNNNNNNNN.",
-  "......RRRRRRRRRRRNNNNNNNNNN.",
-  ".......OOORRRRRRNNNNNNNNNN..",
-  ".....YYYYYYRRRRRNNNNNNNNNN..",
-  "....YYYYYYYYCCCCNNNNNNNNN...",
-  "...YYYYYYYYYCCCCCNNNNNNNN...",
-  "..YYYYYYYYYYCCCCCNNNNNNN....",
-  ".YYYYYYYOOOCCCCCGNNNNNN.....",
-  "OYYYYYOOOOOGGGGGGGGGG.......",
-  "OYYYYYOOOOOGGGGGGGGGG.......",
-  "OYYYYOOOOOGGGGGGGGGGGG......",
-  "OYYYYOOOOOGGGGGGGGGGGGG.....",
-  "OYYYOOOOOAGGGGGGGGGGGGGG....",
-  "OYYYOOOO.AGGGGGGGGGGGGGGG...",
-  ".YYYOOO..AAAGGGGGGGGGGGGGG..",
-  ".YYOOO..AAAAGGGGGGGGGGGGGGG.",
-  "..YOO...AAAA.GGGGGGGGGGGGGGG",
-  "..OO....AAAA...GGGGGGGGGGG..",
-  ".......AAAA......GGGGGG.....",
-  ".......AAAA.................",
-  ".......AAAA.................",
-  "......AAAAA.................",
-  "......AAAA..................",
-  "......AAAA..................",
-  ".....AAAAC..................",
-  ".....AAAA...................",
-  ".....AAAA..................."
+  "........EEEEEEEEEE...............",
+  ".....EEEBBBBBNNEBNEE.............",
+  "...EEBBBBBBBBNNEBBNNE.......EE...",
+  "..EBBBBBBBBBBNNEBBBNNE.....EGGE..",
+  "..EBBBBBBBBBBNNNEBBBNNE...EGGGE..",
+  "...EBBBBBBBBBNNECBBBNNNE.EGGGGGE.",
+  "....EBBBBBBBBNNECCBBBNNNEGGGGGGE.",
+  ".....EBEEEBBBBNECCCBBBNNNEGGGGGE.",
+  "......ERRREBBBNECCCCBBBNNEGGGGGGE",
+  ".....ERPPRREBBNEBCCCBBBNNEGGGGGGE",
+  "....ERPPPPRREBNEBBCCCBNNEGGGGGGGE",
+  "...ERPPPPCPRREEBBBBCBNNEGGGGGGGGE",
+  "..EPPPPCCCCPRREEEEBBNNEGGGGGGGGGE",
+  ".EPPPPCCCCPPPRECCCENNEGGGGGGGGGGE",
+  ".EPPPCCCCPPPPECCCCCEEEGGGGGGGGGGE",
+  "EPPPCCCCPPPPECCCCCCYEGEEEEEEEEEEE",
+  "EPPCCCCPPPPPECCCCCYYEGCCCCGGGGGGE",
+  "EEEEEEEEEEEPECCCCYYYECCCCGGGGGGGE",
+  "ERRRRRRRRRREEECCYYYEGCCCGGGGGGGE.",
+  "ERRRRRRRRRRRRREYYYEGGCGGGGGGGGGE.",
+  "ERRRRRRRRRRRRREEEEEGGGGGGGGGGGE..",
+  "EPPRRRRRRRRRREYYYYEEGGGGGGGGGE...",
+  "EPPRRRRRRRRRECCYYEAYEGGGGGGGE....",
+  "EPPRRRRRRRREYCCCYEAYYEGGGGGE.....",
+  "EPPRRRRRRREYYCCCCEAYYYEGGGE......",
+  ".EPPRRRRREAYYYCCCEAYYYYEEEYE.....",
+  ".EPPRRRREAAAYYYCCEAAYYYYYYYYE....",
+  ".EPPRRRE.EAAAYYYCEAAYYYYYYYYYE...",
+  "..EPPRE...EAAYYYEAAAYYYYYYYAAAE..",
+  "..EPPE.....EAAYYYEAAYYYYAAAAAAE..",
+  "...EE.......EAAYYEAAAAAAAAAAEE...",
+  ".............EEAYEAAAAAAAEEE.....",
+  ".............EAEEEEEEEEEE........",
+  ".............EYAAAEE.............",
+  ".............EYAAAEE.............",
+  ".............EYAAAEE.............",
+  ".............EYAAAEE.............",
+  ".............EYAAAEE.............",
+  ".............EYAAAEE.............",
+  ".............EAAAAEE.............",
+  "..............EAAAE..............",
+  "...............EEE..............."
  ]
 }

@@ -33,6 +33,12 @@
     <Compile Include="../../client/Assets/Bloomlings/UI/Design/VolumeRaster.cs" Link="Kit/%(Filename)%(Extension)" />
     <Compile Include="../../client/Assets/Bloomlings/UI/Design/RoundScreenLook.cs" Link="Kit/%(Filename)%(Extension)" />
     <Compile Include="../../client/Assets/Bloomlings/UI/Design/RoundLook.cs" Link="Kit/%(Filename)%(Extension)" />
+    <Compile Include="../../client/Assets/Bloomlings/UI/Design/BoardCubeLook.cs" Link="Kit/%(Filename)%(Extension)" />
+    <Compile Include="../../client/Assets/Bloomlings/UI/Design/RoundAnimator.cs" Link="Kit/%(Filename)%(Extension)" />
+    <Compile Include="../../client/Assets/Bloomlings/UI/Design/ClearStyles.cs" Link="Kit/%(Filename)%(Extension)" />
+    <Compile Include="../../client/Assets/Bloomlings/UI/Design/HeroMotion.cs" Link="Kit/%(Filename)%(Extension)" />
+    <Compile Include="../../client/Assets/Bloomlings/UI/Design/HeroMotionData.cs" Link="Kit/%(Filename)%(Extension)" />
+    <Compile Include="../../client/Assets/Bloomlings/UI/Design/StockHeroArt.cs" Link="Kit/%(Filename)%(Extension)" />
     <Compile Include="../../client/Assets/Bloomlings/UI/Design/NavRaster.cs" Link="Kit/%(Filename)%(Extension)" />
     <Compile Include="../../client/Assets/Bloomlings/UI/Design/AvatarLook.cs" Link="Kit/%(Filename)%(Extension)" />
     <Compile Include="../../client/Assets/Bloomlings/UI/Design/LaminateRaster.cs" Link="Kit/%(Filename)%(Extension)" />

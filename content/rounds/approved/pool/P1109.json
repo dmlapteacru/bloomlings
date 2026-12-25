@@ -2,7 +2,7 @@
  "code": "P1109",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Сапоги с жёлтыми отворотами",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Одежда и аксессуары",
@@ -12,77 +12,96 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 27,
- "h": 26,
- "N": 502,
- "colours": 7,
+ "w": 33,
+ "h": 34,
+ "N": 808,
+ "colours": 9,
  "volumes": {
   "B": {
-   "cells": 180,
+   "cells": 207,
    "name": "Вода",
    "hex": "#00AAD2"
   },
-  "Y": {
-   "cells": 111,
-   "name": "Солнце",
-   "hex": "#EDBC29"
-  },
-  "R": {
-   "cells": 87,
-   "name": "Ягода",
-   "hex": "#D1283C"
-  },
   "N": {
-   "cells": 74,
+   "cells": 132,
    "name": "Глубина",
    "hex": "#085FA9"
   },
+  "E": {
+   "cells": 100,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 91,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 90,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
   "A": {
-   "cells": 24,
+   "cells": 87,
    "name": "Янтарь",
    "hex": "#A15B0F"
   },
   "S": {
-   "cells": 14,
+   "cells": 44,
    "name": "Небо",
    "hex": "#ACF0FF"
   },
   "C": {
-   "cells": 12,
+   "cells": 29,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
+  },
+  "O": {
+   "cells": 28,
+   "name": "Тыква",
+   "hex": "#FC7F00"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...........YYYYYYYY........",
-  "........YYAAAAAYYYYA.......",
-  "........YYAAAAAYYYAA.......",
-  "........YYYYYYYYYYYYYYYYYY.",
-  "........YYYYYYYYYAAAAAAAAY.",
-  "........YYYYYYYYYYYYYYYYYYA",
-  "........NYYYYYYYYYYYYYYYYYA",
-  "........NBBNNNYYYYYYYYYYYYA",
-  "........NBBBBBNYYYYYYYYYYY.",
-  "........NBBBBBNNNYYYYYYNNN.",
-  "........NBBBBBNNBBNNNNNNNN.",
-  "........NBBBBBNNBBBBBBBBNN.",
-  "........NBBBBBNNBBBBBCCBNN.",
-  ".......BBBBBBBNNBBBBCCCCNN.",
-  "...NNNBBBBBBBNNNBBBBCCCCNN.",
-  "..NNBBBBBBBBBNNBBBBBBCCBNN.",
-  ".SSSSBBBBBBBNNBBBBBBBBBBNN.",
-  "SSSBBBBBBBNNNBBBBBBBBBBBBN.",
-  "RRBBBBBBBBBBBBBBBBBBBBBBNN.",
-  "RRRBBBBBBSSSSBBBBBBBBBBBNNR",
-  "RRRRRRRRSSSBBBBBBBBBBNNNRRR",
-  ".RRRRRRRRBBBBBBBBBBBRRRRRRR",
-  "...RRRRRRNNNBBBNNNRRRRRRRRR",
-  ".......RRRRRRRRRRRRRRRRRRR.",
-  "........RRRRRRRRRRR..RRR...",
-  "..........RRRRRRR.........."
+  "...........AAAAAAAA..............",
+  ".........AACCCYYYYYAA............",
+  "........ACYAAAAAAAAYYA...........",
+  "........AYEEEEEEEEEEYA...........",
+  "........AYEEEEEEEEEEYA...........",
+  "........AYYEEEEEEEEYYAAAAAAAAA...",
+  "........AYYYYYYYYYOOAACCCYYYYYAA.",
+  "........AYYYYYYYYOOACYAAAAAAAAYYA",
+  "........AYYYYYYYOOOAYEEEEEEEEEEYA",
+  ".........AYYYYYOOOOAYEEEEEEEEEEYA",
+  "..........AAAAAAAAAAYYEEEEEEEEYYA",
+  "..........NNNNNNNNNAYYYYYYYYYOOOA",
+  "..........NSSBBBNNNAYYYYYYYYOOOOA",
+  "..........NSSBBBNNNAYYYYYYYOOOOOA",
+  "..........NSBBBBBNNNAYYYYYOOOOOA.",
+  "......NNNNBBBBBBBBNNNAAAAAAAAAA..",
+  "....NNBBBBBBBBBBBBNNNNNNNNNNNNN..",
+  "...NBSSSSBBBBBBBBBNNNBBBBBBBBNN..",
+  "..NBSSSSSBBBBBBBBBNNNBBCCCBBBN...",
+  ".NBSSSSSBBBBBBBNNNNNBBCCCCCBBN...",
+  ".NBSSSSBBBBBBNNBBBBBBBCCCCCNBNN..",
+  ".NBSSBBBBBBNNBBSSSBBBBCCCCCNBBNN.",
+  ".NBBBBBBBBNNBSSSSSBBBBBCCCNBBBNN.",
+  ".NBBBBBBBNNBSSSSSBBBBBBBNNBBBNNN.",
+  "ENNBBBBNNNNBSSSSBBBBBBBBBBBBBNNN.",
+  "ERRNNNNNNENBSSBBBBBBBBBBBBBBNNNN.",
+  "ERRRRRRRRENBBBBBBBBBBBBBBBBNNNNE.",
+  "ERRRRRRRRERNBBBBBBBBBBBNNNNNNRRE.",
+  ".ERRRRRREERRNBBBBBBNNNNNRRRRRRRE.",
+  "..EEEEEEEERRRNNNNNNNRRRRRRRRRRE..",
+  ".........ERRRRRRRRRRRRRRRRRREE...",
+  ".........ERRRRRRRRRRRRRREEEE.....",
+  "..........ERRRRRRRRRREEE.........",
+  "...........EEEEEEEEEE............"
  ]
 }

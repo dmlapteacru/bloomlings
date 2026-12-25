@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Bloomlings.Client.Meta.Profile;
 using Bloomlings.Client.Meta.Wardrobe;
 using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.Services.Save;
@@ -767,7 +768,8 @@ namespace Bloomlings.Playtest.Design
 
             if (Won && Payout == null)
             {
-                Payout = Meta.CompleteLevel(Level, Difficulty, Play.BoostersUsed - DemoBoosterUses) ?? new WinPayout(null, null);
+                RoundWinFacts facts = RoundWinFacts.Of(Level, Round, Play.LatchesOpened, Play.BoostersUsed, DemoBoosterUses, Play.PeakPlaces);
+                Payout = Meta.CompleteLevel(Level, Difficulty, facts.OwnBoosters, round: facts) ?? new WinPayout(null, null);
             }
 
             if (Play.Settled && (Won || Blocked) && !_endSounded)

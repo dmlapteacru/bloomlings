@@ -2,7 +2,7 @@
  "code": "P0957",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Пуговица превращается в садовую карусель",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Одежда и аксессуары",
@@ -12,103 +12,102 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "25–60",
   "61+"
  ],
- "w": 41,
+ "w": 40,
  "h": 42,
- "N": 1189,
+ "N": 1212,
  "colours": 9,
  "volumes": {
-  "P": {
-   "cells": 281,
-   "name": "Лепесток",
-   "hex": "#F96B91"
-  },
-  "N": {
-   "cells": 253,
-   "name": "Глубина",
-   "hex": "#085FA9"
+  "E": {
+   "cells": 306,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "B": {
-   "cells": 191,
+   "cells": 251,
    "name": "Вода",
    "hex": "#00AAD2"
   },
-  "M": {
-   "cells": 116,
-   "name": "Мох",
-   "hex": "#2B793D"
-  },
   "C": {
-   "cells": 89,
+   "cells": 177,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
-  "G": {
-   "cells": 89,
-   "name": "Лист",
-   "hex": "#5AB64C"
+  "N": {
+   "cells": 132,
+   "name": "Глубина",
+   "hex": "#085FA9"
   },
-  "D": {
-   "cells": 68,
-   "name": "Земля",
-   "hex": "#394D47"
+  "P": {
+   "cells": 105,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 89,
+   "name": "Ягода",
+   "hex": "#D1283C"
   },
   "Y": {
-   "cells": 58,
+   "cells": 75,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
-  "L": {
-   "cells": 44,
-   "name": "Лайм",
-   "hex": "#C3EF2F"
+  "Z": {
+   "cells": 58,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "S": {
+   "cells": 19,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...................CCCC..................",
-  "..................YYYYY..................",
-  "..................YYYYYY.................",
-  "..................YYYYYY.................",
-  "...............PPPYYYDPPPPP..............",
-  ".............PPPPPDDDDPCPPPPP............",
-  "...........PPPPPCCCPPPPCCCPPPPP..........",
-  "........PPPPPPPCCCPPPPPCCCCPPPPPPP.......",
-  "......PPPPPPPCCCCCPPPPPPCCCCPPPPPPPP.....",
-  "....PPPPPPPPCCCCCCPPPPPPCCCCCPPPPPPPPD...",
-  "....PPPPPPPCCCCCCPPPPPPPCCCCCCCPPPPPPD...",
-  "....PPPPPPCCCCCCCPPPPPPPPCCCCCCCPPPPPD...",
-  "....PPPPPCCCCCCCPPPPPPPPPCCCCCCCCPPPPD...",
-  "....PPPPPPPCCCCCPPPPPPPPPPCCCCPPPPPPPD...",
-  "....PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....",
-  ".....PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....",
-  ".........PPPPPPPPPPPPPPPPPPPPPPPP........",
-  "...........PPPP..PPPPPPPP.PPPPP..........",
-  "..................YYYYD..................",
-  ".........DGGGGGG...YYYD..GGGGGGG.........",
-  "........MMMMMGGGGDDYYYD.DMMMMGGGG........",
-  ".......DMMMMMMMMGGDYYYDDGMMMMGMMGD.......",
-  ".......DGMMMMMMMGMNYYYDDGGMMMMMMGMD......",
-  ".....BBDGGLLLLMMMMNYYYDDGGGGGGGGMMNNN....",
-  "...BBBBNDGGGGMMMMDNYYYDNGGGGGGMMMNNBBB...",
-  "..BBBBNNNDGGGMMNNNNYYYDNNNNDDMMMDNBBBBB..",
-  ".BBBBBDMLLLLLMDNNNYYYYDNNNNMMLLLLDDBBBBB.",
-  ".BBBBDMMMMMGGGLLBBYYYYYNNDLMMMMGGMLLBBBBN",
-  "NBBBDLMMMMMGGMMLDBDYYYYBBLLMMMMGGMMLDBBBN",
-  "NBBBDLLMMMMMMMMMDBBBBBBBBLLMMMMMMMLLMBBBN",
-  "NBBBDGGLLLLLLLMMDBBBBBBNNGGLLLLLLLLMMBBBN",
-  "NNBBBGGGGGGGGMMMBBBBBBBBNDGGGGGGGMMMBBBNN",
-  "NNNBBBDGGGGMMMDBBBBNNNNBBDDDGGGMMMDBBBNNN",
-  "NNNNNBBBDDDNNNBBBBBNNNBBBBBDDDDDDBBBBNNNN",
-  ".NNNNNBBBBBBBBBBBBBBBBBBBBBBBBBBBBBNNNNNN",
-  ".NNNNNNNNBBBBBBBBBBBBBBBBBBBBBBBBNNNNNNN.",
-  "..NNNNNNNNBBNNBBBBBBBBBBBBBBNNNNNNNNNNNN.",
-  "...NNNNNNNBBNNNNNNNNNNNNNNNNNNNNNNNNNNN..",
-  "....NNNNNNBBNNNNNNNNNNNNNNNNNNNNNNNNNN...",
-  "......NNNNBBNNNNNNNNNNNNNNNNNNNNNNNN.....",
-  "........NNNNNNNNNNNNNNNNNNNNNNNNNN.......",
-  ".............NNNNNNNNNNNNNNN............."
+  "...................EE...................",
+  "..................EYYE..................",
+  ".................ECCYYE.................",
+  "..............EEEECCYYEEEE..............",
+  "...........EEEPPCEYYYYECRREEE...........",
+  ".........EEPPPCCCCEEEECCCCRRREE.........",
+  ".......EEPPPCCCCCPPPPPPCCCCCRRREE.......",
+  ".....EEPPPPCCCCCCPPPPPPCCCCCCRRRREE.....",
+  "....EPPPPCCCCCCCPPPPPPPPCCCCCCCRRRRE....",
+  "..EEPPPPCCCCCCCCPPPPPPPPCCCCCCCCRRRREE..",
+  ".EPPPPPPCCCCCCCPPPPPPPPPPCCCCCCCRRRRRRE.",
+  "ERRRPPPCCCCCCCCPPPPPPPPPPCCCCCCCCRRRRRRE",
+  "ERRRRRZZZZZZZZCPPPPPPPPPPCZZZZZZZZRRRRRE",
+  "ERRRRRZZZZZZZZZRRRRRRRRRRZZZZZZZZZRRRRRE",
+  ".EEERRZZZZZZZZZRRRRRRRRRRZZZZZZZZZRREEE.",
+  "....EEEEEEEEEEZRRRRRRRRRRZEEEEEEEEEE....",
+  ".......EYYE...EEEEEEEEEEEE...EYYE.......",
+  ".......EYYE......ECYYYE......EYYE.......",
+  ".....EEEYYE......ECYYYE......EYYEEE.....",
+  "....ECCEEYE......ECYYYE......EYEECCE....",
+  "...ECCCCYEE......ECYYYE......EEYCCCCE...",
+  "..ECCECCYEE......ECYYYE......EEYCCECCE..",
+  "..ECCCCCYEEEEEEEEECYYYEEEEEEEEEYCCCCCE..",
+  "...EEECCPPPCESSSSECYYYEBBBBECPPPCCEEE...",
+  ".....ECCPPPCYEBBBECYYYEBBBEYCPPPCCE.....",
+  "...EEECCPPPCYENNNECYYYENNNEYCPPPCCEEE...",
+  "..ESSECCCCZZYEBBBECYYYEBBBEYZZCCCCEBBE..",
+  ".ESSBECEEEECEBBBBECYYYEBBBBECEEEECEBBBE.",
+  ".ESBBECEBECCEBBBBECYYYEBBBBECCEBECEBBBE.",
+  "ESSBBEEEBEEEEBBBBECYYYEBBBBEEEEBEEEBBBBE",
+  "ESBBNBBBBBBBBBBBBBEEEEBBBBBBBBBBBBBNBBBE",
+  "ESBBBNNBBBBBEEEEBBBBBBBBEEEEBBBBBNNBBBNE",
+  "ESBBBBBNNBBBEEEEBBBBBBBBEEEEBBBNNBBBBNNE",
+  "EBBBBBBBBNNNNBBBBBBBBBBBBBBNNNNBBBBBNNNE",
+  "EBSSBBBBBBBBBNNNNNNNNNNNNNNBBBBBBBBNNNNE",
+  ".EBSSSBBBBBBBBBBBBBBBBBBBBBBBBBBNNNNNNE.",
+  "..ENBBBBBBBBBBBBBBBBBBBBBBBBNNNNNNNNNE..",
+  "...ENNNBBBBBBBBBBBBBBBBNNNNNNNNNNNNNE...",
+  "....EEENNNNNNNNNNNNNNNNNNNNNNNNNNEEE....",
+  ".......EEENNNNNNNNNNNNNNNNNNNNEEE.......",
+  "..........EEEEEEENNNNNNEEEEEEE..........",
+  ".................EEEEEE................."
  ]
 }

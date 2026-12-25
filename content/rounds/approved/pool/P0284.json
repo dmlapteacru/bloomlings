@@ -2,7 +2,7 @@
  "code": "P0284",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Кубик из желе",
  "theme": "50 новых невозможных предметов и миров — 2026-11-01",
  "family": "Игрушки и настольные игры",
@@ -12,70 +12,93 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
   "25–60",
   "61+"
  ],
- "w": 21,
- "h": 24,
- "N": 382,
- "colours": 6,
+ "w": 37,
+ "h": 31,
+ "N": 847,
+ "colours": 9,
  "volumes": {
+  "P": {
+   "cells": 164,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
   "Y": {
-   "cells": 115,
+   "cells": 154,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
-  "B": {
-   "cells": 96,
-   "name": "Вода",
-   "hex": "#00AAD2"
+  "H": {
+   "cells": 134,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
   },
-  "G": {
-   "cells": 85,
-   "name": "Лист",
-   "hex": "#5AB64C"
-  },
-  "D": {
-   "cells": 64,
-   "name": "Земля",
-   "hex": "#394D47"
+  "V": {
+   "cells": 107,
+   "name": "Слива",
+   "hex": "#6C489B"
   },
   "R": {
-   "cells": 15,
+   "cells": 84,
    "name": "Ягода",
    "hex": "#D1283C"
   },
-  "C": {
-   "cells": 7,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "K": {
+   "cells": 65,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "W": {
+   "cells": 50,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "N": {
+   "cells": 47,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "O": {
+   "cells": 42,
+   "name": "Тыква",
+   "hex": "#FC7F00"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "..........Y..........",
-  "........YYYYY........",
-  "......YYYYYYYYD......",
-  "....YYYYYYYYYYDDD....",
-  "..YYYYYYYYYYYYYYYYY..",
-  "DDYYYYYYDDDDYYYYYYYYY",
-  "DYYYYYYYYDDDYYYYYYYYB",
-  "GGGYYYYYYYYYYYYYYYBBB",
-  "GGGCYDDYYYYYYYYYYBBBB",
-  "GGCCGDYYYYYYYYYDBBBBB",
-  "GGCCGDGGYYYYYBBDBBBBB",
-  "DGCCGDGGGYYYBBBDBBBBB",
-  "DDDGGDGGGGGBBBBDBBBBB",
-  "GGGDDDGGGGGBBBBDBBBBB",
-  "GGGGDDGGGGGBBBBDDBBBB",
-  "GGGGGDDDGGGBBBDDBBBBB",
-  "GGGGGDGGDDGBBBBDBBBBB",
-  "GGGGGDGGGDDDBBBDBBBBB",
-  ".GGGGDGGGGGBBBBDBBBB.",
-  "..DDDDGGGRRRBBBDDDD..",
-  "....DDGGGRRRBBBDD....",
-  "......GGGRRRBBB......",
-  "........RRRRR........",
-  "..........R.........."
+  "................OOO..................",
+  ".............OOOYYOOOOO..............",
+  "...........OOYYYYYYOOOOOOOO..........",
+  ".........OOYYYYYYYYYYYYOOOOOOO.......",
+  ".......OOYYYYYYYYYYYYYYYYYYOOOO......",
+  ".....OOYYYYYYYYYYYYYYYYYYYYYYYOO.....",
+  "....OYYYYYYYYYYYYYYYYYYYYYYYYHHV.....",
+  "....OYYYYYYYYYYYYYYYYYYYYYYYHHHV.....",
+  "...RKKKKYYYYYYYYYYYYYYYYYYYVVHHV.....",
+  "...RKKKKKKKYYYYYYYYYYYYYYVVVVHHV.....",
+  "....RKKKKKKKKYYYYYYYYYYYVVVVVHHV.....",
+  "....RKKKKKKKKPPPPYRKKYVVVVVVVHV......",
+  "....RKKKKKKKKPPPPPRRKVVVVVVVVHV......",
+  "....RKKKKKKKPPPPPPRRKVVVVVVVVHV......",
+  "....RPPKKPPPPPPPPRRRKVVVVVVVVHV......",
+  "....RPPPPPPPPPPPPRRRKVVVVVVVVHV......",
+  "....RPPPPPPPPPPPPRRRKVVVVVVVHHV......",
+  "...RPPPPPPPPPPPPRRRKKVVVVVVVHHHV.....",
+  "..RPPPPPPPPPPPPPRRRKVVVVVVVHHHHVNN...",
+  ".RPPPPPPPPPPPPPPPRRKHVVVVVHHHHHHVWN..",
+  ".RPPPPPPPPPPPPPPPRRKHHVVHHHHHHHHVWWN.",
+  "NRPPPPPPPPPPPPPPPRRKHHHHHHHHHHHHVHWWN",
+  "NRPPPPPPPPPPPPPPPRRKHHHHHHHHHHHHVHWWN",
+  "NRPPPPPPPPPPPPPPPRRKKHHHHHHHHHHVHHWWN",
+  "NWRRPPPPRPPPPPPPPRRKKHHHHHHHHVVHHHWWN",
+  ".NWWRRRRRRRRRRPPPRRKHHHHHHHVVHHHHWWN.",
+  "..NWWWHHRRRRRRRRRRRKHHHHHVVHHHHWWWN..",
+  "...NNWWWWWHHRRRRRRRKHHVVVHHHHWWWNN...",
+  ".....NNWWWWWWWHHHRRRVVHHHHHWWWNN.....",
+  ".......NNNNWWWWWWWWHHHHHWWNNNN.......",
+  "...........NNNNNNNNNNNNNNN..........."
  ]
 }

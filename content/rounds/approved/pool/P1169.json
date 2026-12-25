@@ -2,7 +2,7 @@
  "code": "P1169",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Широкий шерстяной шарф узлом",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Одежда и аксессуары",
@@ -14,60 +14,95 @@
  "stages": [
   "61+"
  ],
- "w": 27,
- "h": 27,
- "N": 485,
- "colours": 4,
+ "w": 40,
+ "h": 42,
+ "N": 1221,
+ "colours": 8,
  "volumes": {
   "R": {
-   "cells": 325,
+   "cells": 358,
    "name": "Ягода",
    "hex": "#D1283C"
   },
+  "E": {
+   "cells": 340,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "P": {
+   "cells": 205,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
   "C": {
-   "cells": 81,
+   "cells": 145,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
-  "Y": {
-   "cells": 55,
-   "name": "Солнце",
-   "hex": "#EDBC29"
-  },
   "A": {
-   "cells": 24,
+   "cells": 65,
    "name": "Янтарь",
    "hex": "#A15B0F"
+  },
+  "O": {
+   "cells": 40,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Z": {
+   "cells": 36,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "Y": {
+   "cells": 32,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".........RRR...............",
-  "......RRRRRRRRRRRRR........",
-  ".....RRRRRRRRRRRRRRRR......",
-  "....RRRRRRRRRRRRRRRRRRR....",
-  "...RRRRCCRRRRRRRRRRRRRR....",
-  "...RRRCCCRRRRRRRRRRRRRRR...",
-  "...RRRCCRRRRRRRRRRCCRRRR...",
-  "...RRCCRRRRRRRRRRRCCCRRR...",
-  "...RRCCRRRRCCRRRRRRCCRRR...",
-  "...RRCCRRRRCCCRRRRRRCCRR...",
-  "....RCRRRRRRRCCRRRRRCCR....",
-  ".....RRRRRRRRCCCRRRRCR.....",
-  "......RRRRRRRRCCRRRRRRR....",
-  ".....RRRRRRRRRCCRRRRRRRR...",
-  "....RRRRRRRRRRCRRRRRRRRR...",
-  "....CCCRRRRRRRRRRRRRCCCCR..",
-  "...RCCCCCCRRRRRRRRCCCCCCR..",
-  "...RRRCCCCCCR..RRCCCCRRRR..",
-  "..RRRRRRRCCCC..RCCCRRRRRR..",
-  "..RRRRRRRRRCR..CCCRRRRRRRR.",
-  ".YYRRRRRRRRRR...RRRRRRYYYAA",
-  "YYYYYRRRRRRR....RRRRYYYYYAA",
-  "YYAYYYYYRRRR.....RYYYYYYYA.",
-  ".AAYYYYYYYYA.....YYYYYAA...",
-  "....YYYAYYYA.....YYAYAA....",
-  "......AAYAYA.....YYAA......",
-  ".........AA................"
+  "...........EEEEEEEEEEEEEEEEE............",
+  "........EEEPPPPPPPPPPPPPPPPPEEEE........",
+  ".....EEEPPPPPRRRRRRRRRRRRRRRRRRREE......",
+  "....EPPPPPRRRRRRRRRRRRRRRRRRRRRPPREE....",
+  "..EEPPPPRRRRREEEEEEEEEEEEEERRRRPPPRRE...",
+  ".EPPPPPRRRREEE............EEERRPPPRRRE..",
+  ".EPPPPRRRREE................EERPPPRRRRE.",
+  "EPPPPRRRRRE..................EPPPRRRRRE.",
+  "EPPPRRRRREEE................EEPPRRRRRREE",
+  "EPPRRRRCCCEEEEEEEEEEEEEEEEEERCCCCRRRRREE",
+  "ERRRRRCCCCRPPPPEEEEEPPPPPPPPRCCCCRRRRREE",
+  "ERRRRCCCCCRPEEEEEEEEEPPPPPPPPPCCCCCRREEE",
+  "ERRCCCCCCREEEPPPPPRREEPPPPPPPPRCCCCZZEE.",
+  ".EERCCCCCEECEEPPPPRRREPPPPRRRRRRCZZZZEE.",
+  "..EERCCCCECCCCEPPPRRREERRRRRRREEZZZEEE..",
+  "...EEECCRECCCCCEEPRRRREEEEEEEERRRZEEE...",
+  "....EEERRECCCCCCEERRRRERRRRRRRRREEEE....",
+  "......EEEERECCCCCERRRRERRRRREEEEEE......",
+  "........EEPPECCCCCERRREEEEEEEEEE........",
+  "........EEPPPECCCCZERREEEERRREE.........",
+  ".......ERREPPPECCCZEREERRERRRRE.........",
+  ".......ERPPERRECCZEEEEERRERPRRE.........",
+  ".......ERPPREEEEEEEEEERRREPPPRRE........",
+  ".......EPPPRREEERRERRERRREPPPRRE........",
+  "......ERPPPRRRERPPRRRERPRREPPRRRE.......",
+  "......ERPPPRRERPPPRRRERPRREPPPRRE.......",
+  ".....ERPPPRRRERPPPRRRERPRRERPPRZZE......",
+  ".....ERPPPRRRERPPPRRRERPRRERCCCCZZE.....",
+  "....ECCCCCCZZERPPPRRRERCCZECCCCCZZE.....",
+  "....ECCCCCCZECCCCCCZZEZCCZECCCCCRRRE....",
+  "....ECCCCCCZECCCCCCZZEZCCZZECCPPRRRRE...",
+  "...ERRPCCCRRECCCCCCZZERCCZRERRPPRRRRE...",
+  "...ERRPPPRRRERRPPRRRREEPPRRERRPPRRRE....",
+  "..ERRRPPPRRRERPPPRRRREERPRRERRPEEEEE....",
+  "..ERRRPPPRRERRPPPRRRREERPREEEEEAYYA.....",
+  "..EEEEEPRRRERRPPPRRRREEEEEYYAYYAOOA.....",
+  "..AYYAYEEEEEEEEEPRRRREAYYAYYAOOAOOA.....",
+  "..AYYAYYAYYAYYAYEEEEE.AYYAOOAOOAAA......",
+  "..AOOAOOAYYAYYAYYAYYA.AOOAOOAAA.........",
+  "..AOOAOOAOOAOOAOOAOOA.AOOAAA............",
+  "...AA.AAAOOAOOAOOAOOA..AA...............",
+  ".........AA.AA.AA.AA...................."
  ]
 }

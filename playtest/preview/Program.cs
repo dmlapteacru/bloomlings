@@ -58,6 +58,9 @@ bool treasureMotion = false;
 bool rooftopMotion = false;
 bool earthDayMotion = false;
 bool passMotion = false;
+(string Folder, bool End)? shopAnimations = null;
+(string Folder, float Seconds)? clearDrafts = null;
+bool memoryMotion = false, memoryLoading = false;
 string? bubblesMotion = null;
 bool barsMotion = false;
 bool gardenMotion = false;
@@ -374,6 +377,43 @@ for (int i = 0; i < args.Length; i++)
     {
         // "board" or "home" after it: only that half (they can run side by side).
         bubblesMotion = i + 1 < args.Length && (args[i + 1] == "board" || args[i + 1] == "home") ? args[++i] : "all";
+    }
+    else if (args[i] == "--clear-drafts-sheet" && i + 1 < args.Length)
+    {
+        // --clear-drafts-sheet <out dir>: one act of every draft step by step, a picture a style (ClearDraftsFilm.Sheet)
+        string sheets = Path.GetFullPath(args[++i]);
+        Directory.CreateDirectory(sheets);
+        int color = 0;
+        foreach (ClearStyle draft in ClearStyles.Drafts)
+        {
+            ClearDraftsFilm.Sheet(Path.Combine(sheets, ClearStyles.Id(draft) + ".png"), draft, color++, 0f, 1.2f);
+        }
+
+        return 0;
+    }
+    else if (args[i] == "--memory-loading")
+    {
+        // --memory-loading: only the check that an event's picture reaches the profile on a slow phone without holding the page (it runs with every board too)
+        memoryLoading = true;
+    }
+    else if (args[i] == "--memory-motion")
+    {
+        // --memory-motion: an event's picture from Collect into the profile, its guide and photo card, 30 frames a second (BLOOMLINGS_FRAME_EVERY / FROM / UNTIL to share the work)
+        memoryMotion = true;
+    }
+    else if (args[i] == "--clear-drafts" && i + 1 < args.Length)
+    {
+        // --clear-drafts <out dir> [seconds]: the clearing styles waiting for the owner's choice, 30 frames a second (ClearDraftsFilm)
+        float length = i + 2 < args.Length && float.TryParse(args[i + 2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float asked) ? asked : 0f;
+        clearDrafts = (Path.GetFullPath(args[i + 1]), length > 0f ? length : 6f);
+        i += length > 0f ? 2 : 1;
+    }
+    else if (args[i] == "--shop-animations" && i + 1 < args.Length)
+    {
+        // --shop-animations <out dir> [end]: five seconds of the Shop's Animations tab from its top (or its list's end), every style's live preview, 30 frames a second at half size (ShopAnimationsFilm)
+        bool end = i + 2 < args.Length && args[i + 2] == "end";
+        shopAnimations = (Path.GetFullPath(args[i + 1]), end);
+        i += end ? 2 : 1;
     }
     else if (args[i] == "--pass-motion")
     {
@@ -836,6 +876,37 @@ if (rooftopMotion)
     return 0;
 }
 
+if (memoryLoading)
+{
+    string[] held = MemoryLoadingCheck.Run(content).ToArray();
+    foreach (string line in held)
+    {
+        Console.WriteLine("FAIL " + line);
+    }
+
+    return held.Length > 0 ? 1 : 0;
+}
+
+if (memoryMotion)
+{
+    Fixtures.MemoryMotionVideo(content, Path.Combine(outDir, "memory-motion"));
+    return 0;
+}
+
+if (clearDrafts is (string draftsFolder, float draftsSeconds))
+{
+    ClearDraftsFilm.Write(draftsFolder, draftsSeconds);
+    Console.WriteLine("clear-drafts: the drafts' live previews, 30 frames a second, in " + draftsFolder);
+    return 0;
+}
+
+if (shopAnimations is (string shopFolder, bool shopEnd))
+{
+    Fixtures.ShopAnimationsFilm(content, shopFolder, shopEnd, 5f);
+    Console.WriteLine("shop-animations: the clearing styles' live previews, 30 frames a second, in " + shopFolder);
+    return 0;
+}
+
 if (passMotion)
 {
     Fixtures.PassMotionVideo(content, Path.Combine(outDir, "pass-motion"));
@@ -897,7 +968,7 @@ if (perf)
 var usedSlots = new HashSet<string>(StringComparer.Ordinal);
 var problems = new List<string>();
 var sheetImages = new List<(int Number, string Title, SKImage Image)>();
-foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Buds(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.WinLookFrames(root)).Concat(Fixtures.LoadingScreens(content)).Concat(Fixtures.Bubbles(content)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
+foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Buds(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.WinLookFrames(root)).Concat(Fixtures.LoadingScreens(content)).Concat(Fixtures.Bubbles(content)).Concat(ClearDraftsFilm.Frames()).Concat(Fixtures.MemoryLaneFrames(content)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
 {
     if (only != null && !only.Contains(frame.Number))
     {
@@ -957,6 +1028,7 @@ problems.AddRange(NavigationLoadingChecks.Run(content));
 problems.AddRange(WinLoadingCheck.Run(root));
 problems.AddRange(BudLoadingCheck.Run(root));
 problems.AddRange(LoadingScreenCheck.Run(root));
+problems.AddRange(MemoryLoadingCheck.Run(content));
 Console.WriteLine($"slots used by the playtest screens: {usedSlots.Count} of {AssetSlots.All.Count}");
 if (only == null)
 {

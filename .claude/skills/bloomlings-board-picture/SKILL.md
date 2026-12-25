@@ -32,6 +32,11 @@ Fill each from the request. If one is missing, take the default.
 
 Make an attractive silhouette that reads at once, for a calm casual game.
 
+**The approved style is a solid thing with light on it** (the owner, 2026-12-24 and 25: a frontal icon of outline and even fills was "so-so, flat"; 155
+pictures in the new style were accepted). [`content/rounds/redraw-2026-12-21/pool/volume/STYLE.md`](../../../content/rounds/redraw-2026-12-21/pool/volume/STYLE.md)
+says how: a model of plump solids turned a little to the viewer, light from the upper left in clean bands of the palette's tones, then the cells gone over
+by hand; its `vox.py`, `sheet.py` and `ex/` are beside it. "Flat colour" below means that a cell has one colour, not that a thing has no light and shadow.
+
 - The whole picture is equal square cells on one orthogonal grid. Every occupied cell is one flat colour of the chosen
   palette. The outer contour is stepped.
 - **Use:** one main object; large, clear details; solid colour areas; well separated colours; a clean silhouette that

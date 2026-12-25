@@ -25,7 +25,8 @@ namespace Bloomlings.Client.Editor
             importer.sRGBTexture = true;
             importer.alphaSource = TextureImporterAlphaSource.FromInput;
             importer.alphaIsTransparency = true;
-            importer.mipmapEnabled = true;
+            // A level's walkers are made at about twice their size on the screen: mipmaps would only blur them (CharacterArt.WalkerSize2D).
+            importer.mipmapEnabled = !assetPath.Contains("/2d/walker-");
             importer.wrapMode = TextureWrapMode.Clamp;
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.isReadable = false;

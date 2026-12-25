@@ -2,7 +2,7 @@
  "code": "P0045",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Печенье с шоколадом",
  "theme": "batch-0011",
  "family": "Хлеб и выпечка",
@@ -10,58 +10,81 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
   "25–60",
   "61+"
  ],
- "w": 21,
- "h": 22,
- "N": 329,
- "colours": 4,
+ "w": 34,
+ "h": 34,
+ "N": 823,
+ "colours": 6,
  "volumes": {
-  "O": {
-   "cells": 209,
-   "name": "Тыква",
-   "hex": "#FC7F00"
-  },
-  "A": {
-   "cells": 51,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
+  "Y": {
+   "cells": 307,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   },
   "E": {
-   "cells": 40,
+   "cells": 230,
    "name": "Кора",
    "hex": "#5E3019"
   },
-  "Y": {
-   "cells": 29,
-   "name": "Солнце",
-   "hex": "#EDBC29"
+  "A": {
+   "cells": 136,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "C": {
+   "cells": 82,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "O": {
+   "cells": 40,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Z": {
+   "cells": 28,
+   "name": "Песок",
+   "hex": "#DCB49B"
   }
  },
- "approvedAt": "2026-10-26",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "........YYYYA........",
-  ".....YYYYYOOA........",
-  "....YYYOOOOOA........",
-  "...YYOOOOOOOA........",
-  "..YYOEEOOOOOOA.......",
-  ".YYOOEEOOOEEOOAA.....",
-  ".YOOOOOOOOEEOOOA.....",
-  "YYEEOOOOOOOOOOOA.....",
-  "YOEEOOOOOOOOOOOOA....",
-  "YOOOOOOOOOOOOOOOAA...",
-  "YOOOOOOOOEEOOOOOOAAAA",
-  "YOOEEOOOOEEOOOOEEOOOA",
-  "YOOEEOEEOOOOOOOEEOOOA",
-  "YOOOOOEEOOOOEEOOOOOAA",
-  "YOOOOOOOOOOOEEOOOOOAA",
-  ".OOOOOOOOOOOOOOOOOAA.",
-  ".YOOOOEEOOOOOEEOOOAA.",
-  "..OOOOEEOOOOOEEOOAA..",
-  "...OOOOOOOOOOOOAAA...",
-  "....AOOOOOOOOOAAA....",
-  ".....AAAAAAAAAAA.....",
-  "........AAAAA........"
+  ".............EEEEEE...............",
+  ".........EEEEYYYYYYEEEE...........",
+  ".......EEYYYEEEEYYYYYYYEE.........",
+  "......EYYYYEZAAAEYYEEEYYYE........",
+  ".....EYYYYYEAAAEEYEZAAEYYYE.......",
+  "....EYYYCCCYEEEEYYEAAAEYYYYE......",
+  "...EYYYCCCYYYYYYYYYEEEYYEEEYE.....",
+  "..EYYCCCCYYYYYYYYYYYYYYEZAAEOE....",
+  ".EYYYCCYYYYYYYYYYYYYYYYEAAAEOOE...",
+  ".EYYCCYYYYYYYYYYYYEEEYYYEEEYYOE...",
+  "EYYCCCYYYYYEEEEYYEZAAEYYYYYYYOOE..",
+  "EYYCCYYYYYEZAAAEYEAAAEYYYYCCCCCE..",
+  "EYYCEEEEYYEAAAAEYYEEEYYYYCCCCCCE..",
+  "EYYEZAAAEYEAAAEEYYYYYYYYYCCCCCCCE.",
+  "EYYEAAAAEYYEEEEYYYYYYYYYYCCZZZZZE.",
+  "EYYEAAAEEYYYYYYYYYYYCCCCCCZZAAAAE.",
+  "EYYYEEEEYYYYYYYYYYYCCCCCCCZAEEEE..",
+  "EYYYYYYYYYYYYYYYYYCCCCCCCCCE......",
+  "EYYYYYYYYYYYEEEYYYCCCZZZZZAE......",
+  ".EYYYYYYYYYEZAAEYYCCZAAAAAAE......",
+  ".EYYYEEEEYYEAAAEYYYZAAEEEEAE......",
+  ".EOYEZAAAEYYEEEYYYYYAEE...E.......",
+  "..EOEAAAEEYYYYYYYYYYYYYE..........",
+  "..EAOEEEEYYYYYYYYYYYYCCCE.........",
+  "..EAAOOYYYYYYEEEEYYYCCCCE....EEE..",
+  "...EAAOOOOOOEZAAAEOCCCCCE...EYYYE.",
+  "....EAAOOOOOEAAAEEOCCZZZE..EYYYOAE",
+  ".....EAAAOOOOEEEEOAACZAAE..EYYOOAE",
+  "......EAAAAOOOOOOAAAAAEE....EAAAE.",
+  ".......EAAAAAAAAAAAAAE.......EEE..",
+  "........EEAAAAAAAAAAAE...EEE......",
+  "..........EEAAAAAAAAAE..EYYOE.....",
+  "............EEEEEEEEE...EYOAE.....",
+  ".........................EEE......"
  ]
 }

@@ -20,7 +20,9 @@ namespace Bloomlings.Client.Gameplay.Effects
     /// squashed about it; the items keep the list's order. <see cref="Map"/> turns the kit's cell units into this
     /// layer's coordinates (from its bottom left), <see cref="Cell"/> is a cell's size in them. A round level's items
     /// (<see cref="FxItem.Material"/>, spec 006 FR-048) are the material's plain cube and the hero of the material's family tinted in its colour; with <see cref="HeroWalkers"/>
-    /// (the Store's previews) a variant's walker is its family's hero tinted in the variant's colour too.
+    /// (the Store's previews) a variant's walker is its family's hero tinted in the variant's colour too, and with
+    /// <see cref="CatalogIcons"/> (the Shop's colourful scenes) the variant's own character, the level's classic walker in its
+    /// cube's colour, never the 3D hero (the owner's word of 2026-12-24).
     /// </summary>
     public sealed class ClearFxView : MonoBehaviour
     {
@@ -89,7 +91,7 @@ namespace Bloomlings.Client.Gameplay.Effects
                 if (item.Kind == FxKind.Character)
                 {
                     RectTransform figure = Figure(figures++, item.Variant, item.Material, item.Alpha);
-                    Place(figure, center, item.W * Cell*(CatalogIcons ? 1.5f : 1), item.H * Cell*(CatalogIcons ? 1.5f : 1), item);
+                    Place(figure, center, item.W * Cell, item.H * Cell, item);
                     figure.SetSiblingIndex(order++);
                     continue;
                 }
@@ -144,7 +146,7 @@ namespace Bloomlings.Client.Gameplay.Effects
                 case FxKind.Tile:
                     return (item.Material >= 0
                         ? RoundSprites.MaterialTile(item.Material, RoundLook.CubeStyle, 128)
-                        : ProceduralSprites.CandyTile(item.Variant, CatalogIcons ? TileStyle.MosaicIcon : TileStyle.Mosaic), 0f);
+                        : ProceduralSprites.CandyTile(item.Variant, TileStyle.Mosaic), 0f);
                 case FxKind.Ring:
                     return (Ring(item.Line / Math.Max(0.001f, item.W / 2f)), 0f);
                 case FxKind.Round:
@@ -223,13 +225,13 @@ namespace Bloomlings.Client.Gameplay.Effects
                     // A round walker: the hero of the material's family in the material's colour (FR-048).
                     figure.ShowWalker(RoundMaterial.All[material]);
                 }
-                else if (CatalogIcons)
-                {
-                    figure.ShowHero(family);
-                }
                 else if (hero)
                 {
                     figure.ShowWalker(family, known ? Rgba.FromHex(info.ColorHex) : Rgba.White);
+                }
+                else if (CatalogIcons)
+                {
+                    figure.ShowCatalogWalker(variant);
                 }
                 else
                 {

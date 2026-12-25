@@ -400,11 +400,6 @@ namespace Bloomlings.Client.UI.Design
         public static readonly SlabColors ProfileNote = new SlabColors("shop.profile.note", Rgba.FromHex("#89A7ED"), Rgba.FromHex("#2C4DB6"), Rgba.FromHex("#102B82"), Rgba.FromHex("#0D257E"), Rgba.FromHex("#3E5EC7"), Rgba.FromHex("#2A47AA"), Rgba.FromHex("#030C45"));
         /// <summary>The green rim round the badge worn: its highlight, its green from top to bottom and its edges.</summary>
         public static readonly StripColors ProfileWorn = new StripColors("shop.profile.worn", Rgba.FromHex("#C8F562"), Rgba.FromHex("#7FDB17"), Rgba.FromHex("#3E9A0B"), Rgba.FromHex("#3E9F14"));
-        /// <summary>An achievement's progress pill: sunk cream in a hairline, the complete one's green.</summary>
-        public static readonly StripColors ProfilePill = new StripColors("shop.profile.pill", Rgba.FromHex("#FFFFFF"), Rgba.FromHex("#FEF0D5"), Rgba.FromHex("#FDE9C7"), Rgba.FromHex("#EBCFA6"));
-        public static readonly StripColors ProfilePillDone = new StripColors("shop.profile.pill_done", Rgba.FromHex("#C3F57A"), Rgba.FromHex("#7CE303"), Rgba.FromHex("#26B402"), Rgba.FromHex("#1F9A02"));
-        public static readonly Rgba ProfilePillLine = Rgba.FromHex("#A57B53");
-        public static readonly Rgba ProfilePillDoneLine = Rgba.FromHex("#2F9700");
         /// <summary>Edit profile's well: its border, its shaded top fading to its cream.</summary>
         public static readonly StripColors EditWell = new StripColors("shop.profile.well", Rgba.FromHex("#DEB477"), Rgba.FromHex("#F3DBB3"), Rgba.FromHex("#FEEBC7"), Rgba.FromHex("#DEB477"));
         /// <summary>The thin line round each avatar of Edit profile, and the chosen one's green.</summary>

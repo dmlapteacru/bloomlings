@@ -14,10 +14,18 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public readonly struct ClearWalk
     {
-        public ClearWalk(IReadOnlyList<(float X, float Y)> points, VariantId variant, float start, float arrival, Box? seat)
-            : this(points, variant, start, arrival, seat, -1, float.NaN, float.NaN, float.NaN)
+        /// <param name="scale">The walker's size as a share of <see cref="ClearLook.WalkerSize"/> (a Shop preview's is <see cref="ClearPreview.WalkerCubes"/> cubes).</param>
+        public ClearWalk(IReadOnlyList<(float X, float Y)> points, VariantId variant, float start, float arrival, Box? seat, float scale = 1f)
+            : this(points, variant, start, arrival, seat, -1, float.NaN, float.NaN, float.NaN, scale)
         {
         }
+
+        /// <summary>
+        /// A Shop preview's walk to a level's own cube (<see cref="ClearPreview.Boxed"/>): the style's own legs, no live timeline, its cube
+        /// and its walker of the round <paramref name="material"/> as on a level.
+        /// </summary>
+        public static ClearWalk Scene(IReadOnlyList<(float X, float Y)> points, int material, VariantId variant, float start, float arrival, Box? seat, float scale) =>
+            new ClearWalk(points, variant, start, arrival, seat, material, float.NaN, float.NaN, float.NaN, scale);
 
         private ClearWalk(IReadOnlyList<(float X, float Y)> points, VariantId variant, float start, float arrival, Box? seat, int material, float arriveAt, float clearAt, float doneAt,
             float liveScale = 1f)
@@ -56,7 +64,7 @@ namespace Bloomlings.Client.UI.Design
 
         public Box? Seat { get; }
 
-        /// <summary>The round material of a live walk (<see cref="Live"/>), or -1.</summary>
+        /// <summary>The round material of a live walk (<see cref="Live"/>) and of a Shop preview's (<see cref="Scene"/>), or -1.</summary>
         public int Material { get; }
 
         /// <summary>A live walk's arrival at its cell (NaN for a legacy walk).</summary>
@@ -69,8 +77,8 @@ namespace Bloomlings.Client.UI.Design
         public float DoneAt { get; }
 
         /// <summary>
-        /// A live walk's walker size as a share of <see cref="ClearLook.WalkerSize"/> (<see cref="ClearStyles.WalkerCubes"/> by the
-        /// board's cubes across; 1 for a legacy walk).
+        /// The walker's size as a share of <see cref="ClearLook.WalkerSize"/> (a live walk's <see cref="ClearStyles.WalkerCubes"/> by
+        /// the board's cubes across, a Shop preview's <see cref="ClearPreview.WalkerCubes"/>; 1 for a legacy walk).
         /// </summary>
         public float LiveScale { get; }
 
@@ -128,8 +136,8 @@ namespace Bloomlings.Client.UI.Design
 
         private const float ParadeSize = 0.66f;
 
-        // A tile as the board draws it, in cells.
-        private const float TileSide = 0.88f;
+        /// <summary>A tile in a walker's hands or under it, in cells: the square tile as a board draws it.</summary>
+        public const float TileSide = 0.88f;
 
         private enum Leg
         {
@@ -169,7 +177,7 @@ namespace Bloomlings.Client.UI.Design
 
             list.Slot = SlotOf(style);
             list.Material = walk.Material;
-            _pop = walk.IsLive ? walk.LiveScale * spot.GateSize : 1f;
+            _pop = walk.IsLive ? walk.LiveScale * spot.GateSize : walk.LiveScale;
             _liveAct = walk.IsLive;
             _facing = spot.DirX < -0.1f ? -1 : spot.DirX > 0.1f ? 1 : spot.Leg == Leg.Back ? -1 : 1;
             bool gate = walk.IsLive && spot.GateAlpha < 1f;
@@ -177,6 +185,18 @@ namespace Bloomlings.Client.UI.Design
             {
                 list.PushAlpha(spot.GateAlpha);
             }
+            if (IsTrick(style))
+            {
+                Trick(list, style, walk, spot, now);
+                if (gate)
+                {
+                    list.Pop();
+                }
+
+                EndWalker(list);
+                return;
+            }
+
             if (walk.IsLive && style == ClearStyle.Bonk)
             {
                 BonkLive(list, walk, spot);
@@ -303,9 +323,9 @@ namespace Bloomlings.Client.UI.Design
 
             list.Slot = SlotOf(style);
             list.Layer = FxLayer.Board;
-            if (fade.Material >= 0 && style == ClearStyle.Bonk)
+            if ((fade.Material >= 0 && style == ClearStyle.Bonk) || IsTrick(style))
             {
-                // A round level's Bonk plays at the walker's hands, not at the cell: only the slot's ring.
+                // A round level's Bonk plays at the walker's hands, and UFO, Ninja and Paper Plane over the cell: only the slot's ring.
                 if (fade.Seat.HasValue)
                 {
                     Landed(list, fade.Seat.Value, t);
@@ -449,8 +469,20 @@ namespace Bloomlings.Client.UI.Design
                         list.Pop();
                     }
 
+                    // A walker bigger than its cube (a round level's, the Shop's) has the crumbs fly out from behind it, or they would
+                    // stick to its face (the owner, 2026-12-24: the quality of the classics in rounds).
+                    float reach = Math.Max(1f, 0.95f * WalkerSize * _pop);
+                    if (reach > 1f)
+                    {
+                        Crumbs(list, tile, u, ColorOf(walk), reach);
+                    }
+
                     Body(list, spot.X, y, WalkerSize, 0f, 0f, 1f + (0.08f * chew) + (0.16f * gulp), 1f - (0.08f * chew) - (0.06f * gulp), 1f, walk.Variant);
-                    Crumbs(list, tile, u, ColorOf(walk));
+                    if (reach <= 1f)
+                    {
+                        Crumbs(list, tile, u, ColorOf(walk), 1f);
+                    }
+
                     return;
                 }
 
@@ -810,7 +842,7 @@ namespace Bloomlings.Client.UI.Design
             return Lerp(left, 0f, Smooth((u - 0.8f) / 0.07f));
         }
 
-        private static void Crumbs(FxList list, Box tile, float u, Rgba color)
+        private static void Crumbs(FxList list, Box tile, float u, Rgba color, float reach)
         {
             float[] at = { 0.32f, 0.56f, 0.8f };
             for (int b = 0; b < at.Length; b++)
@@ -825,9 +857,9 @@ namespace Bloomlings.Client.UI.Design
                 {
                     float dir = ((i - 3f) * 0.42f) + (b == 1 ? 0.3f : b == 2 ? -0.3f : 0f);
                     float vy = 0.35f + (0.3f * (((i * 7) + b) % 4) / 3f);
-                    float x = tile.CenterX + (dir * 0.7f * t);
-                    float y = tile.Bottom - (tile.Height * Bites(at[b])) + ((((i * 5) % 3) - 1f) * 0.06f) - (vy * 1.6f * t) + (1.2f * t * t);
-                    float r = 0.1f * (1f - (0.4f * t));
+                    float x = tile.CenterX + (dir * 0.7f * t * reach);
+                    float y = tile.Bottom - (tile.Height * Bites(at[b])) + ((((i * 5) % 3) - 1f) * 0.06f) - (((vy * 1.6f * t) - (1.2f * t * t)) * reach);
+                    float r = 0.1f * (1f - (0.4f * t)) * Math.Min(1.35f, reach);
                     list.PushAlpha(1f - (t * t));
                     list.PushTurn(t * 300f * (i % 2 == 0 ? 1f : -1f), x, y);
                     list.Round(Box.FromCenter(x, y, r * 2.4f, r * 2.4f), r * 0.6f, Rgba.White);

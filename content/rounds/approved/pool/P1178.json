@@ -2,7 +2,7 @@
  "code": "P1178",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Павлиний глаз бабочки",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Насекомые и маленькие существа",
@@ -12,64 +12,89 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 25,
- "h": 24,
- "N": 425,
- "colours": 5,
+ "w": 35,
+ "h": 32,
+ "N": 850,
+ "colours": 8,
  "volumes": {
-  "R": {
-   "cells": 143,
-   "name": "Ягода",
-   "hex": "#D1283C"
+  "E": {
+   "cells": 237,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "O": {
-   "cells": 116,
+   "cells": 150,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
+  "R": {
+   "cells": 132,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
   "C": {
-   "cells": 70,
+   "cells": 106,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
-  "D": {
-   "cells": 59,
-   "name": "Земля",
-   "hex": "#394D47"
+  "Y": {
+   "cells": 88,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 65,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
   },
   "N": {
-   "cells": 37,
+   "cells": 50,
    "name": "Глубина",
    "hex": "#085FA9"
+  },
+  "B": {
+   "cells": 22,
+   "name": "Вода",
+   "hex": "#00AAD2"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "........DD.....DD........",
-  ".......DDD.....DDD.......",
-  ".RRRR...DD.....DD...RRRR.",
-  "RRROOOO...D...D...OOOORRR",
-  "RROOOOOO..DD..D..OOOOOORR",
-  "RROCCCCCC..D.D..OCCCCCOOR",
-  "RROCNNNCOO.DDD.OOCNNNCCOR",
-  "RROCNNNCOOODDD.OOCNNNCCOR",
-  ".ROCNNCCOOODDDOOOCCNNCOR.",
-  ".ROOCCCOOOODDDOOOOCCCOOR.",
-  ".RROOOOORRRDDDRRROOOOORR.",
-  "..RRROOORRRDDDRRRROORRR..",
-  "....RRRRRRRDDDRRRRRRR....",
-  "....RROOORRDDDRROOORR....",
-  "...RROOOORRDDDRRROOOOO...",
-  "..RRCCCCOORDDDROOCCCOOR..",
-  "..RCCNNNCOORDDOOCCNNCORR.",
-  ".RRCCNNNCOORDDROCNNNNCOR.",
-  ".RRCCNNNCORRDDROCCNNNCOR.",
-  "..RCCNNCOOR.DDRROCCNCCOR.",
-  "..RRCCCOORR....ROOCCCRR..",
-  "...RRRRRRR.....RRROOORR..",
-  "....RRRRR.......RRRRRR...",
-  ".....RRR..........RR....."
+  ".........EE.............EE.........",
+  "..EEEE..EYAE...........EYAE..EEEE..",
+  ".ERRRREEEAAEE.........EEAAEEERRRRE.",
+  "ERYYYYRRREE..E.......E..EERRRYYYYRE",
+  "ERYCCOOOORE...E.....E...EROOOOCCYRE",
+  "ERYCCOOCCCRE..EE.E.EE..ERCCCOOCCYRE",
+  "ERYOOCCCBCCYE..EEAEE..EYCCBCCCOOYRE",
+  "ERYOOCBBBNBCREEAAAAAEERCBNBBBCOOYRE",
+  "ERYOCCBCCNNCYEACEACEEEYCNNCCBCCOYRE",
+  "EROOCBBCNNNNYEAEEAEEEEYNNNNCBBCOORE",
+  "EROOCCNNNNNYYEAAAAAEEEYYNNNNNCCOORE",
+  ".EROOCBNNNNYOOEEAEEEEOOYNNNNBCOORE.",
+  ".EROOYCCNYYYOOREEEEEROOYYYNCCYOORE.",
+  "..ECCOOYYYOOORREAEEERROOOYYYOOCCE..",
+  "..ECCOOOOOOORRREAAEERRROOOOOOOCCE..",
+  "...ERROOOORRRREAAAAEERRRROOOORRE...",
+  "....EERRRRRRRREAAAAEERRRRRRRREE....",
+  "......EEEERRRREAAAAEERRRREEEE......",
+  "......EERREEEEEAAAAEEEEEERREE......",
+  ".....ERRYOOOOREEEEEEEROOOOYRRE.....",
+  "....ERYYYOOOOOEAAAAEEOOOOOYYYRE....",
+  "...ERYYYCCCOOOEAAAAEEOOOCCCYYYRE...",
+  "..ERYYYCCBCCOOEAAAAEEOOCCBCCYYYRE..",
+  "..ERYYCCCCNCYOEEEEEEEOYCNCCCCYYRE..",
+  "..EROOCBCNNNYOEAAAAEEOYNNNCBCOORE..",
+  "..EROOCCNNNYYOEAAAAEEOYYNNNCCOORE..",
+  "..EROOOCCNYYOREEAAEEEROYYNCCOOORE..",
+  "...ERCCOYYYOOREEEEEEEROOYYYOCCRE...",
+  "....ECCOOOOORE.EAAEE.EROOOOOCCE....",
+  ".....ERROOORE...EEE...EROOORRE.....",
+  "......EERRRE.....E.....ERRREE......",
+  "........EEE.............EEE........"
  ]
 }

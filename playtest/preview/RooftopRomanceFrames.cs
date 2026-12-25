@@ -185,7 +185,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.rooftop.empty")), "Win levels to earn hearts!");
             });
 
-            yield return new Fixture(647, "rooftop-done", "The whole finale to the done terrace (the owner's Makeover_Finale.md): the gift bought, the bar filled with its glint and the chest's pulse, the interface faded and the zoom, the black, his video with its sound to the end, the chest over its last frame blurred, opened, the Heart King picked, Collect (the reward credited once, the avatar on the profile), then the done terrace by night with back and Watch Again", (p, data) =>
+            yield return new Fixture(647, "rooftop-done", "The whole finale to the done terrace (the owner's Makeover_Finale.md): the gift bought, the bar filled with its glint and the chest's pulse, the interface faded and the zoom, the black, his video with its sound to the end, the chest over its last frame blurred, opened, the Heart King picked, Collect (the reward credited once, the avatar on the profile) and Home, then, opened again, the done terrace by night with back and Watch Again", (p, data) =>
             {
                 DesignApp app = Gift(p, data);
                 var before = Wallet(app);
@@ -227,7 +227,10 @@ namespace Bloomlings.Playtest.Preview
                 string king = RooftopPlan.Avatars[1];
                 Expect(app.Rooftop.Game.Finale == MakeoverFinale.Completed && app.Meta.Profile.Avatar.Id == king, "collected: the Heart King on the profile");
                 CreditedOnce(before, app, "Collect");
-                Run(app, p, MakeoverFinaleLook.BackSeconds + 0.3f);
+                Run(app, p, MemoryLaneLook.LongestHold + MemoryLaneLook.FlightSeconds + 0.2f);
+                Expect(app.Screen == Design.Screen.Home && app.Overlays.Count == 0 && app.Memory.Flying == null, "then Home, its picture in the profile (frames 869 to 872)");
+                app.OpenRooftop();
+                Run(app, p, 0.6f);
                 Expect(app.Rooftop.Stage(app.Now) == MakeoverStage.Terrace && Shows(p, PlaytestText.T("minigame.rooftop.watch")) && Shows(p, PlaytestText.T("minigame.rooftop.ready")), "the done terrace, Watch Again");
                 DesignApp again = App(data);
                 again.OpenRooftop();

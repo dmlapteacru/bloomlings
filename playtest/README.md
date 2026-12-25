@@ -72,6 +72,10 @@ full playtest also compiles the designed screens of `playtest/design/` and the h
   - Home's bubbles each make a small gesture of their own in turn (the owner's word of 2026-12-23, `contracts/look.md` §6.29; the
     kit's `BubbleIdle`, `design/BubbleIdles.cs`; `--bubbles-motion` writes the video frames of all of them side by side and of
     Home, about four minutes; `board` or `home` after it only one of them, so they can run side by side);
+  - the profile's two plaques, the achievements' own page and Memory Lane with the finished events' photos (the owner's word of
+    2026-12-24, `contracts/look.md` §6.30; the kit's `MemoryLaneLook`, `design/MemoryLane.cs`, `design/MemoryLaneHost.cs`): after an
+    event's Collect its picture flies into the avatar and the guide leads to it once; `--memory-motion` writes the whole way's video
+    frames (`BLOOMLINGS_FRAME_FROM` / `_UNTIL` / `_EVERY` share the work between processes);
   - Home in the reference layout (spec 005 FR-024, `contracts/look.md` §6.4) in its early look (frame 2) and, once the
     features unlock, the progressed look (frame 3): the header row on top (the owner's request of 2026-10-04: Settings
     at the left, the large Petals pill centered with the Play button's leaves and flower on its corners, the profile
@@ -223,6 +227,9 @@ tap, the three chests at a dozen moments; `-- --chest-passage <out> butterfly|fl
 passage of Butterfly Catch or Flower Pop, ten moments on one picture (`<out>.png`) or the whole passage as frames (a folder);
 `-- --chest-ahead <game>` whether a game's last chest asks for a picture not made before its show, which would hold a phone's frame
 (exit code 1).
+
+`-- --shop-animations <out dir> [end]` films five seconds of the Shop's Animations tab from its top, or its list's end: every clearing style's
+live preview with the level's smooth cubes and classic walkers, 30 frames a second at half size (`ShopAnimationsFilm.cs`).
 
 `-- --garden-passage <out dir> [garden [rewards]]` films the passage out of one of Sprig's gardens (1 to 5, the first when none is named) into the next
 (`playtest/preview/GardenPassageFilm.cs`): from the last gem's landing on "Find:" until everything rests, 60 frames a second at half size

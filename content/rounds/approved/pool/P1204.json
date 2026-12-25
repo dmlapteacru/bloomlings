@@ -1,0 +1,112 @@
+{
+ "code": "P1204",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Дюймовочка в тюльпане",
+ "theme": "heroes-2026-12-25",
+ "family": "Фольклор и легенды",
+ "direction": "Перевёрнутый масштаб",
+ "subject": "девочка с золотыми волосами в венке сидит в розовом тюльпане и машет рукой",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 41,
+ "N": 1189,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 324,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "P": {
+   "cells": 195,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "C": {
+   "cells": 157,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "G": {
+   "cells": 128,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "K": {
+   "cells": 119,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "M": {
+   "cells": 86,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "Y": {
+   "cells": 75,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 57,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "A": {
+   "cells": 48,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "..................EEE.....................",
+  "..............EEEEGGGEEEE.................",
+  ".............EKKEGGGGEKKKE................",
+  "...........EEEKKEGGGEKKKKEEE..............",
+  "..........EGGEKKPEMMEKKKEGGGE.............",
+  ".........EGGGEPPPEEEEEKEGGGGME............",
+  ".........EGGGGEEEAAAAAEEGGGMEE............",
+  ".........EEGMMEAACCCCCAAEGMEKEE...........",
+  "........EKKEEEAYYYYYYYYYAEEKKKPE..........",
+  ".......EKKKKPEYYYYYYYYYYYEKKKKPE..........",
+  "........EKKPPECCCYYYYYCCCCEKKPPE.E.E.E....",
+  "........EEPEECCCCCYYYCCCCCCEPEE..CECEC....",
+  "........EYEACCCCCCCCCCCCCCCAEYE.ECECECE...",
+  ".........EYACCCEECCCCCCEECCAYYE.ECCCCCE...",
+  "........EYYACCEEECCCCCEEECCAYAE.ECCCCCE...",
+  ".......EYYYACCEEECCCCCEEECCAYAAEECCCCCE...",
+  ".......EYYYACCCECCCCCCCECCCAAAAEEECCCE....",
+  ".......EYYYYACCCCCCCCCCCCCAYAAAEECEEE.....",
+  "......EYYYYYYAPPCECCCECPPAYAAAAECCCCE.....",
+  "......EYYYYYYYPPCCEEECCPPYAAAAECCCCE......",
+  "......EYYYYYYYEAACCCCCAAEEEEEEECCCCE......",
+  "......EEYYYEYEGGGAEEEAEECCCCECCCCCE.......",
+  "......EEYEEKEEGGGEKKKEEECCEEPEECCEE.......",
+  ".E....EKEKKKKPEGEKKKKPPEEEKKPPPEERE.....E.",
+  "EGEE..EEKKKKKPPEKKKKKPPPEKKKPPPERRE...EEGE",
+  "EGGGE.EEKKKKPPEKKKKKKPPPEKKKPPPPERE..EGGGE",
+  "EGGGGEEKKKKKPPEKKKKKPPPPPEKKPPPPEREEEGGGGE",
+  "EGGMGGEKKKKPPEKKKKKKPPPPPEKPPPPPREEGGGGGGE",
+  "EGGMGGEKKKKPPEKKKKKPPPPPPPEPPPPPREGGGGGGGE",
+  "EGGGMGEKKKPPPEKKKKPPPPPPPPEPPPPPREGGGGGGME",
+  ".EGGGMEPPPPPPEKKKKPPPPPPPREPPPPRREGGGGGME.",
+  ".EGGGGEPPPPPPEPPPPPPPPPPRREPPPRREGGGGGMME.",
+  "..EGGGGEPPPPPEPPPPPPPPPPREPPPRRREGGGGMME..",
+  "...EGGGEPPPPPEPPPPPPPPPRREPPRRREGGGMMME...",
+  "...EGGGGEPPPPREPPPPPPPRRREPRRRREGGMMMME...",
+  "....EGGGEPPRRREPPPPPPRRREPRRRREGMMMMME....",
+  ".....EEGGEERRRREPPPPRRRERRRRREMMMMMEE.....",
+  ".......EMMMEEEEMEPPRRREMEEEEEMMMMME.......",
+  "........EMMMMMMMMEEEEEMMMMMMMMMMME........",
+  ".........EEEMMMMMMMMEMMMMMMMMMEEE.........",
+  "............EEEEEMMMEEMMMEEEEE............"
+ ]
+}

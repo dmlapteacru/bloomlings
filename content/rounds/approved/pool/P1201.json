@@ -1,0 +1,112 @@
+{
+ "code": "P1201",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Царевна-лягушка",
+ "theme": "heroes-2026-12-25",
+ "family": "Фольклор и легенды",
+ "direction": "Фольклорная фантазия",
+ "subject": "пухлая зелёная лягушка в золотой короне сидит на листе кувшинки и держит золотую стрелу",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 41,
+ "N": 1191,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 350,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "G": {
+   "cells": 286,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "M": {
+   "cells": 163,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "C": {
+   "cells": 137,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "Y": {
+   "cells": 89,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 54,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "L": {
+   "cells": 48,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "R": {
+   "cells": 40,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 24,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "....................JJ....................",
+  "...................JRRJ...................",
+  ".............JJ....JRRJ....JJ.............",
+  "............JRRJ...JYYJ...JRRJ............",
+  "............JRRJJ.JYYYYJ.JJRRJ............",
+  ".............JCCJJJYYYYJJJOOJ.............",
+  "...........JJJCCYJYYYYYYJOOOJJJ...........",
+  ".........JJLLJCCYYYYYYYYYOOOJLLJJ.........",
+  "........JLLJJJCCYYYYYYYYYOOOJJJGGJ........",
+  ".......JLLJCCCJCYYYYYYYYOOOJCCCJGGJ.......",
+  ".......JLJCCJJJJORRORRORROJCCJJCCJJ.......",
+  "......JLJCCJCCJJORRORRORROJCJCCJJCJJ......",
+  "......JLJCCJCCJJJJJJJJJJJJCCJCCJJCJJ......",
+  "......JLJCCJJJJJCJGGGGGGGJCCJJJJJCJJ......",
+  ".......JJCCJJJJJCJGGGGGGGJCCJJJJJCJ.......",
+  ".......JGJCCJJCCJGGGGGGGGGJCCJJCCJJ.......",
+  ".......JLGJJCCJJGGGGGGGGGGGJJCCJJGJ.......",
+  ".......JLLGGJJGGGGGGGGGGGGGGGJJGGGJ.......",
+  ".......JLPPGGGGGGGGGGGGGGGGGGGGPPGJ.......",
+  ".......JPPPPJGGGGGGGGGGGGGGGGJPPPPJ.......",
+  ".......JPPPPGJJGGGGGGGGGGGGJJGPPPPJ.......",
+  ".......JGPPGGGJJGGGGGGGGGGJJGGGPPGJ.......",
+  "........JGGGGGGGJJJJJJJJJJGGGGGGGJ........",
+  "........JGGMMMMMMMMMMMMMMMMMMMMGGJ........",
+  ".......JLLGGMMMMMMMMMMMMMMMMMMGGGJJJ......",
+  "......JLLGGGGMGGCCCCCCCCCCGGMGGGGJYYJ.....",
+  "......JLGGGGGMGCCCCCCCCCCCCGMGGGGJYYYYJ...",
+  "JJJJJ.JLGGGGGMCCCCCCCJJJJJMMMMMGGJYYYYYJ..",
+  "JRRRRJJJJJJJMLLLMCCCCYYYYMLLLGMJJYYYYYYYJ.",
+  ".JRRRRYYYYYYMLGGMYYYYYYYYMGGGGMYYYYYYYYYYJ",
+  ".JOOOOOOOOOOMGGGMOOOOJJJJMGGGGMJJOOOOOOOJ.",
+  ".JRRRRJJJJJJMGGGMJJJJCCCCMMMMMMGGJOOOOOJ..",
+  "JRRRRJJLGGGGGMMMCCCCCCCCCCMGGGGGGJOOOOJ...",
+  "JJJJJJLLGGGGGGMCCCCCCCCCCCCMGGGGGJOOJJJ...",
+  "..JJMJGGGGGGGGMMCCCCCCCCCCMMGGGGGGJJMMMJJ.",
+  ".JMMMJLLLLLLLLJMMMCCCCCCMMMJLLLLLLLLJMMMMJ",
+  "JMMMJGGGGGGGGGGJMMMMGGMMMMJGGGGGGGGGGJMMMJ",
+  "JGMMJGGGJGGJGGGJMMGMMMMGMMJGGGJGGJGGGJMMMJ",
+  ".JGMMJJJJJJJJJJMMGMMMMMMGMMJJJJJJJJJJMMMJ.",
+  "...JJJGGGGMMMMMMMMMMMMMMMMMMMMMMMMMMJJJ...",
+  "......JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ......"
+ ]
+}

@@ -512,6 +512,19 @@ namespace Bloomlings.Client.UI.Design
                 // One falling petal of the win (spec 005 §3.9): a soft pointed oval with a notch at its round end.
                 ["fx.petals"] = (x, y) => Max(LensSdf(x, y, -0.2f, -0.86f, 0.24f, 0.86f, 0.42f), -(Length(x + 0.02f, y + 0.95f) - 0.16f)),
                 ["fx.droplet"] = (x, y) => Min(Length(x, y + 0.25f) - 0.45f, Triangle(x, y + 0.05f, 0.45f)),
+                // UFO's beam: a cone of light, narrow at the saucer, wide at the cube.
+                ["fx.beam"] = (x, y) => Max(MathF.Abs(x) - (0.62f - (0.36f * y)), MathF.Abs(y) - 1f),
+                // Ninja: the blade's flash (a long lens) and a half of the cube, cut corner to corner, its cut along the bottom.
+                ["fx.slash"] = (x, y) => LensSdf(x, y, -1f, 0f, 1f, 0f, 0.9f),
+                ["fx.slice"] = (x, y) => Max(((MathF.Abs(x) + y) - 1f) * 0.7071f, -y, y - 0.93f),
+                // Paper Plane: the sheet with its corners folded in (and the two flaps), then the plane, nose to the right: its whole
+                // outline, its far wing, its keel and its near wing.
+                ["fx.fold"] = (x, y) => Max(MathF.Abs(x) - 0.92f, -y - 0.92f, ((MathF.Abs(x) + y) - 0.95f) * 0.7071f),
+                ["fx.fold_flaps"] = (x, y) => Max(((MathF.Abs(x) + y) - 0.88f) * 0.7071f, 0.05f - MathF.Abs(x), 0.02f - y),
+                ["fx.plane"] = (x, y) => Min(TriangleSdf(x, y, 1f, 0.06f, -0.92f, 0.66f, -0.46f, 0.02f), TriangleSdf(x, y, 1f, 0.06f, -0.46f, 0.02f, -0.30f, -0.52f), TriangleSdf(x, y, 1f, 0.06f, -0.46f, 0.02f, -0.96f, -0.24f)),
+                ["fx.plane_far"] = (x, y) => TriangleSdf(x, y, 1f, 0.06f, -0.92f, 0.66f, -0.46f, 0.02f),
+                ["fx.plane_keel"] = (x, y) => TriangleSdf(x, y, 1f, 0.06f, -0.46f, 0.02f, -0.30f, -0.52f),
+                ["fx.plane_near"] = (x, y) => TriangleSdf(x, y, 1f, 0.06f, -0.46f, 0.02f, -0.96f, -0.24f),
             };
 
             foreach (string skin in new[] { "spots", "stripes", "petals", "speckles" })

@@ -1,0 +1,109 @@
+{
+ "code": "P1200",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Серый Волк в чепчике",
+ "theme": "heroes-2026-12-25",
+ "family": "Фольклор и легенды",
+ "direction": "Обмен ролями",
+ "subject": "серый волк в бабушкином чепце и круглых очках хитро улыбается, положив лапы на одеяло",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 38,
+ "N": 1181,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 446,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "X": {
+   "cells": 215,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "W": {
+   "cells": 202,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 82,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "K": {
+   "cells": 58,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "N": {
+   "cells": 52,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "Y": {
+   "cells": 49,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "D": {
+   "cells": 39,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "B": {
+   "cells": 38,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "........JJJ.........................JJJ.",
+  ".......JXXXJJ.....JJJJJJJJJJJ....JJXXXJ.",
+  ".......JXXXXXJJ.JJWWWWWWWWWWWJJ.JXXXXXJ.",
+  "........JXPXXXJJWWWWWWWWWWWWWWWJXXXPXJ..",
+  "........JXXPPJWWWWWJJJJJJJJJJWWWJPPXXJ..",
+  ".........JXPJWWWWJJPPPPPPPPPPJJWKJPXJ...",
+  ".........JXPJWWJJPPPJJJJJJJPPPPJKJPXJ...",
+  "..........JJJJPPPPJJWWWJWWWJJJPPPJJJ....",
+  "...........JPPPJJJWWWWWWJWWWWJWWJPPPJ...",
+  "..........JPPJJWWJWWJWWWWJWWWWJWWJJPPJ..",
+  "..........JJJWWWWJWWJWWWWJWWWWJKWWWJJJ..",
+  "...........JJJJJJJJJJJJJJJJJJJJKWWWWKJ..",
+  "...........JJYYYYYJJXJJYYYYYJJXJKWWKKJ..",
+  "..........JJYXXXXXYJXJYXXXXXYJXXKKKKJ...",
+  "..........JYXXXXXXXYJYXXXXXXXYJXJJJJJ...",
+  "..........JYJJJJJJJYYYJJJJJJJYJXJWWWKJ..",
+  ".....JJJJ.JYWWJJWWWYJYWWJJWWWYJXJWWWWKJ.",
+  "...JJJJJJJJYWJJJWWWYXYWJJJWWWYJXJWWWWKJ.",
+  "..JJJWWJJJJYWJJJWWWYXYWJJJWWWYJXJWWWKKJ.",
+  "..JJJWWJJJJJYWWWWWYJXJYWWWWWYJXXJWWKKJ..",
+  "..JJJJJJJJXXJYYYYYJXXXJYYYYYJXXXDJKKKJ..",
+  "..JJJJJJJJXXXJJJJJXXXXXJJJJJXXXXDDJJJJ..",
+  "....JJXXXXXXXXXXXXXXXXXXXXXJJJXXDDDDJ...",
+  ".....JJJJJJJJJJJJJJJJXXJJJJWWJXXDDDDDJ..",
+  "......JWWJWWJWWJWWJWJJJJWWJWWJXXDDDJJ...",
+  "......JWWJWWJWWJWWJWJWWJWWJWJJXXDDJ.....",
+  ".......JJJJJJJJJJJJJJWWJWJJJXXXDDDDJ....",
+  ".......JJJJXXXXXXXXXJJJJJXXXXXXJJJJ.....",
+  ".....JJXXXXJXXXXXXXXXXXXXXDDDDJXXXXJJ...",
+  "...JJJXXXXXXJDXXXXXXXXXDDDDDDJXXXXXXJJJ.",
+  ".JJWJXXXXXXXDJJJJJJJJJJJJJJJJJXXXXXXDJKJ",
+  ".JWWJXXXXXXXDJWWWWWWWWWWWWWWWJXXXXXXDJKJ",
+  ".JKKJJXJXXJDDJKKKKKKKKKKKKKKKJJXXXJDJJKJ",
+  "..JJJJJJJJJJJJKKKKKKKKKKKKKKKKJJJJJJJJJ.",
+  ".NBBBBBBNPPPPNJJJJJJJJJJJJJJJNBBBNPPPPN.",
+  "NBBBBBBNPPPPPPNBBBBBNPPPPPPNBBBBBNPPPPPN",
+  "NBBBBBNNPPPPPNNNBBBBNNPPPPPNNBBBBNNPPPN.",
+  ".NNNNN..NNNNN...NNNN..NNNNN..NNNN..NNN.."
+ ]
+}

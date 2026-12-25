@@ -9,8 +9,9 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// The profile page and its Edit profile popup after the owner's mockups of 2026-12-18 (the kit's <see cref="ProfilePageLook"/>):
-    /// the owner's blue page with rows of sprouts, the player's cream slab, the achievements three by three on their slabs and their
-    /// page's navy note; Edit profile a popup card over the page. Unity keeps <see cref="ProfileGameDesign"/> until it is ported.
+    /// the owner's blue page with rows of sprouts, the player's cream slab, and since his word of 2026-12-24 two plaques under it, the
+    /// achievements and Memory Lane, each opening its own page (<see cref="MemoryLane"/>; the achievements stood here three by three before);
+    /// Edit profile a popup card over the page. Unity keeps <see cref="ProfileGameDesign"/> until it is ported.
     /// </summary>
     public static class ProfileScreen
     {
@@ -38,66 +39,19 @@ namespace Bloomlings.Playtest.Design
             ProfileGamePainter.Label(p, r.Id, PlaytestText.F("profile.id", profile.ShortId), ProfilePageLook.InfoType, ShopBodyDesign.Maroon, left: true, heightShare: 0.9f);
             ProfileGamePainter.Label(p, r.Joined, PlaytestText.F("profile.joined", profile.JoinedMonth), ProfilePageLook.InfoType, ShopBodyDesign.Maroon, left: true, heightShare: 0.9f);
 
-            // "Achievements" between the round blue arrows, the page of nine and its note.
-            ProfileGamePainter.Label(p, r.Title, PlaytestText.T("profile.achievements"), ProfilePageLook.TitleType, ShopBodyDesign.SectionLetters, heightShare: 0.95f);
-            var states = Achievements.Of(meta.Save);
-            int pages = Math.Max(1, (states.Count + 8) / 9), page = Math.Max(0, Math.Min(pages - 1, app.ProfileAchievementPage));
-            p.Mark("ui.chevron");
-            RoundButton(p, r.Previous, pencil: false, enabled: !covered, flip: true);
-            RoundButton(p, r.Next, pencil: false, enabled: !covered);
-            if (!covered)
-            {
-                p.Hit(Kit.Touch(p, r.Previous), () => app.ProfileAchievementPage = (page + pages - 1) % pages);
-                p.Hit(Kit.Touch(p, r.Next), () => app.ProfileAchievementPage = (page + 1) % pages);
-            }
-
-            string? worn = meta.Wardrobe.Profile.Badge?.Id;
-            for (int i = 0; i < 9 && page * 9 + i < states.Count; i++)
-            {
-                var state = states[page * 9 + i];
-                Achievement(p, r.Tiles[i], state, state.Def.BadgeId == worn, w, covered ? null : () =>
-                {
-                    if (state.Tier > 0 && meta.Wardrobe.Show(state.Def.BadgeId)) app.HomeToast(PlaytestText.T("profile.badge_equipped"));
-                    else app.HomeToast(PlaytestText.T("profile.achievement_help." + state.Def.Id));
-                });
-            }
-
-            Note(p, r.Note, PlaytestText.F("profile.achievements_page", page + 1, pages), w);
+            // The two plaques: the achievements with what is new, and Memory Lane.
+            MemoryLane.Plaques(p, app, r, covered);
             Kit.PageHeader(p, r.Header, PlaytestText.T("profile.title"), back: true, onBack: covered ? null : app.CloseProfile);
             if (app.HomeToastText != null && !covered) Kit.Toast(p, new Box(r.Safe.Left, r.Card.Top, r.Safe.Right, r.Card.Bottom), app.HomeToastText);
         }
 
-        /// <summary>
-        /// An achievement's cream slab (the mockup's): the medallion in full colour, the name under it, the progress pill (sunk cream
-        /// with the count and the padlock's knob before the first tier; the green fill with the value and the check once complete),
-        /// and the green rim round the badge worn.
-        /// </summary>
-        public static void Achievement(IPainter p, Box tile, AchievementState state, bool worn, float w, Action? action = null)
+        /// <summary>The green rim round the worn badge's card, over its slab's edge, a little outside it.</summary>
+        internal static void WornRim(IPainter p, Box tile, float w)
         {
-            p.Mark("ui.achievement");
-            Slab(p, tile, ShopBodyDesign.ProfileTile, w * 0.047f, w * 0.005f, w * 0.0035f, w * 0.006f, w * 0.012f);
-            if (worn)
-            {
-                // The worn one's green rim over the slab's edge, a little outside it.
-                p.Mark("ui.profile.worn");
-                Box ring = tile.Inset(-w * 0.006f);
-                float radius = w * 0.053f, thickness = w * 0.0117f;
-                p.Picture("ui.profile.worn/" + ShopBodyDesign.ProfileWorn.Name, ring, (pw, ph) => ShopBodyRaster.Ring(pw, ph, radius * pw / ring.Width, thickness * pw / ring.Width, ShopBodyDesign.ProfileWorn));
-            }
-
-            Box art = ProfilePageLook.TilePicture(tile);
-            string image = PainterBase.BadgePrefix + state.Def.Id;
-            if (p.HasSprite(image)) p.Sprite(image, art);
-            else p.Shape("ui.trophy", art, ShopBodyDesign.Ink);
-            ProfileGamePainter.Label(p, ProfilePageLook.TileLabel(tile), PlaytestText.T(state.Def.NameKey), ProfilePageLook.ItemType, ShopBodyDesign.Maroon, heightShare: 0.9f);
-            Box pill = ProfilePageLook.TilePill(tile);
-            Pill(p, pill, state.Complete);
-            string count = state.Complete ? NumberText.Group(state.Value) : PlaytestText.F("profile.achievement_progress", NumberText.Group(state.Shown), NumberText.Group(state.Goal));
-            ProfileGamePainter.Label(p, ProfilePageLook.TileCount(tile), count, ProfilePageLook.ProgressType, state.Complete ? ShopBodyDesign.MoneyLetters : ShopBodyDesign.Maroon, heightShare: 0.8f);
-            Box mark = ProfilePageLook.TileMark(tile);
-            if (state.Tier == 0) Kit.LockBadge(p, mark.CenterX, mark.CenterY, mark.Width * 0.84f);
-            else if (state.Complete) Kit.CheckBadge(p, mark.CenterX, mark.CenterY, mark.Width / 1.2f);
-            if (action != null) p.Hit(tile, action);
+            p.Mark("ui.profile.worn");
+            Box ring = tile.Inset(-w * 0.006f);
+            float radius = w * 0.053f, thickness = w * 0.0117f;
+            p.Picture("ui.profile.worn/" + ShopBodyDesign.ProfileWorn.Name, ring, (pw, ph) => ShopBodyRaster.Ring(pw, ph, radius * pw / ring.Width, thickness * pw / ring.Width, ShopBodyDesign.ProfileWorn));
         }
 
         public static string NameOf(ProfileService profile) => profile.Name ?? PlaytestText.F("profile.default_name", profile.DefaultNumber);
@@ -233,14 +187,14 @@ namespace Bloomlings.Playtest.Design
             p.FillRound(tag, tag.Height * 0.5f, C.TabsTrackDeep.WithAlpha(0.88f));
             Box coin = Box.FromCenter(tag.Left + tag.Height * 0.62f, tag.CenterY, tag.Height * 0.86f, tag.Height * 0.86f);
             Kit.Petal(p, coin);
-            ProfileGamePainter.Label(p, new Box(coin.Right + tag.Height * 0.08f, tag.Top, tag.Right - tag.Height * 0.3f, tag.Bottom), NumberText.Group(price), ProfilePageLook.ProgressType, new TextLook(Rgba.White, Rgba.White, Rgba.White, 0, 0, 0), heightShare: 0.78f);
+            ProfileGamePainter.Label(p, new Box(coin.Right + tag.Height * 0.08f, tag.Top, tag.Right - tag.Height * 0.3f, tag.Bottom), NumberText.Group(price), ProfilePageLook.PriceType, new TextLook(Rgba.White, Rgba.White, Rgba.White, 0, 0, 0), heightShare: 0.78f);
         }
 
         /// <summary>
         /// A raised slab of the mockup filling <paramref name="box"/> (the player's card, an achievement, the note): its white top
         /// line, its thin sides, its lip under it and its shadow below the box, all in shares of W.
         /// </summary>
-        private static void Slab(IPainter p, Box box, ShopBodyDesign.SlabColors colors, float radius, float top, float side, float lip, float drop)
+        internal static void Slab(IPainter p, Box box, ShopBodyDesign.SlabColors colors, float radius, float top, float side, float lip, float drop)
         {
             p.Mark("ui.profile.card");
             Box drawn = new Box(box.Left, box.Top, box.Right, box.Bottom + drop);
@@ -249,17 +203,6 @@ namespace Bloomlings.Playtest.Design
                 float k = pw / drawn.Width;
                 return ShopBodyRaster.Slab(pw, ph, radius * k, top * k, side * k, lip * k, drop * k, colors);
             });
-        }
-
-        /// <summary>An achievement's progress pill: sunk cream in a hairline, or once complete the green in a thin white rim.</summary>
-        private static void Pill(IPainter p, Box pill, bool done)
-        {
-            p.Mark("ui.profile.pill");
-            float line = Math.Max(1.2f, pill.Height * 0.035f);
-            if (done) p.FillRound(pill.Inset(-line * 1.6f), pill.Height * 0.5f + line * 1.6f, Rgba.White);
-            var colors = done ? ShopBodyDesign.ProfilePillDone : ShopBodyDesign.ProfilePill;
-            p.Picture("ui.profile.pill/" + colors.Name, pill, (pw, ph) => ShopBodyRaster.Band(pw, ph, ph * 0.5f, colors));
-            p.StrokeRound(pill.Inset(line / 2f), pill.Height * 0.5f - line / 2f, line, done ? ShopBodyDesign.ProfilePillDoneLine : ShopBodyDesign.ProfilePillLine);
         }
 
         /// <summary>The yellow "Level N" pill (the tabs' chosen pill) with its label in maroon.</summary>
@@ -271,7 +214,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The page note's raised navy slab with its white text.</summary>
-        private static void Note(IPainter p, Box box, string text, float w)
+        internal static void Note(IPainter p, Box box, string text, float w)
         {
             p.Mark("ui.profile.note");
             Slab(p, box, ShopBodyDesign.ProfileNote, box.Height * 0.5f, w * 0.005f, w * 0.003f, w * 0.006f, w * 0.01f);
@@ -287,10 +230,10 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// A round button of the mockup: the green pencil in a gold ring, or a blue arrow in a cream ring with a bold white
-        /// chevron in a blue edge (turned to point left when <paramref name="flip"/>); pressed it squashes, disabled it is faded.
+        /// chevron in a blue edge; pressed it squashes, disabled it is faded.
         /// Taps are the caller's.
         /// </summary>
-        private static void RoundButton(IPainter p, Box box, bool pencil, bool enabled, bool flip = false)
+        internal static void RoundButton(IPainter p, Box box, bool pencil, bool enabled)
         {
             p.Mark("ui.round.glossy");
             float depth = Kit.Press(p, Kit.Touch(p, box), enabled);
@@ -309,7 +252,7 @@ namespace Bloomlings.Playtest.Design
             else
             {
                 // The chevron: 0.28 of the button wide, 0.46 tall, its stroke 0.12, in a blue edge.
-                float cx = box.CenterX + box.Width * (flip ? -0.035f : 0.035f), cy = box.CenterY, hw = box.Width * 0.135f * (flip ? -1f : 1f), hh = box.Height * 0.20f;
+                float cx = box.CenterX + (box.Width * 0.035f), cy = box.CenterY, hw = box.Width * 0.135f, hh = box.Height * 0.20f;
                 var points = new[] { cx - hw, cy - hh, cx + hw, cy, cx - hw, cy + hh };
                 float stroke = box.Width * 0.12f;
                 p.StrokePolygon(points, 0, 3, stroke + box.Width * 0.05f, ShopBodyDesign.ChevronLine, closed: false);

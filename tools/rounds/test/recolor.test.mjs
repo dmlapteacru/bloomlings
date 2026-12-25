@@ -40,13 +40,11 @@ test('recolor: the refusals (outside, empty, strip, the same colour, no material
  assert.throws(()=>L.boardOf(pic,{walls:[[0,3],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3]],sites:[[1,3],[5,3]]},[[2,3,'F']]),/под стеной/);
  assert.deepEqual(L.recolorErrors(pic,null),[]);});
 
-test('export: board.recolor in round-level.v1, valid by the schema; a level without one is written as before',()=>{
+test('export: board.recolor in round-level.v1, valid by the schema; a level without one has no key',()=>{
  const src=readJSON(path.join(ROOT,'content/rounds/levels/L0021.json')),p=L.picture(src.picture),c=Object.keys(L.measure(p).volumes)[0],abs=L.CODES.split('').find(x=>!(x in L.measure(p).volumes));
- // every placed level exports as the game holds it (the fingerprints and versions aside)
+ // every placed level exports as the game holds it (a recolor key where the level has accents alone; the fingerprints and versions aside)
  for(const f of fs.readdirSync(path.join(ROOT,'content/game/rounds/levels')).filter(f=>/^L\d+\.json$/.test(f))){const n=+f.slice(1,5),Lv=readJSON(path.join(ROOT,'content/rounds/levels',f)),g=readJSON(path.join(ROOT,'content/game/rounds/levels',f));
-  const out=X.levelV1(Lv,g.engine,g.definitionVersion);out.picture.version=g.picture.version;assert.deepEqual(out,g,`L${n}`);
-  // (a level with accents, 17 §6 since 2026-11-01, carries its recolouring; any other has no recolor key)
-  assert.equal('recolor' in out.board,!!(Lv.definition.recolor&&Lv.definition.recolor.length),`L${n}`);}
+  const out=X.levelV1(Lv,g.engine,g.definitionVersion);out.picture.version=g.picture.version;assert.deepEqual(out,g,`L${n}`);assert.equal('recolor' in out.board,!!(Lv.definition.recolor||[]).length,`L${n}`);}
  // one picture cell painted: the board is that picture's with the recolouring, the schema takes it
  let at=null;p.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(!at&&r[x]===c)at=[x,y];});
  const rc=[[at[0],at[1],abs]],b=L.boardOf(p,src.definition.overlay,rc),def={...src,definition:{...src.definition,rowsBottomFirst:b.rowsBottomFirst,recolor:rc}};

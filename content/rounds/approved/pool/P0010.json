@@ -2,7 +2,7 @@
  "code": "P0010",
  "state": "free",
  "usedBy": null,
- "version": 5,
+ "version": 6,
  "title": "Дракончик на книге",
  "theme": "animals",
  "family": "Волшебные существа",
@@ -10,79 +10,95 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 36,
- "h": 32,
- "N": 778,
- "colours": 6,
+ "w": 38,
+ "h": 39,
+ "N": 1195,
+ "colours": 8,
  "volumes": {
+  "M": {
+   "cells": 282,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
   "G": {
-   "cells": 345,
+   "cells": 258,
    "name": "Лист",
    "hex": "#5AB64C"
   },
+  "E": {
+   "cells": 196,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
   "L": {
-   "cells": 136,
+   "cells": 127,
    "name": "Лайм",
    "hex": "#C3EF2F"
   },
-  "C": {
-   "cells": 105,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
-  "A": {
-   "cells": 91,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
-  },
   "P": {
-   "cells": 58,
+   "cells": 117,
    "name": "Лепесток",
    "hex": "#F96B91"
   },
-  "E": {
-   "cells": 43,
-   "name": "Кора",
-   "hex": "#5E3019"
+  "R": {
+   "cells": 93,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Z": {
+   "cells": 65,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "C": {
+   "cells": 57,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   }
  },
- "approvedAt": "2026-10-26",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".......C............................",
-  ".......C.................P..........",
-  ".......CC...............PP..........",
-  "......CCC..............PPPP.........",
-  "......CCCC.............PPPP.........",
-  ".....GCCCCCGG.........PPLPP.........",
-  "...GGGGGGGGGGGG......PPLLPP.........",
-  "..GGGGGGGGGGGGGG....PPLLLPP.........",
-  ".GGGGGGGGGGGGGGGGGG.PLLLLPPP....GGG.",
-  ".GGGGGGGGGGGGGGGGGGPLLLLLPPP...GGGGG",
-  ".GGGGGGGGGGGGGGGGGPLLLLLLPPP...GGGGG",
-  "GGGEEEEEEGGGGGGGGGLLLLLLLPPP...GGGGG",
-  "GGGGGGGEEGGGGGGGGGPPPPPPPPP...GGGGG.",
-  ".GGLLLLLLLGGGGGGGGGPPPPPPGG...GGGGG.",
-  ".LLELLLLLLLLGGGGGGGGPPPPGGGGGGGGGG..",
-  "LLLLLLLLLLLLLGGGGGGGGGPGGGGGGGGGGG..",
-  ".LLLLLLLLLLLGGGGGGGGGGGGGGGGGGGGGG..",
-  "..LLLLLLLLLGGGGGGGGGGGGGGGGGGGGGGG..",
-  ".....GGGGGGGGGGGGGGGGGGGGGGGGGGGG...",
-  "........GGGGGGGGGGGGGGGGGGGGGG......",
-  "........GGGGGGGGGGGGGGGGGGGG........",
-  "........GGGGGGGGGGGGGGGGGGG.........",
-  ".........GGGGGGGGGGGGGLLLLL.........",
-  "..........GGLLLLLLLGGLLLLLLLL.......",
-  "..........LLLLLLLLLLGLLLLLLLL.......",
-  "AAAAAAAAAALLLLLLLLLLGGLLLLLAAAAAAA..",
-  "ACCCCCCCCCCCCLLLLLGGCCCCCCCCCCCCCA..",
-  "ACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCA..",
-  "ACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCA..",
-  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..",
-  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..",
-  "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.."
+  "...........EE............EE...........",
+  "..........ECZE..........ECZE..........",
+  "..........ECZEMMMMMMMMMECCZE..........",
+  ".........ECCMMLLGGGGGGGMMCZE..........",
+  ".........EMMLLLLLLLLGGGGGMMZE.........",
+  ".........MLLLLLLLLGGGGGGGGMM..........",
+  "..MMM...MLLLLLLLLGGGGGGGGGMMM...MMM...",
+  ".MMGGMMMLEEEELLLGGGGGEEEEGGMMMMMGGMM..",
+  ".MMGGGGMECCEEELGGGGGECCEEEGMMMGGGGMM..",
+  "..MGGGMGECCEEEGGGGGGECCEEEGMMMMGGGM...",
+  "..MGGGMGEEEEEEGGGGGGEEEEEEGMMMMGGGM...",
+  "EMMMMMMGEEEECEGGGGGGEEEECEGMMMMMMMMME.",
+  "PMMMMMMGGEEEELLLLLLGGEEEEGMMMMMMMMMMPE",
+  "ERMMMMMGGGLLLLLLLLLLGGGGGGMMMMMMMMMRE.",
+  "EPPRRRPPGLLMMLLLLLMMLGGGGMPPPMPRRRPPE.",
+  "EPPPPRRMLLLMMLLLLLMMLGGGMMMMMMRRPPPPE.",
+  "EPPPPPPPLLLLLLLLLLLLGGGMMMMMMPPPPPPPE.",
+  "EPPPPPPPPLLLLLLLLLLGGGMMMMMMPPPPPPPPE.",
+  "EPPPPPPPPRLLELLLLGGEGMMMMMMRPPPPPPPPE.",
+  "PPPPPPPPPMGGGEEEEEEMMMMMMMRPPPPPPPPPPE",
+  "EEEEPPPPMGGGGMMMMMMMMMMGGGMPPPPPPEEEE.",
+  "...EPPPPMGGGGMCCCCCGGMGGGMMPPPPPPE....",
+  "...EPPPPMMGGGMCCCCCZGMGGGMMMMMMPPE....",
+  "...EPEEEPMGGGMMMCMMMMGGGMMMLLLLMME....",
+  "....E...EMGGGGGGMGGGGGGGMLLGGGGLLM....",
+  ".........MMMGGGGMGGGGGGMMGGGGGGGGLM...",
+  ".....EEMMLMMMMMMMMMMMMMMGGGGGGGGGGLM..",
+  "....ERMLLLGGMMMMZMMMMMMMGGMMMMMGGGGM..",
+  "...ERRMLGGGGGGMMCCZGEEMMMMMMMMLGGGGM..",
+  "..ERRRMLGGGGGGMMZZZELLELLLLLLLGGGGMRE.",
+  ".EPPPPMLGCGCMCMMZEELLLEGGGGGGGGGGMEEE.",
+  ".ERRRRRMMMMMMMMMELLLLLEGGGGGGGGGMEEEE.",
+  ".ERRRCCCCMMMMCCCCEEGGGEGGGGGGMMMZZZZE.",
+  ".ERRRCCCCCCCCCCCCCCEEGEMMMMMMCZZZZZZE.",
+  ".ERRRZZZZZZZZZZZZZZZZEZZZZZZZZZZZZEEE.",
+  ".ERRRRRRRRRRRRRRRZZZZZZZZZZZZZZEEEEE..",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRREEEEE...",
+  "..EEEEEEEEEEEEEERRRRRRRRRRRRRREEE.....",
+  "................EEEEEEEEEEEEEEE......."
  ]
 }

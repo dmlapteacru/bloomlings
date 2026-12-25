@@ -1,0 +1,116 @@
+"""P1095: a cream ceramic bell with a blue band, swung a little so that its golden clapper shows, under a big red bow."""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from vox import *
+s=Scene(yaw=-16,pitch=4)
+B=dict(x=0,y=0,z=0,rx=-24,rz=12);T=lambda f:at(f,**B);L=local(**B)
+prof=[(2.75,-1.75),(2.70,-1.45),(2.05,-.75),(1.72,.1),(1.55,.95),(1.15,1.6),(.35,1.85)]
+inn=[(2.35,-1.95),(2.3,-1.5),(1.7,-.75),(1.4,.1),(1.2,.9),(.8,1.3)]
+blue=Mat('NB',share=(.36,.64),line='N');inside=Mat('E',line='E')
+def pat(P):
+    q=L(P);d=np.hypot(q[:,0],q[:,2]);y=q[:,1];r=np.full(len(P),-1)
+    # inside the bell
+    k=np.interp(y,[p[1] for p in inn],[p[0] for p in inn])
+    r[(d<k+.09)&(y<1.4)]=1
+    o=r<0
+    r[o&(y>-.35)&(y<.55)]=0
+    return r
+cer=Mat('ZCW',share=(.25,.60,.15),line='E',pattern=pat,subs=(blue,inside))
+s.add(T(cut(turned(prof,.12),turned(inn))),cer)
+gold=Mat('OY',share=(.35,.65),line='E')
+s.add(T(at(ball(.72),0,-1.95,.1)),gold);s.add(T(cap((0,-1.6,0),(0,.5,0),.2)),gold)
+red=Mat('ERP',share=(.2,.62,.18),line='E')
+def loop(sx):
+    return cut(melt(.3,at(ell(1.35,.95,.62),sx*1.45,.35,0,rz=sx*20),at(ell(.5,.4,.4),sx*.5,.05,.1)),at(ell(.62,.36,2),sx*1.75,.48,.55,rz=sx*20))
+BT=lambda f:at(f,-.4,2.35,.6,rz=6,rx=-6)
+for sx in(-1,1):
+    s.add(BT(loop(sx)),red)
+    s.add(BT(at(plate([(0,.2),(sx*.7,-.2),(sx*1.75,-1.9),(sx*1.15,-1.75),(sx*.75,-2.2),(-sx*.05,-.5)],.18,.1),0,0,.35,rx=-14)),red)
+s.add(BT(at(ell(.55,.55,.5),0,.05,.35)),red)
+# --- painted in cells after the model: circles round the bell's own axis, the bow in its own turned axes ---
+from set01 import P,finish
+import numpy as np
+p=P(44,46);X,Y=p.X,p.Y
+o=np.array((18.6,12.6));d=np.array((.17,.985));n=np.array((.985,-.17))
+a=(X-o[0])*d[0]+(Y-o[1])*d[1];l=(X-o[0])*n[0]+(Y-o[1])*n[1]
+wa=lambda q:np.interp(q,[-1,0,1,2.5,4.5,8,12,15,17.5,19.5,22],[0,4.0,6.6,8.4,9.6,10.4,11.2,12.4,14.0,15.8,16.6])
+AM,RX,RY=20.6,16.6,5.6                                                  # the mouth: where on the axis, its half axes
+m=((l/RX)**2+((a-AM)/RY)**2)<=1;hole=((l/(RX-2.3))**2+((a-AM-.35)/(RY-1.7))**2)<=1
+body=(a>-.5)&(a<AM)&(np.abs(l)<wa(a))
+u=np.clip(l/np.maximum(wa(a),1e-3),-1,1);ac=a+.36*wa(a)*np.sqrt(1-u*u)      # which circle of the bell a cell lies on
+bell=body|m
+p.put(bell,'C');p.put(body&(u>.50),'Z')
+band=body&~m&(ac>8.6)&(ac<13.2);p.put(band,'B');p.put(band&(u>.50),'N')
+p.put(m,'C');p.put(m&~hole&(l>3.5)&(a>AM-3),'Z')
+p.put(p.grow(m)&~m&body,'Z')                                            # the crease above the lip
+p.put(hole,'E')
+low=hole&~p.shift(p.shift(hole,-1,-2),0,0);p.put(low&(a>AM),'A')          # the far wall catches a little light low inside
+# the clapper
+k=o+d*(AM+3.0);b=p.ell(k[0],k[1],4.6,4.6)
+st_=p.line([o+d*(AM-4.0),k],3.0);p.put(st_,'Y',on=hole);p.put(st_&(l>.3),'O',on=hole)
+p.rim(bell,'E');p.put(b,'Y');p.put(b&~p.ell(k[0]-1.3,k[1]-1.4,4.7,4.7),'O');p.lay(int(k[0]-2.4),int(k[1]-2.6),"CC C.")
+p.rim(b,'E')
+# the bow: two plump loops, a knot, two short tails
+K=np.array((18.2,10.0));th=np.radians(-7);R2=np.array(((np.cos(th),-np.sin(th)),(np.sin(th),np.cos(th))))
+at2=lambda q:[tuple(K+R2@np.array(z,float)) for z in q]
+def part(q,smooth=6): return p.poly(at2(q),smooth=smooth)
+TL={-1:[(-.4,1.2),(-3,.0),(-8.6,4.0),(-14.6,7.6),(-10.6,8.8),(-10.8,13.0),(-5.4,8.2)],1:[(.4,1.6),(3,.2),(8.6,3.6),(15.6,7.0),(11.2,8.4),(12.0,12.8),(5.8,8.0)]}
+tails={sx:part(TL[sx],smooth=0) for sx in(-1,1)}
+LOOP=lambda sx:part([(0,-1.8),(sx*4,-5.4),(sx*9,-7.6),(sx*13.8,-6.4),(sx*15.8,-1.8),(sx*14.0,3.0),(sx*9.2,4.4),(sx*4,3.0),(0,2.0)])
+bow=tails[-1]|tails[1]|LOOP(-1)|LOOP(1)|p.ell(K[0],K[1]+.2,3.4,3.3)
+e=(p.shift(bow,1,2)|p.shift(bow,0,1))&body
+p.put(e&(p.g=='C'),'Z');p.put(e&(p.g=='B'),'N')
+for sx in(-1,1):
+    tail=tails[sx];p.rim(tail,'E');p.put(tail,'R');p.put(tail&~p.shift(tail,1,2),'P')
+for sx in(-1,1):
+    lp=LOOP(sx)
+    hol=part([(sx*5.8,.4),(sx*8.8,-1.9),(sx*12.4,-2.9),(sx*13.0,-1.4),(sx*10.8,.9),(sx*8.0,1.5)])
+    p.rim(lp,'E');p.put(lp,'R')
+    p.put(lp&~p.shift(lp,2,4),'P');p.put(p.shift(hol,1,2)&lp,'P') if False else None
+    p.put(p.line(at2([(sx*3,-1.6),(sx*6.4,-3.2)]),1.1),'R',on=lp)
+    p.put(hol,'E')
+kn=p.ell(K[0],K[1]+.2,3.4,3.3);p.rim(kn,'E');p.put(kn,'R');p.put(p.ell(K[0]-1.0,K[1]-1.0,2.3,2.1)&kn,'P')
+# --- the cells gone over by hand: the loops' light one clean crescent, their openings almonds, the tails' ends V cuts ---
+ART="""
+ 1 ..........................EEEE..........
+ 2 ........................EEPPPPEE........
+ 3 ......................EEPPPPPPPPE.......
+ 4 .....EEEEEEE.........EPPPPPPPPPPPE......
+ 5 ....EPPPPPPPEE......EPPPPPPPPPPRRE......
+ 6 ...EPPPPPPPPPPEE...EPPPPPPPPPRRRRE......
+ 7 ..EPPPPPPPPPPPPPEEEEPPPPPPPPEEERRRE.....
+ 8 ..EPPPPPPPPPPRREPPPREPPPPPEEEEERRRE.....
+ 9 .EPPPPPPRRRRRREPPPPRREPPREEEEERRRRE.....
+10 .EPPEEEEERRRRREPPPPRRREREEEEERRRRE......
+11 .EPPEEEEEEERRRERPPPRRRERRRRRRRRRRE......
+12 ..EPPREEEEEERRERRRRRRERRRRRRRRRRE.......
+13 ..EPRRRRRRRRRRRERRRRREERRRRRRRRE........
+14 ...ERRRRRRRRRRREEEEEERREEEEEEEEEE.......
+15 ...ERRRRRRRREEEREZZZZERRRRRRPPPPPE......
+16 ....EEERREEEPRRREZCCCCERRRRRRRRPPPE.....
+17 .......EEPPPRRREZCCCCCCERRRRRRREEE......
+18 ......EPPPPRRRREZCCCBBBBERRRRRRE........
+19 .....EPPPRRRRREZBBBBBBBBBEERRRRE........
+20 .....EPPRRRRRENBBBBBBBBBBNNEERRE........
+21 ......EEERRRENBBBBBBBBBBBNNNNERE........
+22 ........ERRENBBBBBBBBBBCCCZNNNEE........
+23 ........ERRENBBBBCCCCCCCCCZZZZZZE.......
+24 ........ERENBBCCCCCCCCCCCCZZZZZZE.......
+25 .........ENBCCCCCCCCCCCCCCCZZZZZZE......
+26 .........ENCCCCCCCCCCCCCCCCZZZZZZZE.....
+27 .........ECCCCCCCCCCCZZZZZZZZZZZZZE.....
+28 ........ECCCCCCCZZZZZCCCCCCCCCCCCCCEE...
+29 ........ECCCCZZZCCCCCCCCCCCCCCZZZZZZZE..
+30 ........ECCZZCCCCCCCCEYOEEEEEEEEEEEZZZE.
+31 ........EZZCCCCCCEEEEEYOEEEEEEEEEEEEZZE.
+32 .......EZCCCCCEEEEEEEYYYEEEEEEEEEAAAZZE.
+33 .......ECCCEEEEEEEEYYYYYYYEEEEEAAAAZZZE.
+34 ......ECCCEEEEEEEEEYCCYYYYOEAAAAAAZZEE..
+35 .....ECCEEEEEEEEEEYYCYYYYYOEAAAAZZZE....
+36 .....ECCAAEEEEEEEEYYYYYYYYOEAZZZZEE.....
+37 .....ECCCAAAAAAAAEYYYYYYYOOEZZZEE.......
+38 ......ECCCCAAAAAAEYYYYYYYOOEEEE.........
+39 .......EEECCCCCCCCEYYYYOOOE.............
+40 ..........EEEEEEEEEEOOOOOE..............
+41 ....................EEEEE...............
+"""
+run('P1095',s,38,38,art=ART)

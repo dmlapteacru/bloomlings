@@ -1,0 +1,114 @@
+{
+ "code": "P1188",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Пингвинёнок на льдине",
+ "theme": "heroes-2026-12-25",
+ "family": "Птицы",
+ "direction": "Уютный сюрреализм",
+ "subject": "сине-белый пингвинёнок в полосатом шарфе сидит на льдине в воде и обнимает золотую рыбу",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 42,
+ "h": 44,
+ "N": 1276,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 299,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 287,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "N": {
+   "cells": 264,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "S": {
+   "cells": 117,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "B": {
+   "cells": 115,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "O": {
+   "cells": 67,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Y": {
+   "cells": 54,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 54,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 19,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "....................JJ....................",
+  "................JJJJNNJJ..................",
+  "..............JJNNNJNJNNJJ................",
+  "............JJBBBNNNNNNNNNJ...............",
+  "...........JBBBBBNNNNNNNNNNJ..............",
+  "..........JBBBWWWWNNNNNWWWNNNJ............",
+  ".........JBBBWWWWWWNNWWWWWWNNJ............",
+  ".........JNBWWWJJJWWNWWWJJJWNNJ...........",
+  "........JNNNWWJWWJJWWWWJWWJJWNJ...........",
+  "........JNNWWWJWWJJWWWWJWWJJWNJ...........",
+  "........JNNWWWJJJJJWWWWJJJJJWNJ...........",
+  ".........JNNWWJJJWJWWWWJJJWJWNJ...........",
+  ".........JNNWWWJJJWJJJJWJJJWWNJ....JJJJJJ.",
+  ".........JJNPPPWWWJYYYYJWWWPPNJ..JJPRWWRRJ",
+  "........JPPJJJPWWWJYYOOJWWPJRRJJJWWPRWWRRJ",
+  "........JPRRWWJJJJJJJJJJJJWWRRJRRWWRRWWRRJ",
+  "........JRRRWWPPWWPPRWWPRWWWRRJRRWWRRWWRRJ",
+  "........JJRWWWPRWWPRRWWRRWWRRJJRRWWRRWWRJ.",
+  ".......JNNJJJJRRWWRRRWWRRJJJNNJRRWWRJJJJ..",
+  "......JBNNNJJJJJJJJJJJJJJJJJBBNNJJJJ......",
+  "......JBNNNJWWWWWJJJWWWSSJJJBBNNJ.........",
+  ".....JNBNNNJWWWJJOOOJJWSJOOJBBNNNJ........",
+  ".....JNBNNNJWJJYYYYYYYJJYYOJBNNNNJ........",
+  ".....JNBNNNJJYYYYYYYYYYYYOJJBNNNNJ........",
+  ".....JNNNNNJYWJYYOYYOYYOOOJSJNNNNJ........",
+  ".....JNNNNNJYJJYYYOYYOOJJOOJJNNNNJ........",
+  "......JNNNNJYYYYOOOOOOWWSJJJNNNNJ.........",
+  "......JNNNNNJJOOOOOOJJSJNNNNNNNNJ.........",
+  "....NNNJNNNNNNJJJJJJWWSJNNNNNNNJNNN.......",
+  "....NWWWJJNNNNJWWWWWWSJJNNNNJJWWWWN.......",
+  "...NWWWWJJJJJJJWWWWWWWJJJJJJJJWWWWWN......",
+  "..NWWWWJYYYOOOOJJJJJJJJYYYOOOOJWWWWWN.....",
+  "..NWWWJYYOOOOOOOJWWWWJYYOOOOOOOJWWWWN.....",
+  "..NWWWJOOJOOJOOOJWWWWJOOJOOJOOOJWWWWWN....",
+  ".NWWWWJJJJJJJJJJJWWWWJJJJJJJJJJJWWWWWWN...",
+  ".NWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWN...",
+  ".NSSWWWWWSSSSWWWWWWSSSSSWWWWBBBWWWWBBBN...",
+  ".NSSSWWWSSSSSSSWWSSSSSSSSBBBBBBBWWBBBBN...",
+  ".NSSSSSSSSSSSSSSSSSSSSSSSBBBBBBBBBBBBBN...",
+  "NBNSSSSSSSSSSSSSSSSSSSSSBBBBBBBBBBBBBNBN..",
+  "NBBNNSSSSSNNNSSSSSSSNNNNBBBBBNNNBBNNNSBN..",
+  "NBSSBNNNNNSSBNNNNNNNBSSSNNNNNBBBNNBBSSBN..",
+  ".NBBBBBSSSBBBBBSSSSSBBBBBSSSSBBBBSSBBBN...",
+  "..NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN...."
+ ]
+}

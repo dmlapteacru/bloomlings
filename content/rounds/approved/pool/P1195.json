@@ -1,0 +1,112 @@
+{
+ "code": "P1195",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Русалочка на камне",
+ "theme": "heroes-2026-12-25",
+ "family": "Герои приключений",
+ "direction": "Фольклорная фантазия",
+ "subject": "русалочка из сказки Андерсена с бирюзовыми волосами и розовым хвостом сидит на камне у воды с ракушкой в руках",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 41,
+ "N": 1174,
+ "colours": 9,
+ "volumes": {
+  "T": {
+   "cells": 234,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "N": {
+   "cells": 204,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "P": {
+   "cells": 175,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "E": {
+   "cells": 168,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 123,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "C": {
+   "cells": 101,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "R": {
+   "cells": 76,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "S": {
+   "cells": 70,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Z": {
+   "cells": 23,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "...........NNNNNNN.......................",
+  ".........NNTTTTTTTNNN....................",
+  "........NSSTTTTTTTTTNN...................",
+  ".......NTTSSSSSTTTTTPNN..................",
+  "......TTSSTTTTTTTTPPPPPN.................",
+  ".....TTSSTTTTTTTTTTPCPTNN................",
+  "....NTSSTTTTTCCCCCPPTPPNN................",
+  "...NTTTTTTTCCCCCCCCTTTNNTN...............",
+  "...NTTTCEECCCCCEECCZTTNNTN.....EE.....EE.",
+  "...NSTCECCECCCECCECZTTNTTN....EPPE...ERRE",
+  "...NSECECEECCCECEECZETNTTN....EPPPE.EPRRE",
+  "...NTECEEEECZCEEEECZENNTTN....EPPPPEPPRRE",
+  "...NTECETTECCCETTECZETNTTN....EPPPPEPPRRE",
+  "...NTSEPEECCCCCEEPZETTNTTN....EPPPEPPPRRE",
+  "...NTSEPPCRCCRCCPPZETTNTTN.....EPPEPPRRE.",
+  "...NTSTEECCRRCCZZEETTNTTTN.....EPPEPPRRE.",
+  "...NTTTTTEEZZZZEECETTTNTTN......EPEPPRE..",
+  "...NTTTTTECCCCCCCCCZZETTTN.......EEPPE...",
+  "...NTTTTECCCNNNNNNCCZZETTTN......EEPPE...",
+  "...NTTTTECCNSTSSTSTNZZETTTN.....EPEEEE...",
+  "...NTTTNECENSTSSTSTNEZETTN......EPPPRE...",
+  "...NTTTNECENSTSSTSTNEZETTN......EPPPRE...",
+  "...NTTTNECCENSTSTTNECZETTN......EPPPRE...",
+  "..NTTTNTEECCCNSTTNCCCEENN.......EPPPRE...",
+  "..NTTTNTTEECCCNNNCCCEE.........ECPPPRE...",
+  ".NTTTNTTTEPCPPPPPPPPPEEE.....EECCPPRRE...",
+  ".NTTNTTTTEPPPRRPPPRRPPPRREEEECCPPPPRE....",
+  ".NTTTTTTNEPPPPPPPPPPPPPPPPPPPPPPPPRRE....",
+  "..NTTTTNXXEPPPPRRPPPRRPPPRRPPPRRPRRE.....",
+  "...NNNNXXXEPPPPPPPPPPPPPPPPPPPPPRRE......",
+  "....NXXSSXXEERRPPPRRPPPRRPPPRRRRRE.......",
+  "...NXXSSSXXXXEERRRPPPPPPPPPRRRREE........",
+  "...NXXSSXXXXXXXEEERRRRRRRRRRREENN........",
+  "...NXXSXXXXXXXXXXXEEEEEEEEEEEXNNN........",
+  "...NXXXXXXXXXXXXXXXXXXXXXXXXXXNNNN.......",
+  "..NNXXXXXXXXXXXXXXXXXXXXXXXXXXNNNNNNN....",
+  ".NTTNXXXXXXXXXXXXXXXXXXXXXXXXXNNNTTTTN...",
+  "NTSSSNNNNNNNNNXXXXXXXXNNNNNNNNNNTSSSTTN..",
+  ".NTTSSSSSTTTTTNNNNNNNNTTTTSSSSSSSSTTNN...",
+  "..NNNNNNSSSSSSTTTTTTTTTTSSSSTTTNNNNN.....",
+  "........NNNNNNNNNNNNNNNNNNNNNNN.........."
+ ]
+}

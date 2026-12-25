@@ -1,0 +1,63 @@
+"""P1172: a big round of cheese lying on four little red wheels, one wedge cut out."""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from vox import *
+s=Scene(yaw=0,pitch=33)
+rind=Mat('AO',share=(.35,.65),line='E');top=Mat('YC',share=(.8,.2),line='E',gloss=.1);cutm=Mat('ZC',share=(.35,.65),line='E');hole=Mat('AO',share=(.5,.5),line='A')
+red=Mat('ERP',share=(.2,.6,.2),line='E');hub=Mat('C',line='E');blue=Mat('NB',line='E')
+R=3.6;H2=1.25;a0,a1=-28,48
+def wedge(P):
+    x,z=P[:,0],P[:,2]-.1;u=[math.radians(a) for a in(a0,a1)]
+    n0=(math.cos(u[0]),-math.sin(u[0]));n1=(-math.cos(u[1]),math.sin(u[1]));return -np.minimum(x*n0[0]+z*n0[1],x*n1[0]+z*n1[1])
+def pat(P):
+    k=np.full(len(P),-1);k[P[:,1]>H2-.12]=0;k[np.abs(wedge(P))<.05]=1;return k
+rind.pattern=pat;rind.subs=[top,cutm]
+hs=[(-1.7,H2+.35,.5,.95),(1.0,H2+.4,-1.9,.85),(-3.3,-.1,1.7,.85)]
+u=math.radians(a1);hs.append((1.8*math.sin(u),.1,1.8*math.cos(u)+.1,.62))
+body=both(cyl(R,H2,.3),lambda P:-wedge(P)*-1) if 0 else cut(cyl(R,H2,.3),wedge)
+s.add(cut(body,*[at(ball(r),x,y,z) for x,y,z,r in hs]),rind)
+for x,z in((-2.3,2.0),(2.3,2.0),(-2.9,-1.2),(2.9,-1.2)):
+    s.add(at(cyl(1.0,.38,.15,axis='z'),x,-H2-.75,z),red);s.add(at(cyl(.4,.5,.1,axis='z'),x,-H2-.75,z),hub)
+s.add(at(cyl(.3,2.3,.05,axis='x'),0,-H2-.6,1.6),blue)
+ART="""
+ 0 ...............EEEEEEEEEE...............
+ 1 ...........EEEEYYYYYYYYYYEEEE...........
+ 2 ........EEEYYYYCCCCCCCCCCYYYYEEE........
+ 3 ......EEYYYCCCCCCCCCCCCCCAAYYYYYEE......
+ 4 .....EYYCCCCCCCCCCCCCCCAAOOAAYYYYYE.....
+ 5 ...EEYCCCCCCCCCCCCCYYYAOOOOOOAYYYYYEE...
+ 6 ..EYYCCCCCCCCCCYYYYYYYOOOOOOOOYYYYYYYE..
+ 7 .EYCCCCCCCCCYYYYYYYYYYYOOOOOOYYYYYYYYYE.
+ 8 .EYCCCCCCCYYYYYYYYYYYYYYYOOYYYYYYYYYYYE.
+ 9 EYCCCCCCCYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE
+10 EYCCCCCYYAAAYYYYYYYYYYYYYYYYYYYYYYYYYYYE
+11 EYCCCCCAAOOOAAYYYYYYYYYYYYYYYYYYYYYYYYYE
+12 EYCCCCAOOOOOOOAYYYYYEYYYYYYYYYYYYYYYYYYE
+13 EYCCCCOOOOOOOOOYYYYEAEYYYYYYYYYYYYYYYYYE
+14 EYCCCCOOOOOOOOOYYYEEACEEYYYYYYYYYYYYYYYE
+15 EYYCCCYOOOOOOOYYYEEZACCEEYYYYYYYYYYYYYAE
+16 EOYCCCYYYOOOYYYYEEZZACCCCEEYYYYYYYYYYYAE
+17 EOYYYYYYYYYYYYYEEZZZACCCCCCEEYYYYYYYYAAE
+18 EOOYYYYYYYYYYYEEZZZZACCCCAAAEEYYYYYAAAAE
+19 EOOOOYYYYYYYYEEZZZZZACCCAAOOCCEYYYAAAAAE
+20 EOOOOOYYYYYYEEZZZZZZACCCAOOOOCEYAAAAAAAE
+21 EOOOOOOOYYYYEEZZZZZZACCCAOOOOCEAAAAAAAAE
+22 EOOOOAAOOOOYEEZZZZZZECCCAOOOCCEAAAAAAAAE
+23 EOOOAAAAOOOOEEZZZZZEBEECCOOCCCEAAAAAAAAE
+24 .EOOAAAAOOOOEEZZZZEBBBBECCCCCCEAAAAAAAE.
+25 .EOOAAAAOOOOEEZZZEBBBBBBEECCCCEAAAAAAAE.
+26 ..EOOAAOOOOOEEZZEBBBBBBBBBEECCEAAAAAAE..
+27 ...EEOOOOOOOEEZEBBBBBBBBBBBBECEAAAAEE...
+28 ....EEOOOOOOEEEBBBBBBBBBBBBBBEEAAAEE....
+29 .....EEEEEEEEEBBBBBBBBBBBBBBEEEEEEE.....
+30 ......EEPPPPEEBBBBBBBBBBBBBEPPPPEE......
+31 ......EPPRRRREBBBBBBBBBBBBEPPRRRRE......
+32 .....EPPEEEERREBBBBBBBBBBEPPEEEERRE.....
+33 .....EPECCCCEREEEEEEEEEEEEPECCCCERE.....
+34 .....EPECCCCERE..........EPECCCCERE.....
+35 .....EPECCCCERE..........EPECCCCERE.....
+36 .....EPREEEERRE..........EPREEEERRE.....
+37 ......ERRRRRRE............ERRRRRRE......
+38 .......ERRRRE..............ERRRRE.......
+39 ........EEEE................EEEE........
+"""
+if __name__=='__main__': run('P1172',s,40,36,art=ART)

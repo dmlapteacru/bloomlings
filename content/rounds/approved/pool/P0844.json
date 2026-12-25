@@ -2,7 +2,7 @@
  "code": "P0844",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Баклажан-дирижабль",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Овощи и урожай",
@@ -12,97 +12,102 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "25–60",
   "61+"
  ],
- "w": 37,
- "h": 37,
- "N": 1369,
+ "w": 42,
+ "h": 41,
+ "N": 1042,
  "colours": 9,
  "volumes": {
   "V": {
-   "cells": 354,
+   "cells": 178,
    "name": "Слива",
    "hex": "#6C489B"
   },
-  "B": {
-   "cells": 332,
-   "name": "Вода",
-   "hex": "#00AAD2"
+  "A": {
+   "cells": 177,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
   },
-  "G": {
-   "cells": 169,
-   "name": "Лист",
-   "hex": "#5AB64C"
-  },
-  "C": {
-   "cells": 161,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
-  "D": {
-   "cells": 143,
-   "name": "Земля",
-   "hex": "#394D47"
+  "Z": {
+   "cells": 156,
+   "name": "Песок",
+   "hex": "#DCB49B"
   },
   "M": {
-   "cells": 139,
+   "cells": 140,
    "name": "Мох",
    "hex": "#2B793D"
   },
-  "S": {
-   "cells": 59,
-   "name": "Небо",
-   "hex": "#ACF0FF"
+  "G": {
+   "cells": 125,
+   "name": "Лист",
+   "hex": "#5AB64C"
   },
-  "N": {
-   "cells": 6,
-   "name": "Глубина",
-   "hex": "#085FA9"
+  "H": {
+   "cells": 103,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
   },
-  "R": {
-   "cells": 6,
-   "name": "Ягода",
-   "hex": "#D1283C"
+  "C": {
+   "cells": 70,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "J": {
+   "cells": 69,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "B": {
+   "cells": 24,
+   "name": "Вода",
+   "hex": "#00AAD2"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-  "BBBBBBBBCCCCCBBBBBBBBBBBBBBBBBBBBBBBB",
-  "BBBBBBBCCCCCCCBBBBBBBBBBBVVVVVVBBBBBB",
-  "BBBBBBCCCCCCCCCBBBBBBBVVVVVVVVVVVBBBB",
-  "BBBBBCCCCCCCCCCCCCBBVVVVVVVVVVVVVVBBB",
-  "BBCCCCCCCCCCCCCCCCVVVVVVVVVVVVVVVVBBB",
-  "BCCCCCCCCCCCCCCCVVVVVVVVVVVVVVVVVVVBB",
-  "BBCCCCCCDCCCCCVVVVVVVVVVVVVVVVVVVVVBB",
-  "BBCCCCCDDCCVVVVVVVVVVVVVVVVVVVVVVVVBB",
-  "BBBBBBDGDVVVVVVVVVVVVVVVVVVVVVVVVVVBB",
-  "BBBBBBGGDVVVVVVVVVVVVVVVVVVVVVVVVVVBB",
-  "BBBBBGGGGGVVVVVVVVVVVVVVVVVVVVVVVVVBB",
-  "BBGDDGGGGGVVVVVVVVVVVVVVVVVVVVVVVVVBB",
-  "BBGGGGGGGVVVVVVVVVVVVVVVVVVVVVVVVVBBB",
-  "BBDGGGGGDVVVVVVVVVVVVVVVVVVVVVVVVVBBB",
-  "BBBBDGGGGDVVVVVVVVVVVVVVVVVVVVVVVBBBB",
-  "BBBBBDMGGGVVVVVVVVVVVVVVVVVVVVVVBBBBB",
-  "BBBBBBMMDVVVVVVVVVVVVVVVVVVVVVBBBBBBS",
-  "BSSSBBBMMDVVVVVVVVVVVVVVVVVBBBBBBBSSS",
-  "SSSSSBBBMBBBBBBVVVVVVVVBBBBBBBBSSSSSS",
-  "SSSSSSBBBBBBBBBBDDDDDDBBDBBBBBSSSSSSS",
-  "SSMMSSSBBBBBBDCCCCCCCCCCCDBBBBSSSMSSS",
-  "BBDMSSSBBBBBBDCCNNNCCCCCCCBBBSSSSMDSG",
-  "BBDMSSSSBBBBBDCCNNNCCCCCCDBBSSMSSMDGG",
-  "BBDMDDMBBBBBBBCCCCCCCCCCCDBBBSMDMMDGM",
-  "BDDMDDMMMBBBBBBDCCCCCCCDDBBBBBMDDMDMM",
-  "DDDDDDMMMMGGBBBBBBBBBBBBBBBMBMMDDDRDD",
-  "GGGDDDDDMDGGGGGGBBBBBBBBBBMMMDMDDDRRD",
-  "GGGGDDDDDDMMMDDGGGBBBBGGGMMDMDMDCCCCC",
-  "GGMGGDDDDDMMMDDMGGMMMGGMMMDDDDDDCCCMM",
-  "GDMMMMDDRRRCCCCMMMMMMMMMMMDCCCCMMMMMD",
-  "DDDMMMCCCCCMCCMMCMMDDDMMMMDDCCCMMMMDD",
-  "DGGGMGCCMMMMMMMMCDMGGGGMMDDCCMMMGGGGG",
-  "GGGGGGGMMDMMMGGGGGGGGGGGGGGGGGMGGGMDG",
-  "MGDGGDGGDGGGGGGGGGGGGGGGMMGGGGGGGMMDG",
-  "MMDDDDDGGGGGMMGGGGGGGGGMMDDGGGGGGMMDD",
-  "MDDDDDDDGGGMMMMGGGGGGMMMDDDDGGGGDDDDD"
+  ".................................MMMMM....",
+  "..............................MMGGGGGM....",
+  ".........JJJJJJJJ............MGGGGMMGM....",
+  "......JJJHHHHHHHHJJJJJ......MGGGMMGGM.....",
+  "....JJHHCCHHHHHHHCCVVVJJJJ.MGGMMGGGM......",
+  "...JHHHHHCCHHHHHHCCVVVVVMMMMGMMGGGM.......",
+  "...JHCCHHCCHHHHHHHCCVVVMGGGGGMMMMM...MMMM.",
+  "..JHCCHHHHCCHHHHHVCCVVVVMGGGGGGMMMMMMGGGGM",
+  ".JHCCHHHHHCCHHHHVVVCCVVVVMGGGGGGMGGGGGGGGM",
+  ".JHCHHHHHHHCCHHVVVVCCVVVMMGGGGGGMMGGGGGGMM",
+  "JHHHHHHHHHHCCHVVVVVCCMMMGGGGGGGGMMGGGGMMM.",
+  "JHHHHHHHHHVVCCVVVVVCCMMGGGGGGGGMMMGMMMMM..",
+  "JHHHHHHHVVVVCCVVVVVCCVMMMMGGGGGMMMMMMM....",
+  "JHHHHHVVVVVVCCVVVVVZZVVVMMMGGMMMMMM.......",
+  "JHHHVVVVVVVVZZVVVVVZZVVVVMGMMMMMGGM.......",
+  "JVVVVVVVVVVVZZVVVVVZZVVVMMMMMMMMMGGM......",
+  "JVVVVVVVVVVVZZVVVVVZZVVVMMMMMGGGMMGGM.....",
+  "JVVVVVVVVVVVZZVVVVVZZVVVJJJ.MGGGGMMGGM....",
+  ".JVVVVVVVVVVZZVVVVJZZJJJJ....MGGGGMMGM....",
+  ".JVVVVVVVVVVZZVVJJAZZA........MMGGGMMGM...",
+  "..JVVVVVVVVZZVJJJJAZZA..........MMGGMGGM..",
+  "...JJVVVJJZZJJJJJJAZZA............MMGGGM..",
+  ".....JJJAZZAJJJJ..AZZA..............MMM...",
+  "........AZZA......AZZA....................",
+  "........AZZA......AZZA....................",
+  "........AZZA......AAAAAAAAAA..............",
+  "........AZZAAAAAAAAAAAAAAAAAA.............",
+  "........AAAAAAAAAAAAAAAAAAZZZA............",
+  ".......AAAAAAAAAAAAAZZZZZZZZZA............",
+  "......ACCCCAAAAZZZZZZZZAAAZZZA............",
+  "......AAAACCZZZZAAAZZZACBBAZZA............",
+  "......ACBBACZZZACBBAZZABBBAZZA............",
+  "......ABBBACZZZABBBAZZABBBAZZA............",
+  "......ABBBACZZZABBBAZZZAAAZZZA............",
+  "......AAAACCZZZZAAAZZZZZZZZZAA............",
+  "......AACCCCZZZZZZZZZZZZZZZAA.............",
+  ".......AACCCZZZZZZZZZZZZAAAA..............",
+  "........ACCCZZZZZZZZAAAAAAA...............",
+  "........AAACZZZAAAAAAAAA..................",
+  ".........AAAAAAAAAAA......................",
+  "...........AAAA..........................."
  ]
 }

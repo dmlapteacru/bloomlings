@@ -2,7 +2,7 @@
  "code": "P1139",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Розовая поясная сумка",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Одежда и аксессуары",
@@ -12,75 +12,94 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 28,
- "h": 25,
- "N": 487,
- "colours": 7,
+ "w": 35,
+ "h": 32,
+ "N": 778,
+ "colours": 9,
  "volumes": {
   "P": {
-   "cells": 167,
+   "cells": 149,
    "name": "Лепесток",
    "hex": "#F96B91"
   },
-  "B": {
-   "cells": 119,
-   "name": "Вода",
-   "hex": "#00AAD2"
-  },
-  "V": {
-   "cells": 87,
-   "name": "Слива",
-   "hex": "#6C489B"
-  },
-  "Y": {
-   "cells": 33,
-   "name": "Солнце",
-   "hex": "#EDBC29"
-  },
-  "D": {
-   "cells": 28,
-   "name": "Земля",
-   "hex": "#394D47"
-  },
   "N": {
-   "cells": 28,
+   "cells": 137,
    "name": "Глубина",
    "hex": "#085FA9"
   },
-  "E": {
-   "cells": 25,
-   "name": "Кора",
-   "hex": "#5E3019"
+  "R": {
+   "cells": 114,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 97,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "V": {
+   "cells": 95,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "B": {
+   "cells": 82,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "H": {
+   "cells": 69,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "K": {
+   "cells": 27,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "S": {
+   "cells": 8,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "..................DDVV......",
-  "..............DDDDDDVVVVV...",
-  "..........VVVVDDDDDDVVVVVV..",
-  "......VVVVVVVVDDDDDDVVVVVVV.",
-  "....VVVVVVVVVVDDDDDD...VVVV.",
-  "...VVVVVVVVVV..D.........VVE",
-  "..VVVVVVV..............PPVPE",
-  ".VVVVV..........EEEPPPPPPPPE",
-  "VVVV......EEEPPPPPPPPPPPPPPE",
-  "VVVVEEEEPPPPPPPPPPPPPPPPPPPE",
-  "VVVPPPPPPPPPPPPPPPPPPBBBPPP.",
-  "VVVPPPPPPPPPPNNNBBBBBBBBYPPP",
-  ".VVPPPPPPPBBBBBBBBNNNYYYYPPP",
-  ".DPPPPPPNYYYNNNNYYYYYYYYBBPP",
-  "..PPPPPPNYYYYYYYYNNNBBBBBBPP",
-  "...PPPPPNEYYYNNNNBBBBBBBBBPP",
-  "....PPPPNEYYBBBBBBBBBBBBBBP.",
-  "....PPPPNEYYBBBBBBBBBBBBBBB.",
-  ".....PPPNEYYBBBBBBBBBBBBBBB.",
-  ".....PPPNBBBBBBBBBBBBBBBPBB.",
-  "......PPPBBBBBBBBBBBBBPPPP..",
-  ".......PPPBBBBBBBBBPPPPPP...",
-  "........PPPNNNNPPPPPPPPP....",
-  ".........PPPPPPPPPPPP.......",
-  "..........EEEEEE............"
+  ".............NNNNNNNNN.............",
+  ".........VVVVNSSBBBBNNVVVV.........",
+  ".......VVHHHHNSBBBBBNNHHHHVV.......",
+  ".....VVHHHHHHNBBNNBBNNHHHHHHVV.....",
+  "....VHHHHHVVVNBBNNBBNNVVVHHHHHV....",
+  "...VHHHHVVVVVNBBBBBBNNVVVVVHHHHV...",
+  "..VHHHVVVV...NNNNNNNNN...VVVVHHHV..",
+  ".VHHHVVV...................VVVHHHV.",
+  ".VHHVVV.....................VVVHHV.",
+  ".VHHVV.......................VVHHV.",
+  ".VHHVV.......................VVHVV.",
+  ".VHHHVV.....................VVVVVV.",
+  "..VHHHV.....................VVVVV..",
+  "..VVHHVV...............RRRRRRRRRR..",
+  "..RRRRRRRRRRRRRRRRRRRRRRPPPPPPPPPR.",
+  ".RPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPR",
+  "RPPPKKKKKKKKKKKKKKPPPPPPPNNNNNPPPPR",
+  "RPPKKKKKPPPPPPPPPPPNNNNNNYYYYYNPPRR",
+  "RPPKKPPPNNNNNNNNNNNYYYYYYYYYYYNPRRR",
+  "RPPKKPPNYYYYYYYYYYYYYYYYYYYYYYNPRRR",
+  "RPPKKPPNYYYYYYYYYYYYYYYYYYNNNNNPRRR",
+  "RPPKKPPNYYYYYYYYYYYYNNNNNNBBBBNPRRR",
+  ".RPPPPPNNNNNYYYNNNNNBBBBBBBBBNNPRR.",
+  ".RPPPPPNBSSNYYYYYNBBBBBBBBBBBNNRRR.",
+  "..RPPPPNBSSNYYYYYNBBBBBBBBBBNPRRR..",
+  "..RPPPPPNBSNYYNYYNBBBBBBBBBNPRRRR..",
+  "...RPPPPNBBNYYNYYNBBBBBBBNNPRRRR...",
+  "....RPPPPNNNYYYYYNBBBBNNNNPRRRR....",
+  ".....RPPPPPNNYYYNNNNNNNNPPRRRRR....",
+  "......RRPPPPNNNNNNNNNNPPPRRRR......",
+  "........RRRPPPPPPPPPPPPRRRR........",
+  "...........RRRRRRRRRRRRR..........."
  ]
 }

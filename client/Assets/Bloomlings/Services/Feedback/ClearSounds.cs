@@ -65,6 +65,18 @@ namespace Bloomlings.Client.Services.Feedback
 
         /// <summary>Bonk's hit: a soft hollow knock on the head and a crack of the shards.</summary>
         BonkHit,
+
+        /// <summary>Ninja's collect (the owner's pick of 2026-12-24): the blade's short swish into a plucked koto string on the ladder.</summary>
+        NinjaCut,
+
+        /// <summary>Ninja's kick and leap: two quick breaths, the second higher.</summary>
+        NinjaLeap,
+
+        /// <summary>Paper Plane's collect (the owner's pick of 2026-12-24): a soft whistled note sliding up as the plane takes off, over a rustle.</summary>
+        PlaneWhistle,
+
+        /// <summary>Paper Plane's folds: the dry rustle of a sheet, twice.</summary>
+        PlaneFold,
     }
 
     /// <summary>One sound of a walker's trip before its clear: when (a share of the trip), what and which variation.</summary>
@@ -122,11 +134,13 @@ namespace Bloomlings.Client.Services.Feedback
             ClearStyle.Fireworks => ClearSound.FireworkSparkle,
             ClearStyle.Parade => ClearSound.ParadeBoing,
             ClearStyle.Bonk => ClearSound.BonkCrack,
+            ClearStyle.Ninja => ClearSound.NinjaCut,
+            ClearStyle.Plane => ClearSound.PlaneWhistle,
             _ => ClearSound.BlossomPluck,
         };
 
         /// <summary>Whether the sound is a collect (pitched on the ladder) rather than a texture (with variations).</summary>
-        public static bool IsCollect(ClearSound sound) => sound <= ClearSound.ParadeBoing || sound == ClearSound.BonkCrack;
+        public static bool IsCollect(ClearSound sound) => sound <= ClearSound.ParadeBoing || sound == ClearSound.BonkCrack || sound == ClearSound.NinjaCut || sound == ClearSound.PlaneWhistle;
 
         /// <summary>How many clips a sound has: one per ladder step for a collect, one per variation for a texture.</summary>
         public static int ClipCount(ClearSound sound) => IsCollect(sound) ? Steps : Variations;
@@ -146,6 +160,8 @@ namespace Bloomlings.Client.Services.Feedback
             ClearStyle.Fireworks => HapticPattern.Micro(18, 180, new HapticNote(HapticPrimitive.Click, 0.9f)),
             ClearStyle.Parade => HapticPattern.Micro(18, 160, new HapticNote(HapticPrimitive.Tick, 0.8f), new HapticNote(HapticPrimitive.Click, 0.85f, 40)),
             ClearStyle.Bonk => HapticPattern.Micro(22, 190, new HapticNote(HapticPrimitive.Click, 1f), new HapticNote(HapticPrimitive.Tick, 0.75f, 30)),
+            ClearStyle.Ninja => HapticPattern.Micro(16, 185, new HapticNote(HapticPrimitive.Click, 0.95f)),
+            ClearStyle.Plane => HapticPattern.Micro(14, 145, new HapticNote(HapticPrimitive.Tick, 0.85f)),
             _ => HapticPattern.Micro(18, 150, new HapticNote(HapticPrimitive.Click, 0.7f)),
         };
 
@@ -230,6 +246,14 @@ namespace Bloomlings.Client.Services.Feedback
                     // 0.92 of the act (ClearLook.JumpEnd, TossEnd; ClearLook's Toss). Literal here: the tester links this file alone.
                     window.Add(act + (0.272f * actShare), ClearSound.BonkToss, variation);
                     window.Add(act + (0.632f * actShare), ClearSound.BonkHit, variation);
+                    break;
+                case ClearStyle.Ninja:
+                    // The kick and the leap, just before the blade (ClearLook.Cut, 0.36 of the act).
+                    window.Add(act + (0.10f * actShare), ClearSound.NinjaLeap, variation);
+                    break;
+                case ClearStyle.Plane:
+                    // The sheet's folds, after the stomp that flattened it (ClearTricks' Up to Made).
+                    window.Add(act + (0.29f * actShare), ClearSound.PlaneFold, variation);
                     break;
                 case ClearStyle.Parade:
                     // Its two little hops on the tile.

@@ -2,7 +2,7 @@
  "code": "P1165",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Заводная черепашка с ключом",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Игрушки и настольные игры",
@@ -12,78 +12,100 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
   "10–24",
   "25–60",
   "61+"
  ],
- "w": 32,
- "h": 25,
- "N": 561,
- "colours": 7,
+ "w": 42,
+ "h": 38,
+ "N": 992,
+ "colours": 9,
  "volumes": {
+  "E": {
+   "cells": 278,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "M": {
+   "cells": 159,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "R": {
+   "cells": 131,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
   "G": {
-   "cells": 156,
+   "cells": 100,
    "name": "Лист",
    "hex": "#5AB64C"
   },
   "Y": {
-   "cells": 136,
+   "cells": 92,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
-  "R": {
-   "cells": 117,
-   "name": "Ягода",
-   "hex": "#D1283C"
-  },
-  "M": {
-   "cells": 65,
-   "name": "Мох",
-   "hex": "#2B793D"
-  },
-  "D": {
-   "cells": 42,
-   "name": "Земля",
-   "hex": "#394D47"
-  },
-  "N": {
-   "cells": 35,
-   "name": "Глубина",
-   "hex": "#085FA9"
+  "B": {
+   "cells": 71,
+   "name": "Вода",
+   "hex": "#00AAD2"
   },
   "C": {
-   "cells": 10,
+   "cells": 63,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
+  },
+  "L": {
+   "cells": 58,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "O": {
+   "cells": 40,
+   "name": "Тыква",
+   "hex": "#FC7F00"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "..............YYYY..............",
-  "............YYYYYYYYY...........",
-  "..........YYRRRRRYYRRR..........",
-  ".........YYRRRRRRYRRRRR.........",
-  "........YYYRRRRRRYRRRRRR........",
-  "...GGGGGYYYRRRRRRYRRRRRRR.DDDNN.",
-  "..GGGGGGGYYYRRRRYYRRRRRRR.DDNND.",
-  ".GGGGGGGGGYYYYYYYYYRRRRRYNDNNNDN",
-  ".GGGCCCGGGYYYRRRRYYYYYRRYNDD.NDN",
-  ".GGGDDCCGGGYYRRRRYYRRRYYYNNDDDDN",
-  ".GGGDDDCGGGYRRRRRYYRRRRYYNNDDDD.",
-  "GGGGDDDCGGGYRRRRRYYRRRRRYNNDDDD.",
-  "GGGGDDCGGGYYRRRRRYYRRRRRYNNDNNDN",
-  ".GGDGGGGGGYYYRRRRYYRRRRRYNND.NDN",
-  ".GGGGGGGGMYYYYYRRYYRRRRYYNNDNNDN",
-  "..GGGGGGMMYYYYYYYYYYYYYYYYCDNND.",
-  "...MMMMMMMMMYYYYYYYYYYYYYY......",
-  "....CMMMMMMMGYYYYYYYYYYMMMM.....",
-  "....MMMMMMGGGGYYYYYYYYGGGGG.....",
-  "....GGMMMGGGGGGMMMMMMMGGGGGG....",
-  "...GGGMMMGGGGGGMMMMMMMGGGGGG....",
-  "...GGMMMGGGGGGG...MMMMGGGGGGG...",
-  "....MMMMGGGGGGG.......GGGGGGG...",
-  "........GGGGGG........GGGGGG....",
-  ".........MMMMM.................."
+  ".....................EEEE.................",
+  "...................EECCCBEE...EEE.........",
+  "..................ECCCBBBBBEEECCBEE.......",
+  "..................ECBBEEBBBECCCBBBBE......",
+  ".................ECCBE..EBECCBEEBBBE......",
+  ".................ECBE....EECBE..EBBBE.....",
+  "..................EBBE..EBECBE...EBBE.....",
+  "..................EBBBEEBBECBE...EBBE.....",
+  "...................EBBBBBBEBBBEEEBBBE.....",
+  "....................EEBBEEBEBBBBBBBE......",
+  "......EEEEEEE.........EEEBBBEBBBBBE.......",
+  "....EEGGLLLLGEE...EEEEEYEEEEEEEEEE........",
+  "...EGGLLLLLLLGGEEECCRRRYRRRYREE...........",
+  "..EGLLLLLLLLLGGMECCCRRRYRRRRYRREE.........",
+  ".EGLLLLLLLLLGGGGMERRRRRYRRRRYYRRRE........",
+  ".EGLMMMMLLLMMMMGMERRRRRYRRRRRYYRRRE.......",
+  "EGGMCCCCMGMCCCCMMMERRRRYRRRRRRYRRRRE......",
+  "EGGCCEEECGCCEEECMMEYYYYYYYYYYYYRRRREE.....",
+  "EGGCECEECGCECEECMMERRRRYRRRRRYYYYYRRE.....",
+  "EGGCEEEECGCEEEECMMERRRRYRRRRRRRYRYYYEE....",
+  "EGGCEEEECGCEEEECMMERRRRYRRRRRRRYRRRREE....",
+  "EGGMCEECMGMCEECMMMERRRRYRRRRRRRYRRRREEE...",
+  ".ERRGGGGGGGGGGMRRERRRRRYRRRRRRRYYRRREEE...",
+  ".EGGGGGEGGGEGMMMMEEEEEEEEEEEEEEEEEEEEEE...",
+  "..EMGGGGEEEMMMMMEMYYYYYYYYYYYYYYYYYYYYE...",
+  "...EMMMMMMMMMMMEMMMYYYYYYYYYYYYYYYYOOOOE..",
+  "....EEMMMMMMMEEGMMMYYOYYYYOYYYYOYYYOOOOEM.",
+  "......EEEEEEEGGMMMMOOOOOOOOOOOOOOOOOOOEGGM",
+  ".........EEMMMMMMMMOOOOOOOOOOEEEEEEEEEGMM.",
+  "........ELLLMMMMMMEEEEEEEEEEELLLLLLLLEM...",
+  "........ELLGGMMMMEMMMMMM....ELLGGGGMME....",
+  "........ELLGGGGMMEMMMMMM....ELLGGGGMME....",
+  "........ELLGGGGMMEMMMMMM....ELLGGGGMME....",
+  ".........ELGGGGMMEMMMMMM.....ELGGGGMME....",
+  ".........EGGGMMMMEMMMMM......EGGGMMMME....",
+  ".........EMCMCMCME...........EMCMCMCME....",
+  "..........EEMMMEE.............EEMMMEE.....",
+  "............EEE.................EEE......."
  ]
 }

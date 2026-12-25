@@ -68,6 +68,23 @@ namespace Bloomlings.Client.Gameplay.Workers
             Show(picture, family, color, 1f);
         }
 
+        /// <summary>
+        /// A walker of the Shop's previews, drawn as a level's are in its variant's colour (the playtest's
+        /// <c>Visuals.CatalogWalker</c>); without that picture, the variant's character.
+        /// </summary>
+        public void ShowCatalogWalker(VariantId variant)
+        {
+            Sprite? picture = CharacterSprites.Get(CharacterArt.WalkerPicture(variant));
+            if (picture == null)
+            {
+                ShowCharacter(variant);
+                return;
+            }
+
+            VariantInfo info = VariantCatalog.Default.Get(variant);
+            Show(picture, info.Family, UiTheme.Of(Rgba.FromHex(info.ColorHex)), 1f);
+        }
+
         /// <summary>How strongly a walker's picture takes its material's colour (the playtest's <c>Visuals.WalkerTint</c>).</summary>
         public const float WalkerTint = 0.55f;
 

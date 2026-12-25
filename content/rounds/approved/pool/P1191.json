@@ -1,0 +1,106 @@
+{
+ "code": "P1191",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Рыцарь-улитка",
+ "theme": "heroes-2026-12-25",
+ "family": "Насекомые и маленькие существа",
+ "direction": "Обмен ролями",
+ "subject": "весёлая улитка в стальном шлеме с красным пером, раковина как золотой щит, полосатое копьё",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 35,
+ "N": 1139,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 387,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "L": {
+   "cells": 151,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "Y": {
+   "cells": 115,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "G": {
+   "cells": 103,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "O": {
+   "cells": 102,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 91,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 90,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 74,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 26,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "........EE...EE.....EEEEEEEE............",
+  ".......ELLE.ELLE..EEOOOOOOOREE..........",
+  "......ELLLGELLLGEEOOOOOOORRRRRE.........",
+  ".E....ELLLGELLLGEOOOOORRRRRRRRRE........",
+  "ERE....ELGEEELGEEOOORRRRERRRRRRRE.......",
+  "ERE....ELGEEELGEERRRERREERRRRRRRE.......",
+  "ERWE.EEWWWWWWWWXXXEEEEE.ERRRERRRE.......",
+  "EWWEEWWWWWWWWWXXXXXXE....EREERRRE.......",
+  "EWWWEWWWWWWWXXXXXXXXE.....E..ERRRE......",
+  "EWRREWEEEEEEEEEEEEXXXE........ERRE......",
+  "ERRREWWWWWWWWWWWXXEXXXE........EE.......",
+  "ERRREWEEWWEEWWEEXXEXXXE..EEEEEEEE.......",
+  "ERWWEXXXXXXXXXXXXXEYYXEEEYYYYYYYYEE.....",
+  ".EWWWEEEEEEEEEEEEEEYOXEYYWYYYYYYWYYE....",
+  ".EWWRELLLLLLLLLLLGEXXXEYYEEEEEEEEYYYE...",
+  ".ERRRELLJJLLLLJJLGGEWXXEEEYYYYYYEEYYOE..",
+  ".ERRRELJWWJLLJWWJLGEWXXEYWWYYYYYYYEYOE..",
+  ".ERRWELJWJJLLJWJJLGEWXXEWYYEEEEYYYEEOOE.",
+  ".EWWWELJJJJLLJJJJLGEXXXEWYEYYYYEYYYEWOE.",
+  "..EWWRELJJLLLLJJLGGEXXXEYEYYEYYYEYOEOOE.",
+  "..EWRREOOLEEEEEELOOEXXXEYEYYYEYYEOOEOOE.",
+  "..ERRREOLLLERRELLOEXXXEYYEYYYEYYEOOEOOE.",
+  "..ERRWEEELLLEELLGEXXXXEYYEYYYEYOEOOEOOE.",
+  "..ERWWEEEEEGGGGEEXXXXEEYYYEEEYOOEOOEWOE.",
+  "..EWWWREEGGEEEEEEEEEEYEEYYYYYOOEOOEEOOE.",
+  "..EWWRREEGGGGGGGGGGGEYYEYYYYOOEOOOEOOE..",
+  "..EWRRREELLLLLLLLGGGEYYYEEYOOEOOEEOOOE..",
+  "..EEEEEEEELLLLLLLLGGEEOYYEEEEEEEEOOOE...",
+  "..EYYYYYOOELLLLLLLGGGEEOOWOOOOOOWOOE....",
+  ".EYYYYYYOOOELLLLLGGGGGGEEOOOOOOOOEE.....",
+  "..EEEEEEEELLLLLLLGGGGGGGGEEEEEEEEEEE....",
+  "...ELLLLGELLLLLLLLLLLGGGGGGGGGGGGLLLEEE.",
+  "....EEEEELLLLLLLLLLLLLLLLLLLLLLLLLLLLLLE",
+  "....EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE",
+  ".....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.."
+ ]
+}

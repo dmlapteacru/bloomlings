@@ -2,7 +2,7 @@
  "code": "P1095",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Керамический колокольчик с бантом",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Свет и домашний декор",
@@ -12,81 +12,102 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 27,
- "h": 28,
- "N": 580,
- "colours": 7,
+ "w": 38,
+ "h": 41,
+ "N": 1070,
+ "colours": 9,
  "volumes": {
+  "E": {
+   "cells": 314,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
   "R": {
-   "cells": 218,
+   "cells": 187,
    "name": "Ягода",
    "hex": "#D1283C"
   },
   "C": {
-   "cells": 189,
+   "cells": 167,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
+  "P": {
+   "cells": 145,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "Z": {
+   "cells": 89,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "B": {
+   "cells": 51,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
   "A": {
-   "cells": 75,
+   "cells": 51,
    "name": "Янтарь",
    "hex": "#A15B0F"
   },
-  "N": {
-   "cells": 50,
-   "name": "Глубина",
-   "hex": "#085FA9"
-  },
   "Y": {
-   "cells": 26,
+   "cells": 50,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
-  "O": {
-   "cells": 12,
-   "name": "Тыква",
-   "hex": "#FC7F00"
-  },
-  "B": {
-   "cells": 10,
-   "name": "Вода",
-   "hex": "#00AAD2"
+  "N": {
+   "cells": 16,
+   "name": "Глубина",
+   "hex": "#085FA9"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".......RRR..........RRRR...",
-  ".....RRRRRR.......RRRRRRR..",
-  ".....RRRRRRR..RR..RRRRRRRR.",
-  "....RRRRRRRRRRRRRRRRRRRRRR.",
-  "....RRRRRRRRRRRRRRRRRRRRRR.",
-  "....RRRRRRRRRRRRRRRRRRRRRR.",
-  ".....RRRRRRRRRRRRRRRRRRRR..",
-  "....RRRRRRRCCCCCCRRRRRRRR..",
-  "...RRRRRRCCCCCCCCCRRRRRR...",
-  "..RRRRRRCCCCCCCCCCCRRRRRR..",
-  ".RRRRRRCCCCCCCCCCCCCRRRRRR.",
-  "RRRRRRRCCCBNNNNNNCCCRRRRRRR",
-  ".RRRRRRNBBBNNNNNNNNNCRRRRRR",
-  "..RRRRNNBBBNNNNNNNNNNRRRRRR",
-  "...RRNNBBBCNNNNNNNNNNNRRR..",
-  "...RNNCCCCCCCCCCCCNNNNRR...",
-  "....CCCCCCCCCCCCCCCCCNN....",
-  "...CCCCCCCCCCCCCCCCCCCN....",
-  "..CCCCCCCCCCCCCCCCCCCCC....",
-  ".CCCCCCCCCCCCCCCCCCCCCCC...",
-  "CCCCAAAAAAAOOOAAAAACCCCC...",
-  "CCCAAAAAAAYYYOOAAAAAACCCC..",
-  "CCAAAAAAAYYCYYOOAAAAAAACC..",
-  "CCCAAAAAAYCCYYYOAAAAAAACC..",
-  "..CCAAAAAYYYYYYOAAAAAAACC..",
-  "...CCCCAAYYYYYOAAAAACCCC...",
-  ".....CCCCYYYYOOACCCCCC.....",
-  "...........AAA............."
+  ".........................EEEE.........",
+  ".......................EEPPPPEE.......",
+  ".....................EEPPPPPPPPE......",
+  "....EEEEEEE.........EPPPPPPPPPPPE.....",
+  "...EPPPPPPPEE......EPPPPPPPPPPRRE.....",
+  "..EPPPPPPPPPPEE...EPPPPPPPPPRRRRE.....",
+  ".EPPPPPPPPPPPPPEEEEPPPPPPPPEEERRRE....",
+  ".EPPPPPPPPPPRREPPPREPPPPPEEEEERRRE....",
+  "EPPPPPPRRRRRREPPPPRREPPREEEEERRRRE....",
+  "EPPEEEEERRRRREPPPPRRREREEEEERRRRE.....",
+  "EPPEEEEEEERRRERPPPRRRERRRRRRRRRRE.....",
+  ".EPPREEEEEERRERRRRRRERRRRRRRRRRE......",
+  ".EPRRRRRRRRRRRERRRRREERRRRRRRRE.......",
+  "..ERRRRRRRRRRREEEEEERREEEEEEEEEE......",
+  "..ERRRRRRRREEEREZZZZERRRRRRPPPPPE.....",
+  "...EEERREEEPRRREZCCCCERRRRRRRRPPPE....",
+  "......EEPPPRRREZCCCCCCERRRRRRREEE.....",
+  ".....EPPPPRRRREZCCCBBBBERRRRRRE.......",
+  "....EPPPRRRRREZBBBBBBBBBEERRRRE.......",
+  "....EPPRRRRRENBBBBBBBBBBNNEERRE.......",
+  ".....EEERRRENBBBBBBBBBBBNNNNERE.......",
+  ".......ERRENBBBBBBBBBBCCCZNNNEE.......",
+  ".......ERRENBBBBCCCCCCCCCZZZZZZE......",
+  ".......ERENBBCCCCCCCCCCCCZZZZZZE......",
+  "........ENBCCCCCCCCCCCCCCCZZZZZZE.....",
+  "........ENCCCCCCCCCCCCCCCCZZZZZZZE....",
+  "........ECCCCCCCCCCCZZZZZZZZZZZZZE....",
+  ".......ECCCCCCCZZZZZCCCCCCCCCCCCCCEE..",
+  ".......ECCCCZZZCCCCCCCCCCCCCCZZZZZZZE.",
+  ".......ECCZZCCCCCCCCEYAEEEEEEEEEEEZZZE",
+  ".......EZZCCCCCCEEEEEYAEEEEEEEEEEEEZZE",
+  "......EZCCCCCEEEEEEEYYYEEEEEEEEEAAAZZE",
+  "......ECCCEEEEEEEEYYYYYYYEEEEEAAAAZZZE",
+  ".....ECCCEEEEEEEEEYCCYYYYAEAAAAAAZZEE.",
+  "....ECCEEEEEEEEEEYYCYYYYYAEAAAAZZZE...",
+  "....ECCAAEEEEEEEEYYYYYYYYAEAZZZZEE....",
+  "....ECCCAAAAAAAAEYYYYYYYAAEZZZEE......",
+  ".....ECCCCAAAAAAEYYYYYYYAAEEEE........",
+  "......EEECCCCCCCCEYYYYAAAE............",
+  ".........EEEEEEEEEEAAAAAE.............",
+  "...................EEEEE.............."
  ]
 }

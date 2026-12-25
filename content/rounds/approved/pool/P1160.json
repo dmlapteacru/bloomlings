@@ -2,7 +2,7 @@
  "code": "P1160",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Кочан красной капусты",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Овощи и урожай",
@@ -12,63 +12,95 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
-  "10–24",
   "61+"
  ],
- "w": 27,
- "h": 26,
- "N": 567,
- "colours": 4,
+ "w": 42,
+ "h": 40,
+ "N": 1251,
+ "colours": 8,
  "volumes": {
-  "V": {
-   "cells": 279,
-   "name": "Слива",
-   "hex": "#6C489B"
+  "G": {
+   "cells": 251,
+   "name": "Лист",
+   "hex": "#5AB64C"
   },
   "C": {
-   "cells": 162,
+   "cells": 250,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
+  "V": {
+   "cells": 231,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "D": {
+   "cells": 207,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "H": {
+   "cells": 134,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
   "M": {
-   "cells": 76,
+   "cells": 121,
    "name": "Мох",
    "hex": "#2B793D"
   },
-  "G": {
-   "cells": 50,
-   "name": "Лист",
-   "hex": "#5AB64C"
+  "L": {
+   "cells": 38,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "Z": {
+   "cells": 19,
+   "name": "Песок",
+   "hex": "#DCB49B"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "............VVVVVV.........",
-  ".........VVVVVVVVVVV.......",
-  ".......VVVVVVVVVVVVVVV.....",
-  "......VVVVVVVVVVVVCVVVV....",
-  ".....VVVVVVVVVVVVVVVCVVV...",
-  "....VVVVVVVVCCCCVVVVVCVV...",
-  "...VVVVVVVVCCVCCCCVVVCCVV..",
-  "...VVVCVVVCCVVVVVCCVVVCVV..",
-  "..VVVCVVVCCVVVVVVVCCVVCCVV.",
-  "..VVVCVVCVVVCCCCVVVCVVVCVV.",
-  "..VVVCVCCVVCVVVCCVVCCVVCVV.",
-  ".VVVCCVCVVCVVVVVCCVVCVVCVVV",
-  ".VVVVCVCVVCVCCCVVCVCCVVCVVV",
-  ".VVVVCCCVCCVCVVCVCVCCVCCVVV",
-  "MMVVVCCVVVCVVCVVCCVCCCCVVVV",
-  "MGGVVVCCVVCVVCCVCCCCCCCVVVV",
-  "MGGGVVVCCCCCCCCCCCCCCCVVVV.",
-  ".MMGGVVVVCCCCCCCCCCCCVVVVV.",
-  ".MMMGGVVVVCCCCCCCCCCVVVVVGG",
-  ".MMMGGGGVVVCCCCCCCCVVVVGGGG",
-  ".MMMGGGGGGVVCCCCCCVVVVGGGM.",
-  "..MMGGGMGGVVCCCCCVVVVGGGMM.",
-  "..MMMMGMMGGVCCCCCGGGGGMMM..",
-  "...MMMMMMMGMCCCCGGMGMMMMM..",
-  "....MMMMMMMMMMMGGMMMMMMM...",
-  ".......MMMMMMMMMMMMMM......"
+  "..................DDDDDDDD................",
+  "................DDDDDDDVVVDDD.............",
+  "..............DDDDHHHHHDDDVVVD............",
+  ".............DDHHHVVVVVHHHDDVVDD..........",
+  "............DHCCCVVVVVVVCCCHDVVVD.........",
+  "...........DHCCCVVHVVVHVVCCCHDVVVD........",
+  "..........DHCCCVHHHVVVHHHVCCCHDVVDD.......",
+  ".........DHVCCVHHVHHHHHVHHVCCVHDVVD.......",
+  "........DDHCCVHVVHVVVVVHVVHVCCHDVVVD......",
+  "........DHCCCHHVHVVVVVVVHVHHCCCHDVVDD.....",
+  ".......DDHCCVHCCVVVVVVVVVCCHVCCHDVVVD.....",
+  ".......DHVCCHHCCHVVVVVVVHCCHHCCVHDVVDD....",
+  ".......DHCCCHVCCHVVVCVVVHCCVHCCCHDVVDD....",
+  "......DDHCCVHVCCHVVCCCVVHCCVHVCCHDVVDD....",
+  "......DHVCCVHVCCHHVCCCVHHCCVHVCCVHDVDD....",
+  "......DHVCCHHVCCVHHCCCHHVCCVHHCCVHDVVD....",
+  "......DHCCCHVHCCVVHCCCHVVCCVHVHCCCHVVDD...",
+  "......DHCCCHVHCCCVVCCCVVCCCVHVHCCCHVVDD...",
+  "......DHCCCVVHVCCVVCCCVVCCVHVVVCCCHVDDD...",
+  "......DHVCCVVHHCCCVCCCVCCCHHVVCCVHDVDD....",
+  "......DHVCCVVVHHCCCCCCZCCHHVVVCCVHDVDD....",
+  "..DDDDDDHCCCVVVHHVCCCCZVHHVVVCCCHDVVDDDD..",
+  ".DGGGGDDHVCCVVVVHHCCCCZHHVVVVCCVHDDDGGGGD.",
+  "DGGGGGGGDDCCCVVVVVCCCCZVVVVVCCCVDDGGGGGGMD",
+  "DGLGGGMGGGDCCCVVVVCCCCZVVVVCCCVDGGGMGGGLMD",
+  "DGGLGGMGGGGDDCCVVVCCCCZVVVCCCDDGGGGMGGLGMD",
+  "DGGGLLMGGGGGGDCCCCCCCCZZCCCCDGGGGGGMLLGGMD",
+  "DGGGGLMGGGGGGGDCCCCCCCZZCCCDGGGGGGGMLGGGMD",
+  "DGMMMMMLGGGGMGGDCCCCCCZZCVDGGMGGGGLMMMMMMD",
+  "DGGGGGGLLGGGMGGGDCCCCCZZVDGGGMGGGLLGGGGMMD",
+  ".DGGGGGGLLGGMGGGGDCCCCZZDGGGGMGGLLGGGGMMD.",
+  ".DGGGGGGGLMGMGGGGDCCCCZZDGGGGMGMLGGGGGMMD.",
+  "..DGGMMMMMMLMGGGGGDCCCZDGGGGGMLMMMMMMMMD..",
+  "..DMGMGGGGGGLLGGGGDDDDDDGGGGLLGGGGGGMMMD..",
+  "...DMGGGGGGGGLLLGGMDDDDGGGLLLGGGGGGMMMD...",
+  "....DMMGGGGGGGGLLGMD..DGGLLGGGGGGMMMMD....",
+  ".....DMMMGGGGGGGGMMD..DGGGGGGGGMMMMMD.....",
+  "......DDMMMMMMMMMMMD..DMMMMMMMMMMMDD......",
+  "........DDMMMMMMMMD....DMMMMMMMMDD........",
+  "..........DDDDDDDD......DDDDDDDD.........."
  ]
 }

@@ -2,7 +2,7 @@
  "code": "P1084",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Манго с открытой золотой мякотью",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Фрукты и ягоды",
@@ -12,71 +12,97 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 26,
- "h": 26,
- "N": 495,
- "colours": 6,
+ "w": 34,
+ "h": 35,
+ "N": 818,
+ "colours": 9,
  "volumes": {
   "O": {
-   "cells": 148,
+   "cells": 269,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
   "Y": {
-   "cells": 147,
+   "cells": 176,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
-  "R": {
-   "cells": 144,
-   "name": "Ягода",
-   "hex": "#D1283C"
+  "E": {
+   "cells": 117,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "M": {
-   "cells": 32,
+   "cells": 59,
    "name": "Мох",
    "hex": "#2B793D"
   },
+  "P": {
+   "cells": 54,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 51,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "C": {
+   "cells": 41,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
   "G": {
-   "cells": 18,
+   "cells": 38,
    "name": "Лист",
    "hex": "#5AB64C"
   },
-  "D": {
-   "cells": 6,
-   "name": "Земля",
-   "hex": "#394D47"
+  "L": {
+   "cells": 13,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".....MMMM.D...............",
-  "...GGGGGGMDD..............",
-  "..GGGGMMMMDDRRRRRRR.......",
-  ".GGGMMMMM.ODOORRRRRRR.....",
-  ".GGMMMMOOOOYOYYYYRRRRR....",
-  "MGGMMMOOOOYYYYYYYYYRRRR...",
-  "MGMMMOOOOYYOYYYYYYYYRRRR..",
-  "MMM..OOOOYYOYYYYYYYYYRRR..",
-  "MM..OOOOOYYOYYYYYYYYYRRRR.",
-  "M...OOOOOOYOOYYYYYYYYYRRR.",
-  "...OOOOOOOOOOYYYYYYYYYRRR.",
-  "...OOOOOOOOOOYYYYYYYYYYRRR",
-  "...OOOOOOOOOOOYYYYYYYYYRRR",
-  "...ROOOOOOOOOOYYYYYYYYYYRR",
-  "...ROOOOOOOOOOOYYYYYYYYYRR",
-  "...RROOOOOOOOOOOYYYYYYYYRR",
-  "...RRRROOOOOOOOOYYYYYYYYRR",
-  "....RRRRROORROOOOYYYYYYYYR",
-  "....RRRRRRORROOOOOYYYYYYYR",
-  ".....RRRRRRRRROOOOOYYYYYYR",
-  "......RRRRRRRRROOOOOYYYYYR",
-  ".......RRRRRRRRROOOOOOYYRR",
-  "........RRRRRRRROOOOOOOOR.",
-  "..........RRRRRRRROOOORR..",
-  "............RRRRRRRRRRR...",
-  "................RRRR......"
+  ".......MM.........................",
+  "...MMMMGGMMM......................",
+  ".MMGGGGGGGGGM.....E...............",
+  "MMGLLLLLGGGGGM...EE...............",
+  "MMMGGGGGLLLGGGM..E................",
+  ".MMMGGGGGGLLLGGMEEE...............",
+  "..MMMMMGGGGGLLMMEEOEEE............",
+  "...MMMMMMMMMMMMMYOOOOOEE..........",
+  "....MMMMMMMMMMMYYOOOOOOOE.........",
+  ".....EOMMMMMYYYYYCCYOOOOOE........",
+  "....EOOOOOYYYYYYYYYYYYOOOOE.......",
+  "...EOOOOOOYYYYYYYYYYYYYOOOE.......",
+  "...EOOOOCPPPYYYYYYYYYYYYOOE.......",
+  "..EOOOOCCPPPYYYYYYYYYEEEEEEE......",
+  "..EOOOPCPPPPYYYYYYEEEOOOOOOEE.....",
+  ".EROOPPPPPPPOYYYEEOOOOOOOOOOOE....",
+  ".ERROPPPPPPPOOYEOOOOOOCCCYOCOOE...",
+  ".ERRPPPPPPPOOOEOOCCCYOCYYYOYYOOE..",
+  ".ERRPPPPPPPOOEOOOCYYYOYYYYOYYYOOE.",
+  "ERRRPPPPPPOOOEOYOYYYYOYYYYOOOOOOOE",
+  "ERRRPPPPPOOOEOOYOYYYYOOOOOOCCCYOOE",
+  "ERRRPPPPOOOOEOYYOOOOOOCCCYOCYYYOOE",
+  ".ERRRRROOOOEOOOOOCCCYOCYYYOYYYYOOE",
+  ".ERRRRROOOOEOCCYOCYYYOYYYYOYYYYOOE",
+  ".ERRRRRROOOEOYYYOYYYYOYYYYOOOOOOOE",
+  "..ERRRRRRROEOYYYOYYYYOOOOOOCCCYOOE",
+  "...ERRRRRRREOOYYOOOOOOCCCYOCYYOOE.",
+  "....EERRRRREOOOOOCCCYOCYYYOYYYOOE.",
+  ".....EEEEEEEOOOYOCYYYOYYYYOYYOOE..",
+  "......EEEEEEEOOOOYYYYOYYYYOOOOOE..",
+  "........EEEEEEOOOYYYYOOOOOOOOOE...",
+  "..............EOOOOOOOOOOOOOOE....",
+  "...............EOOOOOOOOOOOEE.....",
+  "................EEOOOOOOEEE.......",
+  "..................EEEEEE.........."
  ]
 }

@@ -30,6 +30,14 @@ namespace Bloomlings.ArtGen
         public string Slot { get; set; } = string.Empty;
 
         /// <summary>
+        /// A walker's cube colour it was drawn for (absent for the others): the client's tests compare it with today's palette, so
+        /// the walkers cannot stay in an old one unseen (they did from 2026-12-22 to 2026-12-24).
+        /// </summary>
+        [JsonPropertyName("color")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Color { get; set; }
+
+        /// <summary>
         /// Who made the file: absent for the pictures this tool generates, <see cref="Owner"/> for an owner picture that
         /// <c>adopt</c> recorded. <c>build</c> never overwrites an owner picture, and <c>check</c> verifies its size,
         /// margin and hash instead of comparing it with a fresh render.
@@ -111,7 +119,7 @@ namespace Bloomlings.ArtGen
         {
             string file = System.IO.Path.Combine(folder, relative);
             (int w, int h) = Png.Size(file);
-            return new ManifestFile { Path = relative, Width = w, Height = h, Sha256 = Hash(file), Slot = slot };
+            return new ManifestFile { Path = relative, Width = w, Height = h, Sha256 = Hash(file), Slot = slot, Color = ArtSet.WalkerColor(relative.Substring(0, relative.Length - 4)) };
         }
 
         /// <summary>Writes the manifest, its files sorted by path.</summary>

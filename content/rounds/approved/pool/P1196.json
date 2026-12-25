@@ -1,0 +1,108 @@
+{
+ "code": "P1196",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Железный Дровосек",
+ "theme": "heroes-2026-12-25",
+ "family": "Герои приключений",
+ "direction": "Театр эмоций",
+ "subject": "круглый жестяной дровосек из старой книги: шапка-воронка, заклёпки, красное сердце и топор",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 1076,
+ "colours": 8,
+ "volumes": {
+  "J": {
+   "cells": 362,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "X": {
+   "cells": 294,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "W": {
+   "cells": 187,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "D": {
+   "cells": 131,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "R": {
+   "cells": 47,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 25,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 20,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "P": {
+   "cells": 10,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "...............JJJJ.................JJ...",
+  "..............JWWXXJ...............JXWJ..",
+  "..............JWWXXDJ............JJXXWWJ.",
+  ".............JJWWXXDJ.........JJJXXXXWWJ.",
+  "............JXWWWXXDDJ.......JXXXXXXXWWJ.",
+  "...........JXWWWWXXXDDJJ.....JXXXXXXXWWWJ",
+  ".........JJXWWWWWXXXXDDDJ....JXXXXXXXWWWJ",
+  "........JXXWWWWWWXXXXXDDDJ...JXXXXXXXWWWJ",
+  ".......JXXWWWWWWWXXXXXXDDDJ..JDDDDDDXWWWJ",
+  "......JXXWWWWWWWWXXXXXXDDDDJ.JDDDDDDXWWWJ",
+  "......JXWWWWWWWWWXXXXXXXDDDJ..JJJJJDXWWWJ",
+  ".......JJJJJJJJJJJJJJJJJJJJ...JYYAJJXWWJ.",
+  ".......JXXXXWWWWXXXXXXDDDDJ...JYAAJ.JWWJ.",
+  ".......JXXJJJJWWXJJJJXDDDDJ..JYYAJ...JJ..",
+  ".......JXXJWWJWWXJWWJXDDDDJ..JYYAJ.......",
+  "........JXJWJJWWXJWJJXDDDJ...JYYAJ.......",
+  "........JXJJJJXXDJJJJXDDDJ...JYYAJ.......",
+  "........JXPJJWXDDXJJPXDDDJ...JYAAJ.......",
+  "........JXPPJWWWXXJPPXDDDJ...JYAJ........",
+  ".....JJJJJXXJJJJJJJXXXDDJJJJJYYAJ........",
+  "....JWWXJJJJWWWWXXXXXXJJJJWWXJYAJ........",
+  "...JWWXXDJXWJJJJJJJJJJXDJWWWXXJAJ........",
+  "..JJWXXXDJXWDWWWDXXXDXXDJWWXXXJAJ........",
+  "..JJXXXDDJXWWWWWXXXXXXXDJXXXXJJJJ........",
+  ".JWWJDDDJXXWJJJJXJJJJXXDDJXXJWXJJ........",
+  ".JWWXJJJXDXJPPRRJRRRRJXDDDJJWWXXJJ.......",
+  ".JWXXDJXXXXJPRRRRRRRRJXDDDJWWXXXDJJ......",
+  ".JWXXDJXXXXJPRRRRRRRRJXDDDDJXXXDJDJ......",
+  "JWJJJJJXXDXJRRRRRRRRRJXDDDDJXXDDJDJ......",
+  "JJWWXJJXXXXWJRRRRRRRJXXDDDDJJJJJJJ.......",
+  "JWWXXXJXXXXWWJRRRRRJXXXDDDJYYAJ..........",
+  "JWWXXDJXXXDWWWJRRRJXXXXDDDJYYAJ..........",
+  "JXXXXDJJXXXWWWWJRJXXXXXDDDJYYAJ..........",
+  ".JXDDJ.JXXXWWWWWJXXXXXXDDDJYYAJ..........",
+  "..JJJ...JJJJJJWWXXXXJJJJJJJYAAJ..........",
+  ".........JXWXXJJJJJJWXXDJ..JJJ...........",
+  ".........JJJJJJJ..JJJJJJJ................",
+  ".........JWWWWXXJ.JWWWWXXJ...............",
+  "........JWWWWWXXXJWWWWWXXXJ..............",
+  ".......JWWWWXXXXJWWWWXXXXDDJ.............",
+  "........JXXXXXXDDJXXXXXXDDJ..............",
+  ".........JJJJJJJJ.JJJJJJJJ..............."
+ ]
+}

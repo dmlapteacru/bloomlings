@@ -2,7 +2,7 @@
  "code": "P1096",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Оранжевый дорожный каток",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Наземный транспорт",
@@ -16,75 +16,93 @@
   "25–60",
   "61+"
  ],
- "w": 32,
- "h": 27,
- "N": 628,
- "colours": 7,
+ "w": 42,
+ "h": 35,
+ "N": 975,
+ "colours": 9,
  "volumes": {
+  "X": {
+   "cells": 218,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
   "D": {
-   "cells": 203,
+   "cells": 186,
    "name": "Земля",
    "hex": "#394D47"
   },
+  "E": {
+   "cells": 134,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
   "O": {
-   "cells": 149,
+   "cells": 129,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
-  "N": {
-   "cells": 100,
-   "name": "Глубина",
-   "hex": "#085FA9"
+  "W": {
+   "cells": 92,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   },
-  "S": {
-   "cells": 79,
-   "name": "Небо",
-   "hex": "#ACF0FF"
-  },
-  "B": {
-   "cells": 61,
-   "name": "Вода",
-   "hex": "#00AAD2"
+  "Y": {
+   "cells": 86,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   },
   "C": {
-   "cells": 33,
+   "cells": 48,
    "name": "Жемчуг",
    "hex": "#FFF5C7"
   },
-  "E": {
-   "cells": 3,
-   "name": "Кора",
-   "hex": "#5E3019"
+  "S": {
+   "cells": 44,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "A": {
+   "cells": 38,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".............CCCCCCCCCCCC.......",
-  "............CCCCCCCCCCCCCC......",
-  "............CCCDDDDCCDDDCC......",
-  ".............DDDDDDODDDDD.......",
-  ".............DSSSBDODSSBD.......",
-  "............DDSSSBBODSBBD.......",
-  "............DDSSBBBODSBBD.......",
-  "............DSSSBBBODBBBD.OO....",
-  "...........DDSSBBBBODBBBDOOO....",
-  "...........DSSSBBBBODBBBOOOOO...",
-  "......OOOOOOOOOBBBBOOOOOOOOOOO..",
-  "....NNDDDONONDOOOOOOOOOOOOOOOOO.",
-  "...NNNNNNNNNNDSDDOOOOOOOOODDOOO.",
-  "..BBBBBBBBBNSSSSDOOOOOOOOOOOOOO.",
-  ".NBBBBBBBBBSSSSSSDOOOOOODDDDDOO.",
-  "NNBBBBBBBBDSSSSSSDDOOOODDDDDDDD.",
-  "NNNNNNNNNNDSSSSSSDDOOODDDDDDDDD.",
-  "DNNNNNNNNDSSSSOOOOOOODDDDDDDDDDD",
-  "DNNNNNNNNDSSSOOOOOOOOEDDDDDOODDD",
-  "DNNNNNNNNDSSSOOOOOOOOEDDDDDOOODD",
-  "DNNNNNNNNDSSSOOOOOOOOEDDDDDOOODD",
-  "DNNNNNNNNDSSSOOOOOOOODDDDDDOOODD",
-  ".DNNNNNNNDSSSSNNNNDDDDDDDDDOODDD",
-  ".DNNNNNNNNDSSSSSSDD.DDDDDDDDDDD.",
-  "..DNNNNNNNDSSSSSSD...DDDDDDDDDD.",
-  "...DDNNNNNNDSSSSDD...DDDDDDDDD..",
-  "....DDDDDDDDDDDD.......DDDDDD..."
+  ".......................EEEE...............",
+  "...................EEEEYOOAEE.............",
+  "...............EEEECCCEYOOAECEE...........",
+  "..............ECCCCCCCEOOOAECCCEE.........",
+  ".............EYYCCCCCCCEEEECCCCCCEE.......",
+  ".............EYYYYCCCCCCCCCCCCCCOOOE......",
+  "..............EEYYYYCCCCCCCOOOOOOOOE......",
+  "................EEYYYYYOOOOOOOOOEEE.......",
+  ".................EEEYYYOOOOEEEEE..........",
+  ".................EEEEEEEEEEAAAAAE.........",
+  ".................EYWSSYOOSSSSSOAE.........",
+  ".................EYWSSYOOSSSSSOAE.........",
+  ".......DDDDDD....EYWSSYOOSSSSSOAEEEE......",
+  ".....DDXXXXXXDDD.EYSSSYOOSSSSSOAEYYYEE....",
+  "....DWWWWWXXXXXXDEYSSSYOOSSSSSOAEYYYYYE...",
+  "...DWWWWWWWWXXXXXEYYSSYOOSSSSSOAEYYYYOOE..",
+  "..DXWWWWWWWWWWXXXEYYYYYOOOOOOOOAEYOOOOOE..",
+  "..DXXXWWWWWWWWWXXEYYYYYOOOOOOOODDDDDOOAE..",
+  ".DXXXXXXWWWWWWXWWWEYYYYOOOOOODDXXXXXDDDE..",
+  ".DXXXXXXXXWWWXWWDDDEEYYOOOOEEDXXXXDDDDDD..",
+  ".DXXXXXXXXXXXWWDDXXXXEEEEEEEEDXXDDDDDDDDD.",
+  "DXXXXXXXXXXXWWDXXXXXXXXXEEYYYEXXDDDXXXDDDD",
+  "DXXXXXXXXXXXWWDXXEEEEXEEYYYOOEXDDDXYYYXDDD",
+  "DXXXXXXXXXXWWDDXEYYYOEYYOOOOOEXDDXYYYOOXDD",
+  "DXXXXXXXXXXWWDXEYYOOOOEOOOOAAEXDDXYYOOOXDD",
+  ".DDDXXXXXXXWWDXEYOOOOAEOAAAEEXXDDXYOOOOXDD",
+  ".DXDDDXXXXXWWDXEYOOOOAEAEEEAADXDDXOOOOAXDD",
+  "..DXDDDDXXXWWDXEOOOOAAEEXWDAADXDDDXOAAXDDD",
+  "..DXXXDDDDXWWDXXEOOAAEXXWDAAADDDDDDXXXDDD.",
+  "...DXXXXDDDWWDXXXEEEEXXWDEEEDDDDDDDDDDDD..",
+  "....DDXXXXDDWWDXXXXXXXWWD.....DDDDDDDDD...",
+  "......DDXXXXDWWXXXXXXWWD........DDDDD.....",
+  "........DDXXXXWWWXXWWWD...................",
+  "..........DDXXWWWWWWDD....................",
+  "............DDDDDDDD......................"
  ]
 }

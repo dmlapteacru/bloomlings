@@ -1460,7 +1460,7 @@ inventory.
   card, the Wardrobe's profile tab and the player's own leaderboard row; while its picture is missing, its family's
   hero stands in. Presentation and profile cosmetics only (spec 001 FR-063 as amended): no gameplay effect.
 - **FR-038** *(the owner's clearing styles of 2026-10-06; amended the same day: the previews loop all the time and
-  each card has its button; Head Bonk added by the owner on 2026-11-04)*: The board MUST clear in one of eight styles, in both builds
+  each card has its button; Head Bonk added by the owner on 2026-11-04, Ninja and Paper Plane on 2026-12-24)*: The board MUST clear in one of ten styles, in both builds
   and in the Store's previews alike. The kit's engine-free `ClearStyles` and `ClearLook` hold the styles' timing and
   look, and each host only draws the list they give (contracts/look.md §6.12). Every style takes the same time for a
   tile (`ClearStyles.TripSeconds`). The Bloomlings leave the arch in a line, each style splitting the trip into its own
@@ -1482,6 +1482,10 @@ inventory.
     live preview, its sounds (`BonkCrack` collect, `BonkToss`, `BonkHit`, synthesized by `ToneSynth`) and its haptic. Its
     act after the rules' clear lasts `ClearStyles.HandsLinger` (1.0 s, `ClearStyles.Linger`; presentation only, the rules'
     clear and every outcome stay).
+  - **Ninja** and **Paper Plane** *(the owner's picks of 2026-12-24, `clear.ninja`, `clear.plane`)*: the Bloomling in a headband
+    kicks its tile up and cuts it in two in one leap; the Bloomling jumps its tile flat, folds a paper plane of it and throws it,
+    and the plane loops the loop. Bought like Head Bonk (3500), between it and the Parade. A third one shown that day, UFO, is a
+    draft (`ClearStyles.Drafts`) and MUST NOT be in the Store or on a level.
 
   Blossom and Munchers MUST play by level (Blossom on Levels 1–10 and odd levels, Munchers on even levels from 12)
   while the player has chosen no bought style. A chosen bought style MUST play on every level. The Store MUST show an

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Bloomlings.Core.Rounds;
 using Bloomlings.Core.Variants;
 
 namespace Bloomlings.Client.UI.Design
@@ -17,6 +18,15 @@ namespace Bloomlings.Client.UI.Design
         public const int Columns = 5;
         public const int Rows = 3;
 
+        /// <summary>
+        /// The walkers' size in the Shop's scenes, in cubes: a little over a cube, so both the walker and what it does to its cube
+        /// are seen (a level's 1.4 and more, <see cref="ClearStyles.WalkerCubes"/>, hides the act on a board of five cubes). They are
+        /// the level's own walkers, the flat leaf, flower and drop with a face, happy, each in its cube's colour, never the 3D
+        /// heroes (the owner's word of 2026-12-24: "in the Shop's animations the heroes themselves take part, but in the game not
+        /// they but their classic counterparts; show the real classics").
+        /// </summary>
+        public const float WalkerCubes = 1.15f;
+
         /// <summary>The pause after the last clear before the board is laid again.</summary>
         public const float Rest = 1.8f;
 
@@ -25,8 +35,10 @@ namespace Bloomlings.Client.UI.Design
 
         private readonly List<Trip> _trips = new List<Trip>();
 
-        public ClearPreview(ClearStyle style, bool colorful = false, int columns = Columns, int rows = Rows)
+        /// <param name="cubes">The level's cubes the scene is laid of (<see cref="Cubes"/>); null: the variants' own tiles.</param>
+        public ClearPreview(ClearStyle style, bool colorful = false, int columns = Columns, int rows = Rows, BoardCubeLook? cubes = null)
         {
+            Cubes = cubes;
             Style = style;
             Variant = VariantOf(style);
             Colorful = colorful;
@@ -47,6 +59,23 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The tiles' variant (a different one for each style, so the cards differ).</summary>
         public VariantId Variant { get; }
         public bool Colorful { get; }
+
+        /// <summary>
+        /// The level's oblique cubes the scene is laid of, smooth and in the level's own colours (the owner's word of 2026-12-24 on the
+        /// Shop's previews: "make them smooth", as on the levels), or null for the variants' tiles with their icons (the older cards).
+        /// </summary>
+        public BoardCubeLook? Cubes { get; }
+
+        /// <summary>A row's height in cells: a level's rows stand closer than its columns, so the last row's front fits the scene too.</summary>
+        public float RowPitch => Cubes?.RowShare ?? 1f;
+
+        /// <summary>The cubes' own height in cells: the rows and, under the last one, its front.</summary>
+        public float BoardHeight => (BoardRows * RowPitch) + (Cubes?.Overhang ?? 0f);
+
+        /// <summary>The round material of the cube at (column, row) in a scene of the level's cubes, else -1: the leaf's green, the petal's pink and the water's blue.</summary>
+        public int MaterialAt(int column, int row) => Cubes == null ? -1 : MaterialOf(VariantAt(column, row));
+
+        private static int MaterialOf(VariantId variant) => RoundMaterial.IndexOf(variant.Equals(VariantId.Flower) ? 'P' : variant.Equals(VariantId.Water) ? 'B' : 'G');
         public int BoardColumns { get; }
         public int BoardRows { get; }
         public int DoorColumn => BoardColumns / 2;
@@ -75,6 +104,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>A cell's center (column, row from the top).</summary>
         public static (float X, float Y) Center(int column, int row) => (column + 0.5f, row + 0.5f);
+
+        /// <summary>The middle of the cell at (column, row) in this scene (<see cref="RowPitch"/>).</summary>
+        public (float X, float Y) CenterOf(int column, int row) => (column + 0.5f, (row + 0.5f) * RowPitch);
 
         /// <summary>The time in the loop at <paramref name="now"/> (any clock).</summary>
         public float Local(float now) => Period <= 0f ? 0f : now - ((float)Math.Floor(now / Period) * Period);
@@ -116,19 +148,27 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>The scene of a card in the Shop's look (the owner's word of 2026-12-18): the colourful board of
-        /// <see cref="Columns"/> × <see cref="Rows"/> for every style, the Parade too, drawn in its box without the wall.</summary>
+        /// <see cref="Columns"/> × <see cref="Rows"/> for every style, the Parade too, drawn in its box without the wall, and since his word
+        /// of 2026-12-24 laid of the level's own smooth cubes (<see cref="BoxCubes"/>).</summary>
         public static ClearPreview Boxed(ClearStyle style)
         {
             lock(BoxedMade)
             {
                 if(!BoxedMade.TryGetValue(style,out ClearPreview? scene))
                 {
-                    scene=new ClearPreview(style,true);
+                    scene=new ClearPreview(style,true,Columns,Rows,BoxCubes);
                     BoxedMade.Add(style,scene);
                 }
                 return scene;
             }
         }
+
+        /// <summary>
+        /// The box's cubes: the level's look with its rows as far apart as lets the three of them and the last one's front fill the same
+        /// room as three square cells (within a level's own <see cref="RoundScreenLook.BoardRowShare"/> to <see cref="RoundScreenLook.BoardRowMax"/>).
+        /// </summary>
+        public static readonly BoardCubeLook BoxCubes = BoardCubeLook.Default.WithRow(Math.Max(RoundScreenLook.BoardRowShare,
+            Math.Min(RoundScreenLook.BoardRowMax, (float)Math.Floor((Rows - BoardCubeLook.Default.Overhang) / Rows * 100f) / 100f)));
 
         private static readonly Dictionary<ClearStyle, ClearPreview> BoxedMade = new Dictionary<ClearStyle, ClearPreview>();
 
@@ -181,7 +221,9 @@ namespace Bloomlings.Client.UI.Design
             {
                 list.Slot=ClearLook.SlotOf(Style);
                 list.Layer=FxLayer.Over;
-                list.Character(Box.FromCenter(DoorAt.X,BoardRows-.8f,.8f,.8f),VariantId.Leaf);
+                list.Material=Cubes==null ? -1 : MaterialOf(VariantId.Leaf);
+                list.Character(Box.FromCenter(DoorAt.X,BoardRows-(WalkerCubes*.5f),WalkerCubes,WalkerCubes),VariantId.Leaf);
+                list.Material=-1;
             }
             foreach (Trip trip in _trips)
             {
@@ -190,13 +232,18 @@ namespace Bloomlings.Client.UI.Design
 
             foreach (Trip trip in _trips)
             {
-                ClearLook.Restore(list, Style, new ClearFade(Center(trip.Column, trip.Row), VariantAt(trip.Column,trip.Row), trip.Start + trip.Arrival, SeatAt), t);
+                ClearLook.Restore(list, Style, new ClearFade(CenterOf(trip.Column, trip.Row), VariantAt(trip.Column,trip.Row), trip.Start + trip.Arrival, SeatAt, MaterialAt(trip.Column, trip.Row)), t);
             }
         }
 
-        /// <summary>The tiles near a just-opened flower sway (Blossom).</summary>
+        /// <summary>The tiles near a just-opened flower sway (Blossom); a level's cubes stand still, there and here.</summary>
         public float Sway(int column, int row, float t)
         {
+            if (Cubes != null)
+            {
+                return 0f;
+            }
+
             var fades = new List<ClearFade>();
             foreach (Trip trip in _trips)
             {
@@ -216,10 +263,15 @@ namespace Bloomlings.Client.UI.Design
             ClearStyle.Pushers => VariantId.Acorn,
             ClearStyle.Fireworks => VariantId.Water,
             ClearStyle.Bonk => VariantId.Moss,
+            ClearStyle.Ufo => VariantId.Mist,
+            ClearStyle.Ninja => VariantId.Moss,
+            ClearStyle.Plane => VariantId.Dew,
             _ => VariantId.Acorn,
         };
 
-        private ClearWalk Walk(Trip trip) => new ClearWalk(trip.Points, VariantAt(trip.Column,trip.Row), trip.Start, trip.Arrival, SeatAt);
+        private ClearWalk Walk(Trip trip) => Cubes != null
+            ? ClearWalk.Scene(trip.Points, MaterialAt(trip.Column, trip.Row), VariantAt(trip.Column, trip.Row), trip.Start, trip.Arrival, SeatAt, WalkerCubes / ClearLook.WalkerSize)
+            : new ClearWalk(trip.Points, VariantAt(trip.Column,trip.Row), trip.Start, trip.Arrival, SeatAt, Colorful ? WalkerCubes / ClearLook.WalkerSize : 1f);
 
         // Nearer tiles first; each walker leaves a line gap after the one before, and late enough that it reaches each
         // cell of its way after that cell's tile is gone (as the boards' timelines schedule them).
@@ -281,7 +333,7 @@ namespace Bloomlings.Client.UI.Design
                 var points = new List<(float X, float Y)> { DoorAt };
                 foreach ((int x, int y) in route)
                 {
-                    points.Add(Center(x, y));
+                    points.Add(CenterOf(x, y));
                 }
 
                 _trips.Add(new Trip(cell.X, cell.Y, points, go, legs.Total));

@@ -2,7 +2,7 @@
  "code": "P1119",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Зимняя шапка с двумя помпонами",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Одежда и аксессуары",
@@ -12,70 +12,95 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 25,
- "h": 24,
- "N": 506,
- "colours": 6,
+ "w": 35,
+ "h": 33,
+ "N": 845,
+ "colours": 9,
  "volumes": {
-  "C": {
-   "cells": 183,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
-  "N": {
-   "cells": 137,
-   "name": "Глубина",
-   "hex": "#085FA9"
+  "E": {
+   "cells": 161,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "R": {
-   "cells": 106,
+   "cells": 142,
    "name": "Ягода",
    "hex": "#D1283C"
   },
+  "C": {
+   "cells": 137,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
   "B": {
-   "cells": 37,
+   "cells": 119,
    "name": "Вода",
    "hex": "#00AAD2"
   },
+  "Z": {
+   "cells": 108,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "N": {
+   "cells": 93,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "P": {
+   "cells": 44,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
   "Y": {
-   "cells": 22,
+   "cells": 26,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
-  "A": {
-   "cells": 21,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
+  "S": {
+   "cells": 15,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "...RRR.............RRR...",
-  "..RRRRRR.........RRRRRRR.",
-  ".RRRRRRRR........RRRRRRR.",
-  "RRRRRRRRR.BBBBNNRRRRRRRRR",
-  "RRRRRRRRRBBBNNNNNRRRRRRRR",
-  "RRRRRRRRBNNNNNNNNNRRRRRRR",
-  ".RRRRRNNBNNNNNNNBNNRRRRR.",
-  ".RRRRNNBBNNNYNNNBBNNRRRR.",
-  "..RRNNBBNNNYYYNNNBBNNRR..",
-  "...NNNBBNNYYYYYNNNBNNN...",
-  "...NNNBBNNYYYYYNNNBBNN...",
-  "...NNNBNNNYYYYYNNNBBNN...",
-  "..NNNBBNNNNYYYNNNNBBNNN..",
-  "..NNNBBNNNNNNNNNNNBBNNN..",
-  "..NNNBNNNNNNNNNNNNNNNNN..",
-  "..NNNCCCCCCCCCCCCCCCCNNN.",
-  ".CCCCCCCCCCCCCCCCCCCCCCN.",
-  "CCCCCCCCCCCCCCCCCCCCCCCCC",
-  "ACCCCCCCCCCCCCCCCCCCCCCCA",
-  "ACCCCCCCCCCCCCCCCCCCCCCCA",
-  "ACCCCCCCCCCCCCCCCCCCCCCCA",
-  ".CCCCCAAAACCCCCCAAACCCCC.",
-  ".CCAAACCCCCCCCCCCCCCAACC.",
-  "...ACCCCCCCCCCCCCCCCCAA.."
+  "....EEE.EE.........................",
+  "..EERRRERREE..............EEE.EE...",
+  ".ERRPPRRRRRRE...........EERRRERREE.",
+  ".ERPPPPRRRRE...........ERRPPRRRRRRE",
+  "EPPPPPRRRRRRE..........ERPPPPRRRRE.",
+  "ERPPPPPRRRRRE.........EPPPPPRRRRRRE",
+  "ERRPPPRRRRRE..........ERPPPPPRRRRRE",
+  ".ERPPRRRRRERE.........ERRPPPRRRRRE.",
+  "ERRPRRRRRRERENNNNNNNNNNERPPRRRRRERE",
+  "ERRRRRRERREEBNBBBBBBBNERRPRRRRRRERE",
+  ".EERRRRERREEBNSSBBBBBNERRRRRRERREE.",
+  "..ERRERREEENNSSSBBBBBBNEERRRRERREE.",
+  "..EEE.EEENNBNSSSBYBBBBNNERRERREEE..",
+  "......NBBNSBNSSSYYYBBBNNNEENNEEE...",
+  "......NBBNSNBBBYYYYYBBBNBBNNN......",
+  "......NBBNSNBBYYYYYYZBBNBBNNN......",
+  "......NBBNSNBBYYYYYZZBBNBNNNN......",
+  "......NBNBBNBBYYYYZZZBBNBNNNN......",
+  ".....NBBNBBNBBBYYZZZBBBNBNNNNN.....",
+  ".....NBBNBBNBBBBZZZBBBBNBNNNNN.....",
+  ".....NBBNBBNBBBBBZBBBBBNBNNNNN.....",
+  "...EEEEBNBBNBBBBBBBBBBBNBNNNEEEE...",
+  "..EZCZCEEEEEEEEEEEEEEEEEEEEECZZZE..",
+  "..EZCZCCZCCCZCCCCZCCCZCCCCZCCZZZE..",
+  "..EZCZCCZCCCZCCCCZCCCZCCCCZCCZZZE..",
+  "..EZCZCCZCCCZCCCCZCCCZCCCCZCCZZZE..",
+  "..EZCZCCZCCCZCCCCZCCCZCCCCZCCZZZE..",
+  "..EZCZCCZCCCZCCCCZCCCZCCCCZCCZZE...",
+  "...EZZCCZCCCZCCCCZCCCZCCCCZCCZZE...",
+  "....EZZZZCCCZCCCCZCCCZCCCCZZZEE....",
+  ".....EEEZZZZZCCCCZCCCZZZZZZEE......",
+  "........EEEEZZZZZZZZZZEEEEE........",
+  "............EEEEEEEEEE............."
  ]
 }

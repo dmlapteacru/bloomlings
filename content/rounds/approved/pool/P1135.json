@@ -2,7 +2,7 @@
  "code": "P1135",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Пирамидка из пяти колец",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Игрушки и настольные игры",
@@ -12,84 +12,103 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "4–9",
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 27,
- "h": 31,
- "N": 556,
- "colours": 7,
+ "w": 38,
+ "h": 42,
+ "N": 1044,
+ "colours": 9,
  "volumes": {
-  "O": {
-   "cells": 114,
-   "name": "Тыква",
-   "hex": "#FC7F00"
+  "E": {
+   "cells": 288,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "C": {
+   "cells": 160,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   },
   "R": {
-   "cells": 103,
+   "cells": 148,
    "name": "Ягода",
    "hex": "#D1283C"
   },
-  "D": {
-   "cells": 91,
-   "name": "Земля",
-   "hex": "#394D47"
+  "O": {
+   "cells": 111,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "H": {
+   "cells": 97,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
   },
   "Y": {
-   "cells": 68,
+   "cells": 76,
    "name": "Солнце",
    "hex": "#EDBC29"
   },
   "G": {
-   "cells": 65,
+   "cells": 74,
    "name": "Лист",
    "hex": "#5AB64C"
   },
-  "C": {
-   "cells": 63,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "V": {
+   "cells": 53,
+   "name": "Слива",
+   "hex": "#6C489B"
   },
   "B": {
-   "cells": 52,
+   "cells": 37,
    "name": "Вода",
    "hex": "#00AAD2"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "............DDDD...........",
-  "...........DDDDDD..........",
-  "..........DDDDDDDD.........",
-  "..........DDDDDDDD.........",
-  ".........DDDDDDDDD.........",
-  "........BBBDDDDDDBB........",
-  ".......BBBBBBBBBBBBB.......",
-  ".......BBBBBBBBBBBBB.......",
-  ".......DBBBBBBBBBBBB.......",
-  "......DDDBBBBBBBBBGGD......",
-  ".....DGGGGGDDDDDGGGGGD.....",
-  ".....DGGGGGGGGGGGGGGGD.....",
-  ".....DGGGGGGGGGGGGGGGD.....",
-  ".....YYGGGGGGGGGGGGGGOO....",
-  "....DYYYYGGGGGGGGGYYYOO....",
-  "....DYYYCYYYYYYYYYYYYOO....",
-  "....DYYYYYYYYYYYYYYYYOO....",
-  "....OYYYYYYYYYYYYYYOOOOO...",
-  "...OOOYYYYYYYYYYYOOOOOOOD..",
-  "..DOOYYOOOOOOOOOOOOOOOOOD..",
-  "..DOOOYOOOOOOOOOOOOOOOOOD..",
-  "..DOOOOOOOOOOOOOOOOOOOOOD..",
-  ".DRROOOOOOOOOOOOOOOOOOORRR.",
-  ".DRRRRRROOOOOOOOOOORRRRRRR.",
-  ".DRRRRRRRRRRRRRRRRRRRRRRRR.",
-  "CCRRRRRRRRRRRRRRRRRRRRRRRCD",
-  "CCCRRRRRRRRRRRRRRRRRRRRRCCD",
-  "DCCCCRRRRRRRRRRRRRRRRRCCCCD",
-  ".CCCCCCCCCCCCCCCCCCCCCCCCC.",
-  "..DCCCCCCCCCCCCCCCCCCCCCD..",
-  "......DDDDDDDDDDDDDDD......"
+  "................EEEEEE................",
+  "..............EEHHHHVVEE..............",
+  ".............EHHHHHHHVVVE.............",
+  ".............EHCCCHHHVVVE.............",
+  ".............EHCCHHHHVVVE.............",
+  ".............EHHHHHHHVVVE.............",
+  ".............EVHHHHHVVVVE.............",
+  "............EEVVVVVVVVVVEE............",
+  "...........EBHEVVVVVVVVEBVE...........",
+  "...........EBHBEEVVVVEEBBVE...........",
+  "...........EBCHBBEEEEBBBBVE...........",
+  "..........EEBCCHBBBBBBBBVVEE..........",
+  ".........EGGEBBBBBBBBBBVVEGGE.........",
+  ".........EGYGEVVBBBBBVVVEGGGE.........",
+  ".........EGYGGEEEEEEEEEEGGGGE.........",
+  ".........EGCYGGGGGGGGGGGGGGGE.........",
+  "........EEGGCCYYGGGGGGGGGGGGEE........",
+  ".......EYYEGGGGGGGGGGGGGGGGEYOE.......",
+  ".......EYYYEEGGGGGGGGGGGGEEYYOE.......",
+  ".......EYCYYYEEEEEEEEEEEEYYYYOE.......",
+  "......EEYCCYYYYYYYYYYYYYYYYOOOEE......",
+  ".....EOEYYCCCCYYYYYYYYYYYYOOOOERE.....",
+  ".....EOOEEYYYYYYYYYYYYYOOOOOEEORE.....",
+  "....EOOYOOEEYYYYOOOOOOOOOOEEOOORRE....",
+  "....EOOYYOOOEEEEEOOOOEEEEEOOOOORRE....",
+  "...EREOOCCYYOOOOOEEEEOOOOOOOORRRERE...",
+  "...ERREOOOCCCYYOOOOOOOOOOOORRRRERRE...",
+  "..ERRRREOOOOOOOOOOOOOORRRRRRRRERRRRE..",
+  "..ERRORREEOOOOOOOOORRRRRRRRREERRRREE..",
+  ".EERROORRREEEERRRRRRRRRREEEERRRRRREEE.",
+  "ECCERRCCOORRRREEEEEEEEEERRRRRRRREEECHE",
+  "ECCERRRCCCCOOORRRRRRRRRRRRRRRREEEEECHE",
+  "ECCCEERRRRRRRRRRRRRRRRRRRRREEEEEEEHCHE",
+  "ECCCCCERRRRRRRRRRRRRRRRREEEEEEEEHHCCHE",
+  "ECCCCCCEEERRRREEEEEEEEEEEEEEEEEHCCCCHE",
+  "ECCCCCCCCCEEEEEEEEEEEEEEEEEEHHHCCCHHHE",
+  "ECCCCCCCCCCCCCCCCCCCHHHHHHHHCCCCCHHHHE",
+  ".ECCCCCCCCCCCCCCCCCCCCCCCCCCCHHHHHHHE.",
+  "..EECCCCCCCCCCCCCCCCCCCCCHHHHHHHHHEE..",
+  "....EEECCCCCCCCCCCCCCHHHHHHHHHHEEE....",
+  ".......EEEEECCCCCCHHHHHHHHEEEEE.......",
+  "............EEEEEEEEEEEEEE............"
  ]
 }

@@ -1,0 +1,107 @@
+{
+ "code": "P1214",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Вампирёнок с томатным соком",
+ "theme": "heroes-2026-12-25",
+ "family": "Волшебные существа",
+ "direction": "Уютная мистика",
+ "subject": "вампирёнок в чёрном плаще с красным подбоем и бантом пьёт томатный сок через полосатую трубочку",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 36,
+ "N": 1179,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 564,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 237,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 164,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 71,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "V": {
+   "cells": 62,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "H": {
+   "cells": 29,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "E": {
+   "cells": 28,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 15,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "G": {
+   "cells": 9,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "............JJJJJJJJJ.....................",
+  "..........JJVJJJJJJJJJJ...................",
+  ".........JVVJJJJJJJJJJJJ..................",
+  "........JVVJJJJJJJJJJJJJJ.................",
+  ".......JJJJJJJJJJJJJJJJJJJ................",
+  "......JJWWWWWWJJJJJJWWWWWWJ...............",
+  "...JJJJJWWWWWWWJJJJWWWWWWWJJJJJ.J.JJ.JJ...",
+  ".JJWWWJJWWJJJJWWJJWWWJJJJWJJHHHJJJGGJGGJ..",
+  "JJJWWJJJWJWWJJJWWWWWJWWJJJJJHHJJJJGGGGGJ..",
+  ".JJJWJJJWJWWJJJWWWWWJWWJJJJJJHJJJ.JJJJJ...",
+  ".JJJWJJWWJJJJJJWWWWWJJJJJJJJJHJJJJRRRRRJJ.",
+  ".JJJWJWWWJVJJWJWWWWWJVJJWJHHJJJJJRPPPPPRJ.",
+  "..JJJJWWWJVVJJJWWWWWJVVJJJHJHJJJRPRRPRRPRJ",
+  "..JJRJWWWWJJJJWWWWWWWJJJJHHJJRJJRPRWPWRPRJ",
+  "..JJRRJPPPWWWWWWWWWWWWJJJJJJJJJJRPPPPPPPRJ",
+  "...JJRJPPPWWWJWWWWWWWJWWWRRWWWJJRPRWPWRPRJ",
+  "...JJRRJHWWWWJJJJJJJJJWWRRWWWRRJRPRRPRRPRJ",
+  "...JJJRRJHWWWWJWRRRWJHJJJJJJRRWJJRPPPPPRJ.",
+  "....JJRREJHHWWJWRRRWJHHJJWWJRWWJJJRRRRRJJ.",
+  "....JJRREEJJJJJJJJJJJJJJJWWJWWWJSJJJJJJJ..",
+  "....JJJREJPPPPJJJJJJPPPJJWWJWWRJSSJJJJJ...",
+  ".....JJRJJPPPPPJPRRJPPPJJJWJWRRJSSSSSSJ...",
+  ".....JJJJJRRRRJRRRRJRRRJJJWJRRWJSSSSSSJ...",
+  ".....JJJJJRRRRRJRRRJRRRJJJPPRWWPPPPPPEJ...",
+  ".....JJVVJRRRRRJJRJRRRRJJJPPPWWRRRREEEJ...",
+  "....JJJVVJRRJJJWWJWJJJRJJJPPPRRRRRREEEJ...",
+  "...JJJVVVJJJWWWWWWWHJJJJJJPPPRRRRRREEEJ...",
+  "...JJVVVVJJJWWWWWWWJVVVJJJJJPRRRRRREEJ....",
+  "..JJJVVVVJJJWWWWWWJVVVVVJWWWJRRRRRREEJ....",
+  "..JJVVVVVJJJWWWWWWJVVVVJWWWWHJRRRRREEJ....",
+  ".JJJVVVVVJJJWWWWWWJVVVVJWWWWHJRRRRREEJ....",
+  ".JJJVVVVVJJJJWWWWWWJJJJJWWWHHJRRRRREEJ....",
+  ".JJJVVVVVJJJJWWWWWWHJJJJJJHJJRRRRRREEJ....",
+  "..JJJJJJJJJJJJWWWWWHHJJJJJJPPRRRRRREEJ....",
+  "...JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ.....",
+  "........JJJJJJJJJJJJJJJJJ................."
+ ]
+}

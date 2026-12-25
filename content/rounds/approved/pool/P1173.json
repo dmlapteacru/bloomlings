@@ -2,7 +2,7 @@
  "code": "P1173",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Красная панда с большими щёчками",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Лесные и горные животные",
@@ -12,63 +12,96 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 25,
- "h": 23,
- "N": 449,
- "colours": 5,
+ "w": 34,
+ "h": 34,
+ "N": 906,
+ "colours": 9,
  "volumes": {
-  "O": {
-   "cells": 157,
-   "name": "Тыква",
-   "hex": "#FC7F00"
-  },
-  "C": {
-   "cells": 107,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
-  },
   "E": {
-   "cells": 103,
+   "cells": 269,
    "name": "Кора",
    "hex": "#5E3019"
   },
+  "C": {
+   "cells": 187,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "O": {
+   "cells": 152,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
   "A": {
-   "cells": 62,
+   "cells": 124,
    "name": "Янтарь",
    "hex": "#A15B0F"
   },
-  "D": {
-   "cells": 20,
-   "name": "Земля",
-   "hex": "#394D47"
+  "Z": {
+   "cells": 72,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 51,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 32,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "P": {
+   "cells": 10,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "W": {
+   "cells": 9,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  ".................CC......",
-  "...C...........CCCCC.....",
-  "..CCCC...OOOO.CCCECCA....",
-  ".CCCCCCOOOOOOOOCEEECA....",
-  "ACCEEEOOOOOOOOOOOECCA....",
-  "ACCEEOOOOOOOOOOOOOCC.....",
-  "ACCEOOOOOOOOOOCOOOOCC....",
-  ".CCCOOOCCOOOOOOOOOOOAA...",
-  ".CCOOOOOOOOOOOCCOCCOAAA..",
-  "CCOOOOOCCOOOOODDCCCCOOOO.",
-  "CCOOCCOCDDOCCDDDCCCCCOOO.",
-  "EEOCCCOCDDCDDCDCAACCCAAA.",
-  "EEOCCAACCCCDDCCCAACOOAAAE",
-  "EEOCCAAACCDDDDCCAAAOOOOAE",
-  ".EEECCAACCCDDCCOOAAAAOOOE",
-  ".EEEEEAACCCCCAAOOOOAAAOOE",
-  ".EEEEEEEEEEEOAAAOOOOAAOOE",
-  ".EEEEEEEEEEOOOAAAOOOAAEO.",
-  "..EEEEEEEEEOOOAAAOOOAEEE.",
-  "..EEEEEEEEEOOOAAAAOOOEE..",
-  "...EEEEEEEEOOOOAEEOOEE...",
-  ".....EEEEEEEOOOEEEOOE....",
-  ".............OEEEEE......"
+  "...EEE.............EEE............",
+  "..ECCCEE.........EECCCE...........",
+  ".ECCCCCCEE......ECCCCCCE..........",
+  ".ECCCCCCCZEEEE.ECCCCCCCZE.........",
+  ".ECCAAACEEEOOOEEEECAAACZE.........",
+  ".ECCAEEEYYYOOOOOOOEEEECZE.........",
+  ".ECCAEYYYYYYOOOOOOOOEECZEEE.......",
+  ".ECCEYYYYYYYOOOOOOOOOECZEEEE......",
+  ".ECEOYCCCCYYOOOOCCCOOAEZEEEEE.....",
+  ".EEOOCCCCCYOOOOOCCCCOAAEEEEEEE....",
+  "..EOOYCCCYOOOOOOOCCCOAAEEEEEEAE...",
+  "..EOOOYJJJOOOOOOOOJJJOAEEEEEOAAE..",
+  ".EOOOOJWWJJOOOOOOJWWJJAEEEEEOOAE..",
+  ".EOOOOJWWJJOOOOOOJWWJJAAEOOOOOAE..",
+  ".EOCOOJJJJJOOOOOOJJJJJAEOOOOOOZZE.",
+  ".EOCCOAJJJOOOOOOOAJJJCCECCCCCCZZE.",
+  ".EOCCCAAAOCCCCCCOAACCCCEECCCCCCZE.",
+  ".ECCCCCAACCCCCCCCAACCCCCECCCCCOAE.",
+  "EZCCPPCACCCCJJJJZAACCCPPZEYOOOOAAE",
+  "ZZZCPPCCCCCCJWJJZZCCCZPPZZEOOOOAAE",
+  "EEECCCCCCCCCCJJZZCCCCZZEEEYOOOOAZE",
+  "...ECCCZZZJCCZZZZJCZZZE.EYYOOOZZZE",
+  "...EZZZZZZZJZJJZJZZZZZE.EYYCCCZZZE",
+  "....EZZZOOOOJPPJAZZZEE..ECCCCCZZE.",
+  ".....EEEEEOOOOAAEEEEEEEECCCCCOAAE.",
+  "....EAAAAAEEEEEEAEEEEOCCCCYOOAAAE.",
+  "...EAAAAAAAAAAAAAEEEEECCYYOOAAAAE.",
+  "...EAAAAEAAAAAAAAEEEEEECCOOAAAAE..",
+  "..EAAAAEEEAAAAAAEEEEEEECCOAAAAE...",
+  "..EAAAAEEEEEAAEEEEEEEEECCAAAAE....",
+  "..EAAAEEEEEEEEEEEEEEEEEZZAAAE.....",
+  "...EAAEEEEEEEEEEEEEEEEEZZAAE......",
+  "....EEEEEEEEEEEEEEEEEEZZEEE.......",
+  "....................EEEE.........."
  ]
 }

@@ -1,0 +1,60 @@
+"""P0946: a big red rubber boot that is a letter box."""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from vox import *
+s=Scene(yaw=26,pitch=14)
+red=Mat('ERP',share=(.22,.63,.15),line='E',gloss=.15);sole=Mat('DX',share=(.6,.4),line='D');gold=Mat('OY',share=(.35,.65),line='E')
+env=Mat('ZC',share=(.25,.75),line='E')
+# shaft and foot
+s.add(melt(.6,at(cone(1.75,2.05,2.6,.3),.8,4.6,0),at(ell(3.1,1.6,2.0),-.9,1.9,0),at(ell(1.9,1.8,1.95),.9,2.2,0)),red)
+s.add(at(torus(2.05,.42,axis='y'),.8,7.25,0),red)
+s.add(at(cyl(1.7,.15),.8,7.3,0),Mat('E',line='E'))
+s.add(melt(.25,at(box(3.2,.45,2.05,.4),-.9,.55,0),at(box(1.7,.55,2.05,.4),1.1,.55,0)),sole)
+# the slot with its flap on the front of the shaft
+s.add(at(box(1.45,.35,.3,.15),.8,5.55,1.92),Mat('E',line='E'))
+s.add(at(box(1.65,.3,.55,.2),.8,6.1,1.95,rx=25),gold)
+# letter sticking out
+s.add(at(box(1.25,1.0,.16,.08),.6,4.65,2.55,rx=-10,rz=-9),env)
+s.add(at(ball(.42),.62,4.55,2.72),Mat('R',line='E'))
+s.parts=[(at(f,0,-3.9*1,0,s=1),m,k) for f,m,k in s.parts]
+# --- the cells gone over by hand (painted with e3_p0946.py, then retouched) ---
+ART="""
+ 1 ...............EEEEEEEEEEEEEEE.......
+ 2 ............EEEPPPPPPPPPPPPPPPEEE....
+ 3 ..........EEPPPPPPPEEEEEEEPPPPPPPEE..
+ 4 .........EPPPPPEEEEEEEEEEEEEEEPPPPPE.
+ 5 .........EPPRREEEEEEEEEEEEEEEEERRPPE.
+ 6 .........ERRRRPPEEEEEEEEEEEEEPPRRRRE.
+ 7 .........ERRRRRRPPPPPPPPPPPPPREEEEEE.
+ 8 ..........EERRRRRRRRRRRRRRRRRREEEEE..
+ 9 ..........EREEERRRRRRRRRRRRRRREEEEE..
+10 ..........ERRPPEEEEEEEEEEEEEEEEREEE..
+11 ...........ERPPEYYYYYYYYYYYYOOOEEEE..
+12 ...........ERPPECCCCCCCCCYYYOOOOEEE..
+13 ...........ERPEYYYYYYYYYYYYYOOOOEEE..
+14 ...........ERPEYYYYYYYYYYYYYOOOOOEE..
+15 ...........EREOOOOOOOOOOOOOOOOOOOEE..
+16 ...........ERPEEEEEEEEEEEEEEEEEEEEE..
+17 ...........ERPPEEEEEECCCCCCCCCZEEEE..
+18 ...........ERPPECCCCCCCCCCCCCZZEEEE..
+19 ...........ERPPECZCCCCCCCCCCZCZEEEE..
+20 .......EEEEERPPECCZZCCCCCCCZCCZEEEE..
+21 .....EERRRRRPEEECCCCZCRRCRRCCCZEEEE..
+22 ...EERRRRPPPPPREECCCCRRRRRRRCCZEEEE..
+23 ..ERRRRPPPPPPPRRECCCCRRRRRRRCCCEREE..
+24 ..ERRRPPPPPPRRRRECCCCCRRRRRCCCCZEEEE.
+25 .ERRRPPPRRRRRRRRECCCCCCRRRCCCCCZEEEE.
+26 .ERRPPPRRRRRRRRRECCCCCCCRCCCCCCZEEEE.
+27 ERRRPPPPRRRRRRRRECCCCZZZZZZZZZZZEEEE.
+28 ERRRPPPPRRRRRRRREZZZZZEEEEEEEEEEREEE.
+29 ERRRPPPPRRRRRRRREEEEEERRRRRRRRRREEEE.
+30 ERDRRRRRRRRRRRRRRRRERRRRRRRRRRRREEE..
+31 .DXDRRRRRRRRRRRRRRRERRRRRRRRRRRREEE..
+32 .DXXDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..
+33 .DXXXXXXXXXXXXXXXXXXXXXXXXXDDDDDDDDD.
+34 .DXXXXXXXXXXXXXXXXXXXXXXXXXDDDDDDDDD.
+35 .DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+36 .DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+37 ..DDDDDEEDDDEEDDDEEDDDEEDDDEEDDDEEDD.
+38 ....DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..
+"""
+run('P0946',s,36,37,art=ART)

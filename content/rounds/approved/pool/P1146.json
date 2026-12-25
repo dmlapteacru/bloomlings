@@ -2,7 +2,7 @@
  "code": "P1146",
  "state": "free",
  "usedBy": null,
- "version": 1,
+ "version": 2,
  "title": "Белый почтовый скутер",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Наземный транспорт",
@@ -12,24 +12,33 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 32,
- "h": 28,
- "N": 621,
- "colours": 7,
+ "w": 42,
+ "h": 41,
+ "N": 1165,
+ "colours": 9,
  "volumes": {
   "D": {
-   "cells": 183,
+   "cells": 431,
    "name": "Земля",
    "hex": "#394D47"
   },
-  "C": {
-   "cells": 171,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "W": {
+   "cells": 250,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 120,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Y": {
+   "cells": 106,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   },
   "R": {
    "cells": 91,
@@ -37,55 +46,68 @@
    "hex": "#D1283C"
   },
   "O": {
-   "cells": 62,
+   "cells": 81,
    "name": "Тыква",
    "hex": "#FC7F00"
   },
-  "Y": {
-   "cells": 47,
-   "name": "Солнце",
-   "hex": "#EDBC29"
+  "P": {
+   "cells": 42,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   },
   "N": {
-   "cells": 43,
+   "cells": 24,
    "name": "Глубина",
    "hex": "#085FA9"
   },
-  "A": {
-   "cells": 24,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
+  "B": {
+   "cells": 20,
+   "name": "Вода",
+   "hex": "#00AAD2"
   }
  },
- "approvedAt": "2026-11-01",
+ "approvedAt": "2026-12-25",
  "rows": [
-  "..........DDD...................",
-  ".........DDDD...................",
-  "........DDDDD.......OOOOYAAOOOOO",
-  "......RRRDD........OYYYYYYAAYYYO",
-  ".....CCRRRR.......OOOOOYYYAAYYYO",
-  "....CCCORRRDDD.....OOOOOYYAAAOOO",
-  "....CCCORRDDDD....OOOOOYYYAAYYYO",
-  ".....CCORR.DD......OOOOOYYAAYYYO",
-  ".....CCRRCC.......OOOOOOYYAAYYYO",
-  "......RRRCC...NNNNNNNNOOYYAAYYYO",
-  ".....RRRCCC..NNNNNNNNNNOYYAAYYYO",
-  ".....RRRCCC..NNNNNNNNNNOOOAAYYYO",
-  "....RRRRCCC..NNNNNNNNNNOOOAAAOOO",
-  "....RRRRCCC...NNNNNCCCCDDDDDDDD.",
-  "....RRRRCCCC...DDDCCCCCCCCCDDD..",
-  "...RRRRRCCCC...DDCCCCCCCCCCCRR..",
-  ".RRRRRRRRCCC...DDCCCCCCCCCCCCRR.",
-  ".RRRRRRRRCCCC.DDDCCCCCCCCCCCCRR.",
-  "RRRRRRRRRRCCCDDDDCCCCCCCCCCCCCR.",
-  ".RRDDDDRRRCCCDDDDCCCCCDDDDDDCCRR",
-  ".DDDDDDDRRCCCCCCCCCCCDDDDDDDDCCR",
-  "DDDDCDDDDRRCCCCCCCCCDDDDDDDDDDCR",
-  "DDDCCDDCDDRCCCCCCCCDDDDDDDCDDD..",
-  "DDDCCDDCDDRRCCCCCCCDDDDDDDCDD...",
-  "DDDDCCCDDD...C......DDDCCCDDD...",
-  ".DDDDDDDDD..........DDDDDDDDD...",
-  "..DDDDDDD............DDDDDDD....",
-  "...DDDDD..............DDDDD....."
+  "................................DDDDDDD...",
+  "............................DDDDYYYYYYYDD.",
+  ".........................DDDYYYYYYYYYYYYYD",
+  "........DDDD............DOOYYYYYYYYYYOOOOD",
+  ".......DXXXDDD..........DOOOOYYYOOOOOYYYYD",
+  ".......DDDXXXXDDD.......DOOOOOOOYYYYYYYYYD",
+  "........DDDDDDDDDD......DOOOOYYYYYYWWWWDYD",
+  ".........DDPPPPDDDD.....DOOOOYDWWWWWWWDWYD",
+  "........DDDDPPPRDXDD....DOOOOYWDWWWWWDWWYD",
+  ".......DYYYYDPRRRDXXD...DOOOOYWWDWWWDWWWYD",
+  ".......DWWYYDPRRRDDDDD..DOOOOYWWWDWDWWWWYD",
+  ".......DWWYYDRRRRD.DDD..DOOOOYWWWWDWWWWWYD",
+  ".......DYYYODRRRRD......DOOOOYWWWWWXXXXXYD",
+  ".......DOOOODRRRD.......DOOOOYXXXXXYYYYYYD",
+  "........DDDDRRDDDD......DOOOOYYYYYYYYYYYYD",
+  ".........DPPDDRRDWD.....DOOOOYYYYYYYYOOOOD",
+  ".........DPPRRRRDWD...DDDDDOOYYYOOOOODDDD.",
+  ".........DPPRRRRDWD..DBBBBBDDOOODDDDD.....",
+  "........DPPPRRRRDWD.DBBWWBBBBDDDND........",
+  "........DPPRRRRRDWD.DBBBBBBBBBNNND........",
+  "........DPPRRRRDWWD.DNNNNNNNNNNND.........",
+  "........DPPRRRRDWWD..DNNNNNNNNNDDDDDDD....",
+  "......DDDPPRRRRDWD....DDDDDDDDDWWWWWWWDD..",
+  "....DDWWDPPRRRRDWD....DWWWWWWWWWWWWWWWWWD.",
+  "..DDWWWWDPPRRRRDWD...DWWWWWWWWWWWWWWWWRRD.",
+  ".DWWWWWWDPPRRRRDWD...DWWWWWWWWWWWWWWWWWRRD",
+  ".DWWWWXXDPPRRRDWWD...DWWWWWWWWWWWWWWWWWRRD",
+  "DWWWXXXDPPPRRRDWWD...DWWWWWWWWDDWWWWWWXRRD",
+  "DWWXXXXDPPRRRRDWD....DWWWWWWDDDDDDWWXXXXD.",
+  "DWXXDDDDPPRRRRDWD...DWWWWWWDDDWWWDDXXXXXD.",
+  "DXXXDWWWDPRRRRDWD..DWWWWXXXDDWWWWXDXXXXD..",
+  "DXXDWWWWXDDRRDWWDDDWWWWXXXDDWWDDWXDDXXD...",
+  ".DDDWWDDWXDDDDWDWWWXXXXXXXDDWWDDWXDDDDD...",
+  ".DXDWWDDWXDDDDDXXXXXXXXXXDDDWWWWXXDDDDD...",
+  ".DXDWWWWXXDDDDXXXXXXXXXDDDXDDWXXXDDDDD....",
+  ".DXXDWXXXDDDDDXXXXXDDDD..DXXDDDDDDDDDD....",
+  ".DDXXDDDDDDDDDDDDDD.......DXXDDDDDDDD.....",
+  "..DDXXDDDDDDD.............DDXXDDDDDDD.....",
+  "...DDDDDDDDD...............DDDDDDDDD......",
+  "....DDDDDDD..................DDDDD........",
+  ".....DDDDD................................"
  ]
 }

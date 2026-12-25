@@ -1,0 +1,56 @@
+"""P1170: an open pea pod, a chubby boat, three big peas with faces in it, a violet flower at its left end."""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from vox import *
+s=Scene(yaw=0,pitch=18)
+pod=Mat('MGL',share=(.30,.56,.14),line='M');ins=Mat('M',line='M');pea=Mat('GLC',share=(.26,.62,.12),line='M')
+eye=Mat('J',line='J',small=True);pet=Mat('VH',share=(.35,.65),line='V');mid=Mat('Y',line='V',small=True)
+bend=lambda x:.075*x*x                                                                             # the boat's ends rise
+def hull(P): Q=P.copy();Q[:,1]-=bend(P[:,0]);w=np.clip(1-(np.abs(P[:,0])/5.0)**2.6,.02,1)**.5;return (np.hypot(Q[:,1],Q[:,2]*.95)-1.9*w)*.6
+def room(P): Q=P.copy();Q[:,1]-=bend(P[:,0])+.25;w=np.clip(1-(np.abs(P[:,0])/4.7)**2.6,.02,1)**.5;return (np.hypot(Q[:,1],Q[:,2]*.95)-1.72*w)*.6
+def above(P): return .15-(P[:,1]-bend(P[:,0])+.45*(P[:,2]-1.2)-.1)
+s.add(cut(both(hull,lambda P:np.abs(P[:,0])-4.85),both(room,lambda P:-(P[:,1]-bend(P[:,0])+.55*P[:,2]-.35))),pod)
+for x,y,r in((-2.55,.95,1.32),(0,.55,1.42),(2.55,.95,1.32)):
+    s.add(at(ball(r),x,y,.55),pea)
+    for sx in(-1,1): s.add(at(ell(.17,.26,.12),x+sx*.45,y+.35,.55+r*.93),eye)
+F=dict(x=-4.6,y=2.6,z=.3,rx=-8,ry=-14)
+for a in range(0,360,72):
+    b=math.radians(a+90);s.add(at(at(ell(.62,.72,.24),.78*math.cos(b),.78*math.sin(b),0,rz=a),**F),pet)
+s.add(at(at(ball(.42),0,0,.2),**F),mid)
+# --- painted in cells over the model, then gone over by hand ---
+ART="""
+ 0 ....VVVV..................................
+ 1 ...VHHHHV.................................
+ 2 .VVVHHHHVVV...............................
+ 3 VHHHVHHVHHHV..............................
+ 4 VHHHVYYVHHHV..............................
+ 5 VHHHYYYYHHHV..............................
+ 6 .VVVYYYYVVV.............................D.
+ 7 ..VHVYYVHV.DDDDD...............DDDD....DGD
+ 8 .VHHHVVHHHVLLLLLD............DDLLLLDD.DGGD
+ 9 .VHHHVVHHHVCCLLLLD..DDDDDD..DLCCLLLLGDDGGD
+10 .VHHVD.VHHVCCLLLLGDDLLLLLLD.DCCCLLLLGDDGGD
+11 .DVVMMDDLCJLLLCJGGDLCCLLLLLDLCCJLLLCJGDGGD
+12 DLLDMMMDLJJLLLJJGDLCCCLLLLLGDLJJLLLJJGDGGD
+13 DDGLDMMDLJJLLLJJGLLCCJLLLCJGGDJJLLLJJGDGGD
+14 DDGGDMMDLLLLLLLLDLLLJJLLLJJGGDLLLLLGGGDGGD
+15 .DGGLDMDLLLJLLJGDLLLJJLLLJJGGDLJLLJGGGDGGD
+16 .DGGGLDMDLLLJJGGDLLLLLLLLLGGGDLLJJGGGDGGGD
+17 .DGGGGLDDDGGGGGGDLLLLJLLJGGGGDGGGGGGDGGGGD
+18 ..DGGGGLLDDGGGGGDDLLLLJJGGGGDDDGGGGDGGGGGD
+19 ..DGGGGGGLDDDDDDMMDGGGGGGGGDMMMDDDDLGGGGD.
+20 ...DGGGGGGLLLDDDMMMDGGGGGGDMMMDDDLLGGGGGD.
+21 ...DGGGGGGGGGLLLDDDDDDDDDDDDDDLLLGGGGGGD..
+22 ....DGLLGGGGGGGGLLLLDDDDDDLLLLGGGMMMMMMD..
+23 .....DLLLGGGGGGGGGGGLLLLLLGGGGGGMMMMMMD...
+24 .....DGLLLGGGGGGGGGGGGGGGGGGGGGMMMMMMD....
+25 ......DGLLLGGGGGGGGGGGGGGGGGGGMMMMMMD.....
+26 .......DGLLLLGGGGGGGGGGGGGGGMMMMMMMD......
+27 ........DGMLLLGGGGGGGGGGGGMMMMMMMMD.......
+28 .........DGGLLMMMMGGGGMMMMMMMMMMMD........
+29 ..........DDMMMMMMMMMMMMMMMMMMMMD.........
+30 ............DDMMMMMMMMMMMMMMMMDD..........
+31 ..............DDMMMMMMMMMMMMDD............
+32 ................DDDDMMMMDDDD..............
+33 ....................DDDD..................
+"""
+run('P1170',s,38,38,art=ART)

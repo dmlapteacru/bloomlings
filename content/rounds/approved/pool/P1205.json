@@ -1,0 +1,112 @@
+{
+ "code": "P1205",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Барон Мюнхгаузен на ядре",
+ "theme": "heroes-2026-12-25",
+ "family": "Герои приключений",
+ "direction": "Невесомый мир",
+ "subject": "барон в чёрной треуголке, белом парике и красном кафтане летит верхом на пушечном ядре, сзади дым",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 41,
+ "N": 1067,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 410,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "D": {
+   "cells": 154,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "W": {
+   "cells": 134,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 116,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Z": {
+   "cells": 81,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "X": {
+   "cells": 64,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "A": {
+   "cells": 50,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 41,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "P": {
+   "cells": 17,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  ".................JJJJJJJJJ...............",
+  "........J.......JDDDDDDDDDJ......JJJ.....",
+  ".......JYJ.....JXXXDDDDDDDJJ...JJYYYJ....",
+  ".......JJYJJ..JDDXXDDDDDDDJJJ.JYYJJJJ....",
+  ".......JJJYYJJJDDDDDDDDDDDJJJJYJJJJJ.....",
+  "........JJJJYYYJJJJJJJJJJJJJYYJJJJJJ.....",
+  "........JJJJJJJYYYYYYYYYYYYYJJJJJJJJ.....",
+  ".........JJJJJJJJJJJJJJJJJJJJJJJJJJ......",
+  ".........JJJJJJJJJJJJJJJJJJJJJJJJJ.......",
+  "..........JWWWJWWXJZZZZZZZZZZZZJ.........",
+  "..........JWWWWJWXJZWJJZZZWJJZZJ.........",
+  "...........JJJJWWXJZJJJZZZJJJZZJ.........",
+  ".........JJJWWWJJJJZJJJZZZJJJZZZJ........",
+  "........JRRJWWWWWXJJAZZZZPPZZZAJJ...JJJ..",
+  ".......JWRRJWWWWXXJZAZZZZPPZZZAJJ..JZZZJ.",
+  "......JWWWWJJWWXXJZZJAAAAAAAAAAJJJJJZZZZJ",
+  ".....JWWWWJ.JJJJJJZZZZAAAZZAAAZJRRRJZZZZJ",
+  ".....JWWWJ..JPPPRJJZZZZZPPPPZZJRRRRRJZZJ.",
+  "......JJJ..JPPRRRRRJJJJJJJJJJJRRRRRRRJJ..",
+  "..........JPPRRRRJRRRWWWWRRRRRRRRRRJJ....",
+  "..........JPRRRRJRRRRWWWWRRRRRRRJJJ......",
+  "..........JPRRRRJRRRRRYWRRRJJJJJ.........",
+  "..........JRRRRRJJRRRRYRRRRRJJ...........",
+  "........JJJJRRRRRJJJRRYRRRRRJDJ..........",
+  ".......JRRRRJRRRRJZZJJJJJJJJJDDJ.........",
+  ".......JRRRRRJRRRJZZZJWWWWWWJJDJ.........",
+  "........JRRRRRJJJJJZJJWWWWWWWWJDJ........",
+  ".........JJJJJJDDXXJJJWWWWWWWWJDJ........",
+  "...........JDDDXXXXXXDJJXXWWWWJDDJ.......",
+  "...........JDDXXXWWXXDDDJYYYYYJDDJ.......",
+  "...........JDDXXWWXXXDDDJYYYYYJDDJ.......",
+  ".JJJJJ.JJJJJDDXXXXXXDDDDJAAAAAJDDJ.......",
+  "JWWWWWJWWWWJDDXXXXXXDDDDJAAAAAJDDJ.......",
+  "JWWWWJWWWWWWJDDXXXDDDDDDJAAAAAJJJ........",
+  "JWWWJWWWWWWWJDDDDDDDDDDDJAAAAAAAJ........",
+  "JWWWJWWWWWWWJDDDDDDDDDDDJAAAAAAAAJ.......",
+  "JWWXJWWWWWWXXJDDDDDDDDDDJJJJJJJJJJ.......",
+  ".JJXJWWWWWXXXJJDDDDDDDDDDDDDDJJ..........",
+  "..JJJJWWWXXXXJ.JDDDDDDDDDDDDJJ...........",
+  "......JXXXXXJ...JJDDDDDDDDJJJ............",
+  ".......JJJJJ......JJJJJJJJJ.............."
+ ]
+}

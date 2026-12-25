@@ -1,0 +1,109 @@
+{
+ "code": "P1187",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Чеширский кот",
+ "theme": "heroes-2026-12-25",
+ "family": "Герои приключений",
+ "direction": "Театр эмоций",
+ "subject": "полосатый золотисто-коричневый кот из старой книги лежит на зелёной ветке и улыбается во всю морду",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 38,
+ "N": 1139,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 353,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 306,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 143,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "M": {
+   "cells": 115,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "W": {
+   "cells": 80,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "G": {
+   "cells": 62,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 30,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "C": {
+   "cells": 26,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "L": {
+   "cells": 24,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  }
+ },
+ "approvedAt": "2026-12-25",
+ "rows": [
+  "...EEE.............EEE....................",
+  "..EYYYE...........EYYYE...................",
+  "..EYYYYE..EEEEE..EYYYYE...................",
+  "..EYAYYYEEYYEYYEEYYYAYE...................",
+  "..EYAAYYEEYEEEYEEYYAAYE...................",
+  ".EYYAAYYYEYEEEYEYYYAAYYE..................",
+  ".EYYYYYYYYYYEYYYYYYYYYAE..EEEEE...........",
+  ".EYYYEEEEEYYYYYEEEEEYYAEEEYYEEYEE.........",
+  ".EYYEWWWWWEYYYEWWWWWEYAEEYYYEEYYEE........",
+  "EYYAWWJJJWWAYAWWJJJWWAYAEYYYYEEYYYEE......",
+  "EEEAWJWJJJWAYAWJWJJJWAEEEAYYYEEYYYEAE.....",
+  "EYYAWJJJJJWAYAWJJJJJWAYAEAYYYEEYYYEAE.....",
+  "EYYAWWJJJWWAYAWWJJJWWAYAEAYYYYEEYYYEAE....",
+  "EEEYAWWWWWAEEEAWWWWWAAEEEAYYYYEEYYYEAE....",
+  "EYYYYAAAAAYYEYYAAAAAYYYAEAYYYYEEYYYEAE....",
+  "EYEEYYYYYYYYYYYYYYYYEEYAEAYYYYEEYYYEAE....",
+  "EYEWEEYYYYYYYYYYYYEEWEYAEAYYYYEEYYYEAE....",
+  ".EEWWWEEYYYYYYYYEEWWWEAEAYYYYEEYYYEAAE....",
+  ".EYEWWAWEEEEEEEEWAWWEAAEYYYYYEEYYYEAAE....",
+  "..EYEWAWWAWWAWWAWAWEAEEYYYYYEEYYYEEYAE....",
+  "...EYEAWWAWWAWWAWAEAEEYYYYYYEYYYYEYYAE....",
+  "....EYEEEAWWAWWEEEAAEYYYYYYYYYYAAEYYAE....",
+  ".....EYYEEEEEEEEAAAEAYYYYYYYAAAAEEEEEEEMM.",
+  ".MMMMEEAAAAAAAAAAEEEAAAAAAAAAAAAEEYYYAEGGM",
+  ".MLLGEEEEEEEEEEEEEEEGEEEEEEEEEEEEEYYYAEGGM",
+  "MLLGLECCCCCEMECCCCCEGLLLLLLLGGGGGEYYYAEGGM",
+  "MLGMGECCCCCEMECCCCCEGGGGMMMGGGGGGEEEEEEGMM",
+  "MLGMGECECECEMECECECEMMMMMMMMMMMMMEYYYAEMM.",
+  "MLLGLEEEEEEMMMEEEEEMMMMMMMMMMMMMMEYYYAE...",
+  ".MGGGMMMMMMMMMMMMMMMMMMMMMMM.....EYYYAE...",
+  "..MMM.......MGGLLGMMM....EEE.....EEEEEE...",
+  "...........MGGLLGMGGM...EYYYE....EEEEE....",
+  "..........MGGLLMMGGM....EYYAE...EYYYAE....",
+  "..........MGLGMMGGM.....EEEEE..EEYYAAE....",
+  ".........MGGMMGGGM......EEEEEEEEYYYAE.....",
+  ".........MGMMGGGM........EYYYYEEYYAAE.....",
+  "........MGMGGMMM..........EAAAEEAAEE......",
+  ".........MMMM..............EEEEEEE........"
+ ]
+}

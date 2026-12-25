@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using Bloomlings.Client.Meta.Profile;
 using Bloomlings.Client.Services.Save;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
@@ -113,6 +114,8 @@ namespace Bloomlings.Playtest.Preview
                 Run(1f);
                 Shot("01-win");
                 expect(autoShot && s.Won && s.Payout != null && app.Meta.CurrentLevel == 2, "the level is won and paid; the next level is current");
+                expect(RoundAchievements.Filled(app.Meta.Save) == 1 && ValueOf(app, "picture_explorer") == 1 && ValueOf(app, "natural_talent") == 0
+                    && app.Meta.NewAchievements.Select(a => a.Def.Id).SequenceEqual(new[] { "first_bloom" }), "the win told the achievements; Level 1 is no mastery yet");
 
                 // ---- The introduction cards (FR-045) ----
                 foreach ((int n, RoundIntroKind kind, string mechanic) in new[]
@@ -179,6 +182,17 @@ namespace Bloomlings.Playtest.Preview
                 {
                     app.Meta.MarkDemoSeen(GuideTour.BoosterId(kind));
                 }
+
+                // ---- The achievements: the levels jumped over are past wins, a win on the level's screen records its own ----
+                Frame(1f / 30f);
+                expect(RoundAchievements.Filled(app.Meta.Save) == 11 && ValueOf(app, "picture_explorer") == 11 && ValueOf(app, "tough_bloom") == 2 && ValueOf(app, "natural_talent") == 0,
+                    "a jump to Level 12 fills in levels 2 to 11, never how they were won");
+                s = Open(12);
+                s.SkipGuide();
+                s.CloseIntro();
+                PlayUntil(s, proofs[12], Run, () => s.Won);
+                expect(s.Payout != null && app.Meta.CurrentLevel == 13 && ValueOf(app, "natural_talent") == 1 && ValueOf(app, "breathing_room") == (s.Play.PeakPlaces <= RoundAchievements.CalmPlaces ? 1 : 0)
+                    && RoundAchievements.Filled(app.Meta.Save) == 12, $"Level 12 won with no booster and {s.Play.PeakPlaces} places at most is recorded with its win");
 
                 // The greedy player (each frame, the first tap the rules allow) jams on the first level found so, at x2.
                 int jamLevel = 0;
@@ -433,6 +447,8 @@ namespace Bloomlings.Playtest.Preview
                 play.Advance(1.0 / 30.0, 2);
             }
         }
+
+        private static long ValueOf(DesignApp app, string achievement) => Achievements.Of(app.Meta.Save).First(a => a.Def.Id == achievement).Value;
 
         /// <summary>
         /// Plays the level's saved solution through the screen as a patient player (each tap once the work settled), checking

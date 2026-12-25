@@ -1,28 +1,43 @@
 {
-  "version": "economy-1-670463a686d8a45f",
+  "version": "economy-1-ccf6aa22ba9ad5c5",
   "maxLevel": 2500,
   "cosmetics": {
-    "frame.wood_ring": {
+    "frame.orange": {
       "price": 0,
       "free": true,
       "minLevel": 1
     },
-    "frame.leaf_ring": {
+    "frame.pink": {
       "price": 0,
       "free": true,
       "minLevel": 1
     },
-    "frame.flower_wreath": {
+    "frame.blue": {
       "price": 0,
       "free": true,
       "minLevel": 1
     },
-    "frame.stone_ring": {
+    "frame.green": {
       "price": 0,
       "free": true,
       "minLevel": 1
     },
-    "frame.golden_ribbon": {
+    "frame.royal_hearts": {
+      "price": 0,
+      "free": true,
+      "minLevel": 1
+    },
+    "frame.egg_trail": {
+      "price": 0,
+      "free": true,
+      "minLevel": 1
+    },
+    "frame.earth_day": {
+      "price": 0,
+      "free": true,
+      "minLevel": 1
+    },
+    "frame.march_8": {
       "price": 0,
       "free": true,
       "minLevel": 1
@@ -183,6 +198,16 @@
       "minLevel": 40
     },
     "clear.bonk": {
+      "price": 3500,
+      "free": false,
+      "minLevel": 40
+    },
+    "clear.ninja": {
+      "price": 3500,
+      "free": false,
+      "minLevel": 40
+    },
+    "clear.plane": {
       "price": 3500,
       "free": false,
       "minLevel": 40

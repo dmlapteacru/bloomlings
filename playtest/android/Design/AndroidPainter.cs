@@ -1887,12 +1887,12 @@ namespace Bloomlings.Playtest.Droid
                         || name == SprigGardenScreen.DigSheet || name == SprigGardenScreen.Gems || name == SprigGardenScreen.PassageSheet || name == BloomNectarScreen.PassageSheet || name == BloomNectarScreen.PassageSign || name == SprigGardenScreen.ShovelPicture || name == SprigGardenScreen.Tile
                         || name == DropletDropScreen.PassageSheet || name == DropletDropScreen.PassageLeaf || name.StartsWith("shop/boost-", StringComparison.Ordinal)
                         || name.StartsWith(DecorPrefix + OwnerPictures.SlingshotPassagePrefix, StringComparison.Ordinal) || name == SlingshotPhysicsScreen.PassageChest || ChestOpeningView.Shrinks(name)
-                        || name == BubbleIdles.Sheet)
+                        || name == BubbleIdles.Sheet || MemoryLane.Shrinks(name))
                     {
                         // The owner's icons are drawn far below their size (a 512 px icon on a 60 px tile), and so are
                         // the avatars in the edit card's grid, the jar's labels and lids on Slingshot+'s volumes and
-                        // Sprig's Garden's trowel, clods and crumbs, turning as they fly (its passage's edges never: they are drawn a little larger than they are), what floats in Bloom's Nectar's passage, Droplet Drop's beads and big leaf, the pieces of Slingshot+'s target and the chest on it, the parts of Home's bubbles in their idle acts, the boosters' icons on the bars and in
-                        // flight, and the last chests, small on their bars, with the coins and the little things flying out of them: mipmaps keep them smooth.
+                        // Sprig's Garden's trowel, clods and crumbs, turning as they fly (its passage's edges never: they are drawn a little larger than they are), what floats in Bloom's Nectar's passage, Droplet Drop's beads and big leaf, the pieces of Slingshot+'s target and the chest on it, the parts of Home's bubbles in their idle acts, an event's final picture flying into the avatar, its little photos and its stamp, the boosters' icons on the bars and in
+                        // flight, and the last chests, small on their bars, with the coins and the little things flying out of them: mipmaps keep them smooth. (Never the level's walkers: CharacterArt.WalkerSize2D.)
                         bitmap.HasMipMap = true;
                     }
                 }
