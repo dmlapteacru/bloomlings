@@ -1,0 +1,498 @@
+{
+ "level": 264,
+ "cls": "Normal",
+ "intro": null,
+ "gen": "2026-12-24",
+ "picture": "P0960",
+ "candidate": "P0960-Nlinks+shutters-g1224-3",
+ "recipe": "links+shutters",
+ "N": 938,
+ "W": 938,
+ "colours": 9,
+ "P": 26,
+ "columns": 4,
+ "linked": 6,
+ "hidden": 0,
+ "random": {
+  "runs": 100,
+  "wins": 62,
+  "share": 0.62,
+  "wilson95": [
+   0.522,
+   0.709
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 20
+   },
+   {
+    "type": "tap",
+    "pod": 19
+   },
+   {
+    "type": "tap",
+    "pod": 24
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 14
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 18
+   },
+   {
+    "type": "tap",
+    "pod": 22
+   },
+   {
+    "type": "tap",
+    "pod": 21
+   },
+   {
+    "type": "tap",
+    "pod": 15
+   },
+   {
+    "type": "tap",
+    "pod": 25
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 23
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   }
+  ],
+  "forks": 0,
+  "singleSafe": 0,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 180.8
+  }
+ },
+ "fairness": {
+  "fair": true,
+  "checked": 0
+ },
+ "strategies": {
+  "left-to-right|left": true,
+  "left-to-right|right": true,
+  "right-to-left|left": false,
+  "right-to-left|right": false,
+  "top-down|left": false,
+  "top-down|right": false,
+  "bottom-up|left": true,
+  "bottom-up|right": true,
+  "diagonal|left": true,
+  "diagonal|right": true,
+  "small-first|left": false,
+  "small-first|right": false,
+  "most-now|left": true,
+  "most-now|right": true,
+  "fast-release|left": true,
+  "fast-release|right": true
+ },
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 3.44,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 2
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 3.32,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 2.5,
+    "minFree": 0,
+    "fullShare": 0.05,
+    "maxWaiting": 4
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 2.03,
+    "minFree": 0,
+    "fullShare": 0.11,
+    "maxWaiting": 4
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.03,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 1
+   }
+  ],
+  "launchesAfter80": 3,
+  "lastLaunchAtW": 95,
+  "seconds": 568.9
+ },
+ "dosePos": 1,
+ "checks": {
+  "forced": 0.29,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.1,
+   "tight": 0.95
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 190,
+   "share": 0.95,
+   "wilson95": [
+    0.91,
+    0.973
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 3,
+   "traps": 3,
+   "top": 2
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "K",
+     "count": 25,
+     "cells": 36,
+     "atW": 0.638,
+     "command": 16,
+     "front": 18
+    }
+   ],
+   "lastOpenAtW": 0.638,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 264,
+  "title": "Призма, выпускающая лепестки",
+  "subject": "P0960",
+  "w": 45,
+  "h": 41,
+  "rowsBottomFirst": [
+   "######################.######################",
+   "#...........................................#",
+   "#.........AAAAAAAAAAAAAAAAAAAA..............#",
+   "#........ACAAAAAAAAAAAAAAAAAAAA.............#",
+   "#......AACCYYYYYYYYYYYYYYYYAAAA.............#",
+   "#.....ACCCCYYYYYYYYYYYYYYYYAAAA.............#",
+   "#.....ACCCCYYYYYYYYYYYYYYYYAAAA.............#",
+   "#.....ACCCCCCCCCCCCCCCCCCCCCCCA.............#",
+   "#.....ACCCCCCCCCCCCCCCCCCCCCCCA.............#",
+   "#.....NNNNNNNNNNNNNNNNNNNNNNNNNNN...........#",
+   "#....NSSWNNNNNNNNNNNNNNNNNNNNNNNNN....PPP...#",
+   "#...NSSSSWNNNNNNNNNNNNNNNNNNNNNNN...PPKKKP..#",
+   "#..NSSSSSWSSBBBBBBBBBBBBBBBBBBNNN..PPKKKKKP.#",
+   "#..NWSSSSSWSSBBBBBBBBBBBSSBBBNNN..PPKKKKKP..#",
+   "#..NWSSSSSWSSBBBBBBBBBBSSSBBNNNN.PPKKWKKKKP.#",
+   "#...NWSSSSSWSSBBBBBBBBBSSBBBNNN..PPKWWKKKKP.#",
+   "#...NWSSSSSWSSBBBBBBBBSSSBBNNNN.PPKWWKKKKP..#",
+   "#.YY.NWSSSSSWSSBBBBBBBSSBBBNNN..PPKKKKPPP...#",
+   "#.WWYYNWSSSSWSSBBBBBBBBBBBNNNN.PPPPPPP......#",
+   "#.WWWWYYSSSSSWSSBBBBBBBBBPPPN..PPP..........#",
+   "#.YYWWWWYYWSSSWSBBBPPPPPPPPPN...............#",
+   "#...YYWWWWWSYYYYYPPPPPPPPWWN........PPPP....#",
+   "#.....YYWWWWWWWWWWWWWWWWWWN......PPPKKKKPP..#",
+   "#.......YYWSYYYYYKKKKKKKKWN....PPPKKKKKKKKP.#",
+   "#........NWSSSSSWSSKKKKKKN....PPPKKKKKKKKP..#",
+   "#........NWSSSSSWSSBBBBNNN....PPPKKWWKKKP...#",
+   "#.........NWSSSSSWSSBBNNN..PP...PPKKWWKKKP..#",
+   "#.........NWSSSSSWSSBNNNN..PPP...PPPKKKKKP..#",
+   "#..........NWSSSSSWSSNNN...PPPPP....PPPPP...#",
+   "#..........NWSSSSSWSNNNN...PPKKPP...........#",
+   "#...........NWSSSSSWNNN...PPKKKKPP..........#",
+   "#............NWSSSSWNNN...PPKKKKKP..........#",
+   "#............NWSSSSSWN....PKKWKKKPP.........#",
+   "#.............NWSSSSN.....PKKWWKKKP.........#",
+   "#.............NWSSSN.......PKWWKKKP.........#",
+   "#..............NWSN........PKKWKKKKP........#",
+   "#..............NWN..........PKKKKKKP........#",
+   "#...............N............PKKPPKP........#",
+   "#.............................PP..P.........#",
+   "#...........................................#",
+   "#############################################"
+  ],
+  "entries": [
+   22
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "P",
+    "count": 43
+   },
+   {
+    "color": "P",
+    "count": 43
+   },
+   {
+    "color": "P",
+    "count": 42,
+    "group": "B"
+   },
+   {
+    "color": "N",
+    "count": 52
+   },
+   {
+    "color": "N",
+    "count": 52
+   },
+   {
+    "color": "N",
+    "count": 52,
+    "group": "A"
+   },
+   {
+    "color": "K",
+    "count": 41
+   },
+   {
+    "color": "K",
+    "count": 41
+   },
+   {
+    "color": "K",
+    "count": 40,
+    "group": "B"
+   },
+   {
+    "color": "W",
+    "count": 31
+   },
+   {
+    "color": "W",
+    "count": 31
+   },
+   {
+    "color": "W",
+    "count": 30
+   },
+   {
+    "color": "S",
+    "count": 48
+   },
+   {
+    "color": "S",
+    "count": 47
+   },
+   {
+    "color": "S",
+    "count": 47,
+    "group": "C"
+   },
+   {
+    "color": "B",
+    "count": 36
+   },
+   {
+    "color": "B",
+    "count": 35,
+    "group": "C"
+   },
+   {
+    "color": "B",
+    "count": 35,
+    "group": "A"
+   },
+   {
+    "color": "Y",
+    "count": 25
+   },
+   {
+    "color": "Y",
+    "count": 25
+   },
+   {
+    "color": "Y",
+    "count": 24
+   },
+   {
+    "color": "A",
+    "count": 21
+   },
+   {
+    "color": "A",
+    "count": 20
+   },
+   {
+    "color": "A",
+    "count": 20
+   },
+   {
+    "color": "C",
+    "count": 29
+   },
+   {
+    "color": "C",
+    "count": 28
+   }
+  ],
+  "tray": [
+   [
+    5,
+    20,
+    19,
+    24,
+    6,
+    3
+   ],
+   [
+    14,
+    11,
+    13,
+    12,
+    18,
+    22,
+    21
+   ],
+   [
+    16,
+    15,
+    8,
+    4,
+    23,
+    9,
+    1
+   ],
+   [
+    17,
+    25,
+    2,
+    10,
+    7,
+    0
+   ]
+  ],
+  "recipe": "links+shutters",
+  "shutters": [
+   {
+    "cells": [
+     457,
+     458,
+     459,
+     460,
+     461,
+     462,
+     502,
+     503,
+     504,
+     505,
+     506,
+     507,
+     547,
+     548,
+     549,
+     550,
+     551,
+     552,
+     592,
+     593,
+     594,
+     595,
+     596,
+     597,
+     637,
+     638,
+     639,
+     640,
+     641,
+     642,
+     682,
+     683,
+     684,
+     685,
+     686,
+     687
+    ],
+    "material": "K",
+    "count": 25
+   }
+  ],
+  "difficulty": "Normal"
+ }
+}

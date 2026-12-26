@@ -30,7 +30,7 @@ namespace Bloomlings.Core.Rounds
         public const string Entries = "entries are cells of the board";
         public const string BridgeSites = "bridge sites are walls with an orthogonal neighbour as anchor";
         public const string Mechanics = "mechanics match pods and hero";
-        public const string UnknownMechanic = "mechanics are hidden, links, bridge, cells, latch, canal, shutters or repair";
+        public const string UnknownMechanic = "mechanics are hidden, links, bridge, cells, latch, canal, shutters, repair or bud";
 
         /// <summary>17 §8 «Скрытые клетки» (2026-11-01): hidden cells are sorted, unique cell indices (reference "hidden cells").</summary>
         public const string HiddenCells = "hidden cells are sorted unique cells of the board";
@@ -108,6 +108,18 @@ namespace Bloomlings.Core.Rounds
         /// </summary>
         public const string RepairCountUnreachable = "the repair's count can be reached";
 
+        /// <summary>
+        /// 17 §8 «Bloom Закрытый бутон» (2026-12-24; reference "bud"): each bud covers a full rectangle of material cells
+        /// (sorted unique indices; never an entry or a hidden cell, never under a shutter or another bud) and counts at least 1.
+        /// </summary>
+        public const string Bud = "a bud covers a full rectangle of material cells, under no shutter or other bud, and counts at least 1";
+
+        /// <summary>
+        /// The cheap necessary check (reference <c>objectsBlocked</c>, "bud count unreachable"): every count can be reached
+        /// without the cells under the buds and shutters still closed (no bud waits for its own cells or in a cycle).
+        /// </summary>
+        public const string BudCountUnreachable = "every bud's count can be reached";
+
         /// <summary>17 §5: every 15th level Super Hard, other multiples of 5 Hard, the rest Normal.</summary>
         public const string Calendar = "class matches the calendar";
 
@@ -142,6 +154,7 @@ namespace Bloomlings.Core.Rounds
             ("canal", 101, 103),
             ("shutters", 121, 123),
             ("repair", 201, 203),
+            ("bud", 251, 253),
         };
 
         /// <summary>
@@ -232,7 +245,7 @@ namespace Bloomlings.Core.Rounds
         /// <summary>
         /// The definition's errors, the reference's <c>validate</c> for round levels: board size, rows, tray partition,
         /// columns, capacity, pod counts, exact accounting, link pairs, hidden pods, hidden cells, entries, latches and their
-        /// keys, the water channel, the wooden shutters, bridge sites and mechanics.
+        /// keys, the water channel, the wooden shutters, Bloom's closed buds, Twig's repair, bridge sites and mechanics.
         /// </summary>
         public static List<string> ValidateDefinition(RoundLevel level)
         {
@@ -614,6 +627,67 @@ namespace Bloomlings.Core.Rounds
                 }
             }
 
+            // Bloom's closed buds (17 §8, 2026-12-24): each a full rectangle of material cells as a shutter, never under a
+            // shutter or another bud, counting at least 1 (reference validate "bud").
+            IReadOnlyList<RoundBud> buds = level.Buds;
+            if (buds.Count > 0)
+            {
+                var under = new bool[Math.Max(0, cellCount)];
+                foreach (RoundShutter shutter in shutters)
+                {
+                    foreach (int c in shutter.Cells)
+                    {
+                        if (c >= 0 && c < cellCount)
+                        {
+                            under[c] = true;
+                        }
+                    }
+                }
+
+                foreach (RoundBud bud in buds)
+                {
+                    IReadOnlyList<int> cs = bud.Cells;
+                    bool ok = cs.Count > 0;
+                    for (int k = 0; ok && k < cs.Count; k++)
+                    {
+                        ok = cs[k] >= 0 && cs[k] < cellCount && (k == 0 || cs[k] > cs[k - 1]);
+                    }
+
+                    if (!ok)
+                    {
+                        Add(errors, Bud);
+                        objectsOk = false;
+                        continue;
+                    }
+
+                    int x0 = int.MaxValue, x1 = int.MinValue, y0 = int.MaxValue, y1 = int.MinValue;
+                    foreach (int c in cs)
+                    {
+                        x0 = Math.Min(x0, c % w);
+                        x1 = Math.Max(x1, c % w);
+                        y0 = Math.Min(y0, c / w);
+                        y1 = Math.Max(y1, c / w);
+                    }
+
+                    bool shape = (x1 - x0 + 1) * (y1 - y0 + 1) == cs.Count;
+                    foreach (int c in cs)
+                    {
+                        shape &= rowsOk && RoundMaterial.IndexOf(grid[c]) >= 0 && !Contains(level.Entries, c) && !Contains(hiddenCells, c) && !under[c];
+                    }
+
+                    foreach (int c in cs)
+                    {
+                        under[c] = true;
+                    }
+
+                    if (!shape || bud.Count < 1)
+                    {
+                        Add(errors, Bud);
+                        objectsOk = false;
+                    }
+                }
+            }
+
             RoundRepair? repair = level.Repair;
             bool repairOk = true;
             if (repair != null)
@@ -637,7 +711,7 @@ namespace Bloomlings.Core.Rounds
                 }
             }
 
-            if (objectsOk && (channel != null || shutters.Count > 0 || (repair != null && repairOk)))
+            if (objectsOk && (channel != null || shutters.Count > 0 || buds.Count > 0 || (repair != null && repairOk)))
             {
                 Blocked blocked = ObjectsBlocked(level);
                 if (channel != null && !blocked.Spring)
@@ -648,6 +722,11 @@ namespace Bloomlings.Core.Rounds
                 if (blocked.Shutters.Count > 0)
                 {
                     Add(errors, ShutterCountUnreachable);
+                }
+
+                if (blocked.Buds.Count > 0)
+                {
+                    Add(errors, BudCountUnreachable);
                 }
 
                 if (repair != null && !blocked.Repair)
@@ -670,7 +749,7 @@ namespace Bloomlings.Core.Rounds
 
             foreach (string m in level.Mechanics)
             {
-                if (m != "hidden" && m != "links" && m != "bridge" && m != "cells" && m != "latch" && m != "canal" && m != "shutters" && m != "repair")
+                if (m != "hidden" && m != "links" && m != "bridge" && m != "cells" && m != "latch" && m != "canal" && m != "shutters" && m != "repair" && m != "bud")
                 {
                     Add(errors, UnknownMechanic);
                 }
@@ -683,7 +762,8 @@ namespace Bloomlings.Core.Rounds
                 && Contains(level.Mechanics, "latch") == (latches.Count > 0)
                 && Contains(level.Mechanics, "canal") == (channel != null)
                 && Contains(level.Mechanics, "shutters") == (shutters.Count > 0)
-                && Contains(level.Mechanics, "repair") == (repair != null);
+                && Contains(level.Mechanics, "repair") == (repair != null)
+                && Contains(level.Mechanics, "bud") == (buds.Count > 0);
             if (!mechanicsOk)
             {
                 Add(errors, Mechanics);
@@ -715,10 +795,11 @@ namespace Bloomlings.Core.Rounds
         /// <summary>What the cheap fixed point of <see cref="ObjectsBlocked"/> never opens.</summary>
         public sealed class Blocked
         {
-            internal Blocked(List<int> latches, List<int> shutters, bool spring, bool repair)
+            internal Blocked(List<int> latches, List<int> shutters, List<int> buds, bool spring, bool repair)
             {
                 Latches = latches;
                 Shutters = shutters;
+                Buds = buds;
                 Spring = spring;
                 Repair = repair;
             }
@@ -728,6 +809,9 @@ namespace Bloomlings.Core.Rounds
 
             /// <summary>The shutters whose count is never reached.</summary>
             public List<int> Shutters { get; }
+
+            /// <summary>The buds whose count is never reached.</summary>
+            public List<int> Buds { get; }
 
             /// <summary>Whether the channel's spring is reached (false without a channel).</summary>
             public bool Spring { get; }
@@ -739,13 +823,16 @@ namespace Bloomlings.Core.Rounds
         /// <summary>
         /// The same cheap fixed point for every board object (reference <c>objectsBlocked</c>, 17 §8, 2026-11-05): a cell
         /// under a closed shutter is a wall; once the spring is flooded both exits flood too (either may be chosen); a closed
-        /// shutter opens when the flooded cells of its material are at least its count. Without shutters and a channel it is
-        /// exactly <see cref="LatchKeysBlocked"/>. The level's rows and tray must be sound.
+        /// shutter opens when the flooded cells of its material are at least its count. Bloom's closed buds (2026-12-24) the
+        /// same way: a cell under a closed bud is a wall, and a closed bud opens when the flooded colour cells of every material
+        /// together are at least its count. Without shutters, buds and a channel it is exactly <see cref="LatchKeysBlocked"/>.
+        /// The level's rows and tray must be sound.
         /// </summary>
         public static Blocked ObjectsBlocked(RoundLevel level)
         {
             IReadOnlyList<RoundLatch> latches = level.Latches;
             IReadOnlyList<RoundShutter> shutters = level.Shutters;
+            IReadOnlyList<RoundBud> buds = level.Buds;
             RoundChannel? channel = level.Channel;
             int w = level.Width;
             int n = level.CellCount;
@@ -787,8 +874,22 @@ namespace Bloomlings.Core.Rounds
                 }
             }
 
+            var budCover = new int[n];
+            Array.Fill(budCover, -1);
+            for (int b = 0; b < buds.Count; b++)
+            {
+                foreach (int c in buds[b].Cells)
+                {
+                    if (c >= 0 && c < n)
+                    {
+                        budCover[c] = b;
+                    }
+                }
+            }
+
             var open = new bool[latches.Count];
             var opened = new bool[shutters.Count];
+            var bloomed = new bool[buds.Count];
             bool spring = false;
             var free = new bool[RoundMaterial.Codes.Length];
             var seen = new bool[n];
@@ -821,6 +922,11 @@ namespace Bloomlings.Core.Rounds
                 bool Pass(int i)
                 {
                     if (cover[i] >= 0 && !opened[cover[i]])
+                    {
+                        return false;
+                    }
+
+                    if (budCover[i] >= 0 && !bloomed[budCover[i]])
                     {
                         return false;
                     }
@@ -911,6 +1017,28 @@ namespace Bloomlings.Core.Rounds
                     }
                 }
 
+                // A flooded colour cell is never under a closed bud or shutter, so it counts as clearable work of any material.
+                if (buds.Count > 0)
+                {
+                    int got = 0;
+                    for (int i = 0; i < n; i++)
+                    {
+                        if (seen[i] && grid[i] != '.' && grid[i] != '#')
+                        {
+                            got++;
+                        }
+                    }
+
+                    for (int b = 0; b < buds.Count; b++)
+                    {
+                        if (!bloomed[b] && got >= buds[b].Count)
+                        {
+                            bloomed[b] = true;
+                            changed = true;
+                        }
+                    }
+                }
+
                 if (!changed)
                 {
                     break;
@@ -951,7 +1079,16 @@ namespace Bloomlings.Core.Rounds
                 repair = got >= level.Repair.Count;
             }
 
-            return new Blocked(closedLatches, closedShutters, spring, repair);
+            var closedBuds = new List<int>();
+            for (int b = 0; b < buds.Count; b++)
+            {
+                if (!bloomed[b])
+                {
+                    closedBuds.Add(b);
+                }
+            }
+
+            return new Blocked(closedLatches, closedShutters, closedBuds, spring, repair);
         }
 
         /// <summary>The columns blocked at the start (reference <c>startBlocked</c>): a latch at depth 0 whose key the start board does not reach.</summary>

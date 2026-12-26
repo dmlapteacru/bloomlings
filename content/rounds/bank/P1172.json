@@ -1,0 +1,36 @@
+{
+ "picture": "P1172",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+bud||tune|2026-12-24",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.32,
+    "attempts": 3,
+    "quick": 4,
+    "evaluated": 3,
+    "seconds": 73
+   },
+   "tried": 3,
+   "found": 1,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает (§5)": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+bud|Hard": {
+   "t": 0.32,
+   "cols": 4,
+   "offset": 1.67,
+   "quick": 0.35,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P1172-Hlinks+bud-g1224-a-2"
+ ]
+}

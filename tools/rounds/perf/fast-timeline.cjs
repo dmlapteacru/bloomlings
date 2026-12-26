@@ -7,7 +7,10 @@
  * advance; it only throws, never changes anything). Never edit the rules here: change the reference, then port the
  * change and verify again (tools/rounds/perf/verify.mjs).
  */
-/* Twig's repair of the fifth place (17 §8, 2026-12-13; README «Repair»): a clear whose work reaches the count adds the
+/* Bloom's closed bud (17 §8, 2026-12-24; README «Bud»): a clear opens the buds whose count (the work of any material done
+ * anywhere) it reached at its time, right after the shutters it opens and before the repair (budOpen, `at`, before its cell
+ * reveals); a restored checkpoint recomputes them from the board (rules.cjs syncBuds).
+ * Twig's repair of the fifth place (17 §8, 2026-12-13; README «Repair»): a clear whose work reaches the count adds the
  * fifth place at its time, right after the shutters it opens (repair, `at`, before its cell reveals); a restored
  * checkpoint keeps 4 or 5 places as saved, and they must agree with the board (rules.cjs syncRepair).
  * Water channel and wooden shutters (17 §8, 2026-11-05; tools/rounds/README.md «Channel», «Shutters»): the channel
@@ -56,7 +59,7 @@
     for(const key of fields){const a=saved.state[key],repaired=key==='slots'&&this.state.meta.repair&&Array.isArray(a)&&a.length===R.CAPACITY;if(!Array.isArray(a)||(a.length!==this.state[key].length&&!repaired))throw Error('Invalid checkpoint');this.state[key]=new this.state[key].constructor(a);}
     Object.assign(this.state,{serial:saved.state.serial,bridge:saved.state.bridge,status:saved.state.status,_reach:null});
     if(this.state.meta.channel){const c=saved.state.channel;if(!Number.isInteger(c)||c<-1||c>=this.state.meta.channel.exits.length)throw Error('Invalid checkpoint');this.state.channel=c;}
-    R.syncShutters(this.state);
+    R.syncShutters(this.state);R.syncBuds(this.state);
     if(this.state.meta.repair&&(this.state.slots.length===R.CAPACITY)!==R.repairDue(this.state))throw Error('Invalid checkpoint');
     R.syncCells(this.state);R.syncLatches(this.state);R.syncChannel(this.state);
     this.steps=saved.steps.map(e=>({...e}));this.now=saved.now;this.serial=saved.serial;this.processedCells=saved.processedCells;this.jobs=new Map(saved.jobs.map(j=>[j.id,{...j,route:j.route.slice()}]));this.reserved=Int32Array.from(saved.reserved);this.inFlight=Int16Array.from(saved.inFlight);this.departReady=Float64Array.from(saved.departReady);
@@ -163,6 +166,8 @@
       this.reserved[j.cell]=-1;R.openCell(this.state,j.cell);this.opened.push(j.cell);this.processedCells++;this.lastClears.push(j.cell);changed=true;
       // shutters (17 §8): the ones whose count this clear reached open at its time, before its cell reveals
       R.openShutters(this.state,this.lastEvents,this.now);
+      // buds (17 §8): the ones whose count this clear reached open at its time, after the shutters, before the repair
+      R.openBuds(this.state,this.lastEvents,this.now);
       // repair (17 §8): the fifth place, when this clear reached its count, at its time
       R.repairPlace(this.state,this.lastEvents,this.now);
       // hidden cells (17 §8): the cells this clear reveals, right after it, at its time (rules.cjs revealCells)

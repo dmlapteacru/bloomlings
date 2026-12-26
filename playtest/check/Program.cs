@@ -62,6 +62,14 @@ foreach (string failure in guideScan)
     Console.WriteLine("FAIL round guide: " + failure);
 }
 
+IEnumerable<string> buds = Bloomlings.Playtest.Check.RoundAnimatorChecks.Buds(out string budSummary);
+foreach (string failure in buds)
+{
+    failures++;
+    Console.WriteLine("FAIL round bud: " + failure);
+}
+
+Console.WriteLine("round bud: " + budSummary);
 Console.WriteLine("round guide: " + guideSummary);
 Console.WriteLine($"round animator: {roundLevels} round levels' solutions played frame by frame at x1, x2 and uneven frames" + (roundFailures == 0 ? ", each won on the reference's state" : string.Empty));
 

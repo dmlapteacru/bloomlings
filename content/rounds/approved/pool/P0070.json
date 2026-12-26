@@ -1,7 +1,7 @@
 {
  "code": "P0070",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0267",
  "version": 2,
  "title": "Сапог с цветком",
  "theme": "batch-0061",

@@ -83,9 +83,17 @@ namespace Bloomlings.Core.Rounds
         ShutterOpen,
 
         /// <summary>
+        /// Bud <see cref="RoundEvent.Bud"/> opened (rules 17 §8 «Bloom Закрытый бутон», 2026-12-24): the work of every material
+        /// done anywhere reached its count, at the time of the clear or burst that reached it, right after that change's
+        /// shutter openings and before its repair and cell reveals; several in increasing order. Its cells are ordinary
+        /// targets from now on; the opening clears nothing.
+        /// </summary>
+        BudOpen,
+
+        /// <summary>
         /// Twig repaired the fifth place (rules 17 §8 «Twig Ремонт пятого места», 2026-12-13): the work of the repair's
         /// material done anywhere reached its count, at the time of the clear or burst that reached it, right after that
-        /// change's shutter openings and before its cell reveals. <see cref="RoundEvent.Slot"/> is the new place, added at
+        /// change's shutter and bud openings and before its cell reveals. <see cref="RoundEvent.Slot"/> is the new place, added at
         /// the right end of the row (4 without boosters); no pod moves.
         /// </summary>
         Repair,
@@ -100,7 +108,7 @@ namespace Bloomlings.Core.Rounds
     {
         private RoundEvent(RoundEventType type, long at, int pod = -1, int slot = -1, int cell = -1, int id = -1,
             RoundMystery mode = RoundMystery.None, long arrive = -1, long clear = -1, long done = -1, int[]? route = null,
-            int column = -1, char code = '\0', int count = -1, int latch = -1, int exit = -1, int shutter = -1, long ride = 0)
+            int column = -1, char code = '\0', int count = -1, int latch = -1, int exit = -1, int shutter = -1, long ride = 0, int bud = -1)
         {
             Type = type;
             At = at;
@@ -120,6 +128,7 @@ namespace Bloomlings.Core.Rounds
             Exit = exit;
             Shutter = shutter;
             RideUs = ride;
+            Bud = bud;
         }
 
         public RoundEventType Type { get; }
@@ -156,6 +165,9 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>The shutter of a shutter-open (its index in <see cref="RoundLevel.Shutters"/>).</summary>
         public int Shutter { get; }
+
+        /// <summary>The bud of a bud-open (its index in <see cref="RoundLevel.Buds"/>).</summary>
+        public int Bud { get; }
 
         /// <summary>A depart's channel ride in µs (0 unless its route starts at the chosen channel exit).</summary>
         public long RideUs { get; }
@@ -206,6 +218,8 @@ namespace Bloomlings.Core.Rounds
         internal static RoundEvent ChannelOpened(long at, int exit, int cell) => new RoundEvent(RoundEventType.ChannelOpen, at, cell: cell, exit: exit);
 
         internal static RoundEvent ShutterOpened(long at, int shutter) => new RoundEvent(RoundEventType.ShutterOpen, at, shutter: shutter);
+
+        internal static RoundEvent BudOpened(long at, int bud) => new RoundEvent(RoundEventType.BudOpen, at, bud: bud);
 
         internal static RoundEvent RepairDone(long at, int slot) => new RoundEvent(RoundEventType.Repair, at, slot: slot);
 

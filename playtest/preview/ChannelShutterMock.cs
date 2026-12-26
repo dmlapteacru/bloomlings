@@ -197,7 +197,7 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>A preview copy of <paramref name="src"/>: its rows (top first), entries, a plain tray and the shown number.</summary>
-        private static RoundLevel Copy(RoundLevel src, int number, char[][] rowsTop, IReadOnlyList<int> entries, (char Code, int Count)[][] columns)
+        internal static RoundLevel Copy(RoundLevel src, int number, char[][] rowsTop, IReadOnlyList<int> entries, (char Code, int Count)[][] columns)
         {
             var bottom = new List<string>();
             for (int y = rowsTop.Length - 1; y >= 0; y--)
@@ -257,7 +257,7 @@ namespace Bloomlings.Playtest.Preview
             return new RoundLevel(number, src.Width, src.Height, bottom, pods, tray, entries, pictureId: src.PictureId, pictureVersion: src.PictureVersion);
         }
 
-        private static char[][] RowsTop(RoundLevel src)
+        internal static char[][] RowsTop(RoundLevel src)
         {
             var rows = new char[src.Height][];
             for (int y = 0; y < src.Height; y++)

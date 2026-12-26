@@ -25,7 +25,8 @@ namespace Bloomlings.Core.Rounds
     /// - <see cref="Veiled"/>: per cell, whether it is a hidden cell not revealed yet (null without hidden cells);
     /// - <see cref="Latched"/>: per latch, whether it is still closed (null without latches);
     /// - <see cref="Channel"/>: the chosen exit of the water channel or -1, and <see cref="SpringReached"/>;
-    /// - <see cref="Shut"/>: per shutter, whether it is still closed (null without shutters).
+    /// - <see cref="Shut"/>: per shutter, whether it is still closed (null without shutters);
+    /// - <see cref="BudClosed"/>: per bud, whether it is still closed (null without buds).
     /// The columns start as a copy of the level's tray. Only Return and Shuffle change them; without boosters they equal
     /// the tray, as the reference's fixed tray (research R10).
     /// </summary>
@@ -103,6 +104,8 @@ namespace Bloomlings.Core.Rounds
             SpringReached = other.SpringReached;
             Shut = other.Shut == null ? null : (bool[])other.Shut.Clone();
             ShutLeft = other.ShutLeft;
+            BudClosed = other.BudClosed == null ? null : (bool[])other.BudClosed.Clone();
+            BudsClosed = other.BudsClosed;
             Broken = other.Broken;
             _reach = other._reach;
         }
@@ -190,6 +193,52 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>How many shutters are still closed (reference <c>state.shutLeft</c>).</summary>
         public int ShutLeft { get; internal set; }
+
+        /// <summary>
+        /// Per bud, true while it is closed (Bloom's closed bud, rules 17 §8 «Bloom Закрытый бутон», 2026-12-24; reference
+        /// <c>state.bud</c>); null on a level without buds. A function of the board (a bud is open exactly when the work done
+        /// of every material together, <see cref="WorkDone"/>, is at least its count), so the signature leaves it out;
+        /// <see cref="RoundRules.OpenBuds"/> keeps it up to date and a restored snapshot recomputes it.
+        /// </summary>
+        public bool[]? BudClosed { get; internal set; }
+
+        /// <summary>How many buds are still closed (reference <c>state.budLeft</c>).</summary>
+        public int BudsClosed { get; internal set; }
+
+        /// <summary>
+        /// The work of every material done since the start (the colour cells on the start board minus those on the board now;
+        /// reference <c>workDone</c>): what every bud counts. 0 without buds.
+        /// </summary>
+        public int WorkDone
+        {
+            get
+            {
+                if (Prepared.BudCell == null)
+                {
+                    return 0;
+                }
+
+                int left = 0;
+                foreach (sbyte c in Board)
+                {
+                    if (c >= 0)
+                    {
+                        left++;
+                    }
+                }
+
+                return Prepared.BudStart - left;
+            }
+        }
+
+        /// <summary>
+        /// The count still shown on bud <paramref name="bud"/> (reference <c>budLeft</c>): its count minus the work of every
+        /// material done so far, 0 once it is open.
+        /// </summary>
+        public int BudLeft(int bud) => BudClosed == null || !BudClosed[bud] ? 0 : Math.Max(0, Level.Buds[bud].Count - WorkDone);
+
+        /// <summary>Whether cell <paramref name="cell"/> lies under a closed bud (reference <c>budAt</c>).</summary>
+        public bool BudAt(int cell) => BudClosed != null && Prepared.BudCell![cell] >= 0 && BudClosed[Prepared.BudCell[cell]];
 
         /// <summary>
         /// Whether the fifth place is still broken (Twig's repair, rules 17 §8 «Twig Ремонт пятого места», 2026-12-13;
@@ -459,7 +508,7 @@ namespace Bloomlings.Core.Rounds
     /// The reach of a board (reference <c>reach</c>): breadth-first distances from the entries, then the chosen channel
     /// exit, over open cells (a source is 1), each open cell's parent towards the entry, and the targets: material cells touching a reached cell
     /// (or an entry), each at the nearest such neighbour's distance + 1 (an entry cell at 1), sorted by distance, then by
-    /// cell index; a cell under a closed shutter is no target. Immutable once built.
+    /// cell index; a cell under a closed shutter or a closed bud is no target. Immutable once built.
     /// </summary>
     public sealed class RoundReach
     {
@@ -540,6 +589,8 @@ namespace Bloomlings.Core.Rounds
             var targetDistance = new int[n];
             bool[]? shut = state.Shut;
             int[]? shutCell = meta.ShutCell;
+            bool[]? bud = state.BudClosed;
+            int[]? budCell = meta.BudCell;
             for (int i = 0; i < n; i++)
             {
                 if (board[i] < 0)
@@ -549,6 +600,12 @@ namespace Bloomlings.Core.Rounds
 
                 // A cell under a closed shutter is no target (17 §8 «Twig Деревянные створки»).
                 if (shut != null && shutCell![i] >= 0 && shut[shutCell[i]])
+                {
+                    continue;
+                }
+
+                // Nor a cell under a closed bud (17 §8 «Bloom Закрытый бутон»).
+                if (bud != null && budCell![i] >= 0 && bud[budCell[i]])
                 {
                     continue;
                 }

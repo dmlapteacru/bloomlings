@@ -319,10 +319,9 @@ owner sees the same behaviour as in the playtest app.
 - **FR-044**: When Auto starts, the whole HUD MUST disappear and leave the board. The normal speed-up control stays
   available until then.
 - **FR-045**: The first introduction of each mechanic with a card (hidden pods, links, bridge, the latch since FR-068, the
-  channel since FR-069, the shutters since FR-070 and the repair since FR-071) MUST show
+  channel since FR-069, the shutters since FR-070, the repair since FR-071 and the bud since FR-072) MUST show
   its explanation popup. The second introduction shows a short reminder. Hidden cells (FR-066) have no popup at all (the
-  owner, 2026-11-01: the player sees the «?» and the cells reveal by themselves). A hidden pod that has just revealed glows
-  briefly.
+  owner, 2026-11-01: the player sees the «?» and the cells reveal by themselves). A hidden pod that has just revealed glows briefly.
 - **FR-046**: The class badge (Hard, Super Hard), the finished picture in the win screen and Collection, and the rewards
   by class MUST work for round levels as for today's levels.
 - **FR-047**: Every pair of the 24 round colours MUST pass the game's readability test under normal vision: the
@@ -594,6 +593,40 @@ owner sees the same behaviour as in the playtest app.
     it at each counted cube; at `repair` Twig comes, hammers and the planks fall off. Presentation only; the duration of
     the repair animation is 1.9 s and the sparks stay (the owner, 2026-12-13: «1,9 с ок, искры оставляем»).
   - Popup: its first meeting (L201) shows an explanation card, its second (L203) a short reminder.
+- **FR-072** (Bloom's closed bud, rules 17 §8 «Bloom Закрытый бутон», §9: introduced on L251 and L253; the owner,
+  2026-12-24, after approving look A: «Утверждаю, встраивай бутон в движок.»; the reference contract is
+  `tools/rounds/README.md` "Bud"):
+  - Data: a round level MAY carry `board.buds` = `[{cells, count}, …]` (`mechanics` then includes `"bud"`): `cells` the
+    covered cells, sorted indices `y*w+x` forming a full rectangle of material cells (any materials; never an entry or a
+    hidden cell, never under a shutter or another bud; keys, channel cells and latch keys are empty cells, so never under
+    one either); `count` ≥ 1 units of work of any material. No material: a bud counts every material. Index `i` is bud `i`
+    of the events. Validation MUST refuse a bad rectangle, an overlap or a bad count (`bud`), and a count that can never be
+    reached without the cells under the buds and shutters still closed (`ObjectsBlocked`, "bud count unreachable": a
+    closed bud opens when the flooded colour cells of every material together reach its count; no bud waits for its own
+    cells or in a cycle with shutters or other buds). Doses (17 §7–§9: the number of buds, their closed area alone and
+    with shutters, the counter's share of all the work W in multiples of 5, opening before 80 % W on the saved solution)
+    are the generator's, not the validator's. Absent means none.
+  - Rules: while closed, a bud's cells are no targets (their work waits; a pod of their material keeps its place; being
+    colour cells they are never a passage either). Every bud counts the work of every material actually done anywhere
+    since the start, all buds in parallel: work done = the colour cells on the start board − the colour cells now (a
+    courier's clear or a Bloom Burst cell), so the state follows from the board and the signature is unchanged
+    (`RoundState.BudClosed`, `BudsClosed`, `WorkDone`). At the first moment that reaches `count` it opens: event `budOpen`
+    (`<µs> budOpen bud=<i>`) at the time of that clear, right after its clear line and the shutters it opens, before its
+    repair and its cell reveals, several in increasing order (17 §8: completions, counters, openings, the repair, then reach
+    and reveals); its cells become ordinary targets at once (a waiting pod departs at that moment). The opening clears
+    nothing and spends no quota. The count still shown is `count − done`, 0 once open (`RoundState.BudLeft`, the
+    reference's `budLeft`/`view`); `RoundState.BudAt` says whether a cell is under a closed bud. A restored snapshot
+    recomputes the buds; a level without buds plays byte-identically.
+  - Boosters: no booster opens a bud. Bloom Burst leaves the cells under a closed bud (the material's pods keep that work),
+    but every cell it clears counts: a bud may open right after the burst, after its shutter openings and before its
+    repair and cell reveals. Return, Shuffle and Extra Slot change no colour cell.
+  - Look (the owner's look A of 2026-12-24, `product/previews/bud-A-2026-12-24/`; the kit's `BudLook` / `BudArt`, see
+    `contracts/presentation.md`): a glossy closed bud on a leaf cushion over the rectangle with a gold rosette counter,
+    sparks flying to it at each counted cube of any material; at `budOpen` Bloom hops in and taps, the bud opens as a
+    lotus, petals fall, the leaves draw back (1.8 s, `RoundAnimator.BudOpenUs`). The counter MUST stay readable on every
+    size the builder makes (sides 3–12), and Bloom MUST NOT hide the flower on a small one.
+  - Popup (FR-045): its first meeting (L251) shows an explanation card, its second (L253) a short reminder
+    (`RoundIntroCards.Bud`, `RoundIntroBud`).
 
 **Transfer path**
 

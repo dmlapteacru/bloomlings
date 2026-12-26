@@ -1,0 +1,42 @@
+{
+ "format": "round-picture.v1",
+ "id": "P0033",
+ "version": 1,
+ "title": "Снежный шар",
+ "family": "Времена года и погода",
+ "subject": "снежный шар с ёлочкой на деревянной подставке",
+ "source": "оригинальный",
+ "w": 17,
+ "h": 23,
+ "rows": [
+  "......SSSSS......",
+  "....SSSSSSSSS....",
+  "..SSSCSSGSSSSSS..",
+  "..SSSSSGGMSSSSS..",
+  ".SSSSSSGGMSSSCSS.",
+  "SSSCSSGGGMMSSSSSS",
+  "SSSSSGGGGMMMSSSSS",
+  "SSSSSSGGGMMSSSSSS",
+  "SSSSSSGGGMMSSSSSS",
+  "SSCSSGGGGMMMSSCSS",
+  "SSSSGGGGGMMMMSSSS",
+  "SSSSGGGGGMMMMSSSS",
+  "SSSSSSSEEESSSSSSS",
+  ".CCCCCCEEECCCCCC.",
+  ".CCCCCCCCCCCCCCC.",
+  "..CCCCCCCCCCCCC..",
+  "...CCCCCCCCCCC...",
+  ".AAAAAAAAAAAAAAA.",
+  ".AAAAAAAAAAAAAAA.",
+  "EEEEEEEEEEEEEEEEE",
+  "EEEEEEEEEEEEEEEEE",
+  "AAAAAAAAAAAAAAAAA",
+  "AAAAAAAAAAAAAAAAA"
+ ],
+ "approval": {
+  "status": "approved",
+  "by": "owner",
+  "decidedAt": "2026-10-26"
+ },
+ "rights": "own"
+}

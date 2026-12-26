@@ -127,6 +127,7 @@ test('breathers: a light recipe only (hidden pods, hidden cells, one plain link 
  assert.equal(W.breatherRecipeOk('none'),true);assert.equal(W.breatherRecipeOk('hidden'),true);assert.equal(W.breatherRecipeOk('cells'),true);assert.equal(W.breatherRecipeOk('links'),true);
  assert.equal(W.breatherRecipeOk('latch'),false);assert.equal(W.breatherRecipeOk('links+cells'),false);
  assert.equal(W.breatherRecipeOk('links','hidden'),true,'the link pair when hidden pods cannot bring the share down');assert.equal(W.breatherRecipeOk('links','none'),true);
+ assert.equal(W.breatherRecipeOk('bud','bud'),true,'one closed bud where the plan gives it (the owner, 2026-12-25)');assert.equal(W.breatherRecipeOk('links','bud'),false,'no pair in place of the plan\'s bud');assert.equal(W.breatherRecipeOk('bud+hidden'),false);
  assert.equal(W.breatherRecipeOk('cells','hidden'),false,'never another hidden mechanic than the plan\'s');
  assert.deepEqual(LV.doses('links','Normal',24,false,800,{breather:true}).links,[2,2]);assert.deepEqual(LV.doses('links','Normal',24,false,800).links,[4,6]);
  const small={...pool[0],N:375,P:13,hidden:2,weak:false,fits:new Set([62])};

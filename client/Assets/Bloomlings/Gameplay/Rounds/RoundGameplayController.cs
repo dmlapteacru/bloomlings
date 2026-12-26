@@ -43,7 +43,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
     /// HUD faded away and taps ignored); win and jam come from the rules' status; refusals keep the rules' reason and a tap
     /// waiting for its link partner pulses it.</description></item>
     /// <item><description>The views read the animator each frame: <see cref="RoundBoardView"/> (frame, gates, water, bridge,
-    /// cubes without icons, cleared cells), <see cref="TrayView.ShowRound"/> (pods with colours, "?" then the reveal glow, link
+    /// cubes without icons, cleared cells, the mechanics on it, Bloom's closed buds among them), <see cref="TrayView.ShowRound"/> (pods with colours, "?" then the reveal glow, link
     /// tubes under the pods), <see cref="RoundPlacesView"/> (places and their tubes), <see cref="RoundFlightsView"/> and the
     /// clearing style's walkers as tinted family heroes in two <see cref="ClearFxView"/> layers.</description></item>
     /// <item><description>A win is recorded at once with the attempt's command log hash (<see cref="GameFlow.OnLevelWon"/>;
@@ -194,6 +194,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             _boosters.Places = _hud.BoosterCells;
             _tray.Grid = _hud.PodGrid;
             _board.BridgeTapped += OnBridgeTapped;
+            _board.ExitTapped += OnExitTapped;
             _board.CellTapped += OnCellTapped;
             _places.PlaceTapped += OnPlaceTapped;
 
@@ -791,7 +792,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             }
 
             int material = core.Animator.MaterialAt(cell);
-            if (material >= 0 && !core.Animator.Veiled(cell) && core.CanBurst(material))
+            if (material >= 0 && !core.Animator.Veiled(cell) && !core.Animator.UnderClosedBud(cell) && core.CanBurst(material))
             {
                 Use(BoosterKind.BloomBurst, RoundInput.BloomBurst(RoundMaterial.All[material].Code, 0));
             }

@@ -1,0 +1,36 @@
+{
+ "picture": "P1136",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+hidden||tune|after-hard|2026-12-24",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.19,
+    "attempts": 2,
+    "quick": 4,
+    "evaluated": 2,
+    "seconds": 8
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 1,
+    "связки: доза снижена до минимума (вынужденные решения)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links+hidden|after-hard": {
+   "t": 0.19,
+   "cols": 3,
+   "offset": -0.27,
+   "quick": 0.85,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P1136-Nlinks+hidden-g1224-a-1"
+ ]
+}

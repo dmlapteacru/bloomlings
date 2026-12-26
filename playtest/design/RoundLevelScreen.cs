@@ -209,7 +209,42 @@ namespace Bloomlings.Playtest.Design
             || (_autoSince >= 0f && UiNow - _autoSince < HudFadeSeconds)
             || AnyGlow()
             || (EndShownAt >= 0f && (UiNow - EndShownAt < (Won ? LevelScreen.CelebrationSeconds : LevelScreen.EndCardSeconds) || (Won && HeroMoving)))
-            || Targeting.HasValue || Guide != null || (Intro != null && UiNow - IntroOpenedAt < 0.3f);
+            || Targeting.HasValue || Guide != null || (Intro != null && UiNow - IntroOpenedAt < 0.3f)
+            || Idling;
+
+        /// <summary>
+        /// The slow motion of a level at rest: the introduction card's picture, which plays in a loop, and a closed bud's breath
+        /// and twinkles (<see cref="BudLook"/>; its clock runs on while nothing moves). Drawn at the calm rate.
+        /// </summary>
+        private bool Idling => Intro != null || (!Paused && ClosedBud);
+
+        private bool ClosedBud
+        {
+            get
+            {
+                for (int i = 0; i < Animator.BudCount; i++)
+                {
+                    if (Animator.BudClosed(i))
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
+
+        /// <summary>Whether <see cref="Idling"/> is all that moves: the host may draw at the calm rate.</summary>
+        public bool OnlyIdling =>
+            Idling
+            && (Paused || !(Play.Timeline.Pending || Animator.Busy))
+            && !TrayMotion.Moving(ShowSeconds)
+            && !(_toast != null && UiNow < _toastUntil)
+            && !(LinkHint.HasValue && UiNow - LinkHint.Value.At < PodLinks.HintSeconds)
+            && !(_autoSince >= 0f && UiNow - _autoSince < HudFadeSeconds)
+            && !AnyGlow()
+            && EndShownAt < 0f && Targeting == null && Guide == null
+            && (Intro == null || UiNow - IntroOpenedAt >= 0.3f);
 
         public bool OnlyCelebrating => Won && EndShownAt >= 0f && UiNow - EndShownAt >= LevelScreen.EndCardSeconds && !Animator.Busy && Intro == null && Guide == null;
 
@@ -618,9 +653,9 @@ namespace Bloomlings.Playtest.Design
         public void BurstCell(int cell)
         {
             int material = Animator.MaterialAt(cell);
-            if (material < 0 || Animator.Veiled(cell))
+            if (material < 0 || Animator.Veiled(cell) || Animator.UnderClosedBud(cell))
             {
-                // An empty cell, or a hidden cell whose material is not known yet (17 §8 «Скрытые клетки»).
+                // An empty cell, a hidden cell whose material is not known yet (17 §8 «Скрытые клетки»), or one under a closed bud.
                 return;
             }
 

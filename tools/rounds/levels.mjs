@@ -38,7 +38,7 @@ import {franchiseBlocked,packOf,waveRange,siteChoice,ROUNDS,PICTURES,LEVELS,BANK
 import {fitness} from './fitness.mjs';import {deltaE,labOf} from './colour-distance.mjs';
 import {tuneJob,ZONES} from './tune.mjs';
 import {GEN,breatherRecipeOk,BREATHER_ZONE,repeatClash,wideClash,medianPenalty,greedyQuota,MEDIAN} from './wave.mjs';
-import {channelExits,channelCheck,winningExit,shutterCheck,repairCheck,latchCheck,LATCH_DEPTH,LATCH_BEHIND,cellsHiddenAtStart,cellFairness,randomTest,quickShare,solve,fairness,strategies,rhythm,bridgeChoicesWin,bridgeChoices,greedy,greedyBeaten,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,bridgeLoss,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
+import {channelExits,channelCheck,winningExit,shutterCheck,budCheck,repairCheck,latchCheck,LATCH_DEPTH,LATCH_BEHIND,cellsHiddenAtStart,cellFairness,randomTest,quickShare,solve,fairness,strategies,rhythm,bridgeChoicesWin,bridgeChoices,greedy,greedyBeaten,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,bridgeLoss,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
 // layer B of 17 §13: the bounds of the metrics of interest (content/rounds/quality.json)
 const QUALITY=readJSON(path.join(ROUNDS,'quality.json'),{pressure:{min:{},games:30,mode:'soft'}});import {engine,rulesSync} from './engine.mjs';import {createRequire as _cr} from 'node:module';
 // the engine synchronously (the latch timing runs inside candidate, which is synchronous)
@@ -91,9 +91,13 @@ const LATCH_T={lead:[[1,1],[2,3],[3,3]],add:[[1,1],[2,3],[3,3]]};
 // Super Hard 2–3, an additional one 1; a small queue 1. Their area and counters: SHUTTER below. The water channel (17 §7,
 // §8 «Drop Водный канал») is always one channel with two exits.
 export const SHUTTER_T={lead:[[1,1],[1,2],[2,3]],add:[[1,1],[1,1],[1,1]]};
+// Bloom's closed bud (17 §7 table, §8 «Bloom Закрытый бутон», §9, the owner, 2026-12-24): objects as the shutters, lead
+// Normal 1, Hard 1–2, Super Hard 2–3, an additional one 1, an introduction 1; a small queue 1. Area and counters: BUD below.
+export const BUD_T={lead:[[1,1],[1,2],[2,3]],add:[[1,1],[1,1],[1,1]]};
 function doseRange(m,cls,role,P,N=0){const i=CLASSES.indexOf(cls);
  if(m==='latch')return P<16?[1,1]:LATCH_T[role][i].slice();
  if(m==='shutters')return P<16?[1,1]:SHUTTER_T[role][i].slice();
+ if(m==='bud')return P<16?[1,1]:BUD_T[role][i].slice();
  if(m==='canal'||m==='repair')return [1,1];
  if(m==='cells'){const [a,b]=DOSE_T.cells[P<16?'lead':role][i];return [Math.ceil(a*N),Math.floor(b*N)];}
  if(P<16)return m==='hidden'?[[1,2],[2,3],[3,4]][i]:m==='links'?[[2,2],[4,4],[4,6]][i]:[1,1];
@@ -108,7 +112,7 @@ function podRoles(types){const pod=types.filter(m=>m!=='bridge'),bridge=pod.leng
 // of two sites
 export function doseShares(recipe,cls){const types=recipe==='none'?[]:recipe.split('+'),i=CLASSES.indexOf(cls),pr=podRoles(types);
  return types.map(m=>{if(m==='canal'||m==='repair')return {m,role:pr.role(m),count:[1,1]};
-  if(m==='shutters'){const role=pr.role(m);let [a,b]=SHUTTER_T[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
+  if(m==='shutters'||m==='bud'){const role=pr.role(m);let [a,b]=(m==='bud'?BUD_T:SHUTTER_T)[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
   if(m==='latch'){const role=pr.role(m);let [a,b]=LATCH_T[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
   if(!DOSE_T[m])return {m,role:'lead',choice:1};const role=pr.role(m);let [a,b]=DOSE_T[m][role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=(a+b)/2;return {m,role,range:[a,b]};});}
 export {doses};
@@ -152,6 +156,13 @@ export function dosesOk(level,cls,{breather=false}={}){const P=level.pods.length
  {const sh=level.shutters||[];if(types.includes('shutters')!==(sh.length>0))return 'рецепт и створки не совпадают';
   if(sh.length){if(sh.length<d.shutters[0]||sh.length>Math.max(d.shutters[1],d.shutters[0]))return `створок ${sh.length} вне ${d.shutters.join('–')} для ${cls}`;
    const role=podRoles(types).role('shutters'),bad=shutterCountErrors(level,cls,role);if(bad.length)return bad[0];}}
+ // Bloom's closed bud (17 §7, §8): the recipe and the level's buds agree, their number in the dose, each counter of all the
+ // work W and their area of N in the class range for its role (an additional one the lowest counter; three types the lead's
+ // lower half), and with shutters the combined closed area at most 15 / 20 / 25 % N
+ {const bs=level.buds||[];if(types.includes('bud')!==(bs.length>0))return 'рецепт и бутоны не совпадают';
+  if(bs.length){if(bs.length<d.bud[0]||bs.length>Math.max(d.bud[1],d.bud[0]))return `бутонов ${bs.length} вне ${d.bud.join('–')} для ${cls}`;
+   const role=podRoles(types).role('bud'),o={special:budSpecial(types),half:budHalf(types)},bad=[...budCountErrors(level,cls,role,o),...budAreaErrors(level,cls,role,o)];if(bad.length)return bad[0];}
+  const ca=closedAreaError(level,cls,{special:budSpecial(types)});if(ca)return ca;}
  // Twig's repair (17 §8): the recipe and the level's repair agree, its count by class and role
  if(types.includes('repair')!==!!level.repair)return 'рецепт и ремонт не совпадают';
  if(level.repair){const bad=repairCountErrors(level,cls,podRoles(types).role('repair'));if(bad.length)return bad[0];}
@@ -248,7 +259,7 @@ export function candidate(pic,board,base,cols,recipe,cls,seed,intro,pos=null,opt
  let hiddenCells=null;
  if(types.includes('cells')&&!opts.noInfo){const [a,b]=dz.cells,lead0=types.filter(m=>m!=='bridge')[0]==='cells',want=pos===null||intro||!lead0?a+Math.floor(r()*(b-a+1)):a+Math.round(pos*(b-a));
   // never a recoloured cell (an accent must be seen to read as the reason its pod waits)
-  const avoid=new Set([...(board.recolor||[]).map(([x,y])=>(board.h-1-(y+2))*board.w+x+2),...shutterCells(board)]);
+  const avoid=new Set([...(board.recolor||[]).map(([x,y])=>(board.h-1-(y+2))*board.w+x+2),...shutterCells(board),...budCells(board)]);
   hiddenCells=pickHiddenCells(board,want,r,{intro,avoid});if(!hiddenCells)return {error:'не хватило глубоких клеток для скрытых клеток'};}
  // latch + acorn key (17 §8, 2026-11-01): the lead its dose place, an additional one its minimum, an introduction one
  let latches=null;
@@ -260,6 +271,7 @@ export function candidate(pic,board,base,cols,recipe,cls,seed,intro,pos=null,opt
  if(types.includes('repair')){repair=pickRepair(g,d,tray,pods,cls,podRoles(types).role('repair'),intro,pos,r);if(!repair)return {error:'ремонт: нет материала от 40 единиц с допустимым требованием'};}
  if(types.includes('canal')!==!!board.channel)return {error:types.includes('canal')?'канал: на поле нет канала (placeChannel)':'на поле канал, а в рецепте его нет'};
  if(types.includes('shutters')!==!!(board.shutters&&board.shutters.length))return {error:types.includes('shutters')?'створки: на поле нет створок (placeShutters)':'на поле створки, а в рецепте их нет'};
+ if(types.includes('bud')!==!!(board.buds&&board.buds.length))return {error:types.includes('bud')?'бутон: на поле нет бутона (placeBuds)':'на поле бутон, а в рецепте его нет'};
  if(types.includes('bridge')&&!board.hero)return {error:'на картинке нет мест моста (b)'};
  // a strip cuts a part off: without a bridge its cells cannot be reached
  if(board.hero&&!types.includes('bridge'))return {error:'на поле полоса с местами моста — нужен рецепт с мостом'};
@@ -372,14 +384,16 @@ export function pickHiddenCells(board,want,r,{intro=false,avoid=null}={}){const 
    let best=null,bs=-1;for(const j of front){const sc=nb(j).filter(q=>chosen.has(q)).length+r()*.5;if(sc>bs){bs=sc;best=j;}}patch.push(best);chosen.add(best);}}
  return chosen.size>=want?[...chosen].slice(0,want).sort((a,b)=>a-b):null;}
 
-// ---- the Drop water channel and the Twig wooden shutters on the board (17 §8, §9; the owner, 2026-11-05; README
-// «Channel», «Shutters», «Channel and shutters in the builder») ----
-// A board may carry `channel` ({spring, exits: [{cell, route, rideUs} × 2]}, board indices) and `shutters` ([{cells,
-// material, count}]) in the engine's format (rules.cjs); a candidate copies them into its level (objectsOf).
-export const objectsOf=b=>({...(b&&b.channel?{channel:b.channel}:{}),...(b&&b.shutters&&b.shutters.length?{shutters:b.shutters}:{})});
+// ---- the Drop water channel, the Twig wooden shutters and Bloom's closed buds on the board (17 §8, §9; the owner,
+// 2026-11-05, 2026-12-24; README «Channel», «Shutters», «Bud», «Channel and shutters in the builder») ----
+// A board may carry `channel` ({spring, exits: [{cell, route, rideUs} × 2]}, board indices), `shutters` ([{cells,
+// material, count}]) and `buds` ([{cells, count}]) in the engine's format (rules.cjs); a candidate copies them into its
+// level (objectsOf).
+export const objectsOf=b=>({...(b&&b.channel?{channel:b.channel}:{}),...(b&&b.shutters&&b.shutters.length?{shutters:b.shutters}:{}),...(b&&b.buds&&b.buds.length?{buds:b.buds}:{})});
 export const channelCells=b=>b&&b.channel?new Set([b.channel.spring,...b.channel.exits.map(e=>e.cell)]):null;
 export const shutterCells=b=>b&&b.shutters?b.shutters.flatMap(s=>s.cells):[];
-export function withObjects(board,{channel=board.channel,shutters=board.shutters}={}){const b={...board};delete b.channel;delete b.shutters;if(channel)b.channel=channel;if(shutters&&shutters.length)b.shutters=shutters;return b;}
+export const budCells=b=>b&&b.buds?b.buds.flatMap(s=>s.cells):[];
+export function withObjects(board,{channel=board.channel,shutters=board.shutters,buds=board.buds}={}){const b={...board};delete b.channel;delete b.shutters;delete b.buds;if(channel)b.channel=channel;if(shutters&&shutters.length)b.shutters=shutters;if(buds&&buds.length)b.buds=buds;return b;}
 // The channel's ride: stepMs a step of the route, at least minRideMs (README «Channel»); its places: placeIsland below
 // (ISLAND; the open placement of 2026-11-05, spring in 8–35 % of the depth and two deep exits, retired on 2026-11-07).
 export const CHANNEL={stepMs:60,minRideMs:400};
@@ -635,13 +649,126 @@ export function placeShutters(board,{n=1,cls='Normal',role='lead',intro=false,po
  return placed;}
 // The same shutters on a board whose materials changed a little (an accent painted over a counted material, 17 §6): each
 // counter kept when shutterCounts of the material's work there still holds it, else the nearest that does (at most outMax
-// of the work outside every shutter); null when one has none.
-export function refitShutters(board,shutters,cls){const g=board.rowsBottomFirst.join(''),under=new Set(shutters.flatMap(s=>s.cells));
+// of the work outside every shutter and every cell of `also`: the level's buds, which placeBuds kept out of that work too);
+// null when one has none.
+export function refitShutters(board,shutters,cls,{also=[]}={}){const g=board.rowsBottomFirst.join(''),under=new Set([...shutters.flatMap(s=>s.cells),...also]);
  const out=[];for(const s of shutters){const W=[...g].filter(c=>c===s.material).length,outside=W-[...under].filter(i=>g[i]===s.material).length;
   const c=shutterCounts(cls,W).filter(c=>c<=SHUTTER.outMax*outside).sort((a,b)=>Math.abs(a-s.count)-Math.abs(b-s.count))[0];if(c==null)return null;out.push({...s,count:c});}
  return out;}
 // the shutters in the engine's format (a level's `shutters`)
 export const shuttersOf=list=>list.map(s=>({cells:s.cells.slice(),material:s.material,count:s.count}));
+
+// Bloom's closed bud (17 §8 «Bloom Закрытый бутон», §9, the owner, 2026-12-24; README «Bud», «Bud in the builder»): as the
+// shutters, but with no material: the counter is a share of ALL the work W (the board's colour cells) by class (Normal
+// 20–35 %, Hard 30–50 %, Super Hard 40–60 %; the special recipes of 17 §7 that name «бутон на 2–4% N», four types, 10–20 %),
+// a multiple of 5, at least 10, an additional bud and an introduction at the class's lower bound (an introduction Normal's);
+// at most `outMax` of the work outside every bud and shutter (so it opens while that work goes on). The closed area of the
+// lead buds 3–8 / 5–12 / 8–15 % N, an additional one 2–5 % N, an introduction Normal's minimum; each a rectangle with sides
+// 3–12 (the owner approved the look on a 10 × 12 one), aspect at most 2, `gap` from every other bud and shutter; every bud opens on the saved solution before `by` of W
+// (measure.mjs budCheck).
+export const BUD={area:{lead:[[.03,.08],[.05,.12],[.08,.15]],add:[[.02,.05],[.02,.05],[.02,.05]]},count:[[.2,.35],[.3,.5],[.4,.6]],special:[.1,.2],specialArea:[[.02,.04],[.02,.03]],specialCap:.06,minCount:10,step:5,side:[3,12],outMax:.85,depth:[.15,.8],gap:2,by:.8,hold:.25};
+// the areas of a bud's admissible shapes (sides 3–12, aspect at most 2), smallest first
+export const BUD_SHAPES=(()=>{const s=new Set();for(let a=BUD.side[0];a<=BUD.side[1];a++)for(let b=BUD.side[0];b<=BUD.side[1];b++)if(Math.max(a,b)<=2*Math.min(a,b))s.add(a*b);return [...s].sort((u,v)=>u-v);})();
+// with shutters on the same level the closed area of both kinds together (17 §8): at most 15 / 20 / 25 % N by class
+export const CLOSED_MAX=[.15,.2,.25];
+// a special recipe of 17 §7 (four types, «… + бутон на 2–4% N»): the bud's threshold 10–20 % W, its area 2–4 % N (2–3 % N
+// beside shutters, the two together at most 6 % N: BUD.specialArea, specialCap). (dosesOk refuses four types today, so these
+// recipes are not built yet; the shutters' own special area is not applied by placeShutters.)
+export const budSpecial=types=>(types||[]).filter(t=>t&&t!=='none').length>=4;
+// three pod types with the bud leading (17 §7: «для трёх типов нижняя половина диапазона ведущей механики применяется к
+// каждой её численной дозе»): the lower half of its number (doses), its area and its counter (budDose)
+export const budHalf=types=>{const t=(types||[]).filter(x=>x&&x!=='none'),pr=podRoles(t);return t.includes('bud')&&pr.count>=3&&pr.role('bud')==='lead';};
+// a bud's dose ranges for a class and role (17 §7, §8, §9): area as shares of N, counter as shares of all the work W; an
+// introduction Normal's lead ranges (the builder takes their minimum); `half` the lower half of the lead's (budHalf);
+// `special` the special recipes' (budSpecial; `shutters`: the recipe has shutters too)
+export function budDose(cls,{role='lead',intro=false,half=false,special=false,shutters=false}={}){const ci=CLASSES.indexOf(intro?'Normal':cls);
+ const area=special?BUD.specialArea[shutters?1:0].slice():BUD.area[intro?'lead':role][ci].slice(),count=special?BUD.special.slice():BUD.count[ci].slice();
+ if(half&&role==='lead'&&!intro&&!special){area[1]=(area[0]+area[1])/2;count[1]=(count[0]+count[1])/2;}
+ return {area,count};}
+// the counter values all the work W admits for a class: multiples of 5 in the class range (`half`: its lower half), at least 10
+export function budCounts(cls,W,{special=false,half=false}={}){const [lo,hi]=budDose(cls,{special,half}).count,out=[];
+ for(let c=Math.max(BUD.minCount,Math.ceil(lo*W/BUD.step-1e-9)*BUD.step);c<=hi*W+1e-9;c+=BUD.step)out.push(c);return out;}
+// the dose errors of a level's buds for a class and role (dosesOk, audit.mjs): each counter one of budCounts of all the
+// work (the lead with three types its lower half, `half`), an additional one (or an introduction, called with role 'add')
+// the lowest
+export function budCountErrors(level,cls,role='lead',{special=false,half=false}={}){const W=cellsOf(level),ok=budCounts(cls,W,{special,half:half&&role==='lead'}),errs=[];
+ for(const [i,b] of (level.buds||[]).entries()){
+  if(!ok.includes(b.count))errs.push(`бутон ${i+1}: счётчик ${b.count} из всей работы ${W} вне ${ok.length?ok[0]+'–'+ok.at(-1):'—'} для ${cls} (§8: доля по классу, кратно 5, минимум 10)`);
+  else if(role==='add'&&b.count!==ok[0])errs.push(`бутон ${i+1}: в дополнительной роли счётчик ${b.count}, нужен наименьший ${ok[0]} (§8)`);}
+ return errs;}
+// the area errors of a level's buds (dosesOk, audit.mjs; 17 §7, §8, §9): the lead buds' total area in the class's range of N
+// (`half`: its lower half), an additional one in 2–5 % N, an introduction at Normal's minimum, each rounded to whole shapes as
+// placeBuds does (a dose under the smallest shape takes the 3 × 3 one; an introduction the shapes nearest the minimum)
+export function budAreaErrors(level,cls,role='lead',{special=false,half=false,intro=false}={}){const bs=level.buds||[];if(!bs.length)return [];
+ const N=cellsOf(level),k=bs.length,A=bs.reduce((s,b)=>s+b.cells.length,0),[lo,hi]=budDose(cls,{role,intro,half,special,shutters:!!(level.shutters&&level.shutters.length)}).area;
+ const top=Math.max(hi*N,BUD_SHAPES[0]*k),max=intro?Math.min(top,(BUD_SHAPES.find(a=>a>=lo*N-1e-9)??Infinity)+.15*Math.max(BUD_SHAPES[0],lo*N)):top;
+ const pc=x=>Math.round(x*1000)/10;
+ return A<lo*N-1e-9||A>max+1e-9?[`бутоны: площадь ${A} (${pc(A/N)} % N) вне ${pc(lo)}–${pc(intro?max/N:hi)} % N для ${intro?'знакомства':cls}${role==='add'?' в дополнительной роли':''} (§8)`]:[];}
+// the combined closed area of shutters and buds on one level (17 §8): with both kinds at most CLOSED_MAX of N (a special
+// recipe of 17 §7 6 % N), never overlapping (the engine refuses an overlap); null when it holds
+export function closedAreaError(level,cls,{special=false}={}){const sh=(level.shutters||[]).flatMap(s=>s.cells),bs=(level.buds||[]).flatMap(b=>b.cells);if(!sh.length||!bs.length)return null;
+ const N=cellsOf(level),cap=special?BUD.specialCap:CLOSED_MAX[CLASSES.indexOf(cls)],share=(sh.length+bs.length)/N;
+ return share>cap+1e-9?`створки и бутоны вместе закрывают ${Math.round(share*1000)/10} % N, больше ${Math.round(cap*100)} % для ${cls} (§8)`:null;}
+// the material a bud holds most of (its cells under the bud as a share of that material's cells), for the notes (17 §8
+// «Раскрытие должно менять полезность лотов»): {material, under, share}
+export function budHeld(g,cells){const vol={},inR={};for(const c of g)if(CODES.includes(c))vol[c]=(vol[c]||0)+1;for(const i of cells)if(CODES.includes(g[i]))inR[g[i]]=(inR[g[i]]||0)+1;
+ let best=null;for(const [m,k] of Object.entries(inR)){const share=k/vol[m];if(!best||share>best.share||(share===best.share&&k>best.under))best={material:m,under:k,share:Math.round(share*1000)/1000};}return best;}
+// the bounding rectangle [x, y, w, h] of a list of cells (a shutter's, for the gap between objects)
+const rectOf=(cells,w)=>{const xs=cells.map(c=>c%w),ys=cells.map(c=>Math.floor(c/w)),x=Math.min(...xs),y=Math.min(...ys);return [x,y,Math.max(...xs)-x+1,Math.max(...ys)-y+1];};
+// Places `n` buds on a board (17 §7, §8), after its shutters (board.shutters): each a full rectangle of colour cells (sides
+// 3–12, aspect at most 2, the area of the dose, with shutters the combined area at most CLOSED_MAX of N), never an entry, a
+// hidden cell, a cell of `avoid` (board indices: a channel's cells and routes, accents) or a cell under a shutter or another
+// bud, `gap` from each of them, off the start front (every cell at access depth 1+), its mean depth near 45 % of the
+// deepest colour cell's (in depth[0]–depth[1]), never closing another colour cell off; preferred a rectangle holding much of
+// one material (at least `hold` of its own cells that material), so that material's pods taken early wait (17 §8:
+// «Раскрытие должно менять полезность лотов»). Its counter (budCounts of all the work: the lead its dose place pos in the
+// range, the next ones drawn, an additional one and an introduction the lower bound) at most outMax of the work outside
+// every bud and shutter, and each shutter's counter still at most SHUTTER.outMax of its material outside them.
+// role: 'lead' | 'add'. Deterministic by r. Returns [{cells (sorted), count, rect: [x, y, w, h], held}] or null.
+export function placeBuds(board,{n=1,cls='Normal',role='lead',intro=false,pos=null,r=Math.random,avoid=null,special=false,half=false}={}){const {w,h}=board,g=board.rowsBottomFirst.join(''),{d}=depths(board,-1),ci=CLASSES.indexOf(intro?'Normal':cls),bad=new Set([...(avoid||[]),...(board.hiddenCells||[])]);
+ const isCol=i=>CODES.includes(g[i]),N=[...g].filter(c=>CODES.includes(c)).length,vol={};for(const c of g)if(CODES.includes(c))vol[c]=(vol[c]||0)+1;
+ let maxD=0;for(let i=0;i<g.length;i++)if(isCol(i)&&d[i]<Infinity)maxD=Math.max(maxD,d[i]);if(maxD<4)return null;
+ const shut=board.shutters||[],shutN=shut.reduce((k,s)=>k+s.cells.length,0),others=[...shut,...(board.buds||[])].map(o=>({rect:rectOf(o.cells,w)}));
+ const [aLo,aHi]=budDose(cls,{role,intro,half,special,shutters:shut.length>0}).area,cap=shut.length?(special?BUD.specialCap:CLOSED_MAX[ci])*N-shutN:Infinity;
+ let share=intro?aLo:aLo+(aHi-aLo)*(pos??r());const area=Math.min(Math.max(9,share*N/n),cap/n);if(area<9)return null;
+ // the shapes nearest the area, inside the dose's range and the combined cap where one fits
+ let shapes=[];for(let a=BUD.side[0];a<=BUD.side[1];a++)for(let b=BUD.side[0];b<=BUD.side[1];b++)if(Math.max(a,b)<=2*Math.min(a,b)&&a*b*n<=cap+1e-9)shapes.push([a,b,Math.abs(a*b-area)/area]);
+ // (a dose under the smallest shape takes the 3 × 3 one; none in the dose: no bud, the caller tries another number)
+ shapes=shapes.filter(s=>s[0]*s[1]*n>=aLo*N-1e-9&&(s[0]*s[1]*n<=aHi*N+1e-9||s[0]*s[1]===BUD_SHAPES[0]));if(!shapes.length)return null;
+ shapes.sort((u,v)=>u[2]-v[2]);const near=shapes.filter(s=>s[2]<=shapes[0][2]+.15).slice(0,4);
+ const placed=[],under=new Set(shut.flatMap(s=>s.cells)),near2=(rc,o)=>rc[0]<o[0]+o[2]+BUD.gap&&o[0]<rc[0]+rc[2]+BUD.gap&&rc[1]<o[1]+o[3]+BUD.gap&&o[1]<rc[1]+rc[3]+BUD.gap;
+ for(const b of board.buds||[])for(const i of b.cells)under.add(i);
+ const [dLo,dHi]=BUD.depth,aim=.45*maxD,counts=budCounts(intro?'Normal':cls,N,{special,half:half&&role==='lead'&&!intro});if(!counts.length)return null;
+ for(let k=0;k<n;k++){const opts=[];
+  for(const [sw,sh] of near)for(let y=2;y+sh<=h-2;y++)for(let x=2;x+sw<=w-2;x++){const rc=[x,y,sw,sh];if(others.some(o=>near2(rc,o.rect))||placed.some(o=>near2(rc,o.rect)))continue;let ok=true,sum=0;
+   for(let yy=y;yy<y+sh&&ok;yy++)for(let xx=x;xx<x+sw;xx++){const i=yy*w+xx;if(!isCol(i)||bad.has(i)||under.has(i)||board.entries.includes(i)||!(d[i]>=1&&d[i]<Infinity)){ok=false;break;}sum+=d[i];}
+   if(!ok)continue;const md=sum/(sw*sh);if(md<dLo*maxD||md>dHi*maxD)continue;
+   const inRect={};for(let yy=y;yy<y+sh;yy++)for(let xx=x;xx<x+sw;xx++){const c=g[yy*w+xx];inRect[c]=(inRect[c]||0)+1;}
+   let hold=0;for(const [m,q] of Object.entries(inRect))if(q>=BUD.hold*sw*sh)hold=Math.max(hold,q/vol[m]);
+   opts.push({rc,sc:Math.abs(md-aim)/maxD-.5*hold+.15*r()});}
+  opts.sort((u,v)=>u.sc-v.sc);let pick=null;
+  for(const o of opts.slice(0,60)){const [x,y,sw,sh]=o.rc,cells=[];for(let yy=y;yy<y+sh;yy++)for(let xx=x;xx<x+sw;xx++)cells.push(yy*w+xx);
+   const all=[...under,...cells],dw=depthsWith(board,all),inside=new Set(all);let closes=false;for(let i=0;i<g.length;i++)if(isCol(i)&&!inside.has(i)&&d[i]<Infinity&&!(dw[i]<Infinity)){closes=true;break;}if(closes)continue;
+   // the shutters' counters keep enough of their material outside every object
+   if(shut.some(s=>s.count>SHUTTER.outMax*(vol[s.material]-all.filter(i=>g[i]===s.material).length)))continue;
+   // the counter: of all the work, at most outMax of the work outside every bud and shutter
+   const out=N-all.filter(isCol).length,t=intro||role==='add'?0:k===0?(pos??r()):r(),want=counts[Math.round(t*(counts.length-1))];
+   const c=[...counts].sort((u,v)=>Math.abs(u-want)-Math.abs(v-want)).find(c=>c<=BUD.outMax*out);if(c==null)continue;
+   pick={cells:cells.sort((u,v)=>u-v),count:c,rect:o.rc,held:budHeld(g,cells)};break;}
+  if(!pick)return null;placed.push(pick);for(const i of pick.cells)under.add(i);}
+ return placed;}
+// The same buds on a board whose materials or cells changed a little (an accent painted over cells under or outside them,
+// 17 §6): each counter kept when budCounts of the board's work still holds it, else the nearest that does (at most outMax of
+// the work outside every bud and shutter); null when one has none. (A recolouring keeps every colour cell, so the counters
+// normally stay as they are.) With `pos` the first bud's counter goes to that dose place of its range instead (17 §7: the
+// lead's counter follows the attempt's place, tune.mjs; `half` the lead's lower half with three types).
+export function refitBuds(board,buds,cls,{special=false,half=false,pos=null}={}){const g=board.rowsBottomFirst.join(''),N=[...g].filter(c=>CODES.includes(c)).length,under=new Set([...buds.flatMap(b=>b.cells),...shutterCells(board)]);
+ const out=N-[...under].filter(i=>CODES.includes(g[i])).length,res=[],counts=budCounts(cls,N,{special,half});
+ for(const [k,b] of buds.entries()){const want=k===0&&pos!=null&&counts.length?counts[Math.round(pos*(counts.length-1))]:b.count;
+  const c=counts.filter(c=>c<=BUD.outMax*out).sort((u,v)=>Math.abs(u-want)-Math.abs(v-want))[0];if(c==null)return null;res.push({...b,count:c});}
+ return res;}
+// the buds in the engine's format (a level's `buds`)
+export const budsOf=list=>list.map(b=>({cells:b.cells.slice(),count:b.count}));
 
 // ---- accents for pressure on the places (17 §6 «Акценты для давления на места», §3; the owner, 2026-11-01) ----
 // Colony Flow's main trick on Hard and Super Hard (sometimes Normal): a few small elements of the picture — 2–4 cubes of
@@ -747,6 +874,8 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
  if(level.channel){const {R}=await engine();if(R.channelChoices(R.create(level,level.capacity||5)).length)return {reason:'канал: родник доступен сразу — нужен расчищенный подход (§8)'};}
  // wooden shutters (17 §9): an introduction has exactly one
  if(intro&&recipe==='shutters'&&(level.shutters||[]).length!==1)return {reason:`знакомство: створок ${(level.shutters||[]).length}, нужны одни (§9)`};
+ // Bloom's closed bud (17 §9): an introduction has exactly one
+ if(intro&&recipe==='bud'&&(level.buds||[]).length!==1)return {reason:`знакомство: бутонов ${(level.buds||[]).length}, нужен один (§9)`};
  // a breather (17 §5 «Передышка», the owner, 2026-11-02): the mandatory checks only
  if(breather)return evaluateBreather(level,{m,tick});
  // a deciding-exit channel (channelKind single, 17 §5, the owner, 2026-11-05): each exit solved alone first; exactly one wins
@@ -782,6 +911,8 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
  const cc=level.channel?await channelCheck(level,sol.route):null;if(cc)tick('остров '+JSON.stringify({share:cc.island.share,ready:cc.ready&&cc.ready.atW}));if(cc&&!cc.ok)return {reason:cc.problems[0]};
  // wooden shutters (17 §8): every shutter opens on the saved solution before 80 % W
  const sc=level.shutters?await shutterCheck(level,sol.route):null;if(sc)tick('створки '+JSON.stringify(sc.shutters.map(x=>x.atW)));if(sc&&!sc.ok)return {reason:'створки: '+sc.problems[0]};
+ // Bloom's closed bud (17 §8): every bud opens on the saved solution before 80 % W
+ const bk=level.buds?await budCheck(level,sol.route):null;if(bk)tick('бутоны '+JSON.stringify(bk.buds.map(x=>x.atW)));if(bk&&!bk.ok)return {reason:'бутон: '+bk.problems[0]};
  // Twig's repair (17 §8): the fifth place repaired on the saved solution by 60 % W (the places before and after, §10)
  const rc=level.repair?await repairCheck(level,sol.route):null;if(rc)tick('ремонт '+JSON.stringify({atW:rc.atW,before:rc.before,after:rc.after}));if(rc&&!rc.ok)return {reason:rc.problems[0]};
  // §5 for a bridge level (the owner, 2026-10-30): the class is measured with the best bridge, the one that alone wins or,
@@ -825,7 +956,7 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
   if(bridgeKind==='single'){bl=early||await bridgeLoss(level,bs.each.indexOf(false));tick('проигрыш с другим мостом '+JSON.stringify(bl));if(!bl.ok&&cls!=='Super Hard'&&rt.cls!=='Super Hard')return {reason:'мост: с другим мостом проигрыш сразу при выборе (§8)'};}}
  const st=await strategies(level),rh=rhythm(sol.trace,W),greedyLoses=!st['most-now|left']&&!st['most-now|right'],hold=await holdPod(level);
  return {random:rt,...(rtAll?{randomAll:rtAll}:{}),solution:{route:sol.route,forks:sol.decisions.forks,singleSafe:sol.decisions.single,unknown:sol.decisions.unknown,fast:sol.fast},fairness:fair,strategies:st,rhythm:rh,...(bc?{bridge:bc}:{}),
-  checks:{forced,opening,hold,greedyLoses,hiddenMatters:hm,bridgeKind,bridgeSingle:bs,...(bl?{bridgeLoss:bl}:{}),pressure:await pressure(level,QUALITY.pressure.games),calm,traps:{links:traps.length,traps:trapN,top:traps.filter(x=>x.trap&&x.row<=2).length},...(lc?{latch:lc}:{}),...(ch?{channel:ch}:{}),...(cc?{island:cc}:{}),...(exit!==null?{channelKind}:{}),...(sc?{shutters:sc}:{}),...(rc?{repair:rc}:{})}};}
+  checks:{forced,opening,hold,greedyLoses,hiddenMatters:hm,bridgeKind,bridgeSingle:bs,...(bl?{bridgeLoss:bl}:{}),pressure:await pressure(level,QUALITY.pressure.games),calm,traps:{links:traps.length,traps:trapN,top:traps.filter(x=>x.trap&&x.row<=2).length},...(lc?{latch:lc}:{}),...(ch?{channel:ch}:{}),...(cc?{island:cc}:{}),...(exit!==null?{channelKind}:{}),...(sc?{shutters:sc}:{}),...(bk?{buds:bk}:{}),...(rc?{repair:rc}:{})}};}
 
 // A breather (17 §5 «Передышка», the owner, 2026-11-02: «некоторые играются как "передышка", особенно те что < 500–550
 // клеток»): a Normal on a picture up to ~550 cells (BREATHER_N) or a position the wave plan marks `breather`. Zero or one
@@ -837,16 +968,18 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
 // «по цветам» quota (levels.mjs place, audit.mjs).
 export const BREATHER_N=550;
 async function evaluateBreather(level,{m,tick=()=>{}}){const W=m.N,types=(level.recipe||'none')==='none'?[]:level.recipe.split('+');
- if(types.length>1)return {reason:'передышка: не больше одной механики (§5)'};if(!breatherRecipeOk(level.recipe||'none'))return {reason:`передышка: механика ${level.recipe} не лёгкая (§5: скрытые поды, скрытые клетки или одна связка)`};
+ if(types.length>1)return {reason:'передышка: не больше одной механики (§5)'};if(!breatherRecipeOk(level.recipe||'none'))return {reason:`передышка: механика ${level.recipe} не лёгкая (§5: скрытые поды, скрытые клетки, одна связка или один бутон по плану)`};
  const traps=trapLinks(level),trapN=traps.filter(x=>x.trap).length;if(trapN)return {reason:'передышка: связка-ловушка (§5)'};
  const q=await quickShare(level,40);tick('быстрая оценка '+q);if(q<.6)return {reason:'не тот класс по быстрой оценке',quick:q};
  const sol=await solve(level);tick('решение '+sol.win);if(sol.win!==true||sol.replay!=='won')return {reason:sol.win===null?'решение не найдено за бюджет (не проверено)':'нет решения'};
  const rt=await randomTest(level);tick('случайный тест '+rt.share);if(rt.cls!=='Normal')return {reason:'передышка: случайный тест ниже 50 % (§5)'};
  const dErr=dosesOk(level,'Normal',{breather:true});if(dErr)return {reason:'дозы не подходят: '+dErr};
  const lc=level.latches?await latchCheck(level,sol.route,'Normal'):null;if(lc&&!lc.ok)return {reason:'засов: '+lc.problems[0]};
+ // a breather's closed bud (the owner, 2026-12-25) opens on the saved solution before 80 % W as any bud (17 §8)
+ const bk=level.buds?await budCheck(level,sol.route):null;if(bk&&!bk.ok)return {reason:'бутон: '+bk.problems[0]};
  const fair=level.pods.some(p=>p.mystery)?await fairness(level,sol.route):level.hiddenCells?await cellFairness(level,sol.route):{fair:true,checked:0};if(!fair.fair)return {reason:level.hiddenCells?'честность скрытых клеток не подтверждена':'честность скрытых не подтверждена'};
  return {random:rt,solution:{route:sol.route,forks:sol.decisions.forks,singleSafe:sol.decisions.single,unknown:sol.decisions.unknown,fast:sol.fast},fairness:fair,strategies:{},rhythm:rhythm(sol.trace,W),
-  checks:{breather:true,forced:await forcedShare(level),opening:null,hold:null,greedyLoses:null,hiddenMatters:null,bridgeKind:null,bridgeSingle:null,pressure:await pressure(level,QUALITY.pressure.games),traps:{links:traps.length,traps:0,top:0},...(lc?{latch:lc}:{})}};}
+  checks:{breather:true,forced:await forcedShare(level),opening:null,hold:null,greedyLoses:null,hiddenMatters:null,bridgeKind:null,bridgeSingle:null,pressure:await pressure(level,QUALITY.pressure.games),traps:{links:traps.length,traps:0,top:0},...(lc?{latch:lc}:{}),...(bk?{buds:bk}:{})}};}
 
 // a bridge scene (bridge-scene.mjs, a picture whose record carries scene.win): the queue leans to the winning site and
 // the gate of the other strip stands deep (candidate opts), one of the last three rows of the tray by attempt
@@ -937,7 +1070,7 @@ async function build(ids){const accentMode=arg('--accents','auto');if(!['auto','
      // the accents and «стоят без работы» with / without them (the same queue, the accent pods playing their ground)
      if(acc)e.checks.accents=await accentCheck(c.level,pic,acc.accents,e.checks.pressure);
      bank.candidates.push({id:`${id}-${cls[0]}${recipe}${v.overlay?'~'+v.side:''}${runTag?'-'+runTag:''}${acc?'-a':''}-${k}${intro?'-intro':''}`,picture:id,requested:cls,cls:e.random.cls,intro,recipe,level:c.level,...(v.overlay?{overlay:v.overlay}:{}),...(side?{bridgeSide:side}:{}),N:cm.N,W:cm.N,colours:cm.colours,P:c.level.pods.length,columns:cols,
-      linked:c.level.pods.filter(p=>p.group).length,hidden:c.level.pods.filter(p=>p.mystery).length,...(c.level.hiddenCells?{cells:cellsHiddenAtStart(c.level)}:{}),...(c.level.latches?{latches:c.level.latches.length}:{}),...(c.level.channel?{channel:true}:{}),...(c.level.shutters?{shutters:c.level.shutters.length}:{}),...(c.level.repair?{repair:c.level.repair}:{}),random:e.random,...(e.randomAll?{randomAll:e.randomAll}:{}),solution:e.solution,fairness:e.fairness,strategies:e.strategies,rhythm:e.rhythm,dosePos:pos,...(blend!==null?{blend:Math.round(blend*1000)/1000}:{}),...(e.bridge?{bridge:e.bridge}:{}),checks:e.checks,engine:'tools/rounds/engine.mjs (pilot v9 + §8 link rule)',seed:seed0,attempt:k});
+      linked:c.level.pods.filter(p=>p.group).length,hidden:c.level.pods.filter(p=>p.mystery).length,...(c.level.hiddenCells?{cells:cellsHiddenAtStart(c.level)}:{}),...(c.level.latches?{latches:c.level.latches.length}:{}),...(c.level.channel?{channel:true}:{}),...(c.level.shutters?{shutters:c.level.shutters.length}:{}),...(c.level.buds?{buds:c.level.buds.length}:{}),...(c.level.repair?{repair:c.level.repair}:{}),random:e.random,...(e.randomAll?{randomAll:e.randomAll}:{}),solution:e.solution,fairness:e.fairness,strategies:e.strategies,rhythm:e.rhythm,dosePos:pos,...(blend!==null?{blend:Math.round(blend*1000)/1000}:{}),...(e.bridge?{bridge:e.bridge}:{}),checks:e.checks,engine:'tools/rounds/engine.mjs (pilot v9 + §8 link rule)',seed:seed0,attempt:k});
      found++;if(e.checks.greedyLoses)foundLoss++;}
     console.log(id,tag,cls.padEnd(10),recipe.padEnd(13),intro?'знакомство':'',`найдено ${found} из ${tried}`,Object.keys(reasons).length?JSON.stringify(reasons):'');
     bank.searched.push({combo,...(runTag?{tag:runTag}:{}),...(steer?{steer:{t:Math.round(steer.t*1000)/1000,aim:steer.aim}}:{}),tried,found,reasons});writeJSON(bankFile,bank);}}}
@@ -954,7 +1087,7 @@ async function buildTuned({pic,id,cls,recipe,intro,slot,bank,bankFile,combo,runT
  const ck=channelKindOf(cls,recipe),res=await tuneJob({pic,cls,recipe,...(flag('--refine')?{refine:(await import('./refine.mjs')).refineExits}:{}),slot,intro,...(ck?{channelKind:ck}:{}),want,wantLoss,attempts:budgetN,minutes,memory,seed:seed0,accentMode,maxColours:+arg('--max-colours',10),save:()=>writeJSON(bankFile,bank),log:trace});
  for(const x of res.banked){const lv=x.level,e=x.e,inZone=res.accepted.includes(x)&&!x.zoneMiss;
   const rc=x.recipe||recipe;bank.candidates.push({id:`${id}-${cls[0]}${rc}-g${GEN.slice(5).replace('-','')}${runTag?'-'+runTag:''}${x.acc?'-a':''}${slot==='breather'?'-br':''}${seed0!==1?'-s'+seed0:''}-${x.k}${intro?'-intro':''}`,picture:id,requested:cls,cls:e.random.cls,intro,recipe:rc,gen:GEN,level:lv,N:x.m.N,W:x.m.N,colours:x.m.colours,P:lv.pods.length,columns:lv.tray.length,
-   linked:lv.pods.filter(p=>p.group).length,hidden:lv.pods.filter(p=>p.mystery).length,...(lv.hiddenCells?{cells:cellsHiddenAtStart(lv)}:{}),...(lv.latches?{latches:lv.latches.length}:{}),...(lv.channel?{channel:true}:{}),...(lv.shutters?{shutters:lv.shutters.length}:{}),...(lv.repair?{repair:lv.repair}:{}),...(slot==='breather'?{breather:true}:{}),slot,inZone,...(x.zoneMiss?{zoneMiss:true}:{}),
+   linked:lv.pods.filter(p=>p.group).length,hidden:lv.pods.filter(p=>p.mystery).length,...(lv.hiddenCells?{cells:cellsHiddenAtStart(lv)}:{}),...(lv.latches?{latches:lv.latches.length}:{}),...(lv.channel?{channel:true}:{}),...(lv.shutters?{shutters:lv.shutters.length}:{}),...(lv.buds?{buds:lv.buds.length}:{}),...(lv.repair?{repair:lv.repair}:{}),...(slot==='breather'?{breather:true}:{}),slot,inZone,...(x.zoneMiss?{zoneMiss:true}:{}),
    random:e.random,solution:e.solution,fairness:e.fairness,strategies:e.strategies,rhythm:e.rhythm,dosePos:x.pos,blend:x.t,tune:{steps:x.steps,...(x.links?{links:x.links}:{}),seconds:Math.round(x.seconds)},checks:e.checks,engine:'tools/rounds/engine.mjs (pilot v9 + §8 link rule)',seed:seed0,attempt:x.k});}
  const st=res.stats;console.log(id,cls.padEnd(10),recipe.padEnd(13),slot,`принято ${res.accepted.length} из ${st.attempts} попыток (в банк ${res.banked.length}) за ${Math.round(res.seconds)} с`,JSON.stringify(st.reasons));
  bank.searched.push({combo,...(runTag?{tag:runTag}:{}),tune:{slot,t:memory.t??null,attempts:st.attempts,quick:st.quick,evaluated:st.evaluated,seconds:Math.round(res.seconds)},tried:st.attempts,found:res.accepted.length,reasons:st.reasons});writeJSON(bankFile,bank);
@@ -991,6 +1124,9 @@ export function mechOk(c,n,slot,plan=null){const k=c.checks||{},second=slot.intr
  if(slot.intro==='shutters')return c.shutters===1&&!!(k.shutters&&k.shutters.ok);
  // any level with shutters: every one opens on the saved solution before 80 % W (§8)
  if(k.shutters&&!k.shutters.ok)return false;
+ // a bud introduction: one bud (§9), its §8 check passed; any level with buds: every one opens before 80 % W (§8)
+ if(slot.intro==='bud')return c.buds===1&&!!(k.buds&&k.buds.ok);
+ if(c.buds&&!(k.buds&&k.buds.ok))return false;
  // a repair level: repaired on the saved solution by 60 % W (§8)
  if(c.repair&&!(k.repair&&k.repair.ok))return false;
  // any level with latches: the §8 checks of its class

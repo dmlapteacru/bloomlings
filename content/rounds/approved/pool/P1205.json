@@ -1,7 +1,7 @@
 {
  "code": "P1205",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0300",
  "version": 1,
  "title": "Барон Мюнхгаузен на ядре",
  "theme": "heroes-2026-12-25",

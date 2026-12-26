@@ -1,0 +1,242 @@
+{
+ "format": "round-level.v1",
+ "number": 251,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "introduction": {
+  "mechanic": "bud",
+  "second": false
+ },
+ "picture": {
+  "id": "P0038",
+  "version": 1
+ },
+ "board": {
+  "w": 42,
+  "h": 42,
+  "rowsBottomFirst": [
+   "#####################.####################",
+   "#........................................#",
+   "#.......DDDDD................DDDDD.......#",
+   "#.......DDDDD................DDDDD.......#",
+   "#.......DDDDD...DDDDDDDDDD...DDDDD.......#",
+   "#.......DDDDDDDDDDDDDDDDDDDDDDDDDD.......#",
+   "#.......DDDDDDDDDDDDDDDDDDDDDDDDDD.......#",
+   "#........DDDDDDDDDDDDDDDDDDDDDDDD........#",
+   "#......DDDDDDDDDDDDDDDDDDDDDDDDDDDD......#",
+   "#.....DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD.....#",
+   "#.....DDVVVVDDDDDDDDDDDDDDDDDDDDDDDD.....#",
+   "#....DDVVVDDDDDDDDDDDDDDDDDDDDDDDDDDD....#",
+   "#....DDVVVDDDDDDDDDDDDDDDDDDDDDDDDDDD....#",
+   "#....DDVVDDDDDDDDDDDDDDDDDDDDDDDDDDDD....#",
+   "#....DDVVDDDDDDDDDDDDDDDDDDDDDDDDDDDD....#",
+   "#....DDVVDDDDDDDDDDDDDDDDDDDDDDDDDDDD....#",
+   "#....DDVVDDDDDDDDDDDDDDDDDDDDDDDDDDDD....#",
+   "#....DDVVDDDDDDDDDDDDDDDDDDDDDDDDDDDD....#",
+   "#.....DDVDDDDDDDDDDDDDDDDDDDDDDDDDDD.....#",
+   "#.....DDDVDDDDDDDDDDDDDDDDDDDDDDDDDD.....#",
+   "#......DDDDDDDDDDDDDDDDDDDDDDDDDDDD......#",
+   "#.DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD.#",
+   "#.DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD.#",
+   "#.DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD.#",
+   "#.DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD.#",
+   "#....GGGGLLLLLLLLLLLLLLLLLLLLLLLLGGGG....#",
+   "#....GGGGLLLLLLLLLLLLLLLLLLLLLLLLGGGG....#",
+   "#........GGGGGGGGLGLLLLLLGGGGGGGG........#",
+   "#...........GG...GGG..........AAA........#",
+   "#..........GLLG..GGG.......GG.AAA........#",
+   "#.........GLLLLG..G.......GGGG.AAA.......#",
+   "#.........GLLLLG....GGGG...GG..AAA.......#",
+   "#..........GLLG....GGLLGG.......AAA......#",
+   "#...........GG.....GLLLLG.......AAA......#",
+   "#.................GGLLLLGG.......AAA.....#",
+   "#..................GLLLLG........AAAA....#",
+   "#..................GGLLGG.........AAAA...#",
+   "#...................GGGG..........AAAA...#",
+   "#.................................AAAA...#",
+   "#..................................A.....#",
+   "#........................................#",
+   "##########################################"
+  ],
+  "entries": [
+   21
+  ],
+  "buds": [
+   {
+    "cells": [
+     428,
+     429,
+     430,
+     431,
+     432,
+     433,
+     470,
+     471,
+     472,
+     473,
+     474,
+     475,
+     512,
+     513,
+     514,
+     515,
+     516,
+     517,
+     554,
+     555,
+     556,
+     557,
+     558,
+     559,
+     596,
+     597,
+     598,
+     599,
+     600,
+     601
+    ],
+    "count": 175
+   }
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "A",
+   "count": 19
+  },
+  {
+   "code": "A",
+   "count": 19
+  },
+  {
+   "code": "G",
+   "count": 28
+  },
+  {
+   "code": "G",
+   "count": 28
+  },
+  {
+   "code": "G",
+   "count": 28
+  },
+  {
+   "code": "L",
+   "count": 28
+  },
+  {
+   "code": "L",
+   "count": 28
+  },
+  {
+   "code": "L",
+   "count": 27
+  },
+  {
+   "code": "D",
+   "count": 47
+  },
+  {
+   "code": "D",
+   "count": 47
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "V",
+   "count": 11
+  },
+  {
+   "code": "V",
+   "count": 11
+  }
+ ],
+ "tray": [
+  [
+   19,
+   16,
+   15,
+   22,
+   6,
+   10,
+   9,
+   2
+  ],
+  [
+   21,
+   17,
+   14,
+   7,
+   11,
+   4,
+   1,
+   3
+  ],
+  [
+   20,
+   18,
+   23,
+   13,
+   12,
+   5,
+   0,
+   8
+  ]
+ ],
+ "mechanics": [
+  "bud"
+ ],
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

@@ -1301,6 +1301,28 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static bool ParallelRows { get; set; } = true;
 
+        [ThreadStatic]
+        private static bool s_oneThread;
+
+        /// <summary>
+        /// Runs <paramref name="render"/> with its pictures' rows on this thread alone (<see cref="Rows"/>), whatever
+        /// <see cref="ParallelRows"/> says: for a worker making pictures ahead while a level plays, which must leave the other
+        /// cores to the game. The bytes are the same.
+        /// </summary>
+        public static T OnOneThread<T>(Func<T> render)
+        {
+            bool was = s_oneThread;
+            s_oneThread = true;
+            try
+            {
+                return render();
+            }
+            finally
+            {
+                s_oneThread = was;
+            }
+        }
+
         /// <summary>
         /// Runs <paramref name="row"/> for every row of a <paramref name="width"/> × <paramref name="height"/> picture: in
         /// order on this thread for a small picture, else in bands spread over the processor's cores (this thread takes
@@ -1310,7 +1332,7 @@ namespace Bloomlings.Client.UI.Design
         internal static void Rows(int width, int height, Action<int> row)
         {
             int threads = Environment.ProcessorCount;
-            if (!ParallelRows || threads < 2 || height < 2 || (long)width * height < ParallelPixels)
+            if (!ParallelRows || s_oneThread || threads < 2 || height < 2 || (long)width * height < ParallelPixels)
             {
                 for (int py = 0; py < height; py++)
                 {

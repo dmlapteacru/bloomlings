@@ -1,0 +1,251 @@
+{
+ "level": 297,
+ "cls": "Normal",
+ "intro": null,
+ "breather": true,
+ "zoneMiss": true,
+ "gen": "2026-12-24",
+ "picture": "P0083",
+ "candidate": "P0083-Nhidden-g1224-br-0",
+ "recipe": "hidden",
+ "N": 341,
+ "W": 341,
+ "colours": 3,
+ "P": 9,
+ "columns": 3,
+ "linked": 0,
+ "hidden": 2,
+ "random": {
+  "runs": 100,
+  "wins": 91,
+  "share": 0.91,
+  "wilson95": [
+   0.838,
+   0.952
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   }
+  ],
+  "forks": 0,
+  "singleSafe": 0,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 30.4
+  }
+ },
+ "fairness": {
+  "checked": 1,
+  "unfair": 0,
+  "unknown": 0,
+  "fair": true,
+  "note": "перестановки материала и числа между скрытыми подами с тем же балансом"
+ },
+ "strategies": {},
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 1,
+    "minFree": 1,
+    "fullShare": 0,
+    "maxWaiting": 3
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 3.76,
+    "minFree": 1,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 4.16,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 4.31,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.33,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   }
+  ],
+  "launchesAfter80": 1,
+  "lastLaunchAtW": 87,
+  "seconds": 111.9
+ },
+ "dosePos": null,
+ "checks": {
+  "breather": true,
+  "forced": 0.16,
+  "opening": null,
+  "hold": null,
+  "greedyLoses": null,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.2,
+   "tight": 0.64
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 297,
+  "title": "Футбольный мяч",
+  "subject": "P0083",
+  "w": 25,
+  "h": 25,
+  "rowsBottomFirst": [
+   "############.############",
+   "#.......................#",
+   "#.........DDDDD.........#",
+   "#......DDDCCCCSDDD......#",
+   "#.....DCCCCCCCCSSSD.....#",
+   "#....DDDDCCCCCCSDDDD....#",
+   "#...DDDDDCCCCCCCDDDDD...#",
+   "#..DCCDDCCCCCCCCSDDSSD..#",
+   "#..DCCCDCCCCCCCCCDSSSD..#",
+   "#..DCCCCCCCCCCCCCSSSSD..#",
+   "#.DCCCCCCCCDDDCCCCSSSSD.#",
+   "#.DCCCCCCCDDDDDCCCCSSSD.#",
+   "#.DDDCCCCDDDDDDDCCCCDDD.#",
+   "#.DDDDCCCDDDDDDDCCCDDDD.#",
+   "#.DDDDDCCCDDDDDCCCDDDDD.#",
+   "#..DDDCCCCCDDDCCCCCDDD..#",
+   "#..DDCCCCCCCCCCCCCCCDD..#",
+   "#..DCCCCCCCCCCCCCCCCCD..#",
+   "#...DCCCCCCCDCCCCCCCD...#",
+   "#....DCCCCCDDDCCCCCD....#",
+   "#.....DCCCDDDDDCCCD.....#",
+   "#......DDDDDDDDDDD......#",
+   "#.........DDDDD.........#",
+   "#.......................#",
+   "#########################"
+  ],
+  "entries": [
+   12
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "D",
+    "count": 48
+   },
+   {
+    "color": "D",
+    "count": 48
+   },
+   {
+    "color": "D",
+    "count": 48
+   },
+   {
+    "color": "C",
+    "count": 44
+   },
+   {
+    "color": "C",
+    "count": 44
+   },
+   {
+    "color": "C",
+    "count": 44,
+    "mystery": "depth"
+   },
+   {
+    "color": "C",
+    "count": 43,
+    "mystery": "depth"
+   },
+   {
+    "color": "S",
+    "count": 11
+   },
+   {
+    "color": "S",
+    "count": 11
+   }
+  ],
+  "tray": [
+   [
+    7,
+    8,
+    5
+   ],
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    6
+   ]
+  ],
+  "recipe": "hidden",
+  "difficulty": "Normal"
+ }
+}

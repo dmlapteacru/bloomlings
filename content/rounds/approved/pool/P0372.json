@@ -1,7 +1,7 @@
 {
  "code": "P0372",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0256",
  "version": 2,
  "title": "Шествие заводных хлопушек",
  "theme": "Праздники и карнавал",

@@ -790,7 +790,7 @@ namespace Bloomlings.Client.Tests
             RoundIntroCard? latchAgain = RoundIntroCards.For(new RoundIntroduction("latch", true));
             Assert.That(latchAgain!.Kind, Is.EqualTo(RoundIntroKind.Reminder));
             Assert.That(latchAgain.Id, Is.EqualTo("round.intro.latch.reminder"));
-            Assert.That(RoundIntroCards.Mechanics, Is.EqualTo(new[] { "hidden", "links", "bridge", "latch", "canal", "shutters", "repair" }));
+            Assert.That(RoundIntroCards.Mechanics, Is.EqualTo(new[] { "hidden", "links", "bridge", "latch", "canal", "shutters", "repair", "bud" }));
 
             // the water channel (L101, L103) and the wooden shutters (L121, L123), 17 §9
             RoundIntroCard? canal = RoundIntroCards.For(new RoundIntroduction("canal", false));
@@ -807,6 +807,12 @@ namespace Bloomlings.Client.Tests
             Assert.That(repair!.Picture, Is.EqualTo(RoundIntroPicture.Repair));
             Assert.That(repair.LineKeys.Count, Is.EqualTo(3));
             Assert.That(RoundIntroCards.For("repair", true)!.Id, Is.EqualTo("round.intro.repair.reminder"));
+
+            // Bloom's closed bud (L251, L253; FR-072)
+            RoundIntroCard? bud = RoundIntroCards.For(new RoundIntroduction("bud", false));
+            Assert.That(bud!.Picture, Is.EqualTo(RoundIntroPicture.Bud));
+            Assert.That(bud.LineKeys.Count, Is.EqualTo(3));
+            Assert.That(RoundIntroCards.For("bud", true)!.Id, Is.EqualTo("round.intro.bud.reminder"));
             Assert.That(RoundIntroCards.For((RoundIntroduction?)null), Is.Null);
 
             // hidden cells (L51, L53) open with no card at all (the owner, 2026-11-01)
@@ -817,6 +823,24 @@ namespace Bloomlings.Client.Tests
             var seen = new HashSet<string> { "round.intro.hidden" };
             Assert.That(RoundIntroCards.ToShow(new RoundIntroduction("hidden", false), seen.Contains), Is.Null, "shown once");
             Assert.That(RoundIntroCards.ToShow(new RoundIntroduction("hidden", true), seen.Contains)!.Kind, Is.EqualTo(RoundIntroKind.Reminder));
+        }
+
+        /// <summary>
+        /// Every mechanic the validator lets a level introduce (17 §9) has its two cards, but hidden cells, which have none
+        /// by the owner's word of 2026-11-01 (FR-045). A new introduction without a card fails here instead of playing with no popup unnoticed.
+        /// </summary>
+        [Test]
+        public void EveryIntroducedMechanic_HasItsCards_OrIsKnownToHaveNone()
+        {
+            var noCard = new[] { "cells" };
+            foreach (var (mechanic, _, _) in RoundLevelValidator.IntroductionTable)
+            {
+                bool none = noCard.Contains(mechanic);
+                foreach (bool second in new[] { false, true })
+                    Assert.That(RoundIntroCards.For(mechanic, second) == null, Is.EqualTo(none), mechanic + (second ? " reminder" : " explanation"));
+                Assert.That(RoundIntroCards.Mechanics.Contains(mechanic), Is.EqualTo(!none), mechanic);
+            }
+            Assert.That(RoundIntroCards.Mechanics.All(m => RoundLevelValidator.IntroductionTable.Any(t => t.Mechanic == m)), Is.True, "every card's mechanic is introduced");
         }
 
         [Test]

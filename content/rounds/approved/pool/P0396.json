@@ -1,7 +1,7 @@
 {
  "code": "P0396",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0286",
  "version": 2,
  "title": "Деревянный кубик льда",
  "theme": "Обмен свойствами предметов",

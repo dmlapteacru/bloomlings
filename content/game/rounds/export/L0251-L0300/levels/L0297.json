@@ -1,0 +1,111 @@
+{
+ "format": "round-level.v1",
+ "number": 297,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "picture": {
+  "id": "P0083",
+  "version": 1
+ },
+ "board": {
+  "w": 25,
+  "h": 25,
+  "rowsBottomFirst": [
+   "############.############",
+   "#.......................#",
+   "#.........DDDDD.........#",
+   "#......DDDCCCCSDDD......#",
+   "#.....DCCCCCCCCSSSD.....#",
+   "#....DDDDCCCCCCSDDDD....#",
+   "#...DDDDDCCCCCCCDDDDD...#",
+   "#..DCCDDCCCCCCCCSDDSSD..#",
+   "#..DCCCDCCCCCCCCCDSSSD..#",
+   "#..DCCCCCCCCCCCCCSSSSD..#",
+   "#.DCCCCCCCCDDDCCCCSSSSD.#",
+   "#.DCCCCCCCDDDDDCCCCSSSD.#",
+   "#.DDDCCCCDDDDDDDCCCCDDD.#",
+   "#.DDDDCCCDDDDDDDCCCDDDD.#",
+   "#.DDDDDCCCDDDDDCCCDDDDD.#",
+   "#..DDDCCCCCDDDCCCCCDDD..#",
+   "#..DDCCCCCCCCCCCCCCCDD..#",
+   "#..DCCCCCCCCCCCCCCCCCD..#",
+   "#...DCCCCCCCDCCCCCCCD...#",
+   "#....DCCCCCDDDCCCCCD....#",
+   "#.....DCCCDDDDDCCCD.....#",
+   "#......DDDDDDDDDDD......#",
+   "#.........DDDDD.........#",
+   "#.......................#",
+   "#########################"
+  ],
+  "entries": [
+   12
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "D",
+   "count": 48
+  },
+  {
+   "code": "D",
+   "count": 48
+  },
+  {
+   "code": "D",
+   "count": 48
+  },
+  {
+   "code": "C",
+   "count": 44
+  },
+  {
+   "code": "C",
+   "count": 44
+  },
+  {
+   "code": "C",
+   "count": 44,
+   "mystery": "depth"
+  },
+  {
+   "code": "C",
+   "count": 43,
+   "mystery": "depth"
+  },
+  {
+   "code": "S",
+   "count": 11
+  },
+  {
+   "code": "S",
+   "count": 11
+  }
+ ],
+ "tray": [
+  [
+   7,
+   8,
+   5
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   6
+  ]
+ ],
+ "mechanics": [
+  "hidden"
+ ],
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

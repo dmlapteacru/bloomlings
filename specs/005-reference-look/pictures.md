@@ -159,6 +159,13 @@ disc); while a file is missing, the place's drawn glyph shows (`BottomNav.Fallba
 | D9 | `nav-shop.png` | 512 × 512 | the Shop: a cottage shop with a pink and white striped awning and flowers | `icon.nav.shop` |
 | D10 | `nav-wardrobe.png` | 512 × 512 | the Wardrobe: a pink shirt with a white flower on a gold hanger | `icon.nav.wardrobe` |
 | D11 | `nav-home.png` | 512 × 512 | Home: a cream cottage with a red roof, a wooden door and flowers | `icon.nav.home` |
+| ET1 | `eggtrail-map-1.jpg` … `-4.jpg` | 4 × 1080 × 2400, JPEG | Egg Trail's map (Easter, 2026-12-25), one 1080 × 9600 picture from its top: the golden egg's stage, the arch, brooks and bridges, cottages, the mill, the hen-house, the start; painted and laid by `tools/egg-trail/map.py`, every thing a toy of `tools/artkit` | `ui.eggtrail.map` |
+| ET2 | `eggtrail-egg-1.png` … `-9.png` | 720 × about 706 each | the nine eggs, a sheet each: whole, the shell open in two layers, its top beside the nest and in ten moments of its flight, three bits | `ui.eggtrail.egg` |
+| ET3 | `eggtrail-gold.png` | 1900 × 1692 | the golden egg's sheet: whole and open, crown, wings, nest, its top's flight | `ui.eggtrail.golden`, `.finale` |
+| ET4 | `eggtrail-small.png` | 1024 × 1120 | the nests, the bar's ten eggs, two paw prints, blossoms, two butterflies in parts, the light, its rays, a shade | `ui.eggtrail.prints`, `.butterfly`, `.light` |
+| ET5 | `eggtrail-sails.png` | 640 × 384 | the mill's sails | `ui.eggtrail.mill` |
+| ET6 | `eggtrail-balloon.png` | 264 × 420 | a painted egg as a hot-air balloon | `ui.eggtrail.balloon` |
+| ET7 | `eggtrail-logo.png` | 1298 × 282 | "Egg Trail" in toy letters between two eggs | `ui.eggtrail.logo` |
 | D12 | `nav-leaderboard.png` | 512 × 512 | the Leaderboard: a gold trophy with a star, flowers at its foot | `icon.nav.leaderboard` |
 | D13 | `nav-collection.png` | 512 × 512 | the Collection: a purple album with a white flower and gold corners | `icon.nav.collection` |
 

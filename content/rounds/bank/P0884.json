@@ -2,7 +2,27 @@
  "picture": "P0884",
  "candidates": [],
  "rejected": [],
- "searched": [],
+ "searched": [
+  {
+   "combo": "Hard|bud+shutters||tune|2026-12-24",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.6,
+    "attempts": 39,
+    "quick": 89,
+    "evaluated": 39,
+    "seconds": 268
+   },
+   "tried": 39,
+   "found": 1,
+   "reasons": {
+    "акценты: под бутоном (строим без них)": 36,
+    "evaluate: жадная стратегия выигрывает (§5)": 35,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 2,
+    "evaluate: дозы не подходят фактическому классу: бутон 1: счётчик 695 из всей работы 1394 вне 280–485 для Normal (§8: доля по классу, кратно 5, минимум 10)": 1
+   }
+  }
+ ],
  "tune": {
   "Super Hard|links+canal+latch|Super Hard": {
    "t": 0.15,
@@ -10,6 +30,16 @@
    "offset": 1.02,
    "quick": 0.2,
    "at": "2026-12-14"
+  },
+  "Hard|bud+shutters|Hard": {
+   "t": 0.6,
+   "cols": 4,
+   "offset": 1.4,
+   "quick": 0.225,
+   "at": "2026-12-25"
   }
- }
+ },
+ "placed": [
+  "P0884-Hbud+shutters-g1224-38"
+ ]
 }

@@ -1,0 +1,257 @@
+{
+ "format": "round-proof.v1",
+ "number": 287,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 12550000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 12550000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 27025000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 27025000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 36925000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 52300000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 80525000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 98275000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 127450000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 127450000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 186475000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 202000000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 225350000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 276875000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 319175000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 340175000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 381550000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 410625000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 410625000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 454600000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 469900000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 515975000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 537000000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 554250000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 571775000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 590350000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 661300000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 681000000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 704625000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 725800000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 222,
+  "share": 0.555,
+  "wilson95": [
+   0.506,
+   0.603
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.06,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 28,
+     "revealAt": 13,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 2,
+     "revealAt": 29,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.9,
+   "tight": 0.86
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 213,
+   "share": 0.533,
+   "wilson95": [
+    0.484,
+    0.581
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "repair": {
+   "material": "E",
+   "count": 55,
+   "atW": 0.048,
+   "command": 3,
+   "before": {
+    "places": 4,
+    "meanFree": 2.85,
+    "fullShare": 0,
+    "most": 2
+   },
+   "after": {
+    "places": 5,
+    "meanFree": 2.65,
+    "fullShare": 0,
+    "most": 4
+   },
+   "fastMost": 5,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0251-L0300.md",
+  "notes": [
+   "спокойная игра 53 % на границе по Wilson — решение человека (§5)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

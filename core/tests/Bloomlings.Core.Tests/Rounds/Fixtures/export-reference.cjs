@@ -41,6 +41,12 @@
 // hand routes, and placed levels L5, L13 and L28 given a repair by a fixed rule (the material with the most cells, a
 // sixth of them rounded down to a multiple of 5, at least 5; the level then has no capacity) with the solver's route.
 // Each case has the same entries as the shutter cases; its marks are the repair lines with the line before each.
+// Bloom's closed bud (17 §8 «Bloom Закрытый бутон», 2026-12-24), under `buds`: the hand-made levels of
+// tools/rounds/perf/toys.mjs budCases (one bud with two counts, two buds in parallel and with equal counts, a jam while the
+// bud is closed, a shutter, a bud and the repair reached by one clear) with their routes and whole logs, and placed levels
+// L5, L13 and L28 given a bud by a fixed rule (the 3×2 rectangle of colour cells nearest the board's middle, counting a
+// quarter of the colour cells outside it) with the solver's route. Each case has the same entries as the shutter cases;
+// its marks are the channel, shutter, bud and repair lines with the line before each.
 // Times are the reference's milliseconds × 1000, rounded (all of them are whole milliseconds here).
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -88,6 +94,8 @@ class Log {
       // water channel and shutters (17 §8, 2026-11-05)
       else if (e.type === 'channelReady') this.lines.push(`${at} channelReady`);
       else if (e.type === 'shutterOpen') this.lines.push(`${at} shutterOpen shutter=${e.shutter}`);
+      // Bloom's closed bud (17 §8, 2026-12-24)
+      else if (e.type === 'budOpen') this.lines.push(`${at} budOpen bud=${e.bud}`);
       // Twig's repair (17 §8, 2026-12-13)
       else if (e.type === 'repair') this.lines.push(`${at} repair slot=${e.slot}`);
       else throw Error('unknown event ' + e.type);
@@ -170,7 +178,8 @@ const definitionOf = d => ({ w: d.w, h: d.h, rowsBottomFirst: d.rowsBottomFirst,
   ...(d.hero ? { hero: d.hero } : {}), ...(d.hiddenCells ? { hiddenCells: d.hiddenCells } : {}),
   ...(d.latches ? { latches: d.latches.map(l => ({ column: l.column, depth: l.depth, key: l.key })) } : {}),
   ...(d.channel ? { channel: { spring: d.channel.spring, exits: d.channel.exits.map(e => ({ cell: e.cell, route: e.route.slice(), rideUs: e.rideUs })) } } : {}),
-  ...(d.shutters ? { shutters: d.shutters.map(x => ({ cells: x.cells.slice(), material: x.material, count: x.count })) } : {}) });
+  ...(d.shutters ? { shutters: d.shutters.map(x => ({ cells: x.cells.slice(), material: x.material, count: x.count })) } : {}),
+  ...(d.buds ? { buds: d.buds.map(x => ({ cells: x.cells.slice(), count: x.count })) } : {}) });
 // hidden cells by a fixed rule: every colour cell whose index hashes to 0 mod 7
 const pickCells = d => { const grid = d.rowsBottomFirst.join(''), out = [];
   for (let i = 0; i < grid.length; i++) if (R.CHANNELS.includes(grid[i]) && (Math.imul(i, 40503) >>> 0) % 7 === 0) out.push(i);
@@ -300,7 +309,7 @@ function objectCase(name, d, route, full) {
   route = route || sv.route;
   const sol = solution(d, route), games = [];
   for (let i = 0; i < 40; i++) games.push(randomGame(d, 1 * 7919 + i * 104729 + 1));
-  const marks = []; sol.lines.forEach((l, i) => { if (/ (channelReady|channelOpen|shutterOpen|repair)( |$)/.test(l)) marks.push(sol.lines[i - 1] || '', l); });
+  const marks = []; sol.lines.forEach((l, i) => { if (/ (channelReady|channelOpen|shutterOpen|budOpen|repair)( |$)/.test(l)) marks.push(sol.lines[i - 1] || '', l); });
   return { name, definition: d, route, marks, ...(full ? { lines: sol.lines } : {}),
     solution: { windows: sol.windows, outcome: sol.outcome, endUs: sol.endUs, finalSignature: sol.finalSignature },
     timed: timed(d, route), random: { seedBase: 1, runs: games.length, wins: games.reduce((a, g) => a + g[1], 0), games },
@@ -361,6 +370,26 @@ async function repairCases() {
   return cases;
 }
 
+// a bud by a fixed rule: the 3×2 rectangle of colour cells (no entry, no hidden cell, not under a shutter) nearest the
+// board's middle, counting a quarter of the colour cells outside it (at least 1)
+function pickBud(d) {
+  const grid = d.rowsBottomFirst.join(''), entries = d.entries || [Math.floor(d.w / 2)], hidden = new Set(d.hiddenCells || []);
+  const shut = new Set((d.shutters || []).flatMap(x => x.cells));
+  const ok = i => R.CHANNELS.includes(grid[i]) && !entries.includes(i) && !hidden.has(i) && !shut.has(i), spots = [];
+  for (let y = 0; y + 1 < d.h; y++) for (let x = 0; x + 2 < d.w; x++) spots.push([Math.abs(x + 1 - d.w / 2) + Math.abs(y + 0.5 - d.h / 2), y * d.w + x]);
+  spots.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  for (const [, at] of spots) { const cells = [at, at + 1, at + 2, at + d.w, at + d.w + 1, at + d.w + 2]; if (!cells.every(ok)) continue;
+    let outside = 0; for (let i = 0; i < grid.length; i++) if (R.CHANNELS.includes(grid[i]) && !cells.includes(i)) outside++;
+    return [{ cells, count: Math.max(1, Math.floor(outside / 4)) }]; }
+  throw Error('no rectangle');
+}
+async function budCases() {
+  const T = await import(path.join(repo, 'tools/rounds/perf/toys.mjs'));
+  const cases = T.budCases().map(c => objectCase(c.name, definitionOf(c.definition), c.route, true));
+  for (const n of [5, 13, 28]) { const base = definitionOf(placedDefinition(n)); cases.push(objectCase(`L${String(n).padStart(4, '0')}+bud`, { ...base, buds: pickBud(base) }, null, false)); }
+  return cases;
+}
+
 const out = {
   format: 'bloomlings-round-reference-1',
   note: 'Generated by export-reference.cjs from the reference round engine; do not edit by hand.',
@@ -391,6 +420,7 @@ cellCases().then(async cases => {
   out.channels = await channelCases();
   out.shutters = await shutterCases();
   out.repairs = await repairCases();
-  for (const c of [...out.channels, ...out.shutters, ...out.repairs]) console.error(`${c.name}: ${c.marks.length / 2} channel/shutter lines, ${c.solution.outcome}, random ${c.random.wins}/${c.random.runs}, solver ${c.solver.win} ${c.solver.nodes} nodes`);
+  out.buds = await budCases();
+  for (const c of [...out.channels, ...out.shutters, ...out.repairs, ...out.buds]) console.error(`${c.name}: ${c.marks.length / 2} channel/shutter lines, ${c.solution.outcome}, random ${c.random.wins}/${c.random.runs}, solver ${c.solver.win} ${c.solver.nodes} nodes`);
   fs.writeFileSync(path.join(__dirname, 'reference-rounds.json'), JSON.stringify(out) + '\n');
 });
