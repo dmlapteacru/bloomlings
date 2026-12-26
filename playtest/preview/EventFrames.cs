@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Content.Rounds;
@@ -19,6 +20,20 @@ namespace Bloomlings.Playtest.Preview
     /// </summary>
     public static partial class Fixtures
     {
+        /// <summary>The event series as the APK reads them (<c>content/events/events.json</c>).</summary>
+        internal static IReadOnlyList<EventPack> EventSeries(string root) => EventPack.Read(path =>
+        {
+            string file = Path.Combine(root, "content", "events", path);
+            return File.Exists(file) ? File.ReadAllBytes(file) : null;
+        });
+
+        /// <summary>The series' names in <c>events.json</c>.</summary>
+        private static string[] EventNames(string root)
+        {
+            using JsonDocument doc = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(root, "content", "events", "events.json")));
+            return doc.RootElement.GetProperty("events").EnumerateArray().Select(e => e.GetProperty("id").GetString()!).ToArray();
+        }
+
         public static IEnumerable<Fixture> Events(string root)
         {
             RoundContentSet Read(string folder) => RoundContentSet.Read(path =>
@@ -27,30 +42,21 @@ namespace Bloomlings.Playtest.Preview
                 return File.Exists(file) ? File.ReadAllBytes(file) : null;
             });
 
-            string folder = Path.Combine(root, "content", "events");
-            IReadOnlyList<EventPack> packs = EventPack.Read(path =>
-            {
-                string file = Path.Combine(folder, path);
-                return File.Exists(file) ? File.ReadAllBytes(file) : null;
-            });
-            if (packs.Count == 0)
+            IReadOnlyList<EventPack> all = EventSeries(root);
+
+            // Those with a page of their own are not browsed (HeartWeekFrames), but Home shows their bubbles as the APK's.
+            EventPack[] packs = all.Where(pack => TrailEvents.Make(pack.Page) == null).ToArray();
+            if (packs.Length == 0)
             {
                 yield break;
             }
-
-            // Heart Week's set too, so Home shows the bubbles of the APK.
-            string season = Path.Combine(folder, "valentine");
-            EventPack? heartWeek = EventPack.ReadSet("heartweek", "heartweek.title", path =>
-            {
-                string file = Path.Combine(season, path == "palette.json" ? "game/palette.json" : path);
-                return File.Exists(file) ? File.ReadAllBytes(file) : null;
-            });
 
             DesignApp Open(string data)
             {
                 var empty = new ContentSet(0, 0, Array.Empty<LevelDefinition>(), Array.Empty<BasePicture>());
                 var app = new DesignApp(data, empty, new Silence(), false,
-                    rounds: Read(Path.Combine(root, "content", "game", "rounds", "published")), events: packs, heartWeek: heartWeek);
+                    rounds: Read(Path.Combine(root, "content", "game", "rounds", "published")), events: all);
+                app.LocalClock = () => new DateTime(2026, 12, 26, 12, 0, 0, DateTimeKind.Local);
                 app.Meta.Save.Progression.HighestCompletedLevel = 30;
                 return app;
             }
@@ -58,11 +64,13 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(310, "events-home", "Events: Home's bubbles, one a pack (the owner, 2026-12-10)", (p, data) =>
             {
                 DesignApp app = Open(data);
+                Expect(all.Count == EventNames(root).Length, "every series events.json names is in the build");
+                Expect(app.Events.Count == packs.Length && app.Trails.Count == all.Count - packs.Length, "a series with a page is a trail event, the others are browsed");
                 app.GoHome();
                 RunTo(app, p, 1.5f);
                 // The owner, 2026-12-14: an event's bubble shows only once its own picture is in.
                 ReferenceHomeRegions r = ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p));
-                for (int i = 0; i < packs.Count; i++)
+                for (int i = 0; i < packs.Length; i++)
                 {
                     bool pictured = p.HasSprite(PainterBase.DecorPrefix + "bubble-" + packs[i].Id);
                     app.GoHome();
@@ -86,7 +94,7 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
             });
 
-            for (int i = 0; i < packs.Count && i < 2; i++)
+            for (int i = 0; i < packs.Length && i < 2; i++)
             {
                 EventPack pack = packs[i];
                 yield return new Fixture(311 + i, "events-" + pack.Id, "Events: " + pack.Id + "'s first level in its picture's own colours", (p, data) =>
@@ -105,7 +113,7 @@ namespace Bloomlings.Playtest.Preview
             }
 
             // The biggest large scene of each event (59 × 59 cells) on the bigger board, and the bubble coming back to the place.
-            for (int i = 0; i < packs.Count && i < 2; i++)
+            for (int i = 0; i < packs.Length && i < 2; i++)
             {
                 EventPack pack = packs[i];
                 yield return new Fixture(313 + i, "events-" + pack.Id + "-large", "Events: " + pack.Id + "'s biggest large scene, left and opened again from its bubble", (p, data) =>
@@ -133,7 +141,7 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(315, "events-playing", "Events: a level a few taps in, the Bloomlings clearing, nothing counted", (p, data) =>
             {
                 DesignApp app = Open(data);
-                app.OpenEvent(packs[packs.Count - 1], 1);
+                app.OpenEvent(packs[packs.Length - 1], 1);
                 Run(app, p, 0.5f);
                 RoundLevelScreen s = app.Round!;
                 for (int i = 0; i < 3; i++)

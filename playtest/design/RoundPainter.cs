@@ -271,23 +271,24 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The top bar of an event bubble's level (the owner, 2026-12-09): back to Home in Pause's place, ‹ and › round the
+        /// The top bar of an event bubble's level (the owner, 2026-12-09): back to Home in Pause's place (a life lost in the round's middle, as by
+        /// the system's back), ‹ and › round the
         /// set's sign ("Summer Fest 3 / 20"), a narrower sign so both fit between back and the speed pill. The speed pill is
         /// there as on a main level (the owner, 2026-12-18: an event level ran at ×2 with no button, the saved speed-up being
         /// on from the main run).
         /// </summary>
         private static void BrowseBar(IPainter p, RoundLevelScreen s, ReferenceGameplayRegions r, RoundBrowse browse, bool live)
         {
-            if (browse.Season)
+            if (browse.Trail is TrailSession trail)
             {
-                // Heart Week's level: back to its page, its place on the trail on the sign, no browsing.
-                Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.ReturnToHeartWeek : null);
-                Kit.LevelPill(p, r.Sign, PlaytestText.F("heartweek.sign", browse.Index, browse.Count));
+                // A trail event's level: back to its page, its place on the trail on the sign, no browsing.
+                Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.LeaveRound : null);
+                Kit.LevelPill(p, r.Sign, trail.Sign(browse.Index));
                 Kit.SpeedPill(p, r.Speed, s.Meta.Save.Settings.Speed2x, live ? s.ToggleSpeed : (Action?)null);
                 return;
             }
 
-            Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.GoHome : null);
+            Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.LeaveRound : null);
             float w = r.Sign.Width / 0.42f;
             float size = 0.105f * w, gap = 0.012f * w;
             float centre = (r.Pause.Right + r.Speed.Left) / 2f;

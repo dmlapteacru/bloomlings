@@ -757,13 +757,10 @@ namespace Bloomlings.Playtest.Design
         {
             if (Won && Payout == null && Browse != null)
             {
-                // An event bubble's level is only looked at: nothing is recorded or paid. A Heart Week level counts on its
-                // trail (in memory: the prototype pays nothing).
+                // An event bubble's level is only looked at: nothing is recorded or paid. A trail event's level (Heart Week's)
+                // counts on its trail, written and its stop paid at once.
                 Payout = new WinPayout(null, null);
-                if (Browse.Season)
-                {
-                    _app.HeartWeekWon(Browse.Index);
-                }
+                Browse.Trail?.Won(Browse.Index);
             }
 
             if (Won && Payout == null)
@@ -780,19 +777,19 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The win's button: Next while browsing an event's pictures, else Continue (back to the map or Home).</summary>
-        public string NextLabel => PlaytestText.T(Browse != null && !Browse.Season ? "common.next" : "home.continue");
+        public string NextLabel => PlaytestText.T(Browse != null && Browse.Trail == null ? "common.next" : "home.continue");
 
         /// <summary>
         /// The win's button: the milestone card when this level had one, else Home through a loading screen, where the win's
-        /// rewards are handed out (the owner's word of 2026-12-18; <see cref="DesignApp.HomeAfterWin"/>). Heart Week goes back
-        /// to its map, an event's pictures on to the next.
+        /// rewards are handed out (the owner's word of 2026-12-18; <see cref="DesignApp.HomeAfterWin"/>). A trail event goes back
+        /// to its map, a browsed event's pictures on to the next.
         /// </summary>
         public void Next()
         {
-            if (Browse != null && Browse.Season)
+            if (Browse?.Trail is TrailSession trail)
             {
-                // Heart Week: back to its map, where the bar fills and a reached chest opens.
-                _app.ReturnToHeartWeek();
+                // A trail event: back to its map, where the bar fills and a reached stop opens.
+                _app.ReturnToTrail(trail);
                 return;
             }
 
@@ -861,8 +858,8 @@ namespace Bloomlings.Playtest.Design
     /// <summary>
     /// A level of an event pack (<see cref="EventPack"/>), browsed: its place in the pack and its picture's own colours
     /// (<see cref="Palette"/>, null for the round palette) under <see cref="Tag"/> (<see cref="RoundLook.UsePalette"/>). A
-    /// <see cref="Season"/> level is Heart Week's: played in order from its page, its win counted on the trail, back and Next
+    /// <see cref="Trail"/> event's level (Heart Week's) is played in order from its page, its win counted on the trail, back and Next
     /// returning to the page.
     /// </summary>
-    public sealed record RoundBrowse(EventPack Pack, int Index, int Count, IReadOnlyDictionary<char, string>? Palette, string Tag, bool Season = false);
+    public sealed record RoundBrowse(EventPack Pack, int Index, int Count, IReadOnlyDictionary<char, string>? Palette, string Tag, TrailSession? Trail = null);
 }

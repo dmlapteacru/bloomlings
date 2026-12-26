@@ -45,7 +45,7 @@ namespace Bloomlings.Client.Meta.Stats
 
         public DateTime StartedLocal { get; set; }
 
-        /// <summary>"main" for the game's levels, "heartweek" for the season's, "event:&lt;id&gt;" for an event's pictures.</summary>
+        /// <summary>"main" for the game's levels, a trail event's own set for its levels ("heartweek"), "event:&lt;id&gt;" for a browsed event's pictures.</summary>
         public string Set { get; set; } = "main";
 
         public int Level { get; set; }

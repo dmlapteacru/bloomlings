@@ -38,7 +38,7 @@ namespace Bloomlings.Playtest.Design
         public TreasureTrailSession(string? folder)
         {
             _folder = folder;
-            string[]? lines = folder == null ? null : Read(Path.Combine(folder, FileName)) ?? Read(Path.Combine(folder, FileName + ".bak"));
+            string[]? lines = EventFile.Read(folder, FileName, read => TreasureTrailGame.Parse(read) != null);
             Loaded = TreasureTrailGame.Parse(lines);
             Game = Loaded ?? new TreasureTrailGame(TreasureTrailConfig.RunId, Seed(TreasureTrailConfig.RunId));
             Roll = () => RollDie();
@@ -551,78 +551,8 @@ namespace Bloomlings.Playtest.Design
             _credited = done;
         }
 
-        /// <summary>A written state's lines, or null when the file is missing or unreadable (then the backup is read).</summary>
-        private static string[]? Read(string path)
-        {
-            try
-            {
-                if (!File.Exists(path))
-                {
-                    return null;
-                }
-
-                string[] lines = File.ReadAllLines(path);
-                return TreasureTrailGame.Parse(lines) != null ? lines : null;
-            }
-            catch (IOException)
-            {
-                return null;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return null;
-            }
-        }
-
         /// <summary>Writes the state (whole, then swapped in with the last one kept beside it); false when it could not be written.</summary>
-        private bool Save()
-        {
-            if (_folder == null)
-            {
-                return true;
-            }
-
-            try
-            {
-                if (FailWrites)
-                {
-                    throw new IOException("the preview's broken disk");
-                }
-
-                Directory.CreateDirectory(_folder);
-                string path = Path.Combine(_folder, FileName), part = path + ".part";
-                using (var stream = new FileStream(part, FileMode.Create, FileAccess.Write, FileShare.None))
-                using (var writer = new StreamWriter(stream, new System.Text.UTF8Encoding(false)))
-                {
-                    foreach (string line in Game.Format())
-                    {
-                        writer.WriteLine(line);
-                    }
-
-                    writer.Flush();
-                    stream.Flush(true);
-                }
-
-                if (File.Exists(path))
-                {
-                    File.Replace(part, path, path + ".bak");
-                }
-                else
-                {
-                    File.Move(part, path);
-                }
-
-                return true;
-            }
-            catch (IOException)
-            {
-                return false;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return false;
-            }
-        }
+        private bool Save() => EventFile.Write(_folder, FileName, Game.Format(), FailWrites);
 
         /// <summary>A run's seed from its id (FNV-1a), so a run's rolls are the same on every device and after a restart.</summary>
         public static ulong Seed(string runId)

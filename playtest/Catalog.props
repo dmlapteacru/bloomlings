@@ -22,30 +22,17 @@
     <RoundContentPicturePack Include="$(RoundContentDir)pictures/*.jsonl.gz" />
   </ItemGroup>
   <!--
-    Heart Week's season set (the owner's word of 2026-12-15): the Valentine series' published round set
-    (content/events/valentine/published, made with playtest/check's publish-dev mode from its game/ folder) and its pictures'
-    colours (game/palette.json), packed under season/ (PlaytestContent.ReadSeasonFile); SeasonDir names another event.
-  -->
-  <PropertyGroup>
-    <SeasonDir Condition="'$(SeasonDir)' == ''">$(MSBuildThisFileDirectory)../content/events/valentine/</SeasonDir>
-    <SeasonDir Condition="!HasTrailingSlash('$(SeasonDir)')">$(SeasonDir)/</SeasonDir>
-  </PropertyGroup>
-  <ItemGroup Condition="Exists('$(SeasonDir)published/manifest.json')">
-    <SeasonContentFile Include="$(SeasonDir)published/**/*" />
-    <SeasonPalette Include="$(SeasonDir)game/palette.json" Condition="Exists('$(SeasonDir)game/palette.json')" />
-  </ItemGroup>
-  <!--
-    Home's event bubbles (the owner, 2026-12-09 / 2026-12-10; since "add Easter and summer" of 2026-12-21 the full event
+    The event series (the owner, 2026-12-09 / 2026-12-10; since "add Easter and summer" of 2026-12-21 the full
     series, the picture sheets' first sets in content/experiments/ no longer packed): content/events/events.json and each
-    named pack's published round set and pictures' colours (content/events/README.md), browsed with ‹ › and never counted
-    as progress. Packed under events/ as they lie, without the season's own event (above); EventsDir names another folder.
+    named pack's published round set and pictures' colours (content/events/README.md), played on its event's map page (Heart
+    Week's) or browsed with ‹ › from its bubble. Packed under events/ as they lie; EventsDir names another folder.
   -->
   <PropertyGroup>
     <EventsDir Condition="'$(EventsDir)' == ''">$(MSBuildThisFileDirectory)../content/events/</EventsDir>
     <EventsDir Condition="!HasTrailingSlash('$(EventsDir)')">$(EventsDir)/</EventsDir>
   </PropertyGroup>
   <ItemGroup Condition="Exists('$(EventsDir)events.json')">
-    <EventContentFile Include="$(EventsDir)events.json;$(EventsDir)*/palette.json;$(EventsDir)*/game/palette.json;$(EventsDir)*/published/**/*" Exclude="$(SeasonDir)**/*" />
+    <EventContentFile Include="$(EventsDir)events.json;$(EventsDir)*/palette.json;$(EventsDir)*/game/palette.json;$(EventsDir)*/published/**/*" />
   </ItemGroup>
   <Target Name="CheckRoundContent" BeforeTargets="PrepareForBuild">
     <Error Condition="'@(RoundContentManifest)' == ''"

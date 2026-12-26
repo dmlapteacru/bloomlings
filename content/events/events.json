@@ -1,8 +1,9 @@
 {
  "format": "bloomlings-events-1",
- "note": "The event series on Home's event bubbles of the full playtest (the owner, 2026-12-21: \"add Easter and summer\"), in this order; Valentine's plays on Heart Week's page instead (playtest/Catalog.props SeasonDir). title is a Strings_en.csv key. README.md.",
+ "note": "The event series of the full playtest, in this order (the owner, 2026-12-21: \"add Easter and summer\"). One with a \"page\" is played on its map page (playtest/design/TrailEvent.cs TrailEvents: heartweek is Heart Week's; a page not there yet leaves the series browsed), one without is browsed from its Home bubble. title is a Strings_en.csv key. README.md.",
  "events": [
-  {"id": "easter", "title": "event.egg_trail"},
+  {"id": "valentine", "title": "heartweek.title", "page": "heartweek"},
+  {"id": "easter", "title": "event.egg_trail", "page": "egg_trail"},
   {"id": "summer-fest", "title": "event.summer_fest"}
  ]
 }

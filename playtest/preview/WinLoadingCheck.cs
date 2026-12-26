@@ -153,6 +153,9 @@ namespace Bloomlings.Playtest.Preview
             /// <summary>How late a made picture comes here (a slow phone's first launch: more).</summary>
             public int PicturesLate = PictureDraws;
 
+            /// <summary>How late a picture of the game's files comes here.</summary>
+            public int SpritesLate = SpriteDraws;
+
             public IPainter Painter = null!;
 
             /// <summary>False: everything comes at once (the level's own play); true: what is new comes late.</summary>
@@ -175,6 +178,9 @@ namespace Bloomlings.Playtest.Preview
             /// <summary>What held the draw.</summary>
             public HashSet<string> Held { get; } = new HashSet<string>(StringComparer.Ordinal);
 
+            /// <summary>What the draw showed the page without: drawn in passing (not only asked for) before it was there.</summary>
+            public HashSet<string> Missed { get; } = new HashSet<string>(StringComparer.Ordinal);
+
             /// <summary>The hero's frame drawn last.</summary>
             public string? Hero { get; private set; }
 
@@ -192,6 +198,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 _draw++;
                 Held.Clear();
+                Missed.Clear();
                 Shown.Clear();
             }
 
@@ -244,7 +251,7 @@ namespace Bloomlings.Playtest.Preview
                         if (!_due.TryGetValue(key, out int due))
                         {
                             bool late = Late || (LateAlways != null && asked.StartsWith(LateAlways, StringComparison.Ordinal));
-                            due = _draw + (!late ? 0 : sprite ? SpriteDraws : PicturesLate);
+                            due = _draw + (!late ? 0 : sprite ? SpritesLate : PicturesLate);
                             Waited += late ? 1 : 0;
                             _due.Add(key, due);
                         }
@@ -254,6 +261,10 @@ namespace Bloomlings.Playtest.Preview
                             if (!_passing)
                             {
                                 Held.Add(key);
+                            }
+                            else if (!_warming && (name is nameof(IPainter.Sprite) or nameof(IPainter.SpritePart) or nameof(IPainter.SpriteTint) or nameof(IPainter.SpriteSkin) or nameof(IPainter.Picture)))
+                            {
+                                Missed.Add(key);
                             }
 
                             return exists ? true : null;

@@ -1,35 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Bloomlings.Client.Meta.MiniGames;
 
 namespace Bloomlings.Client.UI.Design
 {
-    /// <summary>
-    /// One chest's landing on Heart Week's map as the owner's <c>Checkpoints.json</c> gives it (2026-12-15): its middle from
-    /// the map's left and bottom and its size in the map's pixels, mirrored when <see cref="Flip"/>.
-    /// </summary>
-    public readonly struct HeartWeekSpot
-    {
-        public HeartWeekSpot(float x, float yFromBottom, float width, float height, bool flip)
-        {
-            X = x;
-            YFromBottom = yFromBottom;
-            Width = width;
-            Height = height;
-            Flip = flip;
-        }
-
-        public float X { get; }
-
-        public float YFromBottom { get; }
-
-        public float Width { get; }
-
-        public float Height { get; }
-
-        public bool Flip { get; }
-    }
-
     /// <summary>A prize in a chest: coins, or charges of a booster (its id: <c>return</c>, <c>shuffle</c>, <c>extra_slot</c>, <c>bloom_burst</c>).</summary>
     public readonly struct HeartWeekPrize
     {
@@ -49,36 +24,6 @@ namespace Bloomlings.Client.UI.Design
         public static HeartWeekPrize OfCoins(int amount) => new HeartWeekPrize(null, amount);
 
         public static HeartWeekPrize OfBooster(string id, int amount) => new HeartWeekPrize(id, amount);
-    }
-
-    /// <summary>
-    /// A picture moving over Heart Week's map now: its middle from the map's left and bottom, its size in the map's pixels, its
-    /// turn (degrees, clockwise) and its opacity.
-    /// </summary>
-    public readonly struct HeartWeekPose
-    {
-        public HeartWeekPose(float x, float y, float width, float height, float degrees, float alpha)
-        {
-            X = x;
-            Y = y;
-            Width = width;
-            Height = height;
-            Degrees = degrees;
-            Alpha = alpha;
-        }
-
-        public float X { get; }
-
-        /// <summary>The middle's height from the map's bottom.</summary>
-        public float Y { get; }
-
-        public float Width { get; }
-
-        public float Height { get; }
-
-        public float Degrees { get; }
-
-        public float Alpha { get; }
     }
 
     /// <summary>
@@ -107,18 +52,18 @@ namespace Bloomlings.Client.UI.Design
         /// The chests' landings in play order, the grand chest last (<c>Checkpoints.json</c>: centerX, centerYFromBottom,
         /// width, height, flipX).
         /// </summary>
-        public static readonly IReadOnlyList<HeartWeekSpot> Chests = new[]
+        public static readonly IReadOnlyList<TrailSpot> Chests = new[]
         {
-            new HeartWeekSpot(511.5f, 507f, 225f, 182f, false),
-            new HeartWeekSpot(278f, 1373.5f, 204f, 165f, false),
-            new HeartWeekSpot(733f, 2238.5f, 204f, 165f, true),
-            new HeartWeekSpot(652f, 3198.5f, 204f, 165f, true),
-            new HeartWeekSpot(286f, 4183.5f, 204f, 165f, false),
-            new HeartWeekSpot(731f, 5198.5f, 204f, 165f, true),
-            new HeartWeekSpot(360f, 6123.5f, 204f, 165f, false),
-            new HeartWeekSpot(751f, 7053.5f, 204f, 165f, true),
-            new HeartWeekSpot(310f, 8128.5f, 204f, 165f, false),
-            new HeartWeekSpot(540f, 9157.5f, 354f, 265f, false),
+            new TrailSpot(511.5f, 507f, 225f, 182f, false),
+            new TrailSpot(278f, 1373.5f, 204f, 165f, false),
+            new TrailSpot(733f, 2238.5f, 204f, 165f, true),
+            new TrailSpot(652f, 3198.5f, 204f, 165f, true),
+            new TrailSpot(286f, 4183.5f, 204f, 165f, false),
+            new TrailSpot(731f, 5198.5f, 204f, 165f, true),
+            new TrailSpot(360f, 6123.5f, 204f, 165f, false),
+            new TrailSpot(751f, 7053.5f, 204f, 165f, true),
+            new TrailSpot(310f, 8128.5f, 204f, 165f, false),
+            new TrailSpot(540f, 9157.5f, 354f, 265f, false),
         };
 
         /// <summary>The chests on the map, the grand chest the last.</summary>
@@ -129,258 +74,57 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>Cloud picture <paramref name="index"/> (0–4).</summary>
         public static string Cloud(int index) => "heartweek-cloud-" + (index + 1).ToString(CultureInfo.InvariantCulture);
+
+        /// <summary>The map as the shared page lays it out (<see cref="TrailLook"/>).</summary>
+        public static readonly TrailMap Map = new TrailMap(Width, Height, new[] { Tile(0), Tile(1), Tile(2), Tile(3) }, LogoSize, Chests);
     }
 
     /// <summary>
-    /// Heart Week's trail (the owner's word of 2026-12-15: "we divide the number of levels by the checkpoints"): the season's
-    /// levels played one after another, the chests reached at even shares of them (the k-th of n chests after
-    /// round(k · levels / n) wins, half away from zero), the last chest the grand one after the last level. Engine-free.
-    /// </summary>
-    public sealed class HeartWeekTrail
-    {
-        private readonly int[] _bounds;
-
-        /// <summary>A trail of <paramref name="levels"/> levels and <paramref name="chests"/> chests (at least one level a chest).</summary>
-        public HeartWeekTrail(int levels, int chests)
-        {
-            if (chests < 1)
-            {
-                throw new ArgumentException("A trail needs a chest.", nameof(chests));
-            }
-
-            if (levels < chests)
-            {
-                throw new ArgumentException("A trail needs at least one level a chest.", nameof(levels));
-            }
-
-            Levels = levels;
-            Chests = chests;
-            _bounds = new int[chests];
-            for (int k = 0; k < chests; k++)
-            {
-                _bounds[k] = (int)Math.Round((k + 1) * (double)levels / chests, MidpointRounding.AwayFromZero);
-            }
-        }
-
-        public int Levels { get; }
-
-        public int Chests { get; }
-
-        /// <summary>The wins that reach chest <paramref name="chest"/> (0-based).</summary>
-        public int Bound(int chest) => _bounds[Math.Max(0, Math.Min(Chests - 1, chest))];
-
-        /// <summary>The chests reached after <paramref name="wins"/> wins.</summary>
-        public int Reached(int wins)
-        {
-            int reached = 0;
-            while (reached < Chests && _bounds[reached] <= wins)
-            {
-                reached++;
-            }
-
-            return reached;
-        }
-
-        /// <summary>The wins toward the next chest and the wins it takes (the last chest's when every chest is reached).</summary>
-        public (int Done, int Need) Toward(int wins)
-        {
-            int next = Math.Min(Reached(wins), Chests - 1);
-            int start = next == 0 ? 0 : _bounds[next - 1];
-            int need = _bounds[next] - start;
-            return (Math.Max(0, Math.Min(need, wins - start)), need);
-        }
-
-        /// <summary>How far along: the chests reached plus the share of the way to the next (a checkpoint track's progress).</summary>
-        public float Progress(int wins)
-        {
-            int reached = Reached(wins);
-            if (reached >= Chests)
-            {
-                return Chests;
-            }
-
-            (int done, int need) = Toward(wins);
-            return reached + (need > 0 ? done / (float)need : 0f);
-        }
-
-        /// <summary>The level the Level button plays after <paramref name="wins"/> wins (1-based; the last once all are won).</summary>
-        public int NextLevel(int wins) => Math.Max(1, Math.Min(Levels, wins + 1));
-
-        /// <summary>Whether every level is won.</summary>
-        public bool Done(int wins) => wins >= Levels;
-    }
-
-    /// <summary>
-    /// Heart Week's page (the owner's word of 2026-12-15, after Squeeze Pop's Rail Rush map: "background, chests, clouds to
+    /// Heart Week's page (the owner's word of 2026-12-15: "background, chests, clouds to
     /// launch into flight, also the hot-air balloon and heart-shaped balloons; everything should move slowly and smoothly; the
     /// winged chest is the bubble icon; at the top the logo and the progress bar, the wins to the next chest, and at the bar's
     /// end the main chest; a red Level button with the number in a heart; a tap on a chest shows a tooltip with the prizes,
-    /// any for now"), laid out and moved engine-free; the playtest's <c>HeartWeekScreen</c> draws it.
+    /// any for now"), moved engine-free; the playtest's <c>HeartWeekEvent</c> draws it. Its page, view and glide are every trail event's
+    /// (<see cref="TrailLook"/>, the names here thin calls over this map), its plan <see cref="TrailPlans.HeartWeek"/>; here are the
+    /// chests' motion, the tooltip in its soft look and what moves over the map.
     /// </summary>
     public static class HeartWeekLook
     {
-        /// <summary>The season's window (liveops plan 2027-02-07, §7: Friday 5 February to Monday 15 February 2027), local days.</summary>
-        public static readonly DateTime Starts = new DateTime(2027, 2, 5), Ends = new DateTime(2027, 2, 16);
-
-        /// <summary>
-        /// When the season's window closes as the page shows it at <paramref name="localNow"/>: its end inside the window, else
-        /// the playtest's stand-in, the next Monday's start (at least a day away), so the timer counts before the calendar.
-        /// </summary>
-        public static DateTime EndsAt(DateTime localNow)
-        {
-            if (localNow >= Starts && localNow < Ends)
-            {
-                return Ends;
-            }
-
-            DateTime day = localNow.Date.AddDays(1);
-            while (day.DayOfWeek != DayOfWeek.Monday || (day - localNow).TotalDays < 1d)
-            {
-                day = day.AddDays(1);
-            }
-
-            return day;
-        }
+        /// <summary>When the season's window closes as the page shows it at <paramref name="localNow"/> (<see cref="TrailWindow.EndsAt"/>).</summary>
+        public static DateTime EndsAt(DateTime localNow) => TrailPlans.HeartWeek.Window.EndsAt(localNow);
 
         /// <summary>
         /// Each chest's prizes (stand-ins until the owner decides, the owner's word of 2026-12-15: "any for now"): coins growing
-        /// along the road and a booster's charge or two, the grand chest the most.
+        /// along the road and a booster's charge or two, the grand chest the most (<see cref="TrailPlans.Stop"/>).
         /// </summary>
-        public static IReadOnlyList<HeartWeekPrize> Prizes(int chest, int chests)
-        {
-            if (chest >= chests - 1)
-            {
-                return new[]
-                {
-                    HeartWeekPrize.OfCoins(500), HeartWeekPrize.OfBooster("return", 2), HeartWeekPrize.OfBooster("shuffle", 2),
-                    HeartWeekPrize.OfBooster("extra_slot", 2), HeartWeekPrize.OfBooster("bloom_burst", 2),
-                };
-            }
+        public static IReadOnlyList<HeartWeekPrize> Prizes(int chest, int chests) => TrailLook.Prizes(TrailPlans.Stop(chest, chests));
 
-            int coins = 50 + (25 * chest);
-            string[] boosters = { "return", "shuffle", "extra_slot", "bloom_burst" };
-            string booster = boosters[chest % boosters.Length];
-            if (chest % 3 == 2)
-            {
-                return new[] { HeartWeekPrize.OfCoins(coins), HeartWeekPrize.OfBooster(booster, 1), HeartWeekPrize.OfBooster(boosters[(chest + 1) % boosters.Length], 1) };
-            }
+        /// <summary>The page's regions (<see cref="TrailLook.Page"/>) over Heart Week's map.</summary>
+        public static TrailRegions Page(Box screen, Box safe, float u) => TrailLook.Page(HeartWeekMap.Map, screen, safe, u);
 
-            return new[] { HeartWeekPrize.OfCoins(coins), HeartWeekPrize.OfBooster(booster, 1) };
-        }
-
-        /// <summary>
-        /// The header's and the bottom's sizes in reference units: as Slingshot+'s header (the info button at the left, the close
-        /// at the right, the logo between them, the timer on a pill at its foot), then the bar with its plaque, the test button
-        /// under it at the right, and the red Level button on the page's bottom.
-        /// </summary>
-        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 230f, LogoGap = 16f, TimerWidth = 230f,
-            TimerHeight = 56f, TimerOverLogo = 0.08f, BarSide = 30f, BarHeight = 150f, BarGap = 6f, TestWidthShare = 0.34f,
-            TestHeight = 72f, LevelWidth = 560f, LevelHeight = 150f, LevelBottom = 44f;
-
-        /// <summary>Where the next chest stands on the page when it opens: this share of the way from the bar's foot to the Level button.</summary>
-        public const float FocusShare = 0.5f;
-
-        /// <summary>
-        /// The page's regions on <paramref name="screen"/> (its safe area <paramref name="safe"/>, <paramref name="u"/> a
-        /// reference unit): the map across the screen's width (its scale, screen pixels a map pixel), the header, the bar with
-        /// room for its plaque over it, the test button, the Level button.
-        /// </summary>
-        public static HeartWeekRegions Page(Box screen, Box safe, float u)
-        {
-            float top = safe.Top + (HeaderTop * u), side = HeaderSide * u, button = ButtonSize * u;
-            var info = new Box(safe.Left + side, top, safe.Left + side + button, top + button);
-            var close = new Box(safe.Right - side - button, top, safe.Right - side, top + button);
-            float aspect = HeartWeekMap.LogoSize.Width / (float)HeartWeekMap.LogoSize.Height;
-            float room = close.Left - info.Right - (2f * LogoGap * u);
-            float logoH = Math.Min(LogoHeight * u, room / aspect), logoW = logoH * aspect;
-            float logoTop = safe.Top + (Math.Max(0f, HeaderTop - 4f) * u);
-            var logo = new Box(safe.CenterX - (logoW / 2f), logoTop, safe.CenterX + (logoW / 2f), logoTop + logoH);
-            float timerTop = logo.Bottom - (logoH * TimerOverLogo);
-            var timer = new Box(safe.CenterX - (TimerWidth * u / 2f), timerTop, safe.CenterX + (TimerWidth * u / 2f), timerTop + (TimerHeight * u));
-            float barH = BarHeight * u;
-            float barTop = timer.Bottom + (BarGap * u) + (ProgressBarLook.PlaqueRise * barH);
-            var bar = new Box(safe.Left + (BarSide * u), barTop, safe.Right - (BarSide * u), barTop + barH);
-            float testTop = bar.Bottom + (6f * u);
-            var test = new Box(safe.Right - side - (safe.Width * TestWidthShare), testTop, safe.Right - side, testTop + (TestHeight * u));
-            float levelW = Math.Min(LevelWidth * u, safe.Width * 0.7f), levelH = LevelHeight * u;
-            float levelBottom = safe.Bottom - (LevelBottom * u);
-            var level = new Box(safe.CenterX - (levelW / 2f), levelBottom - levelH, safe.CenterX + (levelW / 2f), levelBottom);
-            float scale = screen.Width / HeartWeekMap.Width;
-            return new HeartWeekRegions(screen, safe, info, close, logo, timer, bar, test, level, scale);
-        }
-
-        /// <summary>The map pixels the grand chest's box keeps clear of the map's taps' top edge at the highest view.</summary>
-        public const float TopClear = 24f;
-
-        /// <summary>
-        /// How far (map pixels) the view rises past the map's top: just enough for the grand chest, which stands near the map's
-        /// top, to come out from under the header and the bar into the map's taps (<see cref="MapArea"/>), with
-        /// <see cref="TopClear"/> to spare. The sky above the map continues its top edge.
-        /// </summary>
-        public static float Overshoot(HeartWeekRegions r)
-        {
-            HeartWeekSpot grand = HeartWeekMap.Chests[HeartWeekMap.ChestCount - 1];
-            float fromTop = HeartWeekMap.Height - grand.YFromBottom - (grand.Height / 2f);
-            float under = (MapArea(r).Top - r.Screen.Top) / r.Scale;
-            return Math.Max(0f, under + TopClear - fromTop);
-        }
-
-        /// <summary>
-        /// The highest view: the map's height (from its bottom) at the screen's bottom when the map's top meets the screen's top,
-        /// plus the <see cref="Overshoot"/> that brings the grand chest clear of the header.
-        /// </summary>
-        public static float MaxView(HeartWeekRegions r) => Math.Max(0f, HeartWeekMap.Height - (r.Screen.Height / r.Scale) + Overshoot(r));
-
-        /// <summary>A view kept on the map: 0 (its bottom on the screen's bottom) to <see cref="MaxView"/> (a little past its top).</summary>
-        public static float Clamp(HeartWeekRegions r, float view) => Math.Max(0f, Math.Min(MaxView(r), view));
+        /// <summary>The highest view (<see cref="TrailLook.MaxView"/>).</summary>
+        public static float MaxView(TrailRegions r) => TrailLook.MaxView(r);
 
         /// <summary>The screen's y of the map's height <paramref name="yFromBottom"/> with the view at <paramref name="view"/>.</summary>
-        public static float ScreenY(HeartWeekRegions r, float view, float yFromBottom) => r.Screen.Bottom - ((yFromBottom - view) * r.Scale);
+        public static float ScreenY(TrailRegions r, float view, float yFromBottom) => TrailLook.ScreenY(r, view, yFromBottom);
 
         /// <summary>The screen's x of the map's <paramref name="x"/>.</summary>
-        public static float ScreenX(HeartWeekRegions r, float x) => r.Screen.Left + (x * r.Scale);
+        public static float ScreenX(TrailRegions r, float x) => TrailLook.ScreenX(r, x);
 
-        /// <summary>The view that puts chest <paramref name="chest"/> at <see cref="FocusShare"/> between the bar and the Level button.</summary>
-        public static float Focus(HeartWeekRegions r, int chest)
-        {
-            HeartWeekSpot spot = HeartWeekMap.Chests[Math.Max(0, Math.Min(HeartWeekMap.ChestCount - 1, chest))];
-            float want = r.Bar.Bottom + ((r.Level.Top - r.Bar.Bottom) * FocusShare);
-            return Clamp(r, spot.YFromBottom - ((r.Screen.Bottom - want) / r.Scale));
-        }
+        /// <summary>The view that puts chest <paramref name="chest"/> in the page's middle (<see cref="TrailLook.Focus"/>).</summary>
+        public static float Focus(TrailRegions r, int chest) => TrailLook.Focus(r, chest);
 
-        /// <summary>
-        /// Where the map takes taps: the safe area between the test button's foot and the Level button's top (a chest scrolled
-        /// under the header or the button is out of reach until it comes back).
-        /// </summary>
-        public static Box MapArea(HeartWeekRegions r) => new Box(r.Safe.Left, Math.Max(r.Bar.Bottom, r.Test.Bottom), r.Safe.Right, r.Level.Top);
+        /// <summary>Where the map takes taps (<see cref="TrailLook.MapArea"/>).</summary>
+        public static Box MapArea(TrailRegions r) => TrailLook.MapArea(r);
 
         /// <summary>Chest <paramref name="chest"/>'s box on the screen with the view at <paramref name="view"/>.</summary>
-        public static Box ChestBox(HeartWeekRegions r, float view, int chest)
-        {
-            HeartWeekSpot spot = HeartWeekMap.Chests[chest];
-            return Box.FromCenter(ScreenX(r, spot.X), ScreenY(r, view, spot.YFromBottom), spot.Width * r.Scale, spot.Height * r.Scale);
-        }
+        public static Box ChestBox(TrailRegions r, float view, int chest) => TrailLook.StopBox(r, view, chest);
 
         /// <summary>The tile <paramref name="index"/>'s box (from the top) on the screen with the view at <paramref name="view"/>.</summary>
-        public static Box TileBox(HeartWeekRegions r, float view, int index)
-        {
-            float topFromBottom = HeartWeekMap.Height - (index * HeartWeekMap.TileHeight);
-            float top = ScreenY(r, view, topFromBottom);
-            return new Box(r.Screen.Left, top, r.Screen.Left + (HeartWeekMap.Width * r.Scale), top + (HeartWeekMap.TileHeight * r.Scale));
-        }
+        public static Box TileBox(TrailRegions r, float view, int index) => TrailLook.TileBox(r, view, index);
 
-        /// <summary>The glide of the view to the next chest after a win reached one: its wait, and how long it takes (eased in and out).</summary>
-        public const float GlideDelay = 1.5f, GlideSeconds = 1.3f;
-
-        /// <summary>The bar's fill growing after a win: its wait as the page comes back, and how long it takes.</summary>
-        public const float FillDelay = 0.35f, FillSeconds = 0.8f;
-
-        /// <summary>A share of the way <paramref name="seconds"/> into a motion of <paramref name="length"/> seconds after <paramref name="delay"/>, eased in and out.</summary>
-        public static float Ease(float seconds, float delay, float length)
-        {
-            float t = Math.Max(0f, Math.Min(1f, (seconds - delay) / Math.Max(0.001f, length)));
-            return t * t * (3f - (2f * t));
-        }
+        /// <summary>A share of a motion's way, eased in and out (<see cref="TrailLook.Ease"/>).</summary>
+        public static float Ease(float seconds, float delay, float length) => TrailLook.Ease(seconds, delay, length);
 
         /// <summary>The next chest's hop: one gentle hop every this many seconds, this long.</summary>
         public const float HopEvery = 2.6f, HopSeconds = 0.5f;
@@ -404,7 +148,7 @@ namespace Bloomlings.Client.UI.Design
         /// parchment bubble over the chest with its tail on the chest's top (under it when the bar leaves no room above), the
         /// prizes as big icons in rows of three with their amounts under them, kept inside the safe area.
         /// </summary>
-        public static HeartWeekTipRegions Tip(HeartWeekRegions r, Box chest, int prizes)
+        public static HeartWeekTipRegions Tip(TrailRegions r, Box chest, int prizes)
         {
             float w = r.Safe.Width;
             float pad = 0.035f * w, icon = 0.13f * w, gap = 0.04f * w, numH = 0.06f * w, rowGap = 0.012f * w, tail = 0.04f * w;
@@ -489,7 +233,7 @@ namespace Bloomlings.Client.UI.Design
         /// Cloud <paramref name="c"/> <paramref name="seconds"/> into the page: drifting at its speed across the map's width and
         /// back in from the other side once wholly out.
         /// </summary>
-        public static HeartWeekPose CloudAt(Cloud c, float seconds)
+        public static TrailPose CloudAt(Cloud c, float seconds)
         {
             (int w, int h) = HeartWeekMap.CloudSizes[c.Picture % HeartWeekMap.CloudSizes.Count];
             float height = c.Width * h / w;
@@ -497,7 +241,7 @@ namespace Bloomlings.Client.UI.Design
             float along = Wrap((c.Start * span) + (Math.Abs(c.Speed) * seconds), span);
             float left = c.Speed >= 0f ? -c.Width + along : HeartWeekMap.Width - along;
             float bob = 6f * (float)Math.Sin((seconds * 0.35f) + (c.Start * 6.283f));
-            return new HeartWeekPose(left + (c.Width / 2f), c.Y + bob, c.Width, height, 0f, c.Alpha);
+            return new TrailPose(left + (c.Width / 2f), c.Y + bob, c.Width, height, 0f, c.Alpha);
         }
 
         /// <summary>A hot-air balloon rising through a band of the map: the band's bottom and top, its middle's x, width, speed (map pixels a second) and start (a share of the band).</summary>
@@ -541,7 +285,7 @@ namespace Bloomlings.Client.UI.Design
         /// Balloon <paramref name="b"/> <paramref name="seconds"/> into the page: rising slowly through its band, swaying from
         /// side to side and tilting with the sway, fading in at the bottom and out at the top before it starts again.
         /// </summary>
-        public static HeartWeekPose BalloonAt(Rise b, int index, float seconds)
+        public static TrailPose BalloonAt(Rise b, int index, float seconds)
         {
             float range = Math.Max(1f, b.High - b.Low);
             float y = b.Low + Wrap((b.Start * range) + (b.Speed * seconds), range);
@@ -549,7 +293,7 @@ namespace Bloomlings.Client.UI.Design
             float sway = (float)Math.Sin((seconds * 0.21f) + phase);
             float alpha = Math.Max(0f, Math.Min(1f, Math.Min(y - b.Low, b.High - y) / BalloonFade));
             (int w, int h) = HeartWeekMap.BalloonSize;
-            return new HeartWeekPose(b.X + (55f * sway), y, b.Width, b.Width * h / w, 3f * (float)Math.Cos((seconds * 0.21f) + phase), alpha);
+            return new TrailPose(b.X + (55f * sway), y, b.Width, b.Width * h / w, 3f * (float)Math.Cos((seconds * 0.21f) + phase), alpha);
         }
 
         /// <summary>The heart balloons, a bunch floating beside the road in five places (their middles and widths, map pixels).</summary>
@@ -566,12 +310,12 @@ namespace Bloomlings.Client.UI.Design
         /// Heart bunch <paramref name="index"/> <paramref name="seconds"/> into the page: bobbing gently up and down, drifting a
         /// little and rocking on its strings.
         /// </summary>
-        public static HeartWeekPose HeartsAt(int index, float seconds)
+        public static TrailPose HeartsAt(int index, float seconds)
         {
             (float x, float y, float width) = Hearts[index];
             float phase = index * 1.7f;
             (int w, int h) = HeartWeekMap.HeartsSize;
-            return new HeartWeekPose(
+            return new TrailPose(
                 x + (8f * (float)Math.Sin((seconds * 0.5f) + phase)),
                 y + (16f * (float)Math.Sin((seconds * 0.9f) + phase)),
                 width,
@@ -585,47 +329,6 @@ namespace Bloomlings.Client.UI.Design
             float r = value % span;
             return r < 0f ? r + span : r;
         }
-    }
-
-    /// <summary>Heart Week's page on the screen (<see cref="HeartWeekLook.Page"/>).</summary>
-    public sealed class HeartWeekRegions
-    {
-        public HeartWeekRegions(Box screen, Box safe, Box info, Box close, Box logo, Box timer, Box bar, Box test, Box level, float scale)
-        {
-            Screen = screen;
-            Safe = safe;
-            Info = info;
-            Close = close;
-            Logo = logo;
-            Timer = timer;
-            Bar = bar;
-            Test = test;
-            Level = level;
-            Scale = scale;
-        }
-
-        public Box Screen { get; }
-
-        public Box Safe { get; }
-
-        public Box Info { get; }
-
-        public Box Close { get; }
-
-        public Box Logo { get; }
-
-        public Box Timer { get; }
-
-        /// <summary>The progress bar's checkpoints' row (its plaque rises over it).</summary>
-        public Box Bar { get; }
-
-        public Box Test { get; }
-
-        /// <summary>The red Level button.</summary>
-        public Box Level { get; }
-
-        /// <summary>Screen pixels a map pixel.</summary>
-        public float Scale { get; }
     }
 
     /// <summary>A chest's tooltip (<see cref="HeartWeekLook.Tip"/>): the bubble, its tail's middle and size, whether it hangs under the chest, and each prize's icon and amount.</summary>

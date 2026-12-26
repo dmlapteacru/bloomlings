@@ -739,12 +739,16 @@ namespace Bloomlings.Playtest.Design
                     () => app.OpenEvent(pack, app.EventPlaces.Of(pack.Id)), false, onRight, onRight ? right++ : left++));
             }
 
-            // Heart Week (the owner's word of 2026-12-15: "the winged chest is the bubble icon"): its map page, at the left's top,
-            // the time left to the season's end on it.
-            if (app.HeartWeek != null && (s_hasDecor == null || s_hasDecor(HeartWeekMap.Bubble)))
+            // The trail events (Heart Week, the owner's word of 2026-12-15: "the winged chest is the bubble icon"): each its map page, at
+            // its column's top, the time left to its window's end on it.
+            foreach (TrailSession trail in app.Trails)
             {
-                list.Add(new Bubble("heartweek", PlaytestText.T("heartweek.bubble"), HeartWeekMap.Bubble, "ui.home.bubble.event",
-                    app.OpenHeartWeek, false, false, left++, OfferCatalog.TimeLeft(HeartWeekLook.EndsAt(app.LocalNow) - app.LocalNow)));
+                TrailEvent e = trail.Event;
+                if (s_hasDecor == null || s_hasDecor(e.BubblePicture))
+                {
+                    list.Add(new Bubble(e.BubbleKey, e.T("bubble"), e.BubblePicture, "ui.home.bubble.event",
+                        () => app.OpenTrail(trail), e.Calling(trail), e.BubbleRight, e.BubbleRight ? right++ : left++, trail.TimerText(app.LocalNow)));
+                }
             }
 
             // Twig's Slingshot, the mini-game prototype (the owner, 2026-12-13: "a bubble, I'll go in and try the slingshot"):

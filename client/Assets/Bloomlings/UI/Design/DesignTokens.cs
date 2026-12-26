@@ -579,6 +579,11 @@ namespace Bloomlings.Client.UI.Design
             /// all or thinner and another colour"): a warm cream face going a touch pink at its foot, a thin soft rose line and a
             /// faint rose shadow under it, no wooden frame.
             /// </summary>
+            public static readonly Rgba EggTrailSky = Rgba.FromHex("#4FB9F7");
+            public static readonly Rgba EggTrailSand = Rgba.FromHex("#FFF0C4");
+            public static readonly Rgba EggTrailCrack = Rgba.FromHex("#6B3A12");
+            public static readonly Rgba EggTrailInk = Rgba.FromHex("#A35A12");
+            public static readonly Rgba EggTrailDusk = Rgba.FromHex("#16280F");
             public static readonly Rgba HeartWeekTipTop = Rgba.FromHex("#FFFCF6");
             public static readonly Rgba HeartWeekTipBottom = Rgba.FromHex("#FFEEEA");
             public static readonly Rgba HeartWeekTipLine = Rgba.FromHex("#F5B8D0");
@@ -1012,6 +1017,11 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.explainer.tap_top"] = ExplainerTapTop,
                 ["ui.explainer.tap_bottom"] = ExplainerTapBottom,
                 ["ui.explainer.tap_outline"] = ExplainerTapOutline,
+                ["ui.eggtrail.sky"] = EggTrailSky,
+                ["ui.eggtrail.sand"] = EggTrailSand,
+                ["ui.eggtrail.crack"] = EggTrailCrack,
+                ["ui.eggtrail.ink"] = EggTrailInk,
+                ["ui.eggtrail.dusk"] = EggTrailDusk,
                 ["ui.heartweek.tip_top"] = HeartWeekTipTop,
                 ["ui.heartweek.tip_bottom"] = HeartWeekTipBottom,
                 ["ui.heartweek.tip_line"] = HeartWeekTipLine,

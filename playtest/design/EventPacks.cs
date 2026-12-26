@@ -7,16 +7,17 @@ using Bloomlings.Content.Rounds;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// One of Home's event bubbles (the owner, 2026-12-09 / 2026-12-10): the owner's event as a browse-only round set
-    /// (<c>content/events/events.json</c> and its README): its levels, its title's string key and each picture's own
+    /// One of the event series (the owner, 2026-12-09 / 2026-12-10) as a round set (<c>content/events/events.json</c> and its README):
+    /// its levels, its title's string key, the page it is played on (<see cref="TrailEvents"/>; else it is browsed from its bubble) and each picture's own
     /// colours (material code → hex), shown in its levels instead of the round palette (<see cref="Client.UI.Design.RoundLook.UsePalette"/>).
     /// </summary>
     public sealed class EventPack
     {
         private readonly IReadOnlyDictionary<string, IReadOnlyDictionary<char, string>> _palettes;
 
-        public EventPack(string id, string titleKey, IRoundLevelSource rounds, IReadOnlyDictionary<string, IReadOnlyDictionary<char, string>> palettes)
+        public EventPack(string id, string titleKey, IRoundLevelSource rounds, IReadOnlyDictionary<string, IReadOnlyDictionary<char, string>> palettes, string? page = null)
         {
+            Page = page;
             Id = id;
             TitleKey = titleKey;
             Rounds = rounds;
@@ -29,6 +30,9 @@ namespace Bloomlings.Playtest.Design
         public string TitleKey { get; }
 
         public IRoundLevelSource Rounds { get; }
+
+        /// <summary>The page its levels are played on (<c>"page"</c> of <c>events.json</c>: <c>heartweek</c>), or null: browsed from its bubble.</summary>
+        public string? Page { get; }
 
         /// <summary>The picture's own colours, or null when it shows in the round palette.</summary>
         public IReadOnlyDictionary<char, string>? PaletteOf(string pictureId) =>
@@ -53,6 +57,7 @@ namespace Bloomlings.Playtest.Design
             {
                 string id = e.GetProperty("id").GetString()!;
                 string title = e.GetProperty("title").GetString()!;
+                string? page = e.TryGetProperty("page", out JsonElement named) ? named.GetString() : null;
                 string prefix = id + "/published/";
                 if (read(prefix + RoundContentManifest.FileName) == null)
                 {
@@ -62,27 +67,11 @@ namespace Bloomlings.Playtest.Design
                 RoundContentSet rounds = RoundContentSet.Read(path => read(prefix + path));
                 if (rounds.LevelCount > 0)
                 {
-                    packs.Add(new EventPack(id, title, rounds, Palettes(read(id + "/palette.json") ?? read(id + "/game/palette.json"))));
+                    packs.Add(new EventPack(id, title, rounds, Palettes(read(id + "/palette.json") ?? read(id + "/game/palette.json")), page));
                 }
             }
 
             return packs;
-        }
-
-        /// <summary>
-        /// One season's set (Heart Week's, the owner's word of 2026-12-15: the Valentine series of <c>content/events/valentine</c>,
-        /// playtest/Catalog.props): its published round set under <c>published/</c> and its pictures' own colours in
-        /// <c>palette.json</c>, read through <paramref name="read"/>; null when the build carries none.
-        /// </summary>
-        public static EventPack? ReadSet(string id, string titleKey, Func<string, byte[]?> read)
-        {
-            if (read("published/" + RoundContentManifest.FileName) == null)
-            {
-                return null;
-            }
-
-            RoundContentSet rounds = RoundContentSet.Read(path => read("published/" + path));
-            return rounds.LevelCount > 0 ? new EventPack(id, titleKey, rounds, Palettes(read("palette.json"))) : null;
         }
 
         private static IReadOnlyDictionary<string, IReadOnlyDictionary<char, string>> Palettes(byte[]? json)

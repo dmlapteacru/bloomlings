@@ -462,6 +462,10 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 Expect(app.Rooftop.Game.Finale == MakeoverFinale.Opened, "still not written: still open");
                 CreditedOnce(before, app, "held once in memory across the failed tries");
+                string? promised = app.Rooftop.Game.Avatar;
+                Tap(p, f.Avatars[0]);
+                Run(app, p, 0.1f);
+                Expect(app.Rooftop.Game.Avatar == promised, "no other avatar meanwhile: that one is already held");
                 // The save writes again; the terrace's own file fails; Collect tapped twice in one frame.
                 Directory.Delete(blocker);
                 app.Rooftop.FailWrites = true;
@@ -585,7 +589,7 @@ namespace Bloomlings.Playtest.Preview
             });
         }
 
-        private static bool Overlap(Box a, Box b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
+        internal static bool Overlap(Box a, Box b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
 
         /// <summary>
         /// The whole assembly's video (<c>--rooftop-motion</c>): the empty terrace and the first chest's tooltip, then every step

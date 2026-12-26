@@ -53,8 +53,7 @@ namespace Bloomlings.Playtest.Design
             _folder = folder;
             Track = MakeoverLook.Track(evt.Plan.Chapters.Count);
             Anchors = step => Event.Anchor(this, step);
-            string? file = folder == null ? null : Path.Combine(folder, evt.FileName);
-            string[]? lines = file == null ? null : Read(file) ?? Read(file + ".bak");
+            string[]? lines = EventFile.Read(folder, evt.FileName, read => Array.Exists(read, l => l.StartsWith("progress=", StringComparison.Ordinal)));
             Game = MakeoverGame.Parse(evt.Plan, lines);
         }
 
@@ -66,29 +65,6 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>The hands' anchors on the scene (the event's <see cref="MakeoverEvent.Anchor"/> for this session), made once.</summary>
         public Func<int, (float X, float Y)> Anchors { get; }
-
-        /// <summary>A written state's lines, or null when the file is missing, unreadable or holds no progress (then the backup is read).</summary>
-        private static string[]? Read(string path)
-        {
-            try
-            {
-                if (!File.Exists(path))
-                {
-                    return null;
-                }
-
-                string[] lines = File.ReadAllLines(path);
-                return Array.Exists(lines, l => l.StartsWith("progress=", StringComparison.Ordinal)) ? lines : null;
-            }
-            catch (IOException)
-            {
-                return null;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return null;
-            }
-        }
 
         public MakeoverGame Game { get; private set; }
 
@@ -486,9 +462,18 @@ namespace Bloomlings.Playtest.Design
         public bool CollectShown(float now) =>
             Game.Finale == MakeoverFinale.Opened && OpenAt > Never && now - OpenAt >= MakeoverFinaleLook.CollectAt(MakeoverFinaleLook.Count(Game.Chest ?? Plan.Grand));
 
+        /// <summary>Whether Collect's rewards wait in memory for a save that writes.</summary>
+        private bool _held;
+
         /// <summary>A tap on an avatar of the open chest: picked (another tap picks the other until Collect) and written.</summary>
         public bool Pick(int index)
         {
+            if (_held)
+            {
+                // Collect's save did not write: its rewards, the avatar among them, wait in memory for the retry. Another one now would be shown and never owned.
+                return false;
+            }
+
             MakeoverChest? chest = Game.Chest;
             string[] before = Game.Format();
             if (chest == null || index < 0 || index >= chest.Avatars.Count || !Game.ChooseAvatar(chest.Avatars[index]))
@@ -528,10 +513,12 @@ namespace Bloomlings.Playtest.Design
             {
                 // The save not written: Collect stays for a retry with the same key (the reward held once in memory).
                 FailedAt = now;
+                _held = true;
                 return null;
             }
 
             // A server economy pays no event rewards yet: the chest is completed here, its rewards shown, not credited.
+            _held = false;
             Game.Complete();
             CollectedAt = now;
             Save();
@@ -790,54 +777,6 @@ namespace Bloomlings.Playtest.Design
         public bool FailWrites { get; set; }
 
         /// <summary>Writes the state (whole, then swapped in); false when it could not be written.</summary>
-        private bool Save()
-        {
-            if (_folder == null)
-            {
-                return true;
-            }
-
-            try
-            {
-                if (FailWrites)
-                {
-                    throw new IOException("the preview's broken disk");
-                }
-
-                Directory.CreateDirectory(_folder);
-                string path = Path.Combine(_folder, Event.FileName), part = path + ".part";
-                using (var stream = new FileStream(part, FileMode.Create, FileAccess.Write, FileShare.None))
-                using (var writer = new StreamWriter(stream, new System.Text.UTF8Encoding(false)))
-                {
-                    foreach (string line in Game.Format())
-                    {
-                        writer.WriteLine(line);
-                    }
-
-                    writer.Flush();
-                    stream.Flush(true);
-                }
-
-                // Swapped in with the last state kept beside it (read back when the main file is lost).
-                if (File.Exists(path))
-                {
-                    File.Replace(part, path, path + ".bak");
-                }
-                else
-                {
-                    File.Move(part, path);
-                }
-
-                return true;
-            }
-            catch (IOException)
-            {
-                return false;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return false;
-            }
-        }
+        private bool Save() => EventFile.Write(_folder, Event.FileName, Game.Format(), FailWrites);
     }
 }
