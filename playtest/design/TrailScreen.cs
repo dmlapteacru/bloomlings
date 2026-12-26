@@ -185,7 +185,7 @@ namespace Bloomlings.Playtest.Design
             Map(p, r, s, now);
             e.DrawTrail(p, r, s, now);
             e.DrawBehind(p, r, s, clock);
-            Stops(p, r, s, now, clock, live);
+            Stops(p, r, s, camera, now, clock, live);
             e.DrawAbove(p, r, s, now);
             if (closer)
             {
@@ -309,7 +309,7 @@ namespace Bloomlings.Playtest.Design
         /// The stops on their landings: those reached (one reached by this win only once the bar's fill gets there), the next one, those
         /// ahead; a tap opens a stop's tooltip.
         /// </summary>
-        private static void Stops(IPainter p, TrailRegions r, TrailSession s, float now, float clock, bool live)
+        private static void Stops(IPainter p, TrailRegions r, TrailSession s, TrailCamera camera, float now, float clock, bool live)
         {
             TrailEvent e = s.Event;
             int last = r.Map.Last, before = s.Cut.Reached(s.WinsBefore), reached = s.ShownReached(now), next = Math.Min(last, reached);
@@ -327,8 +327,9 @@ namespace Bloomlings.Playtest.Design
                 bool there = k < reached;
                 TrailStopState state = there ? (k == last && s.Game.GrandWaiting ? TrailStopState.Waiting : TrailStopState.Reached)
                     : k == next ? TrailStopState.Next : TrailStopState.Ahead;
+                // Where the finger meets it, as the camera shows it: one it brings under the buttons takes no tap meanwhile.
                 Box touch = Kit.Touch(p, box);
-                bool taps = live && touch.Within(area);
+                bool taps = live && camera.Seen(touch).Within(area);
                 if (touch.Top < button.Bottom && touch.Right > button.Left)
                 {
                     // The grand stop at the map's top comes up to the test button: a finger there means the button.
