@@ -85,8 +85,8 @@ embeds them, frames 320–355 show each scene on the album's page at 0 / 4 … 4
 - `published/` (all three since 2026-12-21): `game/` packed for the playtest, a dev pack (not `rounds publish`, see below), read
   as its own round set, apart from the main levels and their engine. `events.json` (`playtest/Catalog.props` `EventsDir`, the APKs'
   `events/` assets) names the series; one with a `page` is played on its event's map page
-  (`playtest/design/TrailEvent.cs` `TrailEvents`): Valentine's on Heart Week's (2026-12-15), its levels in order, the wins
-  counted. The others are browsed (Easter while its page is not there, and the summer: «Добавить Пасху и лето», the owner, 2026-12-21): a
+  (`playtest/design/TrailEvent.cs` `TrailEvents`): Valentine's on Heart Week's (2026-12-15), Easter's on Egg Trail's (2026-12-25), its levels in
+  order, the wins counted, kept and paid. The others are browsed (the summer; «Добавить Пасху и лето», the owner, 2026-12-21): a
   Home bubble opens the level the set was left on (`EventPlaces`, the data folder's `event-places.txt`), ‹ › browse it, a win's
   Next goes on, nothing is counted or paid. The bubbles' pictures are cut from the scenes (`tools/event-bubbles`).
   After a change of `game/`: `dotnet run --project playtest/check -- --publish-dev $PWD/content/events/<event>/published
