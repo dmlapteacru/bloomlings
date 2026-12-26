@@ -9117,7 +9117,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0350",
    "redrawn": "2026-12-25"
   },
   {
@@ -11731,7 +11731,6 @@
    "status": "approved",
    "batch": "packs-1083-1182",
    "note": null,
-   "usedBy": "L0350",
    "redrawn": "2026-12-25"
   },
   {
