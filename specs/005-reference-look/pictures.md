@@ -166,6 +166,9 @@ disc); while a file is missing, the place's drawn glyph shows (`BottomNav.Fallba
 | ET5 | `eggtrail-sails.png` | 640 × 384 | the mill's sails | `ui.eggtrail.mill` |
 | ET6 | `eggtrail-balloon.png` | 264 × 420 | a painted egg as a hot-air balloon | `ui.eggtrail.balloon` |
 | ET7 | `eggtrail-logo.png` | 1298 × 282 | "Egg Trail" in toy letters between two eggs | `ui.eggtrail.logo` |
+| SB1 | `summerbingo-beach.jpg`, `summerbingo-meadow.jpg` | 927 × 1648, JPEG | Summer Bingo's two backgrounds (2026-12-26): the owner's summer scenes without their objects, softened (`tools/summer-bingo/sheet.py`) | `ui.bingo.ground` |
+| SB2 | `summerbingo-things.png` | 600 × 200 | a shell, a starfish and a beach ball among the coins of its chests | `ui.minigame.chest_opening` |
+| SB3 | `frame-summer-fest.png` | 1254 × 1254 | the profile frame Summer Shore: a white and blue rope between gold hoops, hibiscus, a ball, a starfish, a shell; a stand-in until the owner gives his own | `cosmetic.frame.summer_fest` |
 | D12 | `nav-leaderboard.png` | 512 × 512 | the Leaderboard: a gold trophy with a star, flowers at its foot | `icon.nav.leaderboard` |
 | D13 | `nav-collection.png` | 512 × 512 | the Collection: a purple album with a white flower and gold corners | `icon.nav.collection` |
 

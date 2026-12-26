@@ -80,6 +80,9 @@ full playtest also compiles the designed screens of `playtest/design/` and the h
     card as a chest with what it holds on its tooltip, and a tap on a chest on a mini-game's bar opens the same (the owner's word of
     2026-12-25, `contracts/look.md` §6.31; the kit's `RewardTipLook`, `design/RewardTips.cs`; `--stages-motion [garden|butterfly|pass]`
     writes the video frames);
+  - Summer Bingo, Summer Fest's page (the owner's word of 2026-12-26, `contracts/look.md` §6.33; frames 900-916; `BingoScreen`, `BingoSession`, pictures and cards by `tools/summer-bingo`):
+    `--summer-bingo-motion <dir> 1` films a picture chosen, its level, the win coming back with two lines, the other cards and a full card's chest, `2` the last picture and the grand prize, at the
+    true speed; `--bingo-loading` plays it alone on a slow phone (`BingoLoadingCheck` on every preview run).
   - Egg Trail, Easter's map page (the owner's word of 2026-12-25, `contracts/look.md` §6.32; the shared trail page of Heart Week, frames 880-895;
     `--egg-trail-motion <dir> 1` films the way down the map and five wins, `2` the golden egg, at the true speed through `Film.cs`; pictures by
     `tools/egg-trail`; a new event of the kind: the skill `bloomlings-trail-event`);

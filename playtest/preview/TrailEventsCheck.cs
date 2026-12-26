@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Rounds;
 using Bloomlings.Playtest.Design;
@@ -11,7 +12,7 @@ namespace Bloomlings.Playtest.Preview
     /// The trail events as they are registered (<see cref="TrailEvents"/>), on every preview run: every text a page asks for is in the table under the
     /// event's own prefix and set (<c>TrailTextTests</c> checks the prefixes it lists, not the events'), and no two events share what must be an
     /// event's own: a launch both use pays the second one nothing, a file both use has each write over the other. And the explainer with each stop
-    /// next, on every phone: its captions on the screen, apart from each other and from every lit part.
+    /// next, on every phone: its captions on the screen, apart from each other and from every lit part. The bingo (<see cref="BingoEvent"/>) is held to the same.
     /// </summary>
     public static class TrailEventsCheck
     {
@@ -27,12 +28,13 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
-            foreach ((string what, Func<TrailEvent, string> own) in new (string, Func<TrailEvent, string>)[]
+            foreach ((string what, Func<TrailEvent, string> own, string bingo) in new (string, Func<TrailEvent, string>, string)[]
             {
-                ("launch", e => e.Plan.EventId), ("file", e => e.FileName), ("texts' prefix", e => e.TextPrefix), ("statistics' set", e => e.StatsSet), ("Home bubble", e => e.BubbleKey), ("slots", e => e.Slots.Page),
+                ("launch", e => e.Plan.EventId, BingoEvent.Plan.EventId), ("file", e => e.FileName, BingoEvent.FileName), ("texts' prefix", e => e.TextPrefix, "summerbingo"),
+                ("statistics' set", e => e.StatsSet, BingoEvent.StatsSet), ("Home bubble", e => e.BubbleKey, "event:summer-fest"), ("slots", e => e.Slots.Page, "ui.bingo"),
             })
             {
-                foreach (IGrouping<string, TrailEvent> same in events.GroupBy(own).Where(g => g.Count() > 1))
+                foreach (IGrouping<string, string> same in events.Select(own).Append(bingo).GroupBy(name => name).Where(g => g.Count() > 1))
                 {
                     yield return $"trail events: {same.Count()} events share the {what} {same.Key}";
                 }
@@ -41,6 +43,19 @@ namespace Bloomlings.Playtest.Preview
             foreach ((string shape, float width, float height, Insets insets) in shapes)
             {
                 using var p = new SkiaPainter((int)width, (int)height, insets, draw: false);
+                foreach (EventPack pack in Fixtures.EventSeries(root).Where(pack => pack.Page == BingoEvent.Page))
+                {
+                    var s = new BingoSession(pack, null);
+                    foreach (int won in new[] { 0, 9, 13, BingoPlan.Cells })
+                    {
+                        s.Set(Enumerable.Range(0, won), 0f);
+                        foreach (string problem in Captions(p, BingoScreen.Guide(p, s)))
+                        {
+                            yield return $"events: the bingo's explainer with {won} pictures won on {shape}: {problem}";
+                        }
+                    }
+                }
+
                 foreach (EventPack pack in packs)
                 {
                     var s = new TrailSession(TrailEvents.Make(pack.Page)!, pack, null);

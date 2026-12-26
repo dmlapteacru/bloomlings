@@ -39,7 +39,7 @@ namespace Bloomlings.Client.Tests
             CosmeticCatalog catalog = Catalog;
             Assert.That(catalog.ReadabilityProblems(), Is.Empty);
             Assert.That(catalog.Items.Select(i => i.Kind).Distinct().OrderBy(k => k), Is.EqualTo(new[] { CosmeticKind.Frame, CosmeticKind.Badge, CosmeticKind.Marker }));
-            Assert.That(catalog.FreeOf(CosmeticKind.Frame).Count, Is.EqualTo(8), "the owner's four standard frames and his four animated ones are everyone's");
+            Assert.That(catalog.FreeOf(CosmeticKind.Frame).Count, Is.EqualTo(9), "the owner's four standard frames, his four animated ones and Summer Bingo's are everyone's");
         }
 
         [Test]

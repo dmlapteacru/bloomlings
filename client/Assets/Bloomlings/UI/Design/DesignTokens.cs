@@ -584,6 +584,13 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba EggTrailCrack = Rgba.FromHex("#6B3A12");
             public static readonly Rgba EggTrailInk = Rgba.FromHex("#A35A12");
             public static readonly Rgba EggTrailDusk = Rgba.FromHex("#16280F");
+
+            // Summer Bingo's cards (2026-12-26): the paper of a picture not played yet, a won one's tile and its ring, the dark behind a picture in front.
+            public static readonly Rgba BingoPaper = Rgba.FromHex("#F3E6C6");
+            public static readonly Rgba BingoWon = Rgba.FromHex("#FFFCF1");
+            public static readonly Rgba BingoRing = Rgba.FromHex("#58BC38");
+            public static readonly Rgba BingoRingDeep = Rgba.FromHex("#3C8F25");
+            public static readonly Rgba BingoDusk = Rgba.FromHex("#0E2745");
             public static readonly Rgba HeartWeekTipTop = Rgba.FromHex("#FFFCF6");
             public static readonly Rgba HeartWeekTipBottom = Rgba.FromHex("#FFEEEA");
             public static readonly Rgba HeartWeekTipLine = Rgba.FromHex("#F5B8D0");
@@ -1022,6 +1029,11 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.eggtrail.crack"] = EggTrailCrack,
                 ["ui.eggtrail.ink"] = EggTrailInk,
                 ["ui.eggtrail.dusk"] = EggTrailDusk,
+                ["ui.bingo.paper"] = BingoPaper,
+                ["ui.bingo.won"] = BingoWon,
+                ["ui.bingo.ring"] = BingoRing,
+                ["ui.bingo.ring_deep"] = BingoRingDeep,
+                ["ui.bingo.dusk"] = BingoDusk,
                 ["ui.heartweek.tip_top"] = HeartWeekTipTop,
                 ["ui.heartweek.tip_bottom"] = HeartWeekTipBottom,
                 ["ui.heartweek.tip_line"] = HeartWeekTipLine,

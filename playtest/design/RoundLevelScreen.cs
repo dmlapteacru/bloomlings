@@ -760,7 +760,7 @@ namespace Bloomlings.Playtest.Design
                 // An event bubble's level is only looked at: nothing is recorded or paid. A trail event's level (Heart Week's)
                 // counts on its trail, written and its stop paid at once.
                 Payout = new WinPayout(null, null);
-                Browse.Trail?.Won(Browse.Index);
+                Browse.Page?.Won(Browse.Index);
             }
 
             if (Won && Payout == null)
@@ -777,7 +777,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The win's button: Next while browsing an event's pictures, else Continue (back to the map or Home).</summary>
-        public string NextLabel => PlaytestText.T(Browse != null && Browse.Trail == null ? "common.next" : "home.continue");
+        public string NextLabel => PlaytestText.T(Browse != null && Browse.Page == null ? "common.next" : "home.continue");
 
         /// <summary>
         /// The win's button: the milestone card when this level had one, else Home through a loading screen, where the win's
@@ -786,10 +786,10 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public void Next()
         {
-            if (Browse?.Trail is TrailSession trail)
+            if (Browse?.Page is IEventPage page)
             {
-                // A trail event: back to its map, where the bar fills and a reached stop opens.
-                _app.ReturnToTrail(trail);
+                // An event with a page: back to it, where the win shows.
+                page.Return(_app);
                 return;
             }
 
@@ -858,8 +858,8 @@ namespace Bloomlings.Playtest.Design
     /// <summary>
     /// A level of an event pack (<see cref="EventPack"/>), browsed: its place in the pack and its picture's own colours
     /// (<see cref="Palette"/>, null for the round palette) under <see cref="Tag"/> (<see cref="RoundLook.UsePalette"/>). A
-    /// <see cref="Trail"/> event's level (Heart Week's) is played in order from its page, its win counted on the trail, back and Next
+    /// <see cref="Page"/>'s level (Heart Week's, the bingo's) is played from its page, its win counted there, back and Next
     /// returning to the page.
     /// </summary>
-    public sealed record RoundBrowse(EventPack Pack, int Index, int Count, IReadOnlyDictionary<char, string>? Palette, string Tag, TrailSession? Trail = null);
+    public sealed record RoundBrowse(EventPack Pack, int Index, int Count, IReadOnlyDictionary<char, string>? Palette, string Tag, IEventPage? Page = null);
 }

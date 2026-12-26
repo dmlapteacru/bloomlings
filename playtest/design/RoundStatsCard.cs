@@ -98,7 +98,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The level's name in a row: "L31", "Heart Week 3", "Event 3".</summary>
         public static string LevelName(RoundAttempt a) =>
             a.Set == "main" ? PlaytestText.F("stats.level_main", a.Level)
-            : TrailEvents.StatsKey(a.Set) is string key ? PlaytestText.F(key, a.Level)
+            : EventPages.StatsKey(a.Set) is string key ? PlaytestText.F(key, a.Level)
             : PlaytestText.F("stats.level_event", a.Level);
 
         /// <summary>The class's name: Normal, Hard, Super Hard.</summary>

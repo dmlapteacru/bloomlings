@@ -51,8 +51,8 @@ namespace Bloomlings.Client.Meta.Wardrobe
         public static readonly IReadOnlyDictionary<CosmeticKind, string[]> Shapes = new Dictionary<CosmeticKind, string[]>
         {
             // The plain ring its tint colors, the owner's four standard frames (2026-12-18, instead of the five drawn ones),
-            // then his four animated ones (ProfileFrameMotion).
-            [CosmeticKind.Frame] = new[] { "frame", "orange", "pink", "blue", "green", "royal_hearts", "egg_trail", "earth_day", "march_8" },
+            // then his four animated ones and Summer Bingo's rope (ProfileFrameMotion).
+            [CosmeticKind.Frame] = new[] { "frame", "orange", "pink", "blue", "green", "royal_hearts", "egg_trail", "earth_day", "march_8", "summer_fest" },
             [CosmeticKind.Badge] = new[] { "badge" },
             [CosmeticKind.Marker] = new[] { "marker" },
         };

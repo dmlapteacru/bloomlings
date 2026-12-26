@@ -67,6 +67,14 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
+        /// <summary>A chest opened before the page was left: it stands open, its show long over at <paramref name="now"/>, no sound of it played again.</summary>
+        public void Resume(float now)
+        {
+            StartedAt = Math.Max(0f, now - 60f);
+            TappedAt = Math.Max(0f, now - 50f);
+            _played = Cues.Length;
+        }
+
         /// <summary>
         /// While something lies over the page at <paramref name="now"/> (a popup, the explainer) a show that has not begun waits, so its leap is
         /// not missed and an explainer does not change under the player; one that is on goes on.

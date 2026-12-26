@@ -1,7 +1,8 @@
-"""Drafts: who lives in the lagoon, and the parts of a castle built by hand."""
+"""Example: who lives in a lagoon (fish in four dresses, turtle, octopus, whale, corals, weed), the parts of a sand castle built by hand, an awning, a ticket. Drafts of
+2026-12-26, nothing of it is in the game."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from props_draft import *
+from props_beach import *
 
 def eye(x, y, z, r=.17, look=(.25, -1, .1)):
     f = unit(np.array(look, float)); c = np.array([x, y, z]); ball(c, r, '#FFFFFF', 'eye', 40, 1); ball(c + f * r * .42, r * .72, '#2A1A3A', 'pupil', 32, 1); ball(c + f * r * .98 + [-.18 * r, 0, .30 * r], r * .22, '#FFFFFF', 'shine', 16, .2)

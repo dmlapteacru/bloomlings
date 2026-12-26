@@ -353,9 +353,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// All that is not the page's: the sign with the title, the light, the ground, the chest, the treasure, the <paramref name="rewards"/> (up to <see cref="ChestOpening.MaxRewards"/>, any kind and amount) with their counts, "Tap to open", the open chest back on the bar, and "Play again"
-        /// (<paramref name="again"/>).
+        /// (<paramref name="again"/>). A page that goes on with a choice of its own takes neither of the last two: <paramref name="ends"/> off.
         /// </summary>
-        public static void Draw(IPainter p, in ChestShow show, IReadOnlyList<SlingshotStage> rewards, Action? again)
+        public static void Draw(IPainter p, in ChestShow show, IReadOnlyList<SlingshotStage> rewards, Action? again, bool ends = true)
         {
             ChestRig rig = show.Rig;
             ChestOpeningLayout l = show.Layout;
@@ -420,8 +420,11 @@ namespace Bloomlings.Playtest.Design
                 Glints(p, show, chest);
             }
 
-            BarBack(p, show, rewards.Count);
-            Again(p, l, tau, rewards.Count, again);
+            if (ends)
+            {
+                BarBack(p, show, rewards.Count);
+                Again(p, l, tau, rewards.Count, again);
+            }
         }
 
         /// <summary>The lily pads under the chest and the treasure on a pond (<see cref="ChestOpening.Pad"/>).</summary>

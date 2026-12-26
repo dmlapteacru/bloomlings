@@ -204,6 +204,34 @@ eggtrail.retry_tap,Not saved yet: tap once more
 eggtrail.one_of,1 of {0}
 eggtrail.avatar.bloom_golden_egg_motion,Golden Egg
 eggtrail.avatar.twig_egg_detective_motion,Egg Detective
+summerbingo.title,Summer Bingo
+summerbingo.card1,Beach
+summerbingo.card2,Treats
+summerbingo.card3,Meadow
+summerbingo.card4,Festival
+summerbingo.count,{0}/{1}
+summerbingo.sign,{0}/{1}
+summerbingo.pick,Pick for me!
+summerbingo.play,Play
+summerbingo.solved,Solved!
+summerbingo.done,Completed!
+summerbingo.hard,Hard
+summerbingo.short,Short
+summerbingo.medium,Medium
+summerbingo.long,Long
+summerbingo.card_done,Card complete!
+summerbingo.complete,Bingo complete!
+summerbingo.choose,Choose your avatar
+summerbingo.collect,Collect
+summerbingo.retry,Not saved yet: tap Collect again
+summerbingo.retry_tap,Not saved yet: tap once more
+summerbingo.one_of,1 of {0}
+summerbingo.test,+1 win (test)
+summerbingo.reset,Again (test)
+summerbingo.explain.grand,"Fill all four cards|for the ^grand prize^!"
+summerbingo.explain.picture,"*Tap a picture*|and win its level"
+summerbingo.explain.line,"Fill a *row* or a *column*|for its ^prize^"
+summerbingo.explain.card,"Fill the *whole card*|to open its ^chest^"
 daily.description,"A new puzzle every day, the same challenge for everyone."
 daily.reward,+{0} Coins
 daily.reward_collected,Collected
@@ -389,6 +417,7 @@ cosmetic.frame.royal_hearts,Royal Hearts
 cosmetic.frame.egg_trail,Bunny Trail
 cosmetic.frame.earth_day,Morning Dew
 cosmetic.frame.march_8,Spring Breeze
+cosmetic.frame.summer_fest,Summer Shore
 common.ok,OK
 common.cancel,Cancel
 common.hours_minutes,{0} h {1} min
@@ -763,6 +792,7 @@ stats.empty,No rounds played yet
 stats.level_main,L{0}
 stats.level_heartweek,Heart Week {0}
 stats.level_eggtrail,Egg Trail {0}
+stats.level_summerbingo,Summer Bingo {0}
 stats.level_event,Event {0}
 stats.class_normal,Normal
 stats.outcome_won,Won

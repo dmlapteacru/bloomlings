@@ -186,6 +186,9 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const string GardenDig = "garden-dig";
 
+        /// <summary>The beach things among a Summer Bingo chest's coins (<c>tools/summer-bingo</c>): a shell, a starfish, a beach ball.</summary>
+        public const string BingoThings = "summerbingo-things";
+
         /// <summary>
         /// The garden's gems (the clear crystal the owner picked on 2026-12-23 of four cuts), the seven shapes' blocks in a row,
         /// cut in the tokens' colours by <c>tools/sprig-garden/gem_sheet.py</c> (its cells <c>SprigGardenGemSheet</c>); the drawn

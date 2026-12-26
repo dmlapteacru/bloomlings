@@ -751,6 +751,13 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
+            // Summer Bingo (the owner's word of 2026-12-26): the summer series on its cards, under the trail events, where its browsed bubble stood.
+            if (app.Bingo is BingoSession bingo && (s_hasDecor == null || s_hasDecor(BingoEvent.BubblePicture)))
+            {
+                list.Add(new Bubble("event:" + bingo.Pack.Id, PlaytestText.T(bingo.Pack.TitleKey), BingoEvent.BubblePicture, "ui.home.bubble.event",
+                    app.OpenBingo, bingo.Calling, false, left++, bingo.TimerText(app.LocalNow)));
+            }
+
             // Twig's Slingshot, the mini-game prototype (the owner, 2026-12-13: "a bubble, I'll go in and try the slingshot"):
             // always on in the playtest, at the left, the owner's slingshot picture (Twig with an acorn while it is missing).
             // One bubble since the owner's word of 2026-12-14, opening Slingshot+ (the precomputed page stays in the code).

@@ -26,6 +26,10 @@ everything of its own is in the files below, and it took no change of the shared
 | where things are at a moment | kit `EggTrailLook.cs` |
 | the drawing | playtest `EggTrailScreen.cs` (`EggTrailEvent : TrailEvent`) |
 
+**An event need not be a trail.** Summer Bingo (the owner's word of 2026-12-26: "a radically different mechanic") is a page of its own over the same shared parts: `EventGrand` (the grand prize that waits),
+`EventPayer` (each prize paid once), `EventFile`, playtest `EventPage.cs` (`IEventPage`: how a level goes back to its event's page), `ChestOpeningView`, `RewardTips`, preview `SlowPhone`. Its own:
+`BingoGame`, `BingoPlan`, `BingoRewards` (pure rules), kit `BingoLook`, playtest `BingoSession`, `BingoScreen`, `tools/summer-bingo/`. Offer the owner several mechanics as short films before building one.
+
 ## In this order
 
 1. **Ask nothing that can be shown.** The owner's pictures first; else a draft: the map with its stops and one opening, as a film from the preview (§7 of

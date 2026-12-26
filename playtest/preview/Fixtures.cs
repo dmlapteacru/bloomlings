@@ -1230,7 +1230,7 @@ namespace Bloomlings.Playtest.Preview
                 ProfileEditor editor = app.ProfileEditor!;
                 Expect(editor.Tab == ProfileTab.Frame && !editor.IsLocked(Client.Meta.Wardrobe.CosmeticKind.Frame), "the Frame tab is open at Level 15");
                 PickProfileCell(app,p,4,frames:true);Run(app,p,.1f);
-                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 8 && ProfileFrameMotion.Standard.All(f => p.Slots.Contains(ProfileFrameMotion.Slot(f))), "the owner's four standard frames, each drawn, and his four animated ones");
+                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 9 && ProfileFrameMotion.Standard.All(f => p.Slots.Contains(ProfileFrameMotion.Slot(f))), "the owner's four standard frames, each drawn, his four animated ones and the summer's");
                 app.ProfileScrollOffset=0;Run(app,p,.1f);
                 Tap(p, ProfileCell(edit, 1, true));
                 Run(app, p, 0.1f);

@@ -210,7 +210,7 @@ namespace Bloomlings.Playtest.Design
 
         private void Begin(RoundLevelScreen s, double now)
         {
-            string set = s.Browse == null ? "main" : s.Browse.Trail?.Event.StatsSet ?? "event:" + s.Browse.Pack.Id;
+            string set = s.Browse == null ? "main" : s.Browse.Page?.StatsSet ?? "event:" + s.Browse.Pack.Id;
             var attempt = new RoundAttempt
             {
                 StartedUtc = DateTime.UtcNow,

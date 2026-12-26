@@ -279,11 +279,11 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         private static void BrowseBar(IPainter p, RoundLevelScreen s, ReferenceGameplayRegions r, RoundBrowse browse, bool live)
         {
-            if (browse.Trail is TrailSession trail)
+            if (browse.Page is IEventPage page)
             {
-                // A trail event's level: back to its page, its place on the trail on the sign, no browsing.
+                // A level of an event's page: back to it, its place there on the sign, no browsing.
                 Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.LeaveRound : null);
-                Kit.LevelPill(p, r.Sign, trail.Sign(browse.Index));
+                Kit.LevelPill(p, r.Sign, page.Sign(browse.Index));
                 Kit.SpeedPill(p, r.Speed, s.Meta.Save.Settings.Speed2x, live ? s.ToggleSpeed : (Action?)null);
                 return;
             }

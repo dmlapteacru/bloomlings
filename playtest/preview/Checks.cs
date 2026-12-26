@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Bloomlings.Client.UI.Design;
+using Bloomlings.Playtest.Design;
 
 namespace Bloomlings.Playtest.Preview
 {
@@ -90,8 +91,15 @@ namespace Bloomlings.Playtest.Preview
             bool sinks = p.Slots.Contains("ui.minigame.nectar.passage.sign") && p.Texts.Any(t => t.Text == floats || t.Text == several);
             // The achievements' page and Memory Lane scroll on under the screen's bottom, their cards' words with them.
             bool lists = p.Slots.Contains("ui.achievement") || p.Slots.Contains("ui.memory.card");
+            // A bingo card gives way to its neighbour: both slide across the screen's edges with their words.
+            bool slides = p.Slots.Contains("ui.bingo.card") && Enumerable.Range(0, BingoLook.CardCount).Count(card => p.Texts.Any(t => t.Text == BingoEvent.CardName(card))) > 1;
             foreach ((Box box, string text) in p.Texts)
             {
+                if (slides && box.Top >= safe.Top && box.Bottom <= safe.Bottom)
+                {
+                    continue;
+                }
+
                 if (lists && box.Bottom > safe.Bottom && box.Left >= safe.Left && box.Right <= safe.Right)
                 {
                     continue;

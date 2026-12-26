@@ -66,6 +66,14 @@
       "free": true
     },
     {
+      "id": "frame.summer_fest",
+      "kind": "frame",
+      "name": "Summer Shore",
+      "shape": "summer_fest",
+      "tint": "#48B4F4",
+      "free": true
+    },
+    {
       "id": "frame.daisy",
       "kind": "frame",
       "name": "Daisy Frame",

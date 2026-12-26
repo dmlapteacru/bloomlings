@@ -86,7 +86,9 @@ embeds them, frames 320–355 show each scene on the album's page at 0 / 4 … 4
   as its own round set, apart from the main levels and their engine. `events.json` (`playtest/Catalog.props` `EventsDir`, the APKs'
   `events/` assets) names the series; one with a `page` is played on its event's map page
   (`playtest/design/TrailEvent.cs` `TrailEvents`): Valentine's on Heart Week's (2026-12-15), Easter's on Egg Trail's (2026-12-25), its levels in
-  order, the wins counted, kept and paid. The others are browsed (the summer; «Добавить Пасху и лето», the owner, 2026-12-21): a
+  order, the wins counted, kept and paid. The summer's is played on Summer Bingo (2026-12-26, `playtest/design/BingoSession.cs`): its 64 pictures lie on
+  four cards of 4 × 4 (`tools/summer-bingo/cards.py`), the player picks which to play, lines, cards and all four are paid. A series without a
+  page is browsed (as Easter's and the summer's were from 2026-12-21; none today): a
   Home bubble opens the level the set was left on (`EventPlaces`, the data folder's `event-places.txt`), ‹ › browse it, a win's
   Next goes on, nothing is counted or paid. The bubbles' pictures are cut from the scenes (`tools/event-bubbles`).
   After a change of `game/`: `dotnet run --project playtest/check -- --publish-dev $PWD/content/events/<event>/published
