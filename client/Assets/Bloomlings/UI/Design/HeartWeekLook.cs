@@ -80,7 +80,7 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// Heart Week's page (the owner's word of 2026-12-15, after Squeeze Pop's Rail Rush map: "background, chests, clouds to
+    /// Heart Week's page (the owner's word of 2026-12-15: "background, chests, clouds to
     /// launch into flight, also the hot-air balloon and heart-shaped balloons; everything should move slowly and smoothly; the
     /// winged chest is the bubble icon; at the top the logo and the progress bar, the wins to the next chest, and at the bar's
     /// end the main chest; a red Level button with the number in a heart; a tap on a chest shows a tooltip with the prizes,

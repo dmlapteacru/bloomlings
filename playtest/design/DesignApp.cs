@@ -203,8 +203,8 @@ namespace Bloomlings.Playtest.Design
         NoLives,
 
         /// <summary>
-        /// A trail event's map page (<see cref="TrailScreen"/>; Heart Week's first, the owner's word of 2026-12-15, after Squeeze Pop's Rail
-        /// Rush map), the one of <see cref="DesignApp.Trail"/>: opened from its Home bubble and again after each of its levels.
+        /// A trail event's map page (<see cref="TrailScreen"/>; Heart Week's first, the owner's word of
+        /// 2026-12-15), the one of <see cref="DesignApp.Trail"/>: opened from its Home bubble and again after each of its levels.
         /// </summary>
         Trail,
 

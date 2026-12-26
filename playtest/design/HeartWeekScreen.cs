@@ -8,7 +8,7 @@ using T = Bloomlings.Client.UI.Design.DesignTokens.Type;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// Heart Week (the owner's word and pictures of 2026-12-15, after Squeeze Pop's Rail Rush map), the first trail event
+    /// Heart Week (the owner's word and pictures of 2026-12-15), the first trail event
     /// (<see cref="TrailEvent"/>): the Valentine series on the owner's map, its clouds drifting and its balloons rising and bobbing behind the
     /// chests, a chest on each landing (the next one glowing and hopping, the reached ones with the check, a tap shows its prizes in a soft
     /// bubble), the pink bar and the red Level button with the next level's number in a heart. What moves is the kit's

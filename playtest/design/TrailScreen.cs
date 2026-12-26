@@ -8,7 +8,7 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// A trail event's map page (<see cref="TrailLook"/>, <see cref="TrailEvent"/>; the owner's word and pictures of 2026-12-15 on Heart
-    /// Week, after Squeeze Pop's Rail Rush map): the event's map across the screen's width, scrolled with a finger, what moves over it, a
+    /// Week): the event's map across the screen's width, scrolled with a finger, what moves over it, a
     /// stop on each landing (a tap shows what it holds); over it the header (the info button opening its explainer, the logo, the time
     /// left, the close), the checkpoint bar (the wins toward the next stop on its plaque, the grand one at its end) and the test button; on
     /// the page's bottom the Level button with the next level's number. A grand stop that waits comes forward over it all.
