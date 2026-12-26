@@ -2,13 +2,18 @@
 map's props (2026-12-25), where each was needed twice or more; plants are in `garden.py`, houses in `buildings.py`. `from forms import *` brings `toy` too.
 
     groups      moved (with moved(at, rot, scale): ... turns what is made inside), place (turn and set down finished objects), Heap (many small forms, one mesh)
+    thrown      Throw (a lid, a cap: its tumble from how it sits to how it lies, the moments of it as `parts`, what the kit still turns it by)
     colour      tone (a step lighter or deeper), tint (a tone by its place on the ladder), mix, hexa, cloud (soft noise), pick
-    bodies      blend(parts): one smooth body out of egg_d and rod_d (animals, figures); land puts a point on it, smile a closed happy eye
+    bodies      blend(parts): one smooth body out of egg_d and rod_d (animals, figures); land puts a point on it, smile a closed happy eye;
+                true_normals (a glossy skin without specks), smooth_edge (a glossy plate without teeth)
     boards      brick (a light rounded box, for hundreds), board (rounded, its grain along any axis), cutout (sawn to an outline), slab (an outline made thick),
                 rounded / soft (an outline's corners), grain (their wood), post, plaster
-    round       turned (a lathe coloured by its points), wrap (flat parts bent round a tower), hoop (a circle's points), ring (a hoop facing us), rope, bow,
+    round       turned (a lathe coloured by its points), wrap (flat parts bent round a tower), hoop (a circle's points), ring (a hoop facing us), rope,
+                bow (on a wall; on top of a thing `tails=False` and `tail`s laid over it), tail (a flat ribbon's end along points),
                 curve (a smooth line through a few points), along (a turned form with its axis along d), wheel, tray (a flared tub)
-    returns     tube and hoop give points; mesh, lathe, ball, box, board, slab, turned one object; ring, bow and the kits a list. A build that turns a group must hold them all."""
+    returns     one object: mesh, lathe, ball, box, board, cutout, slab, turned, ring, rope, tail; a list of them: bow, wheel, tray, smile, bloom, place, wrap;
+                points and faces: tube, brick, skin; points: hoop, curve, rounded, soft, land; blend the distance to its body.
+                `place` and `wrap` take one object, a list, or lists in a list, and stop at a None: a thing left behind at the origin is not seen until the render."""
 import contextlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from toy import *
@@ -32,12 +37,46 @@ def moved(at=(0, 0, 0), rot=(0, 0, 0), scale=1.0):
         if o not in had: o.matrix_basis = M @ o.matrix_basis
 
 
+def each(objs):
+    """One object, a list, or lists in a list as one flat list; None is refused."""
+    if objs is None or isinstance(objs, (np.ndarray, float, int)): raise TypeError(f'{type(objs).__name__} is no object: points and faces go to `mesh` first, and a form that gives nothing back would stay where it is')
+    return [objs] if hasattr(objs, 'matrix_basis') else [o for q in objs for o in each(q)]
+
+
 def place(objs, at=(0, 0, 0), z=0.0, x=0.0, y=0.0):
     """Turns `objs` by degrees (x, then y, then z) about the origin and moves them to `at`; returns them as a list."""
     import mathutils
-    objs = [objs] if hasattr(objs, 'matrix_basis') else [o for o in objs if o]; M = mathutils.Matrix.Translation(at) @ mathutils.Matrix.Rotation(math.radians(z), 4, 'Z') @ mathutils.Matrix.Rotation(math.radians(y), 4, 'Y') @ mathutils.Matrix.Rotation(math.radians(x), 4, 'X')
+    objs = each(objs); M = mathutils.Matrix.Translation(at) @ mathutils.Matrix.Rotation(math.radians(z), 4, 'Z') @ mathutils.Matrix.Rotation(math.radians(y), 4, 'Y') @ mathutils.Matrix.Rotation(math.radians(x), 4, 'X')
     for o in objs: o.matrix_basis = M @ o.matrix_basis
     return objs
+
+
+class Throw:
+    """A part thrown off a thing: one tumble about one axis from how it sits to how it lies, as a thrown thing turns (never first about one axis, then about another).
+
+        fly = Throw(up=(.52, .47, -.71), spin=-5, yaw=-28, about=(0, 0, 1.15))
+        PROPS['fly'] = dict(parts=fly.parts(lid, 19), ppu=170); PROPS['lid'] = dict(parts={'shut': fly.at(0, lid), 'rest': fly.at(1, lid)}, ppu=220)
+
+    It sits turned by `yaw` degrees about z. It comes to lie with its top looking along `up` (y is away from us: a top that looks away and down shows us its inside), its edges
+    turned by `spin`. `about` is its own middle where it was built; that point stays at the origin of every picture, so the kit moves only a point.
+    `degrees` is the whole tumble, `in_view` how much of it is a turn of the flat picture (clockwise): between two moments the kit turns the picture by that."""
+    def __init__(self, up, spin=0.0, yaw=0.0, about=(0, 0, 0)):
+        self.yaw, self.about = yaw, about; n = unit(up); R = lambda **k: turn(np.eye(3), **k).T; M = R(z=math.degrees(math.atan2(n[1], n[0]))) @ R(y=math.degrees(math.acos(n[2]))) @ R(z=spin) @ R(z=yaw).T
+        self.degrees = math.degrees(math.acos(np.clip((np.trace(M) - 1) / 2, -1, 1))); half = (M + np.eye(3)) / 2; self.axis = unit([M[2, 1] - M[1, 2], M[0, 2] - M[2, 0], M[1, 0] - M[0, 1]] if self.degrees < 179.9 else half[np.argmax(np.diag(half))]); a = math.radians(PITCH);      # just upside down, the difference is nothing
+        self.in_view = self.degrees * (self.axis[1] * math.cos(a) - self.axis[2] * math.sin(a))
+
+    def at(self, k, build):
+        """A build: what `build` makes, at the share `k` of its tumble."""
+        def made():
+            import bpy, mathutils
+            had = set(bpy.context.scene.objects); build(); bpy.context.view_layer.update(); m = mathutils.Matrix.Rotation(math.radians(self.degrees * k), 4, mathutils.Vector(self.axis)) @ mathutils.Matrix.Rotation(math.radians(self.yaw), 4, 'Z') @ mathutils.Matrix.Translation(-mathutils.Vector(self.about))
+            for o in bpy.context.scene.objects:
+                if o.type == 'MESH' and o not in had: o.matrix_world = m @ o.matrix_world
+        return made
+
+    def parts(self, build, n):
+        """Its `n` moments as a prop's `parts`: '0' as it sits, the last as it lies."""
+        return {str(j): self.at(j / (n - 1), build) for j in range(n)}
 
 
 class Heap:
@@ -119,6 +158,15 @@ def true_normals(o, f, V, h=.004):
     G = np.stack([f(V + h * np.eye(3)[k]) - f(V - h * np.eye(3)[k]) for k in range(3)], -1); o.data.normals_split_custom_set_from_vertices((G / (np.linalg.norm(G, axis=-1, keepdims=True) + 1e-12)).astype(np.float32)); return o
 
 
+def smooth_edge(o, d, ppu, thick, round_, at=(0, 0, 0), upright=True, soft=.014):
+    """A `plate`'s own normals from the exact distance `d` its mask was cut by (negative inside, the same `ppu`, `thick`, `round_`, `at`): its mask is a lattice, so without them a light
+    runs along its rounded edge in fine teeth. For a plate with gloss over .25."""
+    from scipy import ndimage as nd
+    n = len(o.data.vertices); v = np.empty(n * 3, np.float32); o.data.vertices.foreach_get('co', v); v = v.reshape(-1, 3) - np.asarray(at, float); q = nd.gaussian_filter(-np.asarray(d, float), soft * ppu); gy, gx = np.gradient(q * ppu); g = np.hypot(gx, gy) + 1e-9; read = lambda a: nd.map_coordinates(a, [d.shape[0] - 1 - v[:, 2 if upright else 1] * ppu, v[:, 0] * ppu], order=1, mode='nearest')
+    k = np.clip(read(q) / round_, .02, 1); slope = thick / round_ * (1 - k) / np.sqrt(1 - (1 - k) ** 2) * np.clip(read(g), 0, 1); x, y = -slope * read(gx / g), slope * read(gy / g); N = np.stack([x, -np.ones(n), y] if upright else [x, y, np.ones(n)], -1); own = np.empty(n * 3, np.float32); o.data.vertices.foreach_get('normal', own); N = unit(N) * (1 if (N * own.reshape(-1, 3)).sum() > 0 else -1)      # the way its faces look (a lying plate's look down)
+    o.data.normals_split_custom_set_from_vertices(N.astype(np.float32)); return o
+
+
 def blend(parts, k=.10, step=.02, name='body', gloss=.8, pad=.12, tint=None):
     """One smooth body: `parts` are (distance, colour) or (distance, colour, its own k); where they meet they flow together, colours too. `gloss` may be a function of the points.
     Gives back the distance to it, so a thing can be laid on it (`land`). `tint(V, col)` may change the colours at the end."""
@@ -140,7 +188,7 @@ def land(f, p, d=(0, 1, 0), out=0.0):
 
 def smile(f, at, w, h, r, col=INK, d=(0, 1, 0), side=(1, 0, 0), up=(0, 0, 1), name='smile'):
     """An arc on the body `f` seen along `d`: a closed happy eye (h > 0, its middle up) or a mouth (h < 0)."""
-    t = np.linspace(-1, 1, 17)[:, None]; P = np.asarray(at, float) + np.asarray(side, float) * w * t + np.asarray(up, float) * h * (1 - t * t); P = land(f, P - 1.5 * np.asarray(d, float), d, r * .35); V, F = tube(P, r * (1 - .35 * np.abs(t[:, 0]) ** 3), 10); mesh(name, V, F, col, .5); [ball(P[i], r * .66, col, name, 10, .3) for i in (0, -1)]
+    t = np.linspace(-1, 1, 17)[:, None]; P = np.asarray(at, float) + np.asarray(side, float) * w * t + np.asarray(up, float) * h * (1 - t * t); P = land(f, P - 1.5 * np.asarray(d, float), d, r * .35); V, F = tube(P, r * (1 - .35 * np.abs(t[:, 0]) ** 3), 10); return [mesh(name, V, F, col, .5)] + [ball(P[i], r * .66, col, name, 10, .3) for i in (0, -1)]
 
 
 # ---------------------------------------------------------------- boards
@@ -245,7 +293,7 @@ def turned(profile, col, name='turned', nu=140, fine=8, gloss=.15):
 
 def wrap(objs, R, at=0.0):
     """Bends flat front parts (y = 0 the wall, -y out of it) round a tower whose radius at height z is `R(z)`, about `at` degrees from its front."""
-    objs = [objs] if hasattr(objs, 'data') else objs
+    objs = each(objs)
     for o in objs:
         me = o.data; v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', v); m = np.array(o.matrix_basis); v = v.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]; r0 = R(v[:, 2]); a = v[:, 0] / np.maximum(r0.mean(), .1) + math.radians(at); q = r0 - v[:, 1]; me.vertices.foreach_set('co', np.column_stack([q * np.sin(a), -q * np.cos(a), v[:, 2]]).astype(np.float32).ravel()); me.update()
         import mathutils
@@ -266,14 +314,23 @@ def rope(P, r, col='#F3D9A0', name='rope', twist=9.0, n=20):
     P = np.asarray(P, float); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); q = np.linspace(0, L[-1], max(8, int(L[-1] / r * 4))); P = np.stack([np.interp(q, L, P[:, k]) for k in range(3)], -1); V, F = tube(P, r, n, caps=True); m = len(P); a = np.linspace(0, 2 * np.pi, n, endpoint=False); s = np.abs(np.cos(1.5 * (a[None] + q[:, None] * twist))); W = V[:n * m].reshape(m, n, 3); W[:] = P[:, None] + (W - P[:, None]) * (.80 + .28 * s)[..., None]; C = ladder(np.broadcast_to(rgb(col), (m, n, 3)), .20 + .48 * s ** .7).reshape(-1, 3); return mesh(name, V, F, np.vstack([C, C[:2]]), .15)
 
 
-def bow(col='#FF82B6', name='bow'):
-    """A plump bow about 1.5 wide with its knot at the origin, looking toward -y: two puffed loops with folds, a knot, two notched tails."""
+def bow(col='#FF82B6', name='bow', tails=True):
+    """A plump bow about 1.5 wide with its knot at the origin, looking toward -y: two puffed loops with folds, a knot, two notched tails that hang straight down (for a wall; on
+    top of a thing they would go through it: `tails=False`, and `tail`s laid over its edge)."""
+    out = []
     for s in (-1, 1):
         # the tails first, behind
-        n, m = 26, 13; u, w = np.meshgrid(np.linspace(0, 1, n), np.linspace(-1, 1, m), indexing='ij'); L = .74 * (1 - .20 * (1 - np.abs(w)) * u ** 6); W = .075 + .125 * u ** .8; x = s * (.04 + .30 * u ** 1.1) + W * w * .97; z = -.03 - L * u + s * w * W * .22; y = .03 - .05 * np.sin(u * 4.6) - .035 * np.cos(w * 1.5); th = .032 * np.sqrt(np.clip(1 - w ** 6, 0, 1)) * np.sqrt(np.clip(1 - u ** 14, 0, 1)); T = [np.stack([x, y - q * th, z], -1).reshape(-1, 3) for q in (1, -1)]; F = grid(m, n, wrap=False); c = ladder(np.broadcast_to(rgb(col), (n, m, 3)), .60 - .26 * np.exp(-(u / .16) ** 2) - .13 * np.exp(-((w - .15 * s) / .16) ** 2) * (1 - u)); mesh(name + '.tail', np.vstack(T), np.vstack([F, F[:, ::-1] + n * m]), np.vstack([c.reshape(-1, 3)] * 2), .5)
+        n, m = 26, 13; u, w = np.meshgrid(np.linspace(0, 1, n), np.linspace(-1, 1, m), indexing='ij'); L = .74 * (1 - .20 * (1 - np.abs(w)) * u ** 6); W = .075 + .125 * u ** .8; x = s * (.04 + .30 * u ** 1.1) + W * w * .97; z = -.03 - L * u + s * w * W * .22; y = .03 - .05 * np.sin(u * 4.6) - .035 * np.cos(w * 1.5); th = .032 * np.sqrt(np.clip(1 - w ** 6, 0, 1)) * np.sqrt(np.clip(1 - u ** 14, 0, 1)); T = [np.stack([x, y - q * th, z], -1).reshape(-1, 3) for q in (1, -1)]; F = grid(m, n, wrap=False); c = ladder(np.broadcast_to(rgb(col), (n, m, 3)), .60 - .26 * np.exp(-(u / .16) ** 2) - .13 * np.exp(-((w - .15 * s) / .16) ** 2) * (1 - u))
+        if tails: out.append(mesh(name + '.tail', np.vstack(T), np.vstack([F, F[:, ::-1] + n * m]), np.vstack([c.reshape(-1, 3)] * 2), .5))
         # a loop: a cushion pinched at the knot, folds running out of it
-        nn = 56; v = np.linspace(1e-3, np.pi - 1e-3, nn); a = np.linspace(0, 2 * np.pi, 2 * nn, endpoint=False); X = np.broadcast_to(-np.cos(v)[:, None], (nn, 2 * nn)); R = np.sin(v)[:, None]; q = (X + 1) / 2; fold = np.cos(a * 6 + .5) * np.exp(-(q / .42) ** 2); rr = R * (.16 + .84 * q ** .85) * (1 + .10 * fold); x = s * (.05 + .64 * q); z = .315 * rr * np.cos(a) + .13 * q ** 1.4; y = .17 * rr * np.sin(a) - .05 * q; dent = np.exp(-((q - .60) / .17) ** 2 - ((np.cos(a) - .0) * R / .42) ** 2) * (np.sin(a) < 0); y = y + .055 * dent; c = ladder(np.broadcast_to(rgb(col), (nn, 2 * nn, 3)), .62 - .30 * np.exp(-(q / .20) ** 2) - .16 * np.clip(-fold, 0, 1) - .17 * dent); mesh(name + '.loop', np.stack([x, y, z], -1).reshape(-1, 3), grid(2 * nn, nn), c.reshape(-1, 3), .8)
-    ball((0, -.09, 0), (.125, .10, .145), col, name + '.knot', 28, .9, warp=lambda D: 1 + .05 * np.cos(np.arctan2(D[:, 0], D[:, 2]) * 4))
+        nn = 56; v = np.linspace(1e-3, np.pi - 1e-3, nn); a = np.linspace(0, 2 * np.pi, 2 * nn, endpoint=False); X = np.broadcast_to(-np.cos(v)[:, None], (nn, 2 * nn)); R = np.sin(v)[:, None]; q = (X + 1) / 2; fold = np.cos(a * 6 + .5) * np.exp(-(q / .42) ** 2); rr = R * (.16 + .84 * q ** .85) * (1 + .10 * fold); x = s * (.05 + .64 * q); z = .315 * rr * np.cos(a) + .13 * q ** 1.4; y = .17 * rr * np.sin(a) - .05 * q; dent = np.exp(-((q - .60) / .17) ** 2 - ((np.cos(a) - .0) * R / .42) ** 2) * (np.sin(a) < 0); y = y + .055 * dent; c = ladder(np.broadcast_to(rgb(col), (nn, 2 * nn, 3)), .62 - .30 * np.exp(-(q / .20) ** 2) - .16 * np.clip(-fold, 0, 1) - .17 * dent); out.append(mesh(name + '.loop', np.stack([x, y, z], -1).reshape(-1, 3), grid(2 * nn, nn), c.reshape(-1, 3), .8))
+    return out + [ball((0, -.09, 0), (.125, .10, .145), col, name + '.knot', 28, .9, warp=lambda D: 1 + .05 * np.cos(np.arctan2(D[:, 0], D[:, 2]) * 4))]
+
+
+def tail(P, W, col='#FF82B6', notch=.16, thick=.022, up=(0, -.35, .94), name='tail', gloss=.7):
+    """A flat end of ribbon through the points `P`, `W` half wide, its upper side toward `up`, a lighter line along each edge, its end cut in a notch."""
+    P = curve(P, 60); n, m = 60, 17; w = np.linspace(-1, 1, m); D = unit(np.gradient(P, axis=0)); S = unit(np.cross(D, np.asarray(up, float))); N = np.cross(S, D); u = np.linspace(0, 1, n)[:, None]; X = P[:, None] + S[:, None] * (W * w)[None, :, None] - D[:, None] * (notch * (1 - np.abs(w)) * u ** 10)[..., None]; edge = np.sqrt(np.clip(1 - np.abs(w) ** 8, 0, 1)) * np.sqrt(np.clip(1 - u ** 40, 0, 1))
+    T = [(X + N[:, None] * (sg * thick * edge)[..., None]).reshape(-1, 3) for sg in (1, -1)]; F = grid(m, n, wrap=False); c = tone(col, np.broadcast_to(-.13 * np.exp(-u / .12) + .16 * (np.abs(np.abs(w) - .72) < .09), (n, m))); return mesh(name, np.vstack(T), np.vstack([F, F[:, ::-1] + n * m]), np.vstack([c.reshape(-1, 3)] * 2), gloss)
 
 
 def curve(P, n=24):
@@ -287,23 +344,24 @@ def along(p, d):
 
 
 def tray(bottom, top, z0, z1, wall, col, inside, rim, nu=220):
-    """A flaring tub: rounded rectangles (x0, x1, half y, corner) at its bottom and top, walls `wall` thick, a rolled rim."""
+    """A flaring tub: rounded rectangles (x0, x1, half y, corner) at its bottom and top, walls `wall` thick, a rolled rim; the tub, its inside and its rim."""
     a = np.linspace(0, 2 * np.pi, nu, endpoint=False)
     def hoop(R, grow=0.0):
         x0, x1, hy, _ = R; cx, hx = (x0 + x1) / 2, (x1 - x0) / 2; p = 4.6; c, s = np.cos(a), np.sin(a); q = (np.abs(c) ** p + np.abs(s) ** p) ** (-1 / p); return np.stack([cx + (hx + grow) * q * c, (hy + grow) * q * s], -1)
     def at(t, grow=0.0): R = tuple(np.array(bottom) * (1 - t) + np.array(top) * t); return hoop(R, grow), z0 + (z1 - z0) * t
     rows = [(0, -.45), (0, -.12), (.0, -.03), (.04, 0)] + [(t, .035 * math.sin(math.pi * t)) for t in np.linspace(.08, 1, 16)]; V = []
     for t, g in rows: p, z = at(t, g); z = z - (.05 if g < -.02 and t == 0 else .03 if t == 0 else 0); V.append(np.column_stack([p, np.full(nu, z)]))
-    mesh('tub', np.vstack(V), grid(nu, len(V)), col, .9); V = []
+    out = [mesh('tub', np.vstack(V), grid(nu, len(V)), col, .9)]; V = []
     for t, g in [(1, -wall)] + [(t, -wall) for t in np.linspace(.9, .15, 6)]: p, z = at(t, g); V.append(np.column_stack([p, np.full(nu, z)]))
-    mesh('tub.in', np.vstack(V), grid(nu, len(V)), inside, .3); p, z = at(1, -wall * .35); P = np.column_stack([p, np.full(nu, z)]); P = np.vstack([P, P[:2]]); v, f = tube(P, wall * .85, 14, caps=False); return mesh('tub.rim', v, f, rim, 1.0)
+    out.append(mesh('tub.in', np.vstack(V), grid(nu, len(V)), inside, .3)); p, z = at(1, -wall * .35); P = np.column_stack([p, np.full(nu, z)]); P = np.vstack([P, P[:2]]); v, f = tube(P, wall * .85, 14, caps=False); return out + [mesh('tub.rim', v, f, rim, 1.0)]
 
 
 def wheel(R, r, tyre='#7A4A2A', rim=SUN, hub=PINK, spokes=6):
     """A wheel of half width `R` in the plane y = 0 about the origin, its tyre `r` thick: tyre, rim, plump spokes, hub on both sides."""
     with moved(rot=(90, 0, 0)):
-        def hoop(R, a, b, col, name, g, dz=0.0): t = np.linspace(0, 2 * np.pi, 21); lathe([(R + a * math.cos(q), dz + b * math.sin(q)) for q in t], col, name, 110, g, fine=2)
-        hoop(R - r, r, r * 1.05, tyre, 'tyre', .55); hoop(R - 2.05 * r, r * .52, r * .80, rim, 'rim', 1.0)
+        def hoop(R, a, b, col, name, g, dz=0.0): t = np.linspace(0, 2 * np.pi, 21); return lathe([(R + a * math.cos(q), dz + b * math.sin(q)) for q in t], col, name, 110, g, fine=2)
+        out = [hoop(R - r, r, r * 1.05, tyre, 'tyre', .55), hoop(R - 2.05 * r, r * .52, r * .80, rim, 'rim', 1.0)]
         for i in range(spokes):
-            a = 2 * math.pi * i / spokes + .26; d = np.array([math.cos(a), math.sin(a), 0]); q = np.linspace(.10, R - 2.2 * r, 8); V, F = tube(d * q[:, None], np.interp(q, [.1, R - 2.2 * r], [r * .52, r * .40]), 12); mesh('spoke', V, F, rim, .9)
-        for s in (1, -1): lathe([(.001, .0), (r * 1.55, .0), (r * 1.65, s * r * .7), (r * 1.25, s * r * 1.25), (r * .7, s * r * 1.45), (.001, s * r * 1.5)], hub, 'hub', 48, 1.0, fine=4)
+            a = 2 * math.pi * i / spokes + .26; d = np.array([math.cos(a), math.sin(a), 0]); q = np.linspace(.10, R - 2.2 * r, 8); V, F = tube(d * q[:, None], np.interp(q, [.1, R - 2.2 * r], [r * .52, r * .40]), 12); out.append(mesh('spoke', V, F, rim, .9))
+        for s in (1, -1): out.append(lathe([(.001, .0), (r * 1.55, .0), (r * 1.65, s * r * .7), (r * 1.25, s * r * 1.25), (r * .7, s * r * 1.45), (.001, s * r * 1.5)], hub, 'hub', 48, 1.0, fine=4))
+    return out

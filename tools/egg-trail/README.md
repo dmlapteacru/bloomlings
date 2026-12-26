@@ -13,8 +13,9 @@ made: `bloomlings-trail-event`.
 
     B=<venv>/bin/python R=tools/artkit/shelf.py                                # Blender as a Python module, see the skill
     TOY_THREADS=2 $B $R tools/egg-trail/props_things.py <props> barrow           # a thing again (all of them: about an hour on two cores)
-    python3 tools/egg-trail/map.py <props> <map> --write                         # a minute; --draft while only moving things
+    python3 tools/egg-trail/map.py <props> --names                               # every prop the map asks for, and which are still to be rendered
+    python3 tools/egg-trail/map.py <props> <map> --write                         # a minute; --draft (without --write) while only moving things
     python3 tools/egg-trail/sheets.py <props> <map>                              # ten seconds; always after map.py --write (it records the tiles too)
 
-A mirrored thing on the map (`barrow@m`) is rendered as such: `$R tools/egg-trail/props_things.py <props> barrow@m`. The renders are not committed, the
-sheets and tiles are.
+A mirrored thing on the map (`barrow@m`) is rendered as such, and only when it is named: `$R tools/egg-trail/props_things.py <props> barrow@m`. `map.py` stops at
+a picture that is missing or only a draft. The renders are not committed, the sheets and tiles are.

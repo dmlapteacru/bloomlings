@@ -2,9 +2,10 @@
 
     into a Heap `H` (one mesh for a whole plant)
         lens (THE form: a plump closed strip along a bent spine; every leaf, blade and petal), leafy, blade, tuft, flower, tulip, daffodil, stem, strap, dome, orb
-        skirt       the two-row fringe where a thing stands in the grass: every house, sign and stone needs one
+        skirt       the two-row fringe where a thing stands in the grass: every house, sign and stone needs one (in snow or sand: `drift`, below)
         scales      evenly spaced places with normals over balls: leaves, petals, feathers, shingles; crown (a tree's), cushion (its mound), limb (its trunk)
     as objects of their own (each returns what it made)
+        drift       soft heaps of snow (or sand, earth) run together, what a thing stands in there: `bank` gives the heaps behind it and before it, two parts of the prop
         turf        the lush mound with a lobed edge under a building; `bare(x, y)` keeps grass out of what stands on it (`inside` writes it for a turned house)
         tufts, rosettes, foliage, garland, wreath, flowers, rose, pot, frond (a leaf showing its broad side; `vein=False` a feather), straw
         boulder     a mossy stone cut by planes (try seeds, about one in three is good), pebble
@@ -196,7 +197,7 @@ def turf(rx, ry, top=0.0, deep=.42, seed=1, at=(0, 0), bare=None, dens=120, lobe
     def lobe(a): q = phase(a); return np.sqrt(np.clip(1 - (2 * q - 1) ** 2, 0, 1))
     pr = np.array([(0, 0), (.45, -.01), (.74, -.06), (.88, -.17), (.965, -.38), (.985, -.62), (.94, -.86), (.80, -1.0)]); q = np.linspace(0, len(pr) - 1, nv); R, Z = _sp(pr[:, 0], q), _sp(pr[:, 1], q)
     def surf(R, Z, a): lb = lobe(a); w = wob(a) * (1 + .035 * (lb - .5) * np.clip(-Z * 3, 0, 1)); return np.stack([at[0] + rx * R * w * np.sin(a), at[1] - ry * R * w * np.cos(a), top + deep * Z * (.74 + .36 * lb)], -1)
-    V = surf(R[:, None], Z[:, None], th[None]); c = tone('#7FCB2E', np.broadcast_to((-.05 + .33 * Z)[:, None], (nv, nu))); mesh('mound', V.reshape(-1, 3), grid(nu, nv), c.reshape(-1, 3), .1)
+    V = surf(R[:, None], Z[:, None], th[None]); c = tone('#7FCB2E', np.broadcast_to((-.05 + .33 * Z)[:, None], (nv, nu))); mound = mesh('mound', V.reshape(-1, 3), grid(nu, nv), c.reshape(-1, 3), .1)
     # the top's blades
     n = int(dens * rx * ry * np.pi / blade ** 2); a = r.uniform(0, 2 * np.pi, n); s = np.sqrt(r.random(n)) * .985; i = np.interp(s, R[:nv // 2], np.arange(nv // 2)); z = np.interp(s, R[:nv // 2], Z[:nv // 2]); P = surf(s, z, a); keep = np.ones(n, bool) if bare is None else ~bare(P[:, 0], P[:, 1]); P, a, s = P[keep], a[keep], s[keep]; n = len(P)
     o = np.argsort(-P[:, 1]); P, a, s = P[o], a[o], s[o]; patch = np.sin(P[:, 0] * 2.3 + ph[0]) * np.cos(P[:, 1] * 2.9 + ph[1]); D = np.stack([np.sin(a) * s * .45 + r.normal(0, .30, n), -np.cos(a) * s * .35 + r.normal(0, .15, n), np.ones(n)], -1); D /= np.linalg.norm(D, axis=1, keepdims=True)
@@ -209,7 +210,7 @@ def turf(rx, ry, top=0.0, deep=.42, seed=1, at=(0, 0), bare=None, dens=120, lobe
     for lv, L, W, down, dk, m in np.stack([np.interp(np.linspace(0, 6, k), np.arange(7), rows[:, i]) for i in range(6)], -1):
         m = int(m * (rx + ry) / 2); a = np.linspace(0, 2 * np.pi, m, endpoint=False) + r.uniform(-.4, .4, m) * 2 * np.pi / m; lb, q = lobe(a), phase(a); P = surf(np.full(m, np.interp(-lv, -Z, R)) * .975, np.full(m, lv), a) + [0, 0, .02]; back = np.clip(-np.cos(a) * 1.4, 0, 1); sl = np.interp(-lv, -Z, fall); dn = min(down, sl * .9 - .08) * (1 - back); side = -(2 * q - 1) * .42 * (1 - back); D = np.stack([np.sin(a) * (1 - .35 * dn) + np.cos(a) * side, -np.cos(a) * (1 - .35 * dn) + np.sin(a) * side, -dn + back * .9], -1) + r.normal(0, .09, (m, 3)); D /= np.linalg.norm(D, axis=1, keepdims=True); grow = 1 - .42 * (1 - lb) * (1 - back)
         col = G[r.integers(3, size=m)]; h.add(*ribbon(P, D, L * grow * r.uniform(.85, 1.2, m) * blade, W * r.uniform(.85, 1.2, m) * blade, ladder(col, np.full(m, .62 + dk)), bend=np.stack([np.zeros(m), np.zeros(m), (-.42 + .10 * (down > .5)) * min(1, sl / .5) * (1 - back)], -1), root=-.24, tip=.12, ridge=.6, sharp=.55), .04)
-    h.done('turf')
+    return [mound, h.done('turf')]
 
 
 def inside(z, x0, x1, y0, y1):
@@ -294,7 +295,28 @@ def straw(c, rx, ry, n=90, h=.10, seed=3, r_=.018):
     return [ball(np.asarray(c, float) - [0, 0, .02], (rx * .95, ry * .95, h * .7), '#C98A2B', 'bed', 24, .0), H.done('straw')]
 
 
-# ---------------------------------------------------------------- stones
+# ---------------------------------------------------------------- snow, and stones
+SNOW = '#D4DFFF'      # a clear blue under white: its lit side comes out white, its hollows blue (from white they come out grey)
+
+
+def bank(a, b, high=.22, front=True, seed=1):
+    """The heaps before (or behind) a thing whose foot is an oval `a` by `b` half wide, as `drift` takes them: uneven ones round that side, a flat one under them."""
+    r = np.random.default_rng(seed); n = max(5, round(3 * (a + b))); s = -1 if front else 1; t = np.radians(np.linspace(-82, 82, n) + r.uniform(-7, 7, n)); w = 1.5 * (a + b) / n
+    return [(a * .96 * math.sin(q), s * b * .98 * math.cos(q), 0, w * r.uniform(.80, 1.15), w * r.uniform(.58, .75), high * r.uniform(.72, 1.18)) for q in t] + [(0, s * b * .50, -.06, a * 1.05, b * .66, high * .70)]
+
+
+def drift(heaps, col=SNOW, name='drift', seed=1, step=.022, k=.16, floor=-.02):
+    """Soft heaps run together: `heaps` (x, y, z, half sizes), cut flat at the ground, lighter on their tops. A prop of it alone wants `line=0, contrast=1.35, glint=0`: it has no
+    outline, for snow runs into snow; `sheet.melt` fades its foot into the ground. The thing stands between the heaps behind it and those before it."""
+    fs = [egg_d(p[:3], p[3:]) for p in heaps]
+    def f(P):
+        d = fs[0](P)
+        for g in fs[1:]: d = smin(d, g(P), k)
+        d = d + .012 * cloud(P, seed, 1.1); return np.maximum(d, floor - P[:, 2])
+    lo = np.min([np.array(p[:3]) - p[3:] for p in heaps], 0) - .12; hi = np.max([np.array(p[:3]) + p[3:] for p in heaps], 0) + .12; lo[2] = floor - .06; V, F = skin(f, lo, hi, step); V[:, 2] = np.maximum(V[:, 2], floor)
+    return true_normals(mesh(name, V, F, tone(col, -.02 + .05 * cloud(V, seed + 3, .9) + .12 * np.clip(V[:, 2] / .3, 0, 1)), .0), f, V)
+
+
 def boulder(c, q, col, seed, moss=.55, n=100, faces=13, hard=22, rot=0.0, marks=()):
     """A boulder: a ball cut by planes, its edges worn round, each face its own tone; moss lies on what looks up."""
     r = np.random.default_rng(seed); M = sphere(faces) @ np.linalg.qr(r.normal(size=(3, 3)))[0]; h = r.uniform(.84, 1.0, faces); tone = r.permutation(np.linspace(-.085, .085, faces)); v = np.linspace(1e-3, np.pi - 1e-3, n); a = np.linspace(0, 2 * np.pi, 2 * n, endpoint=False); D = np.stack([np.sin(v)[:, None] * np.sin(a), -np.sin(v)[:, None] * np.cos(a), np.broadcast_to(-np.cos(v)[:, None], (n, 2 * n))], -1).reshape(-1, 3)

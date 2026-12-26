@@ -60,6 +60,14 @@ namespace Bloomlings.Client.UI.Design
         public static float Rock(float t, float most, float swings, float length) =>
             t <= 0f || t >= length ? 0f : most * (float)(Math.Sin(Math.PI * t / length) * Math.Sin(2d * Math.PI * swings * t));
 
+        /// <summary>
+        /// A rocking that ends in a break: it grows to <paramref name="most"/> within <paramref name="grows"/> seconds, swings <paramref name="swings"/> times in all its
+        /// <paramref name="length"/> seconds and is over as it passes its middle at full speed. A <see cref="Ring"/> from that moment takes over without a halt: of the
+        /// opposite sign after a whole number of swings and a half (2.5), of the same sign after a whole number.
+        /// </summary>
+        public static float Knock(float t, float most, float swings, float length, float grows = 0.35f) =>
+            t <= 0f || t >= length ? 0f : most * Smooth(t / grows) * (float)Math.Sin(2d * Math.PI * swings * t / length);
+
         /// <summary>Where a thrown thing is after the share <paramref name="k"/> of its way between two points, <paramref name="high"/> over the straight line at its middle (y down).</summary>
         public static (float X, float Y) Hop(float x0, float y0, float x1, float y1, float high, float k)
         {

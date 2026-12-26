@@ -3,6 +3,13 @@
 A form is built as a mesh with a colour a vertex; Blender gives only its light (white clay under the game's lamp: shade, gloss, depth), and
 `paint` lays the colours over that light by hand-made ramps, so a shade is the colour's deeper neighbour and never grey, a light its brighter
 one, and the glints are crisp. The camera is one for everything: orthographic, from the front, `PITCH` degrees from above; a unit is `ppu` pixels.
+
+    stage, bounds, render, save     an empty scene; what its forms cover; the picture; into a file (`shelf.py` calls them)
+    objects     mesh (points, faces, a colour), lathe (turned), ball, box, leaf, bloom (an open flower; a list), blades, plate (any outline as a plump slab)
+    points      tube (a bent rod; `closed` for a line without ends): points and faces, for `mesh`; turn; grid (a lattice's quads)
+    outlines    star, disc, heart, rosette (distances, for raised patterns and plates), lettering (a text's mask), swell (a mask grown)
+    colour      rgb, oklab / unlab, ladder (a colour at a light), warmed
+
 Offline only: the game carries the flat pictures. Same bytes on one machine and version; the pictures are committed."""
 import math, os, sys
 import numpy as np
@@ -180,12 +187,16 @@ def grid(nu, nv, wrap=True, base=0):
     j, i = np.mgrid[0:nv - 1, 0:nu if wrap else nu - 1]; i2 = (i + 1) % nu; return base + np.stack([j * nu + i, j * nu + i2, (j + 1) * nu + i2, (j + 1) * nu + i], -1).reshape(-1, 4)
 
 
-def tube(P, r, n=10, col='#C8873E', name='tube', gloss=.3, caps=True):
-    """A bent rod through the points `P`, `r` its half width (one or a value a point)."""
-    P = np.asarray(P, float); m = len(P); r = np.broadcast_to(np.asarray(r, float), (m,)); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None] + 1e-9; up = np.array([0, 0, 1.]) if abs(T[0, 2]) < .9 else np.array([1., 0, 0]); N = np.empty_like(P); N[0] = np.cross(T[0], up); N[0] /= np.linalg.norm(N[0])
+def tube(P, r, n=10, caps=True, closed=False):
+    """A bent rod through the points `P`, `r` its half width (one or a value a point): its points and faces, for `mesh` or a `Heap`. `closed`: the line runs on from its last point
+    into its first (icing round a cookie; do not give that point twice), without ends and without a seam."""
+    P = np.asarray(P, float); m = len(P); r = np.broadcast_to(np.asarray(r, float), (m,)); T = np.roll(P, -1, 0) - np.roll(P, 1, 0) if closed else np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None] + 1e-9; up = np.array([0, 0, 1.]) if abs(T[0, 2]) < .9 else np.array([1., 0, 0]); N = np.empty_like(P); N[0] = np.cross(T[0], up); N[0] /= np.linalg.norm(N[0])
     for i in range(1, m): N[i] = N[i - 1] - T[i] * (N[i - 1] @ T[i]); N[i] /= np.linalg.norm(N[i]) + 1e-9
-    B = np.cross(T, N); a = np.linspace(0, 2 * np.pi, n, endpoint=False); V = (P[:, None] + r[:, None, None] * (np.cos(a)[None, :, None] * N[:, None] + np.sin(a)[None, :, None] * B[:, None])).reshape(-1, 3); F = [grid(n, m)]
-    if caps: V = np.vstack([V, P[0], P[-1]]); k = n * m; i = np.arange(n); F.append(np.vstack([np.stack([np.full(n, k), (i + 1) % n, i], -1), np.stack([np.full(n, k + 1), k - n + i, k - n + (i + 1) % n], -1)]))
+    B = np.cross(T, N); a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    if closed: e = N[-1] - T[0] * (N[-1] @ T[0]); w = (math.atan2(e @ B[0], e @ N[0]) * np.arange(m) / m)[:, None]; N, B = N * np.cos(w) - B * np.sin(w), B * np.cos(w) + N * np.sin(w)      # what it is twisted by after one round, taken back bit by bit
+    V = (P[:, None] + r[:, None, None] * (np.cos(a)[None, :, None] * N[:, None] + np.sin(a)[None, :, None] * B[:, None])).reshape(-1, 3); F = [grid(n, m)]
+    if closed: i = np.arange(n); k = (m - 1) * n; F.append(np.stack([k + i, k + (i + 1) % n, (i + 1) % n, i], -1))
+    elif caps: V = np.vstack([V, P[0], P[-1]]); k = n * m; i = np.arange(n); F.append(np.vstack([np.stack([np.full(n, k), (i + 1) % n, i], -1), np.stack([np.full(n, k + 1), k - n + i, k - n + (i + 1) % n], -1)]))
     return V, F
 
 
