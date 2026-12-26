@@ -181,6 +181,45 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
+        /// A draw for a player who does not want to choose (the owner, 2026-12-26: "a short randomizer"): the pictures of <paramref name="card"/> that light up one after another, <paramref name="steps"/> of them,
+        /// the last the one to play, any of the card's pictures left as likely as another; never the same twice running, nor ending on <paramref name="last"/> (the draw before) while there is another.
+        /// One picture left: it alone; none: empty. <paramref name="dice"/> gives a number under the one asked.
+        /// </summary>
+        public IReadOnlyList<int> Draw(int card, int steps, Func<int, int> dice, int last = -1)
+        {
+            var left = new List<int>();
+            for (int i = card * BingoPlan.Cells; i < (card + 1) * BingoPlan.Cells; i++)
+            {
+                if (!_won[i])
+                {
+                    left.Add(i);
+                }
+            }
+
+            if (left.Count <= 1)
+            {
+                return left;
+            }
+
+            var lit = new int[Math.Max(1, steps)];
+            int after = last, later = -1;
+            for (int k = lit.Length - 1; k >= 0; k--)
+            {
+                int next;
+                do
+                {
+                    next = left[dice(left.Count)];
+                }
+                while (next == after || (next == later && left.Count > 2));
+
+                lit[k] = next;
+                (after, later) = (next, k == lit.Length - 1 ? -1 : after);
+            }
+
+            return lit;
+        }
+
+        /// <summary>
         /// The first card after <paramref name="card"/> that has pictures left, going round (−1: none).
         /// </summary>
         public int NextOpen(int card)

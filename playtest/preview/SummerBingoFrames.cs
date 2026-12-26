@@ -13,7 +13,7 @@ using Bloomlings.Playtest.Design;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Summer Bingo (the owner's word of 2026-12-26; frames 900–915): the page from Home, a picture tapped, a Hard and a long one, back from its level, its colours rising, the light along
+    /// Summer Bingo (the owner's word of 2026-12-26; frames 900–918): the page from Home, a picture tapped, a Hard and a long one, back from its level, its colours rising, the light along
     /// a line and two at once, their prizes, a card's chest opening, the next card, the grand prize waiting, open with its avatars, not saved, collected, the tooltips and the
     /// explainer. Its series is the summer's of <c>content/events/events.json</c>. <see cref="SummerBingoFilm"/> plays it as a film.
     /// </summary>
@@ -126,12 +126,14 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.7f);
             });
 
-            yield return new Fixture(903, "bingo-front-hard", "Summer Bingo: the green button brought a picture for the player: a Hard one on the fourth card", (p, data) =>
+            yield return new Fixture(903, "bingo-front-hard", "Summer Bingo: a Hard picture of the fourth card in front: how long it is, Hard, Play", (p, data) =>
             {
                 (DesignApp app, BingoSession s) = At(p, data, Enumerable.Range(0, 48).Concat(new[] { 48 + 0, 48 + 1, 48 + 2, 48 + 7, 48 + 11 }));
-                Tap(p, BingoPage(p).Play);
+                Tap(p, BingoPage(p).Tabs[3]);
+                Run(app, p, 0.8f);
+                Tap(p, BingoPage(p).Cells[3]);
                 Run(app, p, 1f);
-                Expect(s.View == 3 && s.Picked == 48 + 3 && Shows(p, PlaytestText.T("summerbingo.hard")), "the picture that closes a row and a column");
+                Expect(s.View == 3 && s.Picked == 48 + 3 && Shows(p, PlaytestText.T("summerbingo.hard")), "a Hard one");
             });
 
             yield return new Fixture(904, "bingo-level", "Summer Bingo: Play opens the picture's level, its card and what is won on its sign; back returns to the page with nothing counted", (p, data) =>
@@ -289,6 +291,56 @@ namespace Bloomlings.Playtest.Preview
                 Expect(s.Tip.Shown == BingoSession.GrandTip && Shows(p, PlaytestText.F("summerbingo.one_of", 2)), "its tooltip");
             });
 
+            yield return new Fixture(917, "bingo-draw", "Summer Bingo: \"Pick for me!\": the page darkened, the pictures left lighting up one after another; back stops it, a full card gives way to the next one first, no life left says so at once", (p, data) =>
+            {
+                (DesignApp app, BingoSession s) = At(p, data, BingoHalf.Concat(Enumerable.Range(16, 16)));
+                Tap(p, BingoPage(p).Play);
+                Run(app, p, 0.5f);
+                Expect(s.Drawn.Count == BingoLook.DrawSteps && s.Drawn.All(c => c < 16 && !s.Game.Won(c)) && !s.Free(app.Now), "a draw among the first card's pictures left");
+                Expect(app.Back() && app.IsOpen(Overlay.Bingo) && s.Drawn.Count == 0, "back stops it");
+                Run(app, p, 0.1f);
+                Tap(p, BingoPage(p).Tabs[1]);
+                Run(app, p, 0.8f);
+                Tap(p, BingoPage(p).Play);
+                Run(app, p, 0.6f);
+                Expect(s.View == 2 && s.Drawn.Count > 0 && s.Drawn.All(c => c / BingoPlan.Cells == 2), "a full card: the next one's pictures");
+                app.Back();
+                app.Lives.Set(app.LocalNow, 0, TimeSpan.Zero);
+
+                Run(app, p, 0.1f);
+                Tap(p, BingoPage(p).Play);
+                Run(app, p, 0.3f);
+                Expect(app.IsOpen(Overlay.NoLives) && s.Drawn.Count == 0, "no draw without a life");
+                app.CloseOverlay();
+                app.Lives.Refill();
+                Run(app, p, 0.1f);
+                Tap(p, BingoPage(p).Tabs[0]);
+                Run(app, p, 0.8f);
+                Tap(p, BingoPage(p).Play);
+                Run(app, p, 0.62f);
+            });
+
+            yield return new Fixture(918, "bingo-draw-flash", "Summer Bingo: the draw has fallen on a picture: it flashes twice, then its level starts by itself; the next draw falls on another", (p, data) =>
+            {
+                (DesignApp app, BingoSession s) = At(p, data, BingoHalf);
+                int before = -1;
+                for (int i = 0; i < 3; i++)
+                {
+                    Tap(p, BingoPage(p).Play);
+                    Run(app, p, BingoLook.DrawEnds(BingoLook.DrawSteps) - 0.1f);
+                    int chosen = s.Drawn[s.Drawn.Count - 1];
+                    Expect(app.IsOpen(Overlay.Bingo) && chosen != before, "not started yet, not the same again");
+                    Run(app, p, 0.3f);
+                    Expect(app.Screen == Screen.RoundLevel && app.Round?.Browse is { } b && b.Index == s.LevelOf(chosen), "its level starts");
+                    before = chosen;
+                    Expect(app.Back() && app.IsOpen(Overlay.Bingo), "back on the page");
+                    Run(app, p, 0.4f);
+                }
+
+                Tap(p, BingoPage(p).Play);
+                Run(app, p, BingoLook.FlashAt(BingoLook.DrawSteps) + 0.14f);
+            });
+
             yield return new Fixture(916, "bingo-explainer", "Summer Bingo: its explainer: the four cards, a picture, a row's prize, the card's chest", (p, data) =>
             {
                 (DesignApp app, _) = At(p, data, BingoHalf);
@@ -301,7 +353,7 @@ namespace Bloomlings.Playtest.Preview
 
     /// <summary>
     /// Summer Bingo's film (<c>--summer-bingo-motion &lt;dir&gt; [part]</c>), every move by a finger's tap: <c>1</c> the page, a picture chosen, its level, the win coming back and closing two
-    /// lines, the other cards, a card's last picture with its chest; <c>2</c> the last picture of all and the grand prize to its Collect. The parts may be filmed at once.
+    /// lines, the other cards, a card's last picture with its chest; <c>2</c> the last picture of all and the grand prize to its Collect; <c>3</c> "Pick for me!" and the level it starts. The parts may be filmed at once.
     /// </summary>
     internal static class SummerBingoFilm
     {
@@ -328,6 +380,15 @@ namespace Bloomlings.Playtest.Preview
                 s.Won(s.LevelOf(cell));
                 app.ReturnToBingo();
                 film.Shoot(seconds, name);
+            }
+
+            if (part == 3)
+            {
+                Open(Fixtures.BingoHalf);
+                film.Shoot(1.2f, "the card, its bar");
+                film.Tap(r.Play);
+                film.Shoot(BingoLook.DrawEnds(BingoLook.DrawSteps) + 2.2f, "Pick for me!");
+                return;
             }
 
             if (part == 1)

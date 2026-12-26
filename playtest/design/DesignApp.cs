@@ -657,6 +657,18 @@ namespace Bloomlings.Playtest.Design
             OpenBingo();
         }
 
+        /// <summary>"Pick for me!": the draw that picks a picture and starts its level; with no life left the card that says so, at once.</summary>
+        public void DrawBingo()
+        {
+            if (Lives.Count(LocalNow) <= 0)
+            {
+                OpenOverlay(Overlay.NoLives);
+                return;
+            }
+
+            Bingo?.PickForMe(Now);
+        }
+
         /// <summary>Plays the bingo's picture in <paramref name="cell"/> (a won one is not played again).</summary>
         public void PlayBingo(int cell)
         {
@@ -2659,6 +2671,12 @@ namespace Bloomlings.Playtest.Design
             {
                 // Handed out, or Home was left (the tokens were credited at the win).
                 HomeReward = null;
+            }
+
+            if (Bingo != null && Screen == Screen.Home && _overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.Bingo && Bingo.TakeDrawn(Now) is int drawn && drawn >= 0)
+            {
+                // "Pick for me!" has fallen on a picture: its level starts.
+                PlayBingo(drawn);
             }
 
             // The round statistics follow the level's screen (an attempt's start, its end, the checkpoint).

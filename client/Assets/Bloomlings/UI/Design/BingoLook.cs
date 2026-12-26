@@ -115,6 +115,27 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The card in cells' sides: the gap between cells, the gap before the prizes, a prize's size, the bar's height, and the frame's inner margin (units).</summary>
         private const float Gap = 0.09f, RowGap = 0.12f, PrizeGap = 0.13f, PrizeSide = 0.70f, BarHeight = 0.62f, Margin = 46f;
 
+        /// <summary>The card's bar with its chest: this share of the card's content (the owner, 2026-12-26: "a little shorter"), and how far the chest reaches past the bar's end, in bar heights.</summary>
+        private const float BarShare = 0.74f, ChestOver = 0.124f;
+
+        /// <summary>The purple chest at the bar's end.</summary>
+        public static Box CardChest(Box bar)
+        {
+            float side = 1.55f * bar.Height;
+            return Box.FromCenter(bar.Right - (0.42f * side), bar.CenterY - (0.06f * side), side, side);
+        }
+
+        /// <summary>
+        /// What of a card's bar shows, left of its chest (<paramref name="well"/> the channel's inside): the count stands in its middle, and the fill is measured on it, going on
+        /// under the chest with the last picture (<paramref name="won"/> of the card's, as far as they are counted).
+        /// </summary>
+        public static (float End, float Middle) CardBar(Box channel, Box well, Box chest, float won)
+        {
+            float shows = chest.CenterX - (0.5f * ChestOpening.BarShare * chest.Width), all = BingoPlan.Cells;
+            float end = well.Left + ((shows - well.Left) * Math.Min(1f, won / all)) + ((well.Right - shows) * Motion.Clamp01(won - all + 1f));
+            return (won <= 1e-3f ? well.Left : Math.Max(well.Left + (well.Height * Math.Min(1f, won)), end), (channel.Left + shows) / 2f);
+        }
+
         /// <summary>How wide and how tall a card's content is in cells' sides.</summary>
         private const float Wide = 4f + (3f * Gap) + PrizeGap + PrizeSide, Tall = 4f + (3f * RowGap) + PrizeGap + PrizeSide + 0.14f + BarHeight;
 
@@ -172,7 +193,8 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float barTop = r.Prizes[4].Bottom + (0.14f * cell) + airy;
-            r.Bar = new Box(left, barTop, r.Card.Right - margin, barTop + (BarHeight * cell));
+            float bar = BarShare * content, over = ChestOver * BarHeight * cell;
+            r.Bar = new Box(mid - ((bar + over) / 2f), barTop, mid + ((bar - over) / 2f), barTop + (BarHeight * cell));
 
             float big = Math.Min(660f * u, Math.Min(safe.Width * 0.66f, safe.Height * 0.42f)), bigY = Math.Max(safe.Top + (safe.Height * 0.44f), r.Name.Bottom + (0.78f * big));
             r.Big = Box.FromCenter(mid, bigY, big, big);
@@ -239,6 +261,46 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The dark over the page behind it.</summary>
         public const float Dusk = 0.62f;
+
+        // ---- The draw ----------------------------------------------------------------------------------------------------------
+
+        /// <summary>
+        /// "Pick for me!" (the owner, 2026-12-26: "a short randomizer: the pictures begin to light up, then the choice falls on one, it lights up a couple of times and the game
+        /// begins"): this many pictures light up one after another, quickly at first, then slower; the last one flashes twice and its level starts.
+        /// </summary>
+        public const int DrawSteps = 10;
+
+        private const float DrawFirst = 0.06f, DrawQuick = 0.07f, DrawSlow = 0.24f, LightUp = 0.05f, LightOut = 0.16f, FlashAfter = 0.20f, FlashesFor = 0.56f;
+
+        /// <summary>The dark over the page while it runs.</summary>
+        public const float DrawDusk = 0.50f;
+
+        /// <summary>When picture <paramref name="step"/> of <paramref name="steps"/> lights up, in seconds since the draw began.</summary>
+        public static float DrawAt(int step, int steps)
+        {
+            float at = DrawFirst;
+            for (int i = 1; i <= step; i++)
+            {
+                float k = i / (float)Math.Max(1, steps - 1);
+                at += DrawQuick + ((DrawSlow - DrawQuick) * k * k);
+            }
+
+            return at;
+        }
+
+        /// <summary>How bright picture <paramref name="step"/> of the draw is (0–1): up at once, out as the next one lights up; the last one stays.</summary>
+        public static float Lit(float t, int step, int steps)
+        {
+            float up = Motion.Smooth((t - DrawAt(step, steps)) / LightUp);
+            return step >= steps - 1 ? up : up * (1f - Motion.Smooth((t - DrawAt(step + 1, steps)) / LightOut));
+        }
+
+        /// <summary>When the chosen picture begins to flash, how bright its two flashes are, and when its level starts.</summary>
+        public static float FlashAt(int steps) => DrawAt(steps - 1, steps) + FlashAfter;
+
+        public static float Flash(float t, int steps) => 0.5f - (0.5f * (float)Math.Cos(4d * Math.PI * Motion.Span(t, FlashAt(steps), FlashesFor)));
+
+        public static float DrawEnds(int steps) => FlashAt(steps) + FlashesFor + 0.04f;
 
         // ---- A win's show ----------------------------------------------------------------------------------------------------
 

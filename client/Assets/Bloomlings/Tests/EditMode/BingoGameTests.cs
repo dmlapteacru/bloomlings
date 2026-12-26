@@ -106,6 +106,33 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void ADraw_LightsOnlyPicturesLeft_NeverTwiceRunning_AndFallsOnEachAsOften()
+        {
+            var random = new Random(5);
+            BingoGame game = Won(0, 2, 4, 5, 7, 10, 12, 13, 14, 20);
+            int[] left = Enumerable.Range(0, 16).Where(i => !game.Won(i)).ToArray();
+            var falls = new Dictionary<int, int>();
+            int last = -1;
+            for (int n = 0; n < 7000; n++)
+            {
+                IReadOnlyList<int> lit = game.Draw(0, 10, random.Next, last);
+                Assert.That(lit.Count, Is.EqualTo(10));
+                Assert.That(lit.All(left.Contains), Is.True, "only pictures left on the card");
+                Assert.That(Enumerable.Range(1, 9).All(i => lit[i] != lit[i - 1]), Is.True, "another one every time");
+                Assert.That(lit[9], Is.Not.EqualTo(last), "not the one of the draw before");
+                last = lit[9];
+                falls[last] = falls.TryGetValue(last, out int k) ? k + 1 : 1;
+            }
+
+            Assert.That(left.All(i => falls[i] > 850 && falls[i] < 1150), Is.True, "each of the seven about as often as another");
+            Assert.That(Won(Enumerable.Range(0, 16).Where(i => i != 9).ToArray()).Draw(0, 10, random.Next, 9), Is.EqualTo(new[] { 9 }), "one left: it alone, again if need be");
+            Assert.That(Won(Enumerable.Range(0, 16).ToArray()).Draw(0, 10, random.Next), Is.Empty, "a full card draws nothing");
+            IReadOnlyList<int> two = Won(Enumerable.Range(0, 16).Where(i => i != 9 && i != 3).ToArray()).Draw(0, 10, random.Next, 3);
+            Assert.That(two[9], Is.EqualTo(9));
+            Assert.That(two.Distinct().Count(), Is.EqualTo(2));
+        }
+
+        [Test]
         public void Suggest_ClosesTheMostLines_ThenTheFullest_AndGoesOnToTheNextCard()
         {
             Assert.That(new BingoGame(Plan, Me).Suggest(0), Is.EqualTo(0));

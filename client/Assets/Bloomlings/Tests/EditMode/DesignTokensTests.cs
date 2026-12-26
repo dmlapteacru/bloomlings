@@ -47,9 +47,9 @@ namespace Bloomlings.Client.Tests
             // the owner's word of 2026-12-24), and the 26 of the profile's plaques and Memory Lane (ui.profile.count, .count_line, .soft,
             // .goals, .glow, .bar*, .done*, ui.memory.*: the photos' paper, tape, inks, places and stamps; the owner's word of 2026-12-24), and the 3 of a reward
             // card's tooltip (ui.reward.tip_*: its face, line and letters; the owner's word of 2026-12-25), and the 5 of Egg Trail (ui.eggtrail.*:
-            // its sky, sand, crack, the number's ink and the dusk round the golden egg; the owner's word of 2026-12-25), and the 5 of Summer Bingo (ui.bingo.*:
-            // the drawings' paper, a won place, the green ring and its deeper edge, the dusk behind a picture in front; the owner's word of 2026-12-26).
-            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(510));
+            // its sky, sand, crack, the number's ink and the dusk round the golden egg; the owner's word of 2026-12-25), and the 6 of Summer Bingo (ui.bingo.*:
+            // the drawings' paper, a won place, the green ring and its deeper edge, the dusk behind a picture in front, the gold of a picture lit up by the draw; the owner's words of 2026-12-26).
+            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(511));
             Assert.That(DesignTokens.Colors.All.Keys, Has.Member("wood.light").And.Member("stone.face").And.Member("parchment.line").And.Member("ray.light").And.Member("foliage.deep"));
             Assert.That(DesignTokens.Type.All.Select(t => t.Name).Distinct().Count(), Is.EqualTo(DesignTokens.Type.All.Count));
             Assert.That(DesignTokens.Type.All.All(t => t.Min > 0f && t.Min <= t.Size), Is.True);

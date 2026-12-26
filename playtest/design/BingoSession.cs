@@ -306,6 +306,7 @@ namespace Bloomlings.Playtest.Design
             CollectedAt = Never;
             FailedAt = Never;
             ChosenAt = Never;
+            StopDraw();
             Chest.Reset();
             Tip.Reset();
         }
@@ -382,16 +383,22 @@ namespace Bloomlings.Playtest.Design
             && (!_closed.Contains(prize) || Since(now) >= BingoLook.PrizeAt)
             && (!ClosedCard || prize != BingoPlan.PrizeOf(WonCell / BingoPlan.Cells, BingoPlan.Lines) || Since(now) >= BingoLook.ChestAt);
 
-        /// <summary>Whether the page takes taps on its cards at <paramref name="now"/>: not while a win flies in, nor once the grand chest is about to leap.</summary>
-        public bool Free(float now) => Game.Grand.State != MakeoverFinale.Closed && (WonCell < 0 || Since(now) >= BingoLook.FreeAt(ClosedCard));
+        /// <summary>Whether the page takes taps on its cards at <paramref name="now"/>: not while a win flies in or the draw runs, nor once the grand chest is about to leap.</summary>
+        public bool Free(float now) => Drawn.Count == 0 && Game.Grand.State != MakeoverFinale.Closed && (WonCell < 0 || Since(now) >= BingoLook.FreeAt(ClosedCard));
 
         /// <summary>Whether nothing on the page moves at <paramref name="now"/>: the host may draw it at the calm rate.</summary>
-        public bool Resting(float now) => WonCell < 0 && !Game.Grand.Waiting && Leaving(now) >= 1f && now - OpenedAt > 1f && now - SlideAt > BingoLook.SlideFor + 0.1f
+        public bool Resting(float now) => WonCell < 0 && Drawn.Count == 0 && !Game.Grand.Waiting && Leaving(now) >= 1f && now - OpenedAt > 1f && now - SlideAt > BingoLook.SlideFor + 0.1f
             && (Picked < 0 || (LetGoAt == Never && now - PickedAt > 1f)) && (Tip.Shown < 0 || now - Tip.At > 0.5f) && (Tip.Gone < 0 || now - Tip.GoneAt > 0.3f);
 
-        /// <summary>The system back: a tooltip or the picture in front goes first; false when there is none, and the page closes.</summary>
+        /// <summary>The system back: the draw, a tooltip or the picture in front goes first; false when there is none, and the page closes.</summary>
         public bool Back(float now)
         {
+            if (Drawn.Count > 0)
+            {
+                StopDraw();
+                return true;
+            }
+
             if (Tip.Shown >= 0)
             {
                 Tip.Close(now);
@@ -503,15 +510,54 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The green button, for a player who does not want to choose: the picture that closes the most comes forward, its card with it.</summary>
+        /// <summary>The pictures the draw lights up in their order, the last the one it falls on (<see cref="BingoGame.Draw"/>); empty: none runs. And when it began.</summary>
+        public IReadOnlyList<int> Drawn { get; private set; } = Array.Empty<int>();
+
+        public float DrawnAt { get; private set; } = Never;
+
+        /// <summary>The picture the last draw fell on: the next one falls on another.</summary>
+        private int _lastDrawn = -1;
+
+        private static readonly Random s_random = new Random();
+
+        /// <summary>The draw's chance; the preview sets its own.</summary>
+        internal Func<int, int> Dice { get; set; } = s_random.Next;
+
+        /// <summary>
+        /// The green button, for a player who does not want to choose: a draw among the pictures left on the card in view (or on the next one that has any, once it is there); its
+        /// level starts as the draw ends (<see cref="TakeDrawn"/>).
+        /// </summary>
         public void PickForMe(float now)
         {
-            int cell = Game.Suggest(View);
-            if (cell >= 0)
+            int card = Game.Count(View) < BingoPlan.Cells ? View : Game.NextOpen(View);
+            if (card < 0)
             {
-                Go(cell / BingoPlan.Cells, now);
-                Pick(cell, now);
+                return;
             }
+
+            DrawnAt = card == View ? now : now + BingoLook.SlideFor;
+            Go(card, now);
+            Tip.Close(now);
+            Drawn = Game.Draw(card, BingoLook.DrawSteps, Dice, _lastDrawn);
+        }
+
+        /// <summary>The picture whose level starts now, the draw over at <paramref name="now"/>; −1 while none is due.</summary>
+        internal int TakeDrawn(float now)
+        {
+            if (Drawn.Count == 0 || now - DrawnAt < BingoLook.DrawEnds(Drawn.Count))
+            {
+                return -1;
+            }
+
+            _lastDrawn = Drawn[Drawn.Count - 1];
+            StopDraw();
+            return _lastDrawn;
+        }
+
+        private void StopDraw()
+        {
+            Drawn = Array.Empty<int>();
+            DrawnAt = Never;
         }
 
         public bool Won(int level)
@@ -527,7 +573,7 @@ namespace Bloomlings.Playtest.Design
             return true;
         }
 
-        /// <summary>The test button: the picture the green button would bring, won at once and shown as a level's would be; every picture won, the cards from their start.</summary>
+        /// <summary>The test button: the picture that closes the most (<see cref="BingoGame.Suggest"/>), won at once and shown as a level's would be; every picture won, the cards from their start.</summary>
         public void Test(float now)
         {
             if (Game.Done)

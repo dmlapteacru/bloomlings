@@ -134,6 +134,64 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void ACardsBar_StandsInItsMiddle_ItsCountInTheMiddleOfWhatShows()
+        {
+            foreach ((string on, BingoRegions r) in Pages())
+            {
+                Box chest = BingoLook.CardChest(r.Bar);
+                Assert.That((r.Bar.Left + chest.Right) / 2f, Is.EqualTo(r.Card.CenterX).Within(1f), "the bar and its chest in the card's middle on " + on);
+                Assert.That(chest.Right - r.Bar.Left, Is.LessThan(0.78f * r.Card.Width), "shorter than the card on " + on);
+                var channel = new Box(r.Bar.Left, r.Bar.Top, chest.CenterX, r.Bar.Bottom);
+                Box well = channel.Inset(4f);
+                float shows = chest.CenterX - (0.5f * ChestOpening.BarShare * chest.Width), before = well.Left;
+                Assert.That(BingoLook.CardBar(channel, well, chest, 0f).End, Is.EqualTo(well.Left), "nothing won, no fill");
+                Assert.That(BingoLook.CardBar(channel, well, chest, 8f).End, Is.EqualTo((well.Left + shows) / 2f).Within(0.5f), "half won, half of what shows on " + on);
+                Assert.That(BingoLook.CardBar(channel, well, chest, 16f).End, Is.EqualTo(well.Right).Within(0.5f), "all won: on under the chest");
+                Assert.That(BingoLook.CardBar(channel, well, chest, 5f).Middle, Is.EqualTo((channel.Left + shows) / 2f).Within(0.5f));
+                for (float won = 0f; won <= 16f; won += 0.05f)
+                {
+                    float end = BingoLook.CardBar(channel, well, chest, won).End;
+                    Assert.That(end, Is.InRange(before - 0.01f, before + (0.05f * (well.Right - well.Left))), "it only grows, without a jump, at " + won);
+                    before = end;
+                }
+            }
+        }
+
+        [Test]
+        public void TheDraw_SlowsDown_AlwaysHasAPictureLit_AndIsShort()
+        {
+            foreach (int steps in new[] { 1, BingoLook.DrawSteps })
+            {
+                float gap = 0f;
+                for (int i = 1; i < steps; i++)
+                {
+                    float next = BingoLook.DrawAt(i, steps) - BingoLook.DrawAt(i - 1, steps);
+                    Assert.That(next, Is.GreaterThan(gap), "slower and slower");
+                    gap = next;
+                }
+
+                float ends = BingoLook.DrawEnds(steps);
+                Assert.That(ends, Is.InRange(0.7f, 2.3f), "a short one");
+                for (float t = BingoLook.DrawAt(0, steps) + 0.05f; t < ends; t += Step)
+                {
+                    float most = Enumerable.Range(0, steps).Max(i => BingoLook.Lit(t, i, steps));
+                    Assert.That(most, Is.GreaterThan(0.45f), $"something is lit at {t:0.00} of {steps}");
+                }
+
+                Assert.That(BingoLook.Lit(ends, steps - 1, steps), Is.EqualTo(1f), "the chosen one stays lit");
+                Smooth("the flashes", t => BingoLook.Flash(t, steps), 0f, ends + 0.2f, 0.11f);
+                int peaks = 0;
+                for (float t = Step; t < ends; t += Step)
+                {
+                    peaks += BingoLook.Flash(t, steps) > 0.98f && BingoLook.Flash(t, steps) >= BingoLook.Flash(t - Step, steps) && BingoLook.Flash(t, steps) > BingoLook.Flash(t + Step, steps) ? 1 : 0;
+                }
+
+                Assert.That(peaks, Is.EqualTo(2), "it flashes twice");
+                Assert.That(BingoLook.Flash(ends, steps), Is.EqualTo(0f).Within(1e-3f));
+            }
+        }
+
+        [Test]
         public void ATappedPicture_ComesForward_AndGoesBackFromWhereverItIs()
         {
             Smooth("forward", t => BingoLook.Forward(t, -1f), 0f, 1f, 0.10f);

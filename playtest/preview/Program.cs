@@ -443,7 +443,7 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--summer-bingo-motion" && i + 1 < args.Length)
     {
-        // --summer-bingo-motion <dir> [1|2]: Summer Bingo's page as a film at its true speed, 30 frames a second: 1 a picture chosen and won, its lines and its card's chest, 2 the last picture and the grand prize (SummerBingoFilm)
+        // --summer-bingo-motion <dir> [1|2|3]: Summer Bingo's page as a film at its true speed, 30 frames a second: 1 a picture chosen and won, its lines and its card's chest, 2 the last picture and the grand prize, 3 "Pick for me!" (SummerBingoFilm)
         SummerBingoFilm.Run(root, Path.GetFullPath(args[i + 1]), i + 2 < args.Length ? int.Parse(args[i + 2]) : 1);
         return 0;
     }

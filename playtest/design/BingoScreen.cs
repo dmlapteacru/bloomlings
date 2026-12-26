@@ -129,12 +129,6 @@ namespace Bloomlings.Playtest.Design
         {
             if (step == 0)
             {
-                if (s.Game.Suggest(s.View) is int next && next >= 0)
-                {
-                    BingoPicture picture = s.PictureOf(next);
-                    Picture(p, picture, BingoLook.Picture(r.Big, picture.Width, picture.Height), true);
-                }
-
                 ChestOpeningView.Warm(p, s.Chest.Plan, s.Prizes[BingoPlan.PrizeOf(s.View, BingoPlan.Lines)]);
                 foreach (SlingshotRewardKind kind in new[] { SlingshotRewardKind.Coins, SlingshotRewardKind.Booster })
                 {
@@ -250,6 +244,47 @@ namespace Bloomlings.Playtest.Design
             Fetched(p, r, s, now, t);
             WonPicture(p, r, s, t);
             Forward(p, app, r, s, now, live);
+            Drawing(p, r, s, now);
+        }
+
+        /// <summary>"Pick for me!" running: the page darkened, the pictures left lighting up one after another in a gold ring, the last one flashing twice before its level starts.</summary>
+        private static void Drawing(IPainter p, BingoRegions r, BingoSession s, float now)
+        {
+            int steps = s.Drawn.Count;
+            float t = now - s.DrawnAt;
+            if (steps == 0 || t < 0f)
+            {
+                return;
+            }
+
+            p.Mark("ui.bingo.draw");
+            p.FillRect(r.Screen, C.BingoDusk.WithAlpha(BingoLook.DrawDusk * Motion.Smooth(t / 0.15f)));
+            float flash = BingoLook.Flash(t, steps);
+            for (int i = 0; i < steps; i++)
+            {
+                float lit = BingoLook.Lit(t, i, steps);
+                if (lit <= 0f)
+                {
+                    continue;
+                }
+
+                Box box = r.Cells[s.Drawn[i] % BingoPlan.Cells];
+                float bright = i == steps - 1 ? flash : 0f, light = (1.7f + (0.9f * bright)) * box.Width;
+                p.PushAlpha(lit);
+                p.SpritePart(SprigGardenScreen.DigSheet, DigCells.Light, Box.FromCenter(box.CenterX, box.CenterY, light, light));
+                p.PushTransform(0f, 0f, 1f + (0.08f * lit) + (0.15f * bright), box.CenterX, box.CenterY);
+                p.FillRound(box.Inset(-0.06f * box.Width), 0.20f * box.Width, C.BingoLit);
+                Tile(p, s.PictureOf(s.Drawn[i]), box, true);
+                if (bright > 0f)
+                {
+                    p.PushAlpha(0.5f * bright);
+                    p.FillRound(box, 0.15f * box.Width, C.BingoWon);
+                    p.PopAlpha();
+                }
+
+                p.PopTransform();
+                p.PopAlpha();
+            }
         }
 
         private static void Shifted(IPainter p, float dx, Action draw)
@@ -643,11 +678,7 @@ namespace Bloomlings.Playtest.Design
         // ---- The card's bar and chest --------------------------------------------------------------------------------------------
 
         /// <summary>The purple chest's box at the bar's end.</summary>
-        private static Box ChestBox(BingoRegions r)
-        {
-            float side = 1.55f * r.Bar.Height;
-            return Box.FromCenter(r.Bar.Right - (0.42f * side), r.Bar.CenterY - (0.06f * side), side, side);
-        }
+        private static Box ChestBox(BingoRegions r) => BingoLook.CardChest(r.Bar);
 
         /// <summary>The card's pictures won on the game's bar, its chest at the end; the chest away while it opens over the card, back open with its check.</summary>
         private static void Bar(IPainter p, BingoRegions r, BingoSession s, int card, float now, bool free)
@@ -658,9 +689,9 @@ namespace Bloomlings.Playtest.Design
             Box chest = ChestBox(r), bar = new Box(r.Bar.Left, r.Bar.CenterY - (0.30f * r.Bar.Height), chest.CenterX, r.Bar.CenterY + (0.30f * r.Bar.Height));
             p.Mark("ui.progress.bar");
             Box channel = HomeBubbles.Channel(bar), well = UiRaster.ProgressWell(channel);
-            float right = shown > 1e-3f ? well.Left + Math.Max(well.Height * Math.Min(1f, shown), well.Width * shown / BingoPlan.Cells) : well.Left;
-            ProgressBars.ChannelAndFill(p, channel, right, ProgressTints.Green, "ui.bingo.bar");
-            ProgressBars.OnBar(p, channel, channel.CenterX - (0.1f * channel.Width), well.Width, s_barCount.For(won, BingoPlan.Cells));
+            (float end, float middle) = BingoLook.CardBar(channel, well, chest, shown);
+            ProgressBars.ChannelAndFill(p, channel, end, ProgressTints.Green, "ui.bingo.bar");
+            ProgressBars.OnBar(p, channel, middle, well.Width, s_barCount.For(won, BingoPlan.Cells));
 
             bool full = s.Taken(prize, now), opens = t >= BingoLook.ChestAt && s.ClosedCard;
             float press = free && !full ? RewardTips.Press(p, chest, now - s.OpenedAt, s.Tip, now) : 1f;
@@ -699,7 +730,7 @@ namespace Bloomlings.Playtest.Design
             }
             else
             {
-                Kit.PrimaryButton(p, r.Play, PlaytestText.T("summerbingo.pick"), free ? () => s.PickForMe(app.Now) : s.Tip.Shown >= 0 ? s.CloseTip : s_none);
+                Kit.PrimaryButton(p, r.Play, PlaytestText.T("summerbingo.pick"), free ? app.DrawBingo : s.Tip.Shown >= 0 ? s.CloseTip : s_none);
             }
 
             Kit.SecondaryButton(p, r.Test, PlaytestText.T(done ? "summerbingo.reset" : "summerbingo.test"), free && s.WonCell < 0 && !s.Game.Grand.Waiting ? () => s.Test(app.Now) : (Action?)null);
@@ -1122,6 +1153,17 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A win's sounds, each once: the picture landing in its cell, a line's prize leaving its place; the chests' own.</summary>
         private static void Sounds(DesignApp app, BingoSession s, float now)
         {
+            int steps = s.Drawn.Count;
+            for (int i = 0; i < steps; i++)
+            {
+                Once(app, s.DrawnAt + BingoLook.DrawAt(i, steps), now, SoundCue.Click);
+            }
+
+            if (steps > 0)
+            {
+                Once(app, s.DrawnAt + BingoLook.FlashAt(steps), now, SoundCue.Clear);
+            }
+
             if (s.WonCell >= 0)
             {
                 Once(app, s.WonAt + BingoLook.Land, now, SoundCue.Clear);

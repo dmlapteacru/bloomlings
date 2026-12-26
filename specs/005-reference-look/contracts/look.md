@@ -2150,11 +2150,16 @@ the playtest's `BingoScreen`, `BingoSession`; tokens `ui.bingo.*`, slots `ui.bin
 
 - **The page**: the owner's summer scene (the shore behind the first two cards, the meadow behind the others) softened; the header as the trail pages'; the four cards' tabs, each a picture over "9/16"
   (the check once full), the one in view in a green ring, the red grand chest after them; the card, the popups' cream one with its name on the purple pill: 4 x 4 pictures, a prize on a small raised place at the
-  end of every row and column, a green bar with "9/16" running into the purple chest; under it the green "Pick for me!" (the picture that closes the most).
+  end of every row and column; under them, in the card's middle, a green bar of 0.74 of its width with "9/16" in the middle of what shows of it, running into the purple chest (his words of the same day: "the digits are not in the
+  middle", "a little shorter"); under the card the green "Pick for me!".
 - **A picture not won** is a pencil drawing on cream: its own cubes in one warm grey, light and dark kept, so it can be told; "Hard" on the red pill over its edge. **Won**, it stands in its colours on
   white in a green ring.
 - **A tap** brings it forward in 0.32 s over the darkened page (62 %), with how long its level is (Short to 1000 cubes, Medium to 1700, Long), "Hard" where it is, and Play; a tap beside it puts it back in
   0.24 s from wherever it is. A won one is only looked at ("Solved!"). Nothing pulses.
+- **"Pick for me!"** (his words: "a short randomizer: the pictures begin to light up, then the choice falls on one, it lights up a couple of times and the game begins"): the page darkens by half, ten of the
+  card's pictures left light up one after another in a gold ring, 0.07 s apart at first, 0.24 s at the end, each going out softly as the next one comes; the last one flashes twice (0.56 s) and its level starts by itself, 2.1 s
+  after the tap. Any picture left is as likely as another, never the one of the draw before while there is another; one left flashes at once. A full card gives way to the next first; back or the cross stops it; with no
+  life left the card that says so comes at once.
 - **Back with a win** the page opens on the picture in front, grey: its colours rise through it from the foot in 0.75 s, "Solved!", it is looked at for 0.4 s, flies to its cell (0.55 s) and lands with a
   soft knock and sparkles; the tab and the bar count up. From then on the player may tap on.
 - **A line it closes**: its pictures hop one after another (0.36 s each, 0.10 s apart, sparkles on each) as a light runs along to the prize; the prize leaves its place, 2.3 times as large, hangs over the card

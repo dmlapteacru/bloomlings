@@ -591,6 +591,9 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba BingoRing = Rgba.FromHex("#58BC38");
             public static readonly Rgba BingoRingDeep = Rgba.FromHex("#3C8F25");
             public static readonly Rgba BingoDusk = Rgba.FromHex("#0E2745");
+
+            /// <summary>The gold ring of a picture lit up by "Pick for me!".</summary>
+            public static readonly Rgba BingoLit = Rgba.FromHex("#FFC62E");
             public static readonly Rgba HeartWeekTipTop = Rgba.FromHex("#FFFCF6");
             public static readonly Rgba HeartWeekTipBottom = Rgba.FromHex("#FFEEEA");
             public static readonly Rgba HeartWeekTipLine = Rgba.FromHex("#F5B8D0");
@@ -1034,6 +1037,7 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.bingo.ring"] = BingoRing,
                 ["ui.bingo.ring_deep"] = BingoRingDeep,
                 ["ui.bingo.dusk"] = BingoDusk,
+                ["ui.bingo.lit"] = BingoLit,
                 ["ui.heartweek.tip_top"] = HeartWeekTipTop,
                 ["ui.heartweek.tip_bottom"] = HeartWeekTipBottom,
                 ["ui.heartweek.tip_line"] = HeartWeekTipLine,
