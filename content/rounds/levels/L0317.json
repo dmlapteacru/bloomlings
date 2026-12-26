@@ -1,0 +1,476 @@
+{
+ "level": 317,
+ "cls": "Normal",
+ "intro": null,
+ "gen": "2026-12-24",
+ "picture": "P1157",
+ "candidate": "P1157-Nlinks+repair-g1224-11",
+ "recipe": "links+repair",
+ "N": 868,
+ "W": 868,
+ "colours": 9,
+ "P": 27,
+ "columns": 4,
+ "linked": 6,
+ "hidden": 0,
+ "random": {
+  "runs": 100,
+  "wins": 64,
+  "share": 0.64,
+  "wilson95": [
+   0.542,
+   0.727
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 23
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 26
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 20
+   },
+   {
+    "type": "tap",
+    "pod": 24
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 21
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 18
+   },
+   {
+    "type": "tap",
+    "pod": 19
+   },
+   {
+    "type": "tap",
+    "pod": 22
+   }
+  ],
+  "forks": 1,
+  "singleSafe": 1,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 105
+  }
+ },
+ "fairness": {
+  "fair": true,
+  "checked": 0
+ },
+ "strategies": {
+  "left-to-right|left": false,
+  "left-to-right|right": false,
+  "right-to-left|left": true,
+  "right-to-left|right": true,
+  "top-down|left": false,
+  "top-down|right": false,
+  "bottom-up|left": true,
+  "bottom-up|right": true,
+  "diagonal|left": true,
+  "diagonal|right": true,
+  "small-first|left": false,
+  "small-first|right": false,
+  "most-now|left": false,
+  "most-now|right": false,
+  "fast-release|left": false,
+  "fast-release|right": false
+ },
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 1.87,
+    "minFree": 0,
+    "fullShare": 0.12,
+    "maxWaiting": 3
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 2.82,
+    "minFree": 1,
+    "fullShare": 0,
+    "maxWaiting": 2
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 3.37,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 3.56,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 2
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.39,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 0
+   }
+  ],
+  "launchesAfter80": 5,
+  "lastLaunchAtW": 94,
+  "seconds": 387.7
+ },
+ "dosePos": 0.6,
+ "checks": {
+  "forced": 0.29,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.16,
+   "tight": 0.94
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 165,
+   "share": 0.825,
+   "wilson95": [
+    0.766,
+    0.871
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 3,
+   "traps": 2,
+   "top": 0
+  },
+  "repair": {
+   "material": "G",
+   "count": 10,
+   "atW": 0.096,
+   "command": 4,
+   "before": {
+    "places": 4,
+    "meanFree": 0.58,
+    "fullShare": 0.55,
+    "most": 4
+   },
+   "after": {
+    "places": 5,
+    "meanFree": 3.35,
+    "fullShare": 0,
+    "most": 4
+   },
+   "fastMost": 5,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 317,
+  "title": "Пучок лаванды с лентой",
+  "subject": "P1157",
+  "w": 43,
+  "h": 46,
+  "rowsBottomFirst": [
+   "#####################.#####################",
+   "#.........................................#",
+   "#.................MM..MMM.................#",
+   "#..............MMMGGMMGGMMMM..............#",
+   "#.............MGGMGGGMGGGMGGM.............#",
+   "#.............MGEEMGGGMGMEEGM.............#",
+   "#............EEEOOEGGGMGEOOEEE............#",
+   "#...........EOOYYOEGGGMGEYOOOOE...........#",
+   "#............EYYYOOEGGMEYYYYOE............#",
+   "#...........EEEYYYOEGGGEYYYYEEE...........#",
+   "#..........EOOOEEEOOEEEYYEEEOOOE..........#",
+   "#.........EOOOOOOOEEOOOEEOOOOOOOE.........#",
+   "#.........EYYYOOOOEYYYOOEOOYYYOOE.........#",
+   "#.........EYYYYYOOEYYYYOEOOYYYYOE.........#",
+   "#.........EYYYOOOYEYYYYOEYOOOYYOE.........#",
+   "#.........EYCCYYYYEYYYYOEYCCYYYOE.........#",
+   "#.........EYCCCCYYEEEYEEEYCCCCYOE.........#",
+   "#.......EEEYYYYYEEGMMEMMGEEYYYYOEEE.......#",
+   "#......EHHVEEYEEMGM.MGM.MGMEEYEEVVVE......#",
+   "#......EEKKVVEYEGGM.MGM.MGGEYEVVHHEE......#",
+   "#.....EHVKHHVEEMGGM.MGM.MGGMEEVKHHVVE.....#",
+   "#....EKKHVHHVEMGGM..MGM..MGGMEKKKVHHVE....#",
+   "#....EEKHHVEVEEGGM..MGM..MGGEEKEVHHHEE....#",
+   "#...EKHVHHHEEVVEE...MGM...EEVVEEKKHVHHE...#",
+   "#...EKKHVHHEKKKHVE..MGM..EHHHHVEKKVHHHE...#",
+   "#..EEVHHVEEEEKHHHVE.MGM.EKKKHHEEEEHKHVEE..#",
+   "#.EHKVVHVEEHHVVHVE..MGM..EKKVVHVEEHKVVHHE.#",
+   "#.EKHHEEE.EKKKHVE..EEEEE..EVHHHVE.EEEKHHE.#",
+   "#..EHHE...EEKHHHVEEVVVVVEEKKKHHEE...EHKE..#",
+   "#...EE...EHHVVVVE.EKKHHVE.EKVVVHVE...EE...#",
+   "#........EKKHHHE..EEKHHEE..EHHHHVE........#",
+   "#........EEKHHHHE.EVVVVVE.EHKKHHEE........#",
+   "#.......EHHVVEEE.EKKKHHVVE.EEEVVHVE.......#",
+   "#.......EKKHHVE...EEKHHEE...EKKHHVE.......#",
+   "#........EVHHVE...EVVVVVE...EKKHVE........#",
+   "#.......EHHVEE...EKKKHHVVE...EEVHVE.......#",
+   "#.......EKHHE.....EEKHHEE.....EKHHE.......#",
+   "#.......EKHHE.....EVVVVVE.....EKKHE.......#",
+   "#........EEE......EKKHHVE......EEE........#",
+   "#..................EKHHE..................#",
+   "#..................EVVVE..................#",
+   "#..................EKHVE..................#",
+   "#..................EKHVE..................#",
+   "#...................EEE...................#",
+   "#.........................................#",
+   "###########################################"
+  ],
+  "entries": [
+   21
+  ],
+  "repair": {
+   "material": "G",
+   "count": 10
+  },
+  "pods": [
+   {
+    "color": "E",
+    "count": 56,
+    "group": "A"
+   },
+   {
+    "color": "E",
+    "count": 55
+   },
+   {
+    "color": "E",
+    "count": 55
+   },
+   {
+    "color": "E",
+    "count": 55
+   },
+   {
+    "color": "E",
+    "count": 55
+   },
+   {
+    "color": "K",
+    "count": 25
+   },
+   {
+    "color": "K",
+    "count": 24
+   },
+   {
+    "color": "K",
+    "count": 24
+   },
+   {
+    "color": "H",
+    "count": 42
+   },
+   {
+    "color": "H",
+    "count": 42
+   },
+   {
+    "color": "H",
+    "count": 42
+   },
+   {
+    "color": "V",
+    "count": 34
+   },
+   {
+    "color": "V",
+    "count": 34,
+    "group": "B"
+   },
+   {
+    "color": "V",
+    "count": 34
+   },
+   {
+    "color": "M",
+    "count": 22,
+    "group": "A"
+   },
+   {
+    "color": "M",
+    "count": 22,
+    "group": "B"
+   },
+   {
+    "color": "M",
+    "count": 21
+   },
+   {
+    "color": "G",
+    "count": 21
+   },
+   {
+    "color": "G",
+    "count": 21
+   },
+   {
+    "color": "G",
+    "count": 20
+   },
+   {
+    "color": "Y",
+    "count": 28
+   },
+   {
+    "color": "Y",
+    "count": 28
+   },
+   {
+    "color": "Y",
+    "count": 28,
+    "group": "C"
+   },
+   {
+    "color": "O",
+    "count": 23
+   },
+   {
+    "color": "O",
+    "count": 23
+   },
+   {
+    "color": "O",
+    "count": 22,
+    "group": "C"
+   },
+   {
+    "color": "C",
+    "count": 12
+   }
+  ],
+  "tray": [
+   [
+    17,
+    23,
+    6,
+    26,
+    10,
+    4
+   ],
+   [
+    1,
+    8,
+    15,
+    20,
+    24,
+    7,
+    22
+   ],
+   [
+    0,
+    2,
+    12,
+    3,
+    21,
+    16,
+    13
+   ],
+   [
+    14,
+    5,
+    11,
+    9,
+    18,
+    19,
+    25
+   ]
+  ],
+  "recipe": "links+repair",
+  "difficulty": "Normal"
+ }
+}

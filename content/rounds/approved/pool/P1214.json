@@ -1,7 +1,7 @@
 {
  "code": "P1214",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0306",
  "version": 1,
  "title": "Вампирёнок с томатным соком",
  "theme": "heroes-2026-12-25",

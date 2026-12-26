@@ -1,5 +1,37 @@
 {
  "picture": "P0882",
  "candidates": [],
- "rejected": []
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|latch+links+cells||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": 1,
+    "attempts": 2,
+    "quick": 4,
+    "evaluated": 1,
+    "seconds": 6
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "быстрая оценка вне зоны после поправок": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|latch+links+cells|regular": {
+   "trap": true,
+   "t": 1,
+   "cols": 4,
+   "offset": 3.72,
+   "quick": 0.575,
+   "at": "2026-12-26"
+  }
+ },
+ "placed": [
+  "P0882-Nlatch+links+cells-g1224-a-1"
+ ]
 }

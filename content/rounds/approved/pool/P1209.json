@@ -1,7 +1,7 @@
 {
  "code": "P1209",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0347",
  "version": 1,
  "title": "Попугай-капитан",
  "theme": "heroes-2026-12-25",

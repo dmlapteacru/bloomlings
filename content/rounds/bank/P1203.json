@@ -1,0 +1,33 @@
+{
+ "picture": "P1203",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+repair||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": 0.51,
+    "attempts": 1,
+    "quick": 6,
+    "evaluated": 1,
+    "seconds": 7
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|links+repair|regular": {
+   "t": 0.51,
+   "cols": 4,
+   "offset": -0.49,
+   "quick": 0.625,
+   "at": "2026-12-26"
+  }
+ },
+ "placed": [
+  "P1203-Nlinks+repair-g1224-0"
+ ]
+}

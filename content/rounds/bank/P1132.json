@@ -1,0 +1,40 @@
+{
+ "picture": "P1132",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+repair+shutters||tune|2026-12-24",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.03,
+    "attempts": 12,
+    "quick": 20,
+    "evaluated": 12,
+    "seconds": 230
+   },
+   "tried": 12,
+   "found": 1,
+   "reasons": {
+    "evaluate: нет решения": 1,
+    "evaluate: ниже 5 %": 5,
+    "evaluate: спокойная игра: Super Hard выигрывается в 40 % (не больше 25 %, §5)": 1,
+    "evaluate: жадная стратегия выигрывает (§5)": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 2,
+    "evaluate: дозы не подходят фактическому классу: связанных 14 вне 8–10 для Hard": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+repair+shutters|Super Hard": {
+   "t": 0.03,
+   "cols": 5,
+   "offset": -3.56,
+   "quick": 0.15,
+   "at": "2026-12-26"
+  }
+ },
+ "placed": [
+  "P1132-Slinks+repair+shutters-g1224-a-11"
+ ]
+}

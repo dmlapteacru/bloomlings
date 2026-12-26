@@ -1,0 +1,36 @@
+{
+ "picture": "P1099",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|repair||tune|after-hard|2026-12-24",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.07,
+    "attempts": 3,
+    "quick": 4,
+    "evaluated": 2,
+    "seconds": 3
+   },
+   "tried": 3,
+   "found": 1,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 1,
+    "быстрая оценка вне зоны после поправок": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|repair|after-hard": {
+   "t": 0.07,
+   "cols": 3,
+   "offset": -1.25,
+   "quick": 0.875,
+   "at": "2026-12-26"
+  }
+ },
+ "placed": [
+  "P1099-Nrepair-g1224-2"
+ ]
+}

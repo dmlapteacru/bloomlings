@@ -1,0 +1,36 @@
+{
+ "picture": "P1171",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+repair+hidden||tune|2026-12-24",
+   "tune": {
+    "slot": "Hard",
+    "t": 0,
+    "attempts": 4,
+    "quick": 5,
+    "evaluated": 2,
+    "seconds": 17
+   },
+   "tried": 4,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "evaluate: ниже 5 %": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+repair+hidden|Hard": {
+   "t": 0,
+   "cols": 5,
+   "offset": -3.95,
+   "quick": 0.325,
+   "at": "2026-12-26"
+  }
+ },
+ "placed": [
+  "P1171-Hlinks+repair+hidden-g1224-a-3"
+ ]
+}

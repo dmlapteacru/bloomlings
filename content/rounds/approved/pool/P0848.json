@@ -1,7 +1,7 @@
 {
  "code": "P0848",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0342",
  "version": 2,
  "title": "Банановая молния",
  "theme": "100 новых картинок основной кампании — 2026-11-01",

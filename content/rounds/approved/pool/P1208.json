@@ -1,7 +1,7 @@
 {
  "code": "P1208",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0334",
  "version": 1,
  "title": "Капибара в горячей ванне",
  "theme": "heroes-2026-12-25",

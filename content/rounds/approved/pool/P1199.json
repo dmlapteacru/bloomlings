@@ -1,7 +1,7 @@
 {
  "code": "P1199",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0331",
  "version": 1,
  "title": "Шалтай-Болтай",
  "theme": "heroes-2026-12-25",

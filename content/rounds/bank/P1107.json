@@ -1,0 +1,35 @@
+{
+ "picture": "P1107",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|latch+links+repair||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": 0.03,
+    "attempts": 2,
+    "quick": 5,
+    "evaluated": 2,
+    "seconds": 12
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|latch+links+repair|regular": {
+   "t": 0.03,
+   "cols": 4,
+   "offset": -0.8,
+   "quick": 0.55,
+   "at": "2026-12-26"
+  }
+ },
+ "placed": [
+  "P1107-Nlatch+links+repair-g1224-a-1"
+ ]
+}

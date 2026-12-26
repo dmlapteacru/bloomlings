@@ -1223,6 +1223,22 @@
     "evaluate: канал: родник открыт при 13 % W на сохранённом решении, нужно 20–30 % (§8 «Остров за водой»)": 1,
     "evaluate: канал: выходы различаются на 8 пунктов, нужно 10+ (better)": 1
    }
+  },
+  {
+   "combo": "Normal|latch+links+shutters||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": 0.56,
+    "attempts": 2,
+    "quick": 5,
+    "evaluated": 2,
+    "seconds": 51
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "evaluate: засов: засов 1 (колонка 4): открылся при 81 % W на сохранённом решении, нужно до 80 % (§8)": 1
+   }
   }
  ],
  "tune": {
@@ -1239,6 +1255,16 @@
    "offset": -2.87,
    "quick": 0.05,
    "at": "2026-12-14"
+  },
+  "Normal|latch+links+shutters|regular": {
+   "t": 0.56,
+   "cols": 4,
+   "offset": -1.17,
+   "quick": 0.55,
+   "at": "2026-12-26"
   }
- }
+ },
+ "placed": [
+  "P0086-Nlatch+links+shutters-g1224-a-1"
+ ]
 }

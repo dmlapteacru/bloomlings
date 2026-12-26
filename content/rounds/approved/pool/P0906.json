@@ -1,7 +1,7 @@
 {
  "code": "P0906",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0301",
  "version": 2,
  "title": "Торт из тюков сена",
  "theme": "100 новых картинок основной кампании — 2026-11-01",

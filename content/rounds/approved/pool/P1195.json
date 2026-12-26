@@ -1,7 +1,7 @@
 {
  "code": "P1195",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0313",
  "version": 1,
  "title": "Русалочка на камне",
  "theme": "heroes-2026-12-25",

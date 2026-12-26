@@ -3,7 +3,7 @@
   301,
   350
  ],
- "created": "2026-12-26T12:25:49.039Z",
+ "created": "2026-12-26T12:26:59.251Z",
  "positions": [
   {
    "level": 301,
@@ -2123,13 +2123,18 @@
    "intro": null,
    "recipe": "links+shutters",
    "slot": "after-hard",
-   "picture": "P0076",
-   "title": "Паровозик",
-   "N": 906,
+   "picture": "P0906",
+   "title": "Торт из тюков сена",
+   "N": 1049,
    "band": "800–1200",
-   "pack": "batch-0061",
-   "hidden": 0,
-   "P": 24
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 4,
+   "P": 30,
+   "swappedFrom": "P0076",
+   "swaps": 1,
+   "tried": [
+    "P0076"
+   ]
   },
   {
    "level": 302,
@@ -2137,13 +2142,18 @@
    "intro": null,
    "recipe": "links+bud",
    "slot": "regular",
-   "picture": "P0327",
-   "title": "Журавлик из ночного неба",
-   "N": 763,
+   "picture": "P1153",
+   "title": "Тапир с пятнистым платком",
+   "N": 806,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Уютная мистика",
-   "hidden": 2,
-   "P": 24
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 24,
+   "swappedFrom": "P0327",
+   "swaps": 1,
+   "tried": [
+    "P0327"
+   ]
   },
   {
    "level": 303,
@@ -2151,14 +2161,19 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P0035",
-   "title": "Остров в облаках",
-   "N": 1153,
+   "picture": "P0351",
+   "title": "Магнитофон с водяными колёсами",
+   "N": 1190,
    "band": "800–1200",
-   "pack": "batch-0011",
-   "hidden": 2,
+   "pack": "packs-0268-0467 · Ретрофутуризм",
+   "hidden": 6,
    "P": 30,
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0035",
+   "swaps": 1,
+   "tried": [
+    "P0035"
+   ]
   },
   {
    "level": 304,
@@ -2166,13 +2181,18 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0984",
-   "title": "Жёлтый патиссон-подушка",
-   "N": 961,
+   "picture": "P0972",
+   "title": "Гриб-садовый распылитель",
+   "N": 1043,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
-   "P": 25
+   "hidden": 5,
+   "P": 30,
+   "swappedFrom": "P0984",
+   "swaps": 1,
+   "tried": [
+    "P0984"
+   ]
   },
   {
    "level": 305,
@@ -2208,14 +2228,23 @@
    "intro": null,
    "recipe": "latch+links+hidden",
    "slot": "regular",
-   "picture": "P0096",
-   "title": "Старый телефон",
-   "N": 773,
+   "picture": "P0028",
+   "title": "Динозаврик из яйца",
+   "N": 750,
    "band": "700–900",
-   "pack": "batch-0061",
-   "hidden": 2,
+   "pack": "batch-0011",
+   "hidden": 0,
    "P": 24,
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0327",
+   "swaps": 2,
+   "tried": [
+    "P0096",
+    "P0327"
+   ],
+   "relaxed": [
+    "pack"
+   ]
   },
   {
    "level": 308,
@@ -2223,13 +2252,19 @@
    "intro": null,
    "recipe": "bud+repair",
    "slot": "regular",
-   "picture": "P0906",
-   "title": "Торт из тюков сена",
-   "N": 1049,
+   "picture": "P0843",
+   "title": "Ленивец на сушилке макарон",
+   "N": 1200,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 4,
-   "P": 30
+   "hidden": 5,
+   "P": 30,
+   "swappedFrom": "P0035",
+   "swaps": 2,
+   "tried": [
+    "P0906",
+    "P0035"
+   ]
   },
   {
    "level": 309,
@@ -2279,14 +2314,19 @@
    "intro": null,
    "recipe": "links+canal",
    "slot": "regular",
-   "picture": "P0951",
-   "title": "Сахарная луна на весенней ветке",
-   "N": 879,
+   "picture": "P0309",
+   "title": "Росток со штекером вместо корней",
+   "N": 779,
    "band": "700–900",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 7,
-   "P": 25,
-   "wantLoss": true
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "hidden": 0,
+   "P": 24,
+   "wantLoss": true,
+   "swappedFrom": "P0951",
+   "swaps": 1,
+   "tried": [
+    "P0951"
+   ]
   },
   {
    "level": 313,
@@ -2351,13 +2391,18 @@
    "intro": null,
    "recipe": "links+repair",
    "slot": "regular",
-   "picture": "P0309",
-   "title": "Росток со штекером вместо корней",
-   "N": 779,
+   "picture": "P1157",
+   "title": "Пучок лаванды с лентой",
+   "N": 868,
    "band": "700–900",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
-   "hidden": 0,
-   "P": 24
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 27,
+   "swappedFrom": "P0309",
+   "swaps": 1,
+   "tried": [
+    "P0309"
+   ]
   },
   {
    "level": 318,
@@ -2564,14 +2609,19 @@
    "intro": null,
    "recipe": "links+shutters",
    "slot": "regular",
-   "picture": "P0055",
-   "title": "Бонсай",
-   "N": 775,
+   "picture": "P1143",
+   "title": "Чёрный барашек с белой чёлкой",
+   "N": 844,
    "band": "700–900",
-   "pack": "batch-0011",
-   "hidden": 0,
-   "P": 24,
-   "wantLoss": true
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 25,
+   "wantLoss": true,
+   "swappedFrom": "P0055",
+   "swaps": 1,
+   "tried": [
+    "P0055"
+   ]
   },
   {
    "level": 333,
@@ -2608,13 +2658,18 @@
    "intro": null,
    "recipe": "links+canal+cells",
    "slot": "Hard",
-   "picture": "P0957",
-   "title": "Пуговица превращается в садовую карусель",
-   "N": 1212,
+   "picture": "P0880",
+   "title": "Саквояж с альпийским лугом",
+   "N": 1326,
    "band": "1200–1500",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 8,
-   "P": 30
+   "hidden": 7,
+   "P": 31,
+   "swappedFrom": "P0957",
+   "swaps": 1,
+   "tried": [
+    "P0957"
+   ]
   },
   {
    "level": 336,
@@ -2650,14 +2705,19 @@
    "intro": null,
    "recipe": "bud+cells",
    "slot": "regular",
-   "picture": "P0062",
-   "title": "Букет тюльпанов в вазе",
-   "N": 772,
+   "picture": "P1140",
+   "title": "Тыквенный патиссон с листом",
+   "N": 855,
    "band": "700–900",
-   "pack": "batch-0061",
-   "hidden": 0,
-   "P": 24,
-   "wantLoss": true
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 6,
+   "P": 25,
+   "wantLoss": true,
+   "swappedFrom": "P0062",
+   "swaps": 1,
+   "tried": [
+    "P0062"
+   ]
   },
   {
    "level": 339,
@@ -2707,14 +2767,20 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P0028",
-   "title": "Динозаврик из яйца",
-   "N": 750,
+   "picture": "P0085",
+   "title": "Микроскоп",
+   "N": 751,
    "band": "700–900",
-   "pack": "batch-0011",
+   "pack": "batch-0061",
    "hidden": 0,
    "P": 24,
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0062",
+   "swaps": 2,
+   "tried": [
+    "P0028",
+    "P0062"
+   ]
   },
   {
    "level": 344,
@@ -2796,14 +2862,19 @@
    "intro": null,
    "recipe": "latch+links+hidden",
    "slot": "regular",
-   "picture": "P0085",
-   "title": "Микроскоп",
-   "N": 751,
+   "picture": "P0951",
+   "title": "Сахарная луна на весенней ветке",
+   "N": 879,
    "band": "700–900",
-   "pack": "batch-0061",
-   "hidden": 0,
-   "P": 24,
-   "wantLoss": true
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 25,
+   "wantLoss": true,
+   "swappedFrom": "P0085",
+   "swaps": 1,
+   "tried": [
+    "P0085"
+   ]
   },
   {
    "level": 350,
