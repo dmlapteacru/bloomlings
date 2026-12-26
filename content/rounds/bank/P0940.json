@@ -20,12 +20,36 @@
     "быстрая оценка вне зоны после поправок": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|bud||tune|breather|2026-12-24",
+   "tune": {
+    "slot": "breather",
+    "t": 0.44,
+    "attempts": 1,
+    "quick": 3,
+    "evaluated": 1,
+    "seconds": 14
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
   "Normal|repair+links|regular": {
    "trap": true,
    "offset": -0.54
+  },
+  "Normal|bud|breather": {
+   "t": 0.44,
+   "cols": 3,
+   "offset": -0.67,
+   "quick": 0.875,
+   "at": "2026-12-26"
   }
- }
+ },
+ "placed": [
+  "P0940-Nbud-g1224-br-0"
+ ]
 }

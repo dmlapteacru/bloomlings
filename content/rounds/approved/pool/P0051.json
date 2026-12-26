@@ -1,7 +1,7 @@
 {
  "code": "P0051",
- "state": "used",
- "usedBy": "L0329",
+ "state": "free",
+ "usedBy": null,
  "version": 1,
  "title": "Баночка мёда",
  "theme": "batch-0011",

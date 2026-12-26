@@ -2,7 +2,7 @@
  "updated": "2026-12-26",
  "needs": [
   {
-   "level": 307,
+   "level": 339,
    "cls": "Normal",
    "intro": null,
    "allowed": [
@@ -27,63 +27,7 @@
     ],
     "compact": true
    },
-   "recipe": "latch+links+hidden"
-  },
-  {
-   "level": 308,
-   "cls": "Normal",
-   "intro": null,
-   "allowed": [
-    "hidden",
-    "links",
-    "bridge",
-    "cells",
-    "latch",
-    "canal",
-    "shutters",
-    "repair",
-    "bud"
-   ],
-   "stage": {
-    "cells": [
-     400,
-     1500
-    ],
-    "colours": [
-     4,
-     10
-    ],
-    "compact": true
-   },
-   "recipe": "bud+repair"
-  },
-  {
-   "level": 343,
-   "cls": "Normal",
-   "intro": null,
-   "allowed": [
-    "hidden",
-    "links",
-    "bridge",
-    "cells",
-    "latch",
-    "canal",
-    "shutters",
-    "repair",
-    "bud"
-   ],
-   "stage": {
-    "cells": [
-     400,
-     1500
-    ],
-    "colours": [
-     4,
-     10
-    ],
-    "compact": true
-   },
-   "recipe": "links+cells"
+   "recipe": "cells"
   }
  ]
 }

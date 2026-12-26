@@ -2181,17 +2181,18 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0972",
-   "title": "Гриб-садовый распылитель",
-   "N": 1043,
+   "picture": "P1173",
+   "title": "Красная панда с большими щёчками",
+   "N": 906,
    "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 5,
-   "P": 30,
-   "swappedFrom": "P0984",
-   "swaps": 1,
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 24,
+   "swappedFrom": "P0972",
+   "swaps": 2,
    "tried": [
-    "P0984"
+    "P0984",
+    "P0972"
    ]
   },
   {
@@ -2228,22 +2229,20 @@
    "intro": null,
    "recipe": "latch+links+hidden",
    "slot": "regular",
-   "picture": "P0028",
-   "title": "Динозаврик из яйца",
-   "N": 750,
-   "band": "700–900",
-   "pack": "batch-0011",
-   "hidden": 0,
-   "P": 24,
+   "picture": "P0971",
+   "title": "Пружинная снежинка",
+   "N": 948,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 26,
    "wantLoss": true,
-   "swappedFrom": "P0327",
-   "swaps": 2,
+   "swappedFrom": "P0028",
+   "swaps": 3,
    "tried": [
     "P0096",
-    "P0327"
-   ],
-   "relaxed": [
-    "pack"
+    "P0327",
+    "P0028"
    ]
   },
   {
@@ -2252,18 +2251,19 @@
    "intro": null,
    "recipe": "bud+repair",
    "slot": "regular",
-   "picture": "P0843",
-   "title": "Ленивец на сушилке макарон",
-   "N": 1200,
+   "picture": "P1151",
+   "title": "Розовая пудреница с зеркалом",
+   "N": 1012,
    "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 5,
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 8,
    "P": 30,
-   "swappedFrom": "P0035",
-   "swaps": 2,
+   "swappedFrom": "P0843",
+   "swaps": 3,
    "tried": [
     "P0906",
-    "P0035"
+    "P0035",
+    "P0843"
    ]
   },
   {
@@ -2272,13 +2272,18 @@
    "intro": null,
    "recipe": "cells",
    "slot": "breather",
-   "picture": "P1108",
-   "title": "Синий краб с большими клешнями",
-   "N": 453,
+   "picture": "P1106",
+   "title": "Жёлтая канатная кабинка",
+   "N": 604,
    "band": "400–700",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 2,
-   "P": 18
+   "hidden": 3,
+   "P": 19,
+   "swappedFrom": "P1108",
+   "swaps": 1,
+   "tried": [
+    "P1108"
+   ]
   },
   {
    "level": 310,
@@ -2425,13 +2430,18 @@
    "intro": null,
    "recipe": "hidden",
    "slot": "breather",
-   "picture": "P0026",
-   "title": "Кружка какао",
-   "N": 334,
+   "picture": "P1131",
+   "title": "Большой ключ с крылатой головкой",
+   "N": 626,
    "band": "400–700",
-   "pack": "batch-0011",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
    "hidden": 1,
-   "P": 12
+   "P": 19,
+   "swappedFrom": "P0026",
+   "swaps": 1,
+   "tried": [
+    "P0026"
+   ]
   },
   {
    "level": 320,
@@ -2567,13 +2577,18 @@
    "intro": null,
    "recipe": "bud",
    "slot": "breather",
-   "picture": "P0051",
-   "title": "Баночка мёда",
-   "N": 357,
+   "picture": "P0940",
+   "title": "Ручной снег из пипетки",
+   "N": 663,
    "band": "400–700",
-   "pack": "batch-0011",
-   "hidden": 1,
-   "P": 13
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 6,
+   "P": 20,
+   "swappedFrom": "P0051",
+   "swaps": 1,
+   "tried": [
+    "P0051"
+   ]
   },
   {
    "level": 330,
@@ -2725,13 +2740,18 @@
    "intro": null,
    "recipe": "cells",
    "slot": "breather",
-   "picture": "P0465",
-   "title": "Рыцарь — гвоздь",
-   "N": 373,
+   "picture": "P1149",
+   "title": "Сложенный веер с кисточкой",
+   "N": 637,
    "band": "400–700",
-   "pack": "packs-0268-0467 · Новые герои игр",
-   "hidden": 0,
-   "P": 10
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 22,
+   "swappedFrom": "P0465",
+   "swaps": 1,
+   "tried": [
+    "P0465"
+   ]
   },
   {
    "level": 341,
@@ -2767,19 +2787,20 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P0085",
-   "title": "Микроскоп",
-   "N": 751,
-   "band": "700–900",
-   "pack": "batch-0061",
-   "hidden": 0,
-   "P": 24,
+   "picture": "P0852",
+   "title": "Тканый мост между катушками",
+   "N": 1004,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 30,
    "wantLoss": true,
-   "swappedFrom": "P0062",
-   "swaps": 2,
+   "swappedFrom": "P0085",
+   "swaps": 3,
    "tried": [
     "P0028",
-    "P0062"
+    "P0062",
+    "P0085"
    ]
   },
   {
