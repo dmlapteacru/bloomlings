@@ -53,7 +53,7 @@ namespace Bloomlings.Client.Tests
                 Assert.Ignore("No playtest sources here.");
             }
 
-            var listed = new HashSet<string>(TrailText.Names.Concat(TrailText.GrandNames).Append(TrailText.PickName));
+            var listed = new HashSet<string>(TrailText.Names.Concat(TrailText.GrandNames).Append(TrailText.PickName).Append(TrailText.ChoiceName));
             var call = new Regex(@"(?:\be\.|\bEvent\.|[^.\w])[TF]\(([^;]*?)[,)]");
             var name = new Regex(@"""([a-z0-9_.]+)""");
             var asked = new List<string>();

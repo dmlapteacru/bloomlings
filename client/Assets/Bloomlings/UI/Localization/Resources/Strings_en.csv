@@ -200,6 +200,8 @@ eggtrail.complete,Egg Trail complete!
 eggtrail.pick,Choose your avatar
 eggtrail.collect,Collect
 eggtrail.retry,Not saved yet: tap Collect again
+eggtrail.retry_tap,Not saved yet: tap once more
+eggtrail.one_of,1 of {0}
 eggtrail.avatar.bloom_golden_egg_motion,Golden Egg
 eggtrail.avatar.twig_egg_detective_motion,Egg Detective
 daily.description,"A new puzzle every day, the same challenge for everyone."

@@ -135,7 +135,7 @@ namespace Bloomlings.Playtest.Design
             // The point that stays is the egg's own height and a little toward the screen's middle, so the page never shows past the map's side.
             since = now - (s.WonAt + FillDelay + FillSeconds);
             (float x, float y, _, _) = Place(r, s.View, stop);
-            return new TrailCamera(EggTrailLook.Zoom(since), x + ((r.Screen.CenterX - x) * 0.2f), y - (60f * r.Scale));
+            return TrailCamera.On(r.Screen, x + ((r.Screen.CenterX - x) * 0.2f), y - (60f * r.Scale), EggTrailLook.Zoom(since));
         }
 
         public override void DrawTrail(IPainter p, TrailRegions r, TrailSession s, float now)
@@ -234,17 +234,14 @@ namespace Bloomlings.Playtest.Design
                 {
                     if (taken)
                     {
+                        // Back from its show: its check comes once it stands.
                         Golden(p, x, y, unit, egg, EggTrailLook.Opened, 0f, lit: false);
+                        Check(p, stop.Box, s.CollectedAt == TrailSession.Never ? 1f : Motion.Back((s.Clock - s.CollectedAt - GrandBackSeconds) / 0.4f));
                     }
                     else
                     {
                         Cell(p, EggTrailSheet.GoldStanding, x, y, unit, stop.State == TrailStopState.Next ? EggTrailLook.Idle(stop.Clock).Turn * 0.35f : 0f);
                     }
-                }
-
-                if (taken)
-                {
-                    Check(p, stop.Box, 1f);
                 }
             }
             else
@@ -260,7 +257,7 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 p.Mark("ui.eggtrail.egg");
-                Egg(p, stop.Index, x, y, unit, egg, pose.IsOpen || stop.State != TrailStopState.Ahead ? pose : new EggPose(0f, 0f, -1f));
+                Egg(p, stop.Index, x, y, unit, egg, pose);
                 if (stop.State == TrailStopState.Reached)
                 {
                     Check(p, stop.Box, stop.Since >= TrailStop.Settled ? 1f : EggTrailLook.Check(open));
@@ -369,10 +366,10 @@ namespace Bloomlings.Playtest.Design
 
             (float x, float y, float unit, float egg) = Place(r, s.View, k);
             Burst(p, k, x, y, unit, egg, open, 40 + k, 1f);
-            IReadOnlyList<RewardCards.Item> held = Held(p, k);
-            float zoom = Camera(r, s, now).Zoom, side = EggTrailLook.RewardSize * egg;
-            float wide = (((held.Count - 1) * 0.975f) + 1.05f) * egg, left = (r.Screen.Left + (24f * r.Scale)) / 1f, right = r.Screen.Right - (24f * r.Scale);
-            float lean = x - (wide * zoom) < left ? (left - (x - (wide * zoom))) / (egg * zoom) : x + (wide * zoom) > right ? (right - (x + (wide * zoom))) / (egg * zoom) : 0f;
+            IReadOnlyList<RewardCards.Item> held = Held(p, s, k);
+            TrailCamera camera = Camera(r, s, now);
+            float side = EggTrailLook.RewardSize * egg;
+            float lean = EggTrailLook.RowLean(held.Count, camera.X + ((x - camera.X) * camera.Zoom), r.Screen.Left + (16f * r.Scale), r.Screen.Right - (16f * r.Scale), egg * camera.Zoom);
             for (int i = 0; i < held.Count; i++)
             {
                 EggPiece piece = EggTrailLook.Reward(i, held.Count, open, lean);
@@ -578,9 +575,9 @@ namespace Bloomlings.Playtest.Design
         private void Opened(IPainter p, DesignApp app, TrailSession s, float now, bool live, Box safe, float x0, float y0, float open, float there)
         {
             float w = safe.Width, h = safe.Height;
-            MakeoverChest chest = Plan.Grand;
-            IReadOnlyList<RewardCards.Item> held = Held(p, Map.Last);
-            int plain = held.Count - chest.Avatars.Count - (chest.Frame == null ? 0 : 1);
+            MakeoverChest chest = ChestOf(s, Map.Last);
+            IReadOnlyList<RewardCards.Item> held = Held(p, s, Map.Last);
+            int plain = held.Count - (chest.Frame == null ? 0 : 1);
             for (int i = 0; i < plain; i++)
             {
                 Box at = EggTrailLook.GoldReward(safe, i, plain);
@@ -626,7 +623,11 @@ namespace Bloomlings.Playtest.Design
             }
 
             Words(p, T("complete"), safe.CenterX, safe.Top + (0.062f * h), 0.044f * h, Up(open, 0.5f) * there, w);
-            Words(p, T("pick"), safe.CenterX, safe.Top + (0.128f * h), 0.025f * h, Up(open, 1.7f) * there, w);
+            if (chest.Avatars.Count > 0)
+            {
+                Words(p, T("pick"), safe.CenterX, safe.Top + (0.128f * h), 0.025f * h, Up(open, 1.7f) * there, w);
+            }
+
             float button = Up(open, EggTrailLook.GoldButton) * there;
             if (button <= 0f)
             {
@@ -657,7 +658,8 @@ namespace Bloomlings.Playtest.Design
         {
             if (s.FailedAt != TrailSession.Never && now - s.FailedAt < 3f)
             {
-                Words(p, T("retry"), x, y, 0.018f * h, 1f, w);
+                // A tap on the egg or on an avatar that could not be kept is simply made again; Collect has its own words.
+                Words(p, T(s.CanCollect(now) ? "retry" : "retry_tap"), x, y, 0.018f * h, 1f, w);
             }
         }
 
@@ -700,7 +702,7 @@ namespace Bloomlings.Playtest.Design
         {
             float side = EggTrailLook.RewardSize * EggTrailData.Unit * r.Scale;
             var box = new Box(0f, 0f, side, side);
-            foreach (RewardCards.Item item in Held(p, s.NextStop))
+            foreach (RewardCards.Item item in Held(p, s, s.NextStop))
             {
                 item.Draw(p, box);
             }

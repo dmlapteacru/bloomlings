@@ -67,6 +67,29 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheFirstWinsPrints_AreSeen_OverTheLevelButton()
+        {
+            foreach ((float width, float height, Insets insets) in new[] { (1080f, 2340f, new Insets(110f, 63f)), (1080f, 1920f, new Insets(63f, 0f)), (1080f, 2520f, new Insets(120f, 70f)) })
+            {
+                TrailRegions r = TrailLook.Page(EggTrailLook.Map, new Box(0f, 0f, width, height), ScreenLayout.SafeArea(width, height, insets), DesignTokens.ScaleFor(width, height));
+                float view = TrailLook.Focus(r, 0);
+                float[] prints = EggTrailData.Prints[0];
+                Assert.That(prints.Length / 4, Is.GreaterThanOrEqualTo(5), "one a win at least");
+                for (int i = 0; i < prints.Length; i += 4)
+                {
+                    Assert.That(TrailLook.ScreenY(r, view, prints[i + 1]), Is.LessThan(r.Level.Top - (10f * r.Scale)), "print " + (i / 4) + " on " + width + "x" + height);
+                }
+            }
+        }
+
+        [Test]
+        public void ANewPose_IsAWholeEggAtRest()
+        {
+            Assert.That(default(EggPose).IsOpen, Is.False, "the eggs ahead on the trail");
+            Assert.That(default(EggPose).Crack, Is.EqualTo(0f));
+        }
+
+        [Test]
         public void EveryWin_TreadsMore_TheLastOneAll()
         {
             foreach (int need in new[] { 5, 6 })
@@ -144,8 +167,33 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void ARow_StaysOnTheScreen_WhateverAnEggHolds()
+        {
+            for (int stop = 0; stop < EggTrailLook.Map.Last; stop++)
+            {
+                (float x, _, float unit) = EggTrailLook.Egg(stop);
+                for (int count = 1; count <= 5; count++)
+                {
+                    float near = unit * EggTrailLook.Zoom(EggTrailLook.GoOn - 0.2f), lean = EggTrailLook.RowLean(count, x, 16f, 1064f, near), half = EggTrailLook.RowHalf(count) * near;
+                    Assert.That(x + (lean * near) - half, Is.GreaterThanOrEqualTo(15.9f), count + " rewards at egg " + (stop + 1));
+                    Assert.That(x + (lean * near) + half, Is.LessThanOrEqualTo(1064.1f), count + " rewards at egg " + (stop + 1));
+                }
+            }
+
+            Assert.That(EggTrailLook.RowLean(2, 540f, 16f, 1064f, 88f), Is.EqualTo(0f), "in the middle it stands over its egg");
+        }
+
+        [Test]
         public void TheGoldenEgg_ComesForward_WaitsAndOpensWithoutAJump()
         {
+            int still = 0, all = 0;
+            for (float s = EggTrailLook.GoldForward + 2f; s < 40f; s += 0.05f)
+            {
+                still += EggTrailLook.GoldWaits(s).Turn == 0f ? 1 : 0;
+                all++;
+            }
+
+            Assert.That(still / (float)all, Is.InRange(0.7f, 0.9f), "waiting, it rocks now and then");
             Smooth("forward", EggTrailLook.Forward, -1f, 3f, 0.02f);
             Smooth("waiting", s => EggTrailLook.GoldWaits(s).Turn, 0f, 12f, 0.5f);
             Smooth("opening", s => EggTrailLook.GoldOpening(s).Turn, -1f, 5f, 1.1f);
@@ -243,6 +291,11 @@ namespace Bloomlings.Client.Tests
                 Assert.That(y + (1.35f * unit), Is.LessThan(collect.Top), "the nest over Collect");
                 Assert.That(x - (1.9f * unit) >= safe.Left && x + (1.9f * unit) <= safe.Right, Is.True, "its wings on the page");
                 Assert.That(collect.Within(safe) && first.Within(safe) && second.Within(safe) && first.Right < second.Left, Is.True);
+                for (int avatars = 1; avatars <= 4; avatars++)
+                {
+                    Assert.That(EggTrailLook.GoldAvatar(safe, 0, avatars).Within(safe) && EggTrailLook.GoldAvatar(safe, avatars - 1, avatars).Within(safe), Is.True, avatars + " avatars");
+                }
+
                 for (int count = 1; count <= 5; count++)
                 {
                     for (int i = 0; i < count; i++)

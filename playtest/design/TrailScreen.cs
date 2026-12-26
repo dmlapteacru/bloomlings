@@ -224,7 +224,9 @@ namespace Bloomlings.Playtest.Design
         private static void Buttons(IPainter p, DesignApp app, TrailRegions r, TrailSession s, bool live)
         {
             s.Event.DrawLevel(p, app, r, s, live);
-            Kit.SecondaryButton(p, r.Test, s.Event.T(s.Game.Done ? "reset" : "test"), live ? () => Test(app, s) : (Action?)null);
+            // A win added while a stop opens would cut its show off (no player can: a level's win opens the page afresh).
+            bool opening = s.ReachedNew && app.Now < s.WonAt + s.Event.GlideDelay(s.Cut.Reached(s.Wins) - 1);
+            Kit.SecondaryButton(p, r.Test, s.Event.T(s.Game.Done ? "reset" : "test"), live && !opening ? () => Test(app, s) : (Action?)null);
         }
 
         /// <summary>The prototype's test button: one more win, or the trail from its start once every level is won.</summary>
@@ -428,9 +430,11 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
+            // The stop as the camera shows it: a tooltip opened while it is near hangs on the nearer stop and draws back with it.
+            TrailCamera camera = s.Event.Camera(r, s, now);
             RewardTips.Draw(p, s.Tip, now,
-                k => RewardTipLook.Rewards(TrailLook.StopBox(r, s.View, k), TrailLook.MapArea(r), p.U(1f), s.Event.Held(p, k).Count),
-                (k, t) => RewardTips.RewardsOn(p, s.Event.Held(p, k), t));
+                k => RewardTipLook.Rewards(camera.Seen(TrailLook.StopBox(r, s.View, k)), TrailLook.MapArea(r), p.U(1f), s.Event.Told(p, s, k).Count),
+                (k, t) => RewardTips.RewardsOn(p, s.Event.Told(p, s, k), t));
         }
 
         /// <summary>The default tooltips' pictures, drawn to be made ahead (<see cref="TrailEvent.WarmPictures"/>).</summary>
@@ -439,7 +443,7 @@ namespace Bloomlings.Playtest.Design
             float side = p.U(RewardTipLook.Icon);
             for (int k = 0; k < s.Plan.Stops; k++)
             {
-                foreach (RewardCards.Item item in s.Event.Held(p, k))
+                foreach (RewardCards.Item item in s.Event.Told(p, s, k))
                 {
                     item.Draw(p, new Box(0f, 0f, side, side));
                 }
@@ -460,23 +464,42 @@ namespace Bloomlings.Playtest.Design
             var ex = new Explainer { Logo = e.DrawLogo, LogoBox = r.Logo };
             float margin = p.U(ExplainerLook.MarginUnits);
 
+            Box chest = TrailLook.StopBox(r, s.View, s.NextStop);
             var bar = new ExplainItem(e.T("explain.bar")) { CaptionUnits = 46f };
             (_, float barLine, Box barBlock) = Explainers.Caption(p, bar);
-            float barY = r.Test.Bottom + p.U(34f) + barLine;
+            float barY = r.Test.Bottom + p.U(34f) + barLine, beside = chest.Left - p.U(26f) - (safe.Left + margin);
+            if (barY + barLine > chest.Top - p.U(20f) && beside < barBlock.Width)
+            {
+                // The grand stop high under the bar: the caption as small as fits beside it.
+                bar.CaptionUnits *= Math.Max(0.6f, beside / barBlock.Width);
+                (_, barLine, barBlock) = Explainers.Caption(p, bar);
+            }
+
             bar.At(safe.Left + margin + (barBlock.Width / 2f), barY)
                 .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
                 .ArrowTo(r.Bar, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.35f, 0.3f);
             ex.Items.Add(bar);
 
-            Box chest = TrailLook.StopBox(r, s.View, s.NextStop);
             var tip = new ExplainItem(e.T("explain.chest")) { CaptionUnits = 44f };
             (_, float tipLine, Box tipBlock) = Explainers.Caption(p, tip);
             bool chestLeft = chest.CenterX < safe.CenterX;
             float tipX = chestLeft ? safe.Right - margin - (tipBlock.Width / 2f) : safe.Left + margin + (tipBlock.Width / 2f);
             float tipY = Math.Max(barY + (2.6f * barLine) + tipLine, chest.CenterY - (chest.Height * 0.9f));
-            tip.At(tipX, tipY)
-                .Spot(chest, 10f, 40f)
-                .ArrowTo(chest, chestLeft ? ExplainerEdge.Right : ExplainerEdge.Left, ExplainerEdge.Bottom, 0.45f, 0.25f);
+            float room = chestLeft ? safe.Right - margin - chest.Right : chest.Left - safe.Left - margin;
+            if (room < tipBlock.Width + p.U(30f))
+            {
+                // No room beside it (a wide one in the page's middle): under it, the arrow straight up.
+                tipX = chest.CenterX;
+                tipY = chest.Bottom + p.U(130f) + tipLine;
+                tip.At(tipX, tipY).Spot(chest, 10f, 40f).ArrowTo(chest, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f, 0.12f);
+            }
+            else
+            {
+                tip.At(tipX, tipY)
+                    .Spot(chest, 10f, 40f)
+                    .ArrowTo(chest, chestLeft ? ExplainerEdge.Right : ExplainerEdge.Left, ExplainerEdge.Bottom, 0.45f, 0.25f);
+            }
+
             ex.Items.Add(tip);
 
             // The Level button's caption over the button; when the next chest stands there (the first one, low on the map), beside

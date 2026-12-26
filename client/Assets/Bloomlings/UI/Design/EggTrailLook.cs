@@ -2,7 +2,7 @@ using System;
 
 namespace Bloomlings.Client.UI.Design
 {
-    /// <summary>How an egg stands at a moment of its opening: its turn on the nest (degrees), how far round the crack runs (0–1), how long it has been open (negative: whole).</summary>
+    /// <summary>How an egg stands at a moment of its opening: its turn on the nest (degrees), how far round the crack runs (0–1), how long it has been open (negative: whole). A new one is a whole egg at rest.</summary>
     public readonly struct EggPose
     {
         public EggPose(float turn, float crack, float open)
@@ -10,6 +10,7 @@ namespace Bloomlings.Client.UI.Design
             Turn = turn;
             Crack = crack;
             Open = open;
+            IsOpen = open >= 0f;
         }
 
         public float Turn { get; }
@@ -18,7 +19,7 @@ namespace Bloomlings.Client.UI.Design
 
         public float Open { get; }
 
-        public bool IsOpen => Open >= 0f;
+        public bool IsOpen { get; }
     }
 
     /// <summary>Where a flying piece is, in an egg's units from the egg's middle (y up), its turn (degrees, clockwise), its size and its opacity.</summary>
@@ -184,6 +185,18 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A reward comes out this long after the one before, takes this long to its place, and is this large there (egg units).</summary>
         public const float RewardEvery = 0.16f, RewardRises = 0.6f, RewardSize = 1.75f;
 
+        /// <summary>From one reward of a row of <paramref name="count"/> to the next, and half the row with its pictures and counts (egg units).</summary>
+        public static float RowStep(int count) => count > 3 ? 1.55f : 1.95f;
+
+        public static float RowHalf(int count) => ((count - 1) * RowStep(count) / 2f) + (0.65f * RewardSize);
+
+        /// <summary>How far a row over an egg at <paramref name="x"/> moves (egg units) so that all of it stays between <paramref name="left"/> and <paramref name="right"/>, an egg unit being <paramref name="unit"/> there.</summary>
+        public static float RowLean(int count, float x, float left, float right, float unit)
+        {
+            float half = RowHalf(count) * unit;
+            return (2f * half > right - left ? ((left + right) / 2f) - x : Math.Clamp(x, left + half, right - half) - x) / unit;
+        }
+
         /// <summary>
         /// Reward <paramref name="i"/> of <paramref name="count"/> out of a stop's egg, <paramref name="open"/> seconds after it broke: up out of the shell to
         /// its place over it, swaying there, then away upward. Egg units from the egg's middle; <paramref name="lean"/> moves the row (an egg near the screen's side).
@@ -196,7 +209,7 @@ namespace Bloomlings.Client.UI.Design
                 return new EggPiece(0f, 0f, 0f, 0f, 0f);
             }
 
-            float k = Motion.Smooth(a / RewardRises), row = (i - ((count - 1) / 2f)) * (count > 3 ? 1.55f : 1.95f);
+            float k = Motion.Smooth(a / RewardRises), row = (i - ((count - 1) / 2f)) * RowStep(count);
             float x = (row + lean) * k, y = Motion.Mix(0.15f, 2.65f, k) + (0.75f * (float)Math.Sin(Math.PI * k)) + (0.07f * k * (float)Math.Sin(a * 3.1f));
             float away = Motion.In(Motion.Span(open, Leave - 0.25f + (0.10f * i), 0.75f));
             return new EggPiece(x, y + (13f * away), 0f, 0.16f + (0.84f * Motion.Back(a / 0.62f, 1.5f)), Motion.Clamp01(a / 0.1f) * (1f - Motion.Glide(away, 0.35f, 0.6f)));
@@ -213,8 +226,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How far forward the golden egg is (0–1), <paramref name="s"/> seconds after its last win was shown.</summary>
         public static float Forward(float s) => Motion.Glide(s, 0f, GoldForward);
 
-        /// <summary>The golden egg waiting for its tap, <paramref name="s"/> seconds after it began to come forward.</summary>
-        public static EggPose GoldWaits(float s) => new EggPose(s < GoldForward ? 0f : Motion.Rock((s - GoldForward) % 2.4f, 2.6f, 2.1f, 1.3f), 0f, -1f);
+        /// <summary>The golden egg waiting for its tap, <paramref name="s"/> seconds after it began to come forward: it rocks as it arrives and then every few seconds.</summary>
+        public static EggPose GoldWaits(float s) => new EggPose(s < GoldForward ? 0f : Motion.Rock((s - GoldForward) % 5.5f, 2.6f, 2.1f, 1.3f), 0f, -1f);
 
         /// <summary>The golden egg <paramref name="s"/> seconds after its tap.</summary>
         public static EggPose GoldOpening(float s)
@@ -252,7 +265,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Avatar <paramref name="i"/> of <paramref name="count"/> to choose, over the rewards.</summary>
         public static Box GoldAvatar(Box safe, int i, int count)
         {
-            float size = Math.Min(0.27f * safe.Width, 0.135f * safe.Height);
+            float size = Math.Min(Math.Min(0.27f * safe.Width, 0.135f * safe.Height), 0.94f * safe.Width / (1f + (1.42f * (count - 1))));
             return Box.FromCenter(safe.CenterX + ((i - ((count - 1) / 2f)) * size * 1.42f), safe.Top + (0.262f * safe.Height), size, size);
         }
 

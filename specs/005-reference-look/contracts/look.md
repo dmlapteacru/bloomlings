@@ -2133,10 +2133,12 @@ below upward. Some things are not drawn whole, a wheel of the barrow." The page 
 - **An egg reached**: the camera comes nearer (x1.36) as it rocks two times and a half and a crack runs round it, 0.85 s; it breaks as it swings through
   its middle: its light behind it, blossoms and bits of its shell thrown up, its top over in one arc (0.9 s) onto the grass beside the nest, rocking out; its
   rewards rise one after another (0.6 s, 0.16 s apart), hang swaying over a second and fly up off the page from 2.15 s on; the check pops in; the camera draws back on
-  the way to the next egg (1.5 s), nothing stopping between.
+  the way to the next egg (1.5 s), nothing stopping between. The camera leans on the egg only while the egg is on the screen.
 - **The next egg** rocks softly for 1.3 s every 6.5 s; nothing pulses. A tap opens the reward tooltip (§6.31).
 - **The golden egg**, 0.45 s after the last prints: the page darkens (`ui.eggtrail.dusk`, 82 %), the header and the button leave, it comes forward in 1.0 s with rays
-  behind it, its wings beating slowly, and waits: "Tap to open". Tapped, it rocks and cracks for 0.85 s, two strong beats of its wings, its crowned top flies
+  behind it, its wings beating slowly, and waits, rocking for 1.3 s as it arrives and then every 5.5 s: "Tap to open". Tapped, it rocks and cracks for 0.85 s, two strong beats of its wings, its crowned top flies
   off the page; the coins and the boosters stand in a bowed row over it, 1.05 s later the two avatars in Bunny Trail's frame ("Choose your avatar"), Collect at 2.7 s,
-  taking a tap once one is chosen. A write that fails keeps everything with "Not saved yet: tap Collect again". Collected, it goes back to its stage, open, in 0.8 s.
+  taking a tap once one is chosen. A write that fails keeps everything with "Not saved yet: tap Collect again" ("tap once more" for the egg's or an avatar's tap). Collected, it goes back to its stage, open, in 0.8 s, then its check pops in.
+- **Its tooltip** has the two avatars as one reward, one picture over the other's corner, "1 of 2". What the page shows and pays is what was written down with
+  the last win, whatever an update makes of the plan while the egg waits.
 - What is won is the player's before its show: a page closed in the middle opens on the next stop, a golden egg not collected comes forward again.

@@ -123,6 +123,19 @@ namespace Bloomlings.Playtest.Design
         public float X { get; }
 
         public float Y { get; }
+
+        /// <summary>Where the camera shows what the page has in <paramref name="box"/>.</summary>
+        public Box Seen(Box box) => new Box(X + ((box.Left - X) * Zoom), Y + ((box.Top - Y) * Zoom), X + ((box.Right - X) * Zoom), Y + ((box.Bottom - Y) * Zoom));
+
+        /// <summary>
+        /// A camera coming nearer to a thing at (<paramref name="x"/>, <paramref name="y"/>): about a point of the screen always, so no edge of the page comes
+        /// into sight, and not at all once the player has scrolled the thing out of it.
+        /// </summary>
+        public static TrailCamera On(Box screen, float x, float y, float zoom)
+        {
+            float outside = Math.Max(Math.Max(screen.Top - y, y - screen.Bottom), 0f) / (0.18f * screen.Height);
+            return new TrailCamera(1f + ((zoom - 1f) * (1f - Motion.Smooth(outside))), Math.Clamp(x, screen.Left, screen.Right), Math.Clamp(y, screen.Top, screen.Bottom));
+        }
     }
 
     /// <summary>The slots every trail page marks (<c>AssetSlots</c>), named once from the event's prefix: the page, its map, its Level button.</summary>
@@ -367,19 +380,35 @@ namespace Bloomlings.Playtest.Design
 
         // ---- What a stop holds -----------------------------------------------------------------------------------------------
 
-        private IReadOnlyList<RewardCards.Item>?[]? _held;
+        private (MakeoverChest? Of, IReadOnlyList<RewardCards.Item> Items)[]? _held, _told;
 
         /// <summary>
-        /// What stop <paramref name="stop"/> holds as pictures with their counts, made once: the coins, the charges, then a frame and the avatars
-        /// to pick one of. The default tooltip shows them; an event may fly them out of the stop.
+        /// What stop <paramref name="stop"/> gives: the plan's, but the grand one once reached what was written down for the player with it, so
+        /// what the page shows is what Collect pays, whatever an update made of the plan meanwhile.
         /// </summary>
-        internal IReadOnlyList<RewardCards.Item> Held(IPainter p, int stop)
+        public MakeoverChest ChestOf(TrailSession s, int stop) => (stop == Plan.Stops - 1 ? s.Game.Chest : null) ?? Plan.Chests[stop];
+
+        /// <summary>
+        /// What stop <paramref name="stop"/> gives as pictures with their counts, made once: the coins and the charges, then a frame, without the avatars
+        /// to pick one of. An event may fly them out of the stop.
+        /// </summary>
+        internal IReadOnlyList<RewardCards.Item> Held(IPainter p, TrailSession s, int stop) => Kept(ref _held, p, ChestOf(s, stop), stop, told: false);
+
+        /// <summary>The same for its tooltip: with avatars to pick from they are one reward, "1 of 2", as the player gets one.</summary>
+        internal IReadOnlyList<RewardCards.Item> Told(IPainter p, TrailSession s, int stop) => Kept(ref _told, p, ChestOf(s, stop), stop, told: true);
+
+        private IReadOnlyList<RewardCards.Item> Kept(ref (MakeoverChest? Of, IReadOnlyList<RewardCards.Item> Items)[]? kept, IPainter p, MakeoverChest chest, int stop, bool told)
         {
-            _held ??= new IReadOnlyList<RewardCards.Item>?[Plan.Stops];
-            return _held[stop] ??= Items(p, Plan.Chests[stop]);
+            kept ??= new (MakeoverChest?, IReadOnlyList<RewardCards.Item>)[Plan.Stops];
+            if (!ReferenceEquals(kept[stop].Of, chest))
+            {
+                kept[stop] = (chest, Items(p, chest, told));
+            }
+
+            return kept[stop].Items;
         }
 
-        private static List<RewardCards.Item> Items(IPainter p, MakeoverChest chest)
+        private List<RewardCards.Item> Items(IPainter p, MakeoverChest chest, bool told)
         {
             var items = new List<RewardCards.Item>();
             foreach (HeartWeekPrize prize in TrailLook.Prizes(chest))
@@ -392,12 +421,10 @@ namespace Bloomlings.Playtest.Design
                 items.Add(RewardCards.FrameReward(frame));
             }
 
-            foreach (string id in chest.Avatars)
+            if (told && chest.Avatars.Count > 0 && AvatarCatalog.Get(chest.Avatars[0]) is AvatarItem first)
             {
-                if (AvatarCatalog.Get(id) is AvatarItem avatar)
-                {
-                    items.Add(RewardCards.AvatarReward(avatar));
-                }
+                items.Add(chest.Avatars.Count > 1 && AvatarCatalog.Get(chest.Avatars[1]) is AvatarItem second
+                    ? RewardCards.AvatarChoice(first, second, F(TrailText.ChoiceName, chest.Avatars.Count)) : RewardCards.AvatarReward(first));
             }
 
             return items;

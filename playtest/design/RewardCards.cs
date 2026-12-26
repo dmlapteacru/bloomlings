@@ -246,6 +246,14 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A profile avatar as a reward: its picture in its ring.</summary>
         internal static Item AvatarReward(AvatarItem avatar) => new Item((p, box) => Kit.AvatarPicture(p, box.Scale(0.9f, 0.9f), avatar, ring: true), string.Empty, 0.05f, 0.95f);
 
+        /// <summary>One avatar of several, the player's choice: two of them, one over the other's corner, with "1 of 2" (<see cref="MakeoverLook.AvatarPair"/>).</summary>
+        internal static Item AvatarChoice(AvatarItem first, AvatarItem second, string count) => new Item((p, box) =>
+        {
+            (Box back, Box front) = MakeoverLook.AvatarPair(box.Scale(0.98f, 0.98f));
+            Kit.AvatarPicture(p, back, first, ring: true);
+            Kit.AvatarPicture(p, front, second, ring: true);
+        }, count, 0.01f, 0.99f);
+
         /// <summary>Where a picture trimmed to its figure shows in a square box it is fitted into: its top and bottom as shares of the box.</summary>
         private static (float Head, float Foot) Seen(IPainter p, string picture)
         {

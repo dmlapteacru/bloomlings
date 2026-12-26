@@ -21,11 +21,14 @@ namespace Bloomlings.Client.UI.Design
             "title", "bubble", "level", "sign", "count", "done", "test", "reset", "explain.bar", "explain.chest", "explain.level",
         };
 
-        /// <summary>The names a grand stop that waits adds: the line over it until the tap, the line once it is open, Collect and its retry note.</summary>
-        public static readonly IReadOnlyList<string> GrandNames = new[] { "tap_open", "complete", "collect", "retry" };
+        /// <summary>The names a grand stop that waits adds: the line over it until the tap, the line once it is open, Collect, its retry note and the one for a tap that could not be kept.</summary>
+        public static readonly IReadOnlyList<string> GrandNames = new[] { "tap_open", "complete", "collect", "retry", "retry_tap" };
 
         /// <summary>The name avatars in it add: the pick's line.</summary>
         public const string PickName = "pick";
+
+        /// <summary>The count on several avatars in the stop's tooltip: one of them is the player's ("1 of 2").</summary>
+        public const string ChoiceName = "one_of";
 
         /// <summary>The prefix of an avatar's name under the event's prefix: <c>avatar.&lt;picture&gt;</c>.</summary>
         public const string AvatarPrefix = "avatar.";
@@ -55,6 +58,7 @@ namespace Bloomlings.Client.UI.Design
                 if (plan.Grand.Avatars.Count > 0)
                 {
                     keys.Add(prefix + "." + PickName);
+                    keys.Add(prefix + "." + ChoiceName);
                 }
 
                 foreach (string id in plan.Grand.Avatars)

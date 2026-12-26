@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Save;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Content.Rounds;
@@ -12,7 +13,7 @@ using Bloomlings.Playtest.Design;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Egg Trail, Easter's map page (the owner's word of 2026-12-25; frames 880–893): the page at the start, the prints running up after a win, an egg
+    /// Egg Trail, Easter's map page (the owner's word of 2026-12-25; frames 880–895): the page at the start, the prints running up after a win, an egg
     /// cracking, its rewards, the way on, a tooltip, the trail's middle and its top, the golden egg waiting, breaking, open with an avatar chosen, a
     /// Collect that could not be written, the trail done, the explainer. Its series is Easter's of <c>content/events/events.json</c>; without its
     /// published set the frames are skipped. <see cref="EggTrailFilm"/> plays the same page as a film.
@@ -54,6 +55,9 @@ namespace Bloomlings.Playtest.Preview
 
             const float arrive = EggTrailLook.Arrive, breaks = arrive + EggTrailLook.Breaks;
 
+            // The wins that reach stop k less one.
+            int Before(int k) => new TrailCut(52, 10).Bound(k) - 1;
+
             // The page with so many wins, at rest on the next egg.
             (DesignApp App, TrailSession S) At(SkiaPainter p, string data, int wins, float rest = 0.6f)
             {
@@ -88,6 +92,7 @@ namespace Bloomlings.Playtest.Preview
                 Box egg = EggTrailStop(p, s, 0);
                 Expect(egg.Top > r.Test.Bottom && egg.Bottom < r.Level.Top, "the first egg between the bar and the button");
                 Expect(new[] { r.Info, r.Close, r.Logo, r.Timer, r.Bar, r.Test, r.Level }.All(b => b.Within(r.Safe)), "the header, the bar and the buttons in the safe area");
+                Expect(Enumerable.Range(0, 2).All(k => p.DrawnCells.Contains((PainterBase.DecorPrefix + EggTrailSheet.Whole[k].Sheet, EggTrailSheet.Whole[k].Source))), "the next egg and the one after it whole");
             });
 
             yield return new Fixture(881, "eggtrail-prints", "Egg Trail: a win's prints running on up the trail, toes ahead, each with a little dust", (p, data) =>
@@ -100,7 +105,7 @@ namespace Bloomlings.Playtest.Preview
 
             yield return new Fixture(882, "eggtrail-crack", "Egg Trail: the prints reached the first egg: it rocks and a crack runs round it, the camera nearer", (p, data) =>
             {
-                (DesignApp app, TrailSession s) = At(p, data, 4);
+                (DesignApp app, TrailSession s) = At(p, data, Before(0));
                 Tap(p, EggTrailPage(p).Test);
                 Run(app, p, arrive + 0.6f);
                 Expect(s.ReachedNew && s.Cut.Reached(s.Wins) == 1, "the fifth win reaches the first egg");
@@ -108,7 +113,7 @@ namespace Bloomlings.Playtest.Preview
 
             yield return new Fixture(883, "eggtrail-rewards", "Egg Trail: the egg broken open: its light, blossoms and bits of its shell, its top flying over, its rewards rising out of it", (p, data) =>
             {
-                (DesignApp app, _) = At(p, data, 9);
+                (DesignApp app, _) = At(p, data, Before(1));
                 Tap(p, EggTrailPage(p).Test);
                 Run(app, p, breaks + 0.62f);
                 Expect(p.Slots.Contains("ui.eggtrail.light"), "its light");
@@ -116,14 +121,15 @@ namespace Bloomlings.Playtest.Preview
 
             yield return new Fixture(884, "eggtrail-hang", "Egg Trail: the rewards over the open egg with their counts, its top lying on the grass beside the nest", (p, data) =>
             {
-                (DesignApp app, _) = At(p, data, 14);
+                (DesignApp app, TrailSession s) = At(p, data, Before(2));
                 Tap(p, EggTrailPage(p).Test);
                 Run(app, p, breaks + 1.45f);
+                Expect(s.ReachedNew && Shows(p, PlaytestText.F("bloompass.plus", NumberText.Group(s.Plan.Chests[2].Coins))), "the third egg's coins hang over it");
             });
 
             yield return new Fixture(885, "eggtrail-on", "Egg Trail: the rewards gone, the check on the open egg, the camera drawing back on the way to the next", (p, data) =>
             {
-                (DesignApp app, TrailSession s) = At(p, data, 20);
+                (DesignApp app, TrailSession s) = At(p, data, Before(3));
                 Tap(p, EggTrailPage(p).Test);
                 Run(app, p, arrive + EggTrailLook.GoOn + 0.75f);
                 Expect(s.GlideStop == 4, "on to the fifth egg");
@@ -141,6 +147,22 @@ namespace Bloomlings.Playtest.Preview
             {
                 (_, TrailSession s) = At(p, data, 50, 1.2f);
                 Expect(s.NextStop == 9 && p.Slots.Contains("ui.eggtrail.golden"), "the golden egg next");
+            });
+
+            yield return new Fixture(894, "eggtrail-golden-tip", "Egg Trail: the golden egg's tooltip: its coins, boosters, frame and one avatar of two", (p, data) =>
+            {
+                (DesignApp app, TrailSession s) = At(p, data, 47);
+                Tap(p, EggTrailStop(p, s, 9));
+                Run(app, p, 0.5f);
+                Expect(s.Tip.Shown == 9 && Shows(p, PlaytestText.F("eggtrail.one_of", 2)), "one of the two avatars is the player's");
+            });
+
+            yield return new Fixture(895, "eggtrail-golden-explainer", "Egg Trail: the explainer with the golden egg next: its caption under it, the bar's beside it", (p, data) =>
+            {
+                (DesignApp app, _) = At(p, data, 47);
+                Tap(p, EggTrailPage(p).Info);
+                Run(app, p, 4f);
+                Expect(app.IsOpen(Overlay.Explainer), "the explainer");
             });
 
             (DesignApp App, TrailSession S) Golden(SkiaPainter p, string data)
@@ -193,7 +215,17 @@ namespace Bloomlings.Playtest.Preview
                 s.FailWrites = true;
                 Tap(p, EggTrailLook.GoldAvatar(EggTrailPage(p).Safe, 0, 2));
                 Run(app, p, 0.3f);
-                Expect(s.FailedAt != TrailSession.Never && Shows(p, PlaytestText.T("eggtrail.retry")), "the note");
+                Expect(s.FailedAt != TrailSession.Never && Shows(p, PlaytestText.T("eggtrail.retry_tap")), "a pick that could not be kept: tap once more");
+                s.FailWrites = false;
+                Tap(p, EggTrailLook.GoldAvatar(EggTrailPage(p).Safe, 0, 2));
+                Run(app, p, 0.2f);
+                // The player's save cannot be written: its temporary file's place is taken by a folder.
+                string blocker = Path.Combine(data, SaveService.FolderName, SaveService.FileName + ".tmp");
+                Directory.CreateDirectory(blocker);
+                Tap(p, EggTrailLook.GoldCollect(EggTrailPage(p).Safe));
+                Run(app, p, 0.2f);
+                Expect(s.CollectedAt == TrailSession.Never && Shows(p, PlaytestText.T("eggtrail.retry")), "Collect stays, with its note");
+                Directory.Delete(blocker);
             });
 
             yield return new Fixture(892, "eggtrail-done", "Egg Trail: collected: the golden egg back on its stage, open with its check, every level won", (p, data) =>

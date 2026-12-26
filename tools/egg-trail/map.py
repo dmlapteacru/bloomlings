@@ -169,7 +169,7 @@ def prints(trail, over, step=46, wide=15):
     """The paws of each stretch: x, height, turn (degrees clockwise from straight up), left ones -1 and right ones 1 in turn, toes up the trail."""
     T = np.array([(x, H - y) for x, y in trail]); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(T, axis=0).T))]); at = [L[int(np.argmin(np.hypot(T[:, 0] - x, T[:, 1] - u)))] for x, u in STOPS]; at[-1] = L[-1]; out = []; side = 1
     for k in range(10):
-        lo = at[k - 1] if k else 0; n = int((at[k] - lo) / step); seg = []
+        lo = at[k - 1] if k else L[int(np.argmin(np.abs(T[:, 1] - FIRST)))]; n = int((at[k] - lo) / (step if k else 40)); seg = []
         for j in range(1, n):
             q = lo + (at[k] - lo) * j / n; x, y = np.interp(q, L, T[:, 0]), np.interp(q, L, T[:, 1]); dx, dy = np.interp(q + 16, L, T[:, 0]) - np.interp(q - 16, L, T[:, 0]), np.interp(q + 16, L, T[:, 1]) - np.interp(q - 16, L, T[:, 1]); m = math.hypot(dx, dy) + 1e-6; side = -side; px, py = x + dy / m * wide * side, y - dx / m * wide * side; yy_, xx_ = int(H - py), int(px)
             if yy_ < 20 or yy_ >= H - 5 or over[max(0, yy_ - 20):yy_ + 20, max(0, xx_ - 18):xx_ + 18].mean() > .10: continue
