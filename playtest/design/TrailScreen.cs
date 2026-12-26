@@ -306,7 +306,7 @@ namespace Bloomlings.Playtest.Design
             TrailEvent e = s.Event;
             int last = r.Map.Last, before = s.Cut.Reached(s.WinsBefore), reached = s.ShownReached(now), next = Math.Min(last, reached);
             float since = s.SinceReached(now);
-            Box area = TrailLook.MapArea(r);
+            Box area = TrailLook.MapArea(r), button = Kit.Touch(p, r.Test);
             for (int k = 0; k <= last; k++)
             {
                 Box box = TrailLook.StopBox(r, s.View, k);
@@ -321,6 +321,12 @@ namespace Bloomlings.Playtest.Design
                     : k == next ? TrailStopState.Next : TrailStopState.Ahead;
                 Box touch = Kit.Touch(p, box);
                 bool taps = live && touch.Within(area);
+                if (touch.Top < button.Bottom && touch.Right > button.Left)
+                {
+                    // The grand stop at the map's top comes up to the test button: a finger there means the button.
+                    touch = new Box(touch.Left, button.Bottom, touch.Right, touch.Bottom);
+                }
+
                 float press = taps ? RewardTips.Press(p, touch, clock, s.Tip, now) : 1f;
                 e.DrawStop(p, r, s, new TrailStop(k, k == last, box, state, !there ? -1f : k >= before ? since : TrailStop.Settled, clock, press));
                 if (taps)
