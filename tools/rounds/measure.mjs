@@ -210,6 +210,26 @@ export async function shutterCheck(level,route){const ss=level.shutters||[];if(!
   else{if(x.atW>=.8)problems.push(`${tag}: открылись при ${Math.round(x.atW*100)} % W на сохранённом решении, нужно до 80 % (§8)`);if(!x.front)notes.push(`${tag}: при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)`);}}
  const ats=rows.map(x=>x.atW).filter(x=>x!=null);return {shutters:rows,lastOpenAtW:ats.length?Math.max(...ats):null,ok:!problems.length,problems,notes};}
 
+// Bloom's closed buds on the saved solution (17 §8 «Bloom Закрытый бутон», the owner, 2026-12-24): the solution replayed
+// patiently on the timeline (as shutterCheck): when each bud opens (done work W as a share, the command after which), and
+// whether at that moment a cell under it is a target at once (a new front); the material it holds most of (its cells under
+// the bud as a share of that material's: «Раскрытие должно менять полезность лотов»); problems (mandatory): a bud that
+// never opens or opens at BUD_BY (80 %) of W or later; notes: no new front at the opening, and what it holds.
+export async function budCheck(level,route){const bs=level.buds||[];if(!bs.length)return null;const E=await engine(),{R,T}=E;
+ const W=level.pods.reduce((n,p)=>n+p.count,0),t=new T.Timeline(R.create(level,level.capacity||5)),opened=bs.map(()=>null);let k=0;
+ const watch=events=>{for(const e of events)if(e.type==='budOpen'&&!opened[e.bud]){const tg=new Set(R.reach(t.state).targets);opened[e.bud]={atW:Math.round(t.processedCells/W*1000)/1000,command:k,front:bs[e.bud].cells.filter(c=>tg.has(c)).length};}};
+ const settle=()=>{while(t.pending){t.advance(Math.max(0,t.steps[0].at-t.now));watch(t.lastEvents);}};
+ for(const a of route||[]){settle();const r=t.commit(a);if(!r.accepted)break;k++;watch(r.events);watch(t.lastEvents);}
+ settle();const g=level.rowsBottomFirst.join(''),vol={};for(const c of g)if(R.CHANNELS.includes(c)&&c!=='.'&&c!=='#')vol[c]=(vol[c]||0)+1;
+ const held=cells=>{const inR={};for(const i of cells)if(vol[g[i]])inR[g[i]]=(inR[g[i]]||0)+1;let best=null;
+  for(const [m,q] of Object.entries(inR)){const share=Math.round(q/vol[m]*1000)/1000;if(!best||share>best.share||(share===best.share&&q>best.under))best={material:m,under:q,share};}return best;};
+ const problems=[],notes=[],rows=bs.map((b,i)=>({bud:i,count:b.count,cells:b.cells.length,held:held(b.cells),...(opened[i]||{atW:null})}));
+ for(const x of rows){const tag=`бутон ${x.bud+1} (${x.count})`;if(x.atW===null)problems.push(`${tag}: не раскрылся на сохранённом решении (§8)`);
+  else{if(x.atW>=BUD_BY)problems.push(`${tag}: раскрылся при ${Math.round(x.atW*100)} % W на сохранённом решении, нужно до ${Math.round(BUD_BY*100)} % (§8)`);if(!x.front)notes.push(`${tag}: при раскрытии ни одна клетка под ним не доступна сразу (§8: новый фронт)`);}
+  if(x.held)notes.push(`${tag}: под ним ${Math.round(x.held.share*100)} % материала ${x.held.material} (${x.held.under} клеток; §8: раскрытие меняет полезность лотов)`);}
+ const ats=rows.map(x=>x.atW).filter(x=>x!=null);return {buds:rows,lastOpenAtW:ats.length?Math.max(...ats):null,ok:!problems.length,problems,notes};}
+// the share of W before which the saved solution opens every bud (17 §8)
+export const BUD_BY=.8;
 // Twig's repair of the fifth place (17 §8 «Twig Ремонт пятого места», §10, the owner, 2026-12-13): the saved solution
 // replayed patiently, as shutterCheck; when the fifth place is repaired (done work W as a share, the command after which)
 // and the places before and after it, time-weighted on the timeline (17 §10: the actual capacity, 4 then 5): the mean free

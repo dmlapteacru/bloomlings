@@ -1,7 +1,7 @@
 {
  "code": "P0048",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0299",
  "version": 1,
  "title": "Чемодан-путешественник",
  "theme": "batch-0011",

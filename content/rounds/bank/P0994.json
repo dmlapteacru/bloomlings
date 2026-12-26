@@ -54,6 +54,20 @@
     "быстрая оценка вне зоны после поправок": 2,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|bud|intro|tune|2026-12-24",
+   "tune": {
+    "slot": "intro",
+    "t": 0.84,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 20
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
@@ -66,6 +80,16 @@
   },
   "Normal|repair+latch|regular": {
    "offset": -0.04
+  },
+  "Normal|bud|intro": {
+   "t": 0.84,
+   "cols": 3,
+   "offset": -0.88,
+   "quick": 1,
+   "at": "2026-12-25"
   }
- }
+ },
+ "placed": [
+  "P0994-Nbud-g1224-0-intro"
+ ]
 }

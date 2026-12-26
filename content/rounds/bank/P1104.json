@@ -1,0 +1,29 @@
+{
+ "picture": "P1104",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|cells||tune|breather|2026-12-24",
+   "tune": {
+    "slot": "breather",
+    "t": null,
+    "attempts": 1,
+    "quick": 6,
+    "evaluated": 1,
+    "seconds": 2
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|cells|breather": {
+   "offset": -0.59
+  }
+ },
+ "placed": [
+  "P1104-Ncells-g1224-br-0"
+ ]
+}

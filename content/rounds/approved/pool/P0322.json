@@ -1,7 +1,7 @@
 {
  "code": "P0322",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0277",
  "version": 2,
  "title": "Бенгальский огонь-снежинка",
  "theme": "Праздники и карнавал",

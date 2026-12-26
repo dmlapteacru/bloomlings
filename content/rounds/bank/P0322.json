@@ -1,0 +1,32 @@
+{
+ "picture": "P0322",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+repair||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 18,
+    "evaluated": 1,
+    "seconds": 21
+   },
+   "tried": 3,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "акценты: нет места в картинке (строим без них)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links+repair|regular": {
+   "offset": -1.19
+  }
+ },
+ "placed": [
+  "P0322-Nlinks+repair-g1224-2"
+ ]
+}

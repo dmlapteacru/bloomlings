@@ -227,6 +227,13 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const long RepairUs = 1_900_000;
 
+        /// <summary>
+        /// How long Bloom's opening of a closed bud plays (display µs; <see cref="BudLook.Seconds"/>; the owner's look A of
+        /// 2026-12-24, its approved clip): the counter bursts at Bloom's tap, the bud opens as a lotus, its petals fall, the leaves
+        /// draw back and Bloom cheers and leaves. Its cells are targets from the event on.
+        /// </summary>
+        public const long BudOpenUs = 1_800_000;
+
         private readonly RoundPrepared _prepared;
         private readonly sbyte[] _shown;
         private readonly long[] _clearedAt;
@@ -255,6 +262,14 @@ namespace Bloomlings.Client.UI.Design
         private long _repairedAt = NotYet;
         private int _repairSlot = -1;
         private readonly int[] _repairCells;
+
+        // Bloom's closed buds (17 §8 «Bloom Закрытый бутон», FR-072): when each opened, and the colour cells of the start board
+        // (any material's work counts); the work shown done at the display clock, kept for the frame it was counted at.
+        private readonly long[] _budOpenedAt;
+        private readonly int[] _colourCells;
+        private long _budDoneAt = long.MinValue;
+        private int _budDone;
+        private long _budCounted = Before;
         private readonly List<RoundWalk> _walkers = new List<RoundWalk>();
 
         // Walkers the rules have home already whose look still walks back (ClearStyles.LiveLinger), and the list to draw.
@@ -334,6 +349,20 @@ namespace Bloomlings.Client.UI.Design
 
                 _repairCells = cellsOf.ToArray();
             }
+
+            _budOpenedAt = new long[level.Buds.Count];
+            {
+                var colour = new List<int>();
+                for (int c = 0; c < cells && level.Buds.Count > 0; c++)
+                {
+                    if (_prepared.Board[c] >= 0)
+                    {
+                        colour.Add(c);
+                    }
+                }
+
+                _colourCells = colour.ToArray();
+            }
             _revealedAt = new long[pods];
             _committedAt = new long[pods];
             _recalledAt = new long[pods];
@@ -393,7 +422,24 @@ namespace Bloomlings.Client.UI.Design
         public int ColumnCount => _columns.Length;
 
         /// <summary>Whether the board still moves: a walker on the way, or a clear's effects within <see cref="SettleUs"/>.</summary>
-        public bool Busy => _walkers.Count > 0 || _homing.Count > 0 || Now - LastEventAt < SettleUs;
+        public bool Busy => _walkers.Count > 0 || _homing.Count > 0 || Now - LastEventAt < SettleUs || BudOpening;
+
+        /// <summary>Whether a bud's opening plays now (it lasts past <see cref="SettleUs"/>).</summary>
+        public bool BudOpening
+        {
+            get
+            {
+                for (int i = 0; i < _budOpenedAt.Length; i++)
+                {
+                    if (BudOpenSince(i) >= 0f)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
 
         /// <summary>Starts over from <paramref name="timeline"/> (a new or restored attempt) at display time <paramref name="nowUs"/>.</summary>
         public void Reset(RoundTimeline timeline, long nowUs)
@@ -440,6 +486,12 @@ namespace Bloomlings.Client.UI.Design
             }
 
             _repairedAt = Level.Repair != null && rs.Broken ? NotYet : Before;
+            for (int i = 0; i < _budOpenedAt.Length; i++)
+            {
+                _budOpenedAt[i] = rs.BudClosed != null && rs.BudClosed[i] ? NotYet : Before;
+            }
+
+            _budDoneAt = long.MinValue;
             _repairSlot = Level.Repair != null && !rs.Broken ? RoundRules.Capacity - 1 : -1;
 
             Bridge = timeline.State.Bridge;
@@ -507,6 +559,7 @@ namespace Bloomlings.Client.UI.Design
                         _shown[e.Cell] = RoundLevel.Open;
                         _clearedAt[e.Cell] = at;
                         _burst[e.Cell] = e.Type == RoundEventType.BurstClear;
+                        _budDoneAt = long.MinValue;
 
                         // A veiled cell Bloom Burst took clears unseen: it puffs away as the "?" cube (BurstVeiled).
                         _burstVeiled[e.Cell] = _veiled[e.Cell];
@@ -537,6 +590,9 @@ namespace Bloomlings.Client.UI.Design
                     case RoundEventType.Repair:
                         _repairedAt = at;
                         _repairSlot = e.Slot;
+                        break;
+                    case RoundEventType.BudOpen:
+                        _budOpenedAt[e.Bud] = at;
                         break;
                     case RoundEventType.Return:
                         for (int w = 0; w < _walkers.Count; w++)
@@ -829,6 +885,130 @@ namespace Bloomlings.Client.UI.Design
             }
 
             return last;
+        }
+
+        // ---- Bloom's closed buds (17 §8 «Bloom Закрытый бутон», FR-072; the owner's look A of 2026-12-24) ----
+
+        /// <summary>The level's buds (<see cref="RoundLevel.Buds"/>).</summary>
+        public int BudCount => _budOpenedAt.Length;
+
+        /// <summary>Whether bud <paramref name="bud"/> is drawn closed now: its <c>budOpen</c> not seen, or still ahead of <see cref="Now"/>.</summary>
+        public bool BudClosed(int bud) => _budOpenedAt[bud] > Now;
+
+        /// <summary>When the bud opened (display µs), <see cref="Before"/> or <see cref="NotYet"/>.</summary>
+        public long BudOpenedAt(int bud) => _budOpenedAt[bud];
+
+        /// <summary>Seconds since the bud opened while its opening plays (<see cref="BudOpenUs"/>), else -1.</summary>
+        public float BudOpenSince(int bud)
+        {
+            long at = _budOpenedAt[bud];
+            if (at == Before || at > Now || Now - at >= BudOpenUs)
+            {
+                return -1f;
+            }
+
+            return (Now - at) / 1_000_000f;
+        }
+
+        /// <summary>Whether the bud is drawn now: closed, or opening.</summary>
+        public bool BudShown(int bud) => BudClosed(bud) || BudOpenSince(bud) >= 0f;
+
+        /// <summary>Whether <paramref name="cell"/> lies under a bud drawn closed now (its cube is hidden by the leaves, no target).</summary>
+        public bool UnderClosedBud(int cell)
+        {
+            for (int i = 0; i < _budOpenedAt.Length; i++)
+            {
+                if (_budOpenedAt[i] > Now && Contains(Level.Buds[i].Cells, cell))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// The work of any material shown done by <see cref="Now"/> (the rules' <c>RoundState.WorkDone</c> at the display clock):
+        /// the colour cells of the start board whose clear has been drawn.
+        /// </summary>
+        public int BudWorkDone
+        {
+            get
+            {
+                Count();
+                return _budDone;
+            }
+        }
+
+        /// <summary>
+        /// The count shown on bud <paramref name="bud"/>'s counter now (the rules' <see cref="RoundState.BudLeft"/> at the display
+        /// clock): its count less the cubes of any material cleared by <see cref="Now"/>, never under 0.
+        /// </summary>
+        public int BudLeft(int bud) => Math.Max(0, Level.Buds[bud].Count - BudWorkDone);
+
+        /// <summary>When a bud last counted a cube (display µs, at or before <see cref="Now"/>; <see cref="Before"/> for none since the start).</summary>
+        public long BudCountedAt
+        {
+            get
+            {
+                Count();
+                return _budCounted;
+            }
+        }
+
+        /// <summary>The colour cells of the level's start board (every bud counts their clears).</summary>
+        public IReadOnlyList<int> ColourCells => _colourCells;
+
+        private void Count()
+        {
+            if (_budDoneAt == Now)
+            {
+                return;
+            }
+
+            int done = 0;
+            long last = Before;
+            foreach (int c in _colourCells)
+            {
+                long at = _clearedAt[c];
+                if (at != -1 && at <= Now)
+                {
+                    done++;
+                    if (at > last)
+                    {
+                        last = at;
+                    }
+                }
+            }
+
+            _budDone = done;
+            _budCounted = last;
+            _budDoneAt = Now;
+        }
+
+        private static bool Contains(IReadOnlyList<int> sorted, int cell)
+        {
+            int lo = 0, hi = sorted.Count - 1;
+            while (lo <= hi)
+            {
+                int mid = (lo + hi) >> 1;
+                int v = sorted[mid];
+                if (v == cell)
+                {
+                    return true;
+                }
+
+                if (v < cell)
+                {
+                    lo = mid + 1;
+                }
+                else
+                {
+                    hi = mid - 1;
+                }
+            }
+
+            return false;
         }
 
         // ---- Latches and their keys (17 §8, FR-068; the owner's look of 2026-11-01) ----
@@ -1259,6 +1439,15 @@ namespace Bloomlings.Client.UI.Design
                 if ((_shutterOpenedAt[i] == NotYet) != (s.Shut != null && s.Shut[i]))
                 {
                     difference = Diagnostic("shutter {0}: closed {1}, the rules differ", i, _shutterOpenedAt[i] == NotYet);
+                    return false;
+                }
+            }
+
+            for (int i = 0; i < _budOpenedAt.Length; i++)
+            {
+                if ((_budOpenedAt[i] == NotYet) != (s.BudClosed != null && s.BudClosed[i]))
+                {
+                    difference = Diagnostic("bud {0}: closed {1}, the rules differ", i, _budOpenedAt[i] == NotYet);
                     return false;
                 }
             }

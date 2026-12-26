@@ -7,7 +7,7 @@ import fs from 'node:fs';import path from 'node:path';
 import {franchiseBlocked,LEVELS,CODES,readJSON,lid,arg,picture,measure,fitsStage,stageOf,budget,columnsFor,slotOf,SUPPORTED,FIXED_VOLUMES,motifsOf,boardOf,overlaid,recolorErrors} from './lib.mjs';
 import {engine} from './engine.mjs';
 import {run} from '../level-stats/trace.mjs';
-import {channelExits,channelCheck,shutterCheck,repairCheck,latchCheck,cellsHiddenAtStart,bridgeChoicesWin,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
+import {channelExits,channelCheck,shutterCheck,budCheck,repairCheck,latchCheck,cellsHiddenAtStart,bridgeChoicesWin,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
 import {INTRO,planOf,repeatWindow} from './lib.mjs';
 import {fitness} from './fitness.mjs';
 import {breatherRecipeOk,BREATHER_ZONE,repeatClash,REPEAT_GAP,REPEAT_PER_WAVE,medianWindows,median,greedyQuota} from './wave.mjs';
@@ -121,6 +121,19 @@ for(let n=from;n<=to;n++){const L=levels[n],bad=[],soft=[];
    else{const dz=LV.doses(L.recipe,L.cls,P,false,W);if(dz.shutters&&(sh.length<dz.shutters[0]||sh.length>Math.max(...dz.shutters)))bad.push(`створок ${sh.length} вне ${dz.shutters.join('–')} для ${L.cls} (§7)`);}
    bad.push(...LV.shutterCountErrors(d,slot.intro==='shutters'?'Normal':L.cls));
    const sc=await shutterCheck(d,L.solution.route);L._shutters=sc;bad.push(...sc.problems);soft.push(...sc.notes);}}
+ // Bloom's closed bud (17 §7, §8, §9, the owner, 2026-12-24): the recipe and the buds agree, an introduction has one at the
+ // lowest counter of Normal and its minimum area, the number, the counters and the area for class and role (three types:
+ // the lead's lower half; levels.mjs budCountErrors, budAreaErrors), with shutters the
+ // combined closed area at most 15 / 20 / 25 % N, and on the saved solution every bud opens before 80 % W (measure.mjs
+ // budCheck; no new front at the opening and the material it holds are notes)
+ {const bs=d.buds||[];if(types.includes('bud')!==(bs.length>0))bad.push('рецепт и бутоны не совпадают');
+  if(bs.length){const tp=types.filter(t=>t!=='bridge'),role=slot.intro==='bud'||tp.indexOf('bud')>0?'add':'lead';
+   if(slot.intro==='bud'){if(bs.length!==1)bad.push(`знакомство: бутонов ${bs.length}, нужен один (§9)`);}
+   else{const dz=LV.doses(L.recipe,L.cls,P,false,W);if(dz.bud&&(bs.length<dz.bud[0]||bs.length>Math.max(...dz.bud)))bad.push(`бутонов ${bs.length} вне ${dz.bud.join('–')} для ${L.cls} (§7)`);}
+   const bc=slot.intro==='bud'?'Normal':L.cls,bo={special:LV.budSpecial(types),half:slot.intro!=='bud'&&LV.budHalf(types)};
+   bad.push(...LV.budCountErrors(d,bc,role,bo),...LV.budAreaErrors(d,bc,slot.intro==='bud'?'lead':role,{...bo,intro:slot.intro==='bud'}));
+   const ca=LV.closedAreaError(d,bc,{special:bo.special});if(ca)bad.push(ca);
+   const bk=await budCheck(d,L.solution.route);L._buds=bk;bad.push(...bk.problems);soft.push(...bk.notes);}}
  // Twig's repair of the fifth place (17 §8, §9, the owner, 2026-12-13): the recipe and the repair agree, never beside a
  // fixed capacity, the count for class and role (an introduction Normal's lowest; levels.mjs repairCountErrors), and on the
  // saved solution the fifth place repaired by 60 % W (measure.mjs repairCheck; no use of the fifth place after it is a note)
@@ -159,7 +172,7 @@ for(let n=from;n<=to;n++){const L=levels[n],bad=[],soft=[];
  // (a miss is the generator's nearest layout: a note), only the mandatory checks (no forced, calm, holding pod, pressure)
  const br=!!L.breather;if(br){const pl=planOf(n);if(L.cls!=='Normal'||slot.intro||n<=3)bad.push('передышка не на обычной позиции Normal (§5)');
   if(!(W<=LV.BREATHER_N||(pl&&pl.breather)))bad.push(`передышка на картинке ${W} клеток без пометки плана (§5: до ~${LV.BREATHER_N})`);
-  if(types.length>1)bad.push(`передышка: механик ${types.length}, допустимо не больше одной (§5)`);else if(!breatherRecipeOk(L.recipe||'none'))bad.push(`передышка: механика ${L.recipe} не лёгкая (§5: скрытые поды, скрытые клетки или одна обычная связка)`);
+  if(types.length>1)bad.push(`передышка: механик ${types.length}, допустимо не больше одной (§5)`);else if(!breatherRecipeOk(L.recipe||'none'))bad.push(`передышка: механика ${L.recipe} не лёгкая (§5: скрытые поды, скрытые клетки, одна обычная связка или один бутон по плану)`);
   if(trapLinks(d).some(x=>x.trap))bad.push('передышка: связка-ловушка (§5)');if(groups.length>1)bad.push(`передышка: связок ${groups.length}, лёгкая механика — одна пара (§5)`);
   if(pl&&!breatherRecipeOk(L.recipe||'none',pl.recipe))soft.push(`передышка: рецепт ${L.recipe}, по плану ${pl.recipe} (§5)`);
   if(L.random.share<BREATHER_ZONE[0]||L.random.share>BREATHER_ZONE[1])soft.push(`передышка: случайный тест ${Math.round(L.random.share*100)} % вне 75–90 % — ближайшая раскладка (§5)`);}

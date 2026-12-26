@@ -1,7 +1,7 @@
 {
  "code": "P1212",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0294",
  "version": 1,
  "title": "Лисёнок-ниндзя",
  "theme": "heroes-2026-12-25",

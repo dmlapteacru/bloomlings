@@ -155,9 +155,11 @@ namespace Bloomlings.Client.UI.Tutorial
                 case RoundIntroPicture.Channel:
                 case RoundIntroPicture.Shutters:
                 case RoundIntroPicture.Repair:
+                case RoundIntroPicture.Bud:
                 {
                     // The water channel (the exits call, one is chosen, the water runs to it and a bubble rides it) or the wooden
-                    // shutters (the tag counts the green cubes, then the slats pop off), in a loop on a small board of their own
+                    // shutters (the tag counts the green cubes, then the slats pop off), Twig's repair, or Bloom's closed bud
+                    // (cubes of every colour go round it, then it opens as a lotus), in a loop on a small board of their own
                     // (17 §8, FR-069, FR-070; the owner's looks A and B of 2026-11-05; the playtest's IntroPicture).
                     holder.gameObject.AddComponent<MechanicIntroLoop>().Build(holder, area, picture);
                     break;
@@ -316,9 +318,9 @@ namespace Bloomlings.Client.UI.Tutorial
     }
 
     /// <summary>
-    /// The channel and shutters cards' loops (<see cref="RoundIntroChannel"/>, <see cref="RoundIntroShutters"/>; the playtest's
-    /// <c>IntroPicture</c>): a small board's surface and cubes with the kit's <c>ChannelView</c> or <c>ShutterView</c> over them,
-    /// played in the card's own unscaled time.
+    /// The channel, shutters, repair and bud cards' loops (<see cref="RoundIntroChannel"/>, <see cref="RoundIntroShutters"/>,
+    /// <see cref="RoundIntroRepair"/>, <see cref="RoundIntroBud"/>; the playtest's <c>IntroPicture</c>): a small board's surface and
+    /// cubes with the level's own <c>ChannelView</c>, <c>ShutterView</c>, <c>RepairView</c> or <c>BudView</c> over them, played in the card's own unscaled time.
     /// </summary>
     public sealed class MechanicIntroLoop : MonoBehaviour
     {
@@ -328,6 +330,10 @@ namespace Bloomlings.Client.UI.Tutorial
         private RoundIntroRepair? _repair;
         private global::Bloomlings.Client.Gameplay.Slots.RepairView? _repairView;
         private SlotPlateView? _repaired;
+        private RoundIntroBud? _bud;
+        private global::Bloomlings.Client.Gameplay.Board.BudView? _budView;
+        private PicturesAhead<Sprite>? _budPictures;
+        private readonly List<(Box From, float Since, Rgba Color)> _budSparks = new List<(Box, float, Rgba)>();
         private Box _area;
         private readonly List<Box> _sparks = new List<Box>();
         private global::Bloomlings.Client.Gameplay.Board.ChannelView? _channelView;
@@ -352,6 +358,11 @@ namespace Bloomlings.Client.UI.Tutorial
             {
                 _repair = RoundIntroRepair.In(area);
                 board = _repair.Board;
+            }
+            else if (picture == RoundIntroPicture.Bud)
+            {
+                _bud = RoundIntroBud.In(area);
+                board = _bud.Board;
             }
             else
             {
@@ -409,6 +420,15 @@ namespace Bloomlings.Client.UI.Tutorial
                 _repairView = global::Bloomlings.Client.Gameplay.Slots.RepairView.Create(holder);
             }
 
+            if (_bud != null)
+            {
+                // The bud over the cubes, its leaves, light and falling petals cut to the card's picture.
+                RectTransform clip = UiFactory.Stretch(UiFactory.CreateRect("BudClip", holder));
+                clip.gameObject.AddComponent<RectMask2D>();
+                _budPictures = ProceduralSprites.Ahead();
+                _budView = global::Bloomlings.Client.Gameplay.Board.BudView.Create(clip, _bud.Look, area, _budPictures, loops: true);
+            }
+
             if (_channel != null)
             {
                 _channelView = global::Bloomlings.Client.Gameplay.Board.ChannelView.Create(over, _channel.Look, board.Grid);
@@ -420,6 +440,12 @@ namespace Bloomlings.Client.UI.Tutorial
         }
 
         private void Update() => Tick();
+
+        private void OnDestroy()
+        {
+            _budPictures?.Dispose();
+            _budPictures = null;
+        }
 
         private void Tick()
         {
@@ -454,6 +480,39 @@ namespace Bloomlings.Client.UI.Tutorial
                 }
 
                 _shutterView.Show(RoundIntroShutters.Count - gone, RoundIntroShutters.SinceCount(seconds), RoundIntroShutters.Open(seconds), seconds, null, null);
+            }
+
+            if (_bud != null && _budView != null)
+            {
+                _budPictures?.Pump(1);
+                int gone = RoundIntroBud.Gone(seconds);
+                float open = RoundIntroBud.OpenSince(seconds);
+                for (int k = 0; k < _bud.Counted.Count; k++)
+                {
+                    if (_cubes.TryGetValue(_bud.Counted[k], out Image? cube))
+                    {
+                        cube.gameObject.SetActive(k >= gone);
+                    }
+                }
+
+                // The patch's cubes are ordinary once the bud opens; under its leaves there are none to see.
+                foreach (int cell in _bud.Look.Bud.Cells)
+                {
+                    if (_cubes.TryGetValue(cell, out Image? cube))
+                    {
+                        cube.gameObject.SetActive(open >= 0f);
+                    }
+                }
+
+                if (open < 0f)
+                {
+                    _bud.Sparks(seconds, _budSparks);
+                    _budView.ShowClosed(RoundIntroBud.Count - gone, RoundIntroBud.SinceCount(seconds), seconds, _budSparks);
+                }
+                else
+                {
+                    _budView.ShowOpening(open, seconds);
+                }
             }
 
             if (_repair != null && _repairView != null)

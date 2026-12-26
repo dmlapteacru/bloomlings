@@ -1,7 +1,7 @@
 {
  "code": "P1172",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0255",
  "version": 2,
  "title": "Каравай из сыра на колёсиках",
  "theme": "100 простых читаемых картинок — 2026-11-02",

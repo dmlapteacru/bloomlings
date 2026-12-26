@@ -1,0 +1,37 @@
+{
+ "picture": "P1205",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|bud+links+latch||tune|2026-12-24",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.17,
+    "attempts": 4,
+    "quick": 12,
+    "evaluated": 4,
+    "seconds": 141
+   },
+   "tried": 4,
+   "found": 1,
+   "reasons": {
+    "evaluate: спокойная игра: Super Hard выигрывается в 35 % (не больше 25 %, §5)": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 57 % (не больше 25 %, §5)": 1,
+    "evaluate: ниже 5 %": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|bud+links+latch|Super Hard": {
+   "t": 0.17,
+   "cols": 4,
+   "offset": -1.21,
+   "quick": 0.2,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P1205-Sbud+links+latch-g1224-a-3"
+ ]
+}

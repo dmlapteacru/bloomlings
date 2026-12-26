@@ -1,7 +1,7 @@
 {
  "code": "P1138",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0262",
  "version": 2,
  "title": "Богомол в молитвенной позе",
  "theme": "100 простых читаемых картинок — 2026-11-02",

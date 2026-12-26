@@ -21,12 +21,40 @@
     "акценты: под створками (строим без них)": 1,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|links||tune|after-hard|2026-12-24",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.78,
+    "attempts": 6,
+    "quick": 11,
+    "evaluated": 6,
+    "seconds": 51
+   },
+   "tried": 6,
+   "found": 1,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "evaluate: не тот класс по быстрой оценке": 5
+   }
   }
  ],
  "tune": {
   "Normal|shutters+links|regular": {
    "trap": true,
    "offset": -0.08
+  },
+  "Normal|links|after-hard": {
+   "trap": true,
+   "t": 0.78,
+   "cols": 4,
+   "offset": 0.17,
+   "quick": 0.9,
+   "at": "2026-12-25"
   }
- }
+ },
+ "placed": [
+  "P0294-Nlinks-g1224-5"
+ ]
 }

@@ -21,7 +21,7 @@ namespace Bloomlings.Playtest.Droid
     /// (<see cref="HeroBitmaps"/>), never all 576 at once. The gameplay lawn renders on a worker thread; until it is ready
     /// the lawn's flat gradient shows, then the view redraws.
     /// </summary>
-    public sealed class AndroidPainter : PainterBase, IPictureWarmer, ICachedIllustration, ITransientPictures, IRetainedDrawings
+    public sealed class AndroidPainter : PainterBase, IPictureWarmer, ICachedIllustration, ITransientPictures, IRetainedDrawings, IPictureReady
     {
         /// <summary>How many vertical gradients are kept before they are all made again.</summary>
         private const int GradientCacheLimit = 256;
@@ -1350,6 +1350,30 @@ namespace Bloomlings.Playtest.Droid
             _canvas.DrawBitmap(bitmap, Source(0, 0, w, h), R(box), Fill(Rgba.White));
         }
 
+        public bool PictureReady(string key, Box box)
+        {
+            if (box.Width <= 0f || box.Height <= 0f)
+            {
+                return false;
+            }
+
+            int w = PictureSize(box.Width);
+            int h = PictureSize(box.Height);
+            if (Pictures.TryGet(key, w, h, out Bitmap _))
+            {
+                return true;
+            }
+
+            // Made on a worker and waiting to be taken: taken into the cache now, as Picture would.
+            if (s_pictureWork.TryTake(UiRaster.CacheKey(key, w, h), out Bitmap ready))
+            {
+                Pictures.Add(key, w, h, ready, w * h * 4);
+                return true;
+            }
+
+            return false;
+        }
+
         public void Illustration(string key, Box bounds, Action draw)
         {
             if (_recording) { draw(); return; }
@@ -1472,17 +1496,20 @@ namespace Bloomlings.Playtest.Droid
         private static void QueuePicture(string key, int w, int h, Func<int, int, byte[]> render, bool urgent)
         {
             int bytes = checked(w * h * 4);
+
+            // A bud's opening is dozens of large frames shown once: on the disk they would push out what every launch needs.
+            PictureStore? store = key.StartsWith(BudLook.OpenKeys, StringComparison.Ordinal) ? null : s_store;
             s_pictureWork.Request(UiRaster.CacheKey(key, w, h), bytes, () =>
             {
                 // Disk reads, rasterization, premultiplication and upload all belong to the producer.
-                byte[] rgba = s_store != null && s_store.Has(key, w, h) ? new byte[bytes] : Array.Empty<byte>();
-                bool stored = rgba.Length == bytes && s_store!.TryRead(key, w, h, 4, rgba);
+                byte[] rgba = store != null && store.Has(key, w, h) ? new byte[bytes] : Array.Empty<byte>();
+                bool stored = rgba.Length == bytes && store!.TryRead(key, w, h, 4, rgba);
                 if (!stored)
                 {
                     rgba = render(w, h);
                     if (rgba.Length != bytes) throw new ArgumentException("Invalid picture size: " + key);
                     Premultiply(rgba);
-                    s_store?.Write(key, w, h, rgba, bytes);
+                    store?.Write(key, w, h, rgba, bytes);
                 }
                 return WarmBitmap(rgba, bytes, w, h);
             }, urgent);

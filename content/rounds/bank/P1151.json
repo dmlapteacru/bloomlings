@@ -1,0 +1,15 @@
+{
+ "picture": "P1151",
+ "candidates": [],
+ "rejected": [],
+ "searched": [],
+ "tune": {
+  "Super Hard|links+canal+shutters|Super Hard": {
+   "t": 0.01,
+   "cols": 3,
+   "offset": -3.28,
+   "quick": 0.075,
+   "at": "2026-12-25"
+  }
+ }
+}

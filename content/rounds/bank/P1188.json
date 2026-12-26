@@ -1,0 +1,38 @@
+{
+ "picture": "P1188",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+canal+cells||tune|2026-12-24",
+   "tune": {
+    "slot": "Hard",
+    "t": 0,
+    "attempts": 7,
+    "quick": 14,
+    "evaluated": 6,
+    "seconds": 184
+   },
+   "tried": 7,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1,
+    "evaluate: канал: родник открыт при 16 % W на сохранённом решении, нужно 20–30 % (§8 «Остров за водой»)": 2,
+    "evaluate: жадная стратегия выигрывает (§5)": 2,
+    "evaluate: канал: родник открыт при 10 % W на сохранённом решении, нужно 20–30 % (§8 «Остров за водой»)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+canal+cells|Hard": {
+   "t": 0,
+   "cols": 5,
+   "offset": -2.29,
+   "quick": 0.2,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P1188-Hlinks+canal+cells-g1224-a-6"
+ ]
+}

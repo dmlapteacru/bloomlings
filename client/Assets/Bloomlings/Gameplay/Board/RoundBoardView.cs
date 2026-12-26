@@ -31,7 +31,9 @@ namespace Bloomlings.Client.Gameplay.Board
     /// FR-042), leaves the surface bare, no imprint; a cube Bloom Burst took swells and fades; while Bloom Burst waits for its
     /// target the cubes it can take carry a pulsing ring and a tap on the grid picks the material;</description></item>
     /// <item><description>a hidden cell (17 §8 «Скрытые клетки», FR-066) is the neutral "?" cube (<see cref="RoundSprites.HiddenCube"/>)
-    /// until its cellReveal plays, then pops into its material's cube.</description></item>
+    /// until its cellReveal plays, then pops into its material's cube;</description></item>
+    /// <item><description>the cubes under Bloom's closed bud (17 §8 «Bloom Закрытый бутон», FR-072) are not drawn and take no
+    /// Bloom Burst: its leaves cover them (<see cref="BudView"/>) until its budOpen.</description></item>
     /// </list>
     /// Every cell is placed once relative to the grid, so a new screen size only moves the grid, its arches and planks. It
     /// reads the animator each frame (<see cref="Sync"/>) and changes only what changed. Presentation only.
@@ -79,6 +81,12 @@ namespace Bloomlings.Client.Gameplay.Board
         private RoundLevel? _level;
         private ChannelView? _channel;
         private readonly List<ShutterView> _shutters = new List<ShutterView>();
+
+        // Bloom's closed buds (17 §8, FR-072; the owner's look A of 2026-12-24), their pictures and the cubes flying to them.
+        private const int BudUploadsPerFrame = 2;
+        private readonly List<BudView> _buds = new List<BudView>();
+        private readonly List<(Box From, float Since, Rgba Color)> _budSparks = new List<(Box, float, Rgba)>();
+        private PicturesAhead<Sprite>? _budPictures;
 
         /// <summary>A buildable bridge site was tapped (its choice index).</summary>
         public event Action<int>? BridgeTapped;
@@ -153,6 +161,9 @@ namespace Bloomlings.Client.Gameplay.Board
             _level = level;
             _channel = null;
             _shutters.Clear();
+            _buds.Clear();
+            _budPictures?.Dispose();
+            _budPictures = null;
             List<ShutterLook> lids = ShutterLook.For(layout, level, ShutterLook.TagMin(UiKit.ScreenBox().Width));
             _ground = new Image?[cells];
             _cube = new Image?[cells];
@@ -280,6 +291,23 @@ namespace Bloomlings.Client.Gameplay.Board
                 _sites.Add((plank, glow, touch, site));
             }
 
+            // Bloom's closed buds over the cubes and the crossings, under the arches (FR-072): the closed ones' pictures are made
+            // here, as the level loads.
+            foreach (BudLook look in BudLook.For(layout, level))
+            {
+                _budPictures ??= ProceduralSprites.Ahead();
+                _buds.Add(BudView.Create(_decor, look, layout.Grid, _budPictures));
+
+                // The cubes under it too: a material found nowhere else would first be made as it opens.
+                int sideWide = UiRaster.Quantize(Mathf.Max(2f, layout.SideBox(look.Bud.Cells[0]).Width));
+                foreach (int material in look.Materials)
+                {
+                    RoundSprites.BoardCube(material, _pixels, CubePixelsTall(), CubeLook);
+                    RoundSprites.SideFace(material, true, layout.SideTopShare, sideWide, CubePixelsTall());
+                    RoundSprites.SideFace(material, false, layout.SideTopShare, sideWide, CubePixelsTall());
+                }
+            }
+
             foreach (RoundGate gate in layout.Gates)
             {
                 Image arch = UiFactory.CreateImage("EntryArch", _decor, null, Color.white);
@@ -323,6 +351,12 @@ namespace Bloomlings.Client.Gameplay.Board
                 foreach (ShutterView view in _shutters)
                 {
                     view.Relayout(lids[view.Look.Index], layout.Grid);
+                }
+
+                List<BudLook> buds = BudLook.For(layout, _level);
+                foreach (BudView view in _buds)
+                {
+                    view.Relayout(buds[view.Look.Index], layout.Grid);
                 }
             }
 
@@ -382,7 +416,9 @@ namespace Bloomlings.Client.Gameplay.Board
                 bool puff = m < 0 && a.Burst(cell) && a.ClearedAt(cell) >= 0 && since >= 0 && since < RoundAnimator.BurstUs;
                 // A hidden cell (17 §8 «Скрытые клетки», FR-066) is the neutral "?" cube until its cellReveal plays.
                 bool veiled = puff ? a.BurstVeiled(cell) : m >= 0 && a.Veiled(cell);
-                sbyte shown = (sbyte)(veiled && (puff || !held) ? VeiledCube : puff ? original : m >= 0 && !held ? m : -1);
+                // Under a closed bud's leaves there is no cube to see (17 §8, FR-072): its cells are no targets yet.
+                bool covered = !puff && _buds.Count > 0 && a.UnderClosedBud(cell);
+                sbyte shown = (sbyte)(covered ? -1 : veiled && (puff || !held) ? VeiledCube : puff ? original : m >= 0 && !held ? m : -1);
                 if (shown != _shownCube[cell])
                 {
                     _shownCube[cell] = shown;
@@ -438,7 +474,7 @@ namespace Bloomlings.Client.Gameplay.Board
                 }
             }
 
-            SyncSides();
+            SyncSides(a);
             SyncKeys(a, layout);
             SyncMechanics(core, layout);
             SyncBridges(core, buildable, uiNow);
@@ -506,6 +542,49 @@ namespace Bloomlings.Client.Gameplay.Board
                 float sinceCount = counted == RoundAnimator.Before ? -1f : (a.Now - counted) / 1_000_000f;
                 view.Show(a.ShutterLeft(i), sinceCount, ShutterLook.OpenShare(a.ShutterOpenSince(i)), seconds, a, layout);
             }
+
+            SyncBuds(core, layout);
+        }
+
+        /// <summary>
+        /// Bloom's closed buds (FR-072): each closed one with the work of any material still to do and the counted cubes flying to
+        /// it, or its opening for <see cref="RoundAnimator.BudOpenUs"/> of the display clock from its budOpen, then gone. A few
+        /// of the openings' made frames are uploaded a frame.
+        /// </summary>
+        private void SyncBuds(RoundLevelCore core, RoundBoardLayout layout)
+        {
+            if (_buds.Count == 0)
+            {
+                return;
+            }
+
+            RoundAnimator a = core.Animator;
+            _budPictures?.Pump(BudUploadsPerFrame);
+            BudLook.Sparks(a, layout, _budSparks);
+            float sinceCount = BudLook.SinceCount(a);
+            foreach (BudView view in _buds)
+            {
+                int i = view.Look.Index;
+                float seconds = BudLook.IdleSeconds(core.ShowSeconds, i);
+                if (a.BudClosed(i))
+                {
+                    view.ShowClosed(a.BudLeft(i), sinceCount, seconds, _budSparks);
+                }
+                else if (a.BudOpenSince(i) >= 0f)
+                {
+                    view.ShowOpening(a.BudOpenSince(i), seconds);
+                }
+                else
+                {
+                    view.Hide();
+                }
+            }
+        }
+
+        private void OnDestroy()
+        {
+            _budPictures?.Dispose();
+            _budPictures = null;
         }
 
         /// <summary>A latch's key's own clock in seconds (its bob and turn), a little apart from the others' (the playtest's <c>RoundPainter.KeySeconds</c>).</summary>
@@ -561,7 +640,7 @@ namespace Bloomlings.Client.Gameplay.Board
         }
 
         /// <summary>Each shown cube's side face where the neighbour it faces shows no cube (an edge, a hole, a cube eaten now).</summary>
-        private void SyncSides()
+        private void SyncSides(RoundAnimator a)
         {
             RoundBoardLayout layout = _layout!;
             for (int cell = 0; cell < _side.Length; cell++)
@@ -573,7 +652,7 @@ namespace Bloomlings.Client.Gameplay.Board
                 }
 
                 int beside = layout.SideNeighbour(cell);
-                bool covered = beside >= 0 && _cube[beside] != null && _shownCube[beside] >= 0;
+                bool covered = beside >= 0 && _cube[beside] != null && (_shownCube[beside] >= 0 || (_buds.Count > 0 && a.UnderClosedBud(beside)));
                 sbyte shown = _shownCube[cell];
                 bool on = shown >= 0 && !covered && !_puffs.Contains(cell);
                 if (on && (side.sprite == null || _sideShown[cell] != shown))
@@ -656,7 +735,7 @@ namespace Bloomlings.Client.Gameplay.Board
                 }
 
                 int m = a.MaterialAt(cell);
-                bool target = m >= 0 && !a.Veiled(cell) && core.CanBurst(m);
+                bool target = m >= 0 && !a.Veiled(cell) && !a.UnderClosedBud(cell) && core.CanBurst(m);
                 Image? ring = _rings[cell];
                 if (!target)
                 {

@@ -1,7 +1,7 @@
 {
  "code": "P1197",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0289",
  "version": 1,
  "title": "Пугало с вороной",
  "theme": "heroes-2026-12-25",

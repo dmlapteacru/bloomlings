@@ -22,6 +22,8 @@
 //   shutters in increasing order. A channel command is {type:'channel', exit, atUs};
 // - repair (17 §8, 2026-12-13): a repair line the time of the clear that reached its count, right after that clear's
 //   shutterOpen lines and before its cellReveal lines;
+// - closed bud (17 §8, 2026-12-24): a budOpen line the time of the clear that reached its count, right after that clear's
+//   shutterOpen lines and before its repair and cellReveal lines; several buds in increasing order;
 // - depart `route=` is the route's cell count (entry … target, both included), the pilot's routeLength;
 // - a step line's time is the step's own time; complete carries the release time;
 // - `steps` in the signature are `atUs:type:idOrPod`, check steps included, in the timeline's step order;
@@ -49,7 +51,9 @@ export function engineLevel(def){return {id:def.number,w:def.board.w,h:def.board
  pods:def.pods.map(p=>({color:p.code,count:p.count,...(p.mystery?{mystery:p.mystery}:{}),...(p.group?{group:p.group}:{})})),tray:def.tray,...(def.board.hero?{hero:def.board.hero}:{}),...(def.board.hiddenCells?{hiddenCells:def.board.hiddenCells}:{}),...(def.latches?{latches:def.latches.map(l=>({column:l.column,depth:l.depth,key:l.key}))}:{}),
  // water channel and shutters (17 §8, 2026-11-05): board.channel, board.shutters of round-level.v1
  ...(def.board.channel?{channel:{spring:def.board.channel.spring,exits:def.board.channel.exits.map(e=>({cell:e.cell,route:e.route.slice(),rideUs:e.rideUs}))}}:{}),
- ...(def.board.shutters?{shutters:def.board.shutters.map(s=>({cells:s.cells.slice(),material:s.code,count:s.count}))}:{})};}
+ ...(def.board.shutters?{shutters:def.board.shutters.map(s=>({cells:s.cells.slice(),material:s.code,count:s.count}))}:{}),
+ // Bloom's closed buds (17 §8, 2026-12-24): board.buds of round-level.v1
+ ...(def.board.buds?{buds:def.board.buds.map(b=>({cells:b.cells.slice(),count:b.count}))}:{})};}
 // a command of a fixture or a route ({type:'tap',pod} | {type:'bridge',choice} | {type:'channel',exit}) as the engine's action
 export const actionOf=a=>a.type==='bridge'?{type:'bridge',choice:a.choice}:a.type==='channel'?{type:'channel',exit:a.exit}:{type:'tap',pod:a.pod};
 
@@ -71,6 +75,8 @@ export function lineOf(e,nowUs){
   case 'channelReady':return `${e.at!=null?us(e.at):nowUs} channelReady`;
   // wooden shutters (17 §8, 2026-11-05): a shutter opened at the time of the clear that reached its count
   case 'shutterOpen':return `${e.at!=null?us(e.at):nowUs} shutterOpen shutter=${e.shutter}`;
+  // Bloom's closed bud (17 §8, 2026-12-24): a bud opened at the time of the clear that reached its count
+  case 'budOpen':return `${e.at!=null?us(e.at):nowUs} budOpen bud=${e.bud}`;
   // Twig's repair of the fifth place (17 §8, 2026-12-13): the fifth place added at the time of the clear that reached its count
   case 'repair':return `${e.at!=null?us(e.at):nowUs} repair slot=${e.slot}`;
   case 'depart':{const [id,pod,cell,,start,arrive,clear,done,routeLength]=e.plan;return `${us(start)} depart id=${id} pod=${pod} cell=${cell} arrive=${us(arrive)} clear=${us(clear)} done=${us(done)} route=${routeLength}`;}

@@ -1,0 +1,40 @@
+{
+ "format": "round-picture.v1",
+ "id": "P0083",
+ "version": 1,
+ "title": "Футбольный мяч",
+ "family": "Спорт и активные игры",
+ "subject": "классический чёрно-белый футбольный мяч с пятиугольниками",
+ "source": "оригинальный",
+ "w": 21,
+ "h": 21,
+ "rows": [
+  "........DDDDD........",
+  ".....DDDDDDDDDDD.....",
+  "....DCCCDDDDDCCCD....",
+  "...DCCCCCDDDCCCCCD...",
+  "..DCCCCCCCDCCCCCCCD..",
+  ".DCCCCCCCCCCCCCCCCCD.",
+  ".DDCCCCCCCCCCCCCCCDD.",
+  ".DDDCCCCCDDDCCCCCDDD.",
+  "DDDDDCCCDDDDDCCCDDDDD",
+  "DDDDCCCDDDDDDDCCCDDDD",
+  "DDDCCCCDDDDDDDCCCCDDD",
+  "DCCCCCCCDDDDDCCCCSSSD",
+  "DCCCCCCCCDDDCCCCSSSSD",
+  ".DCCCCCCCCCCCCCSSSSD.",
+  ".DCCCDCCCCCCCCCDSSSD.",
+  ".DCCDDCCCCCCCCSDDSSD.",
+  "..DDDDDCCCCCCCDDDDD..",
+  "...DDDDCCCCCCSDDDD...",
+  "....DCCCCCCCCSSSD....",
+  ".....DDDCCCCSDDD.....",
+  "........DDDDD........"
+ ],
+ "approval": {
+  "status": "approved",
+  "by": "owner",
+  "decidedAt": "2026-10-26"
+ },
+ "rights": "own"
+}

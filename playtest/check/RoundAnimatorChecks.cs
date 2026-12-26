@@ -134,6 +134,160 @@ namespace Bloomlings.Playtest.Check
             return failures;
         }
 
+        /// <summary>
+        /// Bloom's closed bud (17 §8, spec 006 FR-072) on a dev level until a wave with buds is published: a picture whose middle
+        /// lies under a bud counting 20 cubes of any material, solved by the patient search and played frame by frame at ×1, ×2
+        /// and with uneven frames as the level screen plays it. The counter shows the rules' count while closed, the bud opens at
+        /// its event and its opening plays to its end before the board settles, every run wins on the rules' state, and an
+        /// attempt restored in the middle of the opening draws the bud open at once.
+        /// </summary>
+        public static IEnumerable<string> Buds(out string summary)
+        {
+            var failures = new List<string>();
+            string[] rowsTop =
+            {
+                "#############",
+                "#...........#",
+                "#.AAAAAAAAA.#",
+                "#.AGGGGGGGA.#",
+                "#.AGGGGGGGA.#",
+                "#.AGGGGGGGA.#",
+                "#.AAAAAAAAA.#",
+                "#.BBBBBBBBB.#",
+                "#.CCCCCCCCC.#",
+                "#...........#",
+                "######.######",
+            };
+            int w = rowsTop[0].Length, h = rowsTop.Length;
+            var cells = new List<int>();
+            for (int y = 3; y <= 5; y++)
+            {
+                for (int x = 3; x <= 9; x++)
+                {
+                    cells.Add(((h - 1 - y) * w) + x);
+                }
+            }
+
+            cells.Sort();
+            var level = new RoundLevel(251, w, h, rowsTop.Reverse().ToArray(), new[] { new RoundPod('C', 9), new RoundPod('A', 24), new RoundPod('B', 9), new RoundPod('G', 21) },
+                new IReadOnlyList<int>[] { new[] { 0, 1 }, new[] { 2 }, new[] { 3 } }, new[] { 6 }, buds: new[] { new RoundBud(cells, 20) });
+            RoundSolveResult solved = new RoundSolver().Route(level);
+            if (solved.Win != true || solved.Route == null)
+            {
+                failures.Add("the bud's dev level has no winning route");
+                summary = "no route";
+                return failures;
+            }
+
+            var reference = new RoundTimeline(level);
+            foreach (RoundAction action in solved.Route)
+            {
+                reference.Commit(action);
+                reference.AdvanceUntilIdle();
+            }
+
+            string signature = RoundEvents.Signature(reference);
+            int restored = 0;
+            foreach ((string label, Func<int, double> frame, int speed) in new (string, Func<int, double>, int)[]
+            {
+                ("x1 at 60 fps", _ => 1.0 / 60.0, 1),
+                ("x2 at 60 fps", _ => 1.0 / 60.0, 2),
+                ("x2 at uneven frames", k => (k % 7 == 0 ? 0.1 : 0.004 + ((k * 37 % 23) / 1000.0)), 2),
+            })
+            {
+                var play = new RoundPlay(level);
+                RoundAnimator a = play.Animator;
+                int k = 0;
+                long opened = -1;
+                string? failure = null;
+                void Frame()
+                {
+                    foreach (RoundEvent e in play.Advance(frame(k++), speed))
+                    {
+                        if (e.Type == RoundEventType.BudOpen && opened < 0)
+                        {
+                            opened = a.Now;
+                        }
+                    }
+
+                    RoundState st = play.Timeline.State;
+                    if (failure == null && st.BudClosed![0] && a.BudLeft(0) < st.BudLeft(0))
+                    {
+                        failure = "the counter shows " + a.BudLeft(0) + ", fewer than the rules' " + st.BudLeft(0);
+                    }
+
+                    if (failure == null && opened >= 0 && a.Now - opened < RoundAnimator.BudOpenUs && !(a.Busy && a.BudShown(0)))
+                    {
+                        failure = "the opening stopped before its end";
+                    }
+
+                    // An attempt restored half way through the opening: the rules hold it open, so it is drawn open.
+                    if (failure == null && opened >= 0 && a.Now - opened > RoundAnimator.BudOpenUs / 2 && a.Now - opened < RoundAnimator.BudOpenUs && restored < 3 && k % 5 == 0)
+                    {
+                        var copy = new RoundAnimator(level);
+                        copy.Reset(play.Timeline, a.Now);
+                        restored++;
+                        if (copy.BudShown(0) || !copy.ShowsRulesState(play.Timeline, out string _))
+                        {
+                            failure = "a restore during the opening does not draw the bud open";
+                        }
+                    }
+                }
+
+                foreach (RoundAction action in solved.Route)
+                {
+                    while (play.Timeline.Pending && k < 2_000_000)
+                    {
+                        Frame();
+                    }
+
+                    if (!play.Commit(action).Accepted)
+                    {
+                        failure ??= action + " refused";
+                        break;
+                    }
+
+                    if (!a.ShowsRulesState(play.Timeline, out string after))
+                    {
+                        failure ??= "after " + action + ": " + after;
+                    }
+                }
+
+                while ((play.Timeline.Pending || a.Busy) && k < 2_000_000)
+                {
+                    Frame();
+                }
+
+                if (failure == null && play.Status != RoundStatus.Won)
+                {
+                    failure = "ended " + play.Status;
+                }
+
+                if (failure == null && opened < 0)
+                {
+                    failure = "the bud never opened";
+                }
+
+                if (failure == null && RoundEvents.Signature(play.Timeline) != signature)
+                {
+                    failure = "the final state differs from the patient replay";
+                }
+
+                if (failure == null && (!a.ShowsRulesState(play.Timeline, out string difference) || a.BudShown(0) || !play.Settled))
+                {
+                    failure = "the animator does not show the rules' state at the end";
+                }
+
+                if (failure != null)
+                {
+                    failures.Add("bud dev level " + label + ": " + failure);
+                }
+            }
+
+            summary = $"the bud's dev level ({solved.Route.Count} taps) played at x1, x2 and uneven frames, {restored} restores during the opening";
+            return failures;
+        }
+
         /// <summary>The reference: the saved solution's patient replay, its final signature.</summary>
         private static string Reference(RoundLevel level, RoundProof proof)
         {

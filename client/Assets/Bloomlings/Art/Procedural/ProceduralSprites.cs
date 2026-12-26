@@ -193,11 +193,21 @@ namespace Bloomlings.Client.Art
                 throw new ArgumentException("Picture " + cacheKey + " rendered " + rgba.Length + " bytes, expected " + (width * height * 4) + ".");
             }
 
-            // The flipped, bled rows go up as they are (RGBA32), and the texture keeps no readable copy.
-            byte[] rows = PicturePixels.ForTexture(rgba, width, height);
+            Sprite sprite = Load(cacheKey, width, height, PicturePixels.ForTexture(rgba, width, height), border);
+            Pictures[cacheKey] = sprite;
+            return sprite;
+        }
+
+        /// <summary>
+        /// A picture's flipped, bled rows (<see cref="PicturePixels.ForTexture"/>) as a new sprite of <see cref="Picture"/>'s
+        /// kind, kept in no cache: its caller releases it (<see cref="Unload"/>). The rows go up as they are (RGBA32) and the
+        /// texture keeps no readable copy.
+        /// </summary>
+        public static Sprite Load(string name, int width, int height, byte[] rows, Vector4 border = default)
+        {
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
             {
-                name = cacheKey,
+                name = name,
                 filterMode = FilterMode.Bilinear,
                 wrapMode = TextureWrapMode.Clamp,
                 hideFlags = HideFlags.DontSave,
@@ -205,11 +215,23 @@ namespace Bloomlings.Client.Art
             texture.SetPixelData(rows, 0);
             texture.Apply(false, true);
             Sprite sprite = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, border);
-            sprite.name = cacheKey;
+            sprite.name = name;
             sprite.hideFlags = HideFlags.DontSave;
-            Pictures[cacheKey] = sprite;
             return sprite;
         }
+
+        /// <summary>Destroys a sprite of <see cref="Load"/> with its texture; no image may show it any more.</summary>
+        public static void Unload(Sprite sprite)
+        {
+            if (sprite != null)
+            {
+                UnityEngine.Object.Destroy(sprite.texture);
+                UnityEngine.Object.Destroy(sprite);
+            }
+        }
+
+        /// <summary>Pictures made ahead on worker threads and uploaded here (<see cref="PicturesAhead{T}"/>), apart from the session's cache: dispose it with its view.</summary>
+        public static PicturesAhead<Sprite> Ahead() => new PicturesAhead<Sprite>((name, w, h, rows) => Load(name, w, h, rows), Unload, PicturesAhead<Sprite>.PhoneWorkers);
 
         /// <summary>
         /// A <c>PictureFit</c>'s picture: runs <paramref name="source"/> at <paramref name="width"/> ×
@@ -294,11 +316,7 @@ namespace Bloomlings.Client.Art
             {
                 Sprite sprite = Pictures[key];
                 Pictures.Remove(key);
-                if (sprite != null)
-                {
-                    UnityEngine.Object.Destroy(sprite.texture);
-                    UnityEngine.Object.Destroy(sprite);
-                }
+                Unload(sprite);
             }
 
             return unused.Count;

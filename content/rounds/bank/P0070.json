@@ -22,6 +22,32 @@
    "reasons": {
     "не тот класс по быстрой оценке": 64
    }
+  },
+  {
+   "combo": "Normal|links+cells||tune|2026-12-24",
+   "tune": {
+    "slot": "regular",
+    "t": 0.46,
+    "attempts": 1,
+    "quick": 6,
+    "evaluated": 1,
+    "seconds": 7
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
+ ],
+ "tune": {
+  "Normal|links+cells|regular": {
+   "t": 0.46,
+   "cols": 4,
+   "offset": 0.39,
+   "quick": 0.625,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P0070-Nlinks+cells-g1224-0"
  ]
 }

@@ -146,7 +146,7 @@ namespace Bloomlings.Playtest.Preview
         /// The APK's painter in short: a picture is asked for by drawing it or asking its size (a hero's frame not by
         /// <c>HasSprite</c>, which only says that it exists), comes some draws later, and holds the frame unless it was asked for in passing or while warming.
         /// </summary>
-        public class PhonePictures : DispatchProxy, ITransientPictures, IPictureWarmer
+        public class PhonePictures : DispatchProxy, ITransientPictures, IPictureWarmer, IPictureReady
         {
             public const int SpriteDraws = 2, PictureDraws = 5;
 
@@ -161,20 +161,25 @@ namespace Bloomlings.Playtest.Preview
             /// <summary>False: everything comes at once (the level's own play); true: what is new comes late.</summary>
             public bool Late;
 
+            /// <summary>What comes late whatever <see cref="Late"/> says: keys starting with this (null: none).</summary>
+            public string? LateAlways;
+
             /// <summary>Whether the workers make something else all the time.</summary>
             public bool Busy;
 
             private readonly Dictionary<string, int> _due = new Dictionary<string, int>(StringComparer.Ordinal);
             private int _draw;
             private bool _passing;
+            private bool _warming;
+
+            /// <summary>The pictures (their keys) shown this draw, without those only warmed.</summary>
+            public HashSet<string> Shown { get; } = new HashSet<string>(StringComparer.Ordinal);
 
             /// <summary>What held the draw.</summary>
             public HashSet<string> Held { get; } = new HashSet<string>(StringComparer.Ordinal);
 
             /// <summary>What the draw showed the page without: drawn in passing (not only asked for) before it was there.</summary>
             public HashSet<string> Missed { get; } = new HashSet<string>(StringComparer.Ordinal);
-
-            private bool _warming;
 
             /// <summary>The hero's frame drawn last.</summary>
             public string? Hero { get; private set; }
@@ -186,11 +191,15 @@ namespace Bloomlings.Playtest.Preview
 
             public float WarmProgress => Busy || _due.Values.Any(due => due > _draw) ? 0.5f : 1f;
 
+            /// <summary>Whether the picture has come (<see cref="IPictureReady"/>), without asking for it.</summary>
+            public bool PictureReady(string key, Box box) => _due.TryGetValue("picture/" + key, out int due) && due <= _draw;
+
             public void Begin()
             {
                 _draw++;
                 Held.Clear();
                 Missed.Clear();
+                Shown.Clear();
             }
 
             public void Warm(Action draw)
@@ -241,8 +250,9 @@ namespace Bloomlings.Playtest.Preview
                     {
                         if (!_due.TryGetValue(key, out int due))
                         {
-                            due = _draw + (!Late ? 0 : sprite ? SpritesLate : PicturesLate);
-                            Waited += Late ? 1 : 0;
+                            bool late = Late || (LateAlways != null && asked.StartsWith(LateAlways, StringComparison.Ordinal));
+                            due = _draw + (!late ? 0 : sprite ? SpritesLate : PicturesLate);
+                            Waited += late ? 1 : 0;
                             _due.Add(key, due);
                         }
 
@@ -258,6 +268,11 @@ namespace Bloomlings.Playtest.Preview
                             }
 
                             return exists ? true : null;
+                        }
+
+                        if (!sprite && !_warming)
+                        {
+                            Shown.Add(asked);
                         }
 
                         if (name is nameof(IPainter.Sprite) or nameof(IPainter.SpritePart) && !_passing && PainterBase.IsHeroFrame(asked))

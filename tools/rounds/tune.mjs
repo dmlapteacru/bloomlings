@@ -127,7 +127,7 @@ export function addInfo(level,recipe,cls,{intro=false,pos=null,r=rnd(1)}={}){con
   if(intro){const k=opts.findIndex(([,row])=>row===1);if(k<0)return {error:'нет подходящего места во втором ряду для скрытого'};opts=[opts[k],...opts.filter((_,i)=>i!==k)];}
   if(opts.length<want)return {error:'не хватило подов для скрытых'};opts.slice(0,want).forEach(([p])=>pods[p].mystery='depth');}
  if(types.includes('cells')){const [a,b]=dz.cells,lead0=types.filter(m=>m!=='bridge')[0]==='cells',want=pos===null||intro||!lead0?a+Math.floor(r()*(b-a+1)):a+Math.round(pos*(b-a));
-  const avoid=new Set([...(level.recolor||[]).map(([x,y])=>(level.h-1-(y+2))*level.w+x+2),...LV.shutterCells(level)]);
+  const avoid=new Set([...(level.recolor||[]).map(([x,y])=>(level.h-1-(y+2))*level.w+x+2),...LV.shutterCells(level),...LV.budCells(level)]);
   hiddenCells=LV.pickHiddenCells(level,want,r,{intro,avoid});if(!hiddenCells)return {error:'не хватило глубоких клеток для скрытых клеток'};}
  return {level:{...level,pods,...(hiddenCells?{hiddenCells}:{})}};}
 
@@ -176,6 +176,17 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   const avoid=board.channel?[...new Set([board.channel.spring,...board.channel.exits.flatMap(e=>[e.cell,...e.route])])]:[];
   const sh=LV.placeShutters(board,{n,cls,role,intro,r:sr,avoid});if(!sh)return fail(`створки: нет прямоугольника ${n>1?'для '+n+' створок ':''}с материалом счётчика (17 §8)`);
   board=LV.withObjects(board,{shutters:LV.shuttersOf(sh)});}
+ // Bloom's closed buds (17 §7, §8, §9, the owner, 2026-12-24): after the shutters, as they are (an introduction one at
+ // Normal's minimum, the lead its dose, an additional one 1 at the class's lower bound), never over the channel's cells
+ // and routes nor a shutter, with shutters the combined closed area at most 15 / 20 / 25 % N (levels.mjs placeBuds)
+ if(types.includes('bud')){const roles=types.filter(t=>t!=='bridge'),role=roles.indexOf('bud')>0?'add':'lead',dz0=LV.doses(recipe,cls,base.pods?base.pods.length:24,intro,m.N);
+  const br=rnd(seed*37+11),n=dz0.bud?dz0.bud[0]+Math.floor(br()*(dz0.bud[1]-dz0.bud[0]+1)):1;
+  const avoid=board.channel?[...new Set([board.channel.spring,...board.channel.exits.flatMap(e=>[e.cell,...e.route])])]:[];
+  // (the drawn number first, then the others of the dose: one Hard bud of 5 % N has no shape on a board over 1280 cells)
+  const ns=[n];if(dz0.bud)for(let k=dz0.bud[0];k<=dz0.bud[1];k++)if(k!==n)ns.push(k);let bd=null;
+  for(const k of ns){bd=LV.placeBuds(board,{n:k,cls,role,intro,r:br,avoid,special:LV.budSpecial(types),half:LV.budHalf(types)});if(bd)break;}
+  if(!bd)return fail(`бутон: нет прямоугольника ${ns.length>1||n>1?'для '+ns.join(' или ')+' бутонов ':''}со счётчиком и площадью дозы (17 §8)`);
+  board=LV.withObjects(board,{buds:LV.budsOf(bd)});}
  // a breather whose share stays above its zone with hidden information alone (or none) takes one plain link pair instead
  // (17 §5 «Передышка», the owner, 2026-11-02: hidden pods and cells do not move the bot test); the picture remembers it
  const toPair=()=>{recipe='links';types=['links'];mem.pair=true;};
@@ -197,12 +208,19 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   let av=breather?null:LV.accentVariant(pic,overlay,m,null,cls,intro,k,accentMode,cseed,no,maxColours);
   // (an accent never under a shutter: it must be seen to read as the reason its pod waits; the board keeps the job's objects)
   // (over a shutter's counted material its counter is fitted again to that material's work, 17 §8: levels.mjs refitShutters)
-  let shut=board.shutters;
+  let shut=board.shutters,buds=board.buds;
+  // (the lead bud's counter at this attempt's dose place of its range, 17 §7; its rectangle stays the job's: levels.mjs refitBuds)
+  if(buds&&pos!=null&&!intro&&types.filter(t=>t!=='bridge').indexOf('bud')===0){const at=LV.refitBuds(board,buds,cls,{special:LV.budSpecial(types),half:LV.budHalf(types),pos});if(at)buds=at;}
+  const budsAt=buds,jobBoard=buds===board.buds?board:LV.withObjects(board,{buds});
   if(av&&shut){const under=new Set(LV.shutterCells(board));
    if(av.recolor.some(([x,y])=>under.has((board.h-1-(y+2))*board.w+x+2))){no('акценты: под створками (строим без них)');av=null;}
-   else{shut=LV.refitShutters(av.board,shut,intro?'Normal':cls);if(!shut){no('акценты: счётчик створок не подогнать (строим без них)');av=null;shut=board.shutters;}}}
-  if(av)av={...av,board:LV.withObjects(av.board,{channel:board.channel,shutters:shut})};
-  const cm=av?av.m:m,cboard=av?av.board:board,cpods=av?av.pods:base.pods;
+   else{shut=LV.refitShutters(av.board,shut,intro?'Normal':cls,{also:LV.budCells(board)});if(!shut){no('акценты: счётчик створок не подогнать (строим без них)');av=null;shut=board.shutters;}}}
+  // (an accent never under a bud either; a bud's counter, of all the work, is fitted again on the accent's board: levels.mjs refitBuds)
+  if(av&&buds){const under=new Set(LV.budCells(board));
+   if(av.recolor.some(([x,y])=>under.has((board.h-1-(y+2))*board.w+x+2))){no('акценты: под бутоном (строим без них)');av=null;shut=board.shutters;}
+   else{buds=LV.refitBuds(LV.withObjects(av.board,{shutters:shut}),buds,intro?'Normal':cls,{special:LV.budSpecial(types),half:LV.budHalf(types)});if(!buds){no('акценты: счётчик бутона не подогнать (строим без них)');av=null;shut=board.shutters;buds=budsAt;}}}
+  if(av)av={...av,board:LV.withObjects(av.board,{channel:board.channel,shutters:shut,buds})};
+  const cm=av?av.m:m,cboard=av?av.board:jobBoard,cpods=av?av.pods:base.pods;
   // the links dose (the lead its dose place, an additional one its minimum, a breather the lead's minimum)
   const dz=LV.doses(recipe,cls,cpods.length,intro,cm.N,{breather});if(dz.error){no(dz.error);break;}
   let linkWant=types.includes('links')?(breather||pos===null?dz.links[0]:dz.links[0]+2*Math.round(pos*(dz.links[1]-dz.links[0])/2)):0,posUsed=pos;
@@ -233,7 +251,7 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   // trap links at 30 % cost about 32 points), so the next attempts take them in the Hard style at the top of the dose range
   if(tooEasy>=1&&!trapMode&&cls==='Normal'&&!breather&&!intro&&types.includes('links')&&(slot==='regular'||slot==='after-hard')){trapMode=true;mem.trap=true;tooEasy=0;no('связки ловушками: очередь сама остаётся выше зоны');}
   // a breather with hidden information (or none) above its zone even reversed: one plain link pair from the next attempt
-  if(tooEasy>=1&&breather&&!types.includes('links')){toPair();tooEasy=0;no('передышка: одна обычная связка вместо скрытых (доля выше зоны)');}
+  if(tooEasy>=1&&breather&&!types.includes('links')&&!types.includes('bud')){toPair();tooEasy=0;no('передышка: одна обычная связка вместо скрытых (доля выше зоны)');}
   const stopAt=cls==='Normal'?3:6;if(!landed&&(tooEasy>=stopAt||tooHard>=stopAt)){no(tooEasy>=stopAt?'картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)':'картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)');break;}
   if(!level)continue;
   log(`#${k} кол ${cols} связ ${linkWant} замеры ${steps.map(s=>`t ${s.t}: ${Math.round(s.q*100)} %`).join(', ')}${links&&links.forced!=null?` · вынужд. ${Math.round(links.forced*100)} %`:''}`);

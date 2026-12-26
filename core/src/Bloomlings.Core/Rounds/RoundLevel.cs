@@ -231,6 +231,29 @@ namespace Bloomlings.Core.Rounds
         public int Count { get; }
     }
 
+    /// <summary>
+    /// Bloom's closed bud (rules 17 §8 «Bloom Закрытый бутон», the owner, 2026-12-24: «Утверждаю, встраивай бутон в движок.»;
+    /// an item of <c>board.buds</c> of <c>round-level.v1</c>; spec 006 FR-072; <c>tools/rounds/README.md</c> «Bud»): a bud over
+    /// a full rectangle of colour <see cref="Cells"/>, exactly as a shutter but with no material. While closed the cells are no
+    /// targets (and, being colour cells, no passage); it counts the work of ANY material actually done anywhere since the start
+    /// (the colour cells on the start board minus those now), every bud in parallel, and opens when that reaches
+    /// <see cref="Count"/> (<see cref="RoundEventType.BudOpen"/>); its cells are then ordinary work.
+    /// </summary>
+    public sealed class RoundBud
+    {
+        public RoundBud(IReadOnlyList<int> cells, int count)
+        {
+            Cells = cells ?? throw new ArgumentNullException(nameof(cells));
+            Count = count;
+        }
+
+        /// <summary>The covered cells, indices <c>y * w + x</c> of the rows, sorted ascending.</summary>
+        public IReadOnlyList<int> Cells { get; }
+
+        /// <summary>How many units of work of any material must be done before it opens (at least 1).</summary>
+        public int Count { get; }
+    }
+
     /// <summary>The mechanic a level introduces, and whether it is its second meeting (spec 006 FR-045).</summary>
     public sealed class RoundIntroduction
     {
@@ -327,7 +350,8 @@ namespace Bloomlings.Core.Rounds
             IReadOnlyList<RoundLatch>? latches = null,
             RoundChannel? channel = null,
             IReadOnlyList<RoundShutter>? shutters = null,
-            RoundRepair? repair = null)
+            RoundRepair? repair = null,
+            IReadOnlyList<RoundBud>? buds = null)
         {
             Number = number;
             Width = width;
@@ -353,6 +377,7 @@ namespace Bloomlings.Core.Rounds
             Channel = channel;
             Shutters = shutters ?? Array.Empty<RoundShutter>();
             Repair = repair;
+            Buds = buds ?? Array.Empty<RoundBud>();
         }
 
         public int Number { get; }
@@ -432,6 +457,12 @@ namespace Bloomlings.Core.Rounds
         /// four places (<see cref="RoundRules.Create"/>) whatever <see cref="Capacity"/> says (the full row, 5).
         /// </summary>
         public RoundRepair? Repair { get; }
+
+        /// <summary>
+        /// Bloom's closed buds (rules 17 §8, 2026-12-24; <c>board.buds</c>): index <c>i</c> is bud <c>i</c> of the events. Empty
+        /// on a level without buds.
+        /// </summary>
+        public IReadOnlyList<RoundBud> Buds { get; }
 
         /// <summary>
         /// The board cell of a picture cell (x from the left, y from the top): the picture sits inside a wall frame and an
@@ -641,6 +672,30 @@ namespace Bloomlings.Core.Rounds
                 }
             }
 
+            if (level.Buds.Count > 0)
+            {
+                BudCell = new int[n];
+                Array.Fill(BudCell, -1);
+                for (int i = 0; i < level.Buds.Count; i++)
+                {
+                    foreach (int cell in level.Buds[i].Cells)
+                    {
+                        if (cell >= 0 && cell < n)
+                        {
+                            BudCell[cell] = i;
+                        }
+                    }
+                }
+
+                foreach (sbyte c in Board)
+                {
+                    if (c >= 0)
+                    {
+                        BudStart++;
+                    }
+                }
+            }
+
             if (level.Repair != null)
             {
                 RepairMaterial = RoundMaterial.IndexOf(level.Repair.Code);
@@ -683,6 +738,12 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>Per material index, its cells on the start board (reference <c>shutStart</c>); null without shutters.</summary>
         public int[]? ShutStart { get; }
+
+        /// <summary>Per cell, the bud over it or -1 (reference <c>prepare</c>'s <c>budCell</c>); null without buds.</summary>
+        public int[]? BudCell { get; }
+
+        /// <summary>The colour cells of every material on the start board (reference <c>budStart</c>); 0 without buds.</summary>
+        public int BudStart { get; }
 
         /// <summary>The material index the repair counts (reference <c>prepare</c>'s <c>repair.material</c>); -1 without a repair.</summary>
         public int RepairMaterial { get; } = -1;

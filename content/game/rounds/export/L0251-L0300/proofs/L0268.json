@@ -1,0 +1,266 @@
+{
+ "format": "round-proof.v1",
+ "number": 268,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 95475000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 139800000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 195600000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 251450000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 291325000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 340900000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 473700000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 504550000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 558325000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 674150000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 674150000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 674150000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 674150000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 705900000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 823700000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 823700000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 850825000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 917075000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 926925000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 970925000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 982250000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 995675000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 1040175000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 1056300000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 1069725000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 1078700000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 1093300000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 1104825000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 1121825000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 1141800000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 60,
+  "share": 0.6,
+  "wilson95": [
+   0.502,
+   0.691
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.05,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.54,
+   "tight": 0.98
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 140,
+   "share": 0.7,
+   "wilson95": [
+    0.633,
+    0.759
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 280,
+     "cells": 72,
+     "held": {
+      "material": "C",
+      "under": 42,
+      "share": 0.452
+     },
+     "atW": 0.274,
+     "command": 10,
+     "front": 16
+    }
+   ],
+   "lastOpenAtW": 0.274,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (280): под ним 45 % материала C (42 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  },
+  "repair": {
+   "material": "O",
+   "count": 40,
+   "atW": 0.039,
+   "command": 2,
+   "before": {
+    "places": 4,
+    "meanFree": 3.14,
+    "fullShare": 0,
+    "most": 1
+   },
+   "after": {
+    "places": 5,
+    "meanFree": 2.95,
+    "fullShare": 0.06,
+    "most": 5
+   },
+   "fastMost": 5,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0251-L0300.md",
+  "notes": [
+   "бутон 1 (280): под ним 45 % материала C (42 клеток; §8: раскрытие меняет полезность лотов)",
+   "опасных развилок 4 (ориентир 0–2, §5)",
+   "после 80 % W запусков 6 (ориентир 1–4, §10)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 467.1 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

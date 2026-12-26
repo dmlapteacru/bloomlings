@@ -1,7 +1,7 @@
 {
  "code": "P0284",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0282",
  "version": 2,
  "title": "Кубик из желе",
  "theme": "50 новых невозможных предметов и миров — 2026-11-01",

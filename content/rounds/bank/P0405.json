@@ -1,0 +1,41 @@
+{
+ "picture": "P0405",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+shutters+cells||tune|2026-12-24",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.43,
+    "attempts": 8,
+    "quick": 15,
+    "evaluated": 6,
+    "seconds": 401
+   },
+   "tried": 8,
+   "found": 1,
+   "reasons": {
+    "evaluate: ниже 5 %": 2,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 2,
+    "evaluate: честность скрытых клеток не подтверждена": 1,
+    "связки: доза снижена до минимума (вынужденные решения)": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 29 % (не больше 25 %, §5)": 1,
+    "акценты: под створками (строим без них)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+shutters+cells|Super Hard": {
+   "t": 0.43,
+   "cols": 4,
+   "offset": -0.29,
+   "quick": 0.125,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P0405-Slinks+shutters+cells-g1224-7"
+ ]
+}

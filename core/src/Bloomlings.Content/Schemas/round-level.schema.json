@@ -13,7 +13,7 @@
     "class": {"enum": ["Normal", "Hard", "Super Hard"]},
     "introduction": {
       "type": "object", "additionalProperties": false, "required": ["mechanic", "second"],
-      "properties": {"mechanic": {"enum": ["hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair"]}, "second": {"type": "boolean"}}
+      "properties": {"mechanic": {"enum": ["hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair", "bud"]}, "second": {"type": "boolean"}}
     },
     "picture": {
       "type": "object", "additionalProperties": false, "required": ["id", "version"],
@@ -61,6 +61,13 @@
               "count": {"type": "integer", "minimum": 1, "description": "how many units of that material must be done (cleared anywhere since the start) before it opens"}
             }},
           "description": "the Twig wooden shutters (rules 17 §8 «Twig Деревянные створки», the owner, 2026-11-05; spec 006 FR-070; tools/rounds/README.md «Shutters»): while closed the covered cells are no targets and no passage; the count falls with every unit of its material done anywhere; at 0 it opens (event shutterOpen) and its cells are ordinary work; index i is the shutter of the event; absent means none"},
+        "buds": {"type": "array", "minItems": 1, "items": {
+            "type": "object", "additionalProperties": false, "required": ["cells", "count"],
+            "properties": {
+              "cells": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 0}, "description": "the covered cells: indices y*w+x of rowsBottomFirst, sorted ascending, a full rectangle of material cells (never an entry or a hidden cell, never under a shutter or another bud)"},
+              "count": {"type": "integer", "minimum": 1, "description": "how many units of work of any material must be done (the material cells on the start board minus those now) before it opens"}
+            }},
+          "description": "Bloom's closed buds (rules 17 §8 «Bloom Закрытый бутон», the owner, 2026-12-24; spec 006 FR-072; tools/rounds/README.md «Bud»): while closed the covered cells are no targets and no passage; every bud counts the work of every material done anywhere since the start, all in parallel; at its count it opens (event budOpen, after the shutters of the same change and before the repair) and its cells are ordinary work; index i is the bud of the event; absent means none"},
         "recolor": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 3, "maxItems": 3,
             "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}, {"type": "string", "pattern": "^[GPBACDVYOLMRKNSETUFHXWZJ]$"}]},
           "description": "the level's recolouring of its approved picture (rules 17 §3 and §6 «Акценты», the owner, 2026-11-01): [x, y, code] in picture coordinates (x from the left, y from the top), each a material cell of the picture that this level paints another material (never an empty cell or a strip, never its own colour, one entry per cell); applied before board.overlay and never under its walls; absent means none"},
@@ -101,7 +108,7 @@
         "count": {"type": "integer", "minimum": 1, "description": "the units of that material's work done (its cells on the start board minus its cells now) that repair the fifth place"}
       },
       "description": "Twig's repair of the fifth place (rules 17 §8 «Twig Ремонт пятого места», the owner's wave plan of 2026-12-13; tools/rounds/README.md «Repair»): the level starts with four places (capacity stays the full row, 5); when the count is reached the fifth place is added at the right (event repair slot=4), no tap, nothing moves; absent means none"},
-    "mechanics": {"type": "array", "uniqueItems": true, "items": {"enum": ["hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair"]}},
+    "mechanics": {"type": "array", "uniqueItems": true, "items": {"enum": ["hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair", "bud"]}},
     "exception": {
       "type": "object", "additionalProperties": false, "required": ["rule", "reason", "decidedBy", "decidedAt"],
       "properties": {"rule": {"type": "string"}, "reason": {"type": "string"}, "decidedBy": {"const": "owner"}, "decidedAt": {"type": "string", "format": "date"}}

@@ -1,7 +1,7 @@
 {
  "code": "P1186",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0263",
  "version": 1,
  "title": "Кот в сапогах с красным пером",
  "theme": "heroes-2026-12-25",

@@ -1,7 +1,7 @@
 {
  "code": "P0872",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0293",
  "version": 2,
  "title": "Шахта внутри репы",
  "theme": "100 новых картинок основной кампании — 2026-11-01",

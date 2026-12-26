@@ -1,5 +1,37 @@
 {
  "picture": "P1011",
  "candidates": [],
- "rejected": []
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+bud+hidden||tune|2026-12-24",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0,
+    "attempts": 9,
+    "quick": 20,
+    "evaluated": 9,
+    "seconds": 277
+   },
+   "tried": 9,
+   "found": 1,
+   "reasons": {
+    "evaluate: ниже 5 %": 6,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
+    "evaluate: нет решения": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+bud+hidden|Super Hard": {
+   "t": 0,
+   "cols": 4,
+   "offset": -2.43,
+   "quick": 0.125,
+   "at": "2026-12-25"
+  }
+ },
+ "placed": [
+  "P1011-Slinks+bud+hidden-g1224-a-8"
+ ]
 }
