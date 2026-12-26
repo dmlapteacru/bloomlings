@@ -56,8 +56,8 @@ def sets():
 
 # ---- drawing ----
 class A:
-    def __init__(s,w,h,bg): s.w=w;s.h=h;s.a=[[bg]*w for _ in range(h)]
-    # masks
+    def __init__(s,w,h,bg): s.w=w;s.h=h;s.a=[[bg]*w for _ in range(h)];s.keep=set()  # keep: single cells tidy() must leave (glints, seeds)
+    # a mask is a set of cells (x, y), y down; build one with rect, poly, ell or lib.E and join with | and -
     def ell(s,cx,cy,rx,ry): return {(i,j) for j in range(-6,s.h+6) for i in range(-6,s.w+6) if ((i+.5-cx)/rx)**2+((j+.5-cy)/ry)**2<=1}
     def rect(s,x,y,w,h,r=0): return {(x+i,y+j) for j in range(h) for i in range(w) if min(i,w-1-i)+min(j,h-1-j)>=r}
     def poly(s,P):
@@ -137,7 +137,8 @@ def patches8(R):
             P.append(n)
     return len(P),sum(1 for n in P if n<=3)
 def hx(v): return '#%02X%02X%02X'%tuple(v)
-def tune(base,cols,goal=29,maxmove=14,it=6000,seed=3):
+def hue(l): return math.degrees(math.atan2(l[2],l[1]))%360
+def tune(base,cols,goal=29,maxmove=14,it=6000,seed=3,turn=None):  # turn: a colour's hue may turn by so many degrees at most (brown must not go olive)
     r=random.Random(seed);cur={c:[int(base[c][i:i+2],16) for i in (1,3,5)] for c in cols};L0={c:lab(base[c]) for c in cols};L=dict(L0)
     def score(L):
         s=0
@@ -152,6 +153,8 @@ def tune(base,cols,goal=29,maxmove=14,it=6000,seed=3):
         o=cur[c][:];st=24 if k<it/2 else 8
         n=[min(255,max(0,v+r.randint(-st,st))) for v in o];l=lab(hx(n))
         if de(l,L0[c])>maxmove: continue
+        if turn and math.hypot(*L0[c][1:])>14 and abs((hue(l)-hue(L0[c])+180)%360-180)>(min(turn,4) if 25<hue(L0[c])<75 and L0[c][0]<62 else turn): continue
+        if turn and not .72*math.hypot(*L0[c][1:])-4<math.hypot(*l[1:])<1.3*math.hypot(*L0[c][1:])+7: continue  # nor fade to grey, nor glare
         q=dict(L);q[c]=l;t=score(q)
         if t<s: s=t;L=q;cur[c]=n
     P={c:hx(cur[c]) for c in cols};D=sorted((round(de(L[a],L[b]),1),a+b) for a,b in itertools.combinations(cols,2))

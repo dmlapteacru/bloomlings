@@ -32,7 +32,10 @@ export const ALLOWED=new Set(['hidden','links','cells','latch']);
 // take a pair a few hundredths under it, so a candidate passes from MIN_DE − DE_SLACK
 // 20 since the owner's word of 2026-12-22 ("the tones must not be too close"): the redrawn pictures' own colours are 22 apart, an
 // accent the builder painted must keep 20
-export const MIN_DE=20,DE_SLACK=0.5;
+// 24 since the owner's word of 2026-12-26 over the large scenes ("twelve shades are hard to play ... more distinct from each other ... they swim
+// before the eyes"): the pictures' own colours are 27 apart where that is possible (content/rounds/readable-2026-12-26), at most nine shades with
+// the outline, and no accents: the builder's dots are crumbs again and a tenth shade
+export const MIN_DE=24,DE_SLACK=0.5,MAX_SHADES=9;
 const cfg=readJSON(path.join(EV,'event.json'));if(!cfg){console.error(`no ${rel(path.join(EV,'event.json'))}`);process.exit(2);}
 const R=path.join(EV,'rounds'),PIC=path.join(R,'pictures'),BANK=path.join(R,'bank'),LEV=path.join(R,'levels'),GAME=path.join(EV,'game');
 
@@ -52,7 +55,7 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
  for(const id of order){const b=readJSON(path.join(BANK,id+'.json'));
   // a candidate near a class border (its Wilson interval crosses it) only when the picture has no other: the event takes
   // a Normal at 50–55 % as a slightly heavier Normal rather than leave the owner's picture out
-  const okBut=c=>!['Normal','Hard'].includes(c.random.cls)?'класс '+c.random.cls:c.random.cls!==c.cls?'измеренный класс не тот':types(c).some(t=>!ALLOWED.has(t))?'механика не для ивента':closest(c).de<MIN_DE-DE_SLACK?`цвета ${closest(c).pair} ближе ΔE2000 ${MIN_DE}`:null;
+  const okBut=c=>!['Normal','Hard'].includes(c.random.cls)?'класс '+c.random.cls:c.random.cls!==c.cls?'измеренный класс не тот':types(c).some(t=>!ALLOWED.has(t))?'механика не для ивента':closest(c).de<MIN_DE-DE_SLACK?`цвета ${closest(c).pair} ближе ΔE2000 ${MIN_DE}`:(c.level.recolor||[]).length?'акценты (крошки)':new Set(c.level.rowsBottomFirst.join('').replace(/[^A-Z]/g,'')).size>MAX_SHADES?`оттенков больше ${MAX_SHADES}`:null;
   const all=b?b.candidates:[],firm=all.filter(c=>!okBut(c)&&!c.random.borderline);
   bank[id]=firm.length?firm:all.filter(c=>!okBut(c)&&c.random.borderline&&(c.random.cls!=='Normal'||c.random.share>=0.5));
   for(const c of all){const why=okBut(c)||(c.random.borderline&&!bank[id].includes(c)?'на границе класса':null);if(why)refused[why]=(refused[why]||0)+1;}}
