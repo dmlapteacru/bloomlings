@@ -1064,7 +1064,7 @@ problems.AddRange(WinLoadingCheck.Run(root));
 problems.AddRange(BudLoadingCheck.Run(root));
 problems.AddRange(LoadingScreenCheck.Run(root));
 problems.AddRange(MemoryLoadingCheck.Run(content));
-problems.AddRange(TrailEventsCheck.Run(root));
+problems.AddRange(TrailEventsCheck.Run(root, shapes));
 problems.AddRange(TrailLoadingCheck.Run(root));
 Console.WriteLine($"slots used by the playtest screens: {usedSlots.Count} of {AssetSlots.All.Count}");
 if (only == null)

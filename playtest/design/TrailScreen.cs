@@ -491,10 +491,10 @@ namespace Bloomlings.Playtest.Design
             bool chestLeft = chest.CenterX < safe.CenterX;
             float tipX = chestLeft ? safe.Right - margin - (tipBlock.Width / 2f) : safe.Left + margin + (tipBlock.Width / 2f);
             float tipY = Math.Max(barY + (2.6f * barLine) + tipLine, chest.CenterY - (chest.Height * 0.9f));
-            float room = chestLeft ? safe.Right - margin - chest.Right : chest.Left - safe.Left - margin;
-            if (room < tipBlock.Width + p.U(30f))
+            float side = chestLeft ? tipX - (tipBlock.Width / 2f) - chest.Right : chest.Left - tipX - (tipBlock.Width / 2f);
+            if (side < p.U(30f) && tipY + tipLine > chest.Top)
             {
-                // No room beside it (a wide one in the page's middle): under it, the arrow straight up.
+                // Neither beside it nor over its corner (a wide one high in the page's middle): under it, the arrow straight up.
                 tipX = chest.CenterX;
                 tipY = chest.Bottom + p.U(130f) + tipLine;
                 tip.At(tipX, tipY).Spot(chest, 10f, 40f).ArrowTo(chest, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f, 0.12f);

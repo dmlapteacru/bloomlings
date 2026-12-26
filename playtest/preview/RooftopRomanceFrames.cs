@@ -585,7 +585,7 @@ namespace Bloomlings.Playtest.Preview
             });
         }
 
-        private static bool Overlap(Box a, Box b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
+        internal static bool Overlap(Box a, Box b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
 
         /// <summary>
         /// The whole assembly's video (<c>--rooftop-motion</c>): the empty terrace and the first chest's tooltip, then every step
