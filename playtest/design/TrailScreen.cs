@@ -121,9 +121,9 @@ namespace Bloomlings.Playtest.Design
             bool grand = GrandNear(s);
             for (int k = 0; k < r.Map.Stops.Count; k++)
             {
-                // A fling brings a stop on in half a second.
+                // A fling brings a stop a screen away on in half a second, a big sheet takes about as long to come: asked for from a screen and a half away.
                 Box stop = TrailLook.StopBox(r, s.View, k);
-                if (Near(r, stop, (1.1f * r.Screen.Height) + (e.StopReach * stop.Height)))
+                if (Near(r, stop, (1.5f * r.Screen.Height) + (e.StopReach * stop.Height)))
                 {
                     Ask(p, e.StopPictures(k));
                     grand |= k == r.Map.Last;
