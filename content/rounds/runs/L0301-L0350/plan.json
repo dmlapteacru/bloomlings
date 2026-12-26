@@ -2740,17 +2740,18 @@
    "intro": null,
    "recipe": "cells",
    "slot": "breather",
-   "picture": "P1149",
-   "title": "Сложенный веер с кисточкой",
-   "N": 637,
+   "picture": "P1148",
+   "title": "Красная стрекоза крупным планом",
+   "N": 436,
    "band": "400–700",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 7,
-   "P": 22,
-   "swappedFrom": "P0465",
-   "swaps": 1,
+   "hidden": 1,
+   "P": 18,
+   "swappedFrom": "P1149",
+   "swaps": 2,
    "tried": [
-    "P0465"
+    "P0465",
+    "P1149"
    ]
   },
   {
@@ -2787,20 +2788,21 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P0852",
-   "title": "Тканый мост между катушками",
-   "N": 1004,
+   "picture": "P0964",
+   "title": "Клубок с лестницей из нитки",
+   "N": 992,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 7,
-   "P": 30,
+   "P": 25,
    "wantLoss": true,
-   "swappedFrom": "P0085",
-   "swaps": 3,
+   "swappedFrom": "P0852",
+   "swaps": 4,
    "tried": [
     "P0028",
     "P0062",
-    "P0085"
+    "P0085",
+    "P0852"
    ]
   },
   {

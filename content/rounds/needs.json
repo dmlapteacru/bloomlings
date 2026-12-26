@@ -1,33 +1,4 @@
 {
  "updated": "2026-12-26",
- "needs": [
-  {
-   "level": 339,
-   "cls": "Normal",
-   "intro": null,
-   "allowed": [
-    "hidden",
-    "links",
-    "bridge",
-    "cells",
-    "latch",
-    "canal",
-    "shutters",
-    "repair",
-    "bud"
-   ],
-   "stage": {
-    "cells": [
-     400,
-     1500
-    ],
-    "colours": [
-     4,
-     10
-    ],
-    "compact": true
-   },
-   "recipe": "cells"
-  }
- ]
+ "needs": []
 }
