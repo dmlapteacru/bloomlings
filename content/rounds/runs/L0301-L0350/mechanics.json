@@ -1,0 +1,475 @@
+{
+ "format": "bloomlings-wave-mechanics-1",
+ "wave": [
+  301,
+  350
+ ],
+ "approved": "2026-12-26",
+ "approvedBy": "owner",
+ "plan": "product/plans/wave-L301-L350-mechanics-plan-2026-12-26.md",
+ "note": "The owner approved the plan on 2026-12-26: «Я вроде прочитал список, меня все устраивает. Вроде как я не видел мост, я его и не хочу. Поэтому, если там нет моста, то все окей, я подтверждаю, утверждаю. Если там есть мост, то просто нужно мост заменить. Вот. Начинай сборку.» No new mechanic, no introduction, no bridge: the standard mechanics (links, hidden pods, hidden cells, latch) with one special mechanic a level (channel, shutters, repair, bud), two on five levels. One bud is a breather's light mechanic where the plan gives it (17 §5). Super Hard every 10th, Hard other multiples of 5; the water channel always with its island; hand Super Hard 340 (one exit better, as L290). Accents on every Hard and Super Hard. L350's spare recipe: links+bud+shutters.",
+ "levels": [
+  {
+   "level": 301,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "shutters"
+   ],
+   "recipe": "links+shutters"
+  },
+  {
+   "level": 302,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "bud"
+   ],
+   "recipe": "links+bud"
+  },
+  {
+   "level": 303,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "cells"
+   ],
+   "recipe": "links+cells"
+  },
+  {
+   "level": 304,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 305,
+   "cls": "Hard",
+   "lead": "links",
+   "add": [
+    "repair",
+    "hidden"
+   ],
+   "recipe": "links+repair+hidden",
+   "accents": true
+  },
+  {
+   "level": 306,
+   "cls": "Normal",
+   "lead": "canal",
+   "add": [],
+   "recipe": "canal"
+  },
+  {
+   "level": 307,
+   "cls": "Normal",
+   "lead": "latch",
+   "add": [
+    "links",
+    "hidden"
+   ],
+   "recipe": "latch+links+hidden"
+  },
+  {
+   "level": 308,
+   "cls": "Normal",
+   "lead": "bud",
+   "add": [
+    "repair"
+   ],
+   "recipe": "bud+repair"
+  },
+  {
+   "level": 309,
+   "cls": "Normal",
+   "lead": "cells",
+   "add": [],
+   "recipe": "cells",
+   "breather": true
+  },
+  {
+   "level": 310,
+   "cls": "Super Hard",
+   "lead": "links",
+   "add": [
+    "shutters",
+    "latch"
+   ],
+   "recipe": "links+shutters+latch",
+   "accents": true
+  },
+  {
+   "level": 311,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [],
+   "recipe": "links"
+  },
+  {
+   "level": 312,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "canal"
+   ],
+   "recipe": "links+canal"
+  },
+  {
+   "level": 313,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 314,
+   "cls": "Normal",
+   "lead": "latch",
+   "add": [
+    "links",
+    "bud"
+   ],
+   "recipe": "latch+links+bud"
+  },
+  {
+   "level": 315,
+   "cls": "Hard",
+   "lead": "links",
+   "add": [
+    "shutters",
+    "hidden"
+   ],
+   "recipe": "links+shutters+hidden",
+   "accents": true
+  },
+  {
+   "level": 316,
+   "cls": "Normal",
+   "lead": "bud",
+   "add": [],
+   "recipe": "bud"
+  },
+  {
+   "level": 317,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "repair"
+   ],
+   "recipe": "links+repair"
+  },
+  {
+   "level": 318,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "cells"
+   ],
+   "recipe": "links+cells"
+  },
+  {
+   "level": 319,
+   "cls": "Normal",
+   "lead": "hidden",
+   "add": [],
+   "recipe": "hidden",
+   "breather": true
+  },
+  {
+   "level": 320,
+   "cls": "Super Hard",
+   "lead": "links",
+   "add": [
+    "repair",
+    "cells"
+   ],
+   "recipe": "links+repair+cells",
+   "accents": true
+  },
+  {
+   "level": 321,
+   "cls": "Normal",
+   "lead": "shutters",
+   "add": [
+    "cells"
+   ],
+   "recipe": "shutters+cells"
+  },
+  {
+   "level": 322,
+   "cls": "Normal",
+   "lead": "canal",
+   "add": [
+    "repair"
+   ],
+   "recipe": "canal+repair"
+  },
+  {
+   "level": 323,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 324,
+   "cls": "Normal",
+   "lead": "latch",
+   "add": [
+    "links",
+    "shutters"
+   ],
+   "recipe": "latch+links+shutters"
+  },
+  {
+   "level": 325,
+   "cls": "Hard",
+   "lead": "links",
+   "add": [
+    "bud",
+    "cells"
+   ],
+   "recipe": "links+bud+cells",
+   "accents": true
+  },
+  {
+   "level": 326,
+   "cls": "Normal",
+   "lead": "repair",
+   "add": [],
+   "recipe": "repair"
+  },
+  {
+   "level": 327,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "bud"
+   ],
+   "recipe": "links+bud"
+  },
+  {
+   "level": 328,
+   "cls": "Normal",
+   "lead": "canal",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "canal+hidden"
+  },
+  {
+   "level": 329,
+   "cls": "Normal",
+   "lead": "bud",
+   "add": [],
+   "recipe": "bud",
+   "breather": true
+  },
+  {
+   "level": 330,
+   "cls": "Super Hard",
+   "lead": "links",
+   "add": [
+    "latch",
+    "hidden"
+   ],
+   "recipe": "links+latch+hidden",
+   "accents": true
+  },
+  {
+   "level": 331,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 332,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "shutters"
+   ],
+   "recipe": "links+shutters"
+  },
+  {
+   "level": 333,
+   "cls": "Normal",
+   "lead": "latch",
+   "add": [
+    "links",
+    "cells"
+   ],
+   "recipe": "latch+links+cells"
+  },
+  {
+   "level": 334,
+   "cls": "Normal",
+   "lead": "bud",
+   "add": [
+    "shutters"
+   ],
+   "recipe": "bud+shutters"
+  },
+  {
+   "level": 335,
+   "cls": "Hard",
+   "lead": "links",
+   "add": [
+    "canal",
+    "cells"
+   ],
+   "recipe": "links+canal+cells",
+   "accents": true
+  },
+  {
+   "level": 336,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [],
+   "recipe": "links"
+  },
+  {
+   "level": 337,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "repair"
+   ],
+   "recipe": "links+repair"
+  },
+  {
+   "level": 338,
+   "cls": "Normal",
+   "lead": "bud",
+   "add": [
+    "cells"
+   ],
+   "recipe": "bud+cells"
+  },
+  {
+   "level": 339,
+   "cls": "Normal",
+   "lead": "cells",
+   "add": [],
+   "recipe": "cells",
+   "breather": true
+  },
+  {
+   "level": 340,
+   "cls": "Super Hard",
+   "lead": "links",
+   "add": [
+    "canal",
+    "shutters"
+   ],
+   "recipe": "links+canal+shutters",
+   "accents": true,
+   "by": "hand",
+   "channelKind": "better"
+  },
+  {
+   "level": 341,
+   "cls": "Normal",
+   "lead": "repair",
+   "add": [],
+   "recipe": "repair"
+  },
+  {
+   "level": 342,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "canal"
+   ],
+   "recipe": "links+canal"
+  },
+  {
+   "level": 343,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "cells"
+   ],
+   "recipe": "links+cells"
+  },
+  {
+   "level": 344,
+   "cls": "Normal",
+   "lead": "latch",
+   "add": [
+    "links",
+    "repair"
+   ],
+   "recipe": "latch+links+repair"
+  },
+  {
+   "level": 345,
+   "cls": "Hard",
+   "lead": "links",
+   "add": [
+    "bud",
+    "hidden"
+   ],
+   "recipe": "links+bud+hidden",
+   "accents": true
+  },
+  {
+   "level": 346,
+   "cls": "Normal",
+   "lead": "canal",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "canal+hidden"
+  },
+  {
+   "level": 347,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 348,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "bud"
+   ],
+   "recipe": "links+bud"
+  },
+  {
+   "level": 349,
+   "cls": "Normal",
+   "lead": "latch",
+   "add": [
+    "links",
+    "hidden"
+   ],
+   "recipe": "latch+links+hidden"
+  },
+  {
+   "level": 350,
+   "cls": "Super Hard",
+   "lead": "links",
+   "add": [
+    "repair",
+    "shutters"
+   ],
+   "recipe": "links+repair+shutters",
+   "accents": true
+  }
+ ]
+}
