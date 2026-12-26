@@ -160,24 +160,30 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheStoneBorder_RingsTheGrid_WithCornersAndRuns()
+        public void TheStoneFrame_HasItsFourCorners_AndRunsWithoutGapsBetweenThem()
         {
+            // The frame round a round level's board (UiKit.StoneFrame) as well as a legacy grid's border.
             const float cell = 50f;
+            const float thickness = 0.42f;
             var grid = new Box(0f, 0f, 4 * cell, 2 * cell);
-            var blocks = StoneBorderView.Blocks(grid, cell, 0.42f);
-            Assert.That(blocks.Take(4).Select(b => b.Seed), Is.EqualTo(new[] { 1, 2, 3, 4 }), "the four corners first");
-            float gap = cell * 0.04f;
-            int across = (int)Math.Round(((4 * cell) + (2 * gap)) / (cell * 0.9f));
-            int down = (int)Math.Round(((2 * cell) + (2 * gap)) / (cell * 0.9f));
-            Assert.That(blocks.Count, Is.EqualTo(4 + (2 * across) + (2 * down)), "four corners, then runs of about 0.9 cell per side");
-            float outer = gap + (cell * 0.42f);
-            foreach ((Box box, int _, float _) in blocks)
+            var blocks = StoneBorderView.Blocks(grid, cell, thickness);
+            Box outer = grid.Inset(-cell * (0.04f + thickness));
+            Assert.That(blocks.Take(4).Select(b => b.Seed).ToArray(), Is.EqualTo(new[] { 0, 1, 2, 3 }), "the four corner stones first");
+            Assert.That(blocks.Skip(4).All(b => b.Seed == -1), Is.True, "then the plain stones of the runs");
+            foreach ((Box box, int seed, float _) in blocks)
             {
-                Assert.That(box.Within(grid.Inset(-outer)), Is.True);
-                Assert.That(box.Overlaps(grid.Inset(-gap)), Is.False, "the blocks lie outside the dark gap");
+                Assert.That(box.Within(outer.Inset(-0.01f)), Is.True, "inside the frame's outer edge");
+                Assert.That(seed >= 0 || !box.Overlaps(grid), Is.True, "a run keeps off the grid");
             }
 
-            Assert.That(blocks, Is.EqualTo(StoneBorderView.Blocks(grid, cell, 0.42f)), "the same place, the same stones");
+            float corner = cell * thickness * 1.6f;
+            var top = blocks.Skip(4).Where(b => Math.Abs(b.Box.Top - outer.Top) < 0.01f && b.Box.Bottom < grid.Top).OrderBy(b => b.Box.Left).ToList();
+            Assert.That(top[0].Box.Left, Is.EqualTo(outer.Left + corner).Within(0.01f), "the top run starts at its left corner stone");
+            Assert.That(top[top.Count - 1].Box.Right, Is.EqualTo(outer.Right - corner).Within(0.01f), "and ends at the right one");
+            for (int i = 1; i < top.Count; i++)
+            {
+                Assert.That(top[i].Box.Left, Is.EqualTo(top[i - 1].Box.Right).Within(0.01f), "stone against stone");
+            }
         }
 
         [Test]

@@ -46,7 +46,7 @@ made by `tools/heroanim`, imported by `Editor/HeroMotionImporter.cs`; "Reference
 ## Verification status
 
 `client/DotnetCheck` compiles every client script against minimal Unity API stubs and runs the engine-free EditMode
-tests (save, progression, golden replays) under .NET; `core-tests.yml` runs it with the core tests when started by
+tests (save, progression, the round levels) under .NET; `core-tests.yml` runs it with the core tests when started by
 hand:
 
 ```sh

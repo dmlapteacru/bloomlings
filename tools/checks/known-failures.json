@@ -1,22 +1,7 @@
 {
   "tests": [
-    "ATapOnTheMemberOnTop_WaitsForItsPartner_AndSaysSo",
-    "CompleteRealHundredStillChecksTheDifficultyMix",
-    "DailyPictures_AreTheChallengesOwn_AndTheLevelsNeverShowThem",
-    "ExpansionPictures_AreApproved_AndKeptOutUntilTheirVariantJoins",
-    "Level54_HasAPairApart_EachUnderItsColumnsPlusN",
-    "Level_IsCanonicalAndLoads(\"curated/dev/level-dev-001.json\")",
-    "Level_IsCanonicalAndLoads(\"curated/dev/level-dev-002.json\")",
-    "Level_IsCanonicalAndLoads(\"curated/dev/level-dev-003.json\")",
-    "MissingClassesDoNotMoveTriplePracticeToALaterSuperHard(True)",
-    "PodGrid_InTheTrayArea_IsTheReferenceGrid",
-    "Replays_ShowEveryChangeInTheRulesOrder_AndEndOnTheRulesState",
-    "TheGroups_TakeThePaletteInTheirOrder",
     "TheHeroes_StandOnTheFountain_BetweenTheLogoAndThePlaque_OnEveryShape",
-    "ThePicturePicker_DrawsEverySizeAboutEvenly",
-    "TheStoneBorder_RingsTheGrid_WithCornersAndRuns",
-    "TheWinScreen_StacksSignPictureHeroRewardAndNext",
-    "TwoQuickTaps_ShowOnTwoPlates_AndTheirWavesPlaySideBySide"
+    "TheWinScreen_StacksSignPictureHeroRewardAndNext"
   ],
   "preview": {
     "19-settings: touch target [..] is smaller than 125 px": 18,

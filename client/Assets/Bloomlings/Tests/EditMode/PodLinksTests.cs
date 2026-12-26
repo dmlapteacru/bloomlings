@@ -1,12 +1,5 @@
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Bloomlings.Client.UI.Design;
-using Bloomlings.Content.Json;
-using Bloomlings.Core.Definitions;
-using Bloomlings.Core.Simulation;
 using NUnit.Framework;
-using UnityEngine;
 
 namespace Bloomlings.Client.Tests.EditMode
 {
@@ -17,77 +10,6 @@ namespace Bloomlings.Client.Tests.EditMode
     /// </summary>
     public sealed class PodLinksTests
     {
-        private static string Root => Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
-
-        private static LevelDefinition Level54 => DefinitionJson.Read(File.ReadAllText(Path.Combine(Root, "content", "catalog", "levels", "level-00054.json")));
-
-        private static LevelSession Load(LevelDefinition definition)
-        {
-            BasePicture picture = BasePictureJson.Read(File.ReadAllText(Path.Combine(Root, "content", "pictures", "lib", definition.Picture.Id + ".json")));
-            return LevelSession.Load(definition, picture, new SessionOptions(0, 20000));
-        }
-
-        /// <summary>
-        /// Level 54 with its pair one pod down (both columns turned so the members start at depth 1, as a group must), then
-        /// the third column's top pod tapped away: its member is on top, its partner one pod down in the fifth column.
-        /// </summary>
-        private static LevelSession MemberOnTop()
-        {
-            LevelDefinition level = Level54;
-            var stacks = level.Tray.Stacks.Select(s => (IReadOnlyList<string>)s.ToList()).ToList();
-            foreach ((int stack, string pod) in new[] { (2, "p33"), (4, "p35") })
-            {
-                List<string> ids = stacks[stack].ToList();
-                int at = ids.IndexOf(pod) - 1;
-                stacks[stack] = ids.Skip(at).Concat(ids.Take(at)).ToList();
-            }
-
-            LevelSession session = Load(level with { Tray = new TrayDef(stacks) });
-            Assert.That(session.Apply(new TapPod(session.View.Stack(2)[0])).Accepted, Is.True);
-            return session;
-        }
-
-        [Test]
-        public void Level54_HasAPairApart_EachUnderItsColumnsPlusN()
-        {
-            LevelView view = Load(Level54).View;
-            Assert.That(view.Pod("p33").ConnectedGroupId, Is.EqualTo("c1"));
-            Assert.That(PodLinks.Place(view, "p33"), Is.EqualTo(((int, int)?)(2, 6)));
-            Assert.That(PodLinks.Place(view, "p35"), Is.EqualTo(((int, int)?)(4, 6)));
-            Assert.That(PodLinks.Buried(view, "p33"), Is.EqualTo(new[] { "p35" }));
-            Assert.That(PodLinks.WaitsForPartner(view, "p33"), Is.False, "the pod itself is not on top yet");
-            Assert.That(PodLinks.Buried(view, "p01"), Is.Empty, "not connected");
-
-            // Both members wait deeper than three rows: each column's "+N" carries the small link badge.
-            Assert.That(PodLinks.Hidden(view, 3), Is.EqualTo(new[] { null, null, "c1", null, "c1" }));
-            Assert.That(PodLinks.Hidden(view, 7), Is.EqualTo(new string?[5]), "every member shown");
-        }
-
-        [Test]
-        public void ATapOnTheMemberOnTop_WaitsForItsPartner_AndSaysSo()
-        {
-            LevelSession session = MemberOnTop();
-            LevelView view = session.View;
-            Assert.That(view.IsExposed("p33"), Is.True);
-            Assert.That(PodLinks.Place(view, "p35"), Is.EqualTo(((int, int)?)(4, 1)));
-            CommandCheck check = session.Check(new TapPod("p33"));
-            Assert.That(check.IsAllowed, Is.False);
-            Assert.That(check.Reason, Is.EqualTo(RejectReason.NotExposed), "the rule is unchanged (spec 001 FR-035)");
-            Assert.That(PodLinks.WaitsForPartner(view, "p33"), Is.True);
-            Assert.That(PodLinks.Buried(view, "p33"), Is.EqualTo(new[] { "p35" }));
-            Assert.That(PodLinks.WaitsForPartner(view, "p04"), Is.False, "a pod that is not connected never waits");
-            Assert.That(PodLinks.Hidden(view, 3), Is.EqualTo(new string?[5]), "both members shown");
-            Assert.That(PodLinks.Hidden(view, 1)[4], Is.EqualTo("c1"), "with one row shown, the partner waits under the +N");
-        }
-
-        [Test]
-        public void TheGroups_TakeThePaletteInTheirOrder()
-        {
-            LevelView view = Load(Level54).View;
-            Assert.That(PodLinks.Groups(view), Is.EqualTo(new[] { "c1" }));
-            Assert.That(PodLinks.ColorOf(view, "c1"), Is.EqualTo(DesignTokens.Colors.StateLink));
-        }
-
         [Test]
         public void TheHint_PulsesTwice_ThenStops()
         {

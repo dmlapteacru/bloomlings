@@ -39,3 +39,17 @@ too: `ATapOnTheMemberOnTop_WaitsForItsPartner_AndSaysSo`, `Level54_HasAPairApart
 
 Content: `TheEmbeddedSchemas_AreTheContractsUnchanged(player-save)` passes since stream D (the embedded save schema is
 the contract's copy again), so Content has 3 legacy failures, not 4.
+
+## 2026-12-26: the outdated tests are gone
+
+On the owner's word («Да» to deleting the fifteen outdated tests with the three old test levels, 2026-12-26) 14 of the 17
+standing failures were deleted: the 4 generator tests, the pipeline's `CompleteRealHundredStillChecksTheDifficultyMix` and
+Content's three (with `curated/dev/level-dev-001.json`, `-002`, `-003`, whose pictures left the repository; Unity's
+"Play Dev Level" lost their three entries and starts the curated Level 1 by default), and of the client's `PodLinksTests` three,
+`TimelineReplayTests` and `TrayGridTests` whole. They tested the legacy catalog and its level screen. The fifteenth,
+`TheStoneBorder_RingsTheGrid_WithCornersAndRuns`, described the old stone wall, but the same code draws the round levels'
+frame, so `TheStoneFrame_HasItsFourCorners_AndRunsWithoutGapsBetweenThem` holds today's frame in its place.
+
+Two known failures are left (`tools/checks/known-failures.json`), both on Unity's screens as they were before their last
+redesign: `TheHeroes_StandOnTheFountain_BetweenTheLogoAndThePlaque_OnEveryShape` and
+`TheWinScreen_StacksSignPictureHeroRewardAndNext`. They are to be brought to today's layout, not deleted.

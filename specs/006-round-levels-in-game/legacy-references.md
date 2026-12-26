@@ -22,7 +22,7 @@ the round rules in T058/T059).
 | `core/tests/Bloomlings.Content.Tests` | 2 | tests and golden replays of the legacy path |
 | `core/tests/Bloomlings.Solver.Tests` | 3 | tests and golden replays of the legacy path |
 | `core/tests/Bloomlings.Generator.Tests` | 5 | tests and golden replays of the legacy path |
-| `client/Assets/Bloomlings` | 26 | the legacy gameplay views and services, still compiled; round levels route to the round entry point |
+| `client/Assets/Bloomlings` | 24 | the legacy gameplay views and services, still compiled; round levels route to the round entry point |
 | `playtest` | 16 | the legacy level screen, its painters and the design board preview fixtures |
 | `tools` | 8 | old pilot checks and the gameplay audit (research tools) |
 
@@ -46,8 +46,6 @@ the round rules in T058/T059).
 - `client/Assets/Bloomlings/Tests/EditMode/EventTimelineTests.cs`
 - `client/Assets/Bloomlings/Tests/EditMode/GuestWinArchiveTests.cs`
 - `client/Assets/Bloomlings/Tests/EditMode/GuideTourTests.cs`
-- `client/Assets/Bloomlings/Tests/EditMode/PodLinksTests.cs`
-- `client/Assets/Bloomlings/Tests/EditMode/TimelineReplayTests.cs`
 - `client/Assets/Bloomlings/Tests/EditMode/WinEvidenceTests.cs`
 - `client/Assets/Bloomlings/UI/Design/GuideTour.cs`
 - `client/Assets/Bloomlings/UI/Design/PodLinkRules.cs`
