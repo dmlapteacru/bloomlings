@@ -1,0 +1,39 @@
+{
+ "picture": "P1189",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+shutters+latch||tune|2026-12-24",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0,
+    "attempts": 11,
+    "quick": 11,
+    "evaluated": 9,
+    "seconds": 183
+   },
+   "tried": 11,
+   "found": 1,
+   "reasons": {
+    "связки: доза снижена до минимума (вынужденные решения)": 1,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 2,
+    "evaluate: нет решения": 5,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
+    "evaluate: ниже 5 %": 2
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+shutters+latch|Super Hard": {
+   "t": 0,
+   "cols": 5,
+   "offset": -1.97,
+   "quick": 0.05,
+   "at": "2026-12-26"
+  }
+ },
+ "placed": [
+  "P1189-Slinks+shutters+latch-g1224-a-10"
+ ]
+}

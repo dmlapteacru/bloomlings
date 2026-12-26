@@ -1,0 +1,33 @@
+{
+ "picture": "P1148",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|cells||tune|breather|2026-12-24",
+   "tune": {
+    "slot": "breather",
+    "t": 0.7,
+    "attempts": 1,
+    "quick": 4,
+    "evaluated": 1,
+    "seconds": 1
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|cells|breather": {
+   "t": 0.7,
+   "cols": 3,
+   "offset": -5,
+   "quick": 0.9,
+   "at": "2026-12-26"
+  }
+ },
+ "placed": [
+  "P1148-Ncells-g1224-br-0"
+ ]
+}

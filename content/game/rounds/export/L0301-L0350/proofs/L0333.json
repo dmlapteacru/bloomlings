@@ -1,0 +1,244 @@
+{
+ "format": "round-proof.v1",
+ "number": 333,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 14000000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 14000000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 14000000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 22425000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 54975000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 139975000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 218700000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 239575000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 268950000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 282700000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 294850000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 307750000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 317050000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 329150000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 345025000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 365475000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 386775000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 398650000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 420625000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 445175000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 454975000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 480600000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 489875000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 510825000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 532700000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 548075000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 209,
+  "share": 0.523,
+  "wilson95": [
+   0.474,
+   0.571
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.1,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.05,
+   "tight": 0.92
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 140,
+   "share": 0.7,
+   "wilson95": [
+    0.633,
+    0.759
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 1,
+   "traps": 1,
+   "top": 1
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 0,
+     "depth": 4,
+     "behind": 2,
+     "key": 568,
+     "atW": 0.089,
+     "command": 5,
+     "waitMs": 36125
+    }
+   ],
+   "maxBlocked": 1,
+   "limit": 2,
+   "lastOpenAtW": 0.089,
+   "waits": true,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "W",
+     "name": "Снег",
+     "from": "R",
+     "cells": 5,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 16,
+       "count": 5,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 5,
+   "pressure": {
+    "with": 1.05,
+    "without": 0.68
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0301-L0350.md",
+  "notes": [
+   "класс на границе по Wilson 47 %–57 % — нужно решение владельца (§5)",
+   "после 80 % W запусков 6 (ориентир 1–4, §10)",
+   "последний запуск при 98 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

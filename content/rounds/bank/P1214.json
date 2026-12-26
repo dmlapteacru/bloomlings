@@ -1,0 +1,35 @@
+{
+ "picture": "P1214",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|canal||tune|after-hard|2026-12-24",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.19,
+    "attempts": 3,
+    "quick": 6,
+    "evaluated": 3,
+    "seconds": 50
+   },
+   "tried": 3,
+   "found": 1,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 2
+   }
+  }
+ ],
+ "tune": {
+  "Normal|canal|after-hard": {
+   "t": 0.19,
+   "cols": 4,
+   "offset": -0.22,
+   "quick": 0.85,
+   "at": "2026-12-26"
+  }
+ },
+ "placed": [
+  "P1214-Ncanal-g1224-2"
+ ]
+}

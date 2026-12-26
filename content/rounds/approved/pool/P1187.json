@@ -1,7 +1,7 @@
 {
  "code": "P1187",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0326",
  "version": 1,
  "title": "Чеширский кот",
  "theme": "heroes-2026-12-25",

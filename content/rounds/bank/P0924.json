@@ -1,0 +1,35 @@
+{
+ "picture": "P0924",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|canal+hidden||tune|after-hard|2026-12-24",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.08,
+    "attempts": 2,
+    "quick": 3,
+    "evaluated": 2,
+    "seconds": 47
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "evaluate: канал: родник открыт при 19 % W на сохранённом решении, нужно 20–30 % (§8 «Остров за водой»)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|canal+hidden|after-hard": {
+   "t": 0.08,
+   "cols": 4,
+   "offset": -1.46,
+   "quick": 0.875,
+   "at": "2026-12-26"
+  }
+ },
+ "placed": [
+  "P0924-Ncanal+hidden-g1224-a-1"
+ ]
+}

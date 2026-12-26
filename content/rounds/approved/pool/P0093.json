@@ -1,7 +1,7 @@
 {
  "code": "P0093",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0320",
  "version": 2,
  "title": "Рыцарский щит",
  "theme": "batch-0061",

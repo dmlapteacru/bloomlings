@@ -1,0 +1,283 @@
+{
+ "format": "round-proof.v1",
+ "number": 324,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 20275000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 20275000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 20275000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 88900000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 110750000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 133775000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 133775000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 157225000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 245250000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 269375000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 338825000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 353000000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 375175000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 388100000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 424850000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 438875000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 451825000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 481825000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 495450000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 520175000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 550025000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 566175000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 599475000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 617475000
+   },
+   {
+    "type": "tap",
+    "pod": 30,
+    "atUs": 632300000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 634925000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 649625000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 659300000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 676475000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 698775000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 203,
+  "share": 0.507,
+  "wilson95": [
+   0.459,
+   0.556
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.08,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.34,
+   "tight": 0.93
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 187,
+   "share": 0.468,
+   "wilson95": [
+    0.419,
+    0.516
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 1,
+   "traps": 1,
+   "top": 1
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 0,
+     "depth": 6,
+     "behind": 2,
+     "key": 437,
+     "atW": 0.545,
+     "command": 15,
+     "waitMs": 308450
+    }
+   ],
+   "maxBlocked": 1,
+   "limit": 2,
+   "lastOpenAtW": 0.545,
+   "waits": true,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "L",
+     "count": 30,
+     "cells": 42,
+     "atW": 0.569,
+     "command": 16,
+     "front": 16
+    }
+   ],
+   "lastOpenAtW": 0.569,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "H",
+     "name": "Лаванда",
+     "from": "L",
+     "cells": 2,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 30,
+       "count": 2,
+       "row": 3
+      }
+     ]
+    }
+   ],
+   "cells": 2,
+   "pressure": {
+    "with": 1.34,
+    "without": 1.25
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0301-L0350.md",
+  "notes": [
+   "спокойная игра 47 % на границе по Wilson — решение человека (§5)",
+   "класс на границе по Wilson 46 %–56 % — нужно решение владельца (§5)",
+   "после 80 % W запусков 6 (ориентир 1–4, §10)",
+   "последний запуск при 95 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 264.6 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

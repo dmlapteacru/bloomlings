@@ -1,7 +1,7 @@
 {
  "code": "P1140",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0338",
  "version": 2,
  "title": "Тыквенный патиссон с листом",
  "theme": "100 простых читаемых картинок — 2026-11-02",

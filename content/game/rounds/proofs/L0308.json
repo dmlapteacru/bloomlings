@@ -1,0 +1,267 @@
+{
+ "format": "round-proof.v1",
+ "number": 308,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 16000000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 88175000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 106375000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 133275000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 146200000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 161375000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 177600000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 238475000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 238475000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 269125000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 288550000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 309250000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 316500000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 375250000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 391475000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 494475000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 532000000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 558200000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 571575000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 621550000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 638900000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 660800000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 668225000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 686350000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 706775000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 726900000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 743375000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 204,
+  "share": 0.51,
+  "wilson95": [
+   0.461,
+   0.559
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.05,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.42,
+   "tight": 0.92
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 121,
+   "share": 0.605,
+   "wilson95": [
+    0.536,
+    0.67
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 280,
+     "cells": 70,
+     "held": {
+      "material": "S",
+      "under": 31,
+      "share": 0.323
+     },
+     "atW": 0.277,
+     "command": 9,
+     "front": 0
+    }
+   ],
+   "lastOpenAtW": 0.277,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (280): при раскрытии ни одна клетка под ним не доступна сразу (§8: новый фронт)",
+    "бутон 1 (280): под ним 32 % материала S (31 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  },
+  "repair": {
+   "material": "E",
+   "count": 20,
+   "atW": 0.047,
+   "command": 4,
+   "before": {
+    "places": 4,
+    "meanFree": 0,
+    "fullShare": 1,
+    "most": 4
+   },
+   "after": {
+    "places": 5,
+    "meanFree": 3.44,
+    "fullShare": 0,
+    "most": 4
+   },
+   "fastMost": 5,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0301-L0350.md",
+  "notes": [
+   "бутон 1 (280): при раскрытии ни одна клетка под ним не доступна сразу (§8: новый фронт)",
+   "бутон 1 (280): под ним 32 % материала S (31 клеток; §8: раскрытие меняет полезность лотов)",
+   "класс на границе по Wilson 46 %–56 % — нужно решение владельца (§5)",
+   "после 80 % W запусков 6 (ориентир 1–4, §10)",
+   "последний запуск при 97 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

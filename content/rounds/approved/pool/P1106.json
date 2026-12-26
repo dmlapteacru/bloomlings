@@ -1,7 +1,7 @@
 {
  "code": "P1106",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0309",
  "version": 1,
  "title": "Жёлтая канатная кабинка",
  "theme": "100 простых читаемых картинок — 2026-11-02",

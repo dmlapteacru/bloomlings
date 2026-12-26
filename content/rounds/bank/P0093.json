@@ -24,6 +24,26 @@
     "evaluate: нет решения": 2,
     "evaluate: ниже 5 %": 3
    }
+  },
+  {
+   "combo": "Super Hard|links+repair+cells||tune|2026-12-24",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.27,
+    "attempts": 9,
+    "quick": 25,
+    "evaluated": 8,
+    "seconds": 91
+   },
+   "tried": 9,
+   "found": 1,
+   "reasons": {
+    "evaluate: ниже 5 %": 4,
+    "быстрая оценка вне зоны после поправок": 1,
+    "evaluate: нет решения": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 31 % (не больше 25 %, §5)": 1
+   }
   }
  ],
  "tune": {
@@ -33,6 +53,16 @@
    "offset": -2.06,
    "quick": 0.1,
    "at": "2026-12-25"
+  },
+  "Super Hard|links+repair+cells|Super Hard": {
+   "t": 0.27,
+   "cols": 3,
+   "offset": -0.68,
+   "quick": 0.1,
+   "at": "2026-12-26"
   }
- }
+ },
+ "placed": [
+  "P0093-Slinks+repair+cells-g1224-a-8"
+ ]
 }

@@ -1,7 +1,7 @@
 {
  "code": "P1203",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0337",
  "version": 1,
  "title": "Стойкий оловянный солдатик",
  "theme": "heroes-2026-12-25",

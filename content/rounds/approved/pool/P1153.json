@@ -1,7 +1,7 @@
 {
  "code": "P1153",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0302",
  "version": 2,
  "title": "Тапир с пятнистым платком",
  "theme": "100 простых читаемых картинок — 2026-11-02",

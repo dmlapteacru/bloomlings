@@ -1,0 +1,306 @@
+{
+ "format": "round-level.v1",
+ "number": 303,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "picture": {
+  "id": "P0351",
+  "version": 2
+ },
+ "board": {
+  "w": 44,
+  "h": 44,
+  "rowsBottomFirst": [
+   "######################.#####################",
+   "#..........................................#",
+   "#.............................NNNNNNNN.....#",
+   "#..........................NNNBBBBBBBBNNN..#",
+   "#.........................NBBBSSSSSSSSBBBN.#",
+   "#.........................NSSSSSSSSSSSSSSN.#",
+   "#..........................NSSSSSSSSSSSSN..#",
+   "#.........................EENNNNNNSSSSBN...#",
+   "#..................EEEEEEEEEEEEENNSSSSBN...#",
+   "#...........EEEEEEEEEEEEEEEAAAAAANSSSSBN...#",
+   "#....EEEEEEEEEEEEEEEAAAAAAERRRRRRNSSSSBN...#",
+   "#...EEEEEEEEEAAAAAAEYYYYYYERRRRRRNSSSSBN...#",
+   "#..EZEAAAAAAEYYYYYYEYYYYYYEEEEEEENSSSSBN...#",
+   "#..EZEYYYYYYEYYYYYYEEEEEEEZZZZZZZSSSSSBN...#",
+   "#..EZEYYYYYYEEEEEEEZZZZZZZSSSSSSSSSSSSBN...#",
+   "#..EZEEEEEEEZZZZZZZSBBBBSSSSSSSSSSSSSSNE...#",
+   "#..EZZZZZZZZSSSSSSSSSSSSSSSBBBBSSSSSSNAE...#",
+   "#..ESSBBBBSSSSSSSSSSSSSSSSSSSSSSSNNNNAAE...#",
+   "#..ESSSSSSSSSBBBBSSSSSSNNNZZZZZZZZEAAAAE...#",
+   "#..ESSSSSSSSSSSSSSSZEEEBBNEEEZZZZZEAAAAE...#",
+   "#..ESSSSNNNSZZZZZZZBNNEBBNENNNZZZZEAAAAE...#",
+   "#..EZEEEBBNEEEZZZZEBBBSBBNNBBNEZZZEAAAAE...#",
+   "#..EBNNEBBNENNNZZZEBBSEESEENBBEZZZEAAAAE...#",
+   "#..EBBBSBBNNBBNEZZEESEEESEEENEEZZZEAAAAE...#",
+   "#..EBBSEESEENBBEZNNNSEEYYAEENNNNZZEAAAAE...#",
+   "#..EESEEESEEENEEZBBBSSSYYYSSNBBNZZEAAAAE...#",
+   "#.NNNSEEYYAEENNNNBBBSEEYYYEENBBNZZEAAAAE...#",
+   "#.BBBSSSYYYSSNBBNZEESEEESEEENEEZZZEAAAAE...#",
+   "#.BBBSEEYYYEENBBNZEBBSEESEEBBNEZZZEAAAAE...#",
+   "#..EESEEESEEENEEZZEBBBSSSSSBBNEZZZEAAAAE...#",
+   "#..EBBSEESEEBBNEZZZBBBEBBNEBBNZZZZEAAAAE...#",
+   "#..EBBBSSSSSBBNEZZZZEEEBBNEEEECCCCCAAAAE...#",
+   "#..EBBBEBBNEBBNZZZZZZCCBBNERRRECCCCCCAAE...#",
+   "#..EZEEEBBNEEEECCCCCCCCCCCERRRECCCCCCCCE...#",
+   "#..EZZZCBBNERRRECCCCCCCCCCERRRECCEEEEEE....#",
+   "#...ECCCCCCERRRECCCCCCCCCCERRREEE..........#",
+   "#....ECCCCCERRRECCCEEEEEEEERRE.............#",
+   "#.....EECCCERRREEEEEEEEEERRRRE.............#",
+   "#.......EEEEERRREEERRRRRRRRRE..............#",
+   "#...........ERRRCCCCCRRRRRRE...............#",
+   "#............EERRRRRREEEEEE................#",
+   "#..............EEEEEE......................#",
+   "#..........................................#",
+   "############################################"
+  ],
+  "entries": [
+   22
+  ],
+  "hiddenCells": [
+   765,
+   766,
+   767,
+   768,
+   769,
+   809,
+   810,
+   811,
+   812,
+   813,
+   816,
+   817,
+   818,
+   819,
+   820,
+   853,
+   854,
+   855,
+   856,
+   857,
+   860,
+   861,
+   862,
+   863,
+   864,
+   897,
+   898,
+   899,
+   900,
+   901,
+   904,
+   905,
+   906,
+   907,
+   908,
+   948,
+   949,
+   950,
+   951,
+   952,
+   1165,
+   1166,
+   1167,
+   1168,
+   1209,
+   1210,
+   1211,
+   1212,
+   1253,
+   1254,
+   1255,
+   1256,
+   1297,
+   1298,
+   1299,
+   1300,
+   1341,
+   1342,
+   1343,
+   1344
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "E",
+   "count": 56
+  },
+  {
+   "code": "E",
+   "count": 55
+  },
+  {
+   "code": "E",
+   "count": 55
+  },
+  {
+   "code": "E",
+   "count": 55,
+   "group": "B"
+  },
+  {
+   "code": "E",
+   "count": 55
+  },
+  {
+   "code": "E",
+   "count": 55,
+   "group": "D"
+  },
+  {
+   "code": "R",
+   "count": 23,
+   "group": "A"
+  },
+  {
+   "code": "R",
+   "count": 23
+  },
+  {
+   "code": "R",
+   "count": 23
+  },
+  {
+   "code": "C",
+   "count": 26,
+   "group": "A"
+  },
+  {
+   "code": "C",
+   "count": 26
+  },
+  {
+   "code": "C",
+   "count": 25
+  },
+  {
+   "code": "Z",
+   "count": 40
+  },
+  {
+   "code": "Z",
+   "count": 40,
+   "group": "D"
+  },
+  {
+   "code": "Z",
+   "count": 39
+  },
+  {
+   "code": "B",
+   "count": 44
+  },
+  {
+   "code": "B",
+   "count": 43
+  },
+  {
+   "code": "B",
+   "count": 43
+  },
+  {
+   "code": "N",
+   "count": 38
+  },
+  {
+   "code": "N",
+   "count": 37,
+   "group": "C"
+  },
+  {
+   "code": "N",
+   "count": 37
+  },
+  {
+   "code": "A",
+   "count": 29
+  },
+  {
+   "code": "A",
+   "count": 29,
+   "group": "B"
+  },
+  {
+   "code": "A",
+   "count": 29
+  },
+  {
+   "code": "S",
+   "count": 54
+  },
+  {
+   "code": "S",
+   "count": 53,
+   "group": "C"
+  },
+  {
+   "code": "S",
+   "count": 53
+  },
+  {
+   "code": "S",
+   "count": 53
+  },
+  {
+   "code": "Y",
+   "count": 26
+  },
+  {
+   "code": "Y",
+   "count": 26
+  }
+ ],
+ "tray": [
+  [
+   9,
+   21,
+   22,
+   8,
+   12,
+   26,
+   27
+  ],
+  [
+   6,
+   24,
+   7,
+   28,
+   19,
+   4,
+   5,
+   14
+  ],
+  [
+   1,
+   2,
+   3,
+   10,
+   25,
+   29,
+   13,
+   17
+  ],
+  [
+   0,
+   18,
+   15,
+   23,
+   16,
+   11,
+   20
+  ]
+ ],
+ "mechanics": [
+  "links",
+  "cells"
+ ],
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
