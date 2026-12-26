@@ -308,6 +308,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Whether the transition's level has started under the cover.</summary>
         private bool _transitionSwitched;
 
+        /// <summary>The event's level that starts under the cover (<see cref="PlayEvent"/>) instead of the main run's.</summary>
+        private (EventPack Pack, int Index, IEventPage Page)? _transitionEvent;
+
+        /// <summary>Whether an event's level starts under a loading screen also with a painter that needs none (the preview's films: as on the phone).</summary>
+        internal bool LoadingAlways { get; set; }
+
         /// <summary>Whether the transition goes Home after a win (the owner's word of 2026-12-18) instead of into a level.</summary>
         private bool _transitionHome;
 
@@ -639,7 +645,7 @@ namespace Bloomlings.Playtest.Design
 
             if (Trail is TrailSession trail && !trail.Game.Done)
             {
-                OpenEvent(trail.Pack, trail.Cut.NextLevel(trail.Wins), trail);
+                PlayEvent(trail.Pack, trail.Cut.NextLevel(trail.Wins), trail);
             }
         }
 
@@ -683,14 +689,39 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            OpenEvent(bingo.Pack, bingo.LevelOf(cell), bingo);
+            PlayEvent(bingo.Pack, bingo.LevelOf(cell), bingo);
+        }
+
+        /// <summary>
+        /// From an event's page into its level as Home's Play goes into one (the owner, 2026-12-26: "is the way to the game not too quick? and what about the loading screen?"): the loading
+        /// screen fades in over the page, the level starts under it, and it fades out once the level's pictures are made.
+        /// </summary>
+        private void PlayEvent(EventPack pack, int index, IEventPage page)
+        {
+            if (Transitioning)
+            {
+                return;
+            }
+
+            if (!_runtimePreparation && !LoadingAlways)
+            {
+                OpenEvent(pack, index, page);
+                return;
+            }
+
+            _transitionSince = Now;
+            _transitionEvent = (pack, index, page);
+            _transitionSwitched = false;
+            _transitionReady = false;
+            Loading.Start();
+            Sound.Play(SoundCue.Click);
         }
 
         /// <summary>
         /// Opens level <paramref name="index"/> of <paramref name="pack"/> (1-based, clamped) on the round level screen; a
         /// <paramref name="page"/>'s level counts its win and goes back to it.
         /// </summary>
-        public void OpenEvent(EventPack pack, int index, IEventPage? page = null)
+        public void OpenEvent(EventPack pack, int index, IEventPage? page = null, bool quiet = false)
         {
             int count = pack.Rounds.LevelCount;
             int number = Math.Max(1, Math.Min(count, index));
@@ -709,7 +740,11 @@ namespace Bloomlings.Playtest.Design
             {
             }
 
-            Sound.Play(SoundCue.Click);
+            if (!quiet)
+            {
+                Sound.Play(SoundCue.Click);
+            }
+
             IReadOnlyDictionary<char, string>? palette = picture == null ? null : pack.PaletteOf(picture.Id);
             ShowRound(new RoundLevelScreen(this, number, level, picture, new RoundBrowse(pack, number, count, palette, pack.Id + "/" + (picture?.Id ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture)), page)));
         }
@@ -1632,8 +1667,8 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public bool Back()
         {
-            // The photo on its way into the profile, or the guide leading to it: back waits.
-            if (Memory.HoldsBack)
+            // The photo on its way into the profile, or the guide leading to it: back waits; so it does while an event's level is about to start under its loading.
+            if (Memory.HoldsBack || _transitionEvent != null)
             {
                 return true;
             }
@@ -2640,6 +2675,11 @@ namespace Bloomlings.Playtest.Design
                     {
                         GoHome();
                     }
+                    else if (_transitionEvent is (EventPack pack, int index, IEventPage page))
+                    {
+                        _transitionEvent = null;
+                        OpenEvent(pack, index, page, quiet: true);
+                    }
                     else
                     {
                         LoadLevel(_transitionLevel);
@@ -2677,6 +2717,10 @@ namespace Bloomlings.Playtest.Design
             {
                 // "Pick for me!" has fallen on a picture: its level starts.
                 PlayBingo(drawn);
+                if (!Transitioning && IsOpen(Overlay.Bingo))
+                {
+                    Bingo.StopDraw();
+                }
             }
 
             // The round statistics follow the level's screen (an attempt's start, its end, the checkpoint).

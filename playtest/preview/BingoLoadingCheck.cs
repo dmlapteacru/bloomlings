@@ -37,6 +37,8 @@ namespace Bloomlings.Playtest.Preview
             using var phone = new SlowPhone("bingo loading", root, pack, folder, failures);
             DesignApp app = phone.App;
             BingoSession s = app.Bingo!;
+            // The same draws on every run.
+            s.Dice = new Random(3).Next;
             Open(phone, s, Fixtures.BingoHalf, "opening from Home");
             phone.For(2f);
             BingoRegions r = Fixtures.BingoPage(phone.Painter);
@@ -75,6 +77,32 @@ namespace Bloomlings.Playtest.Preview
                 phone.For(0.3f);
             });
 
+            phone.Part("\"Pick for me!\" and the loading into its level", () =>
+            {
+                phone.Tap(r.Play);
+                phone.For(BingoLook.DrawEnds(BingoLook.DrawSteps) + 0.1f);
+                if (!app.Transitioning)
+                {
+                    phone.Fail("no loading after the draw");
+                }
+
+                phone.Until("the level", phone.InLevel);
+            }, covered: true);
+            phone.Part("back from the level, nothing won", () =>
+            {
+                app.Back();
+                phone.For(1f);
+            });
+            // The first seconds of a level with a key turning on its board (its back was first asked for as it turned round, 2026-12-26).
+            int key = Enumerable.Range(1, s.Pack.Rounds.LevelCount).First(n => s.Pack.Rounds.GetLevel(n).Latches.Count > 0 && !s.Game.Won(s.CellOf(n)));
+            phone.Part("the loading into a level with a key", () =>
+            {
+                app.PlayBingo(s.CellOf(key));
+                phone.Until("the level", phone.InLevel);
+            }, covered: true);
+            phone.Part("that level's first seconds", () => phone.For(4f));
+            app.Back();
+            phone.For(0.5f);
             phone.Win(() => app.PlayBingo(6), s.LevelOf(6));
             phone.Part("back with a win that closes two lines", () =>
             {

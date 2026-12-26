@@ -484,7 +484,14 @@ namespace Bloomlings.Playtest.Design
             p.Picture(UiRaster.SoftOvalKey, shadow, (w, h) => UiRaster.SoftOval(w, h));
             p.PopTransform();
             (float sx, bool back) = RoundLook.KeySpin(RoundLook.KeyTurns(seconds));
-            UprightKey(p, RoundLook.KeyBox(cell, surface).Offset(0f, -rise * cell.Width), metal, pips, sx, back);
+            Box box = RoundLook.KeyBox(cell, surface);
+            UprightKey(p, box.Offset(0f, -rise * cell.Width), metal, pips, sx, back);
+            if (p is IPictureWarmer { WarmsPictures: true } warmer)
+            {
+                // Its other side is made with the first one, under the level's loading: first asked for as it turns round, it would hold the phone's frame.
+                Rgba other = back ? metal : RoundLook.KeyBack(metal);
+                warmer.Warm(() => p.Picture(UiRaster.UprightKeyKey(other, pips), box, (w, h) => UiRaster.UprightKey(w, h, other, pips)));
+            }
         }
 
         /// <summary>

@@ -516,7 +516,7 @@ namespace Bloomlings.Playtest.Design
         public float DrawnAt { get; private set; } = Never;
 
         /// <summary>The picture the last draw fell on: the next one falls on another.</summary>
-        private int _lastDrawn = -1;
+        internal int LastDrawn { get; private set; } = -1;
 
         private static readonly Random s_random = new Random();
 
@@ -538,24 +538,27 @@ namespace Bloomlings.Playtest.Design
             DrawnAt = card == View ? now : now + BingoLook.SlideFor;
             Go(card, now);
             Tip.Close(now);
-            Drawn = Game.Draw(card, BingoLook.DrawSteps, Dice, _lastDrawn);
+            Drawn = Game.Draw(card, BingoLook.DrawSteps, Dice, LastDrawn);
         }
 
-        /// <summary>The picture whose level starts now, the draw over at <paramref name="now"/>; −1 while none is due.</summary>
+        private bool _taken;
+
+        /// <summary>The picture whose level starts now, the draw over at <paramref name="now"/>, once; −1 while none is due. It stays lit until the page is left (<see cref="StopDraw"/>).</summary>
         internal int TakeDrawn(float now)
         {
-            if (Drawn.Count == 0 || now - DrawnAt < BingoLook.DrawEnds(Drawn.Count))
+            if (Drawn.Count == 0 || _taken || now - DrawnAt < BingoLook.DrawEnds(Drawn.Count))
             {
                 return -1;
             }
 
-            _lastDrawn = Drawn[Drawn.Count - 1];
-            StopDraw();
-            return _lastDrawn;
+            _taken = true;
+            LastDrawn = Drawn[Drawn.Count - 1];
+            return LastDrawn;
         }
 
-        private void StopDraw()
+        internal void StopDraw()
         {
+            _taken = false;
             Drawn = Array.Empty<int>();
             DrawnAt = Never;
         }

@@ -337,6 +337,18 @@ namespace Bloomlings.Playtest.Preview
                     Run(app, p, 0.4f);
                 }
 
+                // As on the phone: a loading screen between the page and the level, the picture lit until it covers the page.
+                app.LoadingAlways = true;
+                Tap(p, BingoPage(p).Play);
+                Run(app, p, BingoLook.DrawEnds(BingoLook.DrawSteps) + 0.1f);
+                Expect(app.Transitioning && app.IsOpen(Overlay.Bingo) && s.Drawn.Count > 0 && app.Back() && app.Transitioning, "a loading comes, back does not stop it");
+                Run(app, p, 1.2f);
+                Expect(app.Transitioning && app.Screen == Screen.RoundLevel && Shows(p, PlaytestText.T("loading.word")), "the level under it");
+                Run(app, p, HeroLoading.TransitionSeconds);
+                Expect(!app.Transitioning && app.Screen == Screen.RoundLevel && app.Round!.Browse!.Index == s.LevelOf(s.LastDrawn), "the level of the picture drawn");
+                app.LoadingAlways = false;
+                app.Back();
+                Run(app, p, 0.4f);
                 Tap(p, BingoPage(p).Play);
                 Run(app, p, BingoLook.FlashAt(BingoLook.DrawSteps) + 0.14f);
             });
@@ -384,10 +396,12 @@ namespace Bloomlings.Playtest.Preview
 
             if (part == 3)
             {
+                app.LoadingAlways = true;
                 Open(Fixtures.BingoHalf);
                 film.Shoot(1.2f, "the card, its bar");
                 film.Tap(r.Play);
-                film.Shoot(BingoLook.DrawEnds(BingoLook.DrawSteps) + 2.2f, "Pick for me!");
+                film.Shoot(BingoLook.DrawEnds(BingoLook.DrawSteps), "Pick for me!");
+                film.Shoot(HeroLoading.TransitionSeconds + 1.8f, "the loading, its level");
                 return;
             }
 

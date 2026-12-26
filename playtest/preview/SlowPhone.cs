@@ -93,8 +93,11 @@ namespace Bloomlings.Playtest.Preview
             _dt = _phone.Held.Count > 0 ? 0f : Step;
         }
 
-        /// <summary>What is played in <paramref name="act"/> must never hold the page nor miss a picture (<paramref name="counts"/>; else it is only told).</summary>
-        public void Part(string what, Action act, bool counts = true)
+        /// <summary>
+        /// What is played in <paramref name="act"/> must never hold the page nor miss a picture (<paramref name="counts"/>; else it is only told). Under a loading's cover what comes up
+        /// is drawn for its pictures, so there none counts as missed (<paramref name="covered"/>).
+        /// </summary>
+        public void Part(string what, Action act, bool counts = true, bool covered = false)
         {
             (Draws, _held, _missed) = (0, 0, 0);
             _names.Clear();
@@ -106,7 +109,7 @@ namespace Bloomlings.Playtest.Preview
                 Fail($"{what} held the page for {_held} of {Draws} draws, for {names}");
             }
 
-            if (counts && _missed > 0)
+            if (counts && !covered && _missed > 0)
             {
                 Fail($"{what} was drawn without a picture for {_missed} of {Draws} draws: {names}");
             }
@@ -134,7 +137,11 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>The level <paramref name="play"/> opens, won by its saved solution (level <paramref name="level"/>'s), its finale up and its button ready.</summary>
         public void Win(Action play, int level)
         {
-            play();
+            Part("the loading into the level", () =>
+            {
+                play();
+                Until("the level", InLevel);
+            }, covered: true);
             RoundLevelScreen round = App.Round!;
             round.SkipGuide();
             round.CloseIntro();
@@ -142,6 +149,9 @@ namespace Bloomlings.Playtest.Preview
             RoundPlayPreview.PlayUntil(round, RoundJson.ReadProof(File.ReadAllText(proof)), Play, () => round.Won);
             Until("the finale", () => round.EndShownAt >= 0f && round.UiNow - round.EndShownAt >= WinLooks.TapAt + 0.2f);
         }
+
+        /// <summary>Whether a level is played, the loading gone from it.</summary>
+        public bool InLevel() => App.Screen == Screen.RoundLevel && App.Round != null && !App.Transitioning;
 
         private void Play(float seconds, Func<bool>? until)
         {

@@ -2157,9 +2157,11 @@ the playtest's `BingoScreen`, `BingoSession`; tokens `ui.bingo.*`, slots `ui.bin
 - **A tap** brings it forward in 0.32 s over the darkened page (62 %), with how long its level is (Short to 1000 cubes, Medium to 1700, Long), "Hard" where it is, and Play; a tap beside it puts it back in
   0.24 s from wherever it is. A won one is only looked at ("Solved!"). Nothing pulses.
 - **"Pick for me!"** (his words: "a short randomizer: the pictures begin to light up, then the choice falls on one, it lights up a couple of times and the game begins"): the page darkens by half, ten of the
-  card's pictures left light up one after another in a gold ring, 0.07 s apart at first, 0.24 s at the end, each going out softly as the next one comes; the last one flashes twice (0.56 s) and its level starts by itself, 2.1 s
-  after the tap. Any picture left is as likely as another, never the one of the draw before while there is another; one left flashes at once. A full card gives way to the next first; back or the cross stops it; with no
+  card's pictures left light up one after another in a gold ring, 0.07 s apart at first, 0.24 s at the end, each going out softly as the next one comes; the last one flashes twice (0.56 s), 2.1 s after the
+  tap in all, and stays lit as the way to its level begins. Any picture left is as likely as another, never the one of the draw before while there is another; one left flashes at once. A full card gives way to the next first; back or the cross stops it; with no
   life left the card that says so comes at once.
+- **Into a level** ("is the way to the game not too quick? and what about the loading screen?"): from "Pick for me!" and from Play through a hero's loading screen as Home's Play (§6.28), the level made under it; the levels of
+  Heart Week and Egg Trail the same since that day (`DesignApp.PlayEvent`). Back from a level at once: the page goes on with the win.
 - **Back with a win** the page opens on the picture in front, grey: its colours rise through it from the foot in 0.75 s, "Solved!", it is looked at for 0.4 s, flies to its cell (0.55 s) and lands with a
   soft knock and sparkles; the tab and the bar count up. From then on the player may tap on.
 - **A line it closes**: its pictures hop one after another (0.36 s each, 0.10 s apart, sparkles on each) as a light runs along to the prize; the prize leaves its place, 2.3 times as large, hangs over the card
