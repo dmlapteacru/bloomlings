@@ -15,7 +15,7 @@ namespace Bloomlings.Client.UI.Design
         };
 
         /// <summary>The mill's hub on the map: x and height.</summary>
-        public const float MillX = 730f, MillUp = 5896.11f;
+        public const float MillX = 730f, MillUp = 5884.9f;
 
         /// <summary>The crack over an egg's near side from left to right: x and height in the egg's units.</summary>
         public static readonly float[] Crack =
