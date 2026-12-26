@@ -462,9 +462,18 @@ namespace Bloomlings.Playtest.Design
         public bool CollectShown(float now) =>
             Game.Finale == MakeoverFinale.Opened && OpenAt > Never && now - OpenAt >= MakeoverFinaleLook.CollectAt(MakeoverFinaleLook.Count(Game.Chest ?? Plan.Grand));
 
+        /// <summary>Whether Collect's rewards wait in memory for a save that writes.</summary>
+        private bool _held;
+
         /// <summary>A tap on an avatar of the open chest: picked (another tap picks the other until Collect) and written.</summary>
         public bool Pick(int index)
         {
+            if (_held)
+            {
+                // Collect's save did not write: its rewards, the avatar among them, wait in memory for the retry. Another one now would be shown and never owned.
+                return false;
+            }
+
             MakeoverChest? chest = Game.Chest;
             string[] before = Game.Format();
             if (chest == null || index < 0 || index >= chest.Avatars.Count || !Game.ChooseAvatar(chest.Avatars[index]))
@@ -504,10 +513,12 @@ namespace Bloomlings.Playtest.Design
             {
                 // The save not written: Collect stays for a retry with the same key (the reward held once in memory).
                 FailedAt = now;
+                _held = true;
                 return null;
             }
 
             // A server economy pays no event rewards yet: the chest is completed here, its rewards shown, not credited.
+            _held = false;
             Game.Complete();
             CollectedAt = now;
             Save();
