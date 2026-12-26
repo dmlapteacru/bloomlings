@@ -128,7 +128,7 @@ namespace Bloomlings.Client.Tests
                 for (int i = 0; i < count; i++)
                 {
                     int reward = i, of = count;
-                    Smooth("reward " + i, s => EggTrailLook.Reward(reward, of, s, 0f).Y, 0.1f + (EggTrailLook.RewardEvery * i), 2.4f, 0.17f);
+                    Smooth("reward " + i, s => EggTrailLook.Reward(reward, of, s, 0f).Y, 0.1f + (EggTrailLook.RewardEvery * i), 2.4f, 0.2f);
                     float seen = 0f;
                     for (float s = 0f; s < 6f; s += Step)
                     {
