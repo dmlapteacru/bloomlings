@@ -10,18 +10,26 @@ using SkiaSharp;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// The one way to film a page of the app at its true speed (the films of 2026-12-25 first came out twice as fast: <see cref="Fixtures"/>' own
+    /// The one way to film a page of the app, or a draft that is no page of it, at its true speed (the films of 2026-12-25 first came out twice as fast: <see cref="Fixtures"/>' own
     /// run steps at least 1/30 s, whatever it is asked). A film is played from its start: <see cref="Until"/> plays on without keeping, <see cref="Shoot"/>
     /// keeps every frame, frame n at n / <see cref="Fps"/> seconds, <see cref="Still"/> one picture at the phone's own size. When it is done it
     /// prints the ffmpeg command with the right rate.
     /// <code>
     /// using var film = new Film(content, dir, "egg-trail", wins: 60);
     /// film.App.OpenTrail(...);  film.Until(0.5f);  film.Shoot(3f);  film.Tap(box);  film.Shoot(2f);
+    ///
+    /// using var draft = new Film(dir, (p, now) => Draw(p, now), shape: "16x9");
+    /// draft.Shoot(4f);
     /// </code>
+    /// Strips of its consecutive frames: <c>tools/artkit/strip.py</c>.
     /// </summary>
     internal sealed class Film : IDisposable
     {
         private readonly string _folder;
+
+        private readonly DesignApp? _app;
+
+        private readonly Action<SkiaPainter, float>? _scene;
 
         private readonly int _width, _height;
 
@@ -29,6 +37,26 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>A film in <paramref name="folder"/> of the app <paramref name="app"/> makes in its own empty data folder, at <paramref name="fps"/> frames a second, its frames <paramref name="width"/> pixels wide; <paramref name="shape"/> another phone's (16x9, 19.5x9, 21x9) or a tablet's (4x3) screen.</summary>
         public Film(string folder, string name, Func<string, SkiaPainter, DesignApp> app, int fps = 60, int width = 720, string? shape = null)
+            : this(folder, fps, width, shape)
+        {
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "film-" + name);
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            _app = app(data, P);
+        }
+
+        /// <summary>A film of a scene that is no page of the app (a draft for the owner, a prop's own show): <paramref name="scene"/> draws the whole screen at the film's clock, which starts at 0.</summary>
+        public Film(string folder, Action<SkiaPainter, float> scene, int fps = 60, int width = 720, string? shape = null)
+            : this(folder, fps, width, shape)
+        {
+            _scene = scene;
+        }
+
+        private Film(string folder, int fps, int width, string? shape)
         {
             _folder = folder;
             Fps = fps;
@@ -38,17 +66,9 @@ namespace Bloomlings.Playtest.Preview
                 File.Delete(old);
             }
 
-            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "film-" + name);
-            if (Directory.Exists(data))
-            {
-                Directory.Delete(data, recursive: true);
-            }
-
-            Directory.CreateDirectory(data);
             (int w, int h, Insets insets) = shape switch { "16x9" => (1080, 1920, new Insets(63, 0)), "21x9" => (1080, 2520, new Insets(120, 70)), "4x3" => (1536, 2048, new Insets(48, 32)), _ => (1080, 2340, new Insets(110, 63)) };
             P = new SkiaPainter(w, h, insets);
             (_width, _height) = (width, (int)Math.Round(width * h / (float)w / 2f) * 2);
-            App = app(data, P);
         }
 
         /// <summary>A film of a fresh app with <paramref name="wins"/> levels won, Home shown and at rest.</summary>
@@ -59,7 +79,10 @@ namespace Bloomlings.Playtest.Preview
 
         public SkiaPainter P { get; }
 
-        public DesignApp App { get; }
+        public DesignApp App => _app ?? throw new InvalidOperationException("This film is of a scene, not of the app.");
+
+        /// <summary>The app's clock, or the scene's.</summary>
+        public float Now => _app?.Now ?? P.Now;
 
         public int Fps { get; }
 
@@ -67,12 +90,12 @@ namespace Bloomlings.Playtest.Preview
         public int Frames { get; private set; }
 
         /// <summary>Plays <paramref name="seconds"/> on without keeping a frame.</summary>
-        public void Skip(float seconds) => Until(App.Now + seconds);
+        public void Skip(float seconds) => Until(Now + seconds);
 
-        /// <summary>Plays on until the app's clock stands at <paramref name="clock"/>, exactly.</summary>
+        /// <summary>Plays on until the clock stands at <paramref name="clock"/>, exactly.</summary>
         public void Until(float clock)
         {
-            for (float left = clock - App.Now; left > 0.0005f; left = clock - App.Now)
+            for (float left = clock - Now; left > 0.0005f; left = clock - Now)
             {
                 Step(Math.Min(1f / 60f, left));
             }
@@ -81,9 +104,9 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>Plays on until <paramref name="done"/>, at most <paramref name="atMost"/> seconds; says so when it never was.</summary>
         public void Until(Func<bool> done, float atMost = 20f)
         {
-            for (float end = App.Now + atMost; !done();)
+            for (float end = Now + atMost; !done();)
             {
-                if (App.Now > end)
+                if (Now > end)
                 {
                     throw new InvalidOperationException("The film waited " + atMost.ToString(CultureInfo.InvariantCulture) + " s for a moment that did not come.");
                 }
@@ -103,7 +126,7 @@ namespace Bloomlings.Playtest.Preview
                 _parts.Add((part, Frames));
             }
 
-            float start = App.Now;
+            float start = Now;
             int count = (int)Math.Round(seconds * Fps);
             for (int i = 1; i <= count; i++)
             {
@@ -128,7 +151,14 @@ namespace Bloomlings.Playtest.Preview
         {
             P.Now += seconds;
             P.BeginFrame();
-            App.Draw(P, seconds);
+            if (_app != null)
+            {
+                _app.Draw(P, seconds);
+            }
+            else
+            {
+                _scene!(P, P.Now);
+            }
         }
 
         private void Keep(string file, int width, int height)

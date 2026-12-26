@@ -59,6 +59,44 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void AKnock_GrowsFromRest_AndIsTheCurveAnEggBreaksWith()
+        {
+            Assert.That(Motion.Knock(-1f, 6.5f, 2.5f, 0.85f), Is.EqualTo(0f), "before it");
+            Assert.That(Motion.Knock(0f, 6.5f, 2.5f, 0.85f), Is.EqualTo(0f), "at its start");
+            Assert.That(Motion.Knock(0.85f, 6.5f, 2.5f, 0.85f), Is.EqualTo(0f), "over");
+            Assert.That(Motion.Knock(50f, 6.5f, 2.5f, 0.85f), Is.EqualTo(0f), "long after");
+            float first = 0f, last = 0f;
+            for (int i = 1; i < 850; i++)
+            {
+                float s = i / 1000f, turn = Motion.Knock(s, 6.5f, 2.5f, 0.85f);
+                Assert.That(turn, Is.EqualTo(6.5f * Motion.Smooth(s / 0.35f) * (float)Math.Sin(2d * Math.PI * 2.5d * s / 0.85f)), "the curve the eggs of Egg Trail were approved with, at " + s);
+                Assert.That(Math.Abs(turn), Is.LessThanOrEqualTo(6.5f));
+                (first, last) = s < 0.17f ? (Math.Max(first, Math.Abs(turn)), last) : s > 0.68f ? (first, Math.Max(last, Math.Abs(turn))) : (first, last);
+            }
+
+            Assert.That(first, Is.LessThan(0.5f * last), "it grows");
+        }
+
+        [Test]
+        public void AKnock_PassesIntoARing_WithoutAHaltAndWithoutAJump()
+        {
+            const float Length = 0.85f, Step = 1f / 240f;
+            foreach ((float swings, float after) in new[] { (2.5f, -5f), (1.5f, -5f), (2f, 5f) })
+            {
+                float Turn(float s) => s < Length ? Motion.Knock(s, 6.5f, swings, Length) : Motion.Ring(s - Length, after, 2.6f, 0.9f);
+                float way = Turn(Length + Step) - Turn(Length - Step);
+                for (float s = Length - (6 * Step); s < Length + (6 * Step); s += Step)
+                {
+                    float moved = Turn(s + Step) - Turn(s);
+                    Assert.That(Math.Sign(moved), Is.EqualTo(Math.Sign(way)), swings + " swings: it goes on the same way at " + s);
+                    Assert.That(Math.Abs(moved), Is.InRange(0.1f, 0.8f), swings + " swings: neither a halt nor a jump at " + s);
+                }
+
+                Assert.That(Math.Abs(Turn(Length - Step)), Is.LessThan(0.8f), "it is in its middle as it breaks");
+            }
+        }
+
+        [Test]
         public void AHop_StartsAndLandsWhereItShould_HighestInItsMiddle()
         {
             Assert.That(Motion.Hop(1f, 2f, 5f, 4f, 3f, 0f), Is.EqualTo((1f, 2f)));
