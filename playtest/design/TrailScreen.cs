@@ -60,7 +60,33 @@ namespace Bloomlings.Playtest.Design
                     {
                         Kit.PrimaryButton(p, r.Level, s.Event.T("done"), null, set: s.Event.LevelSet);
                     }
+
+                    if (GrandNear(s))
+                    {
+                        Rehearse(p, app, r, s, now);
+                    }
                 });
+            }
+        }
+
+        /// <summary>Whether a grand stop that waits is the next one or waits already.</summary>
+        private static bool GrandNear(TrailSession s) => s.Game.GrandWaiting || (s.Plan.GrandWaits && !s.Game.Done && s.Game.Reached >= s.Plan.GrandStop);
+
+        /// <summary>
+        /// The grand stop's whole show drawn unseen, closed and with everything out, at the sizes and places it will have: whatever it draws is made
+        /// ahead without the event naming it (<see cref="TrailEvent.DrawFinale"/>; its taps are forgotten with the drawing).
+        /// </summary>
+        private static void Rehearse(IPainter p, DesignApp app, TrailRegions r, TrailSession s, float now)
+        {
+            Kit.EveryMoment = true;
+            try
+            {
+                s.Event.DrawFinale(p, app, r, s.Rehearsal(now, open: false), now, true);
+                s.Event.DrawFinale(p, app, r, s.Rehearsal(now, open: true), now, true);
+            }
+            finally
+            {
+                Kit.EveryMoment = false;
             }
         }
 
@@ -92,10 +118,12 @@ namespace Bloomlings.Playtest.Design
 
             p.HasSprite(s_check);
             Ask(p, e.Pictures);
-            bool grand = s.Game.GrandWaiting || (s.Plan.GrandWaits && s.Game.Reached >= s.Plan.GrandStop);
+            bool grand = GrandNear(s);
             for (int k = 0; k < r.Map.Stops.Count; k++)
             {
-                if (Near(r, TrailLook.StopBox(r, s.View, k), r.Screen.Height))
+                // A fling brings a stop on in half a second.
+                Box stop = TrailLook.StopBox(r, s.View, k);
+                if (Near(r, stop, (1.1f * r.Screen.Height) + (e.StopReach * stop.Height)))
                 {
                     Ask(p, e.StopPictures(k));
                     grand |= k == r.Map.Last;

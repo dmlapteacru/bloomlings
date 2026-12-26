@@ -355,6 +355,32 @@ namespace Bloomlings.Playtest.Design
 
         // ---- The grand stop that waits ----------------------------------------------------------------------------------------
 
+        /// <summary>
+        /// A session that keeps nothing, as this one will stand when the grand stop has come forward (<paramref name="open"/>: opened, everything out,
+        /// the first avatar picked): its show is drawn with it unseen, for its pictures (<see cref="TrailScreen"/>).
+        /// </summary>
+        internal TrailSession Rehearsal(float now, bool open)
+        {
+            var s = new TrailSession(Event, Pack, null) { Clock = now, OpenedAt = OpenedAt, View = View };
+            while (s.Game.AddWin())
+            {
+            }
+
+            s.Game.MarkSeen();
+            s.WinsBefore = s.Wins;
+            s.GrandAt = now - Event.GrandEnterSeconds - Event.GrandOpenSeconds;
+            if (open && s.Game.Open())
+            {
+                s.GrandOpenAt = now - Event.GrandOpenSeconds;
+                if (s.Plan.Grand.Avatars.Count > 0)
+                {
+                    s.Game.ChooseAvatar(s.Plan.Grand.Avatars[0]);
+                }
+            }
+
+            return s;
+        }
+
         /// <summary>Whether its show lies over the page at <paramref name="now"/> (<see cref="TrailEvent.DrawFinale"/>): the page's own taps wait.</summary>
         public bool FinaleOn(float now) =>
             GrandAt != Never && (Game.GrandWaiting || (CollectedAt != Never && now - CollectedAt < Event.GrandBackSeconds));

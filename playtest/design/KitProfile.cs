@@ -122,6 +122,12 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static bool MotionDrawn { get; set; }
 
+        /// <summary>
+        /// Set while a page draws itself unseen for its pictures (<see cref="IPictureWarmer.Warm"/>): a moving frame then draws every moment of its
+        /// loop, so a picture it shows only now and then (a paw print, a drop) is made with the rest.
+        /// </summary>
+        public static bool EveryMoment { get; set; }
+
         /// <summary>How many frames ahead an animated avatar asks for while it plays or is about to.</summary>
         private const int AvatarFramesAhead = 4;
 
@@ -222,6 +228,11 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.PopClip();
+            for (float t = 0f; EveryMoment && t < frame.LoopSeconds; t += 0.2f)
+            {
+                OwnerFrameMotion(p, frame, canvas, t);
+            }
+
             OwnerFrameMotion(p, frame, canvas, ProfileFrameMotion.Time(frame, p.Now));
             if (badge != null)
             {
