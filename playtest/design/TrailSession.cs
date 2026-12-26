@@ -134,8 +134,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The page's clock at its last frame, NaN before its first.</summary>
         private float _drawnAt = float.NaN;
 
-        /// <summary>Whether the pictures it may show later were asked for since it opened.</summary>
-        internal bool Warmed { get; set; }
+        /// <summary>How many parts of what it may show later were made ahead since it opened (<see cref="TrailScreen"/>).</summary>
+        internal int Warmed { get; set; }
 
         // The page's taps and pictures of the bar, made once: a frame makes no delegate for them.
         internal Action CloseTip { get; }
@@ -208,7 +208,7 @@ namespace Bloomlings.Playtest.Design
             View = float.NaN;
             Whole = false;
             _drawnAt = float.NaN;
-            Warmed = false;
+            Warmed = 0;
             Forget(now);
             FocusStop = Cut.Next(WinsBefore);
             if (Game.Unseen)
@@ -356,10 +356,11 @@ namespace Bloomlings.Playtest.Design
         // ---- The grand stop that waits ----------------------------------------------------------------------------------------
 
         /// <summary>
-        /// A session that keeps nothing, as this one will stand when the grand stop has come forward (<paramref name="open"/>: opened, everything out,
-        /// the first avatar picked): its show is drawn with it unseen, for its pictures (<see cref="TrailScreen"/>).
+        /// A session that keeps nothing, as this one will stand when the grand stop has come forward (<paramref name="open"/>: 0 still closed, else
+        /// this share into its opening, 1 with everything out, the first avatar picked): its show is drawn with it unseen, for its pictures
+        /// (<see cref="TrailScreen"/>).
         /// </summary>
-        internal TrailSession Rehearsal(float now, bool open)
+        internal TrailSession Rehearsal(float now, float open)
         {
             var s = new TrailSession(Event, Pack, null) { Clock = now, OpenedAt = OpenedAt, View = View };
             while (s.Game.AddWin())
@@ -369,9 +370,9 @@ namespace Bloomlings.Playtest.Design
             s.Game.MarkSeen();
             s.WinsBefore = s.Wins;
             s.GrandAt = now - Event.GrandEnterSeconds - Event.GrandOpenSeconds;
-            if (open && s.Game.Open())
+            if (open > 0f && s.Game.Open())
             {
-                s.GrandOpenAt = now - Event.GrandOpenSeconds;
+                s.GrandOpenAt = now - (open * Event.GrandOpenSeconds);
                 if (s.Plan.Grand.Avatars.Count > 0)
                 {
                     s.Game.ChooseAvatar(s.Plan.Grand.Avatars[0]);

@@ -49,40 +49,46 @@ namespace Bloomlings.Playtest.Design
             }
 
             Ask(p, r, s);
-            if (s.Whole && !s.Warmed && p is IPictureWarmer { WarmsPictures: true } warmer)
+            if (s.Whole && s.Warmed <= Rehearsals && (s.Warmed == 0 || GrandNear(s)) && p is IPictureWarmer { WarmsPictures: true } warmer)
             {
-                // Once the page stands: what a tap or the next win brings is made meanwhile.
-                s.Warmed = true;
-                warmer.Warm(() =>
-                {
-                    s.Event.WarmPictures(p, r, s);
-                    if (s.Wins >= s.Cut.Levels - 1)
-                    {
-                        Kit.PrimaryButton(p, r.Level, s.Event.T("done"), null, set: s.Event.LevelSet);
-                    }
-
-                    if (GrandNear(s))
-                    {
-                        Rehearse(p, app, r, s, now);
-                    }
-                });
+                // Once the page stands: what a tap or the next win brings is made meanwhile, a part of it a frame.
+                Warm(p, app, r, s, now, warmer, s.Warmed++);
             }
         }
+
+        /// <summary>Part <paramref name="step"/> of what is made ahead: first what the page may show, then the grand stop's show, a moment of it each.</summary>
+        private static void Warm(IPainter p, DesignApp app, TrailRegions r, TrailSession s, float now, IPictureWarmer warmer, int step) => warmer.Warm(() =>
+        {
+            if (step > 0)
+            {
+                Rehearse(p, app, r, s, now, step - 1);
+                return;
+            }
+
+            s.Event.WarmPictures(p, r, s);
+            if (s.Wins >= s.Cut.Levels - 1)
+            {
+                Kit.PrimaryButton(p, r.Level, s.Event.T("done"), null, set: s.Event.LevelSet);
+            }
+        });
 
         /// <summary>Whether a grand stop that waits is the next one or waits already.</summary>
         private static bool GrandNear(TrailSession s) => s.Game.GrandWaiting || (s.Plan.GrandWaits && !s.Game.Done && s.Game.Reached >= s.Plan.GrandStop);
 
+        /// <summary>The moments of the grand stop's show drawn unseen: closed, then its opening in quarters to everything out (what is thrown out of it is there only on the way).</summary>
+        private const int Rehearsals = 5;
+
         /// <summary>
-        /// The grand stop's whole show drawn unseen, closed and with everything out, at the sizes and places it will have: whatever it draws is made
-        /// ahead without the event naming it (<see cref="TrailEvent.DrawFinale"/>; its taps are forgotten with the drawing).
+        /// A moment of the grand stop's show drawn unseen at the sizes and places it will have (<paramref name="moment"/> 0 to
+        /// <see cref="Rehearsals"/> − 1): whatever it draws is made ahead without the event naming it (<see cref="TrailEvent.DrawFinale"/>; its taps
+        /// are forgotten with the drawing).
         /// </summary>
-        private static void Rehearse(IPainter p, DesignApp app, TrailRegions r, TrailSession s, float now)
+        private static void Rehearse(IPainter p, DesignApp app, TrailRegions r, TrailSession s, float now, int moment)
         {
             Kit.EveryMoment = true;
             try
             {
-                s.Event.DrawFinale(p, app, r, s.Rehearsal(now, open: false), now, true);
-                s.Event.DrawFinale(p, app, r, s.Rehearsal(now, open: true), now, true);
+                s.Event.DrawFinale(p, app, r, s.Rehearsal(now, moment / (Rehearsals - 1f)), now, true);
             }
             finally
             {

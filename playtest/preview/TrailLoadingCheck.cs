@@ -33,7 +33,11 @@ namespace Bloomlings.Playtest.Preview
                 string folder = Path.Combine(Path.GetTempPath(), "bloomlings-trail-loading-" + Guid.NewGuid().ToString("N"));
                 try
                 {
-                    failures.AddRange(Trail(root, pack, folder));
+                    failures.AddRange(Trail(root, pack, Path.Combine(folder, "played"), waiting: false));
+                    if (TrailEvents.Make(pack.Page)!.Plan.GrandWaits)
+                    {
+                        failures.AddRange(Trail(root, pack, Path.Combine(folder, "waiting"), waiting: true));
+                    }
                 }
                 finally
                 {
@@ -47,7 +51,8 @@ namespace Bloomlings.Playtest.Preview
             return failures;
         }
 
-        private static IEnumerable<string> Trail(string root, EventPack pack, string folder)
+        /// <summary>The page from Home and its levels, or (<paramref name="waiting"/>) a new launch's page on a grand stop still to open: nothing of it was asked for before.</summary>
+        private static IEnumerable<string> Trail(string root, EventPack pack, string folder, bool waiting)
         {
             var failures = new List<string>();
             using var painter = new SkiaPainter(540, 1170, new Insets(55, 32), draw: false);
@@ -157,6 +162,45 @@ namespace Bloomlings.Playtest.Preview
                 Until("the finale", () => round.EndShownAt >= 0f && round.UiNow - round.EndShownAt >= WinLooks.TapAt + 0.2f);
             }
 
+            void Grand()
+            {
+                Part("the grand stop coming forward", () =>
+                {
+                    Until("the grand stop", () => s.CanOpenGrand(app.Now));
+                    For(1f);
+                });
+                Part("its opening", () =>
+                {
+                    s.OpenGrand(app.Now);
+                    For(s.Event.GrandOpenSeconds + 0.5f);
+                });
+                Part("a pick and Collect", () =>
+                {
+                    s.Pick(1);
+                    For(0.5f);
+                    if (s.Collect(app.Now) != EventCredit.Credited)
+                    {
+                        failures.Add($"trail loading: {name}, Collect paid nothing");
+                    }
+
+                    For(s.Event.GrandBackSeconds + 1f);
+                });
+            }
+
+            if (waiting)
+            {
+                s.Set(s.Cut.Levels, app.Now);
+                For(0.3f);
+                phone.Late = true;
+                Part("opening from Home on the grand stop waiting", () =>
+                {
+                    app.OpenTrail(s);
+                    Until("the page", () => s.Whole);
+                }, counts: false);
+                Grand();
+                return failures;
+            }
+
             // To the page and what it needs; the first level is played with everything at hand, so what is late is the page's own.
             s.Set(s.Cut.Bound(0) - 2, app.Now);
             For(0.3f);
@@ -225,28 +269,8 @@ namespace Bloomlings.Playtest.Preview
                 app.OpenTrail(s);
                 Until("the page at the trail's end", () => s.Whole);
                 For(2f);
-                Part("the grand stop coming forward", () =>
-                {
-                    s.AddWin(app.Now);
-                    Until("the grand stop", () => s.CanOpenGrand(app.Now));
-                    For(1f);
-                });
-                Part("its opening", () =>
-                {
-                    s.OpenGrand(app.Now);
-                    For(s.Event.GrandOpenSeconds + 0.5f);
-                });
-                Part("a pick and Collect", () =>
-                {
-                    s.Pick(1);
-                    For(0.5f);
-                    if (s.Collect(app.Now) != EventCredit.Credited)
-                    {
-                        failures.Add($"trail loading: {name}, Collect paid nothing");
-                    }
-
-                    For(s.Event.GrandBackSeconds + 1f);
-                });
+                s.AddWin(app.Now);
+                Grand();
             }
 
             return failures;
