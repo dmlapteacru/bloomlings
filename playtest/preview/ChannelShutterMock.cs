@@ -125,8 +125,11 @@ namespace Bloomlings.Playtest.Preview
                 App.Draw(Painter, dt);
                 if (Clip != null)
                 {
-                    byte[] png = Painter.Png();
-                    Clip.StandardInput.BaseStream.Write(png, 0, png.Length);
+                    // Raw pixels: packing every frame as a PNG took most of a film's time.
+                    using SKImage shot = Painter.Snapshot();
+                    using var pixels = new SKBitmap(new SKImageInfo(shot.Width, shot.Height, SKColorType.Rgba8888, SKAlphaType.Premul));
+                    shot.ReadPixels(pixels.Info, pixels.GetPixels(), pixels.RowBytes, 0, 0);
+                    Clip.StandardInput.BaseStream.Write(pixels.GetPixelSpan());
                 }
             }
 
@@ -161,7 +164,7 @@ namespace Bloomlings.Playtest.Preview
 
             public void StartClip(string name)
             {
-                var info = new ProcessStartInfo("ffmpeg", "-y -loglevel error -f image2pipe -framerate " + Fps.ToString(CultureInfo.InvariantCulture)
+                var info = new ProcessStartInfo("ffmpeg", "-y -loglevel error -f rawvideo -pix_fmt rgba -s 1080x2340 -framerate " + Fps.ToString(CultureInfo.InvariantCulture)
                     + " -i - -c:v libx264 -pix_fmt yuv420p -crf 26 -preset medium -movflags +faststart \"" + Path.Combine(_out, name + ".mp4") + "\"")
                 {
                     RedirectStandardInput = true,

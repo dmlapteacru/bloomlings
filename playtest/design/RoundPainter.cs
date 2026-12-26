@@ -95,6 +95,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Look mocks only: the shutters' lids and tags are not drawn (a mock draws its own patch over them). False in the game.</summary>
         public static bool MockHideShutters { get; set; }
 
+        /// <summary>Look mocks only: true for a walker the mock puts into <see cref="RoundLevelScreen.Fx"/> itself. Null in the game.</summary>
+        public static Func<RoundLevelScreen, RoundBoardLayout, RoundWalk, ClearWalk, float, bool>? MockWalk { get; set; }
+
+        /// <summary>Look mocks only: true for a cell whose clear shows no restore. Null in the game.</summary>
+        public static Func<int, bool>? MockQuietCell { get; set; }
+
         /// <summary>Look mocks only: drawn over the pod places (their plate boxes), under the columns. Null in the game.</summary>
         public static Action<IPainter, RoundLevelScreen, IReadOnlyList<Box>>? MockOverPlaces { get; set; }
 
@@ -697,6 +703,11 @@ namespace Bloomlings.Playtest.Design
                 List<(float X, float Y)> points = PointsOf(cache, walk);
                 ClearWalk live = ClearWalk.Live(points, walk.Material, FamilyVariant(walk.Material), walk.Start / 1_000_000f, walk.Arrive / 1_000_000f, walk.Clear / 1_000_000f, walk.Done / 1_000_000f, Seat(s, cache, walk.Pod),
                     cubesAcross);
+                if (MockWalk?.Invoke(s, board, walk, live, now) == true)
+                {
+                    continue;
+                }
+
                 if (ClearLook.Holds(style, live, now) && !cache.Held[walk.Cell])
                 {
                     cache.Held[walk.Cell] = true;
@@ -740,7 +751,7 @@ namespace Bloomlings.Playtest.Design
             for (int cell = 0; cell < board.Width * board.Height; cell++)
             {
                 long at = a.ClearedAt(cell);
-                if (at < 0 || clock - at >= restore || a.Burst(cell))
+                if (at < 0 || clock - at >= restore || a.Burst(cell) || MockQuietCell?.Invoke(cell) == true)
                 {
                     continue;
                 }

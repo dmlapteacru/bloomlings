@@ -17,6 +17,7 @@ using Bloomlings.Client.Meta.MiniGames;
 // [--channel-shutters <out dir>] (only the look mock of the water channel and the wooden shutters; ChannelShutterMock.cs)
 // [--repair <out dir>] (only the look mock of Twig's repair of the fifth place; RepairMock.cs)
 // [--bud <out dir>] (only the look mock of Bloom's closed bud; BudMock.cs)
+// [--well <out dir>] (only the look mock of Drop's well in a level; WellMock.cs), [--well-sheet <out dir>] (its looks in fixed states)
 // [--bud-sheet <out dir>] (only the bud's look in fixed states on one sheet; the kit's BudArt.cs)
 // [--bud-parity <out dir>] (only the bud's look by Skia against the kit's raster, with the bound and the times; BudParity.cs)
 // [--board-after <published dir> <out dir> <level>...] (only those levels in the game's cube look, after-*.png)
@@ -95,6 +96,8 @@ string? channelShutters = null;
 string? repair = null;
 string? bud = null;
 string? budSheet = null;
+string? well = null;
+string? wellSheet = null;
 string? budParity = null;
 (string Rounds, string Out, int Level, string Tag)? linkStills = null;
 (int Level, float Seconds, string Out, string? Style)? clearVideo = null;
@@ -251,6 +254,16 @@ for (int i = 0; i < args.Length; i++)
     {
         // --bud-parity <out dir>: the bud's look by Skia and by the kit's raster side by side (ChannelShutterMock.WriteBudParity)
         budParity = Path.GetFullPath(args[++i]);
+    }
+    else if (args[i] == "--well-sheet" && i + 1 < args.Length)
+    {
+        // --well-sheet <out dir>: the looks of Drop's well in fixed states on one sheet (WellMock.WriteWellSheet)
+        wellSheet = Path.GetFullPath(args[++i]);
+    }
+    else if (args[i] == "--well" && i + 1 < args.Length)
+    {
+        // --well <out dir>: the look mock of Drop's well in a level (WellMock.WriteWell)
+        well = Path.GetFullPath(args[++i]);
     }
     else if (args[i] == "--bud-sheet" && i + 1 < args.Length)
     {
@@ -747,6 +760,16 @@ if (channelShutters != null)
 if (budParity != null)
 {
     return ChannelShutterMock.WriteBudParity(root, budParity);
+}
+
+if (wellSheet != null)
+{
+    return ChannelShutterMock.WriteWellSheet(wellSheet);
+}
+
+if (well != null)
+{
+    return ChannelShutterMock.WriteWell(root, well);
 }
 
 if (budSheet != null)
