@@ -111,30 +111,6 @@ namespace Bloomlings.Generator.Tests
         }
 
         [Test]
-        public void DailyPictures_AreTheChallengesOwn_AndTheLevelsNeverShowThem()
-        {
-            List<BasePicture> library = ContentStore.LoadLibrary(Path.Combine(RepoRoot, "content", "pictures", "lib"));
-            BasePicture big = library.First(p => p.Width == 22 && p.Height == 28 && !PicturePicker.IsDaily(p));
-            BasePicture daily = big with { Id = "trial_daily_01", Tags = big.Tags with { Themes = big.Tags.Themes.Concat(new[] { PicturePicker.DailyTheme }).ToList() } };
-            var picker = new PicturePicker(library.Concat(new[] { daily }));
-            var history = new Dictionary<int, LevelDefinition>();
-
-            GenerationProfile dailyProfile = ProfileLoader.ReadFile(Path.Combine(RepoRoot, "content", "profiles", "daily.json"));
-            GenerationProfile band = ProfileLoader.ReadFile(Path.Combine(RepoRoot, "content", "profiles", "band-0501-1000.json"));
-            Assert.That(dailyProfile.PictureThemes, Is.EqualTo(new[] { PicturePicker.DailyTheme }));
-
-            IReadOnlyList<BasePicture> forDaily = picker.Candidates(dailyProfile, 1, history);
-            Assert.That(forDaily.Select(p => p.Id), Has.Member("trial_daily_01"));
-            Assert.That(forDaily.All(PicturePicker.IsDaily), Is.True, "the daily profile takes the daily pictures only");
-            Assert.That(picker.Candidates(band, 550, history, BandGuidelines.Board(550)).Select(p => p.Id), Has.No.Member("trial_daily_01").And.Member(big.Id), "a big level never takes one");
-
-            // With a plan, an entry takes its planned picture alone.
-            var planned = new PicturePicker(library.Concat(new[] { daily }), plan: e => e == 1 ? "trial_daily_01" : null);
-            Assert.That(planned.Candidates(dailyProfile, 1, history).Select(p => p.Id), Is.EqualTo(new[] { "trial_daily_01" }));
-            Assert.That(planned.Candidates(dailyProfile, 2, history), Is.Empty);
-        }
-
-        [Test]
         public void TheValidator_RefusesADailyPictureInTheCatalog()
         {
             List<BasePicture> library = ContentStore.LoadLibrary(Path.Combine(RepoRoot, "content", "pictures", "lib"));

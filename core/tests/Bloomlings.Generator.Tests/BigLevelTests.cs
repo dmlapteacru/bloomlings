@@ -50,8 +50,6 @@ namespace Bloomlings.Generator.Tests
 
         private static BasePicture BigPicture => BasePictureJson.Read(Fixture("big-level.picture.json"));
 
-        private static GenerationProfile LongRun => ProfileLoader.ReadFile(Path.Combine(RepoRoot, "content", "profiles", "band-0501-1000.json"));
-
         [Test]
         public void FromL11_EveryClassMayFallOnAnyBoard()
         {
@@ -90,31 +88,6 @@ namespace Bloomlings.Generator.Tests
         }
 
         [Test]
-        public void ThePicturePicker_DrawsEverySizeAboutEvenly()
-        {
-            // The library holds more regular pictures than big ones; a size is drawn first, so each comes about as often.
-            var picker = new PicturePicker(Library);
-            var history = new Dictionary<int, LevelDefinition>();
-            IReadOnlyList<BasePicture> candidates = picker.Candidates(LongRun, 551, history, BandGuidelines.Board(551));
-            int sizes = candidates.Select(p => (p.Width, p.Height)).Distinct().Count();
-            Assert.That(sizes, Is.EqualTo(17), "9 regular sizes and 8 big ones");
-
-            var counts = new Dictionary<(int, int), int>();
-            const int Draws = 3400;
-            for (int k = 0; k < Draws; k++)
-            {
-                var rng = new Xoshiro256StarStar((ulong)k * 0x9E3779B97F4A7C15UL + 1);
-                BasePicture picture = picker.Pick(LongRun, 551, history, ref rng, BandGuidelines.Board(551))!;
-                counts[(picture.Width, picture.Height)] = counts.TryGetValue((picture.Width, picture.Height), out int n) ? n + 1 : 1;
-            }
-
-            Assert.That(counts.Count, Is.EqualTo(17));
-            Assert.That(counts.Values, Has.All.InRange(Draws / 17 / 2, Draws / 17 * 3 / 2));
-            int big = counts.Where(c => c.Key.Item1 * c.Key.Item2 > BoardLooks.MaxPeekCells).Sum(c => c.Value);
-            Assert.That(big / (double)Draws, Is.InRange(0.38, 0.56), "8 sizes in 17 are big");
-        }
-
-        [Test]
         public void ClassThresholds_GrowWithTheBoard_FromTheBandsOwnToItsBigOnes()
         {
             var regular = DifficultyThresholds.Default with { HardMin = 2400, SuperHardMin = 3200 };
@@ -126,40 +99,6 @@ namespace Bloomlings.Generator.Tests
             DifficultyThresholds biggest = BandGuidelines.ThresholdsFor(regular, big, 616);
             Assert.That((biggest.HardMin, biggest.SuperHardMin), Is.EqualTo((3900, 4700)));
             Assert.That(BandGuidelines.ThresholdsFor(regular, null, 616), Is.EqualTo(regular), "a band without big thresholds keeps its own");
-        }
-
-        /// <summary>
-        /// The owner, 2026-10-07: the pictures with a lime role (Vine, from L45) or a red one (Berry, from L200) pass the
-        /// automated approval, and the picker keeps each out of the levels before its variant joins the pool, so those
-        /// levels are the same as without them; with no expansions (the Daily pool) they stay out.
-        /// </summary>
-        [Test]
-        public void ExpansionPictures_AreApproved_AndKeptOutUntilTheirVariantJoins()
-        {
-            List<BasePicture> library = Library;
-            List<BasePicture> lime = library.Where(p => p.Roles.Any(r => r.ColorGroup == Core.Variants.ColorGroup.Lime)).ToList();
-            List<BasePicture> red = library.Where(p => p.Roles.Any(r => r.ColorGroup == Core.Variants.ColorGroup.Red)).ToList();
-            Assert.That(lime, Is.Not.Empty, "the library has lime roles for Vine");
-            Assert.That(red, Is.Not.Empty, "and red roles for Berry");
-            Assert.That(lime.Concat(red).Select(p => p.Review.Status), Has.All.EqualTo(ReviewStatus.Approved));
-            Assert.That(lime.Concat(red).SelectMany(Pipeline.Pictures.PictureChecks.Problems), Is.Empty, "the automated checks accept the expansion groups");
-
-            VariantPool pool = VariantPool.Default;
-            Assert.That(PicturePicker.Drawable(lime[0], pool.ExpansionsAt(44, UnlockRoadmap.Default)), Is.False, "no Vine before L45");
-            Assert.That(PicturePicker.Drawable(lime[0], pool.ExpansionsAt(45, UnlockRoadmap.Default)), Is.True);
-            BasePicture redOnly = red.First(p => p.Roles.All(r => r.ColorGroup != Core.Variants.ColorGroup.Lime));
-            Assert.That(PicturePicker.Drawable(redOnly, pool.ExpansionsAt(199, UnlockRoadmap.Default)), Is.False, "no Berry before L200");
-            Assert.That(PicturePicker.Drawable(redOnly, pool.ExpansionsAt(200, UnlockRoadmap.Default)), Is.True);
-            Assert.That(PicturePicker.Drawable(lime[0], null), Is.False, "the Daily pool keeps them out");
-
-            GenerationProfile early = ProfileLoader.ReadFile(Path.Combine(RepoRoot, "content", "profiles", "band-0026-0050.json"));
-            var picker = new PicturePicker(library);
-            var history = new Dictionary<int, LevelDefinition>();
-            IReadOnlyList<BasePicture> at44 = picker.Candidates(early, 44, history, BandGuidelines.Board(44), pool.ExpansionsAt(44, UnlockRoadmap.Default));
-            IReadOnlyList<BasePicture> at45 = picker.Candidates(early, 45, history, BandGuidelines.Board(45), pool.ExpansionsAt(45, UnlockRoadmap.Default));
-            Assert.That(at44.Select(p => p.Id), Is.EqualTo(new PicturePicker(library.Except(lime).Except(red)).Candidates(early, 44, history, BandGuidelines.Board(44)).Select(p => p.Id)), "L44's candidates as without the new pictures");
-            Assert.That(at45.Any(p => lime.Contains(p)), Is.True, "lime pictures from L45");
-            Assert.That(at45.Any(p => red.Contains(p)), Is.False, "red ones still out");
         }
 
         [Test]

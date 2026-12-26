@@ -15,7 +15,9 @@ namespace Bloomlings.Pipeline.Tests.Rounds
     /// level and the first differing window named (T033, SC-005). They sit here rather than in the content tests because
     /// the replay lives in the pipeline (<see cref="RoundReplayConformance"/>).
     /// </summary>
+    // The levels are replayed side by side on every core: a replay reads its own level and keeps its work arrays per thread.
     [TestFixture]
+    [Parallelizable(ParallelScope.Children)]
     public class RoundConformanceTests
     {
         private static string RepositoryRoot
@@ -74,24 +76,25 @@ namespace Bloomlings.Pipeline.Tests.Rounds
             // rules 17 §5 as amended on 2026-10-30: a bridge level's class test plays its best bridge only
             int[] restricted = Levels().Where(n => Set(n).Proof.RandomTest.Bridge.HasValue).ToArray();
             Assume.That(restricted, Is.Not.Empty, "no transferred level restricts its random test to one bridge");
-            bool anyDiffers = false;
             foreach (int number in restricted)
             {
-                (RoundLevel level, RoundProof proof, RoundConformanceFixture fixture) = Set(number);
-                int only = proof.RandomTest.Bridge!.Value;
-                Assert.That(fixture.RandomBridge, Is.EqualTo(only), $"L{number:0000}: the fixture names the proof's bridge");
-                for (int n = 0; n < fixture.Games.Count; n++)
+                (_, RoundProof proof, RoundConformanceFixture fixture) = Set(number);
+                Assert.That(fixture.RandomBridge, Is.EqualTo(proof.RandomTest.Bridge), $"L{number:0000}: the fixture names the proof's bridge");
+            }
+
+            // That each of these games builds only its bridge is part of the replay above (RoundReplayConformance), which plays
+            // them all; here the restriction itself is shown to matter, up to the first game it changes.
+            bool anyDiffers = restricted.Any(number =>
+            {
+                (RoundLevel level, _, RoundConformanceFixture fixture) = Set(number);
+                return Enumerable.Range(0, fixture.Games.Count).Any(n =>
                 {
                     uint seed = RoundRandomPolicy.SeedOf(fixture.RandomSeedBase, n);
-                    RoundRandomGame kept = RoundRandomPolicy.Play(level, seed, RoundRandomPolicy.KeepBridge(only));
-                    Assert.That(kept.Timeline.State.Bridge, Is.EqualTo(-1).Or.EqualTo(only), $"L{number:0000} game {n}: only bridge {only} may be built");
-                    if (!anyDiffers)
-                    {
-                        RoundRandomGame free = RoundRandomPolicy.Play(level, seed);
-                        anyDiffers = free.EndUs != kept.EndUs || RoundEvents.SignatureHash(free.Timeline) != RoundEvents.SignatureHash(kept.Timeline);
-                    }
-                }
-            }
+                    RoundRandomGame kept = RoundRandomPolicy.Play(level, seed, RoundRandomPolicy.KeepBridge(fixture.RandomBridge));
+                    RoundRandomGame free = RoundRandomPolicy.Play(level, seed);
+                    return free.EndUs != kept.EndUs || RoundEvents.SignatureHash(free.Timeline) != RoundEvents.SignatureHash(kept.Timeline);
+                });
+            });
 
             Assert.That(anyDiffers, Is.True, "leaving the restriction out changes some random game");
         }

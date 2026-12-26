@@ -1352,8 +1352,10 @@ namespace Bloomlings.Client.Tests
                 }
             }
 
-            long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
-            Assert.That(allocated, Is.EqualTo(0), "bytes allocated by 600 frames of 15 insects");
+            // Read into a variable of its own, used twice, so an optimized build reads the counter before it boxes the
+            // assertion's value (24 bytes that are not the flight's).
+            long after = GC.GetAllocatedBytesForCurrentThread();
+            Assert.That(after - before, Is.EqualTo(0), "bytes allocated by 600 frames of 15 insects (" + before + " to " + after + ")");
             Assert.That(sum, Is.GreaterThan(0));
         }
 

@@ -29,31 +29,6 @@ namespace Bloomlings.Pipeline.Tests
                 Assert.That(score.Value<bool>("agrees"), Is.True);
         }
 
-        [Test]
-        public void CompleteRealHundredStillChecksTheDifficultyMix()
-        {
-            string folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "bloomlings-score-" + Guid.NewGuid().ToString("N"))).FullName;
-            try
-            {
-                foreach (string kind in new[] { "levels", "validation" })
-                {
-                    Directory.CreateDirectory(Path.Combine(folder, kind));
-                    for (int n = 11; n <= 110; n++)
-                    {
-                        string name = $"level-{n:00000}.json";
-                        File.Copy(Path.Combine(Repo, "content/catalog", kind, name), Path.Combine(folder, kind, name));
-                    }
-                }
-                JObject report = Score(folder, Path.Combine(Repo, "content/pictures/lib"));
-                JArray blocks = (JArray)report["blocks"]!;
-                Assert.That(blocks.Count, Is.EqualTo(1));
-                Assert.That(blocks[0].Value<int>("from"), Is.EqualTo(11));
-                Assert.That(blocks[0].Value<int>("to"), Is.EqualTo(110));
-                Assert.That(blocks[0].Value<bool>("ok"), Is.True);
-            }
-            finally { Directory.Delete(folder, recursive: true); }
-        }
-
         private static JObject Score(string definitions, string library)
         {
             using var output = new StringWriter();

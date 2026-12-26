@@ -11,15 +11,6 @@ namespace Bloomlings.Client.Editor
     /// </summary>
     public static class DevLevelMenu
     {
-        [MenuItem("Tools/Bloomlings/Play Dev Level/Level dev-001 (Tulip)")]
-        public static void PlayDev1() => Play(Path.Combine(DevContent.RepositoryContentFolder, "curated", "dev", "level-dev-001.json"));
-
-        [MenuItem("Tools/Bloomlings/Play Dev Level/Level dev-002 (Mushroom, Leaf + Moss)")]
-        public static void PlayDev2() => Play(Path.Combine(DevContent.RepositoryContentFolder, "curated", "dev", "level-dev-002.json"));
-
-        [MenuItem("Tools/Bloomlings/Play Dev Level/Level dev-003 (Watering can)")]
-        public static void PlayDev3() => Play(Path.Combine(DevContent.RepositoryContentFolder, "curated", "dev", "level-dev-003.json"));
-
         [MenuItem("Tools/Bloomlings/Play Dev Level/Mosaic prototype 24x24 (Flower)")]
         public static void PlayMosaic24() => Play(Path.Combine(DevContent.RepositoryContentFolder, "curated", "dev", "level-dev-mosaic-24x24.json"));
 

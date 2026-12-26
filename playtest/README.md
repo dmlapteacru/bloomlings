@@ -212,6 +212,10 @@ when a drawn shape or slot is not registered, a touch target is too small or ove
 safe area. It also checks that every animated hero frame is embedded and decodes to its size in the kit, and prints
 how many frames it decoded. `-- --inventory` also writes `specs/002-ux-design-board/asset-inventory.md` from the asset
 slot registry.
+`-- --check` draws and checks every frame without writing a picture, `--shard i/n` every n-th frame from the i-th (the
+checks after the frames are shard 0's), `--slots <file>` and then `--coverage <files>` the slot check over all shards:
+`node tools/checks/run.mjs` runs them side by side. `--quick` leaves out the loading and picture checks after the frames,
+for looking at one screen (`-c Release -- --frames 751 --quick --shape 19.5x9`), and `--times <file>` writes what each took.
 `-- --before <sheet.png>` also writes `before-after.jpg`, that older sheet above the new one (the spec 003 review).
 `-- --sounds` only writes every synthesized clip (the cues and the clearing sounds, spec 005 FR-042) as a WAV file and
 `schedule.json`, what a pod of eight tiles plays in each clearing style at 1× and 3×, to `playtest/preview/out/sounds/`.

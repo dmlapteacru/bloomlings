@@ -19,7 +19,7 @@ namespace Bloomlings.Client.Services.Content
 
         public static string RepositoryContentFolder => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "content"));
 
-        public static string DefaultLevelFile => Path.Combine(RepositoryContentFolder, "curated", "dev", "level-dev-001.json");
+        public static string DefaultLevelFile => Path.Combine(RepositoryContentFolder, "curated", "level-0001.json");
 
         /// <summary>Loads a level file and the picture it references from <c>content/pictures/lib</c>.</summary>
         public static (LevelDefinition Level, BasePicture Picture) Load(string levelFile)
@@ -58,7 +58,7 @@ namespace Bloomlings.Client.Services.Content
             }
         }
 
-        /// <summary>The level chosen in the editor menu, or dev level 1.</summary>
+        /// <summary>The level chosen in the editor menu, or the curated Level 1.</summary>
         public static (LevelDefinition Level, BasePicture Picture) LoadSelected()
         {
 #if UNITY_EDITOR

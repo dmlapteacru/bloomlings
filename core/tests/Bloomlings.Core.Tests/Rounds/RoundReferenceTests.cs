@@ -18,6 +18,8 @@ namespace Bloomlings.Core.Tests.Rounds
     /// end identically; every recorded random game must end with the same outcome, end time and final signature, and the
     /// win counts must equal the levels' records; the patient solver must find the saved route.
     /// </summary>
+    // The levels are replayed side by side on every core: a replay reads its own level and keeps its work arrays per thread.
+    [Parallelizable(ParallelScope.Children)]
     public class RoundReferenceTests
     {
         private static IEnumerable<int> Levels() => RoundTestLevels.ReferenceLevels.Select(l => l.GetProperty("number").GetInt32()).ToArray();
