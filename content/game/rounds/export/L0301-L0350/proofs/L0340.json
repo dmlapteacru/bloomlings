@@ -1,0 +1,288 @@
+{
+ "format": "round-proof.v1",
+ "number": 340,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 25125000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 38250000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 82725000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 96725000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 116200000
+   },
+   {
+    "type": "channel",
+    "exit": 0,
+    "atUs": 155175000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 162835000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 181735000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 200735000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 200735000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 249860000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 282180000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 298455000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 322080000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 351855000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 389130000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 408525000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 429895000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 429895000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 450895000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 551585000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 608660000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 629595000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 643805000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 45,
+  "share": 0.113,
+  "wilson95": [
+   0.085,
+   0.147
+  ],
+  "classOfShare": "Super Hard",
+  "borderline": false,
+  "exit": 0
+ },
+ "checks": {
+  "forced": 0.21,
+  "opening": {
+   "first": {
+    "openings": 3,
+    "wins": 0
+   },
+   "three": {
+    "openings": 34,
+    "wins": 0,
+    "share": 0
+   },
+   "ok": true,
+   "strategies": [
+    "most-now",
+    "fast-release"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 2.01,
+   "tight": 0.98
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 84,
+   "share": 0.21,
+   "wilson95": [
+    0.173,
+    0.253
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3,
+   "exit": 0
+  },
+  "traps": {
+   "links": 7,
+   "traps": 6,
+   "top": 2
+  },
+  "channel": {
+   "each": [
+    {
+     "exit": 0,
+     "win": true,
+     "share": 0.17
+    },
+    {
+     "exit": 1,
+     "win": true,
+     "share": 0
+    }
+   ],
+   "gap": 0.17,
+   "decides": false,
+   "better": 0
+  },
+  "island": {
+   "island": {
+    "cells": 368,
+    "share": 0.338
+   },
+   "exitsOn": [
+    true,
+    true
+   ],
+   "ready": {
+    "atW": 0.253
+   },
+   "open": {
+    "exit": 0,
+    "atW": 0.283
+   },
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "channelKind": "better",
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "E",
+     "count": 70,
+     "cells": 24,
+     "atW": 0.639,
+     "command": 17,
+     "front": 16
+    }
+   ],
+   "lastOpenAtW": 0.639,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "G",
+     "cells": 6,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 29,
+       "count": 6,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 6,
+   "pressure": {
+    "with": 2.01,
+    "without": 1.28
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0301-L0350.md",
+  "notes": [
+   "канал: остров 34 % N, родник при 25 % W, выход 1 при 28 % W (§8)",
+   "канал: выходы 1 выигрывает, 2 выигрывает (§8)",
+   "спокойная игра 21 % на границе по Wilson — решение человека (§5)",
+   "место дозы не записано (уровень собран до поправки)",
+   "опасных развилок 10 (ориентир 3–8, §5)",
+   "последний запуск при 98 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 52 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

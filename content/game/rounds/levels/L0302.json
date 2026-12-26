@@ -1,0 +1,236 @@
+{
+ "format": "round-level.v1",
+ "number": 302,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "picture": {
+  "id": "P1153",
+  "version": 2
+ },
+ "board": {
+  "w": 43,
+  "h": 36,
+  "rowsBottomFirst": [
+   "#####################.#####################",
+   "#.........................................#",
+   "#....................JJJJ.........JJ......#",
+   "#................JJ.JDDDDJ..JJ..JJDDJ.....#",
+   "#...............JDDJJDDDDJ.JDDJJDDDDDJ....#",
+   "#..............JDDDJDDDDDDJDDDDJDDDDDJ....#",
+   "#.............JJDDDJDXDDDDJDDDDJDDDDDJ....#",
+   "#............JAAJDDJDXXDDDJDDDDJDXDDDJ....#",
+   "#............JOAJDDJDXXDDDJDDDDJXXDDDJ....#",
+   "#............JOAAJDJDXXDDDJDDDDJXXDDDJ....#",
+   "#............JCCCAJDJXXDDDJJJJJJXXDDDJ....#",
+   "#...........JOCCCAAJDXDDDDJZZZZJXXDDDDJ...#",
+   "#...JJJ.....JOOOOOAJJDDDDDJZZZJDXXDDDDJ...#",
+   "#..JDDDJ...JJOOOOOAAJJJDDDJZZZJDXXDDDDJ...#",
+   "#.JDDDDJ...JJOOCCCOAAJAJDDJCCCJDXXDDDDJ...#",
+   "#.JDXDDDJ..JOOOCCCOOAAJAJDJCCCCJXXDDDDJ...#",
+   "#.JDXXDDDJ.JJJJJJJJJCCCAJDJCCCCJDXDDDJJ...#",
+   "#.JDXXDDDDJJJJJJJJJOCCCAAJJCCCCCJDDDJZJ...#",
+   "#..JDXXDDDDDDDDDDDDJOOOOAJJCCCCCCJJJZJJ...#",
+   "#..JDXXDDDDDDDDDPPPDJOOOAAJCCCCCCCCCJCCJ..#",
+   "#..JDXXXDDDDDJJJDPPDDJOOOAJCCCCCCCCCJCCCJ.#",
+   "#...JDXXDDDDJJJCJDDDDDJOOAJCCCCCCCCCJCCCJ.#",
+   "#....JDXXDDDJJJJJDDDDDJOOAJCCCCCCCCCJJJJ..#",
+   "#....JDXXXDDJCCJJDDDDDJOOAJCCCCCCCCJ......#",
+   "#.....JDXXXDJCCJJDDDDDJOOAJCCCCCCCJ.......#",
+   "#......JDXXXDJJJDDDDDDJOOAJCCCCJJJ........#",
+   "#......JDDXXXDDDDDJJJDJOJJJJJJJ...........#",
+   "#.......JDXXXXXXDJDDDJJJ..................#",
+   "#........JDDXXXXJDDPPDJ...................#",
+   "#.........JJDDXXJDPPPDDJ..................#",
+   "#........JDDJJJJJDDPPDDJ..................#",
+   "#........JDDPPDJJDDDDDJ...................#",
+   "#.........JCCCCJ.JCCCJ....................#",
+   "#..........JJJJ...JJJ.....................#",
+   "#.........................................#",
+   "###########################################"
+  ],
+  "entries": [
+   21
+  ],
+  "buds": [
+   {
+    "cells": [
+     414,
+     415,
+     416,
+     417,
+     418,
+     457,
+     458,
+     459,
+     460,
+     461,
+     500,
+     501,
+     502,
+     503,
+     504,
+     543,
+     544,
+     545,
+     546,
+     547,
+     586,
+     587,
+     588,
+     589,
+     590
+    ],
+    "count": 165
+   }
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "J",
+   "count": 41
+  },
+  {
+   "code": "J",
+   "count": 41
+  },
+  {
+   "code": "J",
+   "count": 41
+  },
+  {
+   "code": "J",
+   "count": 41,
+   "group": "A"
+  },
+  {
+   "code": "J",
+   "count": 41
+  },
+  {
+   "code": "J",
+   "count": 41,
+   "group": "B"
+  },
+  {
+   "code": "C",
+   "count": 39
+  },
+  {
+   "code": "C",
+   "count": 38
+  },
+  {
+   "code": "C",
+   "count": 38
+  },
+  {
+   "code": "D",
+   "count": 47,
+   "group": "C"
+  },
+  {
+   "code": "D",
+   "count": 47
+  },
+  {
+   "code": "D",
+   "count": 47
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "P",
+   "count": 14,
+   "group": "C"
+  },
+  {
+   "code": "X",
+   "count": 23
+  },
+  {
+   "code": "X",
+   "count": 23
+  },
+  {
+   "code": "X",
+   "count": 22,
+   "group": "B"
+  },
+  {
+   "code": "O",
+   "count": 22
+  },
+  {
+   "code": "O",
+   "count": 21
+  },
+  {
+   "code": "A",
+   "count": 15
+  },
+  {
+   "code": "A",
+   "count": 14
+  },
+  {
+   "code": "Z",
+   "count": 12,
+   "group": "A"
+  }
+ ],
+ "tray": [
+  [
+   8,
+   7,
+   20,
+   16,
+   11,
+   1
+  ],
+  [
+   5,
+   21,
+   23,
+   0,
+   9,
+   6
+  ],
+  [
+   14,
+   13,
+   3,
+   17,
+   15,
+   10
+  ],
+  [
+   18,
+   19,
+   4,
+   22,
+   12,
+   2
+  ]
+ ],
+ "mechanics": [
+  "links",
+  "bud"
+ ],
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

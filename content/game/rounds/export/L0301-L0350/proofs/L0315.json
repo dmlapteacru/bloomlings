@@ -1,0 +1,279 @@
+{
+ "format": "round-proof.v1",
+ "number": 315,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 13500000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 30625000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 56900000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 104525000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 104525000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 150275000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 189650000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 209575000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 243250000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 299775000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 309700000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 327275000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 370600000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 397275000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 421850000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 445750000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 459025000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 472800000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 499900000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 517625000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 536275000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 559600000
+   },
+   {
+    "type": "tap",
+    "pod": 31,
+    "atUs": 585200000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 598250000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 626450000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 639375000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 32,
+  "share": 0.32,
+  "wilson95": [
+   0.237,
+   0.417
+  ],
+  "classOfShare": "Hard",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.29,
+  "opening": {
+   "first": {
+    "openings": 4,
+    "wins": 0
+   },
+   "three": {
+    "openings": 56,
+    "wins": 0,
+    "share": 0
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 17,
+     "revealAt": 6,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 19,
+     "revealAt": 16,
+     "gap": 4,
+     "newColour": true
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.4,
+   "tight": 0.97
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 91,
+   "share": 0.228,
+   "wilson95": [
+    0.189,
+    0.271
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 5,
+   "traps": 5,
+   "top": 2
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "Z",
+     "count": 40,
+     "cells": 42,
+     "atW": 0.466,
+     "command": 14,
+     "front": 10
+    }
+   ],
+   "lastOpenAtW": 0.466,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "C",
+     "cells": 6,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 15,
+       "count": 3,
+       "row": 1
+      },
+      {
+       "pod": 16,
+       "count": 3,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 6,
+   "pressure": {
+    "with": 1.4,
+    "without": 0.59
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0301-L0350.md",
+  "notes": [
+   "слой Б: стоят без работы 1.4 < 1.5 (§13, quality.json)",
+   "опасных развилок 8 (ориентир 2–5, §5)",
+   "последний запуск при 98 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
