@@ -226,15 +226,16 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public abstract IReadOnlyList<string> Pictures { get; }
 
-        /// <summary>Stop <paramref name="stop"/>'s own pictures, asked for while it is within a screen of the page (an egg's shell in its parts).</summary>
+        /// <summary>Stop <paramref name="stop"/>'s own pictures, asked for while it is about a screen away or nearer (an egg's shell in its parts).</summary>
         public virtual IReadOnlyList<string> StopPictures(int stop) => Array.Empty<string>();
 
         /// <summary>The waiting grand stop's own pictures, asked for once the last stretch is walked.</summary>
         public virtual IReadOnlyList<string> GrandPictures => Array.Empty<string>();
 
         /// <summary>
-        /// Draws, never shown, what the page may show later that is not in the lists above (a tooltip's icons, "Collect", the avatars), so that a
-        /// worker makes it once the page stands (<see cref="IPictureWarmer.Warm"/>). The default tooltips' pictures by default.
+        /// Draws, never shown, what the page may show later that is not in the lists above (a tooltip's icons, the rewards at the size they fly out
+        /// with), so that a worker makes it once the page stands (<see cref="IPictureWarmer.Warm"/>). The default tooltips' pictures by default. The
+        /// grand stop's show needs nothing here: it is drawn unseen by itself once the last stretch is walked.
         /// </summary>
         public virtual void WarmPictures(IPainter p, TrailRegions r, TrailSession s) => TrailScreen.WarmTips(p, s);
 
@@ -321,7 +322,8 @@ namespace Bloomlings.Playtest.Design
         public virtual float Away(TrailSession s, float now) => 0f;
 
         /// <summary>
-        /// A waiting grand stop's own show over the whole page, from its coming forward (<see cref="TrailSession.GrandAt"/>) until it is
+        /// A waiting grand stop's own show over the whole page (also drawn unseen for its pictures with a session of its own, so it changes nothing
+        /// but by its taps), from its coming forward (<see cref="TrailSession.GrandAt"/>) until it is
         /// collected and back: with its taps, <see cref="TrailSession.OpenGrand"/>, <see cref="TrailSession.Pick"/>,
         /// <see cref="TrailSession.Collect"/> (the page's own take none meanwhile). <paramref name="live"/>: it may take them.
         /// </summary>
