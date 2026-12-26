@@ -149,6 +149,20 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void AnOpenedGrandStop_HasItsLastWinShown_SoARestartFindsItOpenAtOnce()
+        {
+            TrailGame game = Egg(EggLevels - 1);
+            game.MarkSeen();
+            game.AddWin();
+            Assert.That(game.Unseen, Is.True, "it comes forward while the last win still shows");
+            game.Open();
+            TrailGame read = Again(game);
+            Assert.That((read.Finale, read.Unseen), Is.EqualTo((MakeoverFinale.Opened, false)));
+            TrailGame odd = TrailGame.Parse(TrailPlans.EggTrail, EggLevels, new[] { "player=me", "wins=52", "seen=51", "finale=opened" })!;
+            Assert.That(odd.Unseen, Is.False, "whatever the lines say");
+        }
+
+        [Test]
         public void AStartOver_BeginsTheNextRun_AndKeepsTheRewardKeys()
         {
             TrailGame game = Heart(7);

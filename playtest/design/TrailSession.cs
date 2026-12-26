@@ -172,7 +172,7 @@ namespace Bloomlings.Playtest.Design
                 Forget(Clock);
             }
 
-            if (TrailRewards.Reconcile(Game, _app.Meta.Events))
+            if (_rewards.Reconcile(Game, _app.Meta.Events))
             {
                 Save();
             }
@@ -402,11 +402,14 @@ namespace Bloomlings.Playtest.Design
             return true;
         }
 
-        /// <summary>A tap on avatar <paramref name="index"/> of the open one: picked (another until Collect) and written.</summary>
+        /// <summary>
+        /// A tap on avatar <paramref name="index"/> of the open one: picked (another until Collect) and written. Not after a Collect the save refused:
+        /// the one it was tapped with is given already (<see cref="TrailRewards.Pending"/>).
+        /// </summary>
         public bool Pick(int index)
         {
             MakeoverChest? chest = Game.Chest;
-            return chest != null && index >= 0 && index < chest.Avatars.Count && Written(Clock, game => game.ChooseAvatar(chest.Avatars[index]));
+            return chest != null && !_rewards.Pending(Game) && index >= 0 && index < chest.Avatars.Count && Written(Clock, game => game.ChooseAvatar(chest.Avatars[index]));
         }
 
         /// <summary>The avatar picked, by its place in the chest (−1: none yet).</summary>

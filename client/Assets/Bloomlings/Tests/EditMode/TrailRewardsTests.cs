@@ -231,13 +231,63 @@ namespace Bloomlings.Client.Tests
             game.Open();
             game.ChooseAvatar(TrailPlans.EggAvatars[0]);
             string[] file = game.Format();
-            Assert.That(TrailRewards.Reconcile(game, disk.Rewards), Is.False, "not collected");
+            Assert.That(new TrailRewards().Reconcile(game, disk.Rewards), Is.False, "not collected");
             Assert.That(new TrailRewards().Collect(game, disk.Rewards), Is.EqualTo(EventCredit.Credited));
             disk.Relaunch();
             TrailGame read = TrailGame.Parse(TrailPlans.EggTrail, EggLevels, file)!;
             Assert.That(read.Finale, Is.EqualTo(MakeoverFinale.Opened));
-            Assert.That(TrailRewards.Reconcile(read, disk.Rewards), Is.True);
+            Assert.That(new TrailRewards().Reconcile(read, disk.Rewards), Is.True);
             Assert.That(read.Finale, Is.EqualTo(MakeoverFinale.Completed));
+        }
+
+        [Test]
+        public void ACollectTheDiskRefused_IsNeverTakenForDone_AndIsPaidByTheRetryOrTheNextLaunch()
+        {
+            var disk = new Disk(Me);
+            var rewards = new TrailRewards();
+            TrailGame game = Game(TrailPlans.EggTrail, EggLevels, EggLevels, Me);
+            rewards.CreditReached(game, disk.Rewards);
+            int coins = disk.Save.Wallet.Petals;
+            game.Open();
+            game.ChooseAvatar(TrailPlans.EggAvatars[0]);
+            string[] file = game.Format();
+            disk.Broken = true;
+            Assert.That(rewards.Pending(game), Is.False);
+            Assert.That(rewards.Collect(game, disk.Rewards), Is.Null);
+            Assert.That(rewards.Reconcile(game, disk.Rewards), Is.False, "the page opened again: the credit is in memory only, so Collect stays");
+            Assert.That(rewards.Pending(game), Is.True, "its avatar is given already: no other may be picked until the retry");
+            Assert.That(game.Finale, Is.EqualTo(MakeoverFinale.Opened));
+
+            // The app closed before a retry: nothing of it is on the disk, so a new launch collects it.
+            disk.Broken = false;
+            disk.Relaunch();
+            Assert.That(disk.Save.Wallet.Petals, Is.EqualTo(coins));
+            TrailGame read = TrailGame.Parse(TrailPlans.EggTrail, EggLevels, file)!;
+            var next = new TrailRewards();
+            Assert.That(next.Reconcile(read, disk.Rewards), Is.False);
+            Assert.That(next.Collect(read, disk.Rewards), Is.EqualTo(EventCredit.Credited));
+            disk.Relaunch();
+            Assert.That(disk.Save.Wallet.Petals, Is.EqualTo(coins + 500), "once");
+        }
+
+        [Test]
+        public void ACollectedGrandStop_MissingFromTheSave_IsPaidAsTheOthersAre()
+        {
+            // The save read back from its backup, a write older than the trail's own file.
+            var disk = new Disk(Me);
+            TrailGame game = Game(TrailPlans.EggTrail, EggLevels, EggLevels, Me);
+            game.Open();
+            game.ChooseAvatar(TrailPlans.EggAvatars[1]);
+            int coins = disk.Save.Wallet.Petals;
+            Assert.That(new TrailRewards().CreditReached(game, disk.Rewards), Is.True);
+            Assert.That(disk.Save.Wallet.Petals - coins, Is.EqualTo(Coins(TrailPlans.EggTrail, 9)), "open, not collected: not the golden one");
+            game.Complete();
+            Assert.That(new TrailRewards().CreditReached(game, disk.Rewards), Is.True);
+            Assert.That(disk.Save.Wallet.Petals - coins, Is.EqualTo(Coins(TrailPlans.EggTrail, 10)));
+            Assert.That(disk.Save.Cosmetics.Owned, Does.Contain(TrailPlans.EggAvatars[1]).And.Contain(TrailPlans.EggFrame));
+            int writes = disk.Writes;
+            new TrailRewards().CreditReached(game, disk.Rewards);
+            Assert.That(disk.Writes, Is.EqualTo(writes), "once");
         }
 
         [Test]

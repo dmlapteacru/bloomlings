@@ -226,12 +226,20 @@ namespace Bloomlings.Playtest.Preview
                 second.ResetProfile();
                 Expect(t.Wins == 0 && Paid(second) == 0, "a new profile: no wins, nothing paid");
                 Expect(App(other).TrailOf(launch)!.Wins == 0, "nor after a restart");
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 4; i++)
                 {
                     t.AddWin(second.Now);
                 }
 
-                Expect(Paid(second) == 1 && App(other).TrailOf(launch)!.Wins == 5, "its own first chest");
+                Expect(Paid(second) == 0 && t.Won(5) && Paid(second) == 1, "its own first chest, paid as the level is won, before its page shows it");
+                Expect(App(other).TrailOf(launch)!.Wins == 5 && Paid(App(other)) == 1, "both on the disk");
+
+                // The second chest reached while the save cannot be written: paid as the page opens again, once.
+                t.Set(9, second.Now);
+                BrokenSave(other, () => Expect(t.Won(10), "the tenth win"));
+                Expect(App(other).TrailOf(launch)!.Wins == 10 && Paid(App(other)) == 1, "the win is on the disk, its chest not yet");
+                t.Opened(second.Now);
+                Expect(Paid(App(other)) == 2 && Paid(second) == 2, "paid as the page opens");
                 t.Set(t.Cut.Levels, second.Now);
                 t.Opened(second.Now);
                 int all = second.Meta.Save.Wallet.Petals;
@@ -317,12 +325,32 @@ namespace Bloomlings.Playtest.Preview
             });
         }
 
+        /// <summary><paramref name="act"/> while the player's save in <paramref name="data"/> cannot be written (a file lies in its folder's place).</summary>
+        private static void BrokenSave(string data, Action act)
+        {
+            string saves = Path.Combine(data, SaveService.FolderName), away = saves + ".away";
+            Directory.Move(saves, away);
+            File.WriteAllText(saves, string.Empty);
+            try
+            {
+                act();
+            }
+            finally
+            {
+                File.Delete(saves);
+                Directory.Move(away, saves);
+            }
+        }
+
         /// <summary>Heart Week with a grand chest that waits, as Egg Trail's golden egg.</summary>
         private sealed class WaitingTrail : HeartWeekEvent
         {
             public override TrailPlan Plan => TrailPlans.EggTrail;
 
             public override string FileName => "waiting-trail.txt";
+
+            /// <summary>As long as Egg Trail's show at a stop: the grand one can be opened before the last win's own show is over.</summary>
+            public override float GlideDelay(int stop) => 4.2f;
         }
 
         /// <summary>A grand stop that waits, by its session alone: it comes forward, a tap opens it, an avatar, a broken disk, Collect once, and what each new launch finds.</summary>
@@ -368,11 +396,24 @@ namespace Bloomlings.Playtest.Preview
             Expect(!s.OpenGrand(now) && s.FailedAt == now && s.Game.Finale == MakeoverFinale.Closed, "an opening that cannot be written has not happened");
             s.FailWrites = false;
             Expect(s.OpenGrand(now), "opened");
-            s.Leave();
+
+            // The app killed right then, the page never left: the last win's own show was not over.
             Launch();
             To(Frame);
             Expect(s.Game.Finale == MakeoverFinale.Opened && s.FinaleOn(now) && s.Collect(now) == null && !s.CanCollect(now), "a new launch finds it open with everything out; an avatar first");
             Expect(s.Pick(0) && s.Pick(1) && s.Picked == 1 && s.CanCollect(now), "an avatar, then the other");
+            BrokenSave(folder, () =>
+            {
+                Expect(s.Collect(now) == null && s.FailedAt == now && s.Game.Finale == MakeoverFinale.Opened, "a Collect the save refused: it stays");
+                Expect(!s.Pick(0) && s.Picked == 1, "with the avatar it was tapped with");
+                s.Leave();
+                s.Opened(now);
+                To(Frame);
+                Expect(s.FinaleOn(now) && s.CanCollect(now), "the page opened again: still to collect");
+            });
+            Launch();
+            To(Frame);
+            Expect(s.CanCollect(now) && Coins() == coins + most, "a new launch: nothing of it was kept, it is still to collect");
             Expect(s.Collect(now) == EventCredit.Credited && Coins() == coins + most + 500, "Collect pays it");
             Expect(s.Collect(now) == null && s.FinaleOn(now), "once; it goes back");
             To(s.Event.GrandBackSeconds + 0.1f);

@@ -278,7 +278,10 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
         }
 
-        /// <summary>A tap on the waiting grand stop: open from now on.</summary>
+        /// <summary>
+        /// A tap on the waiting grand stop: open from now on. It stood there to be tapped, so its last win was shown: a restart finds it open at once
+        /// and does not play that win again under it.
+        /// </summary>
         public bool Open()
         {
             if (Finale != MakeoverFinale.Closed)
@@ -287,6 +290,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             Finale = MakeoverFinale.Opened;
+            MarkSeen();
             return true;
         }
 
@@ -459,6 +463,11 @@ namespace Bloomlings.Client.Meta.MiniGames
                 game.Finale = finale == "opened" ? MakeoverFinale.Opened : finale == "completed" ? MakeoverFinale.Completed : MakeoverFinale.Closed;
                 game.Chest = chest ?? plan.Grand;
                 game.Avatar = game.Finale != MakeoverFinale.Closed && avatar != null && Holds(game.Chest, avatar) ? avatar : null;
+                if (game.Finale != MakeoverFinale.Closed)
+                {
+                    // It is opened only after its win was shown (Open), whatever the lines say.
+                    game.MarkSeen();
+                }
             }
 
             return game;
