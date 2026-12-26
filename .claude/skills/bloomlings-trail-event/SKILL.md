@@ -32,9 +32,10 @@ everything of its own is in the files below, and it took no change of the shared
    `bloomlings-motion`). Dates: `product/plans/album-season-scenes-2027.md`. What the stops hold is a table in `TrailPlans`; a grand prize that everyone already
    owns for free is no prize: look in `AvatarCatalog` / `CosmeticCatalog` and tell the owner.
 2. **The map** (skill `bloomlings-art`): 1080 × 9600, four tiles, the start at the foot. `layout.py` holds the way, ten stops, what stands where; `map.py` paints the
-   ground and lays the toys far to near with shadows; `--draft` keeps the ground while things are moved. Keep 230 px round each stop free for its opening, things
+   ground and lays the toys far to near with shadows (its brushes are `tools/artkit/ground.py`); `--draft` keeps the ground while things are moved, `--names` lists the renders it needs. Keep 230 px round each stop free for its opening, things
    off the trail, 180 px at each side clear of what must be read (the balloons rise there), the grand stop at least 560 px under the map's top (the header hides that).
-   Stops lie left and right in turn, 900–1000 px apart.
+   Stops lie left and right in turn, 900–1000 px apart. The first one at least 650 px up and its first steps over 275: lower is the Level button, and a new player
+   would see nothing happen for the first wins.
 3. **The sheets**: `sheets.py` writes the moving pictures, the kit's cells and the data (stops, steps, hubs) from the *same* `layout.py`, so nothing is typed twice,
    and the records (`artkit/records.py`).
 4. **The look**, pure functions of the seconds since a moment (skill `bloomlings-motion`): what comes along the trail for a win (prints, 0.85 s), the stop reached
@@ -45,10 +46,16 @@ everything of its own is in the files below, and it took no change of the shared
 6. **One line** in `TrailEvents.Pages`, the `"page"` in `events.json`, texts `<prefix>.*` (the names in `TrailText`; the check `TrailTextTests` gets a line), slots
    `<ui.prefix>.*`, `PhoneTextureProfile`, `AndroidPainter`'s mipmap list, `-- --inventory`.
 7. **Frames** (`EggTrailFrames.cs` is the list to follow: start, a win on the way, cracking, rewards, on the way, tooltip, top, grand waiting / breaking / open / not
-   saved / collected, explainer) at 19.5x9, 16x9 and 21x9; a restart between a win and its show; the loading check; the film.
+   saved / collected, the grand stop's tooltip, the explainer at the start and at the end) at 19.5x9, 16x9 and 21x9; the film. Every preview run checks each
+   event by itself: `TrailLoadingCheck` (a slow phone; alone with `--trail-loading`) and `TrailEventsCheck` (its texts, its own launch, file and slots, the explainer at every
+   stop).
 
 ## What went wrong before
 
+- Drafts were looked at a whole page at a time, and every egg ahead stood there cracked: `default` of a pose must be the thing at rest. Look at each state enlarged.
+- What a waiting grand stop shows is the chest written down with the last win (`ChestOf`), not the plan's: an update may have changed the plan.
+- Collect is done only when the player's save holds the prize; until then no other avatar may be picked and no file may say "completed". A random test with kills and
+  full disks found three ways to lose it.
 - Prints with the hind feet in front read as going down. Single paws, toes ahead, left and right in turn; a test checks the direction.
 - Things cut out of other pictures had holes. Everything is modelled whole.
 - A tile drawn with `Sprite` is *fitted* into its box and leaves a hairline of sky between two tiles: `SpritePart` with the whole source.

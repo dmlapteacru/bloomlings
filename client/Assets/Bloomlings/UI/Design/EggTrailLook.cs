@@ -124,7 +124,7 @@ namespace Bloomlings.Client.UI.Design
         public static EggPose Opening(float s)
         {
             float open = s - Breaks;
-            float turn = s <= 0f ? 0f : open < 0f ? 6.5f * Motion.Smooth(s / 0.35f) * (float)Math.Sin(2d * Math.PI * 2.5d * s / Breaks) : Motion.Ring(open, -5f, 2.6f, 0.9f);
+            float turn = open < 0f ? Motion.Knock(s, 6.5f, 2.5f, Breaks) : Motion.Ring(open, -5f, 2.6f, 0.9f);
             return new EggPose(turn, Motion.Smooth(Motion.Span(s, 0.12f, Breaks - 0.17f)), open < 0f ? -1f : open);
         }
 
@@ -233,7 +233,7 @@ namespace Bloomlings.Client.UI.Design
         public static EggPose GoldOpening(float s)
         {
             float open = s - GoldBreaks;
-            float turn = s <= 0f ? 0f : open < 0f ? 4.2f * Motion.Smooth(s / 0.35f) * (float)Math.Sin(2d * Math.PI * 2.5d * s / GoldBreaks) : Motion.Ring(open, -3.4f, 2.4f, 1f);
+            float turn = open < 0f ? Motion.Knock(s, 4.2f, 2.5f, GoldBreaks) : Motion.Ring(open, -3.4f, 2.4f, 1f);
             return new EggPose(turn, Motion.Smooth(Motion.Span(s, 0.08f, GoldBreaks - 0.13f)), open < 0f ? -1f : open);
         }
 

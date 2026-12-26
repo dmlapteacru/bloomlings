@@ -89,30 +89,7 @@ namespace Bloomlings.Playtest.Design
             return eggs;
         }
 
-        // ------------------------------------------------------------------ cells
-
-        private static string Sheet(in SheetCell cell) =>
-            cell.Sheet == EggTrailSheet.EggtrailSmall ? Small : cell.Sheet == EggTrailSheet.EggtrailGold ? GoldSheet : cell.Sheet == EggTrailSheet.EggtrailSails ? Sails : EggPictures[cell.Sheet[^1] - '1'][0];
-
-        /// <summary>A cell with its anchor at (x, y), <paramref name="unit"/> screen pixels a map pixel, turned about the anchor.</summary>
-        private static void Cell(IPainter p, in SheetCell cell, float x, float y, float unit, float turn = 0f)
-        {
-            string sheet = Sheet(cell);
-            if (!p.HasSprite(sheet))
-            {
-                return;
-            }
-
-            if (turn == 0f)
-            {
-                p.SpritePart(sheet, cell.Source, cell.At(x, y, unit));
-                return;
-            }
-
-            p.PushRotate(turn, x, y);
-            p.SpritePart(sheet, cell.Source, cell.At(x, y, unit));
-            p.PopTransform();
-        }
+        // ------------------------------------------------------------------ places
 
         /// <summary>A stop's egg on the screen: its middle, and the screen pixels a map pixel and an egg unit.</summary>
         private static (float X, float Y, float Unit, float EggUnit) Place(TrailRegions r, float view, int stop)
@@ -164,7 +141,7 @@ namespace Bloomlings.Playtest.Design
 
                     p.PushAlpha(alpha);
                     p.PushSquash(size, 0.86f * size, x, y);
-                    Cell(p, EggTrailSheet.Paws[prints[(4 * i) + 3] < 0f ? 0 : 1], x, y, r.Scale, prints[(4 * i) + 2]);
+                    Kit.Cell(p, EggTrailSheet.Paws[prints[(4 * i) + 3] < 0f ? 0 : 1], x, y, r.Scale, prints[(4 * i) + 2]);
                     p.PopTransform();
                     p.PopAlpha();
                     float puff = EggTrailLook.Puff(age);
@@ -186,7 +163,7 @@ namespace Bloomlings.Playtest.Design
             if (my > -400f * r.Scale && my < r.Screen.Bottom + (400f * r.Scale))
             {
                 p.Mark("ui.eggtrail.mill");
-                Cell(p, EggTrailSheet.Sails, mx, my, r.Scale, (clock * EggTrailLook.SailsTurn) % 360f);
+                Kit.Cell(p, EggTrailSheet.Sails, mx, my, r.Scale, (clock * EggTrailLook.SailsTurn) % 360f);
             }
 
             for (int i = 0; i < Balloons.Length; i++)
@@ -208,10 +185,10 @@ namespace Bloomlings.Playtest.Design
                 int kind = 3 * (i % 2);
                 p.PushRotate(turn, x, y);
                 p.PushSquash(open, 1f, x, y);
-                Cell(p, EggTrailSheet.Butterflies[kind], x, y, r.Scale);
-                Cell(p, EggTrailSheet.Butterflies[kind + 1], x, y, r.Scale);
+                Kit.Cell(p, EggTrailSheet.Butterflies[kind], x, y, r.Scale);
+                Kit.Cell(p, EggTrailSheet.Butterflies[kind + 1], x, y, r.Scale);
                 p.PopTransform();
-                Cell(p, EggTrailSheet.Butterflies[kind + 2], x, y, r.Scale);
+                Kit.Cell(p, EggTrailSheet.Butterflies[kind + 2], x, y, r.Scale);
                 p.PopTransform();
             }
         }
@@ -240,7 +217,7 @@ namespace Bloomlings.Playtest.Design
                     }
                     else
                     {
-                        Cell(p, EggTrailSheet.GoldStanding, x, y, unit, stop.State == TrailStopState.Next ? EggTrailLook.Idle(stop.Clock).Turn * 0.35f : 0f);
+                        Kit.Cell(p, EggTrailSheet.GoldStanding, x, y, unit, stop.State == TrailStopState.Next ? EggTrailLook.Idle(stop.Clock).Turn * 0.35f : 0f);
                     }
                 }
             }
@@ -283,34 +260,34 @@ namespace Bloomlings.Playtest.Design
         private static void Egg(IPainter p, int k, float x, float y, float unit, float egg, EggPose pose)
         {
             Shade(p, x + (0.12f * egg), y + (0.93f * egg), 2.5f * egg);
-            Cell(p, EggTrailSheet.NestBack, x, y, unit);
+            Kit.Cell(p, EggTrailSheet.NestBack, x, y, unit);
             float foot = y + (0.9f * egg);
             p.PushRotate(pose.Turn, x, foot);
             if (!pose.IsOpen)
             {
-                Cell(p, EggTrailSheet.Whole[k], x, y, unit);
+                Kit.Cell(p, EggTrailSheet.Whole[k], x, y, unit);
                 Crack(p, x, y, egg, pose.Crack);
             }
             else
             {
-                Cell(p, EggTrailSheet.Low[k], x, y, unit);
+                Kit.Cell(p, EggTrailSheet.Low[k], x, y, unit);
                 Inside(p, x, y, egg, pose.Open, 1.55f);
-                Cell(p, EggTrailSheet.Front[k], x, y, unit);
+                Kit.Cell(p, EggTrailSheet.Front[k], x, y, unit);
             }
 
             p.PopTransform();
-            Cell(p, EggTrailSheet.NestFront, x, y, unit);
+            Kit.Cell(p, EggTrailSheet.NestFront, x, y, unit);
             if (pose.IsOpen)
             {
                 EggPiece top = EggTrailLook.Top(pose.Open);
                 float tx = x + (top.X * egg), ty = y - (top.Y * egg);
                 if (pose.Open >= EggTrailLook.TopSeconds)
                 {
-                    Cell(p, EggTrailSheet.Rest[k], tx, ty, unit, top.Turn);
+                    Kit.Cell(p, EggTrailSheet.Rest[k], tx, ty, unit, top.Turn);
                 }
                 else
                 {
-                    Cell(p, EggTrailSheet.Fly[(k * EggTrailLook.Moments) + top.Moment], tx, ty, unit, top.Turn);
+                    Kit.Cell(p, EggTrailSheet.Fly[(k * EggTrailLook.Moments) + top.Moment], tx, ty, unit, top.Turn);
                 }
             }
         }
@@ -318,7 +295,7 @@ namespace Bloomlings.Playtest.Design
         private static void Shade(IPainter p, float x, float y, float wide)
         {
             p.PushAlpha(0.5f);
-            Cell(p, EggTrailSheet.Shade, x, y, wide / EggTrailSheet.Shade.Source.Width);
+            Kit.Cell(p, EggTrailSheet.Shade, x, y, wide / EggTrailSheet.Shade.Source.Width);
             p.PopAlpha();
         }
 
@@ -330,7 +307,7 @@ namespace Bloomlings.Playtest.Design
             {
                 p.PushAlpha(alpha);
                 float w = 1.9f * size * egg;
-                Cell(p, EggTrailSheet.Glow, x, y - (0.3f * egg), w / EggTrailSheet.Glow.Source.Width);
+                Kit.Cell(p, EggTrailSheet.Glow, x, y - (0.3f * egg), w / EggTrailSheet.Glow.Source.Width);
                 p.PopAlpha();
             }
         }
@@ -387,8 +364,8 @@ namespace Bloomlings.Playtest.Design
 
             p.Mark("ui.eggtrail.light");
             p.PushAlpha(alpha);
-            Cell(p, EggTrailSheet.Rays, x, y, wide / EggTrailSheet.Rays.Source.Width, turn);
-            Cell(p, EggTrailSheet.Glow, x, y, 0.6f * wide / EggTrailSheet.Glow.Source.Width);
+            Kit.Cell(p, EggTrailSheet.Rays, x, y, wide / EggTrailSheet.Rays.Source.Width, turn);
+            Kit.Cell(p, EggTrailSheet.Glow, x, y, 0.6f * wide / EggTrailSheet.Glow.Source.Width);
             p.PopAlpha();
         }
 
@@ -411,7 +388,7 @@ namespace Bloomlings.Playtest.Design
 
                 float px = x + (piece.X * egg), py = y - (piece.Y * egg);
                 p.PushAlpha(piece.Alpha);
-                Cell(p, i < blossoms ? EggTrailSheet.Blossoms[i % EggTrailSheet.Blossoms.Length] : EggTrailSheet.Chips[(k * 3) + (i % 3)], px, py, unit * piece.Scale, piece.Turn);
+                Kit.Cell(p, i < blossoms ? EggTrailSheet.Blossoms[i % EggTrailSheet.Blossoms.Length] : EggTrailSheet.Chips[(k * 3) + (i % 3)], px, py, unit * piece.Scale, piece.Turn);
                 p.PopAlpha();
             }
         }
@@ -426,7 +403,7 @@ namespace Bloomlings.Playtest.Design
 
             p.PushAlpha(alpha);
             p.PushTransform(0f, 0f, scale, x, y);
-            Cell(p, EggTrailSheet.Glow, x, y, 1.7f * side / EggTrailSheet.Glow.Source.Width);
+            Kit.Cell(p, EggTrailSheet.Glow, x, y, 1.7f * side / EggTrailSheet.Glow.Source.Width);
             Box icon = Box.FromCenter(x, y, side, side);
             item.Draw(p, icon);
             if (item.Count.Length > 0)
@@ -453,7 +430,7 @@ namespace Bloomlings.Playtest.Design
         {
             SheetCell icon = EggTrailSheet.Icons[grand ? EggTrailSheet.Icons.Length - 1 : stop];
             float wide = box.Width * (grand ? 1.16f : 1.10f);
-            Cell(p, icon, box.CenterX, box.CenterY, wide / icon.Source.Width);
+            Kit.Cell(p, icon, box.CenterX, box.CenterY, wide / icon.Source.Width);
         }
 
         public override float NumberAspect => 0.82f;
@@ -491,29 +468,29 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The golden egg in its nest with its wings.</summary>
         private static void Golden(IPainter p, float x, float y, float unit, float egg, EggPose pose, float wing, bool lit)
         {
-            Cell(p, EggTrailSheet.GoldNestBack, x, y, unit);
+            Kit.Cell(p, EggTrailSheet.GoldNestBack, x, y, unit);
             float foot = y + (0.9f * egg), hub = y + (0.05f * egg);
             p.PushRotate(pose.Turn, x, foot);
-            Cell(p, EggTrailSheet.Wings[0], x - (0.67f * egg), hub, unit, wing);
-            Cell(p, EggTrailSheet.Wings[1], x + (0.67f * egg), hub, unit, -wing);
+            Kit.Cell(p, EggTrailSheet.Wings[0], x - (0.67f * egg), hub, unit, wing);
+            Kit.Cell(p, EggTrailSheet.Wings[1], x + (0.67f * egg), hub, unit, -wing);
             if (!pose.IsOpen)
             {
-                Cell(p, EggTrailSheet.Gold, x, y, unit);
+                Kit.Cell(p, EggTrailSheet.Gold, x, y, unit);
                 Crack(p, x, y, egg, pose.Crack);
             }
             else
             {
-                Cell(p, EggTrailSheet.GoldLow, x, y, unit);
+                Kit.Cell(p, EggTrailSheet.GoldLow, x, y, unit);
                 if (lit)
                 {
                     Inside(p, x, y, egg, pose.Open, 60f);
                 }
 
-                Cell(p, EggTrailSheet.GoldFront, x, y, unit);
+                Kit.Cell(p, EggTrailSheet.GoldFront, x, y, unit);
             }
 
             p.PopTransform();
-            Cell(p, EggTrailSheet.GoldNestFront, x, y, unit);
+            Kit.Cell(p, EggTrailSheet.GoldNestFront, x, y, unit);
         }
 
         public override float Away(TrailSession s, float now) =>
@@ -549,7 +526,7 @@ namespace Bloomlings.Playtest.Design
                 EggPiece top = EggTrailLook.GoldTop(open);
                 if (top.Alpha > 0f)
                 {
-                    Cell(p, EggTrailSheet.GoldFly[top.Moment], x + (top.X * egg), y - (top.Y * egg), unit, top.Turn);
+                    Kit.Cell(p, EggTrailSheet.GoldFly[top.Moment], x + (top.X * egg), y - (top.Y * egg), unit, top.Turn);
                 }
 
                 Burst(p, 2, x, y, unit * 1.05f, egg, open, 7, 1.25f);
@@ -600,7 +577,7 @@ namespace Bloomlings.Playtest.Design
                 bool picked = s.Picked == i;
                 p.PushAlpha(Motion.Clamp01(a / 0.1f) * there);
                 p.PushTransform(0f, 0f, 0.15f + (0.85f * Motion.Back(a / 0.66f, 1.4f)), x, y);
-                Cell(p, EggTrailSheet.Glow, x, y, 1.75f * size / EggTrailSheet.Glow.Source.Width);
+                Kit.Cell(p, EggTrailSheet.Glow, x, y, 1.75f * size / EggTrailSheet.Glow.Source.Width);
                 if (picked)
                 {
                     p.FillRound(tile.Inset(-0.035f * size), 0.2f * size, C.ButtonPrimary);
