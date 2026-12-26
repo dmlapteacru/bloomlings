@@ -2163,5 +2163,6 @@ the playtest's `BingoScreen`, `BingoSession`; tokens `ui.bingo.*`, slots `ui.bin
 - **The grand prize**, all four full: everything drops off the page, the sign too, the red chest leaps to the middle under "Bingo complete!" and waits for "Tap to open"; its coins and boosters come up, then two
   avatars in the summer's frame (at a tablet's chest's sides), "Choose your avatar" where Collect will be, Collect once one is chosen. Collected, the show fades in 0.3 s as the page's things come up from its
   foot (0.6 s); its button gives way to "Completed!" on the purple pill. A write that fails keeps everything with its note.
-- **A tap on a prize, a chest or the grand chest** opens the reward tooltip (§6.31), which takes the next tap for itself.
+- **A tap on a line's prize** says what wins it ("Win all four pictures / of this row!"), on a chest or the grand chest what it holds, in the reward tooltip (§6.31), which takes the next tap for itself. The
+  system back lets a tooltip or the picture in front go first; the grand chest waiting can be left by the cross and comes out again.
 - What is won is the player's before its show; a page closed in the middle counts as seen, a grand prize not collected comes again.

@@ -93,8 +93,14 @@ namespace Bloomlings.Playtest.Preview
 
             yield return new Fixture(901, "bingo-half", "Summer Bingo: the first card with nine pictures won, a row and a column one picture short, its bar at 9/16", (p, data) =>
             {
-                (_, BingoSession s) = At(p, data, BingoHalf);
+                (DesignApp app, BingoSession s) = At(p, data, BingoHalf);
                 Expect(Shows(p, PlaytestText.F("summerbingo.count", 9, 16)) && s.Game.Suggest(0) == 6, "nine of sixteen");
+                Tap(p, BingoPage(p).Prizes[1]);
+                Run(app, p, 0.4f);
+                Expect(s.Tip.Shown == 1 && p.Texts.Any(t => t.Text == PlaytestText.T("summerbingo.tip_row").Split('|')[0]), "a prize says what wins it");
+                Tap(p, BingoPage(p).Play);
+                Run(app, p, 1.2f);
+                Expect(s.Tip.Shown < 0 && s.Picked < 0 && s.Resting(app.Now), "a tap anywhere lets it go, and the page rests");
             });
 
             yield return new Fixture(902, "bingo-front", "Summer Bingo: a tapped picture in front of the darkened page: how long its level is and Play", (p, data) =>
@@ -106,6 +112,11 @@ namespace Bloomlings.Playtest.Preview
                 p.Dispatch(p.Width / 2f, 20f);
                 Run(app, p, 0.5f);
                 Expect(s.Picked < 0 && app.IsOpen(Overlay.Bingo), "a tap beside it puts it back");
+                Tap(p, BingoPage(p).Cells[6]);
+                Run(app, p, 0.6f);
+                Expect(app.Back() && app.IsOpen(Overlay.Bingo), "the system back puts it back too");
+                Run(app, p, 0.5f);
+                Expect(s.Picked < 0, "into its cell");
                 Tap(p, BingoPage(p).Cells[0]);
                 Run(app, p, 0.6f);
                 Expect(s.Picked == 0 && Shows(p, PlaytestText.T("summerbingo.solved")) && !Shows(p, PlaytestText.T("summerbingo.play")), "a won one is only looked at");
@@ -181,6 +192,12 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, BingoPage(p).Tabs[2]);
                 Run(app, p, 0.8f);
                 Expect(s.View == 2 && Shows(p, BingoEvent.CardName(2)), "its tab brings it");
+                Tap(p, BingoPage(p).Close);
+                Run(app, p, 0.3f);
+                DesignApp later = SummerBingoApp(root, data)!;
+                Expect(!app.IsOpen(Overlay.Bingo) && later.Bingo!.View == 2, "a new launch opens on the card last looked at");
+                app.OpenBingo();
+                Run(app, p, 0.6f);
             });
 
             (DesignApp App, BingoSession S) Grand(SkiaPainter p, string data)
@@ -210,7 +227,15 @@ namespace Bloomlings.Playtest.Preview
 
             yield return new Fixture(911, "bingo-grand", "Summer Bingo: all four cards full: the red chest in the page's middle, waiting for the tap", (p, data) =>
             {
-                (_, BingoSession s) = Grand(p, data);
+                (DesignApp app, BingoSession s) = Grand(p, data);
+                Tap(p, BingoPage(p).Close);
+                Run(app, p, 0.3f);
+                Expect(!app.IsOpen(Overlay.Bingo) && s.Game.Grand.State == MakeoverFinale.Closed, "the cross leaves it for later, still closed");
+                app.OpenBingo();
+                Run(app, p, 0.1f);
+                Tap(p, BingoPage(p).Cells[0]);
+                Run(app, p, 3.5f);
+                Expect(s.Picked < 0, "no picture comes forward as the chest is about to leap");
                 Expect(s.Game.Grand.Waiting && Shows(p, PlaytestText.T("minigame.tap_open")), "it waits");
             });
 

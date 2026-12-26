@@ -40,12 +40,20 @@ namespace Bloomlings.Playtest.Preview
             Open(phone, s, Fixtures.BingoHalf, "opening from Home");
             phone.For(2f);
             BingoRegions r = Fixtures.BingoPage(phone.Painter);
-            phone.Part("a picture tapped and put back", () =>
+            phone.Part("two pictures tapped and put back", () =>
             {
-                phone.Tap(r.Cells[6]);
-                phone.For(0.8f);
-                s.LetGo(app.Now);
-                phone.For(0.5f);
+                foreach (int cell in new[] { 6, 11 })
+                {
+                    phone.Tap(r.Cells[cell]);
+                    phone.For(0.8f);
+                    if (s.Picked != cell)
+                    {
+                        phone.Fail($"picture {cell} did not come forward");
+                    }
+
+                    s.LetGo(app.Now);
+                    phone.For(0.5f);
+                }
             });
             phone.For(3f);
             phone.Part("every card brought in and the grand chest's tooltip", () =>

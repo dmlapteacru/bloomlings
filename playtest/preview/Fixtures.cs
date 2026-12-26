@@ -1311,7 +1311,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.ProfileEditor!.Tab == ProfileTab.Frame, "the Frame tab");
                 Run(app, p, 0.5f);
                 ProfileEditor editor = app.ProfileEditor;
-                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 10, "the owner's four standard and four animated frames and the two owned ones at Level 45");
+                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 11, "the owner's four standard and four animated frames, the summer's and the two owned ones at Level 45");
                 Expect(editor.FrameId == "frame.ivy", "the newest owned frame is shown by default before the standard one");
                 Expect(p.Slots.Contains("cosmetic.frame"), "visible frame cards and the fixed profile preview");
                 Tap(p, ProfileCell(r, 1, true));

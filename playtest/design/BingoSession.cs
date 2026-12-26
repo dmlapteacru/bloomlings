@@ -116,6 +116,8 @@ namespace Bloomlings.Playtest.Design
             Game = BingoGame.Parse(Plan, EventFile.Read(folder, BingoEvent.FileName, lines => BingoGame.Parse(Plan, lines) != null)) ?? new BingoGame(Plan, string.Empty);
             View = Game.Card;
             CloseTip = () => Tip.Close(Clock);
+            _pick = new Action?[Plan.Total];
+            _go = new Action?[Plan.Cards];
             Prizes = new IReadOnlyList<SlingshotStage>[Plan.Prizes.Count];
             for (int k = 0; k < Prizes.Length; k++)
             {
@@ -214,6 +216,24 @@ namespace Bloomlings.Playtest.Design
         public const int GrandTip = BingoPlan.CardPrizes;
 
         internal Action CloseTip { get; }
+
+        private readonly Action?[] _pick, _go, _tips = new Action?[GrandTip + 1];
+
+        /// <summary>The tap on the picture in <paramref name="cell"/> and on card <paramref name="card"/>'s tab, each made once.</summary>
+        internal Action PickCell(int cell) => _pick[cell] ??= () =>
+        {
+            _app?.Sound.Play(Bloomlings.Client.Services.Feedback.SoundCue.Click);
+            Pick(cell, Clock);
+        };
+
+        /// <summary>The tap on a line's prize, on the card's chest or on the grand one: its tooltip.</summary>
+        internal Action TapPrize(int tip) => _tips[tip] ??= () =>
+        {
+            _app?.Sound.Play(Bloomlings.Client.Services.Feedback.SoundCue.Click);
+            Tip.Tap(tip, Clock);
+        };
+
+        internal Action GoTo(int card) => _go[card] ??= () => Go(card, Clock);
 
         /// <summary>The chests' shows on <see cref="Show"/>: a full card's opening over it, and the grand prize's.</summary>
         public ChestEnd Chest { get; } = new ChestEnd(ChestPlan.Bingo);
@@ -330,7 +350,6 @@ namespace Bloomlings.Playtest.Design
             WonAt = now;
             View = card;
             SlideFrom = -1;
-            Look(card);
             _closed.Clear();
             for (int line = 0; line < BingoPlan.Lines; line++)
             {
@@ -363,8 +382,30 @@ namespace Bloomlings.Playtest.Design
             && (!_closed.Contains(prize) || Since(now) >= BingoLook.PrizeAt)
             && (!ClosedCard || prize != BingoPlan.PrizeOf(WonCell / BingoPlan.Cells, BingoPlan.Lines) || Since(now) >= BingoLook.ChestAt);
 
-        /// <summary>Whether the page takes taps on its cards at <paramref name="now"/>.</summary>
-        public bool Free(float now) => WonCell < 0 || Since(now) >= BingoLook.FreeAt(ClosedCard);
+        /// <summary>Whether the page takes taps on its cards at <paramref name="now"/>: not while a win flies in, nor once the grand chest is about to leap.</summary>
+        public bool Free(float now) => Game.Grand.State != MakeoverFinale.Closed && (WonCell < 0 || Since(now) >= BingoLook.FreeAt(ClosedCard));
+
+        /// <summary>Whether nothing on the page moves at <paramref name="now"/>: the host may draw it at the calm rate.</summary>
+        public bool Resting(float now) => WonCell < 0 && !Game.Grand.Waiting && Leaving(now) >= 1f && now - OpenedAt > 1f && now - SlideAt > BingoLook.SlideFor + 0.1f
+            && (Picked < 0 || (LetGoAt == Never && now - PickedAt > 1f)) && (Tip.Shown < 0 || now - Tip.At > 0.5f) && (Tip.Gone < 0 || now - Tip.GoneAt > 0.3f);
+
+        /// <summary>The system back: a tooltip or the picture in front goes first; false when there is none, and the page closes.</summary>
+        public bool Back(float now)
+        {
+            if (Tip.Shown >= 0)
+            {
+                Tip.Close(now);
+                return true;
+            }
+
+            if (Picked >= 0 && LetGoAt == Never)
+            {
+                LetGo(now);
+                return true;
+            }
+
+            return false;
+        }
 
         /// <summary>Whether the grand prize's show lies over the page.</summary>
         public bool GrandOn(float now) => (Game.Grand.Waiting && Chest.Runs(Show(now))) || Leaving(now) < 1f;
@@ -429,8 +470,6 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        private void Look(int card) => Game.Look(card);
-
         /// <summary>Another card comes in: from the right when it lies further on.</summary>
         public void Go(int card, float now)
         {
@@ -443,7 +482,6 @@ namespace Bloomlings.Playtest.Design
             SlideForward = card > View;
             SlideAt = now;
             View = card;
-            Look(card);
             Tip.Close(now);
         }
 
@@ -652,14 +690,14 @@ namespace Bloomlings.Playtest.Design
             var s = new BingoSession(Pack, null);
             s.Set(System.Linq.Enumerable.Range(0, Plan.Total), now);
             s.OpenedAt = now;
-            s.Chest.Resume(s.Show(now));
+            s.Chest.Reset();
+            s.Chest.Start(s.Show(now) - ChestOpening.TapFrom - 0.2f - Math.Max(0f, opened));
             if (opened < 0f)
             {
-                s.Chest.Reset();
-                s.Chest.Start(s.Show(now) - ChestOpening.TapFrom - 0.2f);
                 return s;
             }
 
+            s.Chest.Tap(s.Show(now) - opened);
             s.Game.Open();
             s.Game.Grand.Choose(Plan.Grand.Avatars[0]);
             return s;

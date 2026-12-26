@@ -228,6 +228,8 @@ summerbingo.retry_tap,Not saved yet: tap once more
 summerbingo.one_of,1 of {0}
 summerbingo.test,+1 win (test)
 summerbingo.reset,Again (test)
+summerbingo.tip_row,Win all four pictures|of this row!
+summerbingo.tip_column,Win all four pictures|of this column!
 summerbingo.explain.grand,"Fill all four cards|for the ^grand prize^!"
 summerbingo.explain.picture,"*Tap a picture*|and win its level"
 summerbingo.explain.line,"Fill a *row* or a *column*|for its ^prize^"

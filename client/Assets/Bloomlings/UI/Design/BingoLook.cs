@@ -304,7 +304,7 @@ namespace Bloomlings.Client.UI.Design
         public static float Check(float t) => t < CheckAt ? 0f : Motion.Back((t - CheckAt) / 0.30f, 2.2f);
 
         /// <summary>When a win's show is over and the page is the player's again: with the lines and the card it closed.</summary>
-        public static float ShownBy(int lines, bool card) => card ? NextAt : lines > 0 ? CheckAt + 0.30f : Land + KnockFor;
+        public static float ShownBy(int lines, bool card) => card ? NextAt : lines > 0 ? PrizeGone + (0.08f * (lines - 1)) : Land + 0.80f;
 
         /// <summary>From when a tap goes through to the card again: the picture has landed, and no chest is about to open.</summary>
         public static float FreeAt(bool card) => card ? NextAt : Land + 0.10f;

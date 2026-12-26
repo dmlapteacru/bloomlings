@@ -19,8 +19,21 @@ namespace Bloomlings.Playtest.Design
     /// </summary>
     public static class BingoScreen
     {
-        /// <summary>The page's regions on this screen.</summary>
-        public static BingoRegions Regions(IPainter p) => BingoLook.Page(new Box(0f, 0f, p.Width, p.Height), ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
+        private static BingoRegions? s_regions;
+
+        /// <summary>The page's regions on this screen, laid out once a size.</summary>
+        public static BingoRegions Regions(IPainter p)
+        {
+            Box screen = new Box(0f, 0f, p.Width, p.Height), safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+            if (s_regions == null || !Same(s_regions.Screen, screen) || !Same(s_regions.Safe, safe) || s_regions.Unit != p.U(1f))
+            {
+                s_regions = BingoLook.Page(screen, safe, p.U(1f));
+            }
+
+            return s_regions;
+        }
+
+        private static bool Same(Box a, Box b) => a.Left == b.Left && a.Top == b.Top && a.Right == b.Right && a.Bottom == b.Bottom;
 
         /// <summary>The page over Home.</summary>
         public static void Draw(IPainter p, DesignApp app)
@@ -80,10 +93,9 @@ namespace Bloomlings.Playtest.Design
                 int cell = s.Game.FirstUnseen;
                 if (cell >= 0)
                 {
-                    foreach (bool pale in new[] { true, false })
-                    {
-                        Tile(p, s.PictureOf(cell), r.Big, pale, marked: false);
-                    }
+                    BingoPicture won = s.PictureOf(cell);
+                    Picture(p, won, BingoLook.Picture(r.Big, won.Width, won.Height), true);
+                    Picture(p, won, BingoLook.Picture(r.Big, won.Width, won.Height), false);
 
                     Cells(p, r, s, cell / BingoPlan.Cells, app.Now);
                 }
@@ -117,6 +129,12 @@ namespace Bloomlings.Playtest.Design
         {
             if (step == 0)
             {
+                if (s.Game.Suggest(s.View) is int next && next >= 0)
+                {
+                    BingoPicture picture = s.PictureOf(next);
+                    Picture(p, picture, BingoLook.Picture(r.Big, picture.Width, picture.Height), true);
+                }
+
                 ChestOpeningView.Warm(p, s.Chest.Plan, s.Prizes[BingoPlan.PrizeOf(s.View, BingoPlan.Lines)]);
                 foreach (SlingshotRewardKind kind in new[] { SlingshotRewardKind.Coins, SlingshotRewardKind.Booster })
                 {
@@ -197,7 +215,8 @@ namespace Bloomlings.Playtest.Design
             bool free = live && s.Free(now) && s.Picked < 0;
             p.Hit(r.Screen, s.CloseTip);
             Ground(p, r.Screen, s, now);
-            Header(p, app, r, s, live);
+            // (i) once a win's show is over: under the explainer it would play unseen.
+            Header(p, app, r, s, live, free);
             // A tooltip open: a tap anywhere lets it go, nothing under it is tapped.
             bool taps = free && s.Tip.Shown < 0;
             if (low > 0f)
@@ -279,15 +298,15 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The info button opening the explainer, the wooden sign with the title, the time left under it, the close.</summary>
-        private static void Header(IPainter p, DesignApp app, BingoRegions r, BingoSession s, bool live)
+        private static void Header(IPainter p, DesignApp app, BingoRegions r, BingoSession s, bool live, bool info)
         {
-            Corners(p, app, r, s, live);
+            Corners(p, app, r, s, live, info);
             Title(p, app, r, s);
         }
 
-        private static void Corners(IPainter p, DesignApp app, BingoRegions r, BingoSession s, bool live)
+        private static void Corners(IPainter p, DesignApp app, BingoRegions r, BingoSession s, bool live, bool info)
         {
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, live ? () => app.OpenExplainer(pp => Guide(pp, s)) : (Action?)null);
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, info ? () => app.OpenExplainer(pp => Guide(pp, s)) : (Action?)null);
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", live ? app.CardClose : null);
         }
 
@@ -334,7 +353,7 @@ namespace Bloomlings.Playtest.Design
             p.PopTransform();
             if (free)
             {
-                p.Hit(tab, () => s.Go(card, s.Clock));
+                p.Hit(tab, s.GoTo(card));
             }
         }
 
@@ -354,7 +373,7 @@ namespace Bloomlings.Playtest.Design
             p.PopTransform();
             if (free)
             {
-                p.Hit(box, () => s.Tip.Tap(BingoSession.GrandTip, s.Clock));
+                p.Hit(box, s.TapPrize(BingoSession.GrandTip));
             }
         }
 
@@ -419,7 +438,7 @@ namespace Bloomlings.Playtest.Design
 
                 if (free)
                 {
-                    p.Hit(box, () => { app.Sound.Play(SoundCue.Click); s.Pick(cell, app.Now); });
+                    p.Hit(box, s.PickCell(cell));
                 }
             }
 
@@ -445,10 +464,7 @@ namespace Bloomlings.Playtest.Design
             }
             else
             {
-                float ring = 0.045f * box.Width;
-                p.FillRound(box.Offset(0f, 0.035f * box.Width), radius, C.BingoRingDeep);
-                p.FillRound(box, radius, C.BingoRing);
-                p.FillRound(box.Inset(ring), radius - (0.7f * ring), C.BingoWon);
+                Won(p, box);
             }
 
             Picture(p, picture, BingoLook.Picture(box, picture.Width, picture.Height), pale);
@@ -507,6 +523,10 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.PopTransform();
+            if (free && !taken)
+            {
+                p.Hit(box, s.TapPrize(line));
+            }
         }
 
         private static bool Contains(IReadOnlyList<int> list, int value)
@@ -679,7 +699,7 @@ namespace Bloomlings.Playtest.Design
             }
             else
             {
-                Kit.PrimaryButton(p, r.Play, PlaytestText.T("summerbingo.pick"), free ? () => s.PickForMe(app.Now) : s_none);
+                Kit.PrimaryButton(p, r.Play, PlaytestText.T("summerbingo.pick"), free ? () => s.PickForMe(app.Now) : s.Tip.Shown >= 0 ? s.CloseTip : s_none);
             }
 
             Kit.SecondaryButton(p, r.Test, PlaytestText.T(done ? "summerbingo.reset" : "summerbingo.test"), free && s.WonCell < 0 && !s.Game.Grand.Waiting ? () => s.Test(app.Now) : (Action?)null);
@@ -715,7 +735,7 @@ namespace Bloomlings.Playtest.Design
                 p.Hit(r.Screen, () => s.LetGo(app.Now));
             }
 
-            Big(p, r, picture, BingoLook.Between(r.Cells[cell % BingoPlan.Cells], r.Big, k), won ? 1f : 0f);
+            Big(p, r, picture, r.Cells[cell % BingoPlan.Cells], BingoLook.Between(r.Cells[cell % BingoPlan.Cells], r.Big, k), won ? 1f : 0f);
             float after = closed >= 0f ? k : Motion.Clamp01((opened - BingoLook.StartAt) / 0.12f);
             if (after <= 0f)
             {
@@ -735,13 +755,16 @@ namespace Bloomlings.Playtest.Design
             p.PopAlpha();
         }
 
-        /// <summary>A picture's tile at <paramref name="at"/>, drawn at the front's size and scaled: its pictures are made once. <paramref name="coloured"/>: how far its colours have risen.</summary>
-        private static void Big(IPainter p, BingoRegions r, BingoPicture picture, Box at, float coloured)
+        /// <summary>
+        /// A picture's tile at <paramref name="at"/>, drawn at the front's size and scaled: its pictures are made once. <paramref name="coloured"/>: how far its colours have risen.
+        /// Until its big picture is made, the cell's (<paramref name="cell"/>) stands in for it, larger, so that no tile comes forward empty.
+        /// </summary>
+        private static void Big(IPainter p, BingoRegions r, BingoPicture picture, Box cell, Box at, float coloured)
         {
             p.PushTransform(at.CenterX - r.Big.CenterX, at.CenterY - r.Big.CenterY, at.Width / r.Big.Width, r.Big.CenterX, r.Big.CenterY);
             if (coloured < 1f)
             {
-                Tile(p, picture, r.Big, true, marked: false);
+                Front(p, picture, r.Big, cell, true);
             }
 
             if (coloured > 0f)
@@ -752,7 +775,7 @@ namespace Bloomlings.Playtest.Design
                     p.PushClip(new Box(r.Big.Left - rim, r.Big.Bottom + rim - (coloured * (r.Big.Height + (2f * rim))), r.Big.Right + rim, r.Big.Bottom + rim));
                 }
 
-                Tile(p, picture, r.Big, false);
+                Front(p, picture, r.Big, cell, false);
                 if (coloured < 1f)
                 {
                     p.PopClip();
@@ -760,6 +783,45 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.PopTransform();
+        }
+
+        private static void Front(IPainter p, BingoPicture picture, Box box, Box cell, bool pale)
+        {
+            float radius = 0.15f * box.Width;
+            p.Mark("ui.bingo.tile");
+            if (pale)
+            {
+                // A cream slab of plain shapes: nothing of it has to be made first.
+                p.FillRound(box.Offset(0f, 0.035f * box.Width), radius, C.CreamLip);
+                p.FillRound(box, radius, C.CreamTop);
+                p.FillRound(box.Inset(0.055f * box.Width), 0.7f * radius, C.BingoPaper);
+            }
+            else
+            {
+                Won(p, box);
+            }
+
+            Box big = BingoLook.Picture(box, picture.Width, picture.Height), small = BingoLook.Picture(cell, picture.Width, picture.Height);
+            string key = pale ? picture.PaleKey : picture.Key;
+            if (p is IPictureReady made && !made.PictureReady(key, big))
+            {
+                p.PushTransform(big.CenterX - small.CenterX, big.CenterY - small.CenterY, big.Width / small.Width, small.CenterX, small.CenterY);
+                Picture(p, picture, small, pale);
+                p.PopTransform();
+                (p as IPictureWarmer)?.Warm(() => Picture(p, picture, big, pale));
+                return;
+            }
+
+            Picture(p, picture, big, pale);
+        }
+
+        /// <summary>A won picture's place: white in a green ring with a deeper foot.</summary>
+        private static void Won(IPainter p, Box box)
+        {
+            float radius = 0.15f * box.Width, ring = 0.045f * box.Width;
+            p.FillRound(box.Offset(0f, 0.035f * box.Width), radius, C.BingoRingDeep);
+            p.FillRound(box, radius, C.BingoRing);
+            p.FillRound(box.Inset(ring), radius - (0.7f * ring), C.BingoWon);
         }
 
         /// <summary>What the player should know before playing: how long the level is, and that it is Hard; a won picture says so.</summary>
@@ -802,7 +864,14 @@ namespace Bloomlings.Playtest.Design
             p.PushAlpha(0.8f * k * BingoLook.Coloured(t));
             p.SpritePart(SprigGardenScreen.DigSheet, DigCells.Light, Box.FromCenter(at.CenterX, at.CenterY, light, light));
             p.PopAlpha();
-            Big(p, r, s.PictureOf(s.WonCell), at.Scale(breath, breath), BingoLook.Coloured(t));
+            Box place = r.Cells[s.WonCell % BingoPlan.Cells];
+            if (!s.Whole)
+            {
+                // The page waits, as it opens, for the colours that will rise.
+                Front(p, s.PictureOf(s.WonCell), r.Big, place, false);
+            }
+
+            Big(p, r, s.PictureOf(s.WonCell), place, at.Scale(breath, breath), BingoLook.Coloured(t));
             float words = Motion.Back((t - BingoLook.SolvedAt) / 0.35f) * (t > BingoLook.SolvedAt ? 1f : 0f) * k;
             Letters(p, PlaytestText.T("summerbingo.solved"), r.Words.CenterX, r.Words.CenterY, 0.66f * r.Words.Height, r.Words.Width, words);
         }
@@ -815,7 +884,7 @@ namespace Bloomlings.Playtest.Design
             int prize = BingoPlan.PrizeOf(s.View, BingoPlan.Lines);
             if (!s.Game.Reached(prize) && s.Tip.Shown < 0)
             {
-                p.Hit(ChestBox(r), () => s.Tip.Tap(BingoPlan.Lines, s.Clock));
+                p.Hit(ChestBox(r), s.TapPrize(BingoPlan.Lines));
             }
 
             if (s.Tip.Shown < 0 && s.Tip.Gone < 0)
@@ -825,9 +894,22 @@ namespace Bloomlings.Playtest.Design
 
             var room = new Box(r.Safe.Left + (14f * r.Unit), r.Timer.Bottom, r.Safe.Right - (14f * r.Unit), r.Play.Top);
             RewardTips.Draw(p, s.Tip, now,
-                k => RewardTipLook.Rewards(k == BingoSession.GrandTip ? r.Grand : ChestBox(r), room, p.U(1f), Held(p, s, k == BingoSession.GrandTip ? -1 : prize).Count),
-                (k, tip) => RewardTips.RewardsOn(p, Held(p, s, k == BingoSession.GrandTip ? -1 : prize), tip));
+                k => k < BingoPlan.Lines ? RewardTips.Words(p, Said(k), r.Prizes[k], room, onCard: false) : RewardTipLook.Rewards(k == BingoSession.GrandTip ? r.Grand : ChestBox(r), room, p.U(1f), Held(p, s, k == BingoSession.GrandTip ? -1 : prize).Count),
+                (k, tip) =>
+                {
+                    if (k < BingoPlan.Lines)
+                    {
+                        RewardTips.WordsOn(p, Said(k), tip);
+                    }
+                    else
+                    {
+                        RewardTips.RewardsOn(p, Held(p, s, k == BingoSession.GrandTip ? -1 : prize), tip);
+                    }
+                });
         }
+
+        /// <summary>What wins the prize of line <paramref name="line"/>.</summary>
+        private static string Said(int line) => PlaytestText.T(line < BingoPlan.Side ? "summerbingo.tip_row" : "summerbingo.tip_column");
 
         private static void TipIcons(IPainter p, BingoSession s, int prize)
         {
@@ -913,7 +995,7 @@ namespace Bloomlings.Playtest.Design
                 });
             }
 
-            Corners(p, app, r, s, false);
+            Corners(p, app, r, s, live, false);
             if (ChestOpeningView.PushDrop(p, show, new Box(r.Sign.Left, r.Sign.Top, r.Sign.Right, r.Timer.Bottom), 0.12f, 4f))
             {
                 Title(p, app, r, s);
@@ -987,7 +1069,7 @@ namespace Bloomlings.Playtest.Design
             float button = !chosen || since <= 0f ? 0f : Motion.Back(since / 0.4f);
             if (button > 0f)
             {
-                Action? take = !live || !s.CanCollect(now) ? null : () =>
+                Action? take = s.CollectedAt != BingoSession.Never ? s_none : !live || !s.CanCollect(now) ? null : () =>
                 {
                     EventCredit? credit = s.Collect(app.Now);
                     app.Sound.Play(credit == EventCredit.Credited || credit == EventCredit.Already ? SoundCue.Win : SoundCue.Refused);
