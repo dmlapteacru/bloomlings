@@ -116,13 +116,13 @@ namespace Bloomlings.Client.UI.Design
         private const float Gap = 0.09f, RowGap = 0.12f, PrizeGap = 0.13f, PrizeSide = 0.70f, BarHeight = 0.62f, Margin = 46f;
 
         /// <summary>The card's bar with its chest: this share of the card's content (the owner, 2026-12-26: "a little shorter"), and how far the chest reaches past the bar's end, in bar heights.</summary>
-        private const float BarShare = 0.74f, ChestOver = 0.124f;
+        private const float BarShare = 0.74f, ChestOver = 0.118f;
 
         /// <summary>The purple chest at the bar's end.</summary>
         public static Box CardChest(Box bar)
         {
-            float side = 1.55f * bar.Height;
-            return Box.FromCenter(bar.Right - (0.42f * side), bar.CenterY - (0.06f * side), side, side);
+            float side = 1.48f * bar.Height;
+            return Box.FromCenter(bar.Right - (0.42f * side), bar.CenterY - (0.02f * side), side, side);
         }
 
         /// <summary>

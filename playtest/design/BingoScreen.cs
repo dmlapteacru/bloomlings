@@ -915,7 +915,8 @@ namespace Bloomlings.Playtest.Design
             int prize = BingoPlan.PrizeOf(s.View, BingoPlan.Lines);
             if (!s.Game.Reached(prize) && s.Tip.Shown < 0)
             {
-                p.Hit(ChestBox(r), s.TapPrize(BingoPlan.Lines));
+                Box chest = ChestBox(r);
+                p.Hit(new Box(chest.Left, Math.Max(chest.Top, r.Prizes[BingoPlan.Side].Bottom + 1f), chest.Right, chest.Bottom), s.TapPrize(BingoPlan.Lines));
             }
 
             if (s.Tip.Shown < 0 && s.Tip.Gone < 0)

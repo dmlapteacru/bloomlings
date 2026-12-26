@@ -141,6 +141,8 @@ namespace Bloomlings.Client.Tests
                 Box chest = BingoLook.CardChest(r.Bar);
                 Assert.That((r.Bar.Left + chest.Right) / 2f, Is.EqualTo(r.Card.CenterX).Within(1f), "the bar and its chest in the card's middle on " + on);
                 Assert.That(chest.Right - r.Bar.Left, Is.LessThan(0.78f * r.Card.Width), "shorter than the card on " + on);
+                Assert.That(chest.Top + (0.06f * chest.Height), Is.GreaterThan(r.Prizes[7].Bottom - 0.5f), "the chest under the last column's prize, clear of it, on " + on);
+                Assert.That(chest.Within(r.Card), Is.True, "on the card on " + on);
                 var channel = new Box(r.Bar.Left, r.Bar.Top, chest.CenterX, r.Bar.Bottom);
                 Box well = channel.Inset(4f);
                 float shows = chest.CenterX - (0.5f * ChestOpening.BarShare * chest.Width), before = well.Left;
