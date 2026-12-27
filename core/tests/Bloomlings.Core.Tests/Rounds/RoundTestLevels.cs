@@ -57,6 +57,11 @@ namespace Bloomlings.Core.Tests.Rounds
 
         public static JsonElement ReferenceBudCase(string name) => ReferenceBudCases.First(c => c.GetProperty("name").GetString() == name);
 
+        /// <summary>The fixture's well cases (17 §8 «Drop Колодец»): the hand-made toy levels and placed levels given a well.</summary>
+        public static IEnumerable<JsonElement> ReferenceWellCases => Reference.GetProperty("wells").EnumerateArray();
+
+        public static JsonElement ReferenceWellCase(string name) => ReferenceWellCases.First(c => c.GetProperty("name").GetString() == name);
+
         /// <summary>A placed level from <c>content/rounds/levels/L####.json</c>, with its class, introduction and mechanics.</summary>
         public static RoundLevel Content(int number)
         {
@@ -179,6 +184,15 @@ namespace Bloomlings.Core.Tests.Rounds
                 mechanics.Add("bud");
             }
 
+            RoundWell[]? wells = d.TryGetProperty("wells", out JsonElement wl)
+                ? wl.EnumerateArray().Select(x => new RoundWell(x.GetProperty("cells").EnumerateArray().Select(c => c.GetInt32()).ToArray(),
+                    (x.TryGetProperty("material", out JsonElement mat) ? mat : x.GetProperty("code")).GetString()![0], x.GetProperty("count").GetInt32())).ToArray()
+                : null;
+            if (wells != null && wells.Length > 0)
+            {
+                mechanics.Add("well");
+            }
+
             RoundIntroduction? introduction = null;
             if (intro != null)
             {
@@ -189,7 +203,7 @@ namespace Bloomlings.Core.Tests.Rounds
             int capacity = d.TryGetProperty("capacity", out JsonElement cap) ? cap.GetInt32() : 5;
             return new RoundLevel(number, d.GetProperty("w").GetInt32(), d.GetProperty("h").GetInt32(), rows, pods, tray, entries, bridge, capacity,
                 ClassOf(cls), introduction: introduction, mechanics: mechanics, exception: exception, hiddenCells: hiddenCells, latches: latches,
-                channel: channel, shutters: shutters, repair: repair, buds: buds);
+                channel: channel, shutters: shutters, repair: repair, buds: buds, wells: wells);
         }
 
         public static RoundClass ClassOf(string cls) => cls switch

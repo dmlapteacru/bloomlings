@@ -149,6 +149,7 @@ namespace Bloomlings.Core.Tests.Rounds
         {
             Assert.That(RoundLevelValidator.Validate(Make(mechanics: new[] { "links" })), Does.Contain(RoundLevelValidator.Mechanics));
             Assert.That(RoundLevelValidator.Validate(Make(mechanics: new[] { "hidden", "links", "seed" })), Does.Contain(RoundLevelValidator.UnknownMechanic), "a mechanic the round engine does not play yet");
+            Assert.That(RoundLevelValidator.Validate(Make(mechanics: new[] { "hidden", "links", "well" })), Does.Contain(RoundLevelValidator.Mechanics), "the well is played since 2026-12-27, but listed only with a well");
             Assert.That(RoundLevelValidator.Validate(Make(mechanics: new[] { "hidden", "links", "bud" })), Does.Contain(RoundLevelValidator.Mechanics), "the bud is played since 2026-12-24, but listed only with a bud");
             Assert.That(RoundLevelValidator.Validate(Make(mechanics: new[] { "hidden", "links", "repair" })), Does.Contain(RoundLevelValidator.Mechanics), "the repair is played since 2026-12-13, but listed only with a repair");
             Assert.That(RoundLevelValidator.Validate(Make(mechanics: new[] { "hidden", "links", "canal" })), Does.Contain(RoundLevelValidator.Mechanics), "the channel is played since 2026-11-05, but listed only with a channel");

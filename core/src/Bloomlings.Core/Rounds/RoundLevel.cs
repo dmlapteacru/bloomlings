@@ -254,6 +254,34 @@ namespace Bloomlings.Core.Rounds
         public int Count { get; }
     }
 
+    /// <summary>
+    /// Drop's well (rules 17 §8 «Drop Колодец», the owner, 2026-12-27: «чтобы персонажи … прыгали в него. Как будто исчезает там,
+    /// то есть наполняется»; an item of <c>board.wells</c> of <c>round-level.v1</c>; spec 006 FR-073;
+    /// <c>tools/rounds/README.md</c> «Well»): a full rectangle of empty <see cref="Cells"/> that takes <see cref="Count"/>
+    /// deliveries of one exact material, each one unit of a pod's quota (so W = N + E + D). While deliveries are left the
+    /// area is closed (no passage, no work) and the well is one target of its material at its nearest cell; the walker sent
+    /// there jumps in and is gone. After the last delivery the whole area is open at once
+    /// (<see cref="RoundEventType.WellOpen"/>).
+    /// </summary>
+    public sealed class RoundWell
+    {
+        public RoundWell(IReadOnlyList<int> cells, char code, int count)
+        {
+            Cells = cells ?? throw new ArgumentNullException(nameof(cells));
+            Code = code;
+            Count = count;
+        }
+
+        /// <summary>The well's cells, indices <c>y * w + x</c> of the rows, sorted ascending.</summary>
+        public IReadOnlyList<int> Cells { get; }
+
+        /// <summary>The material it takes.</summary>
+        public char Code { get; }
+
+        /// <summary>How many deliveries fill it (at least 1).</summary>
+        public int Count { get; }
+    }
+
     /// <summary>The mechanic a level introduces, and whether it is its second meeting (spec 006 FR-045).</summary>
     public sealed class RoundIntroduction
     {
@@ -351,7 +379,8 @@ namespace Bloomlings.Core.Rounds
             RoundChannel? channel = null,
             IReadOnlyList<RoundShutter>? shutters = null,
             RoundRepair? repair = null,
-            IReadOnlyList<RoundBud>? buds = null)
+            IReadOnlyList<RoundBud>? buds = null,
+            IReadOnlyList<RoundWell>? wells = null)
         {
             Number = number;
             Width = width;
@@ -378,6 +407,7 @@ namespace Bloomlings.Core.Rounds
             Shutters = shutters ?? Array.Empty<RoundShutter>();
             Repair = repair;
             Buds = buds ?? Array.Empty<RoundBud>();
+            Wells = wells ?? Array.Empty<RoundWell>();
         }
 
         public int Number { get; }
@@ -463,6 +493,27 @@ namespace Bloomlings.Core.Rounds
         /// on a level without buds.
         /// </summary>
         public IReadOnlyList<RoundBud> Buds { get; }
+
+        /// <summary>
+        /// Drop's wells (rules 17 §8, 2026-12-27; <c>board.wells</c>): index <c>i</c> is well <c>i</c> of the events. Empty on a
+        /// level without wells.
+        /// </summary>
+        public IReadOnlyList<RoundWell> Wells { get; }
+
+        /// <summary>The deliveries of material <paramref name="code"/> over all wells (reference <c>wellWork</c>); of every material without one.</summary>
+        public int WellWork(char? code = null)
+        {
+            int work = 0;
+            foreach (RoundWell well in Wells)
+            {
+                if (code == null || well.Code == code)
+                {
+                    work += well.Count;
+                }
+            }
+
+            return work;
+        }
 
         /// <summary>
         /// The board cell of a picture cell (x from the left, y from the top): the picture sits inside a wall frame and an
@@ -707,6 +758,43 @@ namespace Bloomlings.Core.Rounds
                     }
                 }
             }
+
+            // Drop's wells (17 §8, 2026-12-27; reference prepare): the areas start closed, and every counter's start counts
+            // the deliveries as work of their material.
+            if (level.Wells.Count > 0)
+            {
+                WellCell = new int[n];
+                Array.Fill(WellCell, -1);
+                WellMaterial = new int[level.Wells.Count];
+                for (int i = 0; i < level.Wells.Count; i++)
+                {
+                    RoundWell well = level.Wells[i];
+                    WellMaterial[i] = RoundMaterial.IndexOf(well.Code);
+                    foreach (int cell in well.Cells)
+                    {
+                        if (cell >= 0 && cell < n)
+                        {
+                            WellCell[cell] = i;
+                            Board[cell] = RoundLevel.Wall;
+                        }
+                    }
+
+                    if (ShutStart != null && WellMaterial[i] >= 0)
+                    {
+                        ShutStart[WellMaterial[i]] += well.Count;
+                    }
+
+                    if (level.Buds.Count > 0)
+                    {
+                        BudStart += well.Count;
+                    }
+
+                    if (level.Repair != null && WellMaterial[i] == RepairMaterial)
+                    {
+                        RepairStart += well.Count;
+                    }
+                }
+            }
         }
 
         public int[] Neighbours { get; }
@@ -736,19 +824,25 @@ namespace Bloomlings.Core.Rounds
         /// <summary>Per shutter, the material index it counts; null without shutters.</summary>
         public int[]? ShutMaterial { get; }
 
-        /// <summary>Per material index, its cells on the start board (reference <c>shutStart</c>); null without shutters.</summary>
+        /// <summary>Per material index, its work at the start, cells and deliveries (reference <c>shutStart</c>); null without shutters.</summary>
         public int[]? ShutStart { get; }
 
         /// <summary>Per cell, the bud over it or -1 (reference <c>prepare</c>'s <c>budCell</c>); null without buds.</summary>
         public int[]? BudCell { get; }
 
-        /// <summary>The colour cells of every material on the start board (reference <c>budStart</c>); 0 without buds.</summary>
+        /// <summary>The work of every material at the start, cells and deliveries (reference <c>budStart</c>); 0 without buds.</summary>
         public int BudStart { get; }
 
         /// <summary>The material index the repair counts (reference <c>prepare</c>'s <c>repair.material</c>); -1 without a repair.</summary>
         public int RepairMaterial { get; } = -1;
 
-        /// <summary>The repair material's cells on the start board (reference <c>repairStart</c>); 0 without a repair.</summary>
+        /// <summary>The repair material's work at the start, cells and deliveries (reference <c>repairStart</c>); 0 without a repair.</summary>
         public int RepairStart { get; }
+
+        /// <summary>Per cell, the well on it or -1 (reference <c>prepare</c>'s <c>wellCell</c>); null without wells.</summary>
+        public int[]? WellCell { get; }
+
+        /// <summary>Per well, the material index it takes; null without wells.</summary>
+        public int[]? WellMaterial { get; }
     }
 }

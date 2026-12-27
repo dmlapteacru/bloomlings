@@ -740,16 +740,17 @@ namespace Bloomlings.Client.Gameplay.Rounds
 
         // ---- What the tray shows ----
 
-        /// <summary>Recomputes the materials with a cube in reach now (call once a frame before <see cref="PlaceLookOf"/>).</summary>
+        /// <summary>Recomputes the materials with a cube or a well in reach now (call once a frame before <see cref="PlaceLookOf"/>).</summary>
         public void RefreshReach()
         {
             Array.Clear(_reachable, 0, _reachable.Length);
             RoundState state = Play.Timeline.State;
-            foreach (int cell in state.Reach().Targets)
+            foreach (int target in state.Reach().Targets)
             {
-                if (state.Board[cell] >= 0)
+                int material = RoundRules.TargetColour(state, target);
+                if (material >= 0)
                 {
-                    _reachable[state.Board[cell]] = true;
+                    _reachable[material] = true;
                 }
             }
         }

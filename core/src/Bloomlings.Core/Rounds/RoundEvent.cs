@@ -97,6 +97,19 @@ namespace Bloomlings.Core.Rounds
         /// the right end of the row (4 without boosters); no pod moves.
         /// </summary>
         Repair,
+
+        /// <summary>
+        /// A delivery fell into well <see cref="RoundEvent.Well"/> (rules 17 §8 «Drop Колодец», 2026-12-27): right after its
+        /// walker's <see cref="Clear"/> (whose <see cref="RoundEvent.Cell"/> is the well's cell nearest to it), at its time.
+        /// <see cref="RoundEvent.Count"/> is the number left on the well.
+        /// </summary>
+        WellFill,
+
+        /// <summary>
+        /// Well <see cref="RoundEvent.Well"/> is full (rules 17 §8 «Drop Колодец»): right after its last
+        /// <see cref="WellFill"/> and before that change's shutters, buds, repair and cell reveals. Its whole area is open.
+        /// </summary>
+        WellOpen,
     }
 
     /// <summary>
@@ -108,7 +121,7 @@ namespace Bloomlings.Core.Rounds
     {
         private RoundEvent(RoundEventType type, long at, int pod = -1, int slot = -1, int cell = -1, int id = -1,
             RoundMystery mode = RoundMystery.None, long arrive = -1, long clear = -1, long done = -1, int[]? route = null,
-            int column = -1, char code = '\0', int count = -1, int latch = -1, int exit = -1, int shutter = -1, long ride = 0, int bud = -1)
+            int column = -1, char code = '\0', int count = -1, int latch = -1, int exit = -1, int shutter = -1, long ride = 0, int bud = -1, int well = -1)
         {
             Type = type;
             At = at;
@@ -129,6 +142,7 @@ namespace Bloomlings.Core.Rounds
             Shutter = shutter;
             RideUs = ride;
             Bud = bud;
+            Well = well;
         }
 
         public RoundEventType Type { get; }
@@ -169,6 +183,12 @@ namespace Bloomlings.Core.Rounds
         /// <summary>The bud of a bud-open (its index in <see cref="RoundLevel.Buds"/>).</summary>
         public int Bud { get; }
 
+        /// <summary>
+        /// The well of a well-fill or well-open (its index in <see cref="RoundLevel.Wells"/>), and of a depart, arrive, clear or
+        /// return whose walker goes to one (it clears no cell; -1 for any other).
+        /// </summary>
+        public int Well { get; }
+
         /// <summary>A depart's channel ride in µs (0 unless its route starts at the chosen channel exit).</summary>
         public long RideUs { get; }
 
@@ -178,7 +198,7 @@ namespace Bloomlings.Core.Rounds
         /// <summary>The material of a burst.</summary>
         public char Code { get; }
 
-        /// <summary>The cleared cell count of a burst, or 1 for a changed shuffle (0 when it kept the order).</summary>
+        /// <summary>The cleared cell count of a burst, the number left of a well-fill, or 1 for a changed shuffle (0 when it kept the order).</summary>
         public int Count { get; }
 
         internal static RoundEvent Commit(long at, int pod, int slot) => new RoundEvent(RoundEventType.Commit, at, pod: pod, slot: slot);
@@ -188,13 +208,13 @@ namespace Bloomlings.Core.Rounds
         internal static RoundEvent BridgeBuilt(long at, int cell) => new RoundEvent(RoundEventType.Bridge, at, cell: cell);
 
         internal static RoundEvent Depart(RoundCourier job) => new RoundEvent(RoundEventType.Depart, job.Start, pod: job.Pod, cell: job.Cell,
-            id: job.Id, arrive: job.Arrive, clear: job.Clear, done: job.Done, route: job.RouteArray, ride: job.RideUs);
+            id: job.Id, arrive: job.Arrive, clear: job.Clear, done: job.Done, route: job.RouteArray, ride: job.RideUs, well: job.Well);
 
-        internal static RoundEvent ArriveAtCell(long at, RoundCourier job) => new RoundEvent(RoundEventType.Arrive, at, pod: job.Pod, cell: job.Cell, id: job.Id);
+        internal static RoundEvent ArriveAtCell(long at, RoundCourier job) => new RoundEvent(RoundEventType.Arrive, at, pod: job.Pod, cell: job.Cell, id: job.Id, well: job.Well);
 
-        internal static RoundEvent ClearCell(long at, RoundCourier job) => new RoundEvent(RoundEventType.Clear, at, pod: job.Pod, cell: job.Cell, id: job.Id);
+        internal static RoundEvent ClearCell(long at, RoundCourier job) => new RoundEvent(RoundEventType.Clear, at, pod: job.Pod, cell: job.Cell, id: job.Id, well: job.Well);
 
-        internal static RoundEvent ReturnHome(long at, RoundCourier job) => new RoundEvent(RoundEventType.Return, at, pod: job.Pod, cell: job.Cell, id: job.Id);
+        internal static RoundEvent ReturnHome(long at, RoundCourier job) => new RoundEvent(RoundEventType.Return, at, pod: job.Pod, cell: job.Cell, id: job.Id, well: job.Well);
 
         internal static RoundEvent Complete(long at, int pod, int slot) => new RoundEvent(RoundEventType.Complete, at, pod: pod, slot: slot);
 
@@ -223,6 +243,10 @@ namespace Bloomlings.Core.Rounds
 
         internal static RoundEvent RepairDone(long at, int slot) => new RoundEvent(RoundEventType.Repair, at, slot: slot);
 
+        internal static RoundEvent WellFilled(long at, int well, int left) => new RoundEvent(RoundEventType.WellFill, at, count: left, well: well);
+
+        internal static RoundEvent WellOpened(long at, int well) => new RoundEvent(RoundEventType.WellOpen, at, well: well);
+
         /// <summary>The canonical line of this event (<see cref="RoundEvents.Line"/>).</summary>
         public override string ToString() => RoundEvents.Line(this);
     }
@@ -230,11 +254,12 @@ namespace Bloomlings.Core.Rounds
     /// <summary>
     /// A courier of the round timeline (reference <c>timeline.cjs</c> job): it left at <see cref="Start"/>, reaches its
     /// reserved cell at <see cref="Arrive"/>, clears it at <see cref="Clear"/> and is back at <see cref="Done"/>, walking
-    /// <see cref="Route"/> (entry first) out and back.
+    /// <see cref="Route"/> (entry first) out and back. One sent to a well (<see cref="Well"/>) jumps in at its clear and is
+    /// gone (<see cref="Done"/> = <see cref="Clear"/>): nobody walks back.
     /// </summary>
     public sealed class RoundCourier
     {
-        internal RoundCourier(int id, int pod, int cell, long start, long arrive, long clear, long done, int[] route, int frontier, long rideUs = 0)
+        internal RoundCourier(int id, int pod, int cell, long start, long arrive, long clear, long done, int[] route, int frontier, long rideUs = 0, int well = -1)
         {
             Id = id;
             Pod = pod;
@@ -246,12 +271,14 @@ namespace Bloomlings.Core.Rounds
             RouteArray = route;
             Frontier = frontier;
             RideUs = rideUs;
+            Well = well;
         }
 
         public int Id { get; }
 
         public int Pod { get; }
 
+        /// <summary>The cell it clears, or the well's cell nearest to its way (<see cref="Well"/>).</summary>
         public int Cell { get; }
 
         public long Start { get; }
@@ -275,7 +302,10 @@ namespace Bloomlings.Core.Rounds
         /// </summary>
         public long RideUs { get; }
 
-        internal RoundCourier Copy() => new RoundCourier(Id, Pod, Cell, Start, Arrive, Clear, Done, (int[])RouteArray.Clone(), Frontier, RideUs);
+        /// <summary>The well it delivers to (its index in <see cref="RoundLevel.Wells"/>; 17 §8 «Drop Колодец»), or -1.</summary>
+        public int Well { get; }
+
+        internal RoundCourier Copy() => new RoundCourier(Id, Pod, Cell, Start, Arrive, Clear, Done, (int[])RouteArray.Clone(), Frontier, RideUs, Well);
     }
 
     /// <summary>The kinds of scheduled steps, in the order they run within one moment (research R3).</summary>

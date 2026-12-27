@@ -501,7 +501,8 @@ namespace Bloomlings.Client.UI.Design
             var queue = new Queue<int>();
             foreach (int start in s.Reach().Targets)
             {
-                if (seen.Add(start))
+                // Drop's well in reach (17 §8) is no cube.
+                if (RoundRules.WellAt(s, start) < 0 && seen.Add(start))
                 {
                     queue.Enqueue(start);
                 }
@@ -527,18 +528,26 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The material of the cubes that block the way (the blocked spotlight's icon): the nearest cube's, or -1.</summary>
         public static int BlockingMaterial(RoundTimeline timeline)
         {
-            IReadOnlyList<int> targets = timeline.State.Reach().Targets;
-            return targets.Count > 0 ? timeline.State.Board[targets[0]] : -1;
+            foreach (int target in timeline.State.Reach().Targets)
+            {
+                if (RoundRules.WellAt(timeline.State, target) < 0)
+                {
+                    return timeline.State.Board[target];
+                }
+            }
+
+            return -1;
         }
 
         private static bool[] ReachableMaterials(RoundState s)
         {
             var reachable = new bool[RoundMaterial.Codes.Length];
-            foreach (int cell in s.Reach().Targets)
+            foreach (int target in s.Reach().Targets)
             {
-                if (s.Board[cell] >= 0)
+                int material = RoundRules.TargetColour(s, target);
+                if (material >= 0)
                 {
-                    reachable[s.Board[cell]] = true;
+                    reachable[material] = true;
                 }
             }
 

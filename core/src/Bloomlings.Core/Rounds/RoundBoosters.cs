@@ -21,7 +21,7 @@ namespace Bloomlings.Core.Rounds
     ///   order stays.
     /// - <b>Bloom Burst</b>: for a material with a revealed pod still to do, every cell of it that no courier reserved
     ///   clears (but those under a closed shutter), and the material's pods lose that many from their unsent counts (places
-    ///   by age, then the columns from the top), which by exact accounting brings them all to 0 on a level without shutters. Pods in places then release by the normal release rule.
+    ///   by age, then the columns from the top), which by exact accounting brings them all to 0 on a level without shutters, buds and wells. Pods in places then release by the normal release rule.
     ///   Cells reserved by a courier stay with it. A hidden cell of the material clears too (unseen), and the cells the
     ///   burst opens the way to reveal right after it.
     ///
@@ -47,6 +47,10 @@ namespace Bloomlings.Core.Rounds
     /// under a closed bud (they are no work yet; the material's pods keep that many unsent), but every cell it clears is work
     /// done of its material, so a bud may open right after the burst (after its shutter openings, before its repair and cell
     /// reveals). Return, Shuffle and Extra Slot change no colour cell, so they open none.
+    ///
+    /// Drop's well (rules 17 §8, 2026-12-27; spec 006 FR-073): no booster fills a well, for a delivery is a unit of a pod's
+    /// quota and a well no cell to burst. Bloom Burst clears the material's cells and leaves its deliveries (the material's
+    /// pods keep that many unsent); a material with nothing left but deliveries has no cell to burst.
     /// </summary>
     public static class RoundBoosters
     {

@@ -915,16 +915,17 @@ namespace Bloomlings.Playtest.Design
             Kit.RepairOver(p, plate, material, a.RepairLeft, RepairLook.SinceCount(a), RepairLook.Progress(a.RepairSince()));
         }
 
-        /// <summary>The materials with a cube in reach now (a place whose material has none waits, greyed).</summary>
+        /// <summary>The materials with a cube or a well in reach now (a place whose material has none waits, greyed).</summary>
         private static void ReachableMaterials(RoundTimeline t, bool[] into)
         {
             Array.Clear(into, 0, into.Length);
             RoundState state = t.State;
-            foreach (int cell in state.Reach().Targets)
+            foreach (int target in state.Reach().Targets)
             {
-                if (state.Board[cell] >= 0)
+                int material = RoundRules.TargetColour(state, target);
+                if (material >= 0)
                 {
-                    into[state.Board[cell]] = true;
+                    into[material] = true;
                 }
             }
         }

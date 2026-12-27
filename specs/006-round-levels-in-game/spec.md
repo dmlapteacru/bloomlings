@@ -319,7 +319,7 @@ owner sees the same behaviour as in the playtest app.
 - **FR-044**: When Auto starts, the whole HUD MUST disappear and leave the board. The normal speed-up control stays
   available until then.
 - **FR-045**: The first introduction of each mechanic with a card (hidden pods, links, bridge, the latch since FR-068, the
-  channel since FR-069, the shutters since FR-070, the repair since FR-071 and the bud since FR-072) MUST show
+  channel since FR-069, the shutters since FR-070, the repair since FR-071, the bud since FR-072 and the well since FR-073) MUST show
   its explanation popup. The second introduction shows a short reminder. Hidden cells (FR-066) have no popup at all (the
   owner, 2026-11-01: the player sees the «?» and the cells reveal by themselves). A hidden pod that has just revealed glows briefly.
 - **FR-046**: The class badge (Hard, Super Hard), the finished picture in the win screen and Collection, and the rewards
@@ -627,6 +627,31 @@ owner sees the same behaviour as in the playtest app.
     size the builder makes (sides 3–12), and Bloom MUST NOT hide the flower on a small one.
   - Popup (FR-045): its first meeting (L251) shows an explanation card, its second (L253) a short reminder
     (`RoundIntroCards.Bud`, `RoundIntroBud`).
+- **FR-073** (Drop's well, rules 17 §8 «Drop Колодец», §9: introduced on L351 and L353; the owner, 2026-12-27, choosing look
+  B1: «Вариант B1, и нужно, чтобы персонажи тогда не просто подходили к фонтану, а просто прыгали в него. Как будто исчезает
+  там, то есть наполняется фонтан.»; the reference contract is `tools/rounds/README.md` "Well"):
+  - Data: a round level MAY carry `board.wells` = `[{cells, code, count}, …]` (`mechanics` then includes `"well"`): `cells`
+    the area, sorted indices `y*w+x` forming a full rectangle of empty cells (`.`; never an entry, a latch's key, the
+    channel's spring or an exit, a bridge's anchor or another well's cell); `code` the one material it takes; `count` ≥ 1
+    deliveries. Index `i` is well `i` of the events. A material's pods carry its cells and its deliveries (17 §3, W = N + D;
+    the validator's accounting). Validation MUST refuse a bad rectangle, a taken cell, an unknown material or a bad count
+    (`well`), and a well that can never be filled (`ObjectsBlocked`, "well unreachable": the flood with the wells still
+    closed as walls never reaches it, or never enough of its material). Doses (17 §7–§9: the number of wells, their
+    deliveries' share of N, the sizes) are the generator's, not the validator's. Absent means none.
+  - Rules: until its last delivery the area is no passage; with it the whole area opens at once as passage. A well with
+    deliveries to come is one target at the distance of its nearest cell, among the material's cells, by distance, then a
+    cell before a well (`RoundReach` ids past the board's cells, `RoundRules.WellAt`, `TargetColour`): it has no priority.
+    Walkers under way to it never outnumber what it still takes (`RoundTimeline.WellOut`). A delivery is one unit of the
+    pod's quota; the walker jumps in and is gone: it is home at its delivery and never walks back (`RoundCourier.Well`,
+    `Done = Clear`). Events, right after the delivery's clear line (whose cell is the well's nearest cell) and at its time:
+    `wellFill` (`<µs> wellFill well=<i> left=<n>`) and at zero `wellOpen` (`<µs> wellOpen well=<i>`), before the shutters,
+    buds, the repair, the cell reveals, the latches and the channel (17 §8: completions first). A delivery counts for every
+    counter as a cube of its material does. The level is won only with every cell cleared and every well full
+    (`RoundState.WorkLeft`). The numbers left (`RoundState.Well`) are part of the state, its signature, a clone and a
+    snapshot; a level without wells plays byte-identically.
+  - Boosters: no booster fills a well. Bloom Burst clears its material's cells and leaves the deliveries with the pods; a
+    material with only deliveries left has nothing to burst (`NoFreeCells`). Return keeps the pod's units.
+  - Popup (FR-045): its first meeting (L351) shows an explanation card, its second (L353) a short reminder.
 
 **Transfer path**
 

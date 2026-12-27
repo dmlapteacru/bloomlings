@@ -69,7 +69,8 @@ namespace Bloomlings.Core.Rounds
     /// outlive their pod's place and may overlap later commands. <see cref="Commit"/> applies a tap or a bridge at the
     /// current model time, reveals tops and dispatches. <see cref="Advance"/> moves model time on and processes the due
     /// steps moment by moment (clear, arrive, return, release, check; then courier id or pod), dispatching after each
-    /// moment. Model time stands still while nothing is pending, as in the reference; a client that records commands on
+    /// moment. A courier sent to one of Drop's wells takes a delivery nobody walks to yet, jumps in at its clear and is home
+    /// at once (17 §8 «Drop Колодец»). Model time stands still while nothing is pending, as in the reference; a client that records commands on
     /// a running clock keeps that idle time itself (see <see cref="RoundReplay"/>).
     ///
     /// Display speed is not a rules input: a client advances by real elapsed time × its display speed. The events of the
@@ -86,6 +87,7 @@ namespace Bloomlings.Core.Rounds
         private int[] _reserved;
         private int[] _inFlight;
         private long[] _departReady;
+        private int[]? _wellOut;
 
         /// <summary>Starts a timeline on a copy of <paramref name="state"/> at model time 0.</summary>
         public RoundTimeline(RoundState state, RoundProfile? profile = null)
@@ -100,6 +102,7 @@ namespace Bloomlings.Core.Rounds
             _reserved = Filled(State.Board.Length, -1);
             _inFlight = new int[State.Level.Pods.Count];
             _departReady = new long[State.Level.Pods.Count];
+            _wellOut = State.Well == null ? null : new int[State.Well.Length];
             UpdateStatus();
             Assert();
         }
@@ -130,7 +133,7 @@ namespace Bloomlings.Core.Rounds
         /// <summary>Model time in µs.</summary>
         public long Now { get; private set; }
 
-        /// <summary>The number of cells cleared so far.</summary>
+        /// <summary>The number of cells cleared and deliveries made so far.</summary>
         public int ProcessedCells { get; private set; }
 
         /// <summary>Whether Extra Slot was used in this attempt (once per level).</summary>
@@ -153,6 +156,9 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>Per cell, the id of the courier that reserved it, or -1.</summary>
         public IReadOnlyList<int> Reserved => _reserved;
+
+        /// <summary>Per well, the couriers on their way to it (reference <c>wellOut</c>; never more than its number), or null without wells.</summary>
+        public IReadOnlyList<int>? WellOut => _wellOut;
 
         /// <summary>Per pod, its couriers still on the way (out or back).</summary>
         public IReadOnlyList<int> InFlight => _inFlight;
@@ -362,16 +368,32 @@ namespace Bloomlings.Core.Rounds
                     else if (e.Type == RoundStepType.Clear)
                     {
                         _events.Add(RoundEvent.ClearCell(Now, j));
-                        if (_reserved[j.Cell] != j.Id || s.Board[j.Cell] != s.Prepared.Colours[j.Pod])
+                        if (j.Well >= 0)
                         {
-                            throw new InvalidOperationException("Invalid reservation.");
+                            // A delivery (17 §8 «Drop Колодец»): the walker jumps in; the last one opens the area.
+                            if (_wellOut![j.Well] < 1 || s.Prepared.WellMaterial![j.Well] != s.Prepared.Colours[j.Pod])
+                            {
+                                throw new InvalidOperationException("Invalid reservation.");
+                            }
+
+                            _wellOut[j.Well]--;
+                            RoundRules.Deliver(s, j.Well, _events, Now);
+                            ProcessedCells++;
+                        }
+                        else
+                        {
+                            if (_reserved[j.Cell] != j.Id || s.Board[j.Cell] != s.Prepared.Colours[j.Pod])
+                            {
+                                throw new InvalidOperationException("Invalid reservation.");
+                            }
+
+                            _reserved[j.Cell] = -1;
+                            s.Board[j.Cell] = RoundLevel.Open;
+                            s.BoardChanged();
+                            ProcessedCells++;
+                            _lastClears.Add(j.Cell);
                         }
 
-                        _reserved[j.Cell] = -1;
-                        s.Board[j.Cell] = RoundLevel.Open;
-                        s.BoardChanged();
-                        ProcessedCells++;
-                        _lastClears.Add(j.Cell);
                         changed = true;
 
                         // Shutters (17 §8): the ones whose count this clear reached open at its time, before its reveals.
@@ -428,8 +450,9 @@ namespace Bloomlings.Core.Rounds
         /// <summary>
         /// Sends couriers (reference <c>dispatch</c>): active pods by age, oldest first; each takes frontier cells of its
         /// exact material that no courier has reserved, in frontier order, while its departure time has come, one
-        /// departure per gap; a pod left waiting for its gap gets one check step. Then a link whose members have all sent
-        /// their work schedules one release after the release lag.
+        /// departure per gap; a pod left waiting for its gap gets one check step. A well stays on the frontier while it has a
+        /// delivery nobody walks to yet. Then a link whose members have all sent their work schedules one release after the
+        /// release lag.
         /// </summary>
         internal void Dispatch()
         {
@@ -444,7 +467,8 @@ namespace Bloomlings.Core.Rounds
                 available.Clear();
                 foreach (int c in frontier)
                 {
-                    if (s.Board[c] == colour && _reserved[c] < 0)
+                    int k = RoundRules.WellAt(s, c);
+                    if (k >= 0 ? s.Prepared.WellMaterial![k] == colour && _wellOut![k] < s.Well![k] : s.Board[c] == colour && _reserved[c] < 0)
                     {
                         available.Add(c);
                     }
@@ -458,8 +482,16 @@ namespace Bloomlings.Core.Rounds
                 int next = 0;
                 while (s.Remaining[pod] > 0 && next < available.Count && _departReady[pod] <= Now)
                 {
-                    int cell = available[next++];
-                    int[] route = RoundRules.RouteTo(s, cell);
+                    int target = available[next];
+                    int offered = available.Count - next;
+                    int well = RoundRules.WellAt(s, target);
+                    if (well < 0 || _wellOut![well] + 1 >= s.Well![well])
+                    {
+                        next++;
+                    }
+
+                    int[] route = RoundRules.RouteTo(s, target);
+                    int cell = well < 0 ? target : route[route.Length - 1];
 
                     // A route from the chosen channel exit rides the channel out and back (17 §8; 0 otherwise).
                     long ride = RoundRules.RideOf(s, route);
@@ -468,7 +500,7 @@ namespace Bloomlings.Core.Rounds
                     long start = Now;
                     long arrive = start + ride + Math.Max(Profile.MinOut, distance * Profile.OutPerCell);
                     long clear = arrive + Profile.Act;
-                    long done = clear + Math.Max(Profile.MinReturn, distance * Profile.ReturnPerCell) + ride;
+                    long done = well < 0 ? clear + Math.Max(Profile.MinReturn, distance * Profile.ReturnPerCell) + ride : clear;
                     for (int r = 0; r < route.Length - 1; r++)
                     {
                         if (s.Board[route[r]] != RoundLevel.Open)
@@ -477,9 +509,17 @@ namespace Bloomlings.Core.Rounds
                         }
                     }
 
-                    var job = new RoundCourier(id, pod, cell, start, arrive, clear, done, route, available.Count - next + 1, ride);
+                    var job = new RoundCourier(id, pod, cell, start, arrive, clear, done, route, offered, ride, well);
                     _jobs.Add(id, job);
-                    _reserved[cell] = id;
+                    if (well < 0)
+                    {
+                        _reserved[cell] = id;
+                    }
+                    else
+                    {
+                        _wellOut![well]++;
+                    }
+
                     _inFlight[pod]++;
                     s.Remaining[pod]--;
                     _departReady[pod] = start + gap;
@@ -611,14 +651,15 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>
         /// Where a courier is drawn at model time <paramref name="at"/> (the reference's <c>couriers</c>): along its route
-        /// out until it arrives, still while it acts, then back along the route until it is home.
+        /// out until it arrives, still while it acts, then back along the route until it is home (one sent to a well has no way
+        /// back: it is gone at its clear).
         /// </summary>
         public RoundCourierPose PoseOf(RoundCourier j, long at)
         {
             // A channel rider is in the water for its ride after its start and before it is home: drawn at the exit.
             long r = j.RideUs;
             bool back = at >= j.Clear;
-            double t = back ? (double)(j.Done - r - at) / (j.Done - r - j.Clear) : Math.Min(1.0, (double)(at - j.Start - r) / (j.Arrive - j.Start - r));
+            double t = back && j.Well >= 0 ? 1.0 : back ? (double)(j.Done - r - at) / (j.Done - r - j.Clear) : Math.Min(1.0, (double)(at - j.Start - r) / (j.Arrive - j.Start - r));
             int last = j.RouteArray.Length - 1;
             double v = Math.Max(0.0, t) * Math.Max(0, last);
             int step = Math.Min(last, (int)Math.Floor(v));
@@ -628,7 +669,7 @@ namespace Bloomlings.Core.Rounds
             int w = State.Level.Width;
             double x = a % w + (b % w - a % w) * f;
             double y = a / w + (b / w - a / w) * f;
-            bool riding = r > 0 && (back ? at > j.Done - r : at < j.Start + r);
+            bool riding = r > 0 && (back ? j.Well < 0 && at > j.Done - r : at < j.Start + r);
             return new RoundCourierPose(j.Id, j.Pod, x, y, back, at >= j.Arrive && !back, riding);
         }
 
@@ -645,8 +686,8 @@ namespace Bloomlings.Core.Rounds
         }
 
         /// <summary>
-        /// The reference's invariants (<c>assert</c>): cells of each material = unsent work + outbound reservations;
-        /// flight counts match the couriers; no orphan reservation; every live pod is in exactly one column or place, and
+        /// The reference's invariants (<c>assert</c>): cells and deliveries of each material = unsent work + outbound walkers;
+        /// flight counts match the couriers; no more walkers to a well than its number; no orphan reservation; every live pod is in exactly one column or place, and
         /// every pod with unsent work is live; nothing is scheduled or reserved when nothing is pending.
         /// </summary>
         public void Assert()
@@ -667,6 +708,16 @@ namespace Bloomlings.Core.Rounds
                 }
             }
 
+            int[]? wellOut = null;
+            if (s.Well != null)
+            {
+                wellOut = new int[s.Well.Length];
+                for (int i = 0; i < s.Well.Length; i++)
+                {
+                    cells[s.Prepared.WellMaterial![i]] += s.Well[i];
+                }
+            }
+
             for (int p = 0; p < s.Remaining.Length; p++)
             {
                 if (s.Remaining[p] < 0)
@@ -684,12 +735,20 @@ namespace Bloomlings.Core.Rounds
                 flights[j.Pod]++;
                 if (j.Clear > Now)
                 {
-                    if (owner[j.Cell] >= 0 || _reserved[j.Cell] != j.Id)
+                    if (j.Well >= 0)
                     {
-                        throw new InvalidOperationException("Duplicate/missing cell reservation.");
+                        wellOut![j.Well]++;
+                    }
+                    else
+                    {
+                        if (owner[j.Cell] >= 0 || _reserved[j.Cell] != j.Id)
+                        {
+                            throw new InvalidOperationException("Duplicate/missing cell reservation.");
+                        }
+
+                        owner[j.Cell] = j.Id;
                     }
 
-                    owner[j.Cell] = j.Id;
                     work[s.Prepared.Colours[j.Pod]]++;
                 }
             }
@@ -707,6 +766,14 @@ namespace Bloomlings.Core.Rounds
                 if (_inFlight[p] < 0 || _inFlight[p] != flights[p])
                 {
                     throw new InvalidOperationException("Flight count mismatch.");
+                }
+            }
+
+            for (int i = 0; wellOut != null && i < wellOut.Length; i++)
+            {
+                if (wellOut[i] != _wellOut![i] || wellOut[i] > s.Well![i])
+                {
+                    throw new InvalidOperationException("Well deliveries mismatch.");
                 }
             }
 
@@ -801,7 +868,8 @@ namespace Bloomlings.Core.Rounds
                 (int[])_inFlight.Clone(),
                 (long[])_departReady.Clone(),
                 ExtraSlotUsed,
-                ShufflesUsed);
+                ShufflesUsed,
+                s.Well == null ? null : (int[])s.Well.Clone());
         }
 
         /// <summary>Replaces everything with a snapshot of a timeline of the same level (reference checkpoint load).</summary>
@@ -816,7 +884,8 @@ namespace Bloomlings.Core.Rounds
             int pods = fresh.Remaining.Length;
             if (snapshot.Board.Length != fresh.Board.Length || snapshot.Remaining.Length != pods || snapshot.Columns.Length != fresh.Columns.Length
                 || snapshot.Ages.Length != pods || snapshot.Revealed.Length != pods || snapshot.InFlight.Length != pods
-                || snapshot.DepartReady.Length != pods || snapshot.Reserved.Length != fresh.Board.Length || snapshot.Now < 0)
+                || snapshot.DepartReady.Length != pods || snapshot.Reserved.Length != fresh.Board.Length || snapshot.Now < 0
+                || (snapshot.Well == null ? 0 : snapshot.Well.Length) != fresh.Level.Wells.Count)
             {
                 throw new ArgumentException("The snapshot does not belong to this level.", nameof(snapshot));
             }
@@ -858,6 +927,22 @@ namespace Bloomlings.Core.Rounds
 
             fresh.BoardChanged();
 
+            // Drop's wells (17 §8): their numbers from the record, their areas on the board from the numbers (reference
+            // syncWells), before anything counts the work.
+            if (snapshot.Well != null)
+            {
+                for (int i = 0; i < snapshot.Well.Length; i++)
+                {
+                    if (snapshot.Well[i] < 0 || snapshot.Well[i] > fresh.Level.Wells[i].Count)
+                    {
+                        throw new ArgumentException("The snapshot's wells do not belong to this level.", nameof(snapshot));
+                    }
+                }
+
+                fresh.Well = (int[])snapshot.Well.Clone();
+                RoundRules.SyncWells(fresh);
+            }
+
             // Twig's repair (17 §8): the saved places say whether the fifth is still broken (four, five with Extra Slot);
             // places that disagree with the board are refused (reference checkpoint load).
             if (fresh.Level.Repair != null)
@@ -892,9 +977,14 @@ namespace Bloomlings.Core.Rounds
             _serial = snapshot.CourierSerial;
             ProcessedCells = snapshot.ProcessedCells;
             _jobs.Clear();
+            _wellOut = fresh.Well == null ? null : new int[fresh.Well.Length];
             foreach (RoundCourier j in snapshot.Couriers)
             {
                 _jobs.Add(j.Id, j.Copy());
+                if (j.Well >= 0 && j.Clear > Now)
+                {
+                    _wellOut![j.Well]++;
+                }
             }
 
             _reserved = (int[])snapshot.Reserved.Clone();
@@ -936,7 +1026,8 @@ namespace Bloomlings.Core.Rounds
     {
         internal RoundSnapshot(sbyte[] board, int[] remaining, int[][] columns, int[] columnOf, bool columnsChanged, int[] heads, int[] slots,
             int[] ages, bool[] revealed, bool[]? latched, int serial, int bridge, int channel, RoundStatus status, RoundStep[] steps, long now, int courierSerial,
-            int processedCells, RoundCourier[] couriers, int[] reserved, int[] inFlight, long[] departReady, bool extraSlotUsed, int shufflesUsed)
+            int processedCells, RoundCourier[] couriers, int[] reserved, int[] inFlight, long[] departReady, bool extraSlotUsed, int shufflesUsed,
+            int[]? well)
         {
             Board = board;
             Remaining = remaining;
@@ -962,6 +1053,7 @@ namespace Bloomlings.Core.Rounds
             DepartReady = departReady;
             ExtraSlotUsed = extraSlotUsed;
             ShufflesUsed = shufflesUsed;
+            Well = well;
         }
 
         public sbyte[] Board { get; }
@@ -1016,5 +1108,8 @@ namespace Bloomlings.Core.Rounds
         public bool ExtraSlotUsed { get; }
 
         public int ShufflesUsed { get; }
+
+        /// <summary>Per well, the deliveries still to come (null without wells; 17 §8 «Drop Колодец»); the walkers on their way are counted from the couriers.</summary>
+        public int[]? Well { get; }
     }
 }

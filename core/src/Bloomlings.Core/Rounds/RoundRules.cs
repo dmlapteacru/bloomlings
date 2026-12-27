@@ -136,6 +136,17 @@ namespace Bloomlings.Core.Rounds
 
             var state = new RoundState(level, capacity);
 
+            // Drop's wells (17 §8, 2026-12-27): every one with all its deliveries to come, its area closed (the prepared board
+            // holds it as wall), before anything counts the work.
+            if (level.Wells.Count > 0)
+            {
+                state.Well = new int[level.Wells.Count];
+                for (int i = 0; i < state.Well.Length; i++)
+                {
+                    state.Well[i] = level.Wells[i].Count;
+                }
+            }
+
             // Shutters (17 §8, 2026-11-05): all closed at the start (each counts at least 1), before any reach is taken.
             SyncShutters(state);
 
@@ -174,7 +185,8 @@ namespace Bloomlings.Core.Rounds
             List<int>? found = null;
             foreach (int i in targets)
             {
-                if (veiled[i])
+                // A well's id lies past the board's cells.
+                if (i < veiled.Length && veiled[i])
                 {
                     (found ??= new List<int>()).Add(i);
                 }
@@ -300,7 +312,7 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>
         /// Opens every closed shutter whose count is reached (reference <c>openShutters</c>, rules 17 §8 «Twig Деревянные
-        /// створки»): the work done of its material (its start cells minus its cells now) is at least its count. Called
+        /// створки»): the work done of its material (its cells and deliveries at the start minus those left) is at least its count. Called
         /// after every change of the board's material cells (a clear, a burst), first of all, before the cell reveals; the
         /// shutters come in increasing order, each as a <see cref="RoundEventType.ShutterOpen"/> at <paramref name="at"/>
         /// when <paramref name="events"/> is given. Their cells become targets (the cached reach is dropped). Returns how
@@ -345,7 +357,7 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>
         /// Opens every closed bud whose count is reached (reference <c>openBuds</c>, rules 17 §8 «Bloom Закрытый бутон»,
-        /// 2026-12-24): the work done of every material together (the colour cells on the start board minus those now) is at
+        /// 2026-12-24): the work done of every material together (the cells and deliveries at the start minus those left) is at
         /// least its count. Called after every change of the board's colour cells (a clear, a burst), right after the shutters
         /// it opens and before the repair, the cell reveals, latches and the channel; the buds come in increasing order, each
         /// as a <see cref="RoundEventType.BudOpen"/> at <paramref name="at"/> when <paramref name="events"/> is given. Their
@@ -494,7 +506,76 @@ namespace Bloomlings.Core.Rounds
                 }
             }
 
+            // A delivery still to come is work of its material (17 §8 «Drop Колодец»).
+            if (state.Well != null)
+            {
+                for (int i = 0; i < state.Well.Length; i++)
+                {
+                    left[state.Prepared.WellMaterial![i]] += state.Well[i];
+                }
+            }
+
             return left;
+        }
+
+        /// <summary>
+        /// Which well target <paramref name="target"/> of <see cref="RoundReach.Targets"/> is (reference <c>wellAt</c>), or -1
+        /// for a cell.
+        /// </summary>
+        public static int WellAt(RoundState state, int target) => target >= state.Board.Length ? target - state.Board.Length : -1;
+
+        /// <summary>The material index a target works for (reference <c>targetColour</c>): a cell's colour or its well's material.</summary>
+        public static int TargetColour(RoundState state, int target)
+        {
+            int well = WellAt(state, target);
+            return well < 0 ? state.Board[target] : state.Prepared.WellMaterial![well];
+        }
+
+        /// <summary>
+        /// One delivery done (reference <c>deliver</c>, rules 17 §8 «Drop Колодец»): the well's number falls by one
+        /// (<see cref="RoundEventType.WellFill"/>), and at zero its whole area opens at once
+        /// (<see cref="RoundEventType.WellOpen"/>), both at <paramref name="at"/> when <paramref name="events"/> is given. The
+        /// counters (shutters, buds, the repair) and reveals follow as after a clear.
+        /// </summary>
+        public static void Deliver(RoundState state, int well, List<RoundEvent>? events, long at = 0)
+        {
+            int left = --state.Well![well];
+            if (left < 0)
+            {
+                throw new InvalidOperationException("A well took more than its count.");
+            }
+
+            events?.Add(RoundEvent.WellFilled(at, well, left));
+            if (left == 0)
+            {
+                foreach (int cell in state.Level.Wells[well].Cells)
+                {
+                    state.Board[cell] = RoundLevel.Open;
+                }
+
+                events?.Add(RoundEvent.WellOpened(at, well));
+            }
+
+            state.BoardChanged();
+        }
+
+        /// <summary>Puts the wells' areas on the board from their numbers (reference <c>syncWells</c>; a restored snapshot), silently.</summary>
+        public static void SyncWells(RoundState state)
+        {
+            if (state.Well == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < state.Well.Length; i++)
+            {
+                foreach (int cell in state.Level.Wells[i].Cells)
+                {
+                    state.Board[cell] = state.Well[i] > 0 ? RoundLevel.Wall : RoundLevel.Open;
+                }
+            }
+
+            state.BoardChanged();
         }
 
         /// <summary>
@@ -591,11 +672,40 @@ namespace Bloomlings.Core.Rounds
             }
         }
 
-        /// <summary>The path from an entry to <paramref name="cell"/> (reference <c>routeTo</c>): entry first, target last.</summary>
+        /// <summary>
+        /// The path from an entry to <paramref name="cell"/> (reference <c>routeTo</c>): entry first, target last. A well's id
+        /// leads to its nearest cell (the smaller index of two as near), which the route ends on.
+        /// </summary>
         public static int[] RouteTo(RoundState state, int cell)
         {
             RoundReach reach = state.Reach();
             RoundPrepared meta = state.Prepared;
+            int well = WellAt(state, cell);
+            if (well >= 0)
+            {
+                int near = -1;
+                int far = int.MaxValue;
+                foreach (int i in state.Level.Wells[well].Cells)
+                {
+                    for (int d = 0; d < 4; d++)
+                    {
+                        int j = meta.Neighbours[i * 4 + d];
+                        if (j >= 0 && reach.Distance[j] > 0 && reach.Distance[j] < far)
+                        {
+                            far = reach.Distance[j];
+                            near = i;
+                        }
+                    }
+                }
+
+                if (near < 0)
+                {
+                    throw new InvalidOperationException("No route to target.");
+                }
+
+                cell = near;
+            }
+
             if (meta.IsEntry[cell])
             {
                 return new[] { cell };
@@ -689,23 +799,13 @@ namespace Bloomlings.Core.Rounds
         }
 
         /// <summary>
-        /// The settled status (reference <c>status</c>): Won when no material cell remains; Playing while a bridge can be
+        /// The settled status (reference <c>status</c>): Won when no material cell and no delivery remains; Playing while a bridge can be
         /// built or a channel exit chosen; Jammed when no place is free; else Playing when some top pod can be tapped, else Stuck. The timeline
         /// reports Playing while steps are pending.
         /// </summary>
         public static RoundStatus StatusOf(RoundState state)
         {
-            bool anyWork = false;
-            foreach (sbyte c in state.Board)
-            {
-                if (c >= 0)
-                {
-                    anyWork = true;
-                    break;
-                }
-            }
-
-            if (!anyWork)
+            if (!state.WorkLeft)
             {
                 return RoundStatus.Won;
             }

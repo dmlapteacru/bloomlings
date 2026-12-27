@@ -43,7 +43,7 @@ namespace Bloomlings.Content.Rounds
 
         private static readonly Regex Date = new Regex("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", RegexOptions.CultureInvariant);
 
-        private static readonly string[] Mechanics = { "hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair", "bud" };
+        private static readonly string[] Mechanics = { "hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair", "bud", "well" };
 
         // ---------------------------------------------------------------- round-level.v1
 
@@ -77,7 +77,7 @@ namespace Bloomlings.Content.Rounds
 
             string boardPath = JsonDoc.Join(path, "board");
             JObject board = JsonDoc.Object(JsonDoc.Required(root, path, "board"), boardPath);
-            JsonDoc.AllowOnly(board, boardPath, "w", "h", "rowsBottomFirst", "entries", "hero", "overlay", "hiddenCells", "recolor", "channel", "shutters", "buds");
+            JsonDoc.AllowOnly(board, boardPath, "w", "h", "rowsBottomFirst", "entries", "hero", "overlay", "hiddenCells", "recolor", "channel", "shutters", "buds", "wells");
             int w = JsonDoc.Int(JsonDoc.Required(board, boardPath, "w"), JsonDoc.Join(boardPath, "w"), 7, RoundLevel.MaxSide);
             int h = JsonDoc.Int(JsonDoc.Required(board, boardPath, "h"), JsonDoc.Join(boardPath, "h"), 8, RoundLevel.MaxSide);
             string rowsPath = JsonDoc.Join(boardPath, "rowsBottomFirst");
@@ -287,6 +287,37 @@ namespace Bloomlings.Content.Rounds
                 }
             }
 
+            // Drop's wells (rules 17 §8, 2026-12-27): [{cells, code, count}]; absent means none. That the cells form a rectangle of
+            // empty cells free of other objects and that every well can be filled is the validator's.
+            List<RoundWell>? wells = null;
+            JToken? wellsToken = JsonDoc.Optional(board, "wells");
+            if (wellsToken != null)
+            {
+                string wellsPath = JsonDoc.Join(boardPath, "wells");
+                JArray wellArray = JsonDoc.Array(wellsToken, wellsPath, minItems: 1);
+                wells = new List<RoundWell>(wellArray.Count);
+                for (int i = 0; i < wellArray.Count; i++)
+                {
+                    string at = JsonDoc.Index(wellsPath, i);
+                    JObject well = JsonDoc.Object(wellArray[i], at);
+                    JsonDoc.AllowOnly(well, at, "cells", "code", "count");
+                    string cellsPath = JsonDoc.Join(at, "cells");
+                    JArray cellArray = JsonDoc.Array(JsonDoc.Required(well, at, "cells"), cellsPath, minItems: 1);
+                    var cellList = new int[cellArray.Count];
+                    for (int k = 0; k < cellList.Length; k++)
+                    {
+                        cellList[k] = Cell(cellArray[k], JsonDoc.Index(cellsPath, k), w * h);
+                        if (k > 0 && cellList[k] <= cellList[k - 1])
+                        {
+                            throw new ContentFormatException(JsonDoc.Index(cellsPath, k), "well cells must be sorted ascending and unique");
+                        }
+                    }
+
+                    string code = Match(JsonDoc.Required(well, at, "code"), JsonDoc.Join(at, "code"), PodCode);
+                    wells.Add(new RoundWell(cellList, code[0], JsonDoc.Int(JsonDoc.Required(well, at, "count"), JsonDoc.Join(at, "count"), min: 1)));
+                }
+            }
+
             // Twig's repair of the fifth place (rules 17 §8, 2026-12-13): {code, count}; absent means none. That the material is
             // on the board and the count reachable is the validator's.
             RoundRepair? repair = null;
@@ -421,7 +452,8 @@ namespace Bloomlings.Content.Rounds
                 channel,
                 shutters,
                 repair,
-                buds);
+                buds,
+                wells);
         }
 
         public static string WriteLevel(RoundLevel level, bool indented = true) => CanonicalJson.Write(ToJObject(level), indented);
@@ -532,6 +564,19 @@ namespace Bloomlings.Content.Rounds
                 }
 
                 board["buds"] = buds;
+            }
+
+            if (level.Wells.Count > 0)
+            {
+                var wells = new JArray();
+                foreach (RoundWell well in level.Wells)
+                {
+                    var cells = new List<int>(well.Cells);
+                    cells.Sort();
+                    wells.Add(new JObject { ["cells"] = new JArray(ToArray(cells)), ["code"] = well.Code.ToString(), ["count"] = well.Count });
+                }
+
+                board["wells"] = wells;
             }
 
             var pods = new JArray();

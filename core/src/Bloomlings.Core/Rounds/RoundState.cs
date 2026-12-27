@@ -26,7 +26,8 @@ namespace Bloomlings.Core.Rounds
     /// - <see cref="Latched"/>: per latch, whether it is still closed (null without latches);
     /// - <see cref="Channel"/>: the chosen exit of the water channel or -1, and <see cref="SpringReached"/>;
     /// - <see cref="Shut"/>: per shutter, whether it is still closed (null without shutters);
-    /// - <see cref="BudClosed"/>: per bud, whether it is still closed (null without buds).
+    /// - <see cref="BudClosed"/>: per bud, whether it is still closed (null without buds);
+    /// - <see cref="Well"/>: per well, the deliveries still to come (null without wells).
     /// The columns start as a copy of the level's tray. Only Return and Shuffle change them; without boosters they equal
     /// the tray, as the reference's fixed tray (research R10).
     /// </summary>
@@ -107,6 +108,7 @@ namespace Bloomlings.Core.Rounds
             BudClosed = other.BudClosed == null ? null : (bool[])other.BudClosed.Clone();
             BudsClosed = other.BudsClosed;
             Broken = other.Broken;
+            Well = other.Well == null ? null : (int[])other.Well.Clone();
             _reach = other._reach;
         }
 
@@ -206,7 +208,54 @@ namespace Bloomlings.Core.Rounds
         public int BudsClosed { get; internal set; }
 
         /// <summary>
-        /// The work of every material done since the start (the colour cells on the start board minus those on the board now;
+        /// Per well, the deliveries still to come, the number shown on it (Drop's well, rules 17 §8 «Drop Колодец», 2026-12-27;
+        /// reference <c>state.well</c>); null on a level without wells. While it is above 0 the well's area is closed. The
+        /// board does not tell it, so the signature and a snapshot hold it.
+        /// </summary>
+        public int[]? Well { get; internal set; }
+
+        /// <summary>The number still shown on well <paramref name="well"/> (reference <c>wellLeft</c>); 0 without wells.</summary>
+        public int WellLeft(int well) => Well == null ? 0 : Well[well];
+
+        /// <summary>Whether any work is left (reference <c>workLeft</c>): a colour cell or a delivery. None left is a win.</summary>
+        public bool WorkLeft
+        {
+            get
+            {
+                foreach (sbyte c in Board)
+                {
+                    if (c >= 0)
+                    {
+                        return true;
+                    }
+                }
+
+                return DeliveriesLeft(-1) > 0;
+            }
+        }
+
+        /// <summary>The deliveries still to come of <paramref name="material"/> over all wells, of every material for -1.</summary>
+        internal int DeliveriesLeft(int material)
+        {
+            if (Well == null)
+            {
+                return 0;
+            }
+
+            int left = 0;
+            for (int i = 0; i < Well.Length; i++)
+            {
+                if (material < 0 || Prepared.WellMaterial![i] == material)
+                {
+                    left += Well[i];
+                }
+            }
+
+            return left;
+        }
+
+        /// <summary>
+        /// The work of every material done since the start (the colour cells and deliveries at the start minus those left now;
         /// reference <c>workDone</c>): what every bud counts. 0 without buds.
         /// </summary>
         public int WorkDone
@@ -227,7 +276,7 @@ namespace Bloomlings.Core.Rounds
                     }
                 }
 
-                return Prepared.BudStart - left;
+                return Prepared.BudStart - left - DeliveriesLeft(-1);
             }
         }
 
@@ -249,8 +298,8 @@ namespace Bloomlings.Core.Rounds
         public bool Broken { get; internal set; }
 
         /// <summary>
-        /// The work of the repair's material done since the start (its start cells minus its cells now; reference
-        /// <c>repairDone</c>); 0 without a repair.
+        /// The work of the repair's material done since the start (its cells and deliveries at the start minus those left now;
+        /// reference <c>repairDone</c>); 0 without a repair.
         /// </summary>
         public int RepairDone
         {
@@ -271,7 +320,7 @@ namespace Bloomlings.Core.Rounds
                     }
                 }
 
-                return Prepared.RepairStart - left;
+                return Prepared.RepairStart - left - DeliveriesLeft(m);
             }
         }
 
@@ -302,7 +351,7 @@ namespace Bloomlings.Core.Rounds
                 }
             }
 
-            return Math.Max(0, Level.Shutters[shutter].Count - (Prepared.ShutStart![material] - left));
+            return Math.Max(0, Level.Shutters[shutter].Count - (Prepared.ShutStart![material] - left - DeliveriesLeft(material)));
         }
 
         /// <summary>
@@ -440,8 +489,8 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>
         /// The reference's <c>signature(state)</c>, exactly: board letters with '.' and '#', remaining, heads, slots, the
-        /// active pods by age, revealed as 0/1 digits, the bridge, the chosen channel exit (only on a channel level) and the
-        /// status, joined by '|'.
+        /// active pods by age, revealed as 0/1 digits, the bridge, the chosen channel exit (only on a channel level), the wells'
+        /// numbers (only on a level with wells) and the status, joined by '|'.
         /// </summary>
         public string Signature()
         {
@@ -478,6 +527,13 @@ namespace Bloomlings.Core.Rounds
                 sb.Append('|').Append(Channel.ToString(System.Globalization.CultureInfo.InvariantCulture));
             }
 
+            if (Well != null)
+            {
+                // The wells' numbers, only on a level with wells (17 §8, 2026-12-27).
+                sb.Append('|');
+                AppendJoined(sb, Well);
+            }
+
             sb.Append('|').Append(StatusText(Status));
         }
 
@@ -508,7 +564,10 @@ namespace Bloomlings.Core.Rounds
     /// The reach of a board (reference <c>reach</c>): breadth-first distances from the entries, then the chosen channel
     /// exit, over open cells (a source is 1), each open cell's parent towards the entry, and the targets: material cells touching a reached cell
     /// (or an entry), each at the nearest such neighbour's distance + 1 (an entry cell at 1), sorted by distance, then by
-    /// cell index; a cell under a closed shutter or a closed bud is no target. Immutable once built.
+    /// cell index; a cell under a closed shutter or a closed bud is no target. A well with deliveries to come is one target of
+    /// its own (17 §8 «Drop Колодец»): the id "cells of the board + its index", at its nearest cell's distance, so a cell
+    /// comes before a well at the same distance; <see cref="RoundRules.WellAt"/> and <see cref="RoundRules.TargetColour"/>
+    /// read an id. Immutable once built.
     /// </summary>
     public sealed class RoundReach
     {
@@ -520,12 +579,16 @@ namespace Bloomlings.Core.Rounds
             Parent = parent;
         }
 
-        /// <summary>The reachable material cells in work order (the dispatch frontier).</summary>
+        /// <summary>
+        /// The reachable material cells in work order (the dispatch frontier), and on a level with wells the ids of those still
+        /// filling: never an index into the board without asking <see cref="RoundRules.WellAt"/>.
+        /// </summary>
         public IReadOnlyList<int> Targets { get; }
 
         /// <summary>Per cell, its breadth-first distance (entries 1), or -1 when not reached.</summary>
         public IReadOnlyList<int> Distance { get; }
 
+        /// <summary>Per target id its distance (cells, then wells), 0 for what is no target.</summary>
         public IReadOnlyList<int> TargetDistance { get; }
 
         public IReadOnlyList<int> Parent { get; }
@@ -542,7 +605,9 @@ namespace Bloomlings.Core.Rounds
             var parent = new int[n];
             Array.Fill(distance, -1);
             Array.Fill(parent, -1);
-            int[] queue = Scratch(n);
+            int wells = state.Well == null ? 0 : state.Well.Length;
+            int ids = n + wells;
+            int[] queue = Scratch(ids);
 
             int head = 0;
             int tail = 0;
@@ -583,10 +648,10 @@ namespace Bloomlings.Core.Rounds
                 }
             }
 
-            // Each target is keyed by distance × n + index: sorting the keys gives distance order, ties by index.
+            // Each target is keyed by distance × ids + id: sorting the keys gives distance order, ties by id (cells, then wells).
             int[] keys = queue;
             int count = 0;
-            var targetDistance = new int[n];
+            var targetDistance = new int[ids];
             bool[]? shut = state.Shut;
             int[]? shutCell = meta.ShutCell;
             bool[]? bud = state.BudClosed;
@@ -622,8 +687,36 @@ namespace Bloomlings.Core.Rounds
 
                 if (best < int.MaxValue)
                 {
-                    keys[count++] = best * n + i;
+                    keys[count++] = best * ids + i;
                     targetDistance[i] = best;
+                }
+            }
+
+            // A well with deliveries to come is one target at its nearest cell's distance (17 §8 «Drop Колодец»).
+            for (int k = 0; k < wells; k++)
+            {
+                if (state.Well![k] <= 0)
+                {
+                    continue;
+                }
+
+                int best = int.MaxValue;
+                foreach (int i in state.Level.Wells[k].Cells)
+                {
+                    for (int d = 0; d < 4; d++)
+                    {
+                        int j = neighbours[i * 4 + d];
+                        if (j >= 0 && distance[j] > 0)
+                        {
+                            best = Math.Min(best, distance[j] + 1);
+                        }
+                    }
+                }
+
+                if (best < int.MaxValue)
+                {
+                    keys[count++] = best * ids + n + k;
+                    targetDistance[n + k] = best;
                 }
             }
 
@@ -631,7 +724,7 @@ namespace Bloomlings.Core.Rounds
             var sorted = new int[count];
             for (int k = 0; k < count; k++)
             {
-                sorted[k] = keys[k] % n;
+                sorted[k] = keys[k] % ids;
             }
 
             return new RoundReach(sorted, distance, targetDistance, parent);

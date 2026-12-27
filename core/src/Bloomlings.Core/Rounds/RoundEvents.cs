@@ -20,6 +20,8 @@ namespace Bloomlings.Core.Rounds
     /// t shutterOpen shutter=&lt;i&gt;
     /// t budOpen bud=&lt;i&gt;
     /// t repair slot=&lt;s&gt;
+    /// t wellFill well=&lt;i&gt; left=&lt;n&gt;
+    /// t wellOpen well=&lt;i&gt;
     /// t depart id=&lt;j&gt; pod=&lt;p&gt; cell=&lt;c&gt; arrive=&lt;µs&gt; clear=&lt;µs&gt; done=&lt;µs&gt; route=&lt;len&gt;
     /// t arrive id=&lt;j&gt;
     /// t clear id=&lt;j&gt; cell=&lt;c&gt;
@@ -109,6 +111,12 @@ namespace Bloomlings.Core.Rounds
                     break;
                 case RoundEventType.Repair:
                     sb.Append("repair slot=").Append(Num(e.Slot));
+                    break;
+                case RoundEventType.WellFill:
+                    sb.Append("wellFill well=").Append(Num(e.Well)).Append(" left=").Append(Num(e.Count));
+                    break;
+                case RoundEventType.WellOpen:
+                    sb.Append("wellOpen well=").Append(Num(e.Well));
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(e), e.Type, "Unknown round event.");

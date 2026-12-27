@@ -642,6 +642,76 @@ namespace Bloomlings.Content.Tests.Rounds
             Assert.That(RoundJson.ReadLevel(json).Introduction!.Mechanic, Is.EqualTo("bud"));
         }
 
+        // Drop's well on the empty square (18, 19, 25, 26) right of the lower P cells, taking five P (its pod then carries nine).
+        private const string WellsJson = "[{\"cells\": [18, 19, 25, 26], \"code\": \"P\", \"count\": 5}]";
+
+        private static JObject WithWell(string wells)
+        {
+            JObject root = JObject.Parse(LevelSample);
+            root["board"]!["wells"] = JToken.Parse(wells);
+            root["pods"]![1]!["count"] = 9;
+            root["mechanics"] = new JArray("well");
+            return root;
+        }
+
+        [Test]
+        public void Level_WithAWell_RoundTrips()
+        {
+            // 17 §8 «Drop Колодец» (the owner, 2026-12-27; spec 006 FR-073): board.wells; mechanic "well".
+            string json = WithWell(WellsJson).ToString();
+            RoundLevel level = RoundJson.ReadLevel(json);
+            string written = RoundJson.WriteLevel(level);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(ContractSchemas.IsValidRoundLevel(json), Is.True);
+                Assert.That(ContractSchemas.IsValidRoundLevel(written), Is.True);
+                Assert.That(level.Wells.Select(x => (string.Join(",", x.Cells), x.Code, x.Count)), Is.EqualTo(new[] { ("18,19,25,26", 'P', 5) }));
+                Assert.That(level.WellWork(), Is.EqualTo(5));
+                Assert.That(level.WellWork('G'), Is.EqualTo(0));
+                Assert.That(level.Mechanics, Is.EqualTo(new[] { "well" }));
+                Assert.That(RoundValidatorErrors(level), Is.Empty);
+                Assert.That(RoundJson.WriteLevel(RoundJson.ReadLevel(written)), Is.EqualTo(written));
+                Assert.That(JObject.Parse(written)["board"]!["wells"]!.ToString(Newtonsoft.Json.Formatting.None), Is.EqualTo("[{\"cells\":[18,19,25,26],\"code\":\"P\",\"count\":5}]"));
+                Assert.That(RoundJson.ReadLevel(LevelSample).Wells, Is.Empty);
+                Assert.That(JObject.Parse(RoundJson.WriteLevel(RoundJson.ReadLevel(LevelSample)))["board"]!["wells"], Is.Null, "absent means none");
+            });
+        }
+
+        [Test]
+        public void Level_AWellIntroduction_IsRead()
+        {
+            JObject root = WithWell(WellsJson);
+            root["introduction"] = JObject.Parse("{\"mechanic\": \"well\", \"second\": false}");
+            string json = root.ToString();
+
+            Assert.That(ContractSchemas.IsValidRoundLevel(json), Is.True);
+            Assert.That(RoundJson.ReadLevel(json).Introduction!.Mechanic, Is.EqualTo("well"));
+        }
+
+        [TestCase("[{\"cells\": [18, 19], \"code\": \"P\", \"count\": 0}]", true, TestName = "WellCountZero_IsRejectedByBoth")]
+        [TestCase("[{\"cells\": [18, 19], \"code\": \"P\"}]", true, TestName = "WellWithoutCount_IsRejectedByBoth")]
+        [TestCase("[{\"cells\": [18, 19], \"count\": 5}]", true, TestName = "WellWithoutAMaterial_IsRejectedByBoth")]
+        [TestCase("[{\"cells\": [18, 19], \"code\": \"q\", \"count\": 5}]", true, TestName = "WellOfAnUnknownMaterial_IsRejectedByBoth")]
+        [TestCase("[{\"cells\": [], \"code\": \"P\", \"count\": 5}]", true, TestName = "WellWithoutCells_IsRejectedByBoth")]
+        [TestCase("[]", true, TestName = "WellsEmpty_IsRejectedByBoth")]
+        [TestCase("[{\"cells\": [19, 18], \"code\": \"P\", \"count\": 5}]", false, TestName = "WellCellsUnsorted_IsRejectedByTheReader")]
+        [TestCase("[{\"cells\": [18, 999], \"code\": \"P\", \"count\": 5}]", false, TestName = "WellCellOffTheBoard_IsRejectedByTheReader")]
+        public void Level_BadWells_AreRejected(string value, bool bySchema)
+        {
+            string text = WithWell(value).ToString();
+
+            Assert.Multiple(() =>
+            {
+                if (bySchema)
+                {
+                    Assert.That(ContractSchemas.IsValidRoundLevel(text), Is.False, "schema");
+                }
+
+                Assert.Throws<ContentFormatException>(() => RoundJson.ReadLevel(text), "reader");
+            });
+        }
+
         [TestCase("[{\"cells\": [30, 31], \"count\": 0}]", true, TestName = "BudCountZero_IsRejectedByBoth")]
         [TestCase("[{\"cells\": [30, 31]}]", true, TestName = "BudWithoutCount_IsRejectedByBoth")]
         [TestCase("[{\"cells\": [30, 31], \"count\": 1, \"code\": \"P\"}]", true, TestName = "BudWithAMaterial_IsRejectedByBoth")]

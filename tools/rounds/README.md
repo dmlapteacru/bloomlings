@@ -588,6 +588,10 @@ Drop»; spec 006 FR-073). The engine's contract, which the C# port follows:
 - *Measures* (17 §10): a bot's colour position counts a delivery at the well's middle (`tools/level-stats/strategies.mjs`).
 - *Boosters* (C# only): Bloom Burst fills nothing (a delivery is a unit of a pod's quota); a well is no cell to burst.
 - *Tests*: `test/well.test.mjs` on the toys of `perf/toys.mjs` (`wellCases`, also played by `perf/verify.mjs --fixtures`).
+- *C#* (2026-12-27, spec 006 FR-073): `RoundWell` / `RoundLevel.Wells`, `RoundPrepared.WellCell`, `RoundState.Well` / `WellLeft` /
+  `WorkLeft`, `RoundRules.WellAt` / `TargetColour`, `RoundTimeline.WellOut`, `RoundCourier.Well`, the events' lines, `RoundLevelValidator`
+  (`Well`, `WellUnreachable`, introduction 351/353), `RoundJson` (`board.wells`). The reference fixture's `wells` (the eight toys of
+  `perf/toys.mjs wellCases` and L5, L13, L28 given a well by a fixed rule) are replayed by `RoundWellTests`; the look comes later.
 - *Builder*: «Well in the builder» below.
 
 **Channel and shutters in the builder** (2026-11-05; `lib.mjs` `SUPPORTED` lists `canal` and `shutters`; generator

@@ -47,6 +47,12 @@
 // L5, L13 and L28 given a bud by a fixed rule (the 3×2 rectangle of colour cells nearest the board's middle, counting a
 // quarter of the colour cells outside it) with the solver's route. Each case has the same entries as the shutter cases;
 // its marks are the channel, shutter, bud and repair lines with the line before each.
+// Drop's well (17 §8 «Drop Колодец», 2026-12-27), under `wells`: the hand-made levels of tools/rounds/perf/toys.mjs wellCases
+// (one well with two counts, one of a material with no cell, two wells of one material, a jam, a delivery that ends the
+// counters of a shutter, a bud and the repair, a key only the well's area leads to) with their routes and whole logs, and
+// placed levels L5, L13 and L28 given a well by a fixed rule (the empty rectangle nearest the board's middle, 3×2 or else
+// smaller; the material with the most cells, a sixth of them, added in fives to its smallest pods) with the solver's route.
+// The same entries; its marks are the lines of a full well (wellOpen) and of the other objects with the line before each.
 // Times are the reference's milliseconds × 1000, rounded (all of them are whole milliseconds here).
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -98,6 +104,9 @@ class Log {
       else if (e.type === 'budOpen') this.lines.push(`${at} budOpen bud=${e.bud}`);
       // Twig's repair (17 §8, 2026-12-13)
       else if (e.type === 'repair') this.lines.push(`${at} repair slot=${e.slot}`);
+      // Drop's well (17 §8, 2026-12-27)
+      else if (e.type === 'wellFill') this.lines.push(`${at} wellFill well=${e.well} left=${e.left}`);
+      else if (e.type === 'wellOpen') this.lines.push(`${at} wellOpen well=${e.well}`);
       else throw Error('unknown event ' + e.type);
     }
   }
@@ -179,7 +188,8 @@ const definitionOf = d => ({ w: d.w, h: d.h, rowsBottomFirst: d.rowsBottomFirst,
   ...(d.latches ? { latches: d.latches.map(l => ({ column: l.column, depth: l.depth, key: l.key })) } : {}),
   ...(d.channel ? { channel: { spring: d.channel.spring, exits: d.channel.exits.map(e => ({ cell: e.cell, route: e.route.slice(), rideUs: e.rideUs })) } } : {}),
   ...(d.shutters ? { shutters: d.shutters.map(x => ({ cells: x.cells.slice(), material: x.material, count: x.count })) } : {}),
-  ...(d.buds ? { buds: d.buds.map(x => ({ cells: x.cells.slice(), count: x.count })) } : {}) });
+  ...(d.buds ? { buds: d.buds.map(x => ({ cells: x.cells.slice(), count: x.count })) } : {}),
+  ...(d.wells ? { wells: d.wells.map(x => ({ cells: x.cells.slice(), material: x.material, count: x.count })) } : {}) });
 // hidden cells by a fixed rule: every colour cell whose index hashes to 0 mod 7
 const pickCells = d => { const grid = d.rowsBottomFirst.join(''), out = [];
   for (let i = 0; i < grid.length; i++) if (R.CHANNELS.includes(grid[i]) && (Math.imul(i, 40503) >>> 0) % 7 === 0) out.push(i);
@@ -309,7 +319,7 @@ function objectCase(name, d, route, full) {
   route = route || sv.route;
   const sol = solution(d, route), games = [];
   for (let i = 0; i < 40; i++) games.push(randomGame(d, 1 * 7919 + i * 104729 + 1));
-  const marks = []; sol.lines.forEach((l, i) => { if (/ (channelReady|channelOpen|shutterOpen|budOpen|repair)( |$)/.test(l)) marks.push(sol.lines[i - 1] || '', l); });
+  const marks = []; sol.lines.forEach((l, i) => { if (/ (channelReady|channelOpen|shutterOpen|budOpen|repair|wellOpen)( |$)/.test(l)) marks.push(sol.lines[i - 1] || '', l); });
   return { name, definition: d, route, marks, ...(full ? { lines: sol.lines } : {}),
     solution: { windows: sol.windows, outcome: sol.outcome, endUs: sol.endUs, finalSignature: sol.finalSignature },
     timed: timed(d, route), random: { seedBase: 1, runs: games.length, wins: games.reduce((a, g) => a + g[1], 0), games },
@@ -389,6 +399,39 @@ async function budCases() {
   for (const n of [5, 13, 28]) { const base = definitionOf(placedDefinition(n)); cases.push(objectCase(`L${String(n).padStart(4, '0')}+bud`, { ...base, buds: pickBud(base) }, null, false)); }
   return cases;
 }
+// a well by a fixed rule: the empty rectangle (3×2, else 2×2, 3×1, 2×1; no entry, no latch's key) nearest the board's middle,
+// taking the material with the most cells, a sixth of them in fives (at least 5), each five added to its pod with the fewest units
+// (as many as fit pods of at most 60)
+function withWell(d) {
+  const grid = d.rowsBottomFirst.join(''), busy = new Set([...(d.entries || [Math.floor(d.w / 2)]), ...(d.latches || []).map(l => l.key)]), n = {};
+  for (const c of grid) if (R.CHANNELS.includes(c)) n[c] = (n[c] || 0) + 1;
+  const material = Object.keys(n).sort((a, b) => n[b] - n[a] || (a < b ? -1 : 1))[0], most = Math.max(5, Math.floor(n[material] / 6 / 5) * 5);
+  const pods = d.pods.map(p => ({ ...p }));
+  let count = 0;
+  for (; count < most; count += 5) {
+    const least = pods.filter(p => p.color === material).reduce((a, p) => p.count < a.count ? p : a);
+    if (least.count + 5 > 60) break; // the game's pods hold 1-60
+    least.count += 5;
+  }
+  for (const [w, h] of [[3, 2], [2, 2], [3, 1], [2, 1]]) {
+    const spots = [];
+    for (let y = 0; y + h <= d.h; y++) for (let x = 0; x + w <= d.w; x++) spots.push([Math.abs(x + w / 2 - d.w / 2) + Math.abs(y + h / 2 - d.h / 2), y * d.w + x]);
+    spots.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    for (const [, at] of spots) {
+      const cells = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) cells.push(at + y * d.w + x);
+      if (!cells.every(i => grid[i] === '.' && !busy.has(i))) continue;
+      const made = { ...d, pods, wells: [{ cells, material, count }] };
+      if (!R.validate({ id: 1, ...made }).length) return made;
+    }
+  }
+  throw Error('no rectangle');
+}
+async function wellCases() {
+  const T = await import(path.join(repo, 'tools/rounds/perf/toys.mjs'));
+  const cases = T.wellCases().map(c => objectCase(c.name, definitionOf(c.definition), c.route, true));
+  for (const n of [5, 13, 28]) { const base = definitionOf(placedDefinition(n)); cases.push(objectCase(`L${String(n).padStart(4, '0')}+well`, withWell(base), null, false)); }
+  return cases;
+}
 
 const out = {
   format: 'bloomlings-round-reference-1',
@@ -421,6 +464,7 @@ cellCases().then(async cases => {
   out.shutters = await shutterCases();
   out.repairs = await repairCases();
   out.buds = await budCases();
-  for (const c of [...out.channels, ...out.shutters, ...out.repairs, ...out.buds]) console.error(`${c.name}: ${c.marks.length / 2} channel/shutter lines, ${c.solution.outcome}, random ${c.random.wins}/${c.random.runs}, solver ${c.solver.win} ${c.solver.nodes} nodes`);
+  out.wells = await wellCases();
+  for (const c of [...out.channels, ...out.shutters, ...out.repairs, ...out.buds, ...out.wells]) console.error(`${c.name}: ${c.marks.length / 2} channel/shutter lines, ${c.solution.outcome}, random ${c.random.wins}/${c.random.runs}, solver ${c.solver.win} ${c.solver.nodes} nodes`);
   fs.writeFileSync(path.join(__dirname, 'reference-rounds.json'), JSON.stringify(out) + '\n');
 });
