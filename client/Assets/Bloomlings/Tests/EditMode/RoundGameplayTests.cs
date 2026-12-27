@@ -222,7 +222,10 @@ namespace Bloomlings.Client.Tests
                 Assert.That(core.Animator.ShowsRulesState(core.Play.Timeline, out string end), Is.True, $"L{n}: {end}");
                 Assert.That(core.Inputs.Select(i => i.ToString()), Is.EqualTo(proof.Solution.Commands.Select(c => Input(c).ToString())), $"L{n}: the recorded commands are the proof's");
                 int cubes = level.RowsBottomFirst.Sum(row => row.Count(ch => RoundMaterial.IndexOf(ch) >= 0));
-                Assert.That(host.Collects, Is.EqualTo(cubes), $"L{n}: one collect a cube");
+
+                // A Bloomling that jumps into a well does one unit of its pod's work too (spec 006 FR-073, W = N + D).
+                int jumps = level.Wells.Sum(well => well.Count);
+                Assert.That(host.Collects, Is.EqualTo(cubes + jumps), $"L{n}: one collect a cube and one a jump into a well");
                 Assert.That(host.Sounds.Count(s => s == SoundCue.Win), Is.EqualTo(1), $"L{n}: the win sounds once");
             }
         }
