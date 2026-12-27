@@ -101,6 +101,13 @@ test('picture repeats: a family or a motif at most twice a wave and never within
  assert.equal(W.repeatClash({family:'A',motifs:[]},70,[e(60,'A')],R),null,'twice, 10 apart: fine');
  assert.equal(W.repeatClash({family:'A',motifs:[]},69,[e(60,'A')],R).rule,'near','9 apart: too close');
  assert.equal(W.repeatClash({family:'A',motifs:[]},90,[e(55,'A'),e(70,'A')],R).rule,'wave','a third time in the wave');
+ // the owner's exception of 2026-12-27 for L401–L450: up to five families a third time, still 10 apart, never a fourth time
+ const X=[401,450],two=f=>[e(405,f),e(420,f)],three=f=>[...two(f),e(435,f)];
+ assert.equal(W.repeatClash({family:'A',motifs:[]},440,two('A'),X),null,'the exception: a third time');
+ assert.equal(W.repeatClash({family:'A',motifs:[]},429,two('A'),X).rule,'near','the exception keeps the distance');
+ assert.equal(W.repeatClash({family:'A',motifs:[]},450,three('A'),X).rule,'wave','never a fourth time');
+ assert.equal(W.repeatClash({family:'A',motifs:[]},440,[...two('A'),...['B','C','D','E'].flatMap(three)],X),null,'the fifth family');
+ assert.equal(W.repeatClash({family:'A',motifs:[]},440,[...two('A'),...['B','C','D','E','F'].flatMap(three)],X).rule,'wave','not a sixth');
  assert.equal(W.repeatClash({family:'A',motifs:[]},55,[e(46,'A')],R).rule,'near','the previous wave counts for the distance');
  assert.equal(W.repeatClash({family:'A',motifs:[]},60,[e(40,'A'),e(45,'A')],R),null,'the previous wave does not count for the wave');
  const m=W.repeatClash({family:'B',motifs:['книги']},78,[e(95,'C',['книги']),e(34,'D',['книги'])],R);assert.equal(m,null,'L78 «книги» with L34 and L95 (the open L78 of the first build)');

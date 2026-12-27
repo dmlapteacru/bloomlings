@@ -58,10 +58,18 @@ export const BREATHER_ZONE=[.75,.9];
 // before it). p: {family, motifs}; entries: [{level, family, motifs}] of the other levels (placed or assigned), the wave's
 // and the levels just before it; range: [first, last] level of the wave. Returns the first rule broken, else null.
 export const REPEAT_GAP=10,REPEAT_PER_WAVE=2;
+// the owner's exceptions to «at most twice in a wave»: in that wave up to `max` theme families may come a third time, still never
+// within 10 levels of another appearance, motifs unchanged. The audit still names each one (excused in export.mjs
+// SEQUENCE_EXCEPTIONS); never add one without the owner's word
+export const FAMILY_THIRD=[{wave:[401,450],max:5,reason:'the 87 free pictures fill 47 of the 50 positions with two a family',decidedBy:'owner',decidedAt:'2026-12-27',
+ word:'можешь сделать исключение для 3-5 картинок'}];
+function thirdAllowed(key,entries,range){const x=FAMILY_THIRD.find(x=>x.wave[0]===range[0]&&x.wave[1]===range[1]);if(!x)return false;
+ const c={};for(const e of entries)if(e.family&&e.level>=range[0]&&e.level<=range[1])c[e.family]=(c[e.family]||0)+1;
+ return c[key]===REPEAT_PER_WAVE&&Object.values(c).filter(k=>k>REPEAT_PER_WAVE).length<x.max;}
 export function repeatClash(p,n,entries,range){const keys=[...(p&&p.family?[['family',p.family]]:[]),...((p&&p.motifs)||[]).map(m=>['motif',m])];
  for(const [kind,key] of keys){const same=entries.filter(e=>e.level!==n&&(kind==='family'?e.family===key:(e.motifs||[]).includes(key)));
   const near=same.filter(e=>Math.abs(e.level-n)<REPEAT_GAP);if(near.length)return {kind,key,rule:'near',with:near.map(e=>e.level)};
-  const inWave=same.filter(e=>e.level>=range[0]&&e.level<=range[1]);if(inWave.length>=REPEAT_PER_WAVE)return {kind,key,rule:'wave',with:inWave.map(e=>e.level)};}
+  const inWave=same.filter(e=>e.level>=range[0]&&e.level<=range[1]);if(inWave.length>=REPEAT_PER_WAVE&&!(kind==='family'&&thirdAllowed(key,entries.filter(e=>e.level!==n),range)))return {kind,key,rule:'wave',with:inWave.map(e=>e.level)};}
  return null;}
 // the 10+ colour window (17 §2): at most two pictures of 10+ colours in any 20 consecutive levels. The picture's own colours
 // count; an accent colour of §6 (2–4 recoloured cubes) does not (the owner, 2026-11-02, «окно — вариант а»). colours: the
