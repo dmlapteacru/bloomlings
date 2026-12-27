@@ -1533,6 +1533,13 @@
   },
   "Normal|canal+hidden|after-hard": {
    "offset": -3.49
+  },
+  "Super Hard|links+canal+shutters|Super Hard": {
+   "t": 0.7,
+   "cols": 4,
+   "offset": -0.04,
+   "quick": 0.1,
+   "at": "2026-12-27"
   }
  },
  "placed": []
