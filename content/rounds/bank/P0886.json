@@ -3006,7 +3006,13 @@
    "at": "2026-12-27",
    "trap": true
   },
-  "Super Hard|links+canal+shutters|Super Hard": {}
+  "Super Hard|links+canal+shutters|Super Hard": {
+   "t": 0.88,
+   "cols": 4,
+   "offset": 2.4,
+   "quick": 0.1,
+   "at": "2026-12-27"
+  }
  },
  "placed": [
   "P0886-Nlinks+canal-g1227-24"
