@@ -22,10 +22,10 @@
  ],
  "tune": {
   "Super Hard|links+shutters+hidden|Super Hard": {
-   "t": 0.43,
+   "t": 0.08,
    "cols": 4,
-   "offset": -0.45,
-   "quick": 0.075,
+   "offset": -4.44,
+   "quick": 0.125,
    "at": "2026-12-27"
   }
  },
