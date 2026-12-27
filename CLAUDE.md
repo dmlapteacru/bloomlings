@@ -92,7 +92,9 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   by a corner are one area), at most eight crumbs of 1–3 cells,
   fifteen levels of 2000 cells and more, five an event (were 31), no builder's accents. How such a scene is drawn, its checks and builds:
   `content/rounds/readable-2026-12-26/` (`STYLE.md`, `check.py`, `build.mjs`, `finish.mjs`); `tools/rounds/events.mjs` refuses a candidate
-  outside these limits, `export --jobs 4` uses four processes. Tones are told apart by lightness, never by more saturation (`soft.py`). L1–L20 boards
+  outside these limits, `export --jobs 4` uses four processes. Tones are told apart by lightness, never by more saturation (`soft.py`). The four noisiest main levels
+  (L256, L295, L317, L344) went the same way on 2026-12-27 (content v19, the owner's «Делай. Покажи разницу»; `content/rounds/readable-2026-12-26/main/`:
+  `four.py`, `apply.py`, `build.mjs`): 26–48 areas of one colour (the outline joined over corners) instead of 147–207, no single cells, class, recipe and slot unchanged. L1–L20 boards
   carry no accents. The event series climb in waves by size, never a tiny level beside a huge one: steps up to about ×1.5, now and then back to a smaller
   one, the large scenes 1368–2600 cells (`tools/rounds/events.mjs` `sizeWaves`, `content/events/README.md`). Cubes have no variant icon and no symbol: hue alone tells the materials apart (the
   owner removed Settings' symbols mode for colour-blind players on 2026-12-19, «Символы из настроек тоже убираем и их
