@@ -46,7 +46,9 @@ export const SEQUENCE_EXCEPTIONS={
  '21-50':[{rule:'Normal median of L28–L50 above 60 % (17 §5)',pattern:/^медиана обычных Normal вне 50–60 % в окнах по 20 уровней: L28–L50 /,
   reason:'the median comes from levels the rebuild did not change; the rebuilt L38, L39, L49 are below it and the old pictures gave the same median',decidedBy:'owner',decidedAt:'2026-12-12',word:'Принять как исключение'}],
  '201-250':[{rule:'«most work now» loses 8 of 25 regular Normals, at least 12 (17 §5)',pattern:/^«больше работы сейчас» проигрывает 8 из 25 обычных Normal L201–250, /,
-  reason:'the eight repair recipes of the owner\'s plan give the greedy strategy no trap (it loses 0 of 8 of them, 9 of 17 of the others); a rebuild pushed the Normal median out of 50–60 %; accepted for this wave only',decidedBy:'owner',decidedAt:'2026-12-14',word:'Вопрос 2 - 1'}]};
+  reason:'the eight repair recipes of the owner\'s plan give the greedy strategy no trap (it loses 0 of 8 of them, 9 of 17 of the others); a rebuild pushed the Normal median out of 50–60 %; accepted for this wave only',decidedBy:'owner',decidedAt:'2026-12-14',word:'Вопрос 2 - 1'}],
+ '401-450':[{rule:'eight theme families 3 times (17 §11, amendment of 2026-11-02; wave.mjs FAMILY_THIRD)',pattern:/^семейство тем «(Фольклор и легенды|Рисование и ремёсла|Фрукты и ягоды|Наземный транспорт|Одежда и аксессуары|Игрушки и настольные игры|Волшебные существа|Овощи и урожай)» 3 раза в волне: /,
+  reason:'the free pictures with hidden colours fill the fifty positions only so; never closer than 10 levels, never a fourth time',decidedBy:'owner',decidedAt:'2026-12-27',word:'можешь сделать исключение для 3-5 картинок; Лучше повторить темы'}]};
 // notes the audit already turned into an owner's exception (it reads the level's exception object itself)
 const OWNER_NOTE=/^исключение владельца от /;
 const rel=f=>path.relative(root,f).split(path.sep).join('/');

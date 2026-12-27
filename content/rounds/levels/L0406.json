@@ -1,0 +1,773 @@
+{
+ "level": 406,
+ "cls": "Normal",
+ "intro": null,
+ "gen": "2026-12-27",
+ "picture": "P0984",
+ "candidate": "P0984-Nwell-g1227-a-13",
+ "recipe": "well",
+ "N": 912,
+ "W": 962,
+ "colours": 8,
+ "P": 25,
+ "columns": 4,
+ "linked": 0,
+ "hidden": 0,
+ "random": {
+  "runs": 100,
+  "wins": 92,
+  "share": 0.92,
+  "wilson95": [
+   0.85,
+   0.959
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 23
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 19
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 15
+   },
+   {
+    "type": "tap",
+    "pod": 14
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 24
+   },
+   {
+    "type": "tap",
+    "pod": 21
+   },
+   {
+    "type": "tap",
+    "pod": 20
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 18
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 22
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   }
+  ],
+  "forks": 0,
+  "singleSafe": 0,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 95.4
+  }
+ },
+ "fairness": {
+  "fair": true,
+  "checked": 0
+ },
+ "strategies": {
+  "left-to-right|left": true,
+  "left-to-right|right": true,
+  "right-to-left|left": true,
+  "right-to-left|right": true,
+  "top-down|left": true,
+  "top-down|right": true,
+  "bottom-up|left": true,
+  "bottom-up|right": true,
+  "diagonal|left": true,
+  "diagonal|right": true,
+  "small-first|left": true,
+  "small-first|right": true,
+  "most-now|left": true,
+  "most-now|right": true,
+  "fast-release|left": true,
+  "fast-release|right": true
+ },
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 2.85,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 2
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 3.87,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 4.33,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 4.31,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.41,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   }
+  ],
+  "launchesAfter80": 4,
+  "lastLaunchAtW": 97,
+  "seconds": 476.1
+ },
+ "dosePos": 0.8,
+ "checks": {
+  "forced": 0.07,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.16,
+   "tight": 0.9
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 183,
+   "share": 0.915,
+   "wilson95": [
+    0.868,
+    0.946
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "wells": {
+   "wells": [
+    {
+     "well": 0,
+     "count": 50,
+     "material": "O",
+     "cells": 49,
+     "opens": 0,
+     "reachedAtW": 0.319,
+     "atW": 0.684,
+     "command": 17
+    }
+   ],
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "R",
+     "name": "Ягода",
+     "from": "Y",
+     "cells": 8,
+     "clusters": 3,
+     "pods": [
+      {
+       "pod": 21,
+       "count": 8,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 8,
+   "pressure": {
+    "with": 1.16,
+    "without": 0.8
+   }
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 406,
+  "title": "Жёлтый патиссон-подушка",
+  "subject": "P0984",
+  "w": 43,
+  "h": 39,
+  "rowsBottomFirst": [
+   "#####################.#####################",
+   "#.........................................#",
+   "#..............DDDDD.....DDDD.............#",
+   "#............DOOOOOOODDDOOOOOODD..........#",
+   "#...........DOOOOOOOOOOOOOOOOOOOD.........#",
+   "#..........DOOOOOOOOOOOOOOOOOOOOOD........#",
+   "#.....DOOOOOOOOOOOOOOOOOOOOYOOOOODDD......#",
+   "#....OOOOOOOOOOYOYYYOOOOOYYYYYYOOOOOO.....#",
+   "#...OOOYYYYYOYYYYYYYYOOOYYYYYYYYOOOOOO....#",
+   "#..DOOOOOOOOOYYYYYYYYYOYYYYYYYYYOOOOYYD...#",
+   "#..OOOOOOOOOYYYYYYYYYYOYYYYYYYYYOYYYYYY...#",
+   "#.DOOOOYYYOOYYYYYYYYYYOYYYYYYYPPPYYYYYYD..#",
+   "#.DOOYYYYYYOYYYYYYYYYYYYYYYPPPPPPYYYYYYD..#",
+   "#.DYYYYYYYYOYYYYYYYYRRYYYPPPPPPPPYYYYYYD..#",
+   "#..DYYYYRRYYYYYYYYYYRYYYPPPPPPPPPPYYYYYD..#",
+   "#..DOYYYYYYYYYYYYYYYYYYYPPPPPPPPPPYYYYYD..#",
+   "#..OOYYYYY.......YYYYYYYPPPPPPPPPPPYYYOO..#",
+   "#.DOOOYYYY.......YYYYYYYPPPPPPPPPPYYYOOOD.#",
+   "#.DOOOOYYY.......YYYYYYYYPPPYPPPPPYYYOOOD.#",
+   "#.DOYYOOYY.......YYYYYYYYYYYYYPPPPYYOOYOD.#",
+   "#.DOYYYYYY.......YYYYYYYYYYYYYYYYYYYYYYY..#",
+   "#..OYYYYYY.......YYYYYYYYYYYYYYYYYYYYYYY..#",
+   "#..DYYYYYY.......YYYYYYYYYYYYYYYYYYYYYYD..#",
+   "#...DYYYYYYYYYYYYYYDMMMDYYYYYYYRYYYYYYD...#",
+   "#....YYYYYYYYYYYYDGGGGMMMOOOYYYRRYYYYY....#",
+   "#....DYYYYYYYYYYYDGGGGMMMMYYYYYYYYYYYD....#",
+   "#.....DYYYYYYYYYYDMMMMMMMYYYYYYYYYYD......#",
+   "#.......DDYYOOOYYYDMGMMDYYYYYYYOOO........#",
+   "#..........DYYYYYYYGGMMYYYYYYYYYYD........#",
+   "#...........DYYYYYYGGMMYYDMMMYYY..........#",
+   "#.............DDYYYGGMMDYDDGGD............#",
+   "#................DDDGGMMD..DGG............#",
+   "#..................DGGMMD..DGG............#",
+   "#...................DGGMMMMMGG............#",
+   "#....................DGGGGGGGD............#",
+   "#.....................DLLLLGD.............#",
+   "#......................DDDDD..............#",
+   "#.........................................#",
+   "###########################################"
+  ],
+  "entries": [
+   21
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "D",
+    "count": 29
+   },
+   {
+    "color": "D",
+    "count": 29
+   },
+   {
+    "color": "D",
+    "count": 29
+   },
+   {
+    "color": "L",
+    "count": 4
+   },
+   {
+    "color": "G",
+    "count": 19
+   },
+   {
+    "color": "G",
+    "count": 18
+   },
+   {
+    "color": "M",
+    "count": 19
+   },
+   {
+    "color": "M",
+    "count": 19
+   },
+   {
+    "color": "Y",
+    "count": 54
+   },
+   {
+    "color": "Y",
+    "count": 54
+   },
+   {
+    "color": "Y",
+    "count": 54
+   },
+   {
+    "color": "Y",
+    "count": 54
+   },
+   {
+    "color": "Y",
+    "count": 54
+   },
+   {
+    "color": "Y",
+    "count": 54
+   },
+   {
+    "color": "Y",
+    "count": 54
+   },
+   {
+    "color": "Y",
+    "count": 53
+   },
+   {
+    "color": "Y",
+    "count": 53
+   },
+   {
+    "color": "O",
+    "count": 59
+   },
+   {
+    "color": "O",
+    "count": 59
+   },
+   {
+    "color": "O",
+    "count": 58
+   },
+   {
+    "color": "O",
+    "count": 58
+   },
+   {
+    "color": "R",
+    "count": 8
+   },
+   {
+    "color": "P",
+    "count": 24
+   },
+   {
+    "color": "P",
+    "count": 23
+   },
+   {
+    "color": "P",
+    "count": 23
+   }
+  ],
+  "tray": [
+   [
+    23,
+    7,
+    5,
+    19,
+    2,
+    1
+   ],
+   [
+    15,
+    14,
+    13,
+    10,
+    9,
+    8
+   ],
+   [
+    24,
+    21,
+    20,
+    6,
+    18,
+    3
+   ],
+   [
+    16,
+    22,
+    12,
+    11,
+    4,
+    17,
+    0
+   ]
+  ],
+  "recipe": "well",
+  "overlay": {
+   "walls": [],
+   "sites": [],
+   "keys": [
+    [
+     8,
+     14
+    ],
+    [
+     9,
+     14
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     8,
+     15
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     9,
+     16
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     11,
+     16
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     11,
+     17
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     11,
+     18
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     13,
+     18
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     11,
+     19
+    ],
+    [
+     12,
+     19
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     14,
+     19
+    ],
+    [
+     8,
+     20
+    ],
+    [
+     9,
+     20
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     14,
+     20
+    ]
+   ]
+  },
+  "recolor": [
+   [
+    29,
+    12,
+    "R"
+   ],
+   [
+    30,
+    12,
+    "R"
+   ],
+   [
+    29,
+    13,
+    "R"
+   ],
+   [
+    6,
+    22,
+    "R"
+   ],
+   [
+    7,
+    22,
+    "R"
+   ],
+   [
+    18,
+    22,
+    "R"
+   ],
+   [
+    18,
+    23,
+    "R"
+   ],
+   [
+    19,
+    23,
+    "R"
+   ]
+  ],
+  "wells": [
+   {
+    "cells": [
+     698,
+     699,
+     700,
+     701,
+     702,
+     703,
+     704,
+     741,
+     742,
+     743,
+     744,
+     745,
+     746,
+     747,
+     784,
+     785,
+     786,
+     787,
+     788,
+     789,
+     790,
+     827,
+     828,
+     829,
+     830,
+     831,
+     832,
+     833,
+     870,
+     871,
+     872,
+     873,
+     874,
+     875,
+     876,
+     913,
+     914,
+     915,
+     916,
+     917,
+     918,
+     919,
+     956,
+     957,
+     958,
+     959,
+     960,
+     961,
+     962
+    ],
+    "material": "O",
+    "count": 50
+   }
+  ],
+  "difficulty": "Normal"
+ }
+}

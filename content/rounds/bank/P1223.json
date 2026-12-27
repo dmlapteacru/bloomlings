@@ -1,6 +1,413 @@
 {
  "picture": "P1223",
- "candidates": [],
+ "candidates": [
+  {
+   "id": "P1223-Nhidden-g1227-br-0",
+   "picture": "P1223",
+   "requested": "Normal",
+   "cls": "Normal",
+   "intro": false,
+   "recipe": "hidden",
+   "level": {
+    "id": 1,
+    "title": "Боровик с божьей коровкой",
+    "subject": "P1223",
+    "w": 39,
+    "h": 37,
+    "rowsBottomFirst": [
+     "###################.###################",
+     "#.....................................#",
+     "#.....................................#",
+     "#.....MMMMMMMMMMMMMMMMMMMMMMMMMMM.....#",
+     "#...MMGGGGGGGGGGGGGGGGGGGGGGGGGMMMM...#",
+     "#..MGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGMM..#",
+     "#..MGGGGGGGMMMMMMMMMMMGGGGMMMMMGGGGM..#",
+     "#...MGGGGMMCCCCCCCCZZZMMMMCCCZZMGGM...#",
+     "#....MMMMCCCCCCCCCCCZZZEECCCCZZEMM....#",
+     "#.......ECCCCCCCCCCCZZZEECCCCZZE......#",
+     "#.......ECCCCCCCCCCCZZEEEEEEEEEEE.....#",
+     "#........ECCCCCCCCCCZZEAAAAAAAAAEE....#",
+     "#........ECCCCCCCCCCZZEOOOAAAAAAAE....#",
+     "#........ECCCCCCCCCCZZEOOOOAAAAAAE....#",
+     "#.........ECCCCCCCCCZZEEOOOOAAAAE.....#",
+     "#.........ECCCCCCCCCZZEEEOOOOAEE......#",
+     "#........EZZZZZZZZZZZZEEEEEEEE........#",
+     "#......EEEEEEEEEEEEEEEEEEEEEE.........#",
+     "#....EEAAAAAAAAAAAAEEEEEEEEEEE........#",
+     "#...EAAAAAAAAAAAAAAAAAAEEEEEEEE.......#",
+     "#..EAAAAAAAAAAAAAAAAAAAAAAEEEEEE......#",
+     "#..EAAOOOOOOOAAAAAAAAAAAAAAAEEEE......#",
+     "#..EOOOOOOOOOOOOAAAAAAAAAAAAAEEE......#",
+     "#..EOOOOOOJJJJJOOOAAAAAAAAAAAAEE......#",
+     "#..EOOOOOJRRJRRJJJOAAAAAAAAAAAAE......#",
+     "#...EOOOJRJRJRJRJJJOAAAAAAAAAAE.......#",
+     "#...EOOOJRRRJRRRJCJOOAAAAAAAAAE.......#",
+     "#....EOOJRJRJRJRJJOOOAAAAAAAAE........#",
+     "#.....EOOJRRJRRJOOOOOAAAAAAAE.........#",
+     "#......EOOJJJJJOOOOOOOAAAAAE..........#",
+     "#.......EOOCCOOOOOOOOAAAAAE...........#",
+     "#........EEOOOOOOOOOOAAAEE............#",
+     "#..........EEEOOOOOAAEEE..............#",
+     "#.............EEEEEEE.................#",
+     "#.....................................#",
+     "#.....................................#",
+     "#######################################"
+    ],
+    "entries": [
+     19
+    ],
+    "capacity": 5,
+    "pods": [
+     {
+      "color": "E",
+      "count": 48
+     },
+     {
+      "color": "E",
+      "count": 47,
+      "mystery": "depth"
+     },
+     {
+      "color": "E",
+      "count": 47
+     },
+     {
+      "color": "O",
+      "count": 35
+     },
+     {
+      "color": "O",
+      "count": 35,
+      "mystery": "depth"
+     },
+     {
+      "color": "O",
+      "count": 34
+     },
+     {
+      "color": "A",
+      "count": 46
+     },
+     {
+      "color": "A",
+      "count": 46
+     },
+     {
+      "color": "A",
+      "count": 45
+     },
+     {
+      "color": "A",
+      "count": 45
+     },
+     {
+      "color": "C",
+      "count": 35
+     },
+     {
+      "color": "C",
+      "count": 34
+     },
+     {
+      "color": "C",
+      "count": 34
+     },
+     {
+      "color": "J",
+      "count": 18
+     },
+     {
+      "color": "J",
+      "count": 17
+     },
+     {
+      "color": "R",
+      "count": 11
+     },
+     {
+      "color": "R",
+      "count": 11
+     },
+     {
+      "color": "Z",
+      "count": 20
+     },
+     {
+      "color": "Z",
+      "count": 19
+     },
+     {
+      "color": "M",
+      "count": 23
+     },
+     {
+      "color": "M",
+      "count": 23
+     },
+     {
+      "color": "M",
+      "count": 23
+     },
+     {
+      "color": "G",
+      "count": 26
+     },
+     {
+      "color": "G",
+      "count": 25,
+      "mystery": "depth"
+     },
+     {
+      "color": "G",
+      "count": 25
+     }
+    ],
+    "tray": [
+     [
+      19,
+      22,
+      4,
+      20,
+      16,
+      14,
+      8,
+      21
+     ],
+     [
+      10,
+      0,
+      1,
+      5,
+      24,
+      17,
+      6,
+      13
+     ],
+     [
+      3,
+      7,
+      23,
+      15,
+      11,
+      12,
+      18,
+      2,
+      9
+     ]
+    ],
+    "recipe": "hidden"
+   },
+   "N": 772,
+   "W": 772,
+   "colours": 9,
+   "P": 25,
+   "columns": 3,
+   "linked": 0,
+   "hidden": 3,
+   "random": {
+    "runs": 100,
+    "wins": 90,
+    "share": 0.9,
+    "wilson95": [
+     0.826,
+     0.945
+    ],
+    "cls": "Normal",
+    "borderline": false,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 19
+     },
+     {
+      "type": "tap",
+      "pod": 22
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 20
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 0
+     },
+     {
+      "type": "tap",
+      "pod": 21
+     },
+     {
+      "type": "tap",
+      "pod": 1
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 24
+     },
+     {
+      "type": "tap",
+      "pod": 17
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 23
+     },
+     {
+      "type": "tap",
+      "pod": 15
+     },
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 12
+     },
+     {
+      "type": "tap",
+      "pod": 18
+     },
+     {
+      "type": "tap",
+      "pod": 2
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     }
+    ],
+    "forks": 2,
+    "singleSafe": 2,
+    "unknown": 0,
+    "fast": {
+     "status": "won",
+     "seconds": 119.3
+    }
+   },
+   "fairness": {
+    "checked": 5,
+    "unfair": 0,
+    "unknown": 0,
+    "fair": true,
+    "note": "перестановки материала и числа между скрытыми подами с тем же балансом"
+   },
+   "strategies": {},
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 2.09,
+      "minFree": 0,
+      "fullShare": 0.43,
+      "maxWaiting": 4
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 1.58,
+      "minFree": 0,
+      "fullShare": 0,
+      "maxWaiting": 3
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 2.53,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 3.5,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 4.4,
+      "minFree": 4,
+      "fullShare": 0,
+      "maxWaiting": 0
+     }
+    ],
+    "launchesAfter80": 4,
+    "lastLaunchAtW": 94,
+    "seconds": 390.4
+   },
+   "dosePos": 0.5,
+   "gen": "2026-12-27",
+   "breather": true,
+   "checks": {
+    "breather": true,
+    "forced": 0.1,
+    "opening": null,
+    "hold": null,
+    "greedyLoses": null,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 0.96,
+     "tight": 0.86
+    },
+    "traps": {
+     "links": 0,
+     "traps": 0,
+     "top": 0
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)"
+  }
+ ],
  "rejected": [],
  "searched": [
   {
@@ -16,6 +423,20 @@
    "tried": 1,
    "found": 1,
    "reasons": {}
+  },
+  {
+   "combo": "Normal|well+hidden||tune|after-hard|2026-12-27",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.46,
+    "attempts": 1,
+    "quick": 3,
+    "evaluated": 1,
+    "seconds": 10
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
@@ -25,9 +446,16 @@
    "offset": 2.01,
    "quick": 0.825,
    "at": "2026-12-27"
+  },
+  "Normal|well+hidden|after-hard": {
+   "t": 0.46,
+   "cols": 3,
+   "offset": 2.67,
+   "quick": 0.8,
+   "at": "2026-12-27"
   }
  },
  "placed": [
-  "P1223-Nhidden-g1227-br-0"
+  "P1223-Nwell+hidden-g1227-0"
  ]
 }

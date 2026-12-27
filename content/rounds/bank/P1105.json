@@ -7500,6 +7500,20 @@
     "расстановка: спокойная игра: Normal выигрывается в 40 % (не меньше 50 %, §5)": 1,
     "расстановка: спокойная игра: Normal выигрывается в 44 % (не меньше 50 %, §5)": 1
    }
+  },
+  {
+   "combo": "Normal|hidden||tune|breather|2026-12-27",
+   "tune": {
+    "slot": "breather",
+    "t": 0.12,
+    "attempts": 1,
+    "quick": 2,
+    "evaluated": 1,
+    "seconds": 2
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
@@ -7515,6 +7529,16 @@
    "offset": 0.53,
    "quick": 0.575,
    "at": "2026-12-27"
+  },
+  "Normal|hidden|breather": {
+   "t": 0.12,
+   "cols": 3,
+   "offset": 0.1,
+   "quick": 0.875,
+   "at": "2026-12-27"
   }
- }
+ },
+ "placed": [
+  "P1105-Nhidden-g1227-br-0"
+ ]
 }

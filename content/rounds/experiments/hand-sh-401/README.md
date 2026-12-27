@@ -13,7 +13,8 @@ exits differed by at most 7 points instead of 10, or only one won). Then the own
 | L425 | links+well+hidden | P1127 | 25 % | links+well+cells gave no Hard level; P0853 has room for a well only on the quokka's cheek, so it went to L423 (links+hidden, 51 %) |
 | L434 | latch+well+hidden | P1084 | 55 % | first try |
 | L440 | links+well+shutters | P0836 | 10 % | `build P0836 --classes "Super Hard" --accents on --seed 6`, 56 s |
-| L406, L431, L446 | well, well+hidden, well | open | | the pictures that carried a channel (P0062, P0059, P1166) win at about 100 % with a well, and so do eleven more small ones; a picture with three or more colours hidden at the start is needed |
+| L406, L431, L446 | well, well+hidden, well | P0984, P1223, P1170 | 92, 81, 90 % | the pictures that carried a channel (P0062, P0059, P1166) win at about 100 % with a well, and so do eleven more small ones; a picture with three or more colours hidden at the start is needed, so the owner let three more theme families come a third time («Лучше повторить темы») |
+| L429, L443 | hidden, bud+repair | P1105, P1207 | 83, 63 % | moved for those three: L429's boletus P1223 went to L431, and the troll P1207 replaced the artichoke P1150 on L443 (a third vegetable otherwise too near) |
 
 Never build one picture in two processes at once: each writes the whole bank file, and the later one drops the other's level.
 
@@ -28,11 +29,10 @@ seven hidden colours (P1216–P1223, approved on 2026-12-27).
 |---|---|---|---|---|
 | L401, L411, L426 | links+hidden, links+cells, repair | P1217, P1220, P1218 | 75, 94, 91 % | new pictures; no fitting one before |
 | L413, L414 | links+hidden, latch+links+cells | P1219, P1216 | 59, 56 % | the same |
-| L409, L419, L429 | links, cells, hidden | P1222, P1221, P1223 | 82, 79, 90 % | breathers that won at 100 % on small pictures |
+| L409, L419 | links, cells | P1222, P1221 | 82, 79 % | breathers that won at 100 % on small pictures |
 | L450 | links+shutters+latch | P0967 | 12.5 % | seed 2: pods without work 1.40 instead of 1.07 (seed 1, 9 %); the family «Одежда» comes a third time |
 | L417, L433 | as planned | the same pictures | 57, 60 % | the median of 20 levels had been up to 61.5 %, now every window is within 50–60 % |
 
 **L421, L439 and L441 win at 100 % and stay so on the owner's word of 2026-12-27 («оставь легкими»)** (links, a bud, links on the small pictures P1085, P0007 and P1113; 75–90 % is wanted, and no
-level from 101 to 400 is that easy). Every free picture with more hidden colours belongs to a theme family that is already there twice, and
-the five exceptions the owner gave («3-5 картинок») are used: Фольклор, Рисование, Фрукты, Наземный транспорт, Одежда. Links that hold
+level from 101 to 400 is that easy). Free pictures with more hidden colours are left only in theme families that are already there twice or three times. Links that hold
 places reach 78–83 % on P1085 and P1113, but a picture of up to 550 cells takes one plain pair at the most (17 §5 «Передышка»).

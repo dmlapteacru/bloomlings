@@ -61,8 +61,8 @@ export const REPEAT_GAP=10,REPEAT_PER_WAVE=2;
 // the owner's exceptions to «at most twice in a wave»: in that wave up to `max` theme families may come a third time, still never
 // within 10 levels of another appearance, motifs unchanged. The audit still names each one (excused in export.mjs
 // SEQUENCE_EXCEPTIONS); never add one without the owner's word
-export const FAMILY_THIRD=[{wave:[401,450],max:5,reason:'the 87 free pictures fill 47 of the 50 positions with two a family',decidedBy:'owner',decidedAt:'2026-12-27',
- word:'можешь сделать исключение для 3-5 картинок'}];
+export const FAMILY_THIRD=[{wave:[401,450],max:8,reason:'the 87 free pictures fill 47 of the 50 positions with two a family; with wells in place of the channel three more places need a picture with hidden colours',decidedBy:'owner',decidedAt:'2026-12-27',
+ word:'можешь сделать исключение для 3-5 картинок; then, asked for three more (eight in all) or three new pictures: Лучше повторить темы'}];
 function thirdAllowed(key,entries,range){const x=FAMILY_THIRD.find(x=>x.wave[0]===range[0]&&x.wave[1]===range[1]);if(!x)return false;
  const c={};for(const e of entries)if(e.family&&e.level>=range[0]&&e.level<=range[1])c[e.family]=(c[e.family]||0)+1;
  return c[key]===REPEAT_PER_WAVE&&Object.values(c).filter(k=>k>REPEAT_PER_WAVE).length<x.max;}

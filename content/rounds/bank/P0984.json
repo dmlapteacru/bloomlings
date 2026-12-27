@@ -776,6 +776,22 @@
     "вне зоны позиции (проходит фильтры)": 1,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|well||tune|after-hard|2026-12-27",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.96,
+    "attempts": 14,
+    "quick": 23,
+    "evaluated": 14,
+    "seconds": 43
+   },
+   "tried": 14,
+   "found": 1,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 13
+   }
   }
  ],
  "tune": {
@@ -800,6 +816,16 @@
   },
   "Normal|bud+shutters|regular": {
    "offset": -0.55
+  },
+  "Normal|well|after-hard": {
+   "t": 0.96,
+   "cols": 4,
+   "offset": -0.17,
+   "quick": 0.825,
+   "at": "2026-12-27"
   }
- }
+ },
+ "placed": [
+  "P0984-Nwell-g1227-a-13"
+ ]
 }
