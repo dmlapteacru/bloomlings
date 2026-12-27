@@ -28,6 +28,7 @@ shades, nine shades with the outline and every two at least 28 apart, 26-55 patc
 - `scenes/<code>.py`: one script a scene. `python3 check.py P9231` draws it beside the old one (`was.json`) into `work/` (not kept) and says what is wrong;
   `python3 try.py P9231` builds a trial level outside the repository; `python3 sheet.py out.png P9231 ...` a sheet.
 - `small.py`: the 99 small event pictures folded to nine shades and pushed apart (`small-<event>.json`); browns stay brown, no colour fades or glares.
-- Into the events: `python3 check.py <all codes>`, `python3 apply.py --repo [event]`, `node build.mjs [event]`, then `tools/rounds/events.mjs series` and `export`,
+- Into the events: `python3 check.py <all codes>`, `python3 apply.py --repo [event]`, `node build.mjs [event]`, `node finish.mjs [event]` (pictures still without a level) and
+  `node finish.mjs --hards [event]` (a Hard for every fifth position), then `tools/rounds/events.mjs series` and `export`,
   the event's `published/` (`content/events/README.md`) and for the summer `tools/summer-bingo/cards.py`.
 - A picture with little in it comes out too easy: things in front of one another, inner parts, and fewer colours at the edge make it a level.

@@ -1135,6 +1135,42 @@
    "tried": 1,
    "found": 1,
    "reasons": {}
+  },
+  {
+   "combo": "Hard|latch+hidden||tune|2026-12-24",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.41,
+    "attempts": 5,
+    "quick": 14,
+    "evaluated": 5,
+    "seconds": 93
+   },
+   "tried": 5,
+   "found": 0,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает (§5)": 4,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1
+   }
+  },
+  {
+   "combo": "Hard|links+cells||tune|2026-12-24",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.57,
+    "attempts": 5,
+    "quick": 18,
+    "evaluated": 5,
+    "seconds": 61
+   },
+   "tried": 5,
+   "found": 0,
+   "reasons": {
+    "evaluate: дозы не подходят фактическому классу: связанных 10 вне 4–8 для Normal": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
+    "evaluate: дебют + цвета: больше 35 % после трёх запусков (§5)": 1,
+    "evaluate: жадная стратегия выигрывает (§5)": 2
+   }
   }
  ],
  "tune": {
@@ -1167,6 +1203,20 @@
    "offset": 0.02,
    "quick": 0.875,
    "at": "2026-12-22"
+  },
+  "Hard|latch+hidden|Hard": {
+   "t": 0.41,
+   "cols": 4,
+   "offset": -0.91,
+   "quick": 0.225,
+   "at": "2026-12-27"
+  },
+  "Hard|links+cells|Hard": {
+   "t": 0.57,
+   "cols": 4,
+   "offset": -0.54,
+   "quick": 0.2,
+   "at": "2026-12-27"
   }
  }
 }

@@ -110,10 +110,11 @@ embeds them, frames 320–355 show each scene on the album's page at 0 / 4 … 4
 ## The series
 
 - A Hard on every 5th position, Normal otherwise; the first level and each one after a Hard a gentler Normal (75 %+
-  in the random test); no Super Hard.
+  in the random test); no Super Hard. Since 2026-12-26 a Hard near a border may stand there too (nine shades give a clear Hard more seldom), the heaviest
+  ones not early. `event.json`'s `noHard` names pictures that stay Normal (Summer Bingo's cards hold four Hards at the most).
 - The first level has no mechanic; no lead mechanic three times in a row; a mechanic on about two Normals of three.
 - Each picture once, as close to the owner's order as the classes allow. A candidate whose board shows two colours
-  closer than ΔE2000 20 (an accent the builder painted included; 19.5 counts, the hex rounding) is not taken.
+  closer than ΔE2000 24 (23.5 counts, the hex rounding), more than nine shades or an accent the builder painted is not taken.
 - A picture too easy for a regular Normal (the 2–4 colour Valentine pictures: over the zone even in the reverse order)
   is built as a breather (`--slot breather`, 17 §5 «Передышка»: none or one easy mechanic, 75 %+) and placed in the
   gentle positions.
@@ -123,7 +124,11 @@ embeds them, frames 320–355 show each scene on the album's page at 0 / 4 … 4
 ## Rebuild
 
 ```sh
-# candidates (per picture: Normal 'none' + two recipes, Hard two recipes on pictures of 4+ colours)
+# candidates for every picture whose bank is empty, then the ones still missing, then more Hards (content/rounds/readable-2026-12-26, no accents)
+node content/rounds/readable-2026-12-26/build.mjs --jobs 3 <event>
+node content/rounds/readable-2026-12-26/finish.mjs --jobs 4 <event>
+node content/rounds/readable-2026-12-26/finish.mjs --jobs 4 --hards <event>
+# or by hand, always with --accents off (per picture: Normal 'none' + two recipes, Hard two recipes on pictures of 4+ colours)
 ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Normal \
   --recipes none,hidden,links --candidates 8 --no-intro
 ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Hard \
@@ -133,7 +138,7 @@ ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P##
 ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Normal \
   --recipes <one recipe> --candidates 3 --no-intro     # a large scene (several minutes a candidate)
 node tools/rounds/events.mjs series <event>     # pick the series from the bank
-node tools/rounds/events.mjs export <event>     # the game's formats in game/
+node tools/rounds/events.mjs export <event> --jobs 4   # the game's formats in game/
 dotnet run --project core/src/Bloomlings.Pipeline -- rounds validate --rounds content/events/<event>/game
 ```
 

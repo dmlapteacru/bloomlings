@@ -4,6 +4,8 @@
  "titleKey": "event.summer_fest",
  "season": "Summer festival",
  "source": "the owner's picture sheets of 2026-12-10 (content/experiments/summer-fest, summer-fest-2), shades separated to ΔE2000 16",
+ "noHard": ["P9140"],
+ "noHardWhy": "Summer Bingo lays the pictures on four cards of 4x4 (tools/summer-bingo/cards.py) with one Hard a row and a column at the most, so four a card: Treats has four without it",
  "pictures": [
   "P9001",
   "P9002",

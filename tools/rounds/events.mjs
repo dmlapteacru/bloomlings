@@ -3,7 +3,7 @@
 //
 // node tools/rounds/events.mjs series <event> [--hard-every 5]   pick one banked candidate per position, write
 //      content/events/<event>/rounds/levels/L####.json (1..N), series.json and report.md
-// node tools/rounds/events.mjs export <event>                     write content/events/<event>/game/: levels, pictures,
+// node tools/rounds/events.mjs export <event> [--jobs 4]          write content/events/<event>/game/: levels, pictures,
 //      proofs, conformance (round-level.v1, round-picture.v1, round-proof.v1, round-conformance.v1), palette.json, export.json
 //
 // An event lives in content/events/<event>/: event.json (title, the pictures in the owner's order, the palettes they are
@@ -15,7 +15,7 @@
 // each picture once, as close to the owner's order as the classes allow. Every colour on a level's board (the picture's
 // own shades and any accent the builder painted) stays at least ΔE2000 20 from every other.
 // The sizes climb in waves without jumps (sizeWaves, the owner, 2026-12-22).
-import fs from 'node:fs';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';
+import fs from 'node:fs';import path from 'node:path';import {spawn} from 'node:child_process';import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,'../..');
 const [cmd,event]=process.argv.slice(2);
@@ -36,6 +36,8 @@ export const ALLOWED=new Set(['hidden','links','cells','latch']);
 // before the eyes"): the pictures' own colours are 27 apart where that is possible (content/rounds/readable-2026-12-26), at most nine shades with
 // the outline, and no accents: the builder's dots are crumbs again and a tenth shade
 export const MIN_DE=24,DE_SLACK=0.5,MAX_SHADES=9;
+// a Hard on a scene this large takes too long to lose again and again (the large scenes are Normal levels)
+const HARD_MAX=1900;
 const cfg=readJSON(path.join(EV,'event.json'));if(!cfg){console.error(`no ${rel(path.join(EV,'event.json'))}`);process.exit(2);}
 const R=path.join(EV,'rounds'),PIC=path.join(R,'pictures'),BANK=path.join(R,'bank'),LEV=path.join(R,'levels'),GAME=path.join(EV,'game');
 
@@ -55,9 +57,14 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
  for(const id of order){const b=readJSON(path.join(BANK,id+'.json'));
   // a candidate near a class border (its Wilson interval crosses it) only when the picture has no other: the event takes
   // a Normal at 50–55 % as a slightly heavier Normal rather than leave the owner's picture out
-  const okBut=c=>!['Normal','Hard'].includes(c.random.cls)?'класс '+c.random.cls:c.random.cls!==c.cls?'измеренный класс не тот':types(c).some(t=>!ALLOWED.has(t))?'механика не для ивента':closest(c).de<MIN_DE-DE_SLACK?`цвета ${closest(c).pair} ближе ΔE2000 ${MIN_DE}`:(c.level.recolor||[]).length?'акценты (крошки)':new Set(c.level.rowsBottomFirst.join('').replace(/[^A-Z]/g,'')).size>MAX_SHADES?`оттенков больше ${MAX_SHADES}`:null;
+  const okBut=c=>!['Normal','Hard'].includes(c.random.cls)?'класс '+c.random.cls:c.random.cls!==c.cls?'измеренный класс не тот':types(c).some(t=>!ALLOWED.has(t))?'механика не для ивента':c.random.cls==='Hard'&&c.N>HARD_MAX?'Hard на большой сцене':closest(c).de<MIN_DE-DE_SLACK?`цвета ${closest(c).pair} ближе ΔE2000 ${MIN_DE}`:(c.level.recolor||[]).length?'акценты (крошки)':new Set(c.level.rowsBottomFirst.join('').replace(/[^A-Z]/g,'')).size>MAX_SHADES?`оттенков больше ${MAX_SHADES}`:null;
   const all=b?b.candidates:[],firm=all.filter(c=>!okBut(c)&&!c.random.borderline);
-  bank[id]=firm.length?firm:all.filter(c=>!okBut(c)&&c.random.borderline&&(c.random.cls!=='Normal'||c.random.share>=0.5));
+  // since 2026-12-26 a Hard near a border may also stand at a Hard position (its cost: 4 against 30 for a Normal there): with at most nine
+  // shades a picture gives a clear Hard more seldom
+  const near=all.filter(c=>!okBut(c)&&c.random.borderline);
+  // event.json "noHard": pictures that stay Normal in this event (its page may hold only so many Hards in one place)
+  if((cfg.noHard||[]).includes(id)){bank[id]=(firm.some(c=>c.random.cls!=='Hard')?firm:near).filter(c=>c.random.cls==='Normal'&&(!c.random.borderline||c.random.share>=0.5));continue;}
+  bank[id]=firm.length?[...firm,...near.filter(c=>c.random.cls==='Hard')]:near.filter(c=>c.random.cls!=='Normal'||c.random.share>=0.5);
   for(const c of all){const why=okBut(c)||(c.random.borderline&&!bank[id].includes(c)?'на границе класса':null);if(why)refused[why]=(refused[why]||0)+1;}}
  const left=order.filter(id=>bank[id].length),N=left.length,hardIds=new Set(left.filter(id=>bank[id].some(c=>c.random.cls==='Hard')));
  const cellsOf=id=>{const r=readJSON(path.join(PIC,id+'.json')).rows;return r.join('').replace(/[^A-Za-z]/g,'').length;},size=new Map(left.map(id=>[id,cellsOf(id)]));
@@ -74,7 +81,8 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
  const rnd=(()=>{let q=20261222;return()=>{q=(q+0x6D2B79F5)|0;let t=Math.imul(q^(q>>>15),1|q);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};})();
  // what a candidate costs at a position: its class (a missing Hard may be a Normal), its zone, the first level without a mechanic
  const own=(n,c)=>{const cls=classAt(n),m=c.random.cls,s=c.random.share,z=size.get(c.picture);let k=0;if(m!==cls)k+=cls==='Hard'?30:80;const gentle=n===1||(n>1&&classAt(n-1)==='Hard');
-  if(m==='Normal')k+=gentle?(s<0.75?(0.75-s)*14:s>0.95?(s-0.95)*20:0):(s<0.5?(0.5-s)*40:s>0.8?(s-0.8)*20:0);if(!c.inZone)k+=.6;if(n===1&&types(c).length)k+=20;if(m==='Hard'&&!types(c).length)k+=6;
+  if(m==='Normal')k+=gentle?(s<0.75?(0.75-s)*14:s>0.95?(s-0.95)*20:0):(s<0.5?(0.5-s)*40:s>0.8?(s-0.8)*20:0);if(!c.inZone)k+=.6;if(n===1&&types(c).length)k+=20;if(m==='Hard'&&!types(c).length)k+=6;if(m==='Hard'&&c.random.borderline)k+=4;if(m==='Hard'&&s<.26)k+=10*(1-n/N); // the heaviest Hards not early
+  
   k+=9*Math.abs(Math.log(z/want[n-1]));const d=dueAt.get(c.picture);if(d)k+=.55*Math.max(0,Math.abs(n-d)-2);return k;};
  // a step to the next level: up to 1.45 times either way is free, past it it costs more and more
  const step=(a,b)=>{const r=Math.abs(Math.log(size.get(b.picture)/size.get(a.picture)))-Math.log(1.45);return r>0?14*r+60*r*r:0;};
@@ -120,9 +128,13 @@ async function exportGame(){const {levelV1,pictureV1,POLICY,FIXTURE_POLICY,fixtu
  const {fingerprints,solutionFixture,randomFixture}=await import('./conformance.mjs');const {validate}=await import('./schema.mjs');
  const engine=fingerprints(),errors=[],files=fs.existsSync(LEV)?fs.readdirSync(LEV).filter(f=>/^L\d{4}\.json$/.test(f)).sort():[];
  if(!files.length){console.error('no series: run events.mjs series first');process.exit(1);}
- for(const d of ['levels','pictures','proofs','conformance'])fs.rmSync(path.join(GAME,d),{recursive:true,force:true});
+ // --jobs n: the levels are replayed by n processes (--part i/n, its own errors and numbers in game/.part-i.json), the first one put together here
+ const jobs=+arg('--jobs',1),part=arg('--part',null),[pi,pn]=(part||'0/1').split('/').map(Number),partFile=i=>path.join(GAME,`.part-${i}.json`);
+ if(!part)for(const d of ['levels','pictures','proofs','conformance'])fs.rmSync(path.join(GAME,d),{recursive:true,force:true});
  const pal={};let games=0;
- for(const f of files){const L=readJSON(path.join(LEV,f)),n=L.level,pic=readJSON(path.join(PIC,L.picture+'.json')),t0=Date.now();
+ if(jobs>1&&!part){const codes=await Promise.all(Array.from({length:jobs},(_,i)=>new Promise(d=>spawn(process.execPath,[fileURLToPath(import.meta.url),'export',event,'--part',`${i}/${jobs}`],{stdio:'inherit'}).on('close',d))));
+  for(let i=0;i<jobs;i++){const p=readJSON(partFile(i));if(!p||codes[i]!==0&&!p.errors.length){errors.push(`part ${i}/${jobs} did not finish`);continue;}errors.push(...p.errors);games+=p.games;Object.assign(pal,p.pal);fs.rmSync(partFile(i));}}
+ else for(const f of files.filter((_,i)=>i%pn===pi)){const L=readJSON(path.join(LEV,f)),n=L.level,pic=readJSON(path.join(PIC,L.picture+'.json')),t0=Date.now();
   if(n!==files.indexOf(f)+1)errors.push(`${f}: numbers must run 1..N`);
   if(pic.status!=='approved')errors.push(`${f}: picture ${pic.id} is not approved`);
   const made=boardOf(pic,L.definition.overlay,L.definition.recolor);if(made.rowsBottomFirst.join('\n')!==L.definition.rowsBottomFirst.join('\n'))errors.push(`${f}: board does not match its picture`);
@@ -146,7 +158,8 @@ async function exportGame(){const {levelV1,pictureV1,POLICY,FIXTURE_POLICY,fixtu
   fs.mkdirSync(path.join(GAME,'conformance'),{recursive:true});fs.writeFileSync(path.join(GAME,'conformance',f),pretty(fixture)+'\n');
   if(palettes[pic.id])pal[pic.id]=palettes[pic.id];
   console.log(`${f} ${L.cls.padEnd(6)} ${pic.id} ${L.recipe}: ${sol.commands.length} commands, ${sol.endUs/1e6} s; random ${rnd.wins}/${rt.runs}; ${((Date.now()-t0)/1000).toFixed(1)} s`);}
- writeJSON(path.join(GAME,'palette.json'),pal);
+ if(part){writeJSON(partFile(pi),{games,errors,pal});process.exit(errors.length?1:0);}
+ writeJSON(path.join(GAME,'palette.json'),Object.fromEntries(Object.entries(pal).sort(([a],[b])=>a<b?-1:1)));
  writeJSON(path.join(GAME,'export.json'),{format:'round-export.v1',event,title:cfg.title,levels:files.length,engine,randomGames:games,exportedAt:new Date().toISOString(),errors});
  if(errors.length){console.error(`errors (${errors.length}):`);for(const e of errors)console.error('- '+e);process.exit(1);}
  console.log(`→ ${rel(GAME)}: ${files.length} levels, pictures, proofs, fixtures (${games} random games)`);}

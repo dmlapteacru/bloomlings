@@ -2758,6 +2758,441 @@
    "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
    "seed": 1,
    "attempt": 0
+  },
+  {
+   "id": "P9201-Hlinks+cells-g1224-4",
+   "picture": "P9201",
+   "requested": "Hard",
+   "cls": "Hard",
+   "intro": false,
+   "recipe": "links+cells",
+   "gen": "2026-12-24",
+   "level": {
+    "id": 1,
+    "title": "Красное сердце",
+    "subject": "P9201",
+    "w": 30,
+    "h": 30,
+    "rowsBottomFirst": [
+     "###############.##############",
+     "#............................#",
+     "#.KKKKKKKKKKKKJJKKKKKKKKKKKK.#",
+     "#.KKKKKKKKKKKJJJJKKKKKKKKKKK.#",
+     "#.KKKKKKKKKKJJFFJJKKKKKKKKKK.#",
+     "#.KKKKKKKKKJJRRFFJJKKKKKKKKK.#",
+     "#.KKKKKKKKJJRRRRFFJJKKKKKKKK.#",
+     "#.KKKKKKKJJRRRRRRFFJJKKKKKKK.#",
+     "#.KKKKKKJJRRRRRRRRFFJJKKKKKK.#",
+     "#.KKKKKJJRRRRRRRRRRFFJJKKKKK.#",
+     "#.KKKKJJRRRRRRPPRRRRFFJJKKKK.#",
+     "#.KKKKJRRRRRRPPPPRRRRFFJKKKK.#",
+     "#.KKKJJRRRRRPPPPPPRRRRFJJKKK.#",
+     "#.KKKJRRRRRPPPPPPPPRRRFFJKKK.#",
+     "#.KKJJRRRRPPPPPPPPPPRRRFJJKK.#",
+     "#.KKJRWRRPPPPPPPPPPPPRRFFJKK.#",
+     "#.KJJRWRRPPPPPPPPPPPPRRRFJJK.#",
+     "#.KJRRRRRPPPPPRRPPPPPRRRFFJK.#",
+     "#.KJRRWRRRPPPRRRRPPPRRRRRFJK.#",
+     "#.KJRRWRRRRRRRRRRRRRRRRRRFJK.#",
+     "#.KJRRWRRRRRRRRRRRRRRRRRRFJK.#",
+     "#.KJRRWRRRRRRRRRRRRRRRRRFFJK.#",
+     "#.KJJRRWRRRRRRJJRRRRRRRRFJJK.#",
+     "#.KKJRRWWWWRRJKKJRRRRRRRFJKK.#",
+     "#.KKJJRRRRRRJKKKKJRRRRRRJJKK.#",
+     "#.KKKKJJJJJJKKKKKKJJJJJJKKKK.#",
+     "#.KKKKKKKKKKKKKKKKKKKKKKKKKK.#",
+     "#.KKKKKKKKKKKKKKKKKKKKKKKKKK.#",
+     "#............................#",
+     "##############################"
+    ],
+    "entries": [
+     15
+    ],
+    "capacity": 5,
+    "pods": [
+     {
+      "color": "K",
+      "count": 54,
+      "group": "A"
+     },
+     {
+      "color": "K",
+      "count": 53
+     },
+     {
+      "color": "K",
+      "count": 53,
+      "group": "B"
+     },
+     {
+      "color": "K",
+      "count": 53
+     },
+     {
+      "color": "K",
+      "count": 53
+     },
+     {
+      "color": "J",
+      "count": 30
+     },
+     {
+      "color": "J",
+      "count": 30
+     },
+     {
+      "color": "J",
+      "count": 30
+     },
+     {
+      "color": "R",
+      "count": 52
+     },
+     {
+      "color": "R",
+      "count": 52
+     },
+     {
+      "color": "R",
+      "count": 52
+     },
+     {
+      "color": "R",
+      "count": 51
+     },
+     {
+      "color": "W",
+      "count": 11
+     },
+     {
+      "color": "F",
+      "count": 16
+     },
+     {
+      "color": "F",
+      "count": 16
+     },
+     {
+      "color": "P",
+      "count": 24,
+      "group": "B"
+     },
+     {
+      "color": "P",
+      "count": 23
+     },
+     {
+      "color": "P",
+      "count": 23,
+      "group": "A"
+     }
+    ],
+    "tray": [
+     [
+      17,
+      10,
+      12,
+      8,
+      6,
+      15
+     ],
+     [
+      16,
+      11,
+      7,
+      13,
+      5,
+      1
+     ],
+     [
+      0,
+      14,
+      9,
+      4,
+      3,
+      2
+     ]
+    ],
+    "recipe": "links+cells",
+    "hiddenCells": [
+     320,
+     321,
+     322,
+     350,
+     351,
+     352,
+     380,
+     381,
+     382,
+     410,
+     411,
+     412,
+     429,
+     430,
+     440,
+     441,
+     442,
+     459,
+     460,
+     461,
+     462,
+     463,
+     471,
+     472,
+     489,
+     490,
+     491,
+     492,
+     493,
+     519,
+     520,
+     521,
+     522,
+     523
+    ]
+   },
+   "N": 676,
+   "W": 676,
+   "colours": 6,
+   "P": 18,
+   "columns": 3,
+   "linked": 4,
+   "hidden": 0,
+   "cells": 34,
+   "slot": "Hard",
+   "inZone": true,
+   "random": {
+    "runs": 400,
+    "wins": 87,
+    "share": 0.218,
+    "wilson95": [
+     0.18,
+     0.261
+    ],
+    "cls": "Hard",
+    "borderline": true,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 0
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 12
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 1
+     },
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 2
+     }
+    ],
+    "forks": 3,
+    "singleSafe": 3,
+    "unknown": 0,
+    "fast": {
+     "status": "won",
+     "seconds": 85.1
+    }
+   },
+   "fairness": {
+    "checked": 12,
+    "unfair": 0,
+    "unknown": 0,
+    "fair": true,
+    "note": "перестановки материалов двух скрытых клеток разного цвета"
+   },
+   "strategies": {
+    "left-to-right|left": true,
+    "left-to-right|right": true,
+    "right-to-left|left": false,
+    "right-to-left|right": false,
+    "top-down|left": true,
+    "top-down|right": true,
+    "bottom-up|left": false,
+    "bottom-up|right": false,
+    "diagonal|left": false,
+    "diagonal|right": false,
+    "small-first|left": true,
+    "small-first|right": true,
+    "most-now|left": false,
+    "most-now|right": false,
+    "fast-release|left": false,
+    "fast-release|right": false
+   },
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 1.62,
+      "minFree": 0,
+      "fullShare": 0.37,
+      "maxWaiting": 3
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 3.67,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 3.99,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 3.7,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 4,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 0
+     }
+    ],
+    "launchesAfter80": 2,
+    "lastLaunchAtW": 89,
+    "seconds": 274.2
+   },
+   "dosePos": 0,
+   "blend": 1,
+   "tune": {
+    "steps": [
+     {
+      "t": 0.3,
+      "q": 1
+     },
+     {
+      "t": 0.65,
+      "q": 1
+     },
+     {
+      "t": 1,
+      "q": 0.225
+     }
+    ],
+    "links": {
+     "pairs": 2,
+     "traps": 2,
+     "forced": 0.13,
+     "greedy": 0.07988165680473373
+    },
+    "seconds": 39
+   },
+   "checks": {
+    "forced": 0.13,
+    "opening": {
+     "first": {
+      "openings": 2,
+      "wins": 0
+     },
+     "three": {
+      "openings": 14,
+      "wins": 4,
+      "share": 0.29
+     },
+     "ok": true,
+     "strategies": [
+      "most-now"
+     ]
+    },
+    "hold": true,
+    "greedyLoses": true,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 2.07,
+     "tight": 0.9
+    },
+    "calm": {
+     "runs": 400,
+     "wins": 82,
+     "share": 0.205,
+     "wilson95": [
+      0.168,
+      0.247
+     ],
+     "borderline": false,
+     "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+     "seedBase": 3
+    },
+    "traps": {
+     "links": 2,
+     "traps": 2,
+     "top": 1
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+   "seed": 1,
+   "attempt": 4
   }
  ],
  "rejected": [],
@@ -2875,6 +3310,25 @@
    "tried": 1,
    "found": 1,
    "reasons": {}
+  },
+  {
+   "combo": "Hard|links+cells||tune|2026-12-24",
+   "tune": {
+    "slot": "Hard",
+    "t": 1,
+    "attempts": 5,
+    "quick": 17,
+    "evaluated": 5,
+    "seconds": 39
+   },
+   "tried": 5,
+   "found": 1,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает (§5)": 2,
+    "связки: доза снижена до минимума (вынужденные решения)": 2,
+    "evaluate: спокойная игра: Hard выигрывается в 63 % (не больше 50 %, §5)": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 53 % (не больше 25 %, §5)": 1
+   }
   }
  ],
  "tune": {
@@ -2922,6 +3376,13 @@
    "offset": -2.85,
    "quick": 0.9,
    "at": "2026-12-22"
+  },
+  "Hard|links+cells|Hard": {
+   "t": 1,
+   "cols": 3,
+   "offset": -2.08,
+   "quick": 0.225,
+   "at": "2026-12-27"
   }
  }
 }

@@ -2716,6 +2716,24 @@
    "tried": 1,
    "found": 1,
    "reasons": {}
+  },
+  {
+   "combo": "Hard|links+hidden||tune|2026-12-24",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.4,
+    "attempts": 3,
+    "quick": 10,
+    "evaluated": 2,
+    "seconds": 59
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает (§5)": 1,
+    "быстрая оценка вне зоны после поправок": 1,
+    "evaluate: дозы не подходят фактическому классу: связанных 8 вне 12–18 для Super Hard": 1
+   }
   }
  ],
  "tune": {
@@ -2745,6 +2763,13 @@
    "cols": 4,
    "offset": 0.65,
    "quick": 0.9,
+   "at": "2026-12-27"
+  },
+  "Hard|links+hidden|Hard": {
+   "t": 0.4,
+   "cols": 4,
+   "offset": -2.82,
+   "quick": 0.25,
    "at": "2026-12-27"
   }
  }

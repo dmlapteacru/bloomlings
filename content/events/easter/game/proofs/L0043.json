@@ -6,249 +6,281 @@
   "commands": [
    {
     "type": "tap",
-    "pod": 0,
+    "pod": 22,
     "atUs": 0
    },
    {
     "type": "tap",
-    "pod": 13,
-    "atUs": 29850000
-   },
-   {
-    "type": "tap",
-    "pod": 36,
-    "atUs": 60725000
-   },
-   {
-    "type": "tap",
-    "pod": 8,
-    "atUs": 76950000
-   },
-   {
-    "type": "tap",
-    "pod": 2,
-    "atUs": 114525000
-   },
-   {
-    "type": "tap",
-    "pod": 5,
-    "atUs": 148000000
+    "pod": 17,
+    "atUs": 15750000
    },
    {
     "type": "tap",
     "pod": 38,
-    "atUs": 174125000
+    "atUs": 15750000
    },
    {
     "type": "tap",
-    "pod": 29,
-    "atUs": 199850000
-   },
-   {
-    "type": "tap",
-    "pod": 22,
-    "atUs": 222425000
-   },
-   {
-    "type": "tap",
-    "pod": 25,
-    "atUs": 251175000
-   },
-   {
-    "type": "tap",
-    "pod": 1,
-    "atUs": 312350000
-   },
-   {
-    "type": "tap",
-    "pod": 19,
-    "atUs": 364400000
+    "pod": 13,
+    "atUs": 40500000
    },
    {
     "type": "tap",
     "pod": 31,
-    "atUs": 378875000
-   },
-   {
-    "type": "tap",
-    "pod": 6,
-    "atUs": 405200000
-   },
-   {
-    "type": "tap",
-    "pod": 43,
-    "atUs": 431075000
-   },
-   {
-    "type": "tap",
-    "pod": 42,
-    "atUs": 446875000
-   },
-   {
-    "type": "tap",
-    "pod": 4,
-    "atUs": 473700000
-   },
-   {
-    "type": "tap",
-    "pod": 28,
-    "atUs": 473700000
-   },
-   {
-    "type": "tap",
-    "pod": 17,
-    "atUs": 495650000
-   },
-   {
-    "type": "tap",
-    "pod": 40,
-    "atUs": 531125000
-   },
-   {
-    "type": "tap",
-    "pod": 26,
-    "atUs": 554100000
-   },
-   {
-    "type": "tap",
-    "pod": 20,
-    "atUs": 624725000
-   },
-   {
-    "type": "tap",
-    "pod": 7,
-    "atUs": 661800000
-   },
-   {
-    "type": "tap",
-    "pod": 18,
-    "atUs": 682800000
-   },
-   {
-    "type": "tap",
-    "pod": 32,
-    "atUs": 721925000
-   },
-   {
-    "type": "tap",
-    "pod": 14,
-    "atUs": 744525000
-   },
-   {
-    "type": "tap",
-    "pod": 39,
-    "atUs": 764175000
-   },
-   {
-    "type": "tap",
-    "pod": 10,
-    "atUs": 780425000
-   },
-   {
-    "type": "tap",
-    "pod": 30,
-    "atUs": 820300000
-   },
-   {
-    "type": "tap",
-    "pod": 12,
-    "atUs": 865675000
-   },
-   {
-    "type": "tap",
-    "pod": 37,
-    "atUs": 890550000
-   },
-   {
-    "type": "tap",
-    "pod": 23,
-    "atUs": 911050000
-   },
-   {
-    "type": "tap",
-    "pod": 33,
-    "atUs": 969575000
-   },
-   {
-    "type": "tap",
-    "pod": 34,
-    "atUs": 996075000
-   },
-   {
-    "type": "tap",
-    "pod": 11,
-    "atUs": 1018075000
+    "atUs": 69950000
    },
    {
     "type": "tap",
     "pod": 3,
-    "atUs": 1043975000
+    "atUs": 87350000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 109625000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 122875000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 141675000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 174175000
    },
    {
     "type": "tap",
     "pod": 9,
-    "atUs": 1077300000
+    "atUs": 194750000
    },
    {
     "type": "tap",
-    "pod": 35,
-    "atUs": 1103000000
+    "pod": 41,
+    "atUs": 222300000
    },
    {
     "type": "tap",
-    "pod": 21,
-    "atUs": 1126575000
+    "pod": 26,
+    "atUs": 242425000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 261250000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 308450000
+   },
+   {
+    "type": "tap",
+    "pod": 34,
+    "atUs": 333400000
+   },
+   {
+    "type": "tap",
+    "pod": 32,
+    "atUs": 339550000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 390375000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 408325000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 433275000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 462750000
    },
    {
     "type": "tap",
     "pod": 15,
-    "atUs": 1145600000
+    "atUs": 482950000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 511500000
+   },
+   {
+    "type": "tap",
+    "pod": 35,
+    "atUs": 530825000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 550500000
+   },
+   {
+    "type": "tap",
+    "pod": 37,
+    "atUs": 626325000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 650200000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 701050000
+   },
+   {
+    "type": "tap",
+    "pod": 36,
+    "atUs": 744450000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 768500000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 804875000
+   },
+   {
+    "type": "tap",
+    "pod": 39,
+    "atUs": 829800000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 860650000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 901925000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 921175000
+   },
+   {
+    "type": "tap",
+    "pod": 33,
+    "atUs": 980625000
+   },
+   {
+    "type": "tap",
+    "pod": 40,
+    "atUs": 1019675000
+   },
+   {
+    "type": "tap",
+    "pod": 30,
+    "atUs": 1032600000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 1109175000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 1132800000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 1157450000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 1177750000
    }
   ],
   "outcome": "Won",
-  "endUs": 1162700000
+  "endUs": 1206950000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
-  "runs": 100,
-  "wins": 68,
-  "share": 0.68,
+  "runs": 400,
+  "wins": 239,
+  "share": 0.598,
   "wilson95": [
-   0.583,
-   0.763
+   0.549,
+   0.644
   ],
   "classOfShare": "Normal",
   "borderline": false
  },
  "checks": {
-  "forced": 0.31,
+  "forced": 0.09,
   "opening": null,
-  "hold": false,
+  "hold": true,
   "greedyLoses": false,
   "hiddenMatters": null,
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 0.78,
-   "tight": 0.97
+   "stuck": 1.24,
+   "tight": 0.91
   },
   "calm": {
-   "runs": 400,
-   "wins": 218,
-   "share": 0.545,
+   "runs": 200,
+   "wins": 162,
+   "share": 0.81,
    "wilson95": [
-    0.496,
-    0.593
+    0.75,
+    0.858
    ],
-   "borderline": true,
+   "borderline": false,
    "protocol": "§5 calm: uniform over legal actions, the board settled before each",
    "seedBase": 3
   },
   "traps": {
-   "links": 4,
+   "links": 0,
    "traps": 0,
    "top": 0
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 1,
+     "depth": 3,
+     "behind": 7,
+     "key": 920,
+     "atW": 0.37,
+     "command": 17,
+     "waitMs": 86250
+    }
+   ],
+   "maxBlocked": 1,
+   "limit": 2,
+   "lastOpenAtW": 0.37,
+   "waits": true,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
   }
  },
  "audit": {
@@ -259,8 +291,8 @@
   ]
  },
  "engine": {
-  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
-  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
   "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
  }

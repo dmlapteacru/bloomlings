@@ -20,7 +20,7 @@ everything of its own is in the files below, and it took no change of the shared
 
 | An event's own | Egg Trail's |
 |---|---|
-| the levels' series, published | `content/events/easter/` (skills for levels build it; `content/events/events.json` names it, with its `"page"`) |
+| the levels' series, published | `content/events/easter/` (skills for levels build it; `content/events/events.json` names it, with its `"page"`); its large scenes are drawn by `content/rounds/readable-2026-12-26/STYLE.md`: at most nine shades, few big things, at most five of 2000 cells and more an event |
 | the plan: launch id, what the stops hold, window, whether the grand stop waits for a tap | `TrailPlans.EggTrail` |
 | the map and the pictures | `tools/egg-trail/` → `Decor/eggtrail-*`, `EggTrailSheet.cs`, `EggTrailData.cs` |
 | where things are at a moment | kit `EggTrailLook.cs` |

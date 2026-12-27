@@ -3229,6 +3229,23 @@
    "tried": 1,
    "found": 1,
    "reasons": {}
+  },
+  {
+   "combo": "Hard|links+cells||tune|2026-12-24",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.21,
+    "attempts": 2,
+    "quick": 10,
+    "evaluated": 2,
+    "seconds": 55
+   },
+   "tried": 2,
+   "found": 0,
+   "reasons": {
+    "evaluate: дозы не подходят фактическому классу: связанных 10 вне 12–18 для Super Hard": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 38 % (не больше 25 %, §5)": 1
+   }
   }
  ],
  "tune": {
@@ -3258,6 +3275,13 @@
    "cols": 4,
    "offset": -2.01,
    "quick": 0.825,
+   "at": "2026-12-27"
+  },
+  "Hard|links+cells|Hard": {
+   "t": 0.21,
+   "cols": 5,
+   "offset": -2.66,
+   "quick": 0.25,
    "at": "2026-12-27"
   }
  }

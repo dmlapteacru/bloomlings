@@ -2223,6 +2223,42 @@
     "связки ловушками: очередь сама остаётся выше зоны": 1,
     "быстрая оценка вне зоны после поправок": 1
    }
+  },
+  {
+   "combo": "Hard|latch+hidden||tune|2026-12-24",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.97,
+    "attempts": 16,
+    "quick": 30,
+    "evaluated": 3,
+    "seconds": 13
+   },
+   "tried": 16,
+   "found": 0,
+   "reasons": {
+    "evaluate: спокойная игра: Hard выигрывается в 98 % (не больше 50 %, §5)": 1,
+    "быстрая оценка вне зоны после поправок": 13,
+    "evaluate: дозы не подходят фактическому классу: засовов 3 вне 1–1 для Normal": 1,
+    "evaluate: жадная стратегия выигрывает (§5)": 1
+   }
+  },
+  {
+   "combo": "Hard|links+hidden||tune|2026-12-24",
+   "tune": {
+    "slot": "Hard",
+    "t": null,
+    "attempts": 2,
+    "quick": 6,
+    "evaluated": 1,
+    "seconds": 57
+   },
+   "tried": 2,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1,
+    "evaluate: ниже 5 %": 1
+   }
   }
  ],
  "tune": {
@@ -2244,6 +2280,16 @@
    "offset": -0.97,
    "quick": 0.55,
    "at": "2026-12-27"
+  },
+  "Hard|latch+hidden|Hard": {
+   "t": 0.97,
+   "cols": 4,
+   "offset": -1.11,
+   "quick": 0.3,
+   "at": "2026-12-27"
+  },
+  "Hard|links+hidden|Hard": {
+   "offset": -2.97
   }
  }
 }
