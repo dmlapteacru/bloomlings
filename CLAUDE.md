@@ -114,7 +114,10 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   under it, neighbours touch with only the cube's own darker edge between them (no grey gaps) and a small gloss dot, `BoardCubeLook.Default` from the `RoundScreenLook` constants; pods keep
   their own look); three pods a column, no "+N", the number
   in the middle of the cube. The owner's bridge batch of 2026-10-31 (spec 006 FR-065, 17 §8): the link tube is twice as
-  thick, the stream is deep water with cream stone banks (`RoundBoardLayout.Banks`), a bridge is a big wooden footbridge
+  thick (since the owner's word of 2026-12-27, "1-4 are linked and 2-3, and only one tube is seen", a tube with another column between
+  its pods runs in the free lane between two rows, each a lane of its own, 0.18 of a cube thick, neighbours two or more rows apart
+  down the strip between their columns, in the places from cube to cube; straight tubes only between neighbours: the kit's
+  `LinkRoutes`, `Kit.LinkWay`, preview frames 317–319; Unity keeps the straight tubes until it is ported), the stream is deep water with cream stone banks (`RoundBoardLayout.Banks`), a bridge is a big wooden footbridge
   (`UiRaster.FootBridge`) over the cubes, and each site's `shown` (level data; `rounds.mjs bridges` writes the round
   level's `bridgeShown`: Normal both shown, Hard alternating in a wave, Super Hard hidden but a losing lure) decides
   whether it is drawn faintly from the start or only once its approach opens. The legacy `Bloomlings.Core.Simulation` path still builds
@@ -716,7 +719,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   confetti shoots from both lower corners, a hero of the team plays its Joy in a soft light, and the green button carries the coins
   counting up ("Continue" where a win gives none, an event's picture); nothing else, no Pause. A milestone's "Level N", frame or badge
   and boosters stand on the same screen, its coins in the button's sum (no second card), and the system back does what the button does
-  (an event's picture is left for Home). The hero is about twice as tall as on Home, so each take has a large cut of its Home Pose and
+  (an event's picture is left for Home). The hero is about twice as tall as on Home (hero and button a seventh smaller since
+  the owner's word of 2026-12-27), so each take has a large cut of its Home Pose and
   Joy with a smoothed edge (`playtest/herovideo/win-*.webp`, `HomeTeamWinTakes`, the importer's `--win`, `tools/home-team/README.md`; the
   3D Sprig keeps his frames), asked for ahead while the board clears, as the light and the button are (`HomeTeamScreen.WarmWin`,
   `WinLooks.WarmDark`; the preview's `WinLoadingCheck` plays the finale with its pictures late, as on a phone: it must never hold the
@@ -1529,7 +1533,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the windows: Heart Week 5–15 February, Egg Trail 19 March–5 April 2027), `TrailRewards.cs` (each stop paid once through
   `EventRewards`, before its show), `EventFile.cs` (a state written whole with a `.bak`, the makeovers' too); the kit's `TrailLook`,
   `TrailText`; the playtest's `TrailEvent` (the hooks; `TrailEvents.Pages`, one line an event, named by `"page"` in
-  `content/events/events.json`), `TrailSession`, `TrailScreen`. Heart Week runs on it with its look unchanged, its wins in
+  `content/events/events.json`), `TrailSession`, `TrailScreen`. A tap on a stop opens its tooltip, on the map and
+  on the bar alike (the owner's word of 2026-12-27; frames 896, 897). Heart Week runs on it with its look unchanged, its wins in
   `heart-week.txt`. An event level's bar back leaves the round as the system back does, so in its middle it costs a life. Egg Trail
   (`EggTrailEvent`, `EggTrailLook`, `EggTrailSheet`, `EggTrailData`; `egg-trail.txt`; Home's `event:easter` bubble, the owner's hen):
   Easter's 52 levels on ten eggs in nests along a sand trail over a spring meadow; after a win a hare's prints run on up the trail, toes
