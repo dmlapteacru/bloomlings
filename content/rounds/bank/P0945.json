@@ -5252,6 +5252,13 @@
    "offset": 0.94,
    "quick": 0.6,
    "at": "2026-12-26"
+  },
+  "Normal|links+bud|regular": {
+   "t": 0.44,
+   "cols": 5,
+   "offset": 1.43,
+   "quick": 0.625,
+   "at": "2026-12-27"
   }
  }
 }
