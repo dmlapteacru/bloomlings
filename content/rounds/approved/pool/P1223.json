@@ -1,0 +1,104 @@
+{
+ "code": "P1223",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Боровик с божьей коровкой",
+ "theme": "Восемь новых картинок для уровней 401–450",
+ "family": "Грибы и лесные находки",
+ "subject": "боровик",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 33,
+ "N": 772,
+ "colours": 9,
+ "volumes": {
+  "A": {
+   "cells": 182,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "E": {
+   "cells": 142,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 104,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "C": {
+   "cells": 103,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "G": {
+   "cells": 76,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "M": {
+   "cells": 69,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "Z": {
+   "cells": 39,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 35,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 22,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-27",
+ "rows": [
+  "...................................",
+  "............EEEEEEE................",
+  ".........EEEOOOOOAAEEE.............",
+  ".......EEOOOOOOOOOOAAAEE...........",
+  "......EOOCCOOOOOOOOAAAAAE..........",
+  ".....EOOJJJJJOOOOOOOAAAAAE.........",
+  "....EOOJRRJRRJOOOOOAAAAAAAE........",
+  "...EOOJRJRJRJRJJOOOAAAAAAAAE.......",
+  "..EOOOJRRRJRRRJCJOOAAAAAAAAAE......",
+  "..EOOOJRJRJRJRJJJOAAAAAAAAAAE......",
+  ".EOOOOOJRRJRRJJJOAAAAAAAAAAAAE.....",
+  ".EOOOOOOJJJJJOOOAAAAAAAAAAAAEE.....",
+  ".EOOOOOOOOOOOOAAAAAAAAAAAAAEEE.....",
+  ".EAAOOOOOOOAAAAAAAAAAAAAAAEEEE.....",
+  ".EAAAAAAAAAAAAAAAAAAAAAAEEEEEE.....",
+  "..EAAAAAAAAAAAAAAAAAAEEEEEEEE......",
+  "...EEAAAAAAAAAAAAEEEEEEEEEEE.......",
+  ".....EEEEEEEEEEEEEEEEEEEEEE........",
+  ".......EZZZZZZZZZZZZEEEEEEEE.......",
+  "........ECCCCCCCCCZZEEEOOOOAEE.....",
+  "........ECCCCCCCCCZZEEOOOOAAAAE....",
+  ".......ECCCCCCCCCCZZEOOOOAAAAAAE...",
+  ".......ECCCCCCCCCCZZEOOOAAAAAAAE...",
+  ".......ECCCCCCCCCCZZEAAAAAAAAAEE...",
+  "......ECCCCCCCCCCCZZEEEEEEEEEEE....",
+  "......ECCCCCCCCCCCZZZEECCCCZZE.....",
+  "...MMMMCCCCCCCCCCCZZZEECCCCZZEMM...",
+  "..MGGGGMMCCCCCCCCZZZMMMMCCCZZMGGM..",
+  ".MGGGGGGGMMMMMMMMMMMGGGGMMMMMGGGGM.",
+  ".MGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGMM.",
+  "..MMGGGGGGGGGGGGGGGGGGGGGGGGGMMMM..",
+  "....MMMMMMMMMMMMMMMMMMMMMMMMMMM....",
+  "..................................."
+ ]
+}

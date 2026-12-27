@@ -1,0 +1,102 @@
+{
+ "code": "P1221",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Красный пожарный гидрант",
+ "theme": "Восемь новых картинок для уровней 401–450",
+ "family": "Городские пространства",
+ "subject": "пожарный гидрант",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 36,
+ "N": 756,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 202,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 151,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 120,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "M": {
+   "cells": 70,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "G": {
+   "cells": 60,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "P": {
+   "cells": 54,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "A": {
+   "cells": 50,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "W": {
+   "cells": 49,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-27",
+ "rows": [
+  ".................................",
+  "..............EEEEE..............",
+  ".............EYYYYAE.............",
+  ".............EYYYYAE.............",
+  "............EEYYYYAEE............",
+  "...........EEPPPPRRREE...........",
+  "..........EPPPPPRRRRRRE..........",
+  ".........EPPWPPPRRRRRRRE.........",
+  ".........EPWWPPRRRRRRRRE.........",
+  "........EPPWPPPRRRRRRRRRE........",
+  "........EPPPPRRRRRRRRRRRE........",
+  "......EEEEEEEEEEEEEEEEEEEEE......",
+  "......EYYYYYYYYYYYYYYYYAAAE......",
+  "......EYYYYYYYYYYYYYYYAAAAE......",
+  "..EEE.EEEEEEEEEEEEEEEEEEEEE.EEE..",
+  ".EYYYEEEEPPPEEEEEEERRRRREEEYYYAE.",
+  ".EYYYEPREPPEYYYYYYYERRRRERRYYYAE.",
+  ".EYYYEPREPEYYYYYYYYAERRRERRYYYAE.",
+  ".EYYYERREPEYYAAAAYYAERRRERRYYYAE.",
+  ".EYYYERREPEYYAEEAYYAERRRERRYYAAE.",
+  ".EYYAERREPEYYAEEAYYAERRRERRYYAAE.",
+  ".EYAAEEEEPEYYAAAAYAAERRREEEAAAAE.",
+  "..EEE...EPPEYYYYYAAERRRRE..EEEE..",
+  "........EPPREAAAAAERRRRRE........",
+  "........EPPRREEEEERRRRRRE........",
+  "...MMM..EPPRRRRRRRRRRRRRE........",
+  "..MWWWMEEEEEEEEEEEEEEEEEEEMMM....",
+  ".MWWWWWMEPPPRRRRRRRRRRRRMWWWM....",
+  ".MWWYYWWMPPPRRRRRRRRRRRMWWWWWM...",
+  ".MWWYYWWMPPRRRRRRRRRRRMWWYYWWM...",
+  "..MWWWWMMEEEEEEEEEEEEEMWWYYWWM...",
+  "..MMWWWMGGGGGGGGGGGGGGGMWWWWMMM..",
+  ".MGGMMMGGGGGGGGGGGGGGGGGMWWMGGGM.",
+  "..MMGGGGGGGGGGGGGGGGGGGGGMMGGMM..",
+  "....MMMMMMMMMMMMMMMMMMMMMMMMM....",
+  "................................."
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "code": "P1218",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Бирюзовый вертолётик",
+ "theme": "Восемь новых картинок для уровней 401–450",
+ "family": "Воздушный транспорт",
+ "subject": "вертолёт",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 33,
+ "N": 796,
+ "colours": 9,
+ "volumes": {
+  "D": {
+   "cells": 182,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "X": {
+   "cells": 159,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "T": {
+   "cells": 153,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "M": {
+   "cells": 125,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "Y": {
+   "cells": 52,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "S": {
+   "cells": 47,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "O": {
+   "cells": 40,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "B": {
+   "cells": 20,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 18,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-27",
+ "rows": [
+  "............................................",
+  "..................DDDDD.....................",
+  ".DDDDDDDDDDDDDDDDDYYYOODDDDDDDDDDDDDDDD.....",
+  ".DXXXXXXXXXXXXXXDYYYYOODXXXXXXXXXXXXXXXD....",
+  ".DXXXXXXXXXXXXXXDDYYOODDXXXXXXXXXXXXXXXD....",
+  "..DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD.....",
+  "...................DXXD...............MMMM..",
+  "............MMMMMMMDXXDMMM...........MYYYYM.",
+  "..........MMWWBTTTTTTTTTTTMM.........MYYYOM.",
+  ".........MWWWSSBTTTTTTTTTTTTM.......MYYYYOM.",
+  "........MWWWSSSBTTTTTTTTTTTTTMMMMMMDDDDOOOM.",
+  ".......MWWWSSSSSBTTTTTTTTTTTTTTTTTDXXXXDOM..",
+  ".......MWWSSSSSSBTTTTTTTTTTTTTTTTDXXWWXXD...",
+  "......MSWSSSSSSSBTTTTTTTTTTTTTTTTDXXWWXXD...",
+  "......MSSSSSSSSSBTTTTTTTTTTTTTTTTDXXXXXXD...",
+  "......MSSSSSSSSBBTTTTTTTTTTMMMMMMMDXXXXD....",
+  "......MBSSSSSSBBTTTTTTTTMMMMMMMMMM.DDDD.....",
+  "......MBBBBBBBBTTTTTTTMMMMMMMMM.............",
+  "......MMTTTTTTTTTTTTMMMMMMMMMM..............",
+  "......MYYYYYYYYYYYYYYYYYOOOOOM..............",
+  ".......MYYYYYYYYYYYYYYYOOOOOM...............",
+  ".......MMOOOOOOOOOOOOOOOOOOMM...............",
+  "........MMTTTTTTTTTTMMMMMMMM................",
+  ".........MMMTTTTTMMMMMMMMMM.................",
+  "...........MMMMMMMMMMMMMM...................",
+  "............DXD.....DXD.....................",
+  "..DDD.......DXD.....DXD.....................",
+  ".DXXXD......DXD.....DXD......DDD............",
+  ".DXXXXDDDDDDDXDDDDDDDXDDDDDDDXXXD...........",
+  "..DXXXXXXXXXXXXXXXXXXXXXXXXXXXXXD...........",
+  "...DXXXXXXXXXXXXXXXXXXXXXXXXXXXXD...........",
+  "....DDDDDDDDDDDDDDDDDDDDDDDDDDDD............",
+  "............................................"
+ ]
+}

@@ -60,8 +60,10 @@
   "M": 70,
   "G": 60
  },
- "status": "draft",
+ "status": "approved",
  "batch": "batch-1216",
  "createdAt": "2026-12-27",
- "history": []
+ "history": [],
+ "note": null,
+ "decidedAt": "2026-12-27"
 }

@@ -1,0 +1,95 @@
+{
+ "code": "P1222",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Большой тако",
+ "theme": "Восемь новых картинок для уровней 401–450",
+ "family": "Блюда и напитки",
+ "subject": "тако",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 29,
+ "N": 781,
+ "colours": 8,
+ "volumes": {
+  "O": {
+   "cells": 253,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 126,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "E": {
+   "cells": 109,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 97,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 92,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "L": {
+   "cells": 44,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "W": {
+   "cells": 41,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "G": {
+   "cells": 19,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  }
+ },
+ "approvedAt": "2026-12-27",
+ "rows": [
+  "......................................",
+  "............EEEEEE....................",
+  "........EEEERRRRRREEEEEE..............",
+  ".......EWWWERRRRRREWWWWEAAAA..........",
+  "......EWWWWERRRRRREWWWWEEEEEAA........",
+  "......EWWWWERRRRRREWWWERRRRREAA.......",
+  "...EEEEWWWLLERRRREGLLLERRRRREAYY......",
+  "..ERRRREGLLLLEEEEGLLLLERRRRREAYYY.....",
+  ".ERRRRREGLLLLLLGGLLLLLGERRRRWWEAYY....",
+  ".ERRRRREEEEEYYYYYEEEGLLGEEEWWWWEAY....",
+  ".ERRRRREYYYYYYYYYYYYEEGGLLEWWWWEAYY...",
+  ".ERRREEYYYYYYOOOOYYYYYEEGLLLWWWWEAY...",
+  "..EREYYYYOOOOOOOOOOOYYYYEGLLLWWEEAYY..",
+  "..EEYYYOOOOOOOAAOOOOOOYYYEGLLEERRRAY..",
+  "..AYYYOOOOOOOOAAOOOOOOOYYYEGERRRRRAY..",
+  "..AYYOOOOOOOOOOOOOOOOOOOYYYEERRRRREA..",
+  ".AYYOOOAAOOOOOOOOOAAOOOOOYYYERRRRREA..",
+  ".AYYOOOAAOOOOOOOOOAAOOOOOOYYYERRRREA..",
+  ".AYOOOOOOOOOOOOOOOOOOOOOOOOYYYEEELLEA.",
+  ".AYOOOOOOOOOOOOOOOOOOOOAAOOOYYEGLLLEA.",
+  ".AYOOOOOOOOOAAOOOOOOOOOAAOOOYYEGLLLEA.",
+  ".AYOOOAAOOOOAAOOOOOOOOOOOOOOYYYEGGEAA.",
+  ".AYYOOAAOOOOOOOOOOOOOOOOOOOOOYYAEEAA..",
+  "..AAAAAAAOOOOOOOOOOOOOOOOOOOOOYAAAA...",
+  "....AAAAAAAAAAOOOOOOOOOOOOOOOOAAAA....",
+  "..........AAAAAAAAAAAOOOOOOOAAAAA.....",
+  "...............AAAAAAAAAAAAAAAA.......",
+  ".....................AAAAAAAA.........",
+  "......................................"
+ ]
+}

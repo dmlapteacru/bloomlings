@@ -1,0 +1,114 @@
+{
+ "code": "P1216",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Тукан на ветке",
+ "theme": "Восемь новых картинок для уровней 401–450",
+ "family": "Птицы",
+ "subject": "тукан",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 43,
+ "N": 974,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 264,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "E": {
+   "cells": 187,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "D": {
+   "cells": 131,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "A": {
+   "cells": 87,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 81,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "G": {
+   "cells": 73,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "O": {
+   "cells": 71,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "W": {
+   "cells": 60,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "B": {
+   "cells": 20,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  }
+ },
+ "approvedAt": "2026-12-27",
+ "rows": [
+  "...........................................",
+  "...................JJJJJJJ...EEEEEEE.......",
+  ".................JJDDDDDDJEEEYYYYYYYEE.....",
+  "................JDDDDDDDJEYYYYYYYYYYYYE....",
+  "...............JDDDDDDJJJEYYWWWYYYYYYYYE...",
+  "...............JDDDDJJBBBBEYYYYYYYYYYYYYE..",
+  "..............JDDDDJJBBJJBBYYYYYYYYYYYYYE..",
+  "..............JDDDDJJBJWWJBYYYYYOOOOYYYYOE.",
+  "..............JJDDJJJBJWJJBYYYOOOOOOOOYYOE.",
+  "..............JJJJJJJBBJJBBOOOOOOOOOOOOOOE.",
+  "..............JJJJJJJJBBBBEOOOOOEEEOOOOOOE.",
+  "...............JJJJJWWWWWEOOOOOEE.JJJJJJJJ.",
+  "...............JJJJWWWWWWWEOOOEE..JJDDJJJJ.",
+  "..............JJJJJWWWWWWWWEEE....JJDJJJJ..",
+  ".............JDDJJJWWWWWWWWJ.......JJJJJ...",
+  "............JDDDDJJWWWWWWWWJ........JJJ....",
+  "...........JDDDDDDJJWWWWWWJJ...............",
+  "...........JDDDDDDDJWWWWWWJJ...............",
+  "..........JDDDDDDDDJJWWWWJJJ...............",
+  "..........JDDDDDDDDJJJWWJJJJ.....EEE.......",
+  "..........JDDDDDDDDJJJJJJJJJ....EGGGEE.....",
+  "..........JDDDDDDDJJJJJJJJJJ...EGGGGGE.....",
+  "..........JJDDDDDDJJJJJJJJJ....EGGGGGEEEE..",
+  ".....EE...JJDDDDDDJJJJJJJJJ...EGGYGGGEGGGE.",
+  "....EGGE...JDDDDDDJJJJJJJJJ...EGGYGGGEGGGE.",
+  "...EGGGGE..JDDDDDJJJJJJJJJ....EGYGGGEGGYGE.",
+  "...EGYGGE..JJDDDDJJJJJJJJ.EEEEEGYGGGEGYGGE.",
+  "...EGGYGGE.JJDDDJJJJJJJJEEAAAAEGGYGEGYGGE..",
+  "...EGGYGGE.JJDDJJJJEEEEEEEAAAAAEEEEEGGGEE..",
+  "....EGGYGEEJJDJJJEOOEOOEAAAAAAAAAAAAEEEAE..",
+  "..EEEEGEEAAJJJJJEOOOEOOOEAAAAAAAAAAAAAAAE..",
+  ".EAAAAAAAAAAAAAAEOOOEOOOEAAAAEEEEEAAAAAAAE.",
+  ".EAAEAAAAAAAAAAAEOOOEOOOEEEEEEEEEEEEEEEEE..",
+  ".EAEAAAAAAEEEEEEEEOEEEOEEEEEE..............",
+  ".EEEAAAEEEEEEEEEE.E...E....................",
+  "..EEEEEE.JJJDDJJJ..........................",
+  ".........JJDDJJJJ..........................",
+  "........JJDDDJJJ...........................",
+  "........JDDDJJJJ...........................",
+  "........JDDJJJJ............................",
+  "........JJJJJJ.............................",
+  ".........JJJJ..............................",
+  "..........................................."
+ ]
+}

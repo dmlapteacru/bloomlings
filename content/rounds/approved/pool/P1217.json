@@ -1,0 +1,105 @@
+{
+ "code": "P1217",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Мамонтёнок с ромашкой",
+ "theme": "Восемь новых картинок для уровней 401–450",
+ "family": "Доисторический мир",
+ "subject": "мамонтёнок",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 40,
+ "N": 1076,
+ "colours": 8,
+ "volumes": {
+  "A": {
+   "cells": 417,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "E": {
+   "cells": 319,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 164,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "W": {
+   "cells": 85,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 30,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "C": {
+   "cells": 29,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "J": {
+   "cells": 22,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 10,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-27",
+ "rows": [
+  "..........................................",
+  "..................EE......................",
+  "...............EEEOOE.EE..................",
+  "...............EOOEOOEOOE.................",
+  ".....EEE.......EOOOOOOOOE.................",
+  "...EEWWWEE....EOOOOOOOOAAEE...............",
+  "..EWWWWWWWE...EOOOOOOOAAAAE...............",
+  ".EWWWWWWWWWE..EOOEOOOAEAAAAE..............",
+  ".EWWWYYYWWWE.EOOEOOOAEAAAAAE..............",
+  "..EWWYYYWWE..EOOEOOAEAAAAAAEEEEE..........",
+  "..EWWYYYWWEE.EOOOOOEAAAAAAEAAAAAE.........",
+  ".EWWWWYWWWWEEOOOOOOOOAAAAEAAPPPAAE........",
+  ".EWWWWWWWWWEOOOOOOOOOAAAAEAPPPPPAE........",
+  "..EWWWWWWWEOJJJOOOOOJJJAAEAPPPPPAE........",
+  "...EEWWWEEOOJWJOOOOOJWJAAEAPPPPPAEEEE.....",
+  "....EAAAE.EOJJJOOOOOJJJAAEAAPPPAAEAAAEE...",
+  "....EAAAE.EAJJJOOOOOJJJAAAEAAPAAEAAAAAAE..",
+  "...EOAAAE.EAAAAOOOOOAAAAAAAEAAAEOOOAAAAAE.",
+  "...EOAAAE.EAPPOOOOOOOPPAAEEEEEOOOOOOAAAAE.",
+  "...EOAAAEEEAPPOOOOOOOPPAAEEAAAOOOOOEAAAAE.",
+  "...EOAAAAEAAAOOOOOOOAAAAEEAEAAAOOOEAAAAAE.",
+  "...EOAAAAAAAOOOOOOAAAAAEEAEAAAAAEAAAAAAAE.",
+  "...EEOAAAAOOOOOAAEEEEEEEAAAAAAAEAAAAAAAAE.",
+  "....EOAAAAOOOAAAEWWWEEAAAAAEAAAAAAAAAAAAE.",
+  "....EEAAAAAAAAAEEWWCEEAAAAEAAAAAEAAAAAEAE.",
+  "...EWWEAAAAAAEEEEWWCEEAAAAAAAAAEAAAAAEEAE.",
+  "...EWWCEEEEEEEEEEWWCEEAAAAAAAAAAAAAAAEAAE.",
+  "....EWWCCE..EWWWWWCCEEAAAAAAAAAAAAAAEEAAE.",
+  ".....EEEE...ECWWWCCEEEEAAAEAAAEAAAEEEAAAE.",
+  ".............EECCEEEEEEEEAEEEAEEEAEEEAAAE.",
+  "............EOAEEAAAEEEEEEEEEEEEEEAAEEEE..",
+  "............EOAAAAAAAEEEEOAAAAAAAEAAAE....",
+  "............EOAAAAAAAEEEEOAAAAAAAEAAAE....",
+  "............EOAAAAAAAEEEEOAAAAAAAEAAAE....",
+  "............EOAAAAAAAEEEEOAAAAAAAEAAAE....",
+  "............EAAAAAAAAEEEEAAAAAAAAEAAEE....",
+  "............ECCAACCAAEEEEACCAACCAEEEE.....",
+  "............ECCEECCEEE..EECCEECCEE........",
+  ".............EEEEEEEE....EEEEEEEE.........",
+  ".........................................."
+ ]
+}

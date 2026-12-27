@@ -1,0 +1,109 @@
+{
+ "code": "P1220",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Шутовской колпак с бубенцами",
+ "theme": "Восемь новых картинок для уровней 401–450",
+ "family": "Маски и костюмы",
+ "subject": "шутовской колпак",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 39,
+ "N": 1038,
+ "colours": 9,
+ "volumes": {
+  "V": {
+   "cells": 179,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "G": {
+   "cells": 154,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "A": {
+   "cells": 142,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 117,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 114,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "H": {
+   "cells": 110,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "M": {
+   "cells": 107,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "P": {
+   "cells": 106,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "W": {
+   "cells": 9,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-27",
+ "rows": [
+  "............................................",
+  ".......................VVVVV................",
+  ".....................VVHHHHHVV..............",
+  "....................VHHHHHHHHHVV............",
+  "...................VHHHHHHHHVVVAAA..........",
+  "..................VHHHHHHVVVVVAYYYAA........",
+  "..................VHHHHHVVVVVAYWYYYYA.......",
+  ".................VHHHHHVVVVVVAYYYYYAA.......",
+  "......VVVVVVV....VHHHHHVVVVVVAYYYYAAA.......",
+  "....VVPPPPPPPVV.VHHHHHVVVVVV.AAYAAAA........",
+  "...VPPPPPPPPPPPVVHHHHVVVVVVV..AAAAA.........",
+  "..VPPPPPPPPPPPPPVHHHHVVVVVVMMMMMMMMMM.......",
+  "..VPPPPPPPPPPPPRVHHHHVVVVVMGGGGGGGGGGMM.....",
+  ".VPPPPRRRPPPPPPRVHHHHVVVVMGGGGGGGGGGGGGM....",
+  ".VPPRRRRRRPPPPPRVHHHHVVVVGGGGGGGGGGGGGGGM...",
+  ".VPRRRRRRRRPPPPPRHHHHVVVGGGGGGGGGGGGGGGGM...",
+  ".VRRRRVVRRRPPPPPRHHHHVVVGGGGGGGGMMGGGGGGMM..",
+  ".VRRRRV.VRRRPPPPRHHHHVVGGGGGGGMMMMMGGGGGMM..",
+  ".VRRRRV.VRRRPPPPPHHHVVVGGGGGGMMM..MMGGGGMM..",
+  ".VRRRRV..VRRRPPPPHHHVVVGGGGGMMMM...MGGGGMM..",
+  ".VRRRRV..VRRRPPPPPHHVVGGGGGGMMM....MGGGGMM..",
+  ".VRRRRV..VRRRRPPPRHVVVGGGGGMMMM....MGGGMMM..",
+  ".AAAAAAA.VRRRRRPPRHVVVGGGGGMMMM....MGGGMMM..",
+  ".AYYYYYAA.VRRRRRRRVVVGGGGGMMMMM....MMGMMMM..",
+  ".AYWYYYYA.VRRRRRRRVVVGGGGMMMMM.....AAAAAAA..",
+  ".AYYWYYAA.VRRRRRRRVVVGGGGMMMMM....AYYWYYYAA.",
+  ".AYYYYAAA.VRRRRRRRVVVGGGMMMMMM....AYWYYYYYA.",
+  "..AAAAAA.AAAAAAAAAAAAAAAAAAAAAA...AYYYYYYAA.",
+  "...AAAA.AYYYWWYYYYYYYYYYYYYYYYYA..AYYYYYAAA.",
+  "........AYYWWYYYYYYYYYYYYYYYYAAA...AAAAAAA..",
+  "........AYYYYYYYYYYYYYYYYYYAAAAA....AAAAA...",
+  ".........AAAAAAAAAAAAAAAAAAAAAA.............",
+  ".........VHHHVRPPPPRMGGGGMVHHHV.............",
+  ".........VHHHVRPPPPRMGGGGMVHHHV.............",
+  ".........VHHVVRRPPRRMMGGMMVVHHV.............",
+  "..........VHV..RPPR..MGGM..VHV..............",
+  "..........VHV..RRRR..MMMM..VHV..............",
+  "...........V....RR....MM....V...............",
+  "............................................"
+ ]
+}

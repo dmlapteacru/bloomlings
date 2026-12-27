@@ -1,0 +1,115 @@
+{
+ "code": "P1219",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Часы с кукушкой",
+ "theme": "Восемь новых картинок для уровней 401–450",
+ "family": "Свет и домашний декор",
+ "subject": "часы с кукушкой",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 36,
+ "h": 44,
+ "N": 780,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 180,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "M": {
+   "cells": 160,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "G": {
+   "cells": 157,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "A": {
+   "cells": 97,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "C": {
+   "cells": 66,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "Y": {
+   "cells": 56,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 32,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Z": {
+   "cells": 24,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "O": {
+   "cells": 8,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-27",
+ "rows": [
+  "....................................",
+  "...................MM...............",
+  ".................MMMMMM.............",
+  "...............GGGGMMMMM............",
+  "..............GGGGGGMMMMM...........",
+  ".............GGGGGGGGMMMMM..........",
+  "............GGGGMMGGGGMMMMM.........",
+  "..........GGGGGMEEMGGGGMMMMMM.......",
+  ".........GGGGGMEYYEMGGGGGMMMMM......",
+  "........GGGGMMEYYYYEMMGGGGMMMMM.....",
+  ".......GGGGMMAYYYYYYAEMMGGGGMMMMM...",
+  ".....GGGGMMAAEYEYYEYEAAEMGGGGGMMMMM.",
+  "....GGGGMMEAZEYEYYEYEAAAEMMGGGGMMMM.",
+  "..GGGGGMMEAZAEYYRRYYEAAAAEMMGGGGMMM.",
+  ".GGGGMMM.EZZAEYYRRYYEAAAAEEMMGGGGMM.",
+  ".GGGMMM..EZZAEOYYYYOEAAAAEEEMMGGGMM.",
+  "..MMMM...EZZAEOOOOOOEAAAAEEEEMMMMM..",
+  ".........EZZAEEEEEEEEAAAAEEEE.MMM...",
+  ".........EZZAAAAAAAAAAAAAEEEE.......",
+  ".........EZZAEEEEEEEEAAAAEEEE.......",
+  "........EZZAEECCCCCCEEAAAEEEE.......",
+  "........EZZEECCCCCCCCEEAAEEEE.......",
+  "........EZAECCCCEECCCCEAAEEEE.......",
+  "........EZAECCCCEECCCCEAAEEEE.......",
+  "........EZAECCCCEEEEECEAAEEEE.......",
+  "........EZAECCCCCEEEECEAAEEEE.......",
+  "........EZAECCCCCCCCCCEAAEEEE.......",
+  ".....GGGEZAEECCCCCCCCEEAAEEGGG......",
+  "....GGGGGGAAEECCCCCCEEAAGGGGGGG.....",
+  "....MGGGGGGGAAEEEEEEAAGGGGGGGGM.....",
+  "....MMMGGGGGGGRRRRRRGGGGGGGGMMM.....",
+  ".....MMMMMGGGRRRRRRRRGGGGMMMMM......",
+  ".......MMMMMMRRRRRRRRMMMMMMM........",
+  ".........MMMMMRRRRRRMMMMMMM.........",
+  ".............EMMMMME................",
+  "...............EAAE.................",
+  "...............EAAE.................",
+  ".............EEEYYEEE...............",
+  "............EYYYYYYYAE..............",
+  "............EYCYYYYYAE..............",
+  "............EYYYYYYAAE..............",
+  ".............EYYYAAAE...............",
+  "..............EEEEEE................",
+  "...................................."
+ ]
+}
