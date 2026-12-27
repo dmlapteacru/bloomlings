@@ -2561,20 +2561,18 @@
    "intro": null,
    "recipe": "canal+hidden",
    "slot": "after-hard",
-   "picture": "P0836",
-   "title": "Шахматный конь перевозит яблоко",
-   "N": 1128,
+   "picture": "P1200",
+   "title": "Серый Волк в чепчике",
+   "N": 1181,
    "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "pack": "heroes-2026-12-25",
    "hidden": 6,
    "P": 30,
-   "swappedFrom": "P1165",
-   "swaps": 1,
+   "swappedFrom": "P0836",
+   "swaps": 2,
    "tried": [
-    "P1165"
-   ],
-   "relaxed": [
-    "pack"
+    "P1165",
+    "P0836"
    ]
   },
   {

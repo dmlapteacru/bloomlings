@@ -2208,6 +2208,13 @@
    "offset": 0.93,
    "quick": 0.6,
    "at": "2026-12-27"
+  },
+  "Normal|links+shutters|regular": {
+   "t": 0.21,
+   "cols": 4,
+   "offset": 0.22,
+   "quick": 0.65,
+   "at": "2026-12-27"
   }
  }
 }

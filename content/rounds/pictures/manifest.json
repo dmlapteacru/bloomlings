@@ -7039,7 +7039,6 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": "L0376",
    "redrawn": "2026-12-25"
   },
   {
@@ -10452,7 +10451,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0390",
    "redrawn": "2026-12-25"
   },
   {
@@ -12998,7 +12997,7 @@
    "status": "approved",
    "batch": "heroes-2026-12-25",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0376"
   },
   {
    "id": "P1201",

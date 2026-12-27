@@ -23,9 +23,9 @@
  ],
  "tune": {
   "Super Hard|links+bud+cells|Super Hard": {
-   "t": 0,
-   "cols": 4,
-   "offset": -4.04,
+   "t": 0.14,
+   "cols": 5,
+   "offset": -3.61,
    "quick": 0.05,
    "at": "2026-12-27"
   }
