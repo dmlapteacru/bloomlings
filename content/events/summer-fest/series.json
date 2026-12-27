@@ -6,29 +6,29 @@
   {
    "level": 1,
    "class": "Normal",
-   "picture": "P9105",
-   "title": "Резиновая уточка",
-   "candidate": "P9105-Nnone-g1213-0",
+   "picture": "P9001",
+   "title": "Солнышко",
+   "candidate": "P9001-Nnone-g1213-br-4",
    "recipe": "none",
-   "randomShare": 0.77,
+   "randomShare": 0.83,
    "runs": 100,
    "closestShades": {
-    "pair": "ZO",
-    "deltaE2000": 20.4
+    "pair": "OZ",
+    "deltaE2000": 26.2
    }
   },
   {
    "level": 2,
    "class": "Normal",
-   "picture": "P9119",
-   "title": "Радуга",
-   "candidate": "P9119-Nlatch-g1213-3",
+   "picture": "P9004",
+   "title": "Фруктовый лёд",
+   "candidate": "P9004-Nlatch-g1224-2",
    "recipe": "latch",
-   "randomShare": 0.568,
+   "randomShare": 0.595,
    "runs": 400,
    "closestShades": {
-    "pair": "SW",
-    "deltaE2000": 20.9
+    "pair": "ZW",
+    "deltaE2000": 25.7
    }
   },
   {
@@ -36,27 +36,27 @@
    "class": "Normal",
    "picture": "P9103",
    "title": "Клубника",
-   "candidate": "P9103-Nlinks-g1213-0",
-   "recipe": "links",
+   "candidate": "P9103-Nlinks+cells-g1213-0",
+   "recipe": "links+cells",
    "randomShare": 0.64,
    "runs": 100,
    "closestShades": {
-    "pair": "EF",
-    "deltaE2000": 20.5
+    "pair": "KW",
+    "deltaE2000": 26.7
    }
   },
   {
    "level": 4,
    "class": "Normal",
-   "picture": "P9003",
-   "title": "Мороженое",
-   "candidate": "P9003-Nnone-g1213-3",
-   "recipe": "none",
-   "randomShare": 0.61,
+   "picture": "P9112",
+   "title": "Стрекоза",
+   "candidate": "P9112-Nlatch-g1213-0",
+   "recipe": "latch",
+   "randomShare": 0.6,
    "runs": 100,
    "closestShades": {
-    "pair": "FP",
-    "deltaE2000": 20.6
+    "pair": "WH",
+    "deltaE2000": 24.9
    }
   },
   {
@@ -69,22 +69,22 @@
    "randomShare": 0.263,
    "runs": 400,
    "closestShades": {
-    "pair": "YO",
-    "deltaE2000": 20.9
+    "pair": "YL",
+    "deltaE2000": 26.5
    }
   },
   {
    "level": 6,
    "class": "Normal",
-   "picture": "P9007",
-   "title": "Лимонад",
-   "candidate": "P9007-Ncells-g1213-br-5",
+   "picture": "P9114",
+   "title": "Фотоаппарат",
+   "candidate": "P9114-Ncells-g1224-br-0",
    "recipe": "cells",
-   "randomShare": 0.89,
+   "randomShare": 0.85,
    "runs": 100,
    "closestShades": {
-    "pair": "OY",
-    "deltaE2000": 20.6
+    "pair": "KW",
+    "deltaE2000": 25.9
    }
   },
   {
@@ -92,55 +92,55 @@
    "class": "Normal",
    "picture": "P9104",
    "title": "Пляжный зонтик",
-   "candidate": "P9104-Nnone-g1213-1",
-   "recipe": "none",
-   "randomShare": 0.75,
+   "candidate": "P9104-Nlinks+cells-g1224-6",
+   "recipe": "links+cells",
+   "randomShare": 0.63,
    "runs": 100,
    "closestShades": {
-    "pair": "JF",
-    "deltaE2000": 20.3
+    "pair": "WS",
+    "deltaE2000": 26.3
    }
   },
   {
    "level": 8,
    "class": "Normal",
-   "picture": "P9102",
-   "title": "Кокос с трубочкой",
-   "candidate": "P9102-Nhidden-g1213-1",
-   "recipe": "hidden",
-   "randomShare": 0.603,
+   "picture": "P9108",
+   "title": "Парусник",
+   "candidate": "P9108-Nlatch+links-g1213-0",
+   "recipe": "latch+links",
+   "randomShare": 0.59,
    "runs": 400,
    "closestShades": {
-    "pair": "ZY",
-    "deltaE2000": 20.5
+    "pair": "EA",
+    "deltaE2000": 26.7
    }
   },
   {
    "level": 9,
    "class": "Normal",
-   "picture": "P9001",
-   "title": "Солнышко",
-   "candidate": "P9001-Ncells-g1213-a-1",
-   "recipe": "cells",
-   "randomShare": 0.6,
+   "picture": "P9105",
+   "title": "Резиновая уточка",
+   "candidate": "P9105-Nlatch-g1224-1",
+   "recipe": "latch",
+   "randomShare": 0.64,
    "runs": 100,
    "closestShades": {
-    "pair": "OZ",
-    "deltaE2000": 20.6
+    "pair": "ZO",
+    "deltaE2000": 26.3
    }
   },
   {
    "level": 10,
    "class": "Hard",
-   "picture": "P9004",
-   "title": "Фруктовый лёд",
-   "candidate": "P9004-Hlinks+hidden-g1213-13",
+   "picture": "P9119",
+   "title": "Радуга",
+   "candidate": "P9119-Hlinks+hidden-g1224-7",
    "recipe": "links+hidden",
-   "randomShare": 0.4,
+   "randomShare": 0.225,
    "runs": 400,
    "closestShades": {
-    "pair": "KZ",
-    "deltaE2000": 20.5
+    "pair": "SW",
+    "deltaE2000": 25.9
    }
   },
   {
@@ -154,7 +154,7 @@
    "runs": 100,
    "closestShades": {
     "pair": "PR",
-    "deltaE2000": 20.5
+    "deltaE2000": 25.6
    }
   },
   {
@@ -162,27 +162,27 @@
    "class": "Normal",
    "picture": "P9111",
    "title": "Подсолнух",
-   "candidate": "P9111-Ncells-g1213-1",
+   "candidate": "P9111-Ncells-g1224-1",
    "recipe": "cells",
-   "randomShare": 0.65,
-   "runs": 100,
+   "randomShare": 0.57,
+   "runs": 400,
    "closestShades": {
-    "pair": "YO",
-    "deltaE2000": 20.5
+    "pair": "OA",
+    "deltaE2000": 25.6
    }
   },
   {
    "level": 13,
    "class": "Normal",
-   "picture": "P9113",
-   "title": "Божья коровка",
-   "candidate": "P9113-Nhidden-g1213-0",
-   "recipe": "hidden",
-   "randomShare": 0.77,
+   "picture": "P9106",
+   "title": "Маска и трубка",
+   "candidate": "P9106-Nlatch+links-g1213-5",
+   "recipe": "latch+links",
+   "randomShare": 0.6,
    "runs": 100,
    "closestShades": {
-    "pair": "CL",
-    "deltaE2000": 20.5
+    "pair": "NB",
+    "deltaE2000": 26.8
    }
   },
   {
@@ -190,27 +190,27 @@
    "class": "Normal",
    "picture": "P9012",
    "title": "Сёрфинг",
-   "candidate": "P9012-Nlinks+hidden-g1213-1",
+   "candidate": "P9012-Nlinks+hidden-g1224-2",
    "recipe": "links+hidden",
-   "randomShare": 0.55,
+   "randomShare": 0.573,
    "runs": 400,
    "closestShades": {
     "pair": "NB",
-    "deltaE2000": 20.5
+    "deltaE2000": 24.5
    }
   },
   {
    "level": 15,
    "class": "Hard",
-   "picture": "P9112",
-   "title": "Стрекоза",
-   "candidate": "P9112-Hlatch+hidden-g1213-a-12",
-   "recipe": "latch+hidden",
-   "randomShare": 0.39,
-   "runs": 100,
+   "picture": "P9017",
+   "title": "Колесо обозрения",
+   "candidate": "P9017-Hlatch+links-g1224-3",
+   "recipe": "latch+links",
+   "randomShare": 0.265,
+   "runs": 400,
    "closestShades": {
-    "pair": "VF",
-    "deltaE2000": 20.6
+    "pair": "SW",
+    "deltaE2000": 26.5
    }
   },
   {
@@ -224,7 +224,7 @@
    "runs": 100,
    "closestShades": {
     "pair": "RF",
-    "deltaE2000": 20.6
+    "deltaE2000": 26.5
    }
   },
   {
@@ -237,218 +237,218 @@
    "randomShare": 0.583,
    "runs": 400,
    "closestShades": {
-    "pair": "FR",
-    "deltaE2000": 20.6
+    "pair": "HW",
+    "deltaE2000": 26.2
    }
   },
   {
    "level": 18,
    "class": "Normal",
-   "picture": "P9010",
-   "title": "Ракушка и звезда",
-   "candidate": "P9010-Nlinks+cells-g1213-1",
-   "recipe": "links+cells",
-   "randomShare": 0.603,
-   "runs": 400,
+   "picture": "P9113",
+   "title": "Божья коровка",
+   "candidate": "P9113-Nhidden-g1224-0",
+   "recipe": "hidden",
+   "randomShare": 0.64,
+   "runs": 100,
    "closestShades": {
-    "pair": "EA",
-    "deltaE2000": 20.4
+    "pair": "CW",
+    "deltaE2000": 25.7
    }
   },
   {
    "level": 19,
    "class": "Normal",
-   "picture": "P9106",
-   "title": "Маска и трубка",
-   "candidate": "P9106-Nnone-g1213-0",
+   "picture": "P9005",
+   "title": "Пляжный мяч",
+   "candidate": "P9005-Nnone-g1224-2",
    "recipe": "none",
-   "randomShare": 0.6,
-   "runs": 100,
+   "randomShare": 0.64,
+   "runs": 400,
    "closestShades": {
-    "pair": "YO",
-    "deltaE2000": 20.5
+    "pair": "CW",
+    "deltaE2000": 25.5
    }
   },
   {
    "level": 20,
    "class": "Hard",
-   "picture": "P9108",
-   "title": "Парусник",
-   "candidate": "P9108-Hlatch+hidden-g1213-a-5",
-   "recipe": "latch+hidden",
-   "randomShare": 0.253,
+   "picture": "P9008",
+   "title": "Шлёпанцы",
+   "candidate": "P9008-Hlinks+cells-g1224-1",
+   "recipe": "links+cells",
+   "randomShare": 0.435,
    "runs": 400,
    "closestShades": {
-    "pair": "WS",
-    "deltaE2000": 20.6
+    "pair": "ZW",
+    "deltaE2000": 26
    }
   },
   {
    "level": 21,
    "class": "Normal",
-   "picture": "P9114",
-   "title": "Фотоаппарат",
-   "candidate": "P9114-Ncells-g1213-br-5",
-   "recipe": "cells",
-   "randomShare": 0.78,
+   "picture": "P9013",
+   "title": "Летний коктейль",
+   "candidate": "P9013-Nhidden-g1224-br-0",
+   "recipe": "hidden",
+   "randomShare": 0.79,
    "runs": 100,
    "closestShades": {
-    "pair": "CW",
-    "deltaE2000": 20.4
+    "pair": "SW",
+    "deltaE2000": 26.2
    }
   },
   {
    "level": 22,
    "class": "Normal",
-   "picture": "P9017",
-   "title": "Колесо обозрения",
-   "candidate": "P9017-Nnone-g1213-1",
-   "recipe": "none",
-   "randomShare": 0.63,
+   "picture": "P9132",
+   "title": "Костёр у озера",
+   "candidate": "P9132-Nlinks+cells-g1224-5",
+   "recipe": "links+cells",
+   "randomShare": 0.65,
    "runs": 100,
    "closestShades": {
-    "pair": "SW",
-    "deltaE2000": 20.5
+    "pair": "NV",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 23,
    "class": "Normal",
-   "picture": "P9125",
-   "title": "Гамак под пальмами",
-   "candidate": "P9125-Ncells-g1213-1",
+   "picture": "P9140",
+   "title": "Фруктовый рынок",
+   "candidate": "P9140-Ncells-g1224-0",
    "recipe": "cells",
-   "randomShare": 0.62,
-   "runs": 100,
+   "randomShare": 0.553,
+   "runs": 400,
    "closestShades": {
-    "pair": "BS",
-    "deltaE2000": 20.4
+    "pair": "YW",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 24,
    "class": "Normal",
-   "picture": "P9015",
-   "title": "Фестивальные фонарики",
-   "candidate": "P9015-Nhidden-g1213-1",
-   "recipe": "hidden",
-   "randomShare": 0.61,
+   "picture": "P9110",
+   "title": "Ведёрко и лопатка",
+   "candidate": "P9110-Nlinks-g1224-br-2",
+   "recipe": "links",
+   "randomShare": 0.85,
    "runs": 100,
    "closestShades": {
-    "pair": "YO",
-    "deltaE2000": 20.4
+    "pair": "CW",
+    "deltaE2000": 26
    }
   },
   {
    "level": 25,
    "class": "Hard",
-   "picture": "P9005",
-   "title": "Пляжный мяч",
-   "candidate": "P9005-Hlatch+links-g1213-13",
-   "recipe": "latch+links",
-   "randomShare": 0.34,
-   "runs": 100,
+   "picture": "P9003",
+   "title": "Мороженое",
+   "candidate": "P9003-Hlinks+cells-g1224-0",
+   "recipe": "links+cells",
+   "randomShare": 0.213,
+   "runs": 400,
    "closestShades": {
-    "pair": "CY",
-    "deltaE2000": 20.2
+    "pair": "AR",
+    "deltaE2000": 26.1
    }
   },
   {
    "level": 26,
    "class": "Normal",
-   "picture": "P9016",
-   "title": "Музыкальная колонка",
-   "candidate": "P9016-Ncells-g1213-br-1",
-   "recipe": "cells",
-   "randomShare": 0.76,
+   "picture": "P9010",
+   "title": "Ракушка и звезда",
+   "candidate": "P9010-Nnone-g1224-br-0",
+   "recipe": "none",
+   "randomShare": 0.9,
    "runs": 100,
    "closestShades": {
-    "pair": "JV",
-    "deltaE2000": 20.5
+    "pair": "CW",
+    "deltaE2000": 25.8
    }
   },
   {
    "level": 27,
    "class": "Normal",
-   "picture": "P9110",
-   "title": "Ведёрко и лопатка",
-   "candidate": "P9110-Nlinks-g1213-0",
-   "recipe": "links",
-   "randomShare": 0.63,
-   "runs": 100,
+   "picture": "P9102",
+   "title": "Кокос с трубочкой",
+   "candidate": "P9102-Nhidden-g1224-0",
+   "recipe": "hidden",
+   "randomShare": 0.573,
+   "runs": 400,
    "closestShades": {
-    "pair": "VF",
-    "deltaE2000": 20.5
+    "pair": "SW",
+    "deltaE2000": 26.7
    }
   },
   {
    "level": 28,
    "class": "Normal",
-   "picture": "P9018",
-   "title": "Кукуруза на гриле",
-   "candidate": "P9018-Nlatch+links-g1213-2",
-   "recipe": "latch+links",
-   "randomShare": 0.62,
+   "picture": "P9015",
+   "title": "Фестивальные фонарики",
+   "candidate": "P9015-Nlatch-g1224-1",
+   "recipe": "latch",
+   "randomShare": 0.74,
    "runs": 100,
    "closestShades": {
-    "pair": "LG",
-    "deltaE2000": 20.6
+    "pair": "RV",
+    "deltaE2000": 26
    }
   },
   {
    "level": 29,
    "class": "Normal",
-   "picture": "P9009",
-   "title": "Песочный замок",
-   "candidate": "P9009-Nlinks-g1213-5",
+   "picture": "P9016",
+   "title": "Музыкальная колонка",
+   "candidate": "P9016-Nlinks-g1224-1",
    "recipe": "links",
-   "randomShare": 0.55,
-   "runs": 400,
+   "randomShare": 0.61,
+   "runs": 100,
    "closestShades": {
-    "pair": "YO",
-    "deltaE2000": 20.4
+    "pair": "KW",
+    "deltaE2000": 24.1
    }
   },
   {
    "level": 30,
    "class": "Hard",
-   "picture": "P9006",
-   "title": "Очки и гибискус",
-   "candidate": "P9006-Nlinks+cells-g1213-1",
-   "recipe": "links+cells",
-   "randomShare": 0.433,
+   "picture": "P9018",
+   "title": "Кукуруза на гриле",
+   "candidate": "P9018-Hlinks+hidden-g1224-3",
+   "recipe": "links+hidden",
+   "randomShare": 0.418,
    "runs": 400,
    "closestShades": {
-    "pair": "JN",
-    "deltaE2000": 20.5
+    "pair": "LW",
+    "deltaE2000": 26
    }
   },
   {
    "level": 31,
    "class": "Normal",
-   "picture": "P9130",
-   "title": "Ракушки у моря",
-   "candidate": "P9130-Nnone-g1213-br-0",
-   "recipe": "none",
-   "randomShare": 1,
+   "picture": "P9122",
+   "title": "Барбекю на закате",
+   "candidate": "P9122-Nlatch+links-g1224-1",
+   "recipe": "latch+links",
+   "randomShare": 0.63,
    "runs": 100,
    "closestShades": {
-    "pair": "BX",
-    "deltaE2000": 20.5
+    "pair": "BR",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 32,
    "class": "Normal",
-   "picture": "P9019",
-   "title": "Гамак между пальмами",
-   "candidate": "P9019-Nlinks+hidden-g1213-0",
-   "recipe": "links+hidden",
+   "picture": "P9020",
+   "title": "Сцена и фейерверки",
+   "candidate": "P9020-Nnone-g1213-3",
+   "recipe": "none",
    "randomShare": 0.63,
    "runs": 100,
    "closestShades": {
-    "pair": "CY",
-    "deltaE2000": 20.4
+    "pair": "VN",
+    "deltaE2000": 26.4
    }
   },
   {
@@ -456,41 +456,41 @@
    "class": "Normal",
    "picture": "P9115",
    "title": "Летняя кепка",
-   "candidate": "P9115-Nlinks-g1213-5",
-   "recipe": "links",
-   "randomShare": 0.595,
+   "candidate": "P9115-Nlatch+links-g1224-2",
+   "recipe": "latch+links",
+   "randomShare": 0.605,
    "runs": 400,
    "closestShades": {
-    "pair": "JN",
-    "deltaE2000": 20.5
+    "pair": "SW",
+    "deltaE2000": 26.3
    }
   },
   {
    "level": 34,
    "class": "Normal",
-   "picture": "P9013",
-   "title": "Летний коктейль",
-   "candidate": "P9013-Nnone-g1213-2",
-   "recipe": "none",
-   "randomShare": 0.62,
-   "runs": 100,
+   "picture": "P9109",
+   "title": "Весёлый краб",
+   "candidate": "P9109-Nhidden-g1213-0",
+   "recipe": "hidden",
+   "randomShare": 0.613,
+   "runs": 400,
    "closestShades": {
-    "pair": "RF",
-    "deltaE2000": 20.5
+    "pair": "ZW",
+    "deltaE2000": 24.4
    }
   },
   {
    "level": 35,
    "class": "Hard",
-   "picture": "P9008",
-   "title": "Шлёпанцы",
-   "candidate": "P9008-Hlinks+cells-g1213-14",
+   "picture": "P9007",
+   "title": "Лимонад",
+   "candidate": "P9007-Hlinks+cells-g1224-2",
    "recipe": "links+cells",
-   "randomShare": 0.34,
+   "randomShare": 0.28,
    "runs": 100,
    "closestShades": {
-    "pair": "FR",
-    "deltaE2000": 20.5
+    "pair": "OY",
+    "deltaE2000": 26.6
    }
   },
   {
@@ -498,209 +498,209 @@
    "class": "Normal",
    "picture": "P9139",
    "title": "Лодка на озере",
-   "candidate": "P9139-Nlinks-g1213-br-5",
-   "recipe": "links",
-   "randomShare": 0.87,
+   "candidate": "P9139-Nlinks+hidden-g1224-3",
+   "recipe": "links+hidden",
+   "randomShare": 0.8,
    "runs": 100,
    "closestShades": {
-    "pair": "XN",
-    "deltaE2000": 20.4
+    "pair": "SW",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 37,
    "class": "Normal",
-   "picture": "P9122",
-   "title": "Барбекю на закате",
-   "candidate": "P9122-Ncells-g1213-0",
-   "recipe": "cells",
-   "randomShare": 0.6,
-   "runs": 100,
+   "picture": "P9136",
+   "title": "Лимонадная лавка",
+   "candidate": "P9136-Nnone-g1224-0",
+   "recipe": "none",
+   "randomShare": 0.59,
+   "runs": 400,
    "closestShades": {
-    "pair": "PO",
-    "deltaE2000": 20.4
+    "pair": "WS",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 38,
    "class": "Normal",
-   "picture": "P9144",
-   "title": "Обед у моря",
-   "candidate": "P9144-Nlatch+links-g1213-3",
+   "picture": "P9133",
+   "title": "Бассейн",
+   "candidate": "P9133-Nlatch+links-g1224-3",
    "recipe": "latch+links",
-   "randomShare": 0.553,
+   "randomShare": 0.59,
    "runs": 400,
    "closestShades": {
-    "pair": "WS",
-    "deltaE2000": 20.4
+    "pair": "SW",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 39,
    "class": "Normal",
-   "picture": "P9142",
-   "title": "Пляжная терраса",
-   "candidate": "P9142-Nnone-g1213-6",
-   "recipe": "none",
-   "randomShare": 0.555,
-   "runs": 400,
+   "picture": "P9127",
+   "title": "Пикник в парке",
+   "candidate": "P9127-Nhidden-g1224-0",
+   "recipe": "hidden",
+   "randomShare": 0.6,
+   "runs": 100,
    "closestShades": {
-    "pair": "NX",
-    "deltaE2000": 20.5
+    "pair": "RB",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 40,
    "class": "Hard",
-   "picture": "P9109",
-   "title": "Весёлый краб",
-   "candidate": "P9109-Hlatch+links-g1213-a-7",
+   "picture": "P9019",
+   "title": "Гамак между пальмами",
+   "candidate": "P9019-Hlatch+links-g1224-4",
    "recipe": "latch+links",
-   "randomShare": 0.39,
+   "randomShare": 0.28,
    "runs": 100,
    "closestShades": {
-    "pair": "ER",
-    "deltaE2000": 20.4
+    "pair": "CY",
+    "deltaE2000": 25.9
    }
   },
   {
    "level": 41,
    "class": "Normal",
-   "picture": "P9116",
-   "title": "Попкорн",
-   "candidate": "P9116-Nhidden-g1213-0",
-   "recipe": "hidden",
-   "randomShare": 0.73,
+   "picture": "P9117",
+   "title": "Сахарная вата",
+   "candidate": "P9117-Nnone-g1213-br-0",
+   "recipe": "none",
+   "randomShare": 0.82,
    "runs": 100,
    "closestShades": {
-    "pair": "JE",
-    "deltaE2000": 20.5
+    "pair": "WK",
+    "deltaE2000": 26.5
    }
   },
   {
    "level": 42,
    "class": "Normal",
-   "picture": "P9129",
-   "title": "Луг с воздушным змеем",
-   "candidate": "P9129-Nlatch+links-g1213-1",
+   "picture": "P9014",
+   "title": "Корзинка для пикника",
+   "candidate": "P9014-Nlatch+links-g1224-5",
    "recipe": "latch+links",
-   "randomShare": 0.63,
-   "runs": 100,
+   "randomShare": 0.553,
+   "runs": 400,
    "closestShades": {
-    "pair": "SB",
-    "deltaE2000": 20.4
+    "pair": "AY",
+    "deltaE2000": 26.4
    }
   },
   {
    "level": 43,
    "class": "Normal",
-   "picture": "P9132",
-   "title": "Костёр у озера",
-   "candidate": "P9132-Nlinks+cells-g1213-1",
-   "recipe": "links+cells",
-   "randomShare": 0.63,
+   "picture": "P9116",
+   "title": "Попкорн",
+   "candidate": "P9116-Nlatch-g1213-0",
+   "recipe": "latch",
+   "randomShare": 0.71,
    "runs": 100,
    "closestShades": {
-    "pair": "UG",
-    "deltaE2000": 20.7
+    "pair": "JE",
+    "deltaE2000": 26.4
    }
   },
   {
    "level": 44,
    "class": "Normal",
-   "picture": "P9121",
-   "title": "Пляжный отдых",
-   "candidate": "P9121-Nlinks-g1213-2",
-   "recipe": "links",
-   "randomShare": 0.63,
-   "runs": 100,
+   "picture": "P9143",
+   "title": "Лагерь в лесу",
+   "candidate": "P9143-Nlinks+cells-g1224-4",
+   "recipe": "links+cells",
+   "randomShare": 0.595,
+   "runs": 400,
    "closestShades": {
-    "pair": "XB",
-    "deltaE2000": 20.5
+    "pair": "YW",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 45,
    "class": "Hard",
-   "picture": "P9127",
-   "title": "Пикник в парке",
-   "candidate": "P9127-Hlatch+hidden-g1213-3",
+   "picture": "P9129",
+   "title": "Луг с воздушным змеем",
+   "candidate": "P9129-Hlatch+hidden-g1224-2",
    "recipe": "latch+hidden",
-   "randomShare": 0.29,
+   "randomShare": 0.36,
    "runs": 100,
    "closestShades": {
-    "pair": "GL",
-    "deltaE2000": 20.4
+    "pair": "WS",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 46,
    "class": "Normal",
-   "picture": "P9145",
-   "title": "Праздник фонарей",
-   "candidate": "P9145-Nlatch-g1213-4",
+   "picture": "P9141",
+   "title": "Поле подсолнухов",
+   "candidate": "P9141-Nlatch-g1224-5",
    "recipe": "latch",
-   "randomShare": 0.75,
+   "randomShare": 0.85,
    "runs": 100,
    "closestShades": {
-    "pair": "NJ",
-    "deltaE2000": 20.5
+    "pair": "WS",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 47,
    "class": "Normal",
-   "picture": "P9140",
-   "title": "Фруктовый рынок",
-   "candidate": "P9140-Ncells-g1213-0",
-   "recipe": "cells",
-   "randomShare": 0.64,
+   "picture": "P9134",
+   "title": "Музыкальная вечеринка",
+   "candidate": "P9134-Nhidden-g1224-0",
+   "recipe": "hidden",
+   "randomShare": 0.65,
    "runs": 100,
    "closestShades": {
-    "pair": "AO",
-    "deltaE2000": 20.5
+    "pair": "NV",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 48,
    "class": "Normal",
-   "picture": "P9133",
-   "title": "Бассейн",
-   "candidate": "P9133-Nlinks+hidden-g1213-1",
-   "recipe": "links+hidden",
-   "randomShare": 0.63,
+   "picture": "P9137",
+   "title": "Замок из песка",
+   "candidate": "P9137-Nlinks-g1224-2",
+   "recipe": "links",
+   "randomShare": 0.65,
    "runs": 100,
    "closestShades": {
-    "pair": "PR",
-    "deltaE2000": 20.5
+    "pair": "SW",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 49,
    "class": "Normal",
-   "picture": "P9014",
-   "title": "Корзинка для пикника",
-   "candidate": "P9014-Ncells-g1213-0",
-   "recipe": "cells",
-   "randomShare": 0.63,
+   "picture": "P9009",
+   "title": "Песочный замок",
+   "candidate": "P9009-Nnone-g1213-5",
+   "recipe": "none",
+   "randomShare": 0.65,
    "runs": 100,
    "closestShades": {
-    "pair": "SW",
-    "deltaE2000": 20.9
+    "pair": "CY",
+    "deltaE2000": 25.8
    }
   },
   {
    "level": 50,
    "class": "Hard",
-   "picture": "P9117",
-   "title": "Сахарная вата",
-   "candidate": "P9117-Hlatch+links-g1213-a-7",
-   "recipe": "latch+links",
-   "randomShare": 0.285,
+   "picture": "P9006",
+   "title": "Очки и гибискус",
+   "candidate": "P9006-Hlinks+hidden-g1224-4",
+   "recipe": "links+hidden",
+   "randomShare": 0.255,
    "runs": 400,
    "closestShades": {
-    "pair": "PK",
-    "deltaE2000": 20.5
+    "pair": "SW",
+    "deltaE2000": 26.6
    }
   },
   {
@@ -708,41 +708,41 @@
    "class": "Normal",
    "picture": "P9118",
    "title": "Фестивальный барабан",
-   "candidate": "P9118-Nlinks+cells-g1213-2",
-   "recipe": "links+cells",
-   "randomShare": 0.75,
+   "candidate": "P9118-Ncells-g1213-0",
+   "recipe": "cells",
+   "randomShare": 0.83,
    "runs": 100,
    "closestShades": {
-    "pair": "OY",
-    "deltaE2000": 20.4
+    "pair": "CY",
+    "deltaE2000": 26.1
    }
   },
   {
    "level": 52,
    "class": "Normal",
-   "picture": "P9137",
-   "title": "Замок из песка",
-   "candidate": "P9137-Ncells-g1213-1",
-   "recipe": "cells",
-   "randomShare": 0.63,
+   "picture": "P9121",
+   "title": "Пляжный отдых",
+   "candidate": "P9121-Nlinks-g1224-0",
+   "recipe": "links",
+   "randomShare": 0.61,
    "runs": 100,
    "closestShades": {
-    "pair": "XB",
-    "deltaE2000": 20.4
+    "pair": "YW",
+    "deltaE2000": 28
    }
   },
   {
    "level": 53,
    "class": "Normal",
-   "picture": "P9141",
-   "title": "Поле подсолнухов",
-   "candidate": "P9141-Nlatch+links-g1213-1",
-   "recipe": "latch+links",
-   "randomShare": 0.55,
+   "picture": "P9125",
+   "title": "Гамак под пальмами",
+   "candidate": "P9125-Nlinks+cells-g1224-1",
+   "recipe": "links+cells",
+   "randomShare": 0.578,
    "runs": 400,
    "closestShades": {
-    "pair": "GM",
-    "deltaE2000": 20.3
+    "pair": "WS",
+    "deltaE2000": 28.5
    }
   },
   {
@@ -750,69 +750,69 @@
    "class": "Normal",
    "picture": "P9138",
    "title": "Ярмарочные игры",
-   "candidate": "P9138-Nhidden-g1213-0",
-   "recipe": "hidden",
-   "randomShare": 0.575,
-   "runs": 400,
+   "candidate": "P9138-Nlatch-g1224-1",
+   "recipe": "latch",
+   "randomShare": 0.61,
+   "runs": 100,
    "closestShades": {
-    "pair": "YC",
-    "deltaE2000": 20.6
+    "pair": "WS",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 55,
    "class": "Normal",
-   "picture": "P9124",
-   "title": "Колесо обозрения",
-   "candidate": "P9124-Nlinks+hidden-g1213-3",
-   "recipe": "links+hidden",
-   "randomShare": 0.63,
-   "runs": 100,
+   "picture": "P9123",
+   "title": "Фестивальная сцена",
+   "candidate": "P9123-Nhidden-g1224-0",
+   "recipe": "hidden",
+   "randomShare": 0.553,
+   "runs": 400,
    "closestShades": {
-    "pair": "DV",
-    "deltaE2000": 20.5
+    "pair": "VN",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 56,
    "class": "Normal",
-   "picture": "P9131",
-   "title": "Пирс с мороженым",
-   "candidate": "P9131-Nlinks-g1213-1",
-   "recipe": "links",
-   "randomShare": 0.8,
+   "picture": "P9126",
+   "title": "Тропические напитки",
+   "candidate": "P9126-Nlatch+links-g1224-3",
+   "recipe": "latch+links",
+   "randomShare": 0.88,
    "runs": 100,
    "closestShades": {
-    "pair": "BS",
-    "deltaE2000": 20.4
+    "pair": "SW",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 57,
    "class": "Normal",
-   "picture": "P9126",
-   "title": "Тропические напитки",
-   "candidate": "P9126-Nlatch+links-g1213-2",
-   "recipe": "latch+links",
-   "randomShare": 0.64,
-   "runs": 100,
+   "picture": "P9142",
+   "title": "Пляжная терраса",
+   "candidate": "P9142-Nlinks+hidden-g1224-4",
+   "recipe": "links+hidden",
+   "randomShare": 0.57,
+   "runs": 400,
    "closestShades": {
-    "pair": "OA",
-    "deltaE2000": 20.5
+    "pair": "WS",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 58,
    "class": "Normal",
-   "picture": "P9143",
-   "title": "Лагерь в лесу",
-   "candidate": "P9143-Nnone-g1213-0",
-   "recipe": "none",
-   "randomShare": 0.62,
-   "runs": 100,
+   "picture": "P9144",
+   "title": "Обед у моря",
+   "candidate": "P9144-Nlinks-g1224-1",
+   "recipe": "links",
+   "randomShare": 0.56,
+   "runs": 400,
    "closestShades": {
-    "pair": "EJ",
-    "deltaE2000": 20.4
+    "pair": "WS",
+    "deltaE2000": 28.5
    }
   },
   {
@@ -820,83 +820,83 @@
    "class": "Normal",
    "picture": "P9120",
    "title": "Фестивальная палатка",
-   "candidate": "P9120-Nhidden-g1213-2",
-   "recipe": "hidden",
-   "randomShare": 0.633,
-   "runs": 400,
+   "candidate": "P9120-Nnone-g1224-1",
+   "recipe": "none",
+   "randomShare": 0.65,
+   "runs": 100,
    "closestShades": {
     "pair": "WS",
-    "deltaE2000": 20.7
+    "deltaE2000": 26.4
    }
   },
   {
    "level": 60,
    "class": "Hard",
-   "picture": "P9020",
-   "title": "Сцена и фейерверки",
-   "candidate": "P9020-Hlatch+links-g1213-a-2",
-   "recipe": "latch+links",
+   "picture": "P9130",
+   "title": "Ракушки у моря",
+   "candidate": "P9130-Hlinks+hidden-g1224-1",
+   "recipe": "links+hidden",
    "randomShare": 0.3,
    "runs": 100,
    "closestShades": {
-    "pair": "PK",
-    "deltaE2000": 20.4
+    "pair": "WS",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 61,
    "class": "Normal",
-   "picture": "P9136",
-   "title": "Лимонадная лавка",
-   "candidate": "P9136-Nnone-g1213-0",
-   "recipe": "none",
-   "randomShare": 0.9,
+   "picture": "P9128",
+   "title": "Арбузный стол",
+   "candidate": "P9128-Nlinks+cells-g1224-5",
+   "recipe": "links+cells",
+   "randomShare": 0.85,
    "runs": 100,
    "closestShades": {
-    "pair": "AE",
-    "deltaE2000": 20.4
+    "pair": "WS",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 62,
    "class": "Normal",
-   "picture": "P9123",
-   "title": "Фестивальная сцена",
-   "candidate": "P9123-Nlinks-g1213-1",
-   "recipe": "links",
-   "randomShare": 0.543,
+   "picture": "P9145",
+   "title": "Праздник фонарей",
+   "candidate": "P9145-Nhidden-g1224-0",
+   "recipe": "hidden",
+   "randomShare": 0.565,
    "runs": 400,
    "closestShades": {
-    "pair": "NV",
-    "deltaE2000": 20.4
+    "pair": "VN",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 63,
    "class": "Normal",
-   "picture": "P9134",
-   "title": "Музыкальная вечеринка",
-   "candidate": "P9134-Nhidden-g1213-0",
-   "recipe": "hidden",
-   "randomShare": 0.6,
-   "runs": 100,
+   "picture": "P9124",
+   "title": "Колесо обозрения",
+   "candidate": "P9124-Nlinks+hidden-g1224-2",
+   "recipe": "links+hidden",
+   "randomShare": 0.54,
+   "runs": 400,
    "closestShades": {
-    "pair": "NV",
-    "deltaE2000": 20.6
+    "pair": "WY",
+    "deltaE2000": 28.5
    }
   },
   {
    "level": 64,
    "class": "Normal",
-   "picture": "P9128",
-   "title": "Арбузный стол",
-   "candidate": "P9128-Nlinks-g1213-2",
+   "picture": "P9131",
+   "title": "Пирс с мороженым",
+   "candidate": "P9131-Nlinks-g1224-2",
    "recipe": "links",
-   "randomShare": 0.54,
-   "runs": 400,
+   "randomShare": 0.65,
+   "runs": 100,
    "closestShades": {
-    "pair": "UG",
-    "deltaE2000": 20.5
+    "pair": "VN",
+    "deltaE2000": 28.5
    }
   }
  ],
@@ -910,7 +910,7 @@
    "levels": [
     7,
     17,
-    27,
+    24,
     33
    ]
   },
@@ -918,14 +918,15 @@
    "scene": "festival_meadow",
    "levels": [
     59,
-    50,
+    41,
     51,
-    41
+    43
    ]
   }
  ],
  "refusedCandidates": {
-  "на границе класса": 60,
-  "класс Super Hard": 4
+  "на границе класса": 31,
+  "класс Super Hard": 3,
+  "Hard на большой сцене": 1
  }
 }
