@@ -1,0 +1,33 @@
+{
+ "picture": "P0991",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|repair||tune|after-hard|2026-12-27",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.38,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 2
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|repair|after-hard": {
+   "t": 0.38,
+   "cols": 3,
+   "offset": -0.33,
+   "quick": 0.85,
+   "at": "2026-12-27"
+  }
+ },
+ "placed": [
+  "P0991-Nrepair-g1227-0"
+ ]
+}

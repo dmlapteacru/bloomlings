@@ -36,6 +36,22 @@
     "evaluate: канал: родник открыт при 46 % W на сохранённом решении, нужно 20–30 % (§8 «Остров за водой»)": 1,
     "evaluate: дебют + цвета: больше 35 % после трёх запусков (§5)": 1
    }
+  },
+  {
+   "combo": "Normal|canal+hidden||tune|after-hard|2026-12-27",
+   "tune": {
+    "slot": "after-hard",
+    "t": null,
+    "attempts": 2,
+    "quick": 4,
+    "evaluated": 2,
+    "seconds": 42
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "evaluate: канал: родник открыт при 15 % W на сохранённом решении, нужно 20–30 % (§8 «Остров за водой»)": 1
+   }
   }
  ],
  "tune": {
@@ -45,6 +61,12 @@
    "offset": -4.33,
    "quick": 0.05,
    "at": "2026-12-14"
+  },
+  "Normal|canal+hidden|after-hard": {
+   "offset": -3.49
   }
- }
+ },
+ "placed": [
+  "P0836-Ncanal+hidden-g1227-a-1"
+ ]
 }

@@ -1,7 +1,7 @@
 {
  "code": "P0096",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0392",
  "version": 1,
  "title": "Старый телефон",
  "theme": "batch-0061",

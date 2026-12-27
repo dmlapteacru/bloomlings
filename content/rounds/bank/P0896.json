@@ -1,0 +1,39 @@
+{
+ "picture": "P0896",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+well+hidden||tune|2026-12-27",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.08,
+    "attempts": 17,
+    "quick": 37,
+    "evaluated": 13,
+    "seconds": 371
+   },
+   "tried": 17,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 4,
+    "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 9,
+    "evaluate: жадная стратегия выигрывает (§5)": 1,
+    "evaluate: дозы не подходят фактическому классу: связанных 10 вне 4–6 для Normal": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+well+hidden|Hard": {
+   "t": 0.08,
+   "cols": 4,
+   "offset": -0.42,
+   "quick": 0.325,
+   "at": "2026-12-27"
+  }
+ },
+ "placed": [
+  "P0896-Hlinks+well+hidden-g1227-a-16"
+ ]
+}

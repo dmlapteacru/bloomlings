@@ -2256,18 +2256,19 @@
    "intro": null,
    "recipe": "bud+shutters",
    "slot": "regular",
-   "picture": "P0984",
-   "title": "Жёлтый патиссон-подушка",
-   "N": 961,
+   "picture": "P0937",
+   "title": "Кабачок на самокате",
+   "N": 937,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
-   "P": 25,
+   "hidden": 6,
+   "P": 26,
    "wantLoss": true,
-   "swappedFrom": "P0843",
-   "swaps": 1,
+   "swappedFrom": "P0984",
+   "swaps": 2,
    "tried": [
-    "P0843"
+    "P0843",
+    "P0984"
    ]
   },
   {
@@ -2318,17 +2319,18 @@
    "intro": null,
    "recipe": "links+bud",
    "slot": "regular",
-   "picture": "P0055",
-   "title": "Бонсай",
-   "N": 775,
+   "picture": "P0085",
+   "title": "Микроскоп",
+   "N": 751,
    "band": "700–900",
-   "pack": "batch-0011",
+   "pack": "batch-0061",
    "hidden": 0,
    "P": 24,
-   "swappedFrom": "P0096",
-   "swaps": 1,
+   "swappedFrom": "P0055",
+   "swaps": 2,
    "tried": [
-    "P0096"
+    "P0096",
+    "P0055"
    ]
   },
   {
@@ -2752,13 +2754,18 @@
    "intro": null,
    "recipe": "links+repair",
    "slot": "regular",
-   "picture": "P0085",
-   "title": "Микроскоп",
-   "N": 751,
+   "picture": "P0096",
+   "title": "Старый телефон",
+   "N": 773,
    "band": "700–900",
    "pack": "batch-0061",
-   "hidden": 0,
-   "P": 24
+   "hidden": 2,
+   "P": 24,
+   "swappedFrom": "P0085",
+   "swaps": 1,
+   "tried": [
+    "P0085"
+   ]
   },
   {
    "level": 393,
@@ -2864,18 +2871,19 @@
    "intro": null,
    "recipe": "latch+links+bud",
    "slot": "regular",
-   "picture": "P0024",
-   "title": "Глобус",
-   "N": 628,
+   "picture": "P1123",
+   "title": "Енотовидная собака с яблоком",
+   "N": 835,
    "band": "700–900",
-   "pack": "batch-0011",
-   "hidden": 0,
-   "P": 18,
-   "relaxed": [
-    "band",
-    "pack"
-   ],
-   "wantLoss": true
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 24,
+   "wantLoss": true,
+   "swappedFrom": "P0024",
+   "swaps": 1,
+   "tried": [
+    "P0024"
+   ]
   },
   {
    "level": 400,

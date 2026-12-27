@@ -1,7 +1,7 @@
 {
  "code": "P1202",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0380",
  "version": 1,
  "title": "Гном с фонарём",
  "theme": "heroes-2026-12-25",

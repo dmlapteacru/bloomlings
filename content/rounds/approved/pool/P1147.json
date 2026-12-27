@@ -1,7 +1,7 @@
 {
  "code": "P1147",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0391",
  "version": 2,
  "title": "Лист гинкго веером",
  "theme": "100 простых читаемых картинок — 2026-11-02",

@@ -1,6 +1,673 @@
 {
  "picture": "P0984",
- "candidates": [],
+ "candidates": [
+  {
+   "id": "P0984-Nbud+shutters-g1227-a-1",
+   "picture": "P0984",
+   "requested": "Normal",
+   "cls": "Normal",
+   "intro": false,
+   "recipe": "bud+shutters",
+   "gen": "2026-12-27",
+   "level": {
+    "id": 1,
+    "title": "Жёлтый патиссон-подушка",
+    "subject": "P0984",
+    "w": 43,
+    "h": 39,
+    "rowsBottomFirst": [
+     "#####################.#####################",
+     "#.........................................#",
+     "#..............DDDDD.....DDDD.............#",
+     "#............DOOOOOOODDDOOOOOODD..........#",
+     "#...........DOOOOOOOOOOOOOOOOOOOD.........#",
+     "#..........DOOOOOOOOOOOOOOOOOOOOOD........#",
+     "#.....DOOOOOOOOOOOOOOOOOOOOYOOOOODDD......#",
+     "#....OOOOOOOOOOYOYYYOOOOOYYYYYYOOOOOO.....#",
+     "#...OOOYYYYYOYYYYYYYYOOOYYYYYYYYOOOOOO....#",
+     "#..DOOOOOOOOOYYYYYYYYYOYYYYYYYYYOOOOYYD...#",
+     "#..OOOOOOOOOYYYYYYYYYYOYYYYYYYYYOYYYYYY...#",
+     "#.DOOOOYYYOOYYYYYYYYYYOYYYYYYYPPPYYYYYYD..#",
+     "#.DOOYYYYYYOYYYYYYYYYYYYYYYPPPPPPYYYYYYD..#",
+     "#.DYYYYYYYYOYYYYYYYYYYYYYPPPPPPPPYYYYYYD..#",
+     "#..DYYYYYYYYYYYYYYYYYYYYPPPPPPPPPPYYYYYD..#",
+     "#..DOYYYYYYYYYYYYYYYYYYYPPPPPPPPPPYYYYYD..#",
+     "#..OOYYYYYYYYYYYYYYYYYYYPPPPPPPPPPPYYYOO..#",
+     "#.DOOOYYYYYYYYYYYYYYYYYYPPPPPPPPPPYYYOOOD.#",
+     "#.DOOOOYYYYYYYYYYYYYFFYYYPPPYPPPPPYYYOOOD.#",
+     "#.DOYYOOYYYYYYYYYYYYFFYYYYYYYYPPPPYYOOYOD.#",
+     "#.DOYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY..#",
+     "#..OYYYYYYYYYYYYYYYYYYYYYYYYYYFYYYYYYYYY..#",
+     "#..DYYYYYYYYYYYYYYYYYYYYYYYYYFFYYYYYYYYD..#",
+     "#...DYYYYYYYYYYYYYYDMMMDYYYYYYYYYYYYYYD...#",
+     "#....YYYYYYYYYYYYDGGGGMMMOOOYYYYYYYYYY....#",
+     "#....DYYYYYYYYYYYDGGGGMMMMYYYYYYYYYYYD....#",
+     "#.....DYYYYYYYYYYDMMMMMMMYYYYYYYYYYD......#",
+     "#.......DDYYOOOYYYDMGMMDYYYYYYYOOO........#",
+     "#..........DYYYYYYYGGMMYYYYYYYYYYD........#",
+     "#...........DYYYYYYGGMMYYDMMMYYY..........#",
+     "#.............DDYYYGGMMDYDDGGD............#",
+     "#................DDDGGMMD..DGG............#",
+     "#..................DGGMMD..DGG............#",
+     "#...................DGGMMMMMGG............#",
+     "#....................DGGGGGGGD............#",
+     "#.....................DLLLLGD.............#",
+     "#......................DDDDD..............#",
+     "#.........................................#",
+     "###########################################"
+    ],
+    "entries": [
+     21
+    ],
+    "capacity": 5,
+    "pods": [
+     {
+      "color": "D",
+      "count": 29
+     },
+     {
+      "color": "D",
+      "count": 29
+     },
+     {
+      "color": "D",
+      "count": 29
+     },
+     {
+      "color": "L",
+      "count": 4
+     },
+     {
+      "color": "G",
+      "count": 19
+     },
+     {
+      "color": "G",
+      "count": 18
+     },
+     {
+      "color": "M",
+      "count": 19
+     },
+     {
+      "color": "M",
+      "count": 19
+     },
+     {
+      "color": "Y",
+      "count": 60
+     },
+     {
+      "color": "Y",
+      "count": 60
+     },
+     {
+      "color": "Y",
+      "count": 60
+     },
+     {
+      "color": "Y",
+      "count": 59
+     },
+     {
+      "color": "Y",
+      "count": 59
+     },
+     {
+      "color": "Y",
+      "count": 59
+     },
+     {
+      "color": "Y",
+      "count": 59
+     },
+     {
+      "color": "Y",
+      "count": 59
+     },
+     {
+      "color": "Y",
+      "count": 59
+     },
+     {
+      "color": "O",
+      "count": 46
+     },
+     {
+      "color": "O",
+      "count": 46
+     },
+     {
+      "color": "O",
+      "count": 46
+     },
+     {
+      "color": "O",
+      "count": 46
+     },
+     {
+      "color": "F",
+      "count": 7
+     },
+     {
+      "color": "P",
+      "count": 24
+     },
+     {
+      "color": "P",
+      "count": 23
+     },
+     {
+      "color": "P",
+      "count": 23
+     }
+    ],
+    "tray": [
+     [
+      15,
+      21,
+      22,
+      19,
+      9,
+      0
+     ],
+     [
+      16,
+      7,
+      12,
+      10,
+      4,
+      8
+     ],
+     [
+      13,
+      14,
+      5,
+      20,
+      18,
+      3
+     ],
+     [
+      24,
+      23,
+      11,
+      6,
+      2,
+      17,
+      1
+     ]
+    ],
+    "recipe": "bud+shutters",
+    "recolor": [
+     [
+      27,
+      14,
+      "F"
+     ],
+     [
+      28,
+      14,
+      "F"
+     ],
+     [
+      28,
+      15,
+      "F"
+     ],
+     [
+      18,
+      17,
+      "F"
+     ],
+     [
+      19,
+      17,
+      "F"
+     ],
+     [
+      18,
+      18,
+      "F"
+     ],
+     [
+      19,
+      18,
+      "F"
+     ]
+    ],
+    "shutters": [
+     {
+      "cells": [
+       1006,
+       1007,
+       1008,
+       1009,
+       1010,
+       1011,
+       1049,
+       1050,
+       1051,
+       1052,
+       1053,
+       1054,
+       1092,
+       1093,
+       1094,
+       1095,
+       1096,
+       1097,
+       1135,
+       1136,
+       1137,
+       1138,
+       1139,
+       1140,
+       1178,
+       1179,
+       1180,
+       1181,
+       1182,
+       1183,
+       1221,
+       1222,
+       1223,
+       1224,
+       1225,
+       1226
+      ],
+      "material": "O",
+      "count": 40
+     }
+    ],
+    "buds": [
+     {
+      "cells": [
+       586,
+       587,
+       588,
+       589,
+       590,
+       591,
+       592,
+       593,
+       594,
+       595,
+       596,
+       629,
+       630,
+       631,
+       632,
+       633,
+       634,
+       635,
+       636,
+       637,
+       638,
+       639,
+       672,
+       673,
+       674,
+       675,
+       676,
+       677,
+       678,
+       679,
+       680,
+       681,
+       682,
+       715,
+       716,
+       717,
+       718,
+       719,
+       720,
+       721,
+       722,
+       723,
+       724,
+       725,
+       758,
+       759,
+       760,
+       761,
+       762,
+       763,
+       764,
+       765,
+       766,
+       767,
+       768,
+       801,
+       802,
+       803,
+       804,
+       805,
+       806,
+       807,
+       808,
+       809,
+       810,
+       811
+      ],
+      "count": 305
+     }
+    ]
+   },
+   "N": 961,
+   "W": 961,
+   "colours": 8,
+   "P": 25,
+   "columns": 4,
+   "linked": 0,
+   "hidden": 0,
+   "shutters": 1,
+   "buds": 1,
+   "slot": "regular",
+   "inZone": false,
+   "random": {
+    "runs": 100,
+    "wins": 83,
+    "share": 0.83,
+    "wilson95": [
+     0.745,
+     0.891
+    ],
+    "cls": "Normal",
+    "borderline": false,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 15
+     },
+     {
+      "type": "tap",
+      "pod": 21
+     },
+     {
+      "type": "tap",
+      "pod": 22
+     },
+     {
+      "type": "tap",
+      "pod": 19
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     },
+     {
+      "type": "tap",
+      "pod": 0
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 12
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 20
+     },
+     {
+      "type": "tap",
+      "pod": 18
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 24
+     },
+     {
+      "type": "tap",
+      "pod": 23
+     },
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     },
+     {
+      "type": "tap",
+      "pod": 2
+     },
+     {
+      "type": "tap",
+      "pod": 17
+     },
+     {
+      "type": "tap",
+      "pod": 1
+     }
+    ],
+    "forks": 0,
+    "singleSafe": 0,
+    "unknown": 0,
+    "fast": {
+     "status": "won",
+     "seconds": 97.4
+    }
+   },
+   "fairness": {
+    "fair": true,
+    "checked": 0
+   },
+   "strategies": {
+    "left-to-right|left": true,
+    "left-to-right|right": true,
+    "right-to-left|left": true,
+    "right-to-left|right": true,
+    "top-down|left": true,
+    "top-down|right": true,
+    "bottom-up|left": true,
+    "bottom-up|right": true,
+    "diagonal|left": false,
+    "diagonal|right": false,
+    "small-first|left": false,
+    "small-first|right": false,
+    "most-now|left": true,
+    "most-now|right": true,
+    "fast-release|left": true,
+    "fast-release|right": true
+   },
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 3.01,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 2.74,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 3.54,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 4.34,
+      "minFree": 4,
+      "fullShare": 0,
+      "maxWaiting": 0
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 4.44,
+      "minFree": 4,
+      "fullShare": 0,
+      "maxWaiting": 0
+     }
+    ],
+    "launchesAfter80": 5,
+    "lastLaunchAtW": 97,
+    "seconds": 415.7
+   },
+   "dosePos": 0.8,
+   "blend": 1,
+   "tune": {
+    "steps": [
+     {
+      "t": 1,
+      "q": 0.7
+     }
+    ],
+    "seconds": 20
+   },
+   "checks": {
+    "forced": 0.07,
+    "opening": null,
+    "hold": true,
+    "greedyLoses": false,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 0.9,
+     "tight": 0.9
+    },
+    "calm": {
+     "runs": 200,
+     "wins": 190,
+     "share": 0.95,
+     "wilson95": [
+      0.91,
+      0.973
+     ],
+     "borderline": false,
+     "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+     "seedBase": 3
+    },
+    "traps": {
+     "links": 0,
+     "traps": 0,
+     "top": 0
+    },
+    "shutters": {
+     "shutters": [
+      {
+       "shutter": 0,
+       "material": "O",
+       "count": 40,
+       "cells": 36,
+       "atW": 0.103,
+       "command": 4,
+       "front": 0
+      }
+     ],
+     "lastOpenAtW": 0.103,
+     "ok": true,
+     "problems": [],
+     "notes": [
+      "створки 1 (O 40): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)"
+     ]
+    },
+    "buds": {
+     "buds": [
+      {
+       "bud": 0,
+       "count": 305,
+       "cells": 66,
+       "held": {
+        "material": "P",
+        "under": 41,
+        "share": 0.586
+       },
+       "atW": 0.317,
+       "command": 9,
+       "front": 14
+      }
+     ],
+     "lastOpenAtW": 0.317,
+     "ok": true,
+     "problems": [],
+     "notes": [
+      "бутон 1 (305): под ним 59 % материала P (41 клеток; §8: раскрытие меняет полезность лотов)"
+     ]
+    },
+    "accents": {
+     "materials": [
+      {
+       "code": "F",
+       "name": "Фуксия",
+       "from": "Y",
+       "cells": 7,
+       "clusters": 2,
+       "pods": [
+        {
+         "pod": 21,
+         "count": 7,
+         "row": 1
+        }
+       ]
+      }
+     ],
+     "cells": 7,
+     "pressure": {
+      "with": 0.9,
+      "without": 0.53
+     }
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+   "seed": 1,
+   "attempt": 1
+  }
+ ],
  "rejected": [],
  "searched": [
   {
@@ -91,6 +758,24 @@
     "быстрая оценка вне зоны после поправок": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|bud+shutters||tune|2026-12-27",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 5,
+    "evaluated": 1,
+    "seconds": 23
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1,
+    "вне зоны позиции (проходит фильтры)": 1,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
   }
  ],
  "tune": {
@@ -112,6 +797,9 @@
   "Normal|latch+links+cells|regular": {
    "trap": true,
    "offset": 1.39
+  },
+  "Normal|bud+shutters|regular": {
+   "offset": -0.55
   }
  }
 }

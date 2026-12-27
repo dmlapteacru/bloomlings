@@ -33,6 +33,23 @@
     "evaluate: канал: выходы различаются на 2 пунктов, нужно 10+ (better)": 1,
     "evaluate: канал: выходы различаются на 7 пунктов, нужно 10+ (better)": 1
    }
+  },
+  {
+   "combo": "Super Hard|links+well+latch||tune|2026-12-27",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.1,
+    "attempts": 2,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 51
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "связки: доза снижена до минимума (вынужденные решения)": 1,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 1
+   }
   }
  ],
  "tune": {
@@ -42,6 +59,16 @@
    "offset": 0.02,
    "quick": 0.075,
    "at": "2026-12-26"
+  },
+  "Super Hard|links+well+latch|Super Hard": {
+   "t": 0.1,
+   "cols": 5,
+   "offset": -0.36,
+   "quick": 0.075,
+   "at": "2026-12-27"
   }
- }
+ },
+ "placed": [
+  "P0946-Slinks+well+latch-g1227-a-1"
+ ]
 }

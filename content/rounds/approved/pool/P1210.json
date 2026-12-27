@@ -1,7 +1,7 @@
 {
  "code": "P1210",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0371",
  "version": 1,
  "title": "Медведь-викинг",
  "theme": "heroes-2026-12-25",

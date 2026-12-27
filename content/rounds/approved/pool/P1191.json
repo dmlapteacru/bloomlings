@@ -1,7 +1,7 @@
 {
  "code": "P1191",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0383",
  "version": 1,
  "title": "Рыцарь-улитка",
  "theme": "heroes-2026-12-25",

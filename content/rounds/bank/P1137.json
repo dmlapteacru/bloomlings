@@ -2,8 +2,28 @@
  "picture": "P1137",
  "candidates": [],
  "rejected": [],
- "searched": [],
+ "searched": [
+  {
+   "combo": "Normal|canal+well||tune|2026-12-27",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 1,
+    "quick": 6,
+    "evaluated": 1,
+    "seconds": 38
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
  "tune": {
-  "Normal|canal+well|regular": {}
- }
+  "Normal|canal+well|regular": {
+   "offset": -0.97
+  }
+ },
+ "placed": [
+  "P1137-Ncanal+well-g1227-0"
+ ]
 }

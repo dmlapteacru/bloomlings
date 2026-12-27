@@ -1,0 +1,536 @@
+{
+ "level": 399,
+ "cls": "Normal",
+ "intro": null,
+ "gen": "2026-12-27",
+ "picture": "P1123",
+ "candidate": "P1123-Nlatch+links+bud-g1227-9",
+ "recipe": "latch+links+bud",
+ "N": 831,
+ "W": 831,
+ "colours": 9,
+ "P": 24,
+ "columns": 4,
+ "linked": 2,
+ "hidden": 0,
+ "latches": 1,
+ "random": {
+  "runs": 400,
+  "wins": 234,
+  "share": 0.585,
+  "wilson95": [
+   0.536,
+   0.632
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 22
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 15
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 23
+   },
+   {
+    "type": "tap",
+    "pod": 20
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 18
+   },
+   {
+    "type": "tap",
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 19
+   },
+   {
+    "type": "tap",
+    "pod": 14
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 21
+   }
+  ],
+  "forks": 1,
+  "singleSafe": 0,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 147.2
+  }
+ },
+ "fairness": {
+  "fair": true,
+  "checked": 0
+ },
+ "strategies": {
+  "left-to-right|left": true,
+  "left-to-right|right": true,
+  "right-to-left|left": false,
+  "right-to-left|right": false,
+  "top-down|left": false,
+  "top-down|right": false,
+  "bottom-up|left": true,
+  "bottom-up|right": true,
+  "diagonal|left": false,
+  "diagonal|right": false,
+  "small-first|left": false,
+  "small-first|right": false,
+  "most-now|left": true,
+  "most-now|right": true,
+  "fast-release|left": true,
+  "fast-release|right": true
+ },
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 2.18,
+    "minFree": 1,
+    "fullShare": 0,
+    "maxWaiting": 3
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 1.99,
+    "minFree": 0,
+    "fullShare": 0.1,
+    "maxWaiting": 3
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 3.3,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 3.05,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 2
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.23,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   }
+  ],
+  "launchesAfter80": 5,
+  "lastLaunchAtW": 96,
+  "seconds": 442.4
+ },
+ "dosePos": 0.7,
+ "checks": {
+  "forced": 0.07,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.22,
+   "tight": 0.93
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 131,
+   "share": 0.655,
+   "wilson95": [
+    0.587,
+    0.717
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 1,
+   "traps": 1,
+   "top": 1
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 0,
+     "depth": 4,
+     "behind": 2,
+     "key": 779,
+     "atW": 0.282,
+     "command": 6,
+     "waitMs": 63650
+    }
+   ],
+   "maxBlocked": 1,
+   "limit": 2,
+   "lastOpenAtW": 0.282,
+   "waits": true,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 170,
+     "cells": 36,
+     "held": {
+      "material": "P",
+      "under": 22,
+      "share": 0.88
+     },
+     "atW": 0.205,
+     "command": 5,
+     "front": 2
+    }
+   ],
+   "lastOpenAtW": 0.205,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (170): под ним 88 % материала P (22 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 399,
+  "title": "Енотовидная собака с яблоком",
+  "subject": "P1123",
+  "w": 36,
+  "h": 36,
+  "rowsBottomFirst": [
+   "##################.#################",
+   "#..................................#",
+   "#......EEE..EEEERRREEEE..EEE.......#",
+   "#....EEDDEEERRRRRRRAAAEEEDDEEE.....#",
+   "#...EDEDDDERRRRRRRRRRRAAEDDDEDE....#",
+   "#..EDDEDDDERRRRRRRRRRRRAEDDDEDDE...#",
+   "#..EDDDDDEPRRRRRRRRRRRRRAEDDDDDE...#",
+   "#..EDDDDDEPPRRRRRRRRRRRRAEDDDDDE...#",
+   "#..EDDDDEPPPPRRRRRRRRRRRRREDDDDE...#",
+   "#..EDDDDEPPCPPRRRRRRRRRRRREDDDDE...#",
+   "#..EDDDDEPPCCPPREERRRRRRRREDDDDE...#",
+   "#...EDDDEPPPPPPREEEEEEERRREDDDE....#",
+   "#...EAAAAEEPPPPEEEGGGGGGEEAAAAE....#",
+   "#....EEAAAAEEEEEEEEEGGGGEAAAEE.....#",
+   "#...EECCCCCCCCJJCJJCCCCCCCZZZZEE...#",
+   "#...ECCCCCCCCCCCJCCCCCCCCCCZZZZE...#",
+   "#..ECCDDDDDCCCCJJJCCCCDDDDCCZZZZE..#",
+   "#..ECDDDDDDDDCJJJJJCDDDDDDDCZZZZE..#",
+   "#..EZDDDDDCCCCDCCCDCCCCDDDDDAAAAAE.#",
+   "#.EZZDDDDCJJJJCDCDCJJJJCDDDDDAAAAE.#",
+   "#.EZZDDDDCJCJJCDZDCJCJJCDDDDDAAAAE.#",
+   "#.EZZDDDDCJCCJCDZDCJCCJ..DDDDAAAE..#",
+   "#..EZZDDDDJJJJDDZDDJJJJ..DDDZZAAE..#",
+   "#...EZZDDDDDDDDDZDDDDDDDDDDZZZEE...#",
+   "#....EEZCDDDDDDCZCDDDDDDDDCZZE.....#",
+   "#.....EZCCDDDDCCZCCDDDDDCCZZE......#",
+   "#......EZCCCCCCZZZCCCCCCCZZZE......#",
+   "#.....EZEZCCCCZZZZZCCCCCZZZEE......#",
+   "#....EZZDEZZZZZZZZZZZZZZZZEDAE.....#",
+   "#....EZZDDEEZZZZZZZZZZZZEEDDAE.....#",
+   "#....EZZDDDDEEZZZZZZZEEEDDDDZE.....#",
+   "#....EZZDDDZZEEEEEEEEEZZDDDZZE.....#",
+   "#.....EEZZZEE.........EEZZZEE......#",
+   "#.......EEE.............EEE........#",
+   "#..................................#",
+   "####################################"
+  ],
+  "entries": [
+   18
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "E",
+    "count": 43
+   },
+   {
+    "color": "E",
+    "count": 42
+   },
+   {
+    "color": "E",
+    "count": 42
+   },
+   {
+    "color": "E",
+    "count": 42
+   },
+   {
+    "color": "Z",
+    "count": 39
+   },
+   {
+    "color": "Z",
+    "count": 39,
+    "group": "A"
+   },
+   {
+    "color": "Z",
+    "count": 39
+   },
+   {
+    "color": "D",
+    "count": 54
+   },
+   {
+    "color": "D",
+    "count": 53
+   },
+   {
+    "color": "D",
+    "count": 53
+   },
+   {
+    "color": "D",
+    "count": 53
+   },
+   {
+    "color": "A",
+    "count": 22
+   },
+   {
+    "color": "A",
+    "count": 21,
+    "group": "A"
+   },
+   {
+    "color": "C",
+    "count": 40
+   },
+   {
+    "color": "C",
+    "count": 40
+   },
+   {
+    "color": "C",
+    "count": 39
+   },
+   {
+    "color": "J",
+    "count": 20
+   },
+   {
+    "color": "J",
+    "count": 19
+   },
+   {
+    "color": "G",
+    "count": 10
+   },
+   {
+    "color": "P",
+    "count": 13
+   },
+   {
+    "color": "P",
+    "count": 12
+   },
+   {
+    "color": "R",
+    "count": 32
+   },
+   {
+    "color": "R",
+    "count": 32
+   },
+   {
+    "color": "R",
+    "count": 32
+   }
+  ],
+  "tray": [
+   [
+    9,
+    10,
+    3,
+    22,
+    15,
+    13
+   ],
+   [
+    12,
+    7,
+    0,
+    6,
+    23,
+    20
+   ],
+   [
+    5,
+    11,
+    2,
+    4,
+    18,
+    17
+   ],
+   [
+    1,
+    19,
+    14,
+    16,
+    8,
+    21
+   ]
+  ],
+  "recipe": "latch+links+bud",
+  "overlay": {
+   "walls": [],
+   "sites": [],
+   "keys": [
+    [
+     21,
+     11
+    ],
+    [
+     22,
+     11
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     22,
+     12
+    ]
+   ]
+  },
+  "latches": [
+   {
+    "column": 0,
+    "depth": 4,
+    "key": 779
+   }
+  ],
+  "buds": [
+   {
+    "cells": [
+     297,
+     298,
+     299,
+     300,
+     301,
+     302,
+     333,
+     334,
+     335,
+     336,
+     337,
+     338,
+     369,
+     370,
+     371,
+     372,
+     373,
+     374,
+     405,
+     406,
+     407,
+     408,
+     409,
+     410,
+     441,
+     442,
+     443,
+     444,
+     445,
+     446,
+     477,
+     478,
+     479,
+     480,
+     481,
+     482
+    ],
+    "count": 170
+   }
+  ],
+  "difficulty": "Normal"
+ }
+}
