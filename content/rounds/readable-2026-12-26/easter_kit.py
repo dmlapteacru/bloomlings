@@ -164,16 +164,61 @@ def sprig(g,x,y,face='L',hair='G',light='L',look=0,mouth='P',ck='P'):
     g.fill(g.rect(c-11,y+21,3,2)|g.rect(c+9,y+21,3,2),ck)
     g.map(c-3,y+21,[r.replace('#',mouth) for r in ('KKKKKKK','K#####K','.K###K.','..KKK..')])
     return h
-def small_bunny(g,x,y,w=13,h=11,eh=9,sh='S',inn='P',body_h=9,look=0,bw=None,bc='W',bs=None,ew=3,lean=0):
+def small_bunny(g,x,y,w=13,h=11,eh=9,sh='S',inn='P',body_h=9,look=0,bw=None,bc='W',bs=None,ew=3,lean=0,c0='W',ck=None,near=0):
     """a little sitting bunny; x, y the head's upper left (its ears stand eh above)"""
     e=4 if w<15 else 5
-    for a,l in ((x+1,-lean),(x+w-1-e,lean)):
-        m=ear(a,y-eh,e,eh+3,l);body(g,m,'W')
+    for a,l in ((x+1+near,-lean),(x+w-1-e,lean)):
+        m=ear(a,y-eh,e,eh+3,l);body(g,m,c0)
         g.fill({p for p in m if (p[0]-1,p[1]) in m and (p[0]+1,p[1]) in m and y-eh+2<=p[1]<y},inn)
     if body_h: b=bw or w-2;body(g,E(x+(w-b)//2,y+h-3,b,body_h+3,2.5),bc,bs or sh)
-    m=body(g,E(x,y,w,h,2.5),'W',sh,k=1 if w<14 else 2)
-    c=x+w//2+look;v=y+h//2-2
+    m=body(g,E(x,y,w,h,2.5),c0,sh,k=1 if w<14 else 2)
+    c=x+w//2+look;v=y+(h-1)//2-2
     for q in (c-2-ew,c+3):
-        g.fill(g.rect(q,v,ew,4)-({(q,v),(q+ew-1,v),(q,v+3),(q+ew-1,v+3)} if ew>3 else set()),'K');g.fill({(q+1,v+1)},'W');g.keep.add((q+1,v+1))
+        g.fill(g.rect(q,v,ew,4 if ew>2 else 3)-({(q,v),(q+ew-1,v),(q,v+3),(q+ew-1,v+3)} if ew>3 else set()),'K')
+        if ew>2: g.fill({(q+1,v+1)},'W');g.keep.add((q+1,v+1))
     g.fill(g.rect(c-1,v+3,3,1),inn);g.fill({(c-1,v+5),(c,v+4),(c+1,v+5)},'K')
-    g.fill(g.rect(c-3-ew,v+4,3,2)|g.rect(c+1+ew,v+4,3,2),inn);return m
+    g.fill(g.rect(c-3-ew,v+4,3,2)|g.rect(c+1+ew,v+4,3,2),ck or inn);return m
+CH=['....YYYY....','..YYYYYYYY..','.YYYYYYYYYY.','.YYYYYYYYYO.','YYWKYYYYWKYO','YYKKYYYYKKYO','YYKKYBBYKKYO','YPPYBBBBYPPO','YPPYYBBYYPPO','YYYYYYYYYYYO','YKYYYYYYYYKO','YYKYYYYYYKYO','.YKYYYYYOKO.','.KYYYYOOOOK.','...OOOOOO...']
+def chick_s(g,x,y,beak='O',feet=True):
+    """a small chick, 12 wide and 15 high, its feet under it"""
+    m={(x+i,y+j) for j,r in enumerate(CH) for i,q in enumerate(r) if q!='.'}
+    if feet:
+        for q in (x+2,x+7): f=g.rect(q,y+15,3,2);line(g,f);g.fill(f,beak)
+    line(g,m);g.map(x,y,[r.replace('B',beak) for r in CH])
+    for q in (x+2,x+8): g.keep.add((q,y+4))
+    return m
+def hat(g,x,y,c,d,w=8,h=8,top='W'):
+    """a party hat, w wide at its foot, with a pompon; y its tip"""
+    m=set()
+    for j in range(h): r=(j+1)*w/h/2;m|={(x+i,y+j) for i in range(w) if abs(i+.5-w/2)<=max(r,.9)}
+    line(g,m);g.fill(m,c);g.fill(cut(m,lambda i,j:j-y in (h//2,h//2+1)),d);p=g.rect(x+w//2-2,y-3,4,3,1);line(g,p);g.fill(p,top)
+def puff(g,cx,cy,rx,ry,n,r,a0=0):
+    """a woolly mass: an ellipse with n round bumps on its edge"""
+    m=g.ell(cx,cy,rx,ry)
+    for k in range(n): a=a0+k*2*math.pi/n;m|=g.ell(cx+rx*math.cos(a),cy+ry*math.sin(a),r,r)
+    return m
+def curl(g,x,y,c='S',f=1):
+    """a curl in the wool"""
+    for j,r in enumerate(['##....##','.##..##.','..####..']): g.fill({(x+i,y+j) for i,q in enumerate(r) if q=='#'},c)
+def sprig_s(g,x,y,face='L',hair='G',light='L',mouth='P',ck='P'):
+    """Sprig's head for a smaller place, about 23 wide and 21 high"""
+    F=lambda *a:leaf(g,x+a[0],y+a[1],x+a[2],y+a[3],*a[4:])
+    def put(m,*lit):
+        line(g,m);g.fill(m,hair)
+        for q in lit: g.fill(q&m,light)
+    put(F(10.5,5,18,-2,6,.7,1));put(F(12,5,24.5,6,7,.65,-1.5));put(F(9.5,5,-2,5,7,.65,1))
+    put(F(14,3,22,18,8.5,.65,-1.5));put(F(8,3,1,18,8.5,.65,1.5))
+    h=body(g,E(x+3,y+6,17,15,2.5),face,hair,k=1)
+    put(F(2,10,20,8,8.5,.6,-3),F(7,5,13,4.4,2.4))
+    c=x+11
+    for q in (c-6,c+4): g.fill(g.rect(q,y+12,3,4),'K');g.fill({(q,y+12),(q,y+13)} if 0 else {(q+1,y+12),(q+1,y+13)},'W');g.keep|={(q+1,y+12),(q+1,y+13)}
+    g.fill(g.rect(c-8,y+16,2,2)|g.rect(c+7,y+16,2,2),ck)
+    g.map(c-2,y+16,[r.replace('#',mouth) for r in ('KKKKK','K###K','.KKK.')]);return h
+def duck(g,x,y,c='W',sh='S',beak='O',s=1,ck='P'):
+    """a swimming duck looking left, 26 wide and 18 high at s=1, its belly in the water; x, y its box's upper left"""
+    q=lambda *a:E(x+round(a[0]*s),y+round(a[1]*s),round(a[2]*s),round(a[3]*s),2.3)
+    b=q(6,8,19,11)|g.poly([(x+17*s,y+12*s),(x+26*s,y+5*s),(x+25*s,y+14*s)]);h=q(3,0,12,12)
+    k=g.rect(x-round(1*s),y+round(6*s),round(5*s),round(3*s),1 if s>.8 else 0);line(g,k);g.fill(k,beak)
+    line(g,b|h);g.fill(b|h,c)
+    if sh: g.fill({p for p in b if (p[0]+1,p[1]+2) not in b},sh)
+    return b,h

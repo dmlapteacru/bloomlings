@@ -28,14 +28,6 @@ def trunk(g,a,b,c,r0,r1,col,rings=None,step=5):
         for y in ys[3::step]: g.fill({p for p in m if p[1]==y},rings)
     return m
 def disc(cx,cy,r): return {(i,j) for j in range(int(cy-r)-2,int(cy+r)+3) for i in range(int(cx-r)-2,int(cx+r)+3) if (i+.5-cx)**2+(j+.5-cy)**2<=r*r}
-def sunflower(g,cx,cy,r,mid='B',c='Y',shade='O',n=10,core=.5,ring=None):
-    """cx, cy the middle (may be a half)"""
-    q=r*.36;m=disc(cx,cy,r*.72)
-    for k in range(n):
-        a=-math.pi/2+k*2*math.pi/n;m|=disc(cx+math.cos(a)*(r-q),cy+math.sin(a)*(r-q),q)
-    line(g,m);g.fill(m,c)
-    if shade: g.fill({p for p in m if (p[0]+1,p[1]+2) not in m and (p[0]-1,p[1]-2) in m},shade)
-    k=disc(cx,cy,r*core);line(g,k,ring or 'K');g.fill(k,mid);return m
 def wave(g,x,y,w,c='W'):
     """a flat double stroke of a wave"""
     g.fill(g.rect(x+1,y,w-3,1)|g.rect(x,y+1,w-1,1),c)
@@ -64,28 +56,19 @@ def dome(cx,cy,rx,ry,ang=0,scal=0,n=5):
                 if abs(t)>=1: continue
                 f=((t+1)/2*n)%1
                 if v>scal*math.sqrt(max(0,1-(2*f-1)**2)): continue
-            o[(i,j)]=min(n-1,max(0,int((math.asin(max(-1,min(1,t)))/math.pi+.5)*n) if False else int((t+1)/2*n)))
+            o[(i,j)]=min(n-1,max(0,int((t+1)/2*n)))
     return o
 def panels(g,d,cols):
     line(g,set(d))
     for p,k in d.items(): g.fill({p},cols[k%len(cols)])
 
-def bloom(g,cx,cy,r,c,mid='Y',shade=None,n=5,q=.4,d=.6,core=.26,turn=0):
-    """a flower of n clear round petals; cx, cy its middle (may be a half), r its reach"""
-    m=disc(cx,cy,r*.45)
-    for k in range(n):
-        a=-math.pi/2+turn+k*2*math.pi/n;m|=disc(cx+math.cos(a)*r*d,cy+math.sin(a)*r*d,r*q)
-    line(g,m);g.fill(m,c)
-    if shade: g.fill({p for p in m if (p[0]+1,p[1]+2) not in m and (p[0]-1,p[1]-2) in m},shade)
-    g.fill(disc(cx,cy,max(1.2,r*core)),mid);return m
 def beam(g,a,b,r,c,out=True):
     """a straight bar from a to b, r its half width"""
     m=brush(g,[a,b],(r,r))
     if out: line(g,m)
     g.fill(m,c);return m
-F11=['....CCC....','...CCCCC...','CCC.CCC.CCC','CCCCCCCCCCC','CCCCMMMCCCC','.CCCMMMCCC.','..CCMMMCC..','.CCCCCCCCC.','.CCCC.CCCC.','.CCC...CCC.']
+F11=['....CCC....','...CCCCC...','CC.CCCCC.CC','CCCCCCCCCCC','CCCCMMMCCCC','.CCCMMMCCC.','..CCMMMCC..','.CCCCCCCCC.','.CCCC.CCCC.','.CCC...CCC.']
 F9=['...CCC...','..CCCCC..','CCCCCCCCC','CCCMMMCCC','CCCMMMCCC','.CCMMMCC.','.CCCCCCC.','.CCC.CCC.','..C...C..']
-F7=['..CCC..','CCCCCCC','CCMMMCC','CCMMMCC','CCMMMCC','CCCCCCC','..CCC..']
 def pic(g,x,y,rows,col={},out=True,only=None):
     """a picture of pixel rows with its outline; col renames its letters"""
     m={(x+i,y+j) for j,r in enumerate(rows) for i,c in enumerate(r) if c!='.'}
@@ -103,43 +86,9 @@ def starfish(g,cx,cy,r,c,shade=None,turn=0,a0=2.7,a1=1.3,face=True):
     return m
 BOW=['CC...CC','CCC.CCC','CCCCCCC','CCC.CCC','CC...CC']
 BOW5=['CC.CC','CCCCC','CC.CC']
-def scallop(g,cx,cy,r,cols,half=72,bump=1.1,foot='R',squash=1.0):
-    """a fan shell, cx, cy its hinge at the bottom, r its height; cols its ribs"""
-    n=len(cols);M={}
-    for j in range(int(cy-r)-3,int(cy)+3):
-        for i in range(int(cx-r*1.4)-3,int(cx+r*1.4)+4):
-            x=(i+.5-cx)/squash;y=cy-(j+.5)
-            a=math.degrees(math.atan2(x,y));d=math.hypot(x,y)
-            if y<-.6 or abs(a)>half: continue
-            t=(a+half)/(2*half)*n;f=t%1
-            if d<=r+bump*(1-(2*f-1)**2)*1.2-.6: M[(i,j)]=min(n-1,int(t))
-    b=g.rect(round(cx)-3,round(cy)-1,6,3,1)|g.rect(round(cx)-3,round(cy)-1,6,2)
-    line(g,set(M)|b);panels_=[g.fill({p},cols[k]) for p,k in M.items()];g.fill(b,foot);return set(M)|b
-
-SNAIL=['...CCCC....','.CCCCCCC...','CCKKKKCCC..','CKCCCCKCC..','CKCKKCKCCC.','CKCKCCKCCCC','CKCCCKKCCCC','CCKKKCCCCCC','.CCCCCCCCC.']
+SNAIL=['...CCCC....','.CCCCCCC...','CCKKKKCCC..','CKIIIIKCC..','CKIKKIKCCC.','CKIKIIKCCCC','CKIIIKKCCCC','CCKKKCCCCCC','.CCCCCCCCC.']
 def smile(g,x,y,w=4): g.fill(g.rect(x+1,y+1,w-2,1)|{(x,y),(x+w-1,y)},'K')
-def shell(g,cx,cy,r,c,band,half=78,n=5,b0=.52,b1=.72):
-    """a scallop: a fan of n ribs parted by lines, a band across them; cx, cy its hinge (cx a half for an odd width)"""
-    M={}
-    for j in range(int(cy-r)-3,int(cy)+3):
-        for i in range(int(cx-r)-4,int(cx+r)+4):
-            x=i+.5-cx;y=cy-(j+.5);a=math.degrees(math.atan2(x,y));d=math.hypot(x,y)
-            if y<0 or abs(a)>half: continue
-            t=(a+half)/(2*half)*n;f=t%1;e=r-1.3+1.6*math.sqrt(max(0,1-(2*f-1)**2))
-            if d<=e: M[(i,j)]=(d,t)
-    foot=g.rect(round(cx-3.5),round(cy)-2,7,3,1)
-    line(g,set(M)|foot);g.fill(set(M),c);g.fill({p for p,(d,t) in M.items() if b0*r<=d<=b1*r},band)
-    for k in range(1,n):
-        a=math.radians(-half+k*2*half/n)
-        g.fill({(int(math.floor(cx+math.sin(a)*q/3)),int(math.floor(cy-math.cos(a)*q/3))) for q in range(int(r*.36*3),int((r-.6)*3))}&set(M),'K')
-    g.fill(foot,band);return set(M)
-def pickets(g,x,y,n,h,w=3,gap=3,c='W',rails=(3,)):
-    """a garden fence of n pointed boards"""
-    for r in rails: m=g.rect(x-gap,y+r,n*(w+gap)+gap,2);line(g,m);g.fill(m,c)
-    for k in range(n):
-        a=x+k*(w+gap);m=g.rect(a,y+1,w,h-1)|g.rect(a+1,y,w-2,1);line(g,m);g.fill(m,c)
 SCALLOP=['........CCC........','....CCCCCCCCCCC....','..CCCCKCCCCCKCCCC..','.CCCCCKCCCCCKCCCEE.','CCCCCCKCCCCCKCCCEEE','CKCCCCCKCCCKCCEEEKE','CCKCCCCKCCCKCCEEKEE','CCCKCCCKCCCKCCEKEEE','.CCCKCCCKCKCCEKEEE.','..CCCKCCKCKCCKEEE..','...CCCKCCKCCKEEE...','....CCCCCCCCEEE....','......DDDDDDD......','.....DDDDDDDDD.....']
-DAISY=['....CCC....','.CC.CCC.CC.','.CCCCCCCCC.','..CCCCCCC..','CCCCMMMCCCC','CCCCMMMCCCC','CCCCMMMCCCC','..CCCCCCC..','.CCCCCCCCC.','.CC.CCC.CC.','....CCC....']
 def boards(g,x,y,n,h,w=4,c='W'):
     """a fence of n pointed boards side by side, one line between two"""
     for k in range(n):
@@ -147,13 +96,31 @@ def boards(g,x,y,n,h,w=4,c='W'):
 SUN=['......CCC......','..CC.CCCCC.CC..','.CCCCCCCCCCCCC.','.CCCCCCCCCCCCE.','..CCCMMMMMCCC..','.CCCMMMMMMMCCC.','CCCCMMMMMMMCCCC','CCCCMMMMMMMCCCE','CCCCMMMMMMMCCEE','.CCCMMMMMMMCCE.','..CCCMMMMMCCE..','.CCCCCCCCCCCEE.','.CCCCCCCCCCEEE.','..CC.CCCEE.EE..','......CEE......']
 SUN_S=['....CCC....','.CC.CCC.CC.','.CCCCCCCCC.','..CMMMMMC..','CCCMMMMMCCC','CCCMMMMMCCE','CCCMMMMMCEE','..CMMMMMC..','.CCCCCCCEE.','.CC.CCE.EE.','....CEE....']
 DUCK=['...YYYY..','..YYYYYY.','..YYKYYOO','..YYYYYOO','...YYYY..','Y.YYYYYY.','YYYYYYYYY','YYYOOOYYY','.YYYOOYYY','..YYYYYY.']
-def ring_(g,x,y,w,h,c,t=2):
-    o=E(x,y,w,h,2.2);i=E(x+t,y+t,w-2*t,h-2*t,2.2);line(g,o);g.fill(o-i,c);line_in={p for p in i if any(q in o-i for q in ((p[0]+1,p[1]),(p[0]-1,p[1]),(p[0],p[1]+1),(p[0],p[1]-1)))};return o,i,line_in
-def speaker(g,x,y,w,h,c,cone='N',shade=None,cap=None):
+STAR13=['......Y......','.....YYY.....','.....YYY.....','....YYYYY....','YYYYYYYYYYYYY','.YYYYYYYYYYE.','..YYYYYYYEE..','...YYYYYEE...','...YYYYYEE...','..YYYYYYYEE..','..YYYY.YEEE..','..YY.....EE..']
+NOTE=['.....WWWWWWWWWWW','.....WWWWWWWWWWW','.....WWWWWWWWWWW','.....WW.......WW','.....WW.......WW','.....WW.......WW','.....WW.......WW','.....WW.......WW','.WWWWWW...WWWWWW','WWWWWWW..WWWWWWW','WWWWWWW..WWWWWWW','WWWWWW...WWWWWW.','.WWWW.....WWWW..']
+def speaker(g,x,y,w,h,c,cone='N',cap='Y'):
     """a loudspeaker with a small and a big round cone"""
     m=g.rect(x,y,w,h);line(g,m);g.fill(m,c)
-    if shade: g.fill(g.rect(x+w-2,y,2,h),shade)
-    a=round(w*.5);b=w-3;d=(w-b)//2
-    for q in (E(x+(w-a)//2,y+2,a,a,2.1),E(x+d,y+h-b-2,b,b,2.1)): line(g,q);g.fill(q,cone)
-    if cap: g.fill(E(x+(w-a)//2+a//2-1,y+2+a//2-1,2,2),cap) if False else None;q=E(x+d+b//2-1,y+h-b-2+b//2-1,3 if b%2 else 2,3 if b%2 else 2,2.4);g.fill(q,cap)
-NOTE=['....WWWWWWWW','....WWWWWWWW','....WWWWWWWW','....WW....WW','....WW....WW','....WW....WW','....WW....WW','.WWWWW.WWWWW','WWWWWWWWWWWW','WWWWW.WWWWW.','.WWW...WWW..']
+    b=w-2;a=b-2
+    for d,yy in ((a,y+2),(b,y+h-b-2)):
+        xx=x+(w-d)//2;g.fill(E(xx,yy,d,d,2.1),cone);k=2 if d%2==0 else 3;g.fill(g.rect(xx+(d-k)//2,yy+(d-k)//2,k,k),cap)
+GUITAR=['....RRRRR....','....RRRRR....','....RRRRR....']+['.....WWW.....']*9+['..OOOWWWOOO..','.OYOOWWWOOOO.','.OYOOWWWOOOO.','.OOOOWWWOOOO.','..OOKKKKKOO..','..OOKKKKKOO..','.OOOKKKKKOOO.','OYOOOKKKOOOOO','OYOOOOOOOOOOO','OYOOOOOOOOOOO','OOOWWWWWWWOOO','OOOOOOOOOOOOO','.OOOOOOOOOOO.','..OOOOOOOOO..']
+def melon(g,cx,cy,r,ang=0,seeds=(),rind='G',band='W',flesh='R',depth=1.0):
+    """a half slice with its cut side up; cx, cy the middle of the cut, r its half width"""
+    a=math.radians(ang);M={}
+    for j in range(int(cy-r)-2,int(cy+r)+3):
+        for i in range(int(cx-r)-2,int(cx+r)+3):
+            x=i+.5-cx;y=j+.5-cy;u=x*math.cos(a)+y*math.sin(a);v=(-x*math.sin(a)+y*math.cos(a))/depth
+            if v>=0 and u*u+v*v<=r*r: M[(i,j)]=math.hypot(u,v)
+    line(g,set(M))
+    for p,d in M.items(): g.fill({p},rind if d>r-2.1 else band if d>r-3.6 else flesh)
+    for x,y in seeds: g.fill({(x,y),(x,y+1)},'K')
+    return set(M)
+def globe(g,cx,cy,r,cols,ang=20,cap=None):
+    """a beach ball: curved panels leaning by ang"""
+    a=math.radians(ang);m=disc(cx,cy,r);line(g,m);n=len(cols)
+    for i,j in m:
+        x=i+.5-cx;y=j+.5-cy;u=x*math.cos(a)+y*math.sin(a);v=-x*math.sin(a)+y*math.cos(a)
+        t=u/max(.01,math.sqrt(max(.01,r*r-v*v)));g.fill({(i,j)},cols[min(n-1,max(0,int((t+1)/2*n)))])
+    return m
+GULL=['.WWWW....','.WWKWW...','OOWWWW...','.WWWWWWW.','.WWWNNNNN','.WWWWNNN.','..WWWWW..','...O.O...']

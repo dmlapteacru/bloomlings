@@ -1,12 +1,12 @@
-"""Puts the readable pictures into the events: python3 apply.py [--repo] (without it only says what would change). The large scenes from work/<code>.json
+"""Puts the readable pictures into the events: python3 apply.py [--repo] [event ...] (without it only says what would change). The large scenes from work/<code>.json
 (python3 check.py writes them), the small ones from small-<event>.json: the same codes, version + 1, their colours in palette-clean.json. A picture whose
 cells changed loses its bank (its levels are built again); one with only new colours keeps its candidates but those with accents."""
 import sys,glob
 from lib import *
-H=os.path.dirname(os.path.abspath(__file__));GO='--repo' in sys.argv;OLD=json.load(open(H+'/was.json'))
+H=os.path.dirname(os.path.abspath(__file__));GO='--repo' in sys.argv;OLD=json.load(open(H+'/was.json'));EV=('valentine','easter','summer-fest')
 def w(f,o):
     if GO: open(f,'w').write(json.dumps(o,ensure_ascii=False,indent=1)+'\n')
-for ev in ('valentine','easter','summer-fest'):
+for ev in [a for a in sys.argv[1:] if a in EV] or EV:
     D=B+f'content/events/{ev}';N={c:v for c,v in json.load(open(f'{H}/small-{ev}.json')).items()};miss=[]
     for c,v in OLD.items():
         if v['event']!=ev: continue

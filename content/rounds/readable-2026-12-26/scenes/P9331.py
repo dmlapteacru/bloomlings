@@ -14,11 +14,11 @@ def draw():
     b=body(g,E(14,30,16,20,2.4),'L')
     sprig(g,8,3)
     k=cut(b,lambda i,j:j>=36+(2 if (i-14)%6 in (0,1) else 0));g.fill(k,'G');g.fill({p for p in b-k if (p[0],p[1]+1) in k},'K')
-    g.fill(g.rect(31,8,3,1)|g.rect(32,9,4,3),'G')
+    g.fill(g.rect(31,8,3,1)|g.rect(32,9,4,3)|{(36,10),(37,11)},'G')
     # the eggs
     q=pegg(g,31,26,16,20,'V');g.fill(zig(q,32,3,6,2,31),'Y');g.fill(zig(q,39,3,6,2,31),'W');g.fill(g.rect(35,28,2,2),'W')
     a=E(27,34,8,6);body(g,a,'L')
     q=pegg(g,12,37,9,11,'Y');g.fill(g.rect(12,41,9,3)&q,'P')
-    tulip(g,1,31,'P','V',8,'D','v')
+    q=leaf(g,4.4,48,-.4,40,4)|leaf(g,4.6,48,9.4,40,4)|g.rect(4,39,1,9);g.fill(q,'D');tulip(g,1,31,'P','V')
     daisy(g,24,41)
     return g

@@ -3,30 +3,28 @@ from lib import *
 PAL=dict(S='#86E0FF',N='#1F6FDD',G='#8FD13A',D='#0F6B50',P='#FFA6CC',R='#EA2D57',Y='#FFD92E')
 def draw():
     g=A(46,46,'S')
+    cl(g,17,-3,'M')
     # round trees, a hedge, the lawn
     for f in (0,1):
         F=lambda m:{(45-x,y) for x,y in m} if f else m
-        m=F(E(-8,-4,20,21)|E(-6,8,16,12));line(g,m);g.fill(m,'G')
-    h=E(-5,17,20,20)|E(31,17,20,20)|E(8,21,30,14);g.fill(h,'D')
-    g.fill(g.rect(0,33,46,13),'G')
+        m=F(E(-9,-4,20,22)|E(-6,8,15,13));line(g,m);g.fill(m,'G')
+    h=E(-5,18,20,20)|E(31,18,20,20)|g.rect(6,17,34,18);g.fill(h,'D')
+    g.fill(g.rect(0,34,46,12),'G')
     # lamps
-    for x in (3,41):
-        g.fill(g.rect(x,14,2,21),'K');q=g.rect(x-2,8,6,6);line(g,q);g.fill(q,'Y');pix(g,x-3,4,['...KK...','..KKKK..','.KKKKKK.','KKKKKKKK'])
-    # the two jets that make a heart
-    a=heart_mask(10,5,26,26);line(g,a);g.fill(a,'W');b=heart_mask(13,8,20,20);g.fill(b,'N')
-    # the lower basin
-    w=E(7,26,32,8,2.8);line(g,w);g.fill(w,'S')
-    b=g.poly([(7,33),(39,33),(33,42),(13,42)]);line(g,b);g.fill(b,'P')
+    for x in (2,42):
+        g.fill(g.rect(x,14,2,22),'K');q=g.rect(x-1,8,4,6);line(g,q);g.fill(q,'Y');pix(g,x-2,4,['..KK..','.KKKK.','KKKKKK'])
+    # the two jets that make a heart, the water between them
+    a=heart_mask(10,3,26,27);line(g,a);g.fill(a,'W');g.fill(heart_mask(13,6,20,21),'S');g.fill(heart_mask(15,8,16,17),'N')
+    # the lower basin: water, rim, bowl, foot
+    w=E(8,26,30,9,2.8);line(g,w);g.fill(w,'S')
+    b=g.poly([(6,33),(40,33),(37,42),(9,42)]);line(g,b);g.fill(b,'P')
     r=g.rect(5,31,36,3,1);line(g,r);g.fill(r,'W')
-    f=g.rect(11,42,24,5);line(g,f);g.fill(f,'W')
-    # the pillar, the upper bowl with its falling water, the heart on top
-    s=g.rect(21,13,4,17);line(g,s);g.fill(s,'P')
-    g.fill(g.rect(16,20,2,8)|g.rect(28,20,2,8),'S')
-    u=g.rect(15,18,16,2)|g.rect(17,20,12,2)|g.rect(19,22,8,1);line(g,u);g.fill(u,'P');g.fill(g.rect(15,18,16,2),'W')
-    hrt(g,18,4,10,'R')
-    hrt(g,18,34,10,'R',None,None)
-    # rose bushes at the sides
+    f=g.rect(12,42,22,5);line(g,f);g.fill(f,'W')
+    # a heart on its pillar in the middle
+    s=g.rect(21,20,4,10);line(g,s);g.fill(s,'P');s=g.rect(18,20,10,2);line(g,s);g.fill(s,'P')
+    hrt(g,18,10,10,'R')
+    for x in (10,19,28): g.fill(hm(x,36,8) if x==19 else set(),'R')
+    # roses at the sides
     for f in (0,1):
-        m=E(37,34,14,18) if f else E(-5,34,14,18);line(g,m);g.fill(m,'D')
-        rosy(g,37 if f else -1,37,'P','R')
+        rosy(g,36 if f else 0,36,'P','R')
     return g

@@ -8,7 +8,7 @@ def draw():
     m=E(-8,-5,18,18)|E(20,14,24,16);line(g,m);g.fill(m,'D')
     w=g.rect(2,12,15,14)|g.poly([(2,12.5),(17,12.5),(9.5,5)]);line(g,w);g.fill(w,'W')
     r=g.poly([(9.5,1),(22,14),(17.5,14),(9.5,6),(1.5,14),(-3,14)]);line(g,r);g.fill(r,'P')
-    q=g.rect(6,13,6,6);line(g,q);g.fill(q,'Y');g.fill(g.rect(9,13,1,6)|g.rect(6,16,6,1),'K') if 0 else None
+    q=g.rect(6,13,6,6);line(g,q);g.fill(q,'Y')
     # meadow, hedge and fence, stepping stones
     g.fill(g.rect(0,26,40,14),'G')
     h=E(-4,20,12,12)|E(5,21,10,8);g.fill(h,'D');pickets(g,0,23,3,9,'D')

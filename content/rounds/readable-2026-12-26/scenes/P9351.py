@@ -17,5 +17,5 @@ def draw():
     body(g,E(16,14,21,15,2.5),'W','S');face(g,26,18,21,4,4,7,shut=True)
     for x in (12,35): body(g,E(x,24,6,6),'W')
     for x in (17,27): q=body(g,E(x,32,9,9),'W');g.fill(E(x+2,35,5,4),'P')
-    daisy(g,2,37);daisy(g,38,41)
+    daisy(g,2,37)
     return g

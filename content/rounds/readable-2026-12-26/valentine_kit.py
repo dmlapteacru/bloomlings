@@ -27,11 +27,9 @@ def hrt(g,x,y,w,c,shade=None,glint='W',out=True,k=2,h=None):
         s={(x+2,y+2),(x+3,y+2),(x+2,y+3)} if w>=11 else {(x+1,y+1),(x+2,y+1),(x+1,y+2)}
         g.fill(s,glint);g.keep|=s
     return m
-BL7=['..#o#..','..###..','##@@@##','o#@@@#o','.##@##.','.##.##.','.#o.o#.']
 def blossom(g,x,y,c,mid,out=None,big=False):
     """a five-petal blossom 7 cells wide (big: 9), upper left corner at x, y"""
-    R=['..###..','..###..','##.@.##','##@@@##','.##@##.','.##.##.','.##.##.'] if not big else ['...###...','..#####..','..#####..','###@@@###','###@@@###','####@####','.###.###.','.###.###.','..##.##..']
-    if not big: R=['..###..','..###..','###@###','##@@@##','.##@##.','###.###','.##.##.']
+    R=['..###..','..###..','###@###','##@@@##','.##@##.','###.###','.##.##.'] if not big else ['...###...','..#####..','..#####..','###@@@###','###@@@###','####@####','.###.###.','.###.###.','..##.##..']
     m={(x+i,y+j) for j,r in enumerate(R) for i,ch in enumerate(r) if ch!='.'}
     if out: line(g,m,out)
     g.map(x,y,[r.replace('#',c).replace('@',mid) for r in R]);return m
@@ -69,7 +67,35 @@ def rose(g,x,y,c,shade,s=9,out='K'):
        7:['..CCC..','.CSSSC.','CSCCCSC','CSCSSSC','CSSCCCC','.CCSSC.','..CCC..']}[s]
     return pix(g,x,y,[r.replace('C',c).replace('S',shade) for r in R],out)
 def rosy(g,x,y,c,shade,s=10,out='K'):
-    """a rose from the side: the curl on top, two big petals crossing below; 10 by 9 or 8 by 7"""
-    R={10:['...SSSS...','..SSCCSS..','.CSSSSSSC.','CCCSSSSCCC','CCCCSSCCCC','CCCCCSCCCC','CCCCCSCCCC','.CCCCCCCC.','..CCCCCC..'],
-       8:['..SSSS..','.CSCCSC.','CCSSSSCC','CCCSSCCC','CCCCSCCC','.CCCCCC.','..CCCC..']}[s]
+    """a rose from the side: the curl on top, the outer petals' edges below; 10 by 9 or 8 by 7"""
+    R={10:['..SSSSSS..','.SSCCCCSS.','CCSSCCSSCC','CCCSSSSCCC','CCCCSSCCCC','SCCCCCCCCS','SSCCCCCCSS','.SSCCCCSS.','..CCCCCC..'],
+       8:['..SSSS..','.SSCCSS.','CCSSSSCC','CCCSSCCC','SSCCCCSS','.SSCCSS.','..CCCC..']}[s]
     return pix(g,x,y,[r.replace('C',c).replace('S',shade) for r in R],out)
+
+FLAME=['...Y...','...YY..','..YYY..','..YYYY.','.YYYYY.','.YYWWY.','.YYWWY.','..YYY..']
+def candle(g,x,y,h,dish=True,shade='P',gold='Y'):
+    """a candle 5 cells wide with its flame (7 by 8, the upper left corner x, y), h the wax, on a golden dish"""
+    c=g.rect(x+1,y+9,5,h);line(g,c);g.fill(c,'W');g.fill(g.rect(x+4,y+11,2,h-2),shade)
+    pix(g,x,y,[r.replace('Y',gold) for r in FLAME],'K')
+    if dish: d=g.rect(x,y+9+h,7,2)|g.rect(x+1,y+11+h,5,1);line(g,d);g.fill(d,gold)
+
+SWAN=['.......WWWWWW.....','.....WWWWWWWWWW...','....WWWWWWWWWWWW..','....WWWWWWWWKKWR..','....WWWWW..WKKWRR.','....WWWW...WWWWRRR','....WWWWW...WWWRR.','.....WWWWW........','......WWWWW.......','.......WWWWW......','W......WWWWWW.....','WW....WWWWWWWW....','WWWWWWWWWWWWWWW...','WWWWWWWWWWWWWWWW..','.WWSSSSSSWWWWWWW..','.WWWSSSSSSWWWWWW..','..WWWSSSSSWWWWWW..','..WWWWWWWWWWWWW...','...WWWWWWWWWWW....','.....WWWWWWW......']
+def lily(g,x,y,c='P',mid='W',pad='G',w=13):
+    """a water lily 9 wide on its pad w wide"""
+    p=E(x,y+4,w,5,2.6);line(g,p);g.fill(p,pad);k=(w-9)//2
+    return pix(g,x+k,y,[r.replace('C',c).replace('M',mid) for r in ['....C....','C..CCC..C','CCCCMCCCC','CCCMMMCCC','.CCCCCCC.','..CCCCC..']],'K')
+def pennants(g,xs,y,cols,w=7):
+    """pointed flags on a cord"""
+    a=min(xs);b=max(xs)+w;g.fill(g.rect(a-1,y,b-a+2,1),'K')
+    for i,x in enumerate(xs):
+        m=set()
+        for j in range((w+1)//2): m|=g.rect(x+j,y+1+j,w-2*j,1)
+        if w>5: m={(px,py+1) for px,py in m}|g.rect(x,y+1,w,1)
+        line(g,m);g.fill(m,cols[i%len(cols)])
+def cupcake(g,x,y,f,sh,c,d,top='R'):
+    """a cupcake 9 wide and 10 high: berry, frosting f with its shade sh, a paper cup of c and d"""
+    return pix(g,x,y,[r.replace('t',top).replace('f',f).replace('s',sh).replace('c',c).replace('d',d) for r in ['...ttt...','...ttt...','..fffff..','.fffffff.','fffffffff','fffffssss','.ccdddcc.','.ccdddcc.','.ccdddcc.','..cdddc..']],'K')
+
+def star7(g,x,y,c,out='K'):
+    """a star 7 by 6 with thick arms"""
+    return pix(g,x,y,[r.replace('C',c) for r in ['...C...','..CCC..','CCCCCCC','.CCCCC.','.CCCCC.','.CC.CC.']],out)

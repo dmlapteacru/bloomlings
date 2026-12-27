@@ -29,6 +29,19 @@ The owner's word: the cleaner variant for every round, tones of a picture never 
   gentle positions and the album objects' due levels stay. `events.mjs series` prints the sizes and the biggest step.
 - Large boards from 1450 cells are built with a mechanic (without one they come out too easy): `build_events.mjs`.
 
+## Readable scenes (the owner, 2026-12-26)
+
+The owner's word over the large scenes: twelve shades are good for recognising the picture but hard to play; levels of 2000 cells and more should be
+half as many; the shades further apart; and the colours lie scattered all over, so the eye cannot find the one it needs. Then, over four trial
+pictures: "Yes, redraw all 68 large scenes." The study, the style (`STYLE.md`), the drawing kit and every scene's script are
+`content/rounds/readable-2026-12-26/`. What changed (the numbers and sizes of the sections below are the earlier builds'):
+
+- All 68 large scenes are drawn again, few big things with one dark outline: 30-94 patches of colour instead of 99-478, at most 8 crumbs. Five an event have 2000
+  cells or more (they were ten or eleven), the rest 1369-1980.
+- Every event picture has at most nine shades with its outline (`small.py` folded the small ones), any two at least ΔE2000 24 apart (27 where possible).
+- `events.mjs` refuses a candidate with accents, with more than nine shades or with two shades under 24; `build.mjs` there builds the candidates
+  (`apply.py --repo` first, which empties the banks of the pictures that changed).
+
 ## Large scenes (the owner, 2026-12-10)
 
 The owner's second sheet per event, "Large Scenes": 25 scenes each, 50×50 to 59×59 cells (2500–3500), 12 colours, read

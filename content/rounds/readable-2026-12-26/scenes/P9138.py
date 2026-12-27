@@ -1,23 +1,23 @@
 from summer_kit import *
 def draw():
     g=A(45,45,'N')
-    g.fill(g.rect(0,9,3,26),'B');g.fill(g.rect(3,9,1,26),'K')
+    g.fill(g.rect(0,8,2,26),'B');g.fill(g.rect(2,8,1,26),'K')
     awn(g,-1,9,'RWRWRWRWR',0,5,0,{},2)
     # the ducks on their shelf
-    for x in (4,14,24): pic(g,x,14,DUCK)
-    g.fill(g.rect(4,25,41,2),'S');g.fill(g.rect(4,24,41,1)|g.rect(4,27,41,1),'K')
+    g.fill(g.rect(3,22,42,2),'O');g.fill(g.rect(3,21,42,1)|g.rect(3,24,42,1),'K')
+    for x in (3,13,23): pic(g,x,12,DUCK)
     # the rings
-    for x,c in ((4,'W'),(13,'P'),(22,'Y')):
-        o,i,l=ring_(g,x,28,8,6,c);g.fill(l,'K')
+    for x,c in ((3,'S'),(13,'P'),(22,'Y')): m=E(x,24,9,8,2.2);line(g,m,only=lambda p:p[1]>24);g.fill(m-{p for p in m if p[1]<25},c);g.fill(E(x+2,26,5,4,2.2),'N')
     # the counter
-    g.fill(g.rect(0,34,45,3),'O');g.fill(g.rect(0,33,45,1)|g.rect(0,37,45,1),'K')
-    stripes(g,g.rect(0,38,45,7),'RWRWRWRWR',5,0)
-    star(g,16,33,13,13,'Y','O')
+    g.fill(g.rect(0,32,45,3),'O');g.fill(g.rect(0,31,45,1)|g.rect(0,35,45,1),'K')
+    stripes(g,g.rect(0,36,45,9),'RWRWRWRWR',5,0)
+    pic(g,16,32,STAR13,dict(E='O'))
     # the bear
-    for x in (31,40): body(g,E(x,12,5,5),'O')
-    body(g,E(32,24,12,13,2.5),'O');g.fill(E(35,27,6,7),'Y')
-    body(g,E(31,14,14,11,2.5),'O','B',k=1);g.fill(E(35,19,6,5),'Y')
-    eyes(g,33,41,17,2,2);g.fill(g.rect(37,19,2,1)|g.rect(36,22,4,1),'K')
-    for x in (30,42): body(g,E(x,27,4,6),'O')
-    for x in (31,39): body(g,E(x,33,6,5),'O')
+    for x in (32,40): body(g,E(x,11,5,5),'O');g.fill(g.rect(x+1+(x>35),13,2,2),'Y')
+    body(g,E(33,22,11,12,2.5),'O');g.fill(E(35,26,7,6),'Y')
+    body(g,E(32,13,13,11,2.5),'O');g.fill(E(35,18,7,5),'Y')
+    eyes(g,34,41,16,2,3);g.fill(g.rect(37,18,3,1)|{(38,19)},'K');smile(g,36,20,5);g.fill(g.rect(33,19,2,2)|g.rect(42,19,2,2),'P')
+    pic(g,36,24,BOW5,dict(C='R'))
+    for x in (31,42): body(g,E(x,26,4,6),'O')
+    for x in (32,39): body(g,E(x,31,6,5),'O');g.fill(g.rect(x+2,33,2,2),'Y')
     return g
