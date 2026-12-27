@@ -3240,6 +3240,13 @@
   "Normal|links+well|regular": {
    "trap": true,
    "offset": -1.48
+  },
+  "Normal|canal|after-hard": {
+   "t": 0,
+   "cols": 4,
+   "offset": -8.37,
+   "quick": 0.75,
+   "at": "2026-12-27"
   }
  },
  "placed": []

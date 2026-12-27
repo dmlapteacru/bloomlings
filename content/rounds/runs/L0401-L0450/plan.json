@@ -3,7 +3,7 @@
   401,
   450
  ],
- "created": "2026-12-27T19:58:07.967Z",
+ "created": "2026-12-27T19:58:29.066Z",
  "positions": [
   {
    "level": 401,
@@ -2179,13 +2179,18 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "after-hard",
-   "picture": "P0024",
-   "title": "Глобус",
-   "N": 628,
+   "picture": "P1180",
+   "title": "Свёкла с тремя большими листьями",
+   "N": 574,
    "band": "400–700",
-   "pack": "batch-0011",
-   "hidden": 0,
-   "P": 18
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 1,
+   "P": 18,
+   "swappedFrom": "P0024",
+   "swaps": 1,
+   "tried": [
+    "P0024"
+   ]
   },
   {
    "level": 402,
