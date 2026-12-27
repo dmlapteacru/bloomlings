@@ -1,0 +1,260 @@
+{
+ "format": "round-proof.v1",
+ "number": 424,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 17550000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 40350000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 40350000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 55725000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 55725000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 80475000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 100100000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 105250000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 119850000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 132400000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 147850000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 165500000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 192950000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 228700000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 247925000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 259825000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 279250000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 288800000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 310950000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 358450000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 381525000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 442350000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 442350000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 504950000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 546975000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 564075000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 574025000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 579625000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 599300000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 614450000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 207,
+  "share": 0.518,
+  "wilson95": [
+   0.469,
+   0.566
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.05,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.19,
+   "tight": 0.93
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 219,
+   "share": 0.548,
+   "wilson95": [
+    0.499,
+    0.596
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 1,
+     "depth": 6,
+     "behind": 2,
+     "key": 524,
+     "atW": 0.444,
+     "command": 14,
+     "waitMs": 0
+    }
+   ],
+   "maxBlocked": 0,
+   "limit": 2,
+   "lastOpenAtW": 0.444,
+   "waits": false,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "O",
+     "count": 65,
+     "cells": 42,
+     "atW": 0.22,
+     "command": 7,
+     "front": 8
+    }
+   ],
+   "lastOpenAtW": 0.22,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0401-L0450.md",
+  "notes": [
+   "спокойная игра 55 % на границе по Wilson — решение человека (§5)",
+   "класс на границе по Wilson 47 %–57 % — нужно решение владельца (§5)",
+   "после 80 % W запусков 6 (ориентир 1–4, §10)",
+   "последний запуск при 97 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 98 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198",
+  "timeline": "888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

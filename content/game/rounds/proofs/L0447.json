@@ -1,0 +1,247 @@
+{
+ "format": "round-proof.v1",
+ "number": 447,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 23475000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 23475000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 31375000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 49950000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 88475000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 105825000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 127700000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 151850000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 171875000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 190575000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 216000000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 228950000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 255950000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 273275000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 286625000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 318725000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 336900000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 365900000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 386475000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 399975000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 417475000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 439125000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 453450000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 215,
+  "share": 0.538,
+  "wilson95": [
+   0.489,
+   0.586
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.14,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.24,
+   "tight": 0.96
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 167,
+   "share": 0.835,
+   "wilson95": [
+    0.777,
+    0.88
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 4,
+   "traps": 3,
+   "top": 1
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 205,
+     "cells": 42,
+     "held": {
+      "material": "R",
+      "under": 23,
+      "share": 0.354
+     },
+     "atW": 0.204,
+     "command": 7,
+     "front": 0
+    }
+   ],
+   "lastOpenAtW": 0.204,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (205): при раскрытии ни одна клетка под ним не доступна сразу (§8: новый фронт)",
+    "бутон 1 (205): под ним 35 % материала R (23 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "Z",
+     "cells": 2,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 29,
+       "count": 2,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 2,
+   "pressure": {
+    "with": 1.24,
+    "without": 0.78
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0401-L0450.md",
+  "notes": [
+   "бутон 1 (205): при раскрытии ни одна клетка под ним не доступна сразу (§8: новый фронт)",
+   "бутон 1 (205): под ним 35 % материала R (23 клеток; §8: раскрытие меняет полезность лотов)",
+   "класс на границе по Wilson 49 %–59 % — нужно решение владельца (§5)",
+   "последний запуск при 95 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198",
+  "timeline": "888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

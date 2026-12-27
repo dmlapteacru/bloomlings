@@ -1,0 +1,265 @@
+{
+ "format": "round-proof.v1",
+ "number": 422,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 10575000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 33300000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 54000000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 237025000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 256700000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 353250000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 378200000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 402000000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 414750000
+   },
+   {
+    "type": "tap",
+    "pod": 32,
+    "atUs": 423350000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 433325000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 456200000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 491225000
+   },
+   {
+    "type": "tap",
+    "pod": 31,
+    "atUs": 503750000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 514600000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 572225000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 593200000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 611400000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 640450000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 671575000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 705925000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 728425000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 754050000
+   },
+   {
+    "type": "tap",
+    "pod": 30,
+    "atUs": 766725000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 778525000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 791675000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 62,
+  "share": 0.62,
+  "wilson95": [
+   0.522,
+   0.709
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.31,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.97,
+   "tight": 0.96
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 197,
+   "share": 0.493,
+   "wilson95": [
+    0.444,
+    0.541
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 4,
+   "traps": 3,
+   "top": 1
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 255,
+     "cells": 54,
+     "held": {
+      "material": "K",
+      "under": 28,
+      "share": 0.283
+     },
+     "atW": 0.204,
+     "command": 7,
+     "front": 0
+    }
+   ],
+   "lastOpenAtW": 0.204,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (255): при раскрытии ни одна клетка под ним не доступна сразу (§8: новый фронт)",
+    "бутон 1 (255): под ним 28 % материала K (28 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "V",
+     "name": "Слива",
+     "from": "W",
+     "cells": 4,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 17,
+       "count": 4,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 4,
+   "pressure": {
+    "with": 0.97,
+    "without": 0.89
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0401-L0450.md",
+  "notes": [
+   "бутон 1 (255): при раскрытии ни одна клетка под ним не доступна сразу (§8: новый фронт)",
+   "бутон 1 (255): под ним 28 % материала K (28 клеток; §8: раскрытие меняет полезность лотов)",
+   "спокойная игра 49 % на границе по Wilson — решение человека (§5)",
+   "опасных развилок 4 (ориентир 0–2, §5)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 98 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 243.8 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198",
+  "timeline": "888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

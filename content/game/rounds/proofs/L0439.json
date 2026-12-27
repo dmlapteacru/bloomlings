@@ -1,0 +1,171 @@
+{
+ "format": "round-proof.v1",
+ "number": 439,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 19825000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 47400000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 63600000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 76225000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 89300000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 98025000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 98025000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 141575000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 159925000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 170525000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 180150000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 195025000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 213025000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 224350000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 238725000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 254850000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 100,
+  "share": 1,
+  "wilson95": [
+   0.963,
+   1
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "breather": true,
+  "forced": 0.12,
+  "opening": null,
+  "hold": null,
+  "greedyLoses": null,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.57,
+   "tight": 0.81
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 170,
+     "cells": 40,
+     "held": {
+      "material": "Y",
+      "under": 15,
+      "share": 1
+     },
+     "atW": 0.307,
+     "command": 6,
+     "front": 5
+    }
+   ],
+   "lastOpenAtW": 0.307,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (170): под ним 100 % материала Y (15 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0401-L0450.md",
+  "notes": [
+   "бутон 1 (170): под ним 100 % материала Y (15 клеток; §8: раскрытие меняет полезность лотов)",
+   "передышка: случайный тест 100 % вне 75–90 % — ближайшая раскладка (§5)",
+   "место дозы не записано (уровень собран до поправки)"
+  ]
+ },
+ "engine": {
+  "rules": "e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198",
+  "timeline": "888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

@@ -1,0 +1,243 @@
+{
+ "format": "round-proof.v1",
+ "number": 437,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 18700000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 18700000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 27525000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 51100000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 72075000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 72075000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 88475000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 106850000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 116625000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 157750000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 174125000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 187750000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 202725000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 222650000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 241050000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 268175000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 284650000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 304150000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 328650000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 395125000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 421275000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 443325000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 461225000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 484575000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 506000000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 516675000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 228,
+  "share": 0.57,
+  "wilson95": [
+   0.521,
+   0.618
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.32,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.24,
+   "tight": 0.88
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 160,
+   "share": 0.8,
+   "wilson95": [
+    0.739,
+    0.85
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 4,
+   "traps": 2,
+   "top": 1
+  },
+  "repair": {
+   "material": "J",
+   "count": 40,
+   "atW": 0.039,
+   "command": 1,
+   "before": {
+    "places": 4,
+    "meanFree": 2,
+    "fullShare": 0,
+    "most": 2
+   },
+   "after": {
+    "places": 5,
+    "meanFree": 2.85,
+    "fullShare": 0.02,
+    "most": 5
+   },
+   "fastMost": 5,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "W",
+     "cells": 3,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 22,
+       "count": 3,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 3,
+   "pressure": {
+    "with": 1.24,
+    "without": 0.66
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0401-L0450.md",
+  "notes": [
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 98 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198",
+  "timeline": "888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "format": "round-picture.v1",
+ "id": "P1113",
+ "version": 1,
+ "title": "Морская свинка в шарфике",
+ "family": "Домашние животные",
+ "direction": "Театр эмоций",
+ "subject": "One very plump brown-and-cream guinea pig head and short shoulders, tiny round ears, huge dark eyes, pink nose and a wide green scarf at the bottom. Large face, no background.",
+ "source": "оригинальный",
+ "w": 23,
+ "h": 23,
+ "rows": [
+  ".........CCCCC.........",
+  "....AAAACCCCCCCA.PP....",
+  "...AAAAAOOCCCCCAAPPP...",
+  "...APPAAOOCCCCCAAPPP...",
+  "...APAAOOOCCCCCAAAAA...",
+  "...AAAOOOOCCCCCAAAAA...",
+  "..AAACCDOOCCCCCDCAAAA..",
+  "..AAOCDDDOCCCCDDDCOAA..",
+  ".AAOOCDDDOCCCCDDDCOOAA.",
+  ".AAOOCDDCCCCCCCDDCOOAA.",
+  ".AAOOOOOCCCCCCCCOOOOAA.",
+  ".AAOOOCCCCCCCCCCCOOOAA.",
+  ".AAOOCCCCCCCCCCCCCOOAA.",
+  ".AAOCCCCCCPPPCCCCCCOAA.",
+  ".AMMCCCCCCPPPCCCCCCGGG.",
+  ".MMMGCCCCCCCCCCCCMMGGGG",
+  ".MMMGGGMMMCMMMMMGGMMGG.",
+  ".MMGGGMGGGGGGMGGGGMMMM.",
+  "AAAGGGMGGGGGMMMGGGMGMMM",
+  "AAAAAMMMGGGGGMMMMMGGGMM",
+  "AAAAOOOCCMMMMCMMMMGGMM.",
+  "..AAOOCCCCCCCCMMMMMMMM.",
+  "..............MMM..M..."
+ ],
+ "approval": {
+  "status": "approved",
+  "by": "owner",
+  "decidedAt": "2026-11-01"
+ },
+ "rights": "own"
+}

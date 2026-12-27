@@ -1,0 +1,217 @@
+{
+ "format": "round-level.v1",
+ "number": 426,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "picture": {
+  "id": "P1218",
+  "version": 1
+ },
+ "board": {
+  "w": 48,
+  "h": 37,
+  "rowsBottomFirst": [
+   "########################.#######################",
+   "#..............................................#",
+   "#..............................................#",
+   "#.....DDDDDDDDDDDDDDDDDDDDDDDDDDDD.............#",
+   "#....DXXXXXXXXXXXXXXXXXXXXXXXXXXXXD............#",
+   "#...DXXXXXXXXXXXXXXXXXXXXXXXXXXXXXD............#",
+   "#..DXXXXDDDDDDDXDDDDDDDXDDDDDDDXXXD............#",
+   "#..DXXXD......DXD.....DXD......DDD.............#",
+   "#...DDD.......DXD.....DXD......................#",
+   "#.............DXD.....DXD......................#",
+   "#............MMMMMMMMMMMMMM....................#",
+   "#..........MMMTTTTTMMMMMMMMMM..................#",
+   "#.........MMTTTTTTTTTTMMMMMMMM.................#",
+   "#........MMOOOOOOOOOOOOOOOOOOMM................#",
+   "#........MYYYYYYYYYYYYYYYOOOOOM................#",
+   "#.......MYYYYYYYYYYYYYYYYYOOOOOM...............#",
+   "#.......MMTTTTTTTTTTTTMMMMMMMMMM...............#",
+   "#.......MBBBBBBBBTTTTTTTMMMFFFMMM..............#",
+   "#.......MBSSSSSSBBTTTTTTTTMMMMMMMMMM.DDDD......#",
+   "#.......MSSSSSSSSBBTTTTTTTTTTMMMMMMMDXXXXD.....#",
+   "#.......MSSSSSSSSSBTTTTTTTTTTTTTTTTDXXXXXXD....#",
+   "#.......MSWSSSSSSSBTTTTTTTTTTTTTTTTDXXWWXXD....#",
+   "#........MWWSSSSSSBTTTTTTTTTTTTTTTTDXXWWXXD....#",
+   "#........MWWWSSSSSBTTTTTTTTTTTTTTTTTDXXXXDOM...#",
+   "#.........MWWWSSSBTTTTTTTTTTTTTMMMMMMDDDDOOOM..#",
+   "#..........MWWWSSBTTTTTTTTTTTTM.......MYYYYOM..#",
+   "#...........MMWWBTTTTTTTTTTTMM.........MYYYOM..#",
+   "#.............MMMMMMMDXXDMMM...........MYYYYM..#",
+   "#....................DXXD...............MMMM...#",
+   "#...DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD......#",
+   "#..DXXXXXXXXXXXXXXDDYYOODDXXXXXXXXXXXXXXXD.....#",
+   "#..DXXXXXXXXXXXXXXDYYYYOODXXXXXXXXXXXXXXXD.....#",
+   "#..DDDDDDDDDDDDDDDDDYYYOODDDDDDDDDDDDDDDD......#",
+   "#...................DDDDD......................#",
+   "#..............................................#",
+   "#..............................................#",
+   "################################################"
+  ],
+  "entries": [
+   24
+  ],
+  "recolor": [
+   [
+    25,
+    17,
+    "F"
+   ],
+   [
+    26,
+    17,
+    "F"
+   ],
+   [
+    27,
+    17,
+    "F"
+   ]
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 45
+  },
+  {
+   "code": "D",
+   "count": 45
+  },
+  {
+   "code": "Y",
+   "count": 26
+  },
+  {
+   "code": "Y",
+   "count": 26
+  },
+  {
+   "code": "O",
+   "count": 20
+  },
+  {
+   "code": "O",
+   "count": 20
+  },
+  {
+   "code": "X",
+   "count": 40
+  },
+  {
+   "code": "X",
+   "count": 40
+  },
+  {
+   "code": "X",
+   "count": 40
+  },
+  {
+   "code": "X",
+   "count": 39
+  },
+  {
+   "code": "M",
+   "count": 41
+  },
+  {
+   "code": "M",
+   "count": 41
+  },
+  {
+   "code": "M",
+   "count": 40
+  },
+  {
+   "code": "W",
+   "count": 18
+  },
+  {
+   "code": "B",
+   "count": 10
+  },
+  {
+   "code": "B",
+   "count": 10
+  },
+  {
+   "code": "T",
+   "count": 51
+  },
+  {
+   "code": "T",
+   "count": 51
+  },
+  {
+   "code": "T",
+   "count": 51
+  },
+  {
+   "code": "S",
+   "count": 24
+  },
+  {
+   "code": "S",
+   "count": 23
+  },
+  {
+   "code": "F",
+   "count": 3
+  }
+ ],
+ "tray": [
+  [
+   8,
+   1,
+   11,
+   23,
+   21,
+   22,
+   17,
+   19
+  ],
+  [
+   2,
+   10,
+   4,
+   9,
+   3,
+   16,
+   7,
+   20
+  ],
+  [
+   12,
+   13,
+   18,
+   15,
+   6,
+   14,
+   0,
+   5
+  ]
+ ],
+ "repair": {
+  "code": "M",
+  "count": 20
+ },
+ "mechanics": [
+  "repair"
+ ],
+ "engine": {
+  "rules": "e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198",
+  "timeline": "888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
