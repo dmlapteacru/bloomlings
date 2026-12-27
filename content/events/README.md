@@ -36,8 +36,8 @@ half as many; the shades further apart; and the colours lie scattered all over, 
 pictures: "Yes, redraw all 68 large scenes." The study, the style (`STYLE.md`), the drawing kit and every scene's script are
 `content/rounds/readable-2026-12-26/`. What changed (the numbers and sizes of the sections below are the earlier builds'):
 
-- All 68 large scenes are drawn again, few big things with one dark outline: 30-94 patches of colour instead of 99-478, at most 8 crumbs. Five an event have 2000
-  cells or more (they were ten or eleven), the rest 1369-1980.
+- All 68 large scenes are drawn again, few big things with one dark outline: 26-93 patches of colour instead of 99-460 (the middle one 47 instead of 278), at most 8 crumbs (2 instead of 182). Five an event have 2000
+  cells or more (they were ten or eleven), the rest 1368-1980.
 - Every event picture has at most nine shades with its outline (`small.py` folded the small ones), any two at least ΔE2000 24 apart (27 where possible).
 - `events.mjs` refuses a candidate with accents, with more than nine shades or with two shades under 24; `build.mjs` there builds the candidates
   (`apply.py --repo` first, which empties the banks of the pictures that changed).
