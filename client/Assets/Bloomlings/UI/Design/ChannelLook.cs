@@ -671,7 +671,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 k = (nowUs - (walk.Start - walk.RideUs)) / (float)walk.RideUs;
             }
-            else if (nowUs >= home && nowUs < home + walk.RideUs)
+            else if (walk.Well < 0 && nowUs >= home && nowUs < home + walk.RideUs)
             {
                 k = 1f - ((nowUs - home) / (float)walk.RideUs);
             }

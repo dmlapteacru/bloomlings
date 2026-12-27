@@ -12,5 +12,6 @@
 Файлы: `well-jump.mp4` — ролик на экране игры (23 с), `well-jump-close.mp4` — прыжки крупно (4 с), `jump-steps.png` — один
 прыжок по шагам, `contact-sheet.png` и `well-B1-*-x2.png` — кадры, `phone.png` — экран телефона целиком.
 
-Код: `playtest/preview/WellSimple.cs` (`Jump`, `Landing`), `WellMock.cs`. Команды: `BLOOMLINGS_MOCK_ONLY=1 dotnet run -c Release
---project playtest/preview -- --well <dir>`, `-- --well-sheet <dir>`.
+Код черновика был в `playtest/preview/` (`WellSimple.cs`, `WellMock.cs`, `WellArt.cs`), последний раз в коммите `e98054a9a`. Теперь
+это вид игры: `WellLook.cs` и `WellArt.cs` в `client/Assets/Bloomlings/UI/Design/` (spec 006 FR-073), кадры превью 299–307, ролик
+`dotnet run -c Release --project playtest/preview -- --well-motion <dir>`.

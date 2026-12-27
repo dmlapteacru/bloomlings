@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Bloomlings.Core.Rounds;
 
 namespace Bloomlings.Client.UI.Design
 {
@@ -177,6 +178,16 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 Box? spark = Spark(plate, board.CellBox(cell), (a.Now - at) / 1_000_000f, board.Cell);
+                if (spark.HasValue)
+                {
+                    into.Add(spark.Value);
+                }
+            }
+
+            // A jump into one of Drop's wells counts too: its spark leaves the well.
+            foreach (RoundDelivery d in a.Deliveries)
+            {
+                Box? spark = d.Material == RoundMaterial.IndexOf(a.Level.Repair!.Code) && d.At <= a.Now ? Spark(plate, board.CellBox(d.Cell), (a.Now - d.At) / 1_000_000f, board.Cell) : null;
                 if (spark.HasValue)
                 {
                     into.Add(spark.Value);

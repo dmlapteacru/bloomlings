@@ -1363,6 +1363,31 @@ namespace Bloomlings.Playtest
                 Text(canvas, a.BudLeft(i).ToString(System.Globalization.CultureInfo.InvariantCulture), discBox.CenterX(), discBox.CenterY(), disc * 0.45f, Color.White);
             }
 
+            // Drop's wells (17 §8, FR-073): a stone patch over the cells with a disc of the colour it takes and the number to go.
+            for (int i = 0; i < level.Wells.Count; i++)
+            {
+                if (!a.WellClosed(i))
+                {
+                    continue;
+                }
+
+                int x0 = int.MaxValue, x1 = int.MinValue, y0 = int.MaxValue, y1 = int.MinValue;
+                foreach (int c in level.Wells[i].Cells)
+                {
+                    x0 = Math.Min(x0, c % w);
+                    x1 = Math.Max(x1, c % w);
+                    y0 = Math.Min(y0, c / w);
+                    y1 = Math.Max(y1, c / w);
+                }
+
+                var patch = new RectF(ox + (x0 * cell), oy + ((h - 1 - y1) * cell), ox + ((x1 + 1) * cell), oy + ((h - y0) * cell));
+                Fill(canvas, patch, Color.ParseColor("#C8CEE5"), cell * 0.35f);
+                float disc = Math.Min(patch.Width(), patch.Height()) * 0.7f;
+                var discBox = new RectF(patch.CenterX() - (disc / 2f), patch.CenterY() - (disc / 2f), patch.CenterX() + (disc / 2f), patch.CenterY() + (disc / 2f));
+                Fill(canvas, discBox, MaterialColor(level.Wells[i].Code), disc / 2f);
+                Text(canvas, a.WellLeft(i).ToString(System.Globalization.CultureInfo.InvariantCulture), discBox.CenterX(), discBox.CenterY(), disc * 0.45f, Color.White);
+            }
+
             // The water channel (17 §8, FR-069): both routes dotted until one exit is chosen, then its route as water; the spring
             // and the exits as rings, a choosable exit yellow and taking the tap.
             if (level.Channel != null)

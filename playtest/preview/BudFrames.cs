@@ -205,7 +205,7 @@ namespace Bloomlings.Playtest.Preview
         }
 
         // Taps the first pod the rules take now.
-        private static void TapAny(RoundLevelScreen s)
+        internal static void TapAny(RoundLevelScreen s)
         {
             foreach (IReadOnlyList<int> column in s.Round.Tray)
             {

@@ -11,13 +11,16 @@ namespace Bloomlings.Client.UI.Design
     /// gate first, the target last) out and back. Times are the host's display clock in µs. A walker whose route starts at the
     /// water channel's chosen exit (rules 17 §8 «Drop Водный канал») rides the channel for <see cref="RideUs"/> before
     /// <see cref="Start"/> and after it is home (<see cref="RoundAnimator.HomeUs"/>): <see cref="Start"/> and <see cref="Done"/>
-    /// are its walk from and back to the exit, the ride's parts lie outside them (<see cref="ChannelLook.Rider"/>).
+    /// are its walk from and back to the exit, the ride's parts lie outside them (<see cref="ChannelLook.Rider"/>). One sent to
+    /// one of Drop's wells (<see cref="Well"/>, rules 17 §8 «Drop Колодец») jumps in at <see cref="Clear"/> and is gone: it has
+    /// no way home (<see cref="WellLook"/> draws its jump).
     /// </summary>
     public readonly struct RoundWalk
     {
-        public RoundWalk(int id, int pod, int material, int cell, long start, long arrive, long clear, long done, IReadOnlyList<int> route, long rideUs = 0)
+        public RoundWalk(int id, int pod, int material, int cell, long start, long arrive, long clear, long done, IReadOnlyList<int> route, long rideUs = 0, int well = -1)
         {
             RideUs = rideUs;
+            Well = well;
             Id = id;
             Pod = pod;
             Material = material;
@@ -55,6 +58,33 @@ namespace Bloomlings.Client.UI.Design
         /// spring to the exit until <see cref="Start"/>, back from the exit to the spring after it is home.
         /// </summary>
         public long RideUs { get; }
+
+        /// <summary>The well it jumps into (its index in <see cref="RoundLevel.Wells"/>), or -1.</summary>
+        public int Well { get; }
+    }
+
+    /// <summary>
+    /// A delivery that fell into one of Drop's wells during play (rules 17 §8 «Drop Колодец»): the <see cref="Well"/>, the
+    /// <see cref="Material"/> it took (<see cref="RoundMaterial.Index"/>), the display time <see cref="At"/> and the well's
+    /// <see cref="Cell"/> it fell at. It counts as a cleared cube of its material for the shutters, the repair and the buds.
+    /// </summary>
+    public readonly struct RoundDelivery
+    {
+        public RoundDelivery(int well, int material, long at, int cell)
+        {
+            Well = well;
+            Material = material;
+            At = at;
+            Cell = cell;
+        }
+
+        public int Well { get; }
+
+        public int Material { get; }
+
+        public long At { get; }
+
+        public int Cell { get; }
     }
 
     /// <summary>Where a link tube is drawn: between two pods in the columns, or between their places.</summary>
@@ -177,7 +207,9 @@ namespace Bloomlings.Client.UI.Design
     /// partner waits deeper than the rows show, for a straight tube to that column (<see cref="LinkMarks"/>);</description></item>
     /// <item><description>the latches (17 §8 «Засов и жёлудь-ключ», FR-068): each closed until its <c>latchOpen</c> moment, and
     /// that moment for its opening; the columns' queues with the latches at their places on the pods they hold
-    /// (<see cref="ColumnItems"/>); each key's colour and the pips that tell latches of one colour apart.</description></item>
+    /// (<see cref="ColumnItems"/>); each key's colour and the pips that tell latches of one colour apart;</description></item>
+    /// <item><description>Drop's wells (17 §8 «Drop Колодец», FR-073): each one's deliveries (<see cref="Deliveries"/>), the number
+    /// still to go, its water and its finish from the <c>wellOpen</c> moment.</description></item>
     /// </list>
     /// Its clock is the host's display clock in µs (<see cref="Now"/>): the model time plus the time that passed while
     /// nothing was pending (the timeline stands still then, <see cref="RoundReplay"/>). The host passes that offset with
@@ -234,6 +266,18 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const long BudOpenUs = 1_800_000;
 
+        /// <summary>
+        /// How long the finish of a full well plays (display µs; <see cref="WellLook.Seconds"/>; the owner's look B1 of 2026-12-27):
+        /// Drop bobs up, cheers and dips back, the rim's stones hop off and the water fades. Its area is a free way from the event on.
+        /// </summary>
+        public const long WellOpenUs = 1_600_000;
+
+        /// <summary>How long a jump's splash is drawn after its delivery (display µs; <see cref="WellLook.SplashSeconds"/>).</summary>
+        public const long WellSplashUs = 750_000;
+
+        /// <summary>How long a well's water takes to rise by a delivery (display µs; <see cref="WellLook.RiseSeconds"/>).</summary>
+        public const long WellRiseUs = 300_000;
+
         private readonly RoundPrepared _prepared;
         private readonly sbyte[] _shown;
         private readonly long[] _clearedAt;
@@ -270,6 +314,12 @@ namespace Bloomlings.Client.UI.Design
         private long _budDoneAt = long.MinValue;
         private int _budDone;
         private long _budCounted = Before;
+
+        // Drop's wells (17 §8 «Drop Колодец», FR-073): when each opened, the deliveries it had before the animator started, and
+        // those seen since, in their order.
+        private readonly long[] _wellOpenedAt;
+        private readonly int[] _wellBefore;
+        private readonly List<RoundDelivery> _deliveries = new List<RoundDelivery>();
         private readonly List<RoundWalk> _walkers = new List<RoundWalk>();
 
         // Walkers the rules have home already whose look still walks back (ClearStyles.LiveLinger), and the list to draw.
@@ -282,12 +332,12 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// When a walker's look is home again, display µs (<see cref="ClearStyles.LiveHomeAt"/>): its act to the clear plus the
-        /// linger, then home at its way out's pace.
+        /// linger, then home at its way out's pace. One that jumped into a well is gone with its splash (<see cref="WellLook.SplashSeconds"/>).
         /// </summary>
-        public static long HomeUs(RoundWalk walk) => walk.Clear + LingerUs + Math.Max(walk.Done - walk.Clear, walk.Arrive - walk.Start);
+        public static long HomeUs(RoundWalk walk) => walk.Well >= 0 ? walk.Clear + WellSplashUs : walk.Clear + LingerUs + Math.Max(walk.Done - walk.Clear, walk.Arrive - walk.Start);
 
         /// <summary>Until when a walker is drawn, display µs: home (<see cref="HomeUs"/>), then its ride back along the channel.</summary>
-        public static long ShownUntilUs(RoundWalk walk) => HomeUs(walk) + walk.RideUs;
+        public static long ShownUntilUs(RoundWalk walk) => walk.Well >= 0 ? HomeUs(walk) : HomeUs(walk) + walk.RideUs;
         private readonly long[] _revealedAt;
         private readonly long[] _committedAt;
         private readonly long[] _recalledAt;
@@ -363,6 +413,9 @@ namespace Bloomlings.Client.UI.Design
 
                 _colourCells = colour.ToArray();
             }
+
+            _wellOpenedAt = new long[level.Wells.Count];
+            _wellBefore = new int[level.Wells.Count];
             _revealedAt = new long[pods];
             _committedAt = new long[pods];
             _recalledAt = new long[pods];
@@ -422,7 +475,7 @@ namespace Bloomlings.Client.UI.Design
         public int ColumnCount => _columns.Length;
 
         /// <summary>Whether the board still moves: a walker on the way, or a clear's effects within <see cref="SettleUs"/>.</summary>
-        public bool Busy => _walkers.Count > 0 || _homing.Count > 0 || Now - LastEventAt < SettleUs || BudOpening;
+        public bool Busy => _walkers.Count > 0 || _homing.Count > 0 || Now - LastEventAt < SettleUs || BudOpening || WellOpening;
 
         /// <summary>Whether a bud's opening plays now (it lasts past <see cref="SettleUs"/>).</summary>
         public bool BudOpening
@@ -491,6 +544,13 @@ namespace Bloomlings.Client.UI.Design
                 _budOpenedAt[i] = rs.BudClosed != null && rs.BudClosed[i] ? NotYet : Before;
             }
 
+            _deliveries.Clear();
+            for (int i = 0; i < _wellOpenedAt.Length; i++)
+            {
+                _wellOpenedAt[i] = rs.WellLeft(i) > 0 ? NotYet : Before;
+                _wellBefore[i] = Level.Wells[i].Count - rs.WellLeft(i);
+            }
+
             _budDoneAt = long.MinValue;
             _repairSlot = Level.Repair != null && !rs.Broken ? RoundRules.Capacity - 1 : -1;
 
@@ -501,7 +561,7 @@ namespace Bloomlings.Client.UI.Design
             _drawnDirty = true;
             foreach (RoundCourier j in timeline.Couriers)
             {
-                _walkers.Add(Walk(j.Id, j.Pod, j.Cell, j.Start + offset, j.Arrive + offset, j.Clear + offset, j.Done + offset, j.Route, j.RideUs));
+                _walkers.Add(Walk(j.Id, j.Pod, j.Cell, j.Start + offset, j.Arrive + offset, j.Clear + offset, j.Done + offset, j.Route, j.RideUs, j.Well));
             }
 
             _leaving = Array.Empty<(int, long)>();
@@ -551,8 +611,13 @@ namespace Bloomlings.Client.UI.Design
                         BridgeAt = at;
                         break;
                     case RoundEventType.Depart:
-                        _walkers.Add(Walk(e.Id, e.Pod, e.Cell, at, e.ArriveAt + offsetUs, e.ClearAt + offsetUs, e.DoneAt + offsetUs, e.Route ?? Array.Empty<int>(), e.RideUs));
+                        _walkers.Add(Walk(e.Id, e.Pod, e.Cell, at, e.ArriveAt + offsetUs, e.ClearAt + offsetUs, e.DoneAt + offsetUs, e.Route ?? Array.Empty<int>(), e.RideUs, e.Well));
                         _drawnDirty = true;
+                        break;
+                    case RoundEventType.Clear when e.Well >= 0:
+                        // A jump into a well: no cube goes, the well takes it.
+                        _deliveries.Add(new RoundDelivery(e.Well, RoundMaterial.IndexOf(Level.Wells[e.Well].Code), at, e.Cell));
+                        _budDoneAt = long.MinValue;
                         break;
                     case RoundEventType.Clear:
                     case RoundEventType.BurstClear:
@@ -593,6 +658,14 @@ namespace Bloomlings.Client.UI.Design
                         break;
                     case RoundEventType.BudOpen:
                         _budOpenedAt[e.Bud] = at;
+                        break;
+                    case RoundEventType.WellOpen:
+                        _wellOpenedAt[e.Well] = at;
+                        foreach (int c in Level.Wells[e.Well].Cells)
+                        {
+                            _shown[c] = RoundLevel.Open;
+                        }
+
                         break;
                     case RoundEventType.Return:
                         for (int w = 0; w < _walkers.Count; w++)
@@ -787,7 +860,7 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
-            return Math.Max(0, Level.Shutters[shutter].Count - done);
+            return Math.Max(0, Level.Shutters[shutter].Count - done - Delivered(RoundMaterial.IndexOf(Level.Shutters[shutter].Code)));
         }
 
         // ---- Twig's repair of the fifth place (17 §8 «Twig Ремонт пятого места», FR-071; the owner's look B of 2026-12-13) ----
@@ -848,7 +921,7 @@ namespace Bloomlings.Client.UI.Design
                     }
                 }
 
-                return Math.Max(0, Level.Repair!.Count - done);
+                return Math.Max(0, Level.Repair!.Count - done - Delivered(RoundMaterial.IndexOf(Level.Repair.Code)));
             }
         }
 
@@ -867,7 +940,7 @@ namespace Bloomlings.Client.UI.Design
                     }
                 }
 
-                return last;
+                return HasRepair ? Math.Max(last, DeliveredAt(RoundMaterial.IndexOf(Level.Repair!.Code))) : last;
             }
         }
 
@@ -884,7 +957,7 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
-            return last;
+            return Math.Max(last, DeliveredAt(RoundMaterial.IndexOf(Level.Shutters[shutter].Code)));
         }
 
         // ---- Bloom's closed buds (17 §8 «Bloom Закрытый бутон», FR-072; the owner's look A of 2026-12-24) ----
@@ -981,9 +1054,124 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
-            _budDone = done;
-            _budCounted = last;
+            _budDone = done + Delivered(-1);
+            _budCounted = Math.Max(last, DeliveredAt(-1));
             _budDoneAt = Now;
+        }
+
+        // ---- Drop's wells (17 §8 «Drop Колодец», FR-073; the owner's look B1 of 2026-12-27) ----
+
+        /// <summary>The level's wells (<see cref="RoundLevel.Wells"/>).</summary>
+        public int WellCount => _wellOpenedAt.Length;
+
+        /// <summary>The deliveries seen since the animator started, in their order (one may still be ahead of <see cref="Now"/>).</summary>
+        public IReadOnlyList<RoundDelivery> Deliveries => _deliveries;
+
+        /// <summary>Whether well <paramref name="well"/> still takes deliveries as drawn now: its <c>wellOpen</c> not seen, or still ahead of <see cref="Now"/>.</summary>
+        public bool WellClosed(int well) => _wellOpenedAt[well] > Now;
+
+        /// <summary>When the well was full (display µs), <see cref="Before"/> or <see cref="NotYet"/>.</summary>
+        public long WellOpenedAt(int well) => _wellOpenedAt[well];
+
+        /// <summary>Seconds since the well was full while its finish plays (<see cref="WellOpenUs"/>), else -1.</summary>
+        public float WellOpenSince(int well)
+        {
+            long at = _wellOpenedAt[well];
+            return at == Before || at > Now || Now - at >= WellOpenUs ? -1f : (Now - at) / 1_000_000f;
+        }
+
+        /// <summary>Whether the well is drawn now: still taking deliveries, or its finish playing.</summary>
+        public bool WellShown(int well) => WellClosed(well) || WellOpenSince(well) >= 0f;
+
+        /// <summary>Whether a well's finish plays now (it lasts past <see cref="SettleUs"/>).</summary>
+        public bool WellOpening
+        {
+            get
+            {
+                for (int i = 0; i < _wellOpenedAt.Length; i++)
+                {
+                    if (WellOpenSince(i) >= 0f)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
+
+        /// <summary>The number shown on well <paramref name="well"/> now (the rules' <see cref="RoundState.WellLeft"/> at the display clock).</summary>
+        public int WellLeft(int well)
+        {
+            int done = _wellBefore[well];
+            foreach (RoundDelivery d in _deliveries)
+            {
+                done += d.Well == well && d.At <= Now ? 1 : 0;
+            }
+
+            return Math.Max(0, Level.Wells[well].Count - done);
+        }
+
+        /// <summary>The share of well <paramref name="well"/>'s water shown now, 0 to 1: each delivery raises it over <see cref="WellLook.RiseSeconds"/>.</summary>
+        public float WellFull(int well)
+        {
+            float done = _wellBefore[well];
+            foreach (RoundDelivery d in _deliveries)
+            {
+                if (d.Well == well && d.At <= Now)
+                {
+                    float k = Math.Min(1f, (Now - d.At) / (float)WellRiseUs);
+                    done += k * k * (3f - (2f * k));
+                }
+            }
+
+            return Math.Min(1f, done / Math.Max(1, Level.Wells[well].Count));
+        }
+
+        /// <summary>When well <paramref name="well"/> last took a delivery (display µs, at or before <see cref="Now"/>; <see cref="Before"/> for none since the start).</summary>
+        public long WellFilledAt(int well)
+        {
+            long last = Before;
+            foreach (RoundDelivery d in _deliveries)
+            {
+                if (d.Well == well && d.At <= Now && d.At > last)
+                {
+                    last = d.At;
+                }
+            }
+
+            return last;
+        }
+
+        // The deliveries of a material (-1: of any) shown by now, those before the start included: they count as cleared cubes.
+        private int Delivered(int material)
+        {
+            int done = 0;
+            for (int i = 0; i < _wellBefore.Length; i++)
+            {
+                done += material < 0 || RoundMaterial.IndexOf(Level.Wells[i].Code) == material ? _wellBefore[i] : 0;
+            }
+
+            foreach (RoundDelivery d in _deliveries)
+            {
+                done += (material < 0 || d.Material == material) && d.At <= Now ? 1 : 0;
+            }
+
+            return done;
+        }
+
+        private long DeliveredAt(int material)
+        {
+            long last = Before;
+            foreach (RoundDelivery d in _deliveries)
+            {
+                if ((material < 0 || d.Material == material) && d.At <= Now && d.At > last)
+                {
+                    last = d.At;
+                }
+            }
+
+            return last;
         }
 
         private static bool Contains(IReadOnlyList<int> sorted, int cell)
@@ -1452,6 +1640,21 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
+            for (int i = 0; i < _wellOpenedAt.Length; i++)
+            {
+                int left = Level.Wells[i].Count - _wellBefore[i];
+                foreach (RoundDelivery d in _deliveries)
+                {
+                    left -= d.Well == i ? 1 : 0;
+                }
+
+                if (left != s.WellLeft(i) || (_wellOpenedAt[i] == NotYet) != (s.WellLeft(i) > 0))
+                {
+                    difference = Diagnostic("well {0}: {1} to go shown, the rules hold {2}", i, left, s.WellLeft(i));
+                    return false;
+                }
+            }
+
             if (HasRepair && (_repairedAt == NotYet) != s.Broken)
             {
                 difference = Diagnostic("repair: broken {0} shown, the rules differ", _repairedAt == NotYet);
@@ -1473,8 +1676,9 @@ namespace Bloomlings.Client.UI.Design
             string.Format(System.Globalization.CultureInfo.InvariantCulture, format, values);
 
         // A walker's walk: a channel rider walks from the exit after its ride and is home there before its ride back.
-        private RoundWalk Walk(int id, int pod, int cell, long start, long arrive, long clear, long done, IReadOnlyList<int> route, long ride) =>
-            new RoundWalk(id, pod, _prepared.Colours[pod], cell, start + ride, arrive, clear, done - ride, route, ride);
+        // One sent to a well has no way back.
+        private RoundWalk Walk(int id, int pod, int cell, long start, long arrive, long clear, long done, IReadOnlyList<int> route, long ride, int well) =>
+            new RoundWalk(id, pod, _prepared.Colours[pod], cell, start + ride, arrive, clear, well >= 0 ? done : done - ride, route, ride, well);
 
         private void EnsureLeaving(int count)
         {

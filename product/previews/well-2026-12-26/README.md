@@ -27,7 +27,7 @@
 - `states-A.png`, `states-B.png` — состояния крупно и финал по долям от 0.06 до 0.93.
 - `colours.png` — колодец в двенадцати цветах игры, `sizes.png` — размеры от 12 × 12 до 6 × 6 клеток.
 
-Код: `playtest/preview/WellArt.cs` (вид, векторный рисунок, как у бутона) и `WellMock.cs` (экран). Команды:
+Код (снят, последний раз в коммите `e98054a9a`): `playtest/preview/WellArt.cs` (вид, векторный рисунок, как у бутона) и `WellMock.cs` (экран). Команды:
 `BLOOMLINGS_MOCK_ONLY=AB dotnet run -c Release --project playtest/preview -- --well-sheet <dir>` (5 с) и `-- --well <dir>` (ролики, около 2 минут).
 
 Что утвердить: вид A или B и финал. После этого — правила колодца в движке и распределение по уровням L351–L400.

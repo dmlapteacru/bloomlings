@@ -75,7 +75,14 @@ namespace Bloomlings.Client.Gameplay.Rounds
                     continue;
                 }
 
-                List<(float X, float Y)> points = PointsOf(walk);
+                List<(float X, float Y)> points = PointsOf(a, walk);
+                if (walk.Well >= 0)
+                {
+                    // One sent to Drop's well: the plain walk to its edge; the jump is the well's (17 §8, FR-073).
+                    WellLook.Approach(list, points, walk, FamilyVariant(walk.Material), now, cubesAcross);
+                    continue;
+                }
+
                 ClearWalk live = ClearWalk.Live(points, walk.Material, FamilyVariant(walk.Material), walk.Start / 1_000_000f, walk.Arrive / 1_000_000f, walk.Clear / 1_000_000f, walk.Done / 1_000_000f, seat(walk.Pod),
                     cubesAcross);
                 if (ClearLook.Holds(style, live, now) && walk.Cell >= 0 && walk.Cell < _held.Length && !_held[walk.Cell])
@@ -110,14 +117,21 @@ namespace Bloomlings.Client.Gameplay.Rounds
         }
 
         // A walker's way in cell units of the grid (made once a walker).
-        private List<(float X, float Y)> PointsOf(RoundWalk walk)
+        private List<(float X, float Y)> PointsOf(RoundAnimator a, RoundWalk walk)
         {
             if (!_points.TryGetValue(walk.Id, out List<(float X, float Y)>? points))
             {
                 points = new List<(float X, float Y)>(walk.Route.Count);
-                foreach (int cell in walk.Route)
+                if (walk.Well >= 0)
                 {
-                    points.Add(InCells(_layout!, cell));
+                    WellLook.Way(_layout!, a.Level.Wells[walk.Well], walk, points);
+                }
+                else
+                {
+                    foreach (int cell in walk.Route)
+                    {
+                        points.Add(InCells(_layout!, cell));
+                    }
                 }
 
                 _points[walk.Id] = points;

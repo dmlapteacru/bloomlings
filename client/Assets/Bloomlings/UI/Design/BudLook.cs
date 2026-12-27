@@ -437,6 +437,15 @@ namespace Bloomlings.Client.UI.Design
                     into.Add((board.CellBox(c), (a.Now - at) / 1_000_000f, RoundLook.ColorOf(a.OriginalMaterial(c))));
                 }
             }
+
+            // A jump into one of Drop's wells counts too: its spark leaves the well.
+            foreach (RoundDelivery d in a.Deliveries)
+            {
+                if (d.At <= a.Now && a.Now - d.At <= window)
+                {
+                    into.Add((board.CellBox(d.Cell), (a.Now - d.At) / 1_000_000f, RoundLook.ColorOf(d.Material)));
+                }
+            }
         }
 
         /// <summary>Seconds since the last counted cube at the display clock (large for none since the start).</summary>

@@ -17,6 +17,7 @@ namespace Bloomlings.Playtest.Design
         private static readonly List<(Box Box, bool Across)> ChannelFoamDashes = new List<(Box Box, bool Across)>();
         private static readonly List<Box> ChannelSplash = new List<Box>();
         private static readonly List<ShutterBit> ShutterBits = new List<ShutterBit>();
+        private static readonly List<Box> ShutterFlying = new List<Box>();
 
         /// <summary>
         /// The channel over the cubes in <paramref name="pose"/> at <paramref name="seconds"/>: the routes' dots, the chosen
@@ -232,20 +233,11 @@ namespace Bloomlings.Playtest.Design
             Rgba color = RoundLook.ColorOf(look.Material);
             if (a != null && open <= 0f)
             {
-                foreach (int cell in a.ShutterCells(look.Index))
+                look.Sparks(a, board, ShutterFlying);
+                char code = look.Material.Code;
+                foreach (Box spark in ShutterFlying)
                 {
-                    long at = a.ClearedAt(cell);
-                    if (at < 0 || at > a.Now || look.Covers(cell))
-                    {
-                        continue;
-                    }
-
-                    Box? spark = look.Spark(board.CellBox(cell), (a.Now - at) / 1_000_000f);
-                    if (spark.HasValue)
-                    {
-                        char code = look.Material.Code;
-                        p.Picture(ShutterLook.SparkKey(code), spark.Value, (w, h) => UiRaster.ShutterSpark(Math.Min(w, h), color));
-                    }
+                    p.Picture(ShutterLook.SparkKey(code), spark, (w, h) => UiRaster.ShutterSpark(Math.Min(w, h), color));
                 }
             }
 

@@ -790,7 +790,7 @@ namespace Bloomlings.Client.Tests
             RoundIntroCard? latchAgain = RoundIntroCards.For(new RoundIntroduction("latch", true));
             Assert.That(latchAgain!.Kind, Is.EqualTo(RoundIntroKind.Reminder));
             Assert.That(latchAgain.Id, Is.EqualTo("round.intro.latch.reminder"));
-            Assert.That(RoundIntroCards.Mechanics, Is.EqualTo(new[] { "hidden", "links", "bridge", "latch", "canal", "shutters", "repair", "bud" }));
+            Assert.That(RoundIntroCards.Mechanics, Is.EqualTo(new[] { "hidden", "links", "bridge", "latch", "canal", "shutters", "repair", "bud", "well" }));
 
             // the water channel (L101, L103) and the wooden shutters (L121, L123), 17 §9
             RoundIntroCard? canal = RoundIntroCards.For(new RoundIntroduction("canal", false));
@@ -813,6 +813,12 @@ namespace Bloomlings.Client.Tests
             Assert.That(bud!.Picture, Is.EqualTo(RoundIntroPicture.Bud));
             Assert.That(bud.LineKeys.Count, Is.EqualTo(3));
             Assert.That(RoundIntroCards.For("bud", true)!.Id, Is.EqualTo("round.intro.bud.reminder"));
+
+            // Drop's well (L351, L353; FR-073)
+            RoundIntroCard? well = RoundIntroCards.For(new RoundIntroduction("well", false));
+            Assert.That(well!.Picture, Is.EqualTo(RoundIntroPicture.Well));
+            Assert.That(well.LineKeys.Count, Is.EqualTo(3));
+            Assert.That(RoundIntroCards.For("well", true)!.Id, Is.EqualTo("round.intro.well.reminder"));
             Assert.That(RoundIntroCards.For((RoundIntroduction?)null), Is.Null);
 
             // hidden cells (L51, L53) open with no card at all (the owner, 2026-11-01)

@@ -22,7 +22,7 @@
 - `states-B1.png`, `states-B2.png` — состояния крупно и финал по долям от 0.06 до 0.93.
 - `colours.png` — двенадцать цветов игры (виды через один), `sizes.png` — размеры от 12 × 12 до 6 × 6 клеток.
 
-Код: `playtest/preview/WellSimple.cs` (вид) и `WellMock.cs` (экран). Команды:
+Код (снят, последний раз в коммите `e98054a9a`): `playtest/preview/WellSimple.cs` (вид) и `WellMock.cs` (экран). Команды:
 `dotnet run -c Release --project playtest/preview -- --well-sheet <dir>` и `-- --well <dir>` (ролики, около минуты каждый;
 `BLOOMLINGS_MOCK_ONLY=1` или `2` — только один вид, `AB` — первый черновик).
 

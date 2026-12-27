@@ -651,7 +651,15 @@ owner sees the same behaviour as in the playtest app.
     snapshot; a level without wells plays byte-identically.
   - Boosters: no booster fills a well. Bloom Burst clears its material's cells and leaves the deliveries with the pods; a
     material with only deliveries left has nothing to burst (`NoFreeCells`). Return keeps the pod's units.
-  - Popup (FR-045): its first meeting (L351) shows an explanation card, its second (L353) a short reminder.
+  - Look (the owner's look B1 of 2026-12-27, `product/previews/well-jump-2026-12-27/`; the kit's `WellLook` / `WellArt`, see
+    `contracts/presentation.md`): a round rim of ten big stones on a plain slab, water in the colour it takes and the number
+    still to go on it. A walker sent to it stops at its edge, crouches, leaps over the stones and is gone under the water
+    with a splash (0.46 s to the water, 0.24 s under it), the number falls and the water rises with every one; at `wellOpen`
+    Drop bobs up to his waist, cheers and dips back, the stones hop off, the water fades (1.6 s, `RoundAnimator.WellOpenUs`;
+    the place is a free way from the event). Nothing is made ahead as frames: a few small still pictures only moved, scaled
+    and faded. The number MUST stay readable on every size the builder makes (sides 5–10) and in every colour.
+  - Popup (FR-045): its first meeting (L351) shows an explanation card, its second (L353) a short reminder
+    (`RoundIntroCards.Well`, `RoundIntroWell`).
 
 **Transfer path**
 

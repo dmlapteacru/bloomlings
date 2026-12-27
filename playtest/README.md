@@ -80,6 +80,9 @@ full playtest also compiles the designed screens of `playtest/design/` and the h
     card as a chest with what it holds on its tooltip, and a tap on a chest on a mini-game's bar opens the same (the owner's word of
     2026-12-25, `contracts/look.md` §6.31; the kit's `RewardTipLook`, `design/RewardTips.cs`; `--stages-motion [garden|butterfly|pass]`
     writes the video frames);
+  - Drop's well on a round level (spec 006 FR-073; the owner's look B1 of 2026-12-27; the kit's `WellLook`, `design/KitWell.cs`; frames 299-307 on dev levels
+    until a wave with wells is published): `--well-motion <dir>` films it from its first Bloomlings to the way through its place, at the true
+    speed; `--well-loading` plays it alone on a slow phone (`WellLoadingCheck` on every preview run);
   - Summer Bingo, Summer Fest's page (the owner's word of 2026-12-26, `contracts/look.md` §6.33; frames 900-918; `BingoScreen`, `BingoSession`, pictures and cards by `tools/summer-bingo`):
     `--summer-bingo-motion <dir> 1` films a picture chosen, its level, the win coming back with two lines, the other cards and a full card's chest, `2` the last picture and the grand prize, `3` "Pick for me!", at the
     true speed; `--bingo-loading` plays it alone on a slow phone (`BingoLoadingCheck` on every preview run).

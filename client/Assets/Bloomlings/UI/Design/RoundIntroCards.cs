@@ -8,10 +8,10 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>Whether an introduction card explains a mechanic (its first meeting) or reminds of it (its second).</summary>
     public enum RoundIntroKind
     {
-        /// <summary>The first meeting (L6 hidden pods, L11 links, L16 the bridge, L61 the latch, L101 the channel, L121 the shutters, L201 the repair, L251 the bud): the explanation card.</summary>
+        /// <summary>The first meeting (L6 hidden pods, L11 links, L16 the bridge, L61 the latch, L101 the channel, L121 the shutters, L201 the repair, L251 the bud, L351 the well): the explanation card.</summary>
         Explanation,
 
-        /// <summary>The second meeting (L8, L13, L18, L63, L103, L123, L203, L253): a short reminder card.</summary>
+        /// <summary>The second meeting (L8, L13, L18, L63, L103, L123, L203, L253, L353): a short reminder card.</summary>
         Reminder,
     }
 
@@ -62,6 +62,13 @@ namespace Bloomlings.Client.UI.Design
         /// flying to the counter, which counts down; at zero Bloom hops in and the bud opens as a lotus over ordinary cubes.
         /// </summary>
         Bud,
+
+        /// <summary>
+        /// A patch of the board with Drop's well (17 §8 «Drop Колодец», FR-073; the owner's look B1 of 2026-12-27, laid out by
+        /// <see cref="RoundIntroWell"/>): in a loop Bloomlings of its colour come and jump in, its number falls and its water rises; at
+        /// zero Drop bobs up, the stones hop off and the place is free.
+        /// </summary>
+        Well,
     }
 
     /// <summary>
@@ -501,6 +508,135 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
+    /// The well card's picture (<see cref="RoundIntroPicture.Well"/>), the same in both builds: a small board of its own
+    /// (<see cref="Board"/>) with Drop's well (<see cref="Look"/>) between cubes of other colours and a way along its bottom row; in a
+    /// loop <see cref="Count"/> Bloomlings of the well's colour come from both sides, one after another, and jump in, then the
+    /// well's finish plays and its place stays free for a moment.
+    /// </summary>
+    public sealed class RoundIntroWell
+    {
+        /// <summary>The well's number at the loop's start.</summary>
+        public const int Count = 5;
+
+        /// <summary>When the first Bloomling falls into the water (seconds into the loop), and how long after it each next one.</summary>
+        public const float FirstCount = 1.3f;
+
+        public const float CountStep = 0.62f;
+
+        /// <summary>When the well is full: with the last one.</summary>
+        public const float OpenAt = FirstCount + ((Count - 1) * CountStep);
+
+        /// <summary>One loop of the card's picture, in seconds: its place stays free for the last of it.</summary>
+        public const float LoopSeconds = OpenAt + WellLook.Seconds + 0.9f;
+
+        /// <summary>How long a Bloomling walks along the way to the well.</summary>
+        public const float WalkSeconds = 0.8f;
+
+        private const char Code = 'N';
+
+        private static readonly string[] Rows =
+        {
+            "#############",
+            "#GYR.....RYG#",
+            "#YRG.....GRY#",
+            "#RGY.....YGR#",
+            "#GYR.....RYG#",
+            "#YRG.....GRY#",
+            "#...........#",
+            "#############",
+        };
+
+        private readonly List<WellJumper> _jumpers = new List<WellJumper>();
+        private readonly List<WellItem> _well = new List<WellItem>();
+
+        private RoundIntroWell(Box area, RoundBoardLayout board, WellLook look)
+        {
+            Area = area;
+            Board = board;
+            Look = look;
+        }
+
+        /// <summary>The card's picture area it is laid out in.</summary>
+        public Box Area { get; }
+
+        /// <summary>The picture's small board (its surface and cubes are drawn).</summary>
+        public RoundBoardLayout Board { get; }
+
+        public WellLook Look { get; }
+
+        /// <summary>The picture laid out in <paramref name="area"/>.</summary>
+        public static RoundIntroWell In(Box area)
+        {
+            var rows = new List<string>(Rows);
+            rows.Reverse();
+            int w = Rows[0].Length;
+            var cells = new List<int>();
+            for (int y = 1; y <= 5; y++)
+            {
+                for (int x = 4; x <= 8; x++)
+                {
+                    cells.Add(((Rows.Length - 1 - y) * w) + x);
+                }
+            }
+
+            cells.Sort();
+            float cell = Math.Min(area.Width / (w + 1f), area.Height / (Rows.Length + 0.6f));
+            var box = Box.FromCenter(area.CenterX, area.CenterY, cell * (w + 1.2f), cell * (Rows.Length + 0.4f));
+            RoundBoardLayout board = RoundBoardLayout.Fit(box, w, Rows.Length, rows, Array.Empty<int>(), null);
+            return new RoundIntroWell(area, board, WellLook.Of(board, new RoundWell(cells, Code, Count), 0));
+        }
+
+        /// <summary>How many are in the well <paramref name="seconds"/> into the card.</summary>
+        public static int Fallen(float seconds)
+        {
+            float t = seconds % LoopSeconds;
+            return t < FirstCount ? 0 : Math.Min(Count, 1 + (int)((t - FirstCount) / CountStep));
+        }
+
+        /// <summary>Everything over the cubes <paramref name="seconds"/> into the card, in drawing order (<see cref="WellItem"/>).</summary>
+        public void Items(float seconds, List<WellItem> into)
+        {
+            float t = seconds % LoopSeconds, size = Look.WalkerPixels;
+            float fill = 0f;
+            into.Clear();
+            _jumpers.Clear();
+            _well.Clear();
+            for (int k = 0; k < Count; k++)
+            {
+                float at = FirstCount + (k * CountStep), jump = at - WellLook.JumpSeconds, since = t - at;
+                (float x, float y) = Board.Point((1 * Board.Width) + 6);
+                float side = k % 2 == 0 ? -1f : 1f;
+                x += side * Board.Cell * 0.7f;
+                fill += Motion.Smooth(since / WellLook.RiseSeconds) / Count;
+                if (t >= jump && since < WellLook.SplashSeconds)
+                {
+                    _jumpers.Add(new WellJumper(k, x, y, size, Motion.Clamp01((t - jump) / WellLook.JumpSeconds), since < 0f ? -1f : since));
+                }
+
+                float walked = (t - (jump - WalkSeconds)) / WalkSeconds;
+                if (walked > 0f && t < jump)
+                {
+                    // Small even steps from the way's end to the well's edge.
+                    float step = (float)Math.Abs(Math.Sin(walked * Math.PI * 4f));
+                    float from = Board.Point((1 * Board.Width) + (side < 0f ? 1 : Board.Width - 2)).X;
+                    float foot = y + (size * 0.5f) - (step * size * 0.16f), w = size * (1.05f - (0.07f * step)), h = size * (0.95f + (0.07f * step));
+                    float cx = Motion.Mix(from, x, walked);
+                    _well.Add(new WellItem(WellPiece.Walker, new Box(cx - (w * 0.5f), foot - h, cx + (w * 0.5f), foot), Motion.Clamp01(walked * 6f)));
+                }
+            }
+
+            int done = Fallen(seconds);
+            float q = (t - OpenAt) / WellLook.Seconds;
+            if (q < 1f)
+            {
+                Look.Items(Count - done, fill, q < 0f ? -1f : q, done == 0 ? 99f : t - (FirstCount + ((done - 1) * CountStep)), seconds, _jumpers, into);
+            }
+
+            into.AddRange(_well);
+        }
+    }
+
+    /// <summary>
     /// The latch card's picture (<see cref="RoundIntroPicture.Latch"/>), the same in both builds: the held pod's place at the
     /// left with the hero of its colour and his padlock in it, a patch of the board at the right with cubes round an empty cell in its
     /// bottom row and the upright key over it, in the pod's colour.
@@ -643,8 +779,8 @@ namespace Bloomlings.Client.UI.Design
     /// The introduction cards of the round levels' six mechanics with a card (spec 006 FR-045, FR-066, FR-069, FR-070,
     /// contracts/presentation.md, rules 17 §9): a level whose <c>introduction</c> names a mechanic opens with that mechanic's
     /// explanation card at its first meeting (L6 hidden pods, L11 links, L16 the bridge, L61 the latch, L101 the water
-    /// channel, L121 the wooden shutters, L201 Twig's repair, L251 Bloom's closed bud) and with a short reminder card at its second
-    /// (<c>second: true</c>; L8, L13, L18, L63, L103, L123, L203, L253). Hidden cells (L51, L53) open with no card (the owner, 2026-11-01). Each card shows once (<see cref="ToShow"/> with the save's seen ids, as the
+    /// channel, L121 the wooden shutters, L201 Twig's repair, L251 Bloom's closed bud, L351 Drop's well) and with a short reminder card at its second
+    /// (<c>second: true</c>; L8, L13, L18, L63, L103, L123, L203, L253, L353). Hidden cells (L51, L53) open with no card (the owner, 2026-11-01). Each card shows once (<see cref="ToShow"/> with the save's seen ids, as the
     /// game's demo cards). Content only: the level screen draws the card and records <see cref="RoundIntroCard.Id"/>.
     /// Engine-free.
     /// </summary>
@@ -675,11 +811,14 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Bloom's closed bud (17 §8 «Bloom Закрытый бутон», introduced on L251 and L253; FR-072).</summary>
         public const string Bud = "bud";
 
+        /// <summary>Drop's well (17 §8 «Drop Колодец», introduced on L351 and L353; FR-073).</summary>
+        public const string Well = "well";
+
         /// <summary>The cards' button.</summary>
         public const string ButtonKey = "round.intro.got_it";
 
         /// <summary>The mechanics with a card, in the order the levels meet them.</summary>
-        public static IReadOnlyList<string> Mechanics { get; } = new[] { Hidden, Links, Bridge, Latch, Canal, Shutters, Repair, Bud };
+        public static IReadOnlyList<string> Mechanics { get; } = new[] { Hidden, Links, Bridge, Latch, Canal, Shutters, Repair, Bud, Well };
 
         private static readonly Dictionary<string, RoundIntroCard> Explanations = new Dictionary<string, RoundIntroCard>(StringComparer.Ordinal)
         {
@@ -691,6 +830,7 @@ namespace Bloomlings.Client.UI.Design
             [Shutters] = new RoundIntroCard(Shutters, RoundIntroKind.Explanation, RoundIntroPicture.Shutters, "round.intro.shutters.title", new[] { "round.intro.shutters.1", "round.intro.shutters.2", "round.intro.shutters.3" }),
             [Repair] = new RoundIntroCard(Repair, RoundIntroKind.Explanation, RoundIntroPicture.Repair, "round.intro.repair.title", new[] { "round.intro.repair.1", "round.intro.repair.2", "round.intro.repair.3" }),
             [Bud] = new RoundIntroCard(Bud, RoundIntroKind.Explanation, RoundIntroPicture.Bud, "round.intro.bud.title", new[] { "round.intro.bud.1", "round.intro.bud.2", "round.intro.bud.3" }),
+            [Well] = new RoundIntroCard(Well, RoundIntroKind.Explanation, RoundIntroPicture.Well, "round.intro.well.title", new[] { "round.intro.well.1", "round.intro.well.2", "round.intro.well.3" }),
         };
 
         private static readonly Dictionary<string, RoundIntroCard> Reminders = new Dictionary<string, RoundIntroCard>(StringComparer.Ordinal)
@@ -703,6 +843,7 @@ namespace Bloomlings.Client.UI.Design
             [Shutters] = new RoundIntroCard(Shutters, RoundIntroKind.Reminder, RoundIntroPicture.Shutters, "round.intro.shutters.title", new[] { "round.intro.shutters.reminder" }),
             [Repair] = new RoundIntroCard(Repair, RoundIntroKind.Reminder, RoundIntroPicture.Repair, "round.intro.repair.title", new[] { "round.intro.repair.reminder" }),
             [Bud] = new RoundIntroCard(Bud, RoundIntroKind.Reminder, RoundIntroPicture.Bud, "round.intro.bud.title", new[] { "round.intro.bud.reminder" }),
+            [Well] = new RoundIntroCard(Well, RoundIntroKind.Reminder, RoundIntroPicture.Well, "round.intro.well.title", new[] { "round.intro.well.reminder" }),
         };
 
         /// <summary>The id a card is remembered by: <c>round.intro.{mechanic}</c>, <c>round.intro.{mechanic}.reminder</c>.</summary>

@@ -267,6 +267,36 @@ namespace Bloomlings.Client.UI.Design
         public static float TagAlpha(float open) => 1f - Clamp01(open / 0.35f);
 
         /// <summary>
+        /// The sparks of <paramref name="a"/>'s counted work flying now to this shutter's tag: its material's cubes cleared outside its
+        /// own cells, and the jumps of its material into Drop's wells (17 §8 «Drop Колодец»: a delivery counts as a clear).
+        /// </summary>
+        public void Sparks(RoundAnimator a, RoundBoardLayout board, List<Box> into)
+        {
+            into.Clear();
+            void Add(int cell, long at)
+            {
+                Box? spark = at >= 0 && at <= a.Now && !Covers(cell) ? Spark(board.CellBox(cell), (a.Now - at) / 1_000_000f) : null;
+                if (spark.HasValue)
+                {
+                    into.Add(spark.Value);
+                }
+            }
+
+            foreach (int cell in a.ShutterCells(Index))
+            {
+                Add(cell, a.ClearedAt(cell));
+            }
+
+            foreach (RoundDelivery d in a.Deliveries)
+            {
+                if (d.Material == Material.Index)
+                {
+                    Add(d.Cell, d.At);
+                }
+            }
+        }
+
+        /// <summary>
         /// A counted cube's spark <paramref name="since"/> seconds after its clear (null outside <see cref="SparkSeconds"/>):
         /// from the cube's cell <paramref name="from"/> on an arc to the tag, shrinking a little.
         /// </summary>

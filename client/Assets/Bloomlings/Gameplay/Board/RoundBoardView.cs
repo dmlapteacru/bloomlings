@@ -82,11 +82,16 @@ namespace Bloomlings.Client.Gameplay.Board
         private ChannelView? _channel;
         private readonly List<ShutterView> _shutters = new List<ShutterView>();
 
-        // Bloom's closed buds (17 §8, FR-072; the owner's look A of 2026-12-24), their pictures and the cubes flying to them.
-        private const int BudUploadsPerFrame = 2;
+        // The pictures the buds and wells make ahead, a few uploaded a frame.
+        private const int UploadsPerFrame = 2;
+
+        // Bloom's closed buds (17 §8, FR-072; the owner's look A of 2026-12-24) and the cubes flying to them.
         private readonly List<BudView> _buds = new List<BudView>();
         private readonly List<(Box From, float Since, Rgba Color)> _budSparks = new List<(Box, float, Rgba)>();
-        private PicturesAhead<Sprite>? _budPictures;
+        private PicturesAhead<Sprite>? _ahead;
+
+        // Drop's wells (17 §8, FR-073; the owner's look B1 of 2026-12-27).
+        private readonly List<WellView> _wells = new List<WellView>();
 
         /// <summary>A buildable bridge site was tapped (its choice index).</summary>
         public event Action<int>? BridgeTapped;
@@ -162,8 +167,9 @@ namespace Bloomlings.Client.Gameplay.Board
             _channel = null;
             _shutters.Clear();
             _buds.Clear();
-            _budPictures?.Dispose();
-            _budPictures = null;
+            _wells.Clear();
+            _ahead?.Dispose();
+            _ahead = null;
             List<ShutterLook> lids = ShutterLook.For(layout, level, ShutterLook.TagMin(UiKit.ScreenBox().Width));
             _ground = new Image?[cells];
             _cube = new Image?[cells];
@@ -295,8 +301,8 @@ namespace Bloomlings.Client.Gameplay.Board
             // here, as the level loads.
             foreach (BudLook look in BudLook.For(layout, level))
             {
-                _budPictures ??= ProceduralSprites.Ahead();
-                _buds.Add(BudView.Create(_decor, look, layout.Grid, _budPictures));
+                _ahead ??= ProceduralSprites.Ahead();
+                _buds.Add(BudView.Create(_decor, look, layout.Grid, _ahead));
 
                 // The cubes under it too: a material found nowhere else would first be made as it opens.
                 int sideWide = UiRaster.Quantize(Mathf.Max(2f, layout.SideBox(look.Bud.Cells[0]).Width));
@@ -306,6 +312,13 @@ namespace Bloomlings.Client.Gameplay.Board
                     RoundSprites.SideFace(material, true, layout.SideTopShare, sideWide, CubePixelsTall());
                     RoundSprites.SideFace(material, false, layout.SideTopShare, sideWide, CubePixelsTall());
                 }
+            }
+
+            // Drop's wells over their empty patches, under the arches too (FR-073).
+            foreach (WellLook look in WellLook.For(layout, level))
+            {
+                _ahead ??= ProceduralSprites.Ahead();
+                _wells.Add(WellView.Create(_decor, look, layout.Grid, _ahead));
             }
 
             foreach (RoundGate gate in layout.Gates)
@@ -357,6 +370,12 @@ namespace Bloomlings.Client.Gameplay.Board
                 foreach (BudView view in _buds)
                 {
                     view.Relayout(buds[view.Look.Index], layout.Grid);
+                }
+
+                List<WellLook> wells = WellLook.For(layout, _level);
+                foreach (WellView view in _wells)
+                {
+                    view.Relayout(wells[view.Look.Index], layout.Grid);
                 }
             }
 
@@ -543,13 +562,17 @@ namespace Bloomlings.Client.Gameplay.Board
                 view.Show(a.ShutterLeft(i), sinceCount, ShutterLook.OpenShare(a.ShutterOpenSince(i)), seconds, a, layout);
             }
 
+            _ahead?.Pump(UploadsPerFrame);
             SyncBuds(core, layout);
+            foreach (WellView view in _wells)
+            {
+                view.Show(a, layout, WellLook.IdleSeconds(core.ShowSeconds, view.Look.Index));
+            }
         }
 
         /// <summary>
         /// Bloom's closed buds (FR-072): each closed one with the work of any material still to do and the counted cubes flying to
-        /// it, or its opening for <see cref="RoundAnimator.BudOpenUs"/> of the display clock from its budOpen, then gone. A few
-        /// of the openings' made frames are uploaded a frame.
+        /// it, or its opening for <see cref="RoundAnimator.BudOpenUs"/> of the display clock from its budOpen, then gone.
         /// </summary>
         private void SyncBuds(RoundLevelCore core, RoundBoardLayout layout)
         {
@@ -559,7 +582,6 @@ namespace Bloomlings.Client.Gameplay.Board
             }
 
             RoundAnimator a = core.Animator;
-            _budPictures?.Pump(BudUploadsPerFrame);
             BudLook.Sparks(a, layout, _budSparks);
             float sinceCount = BudLook.SinceCount(a);
             foreach (BudView view in _buds)
@@ -583,8 +605,8 @@ namespace Bloomlings.Client.Gameplay.Board
 
         private void OnDestroy()
         {
-            _budPictures?.Dispose();
-            _budPictures = null;
+            _ahead?.Dispose();
+            _ahead = null;
         }
 
         /// <summary>A latch's key's own clock in seconds (its bob and turn), a little apart from the others' (the playtest's <c>RoundPainter.KeySeconds</c>).</summary>

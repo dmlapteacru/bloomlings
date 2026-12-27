@@ -591,7 +591,8 @@ Drop»; spec 006 FR-073). The engine's contract, which the C# port follows:
 - *C#* (2026-12-27, spec 006 FR-073): `RoundWell` / `RoundLevel.Wells`, `RoundPrepared.WellCell`, `RoundState.Well` / `WellLeft` /
   `WorkLeft`, `RoundRules.WellAt` / `TargetColour`, `RoundTimeline.WellOut`, `RoundCourier.Well`, the events' lines, `RoundLevelValidator`
   (`Well`, `WellUnreachable`, introduction 351/353), `RoundJson` (`board.wells`). The reference fixture's `wells` (the eight toys of
-  `perf/toys.mjs wellCases` and L5, L13, L28 given a well by a fixed rule) are replayed by `RoundWellTests`; the look comes later.
+  `perf/toys.mjs wellCases` and L5, L13, L28 given a well by a fixed rule) are replayed by `RoundWellTests`. The look is the kit's `WellLook`
+  (`specs/006-round-levels-in-game/contracts/presentation.md`).
 - *Builder*: «Well in the builder» below.
 
 **Channel and shutters in the builder** (2026-11-05; `lib.mjs` `SUPPORTED` lists `canal` and `shutters`; generator

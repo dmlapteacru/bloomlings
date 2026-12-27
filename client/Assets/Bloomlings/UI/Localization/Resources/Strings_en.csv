@@ -624,6 +624,11 @@ round.intro.bud.1,A big bud hides some cubes. Its number is how many cubes are s
 round.intro.bud.2,"Every cube you clear counts, of any color, anywhere on the board"
 round.intro.bud.3,"At zero Bloom opens it, and the cubes under it are yours to clear"
 round.intro.bud.reminder,"Remember: clear cubes of any color, and at zero Bloom opens the bud"
+round.intro.well.title,The well
+round.intro.well.1,A well waits for Bloomlings of its color. Its number is how many it still needs
+round.intro.well.2,Take a pod of that color: once the way is open its Bloomlings jump in
+round.intro.well.3,"At zero the well is gone, and its place is a free way"
+round.intro.well.reminder,"Remember: Bloomlings of the well's color jump in, and at zero its place is a free way"
 round.channel_not_ready,Clear the way to the spring first
 round.soon.title,New levels soon
 round.soon.body,"You have played all {0} levels. New levels are on the way, come back soon!"

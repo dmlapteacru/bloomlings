@@ -37,6 +37,7 @@ namespace Bloomlings.Client.Gameplay.Board
         private readonly Image _cube;
         private readonly TextMeshProUGUI _count;
         private readonly List<ShutterBit> _bits = new List<ShutterBit>();
+        private readonly List<Box> _flying = new List<Box>();
         private readonly Dictionary<Image, (string Key, int W, int H)> _shown = new Dictionary<Image, (string Key, int W, int H)>();
         private ShutterLook _look;
         private Box _grid;
@@ -182,20 +183,9 @@ namespace Bloomlings.Client.Gameplay.Board
             {
                 Rgba color = RoundLook.ColorOf(_look.Material);
                 char code = _look.Material.Code;
-                foreach (int cell in a.ShutterCells(_look.Index))
+                _look.Sparks(a, layout, _flying);
+                foreach (Box spark in _flying)
                 {
-                    long at = a.ClearedAt(cell);
-                    if (at < 0 || at > a.Now || _look.Covers(cell))
-                    {
-                        continue;
-                    }
-
-                    Box? spark = _look.Spark(layout.CellBox(cell), (a.Now - at) / 1_000_000f);
-                    if (!spark.HasValue)
-                    {
-                        continue;
-                    }
-
                     if (n == _sparks.Count)
                     {
                         _sparks.Add(NewImage("Spark", _over));
@@ -204,7 +194,7 @@ namespace Bloomlings.Client.Gameplay.Board
 
                     Image image = _sparks[n++];
                     image.gameObject.SetActive(true);
-                    Picture(image, spark.Value, ShutterLook.SparkKey(code), (w, h) => UiRaster.ShutterSpark(Math.Min(w, h), color));
+                    Picture(image, spark, ShutterLook.SparkKey(code), (w, h) => UiRaster.ShutterSpark(Math.Min(w, h), color));
                 }
             }
 

@@ -200,7 +200,7 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>A preview copy of <paramref name="src"/>: its rows (top first), entries, a plain tray and the shown number.</summary>
-        internal static RoundLevel Copy(RoundLevel src, int number, char[][] rowsTop, IReadOnlyList<int> entries, (char Code, int Count)[][] columns)
+        internal static RoundLevel Copy(RoundLevel src, int number, char[][] rowsTop, IReadOnlyList<int> entries, (char Code, int Count)[][] columns, IReadOnlyList<RoundWell>? wells = null, RoundIntroduction? introduction = null, IReadOnlyList<string>? mechanics = null)
         {
             var bottom = new List<string>();
             for (int y = rowsTop.Length - 1; y >= 0; y--)
@@ -220,6 +220,12 @@ namespace Bloomlings.Playtest.Preview
                         left[ch] = left.TryGetValue(ch, out int n) ? n + 1 : 1;
                     }
                 }
+            }
+
+            // What Drop's wells take is work too (17 §8 «Drop Колодец»).
+            foreach (RoundWell well in wells ?? Array.Empty<RoundWell>())
+            {
+                left[well.Code] = left.TryGetValue(well.Code, out int n) ? n + well.Count : well.Count;
             }
 
             var pods = new List<RoundPod>();
@@ -257,7 +263,7 @@ namespace Bloomlings.Playtest.Preview
 
             var tray = new List<IReadOnlyList<int>>(lists);
 
-            return new RoundLevel(number, src.Width, src.Height, bottom, pods, tray, entries, pictureId: src.PictureId, pictureVersion: src.PictureVersion);
+            return new RoundLevel(number, src.Width, src.Height, bottom, pods, tray, entries, introduction: introduction, pictureId: src.PictureId, pictureVersion: src.PictureVersion, mechanics: mechanics, wells: wells);
         }
 
         internal static char[][] RowsTop(RoundLevel src)

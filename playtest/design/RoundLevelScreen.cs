@@ -213,10 +213,27 @@ namespace Bloomlings.Playtest.Design
             || Idling;
 
         /// <summary>
-        /// The slow motion of a level at rest: the introduction card's picture, which plays in a loop, and a closed bud's breath
-        /// and twinkles (<see cref="BudLook"/>; its clock runs on while nothing moves). Drawn at the calm rate.
+        /// The slow motion of a level at rest: the introduction card's picture, which plays in a loop, a closed bud's breath and
+        /// twinkles (<see cref="BudLook"/>) and a well's water (<see cref="WellLook"/>; their clock runs on while nothing moves).
+        /// Drawn at the calm rate.
         /// </summary>
-        private bool Idling => Intro != null || (!Paused && ClosedBud);
+        private bool Idling => Intro != null || (!Paused && (ClosedBud || OpenWater));
+
+        private bool OpenWater
+        {
+            get
+            {
+                for (int i = 0; i < Animator.WellCount; i++)
+                {
+                    if (Animator.WellClosed(i))
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
 
         private bool ClosedBud
         {

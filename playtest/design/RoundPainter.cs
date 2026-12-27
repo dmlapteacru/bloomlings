@@ -71,6 +71,11 @@ namespace Bloomlings.Playtest.Design
 
             public int[] BudFrames = Array.Empty<int>();
 
+            /// <summary>Drop's wells' looks on this board (17 §8, FR-073), and this frame's Bloomlings jumping into one.</summary>
+            public List<WellLook> Wells = new List<WellLook>();
+
+            public readonly List<WellJumper> Jumpers = new List<WellJumper>();
+
             /// <summary>This frame's counted cubes flying to a bud's counter.</summary>
             public readonly List<(Box From, float Since, Rgba Color)> BudSparks = new List<(Box, float, Rgba)>();
         }
@@ -94,12 +99,6 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Look mocks only: the shutters' lids and tags are not drawn (a mock draws its own patch over them). False in the game.</summary>
         public static bool MockHideShutters { get; set; }
-
-        /// <summary>Look mocks only: true for a walker the mock puts into <see cref="RoundLevelScreen.Fx"/> itself. Null in the game.</summary>
-        public static Func<RoundLevelScreen, RoundBoardLayout, RoundWalk, ClearWalk, float, bool>? MockWalk { get; set; }
-
-        /// <summary>Look mocks only: true for a cell whose clear shows no restore. Null in the game.</summary>
-        public static Func<int, bool>? MockQuietCell { get; set; }
 
         /// <summary>Look mocks only: drawn over the pod places (their plate boxes), under the columns. Null in the game.</summary>
         public static Action<IPainter, RoundLevelScreen, IReadOnlyList<Box>>? MockOverPlaces { get; set; }
@@ -127,6 +126,7 @@ namespace Bloomlings.Playtest.Design
                 cache.Shutters = ShutterLook.For(board, s.Round, ShutterLook.TagMin(p.Width));
                 cache.Buds = BudLook.For(board, s.Round);
                 cache.BudFrames = new int[cache.Buds.Count];
+                cache.Wells = WellLook.For(board, s.Round);
                 Array.Fill(cache.BudFrames, -1);
             }
 
@@ -561,6 +561,17 @@ namespace Bloomlings.Playtest.Design
             }
 
             Buds(p, s, cache);
+
+            // Drop's wells (17 §8, FR-073; the owner's look B1 of 2026-12-27), with the Bloomlings jumping into them.
+            foreach (WellLook well in cache.Wells)
+            {
+                if (a.WellShown(well.Index))
+                {
+                    well.Jumpers(a, board, cache.Jumpers);
+                    Kit.Well(p, well, a, WellLook.IdleSeconds(s.ShowSeconds, well.Index), cache.Jumpers);
+                }
+            }
+
             MockOverCubes?.Invoke(p, s, board);
             foreach (RoundGate gate in board.Gates)
             {
@@ -665,10 +676,17 @@ namespace Bloomlings.Playtest.Design
             {
                 RoundBoardLayout board = cache.Board;
                 points = new List<(float X, float Y)>(walk.Route.Count);
-                foreach (int cell in walk.Route)
+                if (walk.Well >= 0)
                 {
-                    (float px, float py) = board.Point(cell);
-                    points.Add(((px - board.Grid.Left) / board.Cell, (py - board.Grid.Top) / board.Cell));
+                    WellLook.Way(board, cache.Wells[walk.Well].Well, walk, points);
+                }
+                else
+                {
+                    foreach (int cell in walk.Route)
+                    {
+                        (float px, float py) = board.Point(cell);
+                        points.Add(((px - board.Grid.Left) / board.Cell, (py - board.Grid.Top) / board.Cell));
+                    }
                 }
 
                 cache.Points[walk.Id] = points;
@@ -701,13 +719,15 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 List<(float X, float Y)> points = PointsOf(cache, walk);
-                ClearWalk live = ClearWalk.Live(points, walk.Material, FamilyVariant(walk.Material), walk.Start / 1_000_000f, walk.Arrive / 1_000_000f, walk.Clear / 1_000_000f, walk.Done / 1_000_000f, Seat(s, cache, walk.Pod),
-                    cubesAcross);
-                if (MockWalk?.Invoke(s, board, walk, live, now) == true)
+                if (walk.Well >= 0)
                 {
+                    // One sent to Drop's well: the plain walk to its edge; the jump is the well's (17 §8, FR-073).
+                    WellLook.Approach(list, points, walk, FamilyVariant(walk.Material), now, cubesAcross);
                     continue;
                 }
 
+                ClearWalk live = ClearWalk.Live(points, walk.Material, FamilyVariant(walk.Material), walk.Start / 1_000_000f, walk.Arrive / 1_000_000f, walk.Clear / 1_000_000f, walk.Done / 1_000_000f, Seat(s, cache, walk.Pod),
+                    cubesAcross);
                 if (ClearLook.Holds(style, live, now) && !cache.Held[walk.Cell])
                 {
                     cache.Held[walk.Cell] = true;
@@ -751,7 +771,7 @@ namespace Bloomlings.Playtest.Design
             for (int cell = 0; cell < board.Width * board.Height; cell++)
             {
                 long at = a.ClearedAt(cell);
-                if (at < 0 || clock - at >= restore || a.Burst(cell) || MockQuietCell?.Invoke(cell) == true)
+                if (at < 0 || clock - at >= restore || a.Burst(cell))
                 {
                     continue;
                 }
@@ -1348,6 +1368,19 @@ namespace Bloomlings.Playtest.Design
             p.PopTransform();
         }
 
+        private static RoundIntroWell? s_introWell;
+
+        /// <summary>The well card's picture for <paramref name="area"/>, kept while the card's area stays.</summary>
+        private static RoundIntroWell IntroWell(Box area)
+        {
+            if (s_introWell == null || !SameBox(s_introWell.Area, area))
+            {
+                s_introWell = RoundIntroWell.In(area);
+            }
+
+            return s_introWell;
+        }
+
         private static int s_introBudShown = -1;
         private static RoundIntroBud? s_introBud;
         private static readonly List<(Box From, float Since, Rgba Color)> IntroBudSparks = new List<(Box, float, Rgba)>();
@@ -1500,6 +1533,18 @@ namespace Bloomlings.Playtest.Design
                         Kit.BudOpening(p, look.Look, open, since, ref s_introBudShown);
                     }
 
+                    p.PopClip();
+                    break;
+                }
+
+                case RoundIntroPicture.Well:
+                {
+                    // Drop's well (17 §8, FR-073; the owner's look B1 of 2026-12-27): Bloomlings of its colour jump in one after
+                    // another, at zero Drop bobs up and the stones hop off, in a loop.
+                    RoundIntroWell look = IntroWell(area);
+                    IntroCubes(p, look.Board, _ => false);
+                    p.PushClip(area);
+                    Kit.Well(p, look, since);
                     p.PopClip();
                     break;
                 }

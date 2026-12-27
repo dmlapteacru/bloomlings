@@ -171,12 +171,85 @@ namespace Bloomlings.Playtest.Check
             cells.Sort();
             var level = new RoundLevel(251, w, h, rowsTop.Reverse().ToArray(), new[] { new RoundPod('C', 9), new RoundPod('A', 24), new RoundPod('B', 9), new RoundPod('G', 21) },
                 new IReadOnlyList<int>[] { new[] { 0, 1 }, new[] { 2 }, new[] { 3 } }, new[] { 6 }, buds: new[] { new RoundBud(cells, 20) });
+            summary = PlayDev("bud", level, RoundEventType.BudOpen, RoundAnimator.BudOpenUs, a => a.BudShown(0), a => a.BudOpenedAt(0), failures, (a, st) =>
+                st.BudClosed![0] && a.BudLeft(0) < st.BudLeft(0) ? "the counter shows " + a.BudLeft(0) + ", fewer than the rules' " + st.BudLeft(0) : null);
+            return failures;
+        }
+
+        /// <summary>
+        /// Drop's well (17 §8, spec 006 FR-073) on a dev level until a wave with wells is published: a well for twelve C in the only
+        /// way to the G behind it, a shutter that counts C too and a bud that counts everything, solved by the patient search and
+        /// played as <see cref="Buds"/>. The number shown is the rules' one, its water never falls, the jumps into it count on the
+        /// shutter's tag and the bud's counter as cleared cubes do, nobody walks home from it, and its place is open from its event.
+        /// </summary>
+        public static IEnumerable<string> Wells(out string summary)
+        {
+            var failures = new List<string>();
+            string[] rowsTop =
+            {
+                "#############",
+                "#GGGGGGGGGGG#",
+                "#GGGGGGGGGGG#",
+                "####.....####",
+                "####.....####",
+                "####.....####",
+                "####.....####",
+                "####.....####",
+                "#AAACCCCCBBB#",
+                "#AAA.....BBB#",
+                "#...........#",
+                "######.######",
+            };
+            int w = rowsTop[0].Length, h = rowsTop.Length;
+            List<int> Area(int x0, int yTop, int wide, int tall)
+            {
+                var cells = new List<int>();
+                for (int y = yTop; y < yTop + tall; y++)
+                {
+                    for (int x = x0; x < x0 + wide; x++)
+                    {
+                        cells.Add(((h - 1 - y) * w) + x);
+                    }
+                }
+
+                cells.Sort();
+                return cells;
+            }
+
+            var level = new RoundLevel(351, w, h, rowsTop.Reverse().ToArray(), new[] { new RoundPod('C', 17), new RoundPod('A', 6), new RoundPod('B', 6), new RoundPod('G', 22) },
+                new IReadOnlyList<int>[] { new[] { 0, 3 }, new[] { 1 }, new[] { 2 } }, new[] { 6 },
+                shutters: new[] { new RoundShutter(Area(1, 8, 3, 2), 'C', 10) }, buds: new[] { new RoundBud(Area(9, 8, 3, 2), 15) }, wells: new[] { new RoundWell(Area(4, 3, 5, 5), 'C', 12) });
+            float full = 0f;
+            summary = PlayDev("well", level, RoundEventType.WellOpen, RoundAnimator.WellOpenUs, a => a.WellShown(0), a => a.WellOpenedAt(0), failures, (a, st) =>
+            {
+                full = a.WellLeft(0) == 12 ? 0f : full;
+                float now = a.WellFull(0);
+                string? wrong = a.WellLeft(0) < st.WellLeft(0) || a.WellLeft(0) > st.WellLeft(0) + 1 ? "the well shows " + a.WellLeft(0) + ", the rules' number is " + st.WellLeft(0)
+                    : now < full - 1e-4f ? "its water fell from " + full + " to " + now
+                    : a.ShutterClosed(0) && a.ShutterLeft(0) < st.ShutterLeft(0) ? "the shutter's tag shows " + a.ShutterLeft(0) + ", fewer than the rules' " + st.ShutterLeft(0)
+                    : a.BudClosed(0) && a.BudLeft(0) < st.BudLeft(0) ? "the bud's counter shows " + a.BudLeft(0) + ", fewer than the rules' " + st.BudLeft(0)
+                    : a.Walkers.Any(x => x.Well >= 0 && (x.Done != x.Clear || x.Clear < a.Now - 200_000)) ? "a Bloomling walks home from the well"
+                    : a.WellClosed(0) != (a.MaterialAt(level.Wells[0].Cells[0]) != RoundLevel.Open) && a.WellOpenedAt(0) <= a.Now ? "its place is not open with its event"
+                    : null;
+                full = Math.Max(full, now);
+                return wrong;
+            });
+            return failures;
+        }
+
+        /// <summary>
+        /// Plays <paramref name="level"/> by the patient search's route frame by frame at ×1, ×2 and with uneven frames: what
+        /// <paramref name="counts"/> says against the rules is checked every frame, what opens at <paramref name="opens"/> plays for
+        /// <paramref name="openUs"/> before the board settles (<paramref name="shown"/>), every run wins on the rules' state, and an
+        /// attempt restored in the middle of the opening draws it gone at once.
+        /// </summary>
+        private static string PlayDev(string name, RoundLevel level, RoundEventType opens, long openUs, Func<RoundAnimator, bool> shown, Func<RoundAnimator, long> openedAt, List<string> failures, Func<RoundAnimator, RoundState, string?> counts)
+        {
             RoundSolveResult solved = new RoundSolver().Route(level);
             if (solved.Win != true || solved.Route == null)
             {
-                failures.Add("the bud's dev level has no winning route");
-                summary = "no route";
-                return failures;
+                failures.Add("the " + name + "'s dev level has no winning route");
+                return "no route";
             }
 
             var reference = new RoundTimeline(level);
@@ -204,32 +277,28 @@ namespace Bloomlings.Playtest.Check
                 {
                     foreach (RoundEvent e in play.Advance(frame(k++), speed))
                     {
-                        if (e.Type == RoundEventType.BudOpen && opened < 0)
+                        if (e.Type == opens && opened < 0)
                         {
-                            opened = a.Now;
+                            // Its own moment, not the frame's: a long frame ends well past it.
+                            opened = openedAt(a);
                         }
                     }
 
-                    RoundState st = play.Timeline.State;
-                    if (failure == null && st.BudClosed![0] && a.BudLeft(0) < st.BudLeft(0))
-                    {
-                        failure = "the counter shows " + a.BudLeft(0) + ", fewer than the rules' " + st.BudLeft(0);
-                    }
-
-                    if (failure == null && opened >= 0 && a.Now - opened < RoundAnimator.BudOpenUs && !(a.Busy && a.BudShown(0)))
+                    failure ??= counts(a, play.Timeline.State);
+                    if (failure == null && opened >= 0 && a.Now - opened < openUs && !(a.Busy && shown(a)))
                     {
                         failure = "the opening stopped before its end";
                     }
 
                     // An attempt restored half way through the opening: the rules hold it open, so it is drawn open.
-                    if (failure == null && opened >= 0 && a.Now - opened > RoundAnimator.BudOpenUs / 2 && a.Now - opened < RoundAnimator.BudOpenUs && restored < 3 && k % 5 == 0)
+                    if (failure == null && opened >= 0 && a.Now - opened > openUs / 2 && a.Now - opened < openUs && restored < 3 && k % 5 == 0)
                     {
                         var copy = new RoundAnimator(level);
                         copy.Reset(play.Timeline, a.Now);
                         restored++;
-                        if (copy.BudShown(0) || !copy.ShowsRulesState(play.Timeline, out string _))
+                        if (shown(copy) || !copy.ShowsRulesState(play.Timeline, out string _))
                         {
-                            failure = "a restore during the opening does not draw the bud open";
+                            failure = "a restore during the opening does not draw the " + name + " open";
                         }
                     }
                 }
@@ -265,7 +334,7 @@ namespace Bloomlings.Playtest.Check
 
                 if (failure == null && opened < 0)
                 {
-                    failure = "the bud never opened";
+                    failure = "the " + name + " never opened";
                 }
 
                 if (failure == null && RoundEvents.Signature(play.Timeline) != signature)
@@ -273,19 +342,18 @@ namespace Bloomlings.Playtest.Check
                     failure = "the final state differs from the patient replay";
                 }
 
-                if (failure == null && (!a.ShowsRulesState(play.Timeline, out string difference) || a.BudShown(0) || !play.Settled))
+                if (failure == null && (!a.ShowsRulesState(play.Timeline, out string difference) || shown(a) || !play.Settled))
                 {
                     failure = "the animator does not show the rules' state at the end";
                 }
 
                 if (failure != null)
                 {
-                    failures.Add("bud dev level " + label + ": " + failure);
+                    failures.Add(name + " dev level " + label + ": " + failure);
                 }
             }
 
-            summary = $"the bud's dev level ({solved.Route.Count} taps) played at x1, x2 and uneven frames, {restored} restores during the opening";
-            return failures;
+            return $"the {name}'s dev level ({solved.Route.Count} taps) played at x1, x2 and uneven frames, {restored} restores during the opening";
         }
 
         /// <summary>The reference: the saved solution's patient replay, its final signature.</summary>

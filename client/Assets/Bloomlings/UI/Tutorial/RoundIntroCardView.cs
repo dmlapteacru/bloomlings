@@ -156,6 +156,7 @@ namespace Bloomlings.Client.UI.Tutorial
                 case RoundIntroPicture.Shutters:
                 case RoundIntroPicture.Repair:
                 case RoundIntroPicture.Bud:
+                case RoundIntroPicture.Well:
                 {
                     // The water channel (the exits call, one is chosen, the water runs to it and a bubble rides it) or the wooden
                     // shutters (the tag counts the green cubes, then the slats pop off), Twig's repair, or Bloom's closed bud
@@ -318,9 +319,9 @@ namespace Bloomlings.Client.UI.Tutorial
     }
 
     /// <summary>
-    /// The channel, shutters, repair and bud cards' loops (<see cref="RoundIntroChannel"/>, <see cref="RoundIntroShutters"/>,
-    /// <see cref="RoundIntroRepair"/>, <see cref="RoundIntroBud"/>; the playtest's <c>IntroPicture</c>): a small board's surface and
-    /// cubes with the level's own <c>ChannelView</c>, <c>ShutterView</c>, <c>RepairView</c> or <c>BudView</c> over them, played in the card's own unscaled time.
+    /// The channel, shutters, repair, bud and well cards' loops (<see cref="RoundIntroChannel"/>, <see cref="RoundIntroShutters"/>,
+    /// <see cref="RoundIntroRepair"/>, <see cref="RoundIntroBud"/>, <see cref="RoundIntroWell"/>; the playtest's <c>IntroPicture</c>): a small board's surface and
+    /// cubes with the level's own <c>ChannelView</c>, <c>ShutterView</c>, <c>RepairView</c>, <c>BudView</c> or <c>WellView</c> over them, played in the card's own unscaled time.
     /// </summary>
     public sealed class MechanicIntroLoop : MonoBehaviour
     {
@@ -332,7 +333,10 @@ namespace Bloomlings.Client.UI.Tutorial
         private SlotPlateView? _repaired;
         private RoundIntroBud? _bud;
         private global::Bloomlings.Client.Gameplay.Board.BudView? _budView;
-        private PicturesAhead<Sprite>? _budPictures;
+        private RoundIntroWell? _well;
+        private global::Bloomlings.Client.Gameplay.Board.WellView? _wellView;
+        private readonly List<WellItem> _wellItems = new List<WellItem>();
+        private PicturesAhead<Sprite>? _ahead;
         private readonly List<(Box From, float Since, Rgba Color)> _budSparks = new List<(Box, float, Rgba)>();
         private Box _area;
         private readonly List<Box> _sparks = new List<Box>();
@@ -363,6 +367,11 @@ namespace Bloomlings.Client.UI.Tutorial
             {
                 _bud = RoundIntroBud.In(area);
                 board = _bud.Board;
+            }
+            else if (picture == RoundIntroPicture.Well)
+            {
+                _well = RoundIntroWell.In(area);
+                board = _well.Board;
             }
             else
             {
@@ -425,8 +434,14 @@ namespace Bloomlings.Client.UI.Tutorial
                 // The bud over the cubes, its leaves, light and falling petals cut to the card's picture.
                 RectTransform clip = UiFactory.Stretch(UiFactory.CreateRect("BudClip", holder));
                 clip.gameObject.AddComponent<RectMask2D>();
-                _budPictures = ProceduralSprites.Ahead();
-                _budView = global::Bloomlings.Client.Gameplay.Board.BudView.Create(clip, _bud.Look, area, _budPictures, loops: true);
+                _ahead = ProceduralSprites.Ahead();
+                _budView = global::Bloomlings.Client.Gameplay.Board.BudView.Create(clip, _bud.Look, area, _ahead, loops: true);
+            }
+
+            if (_well != null)
+            {
+                _ahead = ProceduralSprites.Ahead();
+                _wellView = global::Bloomlings.Client.Gameplay.Board.WellView.Create(holder, _well.Look, area, _ahead);
             }
 
             if (_channel != null)
@@ -443,8 +458,8 @@ namespace Bloomlings.Client.UI.Tutorial
 
         private void OnDestroy()
         {
-            _budPictures?.Dispose();
-            _budPictures = null;
+            _ahead?.Dispose();
+            _ahead = null;
         }
 
         private void Tick()
@@ -482,9 +497,16 @@ namespace Bloomlings.Client.UI.Tutorial
                 _shutterView.Show(RoundIntroShutters.Count - gone, RoundIntroShutters.SinceCount(seconds), RoundIntroShutters.Open(seconds), seconds, null, null);
             }
 
+            if (_well != null && _wellView != null)
+            {
+                _ahead?.Pump(1);
+                _well.Items(seconds, _wellItems);
+                _wellView.Show(_wellItems);
+            }
+
             if (_bud != null && _budView != null)
             {
-                _budPictures?.Pump(1);
+                _ahead?.Pump(1);
                 int gone = RoundIntroBud.Gone(seconds);
                 float open = RoundIntroBud.OpenSince(seconds);
                 for (int k = 0; k < _bud.Counted.Count; k++)

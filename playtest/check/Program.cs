@@ -70,6 +70,15 @@ foreach (string failure in buds)
 }
 
 Console.WriteLine("round bud: " + budSummary);
+
+IEnumerable<string> wells = Bloomlings.Playtest.Check.RoundAnimatorChecks.Wells(out string wellSummary);
+foreach (string failure in wells)
+{
+    failures++;
+    Console.WriteLine("FAIL round well: " + failure);
+}
+
+Console.WriteLine("round well: " + wellSummary);
 Console.WriteLine("round guide: " + guideSummary);
 Console.WriteLine($"round animator: {roundLevels} round levels' solutions played frame by frame at x1, x2 and uneven frames" + (roundFailures == 0 ? ", each won on the reference's state" : string.Empty));
 

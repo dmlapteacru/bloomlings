@@ -17,7 +17,7 @@ using Bloomlings.Client.Meta.MiniGames;
 // [--channel-shutters <out dir>] (only the look mock of the water channel and the wooden shutters; ChannelShutterMock.cs)
 // [--repair <out dir>] (only the look mock of Twig's repair of the fifth place; RepairMock.cs)
 // [--bud <out dir>] (only the look mock of Bloom's closed bud; BudMock.cs)
-// [--well <out dir>] (only the look mock of Drop's well in a level; WellMock.cs), [--well-sheet <out dir>] (its looks in fixed states)
+// [--well-motion <out dir>] (Drop's well in a level as a film's frames; WellFrames.cs)
 // [--bud-sheet <out dir>] (only the bud's look in fixed states on one sheet; the kit's BudArt.cs)
 // [--bud-parity <out dir>] (only the bud's look by Skia against the kit's raster, with the bound and the times; BudParity.cs)
 // [--board-after <published dir> <out dir> <level>...] (only those levels in the game's cube look, after-*.png)
@@ -67,7 +67,7 @@ bool passMotion = false;
 string? stagesMotion = null;
 (string Folder, bool End)? shopAnimations = null;
 (string Folder, float Seconds)? clearDrafts = null;
-bool memoryMotion = false, memoryLoading = false, trailLoading = false, bingoLoading = false;
+bool memoryMotion = false, memoryLoading = false, trailLoading = false, bingoLoading = false, wellLoading = false;
 string? bubblesMotion = null;
 bool barsMotion = false;
 bool gardenMotion = false;
@@ -96,8 +96,6 @@ string? channelShutters = null;
 string? repair = null;
 string? bud = null;
 string? budSheet = null;
-string? well = null;
-string? wellSheet = null;
 string? budParity = null;
 (string Rounds, string Out, int Level, string Tag)? linkStills = null;
 (int Level, float Seconds, string Out, string? Style)? clearVideo = null;
@@ -255,15 +253,11 @@ for (int i = 0; i < args.Length; i++)
         // --bud-parity <out dir>: the bud's look by Skia and by the kit's raster side by side (ChannelShutterMock.WriteBudParity)
         budParity = Path.GetFullPath(args[++i]);
     }
-    else if (args[i] == "--well-sheet" && i + 1 < args.Length)
+    else if (args[i] == "--well-motion" && i + 1 < args.Length)
     {
-        // --well-sheet <out dir>: the looks of Drop's well in fixed states on one sheet (WellMock.WriteWellSheet)
-        wellSheet = Path.GetFullPath(args[++i]);
-    }
-    else if (args[i] == "--well" && i + 1 < args.Length)
-    {
-        // --well <out dir>: the look mock of Drop's well in a level (WellMock.WriteWell)
-        well = Path.GetFullPath(args[++i]);
+        // --well-motion <dir>: Drop's well in the dev level as a film at its true speed, 60 frames a second, from its first Bloomlings to the way through it (Fixtures.WellFilm)
+        Fixtures.WellFilm(root, Path.GetFullPath(args[i + 1]));
+        return 0;
     }
     else if (args[i] == "--bud-sheet" && i + 1 < args.Length)
     {
@@ -464,6 +458,11 @@ for (int i = 0; i < args.Length; i++)
     {
         // --trail-loading: only every trail event's page on a slow phone (TrailLoadingCheck)
         trailLoading = true;
+    }
+    else if (args[i] == "--well-loading")
+    {
+        // --well-loading: only Drop's well on a slow phone (WellLoadingCheck)
+        wellLoading = true;
     }
     else if (args[i] == "--bingo-loading")
     {
@@ -773,16 +772,6 @@ if (budParity != null)
     return ChannelShutterMock.WriteBudParity(root, budParity);
 }
 
-if (wellSheet != null)
-{
-    return ChannelShutterMock.WriteWellSheet(wellSheet);
-}
-
-if (well != null)
-{
-    return ChannelShutterMock.WriteWell(root, well);
-}
-
 if (budSheet != null)
 {
     return ChannelShutterMock.WriteBudSheet(root, budSheet);
@@ -976,9 +965,9 @@ if (memoryLoading)
     return held.Length > 0 ? 1 : 0;
 }
 
-if (trailLoading || bingoLoading)
+if (trailLoading || bingoLoading || wellLoading)
 {
-    string[] late = (trailLoading ? TrailLoadingCheck.Run(root) : BingoLoadingCheck.Run(root)).ToArray();
+    string[] late = (trailLoading ? TrailLoadingCheck.Run(root) : wellLoading ? WellLoadingCheck.Run(root) : BingoLoadingCheck.Run(root)).ToArray();
     foreach (string line in late)
     {
         Console.WriteLine("FAIL " + line);
@@ -1077,7 +1066,7 @@ var problems = new List<string>();
 var sheetImages = new List<(int Number, string Title, SKImage Image)>();
 var times = new List<string>();
 int turn = 0;
-foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Buds(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.EggTrail(root)).Concat(Fixtures.SummerBingo(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.WinLookFrames(root)).Concat(Fixtures.LoadingScreens(content)).Concat(Fixtures.Bubbles(content)).Concat(ClearDraftsFilm.Frames()).Concat(Fixtures.MemoryLaneFrames(content)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
+foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Buds(root)).Concat(Fixtures.Wells(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.EggTrail(root)).Concat(Fixtures.SummerBingo(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.WinLookFrames(root)).Concat(Fixtures.LoadingScreens(content)).Concat(Fixtures.Bubbles(content)).Concat(ClearDraftsFilm.Frames()).Concat(Fixtures.MemoryLaneFrames(content)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
 {
     if (only != null && !only.Contains(frame.Number) || turn++ % part.Count != part.Index)
     {
@@ -1154,6 +1143,7 @@ if (!quick && part.Index == 0)
     problems.AddRange(NavigationLoadingChecks.Run(content));
     problems.AddRange(WinLoadingCheck.Run(root));
     problems.AddRange(BudLoadingCheck.Run(root));
+    problems.AddRange(WellLoadingCheck.Run(root));
     problems.AddRange(LoadingScreenCheck.Run(root));
     problems.AddRange(MemoryLoadingCheck.Run(content));
     problems.AddRange(TrailEventsCheck.Run(root, shapes));
