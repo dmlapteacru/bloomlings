@@ -2332,6 +2332,23 @@
     "вне зоны позиции (проходит фильтры)": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|canal||tune|after-hard|2026-12-27",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.6,
+    "attempts": 8,
+    "quick": 18,
+    "evaluated": 8,
+    "seconds": 32
+   },
+   "tried": 8,
+   "found": 1,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 5,
+    "evaluate: канал: родник открыт при 16 % W на сохранённом решении, нужно 20–30 % (§8 «Остров за водой»)": 2
+   }
   }
  ],
  "tune": {
@@ -2342,6 +2359,16 @@
   "Normal|hidden|breather": {
    "pair": true,
    "offset": -0.57
+  },
+  "Normal|canal|after-hard": {
+   "t": 0.6,
+   "cols": 3,
+   "offset": -1.79,
+   "quick": 0.8,
+   "at": "2026-12-27"
   }
- }
+ },
+ "placed": [
+  "P1166-Ncanal-g1227-a-7"
+ ]
 }

@@ -2,14 +2,36 @@
  "picture": "P0981",
  "candidates": [],
  "rejected": [],
- "searched": [],
+ "searched": [
+  {
+   "combo": "Normal|links+bud||tune|2026-12-27",
+   "tune": {
+    "slot": "regular",
+    "t": 0.49,
+    "attempts": 5,
+    "quick": 24,
+    "evaluated": 3,
+    "seconds": 152
+   },
+   "tried": 5,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "акценты: под бутоном (строим без них)": 2,
+    "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 2
+   }
+  }
+ ],
  "tune": {
   "Normal|links+bud|regular": {
-   "t": 0.27,
+   "t": 0.49,
    "cols": 5,
-   "offset": -0.65,
-   "quick": 0.6,
+   "offset": 0.03,
+   "quick": 0.55,
    "at": "2026-12-27"
   }
- }
+ },
+ "placed": [
+  "P0981-Nlinks+bud-g1227-4"
+ ]
 }

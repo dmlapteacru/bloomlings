@@ -1,0 +1,36 @@
+{
+ "picture": "P0847",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+repair+cells||tune|2026-12-27",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.59,
+    "attempts": 2,
+    "quick": 3,
+    "evaluated": 1,
+    "seconds": 85
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "связки: доза снижена до минимума (вынужденные решения)": 1,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+repair+cells|Super Hard": {
+   "t": 0.59,
+   "cols": 5,
+   "offset": 0.3,
+   "quick": 0.15,
+   "at": "2026-12-27"
+  }
+ },
+ "placed": [
+  "P0847-Slinks+repair+cells-g1227-a-1"
+ ]
+}

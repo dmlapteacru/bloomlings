@@ -1,7 +1,7 @@
 {
  "code": "P0847",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0430",
  "version": 2,
  "title": "Печать ставит весну",
  "theme": "100 новых картинок основной кампании — 2026-11-01",

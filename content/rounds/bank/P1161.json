@@ -2324,6 +2324,42 @@
     "вне зоны позиции (проходит фильтры)": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|links||tune|after-hard|2026-12-27",
+   "tune": {
+    "slot": "after-hard",
+    "t": null,
+    "attempts": 4,
+    "quick": 4,
+    "evaluated": 3,
+    "seconds": 5
+   },
+   "tried": 4,
+   "found": 0,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "evaluate: не тот класс по быстрой оценке": 3,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|links+cells||tune|after-hard|2026-12-27",
+   "tune": {
+    "slot": "after-hard",
+    "t": null,
+    "attempts": 4,
+    "quick": 4,
+    "evaluated": 3,
+    "seconds": 5
+   },
+   "tried": 4,
+   "found": 0,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "evaluate: не тот класс по быстрой оценке": 3,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
   }
  ],
  "tune": {
@@ -2334,6 +2370,14 @@
   "Normal|hidden|breather": {
    "pair": true,
    "offset": -0.43
+  },
+  "Normal|links|after-hard": {
+   "trap": true,
+   "offset": 1.88
+  },
+  "Normal|links+cells|after-hard": {
+   "trap": true,
+   "offset": 1.88
   }
  }
 }

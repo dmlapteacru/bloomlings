@@ -1,7 +1,7 @@
 {
  "code": "P1109",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0407",
  "version": 2,
  "title": "Сапоги с жёлтыми отворотами",
  "theme": "100 простых читаемых картинок — 2026-11-02",

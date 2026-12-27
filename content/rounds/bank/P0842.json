@@ -1,0 +1,38 @@
+{
+ "picture": "P0842",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+bud+hidden||tune|2026-12-27",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.32,
+    "attempts": 10,
+    "quick": 31,
+    "evaluated": 10,
+    "seconds": 472
+   },
+   "tried": 10,
+   "found": 1,
+   "reasons": {
+    "evaluate: дозы не подходят фактическому классу: связанных 10 вне 4–6 для Normal": 2,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 4,
+    "evaluate: дозы не подходят фактическому классу: связанных 8 вне 4–6 для Normal": 2,
+    "evaluate: спокойная игра: Super Hard выигрывается в 64 % (не больше 25 %, §5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+bud+hidden|Hard": {
+   "t": 0.32,
+   "cols": 4,
+   "offset": 0.07,
+   "quick": 0.3,
+   "at": "2026-12-27"
+  }
+ },
+ "placed": [
+  "P0842-Hlinks+bud+hidden-g1227-a-9"
+ ]
+}

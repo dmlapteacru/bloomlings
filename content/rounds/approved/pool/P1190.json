@@ -1,7 +1,7 @@
 {
  "code": "P1190",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0424",
  "version": 1,
  "title": "Трёхглазый монстр",
  "theme": "heroes-2026-12-25",

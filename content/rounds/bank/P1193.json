@@ -1,0 +1,35 @@
+{
+ "picture": "P1193",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+hidden||tune|2026-12-27",
+   "tune": {
+    "slot": "regular",
+    "t": 0,
+    "attempts": 2,
+    "quick": 9,
+    "evaluated": 1,
+    "seconds": 12
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links+hidden|regular": {
+   "t": 0,
+   "cols": 5,
+   "offset": -0.91,
+   "quick": 0.625,
+   "at": "2026-12-27"
+  }
+ },
+ "placed": [
+  "P1193-Nlinks+hidden-g1227-a-1"
+ ]
+}

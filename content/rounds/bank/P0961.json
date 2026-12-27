@@ -4311,6 +4311,22 @@
     "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
     "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 2
    }
+  },
+  {
+   "combo": "Normal|links+cells||tune|2026-12-27",
+   "tune": {
+    "slot": "regular",
+    "t": 0.3,
+    "attempts": 2,
+    "quick": 6,
+    "evaluated": 1,
+    "seconds": 8
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1
+   }
   }
  ],
  "tune": {
@@ -4320,6 +4336,16 @@
    "offset": -1.25,
    "quick": 0.525,
    "at": "2026-12-26"
+  },
+  "Normal|links+cells|regular": {
+   "t": 0.3,
+   "cols": 5,
+   "offset": -2.32,
+   "quick": 0.55,
+   "at": "2026-12-27"
   }
- }
+ },
+ "placed": [
+  "P0961-Nlinks+cells-g1227-a-1"
+ ]
 }

@@ -2179,17 +2179,18 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "after-hard",
-   "picture": "P1180",
-   "title": "Свёкла с тремя большими листьями",
-   "N": 574,
+   "picture": "P1177",
+   "title": "Красный клён в низком горшке",
+   "N": 655,
    "band": "400–700",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
    "hidden": 1,
-   "P": 18,
-   "swappedFrom": "P0024",
-   "swaps": 1,
+   "P": 20,
+   "swappedFrom": "P1180",
+   "swaps": 2,
    "tried": [
-    "P0024"
+    "P0024",
+    "P1180"
    ]
   },
   {
@@ -2326,13 +2327,19 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "after-hard",
-   "picture": "P1177",
-   "title": "Красный клён в низком горшке",
-   "N": 655,
+   "picture": "P1161",
+   "title": "Подкова с большим красным бантом",
+   "N": 628,
    "band": "400–700",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 1,
-   "P": 20
+   "hidden": 0,
+   "P": 18,
+   "swappedFrom": "P0024",
+   "swaps": 2,
+   "tried": [
+    "P1177",
+    "P0024"
+   ]
   },
   {
    "level": 412,
@@ -2355,13 +2362,19 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0327",
-   "title": "Журавлик из ночного неба",
-   "N": 763,
+   "picture": "P0085",
+   "title": "Микроскоп",
+   "N": 751,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Уютная мистика",
-   "hidden": 2,
-   "P": 24
+   "pack": "batch-0061",
+   "hidden": 0,
+   "P": 24,
+   "swappedFrom": "P0055",
+   "swaps": 2,
+   "tried": [
+    "P0327",
+    "P0055"
+   ]
   },
   {
    "level": 414,
@@ -2384,13 +2397,18 @@
    "intro": null,
    "recipe": "links+repair+hidden",
    "slot": "Hard",
-   "picture": "P1126",
-   "title": "Зелёный квадроцикл",
-   "N": 1040,
+   "picture": "P1146",
+   "title": "Белый почтовый скутер",
+   "N": 1165,
    "band": "800–1200",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 7,
-   "P": 30
+   "hidden": 8,
+   "P": 31,
+   "swappedFrom": "P1126",
+   "swaps": 1,
+   "tried": [
+    "P1126"
+   ]
   },
   {
    "level": 416,
@@ -2540,13 +2558,19 @@
    "intro": null,
    "recipe": "repair",
    "slot": "after-hard",
-   "picture": "P0085",
-   "title": "Микроскоп",
-   "N": 751,
+   "picture": "P0055",
+   "title": "Бонсай",
+   "N": 775,
    "band": "700–900",
-   "pack": "batch-0061",
+   "pack": "batch-0011",
    "hidden": 0,
-   "P": 24
+   "P": 24,
+   "swappedFrom": "P0327",
+   "swaps": 2,
+   "tried": [
+    "P0085",
+    "P0327"
+   ]
   },
   {
    "level": 427,
@@ -2739,14 +2763,19 @@
    "cls": "Normal",
    "intro": null,
    "recipe": "links",
-   "slot": "after-hard",
-   "picture": "P1161",
-   "title": "Подкова с большим красным бантом",
-   "N": 628,
+   "slot": "breather",
+   "picture": "P1113",
+   "title": "Морская свинка в шарфике",
+   "N": 428,
    "band": "400–700",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 0,
-   "P": 18
+   "hidden": 1,
+   "P": 18,
+   "swappedFrom": "P1161",
+   "swaps": 1,
+   "tried": [
+    "P1161"
+   ]
   },
   {
    "level": 442,
@@ -2869,13 +2898,19 @@
    "intro": null,
    "recipe": "links+shutters+latch",
    "slot": "Super Hard",
-   "picture": "P1105",
-   "title": "Разноцветная вертушка на палочке",
-   "N": 932,
+   "picture": "P1155",
+   "title": "Плюшевый зайчик с пуговицей",
+   "N": 976,
    "band": "800–1200",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 8,
-   "P": 27
+   "hidden": 7,
+   "P": 28,
+   "swappedFrom": "P1135",
+   "swaps": 2,
+   "tried": [
+    "P1105",
+    "P1135"
+   ]
   }
  ],
  "assignMissing": [],

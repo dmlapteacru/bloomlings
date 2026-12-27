@@ -1,0 +1,37 @@
+{
+ "picture": "P1190",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|latch+shutters||tune|2026-12-27",
+   "tune": {
+    "slot": "regular",
+    "t": 0.43,
+    "attempts": 3,
+    "quick": 9,
+    "evaluated": 3,
+    "seconds": 80
+   },
+   "tried": 3,
+   "found": 1,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 1,
+    "акценты: под створками (строим без них)": 1,
+    "evaluate: засов: засов 1 (колонка 4): открылся при 89 % W на сохранённом решении, нужно до 80 % (§8)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|latch+shutters|regular": {
+   "t": 0.43,
+   "cols": 4,
+   "offset": 2.04,
+   "quick": 0.525,
+   "at": "2026-12-27"
+  }
+ },
+ "placed": [
+  "P1190-Nlatch+shutters-g1227-2"
+ ]
+}

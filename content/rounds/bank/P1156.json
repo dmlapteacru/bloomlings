@@ -20,12 +20,33 @@
     "быстрая оценка вне зоны после поправок": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|links+hidden||tune|2026-12-27",
+   "tune": {
+    "slot": "regular",
+    "t": 0.04,
+    "attempts": 1,
+    "quick": 2,
+    "evaluated": 1,
+    "seconds": 11
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
   "Normal|links+hidden|regular": {
    "trap": true,
-   "offset": 1.15
+   "offset": 0.43,
+   "t": 0.04,
+   "cols": 4,
+   "quick": 0.55,
+   "at": "2026-12-27"
   }
- }
+ },
+ "placed": [
+  "P1156-Nlinks+hidden-g1227-0"
+ ]
 }

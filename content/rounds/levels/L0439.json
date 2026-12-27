@@ -1,0 +1,397 @@
+{
+ "level": 439,
+ "cls": "Normal",
+ "intro": null,
+ "breather": true,
+ "zoneMiss": true,
+ "gen": "2026-12-27",
+ "picture": "P1085",
+ "candidate": "P1085-Nbud-g1227-br-0",
+ "recipe": "bud",
+ "N": 540,
+ "W": 540,
+ "colours": 6,
+ "P": 18,
+ "columns": 3,
+ "linked": 0,
+ "hidden": 0,
+ "random": {
+  "runs": 100,
+  "wins": 100,
+  "share": 1,
+  "wilson95": [
+   0.963,
+   1
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 14
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 15
+   }
+  ],
+  "forks": 0,
+  "singleSafe": 0,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 54
+  }
+ },
+ "fairness": {
+  "fair": true,
+  "checked": 0
+ },
+ "strategies": {},
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 3.29,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 4.05,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 4.33,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 4.35,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.41,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   }
+  ],
+  "launchesAfter80": 4,
+  "lastLaunchAtW": 95,
+  "seconds": 228.8
+ },
+ "dosePos": null,
+ "checks": {
+  "breather": true,
+  "forced": 0.12,
+  "opening": null,
+  "hold": null,
+  "greedyLoses": null,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.42,
+   "tight": 0.79
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 120,
+     "cells": 35,
+     "held": {
+      "material": "Y",
+      "under": 15,
+      "share": 0.882
+     },
+     "atW": 0.222,
+     "command": 5,
+     "front": 1
+    }
+   ],
+   "lastOpenAtW": 0.222,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (120): под ним 88 % материала Y (15 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 439,
+  "title": "Полосатый пляжный мяч",
+  "subject": "P1085",
+  "w": 30,
+  "h": 30,
+  "rowsBottomFirst": [
+   "###############.##############",
+   "#............................#",
+   "#...........NNNNNNN..........#",
+   "#........NNNNNNNCCCCC........#",
+   "#......NNNNNNNNNNCCCCRR......#",
+   "#.....NNNNNNNNNNNCCCCRRR.....#",
+   "#....NNCNNNNNBBBBCCCCCRRR....#",
+   "#...NNCCNNBBBBBBBBCCCCRRRR...#",
+   "#...NCCCCBBBBBBBBBCCCCRRRR...#",
+   "#..CCCCCCCBBBBBBBBCCCCRRRRR..#",
+   "#..CCCCCCCBBBBBBBBBCCCRRRRR..#",
+   "#.NCCCCCCCCBBBBBBBBCCCRRRRRR.#",
+   "#.NCCCCCCCCCBBBBBBBCCCRRRRRR.#",
+   "#.NCCCCCCCCCBBBBBBBCCCRRRRRR.#",
+   "#.NOCCCCCCCCCCBBBBBCCRRRRRRR.#",
+   "#.ROOCCCCCCCCCCBBBBCCRRRRRRC.#",
+   "#.ROOOCCCCCCCCCCBBBCRRRRRRCC.#",
+   "#.ROOOOOCCCCCCCCCYYYRRRRRCCC.#",
+   "#.ROOOOOOOCCCCCCYYYYYRRCCCCC.#",
+   "#..OOOOOOOOOOOCCYYYYYCCCCCC..#",
+   "#..OOOOOOOOOOOOOOYYYYCCCCCC..#",
+   "#...OOOOOOOOOOOOCOOONNCCCCC..#",
+   "#...OOOOOOOOOOCCCCBBBNNCCC...#",
+   "#....OOOOOOOCCCCCCBBBNNNC....#",
+   "#.....OCCCCCCCCCCBBBBNNN.....#",
+   "#......CCCCCCCCCCBBBBNN......#",
+   "#........CCCCCCBBBBBNN.......#",
+   "#...........CCNNNNN..........#",
+   "#............................#",
+   "##############################"
+  ],
+  "entries": [
+   15
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "C",
+    "count": 43
+   },
+   {
+    "color": "C",
+    "count": 43
+   },
+   {
+    "color": "C",
+    "count": 42
+   },
+   {
+    "color": "C",
+    "count": 42
+   },
+   {
+    "color": "C",
+    "count": 42
+   },
+   {
+    "color": "N",
+    "count": 24
+   },
+   {
+    "color": "N",
+    "count": 23
+   },
+   {
+    "color": "N",
+    "count": 23
+   },
+   {
+    "color": "B",
+    "count": 31
+   },
+   {
+    "color": "B",
+    "count": 30
+   },
+   {
+    "color": "B",
+    "count": 30
+   },
+   {
+    "color": "O",
+    "count": 26
+   },
+   {
+    "color": "O",
+    "count": 25
+   },
+   {
+    "color": "O",
+    "count": 25
+   },
+   {
+    "color": "Y",
+    "count": 17
+   },
+   {
+    "color": "R",
+    "count": 25
+   },
+   {
+    "color": "R",
+    "count": 25
+   },
+   {
+    "color": "R",
+    "count": 24
+   }
+  ],
+  "tray": [
+   [
+    14,
+    3,
+    2,
+    16,
+    1,
+    0
+   ],
+   [
+    10,
+    13,
+    17,
+    7,
+    11,
+    5
+   ],
+   [
+    4,
+    9,
+    12,
+    8,
+    6,
+    15
+   ]
+  ],
+  "recipe": "bud",
+  "buds": [
+   {
+    "cells": [
+     527,
+     528,
+     529,
+     530,
+     531,
+     532,
+     533,
+     557,
+     558,
+     559,
+     560,
+     561,
+     562,
+     563,
+     587,
+     588,
+     589,
+     590,
+     591,
+     592,
+     593,
+     617,
+     618,
+     619,
+     620,
+     621,
+     622,
+     623,
+     647,
+     648,
+     649,
+     650,
+     651,
+     652,
+     653
+    ],
+    "count": 120
+   }
+  ],
+  "difficulty": "Normal"
+ }
+}

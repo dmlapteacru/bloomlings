@@ -6672,6 +6672,24 @@
     "evaluate: не тот класс по быстрой оценке": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|latch+links+cells||tune|2026-12-27",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 4,
+    "quick": 4,
+    "evaluated": 0,
+    "seconds": 3
+   },
+   "tried": 4,
+   "found": 0,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "быстрая оценка вне зоны после поправок": 3,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
   }
  ],
  "placed": [],
@@ -6693,6 +6711,10 @@
   "Normal|links+hidden|after-hard": {
    "trap": true,
    "offset": 1.42
+  },
+  "Normal|latch+links+cells|regular": {
+   "trap": true,
+   "offset": 1.74
   }
  }
 }
