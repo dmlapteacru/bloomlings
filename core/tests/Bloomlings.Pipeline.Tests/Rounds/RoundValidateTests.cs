@@ -113,6 +113,10 @@ namespace Bloomlings.Pipeline.Tests.Rounds
             Assert.That(RoundReplayMemory.Key(new RoundReplayConformance(), "ab", "", "c"), Is.Not.EqualTo(real));
             Assert.That(RoundReplayMemory.Key(new RoundTestContent.Conforms(), "a", "b", "c"), Is.Not.EqualTo(real), "a stand-in proves nothing for the real replay");
             Assert.That(RoundReplayMemory.Key(new RoundReplayConformance(new RoundProfile(releaseLag: 299_000)), "a", "b", "c"), Is.Null);
+
+            // The commit's address in a .pdb would give the rules another key at every commit, and every level a replay.
+            string symbols = Path.ChangeExtension(typeof(RoundTimeline).Assembly.Location, ".pdb");
+            Assert.That(File.ReadAllText(symbols, System.Text.Encoding.Latin1), Does.Not.Contain("githubusercontent"));
         }
 
         [Test]
