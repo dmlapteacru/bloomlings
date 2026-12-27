@@ -1,8 +1,10 @@
 using System;
+using System.Globalization;
 using System.IO;
 using Bloomlings.Client.Services.Clock;
 using Bloomlings.Client.Services.Economy;
 using Bloomlings.Client.Services.Save;
+using Bloomlings.Core.Definitions;
 
 namespace Bloomlings.Client.Meta.MiniGames
 {
@@ -91,6 +93,27 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             _persist();
             return EventCredit.Credited;
+        }
+
+        /// <summary>
+        /// The coins of a won level of the event <paramref name="eventId"/> (its launch), 1-based: what a main level of its class pays
+        /// (<see cref="EconomyService.WinPetals"/>, the clean win's bonus without <paramref name="boostersUsed"/> too), once a level and
+        /// <paramref name="run"/> (the owner's word of 2026-12-27: coins for every level won in an event too, by its difficulty). A run is the
+        /// prototype's start over, so the events can be played through again with their coins; a released event has one. A save that
+        /// cannot be written now holds the coins in memory, and the next write takes them along.
+        /// </summary>
+        public LevelReward CreditLevel(string eventId, int level, string player, int run, DifficultyClass difficulty, int boostersUsed)
+        {
+            string id = "event." + eventId + ".level" + level.ToString(CultureInfo.InvariantCulture);
+            string key = id + ":" + player + (run > 1 ? ":run" + run.ToString(CultureInfo.InvariantCulture) : string.Empty);
+            if (_economy.IsAuthoritative || Credited(key))
+            {
+                return new LevelReward(0, null);
+            }
+
+            int coins = _economy.WinPetals(difficulty, boostersUsed);
+            TryCredit(key, id, coins, null);
+            return new LevelReward(coins, null);
         }
 
         /// <summary>

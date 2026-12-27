@@ -774,9 +774,9 @@ namespace Bloomlings.Playtest.Design
         {
             if (Won && Payout == null && Browse != null)
             {
-                // An event bubble's level is only looked at: nothing is recorded or paid. A trail event's level (Heart Week's)
-                // counts on its trail, written and its stop paid at once.
-                Payout = new WinPayout(null, null);
+                // An event page's level pays a main level's coins for its class, before the page counts it (closed between the two, it is
+                // won again without them), then counts there, what it reached paid at once. A series without a page is only looked at.
+                Payout = new WinPayout(Browse.Page?.Pay(Browse.Index, Difficulty, Play.BoostersUsed - DemoBoosterUses), null);
                 Browse.Page?.Won(Browse.Index);
             }
 

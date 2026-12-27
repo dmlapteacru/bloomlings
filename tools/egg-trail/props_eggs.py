@@ -48,6 +48,7 @@ def wing(side):
     return build
 
 
+LOOK = 'gouache'       # painted by tools/artkit/gouache.py (the owner's word of 2026-12-27)
 PROPS = {}
 for i, d in enumerate(eggs.EGGS):
     PROPS[f'egg-{i + 1}'] = dict(parts={'': (lambda d=d: eggs.egg(d)), 'low': (lambda d=d: eggs.egg(d, 'low')), 'front': (lambda d=d: eggs.egg(d, 'front'))}, ppu=124)

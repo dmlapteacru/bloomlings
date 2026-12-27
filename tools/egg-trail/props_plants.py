@@ -50,27 +50,6 @@ def posy(spots, leaves):
     return build
 
 
-def grass(seed, n, wide, h, bud=None):
-    def build():
-        H = Heap(); tuft(H, (0, 0, 0), h, n, wide, seed, W=.155); H.put('tuft')
-    return build
-
-
-def stone(seed, a, b, col, tilt=13, high=.17):
-    """A flat path stone `a` by `b` half wide: a cut slab with a worn edge, its top in three or four broad planes of their own tone, a chip or two out of
-    its rim; tipped toward the eye."""
-    def build():
-        r = np.random.default_rng(seed); nu, nv = 200, 64; th = np.linspace(0, 2 * np.pi, nu, endpoint=False); k = 9; an = np.linspace(0, 2 * np.pi, k, endpoint=False) + r.uniform(-.20, .20, k); D = np.stack([np.cos(th), np.sin(th)], -1); M = np.stack([np.cos(an), np.sin(an)], -1) / r.uniform(.88, 1.0, (k, 1)); rim = (np.clip(D @ M.T, 0, None) ** 22).sum(-1) ** (-1 / 22.)
-        for j in range(3): c = r.uniform(3.4, 6.0) if j < 2 else r.uniform(0, 3.1); rim = rim - .055 * np.exp(-(((th - c + np.pi) % (2 * np.pi) - np.pi) / .10) ** 2)      # chips
-        q = np.linspace(0, 1, nv)[:, None]; e = np.clip((q - .5) / .5, 0, 1); rad = np.where(q < .5, q / .5 * .87, .87 + .15 * np.sin(e * np.pi / 2)); z = high - (high + .05) * (1 - np.cos(e * np.pi / 2)) ** .9; X, Y = a * rad * rim * D[:, 0], b * rad * rim * D[:, 1]; P = np.stack([X, Y, 0 * X], -1); on = np.clip((.90 - rad) * 9, 0, 1)
-        # the planes: each point belongs to the nearest of a few seeds, softly at the seams
-        S = r.uniform(-.8, .8, (4, 2)) * [a, b]; d = np.hypot(X[..., None] - S[:, 0], (Y[..., None] - S[:, 1]) * 1.2) + .05 * cloud(P, seed, 2.0)[..., None]; w = np.exp(-d * 16); w /= w.sum(-1, keepdims=True); tone = (w * r.permutation([-.075, -.025, .03, .08])).sum(-1); tip = (w * (r.uniform(-.09, .09, 4) * X[..., None] + r.uniform(-.09, .09, 4) * Y[..., None])).sum(-1)
-        V = np.stack([X, Y, z + (tip + .012 * cloud(P, seed + 9, 3)) * on], -1); t = .60 + tone * on + .025 * cloud(P, seed + 4, 4) + .13 * np.exp(-((rad - .90) / .035) ** 2) - .26 * np.clip((rad - .955) * 14, 0, 1)
-        for x, y in r.uniform(-.55, .55, (4, 2)): h = np.exp(-(np.hypot(X / a - x, (Y / b - y)) / .055) ** 4); t = t - .16 * h; V[..., 2] -= .02 * h
-        mesh('stone', turn(V.reshape(-1, 3), tilt), grid(nu, nv), tint(col, np.clip(t, 0, 1)).reshape(-1, 3), .06)
-    return build
-
-
 def hidden(design, seed, lean=8, side=1, col=WHITE, second=None):
     def build():
         painted(*design, at=(0, 0, .86), s=.98, rot=(4, lean, 0)); H = Heap(); r = np.random.default_rng(seed)
@@ -195,6 +174,7 @@ def flutter(edge, panel): return dict(parts={'left': wings(-1, edge, panel), 'ri
 
 BUSH_A = [((0, .1, .92), (.88, .78, .80)), ((-.74, 0, .60), (.62, .60, .56)), ((.76, .02, .58), (.62, .60, .55)), ((.10, -.35, .48), (.66, .52, .48))]
 BUSH_B = [((-.22, .1, .98), (.76, .72, .76)), ((.52, .06, .80), (.70, .66, .66)), ((-.84, 0, .50), (.52, .54, .48)), ((-.10, -.36, .46), (.62, .50, .46)), ((1.0, -.02, .42), (.44, .46, .40))]
+LOOK = 'gouache'       # painted by tools/artkit/gouache.py (the owner's word of 2026-12-27)
 PROPS = {
     'tree-pink': P_(tree_pink, 400, 380, 86, (0, 1.6)), 'tree-white': P_(tree_white, 400, 400, 96, (0, 1.65)),
     'bush-a': P_(bush(BUSH_A, ('#4FAE2B', '#5FBF2E', '#7CCB37'), [((-.62, .95), .27, PINK, 5), ((.10, 1.42), .28, '#FF94C2', 5), ((.72, .90), .27, PINK, 5), ((.05, .72), .29, PINK, 5), ((-.98, .42), .21, '#FFB3D2', 5), ((1.02, .36), .22, '#FF94C2', 5), ((-.30, .28), .20, '#FFB3D2', 5)], 3), 220, 180, 60, (0, .8), line=2.0),
@@ -207,16 +187,9 @@ PROPS = {
     'daisy-3': P_(daisy(LEMON, ORANGE, spin=10, side=1, petals=6), 64, 60, 20.5, (0, -.1), line=1.5),
     'daisy-4': P_(daisy('#A878F2', spin=36, side=-1, root='#EBDDFF'), 64, 60, 20.5, (0, -.1), line=1.5),
     'daisy-5': P_(daisy('#4DB2F8', spin=5, side=1, root='#E3F4FF'), 64, 60, 20.5, (0, -.1), line=1.5),
-    'posy-1': P_(posy([(-.95, .42, .80, WHITE, 5, 0), (.72, .62, .72, PINK, 5, 20), (.10, -.55, .86, WHITE, 5, 30), (1.55, -.45, .60, LEMON, 6, 0)], [(-.9, .2, -2.0, -.35, .34), (1.2, .3, 2.15, .55, .32), (.3, .4, -.1, 1.45, .32), (-.2, -.7, -1.1, -1.25, .30), (1.0, -.5, 1.0, -1.3, .28)]), 140, 110, 25, line=1.6),
-    'posy-2': P_(posy([(-.70, .55, .74, '#A878F2', 5, 10), (.80, .30, .84, LEMON, 6, 0), (-1.35, -.55, .60, WHITE, 5, 25), (.05, -.80, .66, '#A878F2', 5, 40)], [(-1.0, .3, -2.05, .35, .34), (.9, .2, 2.05, -.25, .34), (.1, .5, .35, 1.5, .30), (.4, -.8, 1.25, -1.25, .30), (-1.2, -.6, -1.75, -1.25, .26)]), 140, 110, 25, line=1.6),
-    'posy-3': P_(posy([(0, .55, .86, PINK, 5, 0), (-1.15, -.18, .68, '#4DB2F8', 5, 20), (1.15, -.10, .70, WHITE, 5, 30), (.10, -.85, .60, LEMON, 6, 10), (1.75, .70, .46, PINK, 5, 10)], [(-.6, .4, -1.55, 1.05, .34), (.9, .6, .95, 1.55, .30), (-1.2, -.3, -2.1, -.75, .32), (.9, -.5, 1.75, -1.0, .32), (-.3, -.7, -.75, -1.35, .26)]), 140, 110, 25, line=1.6),
-    'tuft-1': P_(grass(1, 7, 1.0, 1.45), 110, 80, 31, (0, .5), line=1.4),
-    'tuft-2': P_(grass(4, 6, .8, 1.15), 110, 80, 38, (0, .4), line=1.4),
-    'tuft-3': P_(grass(9, 9, 1.4, 1.05), 110, 80, 30, (0, .4), line=1.4),
-    'stone-1': P_(stone(1, 1.0, .92, '#C9BBA6'), 110, 60, 38, (0, .05), line=1.2),
-    'stone-2': P_(stone(2, 1.0, .85, '#B9AEA4'), 100, 60, 31, (0, .05), line=1.2),
-    'stone-3': P_(stone(5, 1.0, .95, '#CFC0A6'), 90, 60, 26.5, (0, .05), line=1.2),
-    'stone-4': P_(stone(7, 1.0, .80, '#BDB0A8'), 110, 60, 34.5, (0, .05), line=1.2),
+    'posy-1': P_(posy([(-.95, .42, .80, WHITE, 5, 0), (.72, .62, .72, PINK, 5, 20), (.10, -.55, .86, WHITE, 5, 30), (1.55, -.45, .60, LEMON, 6, 0)], [(-.9, .2, -2.0, -.35, .34), (1.2, .3, 2.15, .55, .32), (.3, .4, -.1, 1.45, .32), (-.2, -.7, -1.1, -1.25, .30), (1.0, -.5, 1.0, -1.3, .28)]), 140, 110, 25, line=1.6, loose=True),
+    'posy-2': P_(posy([(-.70, .55, .74, '#A878F2', 5, 10), (.80, .30, .84, LEMON, 6, 0), (-1.35, -.55, .60, WHITE, 5, 25), (.05, -.80, .66, '#A878F2', 5, 40)], [(-1.0, .3, -2.05, .35, .34), (.9, .2, 2.05, -.25, .34), (.1, .5, .35, 1.5, .30), (.4, -.8, 1.25, -1.25, .30), (-1.2, -.6, -1.75, -1.25, .26)]), 140, 110, 25, line=1.6, loose=True),
+    'posy-3': P_(posy([(0, .55, .86, PINK, 5, 0), (-1.15, -.18, .68, '#4DB2F8', 5, 20), (1.15, -.10, .70, WHITE, 5, 30), (.10, -.85, .60, LEMON, 6, 10), (1.75, .70, .46, PINK, 5, 10)], [(-.6, .4, -1.55, 1.05, .34), (.9, .6, .95, 1.55, .30), (-1.2, -.3, -2.1, -.75, .32), (.9, -.5, 1.75, -1.0, .32), (-.3, -.7, -.75, -1.35, .26)]), 140, 110, 25, line=1.6, loose=True),
     'hidden-1': P_(hidden(DOTS, 1, 9, 1, WHITE), 140, 130, 39, (0, .75), line=1.8),
     'hidden-2': P_(hidden(STARS, 2, -8, -1, PINK, WHITE), 140, 130, 39, (0, .75), line=1.8),
     'hidden-3': P_(hidden(ZIGS, 3, 10, -1, WHITE), 140, 130, 39, (0, .75), line=1.8),

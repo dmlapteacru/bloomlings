@@ -1,5 +1,8 @@
 using System;
+using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Economy;
 using Bloomlings.Client.UI.Design;
+using Bloomlings.Core.Definitions;
 
 namespace Bloomlings.Playtest.Design
 {
@@ -16,6 +19,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>What level <paramref name="level"/> (1-based) shows on its sign.</summary>
         string Sign(int level);
+
+        /// <summary>The coins of level <paramref name="level"/> won now, credited: a main level's for its class, once (<see cref="EventRewards.CreditLevel"/>).</summary>
+        LevelReward Pay(int level, DifficultyClass difficulty, int boostersUsed);
 
         /// <summary>Level <paramref name="level"/> won: counted, written and what it reached paid, before the page shows it.</summary>
         bool Won(int level);

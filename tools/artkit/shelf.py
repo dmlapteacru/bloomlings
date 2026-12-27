@@ -14,6 +14,7 @@ each part is rendered through the same camera, so they lie on one another exactl
         name            a prop with all its parts, each told as it is done
         name:9,18       only these parts of it, in the frame it was last rendered in ('name:' is the part without a name)
         name@m          facing the other way, lit from the left all the same; a map says which it asks for (`map.py --names`)
+    python3 tools/artkit/shelf.py --repaint <module.py> <out dir> [name ...]      paint again what a module with `LOOK = 'gouache'` rendered (its passes lie in <out>/passes): no Blender
     python3 tools/artkit/shelf.py --look <out dir> [sheet.png] [name ...] [--ground '#B9CDF2']      lay them out, every part in its own place: on the ground (grass by default), on magenta, at a third
 
 Checks (it stops with what is wrong): nothing touches the picture's edge (a cut thing), nothing floats apart from the thing unless the prop says
@@ -46,6 +47,37 @@ def turned(build):
     return made
 
 
+def keep(out, full, q):
+    """The passes of a picture put away in `<out>/passes`, so that it can be painted again without Blender (`--repaint`)."""
+    import numpy as np
+    d = os.path.join(out, 'passes'); os.makedirs(d, exist_ok=True); np.savez_compressed(os.path.join(d, full + '.npz'), **{k: v.astype(np.float16) for k, v in q.items()}); return q
+
+
+def coat(mod, p, toy, q, full):
+    """The passes painted in the look its module asks for (`LOOK = 'gouache'`), else as a toy."""
+    if getattr(mod, 'LOOK', 'toy') == 'toy': return toy.paint(q, p.get('line', 2.2), p.get('contrast', 1.0), p.get('glint', 1.0))
+    import gouache
+    return gouache.paint(q, ppu=p['ppu'], **p.get('gouache', {}))
+
+
+def repaint(argv):
+    """Pictures painted again from the passes the last run put away: a change of the painter needs no Blender."""
+    import numpy as np, toy
+    mod = load(argv[0]); out = argv[1]; f = os.path.join(out, 'shelf.json'); table = json.load(open(f)); names = argv[2:] or [n for n in table if n.split('@')[0] in mod.PROPS]
+    for n in names:
+        p, e = mod.PROPS[n.split('@')[0]], table[n]; _, _, _, _, x0, y0, x1, y1 = e['frame']
+        for part in e['parts']:
+            full = n + (part and '-' + part); q = dict(np.load(os.path.join(out, 'passes', full + '.npz'))); a = coat(mod, p, toy, {k: v.astype(np.float64) for k, v in q.items()}, full); path = os.path.join(out, full + '.png'); toy.save(a[y0:y1, x0:x1], path); e['sha256'][part] = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+        with open(f + '.lock', 'w') as lk:
+            import fcntl
+            fcntl.flock(lk, fcntl.LOCK_EX); now = json.load(open(f)); now[n] = e; json.dump(now, open(f, 'w'), indent=1, sort_keys=True)
+        print(n, flush=True)
+
+
+def load(path):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(path))); spec = importlib.util.spec_from_file_location('props', path); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); return mod
+
+
 def frame(toy, parts, ppu):
     """The picture that holds every part: its size in pixels and its middle in units (x, z). Builds them all."""
     b = [9e9, -9e9, 9e9, -9e9]
@@ -55,10 +87,11 @@ def frame(toy, parts, ppu):
 
 def main(argv):
     if argv[0] == '--look': return look(argv[1:])
+    if argv[0] == '--repaint': return repaint(argv[1:])
     draft = '--draft' in argv; argv = [a for a in argv if a != '--draft']
     if draft: os.environ['TOY_DRAFT'] = '1'
     import fcntl, numpy as np, toy, time
-    sys.path.insert(0, os.path.dirname(os.path.abspath(argv[0]))); spec = importlib.util.spec_from_file_location('props', argv[0]); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    mod = load(argv[0])
     out = argv[1]; os.makedirs(out, exist_ok=True); names = argv[2:] or list(mod.PROPS); f = os.path.join(out, 'shelf.json')
     lost = [n for n in names if re.split('[@:]', n)[0] not in mod.PROPS]
     if lost: raise SystemExit(f'{argv[0]} has no {", ".join(lost)}; it has {", ".join(mod.PROPS)}')
@@ -71,7 +104,7 @@ def main(argv):
         if old: w, h, cx, cz, x0, y0, x1, y1 = old['frame']
         else: (w, h, cx, cz), x0 = frame(toy, parts, ppu), None
         for part in want:
-            t = time.time(); full = n + (part and '-' + part); toy.stage(w, h, ppu, cx, cz, samples=p.get('samples', 20)); parts[part](); pics[part] = toy.render(line=p.get('line', 2.2), contrast=p.get('contrast', 1.0), glint=p.get('glint', 1.0)); toy.save(pics[part], os.path.join(out, 'last.png')); check(pics[part], full, p.get('loose', len(parts) > 1))
+            t = time.time(); full = n + (part and '-' + part); toy.stage(w, h, ppu, cx, cz, samples=p.get('samples', 20)); parts[part](); pics[part] = coat(mod, p, toy, keep(out, full, toy.passes(facing=True)), full) if hasattr(mod, 'LOOK') else toy.render(line=p.get('line', 2.2), contrast=p.get('contrast', 1.0), glint=p.get('glint', 1.0)); toy.save(pics[part], os.path.join(out, 'last.png')); check(pics[part], full, p.get('loose', len(parts) > 1))
             if len(parts) > 1: print(f'  {full}: {time.time() - t:.0f} s', flush=True)
         al = np.maximum.reduce([q[..., 3] for q in pics.values()]) > .004; ys, xs = np.where(al.any(1))[0], np.where(al.any(0))[0]; b = [max(int(xs[0]) - 2, 0), max(int(ys[0]) - 2, 0), min(int(xs[-1]) + 3, w), min(int(ys[-1]) + 3, h)]
         if x0 is None: x0, y0, x1, y1 = b if len(want) == len(parts) else (0, 0, w, h); sha, rough = {}, set()

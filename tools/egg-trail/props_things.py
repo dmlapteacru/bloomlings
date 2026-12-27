@@ -1,4 +1,4 @@
-"""Egg Trail's garden things and figures: the barrow of eggs, the chick in its basket, the chocolate bunny, the arrow sign with its bird, the
+"""Egg Trail's garden things and figures: the barrow of eggs, the chick in its basket, the chocolate bunny, the arrow sign, the
 watering can, the footbridge and the picket fence. Toys of `tools/artkit/toy.py`, each modelled whole.
 
 Their boards, ropes, bow and smooth bodies are the shared ones of `tools/artkit/forms.py`."""
@@ -72,26 +72,7 @@ def barrow():
     for i, (x, y, z, tx, ty, tz, w) in enumerate(((-.52, .42, 1.60, -.92, .40, 2.22, .15), (-.74, .20, 1.50, -1.06, .10, 1.98, .12), (-.62, -.02, 1.46, -.84, -.42, 1.52, .13), (-.16, -.56, 1.42, -.34, -.80, 1.58, .12), (-.10, -.56, 1.42, .16, -.84, 1.56, .12), (.52, -.80, 1.42, .40, -1.06, 1.62, .12), (.72, -.62, 1.42, .98, -.86, 1.66, .14), (.92, -.42, 1.46, 1.32, -.52, 1.80, .15), (.74, .02, 1.60, 1.06, .04, 2.16, .15))): frond((x, y, z), (tx, ty, tz), w, ('#5FBF2E', '#79D23C', '#4DAA2C')[i % 3], bend=.16)
 
 
-# ---------------------------------------------------------------- the sign and its bird
-def bird(col=SKY, belly='#FFFFFF'):
-    """A small round bird about 1 high standing on the origin, looking to the right and a little to us."""
-    f = blend([(egg_d((-.02, 0, .43), (.41, .36, .35), (0, -18, 0)), col), (egg_d((.15, -.03, .80), (.335, .315, .31)), col), (egg_d((.17, -.16, .38), (.28, .25, .28), (0, -20, 0)), belly), (rod_d((-.25, .02, .46), (-.58, .03, .62), .16, .09), col, .12)], k=.06, step=.022, gloss=.75)
-    # the tail's feathers, the wing's, the crest
-    for i, (tx, tz) in enumerate(((-.76, .94), (-.90, .78), (-.86, .58))): frond((-.38, -.02 + .02 * i, .54), (tx, .02, tz), .10, ('#1F7FD8', '#2C9FF2', '#1F7FD8')[i], face=(0, -1, .15), bend=.04, thick=.06, fold=.0, vein=False)
-    for i, (tx, tz, w) in enumerate(((-.50, .24, .10), (-.46, .37, .11), (-.36, .49, .12))): frond((.10, -.34, .52 - .02 * i), (tx + .06, -.36 - .03 * i, tz), w, ('#1A74CC', '#2387E0', '#45B0F8')[i], face=(0, -1, .1), bend=.18, thick=.07, fold=.0, vein=False)
-    for x, tx, tz in ((.09, -.06, 1.22), (.15, .05, 1.27)): frond((x, 0, 1.03), (tx, 0, tz), .055, col, face=(0, -1, 0), bend=0, thick=.05, fold=0, vein=False)
-    with moved(at=(.445, -.13, .775), rot=(0, 0, -18)):
-        for s, z, c in ((1, .022, '#FFA62B'), (-1, -.022, '#F08418')): lathe([(.001, .20), (.03, .17), (.080, .06), (.095, -.02), (.001, -.03)], c, 'beak', 28, .9).matrix_basis = _flat_cone(s, z)
-    smile(f, (.265, 0, .815), .062, .062, .026, '#22355F', d=(-.10, 1, 0)); smile(f, (.0, 0, .815), .055, .060, .026, '#22355F', d=(.10, 1, 0))
-    for x, r in ((.335, .055), (-.075, .055)): P = land(f, (x, -1.5, .705), (0, 1, 0), -.012); ball(P[0], (r, .025, r * .8), '#FF9CB8', 'cheek', 16, .2)
-    for x in (.03, .20): stem([(x, -.05, .14), (x, -.07, -.02)], .032, '#F08418', 'leg'); [stem([(x, -.07, .0), (x + q, -.19, -.01)], .030, '#F08418', 'toe') for q in (-.07, .0, .07)]
-
-
-def _flat_cone(s, z):
-    """A beak's half: a cone laid along x, flattened."""
-    import mathutils; return mathutils.Matrix.LocRotScale(mathutils.Vector((0, 0, z)), mathutils.Euler((0, math.radians(90 - s * 9), 0)), mathutils.Vector((.62, 1, 1)))
-
-
+# ---------------------------------------------------------------- the sign
 def sign():
     with moved(rot=(0, 0, 9)):
         post(1.72, .135, WOOD, 3)
@@ -103,7 +84,6 @@ def sign():
         # the daisies at the board's corner
         for i, (tx, tz, w) in enumerate(((-1.26, 1.46, .14), (-1.10, 1.76, .14), (-.52, 1.62, .13), (-1.22, 1.14, .13), (-.66, 1.10, .12))): frond((-.84, -.33, 1.40), (tx, -.42, tz), w, ('#5FBF2E', '#79D23C', '#4DAA2C')[i % 3], face=(0, -1, .3), bend=.2)
         bloom((-.88, -.42, 1.42), .245, PETAL, face=(-.1, -1, .25), plump=.5, spin=10, petals=7); bloom((-.50, -.38, 1.36), .16, '#FF8DBC', face=(.1, -1, .2), plump=.5, spin=30)
-        with moved(at=(0, 0, 1.76), scale=.92): bird()
     blades([(-.17, -.10, 0), (.02, -.20, 0), (.19, -.08, 0)], .26, '#5DB82C', seed=4, n=5)
 
 
@@ -243,6 +223,7 @@ def bunny():
         with moved(at=(.03, -.70, 1.17), rot=(-8, 0, 18), scale=.86): bow()
 
 
+LOOK = 'gouache'       # painted by tools/artkit/gouache.py (the owner's word of 2026-12-27)
 PROPS = {
     'barrow': dict(build=barrow, size=(380, 300), ppu=97, at=(0, 1.0)),
     'sign': dict(build=sign, size=(330, 420), ppu=92, at=(0, 1.35)),

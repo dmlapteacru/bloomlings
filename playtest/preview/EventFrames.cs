@@ -13,10 +13,10 @@ using Bloomlings.Playtest.Design;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Home's event bubbles (the owner, 2026-12-09 / 2026-12-10; frames 310–315): Home with a bubble a pack in a row across
+    /// Home's event bubbles (the owner, 2026-12-09 / 2026-12-10; frames 310–316): Home with a bubble a pack in a row across
     /// the sky, each opening its pack's first level; each pack's first level as it opens (‹ › round
-    /// "Title N / M", back to Home in Pause's place) in its picture's own colours; and a level a few taps in, counting no
-    /// progress. The packs are <c>content/events/events.json</c>'s (its README); every one of them has a page by now, so Easter's and the summer's are shown here as a series without one is.
+    /// "Title N / M", back to Home in Pause's place) in its picture's own colours; a level a few taps in, counting no
+    /// progress; and a level of an event with a page won, paid as a main one. The packs are <c>content/events/events.json</c>'s (its README); every one of them has a page by now, so Easter's and the summer's are shown here as a series without one is.
     /// </summary>
     public static partial class Fixtures
     {
@@ -153,6 +153,45 @@ namespace Bloomlings.Playtest.Preview
 
                 Run(app, p, 1.5f);
                 Expect(app.Meta.Save.Progression.HighestCompletedLevel == 30, "an event level counts no progress");
+            });
+
+            yield return new Fixture(316, "events-coins", "Events: an event's level won pays a main level's coins for its class, once, on the win's button (the owner, 2026-12-27)", (p, data) =>
+            {
+                DesignApp app = Open(data, series);
+                IEventPage page = app.Trails[0];
+                int Paid(DifficultyClass difficulty, Func<int> win)
+                {
+                    int had = app.Meta.Economy.Petals, shown = win();
+                    Expect(shown == app.Meta.Economy.WinPetals(difficulty, 0) && app.Meta.Economy.Petals == had + shown, $"a {difficulty} level pays what the main run's does: {shown}");
+                    return shown;
+                }
+
+                app.OpenEvent(page.Pack, 1, page);
+                RoundLevelScreen s = app.Round!;
+                void Step(float seconds, Func<bool>? until)
+                {
+                    for (float t = 0f; t < seconds && until?.Invoke() != true; t += Frame)
+                    {
+                        Run(app, p, Frame);
+                    }
+                }
+
+                Paid(s.Difficulty, () =>
+                {
+                    string proof = Path.Combine(root, "content", "events", page.Pack.Id, "game", "proofs", "L0001.json");
+                    Expect(RoundPlayPreview.PlayUntil(s, RoundJson.ReadProof(File.ReadAllText(proof)), Step, () => s.Won), "the saved solution wins");
+                    return s.Payout?.Reward?.Petals ?? -1;
+                });
+                Expect(page.Pay(1, s.Difficulty, 0).Petals == 0, "the same level again pays nothing");
+                Paid(DifficultyClass.Hard, () => page.Pay(5, DifficultyClass.Hard, 0).Petals);
+                for (float t = 0f; t < 90f && !(s.Play.Settled && s.EndShownAt >= 0f); t += Frame)
+                {
+                    Run(app, p, Frame);
+                }
+
+                Run(app, p, 2.4f);
+                Expect(p.Texts.Any(t => t.Text.Contains(NumberText.Group(s.Payout!.Reward!.Petals))), "the win's button carries its coins");
+                Expect(app.Meta.Save.Progression.HighestCompletedLevel == 30 && app.Trails[0].Wins == 1, "the main run is where it was, the event counts its win");
             });
         }
     }

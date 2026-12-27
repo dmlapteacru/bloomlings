@@ -174,6 +174,7 @@ def stage_():
 # ---------------------------------------------------------------- the table
 
 
+LOOK = 'gouache'       # painted by tools/artkit/gouache.py (the owner's word of 2026-12-27)
 PROPS = {
     'landing-a': prop(lambda: landing('a'), 470),
     'landing-b': prop(lambda: landing('b'), 470),

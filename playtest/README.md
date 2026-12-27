@@ -91,7 +91,9 @@ full playtest also compiles the designed screens of `playtest/design/` and the h
     `tools/egg-trail`; a new event of the kind: the skill `bloomlings-trail-event`);
   - the trail events' shared page (Heart Week, frames 470-479, and Egg Trail; `design/TrailEvent.cs`, `TrailSession.cs`, `TrailScreen.cs`): the wins, what
     the page has shown and a waiting grand stop are kept in the data folder (`heart-week.txt`, `egg-trail.txt`, through the kit's `EventFile`), each
-    stop paid once through the save's ledger the moment it is reached; a new profile starts fresh, "Start over (test)" pays nothing again.
+    stop paid once through the save's ledger the moment it is reached; a new profile starts fresh, "Start over (test)" pays no stop again.
+    Every level won in an event (the bingo's too) pays a main level's coins for its class on the win's button, once a level
+    (`EventRewards.CreditLevel`, `IEventPage.Pay`; the owner's word of 2026-12-27; again after a start over, so that it can be tested; frame 316);
     `--trail-loading` plays every trail event on a slow phone (`TrailLoadingCheck`, also on every run): the page waits once, when it opens;
     also a new launch's page on a grand stop still to open; `TrailEventsCheck` holds each event's texts, launch and file its own;
   - Home in the reference layout (spec 005 FR-024, `contracts/look.md` §6.4) in its early look (frame 2) and, once the
