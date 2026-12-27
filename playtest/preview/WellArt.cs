@@ -12,6 +12,12 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>B: a low, wide stone well open to the sky, its water filling most of the patch, a lily on it.</summary>
         Open,
+
+        /// <summary>The owner's «проще» of 2026-12-27: a round rim on one plain slab of the same stone.</summary>
+        Round,
+
+        /// <summary>The same, a square rim with round corners as big as the patch.</summary>
+        Square,
     }
 
     /// <summary>One delivery on its way: a drop of the well's colour thrown by a courier at the edge (<see cref="K"/> 0) into the water (1).</summary>
@@ -71,6 +77,9 @@ namespace Bloomlings.Playtest.Preview
     {
         void Tag(Box box, int left, float alpha);
 
+        /// <summary>The number alone, in the pods' lettering (the simple looks: it lies on the water).</summary>
+        void Count(Box box, int left, float alpha);
+
         void Hero(Box shadow, Box hero, float alpha);
     }
 
@@ -82,7 +91,7 @@ namespace Bloomlings.Playtest.Preview
     /// sinks into its puddle, which drains and leaves a free way. Drawn on the kit's vector canvas like the bud
     /// (<see cref="BudArt"/>), so an approved look moves into the kit as it is; flat 2D drawing only, lit from the upper left.
     /// </summary>
-    public static class WellArt
+    public static partial class WellArt
     {
         private readonly struct Pal
         {
@@ -161,6 +170,12 @@ namespace Bloomlings.Playtest.Preview
             float q = f.Q;
             if (q >= 1f)
             {
+                return;
+            }
+
+            if (f.Look == WellLookKind.Round || f.Look == WellLookKind.Square)
+            {
+                DrawSimple(cv, f, overlay);
                 return;
             }
 
@@ -283,17 +298,16 @@ namespace Bloomlings.Playtest.Preview
             new VPoint(g.Cx + (rx * (float)Math.Cos(angle)), g.Cy + (ry * (float)Math.Sin(angle)) + down);
 
         /// <summary>A rounded patch of a surface given by <paramref name="map"/>, between two values of each of its parameters.</summary>
-        private static VPath Tile(Func<float, float, VPoint> map, float a0, float a1, float b0, float b1, float ra, float rb)
+        private static VPath Tile(Func<float, float, VPoint> map, float a0, float a1, float b0, float b1, float ra, float rb, int n = 7)
         {
-            const int N = 7;
             ra = Math.Min(ra, Math.Abs(a1 - a0) * 0.48f) * Math.Sign(a1 - a0);
             rb = Math.Min(rb, Math.Abs(b1 - b0) * 0.48f) * Math.Sign(b1 - b0);
             var path = new VPath().MoveTo(map(a0 + ra, b0));
             void Side(float a, float b, float a2, float b2)
             {
-                for (int i = 1; i <= N; i++)
+                for (int i = 1; i <= n; i++)
                 {
-                    float k = i / (float)N;
+                    float k = i / (float)n;
                     path.LineTo(map(a + ((a2 - a) * k), b + ((b2 - b) * k)));
                 }
             }

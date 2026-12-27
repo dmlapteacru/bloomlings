@@ -35,6 +35,13 @@ namespace Bloomlings.Playtest.Preview
                 _p.PopAlpha();
             }
 
+            public void Count(Box box, int left, float alpha)
+            {
+                _p.PushAlpha(alpha);
+                Kit.CubeCount(_p, box, left, false);
+                _p.PopAlpha();
+            }
+
             public void Hero(Box shadow, Box hero, float alpha)
             {
                 _p.PushAlpha(alpha);
@@ -48,11 +55,33 @@ namespace Bloomlings.Playtest.Preview
             }
         }
 
+        /// <summary>The looks drawn: the simple ones of 2026-12-27, or those named in BLOOMLINGS_MOCK_ONLY (A, B: the first draft's; 1, 2: the simple ones).</summary>
+        private static List<WellLookKind> WellLooks()
+        {
+            string only = Environment.GetEnvironmentVariable("BLOOMLINGS_MOCK_ONLY") ?? "12";
+            var list = new List<WellLookKind>();
+            foreach (WellLookKind look in new[] { WellLookKind.Roofed, WellLookKind.Open, WellLookKind.Round, WellLookKind.Square })
+            {
+                if (only.Contains(WellTag(look)[^1], StringComparison.Ordinal))
+                {
+                    list.Add(look);
+                }
+            }
+
+            return list;
+        }
+
+        private static string WellTag(WellLookKind look) => look == WellLookKind.Roofed ? "A" : look == WellLookKind.Open ? "B" : look == WellLookKind.Round ? "B1" : "B2";
+
+        private static bool Simple(WellLookKind look) => look == WellLookKind.Round || look == WellLookKind.Square;
+
+        private static float WellLasts(WellState m) => Simple(m.Look) ? WellArt.SimpleSeconds : WellSeconds;
+
         /// <summary>The two looks in fixed states, each row one look: <c>states-A.png</c>, <c>states-B.png</c>, and <c>colours.png</c>, <c>sizes.png</c>.</summary>
         public static int WriteWellSheet(string outDir)
         {
             Directory.CreateDirectory(outDir);
-            foreach (WellLookKind look in new[] { WellLookKind.Roofed, WellLookKind.Open })
+            foreach (WellLookKind look in WellLooks())
             {
                 (string Name, char Code, float Fill, int Left, float Q, float Since, float Time)[] states =
                 {
@@ -73,7 +102,7 @@ namespace Bloomlings.Playtest.Preview
                     ("0.86", 'B', 1f, 0, 0.86f, 99f, 0f),
                     ("0.93", 'B', 1f, 0, 0.93f, 99f, 0f),
                 };
-                Sheet(Path.Combine(outDir, look == WellLookKind.Roofed ? "states-A.png" : "states-B.png"), 4, states.Length, 640, (p, i, cell) =>
+                Sheet(Path.Combine(outDir, "states-" + WellTag(look) + ".png"), 4, states.Length, 640, (p, i, cell) =>
                 {
                     var s = states[i];
                     WellFrame f = Frame(look, s.Code, new Box(cell.CenterX - 210f, cell.CenterY - 190f, cell.CenterX + 210f, cell.CenterY + 230f));
@@ -94,10 +123,11 @@ namespace Bloomlings.Playtest.Preview
                 });
             }
 
+            List<WellLookKind> looks = WellLooks();
             string codes = "NOPGVWKYRCSX";
             Sheet(Path.Combine(outDir, "colours.png"), 6, 12, 430, (p, i, cell) =>
             {
-                WellFrame f = Frame(i % 2 == 0 ? WellLookKind.Roofed : WellLookKind.Open, codes[i], new Box(cell.CenterX - 150f, cell.CenterY - 140f, cell.CenterX + 150f, cell.CenterY + 160f));
+                WellFrame f = Frame(looks[i % looks.Count], codes[i], new Box(cell.CenterX - 150f, cell.CenterY - 140f, cell.CenterX + 150f, cell.CenterY + 160f));
                 f.Fill = 0.55f;
                 f.Left = 25;
                 f.Time = i * 0.7f;
@@ -107,7 +137,7 @@ namespace Bloomlings.Playtest.Preview
             Sheet(Path.Combine(outDir, "sizes.png"), 6, 12, 380, (p, i, cell) =>
             {
                 float w = sizes[i].W * 28f, h = sizes[i].H * 27f;
-                WellFrame f = Frame(i < 6 ? WellLookKind.Roofed : WellLookKind.Open, 'B', Box.FromCenter(cell.CenterX, cell.CenterY + 14f, w, h));
+                WellFrame f = Frame(looks[i < 6 ? 0 : looks.Count - 1], 'B', Box.FromCenter(cell.CenterX, cell.CenterY + 14f, w, h));
                 f.Fill = 0.55f;
                 f.Left = 25;
                 f.TagLeast = 72f;
@@ -173,7 +203,6 @@ namespace Bloomlings.Playtest.Preview
             });
             var empty = new ContentSet(0, 0, Array.Empty<Bloomlings.Core.Definitions.LevelDefinition>(), Array.Empty<Bloomlings.Core.Definitions.BasePicture>());
             string data = Path.Combine(Path.GetTempPath(), "bloomlings-well-mock-" + Guid.NewGuid().ToString("N"));
-            string only = Environment.GetEnvironmentVariable("BLOOMLINGS_MOCK_ONLY") ?? "AB";
             try
             {
                 using var painter = new SkiaPainter(1080, 2340, new Insets(110, 63));
@@ -181,15 +210,11 @@ namespace Bloomlings.Playtest.Preview
                 var app = new DesignApp(data, empty, new Silence(), false, rounds: rounds);
                 app.Meta.Save.Progression.HighestCompletedLevel = 350;
                 var rig = new Rig(app, painter, big);
-                foreach (WellLookKind look in new[] { WellLookKind.Roofed, WellLookKind.Open })
+                foreach (WellLookKind look in WellLooks())
                 {
-                    string tag = look == WellLookKind.Roofed ? "A" : "B";
-                    if (only.Contains(tag, StringComparison.Ordinal))
-                    {
-                        var m = new WellState { Look = look };
-                        RoundLevel level = WellLevel(rounds.GetLevel(162), m);
-                        Well(rig, level, m, "well-" + tag);
-                    }
+                    var m = new WellState { Look = look };
+                    RoundLevel level = WellLevel(rounds.GetLevel(162), m);
+                    Well(rig, level, m, "well-" + WellTag(look));
                 }
 
                 app.Dispose();
@@ -292,8 +317,8 @@ namespace Bloomlings.Playtest.Preview
             bool counting = false;
             float doneAt = -1f;
             int finish = 0;
-            float[] moments = { 0.21f, 0.50f };
-            for (int f = 0; f < Fps * 60f && (doneAt < 0f || rig.Painter.Now < doneAt + WellSeconds + 0.3f); f++)
+            float[] moments = Simple(m.Look) ? new[] { 0.36f, 0.72f } : new[] { 0.21f, 0.50f };
+            for (int f = 0; f < Fps * 60f && (doneAt < 0f || rig.Painter.Now < doneAt + WellLasts(m) + 0.3f); f++)
             {
                 rig.Frame(1f / Fps);
                 (int done, float since, _) = WellDone(rig.S, m);
@@ -348,7 +373,7 @@ namespace Bloomlings.Playtest.Preview
         private static float WellQ(RoundLevelScreen s, WellState m)
         {
             (int done, float since, _) = WellDone(s, m);
-            return done < m.Work.Count ? -1f : Clamp01(since / WellSeconds);
+            return done < m.Work.Count ? -1f : Clamp01(since / WellLasts(m));
         }
 
         private static Box WellArea(RoundBoardLayout b, WellState m)
@@ -416,6 +441,12 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
+            if (Simple(m.Look) && f.Q < 0f)
+            {
+                // The mock's deliveries are cubes hidden under the well: plain ground over them, as there are none in the game.
+                p.FillRect(f.Area, DesignTokens.Colors.BoardSurface);
+            }
+
             WellArt.Draw(new SkiaVectorCanvas(((SkiaPainter)p).Canvas), f, new WellHost(p, RoundMaterial.Of(WellCode)));
         }
 
@@ -437,6 +468,11 @@ namespace Bloomlings.Playtest.Preview
             }
 
             (float x, float y) = b.Point(last);
+            if (Simple(m.Look))
+            {
+                return (x + (((walk.Id % 3) - 1) * b.Cell * 0.8f), y);
+            }
+
             Box tag = WellArt.TagBox(f);
             float clear = (tag.Width * 0.5f) + (b.Cell * 1.1f);
             float off = x - tag.CenterX;
