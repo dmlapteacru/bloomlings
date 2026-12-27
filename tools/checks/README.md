@@ -22,7 +22,7 @@ Groups: `replays` (every round level's solution, random games and owner attempts
 - **Before a push**: `--changed origin/<the branch you started from>`. A file the table does not name reaches every group,
   so a new folder is never left unchecked by mistake.
 - **Before a transfer, a merge of rules or levels, and an APK**: everything, without options.
-- On four cores: everything 13:39 on 2026-12-25 and 14:32 on 2026-12-27 (100 levels more), a change of a screen (`content`, `client`, `check`, `preview`) 7:17.
+- On four cores: everything 14:59 with 400 levels to replay and 10:17 with them replayed before (2026-12-27), a change of a screen (`content`, `client`, `check`, `preview`) 7:17.
 - The three slow kinds of work are split, not thinned: no test, level, game or screen is left out.
 - A level is replayed once (2026-12-27, `RoundReplayMemory`): `rounds validate`, `rounds publish` and `replays` remember in
   `core/artifacts/replayed-rounds.txt` what they replayed without a difference, under a hash of the level's files, the built

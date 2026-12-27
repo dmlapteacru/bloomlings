@@ -114,7 +114,7 @@ function judge(job, code) {
     results.forEach(r => ran.add(r.name));
     failed.forEach(f => known.tests.includes(f.name) ? seen.add(f.name) : fresh.push(`${job.id}: ${f.name}`));
     if (code !== 0 && !failed.length) fresh.push(`${job.id}: broke off (exit ${code}), see ${job.id}.log`);
-    const unchanged = xml.split('unchanged since its replay').length - 1;
+    const unchanged = xml.split('<StdOut>unchanged since its replay').length - 1; // each test's own output, not the run's
     return `${results.length} tests, ${failed.length} failed` + (unchanged ? `, ${unchanged} of them unchanged since their replay` : '');
   }
   if (job.preview) {
