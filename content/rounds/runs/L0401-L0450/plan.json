@@ -1,0 +1,2943 @@
+{
+ "range": [
+  401,
+  450
+ ],
+ "created": "2026-12-27T19:53:21.560Z",
+ "positions": [
+  {
+   "level": 401,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 402,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 403,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 404,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 405,
+   "cls": "Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 406,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 407,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 408,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 409,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 410,
+   "cls": "Super Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 411,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 412,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 413,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 414,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 415,
+   "cls": "Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 416,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 417,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 418,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 419,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 420,
+   "cls": "Super Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 421,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 422,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 423,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 424,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 425,
+   "cls": "Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 426,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 427,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 428,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 429,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 430,
+   "cls": "Super Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 431,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 432,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 433,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 434,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 435,
+   "cls": "Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 436,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 437,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 438,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 439,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 440,
+   "cls": "Super Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 441,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 442,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 443,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 444,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 445,
+   "cls": "Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 446,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 447,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 448,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 449,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  },
+  {
+   "level": 450,
+   "cls": "Super Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch",
+    "canal",
+    "shutters",
+    "repair",
+    "bud",
+    "well"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "placed": false,
+   "picture": null
+  }
+ ],
+ "open": [
+  401,
+  402,
+  403,
+  404,
+  405,
+  406,
+  407,
+  408,
+  409,
+  410,
+  411,
+  412,
+  413,
+  414,
+  415,
+  416,
+  417,
+  418,
+  419,
+  420,
+  421,
+  422,
+  423,
+  424,
+  425,
+  426,
+  427,
+  428,
+  429,
+  430,
+  431,
+  432,
+  433,
+  434,
+  435,
+  436,
+  437,
+  438,
+  439,
+  440,
+  441,
+  442,
+  443,
+  444,
+  445,
+  446,
+  447,
+  448,
+  449,
+  450
+ ],
+ "blockers": [],
+ "mechanics": {
+  "levels": [
+   {
+    "level": 401,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 402,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "bud"
+    ],
+    "recipe": "links+bud",
+    "doses": "связки 10–30 % P (4–6 при P = 24); бутон доп. 1 шт., площадь 2–5 % N, счётчик 20 % всей работы W"
+   },
+   {
+    "level": 403,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "cells"
+    ],
+    "recipe": "links+cells",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 404,
+    "cls": "Normal",
+    "lead": "latch",
+    "add": [
+     "links",
+     "hidden"
+    ],
+    "recipe": "latch+links+hidden",
+    "doses": "засов и ключ 1 пара; связки доп. 5 % P (2 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 405,
+    "cls": "Hard",
+    "lead": "links",
+    "add": [
+     "shutters",
+     "cells"
+    ],
+    "recipe": "links+shutters+cells",
+    "doses": "связки 20–32.5 % P (6 при P = 24); створки доп. 1 шт., счётчик 30 % работы материала; скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 406,
+    "cls": "Normal",
+    "lead": "canal",
+    "add": [],
+    "recipe": "canal",
+    "doses": "канал: 1 канал, 2 выхода"
+   },
+   {
+    "level": 407,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 408,
+    "cls": "Normal",
+    "lead": "latch",
+    "add": [
+     "repair",
+     "cells"
+    ],
+    "recipe": "latch+repair+cells",
+    "doses": "засов и ключ 1 пара; ремонт доп.: 1 место, требование 10 % работы материала; скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 409,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [],
+    "recipe": "links",
+    "doses": "связки 10–30 % P (4–6 при P = 24)"
+   },
+   {
+    "level": 410,
+    "cls": "Super Hard",
+    "lead": "links",
+    "add": [
+     "bud",
+     "hidden"
+    ],
+    "recipe": "links+bud+hidden",
+    "doses": "связки 35–47.5 % P (10 при P = 24); бутон доп. 1 шт., площадь 2–5 % N, счётчик 40 % всей работы W; скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 411,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "cells"
+    ],
+    "recipe": "links+cells",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 412,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "canal"
+    ],
+    "recipe": "links+canal",
+    "doses": "связки 10–30 % P (4–6 при P = 24); канал: 1 канал, 2 выхода"
+   },
+   {
+    "level": 413,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 414,
+    "cls": "Normal",
+    "lead": "latch",
+    "add": [
+     "links",
+     "cells"
+    ],
+    "recipe": "latch+links+cells",
+    "doses": "засов и ключ 1 пара; связки доп. 5 % P (2 при P = 24); скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 415,
+    "cls": "Hard",
+    "lead": "links",
+    "add": [
+     "repair",
+     "hidden"
+    ],
+    "recipe": "links+repair+hidden",
+    "doses": "связки 20–32.5 % P (6 при P = 24); ремонт доп.: 1 место, требование 20 % работы материала; скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 416,
+    "cls": "Normal",
+    "lead": "bud",
+    "add": [],
+    "recipe": "bud",
+    "doses": "бутон 1 шт., площадь 3–8 % N, счётчик 20–35 % всей работы W"
+   },
+   {
+    "level": 417,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 418,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "shutters"
+    ],
+    "recipe": "links+shutters",
+    "doses": "связки 10–30 % P (4–6 при P = 24); створки доп. 1 шт., счётчик 20 % работы материала"
+   },
+   {
+    "level": 419,
+    "cls": "Normal",
+    "lead": "cells",
+    "add": [],
+    "recipe": "cells",
+    "doses": "скрытые клетки 5–10 % N (35–70 при N = 700)"
+   },
+   {
+    "level": 420,
+    "cls": "Super Hard",
+    "lead": "links",
+    "add": [
+     "latch",
+     "hidden"
+    ],
+    "recipe": "links+latch+hidden",
+    "doses": "связки 35–47.5 % P (10 при P = 24); засов и ключ доп. 3 пары; скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 421,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [],
+    "recipe": "links",
+    "doses": "связки 10–30 % P (4–6 при P = 24)"
+   },
+   {
+    "level": 422,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "bud"
+    ],
+    "recipe": "links+bud",
+    "doses": "связки 10–30 % P (4–6 при P = 24); бутон доп. 1 шт., площадь 2–5 % N, счётчик 20 % всей работы W"
+   },
+   {
+    "level": 423,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 424,
+    "cls": "Normal",
+    "lead": "latch",
+    "add": [
+     "shutters"
+    ],
+    "recipe": "latch+shutters",
+    "doses": "засов и ключ 1 пара; створки доп. 1 шт., счётчик 20 % работы материала"
+   },
+   {
+    "level": 425,
+    "cls": "Hard",
+    "lead": "links",
+    "add": [
+     "canal",
+     "cells"
+    ],
+    "recipe": "links+canal+cells",
+    "doses": "связки 20–32.5 % P (6 при P = 24); канал: 1 канал, 2 выхода; скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 426,
+    "cls": "Normal",
+    "lead": "repair",
+    "add": [],
+    "recipe": "repair",
+    "doses": "ремонт: 1 место, требование 10–20 % работы материала"
+   },
+   {
+    "level": 427,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "cells"
+    ],
+    "recipe": "links+cells",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 428,
+    "cls": "Normal",
+    "lead": "latch",
+    "add": [
+     "links",
+     "bud"
+    ],
+    "recipe": "latch+links+bud",
+    "doses": "засов и ключ 1 пара; связки доп. 5 % P (2 при P = 24); бутон доп. 1 шт., площадь 2–5 % N, счётчик 20 % всей работы W"
+   },
+   {
+    "level": 429,
+    "cls": "Normal",
+    "lead": "hidden",
+    "add": [],
+    "recipe": "hidden",
+    "doses": "скрытые 5–15 % P (2–3 при P = 24)"
+   },
+   {
+    "level": 430,
+    "cls": "Super Hard",
+    "lead": "links",
+    "add": [
+     "repair",
+     "cells"
+    ],
+    "recipe": "links+repair+cells",
+    "doses": "связки 35–47.5 % P (10 при P = 24); ремонт доп.: 1 место, требование 30 % работы материала; скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 431,
+    "cls": "Normal",
+    "lead": "canal",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "canal+hidden",
+    "doses": "канал: 1 канал, 2 выхода; скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 432,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "shutters"
+    ],
+    "recipe": "links+shutters",
+    "doses": "связки 10–30 % P (4–6 при P = 24); створки доп. 1 шт., счётчик 20 % работы материала"
+   },
+   {
+    "level": 433,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "cells"
+    ],
+    "recipe": "links+cells",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 434,
+    "cls": "Normal",
+    "lead": "latch",
+    "add": [
+     "canal",
+     "hidden"
+    ],
+    "recipe": "latch+canal+hidden",
+    "doses": "засов и ключ 1 пара; канал: 1 канал, 2 выхода; скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 435,
+    "cls": "Hard",
+    "lead": "links",
+    "add": [
+     "bud",
+     "hidden"
+    ],
+    "recipe": "links+bud+hidden",
+    "doses": "связки 20–32.5 % P (6 при P = 24); бутон доп. 1 шт., площадь 2–5 % N, счётчик 30 % всей работы W; скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 436,
+    "cls": "Normal",
+    "lead": "shutters",
+    "add": [
+     "cells"
+    ],
+    "recipe": "shutters+cells",
+    "doses": "створки 1 шт., счётчик 20–35 % работы материала; скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 437,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "repair"
+    ],
+    "recipe": "links+repair",
+    "doses": "связки 10–30 % P (4–6 при P = 24); ремонт доп.: 1 место, требование 10 % работы материала"
+   },
+   {
+    "level": 438,
+    "cls": "Normal",
+    "lead": "latch",
+    "add": [
+     "links",
+     "cells"
+    ],
+    "recipe": "latch+links+cells",
+    "doses": "засов и ключ 1 пара; связки доп. 5 % P (2 при P = 24); скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 439,
+    "cls": "Normal",
+    "lead": "bud",
+    "add": [],
+    "recipe": "bud",
+    "doses": "бутон 1 шт., площадь 3–8 % N, счётчик 20–35 % всей работы W"
+   },
+   {
+    "level": 440,
+    "cls": "Super Hard",
+    "lead": "links",
+    "add": [
+     "canal",
+     "shutters"
+    ],
+    "recipe": "links+canal+shutters",
+    "doses": "связки 35–47.5 % P (10 при P = 24); канал: 1 канал, 2 выхода; створки доп. 1 шт., счётчик 40 % работы материала"
+   },
+   {
+    "level": 441,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [],
+    "recipe": "links",
+    "doses": "связки 10–30 % P (4–6 при P = 24)"
+   },
+   {
+    "level": 442,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "cells"
+    ],
+    "recipe": "links+cells",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 443,
+    "cls": "Normal",
+    "lead": "bud",
+    "add": [
+     "repair"
+    ],
+    "recipe": "bud+repair",
+    "doses": "бутон 1 шт., площадь 3–8 % N, счётчик 20–35 % всей работы W; ремонт доп.: 1 место, требование 10 % работы материала"
+   },
+   {
+    "level": 444,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 445,
+    "cls": "Hard",
+    "lead": "links",
+    "add": [
+     "latch",
+     "cells"
+    ],
+    "recipe": "links+latch+cells",
+    "doses": "связки 20–32.5 % P (6 при P = 24); засов и ключ доп. 2 пары; скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 446,
+    "cls": "Normal",
+    "lead": "canal",
+    "add": [],
+    "recipe": "canal",
+    "doses": "канал: 1 канал, 2 выхода"
+   },
+   {
+    "level": 447,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "bud"
+    ],
+    "recipe": "links+bud",
+    "doses": "связки 10–30 % P (4–6 при P = 24); бутон доп. 1 шт., площадь 2–5 % N, счётчик 20 % всей работы W"
+   },
+   {
+    "level": 448,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 449,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "cells"
+    ],
+    "recipe": "links+cells",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые клетки доп. 5 % N (35 при N = 700)"
+   },
+   {
+    "level": 450,
+    "cls": "Super Hard",
+    "lead": "links",
+    "add": [
+     "shutters",
+     "latch"
+    ],
+    "recipe": "links+shutters+latch",
+    "doses": "связки 35–47.5 % P (10 при P = 24); створки доп. 1 шт., счётчик 40 % работы материала; засов и ключ доп. 3 пары"
+   }
+  ],
+  "shares": {
+   "bridge": {
+    "levels": 0,
+    "share": 0,
+    "lead": 0
+   },
+   "links": {
+    "levels": 37,
+    "share": 0.74,
+    "lead": 33
+   },
+   "hidden": {
+    "levels": 15,
+    "share": 0.3,
+    "lead": 1
+   },
+   "cells": {
+    "levels": 15,
+    "share": 0.3,
+    "lead": 1
+   },
+   "latch": {
+    "levels": 10,
+    "share": 0.2,
+    "lead": 7
+   },
+   "canal": {
+    "levels": 7,
+    "share": 0.14,
+    "lead": 3
+   },
+   "shutters": {
+    "levels": 7,
+    "share": 0.14,
+    "lead": 1
+   },
+   "repair": {
+    "levels": 6,
+    "share": 0.12,
+    "lead": 1
+   },
+   "bud": {
+    "levels": 9,
+    "share": 0.18,
+    "lead": 3
+   },
+   "well": {
+    "levels": 0,
+    "share": 0,
+    "lead": 0
+   },
+   "none": {
+    "levels": 0,
+    "share": 0
+   }
+  },
+  "normalWithMechanic": [
+   40,
+   40
+  ],
+  "types": {
+   "one": 10,
+   "two": 24,
+   "three": 16
+  },
+  "sides": {}
+ },
+ "need": {
+  "Normal": 40,
+  "Hard": 5,
+  "Super Hard": 5,
+  "intro": 0,
+  "bridge": 0
+ },
+ "supply": {
+  "pictures": 87,
+  "strong": 59,
+  "stream": 0,
+  "bank": {
+   "знакомство: hidden": 12,
+   "Normal": 193,
+   "знакомство: cells": 6,
+   "знакомство: links": 8,
+   "знакомство: latch": 2,
+   "Super Hard": 3,
+   "Hard": 1
+  },
+  "packs": {
+   "owner-0004-0008": 1,
+   "batch-0011": 7,
+   "batch-0061": 3,
+   "packs-0268-0467 · Уютная мистика": 1,
+   "packs-0268-0467 · Новые герои игр": 1,
+   "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01": 33,
+   "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02": 34,
+   "heroes-2026-12-25": 7
+  },
+  "latch": {
+   "positions": [
+    404,
+    408,
+    414,
+    420,
+    424,
+    428,
+    434,
+    438,
+    445,
+    450
+   ],
+   "pictures": 81
+  },
+  "overlay": {}
+ },
+ "assign": [
+  {
+   "level": 401,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "after-hard",
+   "picture": "P1096",
+   "title": "Оранжевый дорожный каток",
+   "N": 975,
+   "band": "800–1200",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 26
+  },
+  {
+   "level": 402,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+bud",
+   "slot": "regular",
+   "picture": "P0327",
+   "title": "Журавлик из ночного неба",
+   "N": 763,
+   "band": "700–900",
+   "pack": "packs-0268-0467 · Уютная мистика",
+   "hidden": 2,
+   "P": 24
+  },
+  {
+   "level": 403,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+cells",
+   "slot": "regular",
+   "picture": "P0984",
+   "title": "Жёлтый патиссон-подушка",
+   "N": 961,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 3,
+   "P": 25,
+   "wantLoss": true
+  },
+  {
+   "level": 404,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "latch+links+hidden",
+   "slot": "regular",
+   "picture": "P1201",
+   "title": "Царевна-лягушка",
+   "N": 1191,
+   "band": "800–1200",
+   "pack": "heroes-2026-12-25",
+   "hidden": 5,
+   "P": 30
+  },
+  {
+   "level": 405,
+   "cls": "Hard",
+   "intro": null,
+   "recipe": "links+shutters+cells",
+   "slot": "Hard",
+   "picture": "P0957",
+   "title": "Пуговица превращается в садовую карусель",
+   "N": 1212,
+   "band": "1200–1500",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 8,
+   "P": 30
+  },
+  {
+   "level": 406,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "canal",
+   "slot": "after-hard",
+   "picture": "P1165",
+   "title": "Заводная черепашка с ключом",
+   "N": 992,
+   "band": "800–1200",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 27
+  },
+  {
+   "level": 407,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "regular",
+   "picture": "P0055",
+   "title": "Бонсай",
+   "N": 775,
+   "band": "700–900",
+   "pack": "batch-0011",
+   "hidden": 0,
+   "P": 24,
+   "wantLoss": true
+  },
+  {
+   "level": 408,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "latch+repair+cells",
+   "slot": "regular",
+   "picture": "P0877",
+   "title": "Пуховая гора в корзине",
+   "N": 1050,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 6,
+   "P": 30
+  },
+  {
+   "level": 409,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links",
+   "slot": "breather",
+   "picture": "P1108",
+   "title": "Синий краб с большими клешнями",
+   "N": 453,
+   "band": "400–700",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 2,
+   "P": 18
+  },
+  {
+   "level": 410,
+   "cls": "Super Hard",
+   "intro": null,
+   "recipe": "links+bud+hidden",
+   "slot": "Super Hard",
+   "picture": "P1190",
+   "title": "Трёхглазый монстр",
+   "N": 1117,
+   "band": "800–1200",
+   "pack": "heroes-2026-12-25",
+   "hidden": 8,
+   "P": 30
+  },
+  {
+   "level": 411,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+cells",
+   "slot": "after-hard",
+   "picture": "P0917",
+   "title": "Яблоко из лоскутов",
+   "N": 1179,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 30
+  },
+  {
+   "level": 412,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+canal",
+   "slot": "regular",
+   "picture": "P1084",
+   "title": "Манго с открытой золотой мякотью",
+   "N": 818,
+   "band": "700–900",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 24,
+   "wantLoss": true
+  },
+  {
+   "level": 413,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "regular",
+   "picture": "P0843",
+   "title": "Ленивец на сушилке макарон",
+   "N": 1200,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 5,
+   "P": 30
+  },
+  {
+   "level": 414,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "latch+links+cells",
+   "slot": "regular",
+   "picture": "P1204",
+   "title": "Дюймовочка в тюльпане",
+   "N": 1189,
+   "band": "800–1200",
+   "pack": "heroes-2026-12-25",
+   "hidden": 6,
+   "P": 30,
+   "wantLoss": true
+  },
+  {
+   "level": 415,
+   "cls": "Hard",
+   "intro": null,
+   "recipe": "links+repair+hidden",
+   "slot": "Hard",
+   "picture": "P1160",
+   "title": "Кочан красной капусты",
+   "N": 1251,
+   "band": "1200–1500",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 30
+  },
+  {
+   "level": 416,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "bud",
+   "slot": "after-hard",
+   "picture": "P1196",
+   "title": "Железный Дровосек",
+   "N": 1076,
+   "band": "800–1200",
+   "pack": "heroes-2026-12-25",
+   "hidden": 7,
+   "P": 30
+  },
+  {
+   "level": 417,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "regular",
+   "picture": "P0062",
+   "title": "Букет тюльпанов в вазе",
+   "N": 772,
+   "band": "700–900",
+   "pack": "batch-0061",
+   "hidden": 0,
+   "P": 24
+  },
+  {
+   "level": 418,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+shutters",
+   "slot": "regular",
+   "picture": "P0836",
+   "title": "Шахматный конь перевозит яблоко",
+   "N": 1128,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 6,
+   "P": 30,
+   "wantLoss": true
+  },
+  {
+   "level": 419,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "cells",
+   "slot": "breather",
+   "picture": "P0051",
+   "title": "Баночка мёда",
+   "N": 357,
+   "band": "400–700",
+   "pack": "batch-0011",
+   "hidden": 1,
+   "P": 13
+  },
+  {
+   "level": 420,
+   "cls": "Super Hard",
+   "intro": null,
+   "recipe": "links+latch+hidden",
+   "slot": "Super Hard",
+   "picture": "P1142",
+   "title": "Сандалия с ромашковой пряжкой",
+   "N": 1132,
+   "band": "800–1200",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 8,
+   "P": 30
+  },
+  {
+   "level": 421,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links",
+   "slot": "after-hard",
+   "picture": "P1207",
+   "title": "Замшелый тролль",
+   "N": 1188,
+   "band": "800–1200",
+   "pack": "heroes-2026-12-25",
+   "hidden": 7,
+   "P": 30
+  },
+  {
+   "level": 422,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+bud",
+   "slot": "regular",
+   "picture": "P0085",
+   "title": "Микроскоп",
+   "N": 751,
+   "band": "700–900",
+   "pack": "batch-0061",
+   "hidden": 0,
+   "P": 24
+  },
+  {
+   "level": 423,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "regular",
+   "picture": "P0847",
+   "title": "Печать ставит весну",
+   "N": 1160,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 6,
+   "P": 30,
+   "wantLoss": true
+  },
+  {
+   "level": 424,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "latch+shutters",
+   "slot": "regular",
+   "picture": "P0903",
+   "title": "Крыжовник-планетарий",
+   "N": 1347,
+   "band": "1200–1500",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 3,
+   "P": 30,
+   "relaxed": [
+    "pack"
+   ]
+  },
+  {
+   "level": 425,
+   "cls": "Hard",
+   "intro": null,
+   "recipe": "links+canal+cells",
+   "slot": "Hard",
+   "picture": "P0007",
+   "title": "Фотоаппарат",
+   "N": 554,
+   "band": "400–700",
+   "pack": "owner-0004-0008",
+   "hidden": 3,
+   "P": 18
+  },
+  {
+   "level": 426,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "repair",
+   "slot": "after-hard",
+   "picture": "P1126",
+   "title": "Зелёный квадроцикл",
+   "N": 1040,
+   "band": "800–1200",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 30
+  },
+  {
+   "level": 427,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+cells",
+   "slot": "regular",
+   "picture": "P0961",
+   "title": "Гамак из банановой кожуры",
+   "N": 1046,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 30,
+   "wantLoss": true
+  },
+  {
+   "level": 428,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "latch+links+bud",
+   "slot": "regular",
+   "picture": "P0059",
+   "title": "Сердитое облачко с зонтом",
+   "N": 675,
+   "band": "700–900",
+   "pack": "batch-0011",
+   "hidden": 0,
+   "P": 18,
+   "relaxed": [
+    "band",
+    "pack"
+   ]
+  },
+  {
+   "level": 429,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "hidden",
+   "slot": "breather",
+   "picture": "P0465",
+   "title": "Рыцарь — гвоздь",
+   "N": 373,
+   "band": "400–700",
+   "pack": "packs-0268-0467 · Новые герои игр",
+   "hidden": 0,
+   "P": 10
+  },
+  {
+   "level": 430,
+   "cls": "Super Hard",
+   "intro": null,
+   "recipe": "links+repair+cells",
+   "slot": "Super Hard",
+   "picture": "P0886",
+   "title": "Бегемот раздаёт полотенца",
+   "N": 1121,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 30
+  },
+  {
+   "level": 431,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "canal+hidden",
+   "slot": "after-hard",
+   "picture": "P0874",
+   "title": "Леденец с лыжным спуском",
+   "N": 1253,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 5,
+   "P": 32,
+   "relaxed": [
+    "band",
+    "pack"
+   ]
+  },
+  {
+   "level": 432,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+shutters",
+   "slot": "regular",
+   "picture": "P0024",
+   "title": "Глобус",
+   "N": 628,
+   "band": "700–900",
+   "pack": "batch-0011",
+   "hidden": 0,
+   "P": 18,
+   "relaxed": [
+    "band",
+    "pack"
+   ],
+   "wantLoss": true
+  },
+  {
+   "level": 433,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+cells",
+   "slot": "regular",
+   "picture": "P1127",
+   "title": "Алый гибискус с крупной серединой",
+   "N": 1195,
+   "band": "800–1200",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 6,
+   "P": 30
+  },
+  {
+   "level": 434,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "latch+canal+hidden",
+   "slot": "regular",
+   "picture": "P1166",
+   "title": "Ручная тележка с одной тыквой",
+   "N": 641,
+   "band": "800–1200",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 1,
+   "P": 19,
+   "relaxed": [
+    "band",
+    "pack"
+   ],
+   "wantLoss": true
+  },
+  {
+   "level": 435,
+   "cls": "Hard",
+   "intro": null,
+   "recipe": "links+bud+hidden",
+   "slot": "Hard",
+   "picture": "P0842",
+   "title": "Колодец звёздной росы",
+   "N": 1293,
+   "band": "1200–1500",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 30
+  },
+  {
+   "level": 436,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "shutters+cells",
+   "slot": "after-hard",
+   "picture": "P0864",
+   "title": "Половник с японским садом",
+   "N": 1177,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 30,
+   "relaxed": [
+    "pack"
+   ]
+  },
+  {
+   "level": 437,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+repair",
+   "slot": "regular",
+   "picture": "P1117",
+   "title": "Ветка с тремя маслинами",
+   "N": 672,
+   "band": "800–1200",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 1,
+   "P": 19,
+   "relaxed": [
+    "band",
+    "pack"
+   ]
+  },
+  {
+   "level": 438,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "latch+links+cells",
+   "slot": "regular",
+   "picture": "P0879",
+   "title": "Виноградная карусель",
+   "N": 1370,
+   "band": "700–900",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 6,
+   "P": 31,
+   "relaxed": [
+    "band",
+    "pack"
+   ],
+   "wantLoss": true
+  },
+  {
+   "level": 439,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "bud",
+   "slot": "breather",
+   "picture": "P0029",
+   "title": "Жёлудь",
+   "N": 274,
+   "band": "400–700",
+   "pack": "batch-0011",
+   "hidden": 0,
+   "P": 12
+  },
+  {
+   "level": 441,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links",
+   "slot": "after-hard",
+   "picture": "P0853",
+   "title": "Квокка с рюкзаком-персиком",
+   "N": 1168,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 30
+  },
+  {
+   "level": 442,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+cells",
+   "slot": "regular",
+   "picture": "P1161",
+   "title": "Подкова с большим красным бантом",
+   "N": 628,
+   "band": "800–1200",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 0,
+   "P": 18,
+   "relaxed": [
+    "band",
+    "pack"
+   ]
+  },
+  {
+   "level": 443,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "bud+repair",
+   "slot": "regular",
+   "picture": "P0856",
+   "title": "Улитка с ланчбоксом вместо раковины",
+   "N": 1397,
+   "band": "700–900",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 6,
+   "P": 33,
+   "relaxed": [
+    "band",
+    "pack"
+   ],
+   "wantLoss": true
+  },
+  {
+   "level": 444,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "regular",
+   "picture": "P0927",
+   "title": "Черепаха с пиксельным лоскутным панцирем",
+   "N": 1380,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 0,
+   "P": 31,
+   "relaxed": [
+    "band",
+    "pack"
+   ]
+  },
+  {
+   "level": 448,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "regular",
+   "picture": "P0899",
+   "title": "Цирк в раскрытой ракушке",
+   "N": 1256,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 30,
+   "relaxed": [
+    "band",
+    "pack"
+   ],
+   "wantLoss": true
+  }
+ ],
+ "assignMissing": [
+  {
+   "level": 445,
+   "band": "800–1200",
+   "reason": "нет свободной картинки, которая подходит позиции (этап, класс, рецепт, место для ключа, повторы семейств и мотивов, окно 10+ цветов)"
+  },
+  {
+   "level": 446,
+   "band": "1200–1500",
+   "reason": "нет свободной картинки, которая подходит позиции (этап, класс, рецепт, место для ключа, повторы семейств и мотивов, окно 10+ цветов)"
+  },
+  {
+   "level": 447,
+   "band": "800–1200",
+   "reason": "нет свободной картинки, которая подходит позиции (этап, класс, рецепт, место для ключа, повторы семейств и мотивов, окно 10+ цветов)"
+  },
+  {
+   "level": 449,
+   "band": "700–900",
+   "reason": "нет свободной картинки, которая подходит позиции (этап, класс, рецепт, место для ключа, повторы семейств и мотивов, окно 10+ цветов)"
+  },
+  {
+   "level": 450,
+   "band": "800–1200",
+   "reason": "нет свободной картинки, которая подходит позиции (этап, класс, рецепт, место для ключа, повторы семейств и мотивов, окно 10+ цветов)"
+  }
+ ],
+ "assignQuota": {
+  "800–1200": 29,
+  "700–900": 10,
+  "400–700": 5,
+  "1200–1500": 5
+ },
+ "hand": [
+  440
+ ],
+ "order": {
+  "total": 1,
+  "strong": 0,
+  "streams": 0,
+  "latch": 0,
+  "byStage": {
+   "400–1500 клеток, 4–10 цветов (или компактная 200–399 / 3–6)": 1
+  },
+  "sizeMix": {
+   "200–499": 0,
+   "500–999": 1,
+   "1000–1400": 0
+  },
+  "strips": [],
+  "scenes": [],
+  "sceneSources": 30,
+  "splits": [],
+  "avoidMotifs": [
+   "лисы (3)",
+   "ретро-техника (8)",
+   "лампы и фонари (4)",
+   "сундуки (3)",
+   "инструменты музыки (3)",
+   "книги (6)",
+   "рыбы (8)",
+   "подводный мир (5)",
+   "космонавты и ракеты (5)",
+   "полив цветка (4)",
+   "роботы (3)",
+   "цветок в горшке (3)",
+   "совы (3)",
+   "чашки и кружки (3)",
+   "динозавры (4)",
+   "торты и пончики (3)",
+   "домики-сказки (7)",
+   "печенье и выпечка (3)",
+   "зонты (4)",
+   "собаки (3)",
+   "корабли и лодки (3)",
+   "кошки (7)"
+  ],
+  "suggestFamilies": [
+   "Герои и мир Bloomlings (0)",
+   "Водный транспорт (1)",
+   "Сказочные жилища (1)",
+   "Хлеб и выпечка (2)",
+   "Подводные экспедиции (2)",
+   "Книги, учёба и открытия (3)",
+   "Космос (3)",
+   "Блюда и напитки (5)",
+   "Кафе и мастерские (5)",
+   "Воздушный транспорт (5)",
+   "Роботы и механизмы (5)",
+   "Грибы и лесные находки (6)"
+  ]
+ }
+}
