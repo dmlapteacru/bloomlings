@@ -82,8 +82,9 @@ export const MECH_RU={hidden:'скрытые поды',links:'связки',brid
 // what the round engine (tools/rounds/engine.mjs) really plays and the builder can place today; the rest waits for an
 // engine change (§14). The Drop water channel ('canal') and the Twig wooden shutters ('shutters') since 2026-11-05
 // (levels.mjs placeChannel, placeShutters; README «Channel», «Shutters»); Twig's repair of the fifth place ('repair') since 2026-12-13
-// (levels.mjs pickRepair; README «Repair»); Bloom's closed bud ('bud') since 2026-12-24 (levels.mjs placeBuds; README «Bud»)
-export const SUPPORTED=new Set(['hidden','links','bridge','cells','latch','canal','shutters','repair','bud']);
+// (levels.mjs pickRepair; README «Repair»); Bloom's closed bud ('bud') since 2026-12-24 (levels.mjs placeBuds; README «Bud»);
+// Drop's well ('well') since 2026-12-27 (levels.mjs placeWells; README «Well»)
+export const SUPPORTED=new Set(['hidden','links','bridge','cells','latch','canal','shutters','repair','bud','well']);
 // hidden pods and hidden cells are interchangeable unknowns and never on one level (17 §8, the owner, 2026-11-01)
 export const EXCLUSIVE=[['hidden','cells']];
 export const recipeAllowed=recipe=>{const t=(recipe||'none').split('+');return !EXCLUSIVE.some(g=>g.every(m=>t.includes(m)));};

@@ -228,6 +228,25 @@ export async function budCheck(level,route){const bs=level.buds||[];if(!bs.lengt
   else{if(x.atW>=BUD_BY)problems.push(`${tag}: раскрылся при ${Math.round(x.atW*100)} % W на сохранённом решении, нужно до ${Math.round(BUD_BY*100)} % (§8)`);if(!x.front)notes.push(`${tag}: при раскрытии ни одна клетка под ним не доступна сразу (§8: новый фронт)`);}
   if(x.held)notes.push(`${tag}: под ним ${Math.round(x.held.share*100)} % материала ${x.held.material} (${x.held.under} клеток; §8: раскрытие меняет полезность лотов)`);}
  const ats=rows.map(x=>x.atW).filter(x=>x!=null);return {buds:rows,lastOpenAtW:ats.length?Math.max(...ats):null,ok:!problems.length,problems,notes};}
+// Drop's wells on the saved solution (17 §8 «Drop Колодец», 2026-12-27): the solution replayed patiently on the timeline: when
+// each well is first reached and when it is full (done work W as a share, the command after which). A well that a colour cell
+// is reached only through (17 §8: «обязательный колодец, который открывает следующий участок») is full before WELL_BY of W;
+// a well full later than that otherwise is a note. {wells: [{well, count, reachedAtW, atW, command, opens}], ok, problems, notes}
+export async function wellCheck(level,route){const ws=level.wells||[];if(!ws.length)return null;const E=await engine(),{R,T}=E;
+ const W=level.pods.reduce((n,p)=>n+p.count,0),t=new T.Timeline(R.create(level,level.capacity||5)),got=ws.map(()=>({reachedAtW:null,atW:null}));let k=0;const share=()=>Math.round(t.processedCells/W*1000)/1000;
+ const look=()=>{for(const x of R.reach(t.state).targets){const i=R.wellAt(t.state,x);if(i>=0&&got[i].reachedAtW===null)got[i].reachedAtW=share();}};
+ const watch=events=>{for(const e of events)if(e.type==='wellOpen')got[e.well]={...got[e.well],atW:share(),command:k};look();};
+ const settle=()=>{while(t.pending){t.advance(Math.max(0,t.steps[0].at-t.now));watch(t.lastEvents);}};look();
+ for(const a of route||[]){settle();const r=t.commit(a);if(!r.accepted)break;k++;watch(r.events);watch(t.lastEvents);}
+ settle();
+ // the cells no way leads to but through the well: a flood over every cell that is no wall, with that well closed
+ const g=level.rowsBottomFirst.join(''),{w,h}=level,sites=new Set((level.hero?level.hero.choices:[]).map(c=>c.cell)),exits=level.channel?level.channel.exits.map(e=>e.cell):[];
+ const lost=cells=>{const shut=new Set(cells),seen=new Uint8Array(w*h),q=[...level.entries,...exits];for(const i of q)seen[i]=1;for(let n=0;n<q.length;n++){const i=q[n],x=i%w;for(const j of [i-w,i+w,x>0?i-1:-1,x<w-1?i+1:-1])if(j>=0&&j<w*h&&!seen[j]&&(g[j]!=='#'||sites.has(j))&&!shut.has(j)){seen[j]=1;q.push(j);}}let n=0;for(let i=0;i<g.length;i++)if(g[i]!=='.'&&g[i]!=='#'&&!seen[i])n++;return n;};
+ const problems=[],notes=[],rows=ws.map((o,i)=>({well:i,count:o.count,material:o.material,cells:o.cells.length,opens:lost(o.cells),...got[i]}));
+ for(const x of rows){const tag=`колодец ${x.well+1} (${x.material} ${x.count})`;if(x.atW===null)problems.push(`${tag}: не заполнен на сохранённом решении (§8)`);
+  else if(x.atW>=WELL_BY)(x.opens?problems:notes).push(`${tag}: заполнен при ${Math.round(x.atW*100)} % W на сохранённом решении${x.opens?`, а только он ведёт к ${x.opens} клеткам: нужно до ${Math.round(WELL_BY*100)} % (§8)`:' (§8: остаток доставок уходит в финал)'}`);}
+ return {wells:rows,ok:!problems.length,problems,notes};}
+export const WELL_BY=.8;
 // the share of W before which the saved solution opens every bud (17 §8)
 export const BUD_BY=.8;
 // Twig's repair of the fifth place (17 §8 «Twig Ремонт пятого места», §10, the owner, 2026-12-13): the saved solution
@@ -298,7 +317,7 @@ export async function forcedShare(level,games=30,seed=12345){const E=await engin
  return all?Math.round(one/all*100)/100:0;}
 
 // a pod holds a place (§6): a visible pod in the first two rows of a column whose colour has no reachable cell at the start
-export async function holdPod(level){const {R}=await engine(),s=R.create(level,level.capacity||5),reach=new Set(R.reach(s).targets.map(i=>s.board[i]));
+export async function holdPod(level){const {R}=await engine(),s=R.create(level,level.capacity||5),reach=new Set(R.reach(s).targets.map(i=>R.targetColour(s,i)));
  return level.tray.some(st=>st.slice(0,2).some(p=>!level.pods[p].mystery&&!reach.has(R.CHANNELS.indexOf(level.pods[p].color))));}
 
 // a hidden pod matters (§8, introductions): on the saved solution some hidden pod reveals in the first half of the
@@ -337,7 +356,7 @@ export async function bridgeLoss(level,choice,{games:count=120,seed=9,min=1,rest
  return {choice,games:count,built:after.length+forced.length,chosen:after.length,forced:forced.length,won,medianLaunchesAfter:median,instant:all.length?Math.round(all.filter(x=>x===0).length/all.length*100)/100:null,ok:all.length>0&&median>=min};}
 
 // the colours with a reachable target cell (the fast twin keeps the targets by colour: the same set without the sorted list)
-const reachColours=(R,s)=>{if(!R.targetsByColour)return new Set(R.reach(s).targets.map(i=>s.board[i]));const out=new Set();R.targetsByColour(s).forEach((l,c)=>{if(l&&l.length)out.add(c);});return out;};
+const reachColours=(R,s)=>{if(!R.targetsByColour)return new Set(R.reach(s).targets.map(i=>R.targetColour(s,i)));const out=new Set();R.targetsByColour(s).forEach((l,c)=>{if(l&&l.length)out.add(c);});return out;};
 // slot pressure (layer B of 17 §13, content/rounds/quality.json; the owner's note to v12 L9: full places with cells still
 // deep in the picture make a round interesting): along random games (a launch as soon as one is possible, uniform among
 // launches, else the next event), time-weighted, the mean number of placed pods whose colour has no reachable cell

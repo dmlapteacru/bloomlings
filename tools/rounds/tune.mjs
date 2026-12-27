@@ -163,10 +163,20 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
  // picture ringed by water, both exits on it, the spring outside behind a short approach (levels.mjs placeIsland); before
  // the keys, which never take its cells
  if(types.includes('canal')){const pc=LV.placeChannel(pic,null,rnd(seed*13+1));if(!pc)return fail('канал: нет острова за водой с двумя выходами и родником (17 §8)');overlay=pc.overlay;channelAt=pc.at;}
+ // Drop's wells (17 §7, §8, §9, the owner, 2026-12-27): after the channel, before the keys, which never take their cells: an
+ // introduction one at Normal's lowest, the lead its dose (two when one would ask for more than WELL.most deliveries), an
+ // additional one the lowest; the level takes the area out of the picture (levels.mjs placeWells)
+ let wellAt=null;
+ if(types.includes('well')){const roles=types.filter(t=>t!=='bridge'),role=roles.indexOf('well')>0?'add':'lead',half=LV.wellHalf(types),dz0=LV.doses(recipe,cls,24,intro,1000),wr=rnd(seed*41+19),pos=wr();
+  const N0=measure(overlaid(pic,overlay)).N,tot=LV.wellTotals(cls,N0,{role,intro,half}),D=tot.length?tot[Math.round(pos*(tot.length-1))]:0,most=intro||role==='add'?1:dz0.well[1];
+  const n=Math.min(most,D>LV.WELL.most?2:dz0.well[0]+Math.floor(wr()*(most-dz0.well[0]+1)));
+  for(const k of n>1?[n,1]:[1]){wellAt=LV.placeWells(pic,overlay,{n:k,cls,role,intro,half,pos,r:wr,avoid:LV.channelSpots(channelAt)});if(wellAt)break;}
+  if(!wellAt)return fail('колодец: на картинке нет места под него среди одного цвета (17 §8)');overlay=wellAt.overlay;}
  if(types.includes('latch')){const tries=intro||cls==='Normal'?[1]:cls==='Hard'?[3,2]:[3];
-  for(const n of tries){const ov=LV.carveKeySpots(pic,overlay,n,rnd(seed*7+n),{avoid:LV.channelSpots(channelAt)});if(ov!==false){overlay=ov;latchWant=n;break;}}
+  for(const n of tries){const ov=LV.carveKeySpots(pic,overlay,n,rnd(seed*7+n),{avoid:[...LV.channelSpots(channelAt),...(wellAt?LV.wellSpots(wellAt.at):[])]});if(ov!==false){overlay=ov;latchWant=n;break;}}
   if(latchWant==null)return fail(`засов: нет места для ${tries[tries.length-1]} ключей и не вырезать (17 §8)`);}
- const m=measure(overlaid(pic,overlay)),f=pictureFeatures(pic),base=LV.splitPods(m.volumes,m.N,null);let board=boardOf(pic,overlay);
+ let board=boardOf(pic,overlay);if(wellAt)board=LV.withObjects(board,{wells:LV.wellsOf(board,wellAt.at)});
+ const m=LV.withWork(measure(overlaid(pic,overlay)),board.wells),f=pictureFeatures(pic),base=LV.splitPods(m.volumes,m.W??m.N,null);
  // the board's objects: the channel (its places fixed above) and the shutters, placed once for the job (17 §7, §8): an
  // introduction one at Normal's minimum, the lead its dose (a seeded place in its range), an additional one 1 at the
  // class's lower bound; never over the channel's cells and routes
@@ -206,6 +216,7 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   const pos=recipe==='none'||intro||breather?null:trapMode||lossTry?1:LV.DOSE_CYCLE[k%LV.DOSE_CYCLE.length],rc=recipe;
   // accents (17 §6), as levels.mjs build: this attempt paints 1–2 accent materials (the level's recolouring); never on a breather
   let av=breather?null:LV.accentVariant(pic,overlay,m,null,cls,intro,k,accentMode,cseed,no,maxColours);
+  if(av&&board.wells)av={...av,board:LV.withObjects(av.board,{wells:board.wells})};
   // (an accent never under a shutter: it must be seen to read as the reason its pod waits; the board keeps the job's objects)
   // (over a shutter's counted material its counter is fitted again to that material's work, 17 §8: levels.mjs refitShutters)
   let shut=board.shutters,buds=board.buds;

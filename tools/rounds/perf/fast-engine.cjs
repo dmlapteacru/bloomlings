@@ -11,10 +11,11 @@ const REF=path.join(__dirname,'..','engine');
 // for the event large scenes, a limit of validate only; L1–L40 and the fixture's cases, 0 differences; 2026-12-13: Twig's
 // repair of the fifth place; L1–L60 and the fixture's cases, 0 differences, and the repair cases of test/repair.test.mjs;
 // 2026-12-24: Bloom's closed bud; L1–L60 (40 random games each), the fixture's cases and the bud toys of toys.mjs and
-// test/bud.test.mjs, 0 differences)
+// test/bud.test.mjs, 0 differences; 2026-12-27: Drop's well; L1–L60 (40 random games each), the fixture's cases, the well
+// toys of toys.mjs and test/well.test.mjs, 0 differences)
 const VERIFIED={
- 'rules.cjs':'6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263',
- 'timeline.cjs':'0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c',
+ 'rules.cjs':'e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198',
+ 'timeline.cjs':'888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62',
  'idle-rules.cjs':'f72b5310ac4be2e475a2e225f2557ca1d242442a302719852d8fbeb12883eeca'};
 const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(REF,f))).digest('hex');
 // the reference files whose fingerprints differ from VERIFIED (empty: the twin may be used)

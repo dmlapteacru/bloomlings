@@ -9,11 +9,15 @@ export const rng=seed=>{let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;
 const columnOf=(s,p)=>s.level.tray.findIndex((stack,c)=>stack[s.heads[c]]===p);
 const taps=m=>m.filter(a=>a.type==='tap');
 // how many cells of a capsule's colour the ants can reach now, not yet claimed (targets: never a hidden cell not yet
-// revealed, the round engine reveals a hidden cell when it becomes a target, 17 §8)
-function reachable(E,t,p){const s=t.state,col=s.meta.colours[p];let n=0;for(const c of E.R.reach(s).targets)if(s.board[c]===col&&t.reserved[c]<0)n++;return n;}
+// revealed, the round engine reveals a hidden cell when it becomes a target, 17 §8; a target past the board's cells is
+// Drop's well, 2026-12-27: its deliveries nobody walks to yet)
+function reachable(E,t,p){const s=t.state,col=s.meta.colours[p];let n=0;for(const c of E.R.reach(s).targets){const k=c-s.board.length;if(k>=0){if(s.meta.wells[k].material===col)n+=s.well[k]-t.wellOut[k];}else if(s.board[c]===col&&t.reserved[c]<0)n++;}return n;}
 const groupLeft=(s,a)=>s.meta.groups[a.pod].reduce((n,p)=>n+s.remaining[p],0);
 // mean row (0 = top) of a colour's cells on the board; a hidden cell not revealed yet (round engine, 17 §8) is unknown
-function rowOf(s,p){const col=s.meta.colours[p],w=s.level.w,h=s.level.h,v=s.veiled;let sum=0,n=0;for(let i=0;i<s.board.length;i++)if(s.board[i]===col&&!(v&&v[i])){sum+=h-1-Math.floor(i/w);n++;}return n?sum/n:h;}
+function rowOf(s,p){const col=s.meta.colours[p],w=s.level.w,h=s.level.h,v=s.veiled;let sum=0,n=0;for(let i=0;i<s.board.length;i++)if(s.board[i]===col&&!(v&&v[i])){sum+=h-1-Math.floor(i/w);n++;}
+ // a well's deliveries to come stand at its middle (17 §10)
+ if(s.well)s.meta.wells.forEach((o,k)=>{if(o.material===col&&s.well[k]>0){sum+=s.well[k]*(h-1-o.cells.reduce((a,i)=>a+Math.floor(i/w),0)/o.cells.length);n+=s.well[k];}});
+ return n?sum/n:h;}
 // a hero's choice first: a bridge, or the exit of a ready water channel (17 §8, the owner, 2026-11-05; the first offered)
 const bridgeFirst=m=>m.find(a=>a.type==='bridge')||m.find(a=>a.type==='channel');
 export const STRATEGIES={

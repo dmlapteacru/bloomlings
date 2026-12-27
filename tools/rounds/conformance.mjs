@@ -24,6 +24,8 @@
 //   shutterOpen lines and before its cellReveal lines;
 // - closed bud (17 §8, 2026-12-24): a budOpen line the time of the clear that reached its count, right after that clear's
 //   shutterOpen lines and before its repair and cellReveal lines; several buds in increasing order;
+// - well (17 §8, 2026-12-27): a delivery is a clear line whose cell is the well's nearest cell, then a wellFill line with the
+//   number left and, with its last delivery, a wellOpen line, both at the clear's time and before every other line of it;
 // - depart `route=` is the route's cell count (entry … target, both included), the pilot's routeLength;
 // - a step line's time is the step's own time; complete carries the release time;
 // - `steps` in the signature are `atUs:type:idOrPod`, check steps included, in the timeline's step order;
@@ -53,7 +55,9 @@ export function engineLevel(def){return {id:def.number,w:def.board.w,h:def.board
  ...(def.board.channel?{channel:{spring:def.board.channel.spring,exits:def.board.channel.exits.map(e=>({cell:e.cell,route:e.route.slice(),rideUs:e.rideUs}))}}:{}),
  ...(def.board.shutters?{shutters:def.board.shutters.map(s=>({cells:s.cells.slice(),material:s.code,count:s.count}))}:{}),
  // Bloom's closed buds (17 §8, 2026-12-24): board.buds of round-level.v1
- ...(def.board.buds?{buds:def.board.buds.map(b=>({cells:b.cells.slice(),count:b.count}))}:{})};}
+ ...(def.board.buds?{buds:def.board.buds.map(b=>({cells:b.cells.slice(),count:b.count}))}:{}),
+ // Drop's wells (17 §8, 2026-12-27): board.wells of round-level.v1
+ ...(def.board.wells?{wells:def.board.wells.map(o=>({cells:o.cells.slice(),material:o.code,count:o.count}))}:{})};}
 // a command of a fixture or a route ({type:'tap',pod} | {type:'bridge',choice} | {type:'channel',exit}) as the engine's action
 export const actionOf=a=>a.type==='bridge'?{type:'bridge',choice:a.choice}:a.type==='channel'?{type:'channel',exit:a.exit}:{type:'tap',pod:a.pod};
 
@@ -77,6 +81,9 @@ export function lineOf(e,nowUs){
   case 'shutterOpen':return `${e.at!=null?us(e.at):nowUs} shutterOpen shutter=${e.shutter}`;
   // Bloom's closed bud (17 §8, 2026-12-24): a bud opened at the time of the clear that reached its count
   case 'budOpen':return `${e.at!=null?us(e.at):nowUs} budOpen bud=${e.bud}`;
+  // Drop's well (17 §8, 2026-12-27): a delivery and the number left; the well full, at the time of its last delivery
+  case 'wellFill':return `${e.at!=null?us(e.at):nowUs} wellFill well=${e.well} left=${e.left}`;
+  case 'wellOpen':return `${e.at!=null?us(e.at):nowUs} wellOpen well=${e.well}`;
   // Twig's repair of the fifth place (17 §8, 2026-12-13): the fifth place added at the time of the clear that reached its count
   case 'repair':return `${e.at!=null?us(e.at):nowUs} repair slot=${e.slot}`;
   case 'depart':{const [id,pod,cell,,start,arrive,clear,done,routeLength]=e.plan;return `${us(start)} depart id=${id} pod=${pod} cell=${cell} arrive=${us(arrive)} clear=${us(clear)} done=${us(done)} route=${routeLength}`;}

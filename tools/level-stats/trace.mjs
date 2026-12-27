@@ -15,7 +15,7 @@ export function run(E,level,{commands=null,player=null,capacity=null,limitMs=3.6
  level.pods.forEach((p,i)=>pod[i].count=p.count);
  let lastSample=null,idle=0;const clock=()=>t.now+idle;
  const colourOf=p=>t.state.meta.colours[p];
- const classify=()=>{const s=t.state,targets=R.reach(s).targets,free=new Set();for(const c of targets)if(t.reserved[c]<0)free.add(s.board[c]);
+ const classify=()=>{const s=t.state,targets=R.reach(s).targets,free=new Set();for(const c of targets){const k=c-s.board.length;if(k>=0){if(t.wellOut[k]<s.well[k])free.add(s.meta.wells[k].material);}else if(t.reserved[c]<0)free.add(s.board[c]);}
   const flying=new Int16Array(n);for(const j of t.jobs.values())flying[j.pod]++;
   let working=0,stalled=0,waiting=0;const stalledPods=[];
   for(const p of s.slots){if(p<0)continue;

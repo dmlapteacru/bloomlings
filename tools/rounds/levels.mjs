@@ -38,7 +38,7 @@ import {franchiseBlocked,packOf,waveRange,siteChoice,ROUNDS,PICTURES,LEVELS,BANK
 import {fitness} from './fitness.mjs';import {deltaE,labOf} from './colour-distance.mjs';
 import {tuneJob,ZONES} from './tune.mjs';
 import {GEN,breatherRecipeOk,BREATHER_ZONE,repeatClash,wideClash,medianPenalty,greedyQuota,MEDIAN} from './wave.mjs';
-import {channelExits,channelCheck,winningExit,shutterCheck,budCheck,repairCheck,latchCheck,LATCH_DEPTH,LATCH_BEHIND,cellsHiddenAtStart,cellFairness,randomTest,quickShare,solve,fairness,strategies,rhythm,bridgeChoicesWin,bridgeChoices,greedy,greedyBeaten,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,bridgeLoss,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
+import {channelExits,channelCheck,winningExit,shutterCheck,budCheck,wellCheck,repairCheck,latchCheck,LATCH_DEPTH,LATCH_BEHIND,cellsHiddenAtStart,cellFairness,randomTest,quickShare,solve,fairness,strategies,rhythm,bridgeChoicesWin,bridgeChoices,greedy,greedyBeaten,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,bridgeLoss,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
 // layer B of 17 §13: the bounds of the metrics of interest (content/rounds/quality.json)
 const QUALITY=readJSON(path.join(ROUNDS,'quality.json'),{pressure:{min:{},games:30,mode:'soft'}});import {engine,rulesSync} from './engine.mjs';import {createRequire as _cr} from 'node:module';
 // the engine synchronously (the latch timing runs inside candidate, which is synchronous)
@@ -68,10 +68,11 @@ export function checkPods(pods,volumes){const errs=[];const sum={};for(const p o
 
 // ---- access depth of each cell: how many coloured cells stand between it and the entry (0-1 search) ----
 // a bridge site counts as a path here (one bridge is built before the far bank opens); `only` keeps one bridge, so the
-// queue is ordered for that bridge and the other one opens the far bank in a less handy order (a real choice)
-function depths(board,only=null){const {w,h,rowsBottomFirst:rows,entries}=board,sites=new Set((board.hero?board.hero.choices:[]).filter((c,i)=>only===null||i===only).map(c=>c.cell)),g=[...rows.join('')].map((ch,i)=>sites.has(i)?'.':ch).join(''),d=new Float64Array(w*h).fill(Infinity),dq=[];
+// queue is ordered for that bridge and the other one opens the far bank in a less handy order (a real choice); a well
+// (board.wells, 17 §8 «Drop Колодец», 2026-12-27) is a wall here: it opens only with its last delivery
+function depths(board,only=null){const {w,h,rowsBottomFirst:rows,entries}=board,sites=new Set((board.hero?board.hero.choices:[]).filter((c,i)=>only===null||i===only).map(c=>c.cell)),g=[...rows.join('')].map((ch,i)=>sites.has(i)?'.':ch).join(''),d=new Float64Array(w*h).fill(Infinity),dq=[],well=new Set(wellCells(board));
  for(const e of entries){d[e]=0;dq.push(e);}
- while(dq.length){const c=dq.shift(),x=c%w,y=Math.floor(c/w);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const u=x+dx,v=y+dy;if(u<0||v<0||u>=w||v>=h)continue;const n=v*w+u,ch=g[n];if(ch==='#')continue;
+ while(dq.length){const c=dq.shift(),x=c%w,y=Math.floor(c/w);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const u=x+dx,v=y+dy;if(u<0||v<0||u>=w||v>=h)continue;const n=v*w+u,ch=g[n];if(ch==='#'||well.has(n))continue;
   const cost=CODES.includes(g[c])?1:0,nd=d[c]+cost;if(nd<d[n]){d[n]=nd;cost?dq.push(n):dq.unshift(n);}}}
  return {d,g};}
 
@@ -93,11 +94,15 @@ const LATCH_T={lead:[[1,1],[2,3],[3,3]],add:[[1,1],[2,3],[3,3]]};
 export const SHUTTER_T={lead:[[1,1],[1,2],[2,3]],add:[[1,1],[1,1],[1,1]]};
 // Bloom's closed bud (17 §7 table, §8 «Bloom Закрытый бутон», §9, the owner, 2026-12-24): objects as the shutters, lead
 // Normal 1, Hard 1–2, Super Hard 2–3, an additional one 1, an introduction 1; a small queue 1. Area and counters: BUD below.
+// Drop's well (17 §7 table, §8 «Drop Колодец», §9, the owner, 2026-12-27): Normal 1, Hard and Super Hard 1–2, an additional
+// one 1, an introduction 1; a small queue 1. Its deliveries and place: WELL below.
+export const WELL_T={lead:[[1,1],[1,2],[1,2]],add:[[1,1],[1,1],[1,1]]};
 export const BUD_T={lead:[[1,1],[1,2],[2,3]],add:[[1,1],[1,1],[1,1]]};
 function doseRange(m,cls,role,P,N=0){const i=CLASSES.indexOf(cls);
  if(m==='latch')return P<16?[1,1]:LATCH_T[role][i].slice();
  if(m==='shutters')return P<16?[1,1]:SHUTTER_T[role][i].slice();
  if(m==='bud')return P<16?[1,1]:BUD_T[role][i].slice();
+ if(m==='well')return P<16?[1,1]:WELL_T[role][i].slice();
  if(m==='canal'||m==='repair')return [1,1];
  if(m==='cells'){const [a,b]=DOSE_T.cells[P<16?'lead':role][i];return [Math.ceil(a*N),Math.floor(b*N)];}
  if(P<16)return m==='hidden'?[[1,2],[2,3],[3,4]][i]:m==='links'?[[2,2],[4,4],[4,6]][i]:[1,1];
@@ -112,7 +117,7 @@ function podRoles(types){const pod=types.filter(m=>m!=='bridge'),bridge=pod.leng
 // of two sites
 export function doseShares(recipe,cls){const types=recipe==='none'?[]:recipe.split('+'),i=CLASSES.indexOf(cls),pr=podRoles(types);
  return types.map(m=>{if(m==='canal'||m==='repair')return {m,role:pr.role(m),count:[1,1]};
-  if(m==='shutters'||m==='bud'){const role=pr.role(m);let [a,b]=(m==='bud'?BUD_T:SHUTTER_T)[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
+  if(m==='shutters'||m==='bud'||m==='well'){const role=pr.role(m);let [a,b]=(m==='bud'?BUD_T:m==='well'?WELL_T:SHUTTER_T)[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
   if(m==='latch'){const role=pr.role(m);let [a,b]=LATCH_T[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
   if(!DOSE_T[m])return {m,role:'lead',choice:1};const role=pr.role(m);let [a,b]=DOSE_T[m][role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=(a+b)/2;return {m,role,range:[a,b]};});}
 export {doses};
@@ -140,6 +145,9 @@ function doses(recipe,cls,P,intro,N=0,{breather=false}={}){const types=recipe===
  return out;}
 // the colour cells of a level's board (N)
 export const cellsOf=level=>{let n=0;for(const ch of level.rowsBottomFirst.join(''))if(CODES.includes(ch))n++;return n;};
+// the work of a level's board (17 §3: W = N + E + D): its colour cells and the deliveries of its wells, of one material or
+// of all; the counters of shutters, buds and the repair are shares of it
+export const workOf=(level,material=null)=>{let n=0;for(const ch of level.rowsBottomFirst.join(''))if(material===null?CODES.includes(ch):ch===material)n++;for(const o of level.wells||[])if(material===null||o.material===material)n+=o.count;return n;};
 export function dosesOk(level,cls,{breather=false}={}){const P=level.pods.length,hidden=level.pods.filter(p=>p.mystery).length,linked=level.pods.filter(p=>p.group).length,types=(level.recipe||'none')==='none'?[]:level.recipe.split('+');
  const d=doses(level.recipe||'none',cls,P,false,cellsOf(level),{breather});if(d.error)return d.error;
  if(types.includes('cells')!==!!(level.hiddenCells&&level.hiddenCells.length))return 'рецепт и скрытые клетки не совпадают';
@@ -163,6 +171,11 @@ export function dosesOk(level,cls,{breather=false}={}){const P=level.pods.length
   if(bs.length){if(bs.length<d.bud[0]||bs.length>Math.max(d.bud[1],d.bud[0]))return `бутонов ${bs.length} вне ${d.bud.join('–')} для ${cls}`;
    const role=podRoles(types).role('bud'),o={special:budSpecial(types),half:budHalf(types)},bad=[...budCountErrors(level,cls,role,o),...budAreaErrors(level,cls,role,o)];if(bad.length)return bad[0];}
   const ca=closedAreaError(level,cls,{special:budSpecial(types)});if(ca)return ca;}
+ // Drop's well (17 §7, §8, 2026-12-27): the recipe and the level's wells agree, their number in the dose, their deliveries
+ // in the class range of N for the role
+ {const ws=level.wells||[];if(types.includes('well')!==(ws.length>0))return 'рецепт и колодцы не совпадают';
+  if(ws.length){if(ws.length<d.well[0]||ws.length>Math.max(d.well[1],d.well[0]))return `колодцев ${ws.length} вне ${d.well.join('–')} для ${cls}`;
+   const pw=podRoles(types),bad=wellErrors(level,cls,pw.role('well'),{half:wellHalf(types)});if(bad.length)return bad[0];}}
  // Twig's repair (17 §8): the recipe and the level's repair agree, its count by class and role
  if(types.includes('repair')!==!!level.repair)return 'рецепт и ремонт не совпадают';
  if(level.repair){const bad=repairCountErrors(level,cls,podRoles(types).role('repair'));if(bad.length)return bad[0];}
@@ -175,19 +188,21 @@ export function dosesOk(level,cls,{breather=false}={}){const P=level.pods.length
 export function candidate(pic,board,base,cols,recipe,cls,seed,intro,pos=null,opts={}){const r=rnd(seed),intended=recipe.includes('bridge')&&board.hero?(k=>Number.isInteger(opts.intended)?opts.intended:k)(Math.floor(r()*board.hero.choices.length)):null,pods=base.map(p=>({...p}));
  const exitOf=board.channel?(Number.isInteger(opts.exit)?opts.exit:Math.floor(r()*board.channel.exits.length)):null,{d,g}=exitOf!==null?channelDepths(board,exitOf,intended):depths(board,intended);
  const byColour={};for(let i=0;i<g.length;i++)if(CODES.includes(g[i]))(byColour[g[i]]=byColour[g[i]]||[]).push(d[i]);
+ // a well's deliveries are work at its edge (17 §8 «Drop Колодец»)
+ for(const [m,x,k] of wellWork(board,d))for(let q=0;q<k;q++)(byColour[m]=byColour[m]||[]).push(x);
  const maxD=Math.max(1,...Object.values(byColour).flat());
  for(const [c,ds] of Object.entries(byColour)){ds.sort((a,b)=>a-b);const ps=pods.filter(p=>p.color===c);let k=0;for(const p of ps){const slice=ds.slice(k,k+p.count);k+=p.count;p.key=slice.reduce((a,b)=>a+b,0)/slice.length/maxD;}}
  // a bridge that alone is the solution (§8, from the second introduction): pods whose cells are near the intended bridge
  // but far from the other one come earlier, so with the other bridge their pods wait in places without work and jam
  // (every non-introduction bridge level needs one deciding bridge, so it always leans; an introduction in 60 % of candidates)
  let lean=0;if(intended!==null&&board.hero.choices.length>1&&(r()<.6||!intro)){lean=.5+2.5*r();const o=depths(board,1-intended).d,byO={};
-  for(let i=0;i<g.length;i++)if(CODES.includes(g[i]))(byO[g[i]]=byO[g[i]]||[]).push(o[i]);
+  for(let i=0;i<g.length;i++)if(CODES.includes(g[i]))(byO[g[i]]=byO[g[i]]||[]).push(o[i]);for(const [m,x,k] of wellWork(board,o))for(let q=0;q<k;q++)(byO[m]=byO[m]||[]).push(x);
   for(const [c,ds] of Object.entries(byO)){ds.sort((a,b)=>a-b);let k=0;for(const p of pods.filter(p=>p.color===c)){const sl=ds.slice(k,k+p.count);k+=p.count;p.keyO=sl.reduce((a,b)=>a+b,0)/sl.length/maxD;}}}
  // a deciding water channel (a hand Super Hard, channelKind single, the owner, 2026-11-05): as the deciding bridge above, the
  // pods whose cells are near the chosen exit's region but far when the other exit is chosen come earlier, so with the other
  // exit they wait in places without work and jam (opts.channelLean; no draw is made without it, other builds unchanged)
  if(exitOf!==null&&opts.channelLean&&board.channel.exits.length>1){lean=.5+2.5*r();const o=channelDepths(board,1-exitOf,intended).d,byO={};
-  for(let i=0;i<g.length;i++)if(CODES.includes(g[i]))(byO[g[i]]=byO[g[i]]||[]).push(o[i]);
+  for(let i=0;i<g.length;i++)if(CODES.includes(g[i]))(byO[g[i]]=byO[g[i]]||[]).push(o[i]);for(const [m,x,k] of wellWork(board,o))for(let q=0;q<k;q++)(byO[m]=byO[m]||[]).push(x);
   for(const [c,ds] of Object.entries(byO)){ds.sort((a,b)=>a-b);let k=0;for(const p of pods.filter(p=>p.color===c)){const sl=ds.slice(k,k+p.count);k+=p.count;p.keyO=sl.reduce((a,b)=>a+b,0)/sl.length/maxD;}}}
  const sigma=opts.sigma??{Normal:.06,Hard:.16,'Super Hard':.26}[cls];
  for(const p of pods){const z=Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r());p.order=p.key-lean*Math.max(0,(p.keyO??p.key)-p.key)+sigma*z;}
@@ -268,10 +283,11 @@ export function candidate(pic,board,base,cols,recipe,cls,seed,intro,pos=null,opt
  // Twig's repair of the fifth place (17 §8, 2026-12-13): its material and count; the level then has no fixed capacity (the
  // engine starts it with four places)
  let repair=null;
- if(types.includes('repair')){repair=pickRepair(g,d,tray,pods,cls,podRoles(types).role('repair'),intro,pos,r);if(!repair)return {error:'ремонт: нет материала от 40 единиц с допустимым требованием'};}
+ if(types.includes('repair')){repair=pickRepair(board,g,d,tray,pods,cls,podRoles(types).role('repair'),intro,pos,r);if(!repair)return {error:'ремонт: нет материала от 40 единиц с допустимым требованием'};}
  if(types.includes('canal')!==!!board.channel)return {error:types.includes('canal')?'канал: на поле нет канала (placeChannel)':'на поле канал, а в рецепте его нет'};
  if(types.includes('shutters')!==!!(board.shutters&&board.shutters.length))return {error:types.includes('shutters')?'створки: на поле нет створок (placeShutters)':'на поле створки, а в рецепте их нет'};
  if(types.includes('bud')!==!!(board.buds&&board.buds.length))return {error:types.includes('bud')?'бутон: на поле нет бутона (placeBuds)':'на поле бутон, а в рецепте его нет'};
+ if(types.includes('well')!==!!(board.wells&&board.wells.length))return {error:types.includes('well')?'колодец: на поле нет колодца (placeWells)':'на поле колодец, а в рецепте его нет'};
  if(types.includes('bridge')&&!board.hero)return {error:'на картинке нет мест моста (b)'};
  // a strip cuts a part off: without a bridge its cells cannot be reached
  if(board.hero&&!types.includes('bridge'))return {error:'на поле полоса с местами моста — нужен рецепт с мостом'};
@@ -285,8 +301,8 @@ export function candidate(pic,board,base,cols,recipe,cls,seed,intro,pos=null,opt
 // every site a wall, so a key never hangs on the bridge choice). Each hole: its cells, its depth (the fewest colour cells
 // to clear on the way, depths()), the key cell (its cell nearest the hole's centre, ties by index). Sorted by depth.
 // A hole holding a cell of `skip` (board indices; default the board's water channel: its spring and exits, 17 §8) is no
-// key hole (a key never stands on the channel's cells).
-export function keyHoles(board,skip=channelCells(board)){const {w,h,rowsBottomFirst:rows,entries}=board,g=rows.join(''),n=w*h,{d}=depths(board,-1),start=new Uint8Array(n),q=[];
+// key hole (a key never stands on the channel's cells), nor is a well's area.
+export function keyHoles(board,skip=objectCells(board)){const {w,h,rowsBottomFirst:rows,entries}=board,g=rows.join(''),n=w*h,{d}=depths(board,-1),start=new Uint8Array(n),q=[];
  for(const e of entries)if(g[e]==='.'){start[e]=1;q.push(e);}
  const nb=i=>{const x=i%w,o=[];if(i>=w)o.push(i-w);if(i+w<n)o.push(i+w);if(x>0)o.push(i-1);if(x<w-1)o.push(i+1);return o;};
  while(q.length){const i=q.pop();for(const j of nb(i))if(!start[j]&&g[j]==='.'){start[j]=1;q.push(j);}}
@@ -307,7 +323,7 @@ export function latchTiming(board,tray,pods,holes){const {idle:R}=engineSync(),l
  const mark=()=>{tray.forEach((_,c)=>{if(top[c][s.heads[c]]===Infinity)top[c][s.heads[c]]=n;});const d=R.reach(s).distance;holes.forEach((h,k)=>{if(hole[k]===Infinity&&d[h.key]>0)hole[k]=n;});};
  mark();
  for(let g=0;g<4*pods.length&&s.status==='Playing';g++){const mv=R.legal(s);if(!mv.length)break;let a=mv.find(x=>x.type==='bridge'||x.type==='channel');
-  if(!a){const t=R.reach(s).targets,work=c=>t.reduce((k,i)=>k+(s.board[i]===c),0);a=mv.slice().sort((x,y)=>work(s.meta.colours[y.pod])-work(s.meta.colours[x.pod]))[0];}
+  if(!a){const t=R.reach(s).targets,work=c=>t.reduce((k,i)=>k+(R.targetColour(s,i)===c),0);a=mv.slice().sort((x,y)=>work(s.meta.colours[y.pod])-work(s.meta.colours[x.pod]))[0];}
   s=R.step(s,a).state;if(a.type==='tap')n++;mark();}
  return {top,hole};}
 // `want` latches with their keys on a candidate's tray: each in its own column (17 §8: one active latch per column), at a
@@ -389,11 +405,14 @@ export function pickHiddenCells(board,want,r,{intro=false,avoid=null}={}){const 
 // A board may carry `channel` ({spring, exits: [{cell, route, rideUs} × 2]}, board indices), `shutters` ([{cells,
 // material, count}]) and `buds` ([{cells, count}]) in the engine's format (rules.cjs); a candidate copies them into its
 // level (objectsOf).
-export const objectsOf=b=>({...(b&&b.channel?{channel:b.channel}:{}),...(b&&b.shutters&&b.shutters.length?{shutters:b.shutters}:{}),...(b&&b.buds&&b.buds.length?{buds:b.buds}:{})});
+export const objectsOf=b=>({...(b&&b.channel?{channel:b.channel}:{}),...(b&&b.shutters&&b.shutters.length?{shutters:b.shutters}:{}),...(b&&b.buds&&b.buds.length?{buds:b.buds}:{}),...(b&&b.wells&&b.wells.length?{wells:b.wells}:{})});
 export const channelCells=b=>b&&b.channel?new Set([b.channel.spring,...b.channel.exits.map(e=>e.cell)]):null;
 export const shutterCells=b=>b&&b.shutters?b.shutters.flatMap(s=>s.cells):[];
 export const budCells=b=>b&&b.buds?b.buds.flatMap(s=>s.cells):[];
-export function withObjects(board,{channel=board.channel,shutters=board.shutters,buds=board.buds}={}){const b={...board};delete b.channel;delete b.shutters;delete b.buds;if(channel)b.channel=channel;if(shutters&&shutters.length)b.shutters=shutters;if(buds&&buds.length)b.buds=buds;return b;}
+export const wellCells=b=>b&&b.wells?b.wells.flatMap(s=>s.cells):[];
+// the empty cells the board's objects stand on (a channel's spring and exits, a well's area): never a key hole
+export const objectCells=b=>{const c=channelCells(b),w=wellCells(b);return c||w.length?new Set([...(c||[]),...w]):null;};
+export function withObjects(board,{channel=board.channel,shutters=board.shutters,buds=board.buds,wells=board.wells}={}){const b={...board};delete b.channel;delete b.shutters;delete b.buds;delete b.wells;if(wells&&wells.length)b.wells=wells;if(channel)b.channel=channel;if(shutters&&shutters.length)b.shutters=shutters;if(buds&&buds.length)b.buds=buds;return b;}
 // The channel's ride: stepMs a step of the route, at least minRideMs (README «Channel»); its places: placeIsland below
 // (ISLAND; the open placement of 2026-11-05, spring in 8–35 % of the depth and two deep exits, retired on 2026-11-07).
 export const CHANNEL={stepMs:60,minRideMs:400};
@@ -575,8 +594,8 @@ export const SHUTTER={area:{lead:[[.03,.08],[.05,.12],[.08,.15]],add:[[.02,.05],
 export function shutterCounts(cls,W){const [lo,hi]=SHUTTER.count[CLASSES.indexOf(cls)],out=[];if(W<SHUTTER.minWork)return out;
  for(let c=Math.max(SHUTTER.minCount,Math.ceil(lo*W/SHUTTER.step-1e-9)*SHUTTER.step);c<=hi*W+1e-9;c+=SHUTTER.step)out.push(c);return out;}
 // the dose errors of a level's shutters for a class (dosesOk): each counter one of shutterCounts of its material's work
-export function shutterCountErrors(level,cls){const g=level.rowsBottomFirst.join(''),errs=[];
- for(const [i,s] of (level.shutters||[]).entries()){const W=[...g].filter(c=>c===s.material).length,ok=shutterCounts(cls,W);
+export function shutterCountErrors(level,cls){const errs=[];
+ for(const [i,s] of (level.shutters||[]).entries()){const W=workOf(level,s.material),ok=shutterCounts(cls,W);
   if(W<SHUTTER.minWork)errs.push(`створки ${i+1}: работы материала ${s.material} ${W} < ${SHUTTER.minWork} (§8)`);
   else if(!ok.includes(s.count))errs.push(`створки ${i+1}: счётчик ${s.count} из ${W} ${s.material} вне ${ok.length?ok[0]+'–'+ok.at(-1):'—'} для ${cls} (§8: доля по классу, кратно 5, минимум 10)`);}
  return errs;}
@@ -590,7 +609,7 @@ export function repairCounts(cls,W){const [lo,hi]=REPAIR.count[CLASSES.indexOf(c
  for(let c=Math.max(REPAIR.minCount,Math.ceil(lo*W/REPAIR.step-1e-9)*REPAIR.step);c<=hi*W+1e-9;c+=REPAIR.step)out.push(c);return out;}
 // the dose errors of a level's repair for a class and role (dosesOk, audit.mjs): its count one of repairCounts of its
 // material's work, an additional one (or an introduction, called with role 'add') the lowest
-export function repairCountErrors(level,cls,role='lead'){const r=level.repair;if(!r)return [];const W=[...level.rowsBottomFirst.join('')].filter(c=>c===r.material).length,ok=repairCounts(cls,W);
+export function repairCountErrors(level,cls,role='lead'){const r=level.repair;if(!r)return [];const W=workOf(level,r.material),ok=repairCounts(cls,W);
  if(W<REPAIR.minWork)return [`ремонт: работы материала ${r.material} ${W} < ${REPAIR.minWork} (§8)`];
  if(!ok.includes(r.count))return [`ремонт: требование ${r.count} из ${W} ${r.material} вне ${ok.length?ok[0]+'–'+ok.at(-1):'—'} для ${cls} (§8: доля по классу, кратно 5, минимум 5)`];
  if(role==='add'&&r.count!==ok[0])return [`ремонт: в дополнительной роли требование ${r.count}, нужно наименьшее ${ok[0]} (§8)`];
@@ -600,7 +619,8 @@ export function repairCountErrors(level,cls,role='lead'){const r=level.repair;if
 // (`tray`, read row by row) its pods have brought `count` units, so the fifth place comes in the first part of the level
 // whatever the class's blend did to the queue (a little noise between close materials); the count at the dose place `pos`
 // of its range (an additional one and an introduction the lowest)
-function pickRepair(g,d,tray,pods,cls,role,intro,pos,r){const by={};for(let i=0;i<g.length;i++)if(CODES.includes(g[i]))(by[g[i]]=by[g[i]]||[]).push(d[i]);
+function pickRepair(board,g,d,tray,pods,cls,role,intro,pos,r){const by={};for(let i=0;i<g.length;i++)if(CODES.includes(g[i]))(by[g[i]]=by[g[i]]||[]).push(d[i]);
+ for(const [m,x,k] of wellWork(board,d))for(let q=0;q<k;q++)(by[m]=by[m]||[]).push(x);
  const maxD=Math.max(1,...Object.values(by).flat().filter(x=>x<Infinity)),rows=Math.max(...tray.map(t=>t.length)),queue=[];
  for(let k=0;k<rows;k++)for(const st of tray)if(k<st.length)queue.push(st[k]);
  const opts=[];
@@ -611,7 +631,7 @@ function pickRepair(g,d,tray,pods,cls,role,intro,pos,r){const by={};for(let i=0;
   opts.push({material:c,count,score:Math.max(first.reduce((a,b)=>a+b,0)/count/maxD,at/queue.length)+.1*r()});}
  if(!opts.length)return null;opts.sort((a,b)=>a.score-b.score);return {material:opts[0].material,count:opts[0].count};}
 // the access depth of every cell with `walls` (board indices) closed, as depths()
-function depthsWith(board,walls){const {w,h,rowsBottomFirst:rows,entries}=board,g=rows.join(''),wall=new Uint8Array(w*h),d=new Float64Array(w*h).fill(Infinity),dq=[];for(const i of walls)wall[i]=1;
+function depthsWith(board,walls){const {w,h,rowsBottomFirst:rows,entries}=board,g=rows.join(''),wall=new Uint8Array(w*h),d=new Float64Array(w*h).fill(Infinity),dq=[];for(const i of [...walls,...wellCells(board)])wall[i]=1;
  for(const e of entries){d[e]=0;dq.push(e);}
  while(dq.length){const c=dq.shift(),x=c%w,y=Math.floor(c/w);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const u=x+dx,v=y+dy;if(u<0||v<0||u>=w||v>=h)continue;const n=v*w+u;if(g[n]==='#'||g[n]==='b'||wall[n])continue;
   const cost=CODES.includes(g[c])?1:0,nd=d[c]+cost;if(nd<d[n]){d[n]=nd;cost?dq.push(n):dq.unshift(n);}}}
@@ -626,6 +646,8 @@ function depthsWith(board,walls){const {w,h,rowsBottomFirst:rows,entries}=board,
 // Returns [{cells (sorted), material, count, rect: [x, y, w, h] (board, bottom first)}] or null.
 export function placeShutters(board,{n=1,cls='Normal',role='lead',intro=false,pos=null,r=Math.random,avoid=null}={}){const {w,h}=board,g=board.rowsBottomFirst.join(''),{d}=depths(board,-1),ci=CLASSES.indexOf(intro?'Normal':cls),bad=new Set(avoid||[]);
  const isCol=i=>CODES.includes(g[i]),N=[...g].filter(c=>CODES.includes(c)).length,vol={};for(const c of g)if(CODES.includes(c))vol[c]=(vol[c]||0)+1;
+ // (a well's deliveries are its material's work too, and it keeps its gap)
+ for(const o of board.wells||[])vol[o.material]=(vol[o.material]||0)+o.count;const wellRects=(board.wells||[]).map(o=>rectOf(o.cells,w));
  let maxD=0;for(let i=0;i<g.length;i++)if(isCol(i)&&d[i]<Infinity)maxD=Math.max(maxD,d[i]);if(maxD<4)return null;
  const [aLo,aHi]=SHUTTER.area[intro?'lead':role][ci],share=intro?aLo:aLo+(aHi-aLo)*(pos??r()),area=Math.max(9,share*N/n);
  const shapes=[];for(let a=SHUTTER.side[0];a<=SHUTTER.side[1];a++)for(let b=SHUTTER.side[0];b<=SHUTTER.side[1];b++)if(Math.max(a,b)<=2*Math.min(a,b))shapes.push([a,b,Math.abs(a*b-area)/area]);
@@ -633,7 +655,7 @@ export function placeShutters(board,{n=1,cls='Normal',role='lead',intro=false,po
  const placed=[],under=new Set(),near2=(rc,o)=>rc[0]<o[0]+o[2]+SHUTTER.gap&&o[0]<rc[0]+rc[2]+SHUTTER.gap&&rc[1]<o[1]+o[3]+SHUTTER.gap&&o[1]<rc[1]+rc[3]+SHUTTER.gap;
  const [dLo,dHi]=SHUTTER.depth,aim=.45*maxD;
  for(let k=0;k<n;k++){const opts=[];
-  for(const [sw,sh] of near)for(let y=2;y+sh<=h-2;y++)for(let x=2;x+sw<=w-2;x++){const rc=[x,y,sw,sh];if(placed.some(o=>near2(rc,o.rect)))continue;let ok=true,sum=0;
+  for(const [sw,sh] of near)for(let y=2;y+sh<=h-2;y++)for(let x=2;x+sw<=w-2;x++){const rc=[x,y,sw,sh];if(placed.some(o=>near2(rc,o.rect))||wellRects.some(o=>near2(rc,o)))continue;let ok=true,sum=0;
    for(let yy=y;yy<y+sh&&ok;yy++)for(let xx=x;xx<x+sw;xx++){const i=yy*w+xx;if(!isCol(i)||bad.has(i)||under.has(i)||board.entries.includes(i)||!(d[i]>=1&&d[i]<Infinity)){ok=false;break;}sum+=d[i];}
    if(!ok)continue;const md=sum/(sw*sh);if(md<dLo*maxD||md>dHi*maxD)continue;opts.push({rc,sc:Math.abs(md-aim)/maxD+.15*r()});}
   opts.sort((u,v)=>u.sc-v.sc);let pick=null;
@@ -652,7 +674,7 @@ export function placeShutters(board,{n=1,cls='Normal',role='lead',intro=false,po
 // of the work outside every shutter and every cell of `also`: the level's buds, which placeBuds kept out of that work too);
 // null when one has none.
 export function refitShutters(board,shutters,cls,{also=[]}={}){const g=board.rowsBottomFirst.join(''),under=new Set([...shutters.flatMap(s=>s.cells),...also]);
- const out=[];for(const s of shutters){const W=[...g].filter(c=>c===s.material).length,outside=W-[...under].filter(i=>g[i]===s.material).length;
+ const out=[];for(const s of shutters){const W=workOf(board,s.material),outside=W-[...under].filter(i=>g[i]===s.material).length;
   const c=shutterCounts(cls,W).filter(c=>c<=SHUTTER.outMax*outside).sort((a,b)=>Math.abs(a-s.count)-Math.abs(b-s.count))[0];if(c==null)return null;out.push({...s,count:c});}
  return out;}
 // the shutters in the engine's format (a level's `shutters`)
@@ -691,7 +713,7 @@ export function budCounts(cls,W,{special=false,half=false}={}){const [lo,hi]=bud
 // the dose errors of a level's buds for a class and role (dosesOk, audit.mjs): each counter one of budCounts of all the
 // work (the lead with three types its lower half, `half`), an additional one (or an introduction, called with role 'add')
 // the lowest
-export function budCountErrors(level,cls,role='lead',{special=false,half=false}={}){const W=cellsOf(level),ok=budCounts(cls,W,{special,half:half&&role==='lead'}),errs=[];
+export function budCountErrors(level,cls,role='lead',{special=false,half=false}={}){const W=workOf(level),ok=budCounts(cls,W,{special,half:half&&role==='lead'}),errs=[];
  for(const [i,b] of (level.buds||[]).entries()){
   if(!ok.includes(b.count))errs.push(`бутон ${i+1}: счётчик ${b.count} из всей работы ${W} вне ${ok.length?ok[0]+'–'+ok.at(-1):'—'} для ${cls} (§8: доля по классу, кратно 5, минимум 10)`);
   else if(role==='add'&&b.count!==ok[0])errs.push(`бутон ${i+1}: в дополнительной роли счётчик ${b.count}, нужен наименьший ${ok[0]} (§8)`);}
@@ -728,7 +750,7 @@ const rectOf=(cells,w)=>{const xs=cells.map(c=>c%w),ys=cells.map(c=>Math.floor(c
 export function placeBuds(board,{n=1,cls='Normal',role='lead',intro=false,pos=null,r=Math.random,avoid=null,special=false,half=false}={}){const {w,h}=board,g=board.rowsBottomFirst.join(''),{d}=depths(board,-1),ci=CLASSES.indexOf(intro?'Normal':cls),bad=new Set([...(avoid||[]),...(board.hiddenCells||[])]);
  const isCol=i=>CODES.includes(g[i]),N=[...g].filter(c=>CODES.includes(c)).length,vol={};for(const c of g)if(CODES.includes(c))vol[c]=(vol[c]||0)+1;
  let maxD=0;for(let i=0;i<g.length;i++)if(isCol(i)&&d[i]<Infinity)maxD=Math.max(maxD,d[i]);if(maxD<4)return null;
- const shut=board.shutters||[],shutN=shut.reduce((k,s)=>k+s.cells.length,0),others=[...shut,...(board.buds||[])].map(o=>({rect:rectOf(o.cells,w)}));
+ const shut=board.shutters||[],shutN=shut.reduce((k,s)=>k+s.cells.length,0),others=[...shut,...(board.buds||[]),...(board.wells||[])].map(o=>({rect:rectOf(o.cells,w)}));
  const [aLo,aHi]=budDose(cls,{role,intro,half,special,shutters:shut.length>0}).area,cap=shut.length?(special?BUD.specialCap:CLOSED_MAX[ci])*N-shutN:Infinity;
  let share=intro?aLo:aLo+(aHi-aLo)*(pos??r());const area=Math.min(Math.max(9,share*N/n),cap/n);if(area<9)return null;
  // the shapes nearest the area, inside the dose's range and the combined cap where one fits
@@ -738,7 +760,7 @@ export function placeBuds(board,{n=1,cls='Normal',role='lead',intro=false,pos=nu
  shapes.sort((u,v)=>u[2]-v[2]);const near=shapes.filter(s=>s[2]<=shapes[0][2]+.15).slice(0,4);
  const placed=[],under=new Set(shut.flatMap(s=>s.cells)),near2=(rc,o)=>rc[0]<o[0]+o[2]+BUD.gap&&o[0]<rc[0]+rc[2]+BUD.gap&&rc[1]<o[1]+o[3]+BUD.gap&&o[1]<rc[1]+rc[3]+BUD.gap;
  for(const b of board.buds||[])for(const i of b.cells)under.add(i);
- const [dLo,dHi]=BUD.depth,aim=.45*maxD,counts=budCounts(intro?'Normal':cls,N,{special,half:half&&role==='lead'&&!intro});if(!counts.length)return null;
+ const [dLo,dHi]=BUD.depth,aim=.45*maxD,counts=budCounts(intro?'Normal':cls,workOf(board),{special,half:half&&role==='lead'&&!intro});if(!counts.length)return null;
  for(let k=0;k<n;k++){const opts=[];
   for(const [sw,sh] of near)for(let y=2;y+sh<=h-2;y++)for(let x=2;x+sw<=w-2;x++){const rc=[x,y,sw,sh];if(others.some(o=>near2(rc,o.rect))||placed.some(o=>near2(rc,o.rect)))continue;let ok=true,sum=0;
    for(let yy=y;yy<y+sh&&ok;yy++)for(let xx=x;xx<x+sw;xx++){const i=yy*w+xx;if(!isCol(i)||bad.has(i)||under.has(i)||board.entries.includes(i)||!(d[i]>=1&&d[i]<Infinity)){ok=false;break;}sum+=d[i];}
@@ -752,7 +774,7 @@ export function placeBuds(board,{n=1,cls='Normal',role='lead',intro=false,pos=nu
    // the shutters' counters keep enough of their material outside every object
    if(shut.some(s=>s.count>SHUTTER.outMax*(vol[s.material]-all.filter(i=>g[i]===s.material).length)))continue;
    // the counter: of all the work, at most outMax of the work outside every bud and shutter
-   const out=N-all.filter(isCol).length,t=intro||role==='add'?0:k===0?(pos??r()):r(),want=counts[Math.round(t*(counts.length-1))];
+   const out=workOf(board)-all.filter(isCol).length,t=intro||role==='add'?0:k===0?(pos??r()):r(),want=counts[Math.round(t*(counts.length-1))];
    const c=[...counts].sort((u,v)=>Math.abs(u-want)-Math.abs(v-want)).find(c=>c<=BUD.outMax*out);if(c==null)continue;
    pick={cells:cells.sort((u,v)=>u-v),count:c,rect:o.rc,held:budHeld(g,cells)};break;}
   if(!pick)return null;placed.push(pick);for(const i of pick.cells)under.add(i);}
@@ -762,13 +784,96 @@ export function placeBuds(board,{n=1,cls='Normal',role='lead',intro=false,pos=nu
 // the work outside every bud and shutter); null when one has none. (A recolouring keeps every colour cell, so the counters
 // normally stay as they are.) With `pos` the first bud's counter goes to that dose place of its range instead (17 §7: the
 // lead's counter follows the attempt's place, tune.mjs; `half` the lead's lower half with three types).
-export function refitBuds(board,buds,cls,{special=false,half=false,pos=null}={}){const g=board.rowsBottomFirst.join(''),N=[...g].filter(c=>CODES.includes(c)).length,under=new Set([...buds.flatMap(b=>b.cells),...shutterCells(board)]);
+export function refitBuds(board,buds,cls,{special=false,half=false,pos=null}={}){const g=board.rowsBottomFirst.join(''),N=workOf(board),under=new Set([...buds.flatMap(b=>b.cells),...shutterCells(board)]);
  const out=N-[...under].filter(i=>CODES.includes(g[i])).length,res=[],counts=budCounts(cls,N,{special,half});
  for(const [k,b] of buds.entries()){const want=k===0&&pos!=null&&counts.length?counts[Math.round(pos*(counts.length-1))]:b.count;
   const c=counts.filter(c=>c<=BUD.outMax*out).sort((u,v)=>Math.abs(u-want)-Math.abs(v-want))[0];if(c==null)return null;res.push({...b,count:c});}
  return res;}
 // the buds in the engine's format (a level's `buds`)
 export const budsOf=list=>list.map(b=>({cells:b.cells.slice(),count:b.count}));
+
+// Drop's well (17 §8 «Drop Колодец», §9, the owner, 2026-12-27; README «Well», «Well in the builder»): deliveries D of the
+// lead wells together 5–10 / 10–20 / 15–25 % of N by class, a multiple of 5 for each well, at least 5; an additional one
+// the lowest value of 5–8 % N, an introduction Normal's lowest; the material of the level's palette, two wells two
+// materials. The place (not in 17; the builder's own rule): the level takes a rectangle of the picture's cells out (the
+// level's overlay.keys, as a latch's key spots), `side` cells a side and about `wide` of the board's width, so that the
+// number and the jumps read on a phone, nearly square; inside one flat colour area (at least `flat` of its cells one
+// colour; it touches at most `parts` of the picture's features, one-colour areas of up to `feature` of N: an eye, a mouth), enclosed all round (never open at the start), `gap` from other objects, its edge at `depth`
+// of the deepest cell, never closing a colour cell off; preferred where it stands in the way (its opening shortens the way
+// to many cells). A well that some cell is reached only through is filled on the saved solution before 80 % of W
+// (measure.mjs wellCheck).
+export const WELL={share:{lead:[[.05,.1],[.1,.2],[.15,.25]],add:[[.05,.08],[.05,.08],[.05,.08]]},step:5,minCount:5,most:120,side:[5,10],wide:.17,depth:[.1,.7],aim:.35,gap:2,minWork:20,keep:.4,flat:.6,parts:2,feature:.015};
+// three pod types with the well leading: the lower half of its deliveries (17 §7), as budHalf
+export const wellHalf=types=>{const t=(types||[]).filter(x=>x&&x!=='none'),pr=podRoles(t);return t.includes('well')&&pr.count>=3&&pr.role('well')==='lead';};
+// the totals of deliveries a board of N colour cells admits for a class and role: multiples of 5 in the range (an
+// introduction Normal's lead range), an additional one and an introduction only the lowest
+export function wellTotals(cls,N,{role='lead',intro=false,half=false}={}){let [lo,hi]=WELL.share[intro?'lead':role][CLASSES.indexOf(intro?'Normal':cls)];if(half&&role==='lead'&&!intro)hi=(lo+hi)/2;
+ const out=[];for(let c=Math.max(WELL.minCount,Math.ceil(lo*N/WELL.step-1e-9)*WELL.step);c<=hi*N+1e-9;c+=WELL.step)out.push(c);return intro||role==='add'?out.slice(0,1):out;}
+// the errors of a level's wells for a class and role (dosesOk, audit.mjs): the total one of wellTotals, each a multiple of 5
+// and at least 5, a material that has cells on the board
+export function wellErrors(level,cls,role='lead',{intro=false,half=false}={}){const ws=level.wells||[];if(!ws.length)return [];
+ const N=cellsOf(level),ok=wellTotals(cls,N,{role,intro,half}),D=ws.reduce((s,o)=>s+o.count,0),errs=[],g=level.rowsBottomFirst.join('');
+ for(const [i,o] of ws.entries()){if(o.count%WELL.step||o.count<WELL.minCount)errs.push(`колодец ${i+1}: доставок ${o.count}, нужно кратно 5 и не меньше 5 (§8)`);
+  if(!g.includes(o.material))errs.push(`колодец ${i+1}: материала ${o.material} нет в палитре уровня (§8)`);}
+ if(!ok.includes(D))errs.push(`колодцы: доставок ${D} (${Math.round(D/N*1000)/10} % N) вне ${ok.length?ok[0]+(ok.length>1?'–'+ok.at(-1):''):'—'} для ${intro?'знакомства':cls}${role==='add'?' в дополнительной роли':''} (§8)`);
+ return errs;}
+// the deliveries of a board's wells as work at their edge: [material, access depth of the nearest cell, count] each
+function wellWork(board,d){const {w,h}=board,g=board.rowsBottomFirst.join('');return (board.wells||[]).map(o=>{const inside=new Set(o.cells);let best=Infinity;
+ for(const i of o.cells){const x=i%w;for(const j of [i>=w?i-w:-1,i+w<w*h?i+w:-1,x>0?i-1:-1,x<w-1?i+1:-1])if(j>=0&&!inside.has(j)&&g[j]!=='#')best=Math.min(best,d[j]+(CODES.includes(g[j])?1:0));}
+ return [o.material,best,o.count];});}
+// a picture's measure with the deliveries of its wells added to their materials' work: volumes, D and W = N + D (17 §3: the
+// pods are split and budgeted by W, the areas and shares stay with N)
+export function withWork(m,wells){if(!wells||!wells.length)return m;const volumes={...m.volumes};let D=0;for(const o of wells){volumes[o.material]=(volumes[o.material]||0)+o.count;D+=o.count;}return {...m,volumes,wells,D,W:m.N+D};}
+// Places `n` wells on a picture under `overlay` (picture coordinates; before the key spots and every object with cells):
+// returns {overlay (its keys with the taken cells), at: [{x, y, w, h, material, count}]} or null. avoid: picture cells
+// [x, y] taken by something else (a channel's spring and exits). Deterministic by r.
+export function placeWells(pic,overlay=null,{n=1,cls='Normal',role='lead',intro=false,half=false,pos=null,r=Math.random,avoid=[]}={}){const p=overlaid(pic,overlay),rows=p.rows,pw=rows[0].length,ph=rows.length,base=boardOf(pic,overlay),{d}=depths(base,-1),{w,h}=base;
+ const bi=(x,y)=>(h-1-(y+2))*w+x+2,inP=(x,y)=>x>=0&&y>=0&&x<pw&&y<ph,at=(x,y)=>inP(x,y)?rows[y][x]:'.',col=(x,y)=>CODES.includes(at(x,y)),g=base.rowsBottomFirst.join('');
+ // the empty cells the start reaches: never under a well nor beside one
+ const start=new Uint8Array(w*h),q=[...base.entries];for(const e of q)start[e]=1;for(let k=0;k<q.length;k++){const i=q[k],x=i%w;for(const j of [i-w,i+w,x>0?i-1:-1,x<w-1?i+1:-1])if(j>=0&&j<w*h&&!start[j]&&g[j]==='.'){start[j]=1;q.push(j);}}
+ const solid=(x,y)=>inP(x,y)&&at(x,y)!=='#'&&!start[bi(x,y)],vol={};let N=0,maxD=0;
+ for(let y=0;y<ph;y++)for(let x=0;x<pw;x++)if(col(x,y)){N++;vol[at(x,y)]=(vol[at(x,y)]||0)+1;if(d[bi(x,y)]<Infinity)maxD=Math.max(maxD,d[bi(x,y)]);}
+ if(maxD<4)return null;
+ // the one-colour areas (4-connected) and their sizes: the small ones are the picture's features (an eye, a highlight, a mouth)
+ const comp=new Int32Array(pw*ph).fill(-1),size=[];for(let y0=0;y0<ph;y0++)for(let x0=0;x0<pw;x0++){if(comp[y0*pw+x0]>=0||!col(x0,y0))continue;const k=size.length,c=at(x0,y0),st=[[x0,y0]];comp[y0*pw+x0]=k;let n=0;
+  while(st.length){const [x,y]=st.pop();n++;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const u=x+dx,v=y+dy;if(inP(u,v)&&comp[v*pw+u]<0&&at(u,v)===c){comp[v*pw+u]=k;st.push([u,v]);}}}size.push(n);}
+ const small=Math.max(6,Math.round(WELL.feature*N));
+ // the side: about `wide` of the board's width; nearly square, never taller than wide
+ const lo=Math.min(WELL.side[1],Math.max(WELL.side[0],Math.round(WELL.wide*w))),shapes=[];for(let a=lo;a<=Math.min(WELL.side[1],lo+2);a++)for(let b=Math.max(WELL.side[0],a-1);b<=a;b++)shapes.push([a,b]);
+ const placed=[],bad=avoid.map(([x,y])=>[x,y,1,1]),near=(a,b)=>a[0]<b[0]+b[2]+WELL.gap&&b[0]<a[0]+a[2]+WELL.gap&&a[1]<b[1]+b[3]+WELL.gap&&b[1]<a[1]+a[3]+WELL.gap;
+ const cellsOfRect=([x,y,a,b])=>{const cs=[];for(let yy=y;yy<y+b;yy++)for(let xx=x;xx<x+a;xx++)cs.push([xx,yy]);return cs;};
+ for(let k=0;k<n;k++){const opts=[];
+  for(const [a,b] of shapes)for(let y=1;y+b<ph;y++)for(let x=1;x+a<pw;x++){const rc=[x,y,a,b];if([...placed,...bad].some(o=>near(rc,o)))continue;
+   let ok=true,md=Infinity;const inn={},ring={},parts=new Set();let nr=0,nc=0;
+   for(let yy=y-1;yy<=y+b&&ok;yy++)for(let xx=x-1;xx<=x+a;xx++){if(!solid(xx,yy)){ok=false;break;}const edge=yy<y||yy>=y+b||xx<x||xx>=x+a,c=at(xx,yy);
+    if(edge){nr++;ring[c]=(ring[c]||0)+1;if((yy<y||yy>=y+b)!==(xx<x||xx>=x+a))md=Math.min(md,d[bi(xx,yy)]+(col(xx,yy)?1:0));}else if(col(xx,yy)){nc++;inn[c]=(inn[c]||0)+1;}
+    const k=inP(xx,yy)?comp[yy*pw+xx]:-1;if(k>=0&&size[k]<=small)parts.add(k);}
+   if(!ok||!(md>=Math.max(1,WELL.depth[0]*maxD)&&md<=WELL.depth[1]*maxD))continue;
+   // the materials it takes cells of keep most of theirs
+   if(Object.entries(inn).some(([c,v])=>vol[c]-v<Math.max(WELL.minWork,WELL.keep*vol[c])))continue;
+   const [mc,mv]=Object.entries(inn).sort((u,v)=>v[1]-u[1])[0]||[null,0],flat=nc?mv/nc:1,flatRing=mc?(ring[mc]||0)/nr:1;if(flat<WELL.flat||parts.size>WELL.parts)continue;
+   opts.push({rc,md,mc,inn,sc:Math.abs(md/maxD-WELL.aim)+1.4*(1-flat)+.5*(1-flatRing)+.3*parts.size+.12*r()});}
+  opts.sort((u,v)=>u.sc-v.sc);
+  // of the best forty: none closes a colour cell off, and the one whose opening shortens the way to the most cells
+  const taken=placed.flatMap(cellsOfRect);let best=null;
+  for(const o of opts.slice(0,40)){const mine=[...taken,...cellsOfRect(o.rc)],ids=mine.map(([x,y])=>bi(x,y)),gone=new Set(ids),gg=[...g];for(const i of ids)gg[i]='.';
+   const bb={w,h,entries:base.entries,rowsBottomFirst:Array.from({length:h},(_,y)=>gg.slice(y*w,(y+1)*w).join(''))},dw=depthsWith(bb,ids),dn=depthsWith(bb,[]);let closes=false,gain=0;
+   for(let i=0;i<g.length;i++){if(gone.has(i)||!CODES.includes(g[i])||!(d[i]<Infinity))continue;if(!(dw[i]<Infinity)){closes=true;break;}if(dn[i]<dw[i])gain++;}
+   if(closes)continue;const sc=o.sc-.6*Math.min(.5,gain/N);if(!best||sc<best.sc)best={...o,sc,gain};}
+  if(!best)return null;placed.push(best.rc);best.rc.mc=best.mc;for(const [c,v] of Object.entries(best.inn)){vol[c]-=v;N-=v;}}
+ // the deliveries: the total at its dose place, shared evenly in fives (17 §8)
+ const totals=wellTotals(cls,N,{role,intro,half});if(!totals.length)return null;const D=totals[Math.round((pos??r())*(totals.length-1))],fives=even(D/WELL.step,n);if(fives.some(x=>x<1))return null;
+ // the materials: 20+ cells, not the colour the well stands in (the water must read against it), its work near the well's
+ // depth, two wells two materials
+ const mean={},cnt={};for(let y=0;y<ph;y++)for(let x=0;x<pw;x++)if(col(x,y)&&d[bi(x,y)]<Infinity){const c=at(x,y);mean[c]=(mean[c]||0)+d[bi(x,y)];cnt[c]=(cnt[c]||0)+1;}
+ const used=new Set(),out=[];
+ for(const [k,rc] of placed.entries()){const c=Object.keys(vol).filter(c=>vol[c]>=WELL.minWork&&!used.has(c)&&c!==rc.mc).map(c=>({c,sc:-Math.min(1,vol[c]/(N/5))*.4+.3*r()})).sort((a,b)=>a.sc-b.sc)[0];if(!c)return null;used.add(c.c);
+  out.push({x:rc[0],y:rc[1],w:rc[2],h:rc[3],material:c.c,count:fives[k]*WELL.step});}
+ const keys=[...((overlay&&overlay.keys)||[])];for(const [x,y] of placed.flatMap(cellsOfRect))if(col(x,y))keys.push([x,y]);
+ return {overlay:{walls:(overlay&&overlay.walls)||[],sites:(overlay&&overlay.sites)||[],keys,...(overlay&&overlay.water&&overlay.water.length?{water:overlay.water}:{})},at:out};}
+// placeWells' wells on a board of that picture, in the engine's format; the picture cells they stand on (carveKeySpots avoid)
+export const wellsOf=(board,at)=>at.map(o=>{const cells=[];for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)cells.push((board.h-1-(y+2))*board.w+x+2);return {cells:cells.sort((a,b)=>a-b),material:o.material,count:o.count};});
+export const wellSpots=at=>at?at.flatMap(o=>{const cs=[];for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)cs.push([x,y]);return cs;}):[];
 
 // ---- accents for pressure on the places (17 §6 «Акценты для давления на места», §3; the owner, 2026-11-01) ----
 // Colony Flow's main trick on Hard and Super Hard (sometimes Normal): a few small elements of the picture — 2–4 cubes of
@@ -861,7 +966,7 @@ const rowOfPod=(level,i)=>{for(const st of level.tray){const k=st.indexOf(i);if(
 // channel must decide (exactly one exit wins, measure.mjs channelExits), and the class is measured with that exit only, as a
 // bridge level's with its best bridge (17 §5): the quick estimate, the random test and the calm test keep the winning exit,
 // the test over both exits stays as randomAll; checks.channelKind records it. Without it nothing changes.
-export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,channelKind=null,breather=false,tick=()=>{}}){const W=m.N,recipe=level.recipe||'none';
+export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,channelKind=null,breather=false,tick=()=>{}}){const W=m.W??m.N,recipe=level.recipe||'none';
  const errs=checkPods(level.pods,m.volumes);if(errs.length)return {reason:'баланс'};
  {const {R}=await engine(),ve=R.validate(level);if(ve&&ve.length)return {reason:'движок отклоняет: '+ve[0]};}
  // hidden cells (17 §8, §9): never with hidden pods; an introduction has 5–10 cells still hidden after the start reveal
@@ -876,6 +981,9 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
  if(intro&&recipe==='shutters'&&(level.shutters||[]).length!==1)return {reason:`знакомство: створок ${(level.shutters||[]).length}, нужны одни (§9)`};
  // Bloom's closed bud (17 §9): an introduction has exactly one
  if(intro&&recipe==='bud'&&(level.buds||[]).length!==1)return {reason:`знакомство: бутонов ${(level.buds||[]).length}, нужен один (§9)`};
+ // Drop's well (17 §8, §9): an introduction has exactly one; its way opens with work, never at the start
+ if(intro&&recipe==='well'&&(level.wells||[]).length!==1)return {reason:`знакомство: колодцев ${(level.wells||[]).length}, нужен один (§9)`};
+ if(level.wells){const {R}=await engine(),s=R.create(level,level.capacity||5);if(R.reach(s).targets.some(t=>R.wellAt(s,t)>=0))return {reason:'колодец доступен сразу — нужен расчищенный подход'};}
  // a breather (17 §5 «Передышка», the owner, 2026-11-02): the mandatory checks only
  if(breather)return evaluateBreather(level,{m,tick});
  // a deciding-exit channel (channelKind single, 17 §5, the owner, 2026-11-05): each exit solved alone first; exactly one wins
@@ -913,6 +1021,8 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
  const sc=level.shutters?await shutterCheck(level,sol.route):null;if(sc)tick('створки '+JSON.stringify(sc.shutters.map(x=>x.atW)));if(sc&&!sc.ok)return {reason:'створки: '+sc.problems[0]};
  // Bloom's closed bud (17 §8): every bud opens on the saved solution before 80 % W
  const bk=level.buds?await budCheck(level,sol.route):null;if(bk)tick('бутоны '+JSON.stringify(bk.buds.map(x=>x.atW)));if(bk&&!bk.ok)return {reason:'бутон: '+bk.problems[0]};
+ // Drop's well (17 §8): filled on the saved solution, one that opens the next part before 80 % W
+ const wk=level.wells?await wellCheck(level,sol.route):null;if(wk)tick('колодцы '+JSON.stringify(wk.wells.map(x=>x.atW)));if(wk&&!wk.ok)return {reason:wk.problems[0]};
  // Twig's repair (17 §8): the fifth place repaired on the saved solution by 60 % W (the places before and after, §10)
  const rc=level.repair?await repairCheck(level,sol.route):null;if(rc)tick('ремонт '+JSON.stringify({atW:rc.atW,before:rc.before,after:rc.after}));if(rc&&!rc.ok)return {reason:rc.problems[0]};
  // §5 for a bridge level (the owner, 2026-10-30): the class is measured with the best bridge, the one that alone wins or,
@@ -956,7 +1066,7 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
   if(bridgeKind==='single'){bl=early||await bridgeLoss(level,bs.each.indexOf(false));tick('проигрыш с другим мостом '+JSON.stringify(bl));if(!bl.ok&&cls!=='Super Hard'&&rt.cls!=='Super Hard')return {reason:'мост: с другим мостом проигрыш сразу при выборе (§8)'};}}
  const st=await strategies(level),rh=rhythm(sol.trace,W),greedyLoses=!st['most-now|left']&&!st['most-now|right'],hold=await holdPod(level);
  return {random:rt,...(rtAll?{randomAll:rtAll}:{}),solution:{route:sol.route,forks:sol.decisions.forks,singleSafe:sol.decisions.single,unknown:sol.decisions.unknown,fast:sol.fast},fairness:fair,strategies:st,rhythm:rh,...(bc?{bridge:bc}:{}),
-  checks:{forced,opening,hold,greedyLoses,hiddenMatters:hm,bridgeKind,bridgeSingle:bs,...(bl?{bridgeLoss:bl}:{}),pressure:await pressure(level,QUALITY.pressure.games),calm,traps:{links:traps.length,traps:trapN,top:traps.filter(x=>x.trap&&x.row<=2).length},...(lc?{latch:lc}:{}),...(ch?{channel:ch}:{}),...(cc?{island:cc}:{}),...(exit!==null?{channelKind}:{}),...(sc?{shutters:sc}:{}),...(bk?{buds:bk}:{}),...(rc?{repair:rc}:{})}};}
+  checks:{forced,opening,hold,greedyLoses,hiddenMatters:hm,bridgeKind,bridgeSingle:bs,...(bl?{bridgeLoss:bl}:{}),pressure:await pressure(level,QUALITY.pressure.games),calm,traps:{links:traps.length,traps:trapN,top:traps.filter(x=>x.trap&&x.row<=2).length},...(lc?{latch:lc}:{}),...(ch?{channel:ch}:{}),...(cc?{island:cc}:{}),...(exit!==null?{channelKind}:{}),...(sc?{shutters:sc}:{}),...(bk?{buds:bk}:{}),...(wk?{wells:wk}:{}),...(rc?{repair:rc}:{})}};}
 
 // A breather (17 §5 «Передышка», the owner, 2026-11-02: «некоторые играются как "передышка", особенно те что < 500–550
 // клеток»): a Normal on a picture up to ~550 cells (BREATHER_N) or a position the wave plan marks `breather`. Zero or one
@@ -967,7 +1077,7 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
 // holding pod, pressure or accents; forced decisions are recorded, not required. Not in the Normal median nor the
 // «по цветам» quota (levels.mjs place, audit.mjs).
 export const BREATHER_N=550;
-async function evaluateBreather(level,{m,tick=()=>{}}){const W=m.N,types=(level.recipe||'none')==='none'?[]:level.recipe.split('+');
+async function evaluateBreather(level,{m,tick=()=>{}}){const W=m.W??m.N,types=(level.recipe||'none')==='none'?[]:level.recipe.split('+');
  if(types.length>1)return {reason:'передышка: не больше одной механики (§5)'};if(!breatherRecipeOk(level.recipe||'none'))return {reason:`передышка: механика ${level.recipe} не лёгкая (§5: скрытые поды, скрытые клетки, одна связка или один бутон по плану)`};
  const traps=trapLinks(level),trapN=traps.filter(x=>x.trap).length;if(trapN)return {reason:'передышка: связка-ловушка (§5)'};
  const q=await quickShare(level,40);tick('быстрая оценка '+q);if(q<.6)return {reason:'не тот класс по быстрой оценке',quick:q};
@@ -977,9 +1087,10 @@ async function evaluateBreather(level,{m,tick=()=>{}}){const W=m.N,types=(level.
  const lc=level.latches?await latchCheck(level,sol.route,'Normal'):null;if(lc&&!lc.ok)return {reason:'засов: '+lc.problems[0]};
  // a breather's closed bud (the owner, 2026-12-25) opens on the saved solution before 80 % W as any bud (17 §8)
  const bk=level.buds?await budCheck(level,sol.route):null;if(bk&&!bk.ok)return {reason:'бутон: '+bk.problems[0]};
+ const wk=level.wells?await wellCheck(level,sol.route):null;if(wk&&!wk.ok)return {reason:wk.problems[0]};
  const fair=level.pods.some(p=>p.mystery)?await fairness(level,sol.route):level.hiddenCells?await cellFairness(level,sol.route):{fair:true,checked:0};if(!fair.fair)return {reason:level.hiddenCells?'честность скрытых клеток не подтверждена':'честность скрытых не подтверждена'};
  return {random:rt,solution:{route:sol.route,forks:sol.decisions.forks,singleSafe:sol.decisions.single,unknown:sol.decisions.unknown,fast:sol.fast},fairness:fair,strategies:{},rhythm:rhythm(sol.trace,W),
-  checks:{breather:true,forced:await forcedShare(level),opening:null,hold:null,greedyLoses:null,hiddenMatters:null,bridgeKind:null,bridgeSingle:null,pressure:await pressure(level,QUALITY.pressure.games),traps:{links:traps.length,traps:0,top:0},...(lc?{latch:lc}:{}),...(bk?{buds:bk}:{})}};}
+  checks:{breather:true,forced:await forcedShare(level),opening:null,hold:null,greedyLoses:null,hiddenMatters:null,bridgeKind:null,bridgeSingle:null,pressure:await pressure(level,QUALITY.pressure.games),traps:{links:traps.length,traps:0,top:0},...(lc?{latch:lc}:{}),...(bk?{buds:bk}:{}),...(wk?{wells:wk}:{})}};}
 
 // a bridge scene (bridge-scene.mjs, a picture whose record carries scene.win): the queue leans to the winning site and
 // the gate of the other strip stands deep (candidate opts), one of the last three rows of the tray by attempt
@@ -1009,8 +1120,8 @@ export async function accentCheck(level,pic,accents,withP=null){const twin=accen
 export function accentVariant(pic,overlay,m,fixed,cls,intro,k,mode,cseed,no=()=>{},maxColours=10){if(!accentWanted(mode,cls,intro,fixed,k))return null;
  const ar=rnd(cseed^0x2545f491),room=(m.N<400?6:Math.min(10,maxColours))-m.colours,a=room>0?pickAccents(pic,overlay,ar,{materials:room>=2&&m.colours<=7&&ar()<.4?2:1}):null;
  if(!a){no(room>0?'акценты: нет места в картинке (строим без них)':'акценты: цветов уже предел (строим без них)');return null;}
- const am=measure(overlaid(pic,overlay,a.recolor)),ab=splitPods(am.volumes,am.N,fixed);if(ab.error){no('акценты: '+ab.error+' (строим без них)');return null;}
- let ps=accentPods(ab.pods,a.accents,ar);if(ps.length>budget(am.N)[1])ps=ab.pods;return {accents:a.accents,recolor:a.recolor,m:am,pods:ps,board:boardOf(pic,overlay,a.recolor)};}
+ const am=withWork(measure(overlaid(pic,overlay,a.recolor)),m.wells),ab=splitPods(am.volumes,am.W??am.N,fixed);if(ab.error){no('акценты: '+ab.error+' (строим без них)');return null;}
+ let ps=accentPods(ab.pods,a.accents,ar);if(ps.length>budget(am.W??am.N)[1])ps=ab.pods;return {accents:a.accents,recolor:a.recolor,m:am,pods:ps,board:boardOf(pic,overlay,a.recolor)};}
 // the channelKind of a build (--channel-kind single): only a Super Hard whose recipe has the water channel takes it
 const channelKindOf=(cls,recipe)=>{const k=arg('--channel-kind');if(!k)return null;if(k!=='single'&&k!=='better')throw Error('--channel-kind: single или better');return cls==='Super Hard'&&recipe.split('+').includes('canal')?k:null;};
 async function build(ids){const accentMode=arg('--accents','auto');if(!['auto','on','off'].includes(accentMode))throw Error('--accents: auto, on или off');const classes=(arg('--classes','Normal,Hard,Super Hard')).split(','),seed0=+arg('--seed',+(process.env.ROUNDS_SEED||1)),sides=arg('--overlay')?arg('--overlay').split(','):null;

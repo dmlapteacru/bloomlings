@@ -1,4 +1,4 @@
-/* The round engine rules (tools/rounds/engine.mjs, product/17_LEVEL_GENERATION_RULES.md): grown from the pilot rules below, changed for 17 §1/§2/§8; a bridge anchor is any orthogonal neighbour of its site (§8, 2026-10-28); hidden cells and the latch with its acorn key (§8, 2026-11-01); the Drop water channel and the Twig wooden shutters (§8, 2026-11-05); Twig's repair of the fifth place (§8, 2026-12-13); Bloom's closed bud (§8, 2026-12-24). */
+/* The round engine rules (tools/rounds/engine.mjs, product/17_LEVEL_GENERATION_RULES.md): grown from the pilot rules below, changed for 17 §1/§2/§8; a bridge anchor is any orthogonal neighbour of its site (§8, 2026-10-28); hidden cells and the latch with its acorn key (§8, 2026-11-01); the Drop water channel and the Twig wooden shutters (§8, 2026-11-05); Twig's repair of the fifth place (§8, 2026-12-13); Bloom's closed bud (§8, 2026-12-24); Drop's well (§8, 2026-12-27). */
 /* Pilot v9 (v8 rules; v8D widened the depth-mystery domain in validate, v9 has 16 colours, 4 per hero). Grid helpers and v5 settled reference rules (not the live v6 engine). Native exact-colour work and atomic admission, with explicit test
  * adapters: 3/4/5 places, pair co-reservation, reveal on reaching the top, bridge.
  * No DOM, timing or runtime randomness. Presentation is in timeline.cjs.
@@ -66,9 +66,51 @@
       budCell = new Int16Array(n).fill(-1); buds.forEach((b, i) => { for (const c of b.cells) if (c >= 0 && c < n) budCell[c] = i; });
       for (const c of board) if (c >= 0) budStart++;
     }
-    const result = { board, neighbours, colours, entries, entrySet, groups, hidden, latches, latchCols, channel, shutters, shutCell, shutStart, repair, repairStart, buds, budCell, budStart };
+    // Drop's well (17 §8 «Drop Колодец», the owner, 2026-12-27): level.wells = [{cells, material, count}] over empty '.' cells;
+    // wellCell[i] is the well on cell i or -1. Its cells start as WALL on the board (no passage, no work) and open together
+    // with its last delivery. Its deliveries are work like the cells': every start count includes them. null without
+    let wells = null, wellCell = null;
+    if (level.wells && level.wells.length) {
+      wells = level.wells.map(w => ({ cells: w.cells.slice(), material: CHANNELS.indexOf(w.material), count: w.count }));
+      wellCell = new Int16Array(n).fill(-1); wells.forEach((w, i) => { for (const c of w.cells) if (c >= 0 && c < n) { wellCell[c] = i; board[c] = WALL; } });
+      for (const w of wells) { if (shutStart) shutStart[w.material] += w.count; if (repair && repair.material === w.material) repairStart += w.count; if (buds) budStart += w.count; }
+    }
+    const result = { board, neighbours, colours, entries, entrySet, groups, hidden, latches, latchCols, channel, shutters, shutCell, shutStart, repair, repairStart, buds, budCell, budStart, wells, wellCell };
     prepared.set(level, result);
     return result;
+  }
+
+  // Drop's well (17 §8 «Drop Колодец», the owner, 2026-12-27: «чтобы персонажи … прыгали в него. Как будто исчезает там, то
+  // есть наполняется»). A well takes `count` deliveries of one exact material, each one unit of a pod's quota. state.well[k]
+  // is the number still shown on well k (null on a level without wells). While it is above 0 the well's area is closed; it is
+  // one target, whatever its size, as soon as an open reachable cell stands beside it: in reach().targets it is the id
+  // board.length + k, at the distance of its nearest cell, sorted with the cells by distance and then by id (so a cell
+  // comes before a well at the same distance: the level's stable order of targets). Several walkers may be on their way to
+  // it, never more than its number. The last delivery opens the whole area. Not a function of the board, so the signature
+  // and a checkpoint keep it. wellAt(state, target): which well a target id is, or -1 for a cell.
+  function wellAt(state,target) { return target >= state.board.length ? target - state.board.length : -1; }
+  // the material a target works for: a cell's colour or its well's
+  function targetColour(state,target) { const k = wellAt(state, target); return k < 0 ? state.board[target] : state.meta.wells[k].material; }
+  function wellLeft(state,k) { return state.well ? state.well[k] : 0; }
+  // whether any work is left: a colour cell or a delivery
+  function workLeft(state) { return state.board.some(c => c >= 0) || !!(state.well && state.well.some(n => n > 0)); }
+  // one delivery done: the number falls by one ({type:'wellFill', well, left}), and at zero the area opens
+  // ({type:'wellOpen', well}); with `at` on the timeline. The counters (shutters, buds, the repair) follow, as after a clear
+  function deliver(state,k,events,at) {
+    const w = state.meta.wells[k], left = --state.well[k];
+    if (left < 0) throw new Error('A well took more than its count.');
+    if (events) events.push(at === undefined ? { type: 'wellFill', well: k, left } : { type: 'wellFill', at, well: k, left });
+    if (left === 0) {
+      for (const c of w.cells) state.board[c] = OPEN;
+      if (events) events.push(at === undefined ? { type: 'wellOpen', well: k } : { type: 'wellOpen', at, well: k });
+    }
+    state._reach = null;
+  }
+  // the wells' areas put on the board from their numbers (a restored checkpoint), silently
+  function syncWells(state) {
+    if (!state.well) return;
+    state.meta.wells.forEach((w, k) => { for (const c of w.cells) state.board[c] = state.well[k] > 0 ? WALL : OPEN; });
+    state._reach = null;
   }
 
   // Latch + acorn key (17 §8 «Засов и жёлудь-ключ», the owner, 2026-11-01). A latch is an element of its column's queue,
@@ -124,7 +166,7 @@
   // ones). Work done of material m = its start cells − its cells on the board now, so shut is a function of the board
   // (shut[i] = 0 exactly when that is at least count): the signature leaves it out. shutterLeft(state, i) is the count
   // still shown on it (0 once open).
-  function materialLeft(state) { const left = new Int32Array(CHANNELS.length); for (const c of state.board) if (c >= 0) left[c]++; return left; }
+  function materialLeft(state) { const left = new Int32Array(CHANNELS.length); for (const c of state.board) if (c >= 0) left[c]++; if (state.well) state.well.forEach((k, i) => { left[state.meta.wells[i].material] += k; }); return left; }
   function shutterLeft(state,i) {
     const s = state.meta.shutters[i]; if (!state.shut[i]) return 0;
     return Math.max(0, s.count - (state.meta.shutStart[s.material] - materialLeft(state)[s.material]));
@@ -163,7 +205,7 @@
   // without buds; state.budLeft counts the ones). Work done = the colour cells on the start board − the colour cells on the
   // board now, so bud is a function of the board (bud[i] = 0 exactly when that is at least count): the signature leaves it
   // out. The opening clears nothing and spends no quota. budLeft(state, i) is the count still shown on it (0 once open).
-  function workDone(state) { let left = 0; for (const c of state.board) if (c >= 0) left++; return state.meta.budStart - left; }
+  function workDone(state) { let left = 0; for (const c of state.board) if (c >= 0) left++; if (state.well) for (const k of state.well) left += k; return state.meta.budStart - left; }
   function budLeft(state,i) {
     if (!state.bud || !state.bud[i]) return 0;
     return Math.max(0, state.meta.buds[i].count - workDone(state));
@@ -201,7 +243,7 @@
   // pod keeps its place, nothing compacts) with {type:'repair'} (`at` on the timeline). No tap, no free place needed: it
   // may happen with all four places full. Five places to the end. A function of the board, like the shutters: the length
   // of state.slots is in the signature. repairLeft(state) is the count still shown on the broken place (0 once repaired).
-  function repairDone(state) { const r = state.meta.repair; let left = 0; for (const c of state.board) if (c === r.material) left++; return state.meta.repairStart - left; }
+  function repairDone(state) { const r = state.meta.repair; let left = 0; for (const c of state.board) if (c === r.material) left++; if (state.well) state.well.forEach((k, i) => { if (state.meta.wells[i].material === r.material) left += k; }); return state.meta.repairStart - left; }
   function repairLeft(state) { const r = state.meta.repair; if (!r || state.slots.length >= CAPACITY) return 0; return Math.max(0, r.count - repairDone(state)); }
   function grow(state) { const slots = new Int16Array(CAPACITY).fill(-1); slots.set(state.slots); state.slots = slots; }
   // after every change of the board's colour cells, right after the shutters (17 §8 «Ремонт»: completions, counters,
@@ -297,6 +339,8 @@
       ages: new Int16Array(level.pods.length), revealed: Uint8Array.from(level.pods,p=>p.mystery?0:1), serial: 0, bridge: -1, status: 'Playing', _reach: null };
     // water channel and shutters (17 §8, 2026-11-05): no exit chosen; every shutter closed (each counts at least 1)
     if (meta.channel) { state.channel = -1; state.springReached = 0; }
+    // Drop's wells (17 §8, 2026-12-27): every one with all its deliveries to come
+    state.well = meta.wells ? Int16Array.from(meta.wells, w => w.count) : null;
     syncShutters(state);
     // Bloom's closed buds (17 §8, 2026-12-24): every bud closed (each counts at least 1)
     syncBuds(state);
@@ -312,7 +356,7 @@
 
   function clone(state) {
     return { ...state, board: state.board.slice(), remaining: state.remaining.slice(),
-      heads: state.heads.slice(), slots: state.slots.slice(), ages: state.ages.slice(), revealed: state.revealed.slice(), veiled: state.veiled ? state.veiled.slice() : null, latched: state.latched ? state.latched.slice() : null, ...(state.shut ? { shut: state.shut.slice() } : {}), ...(state.bud ? { bud: state.bud.slice() } : {}), _reach: state._reach };
+      heads: state.heads.slice(), slots: state.slots.slice(), ages: state.ages.slice(), revealed: state.revealed.slice(), veiled: state.veiled ? state.veiled.slice() : null, latched: state.latched ? state.latched.slice() : null, ...(state.shut ? { shut: state.shut.slice() } : {}), ...(state.bud ? { bud: state.bud.slice() } : {}), well: state.well ? state.well.slice() : null, _reach: state._reach };
   }
 
   function reach(state) {
@@ -332,7 +376,8 @@
         if (j >= 0 && board[j] === OPEN && distance[j] < 0) { distance[j] = next; parent[j] = i; queue[tail++] = j; }
       }
     }
-    const targets = [], targetDistance = new Int16Array(n);
+    const wells = state.well ? meta.wells.length : 0;
+    const targets = [], targetDistance = new Int16Array(n + wells);
     for (let i = 0; i < n; i++) if (board[i] >= 0) {
       // a cell under a closed shutter is no target (17 §8 «Twig Деревянные створки»)
       if (state.shut && meta.shutCell[i] >= 0 && state.shut[meta.shutCell[i]]) continue;
@@ -345,13 +390,23 @@
       }
       if (best < 32767) { targets.push(i); targetDistance[i] = best; }
     }
+    // a well with deliveries to come is one target at its nearest cell's distance (17 §8 «Drop Колодец»)
+    for (let k = 0; k < wells; k++) if (state.well[k] > 0) {
+      let best = 32767;
+      for (const i of meta.wells[k].cells) for (let d = 0; d < 4; d++) { const j = meta.neighbours[i * 4 + d]; if (j >= 0 && distance[j] > 0) best = Math.min(best, distance[j] + 1); }
+      if (best < 32767) { targets.push(n + k); targetDistance[n + k] = best; }
+    }
     targets.sort((a, b) => targetDistance[a] - targetDistance[b] || a - b);
     state._reach = { targets, distance, targetDistance, parent };
     return state._reach;
   }
 
   function routeTo(state,cell) {
-    const r=reach(state);if(state.meta.entrySet.has(cell))return [cell];
+    const r=reach(state);
+    // a well: to its nearest cell (ties: the smaller cell index), which the route ends on
+    const well=wellAt(state,cell);
+    if(well>=0){let near=-1,far=32767;for(const i of state.meta.wells[well].cells)for(let d=0;d<4;d++){const j=state.meta.neighbours[i*4+d];if(j>=0&&r.distance[j]>0&&r.distance[j]<far){far=r.distance[j];near=i;}}if(near<0)throw Error('No route to target');cell=near;}
+    if(state.meta.entrySet.has(cell))return [cell];
     let best=-1;
     for(let d=0;d<4;d++){const j=state.meta.neighbours[cell*4+d];if(j>=0&&r.distance[j]>0&&(best<0||r.distance[j]<r.distance[best]))best=j;}
     if(best<0)throw Error('No route to target');
@@ -371,7 +426,7 @@
   }
 
   function status(state) {
-    if (!state.board.some(c => c >= 0)) return 'Won';
+    if (!workLeft(state)) return 'Won';
     if (bridgeChoices(state).length) return 'Playing';
     if (channelChoices(state).length) return 'Playing';
     if (!state.slots.includes(-1)) return 'Jammed';
@@ -413,19 +468,24 @@
   function settle(state, events) {
     for (let round = 1; ; round++) {
       const available = reach(state).targets;
-      const claims = [], claimed = new Uint8Array(state.board.length);
+      const claims = [], claimed = new Uint8Array(state.board.length), poured = state.well ? new Int16Array(state.well.length) : null;
       const occupied = Array.from(state.slots).filter(p => p >= 0).sort((a, b) => state.ages[a] - state.ages[b]);
       for (const pod of occupied) {
         let count = state.remaining[pod];
-        for (const cell of available) if (count && !claimed[cell] && state.board[cell] === state.meta.colours[pod]) {
-          claimed[cell] = 1; claims.push([pod, cell]); count--;
+        for (const cell of available) {
+          const well = wellAt(state, cell);
+          if (well >= 0) { if (state.meta.wells[well].material === state.meta.colours[pod]) while (count && poured[well] < state.well[well]) { poured[well]++; claims.push([pod, cell]); count--; } }
+          else if (count && !claimed[cell] && state.board[cell] === state.meta.colours[pod]) { claimed[cell] = 1; claims.push([pod, cell]); count--; }
         }
       }
       if (!claims.length) break;
       const routes=events?claims.map(([,cell])=>routeTo(state,cell)):null;
       for (let ci=0;ci<claims.length;ci++) {
-        const [pod,cell]=claims[ci];
-        state.remaining[pod]--; state.board[cell] = OPEN;
+        const [pod,cell]=claims[ci], well=wellAt(state,cell);
+        state.remaining[pod]--;
+        // a delivery: the walker's clear at the well's edge, then its number
+        if (well >= 0) { if (events) events.push({ type: 'clear', round, pod, cell: routes[ci][routes[ci].length - 1], well, route: routes[ci] }); deliver(state, well, events); continue; }
+        state.board[cell] = OPEN;
         if (events) events.push({ type: 'clear', round, pod, cell, route:routes[ci] });
       }
       state._reach = null;
@@ -489,7 +549,9 @@
     return [board, Array.from(state.remaining).join(','), Array.from(state.heads).join(','),
       Array.from(state.slots).join(','), active.join(','), Array.from(state.revealed).join(''), String(state.bridge),
       // the chosen channel exit, only on a channel level (17 §8, 2026-11-05)
-      ...(state.meta.channel ? [String(state.channel)] : []), state.status].join('|');
+      ...(state.meta.channel ? [String(state.channel)] : []),
+      // the wells' numbers, only on a level with wells (17 §8, 2026-12-27)
+      ...(state.well ? [Array.from(state.well).join(',')] : []), state.status].join('|');
   }
 
   // Public observation: never exposes a hidden colour, including for bots.
@@ -497,7 +559,7 @@
     return {board:state.veiled?Array.from(state.board,(c,i)=>state.veiled[i]?HIDDEN:c):Array.from(state.board),heads:Array.from(state.heads),slots:Array.from(state.slots),remaining:Array.from(state.remaining),
       colours:state.level.pods.map((p,i)=>state.revealed[i]?p.color:null),groups:state.level.pods.map(p=>p.group||null),
       bridge:state.bridge,status:state.status,...(state.latched?{latched:Array.from(state.latched)}:{}),
-      ...(state.meta.channel?{channel:state.channel,channelReady:channelChoices(state).length>0}:{}),...(state.shut?{shutters:state.meta.shutters.map((_,i)=>shutterLeft(state,i))}:{}),...(state.meta.repair?{repair:repairLeft(state)}:{}),...(state.bud?{buds:state.meta.buds.map((_,i)=>budLeft(state,i))}:{})};
+      ...(state.meta.channel?{channel:state.channel,channelReady:channelChoices(state).length>0}:{}),...(state.shut?{shutters:state.meta.shutters.map((_,i)=>shutterLeft(state,i))}:{}),...(state.meta.repair?{repair:repairLeft(state)}:{}),...(state.bud?{buds:state.meta.buds.map((_,i)=>budLeft(state,i))}:{}),...(state.well?{wells:Array.from(state.well)}:{})};
   }
   function observation(state){return JSON.stringify(view(state));}
   function queueEmpty(state){return state.level.tray.every((s,c)=>state.heads[c]===s.length);}
@@ -511,13 +573,15 @@
     // Twig's repair of the fifth place (17 §8, 2026-12-13): one material code with cells on the board, a count from 1 to
     // its cells; never with a fixed capacity
     if (level.repair !== undefined) {
-      const r = level.repair, have = typeof (r && r.material) === 'string' && r.material.length === 1 && CHANNELS.includes(r.material) ? level.rowsBottomFirst.join('').split(r.material).length - 1 : 0;
+      const r = level.repair, have = typeof (r && r.material) === 'string' && r.material.length === 1 && CHANNELS.includes(r.material) ? level.rowsBottomFirst.join('').split(r.material).length - 1 + wellWork(level, r.material) : 0;
       if (!r || !have || !Number.isInteger(r.count) || r.count < 1 || r.count > have || level.capacity !== undefined) errors.push('repair');
     }
     const seen = level.tray.flat();
     if (seen.length !== level.pods.length || new Set(seen).size !== seen.length || seen.some(p => !Number.isInteger(p) || p < 0 || p >= level.pods.length)) errors.push('tray partition');
     const cells = new Array(CHANNELS.length).fill(0), counts = cells.slice();
     for (const c of level.rowsBottomFirst.join('')) if (CHANNELS.includes(c)) cells[CHANNELS.indexOf(c)]++;
+    // a well's deliveries are its material's work (17 §8 «Drop Колодец»: W = N + E + D)
+    for (let c = 0; c < CHANNELS.length; c++) cells[c] += wellWork(level, CHANNELS[c]);
     for (const pod of level.pods) {
       const c = CHANNELS.indexOf(pod.color);
       if (c < 0 || !Number.isInteger(pod.count) || pod.count < 1) errors.push('pod');
@@ -625,11 +689,29 @@
         if (!Number.isInteger(bud.count) || bud.count < 1) { errors.push('bud'); objectsOk = false; }
       }
     }
-    if (objectsOk && (level.channel !== undefined || level.shutters !== undefined || level.buds !== undefined || (level.repair !== undefined && !errors.includes('repair')))) {
+    // Drop's wells (17 §8, 2026-12-27): each a full rectangle of empty cells (sorted unique indices; never an entry, a latch's
+    // key, the channel's spring or an exit, a bridge's anchor, or another well's cell), one material code and a count ≥ 1; then
+    // the cheap check that every well can be reached and filled at all (objectsBlocked)
+    if (level.wells !== undefined) {
+      const ws = level.wells, taken = new Set([...entries0, ...keys0]);
+      if (level.channel && Array.isArray(level.channel.exits)) { taken.add(level.channel.spring); for (const e of level.channel.exits) if (e) taken.add(e.cell); }
+      if (level.hero && Array.isArray(level.hero.choices)) for (const c of level.hero.choices) taken.add(c.anchor);
+      if (!Array.isArray(ws) || !ws.length) { errors.push('well'); objectsOk = false; }
+      else for (const well of ws) {
+        const cs = well && well.cells;
+        if (!Array.isArray(cs) || !cs.length || cs.some((c, k) => !Number.isInteger(c) || c < 0 || c >= n || (k > 0 && c <= cs[k - 1]))) { errors.push('well'); objectsOk = false; continue; }
+        const xs = cs.map(c => c % level.w), ys = cs.map(c => Math.floor(c / level.w)), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        if ((x1 - x0 + 1) * (y1 - y0 + 1) !== cs.length || cs.some(c => grid0[c] !== '.' || taken.has(c))) { errors.push('well'); objectsOk = false; }
+        for (const c of cs) taken.add(c);
+        if (typeof well.material !== 'string' || well.material.length !== 1 || !CHANNELS.includes(well.material) || !Number.isInteger(well.count) || well.count < 1) { errors.push('well'); objectsOk = false; }
+      }
+    }
+    if (objectsOk && (level.channel !== undefined || level.wells !== undefined || level.shutters !== undefined || level.buds !== undefined || (level.repair !== undefined && !errors.includes('repair')))) {
       const blocked = objectsBlocked(level);
       if (level.channel !== undefined && !blocked.spring) errors.push('channel spring unreachable');
       if (blocked.shutters.length) errors.push('shutter count unreachable');
       if (blocked.buds.length) errors.push('bud count unreachable');
+      if (blocked.wells.length) errors.push('well unreachable');
       if (level.repair !== undefined && !blocked.repair) errors.push('repair count unreachable');
     }
     if (level.hero) for (const choice of level.hero.choices) {
@@ -638,6 +720,9 @@
     }
     return errors;
   }
+
+  // the deliveries of material `code` over the level's wells (0 while the wells are not a list yet: validate reports them)
+  function wellWork(level,code) { return Array.isArray(level.wells) ? level.wells.reduce((a, w) => a + (w && w.material === code && Number.isInteger(w.count) ? w.count : 0), 0) : 0; }
 
   // A cheap necessary check for latches (17 §8: a key never needs a material wholly locked behind its own latch, latches
   // never form a cycle): starting with every latch closed, a material all of whose pods stand behind closed latches (at or
@@ -650,20 +735,26 @@
   // exits flood too (either may be chosen); a closed shutter opens when the flooded cells of its material (not under a
   // closed shutter) are at least its count. Without shutters and a channel it is exactly the latch check above. Bloom's
   // closed buds (2026-12-24) the same way: a cell under a closed bud is a wall, and a closed bud opens when the flooded
-  // colour cells of every material together are at least its count. Returns {latches, shutters, buds} never opened,
+  // colour cells of every material together are at least its count. Drop's wells (2026-12-27): a well's cells are walls until
+  // a flooded cell stands beside it and its material is not wholly locked; then its deliveries are that material's work and
+  // its area is open. Returns {latches, shutters, buds, wells} never opened,
   // whether the spring was reached and whether the repair's count was.
   function objectsBlocked(level) {
-    const ls = level.latches || [], ss = level.shutters || [], bs = level.buds || [], ch = level.channel || null, w = level.w, n = level.w * level.h, grid = level.rowsBottomFirst.join('');
+    const ls = level.latches || [], ss = level.shutters || [], bs = level.buds || [], wl = level.wells || [], ch = level.channel || null, w = level.w, n = level.w * level.h, grid = level.rowsBottomFirst.join('');
     const sites = new Set(level.hero ? level.hero.choices.map(c => c.cell) : []), entries = level.entries || [Math.floor(level.w / 2)];
     const open = new Uint8Array(ls.length), opened = new Uint8Array(ss.length), cover = new Int32Array(n).fill(-1);
     ss.forEach((s, k) => { for (const c of s.cells) if (c >= 0 && c < n) cover[c] = k; });
     const bloomed = new Uint8Array(bs.length), budCover = new Int32Array(n).fill(-1);
     bs.forEach((b, k) => { for (const c of b.cells) if (c >= 0 && c < n) budCover[c] = k; });
+    const filled = new Uint8Array(wl.length), wellCover = new Int32Array(n).fill(-1);
+    wl.forEach((o, k) => { for (const c of o.cells) if (c >= 0 && c < n) wellCover[c] = k; });
+    // the deliveries of the wells filled so far, of one material or of all
+    const poured = code => wl.reduce((a, o, k) => a + (filled[k] && (code === null || o.material === code) ? o.count : 0), 0);
     let spring = false, last = null;
     for (;;) {
       const first = level.tray.map((_, c) => Math.min(Infinity, ...ls.filter((l, i) => !open[i] && l.column === c).map(l => l.depth)));
       const free = new Set();level.tray.forEach((stack, c) => stack.forEach((p, k) => { if (k < first[c]) free.add(level.pods[p].color); }));
-      const pass = i => (cover[i] < 0 || opened[cover[i]]) && (budCover[i] < 0 || bloomed[budCover[i]]) && (grid[i] === '.' || sites.has(i) || (CHANNELS.includes(grid[i]) && grid[i] !== '.' && grid[i] !== '#' && free.has(grid[i])));
+      const pass = i => (cover[i] < 0 || opened[cover[i]]) && (budCover[i] < 0 || bloomed[budCover[i]]) && (wellCover[i] < 0 || filled[wellCover[i]]) && (grid[i] === '.' || sites.has(i) || (CHANNELS.includes(grid[i]) && grid[i] !== '.' && grid[i] !== '#' && free.has(grid[i])));
       const seen = new Uint8Array(n), q = [];
       const sources = ch && spring ? [...entries, ...ch.exits.map(e => e.cell)] : entries;
       for (const e of sources) if (e >= 0 && e < n && pass(e) && !seen[e]) { seen[e] = 1; q.push(e); }
@@ -672,18 +763,20 @@
       let changed = false; last = seen;
       ls.forEach((l, i) => { if (!open[i] && seen[l.key]) { open[i] = 1; changed = true; } });
       if (ch && !spring && seen[ch.spring]) { spring = true; changed = true; }
+      const beside = i => { const x = i % w; return [i - w, i + w, x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1].some(j => j >= 0 && j < n && seen[j]); };
+      wl.forEach((o, k) => { if (!filled[k] && free.has(o.material) && o.cells.some(beside)) { filled[k] = 1; changed = true; } });
       // a flooded cell is never under a closed shutter, so it counts as clearable work of its material
-      ss.forEach((s, k) => { if (opened[k]) return; let got = 0; for (let i = 0; i < n; i++) if (seen[i] && grid[i] === s.material) got++;
+      ss.forEach((s, k) => { if (opened[k]) return; let got = poured(s.material); for (let i = 0; i < n; i++) if (seen[i] && grid[i] === s.material) got++;
         if (got >= s.count) { opened[k] = 1; changed = true; } });
       // a flooded colour cell is never under a closed bud or shutter, so it counts as clearable work of any material
-      if (bs.length) { let got = 0; for (let i = 0; i < n; i++) if (seen[i] && grid[i] !== '.' && grid[i] !== '#') got++;
+      if (bs.length) { let got = poured(null); for (let i = 0; i < n; i++) if (seen[i] && grid[i] !== '.' && grid[i] !== '#') got++;
         bs.forEach((b, k) => { if (!bloomed[k] && got >= b.count) { bloomed[k] = 1; changed = true; } }); }
       if (!changed) break;
     }
     // the repair's count (17 §8): the flooded cells of its material at the fixed point
     let repair = true;
-    if (level.repair) { let got = 0; for (let i = 0; i < n; i++) if (last[i] && grid[i] === level.repair.material) got++; repair = got >= level.repair.count; }
-    return { latches: ls.map((_, i) => i).filter(i => !open[i]), shutters: ss.map((_, k) => k).filter(k => !opened[k]), buds: bs.map((_, k) => k).filter(k => !bloomed[k]), spring, repair };
+    if (level.repair) { let got = poured(level.repair.material); for (let i = 0; i < n; i++) if (last[i] && grid[i] === level.repair.material) got++; repair = got >= level.repair.count; }
+    return { latches: ls.map((_, i) => i).filter(i => !open[i]), shutters: ss.map((_, k) => k).filter(k => !opened[k]), buds: bs.map((_, k) => k).filter(k => !bloomed[k]), wells: wl.map((_, k) => k).filter(k => !filled[k]), spring, repair };
   }
   // the columns blocked at the start: a latch at depth 0 whose key the start board does not reach
   function startBlocked(level) {
@@ -694,6 +787,7 @@
   function assertAccounting(state,allowReturning=false) {
     const cells = new Array(CHANNELS.length).fill(0), pods = cells.slice();
     for (const c of state.board) if (c >= 0) cells[c]++;
+    if (state.well) state.well.forEach((k, i) => { cells[state.meta.wells[i].material] += k; });
     state.remaining.forEach((n, p) => pods[state.meta.colours[p]] += n);
     if (cells.some((n, c) => n !== pods[c])) throw new Error('Work was created or lost.');
     const live = []; // full tray, not only the exposed heads
@@ -704,6 +798,6 @@
   }
 
   return { CHANNELS, CAPACITY, OPEN, WALL, HIDDEN, revealCells, syncCells, known, blockAt, openLatches, syncLatches, blockedColumns, latchKeysBlocked, objectsBlocked,
-    openShutters, syncShutters, shutterLeft, shutAt, openBuds, syncBuds, budLeft, budAt, repairPlace, syncRepair, repairLeft, repairDue, broken, channelChoices, readyChannel, syncChannel, rideOf, create, clone, reach, routeTo, bridgeChoices, topPods,
+    openShutters, syncShutters, shutterLeft, shutAt, openBuds, syncBuds, budLeft, budAt, wellAt, targetColour, wellLeft, workLeft, deliver, syncWells, repairPlace, syncRepair, repairLeft, repairDue, broken, channelChoices, readyChannel, syncChannel, rideOf, create, clone, reach, routeTo, bridgeChoices, topPods,
     legal, check, canTap, compactSlots, step, signature, observation, view, queueEmpty, validate, assertAccounting, settle };
 });

@@ -51,7 +51,7 @@ for(const r of recs){const t0=Date.now(),res={key:r.key,game:r.game,set:r.set,le
    res.checks.routeFast={status:fast.status,end:fm.end,taps:fm.capsules.taps,routeTaps:route.route.length,cleared:Math.round(100*fm.clearedCells/fast.cells),zeroFreeShare:fm.buffer?.zeroFreeShare??null,meanFree:fm.buffer?.meanFree??null};}
   res.checks.sequences=S.count(r.model,cap,+(arg("--count-budget")||5000));res.checks.minCapacity=S.minCapacity(r.model,cap);
   // what is open at the start: tops that can be tapped, and those whose colour the ants can reach now
-  {const s=E.R.create(r.model,cap),reach=new Set(E.R.reach(s).targets.map(i=>s.board[i])),tops=E.R.topPods(s);res.checks.start={tops:tops.length,tappable:E.R.legal(s).filter(a=>a.type==='tap').length,useful:tops.filter(p=>reach.has(s.meta.colours[p])).length,reachableCells:E.R.reach(s).targets.length};}
+  {const s=E.R.create(r.model,cap),reach=new Set(E.R.reach(s).targets.map(i=>E.R.targetColour?E.R.targetColour(s,i):s.board[i])),tops=E.R.topPods(s);res.checks.start={tops:tops.length,tappable:E.R.legal(s).filter(a=>a.type==='tap').length,useful:tops.filter(p=>reach.has(s.meta.colours[p])).length,reachableCells:E.R.reach(s).targets.length};}
   res.strategies={};
   for(const k of ORDER){const st=STRATEGIES[k],n=st.random?RANDOM:1,runs=[];
    for(let i=0;i<n;i++){const tr=run(E,r.model,{player:st.make(1000+i*7919,E),capacity:cap});const m=fromTrace(tr);

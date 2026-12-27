@@ -40,3 +40,54 @@ export function budCases(){return [
  {name:'bud pair equal',definition:budPair(10,10),route:[tap(1),tap(0),tap(2),tap(3)]},
  {name:'bud jam',definition:budJam(),route:[tap(0),tap(4),tap(1),tap(5),tap(2),tap(6),tap(3)]},
  {name:'bud all',definition:budAll(),route:[tap(1),tap(0),tap(2),tap(3)]}];}
+
+// Small hand-made levels with Drop's well (17 §8 «Drop Колодец», the owner, 2026-12-27; README «Well»), shared the same
+// way by test/well.test.mjs, test/perf.test.mjs, verify.mjs --fixtures and the C# conformance fixture's well cases.
+//
+// The board (picture rows top first): an empty 5×2 area for the well, closed in by G above, B at both sides and A under
+// it; the ring round the picture that the entry opens onto reaches R, the ends of G, both B columns and the A row at
+// once, the well only when one of its neighbours is gone.
+//   RRRRRRR
+//   GGGGGGG
+//   B.....B
+//   B.....B
+//   BAAAAAB
+const WELL=['RRRRRRR','GGGGGGG','B.....B','B.....B','BAAAAAB'];
+export function wellBoard(rows=WELL){const b=boardOf({id:'T',title:'t',rows}),at=(x,y)=>(b.h-1-(y+2))*b.w+x+2;
+ const rect=(x0,y0,x1,y1)=>{const cs=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)cs.push(at(x,y));return cs.sort((p,q)=>p-q);};
+ return {b,at,rect,well:rect(1,2,5,3)};}
+// pods 0 A 5 + 5 for the well, 1 B 6, 2 G 7, 3 R 7 in four columns; one well of A counting 5
+export function wellToy(count=5){const {b,well}=wellBoard();
+ return {...base(b),capacity:5,pods:[{color:'A',count:5+count},{color:'B',count:6},{color:'G',count:7},{color:'R',count:7}],tray:[[0],[1],[2],[3]],wells:[{cells:well,material:'A',count}]};}
+// a well of a material with no cell on the board (D), its work split between two pods that wait for it at once
+export function wellOnly(){const {b,well}=wellBoard();
+ return {...base(b),capacity:5,pods:[{color:'D',count:4},{color:'D',count:6},{color:'A',count:5},{color:'B',count:6},{color:'G',count:7},{color:'R',count:7}],
+  tray:[[0,5],[1],[2],[3],[4]],wells:[{cells:well,material:'D',count:10}]};}
+// two wells of one material side by side (a B wall between them): both take deliveries at once, the nearer first
+export function wellPair(c0=5,c1=5){const {b,rect}=wellBoard(['RRRRRRR','GGGGGGG','B..B..B','B..B..B','BAAAAAB']);
+ return {...base(b),capacity:5,pods:[{color:'A',count:5+c0+c1},{color:'B',count:8},{color:'G',count:7},{color:'R',count:7}],tray:[[0],[1],[2],[3]],
+  wells:[{cells:rect(1,2,2,3),material:'A',count:c0},{cells:rect(4,2,5,3),material:'A',count:c1}]};}
+// four places and the well's work split over four pods, the A row that closes it behind them: the four first is a jam
+export function wellJam(){const {b,well}=wellBoard();
+ return {...base(b),capacity:4,pods:[{color:'D',count:3},{color:'D',count:3},{color:'D',count:2},{color:'D',count:2},{color:'A',count:5},{color:'B',count:6},{color:'G',count:7},{color:'R',count:7}],
+  tray:[[0,4],[1,5],[2,6],[3,7]],wells:[{cells:well,material:'D',count:10}]};}
+// a delivery that ends four counters at once: the well (A 5), a shutter over the left of R (A 7), a bud over the right of R (7 of
+// any work) and the repair (A 7, four places at the start)
+export function wellAll(){const {b,rect}=wellBoard(['RRRRRRR','GGGGGGG','B..BBBB','B..BBBB','BAABBBB']);
+ return {...base(b),pods:[{color:'A',count:7},{color:'B',count:15},{color:'G',count:7},{color:'R',count:7}],tray:[[0,2],[1],[3]],
+  wells:[{cells:rect(1,2,2,3),material:'A',count:5}],shutters:[{cells:rect(0,0,2,0),material:'A',count:7}],buds:[{cells:rect(4,0,6,0),count:7}],repair:{material:'A',count:7}};}
+// an empty cell with the latch's key beside the well, closed in by B: only the well's opening reaches it; the G and R pods
+// stand behind the latch
+export function wellLatch(){const {b,at,rect}=wellBoard(['RRRRRRR','GGGGGGG','B..BBBB','B...BBB','BAABBBB']);
+ return {...base(b),capacity:5,pods:[{color:'A',count:7},{color:'B',count:14},{color:'G',count:7},{color:'R',count:7}],tray:[[1],[0,2,3]],
+  wells:[{cells:rect(1,2,2,3),material:'A',count:5}],latches:[{column:1,depth:1,key:at(3,3)}]};}
+// each toy with a winning route
+export function wellCases(){return [
+ {name:'well',definition:wellToy(),route:[tap(0),tap(1),tap(2),tap(3)]},
+ {name:'well late',definition:wellToy(10),route:[tap(3),tap(2),tap(0),tap(1)]},
+ {name:'well only',definition:wellOnly(),route:[tap(0),tap(1),tap(2),tap(3),tap(4),tap(5)]},
+ {name:'well pair',definition:wellPair(),route:[tap(0),tap(1),tap(2),tap(3)]},
+ {name:'well pair uneven',definition:wellPair(5,10),route:[tap(1),tap(0),tap(2),tap(3)]},
+ {name:'well jam',definition:wellJam(),route:[tap(0),tap(4),tap(1),tap(5),tap(2),tap(6),tap(3),tap(7)]},
+ {name:'well all',definition:wellAll(),route:[tap(0),tap(1),tap(2),tap(3)]},
+ {name:'well latch',definition:wellLatch(),route:[tap(0),tap(1),tap(2),tap(3)]}];}

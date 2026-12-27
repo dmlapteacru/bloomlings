@@ -554,6 +554,42 @@ contract, which the C# port follows:
   in `ObjectsBlocked`, introduction 251/253), `RoundJson` (`board.buds`). The reference fixture's `buds` (the six toys of
   `perf/toys.mjs budCases` and L5, L13, L28 given a bud by a fixed rule) are replayed by `RoundBudTests`; the look comes later.
 
+**Well** (17 §8 «Drop Колодец», §9: introductions on 351 and 353; the owner's word of 2026-12-27: «Вариант B1, и нужно,
+чтобы персонажи … просто прыгали в него. Как будто исчезает там, то есть наполняется фонтан»; mechanic name `well`, «колодец
+Drop»; spec 006 FR-073). The engine's contract, which the C# port follows:
+
+- *Level data.* `definition.wells` (exported as `board.wells` of `round-level.v1`, each `{cells, code, count}`) = `[{cells,
+  material, count}, …]`: `cells` sorted cell indices `y*w+x` forming a full rectangle of cells without a colour (`.`; never
+  an entry, a latch's key, the channel's spring or an exit, a bridge's anchor or another well's cell); `material` one code;
+  `count` ≥ 1 deliveries. Index `i` is well `i` of the events. A level without wells has no `wells` key.
+- *Work.* W = N + D (17 §3): the pods of a material carry its cells and its deliveries (`exact accounting`), and a delivery
+  counts as its material's work for the shutters, for the buds and for the repair, as a clear does. The level is won only
+  with every cell cleared and every well full (`R.workLeft`).
+- *Closed area.* The well's cells are WALL on the prepared board (no passage, no target cells) until its last delivery, then
+  all of them open together as passage. `state.well` (an Int16Array of the numbers left; `null` without wells) is no
+  function of the board, so the signature, a clone and a checkpoint keep it (`syncWells` puts the areas back on a restored
+  board).
+- *One target.* A well with deliveries to come is one entry of `reach().targets`, the id `board.length + i`, at the distance
+  of its nearest cell; the targets stay sorted by distance, then by id, so a cell comes before a well at the same distance
+  and the well has no priority (17 §8). `R.wellAt(state, target)` tells a well (its index) from a cell (-1),
+  `R.targetColour(state, target)` the material a target works for: anything that maps targets to colours uses it, never
+  `state.board[target]`. The route ends on the well's nearest cell (the smaller index at a tie).
+- *Delivery.* Several walkers may be under way to one well, never more than its number (the timeline's `wellOut`, a
+  reservation). A walker's clear at the well is its delivery: `{type:'clear', …, well}`, then `{type:'wellFill', well, left}`
+  and at zero `{type:'wellOpen', well}`, before everything else the change causes (shutters, buds, the repair, cell
+  reveals, latches, the channel). It does not walk back (the owner: it jumps in and is gone): its `done` is its `clear`, so
+  the pod's place is free as soon as its last delivery is in.
+- *Validation* (`R.validate`): `well` (an empty list, bad cells, not a full rectangle, a cell with a colour or taken by
+  something else, an unknown material, a bad count); then, when the rest is sound, `well unreachable` from
+  `R.objectsBlocked` (its `wells`: the flood with the closed wells as walls; a well is filled once it is reached and enough
+  of its material can be taken). Doses (17 §7–§9) are the builder's.
+- *Conformance lines*: `<µs> wellFill well=<i> left=<n>` and `<µs> wellOpen well=<i>`, at the time of the delivery's clear
+  line (whose `cell` is the well's nearest cell) and right after it, before every other line of that time.
+- *Measures* (17 §10): a bot's colour position counts a delivery at the well's middle (`tools/level-stats/strategies.mjs`).
+- *Boosters* (C# only): Bloom Burst fills nothing (a delivery is a unit of a pod's quota); a well is no cell to burst.
+- *Tests*: `test/well.test.mjs` on the toys of `perf/toys.mjs` (`wellCases`, also played by `perf/verify.mjs --fixtures`).
+- *Builder*: «Well in the builder» below.
+
 **Channel and shutters in the builder** (2026-11-05; `lib.mjs` `SUPPORTED` lists `canal` and `shutters`; generator
 revision `wave.mjs` `GEN` 2026-11-05). Both are placed once per job in `tune.mjs` `tuneJob`, before the queue is tuned,
 so the quick tests and every check see them; `levels.mjs candidate` copies the board's `channel` / `shutters` into the
@@ -668,6 +704,31 @@ recipe that does not match them.
   `checks.buds`: each bud's `atW`, `command`, `front` (its cells that are targets at once) and `held`; no new front at the
   opening and the material it holds are notes). The §5 random test and every other measure are unchanged: the engine plays
   the bud.
+
+**Well in the builder** (2026-12-27; `lib.mjs` `SUPPORTED` lists `well`, generator revision `wave.mjs` `GEN` 2026-12-27). Placed
+once per job in `tune.mjs` `tuneJob` after the channel and before the key spots, the shutters and the buds, so all of them
+keep off it; `levels.mjs candidate` copies the board's `wells` into the level and refuses a recipe that does not match them.
+
+- *Number* (`doses`, `WELL_T`; 17 §7): lead Normal 1, Hard and Super Hard 1–2, an additional one 1, an introduction 1, a
+  queue under 16 pods 1; two when one would ask for more than `WELL.most` (120) deliveries.
+- *Deliveries* (`wellTotals`; 17 §7–§9): all wells together 5–10 / 10–20 / 15–25 % of N by class (three types: the lead's
+  lower half, `wellHalf`), an additional one and an introduction the lowest value at 5 % N or more; a multiple of 5, at
+  least 5, shared between two wells in even fives.
+- *Place* (`placeWells`, `WELL`; 17 gives no size: this is the builder's own rule). The level takes a rectangle out of the
+  picture (its `overlay.keys`, as a latch's key spots; the picture itself is unchanged): about 17 % of the board's width, 5–10
+  cells a side, width and height at most one apart, enclosed all round (never beside what the start reaches), 2 cells from
+  another well, its edge at 10–70 % of the deepest cell (aimed at 35 %), never closing a colour cell off. At least 60 % of
+  its cells are one colour, and with its rim it touches at most two of the picture's features (one-colour areas of up to
+  1.5 % N: an eye, a highlight, a mouth). A material keeps at least 40 % of its cells and 20. Preferred: flat, no feature
+  touched, and an area whose opening shortens the way to many cells. A picture without such a place carries no well
+  (`rounds.mjs wellFitsPic`, `wave.mjs eligible`): on 2026-12-27 103 of the 137 free pictures take one, 62 two.
+- *Material*: of the level's palette, with 20 cells or more, not the colour the well stands in, two wells two materials.
+- *Work* (`withWork`, `workOf`): the deliveries join their material's volume, so the pods and their budget go by W = N + D,
+  and the counters of shutters, buds and the repair are shares of it; the areas, doses by N and columns stay with N.
+- *Checks* (`dosesOk`, `wellErrors`, `evaluate`, `audit.mjs`): the recipe and the wells agree; number and deliveries by
+  class and role; not reached at the start; an introduction exactly one; on the saved solution every well is filled, one
+  that alone leads on to colour cells before 80 % W (17 §8, `measure.mjs wellCheck`, `WELL_BY`; recorded as `checks.wells`:
+  `reachedAtW`, `atW`, `command`, `opens`); a well filled later without leading on is a note.
 
 **Picture selection** (the owner, 2026-11-01).
 

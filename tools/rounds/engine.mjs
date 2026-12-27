@@ -13,8 +13,10 @@
 // key (a column element that opens when it is on top and an open path reaches its key, 17 §8; rules.cjs openLatches;
 // tools/rounds/README.md «Latch and key»), the Drop water channel (a chosen exit becomes an extra entry, 17 §8; rules.cjs
 // channelChoices, README «Channel»), the Twig wooden shutters (a lid that opens when the work of its material reaches
-// its count, 17 §8; rules.cjs openShutters, README «Shutters») and Bloom's closed bud (petals that open when the work of
-// any material reaches its count, 17 §8, 2026-12-24; rules.cjs openBuds, README «Bud»). Others are listed in
+// its count, 17 §8; rules.cjs openShutters, README «Shutters»), Bloom's closed bud (petals that open when the work of
+// any material reaches its count, 17 §8, 2026-12-24; rules.cjs openBuds, README «Bud») and
+// Drop's well (an area that takes deliveries of one material and then opens, 17 §8, 2026-12-27; rules.cjs deliver, README
+// «Well»). Others are listed in
 // lib.mjs SUPPORTED and refused by the level builder until the engine plays them. The playable pilot
 // (tools/gameplay-pilot-v10) embeds these same files.
 import {createRequire} from 'node:module';

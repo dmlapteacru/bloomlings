@@ -25,7 +25,8 @@ export const recipeFitsPods=(recipe,P)=>P>=16||(recipe||'none').split('+').filte
 export const LATCH_MIN={Normal:3,Hard:2,'Super Hard':2};
 export const latchFits=(recipe,cls,P,cols=3)=>!(recipe||'none').split('+').includes('latch')||P>=cols*(LATCH_MIN[cls]+2);
 // the generator's revision (README «The generator»): banked candidates and placed levels carry it as `gen`; the wave's
-// rebuild (rebuildSet) leaves levels built under it alone. 2026-12-24: Bloom's closed bud ('bud') in the builder
+// rebuild (rebuildSet) leaves levels built under it alone. 2026-12-27: Drop's well ('well') in the builder (levels.mjs
+// placeWells, wellTotals; W = N + D in the pods and the counters; measure.mjs wellCheck). 2026-12-24: Bloom's closed bud ('bud') in the builder
 // (levels.mjs placeBuds, budCounts, the combined closed area with shutters; measure.mjs budCheck: every bud open before
 // 80 % W on the saved solution). 2026-12-13: Twig's repair of the fifth place ('repair') in the
 // builder (levels.mjs pickRepair, repairCounts; measure.mjs repairCheck: repaired by 60 % W on the saved solution). 2026-11-07: the water channel's island behind water (17 §8
@@ -39,7 +40,7 @@ export const latchFits=(recipe,cls,P,cols=3)=>!(recipe||'none').split('+').inclu
 // zone 50–65 % (out of it only as a fallback; the dry placement leaves such a position open to build). 2026-11-02b: the owner's decisions of 2026-11-02 (families
 // twice a wave 10 apart, breathers 75–90 % with one light mechanic, accents outside the 10+ window, the regular Normal
 // aimed at the middle of its zone)
-export const GEN='2026-12-24';
+export const GEN='2026-12-27';
 // a breather's light mechanics (17 §5 «Передышка», the owner, 2026-11-02): hidden pods or hidden cells by default (never
 // both), one plain link pair when the share stays above the zone; a recipe of at most one of them
 // (the owner, 2026-12-25: one closed bud too, where the wave plan gives the breather a bud; never a links pair in its place)
@@ -144,14 +145,14 @@ const hash=(s,n)=>(([...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)^Math.imul
 const typesOf=r=>(r||'none')==='none'?[]:r.split('+');
 
 // May picture p take position q (band aside)? p: {id, N, colours, pack, hidden (colours hidden at the start), weak,
-// holes (key holes), channel (a water channel fits), P (pods by §3), family, motifs, fits (levels whose stage it fits)}; q: {level, cls, intro, recipe,
+// holes (key holes), channel (a water channel fits), well (a well's flat place fits), P (pods by §3), family, motifs, fits (levels whose stage it fits)}; q: {level, cls, intro, recipe,
 // breather, after (the first Normal after a Hard), latchNeed, canal (a water channel: p.channel false refuses, levels.mjs
-// placeChannel)}. Hard and Super Hard need 3+ colours hidden at the start (17 §2); a weak picture only with a
+// placeChannel), well (Drop's well: p.well false refuses, levels.mjs placeWells)}. Hard and Super Hard need 3+ colours hidden at the start (17 §2); a weak picture only with a
 // mechanic; two mechanic types need 16+ pods (§7); a latch needs key holes; a breather position takes a picture up to
 // ~550 cells first, other Normal positions never one (it would be a breather by 17 §5).
 export function eligible(p,q){if(!p.fits.has(q.level))return false;const t=typesOf(q.recipe);
  if(q.cls!=='Normal'&&p.hidden<3)return false;if(q.cls==='Normal'&&!q.intro&&p.weak&&!t.length)return false;
- if(!recipeFitsPods(q.recipe,p.P))return false;if((q.latchNeed||0)>(p.holes||0))return false;if(q.canal&&p.channel===false)return false;if(!latchFits(q.recipe,q.cls,p.P,p.N<1000?3:4))return false;
+ if(!recipeFitsPods(q.recipe,p.P))return false;if((q.latchNeed||0)>(p.holes||0))return false;if(q.canal&&p.channel===false)return false;if(q.well&&p.well===false)return false;if(!latchFits(q.recipe,q.cls,p.P,p.N<1000?3:4))return false;
  // a small picture on a Normal position makes it a breather (17 §5): only a light recipe (none, hidden pods, hidden cells,
  // a link pair) fits it
  if(!q.breather&&q.cls==='Normal'&&!q.intro&&q.level>3&&p.N<=BREATHER_N&&!breatherRecipeOk(q.recipe))return false;
