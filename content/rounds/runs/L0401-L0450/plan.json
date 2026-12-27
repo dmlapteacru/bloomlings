@@ -2513,14 +2513,15 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P1127",
-   "title": "Алый гибискус с крупной серединой",
-   "N": 1195,
-   "band": "800–1200",
-   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 6,
-   "P": 30,
-   "wantLoss": true
+   "picture": "P0853",
+   "title": "Квокка с рюкзаком-персиком",
+   "N": 1168,
+   "hidden": 7,
+   "wantLoss": true,
+   "tried": [
+    "P1127"
+   ],
+   "swappedFrom": "P1127"
   },
   {
    "level": 424,
@@ -2542,13 +2543,14 @@
    "intro": null,
    "recipe": "links+canal+cells",
    "slot": "Hard",
-   "picture": "P0853",
-   "title": "Квокка с рюкзаком-персиком",
-   "N": 1168,
-   "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 7,
-   "P": 30
+   "picture": "P1127",
+   "title": "Алый гибискус с крупной серединой",
+   "N": 1195,
+   "hidden": 6,
+   "tried": [
+    "P0853"
+   ],
+   "swappedFrom": "P0853"
   },
   {
    "level": 426,
@@ -2755,6 +2757,17 @@
     "P1085"
    ],
    "swappedFrom": "P1085"
+  },
+  {
+   "level": 440,
+   "cls": "Super Hard",
+   "intro": null,
+   "recipe": "links+well+hidden",
+   "slot": "Super Hard",
+   "picture": "P0836",
+   "title": "Шахматный конь перевозит яблоко",
+   "N": 1128,
+   "hidden": 6
   },
   {
    "level": 441,

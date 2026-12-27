@@ -1,7 +1,7 @@
 {
  "code": "P0062",
- "state": "used",
- "usedBy": "L0406",
+ "state": "free",
+ "usedBy": null,
  "version": 1,
  "title": "Букет тюльпанов в вазе",
  "theme": "batch-0061",

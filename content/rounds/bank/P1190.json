@@ -20,6 +20,22 @@
     "акценты: под створками (строим без них)": 1,
     "evaluate: засов: засов 1 (колонка 4): открылся при 89 % W на сохранённом решении, нужно до 80 % (§8)": 1
    }
+  },
+  {
+   "combo": "Normal|well+hidden||tune|after-hard|2026-12-27",
+   "tune": {
+    "slot": "after-hard",
+    "t": null,
+    "attempts": 0,
+    "quick": 0,
+    "evaluated": 0,
+    "seconds": null
+   },
+   "tried": 0,
+   "found": 0,
+   "reasons": {
+    "колодец: на картинке нет места под него среди одного цвета (17 §8)": 1
+   }
   }
  ],
  "tune": {
@@ -29,7 +45,8 @@
    "offset": 2.04,
    "quick": 0.525,
    "at": "2026-12-27"
-  }
+  },
+  "Normal|well+hidden|after-hard": {}
  },
  "placed": [
   "P1190-Nlatch+shutters-g1227-2"

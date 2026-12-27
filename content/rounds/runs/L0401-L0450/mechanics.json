@@ -7,7 +7,7 @@
  "approved": "2026-12-27",
  "approvedBy": "owner",
  "plan": "product/plans/wave-L401-L450-mechanics-plan-2026-12-27.md",
- "note": "The owner approved the plan on 2026-12-27: «Утверждаю список» (asked: «Утверждаете список уровней 401–450, чтобы я начал их собирать?»; before it, on the wells: «и без колодцев»). No new mechanic, no introduction, no bridge and no well. Super Hard every 10th, Hard other multiples of 5; the water channel always with its island; hand Super Hard 440 (one exit better, as L340 and L390). Accents on every Hard and Super Hard. New combinations: 408 latch+repair+cells, 424 latch+shutters, 434 latch+canal+hidden. L434's spare recipe, approved with the plan: latch+canal.",
+ "note": "The owner approved the plan on 2026-12-27: «Утверждаю список». Before it, asked for the list, «и без колодцев»; on 2026-12-27, after the levels were built: «я перепутал, когда сказал \"не надо колодец\". я имел ввиду не надо канал.» So the seven places of the water channel (406, 412, 425, 431, 434, 440, 446) take Drop's well, the rest of the approved list stands. No new mechanic, no introduction, no bridge and no water channel. Super Hard every 10th, Hard other multiples of 5. On 425 the third mechanic is the hidden pods: links+well+cells on Hard gave no level (tests of L351-L400 and of this day). Accents on every Hard and Super Hard. New combinations: 408 latch+repair+cells, 424 latch+shutters, 434 latch+well+hidden.",
  "levels": [
   {
    "level": 401,
@@ -60,9 +60,9 @@
   {
    "level": 406,
    "cls": "Normal",
-   "lead": "canal",
+   "lead": "well",
    "add": [],
-   "recipe": "canal"
+   "recipe": "well"
   },
   {
    "level": 407,
@@ -116,9 +116,9 @@
    "cls": "Normal",
    "lead": "links",
    "add": [
-    "canal"
+    "well"
    ],
-   "recipe": "links+canal"
+   "recipe": "links+well"
   },
   {
    "level": 413,
@@ -233,10 +233,10 @@
    "cls": "Hard",
    "lead": "links",
    "add": [
-    "canal",
-    "cells"
+    "well",
+    "hidden"
    ],
-   "recipe": "links+canal+cells",
+   "recipe": "links+well+hidden",
    "accents": true
   },
   {
@@ -287,11 +287,11 @@
   {
    "level": 431,
    "cls": "Normal",
-   "lead": "canal",
+   "lead": "well",
    "add": [
     "hidden"
    ],
-   "recipe": "canal+hidden"
+   "recipe": "well+hidden"
   },
   {
    "level": 432,
@@ -316,10 +316,10 @@
    "cls": "Normal",
    "lead": "latch",
    "add": [
-    "canal",
+    "well",
     "hidden"
    ],
-   "recipe": "latch+canal+hidden"
+   "recipe": "latch+well+hidden"
   },
   {
    "level": 435,
@@ -373,13 +373,11 @@
    "cls": "Super Hard",
    "lead": "links",
    "add": [
-    "canal",
+    "well",
     "shutters"
    ],
-   "recipe": "links+canal+shutters",
-   "accents": true,
-   "by": "hand",
-   "channelKind": "better"
+   "recipe": "links+well+shutters",
+   "accents": true
   },
   {
    "level": 441,
@@ -429,9 +427,9 @@
   {
    "level": 446,
    "cls": "Normal",
-   "lead": "canal",
+   "lead": "well",
    "add": [],
-   "recipe": "canal"
+   "recipe": "well"
   },
   {
    "level": 447,

@@ -4018,6 +4018,25 @@
     "evaluate: честность скрытых клеток не подтверждена": 1,
     "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 1
    }
+  },
+  {
+   "combo": "Super Hard|links+well+shutters||tune|2026-12-27",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.08,
+    "attempts": 4,
+    "quick": 10,
+    "evaluated": 4,
+    "seconds": 128
+   },
+   "tried": 4,
+   "found": 0,
+   "reasons": {
+    "evaluate: дозы не подходят фактическому классу: связанных 14 вне 8–10 для Hard": 1,
+    "evaluate: нет решения": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 46 % (не больше 25 %, §5)": 1,
+    "evaluate: ниже 5 %": 1
+   }
   }
  ],
  "tune": {
@@ -4040,6 +4059,20 @@
    "cols": 5,
    "offset": 0.81,
    "quick": 0.6,
+   "at": "2026-12-27"
+  },
+  "Super Hard|links+well+hidden|Super Hard": {
+   "t": 0.03,
+   "cols": 4,
+   "offset": -3.01,
+   "quick": 0.05,
+   "at": "2026-12-27"
+  },
+  "Super Hard|links+well+shutters|Super Hard": {
+   "t": 0.08,
+   "cols": 4,
+   "offset": -1.51,
+   "quick": 0.05,
    "at": "2026-12-27"
   }
  },

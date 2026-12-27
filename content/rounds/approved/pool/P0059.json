@@ -1,7 +1,7 @@
 {
  "code": "P0059",
- "state": "used",
- "usedBy": "L0431",
+ "state": "free",
+ "usedBy": null,
  "version": 1,
  "title": "Сердитое облачко с зонтом",
  "theme": "batch-0011",

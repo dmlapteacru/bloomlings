@@ -1,11 +1,21 @@
 # Hand level of levels 401–450
 
-The mechanics plan (`content/rounds/runs/L0401-L0450/mechanics.json`, approved by the owner on 2026-12-27) gives one position to hand
-building (17 §13 «Кто строит уровни»): L440.
+The mechanics plan (`content/rounds/runs/L0401-L0450/mechanics.json`) gave L440 to hand building as links + water channel (one exit better)
++ shutters. Five pictures and ten finished runs with the channel gave no level (P1165, P0836, P1217, P1216, P1220, some of them with `--refine`: the
+exits differed by at most 7 points instead of 10, or only one won). Then the owner took the channel out of these fifty levels
+(2026-12-27, «я перепутал, когда сказал "не надо колодец". я имел ввиду не надо канал.»), so nothing here is built by hand any more.
 
-## L440 Super Hard: links + water channel (one exit better) + shutters
+## The channel's seven places with Drop's well
 
-@@440@@
+| Level | Recipe | Picture | Share | Notes |
+|---|---|---|---|---|
+| L412 | links+well | P0886 | 58 % | `--face 3,0,28,20`: the well had stood on the hippo's face; seed 14 |
+| L425 | links+well+hidden | P1127 | 25 % | links+well+cells gave no Hard level; P0853 has room for a well only on the quokka's cheek, so it went to L423 (links+hidden, 51 %) |
+| L434 | latch+well+hidden | P1084 | 55 % | first try |
+| L440 | links+well+shutters | P0836 | 10 % | `build P0836 --classes "Super Hard" --accents on --seed 6`, 56 s |
+| L406, L431, L446 | well, well+hidden, well | open | | the pictures that carried a channel (P0062, P0059, P1166) win at about 100 % with a well, and so do eleven more small ones; a picture with three or more colours hidden at the start is needed |
+
+Never build one picture in two processes at once: each writes the whole bank file, and the later one drops the other's level.
 
 ## Positions finished after the generator's run
 
