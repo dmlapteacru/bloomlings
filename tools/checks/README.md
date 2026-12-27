@@ -12,6 +12,7 @@ and compares what fails with `known-failures.json`. Exit code 0 means nothing ne
 | `--changed <ref>` | only the groups the changes since `<ref>` (committed or not) can reach, by the table in `rules.mjs` |
 | `--only a,b` | the named groups; `--list` names them |
 | `--jobs N` | at most N cores (all by default) |
+| `--fresh` | replays also the levels that these very rules replayed before on this computer |
 | `--write-preview` | writes the preview's known failures again, after a person looked at them |
 
 Groups: `replays` (every round level's solution, random games and owner attempts against the reference), `pipeline`, `core`
@@ -23,6 +24,10 @@ Groups: `replays` (every round level's solution, random games and owner attempts
 - **Before a transfer, a merge of rules or levels, and an APK**: everything, without options.
 - On four cores: everything 13:39 on 2026-12-25 and 14:32 on 2026-12-27 (100 levels more), a change of a screen (`content`, `client`, `check`, `preview`) 7:17.
 - The three slow kinds of work are split, not thinned: no test, level, game or screen is left out.
+- A level is replayed once (2026-12-27, `RoundReplayMemory`): `rounds validate`, `rounds publish` and `replays` remember in
+  `core/artifacts/replayed-rounds.txt` what they replayed without a difference, under a hash of the level's files, the built
+  rules and the runtime, and replay only what is new to that list. A change of the rules or of the replay replays every level,
+  a new wave its fifty; a fresh clone starts with none. The `replays` line says how many were unchanged.
 - `known-failures.json` holds the failures that were there before (`specs/006-round-levels-in-game/checklists/baseline.md`
   tells their story). A test that passes again is reported so its line can go; a screen's line carries how often it comes, so
   a known screen does not hide another small button. Never add a line to get a change through.
@@ -40,7 +45,7 @@ The owner's word of 2026-12-27: «Запомни, что когда ты пиш�
 
    | Pass | Sees | Time on 400 levels (2026-12-27) |
    |---|---|---|
-   | `RoundConformanceTests.TheLevel_ReplaysAsTheReference` (`replays`) | solution, random games, owner attempts | 1350 s of processor time |
+   | `RoundConformanceTests.TheLevel_ReplaysAsTheReference` (`replays`) | solution, random games, owner attempts | 1350 s of processor time, once |
    | `RoundGameplayTests.EveryPublishedRoundLevel_…` (`client-heavy`) | the Unity core's events, sounds, win | 75 s |
    | `RoundContentClientTests.EveryRoundLevel_…` (`client`) | the client's flow, progress, what follows the last level | 15 s |
    | `playtest/check`, `RoundAnimatorChecks.Run` (`check`) | the animator ends on the rules' state | part of 4:01 |

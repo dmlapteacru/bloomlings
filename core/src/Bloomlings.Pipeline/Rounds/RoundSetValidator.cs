@@ -17,6 +17,9 @@ namespace Bloomlings.Pipeline.Rounds
         /// <summary>Replay every fixture (validate, publish); import leaves it to validate.</summary>
         public bool RunConformance { get; init; } = true;
 
+        /// <summary>The levels replayed before, which need no second replay while nothing about them changed; none replays all.</summary>
+        public RoundReplayMemory? Memory { get; init; }
+
         /// <summary>The palette's normal-vision gate (FR-047).</summary>
         public bool RunReadability { get; init; } = true;
     }
@@ -27,6 +30,12 @@ namespace Bloomlings.Pipeline.Rounds
         public IEnumerable<RoundIssue> Errors => Issues.Where(i => i.IsError);
 
         public bool Passed => !Issues.Any(i => i.IsError);
+
+        /// <summary>Levels replayed in this validation.</summary>
+        public int Replayed { get; init; }
+
+        /// <summary>Levels unchanged since their replay, with the rules unchanged too (<see cref="RoundReplayMemory"/>).</summary>
+        public int Unchanged { get; init; }
     }
 
     /// <summary>
@@ -57,7 +66,8 @@ namespace Bloomlings.Pipeline.Rounds
         {
             var issues = new List<RoundIssue>(content.Issues);
 
-            Dictionary<int, IReadOnlyList<string>> replays = options.RunConformance ? Replays(content, options.Conformance) : new Dictionary<int, IReadOnlyList<string>>();
+            int replayed = 0;
+            Dictionary<int, IReadOnlyList<string>> replays = options.RunConformance ? Replays(content, options, out replayed) : new Dictionary<int, IReadOnlyList<string>>();
 
             // Levels 1..N, no gaps: the game plays them in sequence.
             List<int> numbers = content.Levels.Keys.ToList();
@@ -175,7 +185,7 @@ namespace Bloomlings.Pipeline.Rounds
                 issues.AddRange(RoundReadability.Gate(pairs));
             }
 
-            return new RoundValidation(issues, pairs);
+            return new RoundValidation(issues, pairs) { Replayed = replayed, Unchanged = replays.Count - replayed };
         }
 
         /// <summary>
@@ -361,23 +371,26 @@ namespace Bloomlings.Pipeline.Rounds
         /// Every level's replay, on all the computer's cores (by far the longest part of a validation); a replay reads its own
         /// level and changes nothing, so only the time differs, and the issues are reported in the levels' order.
         /// </summary>
-        private static Dictionary<int, IReadOnlyList<string>> Replays(RoundContent content, IRoundConformance conformance)
+        private static Dictionary<int, IReadOnlyList<string>> Replays(RoundContent content, RoundValidationOptions options, out int replayed)
         {
-            var levels = new List<(int Number, RoundLevel Level, RoundProof Proof, RoundConformanceFixture Fixture)>();
+            RoundReplayMemory memory = options.Memory ?? new RoundReplayMemory(null, fresh: true);
+            var levels = new List<(int Number, RoundFile<RoundLevel> Level, RoundFile<RoundProof> Proof, RoundFile<RoundConformanceFixture> Fixture)>();
             foreach (int number in content.Levels.Keys)
             {
-                if (content.Levels[number].Value is RoundLevel level
+                if (content.Levels[number].Value != null
                     && content.Proofs.TryGetValue(number, out RoundFile<RoundProof>? proof) && proof.Value != null
                     && content.Fixtures.TryGetValue(number, out RoundFile<RoundConformanceFixture>? fixture) && fixture.Value != null)
                 {
-                    levels.Add((number, level, proof.Value, fixture.Value));
+                    levels.Add((number, content.Levels[number], proof, fixture));
                 }
             }
 
             // One level at a time to each core: the levels differ by a factor of thirty.
-            return Partitioner.Create(levels, EnumerablePartitionerOptions.NoBuffering).AsParallel()
-                .Select(l => (l.Number, Errors: conformance.Check(l.Level, l.Proof, l.Fixture)))
-                .ToDictionary(l => l.Number, l => l.Errors);
+            var results = Partitioner.Create(levels, EnumerablePartitionerOptions.NoBuffering).AsParallel()
+                .Select(l => (l.Number, Errors: memory.Check(options.Conformance, l.Level, l.Proof, l.Fixture, out bool played), Played: played))
+                .ToList();
+            replayed = results.Count(l => l.Played);
+            return results.ToDictionary(l => l.Number, l => l.Errors);
         }
 
         /// <summary>The fixture's structure against its proof (the replay itself is <see cref="IRoundConformance"/>'s).</summary>

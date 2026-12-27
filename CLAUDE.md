@@ -82,7 +82,8 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   round levels only (`RoundPlay`, `RoundAnimator`, `RoundBoardLayout`, `LinkTube` in the kit; Daily off, "new levels
   soon" after the last level). After a change of `palette.cjs` or another engine file all nine waves are exported again (`--repack` for an
   unchanged one, `--jobs 4` on four workers) and imported as one set (one folder with every wave's `levels`, `pictures`, `proofs`, `conformance` and an `export.json` of
-  `[1, 400]`); `rounds validate` and `rounds publish` then take about 5 minutes each in Release on four cores (they took 20–40). Since the owner's word of 2026-12-22 ("the cleaner ones for every
+  `[1, 400]`); `rounds validate` then takes about 5 minutes in Release on four cores (it took 20–40); it remembers what it replayed (`RoundReplayMemory`), so `rounds publish`
+  and `tools/checks/run.mjs` replay only what changed since. Since the owner's word of 2026-12-22 ("the cleaner ones for every
   round", "the tones not too close to each other, or it is hard to play"; content v16) 113 of L1–L250 stand on redrawn, cleaner pictures, each number
   with its class, recipe and slot, and the 24 colours are at least ΔE2000 20 apart (were 14; `tools/rounds/engine/palette.cjs`, `RoundMaterial.cs`);
   the redraws, the colour tools and the rebuild scripts are `content/rounds/redraw-2026-12-21/` (its README). Event pictures keep their own colours

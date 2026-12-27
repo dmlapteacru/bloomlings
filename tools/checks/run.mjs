@@ -3,6 +3,7 @@
 //   node tools/checks/run.mjs --changed <ref>    only what the changes since <ref> (committed or not) can reach
 //   node tools/checks/run.mjs --only a,b         the named groups (--list names them)
 //   node tools/checks/run.mjs --jobs N           at most N cores (all of them by default)
+//   node tools/checks/run.mjs --fresh            replays also the levels these very rules replayed before on this computer
 // Exit code 0: nothing failed that is not in known-failures.json. See README.md beside this file.
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, createWriteStream } from 'node:fs';
@@ -16,6 +17,7 @@ const out = join(root, 'core', 'artifacts', 'checks');
 const args = process.argv.slice(2);
 const value = name => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1]; };
 const cores = Math.max(1, Number(value('--jobs')) || availableParallelism());
+if (args.includes('--fresh')) process.env.BLOOMLINGS_REPLAY_ALL = '1'; // RoundReplayMemory
 const known = JSON.parse(readFileSync(join(root, 'tools', 'checks', 'known-failures.json'), 'utf8'));
 
 const core = name => `core/tests/Bloomlings.${name}.Tests`;
@@ -104,14 +106,16 @@ function judge(job, code) {
   const text = existsSync(join(out, `${job.id}.log`)) ? readFileSync(join(out, `${job.id}.log`), 'utf8') : '';
   if (job.trx) {
     const file = join(out, job.trx);
-    const results = existsSync(file) ? parseTrx(readFileSync(file, 'utf8')) : [];
+    const xml = existsSync(file) ? readFileSync(file, 'utf8') : '';
+    const results = parseTrx(xml);
     // A job that broke off or found no tests is a failure of its own, never a quiet pass.
     if (!results.length) { fresh.push(`${job.id}: no test ran (exit ${code}), see ${job.id}.log`); return 'no test ran'; }
     const failed = results.filter(r => r.outcome === 'Failed');
     results.forEach(r => ran.add(r.name));
     failed.forEach(f => known.tests.includes(f.name) ? seen.add(f.name) : fresh.push(`${job.id}: ${f.name}`));
     if (code !== 0 && !failed.length) fresh.push(`${job.id}: broke off (exit ${code}), see ${job.id}.log`);
-    return `${results.length} tests, ${failed.length} failed`;
+    const unchanged = xml.split('unchanged since its replay').length - 1;
+    return `${results.length} tests, ${failed.length} failed` + (unchanged ? `, ${unchanged} of them unchanged since their replay` : '');
   }
   if (job.preview) {
     const finished = /^checks: /m.test(text);

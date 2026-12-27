@@ -58,11 +58,13 @@ namespace Bloomlings.Pipeline.Commands
             Option<string> readability = Cli.Path("--readability-report", string.Empty, "Where to write the palette report (all four visions); default <rounds>/readability-report.json.");
             command.Options.Add(roundsDir);
             command.Options.Add(readability);
+            Option<bool> fresh = FreshOption();
+            command.Options.Add(fresh);
             command.SetAction(parse => Cli.Run(parse, report =>
             {
                 string folder = parse.GetValue(roundsDir)!;
                 RoundContent content = RoundContent.Load(folder);
-                RoundValidation validation = RoundSetValidator.Validate(content, new RoundValidationOptions());
+                RoundValidation validation = RoundSetValidator.Validate(content, new RoundValidationOptions { Memory = Memory(parse.GetValue(fresh)) });
                 string reportPath = parse.GetValue(readability)!.Length > 0 ? parse.GetValue(readability)! : Path.Combine(folder, "readability-report.json");
                 if (validation.Pairs != null)
                 {
@@ -73,8 +75,10 @@ namespace Bloomlings.Pipeline.Commands
                 Report(parse, report, validation.Issues);
                 report["levels"] = content.Levels.Count;
                 report["pictures"] = content.Pictures.Count;
+                report["replayed"] = validation.Replayed;
+                report["unchanged"] = validation.Unchanged;
                 int errors = validation.Errors.Count();
-                Cli.Say(parse, $"rounds validate: {content.Levels.Count} levels, {content.Pictures.Count} pictures, {errors} errors, {validation.Issues.Count - errors} warnings.");
+                Cli.Say(parse, $"rounds validate: {content.Levels.Count} levels, {content.Pictures.Count} pictures, {errors} errors, {validation.Issues.Count - errors} warnings ({Replays(validation)}).");
                 return errors == 0 ? ExitCodes.Success : ExitCodes.ValidationFailed;
             }));
             return command;
@@ -129,10 +133,12 @@ namespace Bloomlings.Pipeline.Commands
             command.Options.Add(roundsDir);
             command.Options.Add(outDir);
             command.Options.Add(version);
+            Option<bool> fresh = FreshOption();
+            command.Options.Add(fresh);
             command.SetAction(parse => Cli.Run(parse, report =>
             {
                 RoundContent content = RoundContent.Load(parse.GetValue(roundsDir)!);
-                RoundValidation validation = RoundSetValidator.Validate(content, new RoundValidationOptions());
+                RoundValidation validation = RoundSetValidator.Validate(content, new RoundValidationOptions { Memory = Memory(parse.GetValue(fresh)) });
                 Report(parse, report, validation.Issues);
                 if (!validation.Passed)
                 {
@@ -146,11 +152,19 @@ namespace Bloomlings.Pipeline.Commands
                 report["pictures"] = result.Pictures;
                 report["packs"] = new JArray(result.Manifest.Packs.Select(p => p.Path).ToArray());
                 report["removed"] = new JArray(result.Removed.ToArray());
-                Cli.Say(parse, $"rounds publish v{result.Manifest.ContentVersion}: {result.Manifest.Levels.Count} levels, {result.Pictures} pictures, {result.Manifest.Packs.Count} packs → {parse.GetValue(outDir)}");
+                Cli.Say(parse, $"rounds publish v{result.Manifest.ContentVersion}: {result.Manifest.Levels.Count} levels, {result.Pictures} pictures, {result.Manifest.Packs.Count} packs → {parse.GetValue(outDir)} ({Replays(validation)}).");
                 return ExitCodes.Success;
             }));
             return command;
         }
+
+        private static Option<bool> FreshOption() => new Option<bool>("--fresh") { Description = "Replay every level, also one that these rules have replayed before on this computer." };
+
+        /// <summary>What was replayed before counts only for the real replay, never for a test's stand-in.</summary>
+        private static RoundReplayMemory? Memory(bool fresh) => RoundSeams.Conformance is RoundReplayConformance ? RoundReplayMemory.OfThisComputer(fresh) : null;
+
+        private static string Replays(RoundValidation validation) =>
+            $"{validation.Replayed} replayed" + (validation.Unchanged > 0 ? $", {validation.Unchanged} unchanged since their replay" : string.Empty);
 
         private static Option<string> RoundsOption() => Cli.Path("--rounds", DefaultRounds, "The game's rounds folder.");
 

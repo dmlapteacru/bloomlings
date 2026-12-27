@@ -64,6 +64,58 @@ namespace Bloomlings.Pipeline.Tests.Rounds
         }
 
         [Test]
+        public void AReplayedLevel_IsReplayedAgain_OnlyWhenItChangedFailedOrIsAskedFor()
+        {
+            using var content = new RoundTestContent();
+            string file = Path.Combine(content.Root, "artifacts", "replayed.txt");
+            var replay = new Counts();
+
+            // Each validation reads the memory's file anew, as another command does.
+            (int Replayed, int Unchanged, string[] Errors) Run(bool fresh = false)
+            {
+                RoundValidation validation = content.Validate(new RoundValidationOptions
+                {
+                    DefinitionRules = new RoundTestContent.NoDefinitionErrors(),
+                    Conformance = replay,
+                    Memory = new RoundReplayMemory(file, fresh),
+                });
+                return (validation.Replayed, validation.Unchanged, Errors(validation, "conformance"));
+            }
+
+            Assert.That(Run(), Is.EqualTo((2, 0, Array.Empty<string>())), "the first time");
+            Assert.That(Run(), Is.EqualTo((0, 2, Array.Empty<string>())), "nothing changed");
+            Assert.That(replay.Levels, Is.EqualTo(new[] { 1, 2 }));
+            Assert.That(Run(fresh: true), Is.EqualTo((2, 0, Array.Empty<string>())), "asked for");
+
+            foreach (string part in new[] { "levels", "proofs", "conformance" })
+            {
+                File.AppendAllText(content.PathOf(part + "/L0002.json"), "\n");
+                Assert.That(Run(), Is.EqualTo((1, 1, Array.Empty<string>())), $"another text in {part}");
+                Assert.That(replay.Levels.Last(), Is.EqualTo(2));
+            }
+
+            replay.Fails = 1;
+            File.AppendAllText(content.PathOf("levels/L0001.json"), "\n");
+            for (int again = 0; again < 2; again++)
+            {
+                (int replayed, int unchanged, string[] errors) = Run();
+                Assert.That((replayed, unchanged), Is.EqualTo((1, 1)), "a difference is never remembered");
+                Assert.That(errors, Is.EqualTo(new[] { "error L0001 conformance: L0001 differs" }));
+            }
+        }
+
+        [Test]
+        public void AReplaysKey_ChangesWithTheReplay_AndATestsTimingHasNone()
+        {
+            string real = RoundReplayMemory.Key(new RoundReplayConformance(), "a", "b", "c")!;
+
+            Assert.That(RoundReplayMemory.Key(new RoundReplayConformance(), "a", "b", "c"), Is.EqualTo(real));
+            Assert.That(RoundReplayMemory.Key(new RoundReplayConformance(), "ab", "", "c"), Is.Not.EqualTo(real));
+            Assert.That(RoundReplayMemory.Key(new RoundTestContent.Conforms(), "a", "b", "c"), Is.Not.EqualTo(real), "a stand-in proves nothing for the real replay");
+            Assert.That(RoundReplayMemory.Key(new RoundReplayConformance(new RoundProfile(releaseLag: 299_000)), "a", "b", "c"), Is.Null);
+        }
+
+        [Test]
         public void ASchemaError_IsNamedWithTheFile()
         {
             using var content = new RoundTestContent();
@@ -477,6 +529,26 @@ namespace Bloomlings.Pipeline.Tests.Rounds
             {
                 RoundSeams.Conformance = conformance;
                 RoundSeams.DefinitionRules = rules;
+            }
+        }
+
+        /// <summary>Notes the levels it is asked to replay; the level <see cref="Fails"/> differs.</summary>
+        private sealed class Counts : IRoundConformance
+        {
+            private readonly List<int> _levels = new List<int>();
+
+            public int Fails { get; set; }
+
+            public IReadOnlyList<int> Levels => _levels.Take(2).OrderBy(n => n).Concat(_levels.Skip(2)).ToArray();
+
+            public IReadOnlyList<string> Check(RoundLevel level, RoundProof proof, RoundConformanceFixture fixture)
+            {
+                lock (_levels)
+                {
+                    _levels.Add(level.Number);
+                }
+
+                return level.Number == Fails ? new[] { $"L{level.Number:0000} differs" } : Array.Empty<string>();
             }
         }
 

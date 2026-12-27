@@ -37,6 +37,9 @@ namespace Bloomlings.Pipeline.Tests.Rounds
         private static readonly Lazy<RoundContent> GameRounds = new Lazy<RoundContent>(() =>
             RoundContent.Load(Path.Combine(RepositoryRoot, "content", "game", "rounds")));
 
+        // A level that `rounds validate` or an earlier run of this test replayed with these very rules is not replayed again.
+        private static readonly Lazy<RoundReplayMemory> Memory = new Lazy<RoundReplayMemory>(() => RoundReplayMemory.OfThisComputer());
+
         private static IEnumerable<int> Levels()
         {
             string folder = Path.Combine(RepositoryRoot, "content", "game", "rounds", RoundContent.LevelsFolder);
@@ -61,9 +64,17 @@ namespace Bloomlings.Pipeline.Tests.Rounds
         [TestCaseSource(nameof(Levels))]
         public void TheLevel_ReplaysAsTheReference(int number)
         {
-            (RoundLevel level, RoundProof proof, RoundConformanceFixture fixture) = Set(number);
+            (_, RoundProof proof, RoundConformanceFixture fixture) = Set(number);
+            RoundContent content = GameRounds.Value;
 
-            IReadOnlyList<string> errors = new RoundReplayConformance().Check(level, proof, fixture);
+            IReadOnlyList<string> errors = Memory.Value.Check(
+                new RoundReplayConformance(), content.Levels[number], content.Proofs[number], content.Fixtures[number], out bool replayed);
+
+            // tools/checks/run.mjs counts these lines.
+            if (!replayed)
+            {
+                TestContext.Out.WriteLine("unchanged since its replay");
+            }
 
             Assert.That(errors, Is.Empty, string.Join("\n", errors));
             Assert.That(fixture.Games.Count, Is.EqualTo(proof.RandomTest.Runs), "every random game of the proof is in the fixture");

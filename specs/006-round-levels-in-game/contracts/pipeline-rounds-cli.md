@@ -67,6 +67,12 @@ pictures, SHA-256 of each pack) and the packs read by the playtest and the clien
   random test against `measure.mjs` (share and Wilson interval rounded to 0.001, 400 runs when 100 cross a border,
   `classOfShare` = the level's `class` unless the level's exception names the rule `class matches the random test`) and
   the class checks (`pressure` missing is a warning). Levels must be numbered 1..N without gaps.
+- `validate` and `publish` replay a level once (the owner, 2026-12-27; `RoundReplayMemory`): a replay without a difference
+  is remembered in `core/artifacts/replayed-rounds.txt`, this computer's own file, under a hash of the level's, proof's and
+  fixture's texts, the builds of the rules, the reader and the replay, and the runtime. While all of them are the same, the
+  level is not replayed again, by these commands or by `RoundConformanceTests`; every other check runs each time. The last
+  line tells both numbers (`50 replayed, 350 unchanged since their replay`; `replayed` and `unchanged` in `--json`).
+  `--fresh` replays every level.
 - The definition rules (T008) and the conformance replay (T032–T035) are plugged in through `RoundSeams`
   (`IRoundDefinitionRules`, `IRoundConformance`); until then their stand-ins fail every level.
 - `diff --from <git-ref|published-dir|rounds-dir> --to <rounds-dir|published-dir> [--git-folder <dir>]`: a git ref is

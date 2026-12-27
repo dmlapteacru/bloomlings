@@ -54,7 +54,9 @@ script: your part is to run it in order, read the reports, and talk to the owner
    - `dotnet run --no-build -c Release --project core/src/Bloomlings.Pipeline -- rounds validate` (about 5 minutes for 300
      levels on four cores): schemas, definition and placement rules, picture ↔ board, proof completeness, the palette's
      readability, and the conformance replay of every solution window, every random game and every owner attempt.
-     It must end with 0 errors.
+     It must end with 0 errors. A level is replayed once: `publish` and the check run of step 6 take the replays of this step
+     while neither the level nor the rules changed (`RoundReplayMemory`; the last line tells how many were replayed;
+     `--fresh` replays all).
    - `node tools/rounds/transfer-log.mjs validated <from> <to> --note "…"`.
 4. **Diff** against the last published content:
    `dotnet run --no-build -c Release --project core/src/Bloomlings.Pipeline -- rounds diff --from content/game/rounds/published
@@ -62,7 +64,8 @@ script: your part is to run it in order, read the reports, and talk to the owner
    higher `version`; a removed published level is an error.
 5. **Publish**:
    `dotnet run --no-build -c Release --project core/src/Bloomlings.Pipeline -- rounds publish --out content/game/rounds/published`
-   (refuses on any validate error; the content version goes up when the packs change).
+   (refuses on any validate error; the content version goes up when the packs change). Its last line must say "0 replayed"
+   right after step 3; another number means that a level or the rules changed in between.
 6. **Tests**, then commit `content/game/rounds/` (export, levels, pictures, proofs, conformance, published,
    readability report, transfers.jsonl) and push:
    - `node tools/checks/run.mjs`, whole: every suite, the client's check (every round level wins through the client's flow),
