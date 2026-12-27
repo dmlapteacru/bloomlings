@@ -1,6 +1,6 @@
 {
   "catalog": {
-    "version": "economy-1-ccf6aa22ba9ad5c5",
+    "version": "economy-1-3150cc0e9b7d1f6b",
     "cosmetics": {
       "frame.orange": {
         "price": 0,
@@ -38,6 +38,11 @@
         "minLevel": 1
       },
       "frame.march_8": {
+        "price": 0,
+        "free": true,
+        "minLevel": 1
+      },
+      "frame.summer_fest": {
         "price": 0,
         "free": true,
         "minLevel": 1
@@ -249,7 +254,7 @@
   "initialState": {
     "schemaVersion": 1,
     "ownerId": "alice",
-    "catalogVersion": "economy-1-ccf6aa22ba9ad5c5",
+    "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
     "revision": 0,
     "petals": 10000,
     "highestCompletedLevel": 100,
@@ -272,7 +277,7 @@
     "kind": "buy_cosmetic",
     "installationId": "fixture-phone",
     "sequence": 1,
-    "catalogVersion": "economy-1-ccf6aa22ba9ad5c5",
+    "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
     "itemId": "frame.bramble"
   },
   "read": {
@@ -280,7 +285,7 @@
     "code": "loaded",
     "consumed": false,
     "retryable": false,
-    "catalogVersion": "economy-1-ccf6aa22ba9ad5c5",
+    "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
     "catalog": {
       "cosmetics": {
         "frame.orange": {
@@ -319,6 +324,11 @@
           "minLevel": 1
         },
         "frame.march_8": {
+          "price": 0,
+          "free": true,
+          "minLevel": 1
+        },
+        "frame.summer_fest": {
           "price": 0,
           "free": true,
           "minLevel": 1
@@ -530,7 +540,7 @@
     "state": {
       "schemaVersion": 1,
       "ownerId": "alice",
-      "catalogVersion": "economy-1-ccf6aa22ba9ad5c5",
+      "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
       "revision": 0,
       "petals": 10000,
       "highestCompletedLevel": 100,
@@ -561,11 +571,11 @@
     "consumed": true,
     "retryable": false,
     "replayed": false,
-    "catalogVersion": "economy-1-ccf6aa22ba9ad5c5",
+    "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
     "state": {
       "schemaVersion": 1,
       "ownerId": "alice",
-      "catalogVersion": "economy-1-ccf6aa22ba9ad5c5",
+      "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
       "revision": 1,
       "petals": 9650,
       "highestCompletedLevel": 100,

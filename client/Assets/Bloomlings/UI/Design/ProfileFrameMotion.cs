@@ -239,6 +239,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The four standard frames, in the edit card's order (the free frames' first).</summary>
         public static IReadOnlyList<OwnerFrame> Standard { get; } = new[] { Orange, Pink, Blue, Green };
 
+        /// <summary>Summer Shore, Summer Bingo's (2026-12-26): a white and blue rope between gold hoops, hibiscus, a ball, a starfish and a shell; made by <c>tools/summer-bingo</c>, a stand-in until the owner gives his own; still.</summary>
+        public static readonly OwnerFrame SummerShore = new OwnerFrame("summer_fest", "frame-summer-fest", 203f, 203f, 848f, 203f, 203f, 848f, 848f, 100f, 1f, still: true);
+
         /// <summary>The frame an avatar on a page wears while none is chosen (Home, the profile, a leaderboard row).</summary>
         public static OwnerFrame Default => Orange;
 
@@ -253,6 +256,7 @@ namespace Bloomlings.Client.UI.Design
             "egg_trail" => EggTrail,
             "earth_day" => MorningDew,
             "march_8" => SpringBreeze,
+            "summer_fest" => SummerShore,
             _ => null,
         };
 

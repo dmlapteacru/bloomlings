@@ -4,16 +4,15 @@
  "intro": null,
  "gen": "2026-12-13",
  "picture": "P9313",
- "candidate": "P9313-Ncells-g1213-2",
- "recipe": "cells",
+ "candidate": "P9313-Nhidden-g1213-2",
+ "recipe": "hidden",
  "N": 625,
  "W": 625,
  "colours": 6,
  "P": 18,
  "columns": 3,
  "linked": 0,
- "hidden": 0,
- "cells": 44,
+ "hidden": 1,
  "random": {
   "runs": 400,
   "wins": 222,
@@ -111,11 +110,9 @@
   }
  },
  "fairness": {
-  "checked": 12,
-  "unfair": 0,
-  "unknown": 0,
+  "checked": 0,
   "fair": true,
-  "note": "перестановки материалов двух скрытых клеток разного цвета"
+  "note": "одна скрытая — нечего переставлять"
  },
  "strategies": {
   "left-to-right|left": true,
@@ -188,7 +185,17 @@
   "opening": null,
   "hold": true,
   "greedyLoses": false,
-  "hiddenMatters": null,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 16,
+     "revealAt": 1,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
@@ -323,7 +330,8 @@
    },
    {
     "color": "Y",
-    "count": 43
+    "count": 43,
+    "mystery": "depth"
    },
    {
     "color": "Y",
@@ -356,53 +364,7 @@
     15
    ]
   ],
-  "recipe": "cells",
-  "hiddenCells": [
-   245,
-   246,
-   247,
-   274,
-   275,
-   276,
-   277,
-   303,
-   304,
-   305,
-   306,
-   332,
-   333,
-   334,
-   335,
-   395,
-   396,
-   397,
-   424,
-   425,
-   426,
-   427,
-   453,
-   454,
-   455,
-   456,
-   482,
-   483,
-   484,
-   485,
-   567,
-   568,
-   596,
-   597,
-   625,
-   626,
-   654,
-   655,
-   683,
-   684,
-   712,
-   713,
-   741,
-   742
-  ],
+  "recipe": "hidden",
   "difficulty": "Normal"
  }
 }

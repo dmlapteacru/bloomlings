@@ -64,6 +64,9 @@ by hand; its `vox.py`, `sheet.py` and `ex/` are beside it. "Flat colour" below m
 - Main thin details are preferably at least two cells thick. A meaningful single cell, such as an eye, is fine.
 - Shade with a second material of the same hue family on the far side, such as a darker band under a cap or the shadow
   side of a stem. Use it as a solid area, never as noise.
+- A picture of 1300 cells and more, or a whole scene, follows `content/rounds/readable-2026-12-26/STYLE.md` (the owner, 2026-12-26: "the colours lie
+  scattered, it is hard to find the one you need"): at most nine shades, any two 27 apart, 35-75 areas of one colour, at most eight single cells; its
+  `check.py` counts them, its `lib.py` and `motifs.py` draw.
 - With a reference, keep its cell style and the character of its colour areas, but draw the given new subject.
 - Subjects that need a support (a branch under a bird, waves under a boat, grass under a mushroom) may keep it as part
   of the object, kept small.

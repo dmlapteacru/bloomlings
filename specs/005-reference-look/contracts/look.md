@@ -2142,3 +2142,34 @@ below upward. Some things are not drawn whole, a wheel of the barrow." The page 
 - **Its tooltip** has the two avatars as one reward, one picture over the other's corner, "1 of 2". What the page shows and pays is what was written down with
   the last win, whatever an update makes of the plan while the egg waits.
 - What is won is the player's before its show: a page closed in the middle opens on the next stop, a golden egg not collected comes forward again.
+
+### 6.33 Summer Bingo, Summer Fest's page (the owner, 2026-12-26; playtest, Unity not ported)
+
+"It need not be the same format, a trail from below upward ... a radically different mechanic", then, of four drafts, "we make the bingo". The kit's `BingoLook`, `CubePictureRaster`,
+the playtest's `BingoScreen`, `BingoSession`; tokens `ui.bingo.*`, slots `ui.bingo*`; the rules `BingoGame` (four cards of 4 x 4 level pictures, any picture playable from the first day).
+
+- **The page**: the owner's summer scene (the shore behind the first two cards, the meadow behind the others) softened; the header as the trail pages'; the four cards' tabs, each a picture over "9/16"
+  (the check once full), the one in view in a green ring, the red grand chest after them; the card, the popups' cream one with its name on the purple pill: 4 x 4 pictures, a prize on a small raised place at the
+  end of every row and column; under them, in the card's middle, a green bar of 0.74 of its width with "9/16" in the middle of what shows of it, running into the purple chest (his words of the same day: "the digits are not in the
+  middle", "a little shorter"); under the card the green "Pick for me!".
+- **A picture not won** is a pencil drawing on cream: its own cubes in one warm grey, light and dark kept, so it can be told; "Hard" on the red pill over its edge. **Won**, it stands in its colours on
+  white in a green ring.
+- **A tap** brings it forward in 0.32 s over the darkened page (62 %), with how long its level is (Short to 1000 cubes, Medium to 1700, Long), "Hard" where it is, and Play; a tap beside it puts it back in
+  0.24 s from wherever it is. A won one is only looked at ("Solved!"). Nothing pulses.
+- **"Pick for me!"** (his words: "a short randomizer: the pictures begin to light up, then the choice falls on one, it lights up a couple of times and the game begins"): the page darkens by half, ten of the
+  card's pictures left light up one after another in a gold ring, 0.07 s apart at first, 0.24 s at the end, each going out softly as the next one comes; the last one flashes twice (0.56 s), 2.1 s after the
+  tap in all, and stays lit as the way to its level begins. Any picture left is as likely as another, never the one of the draw before while there is another; one left flashes at once. A full card gives way to the next first; back or the cross stops it; with no
+  life left the card that says so comes at once.
+- **Into a level** ("is the way to the game not too quick? and what about the loading screen?"): from "Pick for me!" and from Play through a hero's loading screen as Home's Play (§6.28), the level made under it; the levels of
+  Heart Week and Egg Trail the same since that day (`DesignApp.PlayEvent`). Back from a level at once: the page goes on with the win.
+- **Back with a win** the page opens on the picture in front, grey: its colours rise through it from the foot in 0.75 s, "Solved!", it is looked at for 0.4 s, flies to its cell (0.55 s) and lands with a
+  soft knock and sparkles; the tab and the bar count up. From then on the player may tap on.
+- **A line it closes**: its pictures hop one after another (0.36 s each, 0.10 s apart, sparkles on each) as a light runs along to the prize; the prize leaves its place, 2.3 times as large, hangs over the card
+  0.7 s swaying, beside another where two lines close at once, and flies up off the page; the check pops into its place.
+- **A full card**: its purple chest leaves the bar, opens over the card by itself, stays 3 s, and is back on the bar open with its check; then the next card with pictures left slides in (0.40 s).
+- **The grand prize**, all four full: everything drops off the page, the sign too, the red chest leaps to the middle under "Bingo complete!" and waits for "Tap to open"; its coins and boosters come up, then two
+  avatars in the summer's frame (at a tablet's chest's sides), "Choose your avatar" where Collect will be, Collect once one is chosen. Collected, the show fades in 0.3 s as the page's things come up from its
+  foot (0.6 s); its button gives way to "Completed!" on the purple pill. A write that fails keeps everything with its note.
+- **A tap on a line's prize** says what wins it ("Win all four pictures / of this row!"), on a chest or the grand chest what it holds, in the reward tooltip (§6.31), which takes the next tap for itself. The
+  system back lets a tooltip or the picture in front go first; the grand chest waiting can be left by the cross and comes out again.
+- What is won is the player's before its show; a page closed in the middle counts as seen, a grand prize not collected comes again.

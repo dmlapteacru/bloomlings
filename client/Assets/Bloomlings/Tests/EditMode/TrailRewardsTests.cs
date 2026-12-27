@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Clock;
@@ -15,94 +14,6 @@ namespace Bloomlings.Client.Tests
     /// </summary>
     public class TrailRewardsTests
     {
-        private sealed class FixedClock : IClock
-        {
-            public DateTime UtcNow => new DateTime(2027, 3, 20, 9, 0, 0, DateTimeKind.Utc);
-
-            public DateTime UtcToday => UtcNow.Date;
-        }
-
-        /// <summary>A server economy that answers nothing.</summary>
-        private sealed class Server : IAuthoritativeEconomy
-        {
-            public string OwnerId => "owner";
-
-            public bool IsOnline => true;
-
-            public int Petals => 0;
-
-            public string? UtcDay => null;
-
-            public int DailyClaimed => 0;
-
-            public bool CanClaimDaily => false;
-
-            public int Charges(BoosterKind kind) => 0;
-
-            public int Price(BoosterKind kind) => 0;
-
-            public int ItemPrice(string id) => 0;
-
-            public void Bind(PlayerSave save, Action persist)
-            {
-            }
-
-            public bool TryTakeCharge(BoosterKind kind) => false;
-
-            public bool RequestDaily(int step) => false;
-
-            public bool RecordWin(string claimId, int level, string evidenceJson, bool challenge = false) => false;
-
-            public void Synchronize()
-            {
-            }
-        }
-
-        /// <summary>A player's save as it lies on the disk, broken when told.</summary>
-        private sealed class Disk
-        {
-            private string _saved;
-
-            public Disk(string player)
-            {
-                Save = PlayerSave.CreateNew(player, new DateTime(2027, 3, 19, 0, 0, 0, DateTimeKind.Utc));
-                _saved = SaveSerializer.Write(Save);
-                Open();
-            }
-
-            public PlayerSave Save { get; private set; }
-
-            public EventRewards Rewards { get; private set; } = null!;
-
-            public bool Broken { get; set; }
-
-            public int Writes { get; private set; }
-
-            private void Open()
-            {
-                Rewards = new EventRewards(Save, new EconomyService(Save, EconomyConfig.Bundled, Write), new FixedClock(), Write);
-                Writes = 0;
-            }
-
-            private void Write()
-            {
-                if (Broken)
-                {
-                    throw new IOException("disk full");
-                }
-
-                Writes++;
-                _saved = SaveSerializer.Write(Save);
-            }
-
-            /// <summary>The app closed and opened again: what the disk holds.</summary>
-            public void Relaunch()
-            {
-                Save = SaveSerializer.Read(_saved);
-                Open();
-            }
-        }
-
         private const int HeartLevels = 51, EggLevels = 52;
 
         private static readonly string Me = new string('a', 32), SomeoneNew = new string('b', 32);
@@ -123,7 +34,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void EveryStop_IsPaidOnce_AsItIsReached_AcrossRestartsAndStartOvers()
         {
-            var disk = new Disk(Me);
+            var disk = new EventDisk(Me);
             var rewards = new TrailRewards();
             int coins = disk.Save.Wallet.Petals;
             TrailGame game = Game(TrailPlans.HeartWeek, HeartLevels, 4, Me);
@@ -156,7 +67,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void AFailedWrite_IsTriedAgain_AndPaysOnce_WithOrWithoutARestartBetween()
         {
-            var disk = new Disk(Me);
+            var disk = new EventDisk(Me);
             var rewards = new TrailRewards();
             int coins = disk.Save.Wallet.Petals, first = TrailPlans.HeartWeek.Chests[0].Coins;
             TrailGame game = Game(TrailPlans.HeartWeek, HeartLevels, 5, Me);
@@ -183,7 +94,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void ANewPlayer_GetsNothingOfTheOldOnesProgress()
         {
-            var disk = new Disk(SomeoneNew);
+            var disk = new EventDisk(SomeoneNew);
             int coins = disk.Save.Wallet.Petals;
             TrailGame game = Game(TrailPlans.HeartWeek, HeartLevels, 40, Me).For(disk.Save.LocalPlayerId);
             Assert.That(new TrailRewards().CreditReached(game, disk.Rewards), Is.True);
@@ -195,7 +106,7 @@ namespace Bloomlings.Client.Tests
         public void TheGoldenEgg_WaitsForCollect_AndGivesEverythingInOneWrite_Once()
         {
             TrailPlan plan = TrailPlans.EggTrail;
-            var disk = new Disk(Me);
+            var disk = new EventDisk(Me);
             var rewards = new TrailRewards();
             TrailGame game = Game(plan, EggLevels, EggLevels, Me);
             rewards.CreditReached(game, disk.Rewards);
@@ -226,7 +137,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void ACollectWrittenButNotTheTrailsFile_IsCompletedOnTheNextLaunch()
         {
-            var disk = new Disk(Me);
+            var disk = new EventDisk(Me);
             TrailGame game = Game(TrailPlans.EggTrail, EggLevels, EggLevels, Me);
             game.Open();
             game.ChooseAvatar(TrailPlans.EggAvatars[0]);
@@ -243,7 +154,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void ACollectTheDiskRefused_IsNeverTakenForDone_AndIsPaidByTheRetryOrTheNextLaunch()
         {
-            var disk = new Disk(Me);
+            var disk = new EventDisk(Me);
             var rewards = new TrailRewards();
             TrailGame game = Game(TrailPlans.EggTrail, EggLevels, EggLevels, Me);
             rewards.CreditReached(game, disk.Rewards);
@@ -274,7 +185,7 @@ namespace Bloomlings.Client.Tests
         public void ACollectedGrandStop_MissingFromTheSave_IsPaidAsTheOthersAre()
         {
             // The save read back from its backup, a write older than the trail's own file.
-            var disk = new Disk(Me);
+            var disk = new EventDisk(Me);
             TrailGame game = Game(TrailPlans.EggTrail, EggLevels, EggLevels, Me);
             game.Open();
             game.ChooseAvatar(TrailPlans.EggAvatars[1]);
@@ -295,8 +206,8 @@ namespace Bloomlings.Client.Tests
         {
             PlayerSave save = PlayerSave.CreateNew(Me, new DateTime(2027, 3, 19, 0, 0, 0, DateTimeKind.Utc));
             int writes = 0;
-            var economy = new EconomyService(save, EconomyConfig.Bundled, () => writes++, new Server());
-            var rewards = new EventRewards(save, economy, new FixedClock(), () => writes++);
+            var economy = new EconomyService(save, EconomyConfig.Bundled, () => writes++, new EventDisk.Server());
+            var rewards = new EventRewards(save, economy, new EventDisk.FixedClock(), () => writes++);
             TrailGame game = Game(TrailPlans.EggTrail, EggLevels, EggLevels, Me);
             var trail = new TrailRewards();
             Assert.That(trail.CreditReached(game, rewards), Is.True);

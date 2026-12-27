@@ -16,7 +16,7 @@ namespace Bloomlings.Playtest.Preview
     /// Home's event bubbles (the owner, 2026-12-09 / 2026-12-10; frames 310–315): Home with a bubble a pack in a row across
     /// the sky, each opening its pack's first level; each pack's first level as it opens (‹ › round
     /// "Title N / M", back to Home in Pause's place) in its picture's own colours; and a level a few taps in, counting no
-    /// progress. The packs are <c>content/events/events.json</c>'s (its README: Easter and the summer since the owner's word of 2026-12-21); without them the frames are skipped.
+    /// progress. The packs are <c>content/events/events.json</c>'s (its README); every one of them has a page by now, so Easter's and the summer's are shown here as a series without one is.
     /// </summary>
     public static partial class Fixtures
     {
@@ -42,20 +42,19 @@ namespace Bloomlings.Playtest.Preview
                 return File.Exists(file) ? File.ReadAllBytes(file) : null;
             });
 
-            IReadOnlyList<EventPack> all = EventSeries(root);
-
-            // Those with a page of their own are not browsed (HeartWeekFrames), but Home shows their bubbles as the APK's.
-            EventPack[] packs = all.Where(pack => TrailEvents.Make(pack.Page) == null).ToArray();
+            // Every series of the APK has a page of its own since the summer's (2026-12-26); here all but Heart Week's stand without one, so that browsing a series stays checked.
+            IReadOnlyList<EventPack> series = EventSeries(root), all = series.Select(pack => pack.Page == "heartweek" ? pack : pack.Browsed()).ToArray();
+            EventPack[] packs = all.Where(pack => pack.Page == null).ToArray();
             if (packs.Length == 0)
             {
                 yield break;
             }
 
-            DesignApp Open(string data)
+            DesignApp Open(string data, IReadOnlyList<EventPack>? shown = null)
             {
                 var empty = new ContentSet(0, 0, Array.Empty<LevelDefinition>(), Array.Empty<BasePicture>());
                 var app = new DesignApp(data, empty, new Silence(), false,
-                    rounds: Read(Path.Combine(root, "content", "game", "rounds", "published")), events: all);
+                    rounds: Read(Path.Combine(root, "content", "game", "rounds", "published")), events: shown ?? all);
                 app.LocalClock = () => new DateTime(2026, 12, 26, 12, 0, 0, DateTimeKind.Local);
                 app.Meta.Save.Progression.HighestCompletedLevel = 30;
                 return app;
@@ -65,6 +64,8 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = Open(data);
                 Expect(all.Count == EventNames(root).Length, "every series events.json names is in the build");
+                DesignApp apk = Open(Path.Combine(data, "apk"), series);
+                Expect(apk.Events.Count == 0 && apk.Trails.Count == series.Count(pack => TrailEvents.Make(pack.Page) != null) && apk.Bingo != null, "in the APK every series has its page");
                 Expect(app.Events.Count == packs.Length && app.Trails.Count == all.Count - packs.Length, "a series with a page is a trail event, the others are browsed");
                 app.GoHome();
                 RunTo(app, p, 1.5f);

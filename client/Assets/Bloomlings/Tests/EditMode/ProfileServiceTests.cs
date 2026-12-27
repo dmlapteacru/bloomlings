@@ -21,7 +21,7 @@ namespace Bloomlings.Client.Tests
         private static readonly DateTime Today = new DateTime(2026, 10, 5, 0, 0, 0, DateTimeKind.Utc);
 
         /// <summary>The five free frames (the owner, 2026-10-06), in the catalog's and the edit card's order.</summary>
-        private static readonly string[] FreeFrames = { "frame.orange", "frame.pink", "frame.blue", "frame.green", "frame.royal_hearts", "frame.egg_trail", "frame.earth_day", "frame.march_8" };
+        private static readonly string[] FreeFrames = { "frame.orange", "frame.pink", "frame.blue", "frame.green", "frame.royal_hearts", "frame.egg_trail", "frame.earth_day", "frame.march_8", "frame.summer_fest" };
 
         private static string AvatarFolder => Path.Combine(Application.dataPath, "Bloomlings", "Art", "Avatars", "Resources", "Avatars");
 
@@ -245,7 +245,7 @@ namespace Bloomlings.Client.Tests
             IReadOnlyList<CosmeticItem> free = catalog.FreeOf(CosmeticKind.Frame);
             Assert.That(free.Select(i => i.Id), Is.EqualTo(FreeFrames));
             Assert.That(free.Take(4).Select(i => ProfileFrameMotion.Of(i.Shape)), Is.EqualTo(ProfileFrameMotion.Standard), "the owner's four standard frames (2026-12-18, instead of the five drawn ones)");
-            Assert.That(free.Skip(4).Select(i => ProfileFrameMotion.Of(i.Shape)), Is.EqualTo(ProfileFrameMotion.All), "then the owner's four animated ones (2026-12-18)");
+            Assert.That(free.Skip(4).Select(i => ProfileFrameMotion.Of(i.Shape)), Is.EqualTo(ProfileFrameMotion.All.Append(ProfileFrameMotion.SummerShore)), "then the owner's four animated ones (2026-12-18), then Summer Bingo's (2026-12-26)");
             Assert.That(catalog.Items.Where(i => i.Free).All(i => i.Kind == CosmeticKind.Frame && !i.ForSale), Is.True);
             Assert.That(catalog.Items.Where(i => i.Kind == CosmeticKind.Frame && !i.Free).Select(i => i.Shape).Distinct(), Is.EqualTo(new[] { "frame" }), "the earlier frames keep their plain ring");
 

@@ -207,6 +207,8 @@ namespace Bloomlings.Client.Meta.MiniGames
             Player = player;
         }
 
+        private readonly EventGrand _grand = new EventGrand();
+
         public TrailPlan Plan { get; }
 
         public TrailCut Cut { get; }
@@ -233,16 +235,16 @@ namespace Bloomlings.Client.Meta.MiniGames
         public bool Done => Cut.Done(Wins);
 
         /// <summary>The waiting grand stop's state (<see cref="MakeoverFinale.None"/> until the last win, and always without <see cref="TrailPlan.GrandWaits"/>).</summary>
-        public MakeoverFinale Finale { get; private set; }
+        public MakeoverFinale Finale => _grand.State;
 
         /// <summary>What the grand stop holds, kept from the last win on (a later change of the plan does not change it), or null.</summary>
-        public MakeoverChest? Chest { get; private set; }
+        public MakeoverChest? Chest => _grand.Chest;
 
         /// <summary>The avatar picked from it, or null.</summary>
-        public string? Avatar { get; private set; }
+        public string? Avatar => _grand.Avatar;
 
         /// <summary>Whether the grand stop's reward is the player's and not collected yet.</summary>
-        public bool GrandWaiting => Finale == MakeoverFinale.Closed || Finale == MakeoverFinale.Opened;
+        public bool GrandWaiting => _grand.Waiting;
 
         /// <summary>The state for <paramref name="player"/>: this one when it is theirs, else a fresh one.</summary>
         public TrailGame For(string player) => Player == player ? this : new TrailGame(Plan, Cut.Levels, player);
@@ -271,10 +273,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private void GiveGrand()
         {
-            if (Done && Plan.GrandWaits && Finale == MakeoverFinale.None)
+            if (Done && Plan.GrandWaits)
             {
-                Finale = MakeoverFinale.Closed;
-                Chest = Plan.Grand;
+                _grand.Give(Plan.Grand);
             }
         }
 
@@ -284,70 +285,29 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public bool Open()
         {
-            if (Finale != MakeoverFinale.Closed)
+            if (!_grand.Open())
             {
                 return false;
             }
 
-            Finale = MakeoverFinale.Opened;
             MarkSeen();
             return true;
         }
 
         /// <summary>Picks <paramref name="avatar"/> from the open grand stop's (another until Collect).</summary>
-        public bool ChooseAvatar(string avatar)
-        {
-            if (Finale != MakeoverFinale.Opened || Chest == null || !Holds(Chest, avatar))
-            {
-                return false;
-            }
-
-            Avatar = avatar;
-            return true;
-        }
-
-        private static bool Holds(MakeoverChest chest, string avatar)
-        {
-            for (int i = 0; i < chest.Avatars.Count; i++)
-            {
-                if (chest.Avatars[i] == avatar)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
+        public bool ChooseAvatar(string avatar) => _grand.Choose(avatar);
 
         /// <summary>Whether Collect may take the grand stop: open, an avatar picked where there are some.</summary>
-        public bool CanCollect => Finale == MakeoverFinale.Opened && Chest != null && (Chest.Avatars.Count == 0 || Avatar != null);
+        public bool CanCollect => _grand.CanCollect;
 
         /// <summary>The grand stop's rewards given.</summary>
-        public bool Complete()
-        {
-            if (!CanCollect)
-            {
-                return false;
-            }
-
-            Finale = MakeoverFinale.Completed;
-            return true;
-        }
+        public bool Complete() => _grand.Complete();
 
         /// <summary>
         /// The open grand stop's reward found credited under its key (Collect's save was written, this state was not): completed. One still
         /// closed is a new run's after a start over: it is opened again and pays nothing again.
         /// </summary>
-        public bool CompleteCredited()
-        {
-            if (Finale != MakeoverFinale.Opened)
-            {
-                return false;
-            }
-
-            Finale = MakeoverFinale.Completed;
-            return true;
-        }
+        public bool CompleteCredited() => _grand.CompleteCredited();
 
         /// <summary>
         /// The prototype's start over: the trail from its first level, the next run. Refused while the grand stop waits (its right would be
@@ -363,13 +323,11 @@ namespace Bloomlings.Client.Meta.MiniGames
             Run++;
             Wins = 0;
             Seen = 0;
-            Finale = MakeoverFinale.None;
-            Chest = null;
-            Avatar = null;
+            _grand.Clear();
             return true;
         }
 
-        private const string PlayerKey = "player=", RunKey = "run=", WinsKey = "wins=", SeenKey = "seen=", FinaleKey = "finale=", ChestKey = "chest=", AvatarKey = "avatar=";
+        private const string PlayerKey = "player=", RunKey = "run=", WinsKey = "wins=", SeenKey = "seen=";
 
         /// <summary>The state as lines: <c>seen=</c> only while a win waits to be shown, the grand stop's only once it is the player's.</summary>
         public string[] Format()
@@ -385,20 +343,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 lines.Add(SeenKey + Seen.ToString(CultureInfo.InvariantCulture));
             }
 
-            if (Finale != MakeoverFinale.None)
-            {
-                lines.Add(FinaleKey + (Finale == MakeoverFinale.Closed ? "closed" : Finale == MakeoverFinale.Opened ? "opened" : "completed"));
-                if (Chest != null)
-                {
-                    lines.Add(ChestKey + Chest.Format());
-                }
-
-                if (Avatar != null)
-                {
-                    lines.Add(AvatarKey + Avatar);
-                }
-            }
-
+            _grand.Format(lines);
             return lines.ToArray();
         }
 
@@ -416,8 +361,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             string player = string.Empty;
             int run = 1, wins = -1, seen = -1;
-            string? finale = null, avatar = null;
-            MakeoverChest? chest = null;
+            var grand = new List<string>();
             foreach (string raw in lines)
             {
                 string line = raw.Trim();
@@ -437,17 +381,9 @@ namespace Bloomlings.Client.Meta.MiniGames
                 {
                     seen = Number(shown) ?? -1;
                 }
-                else if (Value(line, FinaleKey) is string state)
+                else
                 {
-                    finale = state;
-                }
-                else if (Value(line, ChestKey) is string contents)
-                {
-                    chest = MakeoverChest.Parse(contents);
-                }
-                else if (Value(line, AvatarKey) is string picked)
-                {
-                    avatar = picked;
+                    grand.Add(line);
                 }
             }
 
@@ -458,24 +394,23 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             var game = new TrailGame(plan, levels, player) { Run = run, Wins = Math.Min(levels, wins) };
             game.Seen = seen < 0 ? game.Wins : Math.Min(game.Wins, seen);
-            if (game.Done && plan.GrandWaits)
+            foreach (string line in grand)
             {
-                game.Finale = finale == "opened" ? MakeoverFinale.Opened : finale == "completed" ? MakeoverFinale.Completed : MakeoverFinale.Closed;
-                game.Chest = chest ?? plan.Grand;
-                game.Avatar = game.Finale != MakeoverFinale.Closed && avatar != null && Holds(game.Chest, avatar) ? avatar : null;
-                if (game.Finale != MakeoverFinale.Closed)
-                {
-                    // It is opened only after its win was shown (Open), whatever the lines say.
-                    game.MarkSeen();
-                }
+                game._grand.Read(line);
+            }
+
+            game._grand.Settle(game.Done && plan.GrandWaits, plan.Grand);
+            if (game.Finale == MakeoverFinale.Opened || game.Finale == MakeoverFinale.Completed)
+            {
+                // It is opened only after its win was shown (Open), whatever the lines say.
+                game.MarkSeen();
             }
 
             return game;
         }
 
-        private static string? Value(string line, string key) => line.StartsWith(key, StringComparison.Ordinal) ? line.Substring(key.Length).Trim() : null;
+        private static string? Value(string line, string key) => EventLines.Value(line, key);
 
-        private static int? Number(string text) =>
-            int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int n) ? n : (int?)null;
+        private static int? Number(string text) => EventLines.Number(text);
     }
 }

@@ -1,7 +1,7 @@
 {
  "format": "round-picture.v1",
  "id": "P9325",
- "version": 2,
+ "version": 3,
  "title": "Морковный торт",
  "family": "Праздники и сезоны",
  "subject": "Морковный торт",
@@ -38,9 +38,9 @@
   "SEZZZZZZOOZAAZZZZZZZZZZAAZOOZAAES",
   "SEZZZAAZZZZZZZZZZAAZZZZZZZZZZAAES",
   "SEZZZZZZZZZZZZOOZZZZOOZZZZZZAAAES",
-  "FEZZZZZZZZZZZZZZZZZZZZZZZZZZZAAEF",
+  "EEZZZZZZZZZZZZZZZZZZZZZZZZZZZAAEE",
   "PPEEEEEEEEEEEEEEEEEEEEEEEEEEEEEPP",
-  "FPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPF"
+  "EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE"
  ],
  "approval": {
   "status": "approved",

@@ -1,5 +1,5 @@
 {
-  "version": "economy-1-ccf6aa22ba9ad5c5",
+  "version": "economy-1-3150cc0e9b7d1f6b",
   "cosmetics": {
     "frame.orange": {
       "price": 0,
@@ -37,6 +37,11 @@
       "minLevel": 1
     },
     "frame.march_8": {
+      "price": 0,
+      "free": true,
+      "minLevel": 1
+    },
+    "frame.summer_fest": {
       "price": 0,
       "free": true,
       "minLevel": 1

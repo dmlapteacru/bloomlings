@@ -29,6 +29,19 @@ The owner's word: the cleaner variant for every round, tones of a picture never 
   gentle positions and the album objects' due levels stay. `events.mjs series` prints the sizes and the biggest step.
 - Large boards from 1450 cells are built with a mechanic (without one they come out too easy): `build_events.mjs`.
 
+## Readable scenes (the owner, 2026-12-26)
+
+The owner's word over the large scenes: twelve shades are good for recognising the picture but hard to play; levels of 2000 cells and more should be
+half as many; the shades further apart; and the colours lie scattered all over, so the eye cannot find the one it needs. Then, over four trial
+pictures: "Yes, redraw all 68 large scenes." The study, the style (`STYLE.md`), the drawing kit and every scene's script are
+`content/rounds/readable-2026-12-26/`. What changed (the numbers and sizes of the sections below are the earlier builds'):
+
+- All 68 large scenes are drawn again, few big things with one dark outline: 26-93 patches of colour instead of 99-460 (the middle one 47 instead of 278), at most 8 crumbs (2 instead of 182). Five an event have 2000
+  cells or more (they were ten or eleven), the rest 1368-1980.
+- Every event picture has at most nine shades with its outline (`small.py` folded the small ones), any two at least ΔE2000 24 apart (27 where possible).
+- `events.mjs` refuses a candidate with accents, with more than nine shades or with two shades under 24; `build.mjs` there builds the candidates
+  (`apply.py --repo` first, which empties the banks of the pictures that changed).
+
 ## Large scenes (the owner, 2026-12-10)
 
 The owner's second sheet per event, "Large Scenes": 25 scenes each, 50×50 to 59×59 cells (2500–3500), 12 colours, read
@@ -86,7 +99,9 @@ embeds them, frames 320–355 show each scene on the album's page at 0 / 4 … 4
   as its own round set, apart from the main levels and their engine. `events.json` (`playtest/Catalog.props` `EventsDir`, the APKs'
   `events/` assets) names the series; one with a `page` is played on its event's map page
   (`playtest/design/TrailEvent.cs` `TrailEvents`): Valentine's on Heart Week's (2026-12-15), Easter's on Egg Trail's (2026-12-25), its levels in
-  order, the wins counted, kept and paid. The others are browsed (the summer; «Добавить Пасху и лето», the owner, 2026-12-21): a
+  order, the wins counted, kept and paid. The summer's is played on Summer Bingo (2026-12-26, `playtest/design/BingoSession.cs`): its 64 pictures lie on
+  four cards of 4 × 4 (`tools/summer-bingo/cards.py`), the player picks which to play, lines, cards and all four are paid. A series without a
+  page is browsed (as Easter's and the summer's were from 2026-12-21; none today): a
   Home bubble opens the level the set was left on (`EventPlaces`, the data folder's `event-places.txt`), ‹ › browse it, a win's
   Next goes on, nothing is counted or paid. The bubbles' pictures are cut from the scenes (`tools/event-bubbles`).
   After a change of `game/`: `dotnet run --project playtest/check -- --publish-dev $PWD/content/events/<event>/published
@@ -95,10 +110,11 @@ embeds them, frames 320–355 show each scene on the album's page at 0 / 4 … 4
 ## The series
 
 - A Hard on every 5th position, Normal otherwise; the first level and each one after a Hard a gentler Normal (75 %+
-  in the random test); no Super Hard.
+  in the random test); no Super Hard. Since 2026-12-26 a Hard near a border may stand there too (nine shades give a clear Hard more seldom), the heaviest
+  ones not early. `event.json`'s `noHard` names pictures that stay Normal (Summer Bingo's cards hold four Hards at the most).
 - The first level has no mechanic; no lead mechanic three times in a row; a mechanic on about two Normals of three.
 - Each picture once, as close to the owner's order as the classes allow. A candidate whose board shows two colours
-  closer than ΔE2000 20 (an accent the builder painted included; 19.5 counts, the hex rounding) is not taken.
+  closer than ΔE2000 24 (23.5 counts, the hex rounding), more than nine shades or an accent the builder painted is not taken.
 - A picture too easy for a regular Normal (the 2–4 colour Valentine pictures: over the zone even in the reverse order)
   is built as a breather (`--slot breather`, 17 §5 «Передышка»: none or one easy mechanic, 75 %+) and placed in the
   gentle positions.
@@ -108,7 +124,11 @@ embeds them, frames 320–355 show each scene on the album's page at 0 / 4 … 4
 ## Rebuild
 
 ```sh
-# candidates (per picture: Normal 'none' + two recipes, Hard two recipes on pictures of 4+ colours)
+# candidates for every picture whose bank is empty, then the ones still missing, then more Hards (content/rounds/readable-2026-12-26, no accents)
+node content/rounds/readable-2026-12-26/build.mjs --jobs 3 <event>
+node content/rounds/readable-2026-12-26/finish.mjs --jobs 4 <event>
+node content/rounds/readable-2026-12-26/finish.mjs --jobs 4 --hards <event>
+# or by hand, always with --accents off (per picture: Normal 'none' + two recipes, Hard two recipes on pictures of 4+ colours)
 ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Normal \
   --recipes none,hidden,links --candidates 8 --no-intro
 ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Hard \
@@ -118,7 +138,7 @@ ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P##
 ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Normal \
   --recipes <one recipe> --candidates 3 --no-intro     # a large scene (several minutes a candidate)
 node tools/rounds/events.mjs series <event>     # pick the series from the bank
-node tools/rounds/events.mjs export <event>     # the game's formats in game/
+node tools/rounds/events.mjs export <event> --jobs 4   # the game's formats in game/
 dotnet run --project core/src/Bloomlings.Pipeline -- rounds validate --rounds content/events/<event>/game
 ```
 

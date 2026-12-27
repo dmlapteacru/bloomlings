@@ -25,8 +25,8 @@
    "#.JWWWWWWJWWJRRPRRRRRRRRJVVJVVVVVVJ.#",
    "#.JWWWWWWJWWJRRPPRRRRRRRJVVJVVVVVVJ.#",
    "#.JWWWWWWJWWWJRRRRJRRRRJVVVJVVVVVVJ.#",
-   "#.NJWWWWWWJWWWJJJJJJJJJVV..VVVVVVJN.#",
-   "#.NJWWWWJJJWWWWWWWJVVVVVV..JJVVVVJN.#",
+   "#.NJWWWWWWJWWWJJJJJJJJJVVVJVVVVVVJN.#",
+   "#.NJWWWWJJJWWWWWWWJVVVVVVVJJJVVVVJN.#",
    "#.NYJWWJWWWJJWWWWJYJVVVVJJVVVJVVJYN.#",
    "#.NYYJJWWWWWWJJJJYYYJJJJVVVVVVJJYYN.#",
    "#.NYYJWWWWWWWWWWWJYJVVVVVVVVVVVJYYN.#",
@@ -38,8 +38,8 @@
    "#.NNYYJJWWWWWWWWJYYYJVVVVVVVVJJYYNN.#",
    "#.NNYYJWJJJJJJJWJYYYJVJJJJJJJVJYYNN.#",
    "#.NNYYJWJJYYYYYJYYYYYJYYYYYJJVJYYNN.#",
-   "#.NNNYYJYYYYYYYYYYJYYYYYFYYYYJYYNNN.#",
-   "#.NNNNYYYYYYYYYYYJRJYYYYFFYYYYYNNNN.#",
+   "#.NNNYYJYYYYYYYYYYJYYYYYYYYYYJYYNNN.#",
+   "#.NNNNYYYYYYYYYYYJRJYYYYYYYYYYYNNNN.#",
    "#.NNNNYYYYYYYYYJJRRRJJYYYYYYYYYNNNN.#",
    "#.NNNNNYYYYYYYJRRRRRRRJYYYYYYYNNNNN.#",
    "#.NNNNNNYYYYYYJRRRRRRRJYYYYYYNNNNNN.#",
@@ -51,45 +51,6 @@
   ],
   "entries": [
    18
-  ],
-  "overlay": {
-   "walls": [],
-   "sites": [],
-   "keys": [
-    [
-     23,
-     19
-    ],
-    [
-     24,
-     19
-    ],
-    [
-     23,
-     20
-    ],
-    [
-     24,
-     20
-    ]
-   ]
-  },
-  "recolor": [
-   [
-    22,
-    6,
-    "F"
-   ],
-   [
-    23,
-    6,
-    "F"
-   ],
-   [
-    22,
-    7,
-    "F"
-   ]
   ]
  },
  "capacity": 5,
@@ -108,19 +69,23 @@
   },
   {
    "code": "Y",
-   "count": 47
+   "count": 38
   },
   {
    "code": "Y",
-   "count": 46
+   "count": 38
   },
   {
    "code": "Y",
-   "count": 46
+   "count": 38
   },
   {
    "code": "Y",
-   "count": 46
+   "count": 37
+  },
+  {
+   "code": "Y",
+   "count": 37
   },
   {
    "code": "J",
@@ -132,11 +97,11 @@
   },
   {
    "code": "J",
-   "count": 41
+   "count": 42
   },
   {
    "code": "J",
-   "count": 41
+   "count": 42
   },
   {
    "code": "J",
@@ -153,10 +118,6 @@
   {
    "code": "R",
    "count": 30
-  },
-  {
-   "code": "F",
-   "count": 3
   },
   {
    "code": "W",
@@ -184,7 +145,11 @@
   },
   {
    "code": "V",
-   "count": 42
+   "count": 43
+  },
+  {
+   "code": "V",
+   "count": 43
   },
   {
    "code": "V",
@@ -193,16 +158,10 @@
   {
    "code": "V",
    "count": 42
-  },
-  {
-   "code": "V",
-   "count": 42,
-   "group": "A"
   },
   {
    "code": "P",
-   "count": 4,
-   "group": "A"
+   "count": 4
   },
   {
    "code": "M",
@@ -219,60 +178,48 @@
  ],
  "tray": [
   [
+   15,
+   26,
+   6,
+   10,
+   22,
+   21,
+   3
+  ],
+  [
    20,
-   24,
-   18,
+   7,
+   14,
+   23,
    4,
-   16,
+   2,
    28
   ],
   [
-   14,
-   13,
-   9,
    12,
-   2,
-   7
-  ],
-  [
-   26,
-   10,
-   5,
-   22,
-   21,
+   19,
+   11,
+   17,
+   9,
+   16,
+   1,
    27
   ],
   [
-   11,
-   19,
-   23,
-   17,
-   29,
-   0
-  ],
-  [
    25,
-   6,
-   15,
+   24,
+   18,
+   5,
+   13,
+   29,
    8,
-   3,
-   1
+   0
   ]
  ],
- "latches": [
-  {
-   "column": 0,
-   "depth": 3,
-   "key": 543
-  }
- ],
- "mechanics": [
-  "links",
-  "latch"
- ],
+ "mechanics": [],
  "engine": {
-  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
-  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
   "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
  }

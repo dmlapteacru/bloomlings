@@ -1,7 +1,7 @@
 {
  "id": "P9328",
  "seq": 9328,
- "version": 2,
+ "version": 3,
  "title": "Указатель Egg Trail",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
@@ -42,11 +42,11 @@
   "GGGGGGGGGEOOAAAEGEWWWWWWWWWWEGGGG",
   "GGGGGGGGGEOOAAAEGERRRRRRRRRREGGGG",
   "GGGGGGGGGGEEEEEGGGEERRRRRREEGGGGG",
-  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
  ],
  "N": 1089,
- "colours": 10,
+ "colours": 9,
  "volumes": {
   "H": 360,
   "Z": 27,
@@ -63,6 +63,6 @@
  "history": [],
  "note": null,
  "decidedAt": "2026-12-10",
- "redrawn": "2026-12-22",
+ "redrawn": "2026-12-26",
  "usedBy": "L0041"
 }

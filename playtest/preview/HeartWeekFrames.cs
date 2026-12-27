@@ -180,7 +180,7 @@ namespace Bloomlings.Playtest.Preview
                 TrailRegions r = Page(p);
                 Tap(p, r.Level);
                 Run(app, p, 0.5f);
-                Expect(app.Screen == Screen.RoundLevel && app.Round?.Browse is { Trail: not null, Index: 1 }, "level 1 of the season opens");
+                Expect(app.Screen == Screen.RoundLevel && app.Round?.Browse is { Page: not null, Index: 1 }, "level 1 of the season opens");
                 Expect(Shows(p, PlaytestText.F("heartweek.sign", 1, 51)), "its sign");
                 Expect(app.Back() && app.IsOpen(Overlay.Trail) && s.Wins == 0, "back returns to the page, nothing counted");
                 Run(app, p, 0.3f);
@@ -192,7 +192,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.IsOpen(Overlay.Trail) && s.Wins == 1, "Next returns to the page with the win");
                 Tap(p, r.Level);
                 Run(app, p, 0.8f);
-                Expect(app.Round?.Browse is { Trail: not null, Index: 2 } && Shows(p, PlaytestText.F("heartweek.sign", 2, 51)), "the next level opens");
+                Expect(app.Round?.Browse is { Page: not null, Index: 2 } && Shows(p, PlaytestText.F("heartweek.sign", 2, 51)), "the next level opens");
             });
 
             yield return new Fixture(478, "heartweek-kept", "Heart Week kept: 22 wins, four chests paid once; level 23 won and the app closed: a new launch finds it, and its page fills the bar with it", (p, data) =>

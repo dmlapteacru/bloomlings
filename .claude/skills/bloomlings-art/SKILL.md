@@ -51,10 +51,11 @@ Blender gives light only; the colours are laid over it by the game's own ladder 
 | `toy.py` | the renderer; `mesh lathe tube box ball bloom plate lettering`, raised patterns `star disc heart rosette`, `ladder` |
 | `forms.py` | groups (`moved`, `place`), `Throw`, `Heap` (hundreds of small forms as one mesh), smooth bodies (`blend` of `egg_d`, `rod_d`: animals, figures; `land`, `smile`), boards and grain, `turned`, `rope`, `bow` and `tail`, `wheel`, `tray`, `hoop` |
 | `garden.py` | `lens` (every leaf, blade, petal and needle), `flower`, `rose`, `tuft`, `foliage`, `garland`, tree parts, `boulder`; what a thing stands in: `skirt` and `turf` (grass), `drift` and `bank` (snow, sand) |
+| `beach.py` | the summer: sand towers with battlements, scallops, starfish, a beach ball, pennants, a doorway pressed into sand (scenes made of them: `examples/summer/`) |
 | `buildings.py` | walls, doors, windows, tiled roofs, chimneys, cut stone; `prop` (model at 1 = 100 px of the map) |
 | `examples/present/props_present.py` | `Relief` (patterns raised out of a wall), a snowflake, fir twigs, berries, a snowy tree: to copy from |
 
-A form needed twice moves into the first four. After moving one, build the old and the new and compare the meshes: nothing already drawn may change.
+A form needed twice moves into the first five. After moving one, build the old and the new and compare the meshes: nothing already drawn may change.
 The runner frames a thing by its own geometry, checks that nothing is cut or floating, and writes `shelf.json` (size, foot, `marks`).
 
 **Numbers that save an evening**

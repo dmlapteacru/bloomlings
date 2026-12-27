@@ -1005,3 +1005,16 @@ packs the moving ones. No outside picture, model or texture is used; the scripts
 | `eggtrail-balloon.png` | Egg Trail: a painted egg as a hot-air balloon | none: made by the script | 264 × 420 | `ae49fd2b371d1eb92f3e9d517ebf3abf24f2851c012e3086b3055088483163b7` |
 | `eggtrail-logo.png` | Egg Trail: the title in toy letters with an egg | none: made by the script | 1298 × 282 | `27f34f1bc4c28884fb4a5d22b38e66a817f962390695ccc4940f90c9a4694b9e` |
 <!-- /artkit:egg-trail -->
+
+<!-- artkit:summer-bingo -->
+## Summer Bingo's page (Summer Fest, 2026-12-26)
+
+The owner's word of 2026-12-26 ("we make the bingo"), made by `tools/summer-bingo/`. The level pictures on its cards are drawn by the game from the levels' own data (`UiRaster.CubePicture`).
+
+| File | What | Source | Size | SHA-256 |
+|---|---|---|---|---|
+| `summerbingo-things.png` | Summer Bingo: a shell, a starfish and a beach ball among the coins of its chests (modelled in `props.py`, `tools/artkit/beach.py`) | none: made by the script | 600 × 200 | `edcc76f142ae0eec2b971170b322b0aa53055872d69d63268b39f583e5d2a968` |
+| `frame-summer-fest.png` | Profile frame Summer Shore, in Summer Bingo's grand prize: a white and blue rope between gold hoops, hibiscus, a ball, a starfish, a shell (modelled in `props.py`; a stand-in until the owner gives his own) | none: made by the script | 1254 × 1254 | `9a0bef7df37dd5f05b7c6b74975d014512a9684bbb979fab219dacb5e329a046` |
+| `summerbingo-beach.jpg` | Summer Bingo: the shore behind the first two cards, softened | `content/events/summer-fest/scenes/summer-fest-sunny_beach_day-background.jpg` | 927 × 1648 JPEG | `7a95889c9d629b01b1a840828af3c2c2e8911cecb7e71d954ab89cfdd7313968` |
+| `summerbingo-meadow.jpg` | Summer Bingo: the festival meadow behind the other two cards, softened | `content/events/summer-fest/scenes/summer-fest-festival_meadow-background.jpg` | 927 × 1648 JPEG | `1e2819445c2ca458b2b69def1a59e5a28e68ce9d653ce6cf5f6af00e5adc5317` |
+<!-- /artkit:summer-bingo -->

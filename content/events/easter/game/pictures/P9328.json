@@ -1,7 +1,7 @@
 {
  "format": "round-picture.v1",
  "id": "P9328",
- "version": 2,
+ "version": 3,
  "title": "Указатель Egg Trail",
  "family": "Праздники и сезоны",
  "subject": "Указатель Egg Trail",
@@ -40,8 +40,8 @@
   "GGGGGGGGGEOOAAAEGEWWWWWWWWWWEGGGG",
   "GGGGGGGGGEOOAAAEGERRRRRRRRRREGGGG",
   "GGGGGGGGGGEEEEEGGGEERRRRRREEGGGGG",
-  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
  ],
  "approval": {
   "status": "approved",

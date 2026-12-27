@@ -12,7 +12,7 @@ namespace Bloomlings.Playtest.Design
     /// map gliding to the next one, a stop's tooltip, a grand stop that waits coming forward, opened and collected. What was paid is paid
     /// before its show: leaving, skipping or closing the app loses only the animation, and a win not shown yet plays on the next open.
     /// </summary>
-    public sealed class TrailSession
+    public sealed class TrailSession : IEventPage
     {
         /// <summary>A moment that has not come.</summary>
         public const float Never = float.MinValue;
@@ -60,6 +60,12 @@ namespace Bloomlings.Playtest.Design
         public TrailEvent Event { get; }
 
         public TrailPlan Plan => Event.Plan;
+
+        string IEventPage.StatsSet => Event.StatsSet;
+
+        void IEventPage.Return(DesignApp app) => app.ReturnToTrail(this);
+
+        void IEventPage.Ahead(IPainter p, DesignApp app, IPictureWarmer? warmer) => TrailScreen.Ahead(p, app, this, warmer);
 
         /// <summary>The event's levels.</summary>
         public EventPack Pack { get; }

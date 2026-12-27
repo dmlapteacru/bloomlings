@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 
 namespace Bloomlings.Client.Meta.MiniGames
 {
@@ -10,8 +9,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// </summary>
     public sealed class TrailRewards
     {
-        /// <summary>The keys credited in memory whose save was not written.</summary>
-        private readonly HashSet<string> _unwritten = new HashSet<string>(StringComparer.Ordinal);
+        private readonly EventPayer _payer = new EventPayer();
 
         /// <summary>
         /// Credits every stop <paramref name="game"/> has reached that is not credited yet, a grand stop that waits only once it is collected (then
@@ -25,13 +23,13 @@ namespace Bloomlings.Client.Meta.MiniGames
             for (int k = 0; k < stops; k++)
             {
                 string key = plan.RewardKey(k, game.Player);
-                if (rewards.Credited(key) && !_unwritten.Contains(key))
+                if (_payer.Paid(key, rewards))
                 {
                     continue;
                 }
 
                 bool collected = plan.GrandWaits && k == plan.GrandStop;
-                if (Credit(plan, k, key, collected && game.Chest != null ? game.Chest : plan.Chests[k], collected ? game.Avatar : null, rewards) == null)
+                if (_payer.Credit(key, plan.RewardId(k), collected && game.Chest != null ? game.Chest : plan.Chests[k], collected ? game.Avatar : null, rewards) == null)
                 {
                     return false;
                 }
@@ -53,7 +51,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             TrailPlan plan = game.Plan;
-            EventCredit? credit = Credit(plan, plan.GrandStop, plan.RewardKey(plan.GrandStop, game.Player), game.Chest, game.Avatar, rewards);
+            EventCredit? credit = _payer.Credit(plan.RewardKey(plan.GrandStop, game.Player), plan.GrandReward, game.Chest, game.Avatar, rewards);
             if (credit != null)
             {
                 game.Complete();
@@ -67,7 +65,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// writes them, so no other avatar may be picked meanwhile (the player would be shown one and own the other).
         /// </summary>
         public bool Pending(TrailGame game) =>
-            game.Finale == MakeoverFinale.Opened && _unwritten.Contains(game.Plan.RewardKey(game.Plan.GrandStop, game.Player));
+            game.Finale == MakeoverFinale.Opened && _payer.Pending(game.Plan.RewardKey(game.Plan.GrandStop, game.Player));
 
         /// <summary>
         /// An open grand stop whose reward is in the save already (Collect's save was written, the trail's own file was not): completed, true
@@ -75,20 +73,5 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public bool Reconcile(TrailGame game, EventRewards rewards) =>
             game.Finale == MakeoverFinale.Opened && !Pending(game) && rewards.Credited(game.Plan.RewardKey(game.Plan.GrandStop, game.Player)) && game.CompleteCredited();
-
-        private EventCredit? Credit(TrailPlan plan, int stop, string key, MakeoverChest chest, string? avatar, EventRewards rewards)
-        {
-            EventCredit? credit = rewards.TryCredit(key, plan.RewardId(stop), chest.Coins, chest.Boosters, avatar, chest.Frame);
-            if (credit == null)
-            {
-                _unwritten.Add(key);
-            }
-            else
-            {
-                _unwritten.Remove(key);
-            }
-
-            return credit;
-        }
     }
 }

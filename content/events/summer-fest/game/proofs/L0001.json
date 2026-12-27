@@ -6,149 +6,128 @@
   "commands": [
    {
     "type": "tap",
-    "pod": 18,
+    "pod": 15,
     "atUs": 0
    },
    {
     "type": "tap",
-    "pod": 5,
-    "atUs": 8500000
-   },
-   {
-    "type": "tap",
-    "pod": 10,
-    "atUs": 21625000
-   },
-   {
-    "type": "tap",
-    "pod": 15,
-    "atUs": 21625000
-   },
-   {
-    "type": "tap",
-    "pod": 13,
-    "atUs": 21625000
-   },
-   {
-    "type": "tap",
-    "pod": 11,
-    "atUs": 46625000
-   },
-   {
-    "type": "tap",
-    "pod": 3,
-    "atUs": 55125000
-   },
-   {
-    "type": "tap",
-    "pod": 14,
-    "atUs": 70250000
-   },
-   {
-    "type": "tap",
-    "pod": 8,
-    "atUs": 70250000
-   },
-   {
-    "type": "tap",
-    "pod": 12,
-    "atUs": 103225000
-   },
-   {
-    "type": "tap",
     "pod": 7,
-    "atUs": 103225000
-   },
-   {
-    "type": "tap",
-    "pod": 4,
-    "atUs": 123400000
-   },
-   {
-    "type": "tap",
-    "pod": 20,
-    "atUs": 142700000
-   },
-   {
-    "type": "tap",
-    "pod": 19,
-    "atUs": 151900000
-   },
-   {
-    "type": "tap",
-    "pod": 0,
-    "atUs": 162075000
-   },
-   {
-    "type": "tap",
-    "pod": 17,
-    "atUs": 183500000
-   },
-   {
-    "type": "tap",
-    "pod": 2,
-    "atUs": 193400000
+    "atUs": 0
    },
    {
     "type": "tap",
     "pod": 16,
-    "atUs": 219450000
-   },
-   {
-    "type": "tap",
-    "pod": 6,
-    "atUs": 232350000
+    "atUs": 0
    },
    {
     "type": "tap",
     "pod": 1,
-    "atUs": 247775000
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 15900000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 15900000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 24175000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 42250000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 62175000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 86225000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 119900000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 129050000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 195475000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 211700000
    },
    {
     "type": "tap",
     "pod": 9,
-    "atUs": 269350000
+    "atUs": 224850000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 245725000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 260275000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 267725000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 283000000
    }
   ],
   "outcome": "Won",
-  "endUs": 287475000
+  "endUs": 300825000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
   "runs": 100,
-  "wins": 77,
-  "share": 0.77,
+  "wins": 83,
+  "share": 0.83,
   "wilson95": [
-   0.678,
-   0.842
+   0.745,
+   0.891
   ],
   "classOfShare": "Normal",
   "borderline": false
  },
  "checks": {
-  "forced": 0.08,
+  "breather": true,
+  "forced": 0.11,
   "opening": null,
-  "hold": true,
-  "greedyLoses": false,
+  "hold": null,
+  "greedyLoses": null,
   "hiddenMatters": null,
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 1.75,
-   "tight": 0.87
-  },
-  "calm": {
-   "runs": 200,
-   "wins": 147,
-   "share": 0.735,
-   "wilson95": [
-    0.67,
-    0.791
-   ],
-   "borderline": false,
-   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
-   "seedBase": 3
+   "stuck": 0.62,
+   "tight": 0.81
   },
   "traps": {
    "links": 0,
@@ -164,8 +143,8 @@
   ]
  },
  "engine": {
-  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
-  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "rules": "6bd44c31a7f8593d358a70e2ec148dd077f6aa9882cdb6d5c629c305a4d9f263",
+  "timeline": "0c78ef24dca0f0b080adea322f0e25fcfee64f3bccf50dc999a873ed078cfe1c",
   "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
  }

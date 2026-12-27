@@ -34,6 +34,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The page its levels are played on (<c>"page"</c> of <c>events.json</c>: <c>heartweek</c>), or null: browsed from its bubble.</summary>
         public string? Page { get; }
 
+        /// <summary>The same series without its page, browsed from its bubble.</summary>
+        public EventPack Browsed() => new EventPack(Id, TitleKey, Rounds, _palettes);
+
         /// <summary>The picture's own colours, or null when it shows in the round palette.</summary>
         public IReadOnlyDictionary<char, string>? PaletteOf(string pictureId) =>
             _palettes.TryGetValue(pictureId, out IReadOnlyDictionary<char, string>? colors) ? colors : null;

@@ -192,7 +192,31 @@ namespace Bloomlings.Playtest.Preview
             public float WarmProgress => Busy || _due.Values.Any(due => due > _draw) ? 0.5f : 1f;
 
             /// <summary>Whether the picture has come (<see cref="IPictureReady"/>), without asking for it.</summary>
-            public bool PictureReady(string key, Box box) => _due.TryGetValue("picture/" + key, out int due) && due <= _draw;
+            public bool PictureReady(string key, Box box) => _due.TryGetValue(Sized(key, box), out int due) && due <= _draw;
+
+            /// <summary>A made picture belongs to its size: another size of it is made anew.</summary>
+            private static string Sized(string key, Box box) => "picture/" + key + "@" + (int)Math.Round(box.Width) + "x" + (int)Math.Round(box.Height);
+
+            private readonly Dictionary<string, List<(float Width, float Height, string Sized)>> _sizes = new Dictionary<string, List<(float, float, string)>>(StringComparer.Ordinal);
+
+            /// <summary>Whether a made size near <paramref name="box"/>'s stands in for it, as the APK's painter lets a box growing frame by frame show its nearest one (at most 1.6 times larger or smaller).</summary>
+            private bool StandsIn(string key, Box box)
+            {
+                if (!_sizes.TryGetValue(key, out List<(float Width, float Height, string Sized)>? sizes))
+                {
+                    return false;
+                }
+
+                foreach ((float w, float h, string sized) in sizes)
+                {
+                    if (Math.Max(w / box.Width, box.Width / w) <= 1.6f && Math.Max(h / box.Height, box.Height / h) <= 1.6f && _due[sized] <= _draw)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
 
             public void Begin()
             {
@@ -245,7 +269,13 @@ namespace Bloomlings.Playtest.Preview
                 if (sprite || name == nameof(IPainter.Picture))
                 {
                     string asked = (string)args![0]!;
-                    string key = (sprite ? "sprite/" : "picture/") + asked;
+                    Box box = sprite ? default : (Box)args[1]!;
+                    if (!sprite && (box.Width <= 0f || box.Height <= 0f))
+                    {
+                        return null;
+                    }
+
+                    string key = sprite ? "sprite/" + asked : Sized(asked, box);
                     if (!sprite || Painter.HasSprite(asked))
                     {
                         if (!_due.TryGetValue(key, out int due))
@@ -254,9 +284,18 @@ namespace Bloomlings.Playtest.Preview
                             due = _draw + (!late ? 0 : sprite ? SpritesLate : PicturesLate);
                             Waited += late ? 1 : 0;
                             _due.Add(key, due);
+                            if (!sprite)
+                            {
+                                if (!_sizes.TryGetValue(asked, out List<(float, float, string)>? sizes))
+                                {
+                                    _sizes.Add(asked, sizes = new List<(float, float, string)>());
+                                }
+
+                                sizes.Add((box.Width, box.Height, key));
+                            }
                         }
 
-                        if (due > _draw)
+                        if (due > _draw && (sprite || _warming || !StandsIn(asked, box)))
                         {
                             if (!_passing)
                             {

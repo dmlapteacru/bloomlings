@@ -1,0 +1,62 @@
+{
+ "256": {
+  "picture": "P0372",
+  "cls": "Normal",
+  "recipe": "links",
+  "slot": "after-hard",
+  "N": 1016,
+  "colours": 9,
+  "P": 30,
+  "columns": 4,
+  "linked": 8,
+  "hidden": 0,
+  "cells": null,
+  "share": 0.91,
+  "greedyLoses": false
+ },
+ "295": {
+  "picture": "P1167",
+  "cls": "Hard",
+  "recipe": "links+repair+cells",
+  "slot": "Hard",
+  "N": 1246,
+  "colours": 10,
+  "P": 30,
+  "columns": 5,
+  "linked": 8,
+  "hidden": 0,
+  "cells": 63,
+  "share": 0.213,
+  "greedyLoses": true
+ },
+ "317": {
+  "picture": "P1157",
+  "cls": "Normal",
+  "recipe": "links+repair",
+  "slot": "regular",
+  "N": 868,
+  "colours": 9,
+  "P": 27,
+  "columns": 4,
+  "linked": 6,
+  "hidden": 0,
+  "cells": null,
+  "share": 0.64,
+  "greedyLoses": true
+ },
+ "344": {
+  "picture": "P1107",
+  "cls": "Normal",
+  "recipe": "latch+links+repair",
+  "slot": "regular",
+  "N": 1139,
+  "colours": 10,
+  "P": 30,
+  "columns": 4,
+  "linked": 2,
+  "hidden": 0,
+  "cells": null,
+  "share": 0.54,
+  "greedyLoses": false
+ }
+}

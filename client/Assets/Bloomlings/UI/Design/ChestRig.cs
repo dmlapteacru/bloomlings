@@ -216,7 +216,16 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Flower Pop's: its flowers, on a lily pad; a purple chest at the ponds on the way that have one.</summary>
         public static readonly ChestPlan FlowerPop = new ChestPlan(ChestRig.Red, "minigame.flowerpop.done", new[] { Flower('P'), Flower('B'), Flower('Y'), Flower('V') }, pad: OwnerPictures.FlowerPopUi("pad"), small: ChestRig.Purple);
 
-        public static IReadOnlyList<ChestPlan> All { get; } = new[] { Garden, Slingshot, Nectar, Droplet, Ladybug, Butterfly, FlowerPop };
+        /// <summary>Summer Bingo's (the owner's word of 2026-12-26): shells, starfish and beach balls among the coins; a purple chest a full card.</summary>
+        public static readonly ChestPlan Bingo = new ChestPlan(ChestRig.Red, "summerbingo.complete", new[]
+        {
+            Beach(0), Beach(1), Beach(2),
+        }, small: ChestRig.Purple);
+
+        public static IReadOnlyList<ChestPlan> All { get; } = new[] { Garden, Slingshot, Nectar, Droplet, Ladybug, Butterfly, FlowerPop, Bingo };
+
+        /// <summary>A thing of the beach (<c>Decor/summerbingo-things.png</c>, tools/summer-bingo): a shell, a starfish, a ball, three square cells beside each other.</summary>
+        private static ChestThing Beach(int i) => new ChestThing(OwnerPictures.BingoThings, 116f, new Box(i * 200f, 0f, (i + 1) * 200f, 200f));
 
         private static ChestThing Gem(Box cell) => new ChestThing(OwnerPictures.GardenGems, 88f, cell);
 

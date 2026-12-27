@@ -1,7 +1,7 @@
 {
  "id": "P9325",
  "seq": 9325,
- "version": 2,
+ "version": 3,
  "title": "Морковный торт",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
@@ -40,12 +40,12 @@
   "SEZZZZZZOOZAAZZZZZZZZZZAAZOOZAAES",
   "SEZZZAAZZZZZZZZZZAAZZZZZZZZZZAAES",
   "SEZZZZZZZZZZZZOOZZZZOOZZZZZZAAAES",
-  "FEZZZZZZZZZZZZZZZZZZZZZZZZZZZAAEF",
+  "EEZZZZZZZZZZZZZZZZZZZZZZZZZZZAAEE",
   "PPEEEEEEEEEEEEEEEEEEEEEEEEEEEEEPP",
-  "FPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPF"
+  "EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE"
  ],
  "N": 1056,
- "colours": 10,
+ "colours": 9,
  "volumes": {
   "C": 439,
   "Y": 49,
@@ -61,6 +61,6 @@
  "history": [],
  "note": null,
  "decidedAt": "2026-12-10",
- "redrawn": "2026-12-22",
+ "redrawn": "2026-12-26",
  "usedBy": "L0021"
 }

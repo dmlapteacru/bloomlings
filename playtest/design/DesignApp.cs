@@ -209,6 +209,12 @@ namespace Bloomlings.Playtest.Design
         Trail,
 
         /// <summary>
+        /// The bingo event's page (<see cref="BingoScreen"/>, Summer Bingo; the owner's word of 2026-12-26): opened from its Home bubble and again after
+        /// each of its levels.
+        /// </summary>
+        Bingo,
+
+        /// <summary>
         /// Earth Day (<see cref="EarthDayScreen"/>; the owner's park of 2026-12-20): the shovels won in levels clear a littered park
         /// and bring it back to life step by step; opened from its Home bubble.
         /// </summary>
@@ -301,6 +307,12 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Whether the transition's level has started under the cover.</summary>
         private bool _transitionSwitched;
+
+        /// <summary>The event's level that starts under the cover (<see cref="PlayEvent"/>) instead of the main run's.</summary>
+        private (EventPack Pack, int Index, IEventPage Page)? _transitionEvent;
+
+        /// <summary>Whether an event's level starts under a loading screen also with a painter that needs none (the preview's films: as on the phone).</summary>
+        internal bool LoadingAlways { get; set; }
 
         /// <summary>Whether the transition goes Home after a win (the owner's word of 2026-12-18) instead of into a level.</summary>
         private bool _transitionHome;
@@ -496,7 +508,7 @@ namespace Bloomlings.Playtest.Design
             Stats.Ended = a => { if (a.Set == "main" && a.Outcome != Bloomlings.Client.Meta.Stats.RoundOutcome.Won && (a.Taps > 0 || a.Jams > 0)) { Race.Lose(); Balloon.Race.Lose(); } };
             Content = content;
             Rounds = rounds;
-            (Events, Trails) = SplitEvents(events ?? Array.Empty<EventPack>(), dataFolder);
+            (Events, Trails, Bingo) = SplitEvents(events ?? Array.Empty<EventPack>(), dataFolder);
             RoundLook.UsePalette(null, string.Empty);
             Sound = sound;
             ServerClient = serverEconomy;
@@ -508,6 +520,8 @@ namespace Bloomlings.Playtest.Design
             {
                 trail.Attach(this);
             }
+
+            Bingo?.Attach(this);
 
             Memory = new MemoryLaneHost(this);
             Memory.Find();
@@ -558,6 +572,9 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public IReadOnlyList<TrailSession> Trails { get; }
 
+        /// <summary>The bingo event (<see cref="BingoSession"/>, Summer Bingo), or null when the build carries no series for its cards.</summary>
+        public BingoSession? Bingo { get; }
+
         /// <summary>The trail event whose page is open or whose level plays (<see cref="Overlay.Trail"/>), the last one after.</summary>
         public TrailSession? Trail { get; private set; }
 
@@ -575,16 +592,21 @@ namespace Bloomlings.Playtest.Design
             return null;
         }
 
-        /// <summary>The series with a page of this build and enough levels for its stops (<see cref="TrailEvents"/>) are trail events; the others are browsed.</summary>
-        private static (IReadOnlyList<EventPack> Browsed, IReadOnlyList<TrailSession> Trails) SplitEvents(IReadOnlyList<EventPack> packs, string dataFolder)
+        /// <summary>The series with a page of this build and enough levels for its stops (<see cref="TrailEvents"/>) are trail events, one with every picture of the bingo's cards is the bingo; the others are browsed.</summary>
+        private static (IReadOnlyList<EventPack> Browsed, IReadOnlyList<TrailSession> Trails, BingoSession? Bingo) SplitEvents(IReadOnlyList<EventPack> packs, string dataFolder)
         {
             var browsed = new List<EventPack>();
             var trails = new List<TrailSession>();
+            BingoSession? bingo = null;
             foreach (EventPack pack in packs)
             {
                 if (TrailEvents.Make(pack.Page) is TrailEvent trail && pack.Rounds.LevelCount >= trail.Plan.Stops)
                 {
                     trails.Add(new TrailSession(trail, pack, dataFolder));
+                }
+                else if (bingo == null && pack.Page == BingoEvent.Page && BingoSession.Fits(pack))
+                {
+                    bingo = new BingoSession(pack, dataFolder);
                 }
                 else
                 {
@@ -592,7 +614,7 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
-            return (browsed, trails);
+            return (browsed, trails, bingo);
         }
 
         /// <summary>Opens a trail event's map page over Home (its bubble), the next stop in view.</summary>
@@ -623,19 +645,87 @@ namespace Bloomlings.Playtest.Design
 
             if (Trail is TrailSession trail && !trail.Game.Done)
             {
-                OpenEvent(trail.Pack, trail.Cut.NextLevel(trail.Wins), trail);
+                PlayEvent(trail.Pack, trail.Cut.NextLevel(trail.Wins), trail);
             }
+        }
+
+        /// <summary>Opens the bingo's page over Home (its bubble), the card last looked at in view.</summary>
+        public void OpenBingo()
+        {
+            Bingo?.Opened(Now);
+            OpenOverlay(Overlay.Bingo);
+        }
+
+        /// <summary>Back from a bingo level to its page over Home: a win just counted shows there.</summary>
+        public void ReturnToBingo()
+        {
+            GoHome();
+            OpenBingo();
+        }
+
+        /// <summary>"Pick for me!": the draw that picks a picture and starts its level; with no life left the card that says so, at once.</summary>
+        public void DrawBingo()
+        {
+            if (Lives.Count(LocalNow) <= 0)
+            {
+                OpenOverlay(Overlay.NoLives);
+                return;
+            }
+
+            Bingo?.PickForMe(Now);
+        }
+
+        /// <summary>Plays the bingo's picture in <paramref name="cell"/> (a won one is not played again).</summary>
+        public void PlayBingo(int cell)
+        {
+            if (Bingo is not BingoSession bingo || bingo.Game.Won(cell))
+            {
+                return;
+            }
+
+            if (Lives.Count(LocalNow) <= 0)
+            {
+                OpenOverlay(Overlay.NoLives);
+                return;
+            }
+
+            PlayEvent(bingo.Pack, bingo.LevelOf(cell), bingo);
+        }
+
+        /// <summary>
+        /// From an event's page into its level as Home's Play goes into one (the owner, 2026-12-26: "is the way to the game not too quick? and what about the loading screen?"): the loading
+        /// screen fades in over the page, the level starts under it, and it fades out once the level's pictures are made.
+        /// </summary>
+        private void PlayEvent(EventPack pack, int index, IEventPage page)
+        {
+            if (Transitioning)
+            {
+                return;
+            }
+
+            if (!_runtimePreparation && !LoadingAlways)
+            {
+                OpenEvent(pack, index, page);
+                return;
+            }
+
+            _transitionSince = Now;
+            _transitionEvent = (pack, index, page);
+            _transitionSwitched = false;
+            _transitionReady = false;
+            Loading.Start();
+            Sound.Play(SoundCue.Click);
         }
 
         /// <summary>
         /// Opens level <paramref name="index"/> of <paramref name="pack"/> (1-based, clamped) on the round level screen; a
-        /// <paramref name="trail"/> event's level counts its win and goes back to its page.
+        /// <paramref name="page"/>'s level counts its win and goes back to it.
         /// </summary>
-        public void OpenEvent(EventPack pack, int index, TrailSession? trail = null)
+        public void OpenEvent(EventPack pack, int index, IEventPage? page = null, bool quiet = false)
         {
             int count = pack.Rounds.LevelCount;
             int number = Math.Max(1, Math.Min(count, index));
-            if (trail == null)
+            if (page == null)
             {
                 EventPlaces.Set(pack.Id, number);
             }
@@ -650,9 +740,13 @@ namespace Bloomlings.Playtest.Design
             {
             }
 
-            Sound.Play(SoundCue.Click);
+            if (!quiet)
+            {
+                Sound.Play(SoundCue.Click);
+            }
+
             IReadOnlyDictionary<char, string>? palette = picture == null ? null : pack.PaletteOf(picture.Id);
-            ShowRound(new RoundLevelScreen(this, number, level, picture, new RoundBrowse(pack, number, count, palette, pack.Id + "/" + (picture?.Id ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture)), trail)));
+            ShowRound(new RoundLevelScreen(this, number, level, picture, new RoundBrowse(pack, number, count, palette, pack.Id + "/" + (picture?.Id ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture)), page)));
         }
 
         /// <summary>The round level <see cref="Screen.RoundLevel"/> plays (0 when none).</summary>
@@ -868,6 +962,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.MiniGameTreasure)
             || IsOpen(Overlay.HomeTeam)
             || IsOpen(Overlay.Trail)
+            || IsOpen(Overlay.Bingo)
             || IsOpen(Overlay.BloomRewards)
             || IsOpen(Overlay.BloomPass)
             || IsOpen(Overlay.GardenRace)
@@ -898,7 +993,7 @@ namespace Bloomlings.Playtest.Design
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && (Round.OnlyCelebrating || (_overlays.Count == 0 && !Transitioning && !SplashOpening && Round.OnlyIdling)))
                 || (Screen == Screen.Home && _overlays.Count == 0 && HomeReward == null && !BubbleTuner && !Transitioning && !SplashOpening && Now - _promoOpenedAt >= HomeSettleSeconds)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.BalloonBattle) && !IsOpen(Overlay.NoLives) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameEarthDay) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.Trail) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.BalloonBattle) && !IsOpen(Overlay.NoLives) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameEarthDay) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.Trail) && (!IsOpen(Overlay.Bingo) || (Bingo != null && Bingo.Resting(Now))) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
                 || ((Kit.MotionDrawn || Memory.Breathing) && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
@@ -1572,8 +1667,8 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public bool Back()
         {
-            // The photo on its way into the profile, or the guide leading to it: back waits.
-            if (Memory.HoldsBack)
+            // The photo on its way into the profile, or the guide leading to it: back waits; so it does while an event's level is about to start under its loading.
+            if (Memory.HoldsBack || _transitionEvent != null)
             {
                 return true;
             }
@@ -1599,6 +1694,12 @@ namespace Bloomlings.Playtest.Design
 
             // Treasure Trail: back closes a chest's preview first, then the map, then the page.
             if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameTreasure && Treasure.Back())
+            {
+                return true;
+            }
+
+            // The bingo: back puts the picture in front into its place first, then closes the page.
+            if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.Bingo && Bingo != null && Bingo.Back(Now))
             {
                 return true;
             }
@@ -1634,7 +1735,7 @@ namespace Bloomlings.Playtest.Design
                     ProfileBack();
                     return true;
                 case Screen.RoundLevel:
-                    if (WinLooks.Minimal && Round is { Won: true, EndShownAt: >= 0f } && (Round.Browse == null || Round.Browse.Trail != null))
+                    if (WinLooks.Minimal && Round is { Won: true, EndShownAt: >= 0f } && (Round.Browse == null || Round.Browse.Page != null))
                     {
                         // No Pause on these finales: back is their button (an event's picture is left for Home, as before).
                         if (Round.UiNow - Round.EndShownAt >= WinLooks.TapAt)
@@ -1700,6 +1801,7 @@ namespace Bloomlings.Playtest.Design
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameTreasure) Treasure.Leave();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.BloomPass) Pass.SeenAll();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Trail) Trail?.Leave();
+                if (_overlays[_overlays.Count - 1].Overlay == Overlay.Bingo) Bingo?.Leave();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Account) Account.Close();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Explainer)
                 {
@@ -1724,6 +1826,7 @@ namespace Bloomlings.Playtest.Design
         {
             if (IsOpen(Overlay.BloomPass)) Pass.SeenAll();
             if (IsOpen(Overlay.Trail)) Trail?.Leave();
+            if (IsOpen(Overlay.Bingo)) Bingo?.Leave();
             _overlays.Clear();
             Purchase.Close();
             PurchasePicture = null;
@@ -1960,6 +2063,7 @@ namespace Bloomlings.Playtest.Design
                 case Overlay.GardenRace:
                 case Overlay.BalloonBattle:
                 case Overlay.Trail:
+                case Overlay.Bingo:
                     return true;
                 default:
                     return false;
@@ -2052,9 +2156,9 @@ namespace Bloomlings.Playtest.Design
                 Lives.Lose(LocalNow, Now);
             }
 
-            if (Round?.Browse?.Trail is TrailSession trail)
+            if (Round?.Browse?.Page is IEventPage page)
             {
-                ReturnToTrail(trail);
+                page.Return(this);
             }
             else
             {
@@ -2514,6 +2618,8 @@ namespace Bloomlings.Playtest.Design
                 trail.Ensure();
             }
 
+            Bingo?.Ensure();
+
             Memory.Find();
             HomeToast("New profile");
         }
@@ -2569,6 +2675,11 @@ namespace Bloomlings.Playtest.Design
                     {
                         GoHome();
                     }
+                    else if (_transitionEvent is (EventPack pack, int index, IEventPage page))
+                    {
+                        _transitionEvent = null;
+                        OpenEvent(pack, index, page, quiet: true);
+                    }
                     else
                     {
                         LoadLevel(_transitionLevel);
@@ -2600,6 +2711,16 @@ namespace Bloomlings.Playtest.Design
             {
                 // Handed out, or Home was left (the tokens were credited at the win).
                 HomeReward = null;
+            }
+
+            if (Bingo != null && Screen == Screen.Home && _overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.Bingo && Bingo.TakeDrawn(Now) is int drawn && drawn >= 0)
+            {
+                // "Pick for me!" has fallen on a picture: its level starts.
+                PlayBingo(drawn);
+                if (!Transitioning && IsOpen(Overlay.Bingo))
+                {
+                    Bingo.StopDraw();
+                }
             }
 
             // The round statistics follow the level's screen (an attempt's start, its end, the checkpoint).
@@ -2690,10 +2811,10 @@ namespace Bloomlings.Playtest.Design
                 case Screen.RoundLevel:
                     Round!.Advance(dt);
                     Round.Draw(p);
-                    if (Round.Won && Round.Browse?.Trail is TrailSession ahead)
+                    if (Round.Won && Round.Browse?.Page is IEventPage ahead)
                     {
-                        // Back on its map in a moment: the pictures are asked for while the board clears and the win shows.
-                        TrailScreen.Ahead(p, this, ahead);
+                        // Back on its page in a moment: the pictures are asked for while the board clears and the win shows.
+                        ahead.Ahead(p, this);
                     }
 
                     break;
@@ -2818,6 +2939,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.Trail:
                         TrailScreen.Draw(p, this);
+                        break;
+                    case Overlay.Bingo:
+                        BingoScreen.Draw(p, this);
                         break;
                     case Overlay.Explainer:
                         if (_explainer != null)
@@ -2948,9 +3072,9 @@ namespace Bloomlings.Playtest.Design
                 // The board of a won round level still clears: its finale's light and button are made meanwhile.
                 _roundWinWarmedFor = Round;
                 warmer.Warm(() => WinLooks.WarmDark(p));
-                if (Round.Browse?.Trail is TrailSession trail)
+                if (Round.Browse?.Page is IEventPage back)
                 {
-                    TrailScreen.Ahead(p, this, trail, warmer);
+                    back.Ahead(p, this, warmer);
                 }
             }
 
