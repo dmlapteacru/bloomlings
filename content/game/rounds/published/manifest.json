@@ -1,5 +1,5 @@
 {
-  "contentVersion": 18,
+  "contentVersion": 19,
   "engine": {
     "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e",
     "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
@@ -2305,11 +2305,11 @@
     },
     {
       "class": "Normal",
-      "definitionVersion": 1,
+      "definitionVersion": 2,
       "number": 256,
       "picture": {
         "id": "P0372",
-        "version": 2
+        "version": 3
       }
     },
     {
@@ -2656,11 +2656,11 @@
     },
     {
       "class": "Hard",
-      "definitionVersion": 1,
+      "definitionVersion": 2,
       "number": 295,
       "picture": {
         "id": "P1167",
-        "version": 2
+        "version": 3
       }
     },
     {
@@ -2854,11 +2854,11 @@
     },
     {
       "class": "Normal",
-      "definitionVersion": 1,
+      "definitionVersion": 2,
       "number": 317,
       "picture": {
         "id": "P1157",
-        "version": 2
+        "version": 3
       }
     },
     {
@@ -3097,11 +3097,11 @@
     },
     {
       "class": "Normal",
-      "definitionVersion": 1,
+      "definitionVersion": 2,
       "number": 344,
       "picture": {
         "id": "P1107",
-        "version": 2
+        "version": 3
       }
     },
     {
@@ -3169,19 +3169,19 @@
       "sha256": "4c88daff2552bb0e6b19726ea537e95ec5fdf00e90607024b2c60c68a57d27a7"
     },
     {
-      "bytes": 66759,
+      "bytes": 66321,
       "id": "round_levels_0251_0350",
       "kind": "levels",
       "levelRange": [251, 350],
       "path": "levels/round_levels_0251_0350.jsonl.gz",
-      "sha256": "b9d56252a1209bc7928e9a7adb6b194d8cd6ce20ed8acd385006a28e767491c5"
+      "sha256": "40810b1ac60340ae75e3635723b8743dfb7e2fe69e8aff5a3dd2fab8bc22b7fe"
     },
     {
-      "bytes": 137071,
+      "bytes": 136644,
       "id": "round_pictures",
       "kind": "pictures",
       "path": "pictures/round_pictures.jsonl.gz",
-      "sha256": "ec04c8e39fefcad6742c51065b612c6020856de472b21f7fbaf3b1521265fb7f"
+      "sha256": "8e444f67069a7237ebefaeb2ca3cd0e66dc9b1a4ef56ed0c99ae16b39bb950b0"
     }
   ],
   "pictures": [
@@ -3855,7 +3855,7 @@
     },
     {
       "id": "P0372",
-      "version": 2
+      "version": 3
     },
     {
       "id": "P0375",
@@ -4371,7 +4371,7 @@
     },
     {
       "id": "P1107",
-      "version": 2
+      "version": 3
     },
     {
       "id": "P1110",
@@ -4459,7 +4459,7 @@
     },
     {
       "id": "P1157",
-      "version": 2
+      "version": 3
     },
     {
       "id": "P1158",
@@ -4475,7 +4475,7 @@
     },
     {
       "id": "P1167",
-      "version": 2
+      "version": 3
     },
     {
       "id": "P1171",

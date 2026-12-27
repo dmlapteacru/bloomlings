@@ -120,12 +120,12 @@
   "pictures": 50,
   "proofs": 50,
   "conformance": 50,
-  "randomGames": 11900,
+  "randomGames": 11600,
   "ownerAttempts": 0
  },
  "confirmed": "content/rounds/runs/L0251-L0300/confirmed.json",
  "audit": "content/rounds/audit-L0251-L0300.md",
  "ownerResults": [],
- "exportedAt": "2026-12-25T19:53:46.092Z",
+ "exportedAt": "2026-12-27T09:04:37.165Z",
  "fixtureErrors": []
 }
