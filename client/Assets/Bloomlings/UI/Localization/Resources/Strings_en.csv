@@ -396,19 +396,7 @@ refusal.not_exposed,Take the top pod first
 refusal.partner_buried,Its linked pod isn't on top yet
 refusal.locked,Locked: collect its key
 refusal.group,Needs more free slots
-cosmetic.frame.daisy,Daisy Frame
-cosmetic.badge.sprout,Sprout Badge
-cosmetic.frame.ivy,Ivy Frame
-cosmetic.frame.silver_vine,Silver Vine Frame
-cosmetic.marker.silver_leaf,Silver Leaf Marker
-cosmetic.frame.silver_bloom,Silver Bloom Frame
-cosmetic.badge.golden_leaf,Golden Leaf Badge
-cosmetic.badge.golden_bloom,Golden Bloom Badge
-cosmetic.marker.crown,Crown Marker
-cosmetic.frame.aurora,Aurora Frame
 common.page,{0} / {1}
-cosmetic.level_badge,Level {0} Badge
-cosmetic.level_marker,Level {0} Marker
 cosmetic.frame.bramble,Bramble Frame
 cosmetic.badge.watering_can,Watering Can Badge
 cosmetic.frame.orange,Orange Frame
@@ -496,8 +484,8 @@ profile.name_hint,"Up to 16 letters, digits and spaces"
 profile.name_prompt,Your name
 profile.name_empty,Type a name with letters or digits
 profile.badges_locked,Badges open at level {0}
-profile.no_frames,Frames come from milestones and the Store
-profile.no_badges,Badges come from milestones and the Store
+profile.no_frames,Frames come from events
+profile.no_badges,Badges come from achievements
 profile.bought,New avatar!
 profile.owned,Owned
 

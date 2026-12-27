@@ -1150,7 +1150,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             {
                 _milestoneShown = true;
                 _win.Hide();
-                _milestoneCard.Show(_milestone, Service<WardrobeService>()?.Catalog);
+                _milestoneCard.Show(_milestone);
                 return;
             }
 

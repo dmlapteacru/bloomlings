@@ -173,11 +173,8 @@ function apply(s, op, catalog, ticket, now) {
       kinds.sort((a,b) => s.boosters[a]-s.boosters[b] || KINDS.indexOf(a)-KINDS.indexOf(b));
       addBooster(s, kinds[0] || 'extraSlot', cadence.boosterCharges);
     }
-    let itemId = cadence.items.find(id => !s.owned.includes(id)) || null;
-    if (!itemId && cadence.items.length) itemId = (cadence.tier === 'prestige' ? 'marker' : 'badge') + '.level_' + op.level;
-    if (itemId) own(s, itemId);
     s.milestones.push(op.level); s.milestones.sort((a,b)=>a-b);
-    return outcome(true, 'rewarded', {petals: cadence.petals, level: op.level, itemId});
+    return outcome(true, 'rewarded', {petals: cadence.petals, level: op.level});
   }
   if (op.kind === 'claim_challenge' || op.kind === 'claim_booster_ad') {
     const challenge = op.kind === 'claim_challenge';

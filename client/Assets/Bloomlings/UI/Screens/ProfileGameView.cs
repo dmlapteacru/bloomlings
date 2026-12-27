@@ -105,11 +105,9 @@ namespace Bloomlings.Client.UI.Screens
             string? asset=ShopCatalogDesign.Accessory(item.Id);
             if(asset!=null)return ShopArt.Get(asset);
             if(item.Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix,StringComparison.Ordinal))return OwnerArt.Badge(item.Id.Substring(CosmeticCatalog.AchievementBadgePrefix.Length));
-            if(item.Id=="badge.sprout")return OwnerArt.Badge("first_bloom");
-            if(item.Id=="badge.golden_leaf")return OwnerArt.Badge("young_gardener");
             return ProceduralSprites.Accessory(item.Shape);
         }
-        public static Color BadgeColor(CosmeticItem item) => ShopCatalogDesign.Accessory(item.Id)!=null||item.Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix,StringComparison.Ordinal)||item.Id=="badge.sprout"||item.Id=="badge.golden_leaf" ? Color.white : global::Bloomlings.Client.Gameplay.Workers.BloomlingFigure.Tint(item);
+        public static Color BadgeColor(CosmeticItem item) => ShopCatalogDesign.Accessory(item.Id)!=null||item.Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix,StringComparison.Ordinal) ? Color.white : global::Bloomlings.Client.Gameplay.Workers.BloomlingFigure.Tint(item);
         public static RectTransform NoBadge(Transform parent)
         {
             Image disc=UiKit.RoundRect("NoBadge",parent,UiTheme.Of(ShopBodyDesign.Well.Face),b=>b.Width*.5f);

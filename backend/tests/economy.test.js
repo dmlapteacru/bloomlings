@@ -167,8 +167,8 @@ test('outdated operation catalog, future schema and malformed state fail closed'
   assert.equal((await service(store)('alice',request)).code,'catalog-changed'); assert.equal(store.writes,0);
 });
 
-test('retired, default, unknown, locked and milestone-only items cannot be bought', async () => {
-  for (const [itemId,code,highest] of [['hat.acorn_cap','unknown-item',100],['not.real','unknown-item',100],['frame.daisy','not-for-sale',100],[item,'item-locked',10]]) {
+test('retired, default, unknown and locked items cannot be bought', async () => {
+  for (const [itemId,code,highest] of [['hat.acorn_cap','unknown-item',100],['not.real','unknown-item',100],['frame.daisy','unknown-item',100],[item,'item-locked',10]]) {
     const store=initialized({highestCompletedLevel:highest});assert.equal((await service(store)('alice',op('buy_cosmetic',{itemId}))).code,code);assert.equal(store.value().petals,10000);
   }
 });
@@ -211,7 +211,7 @@ test('basic booster unlocks and regular drops mirror the current roadmap', async
 test('milestone bundles are chosen on server, highest cadence wins and repeated claims do not pay', async () => {
   const store=initialized({petals:0});const handle=service(store);
   const result=await handle('alice',op('claim_milestone',{level:100}));
-  assert.equal(result.ok,true);assert.equal(store.value().petals,300);assert.deepEqual(store.value().boosters,{extraSlot:1,shuffle:1,return:1,bloomBurst:1});assert.deepEqual(store.value().owned,['frame.ivy']);
+  assert.equal(result.ok,true);assert.equal(store.value().petals,300);assert.deepEqual(store.value().boosters,{extraSlot:1,shuffle:1,return:1,bloomBurst:1});assert.deepEqual(store.value().owned,[]);
   assert.equal((await handle('alice',op('claim_milestone',{level:100},2))).code,'already-claimed');
   assert.equal((await handle('alice',op('claim_milestone',{level:125},3))).code,'level-not-completed');
 });

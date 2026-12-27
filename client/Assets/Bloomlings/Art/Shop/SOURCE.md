@@ -114,7 +114,7 @@ Approved concepts: `product/previews/profile-game-concepts-v1/`. Owner correctio
 Two production sources were generated with built-in OpenAI ImageGen, then copied unchanged into `Resources/Shop/`:
 
 - `profile-gold-v1.png`, 1254 × 1254 RGBA. Blank gold-rim cream card for achievement/frame/name surfaces. Original output `exec-26a06f36-208a-4d78-99f0-41c52fec9511.png`. Runtime crop (88,100,1079,1054); nine-slice border 16% on each side.
-- `profile-frames-v1.png`, 1774 × 887 RGBA. Daisy and Ivy profile-frame overlays, with transparent interiors. Original output `exec-ccdc7b77-32c8-495c-a91a-8408beed2ada.png`. Runtime crop definitions: `ProfileGameDesign.FrameCrop`.
+- `profile-frames-v1.png` (out of the game since 2026-12-27, now in `archive/level-rewards-2026-12-27/`), 1774 × 887 RGBA. Daisy and Ivy profile-frame overlays, with transparent interiors. Original output `exec-ccdc7b77-32c8-495c-a91a-8408beed2ada.png`.
 
 Existing Shop pink, blue and selected green skins, green purchase buttons, current wooden signs/cream navigation, original profile backdrop, all 14 actual avatars and achievement emblems are reused. No heroes or backgrounds were regenerated. Source alpha remains unchanged. Runtime crops load identically in Unity, Skia and Android.
 

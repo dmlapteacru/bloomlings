@@ -99,13 +99,12 @@ namespace Bloomlings.Client.UI.Screens
             _backdrop.Show(theme);
         }
 
-        /// <param name="catalog">The cosmetic catalog, to draw a granted item's shape; null draws a generic star.</param>
         /// <param name="level">
         /// The won level: its celebrant celebrates it as on the win (<see cref="CharacterArt.CelebrantOf"/>: the owner's animated hero
         /// when its frames are there, else the cheering hero picture when it exists, pictures.md A7) and its colors make
         /// the confetti; null shows the group and no confetti.
         /// </param>
-        public void Show(MilestoneGrant grant, CosmeticCatalog? catalog, LevelDefinition? level = null)
+        public void Show(MilestoneGrant grant, LevelDefinition? level = null)
         {
             if (_backdrop == null)
             {
@@ -128,15 +127,6 @@ namespace Bloomlings.Client.UI.Screens
 
             _items.Clear();
             var rewards = new List<(Image Icon, string Amount)>();
-            if (grant.Item != null)
-            {
-                CosmeticItem? item = null;
-                bool known = catalog != null && catalog.TryGet(grant.Item, out item);
-                Image icon = UiFactory.CreateImage("Item", _row, known ? ProceduralSprites.Accessory(item!.Shape) : ProceduralSprites.Star, known ? BloomlingFigure.Tint(item!) : UiTheme.Of(C.MedalGold));
-                icon.preserveAspect = true;
-                rewards.Add((icon, known ? ItemName(item!) : grant.Item));
-            }
-
             if (grant.Petals > 0)
             {
                 rewards.Add((UiKit.PetalIcon("Petals", _row), NumberText.Plus(grant.Petals)));
@@ -220,14 +210,6 @@ namespace Bloomlings.Client.UI.Screens
 
             _rowFade.alpha = 1f;
             _row.anchoredPosition = Vector2.zero;
-        }
-
-        /// <summary>A granted profile item's name: an achievement's, a level badge or marker's, else its catalog name.</summary>
-        public static string ItemName(CosmeticItem item)
-        {
-            if (item.Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix, StringComparison.Ordinal)) return Loc.T("profile.achievement." + item.Id.Substring(CosmeticCatalog.AchievementBadgePrefix.Length));
-            if (item.MilestoneLevel.HasValue) return Loc.F(item.Kind == CosmeticKind.Marker ? "cosmetic.level_marker" : "cosmetic.level_badge", item.MilestoneLevel.Value);
-            return Loc.T("cosmetic." + item.Id, item.Name);
         }
     }
 }

@@ -545,15 +545,6 @@ namespace Bloomlings.Playtest.Design
                 items.Add((box => Kit.Petal(p, box), NumberText.Plus(won), NumberText.Plus(now)));
             }
 
-            if (Milestone(s)?.Item is string itemId)
-            {
-                // The milestone's frame or badge, by its name.
-                CosmeticItem? item = PlaytestMeta.Cosmetics.TryGet(itemId, out CosmeticItem? found) ? found : null;
-                string shape = item != null ? ShapeLibrary.CosmeticId(item.Shape) : "ui.star";
-                string name = PlaytestText.Has("cosmetic." + itemId) ? PlaytestText.T("cosmetic." + itemId) : item?.Name ?? PlaytestText.T("wardrobe.kind_hat");
-                items.Add((box => p.Shape(ShapeLibrary.Has(shape) ? shape : "ui.star", box, item != null ? Visuals.Tint(item) : C.MedalGold), name, name));
-            }
-
             foreach ((BoosterKind kind, int count) in Boosters(s))
             {
                 string id = EndCards.IdOf(kind), times = PlaytestText.F("purchase.count", count);

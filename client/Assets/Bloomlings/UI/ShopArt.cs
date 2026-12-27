@@ -20,10 +20,6 @@ namespace Bloomlings.Client.UI
             {
                 var c=MetaScreenArt.Crop("shop/"+key,texture.width,texture.height);rect=new Rect(c.Left,texture.height-c.Top-c.Height,c.Width,c.Height);
             }
-            else if(key.StartsWith("profile-frame-",StringComparison.Ordinal))
-            {
-                var c=ProfileGameDesign.FrameCrop(name,texture.width,texture.height);rect=new Rect(c.Left,texture.height-c.Top-c.Height,c.Width,c.Height);
-            }
             else if(key=="profile-gold-v1")
             {
                 var c=ProfileGameDesign.GoldCrop(texture.width,texture.height);

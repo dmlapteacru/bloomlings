@@ -156,18 +156,6 @@ namespace Bloomlings.Playtest.Design
         {
             MilestoneGrant grant = s.Payout!.Milestone!;
             var items = new List<(Action<Box> Icon, string Amount)>();
-            if (grant.Item != null)
-            {
-                string itemId = grant.Item;
-                CosmeticItem? item = PlaytestMeta.Cosmetics.TryGet(itemId, out CosmeticItem? found) ? found : null;
-                string name = PlaytestText.Has("cosmetic." + itemId) ? PlaytestText.T("cosmetic." + itemId) : item?.Name ?? PlaytestText.T("wardrobe.kind_hat");
-                items.Add((box =>
-                {
-                    string shape = item != null ? ShapeLibrary.CosmeticId(item.Shape) : "ui.star";
-                    p.Shape(ShapeLibrary.Has(shape) ? shape : "ui.star", box, item != null ? Visuals.Tint(item) : C.MedalGold);
-                }, name));
-            }
-
             if (grant.Petals > 0)
             {
                 items.Add((box => Kit.Petal(p, box), NumberText.Plus(grant.Petals)));

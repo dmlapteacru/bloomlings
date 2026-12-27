@@ -1,5 +1,5 @@
 {
-  "version": "economy-1-3150cc0e9b7d1f6b",
+  "version": "economy-1-85fbe28d2d13a0e3",
   "maxLevel": 2500,
   "cosmetics": {
     "frame.orange": {
@@ -46,56 +46,6 @@
       "price": 0,
       "free": true,
       "minLevel": 1
-    },
-    "frame.daisy": {
-      "price": 0,
-      "free": false,
-      "minLevel": 44
-    },
-    "badge.sprout": {
-      "price": 0,
-      "free": false,
-      "minLevel": 44
-    },
-    "frame.ivy": {
-      "price": 0,
-      "free": false,
-      "minLevel": 44
-    },
-    "frame.silver_vine": {
-      "price": 0,
-      "free": false,
-      "minLevel": 44
-    },
-    "marker.silver_leaf": {
-      "price": 0,
-      "free": false,
-      "minLevel": 44
-    },
-    "frame.silver_bloom": {
-      "price": 0,
-      "free": false,
-      "minLevel": 44
-    },
-    "badge.golden_leaf": {
-      "price": 0,
-      "free": false,
-      "minLevel": 44
-    },
-    "badge.golden_bloom": {
-      "price": 0,
-      "free": false,
-      "minLevel": 44
-    },
-    "marker.crown": {
-      "price": 0,
-      "free": false,
-      "minLevel": 44
-    },
-    "frame.aurora": {
-      "price": 0,
-      "free": false,
-      "minLevel": 44
     },
     "frame.bramble": {
       "price": 350,
@@ -282,66 +232,39 @@
   "milestones": [
     {
       "every": 25,
-      "tier": "bundle",
       "petals": 50,
       "boosterCharges": 1,
-      "eachBooster": 0,
-      "items": []
+      "eachBooster": 0
     },
     {
       "every": 50,
-      "tier": "cosmetic",
       "petals": 100,
       "boosterCharges": 0,
-      "eachBooster": 0,
-      "items": [
-        "frame.daisy",
-        "badge.sprout"
-      ]
+      "eachBooster": 0
     },
     {
       "every": 100,
-      "tier": "major",
       "petals": 300,
       "boosterCharges": 0,
-      "eachBooster": 1,
-      "items": [
-        "frame.ivy"
-      ]
+      "eachBooster": 1
     },
     {
       "every": 250,
-      "tier": "prestige",
       "petals": 500,
       "boosterCharges": 0,
-      "eachBooster": 0,
-      "items": [
-        "frame.silver_vine",
-        "marker.silver_leaf",
-        "frame.silver_bloom"
-      ]
+      "eachBooster": 0
     },
     {
       "every": 500,
-      "tier": "prestige",
       "petals": 500,
       "boosterCharges": 0,
-      "eachBooster": 0,
-      "items": [
-        "badge.golden_leaf",
-        "badge.golden_bloom"
-      ]
+      "eachBooster": 0
     },
     {
       "every": 1000,
-      "tier": "prestige",
       "petals": 500,
       "boosterCharges": 0,
-      "eachBooster": 0,
-      "items": [
-        "marker.crown",
-        "frame.aurora"
-      ]
+      "eachBooster": 0
     }
   ]
 }

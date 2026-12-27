@@ -197,7 +197,7 @@ namespace Bloomlings.Client.App
             progression.UnlockReached += entry => economy.OnUnlock(entry.UnlockId);
             progression.UnlockReached += entry => analytics.Unlock(entry.UnlockId, entry.Kind.ToString().ToLowerInvariant());
             progression.LevelCompleted += level => milestones.OnLevelCompleted(level);
-            milestones.Granted += grant => analytics.MilestoneClaim(grant.Level, grant.Cadence.Tier.ToString().ToLowerInvariant() + "_" + grant.Cadence.Every.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            milestones.Granted += grant => analytics.MilestoneClaim(grant.Level, "every_" + grant.Cadence.Every.ToString(System.Globalization.CultureInfo.InvariantCulture));
             services.Register(progression);
             progression.Initialize();
 

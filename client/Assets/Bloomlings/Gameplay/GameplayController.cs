@@ -1373,7 +1373,7 @@ namespace Bloomlings.Client.Gameplay
             {
                 _milestoneShown = true;
                 _win.Hide();
-                _milestoneCard.Show(_milestone, Service<WardrobeService>()?.Catalog, _session?.Definition);
+                _milestoneCard.Show(_milestone, _session?.Definition);
                 return;
             }
 

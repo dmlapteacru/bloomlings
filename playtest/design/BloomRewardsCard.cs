@@ -18,7 +18,7 @@ namespace Bloomlings.Playtest.Design
     /// laid out as the Bloom Pass' rows since his word of 2026-12-21, on his cream cards since 2026-12-22 (<see cref="RewardCards.Road"/>): the last two granted (his green
     /// node, his light green card with only the check in its middle), the next one (his gold node with leaves, still since his word of 2026-12-25) and the
     /// ones further on (his cream node), the padlock over the corner of each not granted yet, the track filled as far toward the next as Home's bar, each card the milestone's rewards as the
-    /// win's milestone card grants them, the coins "+N", the boosters and the item "×N". The rows scroll. Nothing is granted here:
+    /// win's milestone card grants them, the coins "+N", the boosters "×N". The rows scroll. Nothing is granted here:
     /// the milestones pay on the win, as before.
     /// </summary>
     public static class BloomRewardsCard
@@ -139,8 +139,8 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// A milestone's rewards as the win's milestone card grants them: the coins (the coin heap that fits the amount), each
-        /// booster with charges, and the item (its shape in its tint).
+        /// A milestone's rewards as the win's milestone card grants them: the coins (the coin heap that fits the amount) and each
+        /// booster with charges.
         /// </summary>
         internal static List<RewardCards.Item> Rewards(IPainter p, MilestoneGrant grant)
         {
@@ -155,37 +155,7 @@ namespace Bloomlings.Playtest.Design
                 list.AddRange(RewardCards.BoosterItems(b));
             }
 
-            if (grant.Item != null)
-            {
-                CosmeticItem? item = PlaytestMeta.Cosmetics.TryGet(grant.Item, out CosmeticItem? found) ? found : null;
-                list.Add(new RewardCards.Item((pp, box) => Item(pp, box, item), PlaytestText.F("offer.times", 1), 0.05f, 0.95f));
-            }
-
             return list;
-        }
-
-        /// <summary>
-        /// A milestone's item: a frame round a cream square (its picture where the shop has one), a badge as the profile shows it,
-        /// else its shape in its tint, outlined so a pale one reads on the cream card (a star while it is unknown).
-        /// </summary>
-        private static void Item(IPainter p, Box box, CosmeticItem? item)
-        {
-            if (item != null && item.Id.StartsWith("frame.", StringComparison.Ordinal))
-            {
-                Box avatar = box.Scale(0.78f, 0.78f);
-                p.FillRound(avatar, AvatarLook.Radius(avatar), C.CreamTop);
-                Kit.Frame(p, avatar, item);
-                return;
-            }
-
-            if (item != null && item.Id.StartsWith("badge.", StringComparison.Ordinal))
-            {
-                ProfileGamePainter.Badge(p, box, item);
-                return;
-            }
-
-            string shape = item != null ? ShapeLibrary.CosmeticId(item.Shape) : "ui.star";
-            ProfileGamePainter.OutlinedShape(p, ShapeLibrary.Has(shape) ? shape : "ui.star", box, item != null ? Visuals.Tint(item) : C.MedalGold);
         }
 
         /// <summary>The popup's explainer (its (i)): the bar, then the next milestone's card under it.</summary>

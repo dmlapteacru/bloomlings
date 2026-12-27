@@ -1829,12 +1829,6 @@ namespace Bloomlings.Playtest.Droid
                             Bitmap cropped=Bitmap.CreateBitmap(bitmap,c.Left,c.Top,c.Width,c.Height);
                             if(!ReferenceEquals(cropped,bitmap))bitmap.Dispose();bitmap=cropped;
                         }
-                        if(name.StartsWith("shop/profile-frame-",StringComparison.Ordinal))
-                        {
-                            var c=ProfileGameDesign.FrameCrop(name,bitmap.Width,bitmap.Height);
-                            Bitmap cropped=Bitmap.CreateBitmap(bitmap,c.Left,c.Top,c.Width,c.Height);
-                            if(!ReferenceEquals(cropped,bitmap))bitmap.Dispose();bitmap=cropped;
-                        }
                         if(name==ProfileGameDesign.Gold)
                         {
                             var c=ProfileGameDesign.GoldCrop(bitmap.Width,bitmap.Height);
