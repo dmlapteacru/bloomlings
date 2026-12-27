@@ -579,7 +579,7 @@ namespace Bloomlings.Client.UI.Design
             /// all or thinner and another colour"): a warm cream face going a touch pink at its foot, a thin soft rose line and a
             /// faint rose shadow under it, no wooden frame.
             /// </summary>
-            public static readonly Rgba EggTrailSky = Rgba.FromHex("#4FB9F7");
+            public static readonly Rgba EggTrailSky = Rgba.FromHex("#4DB2FB");
             public static readonly Rgba EggTrailSand = Rgba.FromHex("#FFF0C4");
             public static readonly Rgba EggTrailCrack = Rgba.FromHex("#6B3A12");
             public static readonly Rgba EggTrailInk = Rgba.FromHex("#A35A12");

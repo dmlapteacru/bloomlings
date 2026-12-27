@@ -39,4 +39,5 @@ def balloon():
     for i in range(5): a = -1.1 + i * .55; ball((.34 * math.sin(a), -.34 * math.cos(a), .27), .062, ['#FF77AE', '#FFFFFF', '#8E63EA'][i % 3], 'flag', 20)
 
 
+LOOK = 'gouache'       # painted by tools/artkit/gouache.py (the owner's word of 2026-12-27)
 PROPS = {'logo': dict(build=logo, ppu=128, line=2.6, loose=True), 'balloon': dict(build=balloon, size=(330, 460), ppu=150, at=(0, 1.32), line=1.8)}

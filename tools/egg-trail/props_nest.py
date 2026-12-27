@@ -25,4 +25,5 @@ def near(R=1.02):
     for x, y, tx, tz in ((-.80, -.62, -1.30, -.62), (-.78, -.66, -1.16, -.92), (.80, -.64, 1.28, -.66), (.76, -.70, 1.14, -.94)): leaf((x, y, -.80), (tx, y - .12, tz), .15, '#5FBF2E')
 
 
+LOOK = 'gouache'       # painted by tools/artkit/gouache.py (the owner's word of 2026-12-27)
 PROPS = {'nest': dict(parts={'back': lambda: straws(False), 'front': near}, ppu=130)}

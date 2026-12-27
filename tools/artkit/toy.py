@@ -104,6 +104,13 @@ def _flat(attr):
     a = n.new('ShaderNodeAttribute'); a.attribute_name = attr; e = n.new('ShaderNodeEmission'); o = n.new('ShaderNodeOutputMaterial'); l.new(a.outputs['Color'], e.inputs[0]); l.new(e.outputs[0], o.inputs[0]); return m
 
 
+def _facing():
+    """A material that shows which way each place faces: the world's normal, 0.5 for nothing."""
+    import bpy
+    m = bpy.data.materials.new('facing'); m.use_nodes = True; n = m.node_tree.nodes; l = m.node_tree.links; n.clear()
+    g = n.new('ShaderNodeNewGeometry'); k = n.new('ShaderNodeVectorMath'); k.operation = 'MULTIPLY_ADD'; k.inputs[1].default_value = k.inputs[2].default_value = (.5, .5, .5); e = n.new('ShaderNodeEmission'); o = n.new('ShaderNodeOutputMaterial'); l.new(g.outputs['Normal'], k.inputs[0]); l.new(k.outputs[0], e.inputs[0]); l.new(e.outputs[0], o.inputs[0]); return m
+
+
 def _gloss():
     import bpy
     m = bpy.data.materials.new('gloss'); m.use_nodes = True; n = m.node_tree.nodes; l = m.node_tree.links; n.clear()
@@ -135,29 +142,39 @@ def _shot(samples=None):
     s.cycles.samples = old; im = bpy.data.images.load(f, check_existing=False); im.colorspace_settings.name = 'Non-Color'; w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); bpy.data.images.remove(im); os.remove(f); return a.reshape(h, w, 4)[::-1].astype(np.float64)
 
 
-def render(objs=None, line=2.2, contrast=1.0, glint=1.0, hold=()):
-    """The picture (h x w x 4, straight sRGB 0–1) of `objs` (all by default), the others hidden; `hold` objects cut what is behind them.
-    `line` is the width in pixels of the outline, each part's own darkest tone."""
+def passes(objs=None, hold=(), facing=False):
+    """What the painter needs of `objs` (all by default), the others hidden; `hold` objects cut what is behind them: `light` (its value, 0 the dark), `cover` (0-1), `colour`,
+    `mask` (gloss, metal), `gleam` (the lamps mirrored) and, asked for, `facing` (the way each place looks: right, away, up). At SS times the picture's size."""
     import bpy
     from scipy import ndimage as nd
     s = bpy.context.scene; forms = [o for o in s.objects if o.type == 'MESH']; objs = forms if objs is None else list(objs)
     for o in forms: o.hide_render = o not in objs and o not in hold; o.is_holdout = o in hold
     def swap(m):
         for o in forms: o.data.materials[0] = m
-    lamps = [o for o in s.objects if o.type == 'LIGHT']; bg = s.world.node_tree.nodes['Background'].inputs[1]
+    bg = s.world.node_tree.nodes['Background'].inputs[1]
     swap(_clay()); light = _shot(); A = np.clip(light[..., 3], 0, 1); safe = np.maximum(A, 1e-4)
     swap(_gloss()); amb = bg.default_value; bg.default_value = 0; gl = _shot(8 * (3 - SS)); bg.default_value = amb
     den = s.cycles.use_denoising; s.cycles.use_denoising = False
-    swap(_flat('col')); col = _shot(6 * (3 - SS)); swap(_flat('mask')); msk = _shot(6 * (3 - SS)); s.cycles.use_denoising = den; swap(_clay())
+    swap(_flat('col')); col = _shot(6 * (3 - SS)); swap(_flat('mask')); msk = _shot(6 * (3 - SS)); way = None
+    if facing: swap(_facing()); way = _shot(6 * (3 - SS))
+    s.cycles.use_denoising = den; swap(_clay())
     # each pass by its own coverage: the passes' edges differ a little, and another's would tint the thin tips
     own = lambda q: q[..., :3] / np.maximum(np.clip(q[..., 3:], 0, 1), 1e-3)
     c = own(col); m = own(msk); near_c = nd.distance_transform_edt(col[..., 3] < .02, return_distances=False, return_indices=True); c = np.where((col[..., 3:] < .02), c[near_c[0], near_c[1]], c); m = np.where((col[..., 3:] < .02), m[near_c[0], near_c[1]], m)
-    v = light[..., :3].mean(-1) / safe
+    q = dict(light=light[..., :3].mean(-1) / safe, cover=A, colour=c, mask=m, gleam=gl[..., :3].mean(-1) / np.maximum(np.clip(gl[..., 3], 0, 1), 1e-3))
+    if facing: q['facing'] = own(way)[near_c[0], near_c[1]] * 2 - 1
+    return q
+
+
+def paint(q, line=2.2, contrast=1.0, glint=1.0):
+    """The passes painted as a toy: the ladder of tones, crisp glints, an outline."""
+    from scipy import ndimage as nd
+    v, A, c, m = q['light'], q['cover'], q['colour'], q['mask']
     # the light's own scale: the sunlit side at about 0.8, the core of the shade at 0.12
     t = np.clip((v - .16) / (1.02 - .16), 0, 1) ** .80; t = .5 + (t - .5) * 1.12 * contrast; metal = m[..., 1]
     t = t * (1 - metal) + metal * np.clip(.5 + 1.15 * (t - .5) + .16 * np.sin(t * 15), 0, 1)
     out = ladder(np.clip(c, 0, 1), np.clip(t, 0, 1))
-    g = np.clip(gl[..., :3].mean(-1) / np.maximum(np.clip(gl[..., 3], 0, 1), 1e-3) * .55, 0, 3) * m[..., 0]; hard = np.clip((g - .35) / .25, 0, 1); soft = np.clip(g, 0, .35) / .35
+    g = np.clip(q['gleam'] * .55, 0, 3) * m[..., 0]; hard = np.clip((g - .35) / .25, 0, 1); soft = np.clip(g, 0, .35) / .35
     k = np.clip((.80 * hard + .16 * soft) * glint, 0, .96)[..., None]; out = out * (1 - k) + np.array([1, .995, .97]) * k
     line = line * SS
     if line:
@@ -166,6 +183,12 @@ def render(objs=None, line=2.2, contrast=1.0, glint=1.0, hold=()):
         out = out * (1 - .85 * e[..., None]) + dark * .85 * e[..., None]
         ii = near[1]; o_c = dark[ii[0], ii[1]]; o_a = np.clip(line * .62 - near[0] + .9, 0, 1); a2 = np.maximum(A, o_a); w = (A / np.maximum(a2, 1e-4))[..., None]; out = out * w + o_c * (1 - w); A = a2
     return halve(np.dstack([np.clip(out, 0, 1), A])) if SS == 2 else np.dstack([np.clip(out, 0, 1), A])
+
+
+def render(objs=None, line=2.2, contrast=1.0, glint=1.0, hold=()):
+    """The picture (h x w x 4, straight sRGB 0–1) of `objs` (all by default), the others hidden; `hold` objects cut what is behind them.
+    `line` is the width in pixels of the outline, each part's own darkest tone."""
+    return paint(passes(objs, hold), line, contrast, glint)
 
 
 def halve(a):

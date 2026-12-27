@@ -32,7 +32,7 @@ A thing is modelled whole.
 
 Blender as a Python module, offline; the game carries flat pictures only (constitution VII). Once a container:
 
-    python3.13 -m venv <scratch>/v && <scratch>/v/bin/pip install bpy==5.2.6 scipy pillow
+    python3.13 -m venv <scratch>/v && <scratch>/v/bin/pip install bpy==5.2.6 scipy pillow opencv-python-headless
 
 Write `tools/<feature>/props_<group>.py`: functions that build things standing on z = 0 about the origin (x right, y away from us, z up) and a
 table `PROPS = {'barrow': dict(build=barrow, ppu=85)}`. Then
@@ -42,6 +42,7 @@ table `PROPS = {'barrow': dict(build=barrow, ppu=85)}`. Then
     $R barrow                                                         # clean edges, once it is right
     $R lid:0,9,18                                                     # only these parts of a prop, in the frame of the last run
     python3 tools/artkit/shelf.py --look <out> [name ...] [--ground '#B9CDF2']      # every part in its own place: on the ground (grass by default), on magenta, at a third
+    python3 tools/artkit/shelf.py --repaint tools/<feature>/props_x.py <out> [name ...]      # painted again from the kept passes, no Blender: a second or two a picture
 
 Blender gives light only; the colours are laid over it by the game's own ladder of tones, so shades turn to a deeper neighbour hue and never grey.
 **Look for a ready form before making one**; each file's head lists its own and what they return:
@@ -49,6 +50,7 @@ Blender gives light only; the colours are laid over it by the game's own ladder 
 | File | Has |
 |---|---|
 | `toy.py` | the renderer; `mesh lathe tube box ball bloom plate lettering`, raised patterns `star disc heart rosette`, `ladder` |
+| `gouache.py` | the painted look (`LOOK = 'gouache'` in the props' file, §2 The style): `paint`, and the ground's own things: `field` (a ground in dabs), `clump` (soft grass), `flag` (a flat stone) |
 | `forms.py` | groups (`moved`, `place`), `Throw`, `Heap` (hundreds of small forms as one mesh), smooth bodies (`blend` of `egg_d`, `rod_d`: animals, figures; `land`, `smile`), boards and grain, `turned`, `rope`, `bow` and `tail`, `wheel`, `tray`, `hoop` |
 | `garden.py` | `lens` (every leaf, blade, petal and needle), `flower`, `rose`, `tuft`, `foliage`, `garland`, tree parts, `boulder`; what a thing stands in: `skirt` and `turf` (grass), `drift` and `bank` (snow, sand) |
 | `beach.py` | the summer: sand towers with battlements, scallops, starfish, a beach ball, pennants, a doorway pressed into sand (scenes made of them: `examples/summer/`) |
@@ -77,8 +79,16 @@ The runner frames a thing by its own geometry, checks that nothing is cut or flo
 - `loose=True` only for what is meant to lie apart. A stray part *over* the thing is not caught: look. Stop at the first failed build, or you look at an old picture.
 - Draft 5–25 s, final 10–150 s a picture with one thread: finals in the background. A flight is 25–40 s a moment: its first, middle and last one right alone, then all.
 
-**The style** (approved by the owner with Egg Trail's eggs): plump, chunky, exaggerated; edges thick and round; patterns *raised*, not printed;
-gold hoops, buttons, bows; clean saturated colours; crisp glints; a thin outline in each part's own dark tone. Light from the upper left, seen
+**The look: painted, not licked smooth.** The owner of the first Egg Trail, 2026-12-27: "it is licked too smooth, a bit AI; it should be more
+drawn, as if painted with paints, slightly blurred, in the style of our main screen's background". So a new thing says `LOOK = 'gouache'` in its
+props' file: matt colours in a few soft tones, broad strokes that follow the form, the sun caught on its upper edge, **no dark outline, no white
+glints, no plastic gloss**, its contour a little unsteady. Hold it beside `Backgrounds/home-garden.jpg` at the same size before showing it. The
+colours of that garden: grass `#B5D248`, in the sun `#CFE052`, in the shade `#6A9A41`; stone `#F5E2D0` to `#CDB4AB`; sand `#EFCDA0`; sky `#2E99FD` to
+`#A9E2FD`. What the older pictures have (`LOOK` missing: outline and glints, `toy.paint`) stays as it was approved. Living things only where he asks: a
+hen and a bird he found ugly were taken out.
+
+**The forms** (approved by the owner with Egg Trail's eggs): plump, chunky, exaggerated; edges thick and round; patterns *raised*, not printed;
+gold hoops, buttons, bows; clean saturated colours. Light from the upper left, seen
 16° from above, always: a mirrored thing is rendered mirrored (`name@m`), never flipped. Big masses first, then three or four telling details.
 Tone changes inside big plain surfaces (planks, tiles). Living things: friendly, closed smiling eyes or big shining ones.
 
@@ -105,6 +115,7 @@ Size: a stop takes about 220 × 190 px of a 1080 px page; render at 1.4 times th
 ## 4. The ground and what stands on it
 
 - `stand(paper, props, name, x, y)` lays a prop by its foot with the shadow of its own outline; thin legs need `legs=True`, or it floats (the hen did).
+  Grass grows up over the foot of what stands in it (`map.py` `rooted`), or it looks laid on the meadow like a sticker.
   `shade` alone wants 40 + .45 × height of empty margin, else the shadow has a straight cut edge; `stand` and `cast` give it.
 - A shadow has the ground's deep colour: `GRASS`, on snow blue `SNOW`. Yellow light on a cool bright ground turns grey-green: a paler gold (255, 240, 176),
   stronger, `rays(..., up=True)`.

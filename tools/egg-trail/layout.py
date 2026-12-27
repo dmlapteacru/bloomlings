@@ -10,7 +10,7 @@ BRIDGES = [(589, 3585), (590, 7465)]        # each bridge's near end
 # (what, x, its foot's height, share of its own size, mirrored)
 THINGS = [
     ('sign', 850, 400, 1.0, 0), ('rock-eggs', 170, 150, 1.0, 0), ('fence', 890, 110, 1.0, 0),
-    ('hen-house', 200, 890, 1.0, 0), ('hen', 200, 480, 1.0, 0), ('tree-pink', 955, 640, .92, 0), ('bush-a', 55, 760, .9, 0), ('hidden-4', 390, 330, 1.0, 0),
+    ('hen-house', 200, 890, 1.0, 0), ('daffodils', 215, 455, .95, 0), ('tree-pink', 955, 640, .92, 0), ('bush-a', 55, 760, .9, 0), ('hidden-4', 390, 330, 1.0, 0),
     ('cottage-pink', 835, 1330, 1.0, 0), ('can', 545, 1430, 1.0, 0), ('hidden-1', 960, 1130, 1.0, 0), ('tulips', 960, 1640, 1.0, 0), ('hidden-2', 60, 1360, 1.0, 0),
     ('barrow', 300, 2080, 1.0, 0), ('tree-white', 130, 2290, .95, 0), ('hidden-3', 985, 2270, 1.0, 0), ('daffodils', 90, 1850, .9, 0), ('bush-b', 980, 1930, 1.0, 0),
     ('bunny', 900, 2620, 1.0, 0), ('rock', 620, 2660, 1.0, 0), ('hidden-4', 470, 2700, 1.0, 0), ('tulips', 110, 3020, .95, 1), ('fence', 930, 2900, .9, 0),
@@ -21,7 +21,7 @@ THINGS = [
     ('can', 960, 6060, 1.0, 1), ('rock', 660, 5990, 1.0, 0), ('tree-pink', 240, 6560, 1.0, 0), ('sign', 580, 6520, .95, 1), ('hidden-1', 700, 6720, 1.0, 0), ('bush-b', 990, 6300, .95, 0),
     ('cottage-pink', 255, 6950, .95, 1), ('basket', 330, 7270, 1.0, 1), ('hidden-3', 1010, 7010, 1.0, 0), ('tulips', 910, 7330, 1.0, 0), ('daffodils', 95, 7360, .9, 0),
     ('bunny', 770, 7900, 1.0, 1), ('rock-eggs', 960, 7740, .9, 0), ('bush-a', 560, 8080, .9, 0), ('hidden-2', 90, 7790, 1.0, 0), ('fence', 80, 8230, .85, 0),
-    ('hen', 330, 8560, 1.0, 0), ('tree-white', 960, 8010, .95, 1), ('rock-eggs', 120, 8420, .85, 1), ('hidden-4', 560, 8560, 1.0, 0), ('tulips', 1000, 8790, .85, 1), ('bush-b', 130, 8790, .95, 0),
+    ('tulips', 300, 8560, .95, 0), ('tree-white', 960, 8010, .95, 1), ('rock-eggs', 120, 8420, .85, 1), ('hidden-4', 560, 8560, 1.0, 0), ('tulips', 1000, 8790, .85, 1), ('bush-b', 130, 8790, .95, 0),
 ]
 FIRST = 278                                 # the first print's height: what lies lower is under the Level button at the trail's start
 GATE = (822, 8400)                          # the flower arch the trail goes through

@@ -981,29 +981,29 @@ themselves stay as they are.
 ## Egg Trail's map page (Easter, 2026-12-25)
 
 The owner's word of 2026-12-25 ("assemble it on your map, but the eggs must look better, more game-like, with cartoon textures"): a page like Heart Week's for Easter, every
-picture made for it in this repo. Each thing is a small model (`tools/egg-trail/props_*.py`) painted by `tools/artkit/toy.py`; `map.py` lays them on a painted meadow, `sheets.py`
+picture made for it in this repo. Each thing is a small model (`tools/egg-trail/props_*.py`) painted by `tools/artkit/gouache.py` (the owner's word of 2026-12-27); `map.py` lays them on a painted meadow, `sheets.py`
 packs the moving ones. No outside picture, model or texture is used; the scripts are the masters.
 
 | File | What | Source | Size | SHA-256 |
 |---|---|---|---|---|
-| `eggtrail-map-1.jpg` | Egg Trail: the map, tile 1 of 4 from its top (the stage of the golden egg, the hills and the sky) | none: made by the script | 1080 × 2400 JPEG | `33b469cf1a844b7f605f6dbcf4783e0d5e3b193a3c61f5ec0e9d4319c0f957d4` |
-| `eggtrail-map-2.jpg` | Egg Trail: the map, tile 2 of 4 from its top (cottages, a brook with its bridge, blossoming trees) | none: made by the script | 1080 × 2400 JPEG | `883dfc45fb1cc347b30709db5be876b120c71ce87297b45e124bdb76521c39aa` |
-| `eggtrail-map-3.jpg` | Egg Trail: the map, tile 3 of 4 from its top (the mill, the hen-house, the flowered arch) | none: made by the script | 1080 × 2400 JPEG | `444dc82e72be2e540dd2b361d8cbe0e051ec39adeb45d02dfe154a44c3cfd0a7` |
-| `eggtrail-map-4.jpg` | Egg Trail: the map, tile 4 of 4 from its top (the trail's start, the basket and the sign) | none: made by the script | 1080 × 2400 JPEG | `290f4b4bedeada7662bbdabb539f4dc9f619c6e5351cb6f6afca9c1bbd2bdfb4` |
-| `eggtrail-egg-1.png` | Egg Trail: egg 1 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 520 | `0ce2b4f27f296deec60c2e32cfbe3db10cf65e046735a02273bd21d672c5d039` |
-| `eggtrail-egg-2.png` | Egg Trail: egg 2 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 520 | `d7eea0b255c08b4ff950afdd0542c6d2f279be54619cb0a2fee1ed867301b104` |
-| `eggtrail-egg-3.png` | Egg Trail: egg 3 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 520 | `bae2acab76a01fd6f1298cecda6e76af96dcba367da55e308272ee4ba26aabd2` |
-| `eggtrail-egg-4.png` | Egg Trail: egg 4 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 520 | `c7be75bd6434822d10b68e53bb282ba2793fca3dbdea0cb716d1ba85b6b343a2` |
-| `eggtrail-egg-5.png` | Egg Trail: egg 5 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 524 | `a28eea7fc421423a7754f14fbdb3d8f8b82a5cbd55687dd0eaa583675f423c27` |
-| `eggtrail-egg-6.png` | Egg Trail: egg 6 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 520 | `71735ee544e901db5449788cfc96297115d0a92c45c7df204ee39e5a659bcc9f` |
-| `eggtrail-egg-7.png` | Egg Trail: egg 7 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 520 | `93a44915f46cd6ffa558b77ac352a2ac315c0a442aa0042ea1427c5915065708` |
-| `eggtrail-egg-8.png` | Egg Trail: egg 8 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 520 | `0be53dd975ab1c756dbf82975b3d4263bf7b83781d89af76cc2556e579935eee` |
-| `eggtrail-egg-9.png` | Egg Trail: egg 9 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 520 | `a8403882fad4fdddbffd0a9e4ab9be664a7907d4dbd783d9d2b179c5a318d320` |
-| `eggtrail-gold.png` | Egg Trail: the golden egg with its crown, wings and nest, whole and open, its top's flight | none: made by the script | 1900 × 1448 | `5944448e67ecf8c39b1a0bc018379726bd7673b2528a48d01a2faebc3818e741` |
-| `eggtrail-small.png` | Egg Trail: the nests, the bar's eggs, a hare's paw prints, blossoms, two butterflies, a light, its rays and a soft shade | none: made by the script | 1024 × 1056 | `1dbbeafd798d4e5e21fa415d929f34e74bd400d3268d724a7271100d2f04b576` |
-| `eggtrail-sails.png` | Egg Trail: the mill's sails, which turn on the map | none: made by the script | 640 × 384 | `451f0ab6820e134d87ad8d0f4950ab61bd08f85d6627e01b8ffb2c47832cbbad` |
-| `eggtrail-balloon.png` | Egg Trail: a painted egg as a hot-air balloon | none: made by the script | 264 × 420 | `ae49fd2b371d1eb92f3e9d517ebf3abf24f2851c012e3086b3055088483163b7` |
-| `eggtrail-logo.png` | Egg Trail: the title in toy letters with an egg | none: made by the script | 1298 × 282 | `27f34f1bc4c28884fb4a5d22b38e66a817f962390695ccc4940f90c9a4694b9e` |
+| `eggtrail-map-1.jpg` | Egg Trail: the map, tile 1 of 4 from its top (the stage of the golden egg, the hills and the sky) | none: made by the script | 1080 × 2400 JPEG | `a236f5eae4ccefe24a9fb4a05cd6a76459fa06f970eab782dd0c2a15fed3dce6` |
+| `eggtrail-map-2.jpg` | Egg Trail: the map, tile 2 of 4 from its top (cottages, a brook with its bridge, blossoming trees) | none: made by the script | 1080 × 2400 JPEG | `1cc77428bea0110f02e5ae40b054a3099584abeca2f6f36a5b0fa101188ff0dc` |
+| `eggtrail-map-3.jpg` | Egg Trail: the map, tile 3 of 4 from its top (the mill, the hen-house, the flowered arch) | none: made by the script | 1080 × 2400 JPEG | `11e75b35e41aa66bf8257049119f1eeb86a5e94250e6b7bbb5bf7d887cb72203` |
+| `eggtrail-map-4.jpg` | Egg Trail: the map, tile 4 of 4 from its top (the trail's start, the basket and the sign) | none: made by the script | 1080 × 2400 JPEG | `5dbad839c0f5da0a84a4064692b32041efb316c8e0ff7a1dc2bcaef564a99a7b` |
+| `eggtrail-egg-1.png` | Egg Trail: egg 1 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 524 | `5f0457cb8bc4e82a0923c572c7c8c267144175a2287556d3a75464e8660ad546` |
+| `eggtrail-egg-2.png` | Egg Trail: egg 2 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 524 | `0258f560f5ea6def2f20cf2164e04835b15fb721affdfb4977ed241d1aaa149f` |
+| `eggtrail-egg-3.png` | Egg Trail: egg 3 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 520 | `6fdc08fcdf1f6c720ae2b5b4adafca2b5f1e3a46afd77e9f30ec254f7d5eec76` |
+| `eggtrail-egg-4.png` | Egg Trail: egg 4 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 520 | `bf057a9830ecd49447a0e2b6de3a5cfb24dee4fac240d64712a95ea9b4eca971` |
+| `eggtrail-egg-5.png` | Egg Trail: egg 5 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 524 | `2a73c88aa3da3c389f103b3fe423983920442df795a5f454adc859f6e44a3d9a` |
+| `eggtrail-egg-6.png` | Egg Trail: egg 6 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 524 | `da2ccafcc2a43285f673184885e01f35cfd374afd4806534bc9670e405bf0378` |
+| `eggtrail-egg-7.png` | Egg Trail: egg 7 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 524 | `be843c451212ad6a9908888acf51e3cd70f30341ff058c834a2613b300805f6f` |
+| `eggtrail-egg-8.png` | Egg Trail: egg 8 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 524 | `b7594f8da5c5a902f3a412e62fb90163a043f31d42e69c6c8e1025d8a25b10bb` |
+| `eggtrail-egg-9.png` | Egg Trail: egg 9 of 9: whole, its shell open, its top beside the nest and in ten moments of its flight, three chips | none: made by the script | 720 × 540 | `0a9ae4b7f5b669e2bd3ce763ed8aa62fe8dbc3e7177847736a5b5582a2d7f231` |
+| `eggtrail-gold.png` | Egg Trail: the golden egg with its crown, wings and nest, whole and open, its top's flight | none: made by the script | 1900 × 1444 | `a9573534b148dc686a44aeba11d066b0b889ad9ddb4e97a80f477d7c2acb3014` |
+| `eggtrail-small.png` | Egg Trail: the nests, the bar's eggs, a hare's paw prints, blossoms, two butterflies, a light, its rays and a soft shade | none: made by the script | 1024 × 1056 | `b2a64d0f7a9ee3349965300250fa1086649803fc44dbb54606fe98c206d782a4` |
+| `eggtrail-sails.png` | Egg Trail: the mill's sails, which turn on the map | none: made by the script | 640 × 384 | `87df94bb61e8bb6ef9d194c1cb5ef0894adeb988dc66b1c5ad6b785cb6a3657c` |
+| `eggtrail-balloon.png` | Egg Trail: a painted egg as a hot-air balloon | none: made by the script | 263 × 421 | `827f19cd508ffc4cbd406ca2a1a004111d5ddf3156f063d146b1ecbcd999bccb` |
+| `eggtrail-logo.png` | Egg Trail: the title in toy letters with an egg | none: made by the script | 1296 × 284 | `cc094f4cbb8bae370d964aa147cb330c40f0bc6c3f17e483d2612604c64348b4` |
 <!-- /artkit:egg-trail -->
 
 <!-- artkit:summer-bingo -->

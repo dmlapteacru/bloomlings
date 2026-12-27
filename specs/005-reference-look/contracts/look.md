@@ -2115,7 +2115,7 @@ and Bloom Rewards share it; the chests on the mini-games' own bars have the tool
 - **On a mini-game's bar** the chest is a touch target of its own inside the bar's: its tooltip opens under it over the page, the page taking
   no tap until it is closed; the rest of the bar and its plaque open the popup. None while a passage or the chest's show runs.
 
-### 6.32 Egg Trail, Easter's map page, and the toys it is made of (the owner, 2026-12-25; playtest, Unity not ported)
+### 6.32 Egg Trail, Easter's map page, and the toys it is made of (the owner, 2026-12-25, painted 2026-12-27; playtest, Unity not ported)
 
 "Assemble it on your map. But the eggs must look better, more game-like, with cartoon textures. The prints seem turned the wrong way: we go from
 below upward. Some things are not drawn whole, a wheel of the barrow." The page is Heart Week's (one code since that day: `TrailScreen`,
@@ -2123,8 +2123,11 @@ below upward. Some things are not drawn whole, a wheel of the barrow." The page 
 `ui.eggtrail.*`, slots `ui.eggtrail*`, pictures by `tools/egg-trail`; how such an event is made: the skill `bloomlings-trail-event`.
 
 - **The toys** (skill `bloomlings-art`): every thing a small model, whole from every side we see, plump, its patterns raised, a gold hoop with a
-  flower, thick rounded edges, a crisp glint, a thin outline in its own dark tone; light from the upper left, seen 16 degrees from above. No hearts:
-  those are Heart Week's.
+  flower, thick rounded edges; light from the upper left, seen 16 degrees from above. No hearts: those are Heart Week's.
+- **Painted** (the owner, 2026-12-27: "licked too smooth, a bit AI ... it should look drawn, as if with paints, slightly blurred, like our main screen's
+  background"): every thing and the ground in gouache (`tools/artkit/gouache.py`) in the colours of `home-garden.jpg`: matt, a few soft tones, broad
+  strokes following the form, the sun on the upper edge; no dark outline, no white glints. The meadow in dabs and wide patches of sun and shade, soft
+  tufts, flat stones at the trail's edges, grass growing up over the foot of what stands in it. The hen and the arrow sign's bird are gone (the owner's word).
 - **The map**: 1080 x 9600, a sand trail winding up a meadow past ten landings; cottages, a mill whose sails turn (24 degrees a second), a hen-house, a
   flowered arch, two brooks with bridges, blossoming trees; at the top a stage under a flowered arch with the golden egg. Over it three egg balloons
   rising and twelve butterflies.
