@@ -22,7 +22,7 @@ seven hidden colours (P1216–P1223, approved on 2026-12-27).
 | L450 | links+shutters+latch | P0967 | 12.5 % | seed 2: pods without work 1.40 instead of 1.07 (seed 1, 9 %); the family «Одежда» comes a third time |
 | L417, L433 | as planned | the same pictures | 57, 60 % | the median of 20 levels had been up to 61.5 %, now every window is within 50–60 % |
 
-**Still too easy: L421, L439 and L441 win at 100 %** (links, a bud, links on the small pictures P1085, P0007 and P1113; 75–90 % is wanted, and no
+**L421, L439 and L441 win at 100 % and stay so on the owner's word of 2026-12-27 («оставь легкими»)** (links, a bud, links on the small pictures P1085, P0007 and P1113; 75–90 % is wanted, and no
 level from 101 to 400 is that easy). Every free picture with more hidden colours belongs to a theme family that is already there twice, and
 the five exceptions the owner gave («3-5 картинок») are used: Фольклор, Рисование, Фрукты, Наземный транспорт, Одежда. Links that hold
 places reach 78–83 % on P1085 and P1113, but a picture of up to 550 cells takes one plain pair at the most (17 §5 «Передышка»).
