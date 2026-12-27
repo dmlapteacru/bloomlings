@@ -32,3 +32,13 @@ shades, nine shades with the outline and every two at least 28 apart, 26-55 patc
   `node finish.mjs --hards [event]` (a Hard for every fifth position), then `tools/rounds/events.mjs series` and `export`,
   the event's `published/` (`content/events/README.md`) and for the summer `tools/summer-bingo/cards.py`.
 - A picture with little in it comes out too easy: things in front of one another, inner parts, and fewer colours at the edge make it a level.
+
+**Four levels of the main game** (`main/`, the owner, 2026-12-27: "Делай. Покажи разницу", over the sheet of the 29 noisiest)
+
+L256 (P0372, one wind-up party popper instead of three), L295 (P1167), L317 (P1157) and L344 (P1107): the same subjects in the game's 24 colours, one light and one
+shade a mass, each part in its own shade (a green a sprig, a violet a head) instead of hatching. Areas of one colour, the outline counted as joined over corners:
+147, 207, 152, 147 before; 26, 47, 48, 45 now; no crumbs. Class, recipe and slot as they were (`main/was.json`): 85, 33, 58 and 56 % by the random test (were 91, 21, 64, 54).
+
+- `python3 main/four.py out.png` draws them (`main/four.json`), `python3 main/apply.py [--repo] 256 …` puts them under their codes (version + 1) and empties their banks,
+  `node main/build.mjs [--seed n] 256 …` builds candidates (never with accents), then `tools/rounds/levels.mjs place 256 256 --pick 256:<candidate>` and the transfer.
+- A window of twenty regular Normals must keep its median at 50-60 %: L344's first candidate (61 %) broke it, so more seeds were searched.
