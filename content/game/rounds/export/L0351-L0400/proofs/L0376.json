@@ -1,0 +1,279 @@
+{
+ "format": "round-proof.v1",
+ "number": 376,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 13650000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 30500000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 61675000
+   },
+   {
+    "type": "channel",
+    "exit": 0,
+    "atUs": 80675000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 80675000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 89925000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 96500000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 129750000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 129750000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 129750000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 182000000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 191225000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 202125000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 378775000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 464650000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 473625000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 473625000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 497300000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 513375000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 631885000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 651685000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 682365000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 712045000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 744820000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 761570000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 772120000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 796020000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 840370000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 89,
+  "share": 0.89,
+  "wilson95": [
+   0.814,
+   0.937
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.07,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 16,
+     "revealAt": 12,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 9,
+     "revealAt": 15,
+     "gap": 2,
+     "newColour": true
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.65,
+   "tight": 0.86
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 171,
+   "share": 0.855,
+   "wilson95": [
+    0.8,
+    0.897
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "channel": {
+   "each": [
+    {
+     "exit": 0,
+     "win": true,
+     "share": 0.95
+    },
+    {
+     "exit": 1,
+     "win": true,
+     "share": 0.83
+    }
+   ],
+   "gap": 0.12,
+   "decides": false,
+   "better": 0
+  },
+  "island": {
+   "island": {
+    "cells": 315,
+    "share": 0.293
+   },
+   "exitsOn": [
+    true,
+    true
+   ],
+   "ready": {
+    "atW": 0.212
+   },
+   "open": {
+    "exit": 0,
+    "atW": 0.215
+   },
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0351-L0400.md",
+  "notes": [
+   "канал: остров 29 % N, родник при 21 % W, выход 1 при 22 % W (§8)",
+   "канал: выходы 1 выигрывает, 2 выигрывает (§8)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 95 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 68.8 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198",
+  "timeline": "888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

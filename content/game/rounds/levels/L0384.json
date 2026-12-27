@@ -1,0 +1,273 @@
+{
+ "format": "round-level.v1",
+ "number": 384,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "picture": {
+  "id": "P0840",
+  "version": 2
+ },
+ "board": {
+  "w": 42,
+  "h": 44,
+  "rowsBottomFirst": [
+   "#####################.####################",
+   "#........................................#",
+   "#...........EEEEEEEEEEEEEEEEEEE..........#",
+   "#........EEEAAAOOOOOOOOOOAAAAAAEEE.......#",
+   "#......EEOOOOOOOOOOOOOOOOOOOOAAAAAEE.....#",
+   "#.....EOYYYYOOOOOOOOOOOOOOOOOOOOAAAAE....#",
+   "#....EOYYYOOOOOOOOOAAAAOOOOOOOOOOAAAAE...#",
+   "#....EYYOOOAAAAOOAAMMMMAAOOAAAAOOOAAAE...#",
+   "#...EOOOOAAMMMMAAMMGGGGMMAAMMMMAAOOAAAE..#",
+   "#...EOOOAMMGGGGMMGGGGGGGGMMGGGGMMAAAAAE..#",
+   "#..EOOAAMGGGGGGGMGLLLLLGGMGGGGGGMMAAAAE..#",
+   "#..EAAAAMGGLLGGGMGLLLLGGGMGGLLGGGMAAAAE..#",
+   "#..EMMMMMGLLLGGEEEEEEEEEEEMGLLLGGGMMMME..#",
+   "#..MGGGMGLLLEEEYYYYYYYYYYOEEELLGGMMGGMM..#",
+   "#.MGGGGMMGLEYYYYYYYRRRYYYYOOOELGMMGGGGGM.#",
+   "#.MGLLGGMGGEYRRYYYYRCRYYYYRROEGGGMGGLLGM.#",
+   "#.MGLLLMMGGEYRRYYYYRRRYYYYRROEGGGMMMGLGM.#",
+   "#.MGGLMGGMMEYYAAAAAAAAAAAAAOOEGMMGGGMGGM.#",
+   "#..MMMLLGGMEAAYYYYYYYYYYYOOAAEGMGMLLGMM..#",
+   "#....MGLLGGEYCYYYYYYYYYYOYOOOEGGGMGLLGM..#",
+   "#....MGGGGMEYCYYYYYYYYYOOYYOOEMGGMMGGGM..#",
+   "#.....MMMM.EYCYYEYYYYYOOEYYOOE.....MMM...#",
+   "#..........EYCYEEEYYYOOEEEYOOEEE.........#",
+   "#..........EYYYEEEYYYOOEEEYYOECCEEE......#",
+   "#..........EYYEEEEEYYOEEEEEYOECCCCCE.....#",
+   "#........EEYOOEEEEEYYOEEEWEYOOEEECCCE....#",
+   "#......EECEYYOEEEEEEYEEEEWEYYOEEEECCE....#",
+   "#.....ECCCECYYEEEEEYOOEEEEECYYEEEECCE....#",
+   "#....ECCCEEEEEEEEEEYYOEEEEEEEEEEECCAE....#",
+   "#...ECCEEEEEEEEEEEECYYEEEEEEEEECCCAAE....#",
+   "#...ECCEEEEEEEEEEEEEEEEEEEEECCCCOOAAE....#",
+   "#...ECCEEEEEEWWEEEEEEEEECCCCCCOOOAAE.....#",
+   "#...EOCCCCEEEEEEEECCCCCCCCCOOOCCOAAE.....#",
+   "#...EOOOCCCCCCCCCCCCCCCOOOOOOOOOOAE......#",
+   "#....EOOOCCOOOOOOCCOOOOOCCOOOOOOAAE......#",
+   "#.....EOOOOOOYYYYYYYYYOOOOOOOCCAAE.......#",
+   "#.....EOOOYYYYYYYYYYYYOOOOOOOOAAE........#",
+   "#......EYYYYYYCCYYYYYOCCOOOOOAEE.........#",
+   "#.......EEYYYYYYYYYOOOOOOOOOAE...........#",
+   "#.........EEYYYOOOOOOOOOOOAEE............#",
+   "#...........EEEOOOOOOOOEEEE..............#",
+   "#..............EEEEEEEE..................#",
+   "#........................................#",
+   "##########################################"
+  ],
+  "entries": [
+   21
+  ],
+  "recolor": [
+   [
+    11,
+    10,
+    "W"
+   ],
+   [
+    12,
+    10,
+    "W"
+   ],
+   [
+    23,
+    15,
+    "W"
+   ],
+   [
+    23,
+    16,
+    "W"
+   ]
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "E",
+   "count": 49,
+   "group": "A"
+  },
+  {
+   "code": "E",
+   "count": 49
+  },
+  {
+   "code": "E",
+   "count": 49
+  },
+  {
+   "code": "E",
+   "count": 49
+  },
+  {
+   "code": "E",
+   "count": 49
+  },
+  {
+   "code": "E",
+   "count": 49
+  },
+  {
+   "code": "O",
+   "count": 59
+  },
+  {
+   "code": "O",
+   "count": 59,
+   "mystery": "depth"
+  },
+  {
+   "code": "O",
+   "count": 58,
+   "group": "D"
+  },
+  {
+   "code": "O",
+   "count": 58
+  },
+  {
+   "code": "Y",
+   "count": 44,
+   "group": "C"
+  },
+  {
+   "code": "Y",
+   "count": 44
+  },
+  {
+   "code": "Y",
+   "count": 44
+  },
+  {
+   "code": "Y",
+   "count": 44
+  },
+  {
+   "code": "A",
+   "count": 36,
+   "group": "C"
+  },
+  {
+   "code": "A",
+   "count": 36,
+   "group": "D"
+  },
+  {
+   "code": "A",
+   "count": 36
+  },
+  {
+   "code": "C",
+   "count": 31
+  },
+  {
+   "code": "C",
+   "count": 31
+  },
+  {
+   "code": "C",
+   "count": 30
+  },
+  {
+   "code": "W",
+   "count": 2,
+   "group": "B"
+  },
+  {
+   "code": "W",
+   "count": 2
+  },
+  {
+   "code": "M",
+   "count": 33,
+   "group": "A"
+  },
+  {
+   "code": "M",
+   "count": 33
+  },
+  {
+   "code": "M",
+   "count": 32
+  },
+  {
+   "code": "G",
+   "count": 43
+  },
+  {
+   "code": "G",
+   "count": 42,
+   "group": "B"
+  },
+  {
+   "code": "G",
+   "count": 42,
+   "mystery": "depth"
+  },
+  {
+   "code": "L",
+   "count": 22
+  },
+  {
+   "code": "L",
+   "count": 21
+  },
+  {
+   "code": "R",
+   "count": 16
+  }
+ ],
+ "tray": [
+  [
+   22,
+   2,
+   20,
+   5,
+   14,
+   24,
+   16,
+   8
+  ],
+  [
+   11,
+   27,
+   18,
+   13,
+   10,
+   12,
+   3,
+   15
+  ],
+  [
+   23,
+   30,
+   21,
+   6,
+   4,
+   7,
+   28
+  ],
+  [
+   0,
+   25,
+   26,
+   1,
+   9,
+   29,
+   19,
+   17
+  ]
+ ],
+ "mechanics": [
+  "hidden",
+  "links"
+ ],
+ "engine": {
+  "rules": "e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198",
+  "timeline": "888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

@@ -1,0 +1,275 @@
+{
+ "format": "round-proof.v1",
+ "number": 395,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 48150000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 96525000
+   },
+   {
+    "type": "tap",
+    "pod": 30,
+    "atUs": 121100000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 136150000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 154775000
+   },
+   {
+    "type": "tap",
+    "pod": 31,
+    "atUs": 176150000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 195200000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 212250000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 212250000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 282950000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 293400000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 312600000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 338675000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 348750000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 373750000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 419900000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 485675000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 505675000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 534875000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 552750000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 621325000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 638475000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 685900000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 705500000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 731075000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 742500000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 758400000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 30,
+  "share": 0.3,
+  "wilson95": [
+   0.219,
+   0.396
+  ],
+  "classOfShare": "Hard",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.2,
+  "opening": {
+   "first": {
+    "openings": 3,
+    "wins": 0
+   },
+   "three": {
+    "openings": 34,
+    "wins": 10,
+    "share": 0.29
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 9,
+     "revealAt": 1,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 10,
+     "revealAt": 16,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.3,
+   "tight": 0.98
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 216,
+   "share": 0.54,
+   "wilson95": [
+    0.491,
+    0.588
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 5,
+   "traps": 5,
+   "top": 1
+  },
+  "wells": {
+   "wells": [
+    {
+     "well": 0,
+     "count": 65,
+     "material": "E",
+     "cells": 42,
+     "opens": 0,
+     "reachedAtW": 0.389,
+     "atW": 0.456,
+     "command": 13
+    }
+   ],
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "G",
+     "cells": 2,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 29,
+       "count": 2,
+       "row": 3
+      }
+     ]
+    }
+   ],
+   "cells": 2,
+   "pressure": {
+    "with": 1.3,
+    "without": 1.29
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0351-L0400.md",
+  "notes": [
+   "спокойная игра 54 % на границе по Wilson — решение человека (§5)",
+   "слой Б: стоят без работы 1.3 < 1.5 (§13, quality.json)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 98 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198",
+  "timeline": "888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

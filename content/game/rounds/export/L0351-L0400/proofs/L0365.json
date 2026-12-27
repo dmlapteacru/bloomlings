@@ -1,0 +1,259 @@
+{
+ "format": "round-proof.v1",
+ "number": 365,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 48275000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 48275000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 75825000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 97775000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 179050000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 179050000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 204175000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 204175000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 249800000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 266725000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 292975000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 324100000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 353275000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 364025000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 377475000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 397050000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 437375000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 463450000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 477075000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 498100000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 524075000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 551375000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 573600000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 594725000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 34,
+  "share": 0.34,
+  "wilson95": [
+   0.255,
+   0.437
+  ],
+  "classOfShare": "Hard",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.29,
+  "opening": {
+   "first": {
+    "openings": 4,
+    "wins": 0
+   },
+   "three": {
+    "openings": 57,
+    "wins": 17,
+    "share": 0.3
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.05,
+   "tight": 0.97
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 186,
+   "share": 0.465,
+   "wilson95": [
+    0.417,
+    0.514
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 5,
+   "traps": 5,
+   "top": 2
+  },
+  "repair": {
+   "material": "D",
+   "count": 25,
+   "atW": 0.245,
+   "command": 7,
+   "before": {
+    "places": 4,
+    "meanFree": 1.08,
+    "fullShare": 0.37,
+    "most": 4
+   },
+   "after": {
+    "places": 5,
+    "meanFree": 2.28,
+    "fullShare": 0.09,
+    "most": 5
+   },
+   "fastMost": 5,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "Y",
+     "name": "Солнце",
+     "from": "E",
+     "cells": 4,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 30,
+       "count": 4,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 4,
+   "pressure": {
+    "with": 1.05,
+    "without": 0.86
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0351-L0400.md",
+  "notes": [
+   "спокойная игра 47 % на границе по Wilson — решение человека (§5)",
+   "слой Б: стоят без работы 1.05 < 1.5 (§13, quality.json)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 288.8 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198",
+  "timeline": "888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
