@@ -1,0 +1,15 @@
+{
+ "picture": "P1169",
+ "candidates": [],
+ "rejected": [],
+ "searched": [],
+ "tune": {
+  "Hard|links+well|Hard": {
+   "t": 0.25,
+   "cols": 4,
+   "offset": 0.05,
+   "quick": 0.325,
+   "at": "2026-12-27"
+  }
+ }
+}

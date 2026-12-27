@@ -3,7 +3,7 @@
   351,
   400
  ],
- "created": "2026-12-27T11:37:07.117Z",
+ "created": "2026-12-27T11:37:38.572Z",
  "positions": [
   {
    "level": 351,
@@ -2194,14 +2194,19 @@
    "intro": null,
    "recipe": "latch+links+cells",
    "slot": "regular",
-   "picture": "P0984",
-   "title": "Жёлтый патиссон-подушка",
-   "N": 961,
+   "picture": "P0910",
+   "title": "Корзинка с лестницей в небо",
+   "N": 1081,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
-   "P": 25,
-   "wantLoss": true
+   "hidden": 6,
+   "P": 30,
+   "wantLoss": true,
+   "swappedFrom": "P0984",
+   "swaps": 1,
+   "tried": [
+    "P0984"
+   ]
   },
   {
    "level": 355,
@@ -2251,14 +2256,19 @@
    "intro": null,
    "recipe": "bud+shutters",
    "slot": "regular",
-   "picture": "P0843",
-   "title": "Ленивец на сушилке макарон",
-   "N": 1200,
+   "picture": "P0984",
+   "title": "Жёлтый патиссон-подушка",
+   "N": 961,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 5,
-   "P": 30,
-   "wantLoss": true
+   "hidden": 3,
+   "P": 25,
+   "wantLoss": true,
+   "swappedFrom": "P0843",
+   "swaps": 1,
+   "tried": [
+    "P0843"
+   ]
   },
   {
    "level": 359,

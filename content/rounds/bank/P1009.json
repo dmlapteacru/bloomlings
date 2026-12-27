@@ -145,6 +145,13 @@
   "Normal|repair+links|regular": {
    "trap": true,
    "offset": 1.07
+  },
+  "Normal|well|after-hard": {
+   "t": 0.26,
+   "cols": 5,
+   "offset": 1.74,
+   "quick": 0.95,
+   "at": "2026-12-27"
   }
  }
 }

@@ -19,11 +19,31 @@
     "быстрая оценка вне зоны после поправок": 2,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|bud+shutters||tune|2026-12-27",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 4,
+    "evaluated": 0,
+    "seconds": 8
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
   }
  ],
  "tune": {
   "Normal|bud+repair|regular": {
    "offset": 2.9
+  },
+  "Normal|bud+shutters|regular": {
+   "offset": 3.66
   }
  }
 }
