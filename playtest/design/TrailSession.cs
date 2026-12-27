@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Economy;
 using Bloomlings.Client.UI.Design;
+using Bloomlings.Core.Definitions;
 
 namespace Bloomlings.Playtest.Design
 {
@@ -62,6 +64,9 @@ namespace Bloomlings.Playtest.Design
         public TrailPlan Plan => Event.Plan;
 
         string IEventPage.StatsSet => Event.StatsSet;
+
+        LevelReward IEventPage.Pay(int level, DifficultyClass difficulty, int boostersUsed) =>
+            _app?.Meta.Events.CreditLevel(Plan.EventId, level, Game.Player, Game.Run, difficulty, boostersUsed) ?? new LevelReward(0, null);
 
         void IEventPage.Return(DesignApp app) => app.ReturnToTrail(this);
 

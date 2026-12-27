@@ -107,6 +107,10 @@ embeds them, frames 320–355 show each scene on the album's page at 0 / 4 … 4
   After a change of `game/`: `dotnet run --project playtest/check -- --publish-dev $PWD/content/events/<event>/published
   --from $PWD/content/events/<event>/game`. Preview frames 310–315.
 
+A level won on an event's page pays a main level's coins for its class (12, 8 more without boosters, 10 more for a Hard and 20 for a Super
+Hard one, Remote Config `economy.petals.*`), once a level (the owner's word of 2026-12-27: "coins for every level won there too, by its
+difficulty"), besides what the page's stops, lines and chests give. It counts no progress of the main run and gives the mini-games no tokens.
+
 ## The series
 
 - A Hard on every 5th position, Normal otherwise; the first level and each one after a Hard a gentler Normal (75 %+

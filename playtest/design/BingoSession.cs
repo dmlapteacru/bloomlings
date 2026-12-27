@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Economy;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Rounds;
+using Bloomlings.Core.Definitions;
 using Bloomlings.Core.Rounds;
 
 namespace Bloomlings.Playtest.Design
@@ -711,6 +713,9 @@ namespace Bloomlings.Playtest.Design
             int card = Math.Max(0, CellOf(level)) / BingoPlan.Cells;
             return BingoEvent.CardName(card) + " " + _sign.For(Game.Count(card), BingoPlan.Cells);
         }
+
+        LevelReward IEventPage.Pay(int level, DifficultyClass difficulty, int boostersUsed) =>
+            _app?.Meta.Events.CreditLevel(Game.Plan.EventId, level, Game.Player, Game.Run, difficulty, boostersUsed) ?? new LevelReward(0, null);
 
         void IEventPage.Return(DesignApp app) => app.ReturnToBingo();
 

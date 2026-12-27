@@ -13,7 +13,7 @@ everything of its own is in the files below, and it took no change of the shared
 
 | Shared, not to copy | What it does |
 |---|---|
-| `Meta/MiniGames/TrailGame.cs`, `TrailRewards.cs`, `EventFile.cs` | wins, stops, the grand stop's three states; each stop paid once under its key; the file and its `.bak` |
+| `Meta/MiniGames/TrailGame.cs`, `TrailRewards.cs`, `EventFile.cs` | wins, stops, the grand stop's three states; each stop paid once under its key; the file and its `.bak`; a won level's own coins by its class: `EventRewards.CreditLevel`, called by the level through `IEventPage.Pay` |
 | kit `TrailLook.cs`, `TrailText.cs` | the page's layout, the glide, the texts every event needs |
 | playtest `TrailScreen.cs`, `TrailSession.cs` | the page: map, bar, header, Level button, taps, tooltip, explainer; the moments (`WonAt`, `GrandAt`, `GrandOpenAt`, `CollectedAt`) |
 | playtest `TrailEvent.cs` | the hooks an event fills, each with its note; the table `TrailEvents.Pages` |
