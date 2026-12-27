@@ -1027,16 +1027,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             });
         }
 
-        private static string RewardText(LevelReward? reward)
-        {
-            if (reward == null)
-            {
-                return string.Empty;
-            }
-
-            string text = Loc.F("common.petals_plus", reward.Petals);
-            return reward.DroppedBooster.HasValue ? text + "  " + Loc.F("win.drop", JamScreen.Label(RecoveryOf(reward.DroppedBooster.Value))) : text;
-        }
+        private static string RewardText(LevelReward? reward) => reward == null ? string.Empty : Loc.F("common.petals_plus", reward.Petals);
 
         private static string MethodName(BoosterKind kind) => kind switch
         {

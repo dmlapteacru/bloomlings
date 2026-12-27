@@ -95,8 +95,8 @@ Avoid forcing Store screen.
 
 Possible:
 - free unlock grant;
-- level completion drop;
-- milestone rewards;
+- the Daily Reward, the album's chests, events (levels give coins only since the owner's word of 2026-12-27: no completion
+  drop, no milestone boosters);
 - Petal purchase;
 - rewarded ads;
 - IAP bundle.

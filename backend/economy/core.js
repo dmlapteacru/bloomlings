@@ -152,14 +152,7 @@ function apply(s, op, catalog, ticket, now) {
     addPetals(s, petals); s.highestCompletedLevel = op.level;
     // Unlocks happen at the start of the next level, as in Progression.Initialize in the client.
     for (const kind of KINDS) if (kind !== 'bloomBurst' && catalog.boosters[kind].minLevel === op.level + 1) addBooster(s, kind, reward.unlockGrant);
-    let drop = null;
-    if (op.level >= 20 && op.level % 50 !== 0 && (op.level - 20) % reward.dropEvery === 0) {
-      const kinds = KINDS.filter(k => k !== 'bloomBurst' && unlocked(s, k, catalog));
-      let earlier = 0;
-      for (let l = 20; l < op.level; l += reward.dropEvery) if (l % 50 !== 0) earlier++;
-      if (kinds.length) { drop = kinds[earlier % kinds.length]; addBooster(s, drop, 1); }
-    }
-    return outcome(true, 'rewarded', {petals, level: op.level, droppedBooster: drop});
+    return outcome(true, 'rewarded', {petals, level: op.level});
   }
   if (op.kind === 'claim_milestone') {
     if (op.level > s.highestCompletedLevel) return outcome(false, 'level-not-completed');
@@ -167,12 +160,6 @@ function apply(s, op, catalog, ticket, now) {
     const cadence = catalog.milestones.filter(c => op.level % c.every === 0).sort((a,b) => b.every-a.every)[0];
     if (!cadence) return outcome(false, 'not-a-milestone');
     addPetals(s, cadence.petals);
-    for (const kind of KINDS) addBooster(s, kind, cadence.eachBooster);
-    if (cadence.boosterCharges) {
-      const kinds = KINDS.filter(k => unlocked(s,k,catalog));
-      kinds.sort((a,b) => s.boosters[a]-s.boosters[b] || KINDS.indexOf(a)-KINDS.indexOf(b));
-      addBooster(s, kinds[0] || 'extraSlot', cadence.boosterCharges);
-    }
     s.milestones.push(op.level); s.milestones.sort((a,b)=>a-b);
     return outcome(true, 'rewarded', {petals: cadence.petals, level: op.level});
   }

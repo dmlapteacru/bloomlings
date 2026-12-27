@@ -174,37 +174,6 @@ namespace Bloomlings.Client.UI
         }
 
         /// <summary>
-        /// A dropped booster beside the win's reward plate (§6.3, the booster bar's language, §3.7): <paramref name="icon"/>
-        /// on the cream squircle face (radius 26%) raised on its wooden plate (spec 005 FR-047) filling 90% of the largest
-        /// square in the rect, and
-        /// <paramref name="amount"/> ("+1") on the green count badge (42% of the tile) over its bottom-right corner. Never a
-        /// touch target.
-        /// </summary>
-        public static RectTransform DropTile(string name, Transform parent, Image icon, string amount)
-        {
-            (RectTransform root, BoxLayout layout) = Element(name, parent);
-            GardenButton face = RaisedButton("Tile", root, GardenLook.White, 0.26f, raycast: false, square: true);
-            icon.transform.SetParent(face.Content, false);
-            icon.raycastTarget = false;
-            UiFactory.Place(icon.rectTransform, 0.02f, 0.02f, 0.98f, 0.98f);
-            TextMeshProUGUI count = CountBadge("Badge", root, out Image disc);
-            count.text = amount;
-            Box tile = default;
-            layout.Add((RectTransform)face.transform, b =>
-            {
-                float side = Mathf.Min(b.Width, b.Height) * 0.9f;
-                tile = Box.FromCenter(b.CenterX - (side * 0.04f), b.CenterY - (side * 0.04f), side, side);
-                return tile;
-            });
-            layout.Add(disc.rectTransform, b =>
-            {
-                float size = tile.Width * 0.42f;
-                return Box.FromCenter(tile.Right - (size * 0.25f), tile.Bottom - (size * 0.25f), size * 2f, size * 1.26f);
-            });
-            return root;
-        }
-
-        /// <summary>
         /// The ×2 reward offer beside the win's reward plate (§6.3, a rewarded ad, spec 001 FR-052): a cream squircle
         /// button (radius 30%) raised on its wooden plate (spec 005 FR-047) with the clapperboard's blue sticker (<see cref="AdMark"/>, 60% of its content's height) in its upper half and "×2"
         /// below it in <c>type.count</c> <c>ink.brown</c>. Not interactable, it fades to 55%.

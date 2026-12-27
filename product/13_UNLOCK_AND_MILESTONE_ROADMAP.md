@@ -448,7 +448,7 @@ round mechanics' calendar of 17 §9 is unchanged.
 | L7 | Daily Reward | Kept; implemented |
 | L10 | Leaderboard | Kept; implemented |
 | L12 | Store | Kept; implemented |
-| L25, L50, L75, L100 … | Milestone rewards | Kept as configured (`content/roadmap/milestones.json`) |
+| L25, L50, L75, L100 … | Milestone rewards | Coins only since 2026-12-27 (`content/roadmap/milestones.json`, the last amendment) |
 | L27 | **Album scenes** (in the Collection's menu place; the Collection switched off) | Owner-confirmed; implemented 2026-11-02 (spec 007, `system.album`) |
 | L40 | Store clearing styles (Animations tab) | Unchanged; a different feature from the Wardrobe |
 | **L44** | **Wardrobe** (was L40) and its first catalogue wave (55 of 89) | Owner-confirmed; implemented in `content/roadmap/unlock-roadmap.json` and the cosmetic catalogue |
@@ -469,3 +469,11 @@ The fixed event access at L15 of an earlier revision is cancelled.
 Existing saves keep unlock flags they already earned: a player who reached L40–L43 before this change keeps the
 Wardrobe (earned flags are never removed); one at L48–L49 gets the Daily Challenge flag at the next launch
 (`ProgressionService.Initialize` raises every unlock up to the current level).
+
+## Owner amendment · 2026-12-27 — rewards for levels are coins only
+
+The owner: «убери эти награды. они скрытые. найди все награды за уровни кроме монет и убери, а то забудем потом». Every reward this
+document names for reaching a level (the bundles, skins, frames, badges and leaderboard markers of Levels 25, 50, 75, 100, 200, 250 … 5000, §F–§J)
+is replaced by coins: every 25th level 50, every 50th 100, every 100th 300, every 250th 500, the largest only
+(`content/roadmap/milestones.json`). The booster every tenth level gave from Level 20 is gone too. Unlocks stay as they are, with a
+booster's one free charge at its unlock (§K 2). What was removed and its one picture: `archive/level-rewards-2026-12-27/`.

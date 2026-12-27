@@ -45,11 +45,10 @@ Example:
 ## 6. Milestone rewards
 
 Use progression milestones to distribute:
-- Petals;
-- booster bundles;
-- cosmetics;
-- profile frames;
+- Petals (every 25th level 50, every 50th 100, every 100th 300, every 250th 500);
 - feature unlocks.
+
+Nothing else since the owner's word of 2026-12-27 (booster bundles, cosmetics and profile frames are out).
 
 No Garden Area completion rewards.
 
@@ -93,7 +92,7 @@ Cosmetics may join after Wardrobe unlock.
 Player at Level 2000 should still:
 - earn currency;
 - spend boosters occasionally;
-- receive milestone bundles;
+- receive milestone coins;
 - care about cosmetics/prestige.
 
 Avoid runaway price inflation tied directly to level number.

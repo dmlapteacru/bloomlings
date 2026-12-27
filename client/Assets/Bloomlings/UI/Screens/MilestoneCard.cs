@@ -132,17 +132,6 @@ namespace Bloomlings.Client.UI.Screens
                 rewards.Add((UiKit.PetalIcon("Petals", _row), NumberText.Plus(grant.Petals)));
             }
 
-            if (grant.Boosters != null)
-            {
-                foreach ((string id, int count) in new[] { ("extra_slot", grant.Boosters.ExtraSlot), ("shuffle", grant.Boosters.Shuffle), ("return", grant.Boosters.Return), ("bloom_burst", grant.Boosters.BloomBurst) })
-                {
-                    if (count > 0)
-                    {
-                        rewards.Add((UiKit.BoosterIcon(id, _row, id), "+" + count.ToString(CultureInfo.InvariantCulture)));
-                    }
-                }
-            }
-
             // Shown first, so the new pills' text engine is awake when the layout measures them.
             _root.SetActive(true);
             Layout(rewards);

@@ -715,7 +715,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         LevelReward IEventPage.Pay(int level, DifficultyClass difficulty, int boostersUsed) =>
-            _app?.Meta.Events.CreditLevel(Game.Plan.EventId, level, Game.Player, Game.Run, difficulty, boostersUsed) ?? new LevelReward(0, null);
+            _app?.Meta.Events.CreditLevel(Game.Plan.EventId, level, Game.Player, Game.Run, difficulty, boostersUsed) ?? new LevelReward(0);
 
         void IEventPage.Return(DesignApp app) => app.ReturnToBingo();
 

@@ -77,20 +77,11 @@ namespace Bloomlings.Client.Tests
 
             Assert.That(grant.Cadence.Every, Is.EqualTo(100));
             Assert.That(_economy.Petals, Is.EqualTo(300), "not 50 + 100 + 300");
-            Assert.That(grant.Boosters, Is.EqualTo(new BoosterGrant(1, 1, 1, 1)), "one charge of each booster");
-            Assert.That(_save.Cosmetics.Owned, Is.Empty, "no frame, badge or marker (the owner, 2026-12-27)");
+            Assert.That(_save.Cosmetics.Owned, Is.Empty, "coins only (the owner, 2026-12-27): no frame, badge or marker");
+            Assert.That(EconomyService.BoosterUnlocks.Sum(b => _economy.Charges(b.Kind)), Is.Zero, "nor a booster");
             Assert.That(MilestoneTable.Default.CadenceFor(1000)!.Every, Is.EqualTo(1000));
             Assert.That(MilestoneTable.Default.CadenceFor(750)!.Every, Is.EqualTo(250));
             Assert.That(MilestoneTable.Default.CadenceFor(1500)!.Every, Is.EqualTo(500));
-        }
-
-        [Test]
-        public void TheBoosterCharge_GoesToTheFewestCharges()
-        {
-            _save.Boosters.Add(BoosterKind.ExtraSlot, 3);
-            _save.Boosters.Add(BoosterKind.Shuffle, 3);
-            _save.Boosters.Add(BoosterKind.BloomBurst, 3);
-            Assert.That(_milestones.OnLevelCompleted(75)!.Boosters, Is.EqualTo(new BoosterGrant(0, 0, 1, 0)));
         }
 
         [Test]
@@ -113,7 +104,7 @@ namespace Bloomlings.Client.Tests
             {
                 MilestoneCadence a = file.Cadences[i];
                 MilestoneCadence b = MilestoneTable.Default.Cadences[i];
-                Assert.That((a.Every, a.Petals, a.BoosterCharges, a.EachBooster), Is.EqualTo((b.Every, b.Petals, b.BoosterCharges, b.EachBooster)));
+                Assert.That((a.Every, a.Petals), Is.EqualTo((b.Every, b.Petals)));
             }
         }
 

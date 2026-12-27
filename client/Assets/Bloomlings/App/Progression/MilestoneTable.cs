@@ -7,15 +7,16 @@ using Newtonsoft.Json.Linq;
 namespace Bloomlings.Client.App.Progression
 {
     /// <summary>
-    /// One milestone cadence: every <see cref="Every"/> levels, <see cref="Petals"/>, <see cref="BoosterCharges"/> of
-    /// the unlocked booster with the fewest charges, and <see cref="EachBooster"/> charges of every booster.
+    /// One milestone cadence: every <see cref="Every"/> levels, <see cref="Petals"/> (the game's coins) on top of
+    /// the level's own.
     /// </summary>
-    public sealed record MilestoneCadence(int Every, int Petals, int BoosterCharges, int EachBooster);
+    public sealed record MilestoneCadence(int Every, int Petals);
 
     /// <summary>
     /// The milestone cadences (FR-061, T142). <see cref="Default"/> mirrors <c>content/roadmap/milestones.json</c>
     /// (a client test keeps them equal). A level that matches several cadences gets only the largest cadence's reward.
-    /// No frames, badges or leaderboard markers since the owner's word of 2026-12-27.
+    /// Coins only: the frames, badges, markers and
+    /// boosters left with the owner's word of 2026-12-27.
     /// </summary>
     public sealed class MilestoneTable
     {
@@ -43,12 +44,12 @@ namespace Bloomlings.Client.App.Progression
         /// </summary>
         public static MilestoneTable Default { get; } = new MilestoneTable(new[]
         {
-            new MilestoneCadence(25, 50, 1, 0),
-            new MilestoneCadence(50, 100, 0, 0),
-            new MilestoneCadence(100, 300, 0, 1),
-            new MilestoneCadence(250, 500, 0, 0),
-            new MilestoneCadence(500, 500, 0, 0),
-            new MilestoneCadence(1000, 500, 0, 0),
+            new MilestoneCadence(25, 50),
+            new MilestoneCadence(50, 100),
+            new MilestoneCadence(100, 300),
+            new MilestoneCadence(250, 500),
+            new MilestoneCadence(500, 500),
+            new MilestoneCadence(1000, 500),
         });
 
         /// <summary>The cadence whose reward <paramref name="level"/> grants: the largest one it is a multiple of, or null.</summary>
@@ -97,21 +98,13 @@ namespace Bloomlings.Client.App.Progression
             {
                 string path = JsonDoc.Index("cadences", i);
                 JObject item = JsonDoc.Object(array[i], path);
-                JsonDoc.AllowOnly(item, path, "every", "petals", "boosterCharges", "eachBooster");
+                JsonDoc.AllowOnly(item, path, "every", "petals");
                 cadences.Add(new MilestoneCadence(
                     JsonDoc.Int(JsonDoc.Required(item, path, "every"), JsonDoc.Join(path, "every"), min: 1),
-                    OptionalInt(item, path, "petals"),
-                    OptionalInt(item, path, "boosterCharges"),
-                    OptionalInt(item, path, "eachBooster")));
+                    JsonDoc.Int(JsonDoc.Required(item, path, "petals"), JsonDoc.Join(path, "petals"), min: 1)));
             }
 
             return new MilestoneTable(cadences);
-        }
-
-        private static int OptionalInt(JObject item, string path, string name)
-        {
-            JToken? token = JsonDoc.Optional(item, name);
-            return token == null ? 0 : JsonDoc.Int(token, JsonDoc.Join(path, name), min: 0);
         }
     }
 }

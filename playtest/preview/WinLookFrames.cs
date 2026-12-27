@@ -30,13 +30,13 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(822, "win-button", "A minimal finale: the blue page, a small caption over big coins, the hero standing on the button", Finale(root, WinLook.Button, 31));
             yield return new Fixture(823, "win-board", "A minimal finale: the level's own empty board as the stage, the coins under it, a tap anywhere going on", Finale(root, WinLook.Board, 31));
             yield return new Fixture(824, "win-circle", "A minimal finale: the lotus' cover with the hero in its filling ring of petals and the coins, opening on Home by itself", Finale(root, WinLook.Circle, 31));
-            yield return new Fixture(825, "win-stage-milestone", "The stage finale on a milestone: \"Level 25\" and its rewards in the same row", Finale(root, WinLook.Stage, 25));
-            yield return new Fixture(826, "win-home-milestone", "The Home finale on a milestone with a frame: \"Level 50\", the coins, the frame's name and the boosters in one row", Finale(root, WinLook.Home, 50));
+            yield return new Fixture(825, "win-stage-milestone", "The stage finale on a milestone: \"Level 25\" and its coins", Finale(root, WinLook.Stage, 25));
+            yield return new Fixture(826, "win-home-milestone", "The Home finale on a milestone: \"Level 50\" and the coins", Finale(root, WinLook.Home, 50));
             yield return new Fixture(827, "win-button-milestone", "The button finale on a milestone", Finale(root, WinLook.Button, 25));
             yield return new Fixture(828, "win-board-milestone", "The board finale on a milestone", Finale(root, WinLook.Board, 25));
             yield return new Fixture(829, "win-circle-milestone", "The circle finale on a milestone: it waits for a tap and says so", Finale(root, WinLook.Circle, 25));
             yield return new Fixture(830, "win-dark", "The owner's own finale (2026-12-23): the level darkened strongly, the hero, confetti and a button with the coins on it", Finale(root, WinLook.Dark, 31));
-            yield return new Fixture(831, "win-dark-milestone", "The dark finale on a milestone: \"Level 50\", the frame and the boosters over the button with the coins", Finale(root, WinLook.Dark, 50));
+            yield return new Fixture(831, "win-dark-milestone", "The dark finale on a milestone: \"Level 50\", the button with the coins, the milestone's added", Finale(root, WinLook.Dark, 50));
         }
 
         /// <summary>The finale <paramref name="look"/> over <paramref name="level"/> won, 2.3 s in, checked and left by one tap.</summary>

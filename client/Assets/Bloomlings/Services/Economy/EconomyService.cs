@@ -5,8 +5,8 @@ using Bloomlings.Core.Definitions;
 
 namespace Bloomlings.Client.Services.Economy
 {
-    /// <summary>What a won level paid (FR-041, FR-047), for the Win screen.</summary>
-    public sealed record LevelReward(int Petals, BoosterKind? DroppedBooster);
+    /// <summary>What a won level paid (FR-041): Petals only (the owner, 2026-12-27), for the Win screen.</summary>
+    public sealed record LevelReward(int Petals);
 
     /// <summary>
     /// Petals and booster charges (T119). Every change is saved at once through the persist callback, and the save's
@@ -14,15 +14,15 @@ namespace Bloomlings.Client.Services.Economy
     /// <list type="bullet">
     /// <item>a won level pays base, plus the clean-clear bonus without boosters, plus the Hard/Super Hard bonus (FR-041);</item>
     /// <item>the L3, L4 and L6 unlocks grant a charge once; Bloom Burst's guided demo is free but its unlock grants none;</item>
-    /// <item>regular drops start at L20, repeat every <c>economy.drop.everyLevels</c> levels except on L50 milestones,
-    /// and rotate through the first three unlocked boosters; Bloom Burst is reserved for milestone rewards and purchases;</item>
+    /// <item>levels give no boosters (the charge every tenth level gave and the milestones' left on the owner's word of
+    /// 2026-12-27);</item>
     /// <item>Petal purchases grant three charges of the first three boosters, or one Bloom Burst;</item>
     /// <item>milestones and rewarded ads grant through <see cref="Grant"/>.</item>
     /// </list>
     /// </summary>
     public sealed class EconomyService
     {
-        /// <summary>The booster unlocks of the roadmap, in the fixed drop rotation order.</summary>
+        /// <summary>The booster unlocks of the roadmap, in their order.</summary>
         public static readonly IReadOnlyList<(string UnlockId, BoosterKind Kind)> BoosterUnlocks = new[]
         {
             ("booster.extra_slot", BoosterKind.ExtraSlot),
@@ -116,60 +116,20 @@ namespace Bloomlings.Client.Services.Economy
             return petals;
         }
 
-        /// <summary>Pays a newly completed level: Petals and, on every Nth level, one booster charge.</summary>
+        /// <summary>Pays a newly completed level its Petals.</summary>
         public LevelReward GrantLevelReward(int level, DifficultyClass difficulty, int boostersUsed)
         {
-            if (IsAuthoritative) return new LevelReward(0, null);
+            if (IsAuthoritative) return new LevelReward(0);
             if (level < 1) throw new ArgumentOutOfRangeException(nameof(level));
             string claim = "reward.level." + level.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            if (_save.Unlocks.IsSet(claim)) return new LevelReward(0, null);
+            if (_save.Unlocks.IsSet(claim)) return new LevelReward(0);
             // Claim and payout are part of the same persisted snapshot. A repeated completion callback
             // (including after restart) cannot pay this level twice.
             _save.Unlocks.Flags[claim] = true;
             int petals = WinPetals(difficulty, boostersUsed);
             _save.Wallet.AddPetals(petals);
-            BoosterKind? drop = DropFor(level);
-            if (drop.HasValue)
-            {
-                _save.Boosters.Add(drop.Value, 1);
-            }
-
             Save();
-            return new LevelReward(petals, drop);
-        }
-
-        /// <summary>The regular drop from L20 onward, except on L50 milestones, rotating only through the first three boosters.</summary>
-        public BoosterKind? DropFor(int level)
-        {
-            if (level < 20 || level % 50 == 0 || (level - 20) % Config.DropEveryLevels != 0)
-            {
-                return null;
-            }
-
-            var unlocked = new List<BoosterKind>();
-            foreach ((string _, BoosterKind kind) in BoosterUnlocks)
-            {
-                if (kind != BoosterKind.BloomBurst && IsUnlocked(kind))
-                {
-                    unlocked.Add(kind);
-                }
-            }
-
-            if (unlocked.Count == 0)
-            {
-                return null;
-            }
-
-            int earlierDrops = 0;
-            for (int scheduled = 20; scheduled < level; scheduled += Config.DropEveryLevels)
-            {
-                if (scheduled % 50 != 0)
-                {
-                    earlierDrops++;
-                }
-            }
-
-            return unlocked[earlierDrops % unlocked.Count];
+            return new LevelReward(petals);
         }
 
         /// <summary>A basic booster unlock grants its free charge once; Bloom Burst's unlock grants none.</summary>

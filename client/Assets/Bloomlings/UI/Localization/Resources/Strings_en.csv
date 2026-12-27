@@ -150,7 +150,6 @@ pause.home,Home
 win.title,Level complete!
 win.double,×2 reward
 win.no_ads,No ads in the playtest
-win.drop,+1 {0}
 win.milestone,Milestone! +{0} Coins
 win.milestone_title,Milestone reward!
 win.boosters_one,+1 booster
@@ -348,7 +347,7 @@ demo.entry_blocked.1,These tiles are in the way
 demo.entry_blocked.2,Clear them first to reach the others
 demo.try_free,Tap it to try. This one is on us
 demo.booster_kept,Your free one is still here for later
-demo.bloom_burst_after,Get more Bloom Bursts from milestones or the shop
+demo.bloom_burst_after,Get more Bloom Bursts in events or the shop
 demo.exact_symbol,Match the exact symbol
 demo.extra_slot.1,Extra Slot: one more slot for this level
 demo.shuffle.1,Shuffle rearranges the pods in the tray
@@ -381,7 +380,7 @@ demo.connected_triple.2,They need three free slots
 demo.new_variant,A new symbol joins its family. Match the exact symbol
 demo.leaderboard,Your rank among all gardeners
 demo.store,The Store is open: Coins and boosters
-demo.milestones,Every 25 levels bring a reward
+demo.milestones,Every 25 levels bring extra coins
 demo.wardrobe,Dress up your Bloomlings in the Wardrobe
 demo.album,The Scene Album is open: win levels to color its scenes
 demo.daily_challenge,A new puzzle every day

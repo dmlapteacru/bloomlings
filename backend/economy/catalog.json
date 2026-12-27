@@ -1,5 +1,5 @@
 {
-  "version": "economy-1-85fbe28d2d13a0e3",
+  "version": "economy-1-eefe84700ddaa4ff",
   "maxLevel": 2500,
   "cosmetics": {
     "frame.orange": {
@@ -205,8 +205,7 @@
     "clean": 8,
     "hard": 10,
     "superHard": 20,
-    "unlockGrant": 1,
-    "dropEvery": 10
+    "unlockGrant": 1
   },
   "challenge": {
     "minLevel": 48,
@@ -232,39 +231,27 @@
   "milestones": [
     {
       "every": 25,
-      "petals": 50,
-      "boosterCharges": 1,
-      "eachBooster": 0
+      "petals": 50
     },
     {
       "every": 50,
-      "petals": 100,
-      "boosterCharges": 0,
-      "eachBooster": 0
+      "petals": 100
     },
     {
       "every": 100,
-      "petals": 300,
-      "boosterCharges": 0,
-      "eachBooster": 1
+      "petals": 300
     },
     {
       "every": 250,
-      "petals": 500,
-      "boosterCharges": 0,
-      "eachBooster": 0
+      "petals": 500
     },
     {
       "every": 500,
-      "petals": 500,
-      "boosterCharges": 0,
-      "eachBooster": 0
+      "petals": 500
     },
     {
       "every": 1000,
-      "petals": 500,
-      "boosterCharges": 0,
-      "eachBooster": 0
+      "petals": 500
     }
   ]
 }

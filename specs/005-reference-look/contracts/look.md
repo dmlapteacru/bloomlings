@@ -689,8 +689,8 @@ the gameplay colors, not Home's warm ones (`BackdropRaster.IsLawn`).
   an animated hero keeps the card drawing for as long as it shows (its 24 fps frames; the playtest at its slower
   celebration rate).
 - The reward as a cream pill (`CostPill` style, `size.reward_pill_height` = 104 units tall, `ui.pill.reward`) "+N"
-  with the lotus, counting up, a sparkle at the lotus and petals bursting out; a dropped booster charge below it as its
-  icon and "+1 Name".
+  with the lotus, counting up, a sparkle at the lotus and petals bursting out (no dropped booster since
+  2026-12-27: levels give coins only).
 - Next: `PrimaryButton` (wood rim, decorated, breathing). ×2: cream secondary with the ad glyph.
 - Milestone (frame 16): the same sign ("Level N"), heroes (the level's animated hero as on the win), rays and petals;
   "Milestone reached!" in `InkBrownSoft`;
@@ -990,8 +990,8 @@ Fixed: the sign is `0.66W` from 7.5% to 20.5% of H; the hero box is an 8:9 solo 
 top ellipse about 73.8%, so the hero's feet stand on its middle, not on its back rim); the owner's win picture (B8) is
 drawn from the screen's top, centered across, at least cover-sized and as large as it takes for its stone disc
 (`OwnerPictures.WinStageShare` = 57.5% of the picture's height) to lie under the pedestal's top
-(`OwnerPictures.TopAnchored`; about 1.27 × cover at 19.5:9), and then no drawn pedestal stands on it; the rays' center is the hero box's center; `Double` (the ×2 offer) and `Drop` (a dropped booster)
-are boxes at most `0.21W` wide and `0.13W` tall beside the reward pill, right and left, `0.02W` from it. `Pause` is a
+(`OwnerPictures.TopAnchored`; about 1.27 × cover at 19.5:9), and then no drawn pedestal stands on it; the rays' center is the hero box's center; `Double` (the ×2 offer) is
+a box at most `0.21W` wide and `0.13W` tall at the reward pill's right, `0.02W` from it. `Pause` is a
 cream squircle `0.11W` square, `0.03W` from the left and `0.015W` under the top inset: no top bar shows, but Pause stays
 usable over the win (FR-016), so Home, Restart and Settings stay reachable.
 The animated hero (owner's delivery, FR-028, §3.12): when the celebrating family (Twig) has its frames, it stands in
@@ -1010,8 +1010,7 @@ clusters 1.2 × the sign's height (at most `0.34W`) on the plank's top corners (
 mirrored, 0.10 h under its top), the title at most the sign's width less 0.9 × a cluster wide, so it stays in the free
 middle; the
 group (while the cheer pictures are missing) stands with its feet just behind the middle of the pedestal's top, its
-heads at the hero box's top, at most 1.15 × the pedestal wide; confetti falls behind everything for 2.2 s; a dropped
-booster is its icon on a cream tile with a green "+1" badge in `Drop`; the ×2 offer needs a rewarded ad, which the
+heads at the hero box's top, at most 1.15 × the pedestal wide; confetti falls behind everything for 2.2 s; the ×2 offer needs a rewarded ad, which the
 playtest does not have, so it is not shown. The milestone (frame 16) is the same full screen: the sign "Level N", its
 rewards on a parchment panel in the picture's place (each on a cream tile with its amount in a cream pill), the hero on
 the pedestal, "Milestone reached!" with the gold medal (the leaderboard's rank medal without a number: two deeper gold
@@ -1953,7 +1952,7 @@ No picture of the level, no sign, no Pause.
 | Hero | 0.31 H tall (at most 0.69 W; 0.36 H until the owner's word of 2026-12-27, "a little smaller, and the button too"), feet at 0.645 H, in from 0.3 s, its Joy once, then resting; the takes' large cut (`HomeTeamWinTakes`) |
 | Confetti | 90 pieces from both lower corners at 0.4 s, up and in, then fluttering down, gone by 5.9 s; every seventh before the hero |
 | Button | the green primary, 0.53 W × 0.162 W (0.62 × 0.19 until 2026-12-27) at 0.84 H, popping in with the coin and "+N" counting up; "Continue" without coins |
-| Milestone | "Level N" at 0.17 H, its frame or badge and boosters at 0.735 H, its coins in the button's sum; no second card |
+| Milestone | "Level N" at 0.17 H, its coins in the button's sum (coins only since 2026-12-27, the owner); no second card |
 
 ### 6.28 The four loading screens (the owner, 2026-12-23; playtest, Unity not ported)
 

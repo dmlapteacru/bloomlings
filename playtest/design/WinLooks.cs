@@ -320,8 +320,8 @@ namespace Bloomlings.Playtest.Design
                 Title(p, s, p.Height * 0.17f, p.Width * 0.8f, p.Width * 0.115f, since, gold: true);
             }
 
-            // The coins are on the button; what comes besides them stands over it.
-            Reward(p, s, p.Height * 0.735f, p.Width * 0.12f, p.Width * 0.84f, Navy, since, coins: false);
+            // The coins are on the button.
+            Pending(p, s, p.Height * 0.735f, p.Width * 0.84f, Navy);
             int coins = Coins(s);
             float t = since - RewardAt + 0.15f;
             Box button = DarkButton(p);
@@ -525,80 +525,44 @@ namespace Bloomlings.Playtest.Design
             p.PopAlpha();
         }
 
-        /// <summary>
-        /// What the win gave, bare on the scene: the coins counting up (the milestone's added), then each booster with "×N",
-        /// one after another in a row round the middle, scaled down to <paramref name="width"/>.
-        /// </summary>
-        private static void Reward(IPainter p, ILevelEnd s, float cy, float icon, float width, TextLook look, float since, bool coins = true)
+        /// <summary>What the win gave, bare on the scene: the coins counting up (the milestone's added), at most <paramref name="width"/> wide.</summary>
+        private static void Reward(IPainter p, ILevelEnd s, float cy, float icon, float width, TextLook look, float since)
         {
-            if (s.Payout?.PendingVerification == true)
+            if (Pending(p, s, cy, width, look))
             {
-                p.Text(PlaytestText.T("win.reward_pending"), p.Width / 2f, cy, T.Body, Rgba.White, width, 1f, look);
                 return;
             }
 
-            int won = coins ? Coins(s) : 0;
-            var items = new List<(Action<Box> Icon, string Full, string Text)>();
-            if (won > 0)
-            {
-                int now = (int)Math.Round(won * Kit.Ease((since - RewardAt) / 0.6f));
-                items.Add((box => Kit.Petal(p, box), NumberText.Plus(won), NumberText.Plus(now)));
-            }
-
-            foreach ((BoosterKind kind, int count) in Boosters(s))
-            {
-                string id = EndCards.IdOf(kind), times = PlaytestText.F("purchase.count", count);
-                items.Add((box => Kit.BoosterIcon(p, id, box), times, times));
-            }
-
-            if (items.Count == 0 || since <= RewardAt)
+            int won = Coins(s);
+            float t = since - RewardAt;
+            if (won <= 0 || t <= 0f)
             {
                 return;
             }
 
             p.Mark("ui.win.look.reward");
             TypeStyle style = NavigationSkin.Title;
-            float scale = icon * 0.86f / p.U(style.Size), gap = icon * 0.1f, between = icon * 0.4f, total = -between;
-            foreach ((Action<Box> _, string full, string _) in items)
-            {
-                total += icon + gap + p.MeasureText(full, style, scale) + between;
-            }
-
+            string text = NumberText.Plus((int)Math.Round(won * Kit.Ease(t / 0.6f)));
+            float scale = icon * 0.86f / p.U(style.Size), gap = icon * 0.1f, total = icon + gap + p.MeasureText(NumberText.Plus(won), style, scale);
             float k = Math.Min(1f, width / total), x = (p.Width - (total * k)) / 2f;
-            for (int i = 0; i < items.Count; i++)
-            {
-                (Action<Box> draw, string full, string text) = items[i];
-                float t = since - RewardAt - (i * 0.12f), w = (icon + gap + p.MeasureText(full, style, scale)) * k;
-                if (t > 0f)
-                {
-                    p.PushAlpha(Kit.Ease(t / 0.15f));
-                    p.PushTransform(0f, 0f, Kit.Pop(t), x + (w / 2f), cy);
-                    draw(Box.FromCenter(x + (icon * k / 2f), cy, icon * k, icon * k));
-                    p.TextLeft(text, x + ((icon + gap) * k), cy, style, look.FillTop, 0f, scale * k, look);
-                    p.PopTransform();
-                    p.PopAlpha();
-                }
-
-                x += w + (between * k);
-            }
+            p.PushAlpha(Kit.Ease(t / 0.15f));
+            p.PushTransform(0f, 0f, Kit.Pop(t), p.Width / 2f, cy);
+            Kit.Petal(p, Box.FromCenter(x + (icon * k / 2f), cy, icon * k, icon * k));
+            p.TextLeft(text, x + ((icon + gap) * k), cy, style, look.FillTop, 0f, scale * k, look);
+            p.PopTransform();
+            p.PopAlpha();
         }
 
-        private static IEnumerable<(BoosterKind Kind, int Count)> Boosters(ILevelEnd s)
+        /// <summary>The note of a win whose reward still waits for the server, in the coins' place; whether it is one.</summary>
+        private static bool Pending(IPainter p, ILevelEnd s, float cy, float width, TextLook look)
         {
-            BoosterGrant? grant = Milestone(s)?.Boosters;
-            BoosterKind? dropped = s.Payout?.Reward?.DroppedBooster;
-            foreach ((BoosterKind kind, int count) in new[]
+            if (s.Payout?.PendingVerification != true)
             {
-                (BoosterKind.ExtraSlot, grant?.ExtraSlot ?? 0), (BoosterKind.Shuffle, grant?.Shuffle ?? 0),
-                (BoosterKind.Return, grant?.Return ?? 0), (BoosterKind.BloomBurst, grant?.BloomBurst ?? 0),
-            })
-            {
-                int all = count + (dropped == kind ? 1 : 0);
-                if (all > 0)
-                {
-                    yield return (kind, all);
-                }
+                return false;
             }
+
+            p.Text(PlaytestText.T("win.reward_pending"), p.Width / 2f, cy, T.Body, Rgba.White, width, 1f, look);
+            return true;
         }
 
         private static void Go(IPainter p, ILevelEnd s, Box box, float since)

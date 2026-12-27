@@ -450,8 +450,7 @@ the puzzle.
 ### User Story 7 - Long-run motivation: leaderboard, milestones, cosmetics, collection (Priority: P5)
 
 - **Leaderboard** (L10): the player sees their rank by highest completed level.
-- **Milestones**: every 25 levels bring a bundle, every 50 a cosmetic or profile reward, every 100 a major
-  milestone, and larger prestige rewards come at 250, 500, 1000 and so on.
+- **Milestones**: every 25 levels bring extra coins, more every 50, 100 and 250 (coins only since 2026-12-27, FR-061).
 - **Wardrobe** (L44; L40 before 2026-11-01): cosmetic skins for Bloomlings.
 - **Daily Challenge** (L48, L50 before 2026-11-01; may be cut from launch): one optional puzzle a day with its own reward.
 - **Collection**: every finished picture is stored and can be viewed.
@@ -621,7 +620,7 @@ skin. Complete the daily challenge. Open the Collection.
 - **FR-044**: **Shuffle** MUST rearrange only the remaining eligible Source Pods. Waiting pods are unaffected, locks stay attached to their pods, and connected pods stay connected. If any arrangement can still be won without further boosters, the result MUST be winnable. Each use consumes a charge. The result MUST look shuffled to the player whenever a winnable arrangement that looks different exists within the budget *(amended 2026-10-06, the owner: "I press it and they don't shuffle"; research R10 step 6)*.
 - **FR-045**: **Return** MUST move one unfinished waiting pod, with its remaining count, back to the top of its original Source stack. Cleared tiles stay cleared.
 - **FR-046**: Every level MUST be winnable without boosters; FR-080 validates this. A booster that can have no effect MUST be disabled.
-- **FR-047**: Boosters MUST be obtainable through unlock grants, level-completion drops, milestone rewards, Petal purchases, rewarded ads and in-app purchase bundles.
+- **FR-047**: Boosters MUST be obtainable through unlock grants, the Daily Reward, the album's chests, events, Petal purchases, rewarded ads and in-app purchase bundles. *(Amended on 2026-12-27 by the product owner: levels give coins only, so the level-completion drops and the milestones' boosters are gone.)*
 - **FR-048**: Recovery MUST stay limited: at most one extra slot at a time, each booster use consumes a charge (but the guided first use at its unlock, FR-042 as amended on 2026-10-05), Bloom Burst is the most expensive booster, and the ad rescue is available once per attempt.
 - **FR-049**: No booster, cosmetic or reward may change the exact-matching rule or give Bloomlings extra power.
 - **FR-050**: **Bloom Burst** MUST let the player choose one visible exact variant. It then removes every remaining layer of that variant, visible and hidden, and every pod of that variant from the tray and the slots. Accounting stays reconciled. This default follows the doc 09 main proposal; the "limited number of cells" alternative in doc 09 may replace it after solver and economy review.
@@ -659,10 +658,14 @@ For real money the confirmation comes before the platform's purchase flow. Spec 
 
   | Cadence | Reward |
   |---|---|
-  | Every 25 levels | A bundle |
-  | Every 50 levels | A cosmetic or profile reward |
-  | Every 100 levels | A major milestone |
-  | 250, 500, 1000 and every 250/500/1000 levels after | Prestige: frame, skin, badge or leaderboard marker |
+  | Every 25 levels | 50 coins |
+  | Every 50 levels | 100 coins |
+  | Every 100 levels | 300 coins |
+  | Every 250 levels | 500 coins |
+
+  *(Amended on 2026-12-27 by the product owner: "remove these rewards, they are hidden; find all the rewards for levels except coins and
+  remove them, or we will forget later". The bundles' boosters, the frames, the badges and the leaderboard markers are gone; the coins are
+  as they were. `content/roadmap/milestones.json`.)*
 
   When a level matches several cadences (for example, L100 is a multiple of 25, 50 and 100), only the reward of the largest cadence is granted.
 

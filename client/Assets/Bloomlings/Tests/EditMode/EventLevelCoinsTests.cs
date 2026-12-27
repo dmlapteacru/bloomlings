@@ -20,7 +20,7 @@ namespace Bloomlings.Client.Tests
             var disk = new EventDisk(Me);
             int had = disk.Save.Wallet.Petals, due = new EconomyService(disk.Save, EconomyConfig.Bundled, () => { }).WinPetals(difficulty, boosters);
             LevelReward reward = disk.Rewards.CreditLevel(Event, 7, Me, 1, difficulty, boosters);
-            Assert.That(reward, Is.EqualTo(new LevelReward(due, null)));
+            Assert.That(reward, Is.EqualTo(new LevelReward(due)));
             Assert.That(disk.Save.Wallet.Petals - had, Is.EqualTo(due));
             Assert.That(disk.Save.Purchases.Ledger[0].ProductId, Is.EqualTo("event." + Event + ".level7"));
         }

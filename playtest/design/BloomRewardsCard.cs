@@ -17,8 +17,8 @@ namespace Bloomlings.Playtest.Design
     /// empty as it opens), the wins to go on the cream pill, and his green well with the milestones from the oldest at the bottom,
     /// laid out as the Bloom Pass' rows since his word of 2026-12-21, on his cream cards since 2026-12-22 (<see cref="RewardCards.Road"/>): the last two granted (his green
     /// node, his light green card with only the check in its middle), the next one (his gold node with leaves, still since his word of 2026-12-25) and the
-    /// ones further on (his cream node), the padlock over the corner of each not granted yet, the track filled as far toward the next as Home's bar, each card the milestone's rewards as the
-    /// win's milestone card grants them, the coins "+N", the boosters "×N". The rows scroll. Nothing is granted here:
+    /// ones further on (his cream node), the padlock over the corner of each not granted yet, the track filled as far toward the next as Home's bar, each card the milestone's
+    /// coins, "+N" (coins only since his word of 2026-12-27). The rows scroll. Nothing is granted here:
     /// the milestones pay on the win, as before.
     /// </summary>
     public static class BloomRewardsCard
@@ -102,8 +102,8 @@ namespace Bloomlings.Playtest.Design
             Box well = UiRaster.ProgressWell(channel);
             ProgressBars.ChannelAndFill(p, channel, shown > 1e-3f ? well.Left + Math.Max(well.Height * Math.Min(1f, shown), well.Width * shown / span) : well.Left, ProgressTints.Green, "ui.bloomrewards.bar");
             p.Mark("ui.home.progress.end");
-            Kit.BoosterIcon(p, HomeBubbles.ProgressLeftIcon, HomeBubbles.BarEnd(r.Bar, false));
-            Kit.BoosterIcon(p, HomeBubbles.ProgressRightIcon, HomeBubbles.BarEnd(r.Bar, true));
+            Kit.BarEnd(p, HomeBubbles.ProgressLeftIcon, HomeBubbles.BarEnd(r.Bar, false));
+            Kit.BarEnd(p, HomeBubbles.ProgressRightIcon, HomeBubbles.BarEnd(r.Bar, true));
             ProgressBars.OnBar(p, channel, channel.CenterX, well.Width, (int)Math.Floor(shown + 1e-3f) + "/" + span);
         }
 
@@ -138,25 +138,8 @@ namespace Bloomlings.Playtest.Design
             p.Text(words, pill.CenterX, pill.CenterY, NavigationSkin.Balance, C.InkBrown, text.Width * 0.94f, pill.Height * 0.5f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrown));
         }
 
-        /// <summary>
-        /// A milestone's rewards as the win's milestone card grants them: the coins (the coin heap that fits the amount) and each
-        /// booster with charges.
-        /// </summary>
-        internal static List<RewardCards.Item> Rewards(IPainter p, MilestoneGrant grant)
-        {
-            var list = new List<RewardCards.Item>();
-            if (grant.Petals > 0)
-            {
-                list.Add(RewardCards.CoinsItem(p, grant.Petals));
-            }
-
-            if (grant.Boosters is BoosterGrant b)
-            {
-                list.AddRange(RewardCards.BoosterItems(b));
-            }
-
-            return list;
-        }
+        /// <summary>What a milestone gives: its coins (the coin heap that fits the amount), nothing else since the owner's word of 2026-12-27.</summary>
+        internal static List<RewardCards.Item> Rewards(IPainter p, MilestoneGrant grant) => new List<RewardCards.Item> { RewardCards.CoinsItem(p, grant.Petals) };
 
         /// <summary>The popup's explainer (its (i)): the bar, then the next milestone's card under it.</summary>
         public static Explainer Guide(IPainter p, DesignApp app)
