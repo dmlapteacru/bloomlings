@@ -26,6 +26,22 @@
     "evaluate: жадная стратегия выигрывает (§5)": 1,
     "evaluate: дозы не подходят фактическому классу: связанных 12 вне 6–8 для Hard": 1
    }
+  },
+  {
+   "combo": "Super Hard|links+canal+shutters||tune|2026-12-27",
+   "tune": {
+    "slot": "Super Hard",
+    "t": null,
+    "attempts": 0,
+    "quick": 0,
+    "evaluated": 0,
+    "seconds": null
+   },
+   "tried": 0,
+   "found": 0,
+   "reasons": {
+    "канал: нет острова за водой с двумя выходами и родником (17 §8)": 1
+   }
   }
  ],
  "tune": {
@@ -35,6 +51,7 @@
    "offset": 0.33,
    "quick": 0.15,
    "at": "2026-12-27"
-  }
+  },
+  "Super Hard|links+canal+shutters|Super Hard": {}
  }
 }

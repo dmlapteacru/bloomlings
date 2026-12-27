@@ -1,7 +1,7 @@
 {
  "code": "P1223",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0429",
  "version": 1,
  "title": "Боровик с божьей коровкой",
  "theme": "Восемь новых картинок для уровней 401–450",

@@ -1,7 +1,7 @@
 {
  "code": "P1221",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0419",
  "version": 1,
  "title": "Красный пожарный гидрант",
  "theme": "Восемь новых картинок для уровней 401–450",

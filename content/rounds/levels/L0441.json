@@ -158,7 +158,7 @@
   "lastLaunchAtW": 94,
   "seconds": 257.7
  },
- "dosePos": null,
+ "dosePos": 0.8,
  "checks": {
   "breather": true,
   "forced": 0.31,

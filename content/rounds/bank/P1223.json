@@ -1,0 +1,33 @@
+{
+ "picture": "P1223",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|hidden||tune|breather|2026-12-27",
+   "tune": {
+    "slot": "breather",
+    "t": 0.43,
+    "attempts": 1,
+    "quick": 5,
+    "evaluated": 1,
+    "seconds": 2
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|hidden|breather": {
+   "t": 0.43,
+   "cols": 3,
+   "offset": 2.01,
+   "quick": 0.825,
+   "at": "2026-12-27"
+  }
+ },
+ "placed": [
+  "P1223-Nhidden-g1227-br-0"
+ ]
+}

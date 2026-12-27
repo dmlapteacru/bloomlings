@@ -1,0 +1,40 @@
+{
+ "picture": "P1220",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+cells||tune|after-hard|2026-12-27",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.41,
+    "attempts": 1,
+    "quick": 4,
+    "evaluated": 1,
+    "seconds": 5
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|links+cells|after-hard": {
+   "t": 0.41,
+   "cols": 4,
+   "offset": -0.61,
+   "quick": 0.85,
+   "at": "2026-12-27"
+  },
+  "Super Hard|links+canal+shutters|Super Hard": {
+   "t": 0,
+   "cols": 4,
+   "offset": -4.8,
+   "quick": 0.15,
+   "at": "2026-12-27"
+  }
+ },
+ "placed": [
+  "P1220-Nlinks+cells-g1227-0"
+ ]
+}

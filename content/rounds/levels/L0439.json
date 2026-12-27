@@ -3,14 +3,13 @@
  "cls": "Normal",
  "intro": null,
  "breather": true,
- "zoneMiss": true,
  "gen": "2026-12-27",
- "picture": "P1085",
- "candidate": "P1085-Nbud-g1227-br-0",
+ "picture": "P0007",
+ "candidate": "P0007-Nbud-g1227-br-1",
  "recipe": "bud",
- "N": 540,
- "W": 540,
- "colours": 6,
+ "N": 554,
+ "W": 554,
+ "colours": 7,
  "P": 18,
  "columns": 3,
  "linked": 0,
@@ -32,15 +31,7 @@
   "route": [
    {
     "type": "tap",
-    "pod": 14
-   },
-   {
-    "type": "tap",
-    "pod": 3
-   },
-   {
-    "type": "tap",
-    "pod": 2
+    "pod": 15
    },
    {
     "type": "tap",
@@ -48,51 +39,11 @@
    },
    {
     "type": "tap",
-    "pod": 1
+    "pod": 3
    },
    {
     "type": "tap",
-    "pod": 0
-   },
-   {
-    "type": "tap",
-    "pod": 10
-   },
-   {
-    "type": "tap",
-    "pod": 13
-   },
-   {
-    "type": "tap",
-    "pod": 17
-   },
-   {
-    "type": "tap",
-    "pod": 7
-   },
-   {
-    "type": "tap",
-    "pod": 11
-   },
-   {
-    "type": "tap",
-    "pod": 5
-   },
-   {
-    "type": "tap",
-    "pod": 4
-   },
-   {
-    "type": "tap",
-    "pod": 9
-   },
-   {
-    "type": "tap",
-    "pod": 12
-   },
-   {
-    "type": "tap",
-    "pod": 8
+    "pod": 14
    },
    {
     "type": "tap",
@@ -100,7 +51,55 @@
    },
    {
     "type": "tap",
-    "pod": 15
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 1
    }
   ],
   "forks": 0,
@@ -108,7 +107,7 @@
   "unknown": 0,
   "fast": {
    "status": "won",
-   "seconds": 54
+   "seconds": 60
   }
  },
  "fairness": {
@@ -121,15 +120,15 @@
    {
     "from": 0,
     "to": 20,
-    "meanFree": 3.29,
-    "minFree": 3,
+    "meanFree": 3.37,
+    "minFree": 2,
     "fullShare": 0,
-    "maxWaiting": 1
+    "maxWaiting": 2
    },
    {
     "from": 20,
     "to": 40,
-    "meanFree": 4.05,
+    "meanFree": 3.77,
     "minFree": 3,
     "fullShare": 0,
     "maxWaiting": 1
@@ -137,18 +136,18 @@
    {
     "from": 40,
     "to": 60,
-    "meanFree": 4.33,
-    "minFree": 4,
+    "meanFree": 4.03,
+    "minFree": 3,
     "fullShare": 0,
-    "maxWaiting": 0
+    "maxWaiting": 1
    },
    {
     "from": 60,
     "to": 80,
-    "meanFree": 4.35,
-    "minFree": 4,
+    "meanFree": 3.52,
+    "minFree": 3,
     "fullShare": 0,
-    "maxWaiting": 0
+    "maxWaiting": 1
    },
    {
     "from": 80,
@@ -159,9 +158,9 @@
     "maxWaiting": 0
    }
   ],
-  "launchesAfter80": 4,
-  "lastLaunchAtW": 95,
-  "seconds": 228.8
+  "launchesAfter80": 3,
+  "lastLaunchAtW": 92,
+  "seconds": 254.9
  },
  "dosePos": null,
  "checks": {
@@ -174,8 +173,8 @@
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 0.42,
-   "tight": 0.79
+   "stuck": 0.57,
+   "tight": 0.81
   },
   "traps": {
    "links": 0,
@@ -186,210 +185,210 @@
    "buds": [
     {
      "bud": 0,
-     "count": 120,
-     "cells": 35,
+     "count": 170,
+     "cells": 40,
      "held": {
       "material": "Y",
       "under": 15,
-      "share": 0.882
+      "share": 1
      },
-     "atW": 0.222,
-     "command": 5,
-     "front": 1
+     "atW": 0.307,
+     "command": 6,
+     "front": 5
     }
    ],
-   "lastOpenAtW": 0.222,
+   "lastOpenAtW": 0.307,
    "ok": true,
    "problems": [],
    "notes": [
-    "бутон 1 (120): под ним 88 % материала Y (15 клеток; §8: раскрытие меняет полезность лотов)"
+    "бутон 1 (170): под ним 100 % материала Y (15 клеток; §8: раскрытие меняет полезность лотов)"
    ]
   }
  },
  "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
  "definition": {
   "id": 439,
-  "title": "Полосатый пляжный мяч",
-  "subject": "P1085",
-  "w": 30,
-  "h": 30,
+  "title": "Фотоаппарат",
+  "subject": "P0007",
+  "w": 33,
+  "h": 25,
   "rowsBottomFirst": [
-   "###############.##############",
-   "#............................#",
-   "#...........NNNNNNN..........#",
-   "#........NNNNNNNCCCCC........#",
-   "#......NNNNNNNNNNCCCCRR......#",
-   "#.....NNNNNNNNNNNCCCCRRR.....#",
-   "#....NNCNNNNNBBBBCCCCCRRR....#",
-   "#...NNCCNNBBBBBBBBCCCCRRRR...#",
-   "#...NCCCCBBBBBBBBBCCCCRRRR...#",
-   "#..CCCCCCCBBBBBBBBCCCCRRRRR..#",
-   "#..CCCCCCCBBBBBBBBBCCCRRRRR..#",
-   "#.NCCCCCCCCBBBBBBBBCCCRRRRRR.#",
-   "#.NCCCCCCCCCBBBBBBBCCCRRRRRR.#",
-   "#.NCCCCCCCCCBBBBBBBCCCRRRRRR.#",
-   "#.NOCCCCCCCCCCBBBBBCCRRRRRRR.#",
-   "#.ROOCCCCCCCCCCBBBBCCRRRRRRC.#",
-   "#.ROOOCCCCCCCCCCBBBCRRRRRRCC.#",
-   "#.ROOOOOCCCCCCCCCYYYRRRRRCCC.#",
-   "#.ROOOOOOOCCCCCCYYYYYRRCCCCC.#",
-   "#..OOOOOOOOOOOCCYYYYYCCCCCC..#",
-   "#..OOOOOOOOOOOOOOYYYYCCCCCC..#",
-   "#...OOOOOOOOOOOOCOOONNCCCCC..#",
-   "#...OOOOOOOOOOCCCCBBBNNCCC...#",
-   "#....OOOOOOOCCCCCCBBBNNNC....#",
-   "#.....OCCCCCCCCCCBBBBNNN.....#",
-   "#......CCCCCCCCCCBBBBNN......#",
-   "#........CCCCCCBBBBBNN.......#",
-   "#...........CCNNNNN..........#",
-   "#............................#",
-   "##############################"
+   "################.################",
+   "#...............................#",
+   "#..DDDDDDDDDDDDDDDDDDDDDDDDDDD..#",
+   "#.DDDDDDDDDDDDDDDDDDDDDDDDDDDDD.#",
+   "#.DDDDDDDDDDDDDDDDDDDDDDDDDDDDD.#",
+   "#.AAAAAACCCCCDDNNNNNNNDDCCCCCCD.#",
+   "#.AAAAAACCCCDDNNBBBBNNNDDCCCCCD.#",
+   "#.AAAAAACCCDDNNBBBBBBBNNDCCCCCD.#",
+   "#.AAAAAACCCDNNBBBDDBCCNNDDCCCCD.#",
+   "#.AAAAAACCCDNNBBDDDDDBBNNDCCCCD.#",
+   "#.AAAAAACCDDNBBDDDDDDBBNNDCCCCD.#",
+   "#.AAAAAACCDDNBBDDDDDDBBNNDCCCCD.#",
+   "#.AAAAAACCDDNBBBCDDDDBBNNDCCCCD.#",
+   "#.AAAAAACCCDNNBCCCDDBBBNDDCCCCD.#",
+   "#.AAAAAACCCDNNBCCCBBBBNNDCCCCCD.#",
+   "#.AAAYYYYYCCDNNBBBBBBNNDDCCRCCD.#",
+   "#.AAAYYYYYCCDDNNNNNNNNDDCCCCCCD.#",
+   "#.DAAYYYYYCCCDDDNNNNNDDCCCCCCCD.#",
+   "#.DCCCCCCCCCCCCDDDDDDDCCCCCCCCD.#",
+   "#.DCCCCCDDDDDDDDCCCCCCRRRRRCCCD.#",
+   "#.......DDDDDDDD......RRRRR.....#",
+   "#.......DDDDDDDD......RRRRR.....#",
+   "#.......DDDDDDDD................#",
+   "#...............................#",
+   "#################################"
   ],
   "entries": [
-   15
+   16
   ],
   "capacity": 5,
   "pods": [
    {
-    "color": "C",
-    "count": 43
-   },
-   {
-    "color": "C",
-    "count": 43
-   },
-   {
-    "color": "C",
+    "color": "D",
     "count": 42
    },
    {
-    "color": "C",
+    "color": "D",
     "count": 42
    },
    {
-    "color": "C",
+    "color": "D",
     "count": 42
    },
    {
-    "color": "N",
-    "count": 24
+    "color": "D",
+    "count": 42
    },
    {
-    "color": "N",
+    "color": "D",
+    "count": 41
+   },
+   {
+    "color": "R",
+    "count": 16
+   },
+   {
+    "color": "C",
+    "count": 36
+   },
+   {
+    "color": "C",
+    "count": 36
+   },
+   {
+    "color": "C",
+    "count": 35
+   },
+   {
+    "color": "C",
+    "count": 35
+   },
+   {
+    "color": "A",
     "count": 23
    },
    {
-    "color": "N",
+    "color": "A",
     "count": 23
    },
    {
-    "color": "B",
-    "count": 31
-   },
-   {
-    "color": "B",
-    "count": 30
-   },
-   {
-    "color": "B",
-    "count": 30
-   },
-   {
-    "color": "O",
-    "count": 26
-   },
-   {
-    "color": "O",
-    "count": 25
-   },
-   {
-    "color": "O",
-    "count": 25
+    "color": "A",
+    "count": 22
    },
    {
     "color": "Y",
-    "count": 17
+    "count": 15
    },
    {
-    "color": "R",
-    "count": 25
+    "color": "N",
+    "count": 29
    },
    {
-    "color": "R",
-    "count": 25
+    "color": "N",
+    "count": 28
    },
    {
-    "color": "R",
+    "color": "B",
     "count": 24
+   },
+   {
+    "color": "B",
+    "count": 23
    }
   ],
   "tray": [
    [
-    14,
-    3,
-    2,
+    15,
     16,
-    1,
+    3,
+    14,
+    6,
     0
    ],
    [
-    10,
+    4,
+    12,
     13,
-    17,
     7,
-    11,
-    5
+    5,
+    10
    ],
    [
-    4,
+    17,
     9,
-    12,
     8,
-    6,
-    15
+    11,
+    2,
+    1
    ]
   ],
   "recipe": "bud",
   "buds": [
    {
     "cells": [
-     527,
-     528,
-     529,
-     530,
-     531,
-     532,
+     467,
+     468,
+     469,
+     470,
+     471,
+     472,
+     473,
+     474,
+     500,
+     501,
+     502,
+     503,
+     504,
+     505,
+     506,
+     507,
      533,
-     557,
-     558,
-     559,
-     560,
-     561,
-     562,
-     563,
-     587,
-     588,
-     589,
-     590,
-     591,
-     592,
-     593,
-     617,
-     618,
-     619,
-     620,
-     621,
-     622,
-     623,
-     647,
-     648,
-     649,
-     650,
-     651,
-     652,
-     653
+     534,
+     535,
+     536,
+     537,
+     538,
+     539,
+     540,
+     566,
+     567,
+     568,
+     569,
+     570,
+     571,
+     572,
+     573,
+     599,
+     600,
+     601,
+     602,
+     603,
+     604,
+     605,
+     606
     ],
-    "count": 120
+    "count": 170
    }
   ],
   "difficulty": "Normal"

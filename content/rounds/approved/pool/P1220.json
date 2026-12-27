@@ -1,7 +1,7 @@
 {
  "code": "P1220",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0411",
  "version": 1,
  "title": "Шутовской колпак с бубенцами",
  "theme": "Восемь новых картинок для уровней 401–450",

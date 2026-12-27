@@ -1,7 +1,7 @@
 {
  "code": "P1217",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0401",
  "version": 1,
  "title": "Мамонтёнок с ромашкой",
  "theme": "Восемь новых картинок для уровней 401–450",

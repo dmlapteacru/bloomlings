@@ -2179,18 +2179,16 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "after-hard",
-   "picture": "P1177",
-   "title": "Красный клён в низком горшке",
-   "N": 655,
-   "band": "400–700",
-   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 1,
-   "P": 20,
-   "swappedFrom": "P1180",
+   "picture": "P1217",
+   "title": "Мамонтёнок с ромашкой",
+   "N": 1076,
+   "hidden": 7,
+   "swappedFrom": "P1177",
    "swaps": 2,
    "tried": [
     "P0024",
-    "P1180"
+    "P1180",
+    "P1177"
    ]
   },
   {
@@ -2299,13 +2297,14 @@
    "intro": null,
    "recipe": "links",
    "slot": "breather",
-   "picture": "P0051",
-   "title": "Баночка мёда",
-   "N": 357,
-   "band": "400–700",
-   "pack": "batch-0011",
-   "hidden": 1,
-   "P": 13
+   "picture": "P1222",
+   "title": "Большой тако",
+   "N": 781,
+   "hidden": 5,
+   "tried": [
+    "P0051"
+   ],
+   "swappedFrom": "P0051"
   },
   {
    "level": 410,
@@ -2327,18 +2326,16 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "after-hard",
-   "picture": "P1161",
-   "title": "Подкова с большим красным бантом",
-   "N": 628,
-   "band": "400–700",
-   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 0,
-   "P": 18,
-   "swappedFrom": "P0024",
+   "picture": "P1220",
+   "title": "Шутовской колпак с бубенцами",
+   "N": 1038,
+   "hidden": 5,
+   "swappedFrom": "P1161",
    "swaps": 2,
    "tried": [
     "P1177",
-    "P0024"
+    "P0024",
+    "P1161"
    ]
   },
   {
@@ -2362,18 +2359,16 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0085",
-   "title": "Микроскоп",
-   "N": 751,
-   "band": "700–900",
-   "pack": "batch-0061",
-   "hidden": 0,
-   "P": 24,
-   "swappedFrom": "P0055",
+   "picture": "P1219",
+   "title": "Часы с кукушкой",
+   "N": 780,
+   "hidden": 6,
+   "swappedFrom": "P0085",
    "swaps": 2,
    "tried": [
     "P0327",
-    "P0055"
+    "P0055",
+    "P0085"
    ]
   },
   {
@@ -2382,14 +2377,15 @@
    "intro": null,
    "recipe": "latch+links+cells",
    "slot": "regular",
-   "picture": "P0007",
-   "title": "Фотоаппарат",
-   "N": 554,
-   "band": "400–700",
-   "pack": "owner-0004-0008",
-   "hidden": 3,
-   "P": 18,
-   "wantLoss": true
+   "picture": "P1216",
+   "title": "Тукан на ветке",
+   "N": 974,
+   "hidden": 7,
+   "wantLoss": true,
+   "tried": [
+    "P0007"
+   ],
+   "swappedFrom": "P0007"
   },
   {
    "level": 415,
@@ -2459,13 +2455,14 @@
    "intro": null,
    "recipe": "cells",
    "slot": "breather",
-   "picture": "P0026",
-   "title": "Кружка какао",
-   "N": 334,
-   "band": "400–700",
-   "pack": "batch-0011",
-   "hidden": 1,
-   "P": 12
+   "picture": "P1221",
+   "title": "Красный пожарный гидрант",
+   "N": 756,
+   "hidden": 5,
+   "tried": [
+    "P0026"
+   ],
+   "swappedFrom": "P0026"
   },
   {
    "level": 420,
@@ -2487,13 +2484,14 @@
    "intro": null,
    "recipe": "links",
    "slot": "breather",
-   "picture": "P0465",
-   "title": "Рыцарь — гвоздь",
-   "N": 373,
-   "band": "400–700",
-   "pack": "packs-0268-0467 · Новые герои игр",
-   "hidden": 0,
-   "P": 10
+   "picture": "P1085",
+   "title": "Полосатый пляжный мяч",
+   "N": 540,
+   "hidden": 1,
+   "tried": [
+    "P0465"
+   ],
+   "swappedFrom": "P0465"
   },
   {
    "level": 422,
@@ -2558,18 +2556,16 @@
    "intro": null,
    "recipe": "repair",
    "slot": "after-hard",
-   "picture": "P0055",
-   "title": "Бонсай",
-   "N": 775,
-   "band": "700–900",
-   "pack": "batch-0011",
-   "hidden": 0,
-   "P": 24,
-   "swappedFrom": "P0327",
+   "picture": "P1218",
+   "title": "Бирюзовый вертолётик",
+   "N": 796,
+   "hidden": 7,
+   "swappedFrom": "P0055",
    "swaps": 2,
    "tried": [
     "P0085",
-    "P0327"
+    "P0327",
+    "P0055"
    ]
   },
   {
@@ -2607,13 +2603,14 @@
    "intro": null,
    "recipe": "hidden",
    "slot": "breather",
-   "picture": "P1108",
-   "title": "Синий краб с большими клешнями",
-   "N": 453,
-   "band": "400–700",
-   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 2,
-   "P": 18
+   "picture": "P1223",
+   "title": "Боровик с божьей коровкой",
+   "N": 772,
+   "hidden": 7,
+   "tried": [
+    "P1108"
+   ],
+   "swappedFrom": "P1108"
   },
   {
    "level": 430,
@@ -2750,13 +2747,14 @@
    "intro": null,
    "recipe": "bud",
    "slot": "breather",
-   "picture": "P1085",
-   "title": "Полосатый пляжный мяч",
-   "N": 540,
-   "band": "400–700",
-   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 1,
-   "P": 18
+   "picture": "P0007",
+   "title": "Фотоаппарат",
+   "N": 554,
+   "hidden": 3,
+   "tried": [
+    "P1085"
+   ],
+   "swappedFrom": "P1085"
   },
   {
    "level": 441,
@@ -2898,18 +2896,16 @@
    "intro": null,
    "recipe": "links+shutters+latch",
    "slot": "Super Hard",
-   "picture": "P1155",
-   "title": "Плюшевый зайчик с пуговицей",
-   "N": 976,
-   "band": "800–1200",
-   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 7,
-   "P": 28,
-   "swappedFrom": "P1135",
+   "picture": "P0967",
+   "title": "Тропинка на спине расчёски",
+   "N": 1162,
+   "hidden": 6,
+   "swappedFrom": "P1155",
    "swaps": 2,
    "tried": [
     "P1105",
-    "P1135"
+    "P1135",
+    "P1155"
    ]
   }
  ],

@@ -22,11 +22,28 @@
     "evaluate: ниже 5 %": 1,
     "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
    }
+  },
+  {
+   "combo": "Super Hard|links+canal+shutters||tune|2026-12-27",
+   "tune": {
+    "slot": "Super Hard",
+    "t": null,
+    "attempts": 0,
+    "quick": 0,
+    "evaluated": 0,
+    "seconds": null
+   },
+   "tried": 0,
+   "found": 0,
+   "reasons": {
+    "канал: нет острова за водой с двумя выходами и родником (17 §8)": 1
+   }
   }
  ],
  "tune": {
   "Super Hard|links+shutters+latch|Super Hard": {
    "offset": -2.25
-  }
+  },
+  "Super Hard|links+canal+shutters|Super Hard": {}
  }
 }
