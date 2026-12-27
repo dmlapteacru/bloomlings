@@ -1,0 +1,29 @@
+{
+ "picture": "P1165",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|canal+hidden||tune|after-hard|2026-12-27",
+   "tune": {
+    "slot": "after-hard",
+    "t": null,
+    "attempts": 3,
+    "quick": 4,
+    "evaluated": 0,
+    "seconds": 8
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|canal+hidden|after-hard": {
+   "offset": -4.28
+  }
+ }
+}

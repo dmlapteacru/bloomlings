@@ -14182,6 +14182,13 @@
    "offset": -2.75,
    "quick": 0.5,
    "at": "2026-12-26"
+  },
+  "Normal|links+repair|regular": {
+   "t": 0.59,
+   "cols": 4,
+   "offset": -1.96,
+   "quick": 0.525,
+   "at": "2026-12-27"
   }
  },
  "placed": []

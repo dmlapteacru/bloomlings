@@ -30,6 +30,13 @@
    "offset": -1.83,
    "quick": 0.15,
    "at": "2026-12-14"
+  },
+  "Normal|well+bud|regular": {
+   "t": 0.98,
+   "cols": 4,
+   "offset": -2.13,
+   "quick": 0.625,
+   "at": "2026-12-27"
   }
  }
 }

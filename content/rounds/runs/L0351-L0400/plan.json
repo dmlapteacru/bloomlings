@@ -2318,13 +2318,18 @@
    "intro": null,
    "recipe": "links+bud",
    "slot": "regular",
-   "picture": "P0096",
-   "title": "Старый телефон",
-   "N": 773,
+   "picture": "P0055",
+   "title": "Бонсай",
+   "N": 775,
    "band": "700–900",
-   "pack": "batch-0061",
-   "hidden": 2,
-   "P": 24
+   "pack": "batch-0011",
+   "hidden": 0,
+   "P": 24,
+   "swappedFrom": "P0096",
+   "swaps": 1,
+   "tried": [
+    "P0096"
+   ]
   },
   {
    "level": 363,
@@ -2518,13 +2523,21 @@
    "intro": null,
    "recipe": "canal+hidden",
    "slot": "after-hard",
-   "picture": "P1165",
-   "title": "Заводная черепашка с ключом",
-   "N": 992,
+   "picture": "P0836",
+   "title": "Шахматный конь перевозит яблоко",
+   "N": 1128,
    "band": "800–1200",
-   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 7,
-   "P": 27
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 6,
+   "P": 30,
+   "swappedFrom": "P1165",
+   "swaps": 1,
+   "tried": [
+    "P1165"
+   ],
+   "relaxed": [
+    "pack"
+   ]
   },
   {
    "level": 377,
