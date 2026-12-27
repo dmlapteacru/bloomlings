@@ -53,6 +53,15 @@ namespace Bloomlings.Playtest.Preview
                 Visuals.Hero(_p, hero, Bloomlings.Core.Variants.Family.Drop);
                 _p.PopAlpha();
             }
+
+            public void Walker(Box box, float turn, float sx, float sy)
+            {
+                _p.PushRotate(turn, box.CenterX, box.CenterY);
+                _p.PushSquash(sx, sy, box.CenterX, box.Bottom);
+                Visuals.Walker(_p, box, _material);
+                _p.PopTransform();
+                _p.PopTransform();
+            }
         }
 
         /// <summary>The looks drawn: the simple ones of 2026-12-27, or those named in BLOOMLINGS_MOCK_ONLY (A, B: the first draft's; 1, 2: the simple ones).</summary>
@@ -111,7 +120,11 @@ namespace Bloomlings.Playtest.Preview
                     f.Q = s.Q;
                     f.SinceCount = s.Since;
                     f.Time = s.Time;
-                    if (s.Since < 1f)
+                    if (s.Since < 1f && Simple(look))
+                    {
+                        Jumpers(f, cell, new[] { 0.45f }, new[] { 0.06f, 0.24f });
+                    }
+                    else if (s.Since < 1f)
                     {
                         f.Splashes.Add(0.12f);
                         f.Splashes.Add(0.42f);
@@ -121,6 +134,23 @@ namespace Bloomlings.Playtest.Preview
 
                     return (f, s.Code, s.Name);
                 });
+            }
+
+            // One jump, moment by moment.
+            float[] steps = { 0.0f, 0.14f, 0.30f, 0.45f, 0.60f, 0.75f, 0.90f, 1.0f }, ages = { 0.02f, 0.05f, 0.08f, 0.12f, 0.16f, 0.22f, 0.30f, 0.45f };
+            foreach (WellLookKind look in WellLooks())
+            {
+                if (Simple(look))
+                {
+                    Sheet(Path.Combine(outDir, "jump-" + WellTag(look) + ".png"), 8, 16, 480, (p, i, cell) =>
+                    {
+                        WellFrame f = Frame(look, 'N', new Box(cell.CenterX - 170f, cell.CenterY - 190f, cell.CenterX + 170f, cell.CenterY + 130f));
+                        f.Fill = 0.5f;
+                        f.Left = 20;
+                        Jumpers(f, cell, i < 8 ? new[] { steps[i] } : Array.Empty<float>(), i < 8 ? Array.Empty<float>() : new[] { ages[i - 8] });
+                        return (f, 'N', i < 8 ? $"{steps[i]:0.00}" : $"+{ages[i - 8]:0.00} s");
+                    });
+                }
             }
 
             List<WellLookKind> looks = WellLooks();
@@ -144,6 +174,22 @@ namespace Bloomlings.Playtest.Preview
                 return (f, 'B', $"{sizes[i].W} x {sizes[i].H}");
             });
             return 0;
+        }
+
+        // Jumpers for a sheet: those in the air by their share, those in the water by their age, spread along the near edge.
+        private static void Jumpers(WellFrame f, Box cell, float[] air, float[] water)
+        {
+            int n = 0;
+            float size = f.Area.Width * 0.17f;
+            foreach (float k in air)
+            {
+                f.Jumpers.Add(new WellJumper(f.Area.CenterX - (size * 1.4f) + (n * size * 1.6f), f.Area.Bottom + (size * 0.7f), size, k, -1f, n++));
+            }
+
+            foreach (float age in water)
+            {
+                f.Jumpers.Add(new WellJumper(f.Area.CenterX - (size * 1.4f) + (n * size * 1.6f), f.Area.Bottom + (size * 0.7f), size, 1f, age, n++));
+            }
         }
 
         private static WellFrame Frame(WellLookKind look, char code, Box area) => new WellFrame { Look = look, Area = area, Color = RoundLook.ColorOf(code) };
@@ -404,7 +450,7 @@ namespace Bloomlings.Playtest.Preview
                 Q = WellQ(s, m),
                 SinceCount = since,
                 Time = time,
-                TagLeast = b.Cell * 3.6f,
+                TagLeast = b.Cell * (Simple(m.Look) ? 2.8f : 3.6f),
                 Room = b.Surface,
             };
         }
@@ -422,7 +468,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 long at = a.ClearedAt(cell);
                 float age = at < 0 ? -1f : (a.Now - at) / 1_000_000f;
-                if (age >= 0f && age < 0.75f)
+                if (age >= 0f && age < 0.75f && !Simple(m.Look))
                 {
                     f.Splashes.Add(age);
                 }
@@ -430,7 +476,18 @@ namespace Bloomlings.Playtest.Preview
 
             foreach (RoundWalk walk in a.ShownWalkers)
             {
-                if (m.Patch.Contains(walk.Cell) && a.Now < walk.Clear)
+                if (Simple(m.Look))
+                {
+                    // Its whole jump is the well's to draw: over the stones, under the number, into the water.
+                    float since = (a.Now - walk.Clear) / 1_000_000f, k = 1f + (since / (JumpUs / 1_000_000f));
+                    if (m.Patch.Contains(walk.Cell) && k > 0f && since < 0.75f)
+                    {
+                        (float x, float y) = WellStop(b, walk, m, f);
+                        float size = WellWalker(b);
+                        f.Jumpers.Add(new WellJumper(x, y + (size * 0.5f), size, Math.Min(1f, k), since < 0f ? -1f : since, walk.Id));
+                    }
+                }
+                else if (m.Patch.Contains(walk.Cell) && a.Now < walk.Clear)
                 {
                     (long from, long to) = WellThrow(walk);
                     if (a.Now >= from)
@@ -447,10 +504,18 @@ namespace Bloomlings.Playtest.Preview
                 p.FillRect(f.Area, DesignTokens.Colors.BoardSurface);
             }
 
+            // The nearer ones over the farther.
+            f.Jumpers.Sort((i, j) => i.Y != j.Y ? i.Y.CompareTo(j.Y) : i.Id.CompareTo(j.Id));
             WellArt.Draw(new SkiaVectorCanvas(((SkiaPainter)p).Canvas), f, new WellHost(p, RoundMaterial.Of(WellCode)));
         }
 
-        // The drop leaves its courier's hands so that it lands at the rules' clear.
+        /// <summary>How long a jump takes before the rules' delivery, display µs: its walk is that much quicker.</summary>
+        private const long JumpUs = 460_000;
+
+        /// <summary>A walker's size on this board, pixels.</summary>
+        private static float WellWalker(RoundBoardLayout b) => ClearStyles.WalkerCubes(b.Surface.Width / Math.Max(1f, b.Cell)) * b.Cell;
+
+        // The drop leaves its courier's hands so that it lands at the rules' clear (the first draft's looks).
         private static (long From, long To) WellThrow(RoundWalk walk) => (Math.Max(walk.Arrive, walk.Clear - 420_000), walk.Clear);
 
         /// <summary>Where a courier stops (screen): the last cell of its way before the well, beside the tag, never before the number.</summary>
@@ -493,6 +558,12 @@ namespace Bloomlings.Playtest.Preview
                 return false;
             }
 
+            if (Simple(m.Look) && now >= (walk.Clear - JumpUs) / 1_000_000f)
+            {
+                // Jumping, or gone in the well: nobody walks home.
+                return true;
+            }
+
             WellFrame f = WellNow(s, b, m, 0f);
             var points = new List<(float X, float Y)>();
             foreach (int cell in walk.Route)
@@ -508,7 +579,7 @@ namespace Bloomlings.Playtest.Preview
 
             (float sx, float sy) = WellStop(b, walk, m, f);
             points.Add(((sx - b.Grid.Left) / b.Cell, (sy - b.Grid.Top) / b.Cell));
-            float start = walk.Start / 1_000_000f, arrive = walk.Arrive / 1_000_000f, clear = walk.Clear / 1_000_000f, done = walk.Done / 1_000_000f;
+            float start = walk.Start / 1_000_000f, arrive = (Simple(m.Look) ? walk.Clear - JumpUs : walk.Arrive) / 1_000_000f, clear = walk.Clear / 1_000_000f, done = walk.Done / 1_000_000f;
             float across = b.Surface.Width / Math.Max(1f, b.Cell);
             ClearWalk cut = ClearWalk.Live(points, walk.Material, live.Variant, start, arrive, clear, done, null, across);
             var own = new FxList();

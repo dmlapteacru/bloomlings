@@ -66,10 +66,42 @@ namespace Bloomlings.Playtest.Preview
 
         public List<float> Splashes = new List<float>();
 
+        /// <summary>The Bloomlings jumping in (the simple looks; the owner, 2026-12-27: they jump into the well and are gone in it, so it fills).</summary>
+        public List<WellJumper> Jumpers = new List<WellJumper>();
+
         /// <summary>The tag's least size (a readable number on a small patch), and the board's box Drop must stay in.</summary>
         public float TagLeast;
 
         public Box? Room;
+    }
+
+    /// <summary>
+    /// A Bloomling jumping in: from (<see cref="X"/>, <see cref="Y"/>), where its foot stands at the well's edge, <see cref="K"/> 0–1
+    /// from its crouch to its touching the water, then <see cref="Age"/> seconds in it (-1 before).
+    /// </summary>
+    public readonly struct WellJumper
+    {
+        public WellJumper(float x, float y, float size, float k, float age, int id)
+        {
+            X = x;
+            Y = y;
+            Size = size;
+            K = k;
+            Age = age;
+            Id = id;
+        }
+
+        public float X { get; }
+
+        public float Y { get; }
+
+        public float Size { get; }
+
+        public float K { get; }
+
+        public float Age { get; }
+
+        public int Id { get; }
     }
 
     /// <summary>What the well's look leaves to its host: the pods' cube with the number, and Drop's stock frame.</summary>
@@ -81,6 +113,9 @@ namespace Bloomlings.Playtest.Preview
         void Count(Box box, int left, float alpha);
 
         void Hero(Box shadow, Box hero, float alpha);
+
+        /// <summary>A Bloomling of the well's colour, turned by degrees about its middle and squashed about its foot.</summary>
+        void Walker(Box box, float turn, float sx, float sy);
     }
 
     /// <summary>

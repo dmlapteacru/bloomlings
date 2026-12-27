@@ -8,7 +8,8 @@ namespace Bloomlings.Playtest.Preview
     /// The well's simple looks (the owner, 2026-12-27, of look B: «Чем проще тем лучше. Мне нравится вариант B, но давай попробуем
     /// еще раз. Сделать его визуально проще»): a rim of a few big stones, the water in the pods' colour and the number lying on it,
     /// nothing else. <see cref="WellLookKind.Round"/> stands on one plain slab of the same stone the size of its patch;
-    /// <see cref="WellLookKind.Square"/> is the patch itself, a square rim with round corners. A delivery is one drop and one ring;
+    /// <see cref="WellLookKind.Square"/> is the patch itself, a square rim with round corners. A delivery is a Bloomling jumping in
+    /// (the owner the same day: «нужно, чтобы персонажи … просто прыгали в него. Как будто исчезает там, то есть наполняется фонтан»);
     /// at zero Drop bobs up out of the water, dips back, the stones go one after another round the rim and the water fades.
     /// </summary>
     public static partial class WellArt
@@ -102,6 +103,12 @@ namespace Bloomlings.Playtest.Preview
             cv.Save();
             cv.ClipPath(hole);
             float bob = (float)Math.Sin(f.Time * 1.8f) * u * 0.05f;
+            foreach (WellJumper j in f.Jumpers)
+            {
+                // The water gives under each one and comes back a little higher.
+                bob += u * ((0.16f * Bell(j.Age, 0f, 0.05f, 0.14f)) - (0.14f * Bell(j.Age, 0.10f, 0.20f, 0.42f)));
+            }
+
             float wy = g.Cy + low + bob;
             VPath water = Pool(g.Cx, wy, g.Ix, g.Iy, g.N, 0f, 0f);
             cv.DrawPath(water, VPaint.Gradient(VGradient.Linear(new VPoint(g.Cx, wy - g.Iy), new VPoint(g.Cx, wy + g.Iy), new[] { Mix(m.Mid, m.Deep, 0.3f), Mix(m.Mid, m.Light, 0.22f) })));
@@ -109,6 +116,20 @@ namespace Bloomlings.Playtest.Preview
             foreach (float age in f.Splashes)
             {
                 Ripple(cv, g, m, mid, age / 0.7f);
+            }
+
+            foreach (WellJumper j in f.Jumpers)
+            {
+                if (j.Age >= 0f)
+                {
+                    VPoint at = Landing(g, j, mid);
+                    float k = j.Age / 0.6f;
+                    if (k < 1f)
+                    {
+                        float r = u * (0.7f + (1.9f * EaseOut(k)));
+                        cv.DrawOvalAt(at.X, at.Y, r, r * 0.62f, Stroke(K(Mix(m.Light, Rgba.White, 0.5f), 0.95f * (1f - k)), u * 0.17f));
+                    }
+                }
             }
 
             if (q >= 0f)
@@ -135,13 +156,82 @@ namespace Bloomlings.Playtest.Preview
             if (shown > 0f)
             {
                 float bump = 1f + (0.16f * Bell(f.SinceCount, 0f, 0.07f, 0.24f)) + (0.4f * (1f - shown));
-                float size = Math.Min(Math.Max(g.Iy * 1.05f, f.TagLeast), g.Ix * 1.15f) * bump;
-                overlay.Count(Box.FromCenter(g.Cx, mid, size * 1.7f, size), f.Left, shown);
+                // In the far part of the water, so the near part is free for those who jump in.
+                float size = Math.Min(Math.Max(g.Iy * 0.86f, f.TagLeast), g.Ix * 1.15f) * bump;
+                overlay.Count(Box.FromCenter(g.Cx, mid - (g.Iy * 0.27f), size * 1.7f, size), f.Left, shown);
+            }
+
+            foreach (WellJumper j in f.Jumpers)
+            {
+                Jump(cv, g, m, j, mid, overlay);
             }
 
             if (q >= 0f)
             {
                 Bob(cv, g, m, q, mid, overlay);
+            }
+        }
+
+        /// <summary>
+        /// Where a jumper meets the water: in the near part, before the number, under where it comes from (from behind, at the
+        /// number's side).
+        /// </summary>
+        private static VPoint Landing(Plain g, WellJumper j, float y)
+        {
+            float dx = Math.Max(-1f, Math.Min(1f, (j.X - g.Cx) / g.Rx));
+            float x = (dx * 0.5f) + ((Hash(j.Id, 71) - 0.5f) * 0.34f);
+            if (j.Y < g.Cy)
+            {
+                x = (x < 0f ? -1f : 1f) * 0.62f;
+                return new VPoint(g.Cx + (g.Ix * x), y + (g.Iy * 0.28f));
+            }
+
+            return new VPoint(g.Cx + (g.Ix * x), y + (g.Iy * (0.60f - (0.45f * x * x) + ((Hash(j.Id, 73) - 0.5f) * 0.08f))));
+        }
+
+        /// <summary>One jump: a crouch at the edge, an arc over the stones, feet first into the water and under it, with a small splash.</summary>
+        private static void Jump(IVectorCanvas cv, Plain g, Pal m, WellJumper j, float y, IWellOverlay overlay)
+        {
+            const float Crouch = 0.20f, Under = 0.24f;
+            float u = g.U, size = j.Size;
+            VPoint to = Landing(g, j, y);
+            if (j.Age < Under)
+            {
+                float crouch = Bell(j.K, 0f, Crouch * 0.7f, Crouch * 1.25f);
+                float t = Clamp01((j.K - Crouch) / (1f - Crouch));
+                float high = (size * 0.9f) + (u * 0.9f);
+                float x = j.X + ((to.X - j.X) * t), foot = j.Y + ((to.Y - j.Y) * t) - (high * 4f * t * (1f - t));
+                float side = to.X >= j.X ? 1f : -1f, lean = side * 13f * (float)Math.Sin(t * Math.PI);
+                float stretch = (float)Math.Sin(Math.Min(1f, t * 1.15f) * Math.PI);
+                cv.Save();
+                if (j.Age >= 0f)
+                {
+                    // Going under: cut at the water round it, a curve lower in the middle.
+                    float k = j.Age / Under, half = size * 0.85f, up = to.Y - (size * 3f);
+                    foot = to.Y + (size * 1.25f * k);
+                    lean = 0f;
+                    stretch = 0.5f * (1f - k);
+                    cv.ClipPath(new VPath().MoveTo(to.X - half, up).LineTo(to.X + half, up).LineTo(to.X + half, to.Y - (size * 0.06f)).QuadTo(to.X, to.Y + (size * 0.22f), to.X - half, to.Y - (size * 0.06f)).Close());
+                }
+
+                overlay.Walker(new Box(x - (size * 0.5f), foot - size, x + (size * 0.5f), foot), lean, 1f + (0.15f * crouch) - (0.08f * stretch), 1f - (0.18f * crouch) + (0.11f * stretch));
+                cv.Restore();
+            }
+
+            if (j.Age >= 0f)
+            {
+// The splash goes off to both sides, clear of its face as it goes under.
+                var drops = new Pal(Rgba.White, Mix(m.Light, Rgba.White, 0.35f), Mix(m.Light, m.Mid, 0.4f), m.Line);
+                for (int i = 0; i < 6; i++)
+                {
+                    float side = i % 2 == 0 ? -1f : 1f, far = 0.55f + (0.3f * (i / 2)) + (0.2f * Hash(j.Id + i, 75));
+                    float k = (j.Age - (0.02f * (i / 2))) / (0.30f + (0.05f * (i / 2)));
+                    if (k > 0f && k < 1f)
+                    {
+                        float bx = to.X + (side * size * (0.42f + (far * k))), by = to.Y - (size * (1.1f - (0.22f * (i / 2))) * 4f * k * (1f - k));
+                        Bead(cv, bx, by, size * (0.13f - (0.02f * (i / 2))) * (1f - (0.35f * k)), drops, 1f - (k * k * k));
+                    }
+                }
             }
         }
 
