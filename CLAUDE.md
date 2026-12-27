@@ -134,6 +134,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `--changed origin/<the branch you started from>`, which leaves out only what the changes cannot reach (300 level replays for
   a change of a screen); before a transfer, a merge of rules or levels, or an APK run it whole. The parts below still run by
   themselves; give them `-c Release` (two to three times faster). Never add a known failure to get a change through.
+- **Before writing a test, look whether it is already there and make it fast at once** (the owner's word of 2026-12-27: «когда ты
+  пишешь тесты, надо сразу исследовать нет ли таких тестов или нельзя ли их сразу оптимизировать, чтоб не возвращаться к тестам
+  которые ранятся по 30 минут»): search for a test of the same thing and extend it; a check of every level joins a pass that
+  already goes over all of them, never a new one; measure the new test before the commit. How: `tools/checks/README.md`,
+  "Writing a new test".
 - `dotnet build core/Bloomlings.sln` builds the shared libraries, tools and tests.
 - `dotnet test core/Bloomlings.sln` runs the core, content, solver and generator tests.
 - `dotnet test client/DotnetCheck/Bloomlings.Client.DotnetCheck.csproj` compiles the Unity client scripts against

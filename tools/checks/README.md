@@ -21,11 +21,34 @@ Groups: `replays` (every round level's solution, random games and owner attempts
 - **Before a push**: `--changed origin/<the branch you started from>`. A file the table does not name reaches every group,
   so a new folder is never left unchecked by mistake.
 - **Before a transfer, a merge of rules or levels, and an APK**: everything, without options.
-- On four cores (2026-12-25): everything 13:39, a change of a screen (`content`, `client`, `check`, `preview`) 7:17.
+- On four cores: everything 13:39 on 2026-12-25 and 14:32 on 2026-12-27 (100 levels more), a change of a screen (`content`, `client`, `check`, `preview`) 7:17.
 - The three slow kinds of work are split, not thinned: no test, level, game or screen is left out.
 - `known-failures.json` holds the failures that were there before (`specs/006-round-levels-in-game/checklists/baseline.md`
   tells their story). A test that passes again is reported so its line can go; a screen's line carries how often it comes, so
   a known screen does not hide another small button. Never add a line to get a change through.
+
+## Writing a new test
+
+The owner's word of 2026-12-27: «Запомни, что когда ты пишешь тесты, надо сразу исследовать нет ли таких тестов или нельзя ли их
+сразу оптимизировать, чтоб не возвращаться к тестам которые ранятся по 30 минут». So, before the commit that brings the test:
+
+1. **Look first.** Search the test folders for the class, event or rule it is about. One that checks it already: extend it (a line,
+   a case) or write none. One that a stricter test now covers whole: say so and take it out in the same change.
+2. **One level, not all.** A rule is tested on a small level made for it (`well.test.mjs`, the `RoundRules` tests), once in the
+   reference and once in C#; that all levels obey it is seen by the passes below.
+3. **A check of every level joins a pass that is there**; every wave makes a pass longer by 50 levels. Today's:
+
+   | Pass | Sees | Time on 400 levels (2026-12-27) |
+   |---|---|---|
+   | `RoundConformanceTests.TheLevel_ReplaysAsTheReference` (`replays`) | solution, random games, owner attempts | 1350 s of processor time |
+   | `RoundGameplayTests.EveryPublishedRoundLevel_…` (`client-heavy`) | the Unity core's events, sounds, win | 75 s |
+   | `RoundContentClientTests.EveryRoundLevel_…` (`client`) | the client's flow, progress, what follows the last level | 15 s |
+   | `playtest/check`, `RoundAnimatorChecks.Run` (`check`) | the animator ends on the rules' state | part of 4:01 |
+
+4. **Cheap by construction.** Read content once for the class, not in each test; no picture larger than the check needs; no waiting on
+   a real clock; a random sample with a fixed seed only where the full set is seen elsewhere.
+5. **Measure it** alone (`dotnet test … -c Release --filter <name>`; each test's time is in `core/artifacts/checks/*.trx`). Over about
+   a second: make it faster or tell why it must be so in its comment. Speed never comes from checking less than was meant.
 
 The parts still run by themselves as before (`dotnet test`, `dotnet run --project playtest/check`); add `-c Release`, it is
 two to three times faster. One screen while drawing it: `dotnet run -c Release --project playtest/preview -- --frames 751
