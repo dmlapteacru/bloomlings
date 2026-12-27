@@ -85,10 +85,16 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   `[1, 350]`); `rounds validate` and `rounds publish` then take about 5 minutes each in Release on four cores (they took 20–40). Since the owner's word of 2026-12-22 ("the cleaner ones for every
   round", "the tones not too close to each other, or it is hard to play"; content v16) 113 of L1–L250 stand on redrawn, cleaner pictures, each number
   with its class, recipe and slot, and the 24 colours are at least ΔE2000 20 apart (were 14; `tools/rounds/engine/palette.cjs`, `RoundMaterial.cs`);
-  the redraws, the colour tools and the rebuild scripts are `content/rounds/redraw-2026-12-21/` (its README). Event pictures keep their own colours,
-  20 apart too (`content/events/<event>/palette-clean.json`): tones are told apart by lightness, never by more saturation (`soft.py`). L1–L20 boards
+  the redraws, the colour tools and the rebuild scripts are `content/rounds/redraw-2026-12-21/` (its README). Event pictures keep their own colours
+  (`content/events/<event>/palette-clean.json`); since the owner's word of 2026-12-26 («Да, перерисуй все 68 больших сцен»: twelve shades are
+  hard to play, scattered colours hurt the eyes) every event picture has at most nine shades with its outline, any two at least about ΔE2000 24
+  apart, and the 68 large scenes are drawn anew with few big things: 26–93 areas of one colour (were 99–460; cells touching
+  by a corner are one area), at most eight crumbs of 1–3 cells,
+  fifteen levels of 2000 cells and more, five an event (were 31), no builder's accents. How such a scene is drawn, its checks and builds:
+  `content/rounds/readable-2026-12-26/` (`STYLE.md`, `check.py`, `build.mjs`, `finish.mjs`); `tools/rounds/events.mjs` refuses a candidate
+  outside these limits, `export --jobs 4` uses four processes. Tones are told apart by lightness, never by more saturation (`soft.py`). L1–L20 boards
   carry no accents. The event series climb in waves by size, never a tiny level beside a huge one: steps up to about ×1.5, now and then back to a smaller
-  one, the large scenes 1369–2704 cells (`tools/rounds/events.mjs` `sizeWaves`, `content/events/README.md`). Cubes have no variant icon and no symbol: hue alone tells the materials apart (the
+  one, the large scenes 1368–2600 cells (`tools/rounds/events.mjs` `sizeWaves`, `content/events/README.md`). Cubes have no variant icon and no symbol: hue alone tells the materials apart (the
   owner removed Settings' symbols mode for colour-blind players on 2026-12-19, «Символы из настроек тоже убираем и их
   функционал»; constitution 2.0.0; an older save's `settings.symbols` is read and ignored). A hidden cell (spec 006 FR-066, `board.hiddenCells`) is the
   neutral «?» cube (`UiRaster.HiddenBoardCube`) until its `cellReveal` event, which the rules emit the moment it becomes
@@ -1530,7 +1536,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   radically different mechanic", then, of four drafts shown as a film, "we make the bingo"; look.md §6.33): in the full playtest Home's
   `event:summer-fest` bubble opens `BingoScreen` (`Overlay.Bingo`, `DesignApp.OpenBingo`): the summer's 64 levels as the pictures of
   four cards of 4 × 4 (Beach, Treats, Meadow, Festival; dealt by `tools/summer-bingo/cards.py` into `SummerBingoData.cs`, no row or
-  column with two Hard levels), pencil drawings made from the levels' own data (`UiRaster.CubePicture`); the player taps any one, sees
+  column with two Hard levels, so four Hards a card at the most: `noHard` in the event's `event.json`), pencil drawings made from the levels' own data (`UiRaster.CubePicture`); the player taps any one, sees
   how long and hard it is and plays it; a win colours it and it flies into its cell, a full row or column gives a prize, a full card its
   purple chest and the next card, all four the red grand chest: 500 coins, two of each booster, one of two avatars in the summer's
   frame, Collect once. "Pick for me!" is a short draw (the
