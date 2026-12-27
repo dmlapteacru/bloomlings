@@ -1950,9 +1950,9 @@ No picture of the level, no sign, no Pause.
 |---|---|
 | Screen | the level's garden under `ui.explainer.veil` at 86 %, coming on over `WinFadeSeconds`; the empty board fades out with it |
 | Light | `ui.team.glow` at 30 % behind the hero and a flat pool of it at 40 % under the feet, no shadow |
-| Hero | 0.36 H tall (at most 0.8 W wide), feet at 0.66 H, in from 0.3 s, its Joy once, then resting; the takes' large cut (`HomeTeamWinTakes`) |
+| Hero | 0.31 H tall (at most 0.69 W; 0.36 H until the owner's word of 2026-12-27, "a little smaller, and the button too"), feet at 0.645 H, in from 0.3 s, its Joy once, then resting; the takes' large cut (`HomeTeamWinTakes`) |
 | Confetti | 90 pieces from both lower corners at 0.4 s, up and in, then fluttering down, gone by 5.9 s; every seventh before the hero |
-| Button | the green primary, 0.62 W × 0.19 W at 0.84 H, popping in with the coin and "+N" counting up; "Continue" without coins |
+| Button | the green primary, 0.53 W × 0.162 W (0.62 × 0.19 until 2026-12-27) at 0.84 H, popping in with the coin and "+N" counting up; "Continue" without coins |
 | Milestone | "Level N" at 0.17 H, its frame or badge and boosters at 0.735 H, its coins in the button's sum; no second card |
 
 ### 6.28 The four loading screens (the owner, 2026-12-23; playtest, Unity not ported)
@@ -2138,6 +2138,8 @@ below upward. Some things are not drawn whole, a wheel of the barrow." The page 
   rewards rise one after another (0.6 s, 0.16 s apart), hang swaying over a second and fly up off the page from 2.15 s on; the check pops in; the camera draws back on
   the way to the next egg (1.5 s), nothing stopping between. The camera leans on the egg only while the egg is on the screen.
 - **The next egg** rocks softly for 1.3 s every 6.5 s; nothing pulses. A tap opens the reward tooltip (§6.31).
+- **The bar's pictures** take a tap too, on every trail page (Heart Week's chests, the eggs; the owner's word of 2026-12-27: "in the events I cannot tap the
+  chests on the bar"): the same tooltip under the bar, the bar's margins from the screen's sides, the golden egg's from the first level on.
 - **The golden egg**, 0.45 s after the last prints: the page darkens (`ui.eggtrail.dusk`, 82 %), the header and the button leave, it comes forward in 1.0 s with rays
   behind it, its wings beating slowly, and waits, rocking for 1.3 s as it arrives and then every 5.5 s: "Tap to open". Tapped, it rocks and cracks for 0.85 s, two strong beats of its wings, its crowned top flies
   off the page; the coins and the boosters stand in a bowed row over it, 1.05 s later the two avatars in Bunny Trail's frame ("Choose your avatar"), Collect at 2.7 s,

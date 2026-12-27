@@ -330,17 +330,20 @@ namespace Bloomlings.Playtest.Design
                 int now = Math.Max(1, (int)Math.Round(coins * Kit.Ease(t / 0.7f)));
                 // Growing in opaque: half clear, the button's slices would show their seams.
                 p.PushTransform(0f, 0f, Kit.Pop(t) * Math.Max(0.05f, Kit.Ease(t / 0.12f)), button.CenterX, button.CenterY);
-                Kit.PrimaryButton(p, button, coins > 0 ? NumberText.Plus(now) : s.NextLabel, s.Next, T.ButtonLarge with { Size = T.ButtonLarge.Size * 1.15f },
+                Kit.PrimaryButton(p, button, coins > 0 ? NumberText.Plus(now) : s.NextLabel, s.Next, DarkButtonType,
                     iconId: coins > 0 ? "currency.petal" : null, breathe: since > HeroAt + 2.6f);
                 p.PopTransform();
             }
         }
 
-        private static (float Hero, float Feet) DarkHero(IPainter p) => (Math.Min(p.Height * 0.36f, p.Width * 0.8f), p.Height * 0.66f);
+        /// <summary>The hero's height and where it stands (a little smaller, as the button, since the owner's word of 2026-12-27).</summary>
+        private static (float Hero, float Feet) DarkHero(IPainter p) => (Math.Min(p.Height * 0.31f, p.Width * 0.69f), p.Height * 0.645f);
 
         /// <summary>The button's box: lower on a wide screen, clear of a milestone's boosters over it.</summary>
         private static Box DarkButton(IPainter p) => Box.FromCenter(
-            p.Width / 2f, Math.Max(p.Height * 0.84f, (p.Height * 0.735f) + (p.Width * 0.175f)), p.Width * 0.62f, p.Width * 0.19f);
+            p.Width / 2f, Math.Max(p.Height * 0.84f, (p.Height * 0.735f) + (p.Width * 0.175f)), p.Width * 0.53f, p.Width * 0.162f);
+
+        private static TypeStyle DarkButtonType => T.ButtonLarge;
 
         /// <summary>
         /// The soft light behind the hero and at its feet. Always of one colour, faded by the painter: the colour is in the
@@ -360,7 +363,7 @@ namespace Bloomlings.Playtest.Design
         public static void WarmDark(IPainter p)
         {
             DarkLight(p);
-            Kit.PrimaryButton(p, DarkButton(p), NumberText.Plus(1), () => { }, T.ButtonLarge with { Size = T.ButtonLarge.Size * 1.15f }, iconId: "currency.petal");
+            Kit.PrimaryButton(p, DarkButton(p), NumberText.Plus(1), () => { }, DarkButtonType, iconId: "currency.petal");
         }
 
         private static readonly Rgba[] ConfettiColors = { C.OfferLogoGold, C.OfferLogoBlue, C.LotusFill, C.TeamSprig, C.TeamTwig, C.OfferLogoGoldTop };

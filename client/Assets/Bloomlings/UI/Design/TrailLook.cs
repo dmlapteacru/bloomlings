@@ -138,7 +138,8 @@ namespace Bloomlings.Client.UI.Design
             float barH = BarHeight * u;
             float barTop = timer.Bottom + (BarGap * u) + (ProgressBarLook.PlaqueRise * barH);
             var bar = new Box(safe.Left + (BarSide * u), barTop, safe.Right - (BarSide * u), barTop + barH);
-            float testTop = bar.Bottom + (6f * u);
+            // Clear of the bar's pictures, which take taps.
+            float testTop = bar.Bottom + (36f * u);
             var test = new Box(safe.Right - side - (safe.Width * TestWidthShare), testTop, safe.Right - side, testTop + (TestHeight * u));
             float levelW = Math.Min(LevelWidth * u, safe.Width * 0.7f), levelH = LevelHeight * u;
             float levelBottom = safe.Bottom - (LevelBottom * u);

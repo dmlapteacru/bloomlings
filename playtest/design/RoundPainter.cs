@@ -804,7 +804,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// The places (spec 005 §3.7 plates): empty, the last free one in danger, a working pod's material tile and count, a
         /// waiting pod (work left, none in reach) greyed with the hourglass; a pod flying in fades in as it lands and a
-        /// finished one puffs away; Return's targets glow; the link tubes between linked places first.
+        /// finished one puffs away; Return's targets glow; the link tubes between linked places last, from cube to cube.
         /// </summary>
         private static void Places(IPainter p, RoundLevelScreen s, LayoutCache cache)
         {
@@ -816,16 +816,6 @@ namespace Bloomlings.Playtest.Design
             for (int k = 0; k < count; k++)
             {
                 s.PlaceBoxes.Add(r.Slots[k]);
-            }
-
-            foreach (RoundTube tube in a.Tubes(r.PodRows))
-            {
-                int pa = a.PlaceOf(tube.First);
-                int pb = a.PlaceOf(tube.Second);
-                if (tube.Place == RoundTubePlace.Places && pa < count && pb < count)
-                {
-                    Kit.LinkTubeStepped(p, LinkTube.Between(r.Slots[pa], RoundLook.ColorOf(a.MaterialOf(tube.First)), r.Slots[pb], RoundLook.ColorOf(a.MaterialOf(tube.Second))));
-                }
             }
 
             ReachableMaterials(t, cache.Reachable);
@@ -912,6 +902,112 @@ namespace Bloomlings.Playtest.Design
                     p.Hit(Kit.Touch(p, plate), () => s.ReturnPod(chosen));
                 }
             }
+
+            PlaceTubes(p, s, r, count);
+        }
+
+        private static readonly List<LinkPair> LinkPairs = new List<LinkPair>();
+
+        /// <summary>The cubes of each of <see cref="LinkPairs"/>, the left pod's and the right one's.</summary>
+        private static readonly List<(Box Left, Box Right)> LinkCubes = new List<(Box, Box)>();
+
+        private static readonly float[] LinkLine = new float[2 * LinkRoutes.MostPoints];
+
+        /// <summary>The link tubes in the columns, straight between neighbours, else through the free lanes between the rows (<see cref="LinkRoutes"/>).</summary>
+        private static void TrayTubes(IPainter p, RoundLevelScreen s, LayoutCache cache)
+        {
+            ReferenceGameplayRegions r = cache.Regions;
+            RoundAnimator a = s.Animator;
+            LinkPairs.Clear();
+            LinkCubes.Clear();
+            foreach (RoundTube tube in a.Tubes(r.PodRows))
+            {
+                if (tube.Place == RoundTubePlace.Columns && cache.FrameOf[tube.First].HasValue && cache.FrameOf[tube.Second].HasValue)
+                {
+                    var pair = new LinkPair(tube.First, a.ColumnOf(tube.First), a.RowOf(tube.First), tube.Second, a.ColumnOf(tube.Second), a.RowOf(tube.Second));
+                    LinkPairs.Add(pair);
+                    LinkCubes.Add((cache.FrameOf[pair.Left]!.Value, cache.FrameOf[pair.Right]!.Value));
+                }
+            }
+
+            Box upper = LinkTube.CubeOf(r, 0, 0), under = LinkTube.CubeOf(r, 0, 1), end = LinkTube.CubeOf(r, 0, r.PodRows - 1);
+            float gap = under.Top - upper.Bottom, strip = r.Columns.Count > 1 ? LinkTube.CubeOf(r, 1, 0).Left - upper.Right : upper.Width;
+            float floor = r.Boosters.Count > 0 ? r.Boosters[0].Top : p.Height - p.Insets.Bottom;
+            s.TrayLinks.Lead(LinkPairs, r.PodRows, end.Bottom + gap <= floor, p.Now);
+            Tubes(p, a, s.TrayLinks, gap, strip, upper.Height * LinkTube.TuckShare * 2f);
+        }
+
+        /// <summary>The link tubes in the places, from cube to cube over the plates: straight between neighbours, else along the plates' foot or top.</summary>
+        private static void PlaceTubes(IPainter p, RoundLevelScreen s, ReferenceGameplayRegions r, int count)
+        {
+            RoundAnimator a = s.Animator;
+            LinkPairs.Clear();
+            LinkCubes.Clear();
+            foreach (RoundTube tube in a.Tubes(r.PodRows))
+            {
+                int pa = a.PlaceOf(tube.First), pb = a.PlaceOf(tube.Second);
+                if (tube.Place == RoundTubePlace.Places && pa < count && pb < count)
+                {
+                    var pair = new LinkPair(tube.First, pa, 0, tube.Second, pb, 0);
+                    LinkPairs.Add(pair);
+                    LinkCubes.Add((ReferenceGameplayRegions.SlotTile(r.Slots[pair.LeftColumn]), ReferenceGameplayRegions.SlotTile(r.Slots[pair.RightColumn])));
+                }
+            }
+
+            s.PlaceLinks.Lead(LinkPairs, 1, true, p.Now);
+            if (LinkPairs.Count > 0)
+            {
+                Box plate = r.Slots[0], tile = ReferenceGameplayRegions.SlotTile(plate);
+                Tubes(p, a, s.PlaceLinks, tile.Top - plate.Top, plate.Width - tile.Width, 0f);
+            }
+        }
+
+        /// <summary>The tubes of <see cref="LinkPairs"/> the way <paramref name="routes"/> leads them: the straight ones first, those in the lanes over them.</summary>
+        private static void Tubes(IPainter p, RoundAnimator a, LinkRoutes routes, float gap, float strip, float tuck)
+        {
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int i = 0; i < LinkPairs.Count; i++)
+                {
+                    LinkPair pair = LinkPairs[i];
+                    (Box left, Box right) = LinkCubes[i];
+                    (int lane, int before, float share) = routes.At(pair.Left, pair.Right, p.Now);
+                    if (share < 1f && before != int.MinValue && (before == LinkRoutes.Straight) == (pass == 0))
+                    {
+                        p.PushAlpha(1f - share);
+                        Tube(p, a, pair, before, left, right, gap, strip, tuck);
+                        p.PopAlpha();
+                    }
+
+                    if ((lane == LinkRoutes.Straight) == (pass == 0))
+                    {
+                        if (share < 1f)
+                        {
+                            p.PushAlpha(share);
+                        }
+
+                        Tube(p, a, pair, lane, left, right, gap, strip, tuck);
+                        if (share < 1f)
+                        {
+                            p.PopAlpha();
+                        }
+                    }
+                }
+            }
+        }
+
+        private static void Tube(IPainter p, RoundAnimator a, LinkPair pair, int lane, Box left, Box right, float gap, float strip, float tuck)
+        {
+            Rgba first = RoundLook.ColorOf(a.MaterialOf(pair.Left)), second = RoundLook.ColorOf(a.MaterialOf(pair.Right));
+            if (lane == LinkRoutes.Straight)
+            {
+                Kit.LinkTubeStepped(p, LinkTube.BetweenCubes(left, first, right, second));
+                return;
+            }
+
+            float thickness = LinkRoutes.Thickness(left.Width, gap);
+            (int count, int middle) = LinkRoutes.Line(pair, lane, left, right, gap, strip, tuck, thickness * 0.9f, LinkLine);
+            Kit.LinkWay(p, LinkLine, count, middle, first, second, thickness);
         }
 
         /// <summary>The side face's step of a pod or place at <paramref name="box"/>, by its distance from the screen's middle (constitution 1.2.0 VII).</summary>
@@ -1078,17 +1174,8 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
-            // The tubes first, so they pass under the pods (FR-043).
-            foreach (RoundTube tube in a.Tubes(r.PodRows))
-            {
-                if (tube.Place == RoundTubePlace.Columns && cache.FrameOf[tube.First].HasValue && cache.FrameOf[tube.Second].HasValue)
-                {
-                    Kit.LinkTubeStepped(p, LinkTube.BetweenCubes(cache.FrameOf[tube.First]!.Value, RoundLook.ColorOf(a.MaterialOf(tube.First)), cache.FrameOf[tube.Second]!.Value, RoundLook.ColorOf(a.MaterialOf(tube.Second))));
-                }
-            }
-
             // A partner deeper than the rows show (the owner's reviews of 2026-11-02): one straight tube from the shown pod to the
-            // bottom edge of the partner column's last shown row, under the pods too.
+            // bottom edge of the partner column's last shown row, under the pods and the other tubes.
             a.LinkMarks(r.PodRows, cache.Marks);
             foreach (RoundLinkMark mark in cache.Marks)
             {
@@ -1098,6 +1185,9 @@ namespace Bloomlings.Playtest.Design
                     Kit.LinkTubePicture(p, LinkTube.HiddenTube(r, mark, cache.FrameOf[mark.Pod]!.Value));
                 }
             }
+
+            // The tubes before the pods, so their ends lie under them (FR-043).
+            TrayTubes(p, s, cache);
 
             for (int st = 0; st < columns; st++)
             {

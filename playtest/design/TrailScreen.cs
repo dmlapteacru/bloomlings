@@ -232,7 +232,7 @@ namespace Bloomlings.Playtest.Design
             s.Event.DrawLevel(p, app, r, s, live);
             // A win added while a stop opens would cut its show off (no player can: a level's win opens the page afresh).
             bool opening = s.ReachedNew && app.Now < s.WonAt + s.Event.GlideDelay(s.Cut.Reached(s.Wins) - 1);
-            Kit.SecondaryButton(p, r.Test, s.Event.T(s.Game.Done ? "reset" : "test"), live && !opening ? () => Test(app, s) : (Action?)null);
+            Kit.SecondaryButton(p, r.Test, s.Event.T(s.Game.Done ? "reset" : "test"), live && !opening && !(s.Tip.Shown >= 0 && s.OnBar(s.Tip.Shown)) ? () => Test(app, s) : (Action?)null);
         }
 
         /// <summary>The prototype's test button: one more win, or the trail from its start once every level is won.</summary>
@@ -356,16 +356,17 @@ namespace Bloomlings.Playtest.Design
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", live ? app.CardClose : null);
             e.DrawLogo(p, r.Logo);
             OfferCards.Timer(p, r.Timer, s.TimerText(app.LocalNow), prefix: false);
-            Bar(p, r, s, now);
+            Bar(p, r, s, now, live);
         }
 
         /// <summary>
         /// The bar (the owner's word: "the wins to the next chest, and at the bar's end the main chest"): the game's checkpoint
         /// bar in the event's tint, the stops as its checkpoints (the last reached one first with its check, scrolling left as the next one
         /// is reached), the grand one fixed at its end, the wins toward the next stop on its plaque ("2/5"). After a win the fill grows; a
-        /// stop it reaches pops, then the window scrolls.
+        /// stop it reaches pops, then the window scrolls. A tap on a stop's picture opens its tooltip, as on the map (the owner's word of
+        /// 2026-12-27: "in the events I cannot tap the chests on the bar").
         /// </summary>
-        private static void Bar(IPainter p, TrailRegions r, TrailSession s, float now)
+        private static void Bar(IPainter p, TrailRegions r, TrailSession s, float now, bool live)
         {
             float since = s.SinceReached(now);
             (int done, int need) = s.Cut.Toward(s.Fill(now) >= 1f ? s.Wins : s.WinsBefore);
@@ -379,7 +380,22 @@ namespace Bloomlings.Playtest.Design
                 SinceReached = since,
             };
             state.Offset = s.Track.Offset(state.Reached, since >= 0f ? since : 1000f);
+            Array.Clear(s.BarBoxes, 0, s.BarBoxes.Length);
             ProgressBars.Draw(p, r.Bar, state, s.Event.BarKey, s.StopIcon);
+            if (!live)
+            {
+                return;
+            }
+
+            var room = new Box(r.Screen.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Screen.Right, Kit.Touch(p, r.Test).Top);
+            for (int k = 0; k < s.BarBoxes.Length; k++)
+            {
+                if (s.BarBoxes[k] is Box box)
+                {
+                    // As far as a finger needs, but never over the test button or what stands over the bar.
+                    p.Hit(RewardTipLook.Inside(Kit.Touch(p, box), room), s.TapStops[s.Plan.Stops + k]);
+                }
+            }
         }
 
         /// <summary>
@@ -437,12 +453,19 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            // The stop as the camera shows it: a tooltip opened while it is near hangs on the nearer stop and draws back with it.
-            TrailCamera camera = s.Event.Camera(r, s, now);
+            // As far from the screen's sides as the bar is.
+            Box map = TrailLook.MapArea(r), room = new Box(r.Bar.Left, map.Top, r.Bar.Right, map.Bottom), under = new Box(r.Bar.Left, r.Safe.Top, r.Bar.Right, r.Safe.Bottom);
             RewardTips.Draw(p, s.Tip, now,
-                k => RewardTipLook.Rewards(camera.Seen(TrailLook.StopBox(r, s.View, k)), TrailLook.MapArea(r), p.U(1f), s.Event.Told(p, s, k).Count),
-                (k, t) => RewardTips.RewardsOn(p, s.Event.Told(p, s, k), t));
+                k => RewardTipLook.Rewards(TipAnchor(r, s, k, now), s.OnBar(k) ? under : room, p.U(1f), s.Event.Told(p, s, s.StopOf(k)).Count),
+                (k, t) => RewardTips.RewardsOn(p, s.Event.Told(p, s, s.StopOf(k)), t));
         }
+
+        /// <summary>
+        /// What the tooltip <paramref name="tip"/> hangs on: the stop's picture on the bar, or the stop on the map as the camera shows it (one opened while
+        /// it is near hangs on the nearer stop and draws back with it).
+        /// </summary>
+        public static Box TipAnchor(TrailRegions r, TrailSession s, int tip, float now) =>
+            s.OnBar(tip) ? s.BarBoxes[s.StopOf(tip)] ?? r.Bar : s.Event.Camera(r, s, now).Seen(TrailLook.StopBox(r, s.View, s.StopOf(tip)));
 
         /// <summary>The default tooltips' pictures, drawn to be made ahead (<see cref="TrailEvent.WarmPictures"/>).</summary>
         public static void WarmTips(IPainter p, TrailSession s)

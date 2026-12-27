@@ -186,6 +186,11 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The tray's pods sliding between rows (presentation only).</summary>
         public TrayMotion TrayMotion { get; } = new TrayMotion();
 
+        /// <summary>The ways of the link tubes in the columns and in the places (<see cref="LinkRoutes"/>).</summary>
+        public LinkRoutes TrayLinks { get; } = new LinkRoutes();
+
+        public LinkRoutes PlaceLinks { get; } = new LinkRoutes();
+
         /// <summary>This frame's clearing-style items, in cell units of the grid inside the frame.</summary>
         public FxList Fx { get; } = new FxList();
 
@@ -752,6 +757,8 @@ namespace Bloomlings.Playtest.Design
             Play.Restart();
             _ladder.Reset();
             TrayMotion.Clear();
+            TrayLinks.Reset();
+            PlaceLinks.Reset();
             Targeting = null;
             JamHidden = false;
             RescueUsed = false;

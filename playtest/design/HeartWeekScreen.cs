@@ -186,16 +186,18 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public override void DrawTip(IPainter p, TrailRegions r, TrailSession s, float now)
         {
-            int chest = s.Tip.Shown;
-            if (chest < 0)
+            int tip = s.Tip.Shown;
+            if (tip < 0)
             {
                 return;
             }
 
+            int chest = s.StopOf(tip);
+
             p.Mark("ui.heartweek.tip");
             p.Hit(r.Screen, s.CloseTip);
             (HeartWeekPrize Prize, string Amount)[] prizes = Prizes(chest);
-            HeartWeekTipRegions t = HeartWeekLook.Tip(r, TrailLook.StopBox(r, s.View, chest), prizes.Length);
+            HeartWeekTipRegions t = HeartWeekLook.Tip(r, TrailScreen.TipAnchor(r, s, tip, now), prizes.Length);
             Box b = t.Bubble;
             float tailY = t.Below ? b.Top : b.Bottom;
             p.PushTransform(0f, 0f, HeartWeekLook.TipPop(now - s.Tip.At), t.TailX, tailY + (t.Below ? -t.Tail / 2f : t.Tail / 2f));

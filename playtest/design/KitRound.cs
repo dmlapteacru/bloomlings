@@ -360,6 +360,58 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
+        /// A link tube led round the pods between its two (<c>pod.link.tube</c>, <see cref="LinkRoutes.Line"/>): the same round, glossy hose as the straight
+        /// one, each half in its pod's colour, the cream coupling ring where they meet, a soft shadow under it.
+        /// </summary>
+        public static void LinkWay(IPainter p, float[] line, int count, int middle, Rgba left, Rgba right, float thickness)
+        {
+            p.Mark(LinkTube.Slot);
+            if (count < 2)
+            {
+                return;
+            }
+
+            float edge = Math.Max(1f, thickness * 0.085f), inner = thickness - (2f * edge);
+            Stroke(p, line, 0, count, thickness + edge, C.GardenShadow.WithAlpha(0.32f), 0f, thickness * 0.13f);
+            int rest = count - middle;
+            for (int layer = 0; layer < 4; layer++)
+            {
+                (float width, float light, float dx, float dy) = layer switch
+                {
+                    0 => (thickness, -0.55f, 0f, 0f),
+                    1 => (inner, -0.14f, 0f, 0f),
+                    2 => (inner * 0.62f, 0.12f, -0.05f, -0.10f),
+                    _ => (inner * 0.13f, 0.62f, -0.09f, -0.21f),
+                };
+                Stroke(p, line, 0, middle + 1, width, Tone(left, light), dx * thickness, dy * thickness);
+                Stroke(p, line, middle, rest, width, Tone(right, light), dx * thickness, dy * thickness);
+            }
+
+            // The ring, as on the straight tube: cream, a little wider than the hose, across it, lit from the top.
+            int before = Math.Max(0, middle - 1), after = Math.Min(count - 1, middle + 1);
+            bool upright = Math.Abs(line[(2 * after) + 1] - line[(2 * before) + 1]) > Math.Abs(line[2 * after] - line[2 * before]);
+            float narrow = thickness * 0.5f, wide = thickness * 1.24f;
+            Box ring = Box.FromCenter(line[2 * middle], line[(2 * middle) + 1], upright ? wide : narrow, upright ? narrow : wide);
+            p.FillRound(ring, narrow * 0.36f, C.CreamFace.Darken(0.55f));
+            p.FillRoundGradient(ring.Inset(edge), narrow * 0.26f, C.CreamFace.Lighten(0.3f), C.CreamFace.Darken(0.2f));
+        }
+
+        private static Rgba Tone(Rgba color, float light) => light < 0f ? color.Darken(-light) : color.Lighten(light);
+
+        private static readonly float[] s_stroke = new float[2 * LinkRoutes.MostPoints];
+
+        private static void Stroke(IPainter p, float[] line, int first, int count, float width, Rgba color, float dx, float dy)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                s_stroke[2 * i] = line[2 * (first + i)] + dx;
+                s_stroke[(2 * i) + 1] = line[(2 * (first + i)) + 1] + dy;
+            }
+
+            p.StrokePolygon(s_stroke, 0, count, width, color, closed: false);
+        }
+
+        /// <summary>
         /// The glow round a pod that has just revealed (<c>pod.reveal.glow</c>, spec 006 FR-045): soft rings of the garden's
         /// glow round <paramref name="frame"/> at <paramref name="strength"/> (<see cref="RoundLook.RevealGlow"/>).
         /// </summary>

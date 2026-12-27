@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Economy;
+using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Core.Definitions;
 
@@ -50,12 +51,21 @@ namespace Bloomlings.Playtest.Design
                 ?? new TrailGame(evt.Plan, levels, string.Empty);
             Track = new CheckpointTrack(evt.Plan.Stops, CheckpointTrack.DefaultWindow, keepReached: true);
             CloseTip = () => Tip.Close(Clock);
-            StopIcon = (p, k, box) => Event.DrawStopIcon(p, k, box, k == Track.Final);
-            TapStops = new Action[evt.Plan.Stops];
+            BarBoxes = new Box?[evt.Plan.Stops];
+            StopIcon = (p, k, box) =>
+            {
+                BarBoxes[k] = box;
+                Event.DrawStopIcon(p, k, box, k == Track.Final);
+            };
+            TapStops = new Action[2 * evt.Plan.Stops];
             for (int k = 0; k < TapStops.Length; k++)
             {
                 int stop = k;
-                TapStops[k] = () => Tip.Tap(stop, Clock);
+                TapStops[k] = () =>
+                {
+                    Tip.Tap(stop, Clock);
+                    _app?.Sound.Play(SoundCue.Click);
+                };
             }
         }
 
@@ -124,7 +134,7 @@ namespace Bloomlings.Playtest.Design
 
         public float GlideFrom { get; set; } = float.NaN;
 
-        /// <summary>The stop whose tooltip is open, and the one just let go.</summary>
+        /// <summary>The stop whose tooltip is open, and the one just let go: on the map by its number, on the bar by <see cref="TrailPlan.Stops"/> more.</summary>
         public RewardTip Tip { get; } = new RewardTip();
 
         /// <summary>When the page last opened (its idle motion's clock).</summary>
@@ -151,7 +161,17 @@ namespace Bloomlings.Playtest.Design
         // The page's taps and pictures of the bar, made once: a frame makes no delegate for them.
         internal Action CloseTip { get; }
 
+        /// <summary>A tap on each stop's thing on the map, then, from <see cref="TrailPlan.Stops"/> on, on its picture on the bar (<see cref="StopOf"/>, <see cref="OnBar"/>).</summary>
         internal Action[] TapStops { get; }
+
+        /// <summary>Where the bar drew each stop's picture this frame; null for those it does not show.</summary>
+        internal Box?[] BarBoxes { get; }
+
+        /// <summary>The stop whose tooltip is <paramref name="tip"/> (an index of <see cref="Tip"/>).</summary>
+        public int StopOf(int tip) => tip % Plan.Stops;
+
+        /// <summary>Whether the tooltip <paramref name="tip"/> hangs on the stop's picture on the bar, not on the map.</summary>
+        public bool OnBar(int tip) => tip >= Plan.Stops;
 
         internal ProgressBars.CheckpointArt StopIcon { get; }
 
