@@ -12329,10 +12329,10 @@
  ],
  "tune": {
   "Normal|links+cells|regular": {
-   "t": 0.37,
+   "t": 0.03,
    "cols": 5,
-   "offset": 0.27,
-   "quick": 0.65,
+   "offset": 0.72,
+   "quick": 0.525,
    "at": "2026-12-27"
   }
  },
