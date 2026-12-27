@@ -8156,8 +8156,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": "L0395",
-   "redrawn": "2026-12-25"
+   "redrawn": "2026-12-25",
+   "usedBy": "L0395"
   },
   {
    "id": "P0897",
@@ -9083,8 +9083,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": "L0400",
-   "redrawn": "2026-12-25"
+   "redrawn": "2026-12-25",
+   "usedBy": "L0400"
   },
   {
    "id": "P0947",
