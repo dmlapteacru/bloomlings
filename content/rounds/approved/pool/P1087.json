@@ -1,7 +1,7 @@
 {
  "code": "P1087",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0366",
  "version": 1,
  "title": "Пион с крупными лепестками",
  "theme": "100 простых читаемых картинок — 2026-11-02",

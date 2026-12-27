@@ -3445,6 +3445,464 @@
    "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
    "seed": 1,
    "attempt": 19
+  },
+  {
+   "id": "P1154-Nlinks+shutters-g1227-13",
+   "picture": "P1154",
+   "requested": "Normal",
+   "cls": "Normal",
+   "intro": false,
+   "recipe": "links+shutters",
+   "level": {
+    "id": 1,
+    "title": "Две дольки розового грейпфрута",
+    "subject": "P1154",
+    "w": 42,
+    "h": 31,
+    "rowsBottomFirst": [
+     "#####################.####################",
+     "#........................................#",
+     "#.........EEEEEEEEEEEEEEEEEEEEEEEEEEEE...#",
+     "#........EYCCCCCCCCCCCCCCCCCCCCCCCCYOOE..#",
+     "#.....EEEEYCRPPKPPPRCRCCRCPPKPPPPRCYOOOE.#",
+     "#....EYCCEYCCRPKKPRCPRCCPRCPKKPPRCCYOOOE.#",
+     "#...EYYCCEYYCRPPPRCRPRCCPPRCPPPPRCYYOOOE.#",
+     "#...EYCCCCEYCCRPRCRPPRCCPPPRCPRRCCYOOOOE.#",
+     "#..EYCCRRCEYYCRRCRPKKRCCPKPPRCRRCYYOOOE..#",
+     "#..EYCRRPRCEYCCCRPPKKRCCPKKPPRCCCYOOOOE..#",
+     "#.EYYCRPKPRCEYCCRRPPPRCCPPPPRRCCYOOOOE...#",
+     "#.EYCCRPKKPREYYCCCRRRRCCRRRRCCCYYOOOE....#",
+     "#.EYCCRPPPPPREEYYCCCRRCCRRCCCYYOOOOOE....#",
+     "#.EYCCCCCCCCCCCEYYYCCCCCCCCYYYOOOOEE.....#",
+     "#.EYCCRPPPPPPPRCEEYYYYYYYYYYYOOOOE.......#",
+     "#.EYCCRPPKPPPRCRCCEEYYYYYYYYYOOEE........#",
+     "#.EYYCRPKKKPRCRRCCCCEEEEEEEEEEE..........#",
+     "#..EYCRRPKPRCRPRCRCCCOE..................#",
+     "#..EYCCRRPRCRPPRCPRCCCOE.................#",
+     "#...EYCCRRCRPPPRCPPRCCCOE................#",
+     "#...EYYCRCRPKKPRCPKPRCCCOE...............#",
+     "#....EYCCRRPKKPRCPKPPRCCCOE..............#",
+     "#.....EYCCCRRPPRCPPPRRCCCYOE.............#",
+     "#......EYYCCRRRRCRRRRCCYYOOOE............#",
+     "#.......EYYCCCCCCCCCCCYYOOOE.............#",
+     "#........EYYYYCCCCCCYYOOOOE..............#",
+     "#.........EEYYYYYYYYYYOOEE...............#",
+     "#...........EEYYYYYYYYEE.................#",
+     "#.............EEEEEEEE...................#",
+     "#........................................#",
+     "##########################################"
+    ],
+    "entries": [
+     21
+    ],
+    "capacity": 5,
+    "pods": [
+     {
+      "color": "E",
+      "count": 30,
+      "group": "A"
+     },
+     {
+      "color": "E",
+      "count": 30,
+      "group": "A"
+     },
+     {
+      "color": "E",
+      "count": 30
+     },
+     {
+      "color": "E",
+      "count": 29
+     },
+     {
+      "color": "Y",
+      "count": 37
+     },
+     {
+      "color": "Y",
+      "count": 36
+     },
+     {
+      "color": "Y",
+      "count": 36
+     },
+     {
+      "color": "O",
+      "count": 21
+     },
+     {
+      "color": "O",
+      "count": 21
+     },
+     {
+      "color": "O",
+      "count": 20,
+      "group": "B"
+     },
+     {
+      "color": "C",
+      "count": 34
+     },
+     {
+      "color": "C",
+      "count": 34
+     },
+     {
+      "color": "C",
+      "count": 34,
+      "group": "B"
+     },
+     {
+      "color": "C",
+      "count": 33
+     },
+     {
+      "color": "C",
+      "count": 33
+     },
+     {
+      "color": "C",
+      "count": 33
+     },
+     {
+      "color": "R",
+      "count": 36
+     },
+     {
+      "color": "R",
+      "count": 36,
+      "group": "C"
+     },
+     {
+      "color": "R",
+      "count": 36
+     },
+     {
+      "color": "P",
+      "count": 34
+     },
+     {
+      "color": "P",
+      "count": 34
+     },
+     {
+      "color": "P",
+      "count": 33
+     },
+     {
+      "color": "K",
+      "count": 14
+     },
+     {
+      "color": "K",
+      "count": 13,
+      "group": "C"
+     }
+    ],
+    "tray": [
+     [
+      19,
+      8,
+      9,
+      7,
+      5,
+      15
+     ],
+     [
+      2,
+      11,
+      12,
+      3,
+      14,
+      18
+     ],
+     [
+      1,
+      16,
+      22,
+      4,
+      17,
+      21
+     ],
+     [
+      0,
+      13,
+      6,
+      10,
+      23,
+      20
+     ]
+    ],
+    "recipe": "links+shutters",
+    "shutters": [
+     {
+      "cells": [
+       228,
+       229,
+       230,
+       231,
+       232,
+       270,
+       271,
+       272,
+       273,
+       274,
+       312,
+       313,
+       314,
+       315,
+       316,
+       354,
+       355,
+       356,
+       357,
+       358,
+       396,
+       397,
+       398,
+       399,
+       400
+      ],
+      "material": "Y",
+      "count": 25
+     }
+    ]
+   },
+   "N": 727,
+   "W": 727,
+   "colours": 7,
+   "P": 24,
+   "columns": 4,
+   "linked": 6,
+   "hidden": 0,
+   "random": {
+    "runs": 100,
+    "wins": 61,
+    "share": 0.61,
+    "wilson95": [
+     0.512,
+     0.7
+    ],
+    "cls": "Normal",
+    "borderline": false,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 19
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 2
+     },
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 15
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 18
+     },
+     {
+      "type": "tap",
+      "pod": 0
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 22
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 17
+     },
+     {
+      "type": "tap",
+      "pod": 21
+     },
+     {
+      "type": "tap",
+      "pod": 20
+     }
+    ],
+    "forks": 0,
+    "singleSafe": 0,
+    "unknown": 0,
+    "fast": {
+     "status": "won",
+     "seconds": 93.2
+    }
+   },
+   "fairness": {
+    "fair": true,
+    "checked": 0
+   },
+   "strategies": {
+    "left-to-right|left": true,
+    "left-to-right|right": true,
+    "right-to-left|left": false,
+    "right-to-left|right": false,
+    "top-down|left": false,
+    "top-down|right": false,
+    "bottom-up|left": false,
+    "bottom-up|right": false,
+    "diagonal|left": true,
+    "diagonal|right": true,
+    "small-first|left": true,
+    "small-first|right": true,
+    "most-now|left": true,
+    "most-now|right": true,
+    "fast-release|left": true,
+    "fast-release|right": true
+   },
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 3.11,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 3.42,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 2.7,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 2.98,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 2.51,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 3
+     }
+    ],
+    "launchesAfter80": 3,
+    "lastLaunchAtW": 95,
+    "seconds": 313.9
+   },
+   "dosePos": 0.8,
+   "gen": "2026-12-27",
+   "checks": {
+    "forced": 0.2,
+    "opening": null,
+    "hold": true,
+    "greedyLoses": false,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 0.94,
+     "tight": 0.92
+    },
+    "calm": {
+     "runs": 200,
+     "wins": 183,
+     "share": 0.915,
+     "wilson95": [
+      0.868,
+      0.946
+     ],
+     "borderline": false,
+     "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+     "seedBase": 3
+    },
+    "traps": {
+     "links": 3,
+     "traps": 2,
+     "top": 0
+    },
+    "shutters": {
+     "shutters": [
+      {
+       "shutter": 0,
+       "material": "Y",
+       "count": 25,
+       "cells": 25,
+       "atW": 0.276,
+       "command": 7,
+       "front": 7
+      }
+     ],
+     "lastOpenAtW": 0.276,
+     "ok": true,
+     "problems": [],
+     "notes": []
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)"
   }
  ],
  "rejected": [],
@@ -3479,7 +3937,5 @@
    "at": "2026-12-27"
   }
  },
- "placed": [
-  "P1154-Nlinks+shutters-g1227-13"
- ]
+ "placed": []
 }

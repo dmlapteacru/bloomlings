@@ -469,8 +469,7 @@
    "colours": 5,
    "status": "approved",
    "batch": "batch-0011",
-   "note": null,
-   "usedBy": "L0379"
+   "note": null
   },
   {
    "id": "P0027",
@@ -919,8 +918,7 @@
    "colours": 6,
    "status": "approved",
    "batch": "batch-0011",
-   "note": null,
-   "usedBy": "L0369"
+   "note": null
   },
   {
    "id": "P0052",
@@ -6896,8 +6894,7 @@
    "note": null,
    "rights": "owner",
    "rightsNote": "владелец 01.11.2026: взять в волну 51–100",
-   "rightsAt": "2026-11-01",
-   "usedBy": "L0398"
+   "rightsAt": "2026-11-01"
   },
   {
    "id": "P0467",
@@ -7079,8 +7076,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": "L0394",
-   "redrawn": "2026-12-25"
+   "redrawn": "2026-12-25",
+   "usedBy": "L0394"
   },
   {
    "id": "P0839",
@@ -7117,8 +7114,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": "L0384",
-   "redrawn": "2026-12-25"
+   "redrawn": "2026-12-25",
+   "usedBy": "L0384"
   },
   {
    "id": "P0841",
@@ -7287,7 +7284,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0379",
    "redrawn": "2026-12-25"
   },
   {
@@ -7325,8 +7322,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": "L0373",
-   "redrawn": "2026-12-25"
+   "redrawn": "2026-12-25",
+   "usedBy": "L0373"
   },
   {
    "id": "P0852",
@@ -7547,7 +7544,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0365",
    "redrawn": "2026-12-25"
   },
   {
@@ -7694,8 +7691,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null,
-   "redrawn": "2026-12-25"
+   "redrawn": "2026-12-25",
+   "usedBy": "L0367"
   },
   {
    "id": "P0872",
@@ -8198,7 +8195,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0362",
    "redrawn": "2026-12-25"
   },
   {
@@ -8236,8 +8233,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": "L0381",
-   "redrawn": "2026-12-25"
+   "redrawn": "2026-12-25",
+   "usedBy": "L0381"
   },
   {
    "id": "P0901",
@@ -8459,7 +8456,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0352",
    "redrawn": "2026-12-25"
   },
   {
@@ -9293,7 +9290,6 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": "L0365",
    "redrawn": "2026-12-25"
   },
   {
@@ -9443,7 +9439,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0359",
    "redrawn": "2026-12-25"
   },
   {
@@ -9837,7 +9833,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0378",
    "redrawn": "2026-12-25"
   },
   {
@@ -9856,7 +9852,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0375",
    "redrawn": "2026-12-25"
   },
   {
@@ -10914,7 +10910,7 @@
    "status": "approved",
    "batch": "packs-1083-1182",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0366"
   },
   {
    "id": "P1088",
@@ -11298,8 +11294,7 @@
    "colours": 6,
    "status": "approved",
    "batch": "packs-1083-1182",
-   "note": null,
-   "usedBy": "L0359"
+   "note": null
   },
   {
    "id": "P1109",
@@ -12061,7 +12056,7 @@
    "status": "approved",
    "batch": "packs-1083-1182",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0369",
    "redrawn": "2026-12-25"
   },
   {
@@ -12155,7 +12150,6 @@
    "status": "approved",
    "batch": "packs-1083-1182",
    "note": null,
-   "usedBy": "L0367",
    "redrawn": "2026-12-25"
   },
   {
@@ -12343,7 +12337,7 @@
    "status": "approved",
    "batch": "packs-1083-1182",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0398",
    "redrawn": "2026-12-25"
   },
   {
@@ -13111,8 +13105,7 @@
    "colours": 9,
    "status": "approved",
    "batch": "heroes-2026-12-25",
-   "note": null,
-   "usedBy": "L0366"
+   "note": null
   },
   {
    "id": "P1207",

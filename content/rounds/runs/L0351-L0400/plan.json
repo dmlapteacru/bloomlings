@@ -2166,13 +2166,18 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0327",
-   "title": "Журавлик из ночного неба",
-   "N": 763,
-   "band": "700–900",
-   "pack": "packs-0268-0467 · Уютная мистика",
-   "hidden": 2,
-   "P": 24
+   "picture": "P0912",
+   "title": "Баранчик из мотков пряжи",
+   "N": 1173,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 8,
+   "P": 30,
+   "swappedFrom": "P0327",
+   "swaps": 1,
+   "tried": [
+    "P0327"
+   ]
   },
   {
    "level": 353,
@@ -2277,13 +2282,18 @@
    "intro": null,
    "recipe": "cells",
    "slot": "breather",
-   "picture": "P1108",
-   "title": "Синий краб с большими клешнями",
-   "N": 453,
-   "band": "400–700",
-   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 2,
-   "P": 18
+   "picture": "P0965",
+   "title": "Каска-цветочная клумба",
+   "N": 1163,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 6,
+   "P": 30,
+   "swappedFrom": "P1108",
+   "swaps": 1,
+   "tried": [
+    "P1108"
+   ]
   },
   {
    "level": 360,
@@ -2319,18 +2329,19 @@
    "intro": null,
    "recipe": "links+bud",
    "slot": "regular",
-   "picture": "P0085",
-   "title": "Микроскоп",
-   "N": 751,
-   "band": "700–900",
-   "pack": "batch-0061",
-   "hidden": 0,
-   "P": 24,
-   "swappedFrom": "P0055",
-   "swaps": 2,
+   "picture": "P0898",
+   "title": "Сыроварня в тыквенном семечке",
+   "N": 1275,
+   "band": "1200–1500",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 8,
+   "P": 31,
+   "swappedFrom": "P0085",
+   "swaps": 3,
    "tried": [
     "P0096",
-    "P0055"
+    "P0055",
+    "P0085"
    ]
   },
   {
@@ -2368,13 +2379,18 @@
    "intro": null,
    "recipe": "links+repair+cells",
    "slot": "Hard",
-   "picture": "P0957",
-   "title": "Пуговица превращается в садовую карусель",
-   "N": 1212,
+   "picture": "P0863",
+   "title": "Броненосец в надувном жилете",
+   "N": 1221,
    "band": "1200–1500",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 8,
-   "P": 30
+   "hidden": 7,
+   "P": 31,
+   "swappedFrom": "P0957",
+   "swaps": 1,
+   "tried": [
+    "P0957"
+   ]
   },
   {
    "level": 366,
@@ -2382,13 +2398,18 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "after-hard",
-   "picture": "P1206",
-   "title": "Золотая рыбка в короне",
-   "N": 1187,
-   "band": "800–1200",
-   "pack": "heroes-2026-12-25",
-   "hidden": 6,
-   "P": 30
+   "picture": "P1087",
+   "title": "Пион с крупными лепестками",
+   "N": 686,
+   "band": "400–700",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 2,
+   "P": 18,
+   "swappedFrom": "P1206",
+   "swaps": 1,
+   "tried": [
+    "P1206"
+   ]
   },
   {
    "level": 367,
@@ -2396,14 +2417,19 @@
    "intro": null,
    "recipe": "links+shutters",
    "slot": "regular",
-   "picture": "P1154",
-   "title": "Две дольки розового грейпфрута",
-   "N": 727,
-   "band": "700–900",
-   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 6,
-   "P": 24,
-   "wantLoss": true
+   "picture": "P0871",
+   "title": "Ворота в оранжевый закат",
+   "N": 1262,
+   "band": "1200–1500",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 33,
+   "wantLoss": true,
+   "swappedFrom": "P1154",
+   "swaps": 1,
+   "tried": [
+    "P1154"
+   ]
   },
   {
    "level": 368,
@@ -2425,13 +2451,18 @@
    "intro": null,
    "recipe": "hidden",
    "slot": "breather",
-   "picture": "P0051",
-   "title": "Баночка мёда",
-   "N": 357,
+   "picture": "P1149",
+   "title": "Сложенный веер с кисточкой",
+   "N": 637,
    "band": "400–700",
-   "pack": "batch-0011",
-   "hidden": 1,
-   "P": 13
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 22,
+   "swappedFrom": "P0051",
+   "swaps": 1,
+   "tried": [
+    "P0051"
+   ]
   },
   {
    "level": 370,
@@ -2511,13 +2542,18 @@
    "intro": null,
    "recipe": "links+latch+hidden",
    "slot": "Hard",
-   "picture": "P0007",
-   "title": "Фотоаппарат",
-   "N": 554,
-   "band": "400–700",
-   "pack": "owner-0004-0008",
-   "hidden": 3,
-   "P": 18
+   "picture": "P0987",
+   "title": "Веер из листа монстеры",
+   "N": 1032,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 30,
+   "swappedFrom": "P0007",
+   "swaps": 1,
+   "tried": [
+    "P0007"
+   ]
   },
   {
    "level": 376,
@@ -2561,14 +2597,19 @@
    "intro": null,
    "recipe": "links+well",
    "slot": "regular",
-   "picture": "P0062",
-   "title": "Букет тюльпанов в вазе",
-   "N": 772,
-   "band": "700–900",
-   "pack": "batch-0061",
-   "hidden": 0,
-   "P": 24,
-   "wantLoss": true
+   "picture": "P0986",
+   "title": "Карусель из ложек-мороженого",
+   "N": 1203,
+   "band": "1200–1500",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 6,
+   "P": 30,
+   "wantLoss": true,
+   "swappedFrom": "P0062",
+   "swaps": 1,
+   "tried": [
+    "P0062"
+   ]
   },
   {
    "level": 379,
@@ -2576,13 +2617,18 @@
    "intro": null,
    "recipe": "cells",
    "slot": "breather",
-   "picture": "P0026",
-   "title": "Кружка какао",
-   "N": 334,
-   "band": "400–700",
-   "pack": "batch-0011",
-   "hidden": 1,
-   "P": 12
+   "picture": "P0849",
+   "title": "Кукурузный небоскрёб",
+   "N": 1114,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 7,
+   "P": 30,
+   "swappedFrom": "P0026",
+   "swaps": 1,
+   "tried": [
+    "P0026"
+   ]
   },
   {
    "level": 380,
@@ -2857,13 +2903,18 @@
    "intro": null,
    "recipe": "hidden",
    "slot": "breather",
-   "picture": "P0465",
-   "title": "Рыцарь — гвоздь",
-   "N": 373,
-   "band": "400–700",
-   "pack": "packs-0268-0467 · Новые герои игр",
-   "hidden": 0,
-   "P": 10
+   "picture": "P1164",
+   "title": "Фиолетовая слива с золотым срезом",
+   "N": 847,
+   "band": "700–900",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 7,
+   "P": 27,
+   "swappedFrom": "P0465",
+   "swaps": 1,
+   "tried": [
+    "P0465"
+   ]
   },
   {
    "level": 399,

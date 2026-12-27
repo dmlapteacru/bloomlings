@@ -1,0 +1,41 @@
+{
+ "picture": "P0863",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+repair+cells||tune|2026-12-27",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.02,
+    "attempts": 19,
+    "quick": 26,
+    "evaluated": 14,
+    "seconds": 148
+   },
+   "tried": 19,
+   "found": 1,
+   "reasons": {
+    "evaluate: ниже 5 %": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 3,
+    "evaluate: жадная стратегия выигрывает (§5)": 6,
+    "быстрая оценка вне зоны после поправок": 5,
+    "evaluate: спокойная игра: Super Hard выигрывается в 34 % (не больше 25 %, §5)": 1,
+    "evaluate: дозы не подходят фактическому классу: связанных 10 вне 4–6 для Normal": 1,
+    "evaluate: дозы не подходят фактическому классу: связанных 10 вне 12–14 для Super Hard": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+repair+cells|Hard": {
+   "t": 0.02,
+   "cols": 5,
+   "offset": -3.2,
+   "quick": 0.325,
+   "at": "2026-12-27"
+  }
+ },
+ "placed": [
+  "P0863-Hlinks+repair+cells-g1227-a-18"
+ ]
+}
