@@ -113,6 +113,9 @@ Before anything, read:
      - the sample pilot in `content/rounds/runs/L####-L####/sample/`.
    - Exit code 1 means a position stayed open or a mandatory rule failed. For an open position, re-plan and order
      pictures (back to step 1). For a failed rule, read `audit.md`, fix the cause in the tools or rules, rerun.
+   - Look at `python3 tools/rounds/boards.py <out.png> <from>-<to>`: every level with a well, a bud or shutters. The builder does not
+     know where a face is; where one covers the hero's eyes or mouth, build that picture again with `levels.mjs build … --fresh --seed 2
+     --face x0,y0,x1,y1` (the face's cells of the picture, y from the top) and place the new candidate (`unplace`, `place --pick`).
    - Commit `content/rounds/` (levels, bank, needs, runs) periodically; the bank changes during builds.
 5. **Hand-built positions** (17 §13 «Кто строит уровни»). Every Super Hard, every bridge level, and a Hard that step 4
    left open. Work them one at a time, in the scratchpad first:

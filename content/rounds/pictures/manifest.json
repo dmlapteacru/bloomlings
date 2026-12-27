@@ -8914,8 +8914,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": "L0358",
-   "redrawn": "2026-12-25"
+   "redrawn": "2026-12-25",
+   "usedBy": "L0358"
   },
   {
    "id": "P0938",

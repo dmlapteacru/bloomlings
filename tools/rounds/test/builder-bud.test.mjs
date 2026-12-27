@@ -51,6 +51,9 @@ test('placeBuds: a full rectangle of colour cells off the start front, nothing c
  assert.deepEqual(R.validate(levelOf(LV.withObjects(b,{buds:LV.budsOf(two)}))),[]);
  const first=LV.placeBuds(b,{n:1,cls:'Normal',r:rnd(7)})[0],moved=LV.placeBuds(b,{n:1,cls:'Normal',r:rnd(7),avoid:first.cells});assert.ok(!moved||!moved[0].cells.some(i=>first.cells.includes(i)));
  assert.deepEqual(LV.placeBuds(b,{n:1,cls:'Normal',r:rnd(7)}),LV.placeBuds(b,{n:1,cls:'Normal',r:rnd(7)}),'deterministic by r');
+ // the hero's face (levels.mjs build --face): the picture's cells in it, both corners in, y from the top; the job's bud stays off them
+ assert.deepEqual(LV.faceCells('3,4,4,5'),[[3,4],[4,4],[3,5],[4,5]]);assert.deepEqual(LV.faceCells(null),[]);assert.equal(LV.faceCells('0,0,1,0;5,5,5,5').length,3);assert.throws(()=>LV.faceCells('4,4,3,5'),/--face/);
+ const at=LV.faceCells(`${first.rect[0]-2},${b.h-first.rect[1]-first.rect[3]-2},${first.rect[0]+first.rect[2]-3},${b.h-first.rect[1]-3}`).map(([x,y])=>(b.h-1-(y+2))*b.w+x+2);assert.deepEqual(at.sort((u,v)=>u-v),first.cells,'the picture cells of a rect are its board cells');
  // a counter out of its class's range, or above the lowest in the additional role, is a dose error
  const lv=levelOf(LV.withObjects(b,{buds:[{...LV.budsOf([first])[0],count:first.count+1}]}));assert.match(LV.dosesOk({...lv,recipe:'bud'},'Normal'),/счётчик/);
  const lv2=levelOf(LV.withObjects(b,{buds:[{...LV.budsOf([first])[0],count:LV.budCounts('Normal',n)[1]}]}));assert.equal(LV.dosesOk({...lv2,recipe:'bud'},'Normal'),null);assert.match(LV.budCountErrors(lv2,'Normal','add')[0],/наименьший/);

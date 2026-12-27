@@ -32,7 +32,8 @@ script: your part is to run it in order, read the reports, and talk to the owner
      the first play, say so in the APK message). Never paraphrase or invent the words.
 2. **Export** (about 4 minutes for 20 levels; more for 50, run it in the background):
    `node tools/rounds/export.mjs <from> <to> --out content/game/rounds/export/L####-L#### --owner-results
-   product/playtests/<pilot>/results.json` (repeat `--owner-results` for every results file of the wave).
+   product/playtests/<pilot>/results.json` (repeat `--owner-results` for every results file of the wave). `--jobs 4` replays the
+   levels on four workers (50 levels in 8 minutes instead of 22 on four cores; the files are the same).
    - It refuses, naming the reason, when a position is open, the audit has a НЕТ without an exception, a picture is
      not approved or is a franchise reference, the confirmation is missing, or a bridge level has no `bridgeShown`
      (run `node tools/rounds/rounds.mjs bridges <from> <to>`; a site hidden at the start is exported as `"shown": false`). Fix the cause in the wave, never in

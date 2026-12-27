@@ -78,6 +78,10 @@ test('exports L1–L2 in the v1 formats with fixtures',()=>{const dir=sandbox();
   assert.equal(fx.random.games.length,pf.randomTest.runs);assert.equal(fx.random.wins,pf.randomTest.wins);assert.equal(fx.random.games.filter(g=>g.outcome==='Won').length,fx.random.wins);
   assert.deepEqual(fx.random.games.slice(0,3).map(g=>g.seed),[7920,112649,217378]);
   assert.equal(fx.owner.length,1);assert.equal(fx.owner[0].outcome,'won');assert.equal(fx.owner[0].source,relNow(dir));}
+ // --jobs: the levels on several workers give the same files, byte for byte, and the same manifest but for its time
+ const files=()=>Object.fromEntries(['levels','pictures','proofs','conformance'].flatMap(d=>fs.readdirSync(path.join(out,d)).map(f=>[d+'/'+f,fs.readFileSync(path.join(out,d,f),'utf8')]))),one=files();
+ const r2=exportCli(dir,1,2,['--owner-results',now(dir),'--jobs','2']);assert.equal(r2.status,0,r2.stderr+r2.stdout);assert.deepEqual(files(),one);
+ assert.deepEqual({...readJSON(path.join(out,'export.json')),exportedAt:null},{...m,exportedAt:null});
  // the transfer log takes the export, then its stages in order
  const log=path.join(dir,'transfers.jsonl');
  assert.equal(T.stateOf(T.record('exported',{exportDir:out,file:log})),'exported');

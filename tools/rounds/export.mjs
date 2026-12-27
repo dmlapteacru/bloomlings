@@ -3,7 +3,7 @@
 // reference engine; the game side (core/src/Bloomlings.Pipeline `rounds import / validate`) only reads what this writes.
 //
 // node tools/rounds/export.mjs <from> <to> --out content/game/rounds/export/L####-L####
-//      [--owner-results product/playtests/<pilot>/results.json]... [--game content/game/rounds] [--repack]
+//      [--owner-results product/playtests/<pilot>/results.json]... [--game content/game/rounds] [--repack] [--jobs 4]
 //
 // Entry checks (each failure named, exit 1, nothing written):
 //   every position from–to placed (content/rounds/levels/); every picture approved and not a franchise reference; a level's
@@ -20,7 +20,7 @@
 import fs from 'node:fs';import path from 'node:path';import {spawnSync} from 'node:child_process';import {fileURLToPath,pathToFileURL} from 'node:url';
 import {root,ROUNDS,LEVELS,PICTURES,readJSON,lid,boardOf,INTRO,CODES,franchiseBlocked} from './lib.mjs';
 import {fingerprints,sameEngine,solutionFixture,randomFixture,ownerFixture,engineLevel,sha256} from './conformance.mjs';
-import {validate} from './schema.mjs';
+import {validate} from './schema.mjs';import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 export const POLICY='17§5 extended: uniform over legal actions + wait before a state event';
@@ -163,7 +163,53 @@ function repackSame(from,to,out,game){const prev=path.join(game,'export',`${lid(
   const names=new Set([...fs.readdirSync(a),...fs.readdirSync(b)]);for(const f of names){const x=readJSON(path.join(a,f)),y=readJSON(path.join(b,f));
    if(!x||!y||JSON.stringify(stripEngine(x))!==JSON.stringify(stripEngine(y)))diffs.push(`repack: ${d}/${f} differs from the previous export`);}}
  return diffs;}
-export async function exportWave(from,to,{out,ownerResults=[],game=path.join(root,'content/game/rounds'),log=console.log,repack=false}={}){
+// one level: its four files written, its fixture errors and numbers returned
+export async function exportLevel(n,{entry,engine,owner,audit,game,out}){const errors=[],t0=Date.now(),L=entry.levels[n],pic=entry.pictures[L.picture];let ownerAttempts=0;
+ // the level, versioned against the game's copy
+ const lv=levelV1(L,engine);lv.picture.version=pic.version;
+ const prev=readJSON(path.join(game,'levels',lid(n)+'.json'));
+ if(prev)lv.definitionVersion=definitionKey({...prev})===definitionKey(lv)?prev.definitionVersion:prev.definitionVersion+1;
+ const pv=pictureV1(pic),def=lv;
+ // the saved solution: the patient replay on the reference
+ const sol=await solutionFixture(def,L.solution.route);
+ if(sol.outcome!=='Won')errors.push(`${lid(n)}: the saved solution ends ${sol.outcome}`);
+ for(const x of sol.nearTies)errors.push(`${lid(n)} solution: near-tie of model times ${x}`);
+ const rt=L.random;
+ // a bridge level's class test plays its best bridge only (17 §5 as amended on 2026-10-30): the proof and the fixture
+ // name that bridge, and the replay (here and in C#) leaves every other bridge out of the bot's moves
+ const bridge=rt.bridge??null;
+ if(bridge!==null&&!(Number.isInteger(bridge)&&lv.board.hero&&bridge>=0&&bridge<lv.board.hero.choices.length))errors.push(`${lid(n)}: the random test's bridge ${bridge} is not a bridge choice of the level`);
+ // a deciding-exit channel Super Hard's class test plays its winning exit only (17 §5, the owner, 2026-11-05): likewise
+ // named in the proof and the fixture, every other exit left out of the bot's moves
+ const exit=rt.exit??null;
+ if(exit!==null&&!(Number.isInteger(exit)&&lv.board.channel&&exit>=0&&exit<lv.board.channel.exits.length))errors.push(`${lid(n)}: the random test's exit ${exit} is not an exit of the level's channel`);
+ const proof={format:'round-proof.v1',number:n,definitionVersion:lv.definitionVersion,
+  solution:{commands:sol.commands,outcome:'Won',endUs:sol.endUs},
+  randomTest:{policy:POLICY,seedBase:rt.seedBase,runs:rt.runs,wins:rt.wins,share:rt.share,wilson95:rt.wilson95,classOfShare:rt.cls,...(rt.borderline!=null?{borderline:rt.borderline}:{}),...(bridge!==null?{bridge}:{}),...(exit!==null?{exit}:{})},
+  checks:L.checks||{},audit:audit.results[n],engine};
+ // the random test replayed game by game (research R5)
+ const rnd=await randomFixture(def,{seedBase:rt.seedBase,runs:rt.runs,bridge,exit});
+ if(rnd.wins!==rt.wins)errors.push(`${lid(n)} random test: ${rnd.wins} of ${rt.runs} won on replay, the level records ${rt.wins}`);
+ for(const x of rnd.nearTies)errors.push(`${lid(n)} random game: near-tie of model times ${x}`);
+ // the owner's attempts on this level
+ const own=[];for(const o of owner)for(const a of o.res.attempts.filter(a=>a.level===n)){const f=await ownerFixture(def,a.commands);ownerAttempts++;
+  for(const c of f.commands)if(c.refused)errors.push(`${lid(n)} owner attempt ${a.id} (${rel(o.file)}): command ${JSON.stringify({type:c.type,pod:c.pod,choice:c.choice,exit:c.exit})} at ${c.atUs} µs refused on replay (${c.refused})`);
+  if(f.outcome!==a.outcome)errors.push(`${lid(n)} owner attempt ${a.id} (${rel(o.file)}): replay ends ${f.outcome}, the results file says ${a.outcome}`);
+  for(const x of f.nearTies)errors.push(`${lid(n)} owner attempt ${a.id}: near-tie of model times ${x}`);
+  for(const x of f.drift)errors.push(`${lid(n)} owner attempt ${a.id}: ${x}`);
+  own.push({source:rel(o.file),attempt:String(a.id),commands:f.commands,outcome:f.outcome,endUs:f.endUs,finalSignature:f.finalSignature});}
+ const fixture={format:'round-conformance.v1',number:n,definitionVersion:lv.definitionVersion,engine,
+  solution:{windows:sol.windows.map(w=>({command:w.command,events:w.events,signature:w.signature})),outcome:sol.outcome,endUs:sol.endUs,finalSignature:sol.finalSignature},
+  random:{policy:FIXTURE_POLICY,seedBase:rt.seedBase,runs:rt.runs,...(bridge!==null?{bridge}:{}),...(exit!==null?{exit}:{}),games:rnd.games,wins:rnd.wins},owner:own};
+ // schemas
+ for(const [name,doc,label] of [['round-level',lv,`levels/${lid(n)}`],['round-picture',pv,`pictures/${pv.id}`],['round-proof',proof,`proofs/${lid(n)}`]]){
+  const e=validate(name,doc);if(e.length)return {level:n,failures:e.map(x=>`schema ${name}: ${label}${x}`)};}
+ const fx=fixtureShape(fixture);if(fx.length)return {level:n,failures:fx.map(x=>`fixture ${lid(n)}: ${x}`)};
+ write(path.join(out,'levels',lid(n)+'.json'),lv);write(path.join(out,'pictures',pv.id+'.json'),pv);write(path.join(out,'proofs',lid(n)+'.json'),proof);
+ compactWrite(path.join(out,'conformance',lid(n)+'.json'),fixture);
+ return {level:n,picture:pv.id,exception:lv.exception?{level:n,rule:lv.exception.rule}:null,errors,randomGames:rnd.games.length,ownerAttempts,
+  line:`${lid(n)}: ${sol.commands.length} commands, ${sol.endUs/1e6} s; random ${rnd.wins}/${rt.runs} (record ${rt.wins}); owner ${own.length} (${own.map(x=>x.outcome).join(', ')||'—'}); ${((Date.now()-t0)/1000).toFixed(1)} s`};}
+export async function exportWave(from,to,{out,ownerResults=[],game=path.join(root,'content/game/rounds'),log=console.log,repack=false,jobs=1}={}){
  if(!(Number.isInteger(from)&&Number.isInteger(to)&&from>=1&&to>=from))return {ok:false,failures:['usage: export.mjs <from> <to> --out <dir>']};
  if(!out)return {ok:false,failures:['--out <dir> is required']};
  const owner=[];for(const f of ownerResults){const res=readJSON(path.resolve(root,f));if(!res||!Array.isArray(res.attempts))return {ok:false,failures:[`owner results unreadable: ${f}`]};owner.push({file:path.resolve(root,f),res});}
@@ -178,52 +224,14 @@ export async function exportWave(from,to,{out,ownerResults=[],game=path.join(roo
   o.catalogMatches=JSON.stringify(played)===JSON.stringify(all)?pilotCatalogHash(all.map(n=>entry.levels[n]))===r.catalogHash:null;
   if(o.catalogMatches===false)errors.push(`owner results ${rel(o.file)}: the pilot's catalog hash differs from these definitions`);}
  const written={levels:[],pictures:[],proofs:[],conformance:[]},exceptions=[];let randomGames=0,ownerAttempts=0;
- for(let n=from;n<=to;n++){const L=entry.levels[n],pic=entry.pictures[L.picture],t0=Date.now();
-  // the level, versioned against the game's copy
-  const lv=levelV1(L,engine);lv.picture.version=pic.version;
-  const prev=readJSON(path.join(game,'levels',lid(n)+'.json'));
-  if(prev)lv.definitionVersion=definitionKey({...prev})===definitionKey(lv)?prev.definitionVersion:prev.definitionVersion+1;
-  if(lv.exception)exceptions.push({level:n,rule:lv.exception.rule});
-  const pv=pictureV1(pic),def=lv;
-  // the saved solution: the patient replay on the reference
-  const sol=await solutionFixture(def,L.solution.route);
-  if(sol.outcome!=='Won')errors.push(`${lid(n)}: the saved solution ends ${sol.outcome}`);
-  for(const x of sol.nearTies)errors.push(`${lid(n)} solution: near-tie of model times ${x}`);
-  const rt=L.random;
-  // a bridge level's class test plays its best bridge only (17 §5 as amended on 2026-10-30): the proof and the fixture
-  // name that bridge, and the replay (here and in C#) leaves every other bridge out of the bot's moves
-  const bridge=rt.bridge??null;
-  if(bridge!==null&&!(Number.isInteger(bridge)&&lv.board.hero&&bridge>=0&&bridge<lv.board.hero.choices.length))errors.push(`${lid(n)}: the random test's bridge ${bridge} is not a bridge choice of the level`);
-  // a deciding-exit channel Super Hard's class test plays its winning exit only (17 §5, the owner, 2026-11-05): likewise
-  // named in the proof and the fixture, every other exit left out of the bot's moves
-  const exit=rt.exit??null;
-  if(exit!==null&&!(Number.isInteger(exit)&&lv.board.channel&&exit>=0&&exit<lv.board.channel.exits.length))errors.push(`${lid(n)}: the random test's exit ${exit} is not an exit of the level's channel`);
-  const proof={format:'round-proof.v1',number:n,definitionVersion:lv.definitionVersion,
-   solution:{commands:sol.commands,outcome:'Won',endUs:sol.endUs},
-   randomTest:{policy:POLICY,seedBase:rt.seedBase,runs:rt.runs,wins:rt.wins,share:rt.share,wilson95:rt.wilson95,classOfShare:rt.cls,...(rt.borderline!=null?{borderline:rt.borderline}:{}),...(bridge!==null?{bridge}:{}),...(exit!==null?{exit}:{})},
-   checks:L.checks||{},audit:audit.results[n],engine};
-  // the random test replayed game by game (research R5)
-  const rnd=await randomFixture(def,{seedBase:rt.seedBase,runs:rt.runs,bridge,exit});randomGames+=rnd.games.length;
-  if(rnd.wins!==rt.wins)errors.push(`${lid(n)} random test: ${rnd.wins} of ${rt.runs} won on replay, the level records ${rt.wins}`);
-  for(const x of rnd.nearTies)errors.push(`${lid(n)} random game: near-tie of model times ${x}`);
-  // the owner's attempts on this level
-  const own=[];for(const o of owner)for(const a of o.res.attempts.filter(a=>a.level===n)){const f=await ownerFixture(def,a.commands);ownerAttempts++;
-   for(const c of f.commands)if(c.refused)errors.push(`${lid(n)} owner attempt ${a.id} (${rel(o.file)}): command ${JSON.stringify({type:c.type,pod:c.pod,choice:c.choice,exit:c.exit})} at ${c.atUs} µs refused on replay (${c.refused})`);
-   if(f.outcome!==a.outcome)errors.push(`${lid(n)} owner attempt ${a.id} (${rel(o.file)}): replay ends ${f.outcome}, the results file says ${a.outcome}`);
-   for(const x of f.nearTies)errors.push(`${lid(n)} owner attempt ${a.id}: near-tie of model times ${x}`);
-   for(const x of f.drift)errors.push(`${lid(n)} owner attempt ${a.id}: ${x}`);
-   own.push({source:rel(o.file),attempt:String(a.id),commands:f.commands,outcome:f.outcome,endUs:f.endUs,finalSignature:f.finalSignature});}
-  const fixture={format:'round-conformance.v1',number:n,definitionVersion:lv.definitionVersion,engine,
-   solution:{windows:sol.windows.map(w=>({command:w.command,events:w.events,signature:w.signature})),outcome:sol.outcome,endUs:sol.endUs,finalSignature:sol.finalSignature},
-   random:{policy:FIXTURE_POLICY,seedBase:rt.seedBase,runs:rt.runs,...(bridge!==null?{bridge}:{}),...(exit!==null?{exit}:{}),games:rnd.games,wins:rnd.wins},owner:own};
-  // schemas
-  for(const [name,doc,label] of [['round-level',lv,`levels/${lid(n)}`],['round-picture',pv,`pictures/${pv.id}`],['round-proof',proof,`proofs/${lid(n)}`]]){
-   const e=validate(name,doc);if(e.length)return {ok:false,failures:e.map(x=>`schema ${name}: ${label}${x}`)};}
-  const fx=fixtureShape(fixture);if(fx.length)return {ok:false,failures:fx.map(x=>`fixture ${lid(n)}: ${x}`)};
-  write(path.join(out,'levels',lid(n)+'.json'),lv);write(path.join(out,'pictures',pv.id+'.json'),pv);write(path.join(out,'proofs',lid(n)+'.json'),proof);
-  compactWrite(path.join(out,'conformance',lid(n)+'.json'),fixture);
-  written.levels.push(n);written.pictures.push(pv.id);written.proofs.push(n);written.conformance.push(n);
-  log(`${lid(n)}: ${sol.commands.length} commands, ${sol.endUs/1e6} s; random ${rnd.wins}/${rt.runs} (record ${rt.wins}); owner ${own.length} (${own.map(x=>x.outcome).join(', ')||'—'}); ${((Date.now()-t0)/1000).toFixed(1)} s`);}
+ // the levels one after another, or by --jobs workers taking the next level each (its own engine; the files are the same)
+ const res=[],nums=Array.from({length:to-from+1},(_,i)=>from+i),take=r=>{res.push(r);if(r.line)log(r.line);};
+ if(jobs>1)await Promise.all(Array.from({length:Math.min(jobs,nums.length)},()=>new Promise((done,no)=>{
+  const w=new Worker(new URL(import.meta.url),{workerData:{exportWave:{from,to,ownerResults,game,out,audit,engine}}}),next=()=>{const n=res.some(r=>r.failures)?undefined:nums.shift();if(n===undefined){w.postMessage(null);return;}w.postMessage(n);};
+  w.on('message',r=>{if(r!=='ready')take(r);next();});w.on('error',no);w.on('exit',c=>c?no(Error(`an export worker ended with ${c}`)):done());})));
+ else for(const n of nums){take(await exportLevel(n,{entry,engine,owner,audit,game,out}));if(res[res.length-1].failures)break;}
+ res.sort((a,b)=>a.level-b.level);const bad=res.find(r=>r.failures);if(bad)return {ok:false,failures:bad.failures};
+ for(const r of res){errors.push(...r.errors);if(r.exception)exceptions.push(r.exception);randomGames+=r.randomGames;ownerAttempts+=r.ownerAttempts;written.levels.push(r.level);written.pictures.push(r.picture);written.proofs.push(r.level);written.conformance.push(r.level);}
  const manifest={format:'round-export.v1',wave:[from,to],levels:written.levels,pictures:written.pictures,exceptions:[...exceptions,...(audit.sequenceExceptions||[])],engine,
   counts:{levels:written.levels.length,pictures:written.pictures.length,proofs:written.proofs.length,conformance:written.conformance.length,randomGames,ownerAttempts},
   confirmed:entry.confirmed,audit:audit.report,ownerResults:owner.map(o=>({source:rel(o.file),attempts:o.res.attempts.filter(a=>a.level>=from&&a.level<=to).length,catalogMatches:o.catalogMatches})),
@@ -243,12 +251,16 @@ export function fixtureShape(f){const e=[],sig=/^sha256:[0-9a-f]{64}$/,int=x=>Nu
  if(!Array.isArray(f.owner))e.push('owner');else f.owner.forEach((o,i)=>{if(typeof o.source!=='string'||typeof o.attempt!=='string'||!Array.isArray(o.commands)||!o.commands.every(cmd)||typeof o.outcome!=='string'||!int(o.endUs)||!sig.test(o.finalSignature))e.push(`owner[${i}]`);});
  return e;}
 
+// ---- a worker of --jobs ----
+if(!isMainThread&&workerData&&workerData.exportWave){const {from,to,ownerResults,game,out,audit,engine}=workerData.exportWave,entry=entryChecks(from,to),owner=ownerResults.map(f=>({file:path.resolve(root,f),res:readJSON(path.resolve(root,f))}));
+ parentPort.on('message',async n=>{if(n===null){parentPort.close();return;}parentPort.postMessage(await exportLevel(n,{entry,engine,owner,audit,game,out}));});parentPort.postMessage('ready');}
+
 // ---- command line ----
-if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
+if(isMainThread&&process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
  const a=process.argv.slice(2),opt=k=>{const i=a.indexOf(k);return i>=0?a[i+1]:null;},all=k=>a.flatMap((x,i)=>x===k&&a[i+1]?[a[i+1]]:[]);
  const from=+a[0],to=+a[1],out=opt('--out')?path.resolve(opt('--out')):null;
  const game=opt('--game')?path.resolve(opt('--game')):path.join(root,'content/game/rounds'),repack=a.includes('--repack');
- const r=await exportWave(from,to,{out,ownerResults:all('--owner-results'),game,repack});
+ const r=await exportWave(from,to,{out,ownerResults:all('--owner-results'),game,repack,jobs:Math.max(1,+opt('--jobs')||1)});
  if(repack&&!r.failures.length){const d=repackSame(from,to,out,game);if(d.length){console.error(`export ${from}–${to} --repack refused:`);for(const x of d)console.error(`- ${x}`);process.exit(1);}console.log('repack: levels and pictures equal the previous export (engine fields aside)');}
  if(r.failures.length){console.error(`export ${from}–${to} refused:`);for(const f of r.failures)console.error(`- ${f}`);process.exit(1);}
  const m=r.manifest;console.log(`→ ${rel(out)}: ${m.counts.levels} levels, ${m.counts.pictures} pictures, ${m.counts.proofs} proofs, ${m.counts.conformance} fixtures (${m.counts.randomGames} random games, ${m.counts.ownerAttempts} owner attempts)`);

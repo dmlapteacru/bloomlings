@@ -11,6 +11,8 @@
 //      [--slot regular|after-hard|breather] [--want n] [--want-loss] [--minutes m] [--intro] [--max-colours n] [--legacy]: every non-bridge level of a
 //      free picture is built by the generator's tuning (tune.mjs, README «The generator (2026-11-02)»): the model's blend, ≤ 5
 //      quick tests, links under the forced limit, hidden pods / cells after the class; --legacy the old random blend
+//      [--face x0,y0,x1,y1[;…]]: the picture's cells (y from the top) no well, shutter or bud may cover: the hero's face, after
+//      a look at the built level (the builder cannot see a face)
 //      [--channel-kind single]: a Super Hard with a water channel must decide (exactly one exit wins) and its class is
 //      measured with that exit only (17 §5, the owner, 2026-11-05; evaluate's channelKind)
 //      candidates for each picture, recipe and class: balance → queue → saved solution → random test → bank. Recipes put
@@ -1122,6 +1124,9 @@ export function accentVariant(pic,overlay,m,fixed,cls,intro,k,mode,cseed,no=()=>
  if(!a){no(room>0?'акценты: нет места в картинке (строим без них)':'акценты: цветов уже предел (строим без них)');return null;}
  const am=withWork(measure(overlaid(pic,overlay,a.recolor)),m.wells),ab=splitPods(am.volumes,am.W??am.N,fixed);if(ab.error){no('акценты: '+ab.error+' (строим без них)');return null;}
  let ps=accentPods(ab.pods,a.accents,ar);if(ps.length>budget(am.W??am.N)[1])ps=ab.pods;return {accents:a.accents,recolor:a.recolor,m:am,pods:ps,board:boardOf(pic,overlay,a.recolor)};}
+// the hero's face of a build (--face x0,y0,x1,y1, several joined by ';'): the picture's cells in it, both corners in, y from the top
+export function faceCells(s){if(!s)return [];return s.split(';').flatMap(b=>{const v=b.split(',').map(Number);if(v.length!==4||v.some(n=>!Number.isInteger(n)||n<0)||v[2]<v[0]||v[3]<v[1])throw Error(`--face: x0,y0,x1,y1 of the picture's cells, not "${b}"`);
+ const c=[];for(let y=v[1];y<=v[3];y++)for(let x=v[0];x<=v[2];x++)c.push([x,y]);return c;});}
 // the channelKind of a build (--channel-kind single): only a Super Hard whose recipe has the water channel takes it
 const channelKindOf=(cls,recipe)=>{const k=arg('--channel-kind');if(!k)return null;if(k!=='single'&&k!=='better')throw Error('--channel-kind: single или better');return cls==='Super Hard'&&recipe.split('+').includes('canal')?k:null;};
 async function build(ids){const accentMode=arg('--accents','auto');if(!['auto','on','off'].includes(accentMode))throw Error('--accents: auto, on или off');const classes=(arg('--classes','Normal,Hard,Super Hard')).split(','),seed0=+arg('--seed',+(process.env.ROUNDS_SEED||1)),sides=arg('--overlay')?arg('--overlay').split(','):null;
@@ -1195,7 +1200,7 @@ async function build(ids){const accentMode=arg('--accents','auto');if(!['auto','
 async function buildTuned({pic,id,cls,recipe,intro,slot,bank,bankFile,combo,runTag,seed0,accentMode,budgetN}){
  const want=+arg('--want',2),wantLoss=flag('--want-loss')&&slot==='regular',minutes=+arg('--minutes',Infinity),key=`${cls}|${recipe}|${slot}`;
  bank.tune=bank.tune||{};const memory=bank.tune[key]=bank.tune[key]||{};const trace=process.env.ROUNDS_TRACE?l=>console.error(`  ${id} ${cls} ${recipe} ${slot} ${l}`):()=>{};
- const ck=channelKindOf(cls,recipe),res=await tuneJob({pic,cls,recipe,...(flag('--refine')?{refine:(await import('./refine.mjs')).refineExits}:{}),slot,intro,...(ck?{channelKind:ck}:{}),want,wantLoss,attempts:budgetN,minutes,memory,seed:seed0,accentMode,maxColours:+arg('--max-colours',10),save:()=>writeJSON(bankFile,bank),log:trace});
+ const ck=channelKindOf(cls,recipe),res=await tuneJob({pic,cls,recipe,...(flag('--refine')?{refine:(await import('./refine.mjs')).refineExits}:{}),slot,intro,...(ck?{channelKind:ck}:{}),want,wantLoss,attempts:budgetN,minutes,memory,seed:seed0,accentMode,maxColours:+arg('--max-colours',10),face:faceCells(arg('--face')),save:()=>writeJSON(bankFile,bank),log:trace});
  for(const x of res.banked){const lv=x.level,e=x.e,inZone=res.accepted.includes(x)&&!x.zoneMiss;
   const rc=x.recipe||recipe;bank.candidates.push({id:`${id}-${cls[0]}${rc}-g${GEN.slice(5).replace('-','')}${runTag?'-'+runTag:''}${x.acc?'-a':''}${slot==='breather'?'-br':''}${seed0!==1?'-s'+seed0:''}-${x.k}${intro?'-intro':''}`,picture:id,requested:cls,cls:e.random.cls,intro,recipe:rc,gen:GEN,level:lv,N:x.m.N,W:x.m.W??x.m.N,colours:x.m.colours,P:lv.pods.length,columns:lv.tray.length,
    linked:lv.pods.filter(p=>p.group).length,hidden:lv.pods.filter(p=>p.mystery).length,...(lv.hiddenCells?{cells:cellsHiddenAtStart(lv)}:{}),...(lv.latches?{latches:lv.latches.length}:{}),...(lv.channel?{channel:true}:{}),...(lv.shutters?{shutters:lv.shutters.length}:{}),...(lv.buds?{buds:lv.buds.length}:{}),...(lv.repair?{repair:lv.repair}:{}),...(slot==='breather'?{breather:true}:{}),slot,inZone,...(x.zoneMiss?{zoneMiss:true}:{}),

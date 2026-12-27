@@ -37,6 +37,8 @@ node tools/rounds/levels.mjs build P0012 --overlay up,left --recipes bridge,brid
 node tools/rounds/levels.mjs build P0042 --classes Hard --recipes links --accents on   # accents (17 §6): auto (default) | on | off
 node tools/rounds/levels.mjs build P0165 --classes Hard --recipes links+hidden --pairs Hard:links+hidden --want 1 --minutes 15   # the generator (tune.mjs)
 node tools/rounds/levels.mjs build P0341 --classes Normal --recipes none --slot breather --want 1   # a breather (17 §5)
+python3 tools/rounds/boards.py out.png 351-400            # after a wave: the levels with a well, a bud or shutters, to see that none covers a face
+node tools/rounds/levels.mjs build P0937 --classes Normal --recipes bud+shutters --want 1 --fresh --seed 2 --face 11,13,24,22   # … and one built again off the face
 node tools/rounds/levels.mjs bank
 node tools/rounds/levels.mjs place 1 30
 # split pictures (17 §8 «Одна цельная картинка», 2026-10-29): one whole free pool picture split by an inserted neutral strip,

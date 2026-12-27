@@ -148,10 +148,11 @@ export function slotProblems(e,level,cls,slot,pic,planRecipe=null){const k=e.che
 // pic, cls, recipe, slot (regular | after-hard | breather | intro | Hard | Super Hard), want (levels in the zone that pass
 // the slot's filters), wantLoss (a regular Normal keeps going until one that "most work now" loses, 17 §5), attempts and
 // minutes (the budget; 17 §13.5: at most 64 candidates), maxColours (accents never take the level beyond), memory (the picture's bank.tune, read and written), seed,
-// accentMode (levels.mjs build --accents), save() after each attempt, log. Returns {banked, accepted, stats, memory}:
+// accentMode (levels.mjs build --accents), face (picture cells [x,y], y from the top, no well, shutter or bud covers: the
+// hero's face, levels.mjs build --face), save() after each attempt, log. Returns {banked, accepted, stats, memory}:
 // banked = every candidate that passed evaluate (any measured class, for the bank), accepted = those in the zone that
 // pass the slot's filters.
-export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=null,want=1,wantLoss=false,attempts=64,minutes=Infinity,memory={},seed=1,accentMode='auto',maxColours=10,save=()=>{},log=()=>{},model=loadModel(),refine=null}){
+export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=null,want=1,wantLoss=false,attempts=64,minutes=Infinity,memory={},seed=1,accentMode='auto',maxColours=10,face=[],save=()=>{},log=()=>{},model=loadModel(),refine=null}){
  slot=slot||(intro?'intro':cls==='Normal'?'regular':cls);const zone=zoneFor(cls,slot),[lo,hi,aim]=zone,t0=Date.now(),breather=slot==='breather',planRecipe=recipe;
  let types=recipe==='none'?[]:recipe.split('+');
  // latches (17 §8, the owner's amendment of 2026-11-03): an introduction and a Normal one, a Hard three where the picture can
@@ -170,7 +171,7 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
  if(types.includes('well')){const roles=types.filter(t=>t!=='bridge'),role=roles.indexOf('well')>0?'add':'lead',half=LV.wellHalf(types),dz0=LV.doses(recipe,cls,24,intro,1000),wr=rnd(seed*41+19),pos=wr();
   const N0=measure(overlaid(pic,overlay)).N,tot=LV.wellTotals(cls,N0,{role,intro,half}),D=tot.length?tot[Math.round(pos*(tot.length-1))]:0,most=intro||role==='add'?1:dz0.well[1];
   const n=Math.min(most,D>LV.WELL.most?2:dz0.well[0]+Math.floor(wr()*(most-dz0.well[0]+1)));
-  for(const k of n>1?[n,1]:[1]){wellAt=LV.placeWells(pic,overlay,{n:k,cls,role,intro,half,pos,r:wr,avoid:LV.channelSpots(channelAt)});if(wellAt)break;}
+  for(const k of n>1?[n,1]:[1]){wellAt=LV.placeWells(pic,overlay,{n:k,cls,role,intro,half,pos,r:wr,avoid:[...LV.channelSpots(channelAt),...face]});if(wellAt)break;}
   if(!wellAt)return fail('колодец: на картинке нет места под него среди одного цвета (17 §8)');overlay=wellAt.overlay;}
  if(types.includes('latch')){const tries=intro||cls==='Normal'?[1]:cls==='Hard'?[3,2]:[3];
   for(const n of tries){const ov=LV.carveKeySpots(pic,overlay,n,rnd(seed*7+n),{avoid:[...LV.channelSpots(channelAt),...(wellAt?LV.wellSpots(wellAt.at):[])]});if(ov!==false){overlay=ov;latchWant=n;break;}}
@@ -181,9 +182,10 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
  // introduction one at Normal's minimum, the lead its dose (a seeded place in its range), an additional one 1 at the
  // class's lower bound; never over the channel's cells and routes
  if(channelAt)board=LV.withObjects(board,{channel:LV.channelOf(board,channelAt)});
+ const faceAt=face.map(([x,y])=>(board.h-1-(y+2))*board.w+x+2);
  if(types.includes('shutters')){const roles=types.filter(t=>t!=='bridge'),role=roles.indexOf('shutters')>0?'add':'lead',dz0=LV.doses(recipe,cls,base.pods?base.pods.length:24,intro,m.N);
   const sr=rnd(seed*31+5),n=dz0.shutters?dz0.shutters[0]+Math.floor(sr()*(dz0.shutters[1]-dz0.shutters[0]+1)):1;
-  const avoid=board.channel?[...new Set([board.channel.spring,...board.channel.exits.flatMap(e=>[e.cell,...e.route])])]:[];
+  const avoid=[...(board.channel?new Set([board.channel.spring,...board.channel.exits.flatMap(e=>[e.cell,...e.route])]):[]),...faceAt];
   const sh=LV.placeShutters(board,{n,cls,role,intro,r:sr,avoid});if(!sh)return fail(`створки: нет прямоугольника ${n>1?'для '+n+' створок ':''}с материалом счётчика (17 §8)`);
   board=LV.withObjects(board,{shutters:LV.shuttersOf(sh)});}
  // Bloom's closed buds (17 §7, §8, §9, the owner, 2026-12-24): after the shutters, as they are (an introduction one at
@@ -191,7 +193,7 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
  // and routes nor a shutter, with shutters the combined closed area at most 15 / 20 / 25 % N (levels.mjs placeBuds)
  if(types.includes('bud')){const roles=types.filter(t=>t!=='bridge'),role=roles.indexOf('bud')>0?'add':'lead',dz0=LV.doses(recipe,cls,base.pods?base.pods.length:24,intro,m.N);
   const br=rnd(seed*37+11),n=dz0.bud?dz0.bud[0]+Math.floor(br()*(dz0.bud[1]-dz0.bud[0]+1)):1;
-  const avoid=board.channel?[...new Set([board.channel.spring,...board.channel.exits.flatMap(e=>[e.cell,...e.route])])]:[];
+  const avoid=[...(board.channel?new Set([board.channel.spring,...board.channel.exits.flatMap(e=>[e.cell,...e.route])]):[]),...faceAt];
   // (the drawn number first, then the others of the dose: one Hard bud of 5 % N has no shape on a board over 1280 cells)
   const ns=[n];if(dz0.bud)for(let k=dz0.bud[0];k<=dz0.bud[1];k++)if(k!==n)ns.push(k);let bd=null;
   for(const k of ns){bd=LV.placeBuds(board,{n:k,cls,role,intro,r:br,avoid,special:LV.budSpecial(types),half:LV.budHalf(types)});if(bd)break;}
