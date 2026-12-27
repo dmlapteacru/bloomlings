@@ -1,7 +1,7 @@
 {
  "id": "P9119",
  "seq": 9119,
- "version": 2,
+ "version": 3,
  "title": "Радуга",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
@@ -31,14 +31,14 @@
   "NNWWWWWWWWWWNSSSNWWWWWWWWWWNN",
   "NWWWWWNWWNWWNSSSNWWNWWNWWWWWN",
   "NWWWWWNWWNWWWNSNWWWNWWNWWWWWN",
-  "NWWWPPWNNWPPWNSNWPPWNNWPPWWWN",
-  "NHWWWWWWWWWWHNSNHWWWWWWWWWWHN",
-  "SNHWWWWWWWWHNSSSNHWWWWWWWWHNS",
-  "SSNHHHHHHHHNSSSSSNHHHHHHHHNSS",
+  "NWWWRRWNNWRRWNSNWRRWNNWRRWWWN",
+  "NWWWWWWWWWWWWNSNWWWWWWWWWWWWN",
+  "SNWWWWWWWWWWNSSSNWWWWWWWWWWNS",
+  "SSNWWWWWWWWNSSSSSNWWWWWWWWNSS",
   "SSSNNNNNNNNSSSSSSSNNNNNNNNSSS"
  ],
  "N": 725,
- "colours": 11,
+ "colours": 9,
  "volumes": {
   "S": 309,
   "K": 25,
@@ -55,6 +55,6 @@
  "history": [],
  "note": null,
  "decidedAt": "2026-12-10",
- "redrawn": "2026-12-22",
+ "redrawn": "2026-12-26",
  "usedBy": "L0002"
 }

@@ -1,7 +1,7 @@
 {
  "id": "P9312",
  "seq": 9312,
- "version": 2,
+ "version": 3,
  "title": "Курочка с яйцом",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
  "family": "Праздники и сезоны",
@@ -24,8 +24,8 @@
   "SEYYYEWWWEEEWWWWWWWWWWWEEWWWWWWWZE",
   "SEYYYEWWWEEEWWWWWWWWWWWWWEEWWWWWZE",
   "SSEEEEWWWWWWWWWWWWWWWWWWWWWEWWWWZE",
-  "SSSERREWWWWPPPWWWWEEEEEEWWWWEEWWZE",
-  "SSSERRREWWWPPPWWWEZZZZZZEEEEWZEWZE",
+  "SSSERREWWWWZZZWWWWEEEEEEWWWWEEWWZE",
+  "SSSERRREWWWZZZWWWEZZZZZZEEEEWZEWZE",
   "SSSERRREWWWWWWWEEZZZZZZZZZZZEZEZES",
   "SSSERRREWWWWWWEZZZZZZZZZZZZEWZEESS",
   "SSSEEREWWWWWWWEZZZZZZZZZZZZEWZESSS",
@@ -46,7 +46,7 @@
   "GGGGGGGGGGGGGGGGGGGGGGGGGJJJJGGGGG"
  ],
  "N": 1122,
- "colours": 10,
+ "colours": 9,
  "volumes": {
   "S": 465,
   "K": 33,
@@ -63,6 +63,6 @@
  "history": [],
  "note": null,
  "decidedAt": "2026-12-10",
- "redrawn": "2026-12-22",
+ "redrawn": "2026-12-26",
  "usedBy": "L0033"
 }
