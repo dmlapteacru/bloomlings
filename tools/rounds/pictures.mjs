@@ -4,7 +4,8 @@
 //
 // node tools/rounds/pictures.mjs next                          next free sequence number
 // node tools/rounds/pictures.mjs render <batch.mjs> [--start N] write a batch module's pictures as drafts from N (default: next)
-// node tools/rounds/pictures.mjs replace <id> <batch.mjs> [--index k]   redraw one picture in place (version + 1, draft)
+// node tools/rounds/pictures.mjs replace <id> <batch.mjs> [--index k | --all]   redraw one picture in place (version + 1, draft); --all: the whole module
+//   onto the numbers from <id> on
 // node tools/rounds/pictures.mjs check [ids…|--status draft]   rules check of each picture (§2), with its intended level
 // node tools/rounds/pictures.mjs sheet [ids…|--status draft] --out <png> [--columns 5] [--no-grid]   numbered contact sheet, cells with their grid
 // node tools/rounds/pictures.mjs approve <ids…> | reject <ids…> [--note "…"]   record the owner's decision
@@ -121,9 +122,13 @@ if(cmd==='next'){console.log(nextSeq(manifest()));}
 else if(cmd==='render'){const b=await load(process.argv[3]);const m=manifest();let seq=+arg('--start',nextSeq(m));
  if(m.pictures.some(p=>p.seq>=seq&&p.seq<seq+b.pictures.length))throw Error('номера заняты: используй next или replace');
  b.name=b.name||path.basename(process.argv[3],'.mjs');for(const e of b.pictures){const pic=record(e,seq++,b);m.pictures.push(entryOf(pic));console.log(pic.id,pic.title,`${pic.w}×${pic.h}`,pic.N,'кл.',pic.colours,'цв.');}saveManifest(m);}
-else if(cmd==='replace'){const id=process.argv[3].startsWith('P')?process.argv[3]:pid(+process.argv[3]),b=await load(process.argv[4]),k=+arg('--index',0),old=picture(id);if(!old)throw Error('нет '+id);
- b.name=b.name||path.basename(process.argv[4],'.mjs');const pic=record({forLevel:old.forLevel,...tagsOf(old),...b.pictures[k]},old.seq,b,old.version+1,[...(old.history||[]),{version:old.version,title:old.title,status:old.status,note:old.note||null,rows:old.rows}]);
- const m=manifest();m.pictures=m.pictures.filter(p=>p.id!==id).concat([entryOf(pic)]);saveManifest(m);console.log(pic.id,'v'+pic.version,pic.title,pic.N,'кл.',pic.colours,'цв.');publish();}
+else if(cmd==='replace'){const b=await load(process.argv[4]),first=+String(process.argv[3]).replace(/^P/,'');b.name=b.name||path.basename(process.argv[4],'.mjs');
+ // --all: the whole module, its pictures onto the numbers from <id> on, approved/ rebuilt once
+ const jobs=flag('--all')?b.pictures.map((_,k)=>[pid(first+k),k]):[[pid(first),+arg('--index',0)]];
+ for(const [id] of jobs)if(!picture(id))throw Error('нет '+id);
+ const m=manifest();for(const [id,k] of jobs){const old=picture(id),pic=record({forLevel:old.forLevel,...tagsOf(old),...b.pictures[k]},old.seq,b,old.version+1,[...(old.history||[]),{version:old.version,title:old.title,status:old.status,note:old.note||null,rows:old.rows}]);
+  m.pictures=m.pictures.filter(p=>p.id!==id).concat([entryOf(pic)]);console.log(pic.id,'v'+pic.version,pic.title,pic.N,'кл.',pic.colours,'цв.');}
+ saveManifest(m);publish();}
 else if(cmd==='check'){let bad=0;for(const id of idsFrom(process.argv.slice(3))){const p=picture(id);if(!p)continue;const r=check(p);if(!r.ok)bad++;
   console.log(`${r.ok?'OK ':'НЕТ'} ${r.id} L${r.forLevel} ${r.N} кл. ${r.colours} цв. (${r.size})${r.issues.length?' — '+r.issues.join('; '):''}${r.warn.length?' · '+r.warn.join('; '):''}`);}if(bad)process.exitCode=1;}
 else if(cmd==='sheet'){let pics=idsFrom(process.argv.slice(3)).map(picture).filter(Boolean);
