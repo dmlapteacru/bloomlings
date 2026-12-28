@@ -899,6 +899,10 @@ namespace Bloomlings.Client.UI.Design
             return d;
         }
 
+        /// <summary>One of the bud's bright top leaves on its own, from its base to its tip, for another look of Bloom's (<paramref name="c"/> its shades' unit).</summary>
+        public static void OneLeaf(IVectorCanvas cv, VPoint from, VPoint tip, float halfWidth, float bend, float c) =>
+            LeafShape(cv, from, tip, halfWidth, bend, 0.35f, LeafTop, c, 1f, 0.8f);
+
         /// <summary>A leaf from its base to its tip, shaded in the game's light: a soft shadow under it, the lit half lighter,
         /// the far half folded into shade, a crease of a vein, a glossy streak and a rim in a deeper green.</summary>
         private static void LeafShape(IVectorCanvas cv, VPoint b, VPoint tp, float hw, float bend, float round, Pal pal, float c, float alpha, float gloss)

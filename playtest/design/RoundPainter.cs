@@ -103,6 +103,26 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Look mocks only: drawn over the pod places (their plate boxes), under the columns. Null in the game.</summary>
         public static Action<IPainter, RoundLevelScreen, IReadOnlyList<Box>>? MockOverPlaces { get; set; }
 
+        /// <summary>The tray's layers a look mock may draw on (<see cref="MockTray"/>).</summary>
+        public enum MockTrayLayer
+        {
+            BehindPlaces,
+            UnderPods,
+            OverPods,
+        }
+
+        /// <summary>Where a look mock puts a pod of a column: hidden, or its place, the box drawn, its depth and how clear it is.</summary>
+        public readonly record struct MockPodAt(bool Hidden, Box Layout, Box Drawn, int Depth, float Fade);
+
+        /// <summary>A look mock's drawing round the places and the columns (Bloom's seed, 17 §8); null in the game.</summary>
+        public static Action<IPainter, RoundLevelScreen, ReferenceGameplayRegions, MockTrayLayer>? MockTray { get; set; }
+
+        /// <summary>A look mock's place for a pod (column, pod, row), null for the game's own; null in the game.</summary>
+        public static Func<RoundLevelScreen, ReferenceGameplayRegions, int, int, int, MockPodAt?>? MockPod { get; set; }
+
+        /// <summary>What a look mock draws on a pod's cube wherever it stands (a column, a place, on its way); null in the game.</summary>
+        public static Action<IPainter, RoundLevelScreen, int, Box>? MockOnPod { get; set; }
+
         /// <summary>The variant a round material's family is drawn with by hosts that know only variants.</summary>
         public static VariantId FamilyVariant(int material) => RoundLook.WalkerVariant(RoundMaterial.All[material].Family);
 
@@ -208,6 +228,7 @@ namespace Bloomlings.Playtest.Design
             if (hud > 0.001f)
             {
                 p.PushAlpha(hud);
+                MockTray?.Invoke(p, s, r, MockTrayLayer.BehindPlaces);
                 LevelScreen.TrayPanel(p, r);
                 Places(p, s, cache);
                 RepairOver(p, s, cache);
@@ -220,6 +241,7 @@ namespace Bloomlings.Playtest.Design
                 Columns(p, s, cache);
                 Flights(p, s, cache);
                 KeyFlights(p, s, cache);
+                MockTray?.Invoke(p, s, r, MockTrayLayer.OverPods);
                 p.PopAlpha();
             }
 
@@ -895,6 +917,10 @@ namespace Bloomlings.Playtest.Design
                 {
                     p.PopAlpha();
                 }
+                else
+                {
+                    MockOnPod?.Invoke(p, s, pod, ReferenceGameplayRegions.SlotTile(plate));
+                }
 
                 if (target)
                 {
@@ -1077,6 +1103,7 @@ namespace Bloomlings.Playtest.Design
                 float rest = to.Width;
                 p.PushTransform(0f, 0f, size / Math.Max(1f, rest), x, y);
                 Kit.PlacedCube(p, Box.FromCenter(x, y, rest, rest), RoundMaterial.All[a.MaterialOf(pod)], null, false);
+                MockOnPod?.Invoke(p, s, pod, Box.FromCenter(x, y, rest, rest));
                 p.PopTransform();
             }
         }
@@ -1112,6 +1139,7 @@ namespace Bloomlings.Playtest.Design
             latches.Clear();
             cache.Locked.Clear();
             cache.LatchLocks.Clear();
+            MockTray?.Invoke(p, s, r, MockTrayLayer.UnderPods);
             for (int st = 0; st < columns; st++)
             {
                 int waiting = a.Waiting(st);
@@ -1127,6 +1155,19 @@ namespace Bloomlings.Playtest.Design
                 {
                     RoundQueueItem item = cache.Items[k];
                     int row = item.Row;
+                    if (MockPod?.Invoke(s, r, st, item.Id, row) is MockPodAt at)
+                    {
+                        if (!at.Hidden)
+                        {
+                            pods.Add((item.Id, st, at.Depth, at.Layout, at.Drawn, at.Fade));
+                            PodChip put = PodChip.Cube(at.Drawn, at.Depth > 0);
+                            cache.FrameOf[item.Id] = put.Frame;
+                            s.PodBoxes[item.Id] = put.Tile;
+                        }
+
+                        continue;
+                    }
+
                     bool shown = r.Shows(row);
                     Box layout = shown ? r.Pod(st, row) : r.Pod(st, r.PodRows - 1);
                     Box target = shown ? layout : new Box(layout.Left, layout.Bottom, layout.Right, layout.Bottom);
@@ -1230,7 +1271,8 @@ namespace Bloomlings.Playtest.Design
                 p.PushSquash(drawn.Width / Math.Max(1f, layout.Width), drawn.Height / Math.Max(1f, layout.Height), layout.Left, layout.Top);
                 Kit.Squash(p, layout, press, tile: true);
                 RoundMaterial? material = a.Revealed(pod) ? RoundMaterial.All[a.MaterialOf(pod)] : null;
-                Kit.RoundPod(p, chip, material, a.Remaining(pod), look, depth > 0);
+                Box cube = Kit.RoundPod(p, chip, material, a.Remaining(pod), look, depth > 0);
+                MockOnPod?.Invoke(p, s, pod, cube);
                 p.PopTransform();
                 p.PopTransform();
                 p.PopTransform();

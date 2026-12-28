@@ -269,6 +269,11 @@ for (int i = 0; i < args.Length; i++)
         // --bud <out dir>: the look mock of Bloom's closed bud (BudMock)
         bud = Path.GetFullPath(args[++i]);
     }
+    else if (args[i] == "--seed" && i + 1 < args.Length)
+    {
+        // --seed <out dir> [A|B]: the look mock of Bloom's seed (SeedMock)
+        return ChannelShutterMock.WriteSeed(root, Path.GetFullPath(args[i + 1]), i + 2 < args.Length ? args[i + 2] : null);
+    }
     else if (args[i] == "--repair" && i + 1 < args.Length)
     {
         // --repair <out dir>: the look mock of Twig's repair of the fifth place (RepairMock)
