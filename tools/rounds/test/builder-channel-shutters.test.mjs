@@ -51,7 +51,8 @@ test('placeIsland: an island of 25–40 % ringed by water, both exits on it on d
  assert.deepEqual(LV.keyHoles(b0),[]);const ks=LV.carveKeySpots(ISL,overlay,1,rnd(3),{avoid:LV.channelSpots(at)});
  if(ks){assert.deepEqual(ks.water,overlay.water,'the water stays');const kb=LV.withObjects(L.boardOf(ISL,ks),{channel:ch});const holes=LV.keyHoles(kb);assert.equal(holes.length,1);assert.ok(!LV.channelCells(kb).has(holes[0].key));
   // nor a hero's face (build --face, tune.mjs): with the first spot forbidden the key stands elsewhere or nowhere
-  const off=LV.carveKeySpots(ISL,overlay,1,rnd(3),{avoid:[...LV.channelSpots(at),...ks.keys]});assert.ok(!off||off.keys.every(([x,y])=>!ks.keys.some(([u,v])=>u===x&&v===y)));}
+  const had=new Set((overlay.keys||[]).map(String)),mine=o=>o.keys.map(String).filter(k=>!had.has(k)),first=mine(ks);assert.equal(first.length,4);
+  const off=LV.carveKeySpots(ISL,overlay,1,rnd(3),{avoid:[...LV.channelSpots(at),...first.map(k=>k.split(',').map(Number))]});assert.ok(!off||mine(off).length===4&&mine(off).every(k=>!first.includes(k)));}
  // a picture without depth or without an inner part has no island
  assert.equal(LV.placeIsland({id:'S',title:'s',rows:['GGGG','GGGG','GGGG']},null,rnd(1)),null);
  // a picture of few big areas touching its edges has no island of whole areas (a blob cut through them only on request)
