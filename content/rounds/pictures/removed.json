@@ -1,0 +1,651 @@
+{
+ "format": "bloomlings-removed-pictures-1",
+ "note": "Taken out for good by `pictures.mjs remove` (their matrices are in git): only what they showed, so that screen.mjs can tell a new picture that repeats one.",
+ "pictures": [
+  {
+   "id": "P0101",
+   "title": "Губка Боб",
+   "subject": "Губка Боб под водой: жёлтая губка, рубашка, галстук, штаны"
+  },
+  {
+   "id": "P0104",
+   "title": "Огурчик Рик",
+   "subject": "огурец с лицом Рика: моно-бровь и широкая ухмылка"
+  },
+  {
+   "id": "P0105",
+   "title": "Инопланетянин из «Истории игрушек»",
+   "subject": "трёхглазый зелёный инопланетянин с антенной в синем костюме"
+  },
+  {
+   "id": "P0106",
+   "title": "Майк Вазовски",
+   "subject": "круглый зелёный одноглазый монстр с маленькими рожками, широкой улыбкой, тонкими руками и ногами"
+  },
+  {
+   "id": "P0109",
+   "title": "Немо",
+   "subject": "оранжево-белая рыба-клоун с чёрной окантовкой и маленьким счастливым плавником у актинии"
+  },
+  {
+   "id": "P0110",
+   "title": "Дом на воздушных шарах",
+   "subject": "маленький цветной домик, поднятый в небо большой связкой разноцветных воздушных шаров, пара облаков"
+  },
+  {
+   "id": "P0168",
+   "title": "Гамбол",
+   "subject": "Гамбол Уоттерсон, голубой мультяшный кот с огромными глазами и белой мордочкой"
+  },
+  {
+   "id": "P0170",
+   "title": "Ледяной король",
+   "subject": "Ледяной король: голубая кожа, длинная белая борода, золотая корона с красными камнями"
+  },
+  {
+   "id": "P0172",
+   "title": "Цветик",
+   "subject": "Цветик из Суперкрошек: огромные глаза, длинные рыжие волосы, красный бант, розовое платье"
+  },
+  {
+   "id": "P0173",
+   "title": "Бен Тен с омнитриксом",
+   "subject": "Бен Теннисон: каштановые волосы, белая футболка с чёрной полосой, зелёные часы-омнитрикс"
+  },
+  {
+   "id": "P0174",
+   "title": "Багз Банни с морковкой",
+   "subject": "Багз Банни, серый кролик с длинными ушами и белой мордочкой, с морковкой"
+  },
+  {
+   "id": "P0175",
+   "title": "Таз",
+   "subject": "Тасманийский дьявол Таз: бурое тело, огромная открытая пасть с зубами, светлое брюхо"
+  },
+  {
+   "id": "P0176",
+   "title": "Твити",
+   "subject": "кенар Твити: жёлтый, огромная голова, голубые глаза"
+  },
+  {
+   "id": "P0178",
+   "title": "Пухля",
+   "subject": "поросёнок Пухля: розовый, с закрученным хвостиком"
+  },
+  {
+   "id": "P0180",
+   "title": "Кинг",
+   "subject": "Кинг: маленький тёмный пушистик в белом черепе-маске с рожками"
+  },
+  {
+   "id": "P0182",
+   "title": "Аанг",
+   "subject": "Аанг: лысая голова с голубой стрелой, жёлто-оранжевые одежды, посох"
+  },
+  {
+   "id": "P0183",
+   "title": "Аппа",
+   "subject": "летающий бизон Аппа: огромный белый, коричневая стрела на голове, шесть лап, седло"
+  },
+  {
+   "id": "P0185",
+   "title": "Котопёс",
+   "subject": "Котопёс: одно тело, с одной стороны голова кота, с другой — голова пса"
+  },
+  {
+   "id": "P0187",
+   "title": "Микеланджело с пиццей",
+   "subject": "Микеланджело: зелёная черепаха в оранжевой маске, панцирь, кусок пиццы"
+  },
+  {
+   "id": "P0188",
+   "title": "Чебурашка",
+   "subject": "Чебурашка: огромные круглые уши, коричневый мех, большие глаза"
+  },
+  {
+   "id": "P0191",
+   "title": "Хеллоу Китти",
+   "subject": "белая кошечка Хеллоу Китти с красным бантом и жёлтым носиком, без рта"
+  },
+  {
+   "id": "P0193",
+   "title": "Симба на скале",
+   "subject": "золотистый львёнок Симба с хохолком на голове сидит на краю скалы на рассвете"
+  },
+  {
+   "id": "P0195",
+   "title": "Свинка Пеппа в луже",
+   "subject": "розовая свинка Пеппа в красном платье, голова в профиль, прыгает в грязную лужу"
+  },
+  {
+   "id": "P0197",
+   "title": "Винни-Пух с мёдом",
+   "subject": "золотистый медвежонок Винни-Пух в короткой красной футболке обнимает банку мёда"
+  },
+  {
+   "id": "P0198",
+   "title": "Маша",
+   "subject": "девочка Маша в розовом платке и розовом сарафане, большие глаза"
+  },
+  {
+   "id": "P0199",
+   "title": "Миньон",
+   "subject": "жёлтый миньон-капсула с одним большим глазом в очках и в синем комбинезоне"
+  },
+  {
+   "id": "P0200",
+   "title": "Шрек в болоте",
+   "subject": "зелёный огр Шрек с ушами-трубочками в белой рубахе и коричневом жилете"
+  },
+  {
+   "id": "P0201",
+   "title": "Шериф Вуди",
+   "subject": "ковбой Вуди в шляпе, жёлтой клетчатой рубашке, коровьем жилете со звездой шерифа"
+  },
+  {
+   "id": "P0203",
+   "title": "Реми в колпаке повара",
+   "subject": "серо-голубой крысёнок Реми в белом поварском колпаке"
+  },
+  {
+   "id": "P0204",
+   "title": "Гнев",
+   "subject": "маленький красный кирпичик Гнев с пламенем на голове, в белой рубашке и галстуке"
+  },
+  {
+   "id": "P0205",
+   "title": "Безликий",
+   "subject": "чёрный безликий в белой маске с фиолетовыми отметинами"
+  },
+  {
+   "id": "P0206",
+   "title": "Кальцифер",
+   "subject": "огненный демон Кальцифер с большими глазами на поленьях в камине"
+  },
+  {
+   "id": "P0248",
+   "title": "Тралалеро Тралала",
+   "subject": "синяя акула на трёх ногах в синих кроссовках на пляже"
+  },
+  {
+   "id": "P0249",
+   "title": "Балерина Капучина",
+   "subject": "балерина в розовой пачке с головой-капучино на сцене"
+  },
+  {
+   "id": "P0250",
+   "title": "Тунг Тунг Тунг Сахур",
+   "subject": "деревянное полено с лицом и бейсбольной битой ночью"
+  },
+  {
+   "id": "P0251",
+   "title": "Брр Брр Патапим",
+   "subject": "обезьяна из древесного ствола с большим носом, огромными ступнями и маленькой шляпой"
+  },
+  {
+   "id": "P0252",
+   "title": "Бомбардиро Крокодило",
+   "subject": "крокодил-бомбардировщик с крыльями и пропеллерами летит среди облаков"
+  },
+  {
+   "id": "P0253",
+   "title": "Лирили Ларила",
+   "subject": "слон-кактус в сандалиях в пустыне"
+  },
+  {
+   "id": "P0254",
+   "title": "Шимпанзини Бананини",
+   "subject": "голова шимпанзе внутри очищенного банана"
+  },
+  {
+   "id": "P0255",
+   "title": "Фриго Камело",
+   "subject": "верблюд с туловищем-холодильником в пустыне"
+  },
+  {
+   "id": "P0256",
+   "title": "Бонека Амбалабу",
+   "subject": "голова лягушки на автомобильной шине с человеческими ногами"
+  },
+  {
+   "id": "P0257",
+   "title": "Лабубу",
+   "subject": "пушистый монстрик с заячьими ушами и зубастой улыбкой"
+  },
+  {
+   "id": "P0258",
+   "title": "Орен из Спрунки",
+   "subject": "оранжевый круглый персонаж в больших наушниках"
+  },
+  {
+   "id": "P0259",
+   "title": "Доге",
+   "subject": "морда сиба-ину косится в сторону, сидя на диване"
+  },
+  {
+   "id": "P0260",
+   "title": "Нян Кэт",
+   "subject": "кот с телом-печенькой с глазурью летит с радужным следом по ночному небу"
+  },
+  {
+   "id": "P0261",
+   "title": "Капибара с мандарином на голове",
+   "subject": "спокойная капибара с мандарином на голове в тёплом источнике"
+  },
+  {
+   "id": "P0262",
+   "title": "Му Дэнг",
+   "subject": "мокрый детёныш карликового бегемота с широко открытой пастью"
+  },
+  {
+   "id": "P0263",
+   "title": "Енот Педро",
+   "subject": "енот кружится в танце, лапы вверх"
+  },
+  {
+   "id": "P0264",
+   "title": "Грустный хомяк",
+   "subject": "маленький хомяк с огромными блестящими глазами, полными слёз, смотрит на зрителя"
+  },
+  {
+   "id": "P0265",
+   "title": "Шлёпа",
+   "subject": "каракал с высокими чёрными кисточками на ушах и невозмутимой мордой"
+  },
+  {
+   "id": "P0419",
+   "title": "Патрик — мороженое на камне",
+   "subject": "Патрик сидит с мороженым; розовый пятиконечный силуэт; зелёные шорты с фиолетовыми цветками; большой рожок"
+  },
+  {
+   "id": "P0420",
+   "title": "Джейк — живая арка",
+   "subject": "Джейк растянулся аркой; жёлтое эластичное тело с большим проходом; белые глаза и округлая собачья морда; короткие висячие уши"
+  },
+  {
+   "id": "P0422",
+   "title": "Билл Шифр — фокус с картами",
+   "subject": "Билл показывает карты; жёлтый треугольник; один крупный глаз и цилиндр; чёрная бабочка"
+  },
+  {
+   "id": "P0423",
+   "title": "Перри — задание под прикрытием",
+   "subject": "Агент Перри прячется за чемоданом; широкая шляпа; плоский оранжевый клюв; бирюзовое тело и хвост"
+  },
+  {
+   "id": "P0424",
+   "title": "Тоторо — лесной росток",
+   "subject": "Тоторо бережно держит росток; два высоких уха; большое светлое брюшко с шевронами; крошечный зелёный росток"
+  },
+  {
+   "id": "P0426",
+   "title": "Стич — укулеле",
+   "subject": "Стич играет на укулеле; большие широкие уши с розовой серединой; две раздельные тёмные глазницы; маленький корпус и инструмент"
+  },
+  {
+   "id": "P0427",
+   "title": "Пикачу — электрическая искра",
+   "subject": "Пикачу выпускает искру; длинные уши с чёрными концами; красные щёки; зигзагообразный хвост"
+  },
+  {
+   "id": "P0428",
+   "title": "Марио — из зелёной трубы",
+   "subject": "Марио выбирается из трубы; красная кепка и большие усы; синий комбинезон; широкая зелёная труба"
+  },
+  {
+   "id": "P0429",
+   "title": "Микки Маус — ученик чародея",
+   "subject": "Микки в костюме чародея; круглые чёрные уши и светлая мордочка; синяя остроконечная шляпа; красная мантия и метла"
+  },
+  {
+   "id": "P0430",
+   "title": "Олаф — голова в руках",
+   "subject": "Олаф держит собственную голову; две снежные части туловища; морковный нос и широкая улыбка; руки-веточки поддерживают голову"
+  },
+  {
+   "id": "P0431",
+   "title": "Салли — за дверью",
+   "subject": "Салли выглядывает из двери; широкая голубая голова с двумя рожками; фиолетовые пятна; большой корпус и лапа на косяке"
+  },
+  {
+   "id": "P0432",
+   "title": "По — большая миска лапши",
+   "subject": "По ест лапшу; круглые уши и чёрные глазные пятна; белый живот и широкие лапы; большая миска с лапшой"
+  },
+  {
+   "id": "P0433",
+   "title": "Том — стопка тарелок",
+   "subject": "Том удерживает тарелки; острые уши и широкие щёки; светлая мордочка и живот; наклонённая стопка тарелок"
+  },
+  {
+   "id": "P0434",
+   "title": "Джерри — огромный кусок сыра",
+   "subject": "Джерри тащит сыр больше себя; большие круглые уши; коричневое тело со светлым животом; огромный дырчатый сыр"
+  },
+  {
+   "id": "P0436",
+   "title": "Гарфилд — лазанья",
+   "subject": "Гарфилд обнимает лазанью; широкая оранжевая голова; полуприкрытые глаза; полосатый хвост и большая форма"
+  },
+  {
+   "id": "P0438",
+   "title": "Пингу — на льдине",
+   "subject": "Пингу с рыбкой на льдине; чёрный силуэт пингвина; белые лицо и живот; оранжевый клюв и плоские лапы"
+  },
+  {
+   "id": "P0440",
+   "title": "Вуди Вудпекер — из дупла",
+   "subject": "Вуди выглядывает из дупла; красный зубчатый хохол; длинный жёлтый клюв; синее тело и белые перчатки"
+  },
+  {
+   "id": "P0442",
+   "title": "Декстер — большая колба",
+   "subject": "Декстер в лаборатории с колбой; оранжевая причёска; огромные круглые очки; белый халат и фиолетовые перчатки"
+  },
+  {
+   "id": "P0445",
+   "title": "Барашек Шон — на тюке сена",
+   "subject": "Шон балансирует на тюке; белая шерсть и вытянутая чёрная голова; четыре тонкие ноги; большой золотой тюк"
+  },
+  {
+   "id": "P0446",
+   "title": "Финн — меч и рюкзак",
+   "subject": "Финн с мечом и рюкзаком; белая шапка с двумя ушками; голубая футболка и тёмные шорты; крупный меч"
+  },
+  {
+   "id": "P0447",
+   "title": "Беззубик — рыбка и красный хвост",
+   "subject": "Беззубик свернулся возле рыбки; широкая тёмная голова и зелёные глаза; большие складчатые крылья; красный хвостовой протез"
+  },
+  {
+   "id": "P0450",
+   "title": "Дамбо — волшебное пёрышко",
+   "subject": "Дамбо держит пёрышко хоботом; огромные раскрытые уши; маленькая жёлтая шляпа; длинный загнутый хобот"
+  },
+  {
+   "id": "P0451",
+   "title": "Дональд Дак — сердитый топот",
+   "subject": "Дональд сердито топает; белая голова с оранжевым клювом; синяя матроска с красным бантом; большие плоские лапы"
+  },
+  {
+   "id": "P0452",
+   "title": "Люмьер — три огонька",
+   "subject": "Люмьер приветствует тремя огнями; золотое тело подсвечника; лицо на центральной свече; две руки с боковыми свечами"
+  },
+  {
+   "id": "P0453",
+   "title": "Соник — золотое кольцо",
+   "subject": "Соник прыгает через кольцо; синие длинные иглы на затылке; красные кроссовки с белой полосой; крупное золотое кольцо"
+  },
+  {
+   "id": "P0454",
+   "title": "Тейлз — полёт на хвостах",
+   "subject": "Тейлз летит на двух хвостах; два больших рыжих хвоста с белыми концами; острые ушки; белая грудка и перчатки"
+  },
+  {
+   "id": "P0456",
+   "title": "Линк — меч и щит",
+   "subject": "Линк в классическом зелёном костюме; длинная зелёная шапка и светлые пряди; синий щит с золотым знаком; серебристый меч"
+  },
+  {
+   "id": "P0457",
+   "title": "Мега Мен — заряженная пушка",
+   "subject": "Мега Мен поднял руку-пушку; синий шлем со светлой полосой; большая голубая пушка на предплечье; массивные синие ботинки"
+  },
+  {
+   "id": "P0458",
+   "title": "Пакман — погоня за призраком",
+   "subject": "Пакман догоняет призрака; жёлтый круг с открытым ртом; розовый призрак с двумя глазами; крупные точки между ними"
+  },
+  {
+   "id": "P0459",
+   "title": "Крэш Бандикут — ящик и вумпа",
+   "subject": "Крэш с ящиком и фруктом вумпа; оранжевая заострённая голова с хохолком; большая тёмная морда; синие шорты и красные кеды"
+  },
+  {
+   "id": "P0460",
+   "title": "Спайро — раскрытые крылья",
+   "subject": "Спайро расправляет крылья; фиолетовое тело; большие золотые изогнутые рога; оранжево-розовые перепонки"
+  },
+  {
+   "id": "P0461",
+   "title": "Стив — кирка и блок земли",
+   "subject": "Стив держит кирку; квадратная голова с тёмными волосами и бородой; голубая футболка и синие штаны; земляной блок с травой"
+  },
+  {
+   "id": "P0462",
+   "title": "Крипер — из-за травяного блока",
+   "subject": "Крипер выглядывает из-за блока; прямоугольная зелёная голова; пиксельное тёмное лицо; четыре квадратные опоры без рук"
+  },
+  {
+   "id": "P0463",
+   "title": "Капхед — чашка с трубочкой",
+   "subject": "Капхед в позе старого мультфильма; большая голова-чашка и ручка; красно-белая трубочка; красные шорты и белые перчатки"
+  },
+  {
+   "id": "P0464",
+   "title": "Санс — руки в карманах",
+   "subject": "Санс стоит в куртке; широкая белая голова-череп; большая зубастая улыбка; синяя куртка и розовые тапочки"
+  },
+  {
+   "id": "P0466",
+   "title": "Йоши — пятнистое яйцо",
+   "subject": "Йоши обнимает яйцо; зелёная круглая морда и большие глаза; белый живот; крупное белое яйцо с зелёными пятнами"
+  },
+  {
+   "id": "P1034",
+   "title": "Инвокер",
+   "subject": "Dota 2 · Valve: Invoker from Dota 2: smug adult blond mage with swept-back hair, enormous pointed WHITE high collar, purple-and-gold robes; three BIG distinct floating elemental orbs orange, blue and purple nest tightly around his shoulders. Large face and proud raised eyebrow, folded arms, preserve the exact iconic white collar silhouette."
+  },
+  {
+   "id": "P1035",
+   "title": "Кристал Мейден",
+   "subject": "Dota 2 · Valve: Crystal Maiden from Dota 2: adult fair-skinned blonde ice mage under a large BLUE hood with thick WHITE fur trim, blue cloak and a short thick ice-tipped staff held close beside her cheek; elegant determined face, unmistakable blue-and-white winter outfit, large head-and-shoulders portrait."
+  },
+  {
+   "id": "P1037",
+   "title": "Мипо",
+   "subject": "Dota 2 · Valve: Meepo from Dota 2, ONE character only: compact blue-gray goblin with a very large nose and pointed ears, brown hood and cream scarf, mischievous adult face; a broad metal shovel held across his chest. Keep the large ears, hood, blue-gray face and shovel clear, no cloned duplicates."
+  },
+  {
+   "id": "P1038",
+   "title": "Джинкс",
+   "subject": "League of Legends / Arcane · Riot Games: Jinx from League of Legends and Arcane: adult pale woman with VERY LONG vivid blue twin braids, magenta eyes, playful crooked grin, dark purple strapped top; the large pink-and-gray shark-shaped muzzle of Fishbones rocket launcher rests beside one shoulder, NOT firing. Big face, two thick visible braids, one recognizable shark weapon, no violence."
+  },
+  {
+   "id": "P1039",
+   "title": "Тимо",
+   "subject": "League of Legends · Riot Games: Teemo from League of Legends: small cream-and-tan furry yordle with big pointed ears, iconic GREEN scout cap and oversized RED goggles on the cap, cheerful confident smile; short thick blowgun held across his chest. Very large furry face, cap and red goggles dominate, no mushrooms or extra props."
+  },
+  {
+   "id": "P1042",
+   "title": "Кратос",
+   "subject": "God of War · Santa Monica Studio: Kratos from God of War: adult bald pale warrior with a thick dark beard and broad RED tattoo stripe crossing his scalp and one eye, brown leather shoulder strap, stern face; one wide blue-gray Leviathan axe head beside his shoulder. Head-and-torso portrait with huge readable face, no fighting, blood or wounds."
+  },
+  {
+   "id": "P1043",
+   "title": "Геральт",
+   "subject": "The Witcher · CD Projekt RED: Geralt of Rivia from The Witcher: adult angular pale face, long WHITE hair tied back with two loose front locks, short white beard, subtle scar over one eye and GOLDEN catlike eyes, dark leather armor and one large silver wolf medallion; a sword hilt over one shoulder. Large face, restrained confident expression, no fighting."
+  },
+  {
+   "id": "P1044",
+   "title": "Лара Крофт",
+   "subject": "Tomb Raider · Crystal Dynamics: Classic adult Lara Croft from Tomb Raider: brown braided ponytail, TURQUOISE sleeveless top, brown backpack straps and fingerless gloves, confident adventurous face; a short thick climbing rope coil held by one hand. Compact waist-up portrait with a clearly visible braid and turquoise outfit, no sexualized pose and no extra scenery."
+  },
+  {
+   "id": "P1045",
+   "title": "Скорпион",
+   "subject": "Mortal Kombat · NetherRealm Studios: Scorpion from Mortal Kombat: classic YELLOW-and-BLACK hooded ninja with an iconic yellow face mask, intense WHITE eyes visible above it, broad dark shoulder armor; ONE clean golden kunai on a short thick chain curled beside his chest. Close-up bust, no unmasked skull, no fire attack, no injuries."
+  },
+  {
+   "id": "P1046",
+   "title": "Мастер Чиф",
+   "subject": "Halo · Xbox Game Studios: Master Chief from Halo: large recognizable OLIVE GREEN Mjolnir helmet with a broad mirrored GOLD visor, heavy green shoulder plates and dark undersuit. Heroic chest-up portrait, one gloved hand raised in a calm greeting, no visible human eyes through the visor, no firearm or shooting."
+  },
+  {
+   "id": "P1047",
+   "title": "Самус Аран",
+   "subject": "Metroid · Nintendo: Samus Aran from Metroid in her iconic orange-and-red POWER SUIT: RED rounded helmet, bright GREEN visor, enormous orange ball-shaped shoulder armor and a broad green-blue arm cannon held calmly across the chest. Chest-up portrait, no unarmored version, no visible human face, no action effects."
+  },
+  {
+   "id": "P1049",
+   "title": "Загрей",
+   "subject": "Hades · Supergiant Games: Zagreus from the game Hades: adult pale prince with tousled BLACK hair, RED laurel leaves in the hair, one red and one green eye where readable, red-and-black asymmetrical Greek tunic, a prominent cream skull-shaped shoulder clasp. Playful confident smirk, chest-up portrait, one short broad sword hilt beside him, no flames or combat."
+  },
+  {
+   "id": "P1050",
+   "title": "Хорнет",
+   "subject": "Hollow Knight · Team Cherry: Hornet from Hollow Knight: huge smooth WHITE mask-head with two long swept-up pointed horns and two black oval eye holes, flowing RED cloak over a tiny dark body, one thick SILVER needle held diagonally close to her cloak with a short curled thread. Compact chibi silhouette, mask and horns dominate, no mouth or extra facial features."
+  },
+  {
+   "id": "P1051",
+   "title": "Ральзей",
+   "subject": "Deltarune · Toby Fox: Ralsei from Deltarune: small fluffy white goat-like prince, tall floppy GREEN wizard hat, round DARK glasses, broad PINK scarf and green robe with one large black heart. Very large gentle face and little horns/long ears, hands together, hat folds compactly so the silhouette stays nearly square."
+  },
+  {
+   "id": "P1052",
+   "title": "Папирус",
+   "subject": "Undertale · Toby Fox: Papyrus from Undertale: smiling WHITE cartoon skeleton with a long broad skull and large square teeth, iconic RED scarf, rounded white chest armor with gold trim, red gloves and blue shorts partly visible. Proud hands-on-hips chibi bust, large skull and scarf, no human skin or realistic bones, no other characters."
+  },
+  {
+   "id": "P1053",
+   "title": "Уилсон",
+   "subject": "Don't Starve · Klei Entertainment: Wilson from Don't Starve: adult pale oval face, very tall BLACK three-point spiky hair, deep tired eyes, RED vest over a cream shirt and black tie; one large simple golden science flask held close to his torso. Stylized original character identity, worried curious expression, large head-and-torso composition."
+  },
+  {
+   "id": "P1054",
+   "title": "Агнец",
+   "subject": "Cult of the Lamb · Massive Monster: The Lamb from Cult of the Lamb: small WHITE woolly lamb with charcoal face, huge dark eyes with pale sclera, a RED cape with one white bell-like clasp, and the iconic floating BLACK crown with a single bright RED eye. Chibi full figure, crown kept close to the head, friendly impish expression, no ritual or violence."
+  },
+  {
+   "id": "P1057",
+   "title": "Хэви и сэндвич",
+   "subject": "Team Fortress 2 · Valve: Heavy from Team Fortress 2: huge broad-shouldered adult bald man with a square jaw and cheerful grin, RED shirt under dark vest and thick golden ammunition belt; holding ONE giant layered sandvich with cream bread, green lettuce and red filling. Bust portrait, oversized head and sandwich close together, no gunfire."
+  },
+  {
+   "id": "P1058",
+   "title": "Инженер",
+   "subject": "Team Fortress 2 · Valve: Engineer from Team Fortress 2: adult man in a large YELLOW hardhat, DARK protective goggles over the eyes, orange shirt, BLUE work overalls and one brown work glove; one broad silver wrench resting on his shoulder. Friendly compact bust, no visible pupils through dark goggles, no turret or text."
+  },
+  {
+   "id": "P1059",
+   "title": "Пили",
+   "subject": "Fortnite · Epic Games: Peely from Fortnite, the exact iconic banana character: one tall broad curved YELLOW banana body with a dark brown stem and tips, small black oval eyes and simple cheerful mouth, banana-yellow arms and short legs. Compact chibi proportions, one hand waving, no extra costume, no peeled white banana flesh and no other characters."
+  },
+  {
+   "id": "P1060",
+   "title": "Гордон Фримен",
+   "subject": "Half-Life · Valve: Gordon Freeman from Half-Life: adult man with short swept brown hair, rectangular DARK glasses and distinctive small goatee, bulky ORANGE HEV suit with a dark gray neck collar; the thick RED crowbar held upright beside his shoulder. Large serious face and orange chest armor, no helmet, no text or tiny logos."
+  },
+  {
+   "id": "P1061",
+   "title": "Уитли",
+   "subject": "Portal 2 · Valve: Wheatley from Portal 2: one large spherical WHITE personality core with blue-gray segmented housing, a SINGLE huge bright BLUE mechanical eye inside a dark round ring, two chunky white side handles and a short mounting bracket below. Expressive tilted pose, recognizable broken-round core silhouette, no human face or limbs."
+  },
+  {
+   "id": "P1062",
+   "title": "Солер из Асторы",
+   "subject": "Dark Souls · FromSoftware: Solaire of Astora from Dark Souls in the iconic PRAISE THE SUN pose: large simple cylindrical steel helmet with a RED feather, cream tunic bearing a BIG golden sun with a red face, green shoulder scarf, arms raised in a broad V close to the head. Compact chibi upper body, preserve the helmet, feather and sun emblem, no text or battle."
+  },
+  {
+   "id": "P1063",
+   "title": "Астарион",
+   "subject": "Baldur's Gate 3 · Larian Studios: Astarion from Baldur's Gate 3: adult pale high elf with short CURLY WHITE hair, long pointed ears, red eyes and a sly elegant smile showing one tiny fang, burgundy coat with a high cream collar and a gold clasp. Large head-and-shoulders portrait, one hand at the collar, no blood, drink or extra props."
+  },
+  {
+   "id": "P1064",
+   "title": "Рэйман",
+   "subject": "Rayman · Ubisoft: Rayman in his classic Ubisoft design: huge friendly cream face with a big rounded nose, bright swept ORANGE hair, PURPLE hoodie body with a WHITE circle on the chest and RED neck scarf, detached cream-gloved hands and large YELLOW shoes. Compact happy pose with hands close to his cheeks and shoes tucked beneath the torso; no visible arms, legs or neck connecting the floating parts. Keep his face very large and the disconnected silhouette clear."
+  },
+  {
+   "id": "P1065",
+   "title": "Морти",
+   "subject": "Rick and Morty · Adult Swim: Morty Smith from Rick and Morty: exact rounded cartoon head, short BROWN hair, huge white oval eyes with small dark pupils, YELLOW T-shirt and blue pants partly visible; awkward worried open-mouth expression, one small thick green portal device held near his chest. Big head-and-torso chibi portrait, Morty alone, do NOT draw Rick or Pickle Rick."
+  },
+  {
+   "id": "P1066",
+   "title": "Птичья Личность",
+   "subject": "Rick and Morty · Adult Swim: Birdperson from Rick and Morty, canonical adult character: long dark hair, a distinctive golden-brown feathered BIRD headdress, angular human face with a prominent hooked nose and stoic expression, broad WHITE feathered wings folded behind the shoulders. Big head-and-shoulders composition, bird headdress and wings clearly recognizable, not a generic bird mascot."
+  },
+  {
+   "id": "P1067",
+   "title": "Аид",
+   "subject": "Hercules · Disney: Hades from Disney's animated Hercules, the exact iconic villain: long angular BLUE-GRAY face with a pointed chin and huge sly toothy grin, bright BLUE FLAME hair rising in broad shapes, yellowish eyes with dark eyelids, black toga with a round skull clasp. Large face-and-shoulders portrait, one small blue flame above his raised palm, sarcastic charismatic expression, NOT the Hades video-game character."
+  },
+  {
+   "id": "P1068",
+   "title": "Мулан",
+   "subject": "Mulan (1998) · Disney: Mulan from Disney's 1998 animated film: adult East Asian heroine with straight BLACK hair in a high warrior bun tied with a RED ribbon, one loose side lock, large almond-shaped brown eyes and determined gentle expression, green training robe with dark shoulder armor and a broad RED sash. Waist-up chibi portrait, one broad silver sword edge beside her shoulder, no Mushu or other characters."
+  },
+  {
+   "id": "P1069",
+   "title": "Дрейвен",
+   "subject": "League of Legends · Riot Games: Draven: adult showman with sharply swept-up black hair, large curled black moustache, raised eyebrow, tan face, fur-trimmed red and dark steel shoulder armor. Confident theatrical grin. No weapon."
+  },
+  {
+   "id": "P1070",
+   "title": "ГЛаДОС",
+   "subject": "Portal · Valve: GLaDOS: iconic white articulated robotic head, large dark faceplate with a single bright yellow circular camera eye. White and dark teal mechanical shoulders below, two broad yellow mechanical rings and pale blue support panels form a compact square portrait. Clean friendly machine illustration."
+  },
+  {
+   "id": "P1071",
+   "title": "Гарри Дюбуа",
+   "subject": "Disco Elysium · ZA/UM: Harry Du Bois: adult middle-aged detective, huge brown mutton-chop sideburns joined to a moustache, wavy dark hair swept back, bulbous nose, expressive tired blue eyes. Green jacket with broad lapels, cream shirt and colorful orange-red tie. Wry friendly smile."
+  },
+  {
+   "id": "P1072",
+   "title": "Латник",
+   "subject": "Slay the Spire · Mega Crit: The Ironclad: fantasy adventurer with a large clean cream mask with two narrow dark eye slots, brown spiky hair, red scarf, dark teal chest armor and broad red cloak collar, gold shoulder buckle. Calm heroic upper-torso portrait. No weapon."
+  },
+  {
+   "id": "P1073",
+   "title": "Клауд Страйф",
+   "subject": "Final Fantasy VII · Square Enix: Cloud Strife: adult fantasy character with huge spiky golden hair, blue eyes, navy high-neck sweater and one broad silver shoulder plate. Calm confident head-and-shoulders portrait."
+  },
+  {
+   "id": "P1074",
+   "title": "Фокс Макклауд",
+   "subject": "Star Fox · Nintendo: Fox McCloud: orange fox pilot with cream muzzle, pointed ears, green eyes, silver headset and microphone, red scarf and white flight-jacket collar. Confident friendly expression."
+  },
+  {
+   "id": "P1075",
+   "title": "Дива",
+   "subject": "Overwatch · Blizzard Entertainment: D.Va: adult pilot with long brown hair, pink triangular cheek marks, blue-and-pink headset and fully covering blue-and-pink pilot-suit collar. Confident playful face and large clear eyes."
+  },
+  {
+   "id": "P1076",
+   "title": "Феникс Райт",
+   "subject": "Ace Attorney · Capcom: Phoenix Wright: adult lawyer with angular swept-back black spiky hair, blue suit jacket, white shirt and red tie. Large confident eyebrows and slightly smug smile, head-and-shoulders portrait."
+  },
+  {
+   "id": "P1077",
+   "title": "Картман",
+   "subject": "South Park · Comedy Central: Eric Cartman from South Park: broad round pale face with tiny dark pupils in big white oval eyes, iconic BLUE knit hat with YELLOW brim and pompom, RED coat with golden buttons, yellow mittens and brown pants. Smug delighted grin, stocky compact full figure, no text or other characters."
+  },
+  {
+   "id": "P1078",
+   "title": "Дядя Стэн",
+   "subject": "Gravity Falls · Disney: Grunkle Stan from Gravity Falls: adult elderly square-jawed face, thick white sideburns and gray stubble, broad dark square GLASSES, unmistakable RED FEZ with a gold abstract emblem, BLACK suit and RED bow tie. Large face-and-torso portrait, one hand on a thick brown cane held close, mischievous grin, no Bill Cipher."
+  },
+  {
+   "id": "P1079",
+   "title": "Вирт",
+   "subject": "Over the Garden Wall · Cartoon Network: Wirt from Over the Garden Wall: pale face with large curious dark eyes and short brown hair, very tall pointed RED gnome-like cap, broad dark BLUE cape with two large cream buttons, cream shirt collar. Compact large-headed portrait, shy uncertain expression, cap and cape clearly readable, no Greg or lantern."
+  },
+  {
+   "id": "P1080",
+   "title": "Марселин",
+   "subject": "Adventure Time · Cartoon Network: Marceline the Vampire Queen from Adventure Time: pale GRAY face, very long BLACK hair, two tiny visible fangs in a playful smile, dark top and blue jeans partly visible; her iconic RED AXE-SHAPED BASS held diagonally close to her chest. Adult head-and-torso chibi portrait, large face and unmistakable red bass, no blood or other characters."
+  },
+  {
+   "id": "P1081",
+   "title": "Тоф",
+   "subject": "Avatar: The Last Airbender · Nickelodeon: Toph Beifong from Avatar The Last Airbender: black hair in a bun with large round side sections, GREEN headband with CREAM circular ear decorations, pale green unfocused eyes, green earthbender outfit with cream trim. Confident grin and one broad gray rock held near a raised hand, compact large-headed portrait; respect her canonical pale eyes, no dark pupils added."
+  },
+  {
+   "id": "P1082",
+   "title": "Король Дидиди",
+   "subject": "Kirby · Nintendo: King Dedede: round blue penguin king with broad golden-yellow beak, cheerful dark eyes, red royal cap with cream fur trim and pompom, red coat and gold collar. Large cheerful head-and-shoulders portrait."
+  }
+ ]
+}

@@ -47,6 +47,15 @@ export const MOTIFS=[['рыбы',re('рыб(?!ак)|кит$|клоун')],['по
  ['воздушные шары',re('воздушн[а-яё]* шар')],['корабли и лодки',re('корабл|лодк|парусник')],['облака с лицом',re('облако спит|облачко')],['цветок в горшке',re('в горшке|горшок')],['домики-сказки',re('домик|дом в|дом на')]];
 // the motifs of one picture (title and subject)
 export const motifsOf=p=>{const text=`${p.title} ${p.subject||''}`.toLowerCase();return MOTIFS.filter(([,re])=>re.test(text)).map(([m])=>m);};
+// every picture there ever was, by its title: approved, rejected and draft (the manifest), removed (removed.json) and the event series; for
+// repeats() (the owner, 2026-12-28: «сильное ощущение что некоторые картинки у нас были и мы либо их использовали, либо отклонили раньше»)
+export function everShown(){const out=manifest().pictures.map(e=>({id:e.id,title:e.title,was:{approved:'в пуле или уровне',rejected:'отклонена',draft:'черновик'}[e.status]||e.status}));
+ const read=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'));}catch{return null;}},ev=path.join(ROUNDS,'../events');
+ for(const p of read(path.join(PICTURES,'removed.json'))?.pictures||[])out.push({id:p.id,title:p.title,was:'удалена'});
+ for(const e of fs.existsSync(ev)?fs.readdirSync(ev):[])for(const l of read(path.join(ev,e,'series.json'))?.levels||[])out.push({id:l.picture,title:l.title,was:'событие '+e});return out;}
+// the earlier pictures whose title has every word of this one's subject (words of four letters and more, by their stems): a hint, a person decides
+const long=t=>t.toLowerCase().match(/[а-яё]{4,}/g)||[],stem=w=>w.length>6?w.slice(0,-2):w.replace(/[аеёиоуыэюяйь]+$/,'');
+export function repeats(p,shown){const q=long(p.subject||p.title).map(stem);return q.length?shown.filter(o=>o.id!==p.id&&q.every(k=>long(o.title).some(w=>w.startsWith(k)))):[];}
 
 // ---- picture measures (§2): N = coloured coordinates, colours and their volumes ----
 export function measure(pic){const vol={};let n=0;for(const r of pic.rows)for(const c of r)if(CODES.includes(c)){vol[c]=(vol[c]||0)+1;n++;}

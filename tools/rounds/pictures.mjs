@@ -20,7 +20,8 @@
 //   takes it back
 // node tools/rounds/pictures.mjs status [--free|--used]   approved pictures by code: free, or the level that uses them
 // node tools/rounds/pictures.mjs remove <ids…>   the owner's word only: takes free pictures out for good (picture, bank, manifest, approved/;
-//   git keeps them, their numbers are not given again); refuses one a level or another picture uses
+//   git keeps them, what they showed stays in removed.json for screen.mjs, their numbers are not given again); refuses one a level or another
+//   picture uses
 // node tools/rounds/pictures.mjs motifs [--status approved] [--max 3]   recurring motifs (fish, lighthouse, watering a
 //   flower …) in titles and subjects, main or secondary; a motif at --max or more is not drawn again unless the owner asks
 // node tools/rounds/pictures.mjs verify <batch.mjs> [--cells a-b] [--colours a-b] [--target n] [--level n] [--out <png>]
@@ -169,6 +170,7 @@ else if(cmd==='remove'){const raw=process.argv.slice(3);if(!raw.length||raw.some
  const m=manifest(),u=usage(),gone=new Set(idsFrom(raw)),top=nextSeq(m)-1;
  for(const id of gone){const p=picture(id);if(!p)throw Error('нет '+id);if(u[id]||p.locked)throw Error(`${id} в уровне ${u[id]||p.locked}: не удаляется`);if(p.seq===top)throw Error(`${id} — последний номер: его получила бы новая картинка`);}
  for(const e of m.pictures)if(!gone.has(e.id)){const s=picture(e.id).scene;if(s&&gone.has(s.from))throw Error(`${e.id} сделана из ${s.from}`);}
+ const rf=path.join(PICTURES,'removed.json'),rem=JSON.parse(fs.readFileSync(rf,'utf8'));for(const id of gone){const p=picture(id);rem.pictures.push({id,title:p.title,subject:p.subject||''});}writeJSON(rf,rem);
  for(const id of gone){fs.rmSync(path.join(PICTURES,id+'.json'));fs.rmSync(path.join(BANK,id+'.json'),{force:true});}
  m.pictures=m.pictures.filter(e=>!gone.has(e.id));saveManifest(m);console.log('удалено',gone.size,'· approved/:',publish(),'утверждённых');}
 else if(cmd==='motifs'){const st=arg('--status','approved'),max=+arg('--max',3),pics=manifest().pictures.filter(e=>!st||st==='all'||e.status===st).map(e=>picture(e.id)).filter(Boolean);

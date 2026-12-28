@@ -16,6 +16,7 @@ class Scene(vox.Scene):
     def bounds(s,lo=-9.6,hi=9.6,n=49): super().bounds(lo,hi,n)
     def cells(s,W=40,Hh=40,ss=4,edge=.022,own_edge=.16,passes=3):
         s.bounds();cx,cy,k=s.fit(W,Hh,-9.,9.,136);w,h=W+4,Hh+4;m=ss*ss
+        if s.yaw==0: cx=-(math.floor(w/2-cx*k)+.5-w/2)/k          # seen straight on: the middle x = 0 falls on the middle of a column, both sides mirror
         gx=((np.arange(w*ss)+.5)/ss-w/2)/k+cx;gy=cy-((np.arange(h*ss)+.5)/ss-h/2)/k;U,V=np.meshgrid(gx,gy)
         P,t,hit=s.shoot(U.ravel(),V.ravel());n=len(t);v=np.zeros(n);sp=np.zeros(n);id_=np.full(n,-1);pt=np.full(n,-1);mats=[]
         def idx(q):
@@ -99,6 +100,7 @@ def specks(rows,least=3):
 STAR=lambda r,k=.46,n=5:plate([(r*(1 if i%2==0 else k)*math.sin(i*math.pi/n),r*(1 if i%2==0 else k)*math.cos(i*math.pi/n)) for i in range(2*n)],.25)
 # stamps: '.' leaves the cell as it is, '_' empties it
 EYE='.JJ.|JWJJ|JWJJ|JJJJ|.JJ.'
+BIG='.JJJ.|JWWJJ|JWWJJ|JJJJJ|JJJJJ|.JJJ.'
 EYE3='JJJ|JWJ|JJJ|JJJ'
 EYEW='.WWW.|WWJJW|WWJJW|.WWW.'
 EYE2='WJ|JJ|JJ'
@@ -116,6 +118,33 @@ class Cells:
             for i,ch in enumerate(q):
                 if ch!='.' and 0<=Y+j<len(s.g) and 0<=X+i<len(s.g[0]): s.g[Y+j][X+i]='.' if ch=='_' else ch
         return s
+    def col(s,x,y,z): return math.floor(s.p(x,y,z)[0]+1e-6)
+    def dab(s,X,Y,r):
+        for j,q in enumerate(r):
+            for i,ch in enumerate(q):
+                if ch!='.' and 0<=Y+j<len(s.g) and 0<=X+i<len(s.g[0]): s.g[Y+j][X+i]='.' if ch=='_' else ch
+        return s
+    def mid(s,y,z,t,cx=0,dy=0):
+        """A stamp of odd width exactly on the middle column (of the thing standing at x = cx)."""
+        r=t.split('|');n=max(map(len,r));assert n%2,('odd width',t);return s.dab(s.col(cx,y,z)-n//2,round(s.p(cx,y,z)[1]-len(r)/2)+dy,r)
+    def pair(s,x,y,z,t,cx=0,flip=False,dy=0):
+        """The same stamp on both sides, its places mirrored to the cell; flip: the left one mirrored too."""
+        r=t.split('|');n=max(map(len,r));r=[q.ljust(n,'.') for q in r];X=round(s.p(cx+x,y,z)[0]-n/2);Y=round(s.p(cx,y,z)[1]-len(r)/2)+dy;a=s.col(cx,y,z)
+        s.dab(2*a-X-n+1,Y,[q[::-1] for q in r] if flip else r);return s.dab(X,Y,r)
+    def disc(s,x,y,z,*rings):
+        """True circles round one cell, largest first: (radius in cells, letter)."""
+        a,b=s.col(x,y,z),math.floor(s.p(x,y,z)[1])
+        for r,ch in rings:
+            r=math.floor(r)+.5 if r>=2 else r          # a half: no single cell sticks out at the four ends
+            for j in range(-int(r)-1,int(r)+2):
+                for i in range(-int(r)-1,int(r)+2):
+                    if i*i+j*j<=r*r and 0<=b+j<len(s.g) and 0<=a+i<len(s.g[0]): s.g[b+j][a+i]=ch
+        return s
+    def rect(s,x,y,z,w,h,ch,line=None):
+        """A straight w x h rectangle of cells round a point, with a line round it."""
+        X=s.col(x,y,z)-w//2;Y=math.floor(s.p(x,y,z)[1])-h//2
+        if line: s.dab(X-1,Y-1,[line*(w+2)]*(h+2))
+        return s.dab(X,Y,[ch*w]*h)
     def eyes(s,x,y,z,t=EYE,dx=0,dy=0,x2=None):
         s.st(-x,y,z,t,-dx,dy);s.st(x if x2 is None else x2,y,z,t,dx,dy);return s
     def cut(s): s.g=[list(r) for r in trim([''.join(r) for r in s.g])];return s

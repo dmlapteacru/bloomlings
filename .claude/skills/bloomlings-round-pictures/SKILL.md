@@ -162,6 +162,10 @@ order asks for, not a free batch.
        drawn again, neither as the subject nor as a visible extra, until the owner asks for it. Inside one batch a motif
        appears at most once, and an environment does not lean on the same setting twice (the sea, a night sky). Prefer
        families the approved set has least of. A new recurring motif goes into `MOTIFS` in `pictures.mjs`.
+     - **Do not repeat subjects either** (the owner, 2026-12-28: «сильное ощущение что некоторые картинки у нас были и мы либо их
+       использовали, либо отклонили раньше»). Before drawing, compare the list of subjects with every picture there ever was: approved,
+       rejected, removed (`content/rounds/pictures/removed.json`) and of the events, not only the free pool. `screen.mjs` warns «сюжет уже
+       был» by the titles; it misses synonyms, so look at the closest old pictures beside the new ones too.
      - Size the idea to the budget of §6: 200–399 cells one object (plus at most one big attribute), 400–699 a hero and
        an object or two interacting objects, 700–999 a hero, an action and a small piece of setting, 1000–1400 a compact
        diorama with one centre. If the idea vanishes when simplified, pick another subject; do not inflate the grid.
@@ -186,6 +190,9 @@ order asks for, not a free batch.
      reference?, rows:[...top first...]}]}`. `family` is one of the catalog's families and `direction` one of its
      directions (the lists are in `tools/rounds/themes.json`); `check` warns about a missing or unknown one, and about a
      franchise or meme source without `reference`. Tags of existing pictures: `pictures.mjs tag <ids> --family …`.
+   - **A front view stands straight on** (the owner, 2026-12-28: «Элементы на картинках съехали»): eyes, mouth, buttons, emblems on the
+     subject's own middle column and mirrored to the cell; no model turned a little to the side. Only true side views (vehicles, animals in
+     profile) are not symmetrical.
    - Draw by the skill `bloomlings-board-picture` (the owner's brief of 2026-10-26), in its verified mode: one object,
      flat colour areas, the space round the silhouette empty or, where it belongs, the subject's natural environment (the
      owner, 2026-10-26: sea for fish, sky for a balloon…; its cells count toward the range), main details at least two
