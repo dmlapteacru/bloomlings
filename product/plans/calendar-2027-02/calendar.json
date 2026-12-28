@@ -1,5 +1,5 @@
 {
- "note": "A draft for the owner (2026-12-28): what runs in the game from 1 February to 2 May 2027. Dates are the player's local days, first and last included. build.py checks it and makes the page.",
+ "note": "The second draft for the owner (2026-12-28: only the four heroes' mini-games): what runs in the game from 1 February to 2 May 2027. Dates are the player's local days, first and last included. build.py checks it and makes the page.",
  "from": "2027-02-01", "to": "2027-05-02", "cap": 7,
  "always": [
   {"key": "daily", "name": "Daily Reward", "pic": "bubble-daily"},
@@ -9,12 +9,7 @@
   "garden": {"name": "Сад Sprig", "pic": "bubble-garden", "token": "совочки", "ready": "part"},
   "slingshot": {"name": "Рогатка", "pic": "bubble-slingshot", "token": "жёлуди", "ready": "part"},
   "nectar": {"name": "Нектар", "pic": "bubble-nectar", "token": "нектар", "ready": "part"},
-  "ladybug": {"name": "Божьи коровки", "pic": "bubble-ladybug", "token": "листья", "ready": "part"},
   "droplet": {"name": "Капли", "pic": "bubble-droplet", "token": "капли", "ready": "part"},
-  "treasure": {"name": "Пиратская тропа", "pic": "bubble-treasure", "token": "кубики", "ready": "yes"},
-  "butterfly": {"name": "Бабочки", "pic": "bubble-butterfly", "token": "сачки", "ready": "part"},
-  "flowerpop": {"name": "Flower Pop", "pic": "bubble-flowerpop", "token": "лейки", "ready": "part"},
-  "lucky": {"name": "Грибы", "pic": "bubble-lucky", "token": "корзинки", "ready": "part"},
   "snail": {"name": "Гонка улиток", "short": "Улитки", "pic": "bubble-gardenrace", "ready": "part"},
   "balloon": {"name": "Битва шаров", "short": "Шары", "pic": "bubble-balloonbattle", "ready": "part"},
   "heartweek": {"name": "Heart Week", "pic": "bubble-heartweek", "ready": "yes"},
@@ -30,15 +25,16 @@
   ["eggtrail", "2027-03-19", "2027-04-05"],
   ["earthday", "2027-04-16", "2027-04-25"]
  ],
+ "miniDays": 4,
  "minis": [
-  ["garden", "2027-02-02"], ["slingshot", "2027-02-09"], ["nectar", "2027-02-16"], ["ladybug", "2027-02-19"], ["droplet", "2027-02-23"], ["treasure", "2027-02-26"],
-  ["butterfly", "2027-03-02"], ["flowerpop", "2027-03-05"], ["slingshot", "2027-03-09"], ["lucky", "2027-03-12"], ["garden", "2027-03-16"], ["nectar", "2027-03-23"],
-  ["droplet", "2027-03-30"], ["ladybug", "2027-04-06"], ["treasure", "2027-04-09"], ["slingshot", "2027-04-13"], ["butterfly", "2027-04-20"], ["lucky", "2027-04-23"],
-  ["flowerpop", "2027-04-27"], ["garden", "2027-04-30"]
+  ["garden", "2027-02-02"], ["slingshot", "2027-02-09"], ["nectar", "2027-02-16"], ["droplet", "2027-02-23"],
+  ["garden", "2027-03-02"], ["slingshot", "2027-03-09"], ["nectar", "2027-03-16"], ["droplet", "2027-03-23"],
+  ["garden", "2027-03-30"], ["slingshot", "2027-04-06"], ["nectar", "2027-04-13"], ["droplet", "2027-04-20"],
+  ["garden", "2027-04-27"]
  ],
  "races": [
-  ["balloon", "2027-02-13", 2], ["snail", "2027-02-20", 2], ["balloon", "2027-02-24", 1], ["snail", "2027-03-06", 2], ["balloon", "2027-03-13", 2], ["snail", "2027-03-17", 1],
-  ["balloon", "2027-03-27", 2], ["snail", "2027-04-01", 1], ["balloon", "2027-04-10", 2], ["snail", "2027-04-17", 2], ["balloon", "2027-04-24", 2], ["snail", "2027-05-01", 2]
+  ["snail", "2027-02-06", 2], ["balloon", "2027-02-13", 2], ["snail", "2027-02-20", 2], ["balloon", "2027-02-27", 2], ["snail", "2027-03-06", 2], ["balloon", "2027-03-13", 2], ["snail", "2027-03-20", 2],
+  ["balloon", "2027-03-27", 2], ["snail", "2027-04-03", 2], ["balloon", "2027-04-10", 2], ["snail", "2027-04-17", 2], ["balloon", "2027-04-24", 2], ["snail", "2027-05-01", 2]
  ],
  "passes": [
   {"name": "Sweet Hearts", "from": "2027-02-01", "to": "2027-02-28", "ready": "yes"},

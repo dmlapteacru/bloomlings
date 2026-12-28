@@ -78,7 +78,7 @@ dialog::backdrop{background:rgba(8,14,10,.6)}.shut{display:block;margin:14px aut
 <body>
 <main>
 <h1>Календарь игры: 1&nbsp;февраля – 2&nbsp;мая&nbsp;2027</h1>
-<p>Черновик на 13 недель. В обычной неделе две мини-игры по три дня и одна гонка. В шести неделях, когда открывается или в разгаре большой ивент, мини-игра одна. По понедельникам новое не начинается: прошлые игры закончились, следующая завтра.</p>
+<p>Черновик на 13 недель. Со вторника по пятницу идёт мини-игра одного из героев, в выходные гонка, по понедельникам новое не начинается. Четыре героя сменяют друг друга по кругу, поверх них пять больших ивентов.</p>
 <dl class="facts" id="facts"></dl>
 
 <section class="look">
@@ -92,25 +92,35 @@ dialog::backdrop{background:rgba(8,14,10,.6)}.shut{display:block;margin:14px aut
 </section>
 
 <h2>Сколько контента это требует</h2>
-<p>Пока неизвестно, сколько уровней в день проходит обычный игрок. Подвиньте число и посмотрите, на что его хватает при сегодняшних наградах.</p>
-<div class="calc"><label for="wins">Побед в день <output id="winsOut" for="wins"></output><input id="wins" type="range" min="5" max="80" step="5" value="20"></label><dl id="calc"></dl></div>
+<p>Наш уровень идёт в среднем 2,4 минуты без раздумий: Normal чуть больше двух минут, Hard и Super Hard больше трёх. Поэтому для примера стоит 5 побед в день. Подвиньте число и посмотрите, на что его хватает при сегодняшних наградах.</p>
+<div class="calc"><label for="wins">Побед в день <output id="winsOut" for="wins"></output><input id="wins" type="range" min="1" max="30" step="1" value="5"></label><dl id="calc"></dl></div>
 
-<h2>Мини-игры и запас стадий</h2>
-<p>Одна игра возвращается не раньше чем через четыре недели. Чтобы за три месяца столы и сады не повторились, на каждый запуск нужно по 20 новых стадий.</p>
-<div class="wide"><table class="stack"><thead><tr><th>Игра</th><th>Запуски</th><th class="n">Стадий сейчас</th><th class="n">Нужно</th><th>Откуда возьмутся</th></tr></thead><tbody id="games"></tbody></table></div>
+<h2>Что оставляем</h2>
+<div class="wide"><table class="stack"><thead><tr><th>Решение</th><th>Что</th><th>Почему</th></tr></thead><tbody>
+<tr><td class="nm">Оставить</td><td>Рогатка, Капли, Сад Sprig</td><td>Один тап, один результат, 1–3 секунды. Успеваешь между уровнями и сразу играешь дальше</td></tr>
+<tr><td class="nm">Оставить и ускорить</td><td>Нектар</td><td>Игра на подумать: один жетон это 4–6 тапов и 10–25 секунд. Предлагаю не больше четырёх мест в рецепте</td></tr>
+<tr><td class="nm">Оставить</td><td>Гонка улиток и Битва шаров</td><td>Не отнимают времени: двигаются сами от побед. Правила одни, картинка по очереди разная</td></tr>
+<tr><td class="nm">Оставить</td><td>Heart Week, Rooftop Romance, Egg Trail, Earth Day, пасс, полоса недели, Daily Reward</td><td>Идут от побед в уровнях или занимают несколько секунд</td></tr>
+<tr><td class="nm">Отложить</td><td>Божьи коровки, Бабочки, Flower Pop, Пиратская тропа</td><td>Готовы и остаются в запасе. Любую можно поставить пятой, когда четыре надоедят</td></tr>
+<tr><td class="nm">Убрать</td><td>Грибы</td><td>Ваше решение</td></tr>
+</tbody></table></div>
+
+<h2>Четыре игры и запас стадий</h2>
+<p>Каждая игра возвращается раз в четыре недели. Чтобы за три месяца столы и сады не повторились, на каждый запуск нужно по 20 новых стадий.</p>
+<div class="wide"><table class="stack"><thead><tr><th>Игра</th><th>Запуски</th><th>Один жетон</th><th class="n">Жетонов на стадию</th><th class="n">Стадий сейчас</th><th class="n">Нужно</th></tr></thead><tbody id="games"></tbody></table></div>
 
 <h2>Полоса на главном экране и достижения</h2>
 <div class="two">
-<div><p><b>Полоса недели.</b> Сейчас полоса бесконечная: подарок каждые 25 побед. Предлагаю начинать её с нуля каждый понедельник.</p><ul class="plain"><li>Шесть подарков за неделю, например на 5, 15, 30, 50, 75 и 100 победах. Первый легко взять в первый же день.</li><li>Что игрок заработал и не забрал, выдаём сами в понедельник. Ничего не сгорает.</li><li>Общее число пройденных уровней остаётся в профиле.</li></ul></div>
-<div><p><b>Достижения.</b> Им не нужно место на главном экране, поэтому они идут рядом с любым ивентом.</p><ul class="plain"><li>За каждый законченный большой ивент фото в Memory Lane и значок. За три месяца это пять фото.</li><li>Достижение месяца: открыть последний сундук в трёх мини-играх. Оно даёт повод вернуться во вторую и третью игру.</li><li>Таблица лидеров уже считает сезон по месяцам: февраль, март, апрель.</li></ul></div>
+<div><p><b>Полоса недели.</b> Сейчас полоса бесконечная: подарок каждые 25 побед. Предлагаю начинать её с нуля каждый понедельник.</p><ul class="plain"><li>Шесть подарков за неделю, например на 3, 8, 15, 25, 35 и 50 победах. Первый легко взять в первый же день.</li><li>Что игрок заработал и не забрал, выдаём сами в понедельник. Ничего не сгорает.</li><li>Общее число пройденных уровней остаётся в профиле.</li></ul></div>
+<div><p><b>Достижения.</b> Им не нужно место на главном экране, поэтому они идут рядом с любым ивентом.</p><ul class="plain"><li>За каждый законченный большой ивент фото в Memory Lane и значок. За три месяца это пять фото.</li><li>Достижение месяца: открыть последний сундук в двух мини-играх. Оно даёт повод вернуться в следующую игру.</li><li>Таблица лидеров уже считает сезон по месяцам: февраль, март, апрель.</li></ul></div>
 </div>
 
 <h2>Что готово, а чего нет</h2>
 <div class="wide"><table class="stack"><thead><tr><th>Что</th><th>Сейчас</th><th>Нужно для календаря</th></tr></thead><tbody>
 <tr><td class="nm">Heart Week, Rooftop Romance, Egg Trail, Earth Day</td><td>Готовы, играются в тестовой сборке</td><td>Только даты запуска</td></tr>
 <tr><td class="nm">Ивент к 8 Марта</td><td>Ничего нет</td><td>Идея и картинки. Удобнее всего стройка сцены, как Rooftop Romance: весь код уже есть</td></tr>
-<tr><td class="nm">Мини-игры</td><td>Девять игр играются, стадий мало</td><td>Запуск по датам, запас стадий, сохранение прогресса после закрытия игры (нет у семи), настоящая выдача наград</td></tr>
-<tr><td class="nm">Гонки</td><td>Готовы, но длятся 2 часа</td><td>Длина 1 и 2 дня и соперники, рассчитанные на такое время</td></tr>
+<tr><td class="nm">Мини-игры</td><td>Четыре игры играются, стадий мало</td><td>Запуск по датам, запас стадий, сохранение прогресса после закрытия игры, настоящая выдача наград</td></tr>
+<tr><td class="nm">Гонки</td><td>Готовы, но длятся 2 часа</td><td>Длина 2 дня и соперники, рассчитанные на выходные</td></tr>
 <tr><td class="nm">Пасс</td><td>Готов один сезон, Sweet Hearts, на 14 дней</td><td>Сезоны по 4 недели и картинки для трёх следующих</td></tr>
 <tr><td class="nm">Полоса недели</td><td>Не обнуляется</td><td>Неделя, подарки, выдача забытого</td></tr>
 <tr><td class="nm">Предложения</td><td>Карточки есть, покупок пока нет</td><td>Состав четырёх наборов к праздникам</td></tr>
@@ -118,20 +128,22 @@ dialog::backdrop{background:rgba(8,14,10,.6)}.shut{display:block;margin:14px aut
 
 <h2>Что я нашёл, пока раскладывал</h2>
 <ol>
+<li><b>Жетоны считаются одинаково, а нужны по-разному.</b> Победа в среднем даёт 1,3 жетона в любой игре. Но саду на одну стадию нужен 31 совочек, а нектару 3 капли. Награду за победу надо задать каждой игре свою.</li>
 <li><b>Ивенты спорят с мини-играми.</b> Уровни Heart Week и Egg Trail не дают желудей, совочков, очков пасса и улиток для гонки. Игрок на ивенте стоит на месте во всём остальном. Предлагаю давать за них столько же, сколько за обычные уровни.</li>
 <li><b>Три разных сердечка в феврале.</b> Жизни, очки пасса и валюта Rooftop Romance выглядят как сердце. Очкам пасса лучше дать свой знак.</li>
-<li><b>Совочки в двух играх.</b> Они нужны и в Саду Sprig, и в Earth Day, поэтому я развёл их по разным неделям.</li>
+<li><b>Совочки в двух играх.</b> Они нужны и в Саду Sprig, и в Earth Day, поэтому они стоят в разные недели.</li>
 <li><b>Сейчас на главном экране около двадцати пузырьков.</b> Это потому, что в тестовой сборке открыто всё сразу. По календарю их от трёх до семи.</li>
 </ol>
 
 <h2>Что решить вам</h2>
 <ol>
-<li><b>Ритм.</b> Две мини-игры и одна гонка в обычную неделю. Если это много, вторую игру легко убрать: останется одна на 5–6 дней.</li>
+<li><b>Набор.</b> Четыре игры героев, гонка и большие ивенты, остальное в запасе.</li>
+<li><b>Нектар.</b> Оставить как игру на подумать, но с рецептами не длиннее четырёх мест. Если и так медленно, у Bloom есть замена: Flower Pop, один тап и цепочка цветов.</li>
 <li><b>Длина сезона пасса.</b> Предлагаю 4 недели вместо двух. Тогда за три месяца нужны четыре сезона, а не семь.</li>
 <li><b>Полоса недели</b> с обнулением по понедельникам и шестью подарками.</li>
 <li><b>Тема к 8 Марта.</b> Например, цветочная лавка или весенняя оранжерея, которую игрок собирает по частям.</li>
 </ol>
-<p class="soft">Дальше, когда ритм утверждён: считаем победы в день по записанной статистике раундов, от них число стадий и сколько желудей давать за уровень.</p>
+<p class="soft">Дальше, когда набор утверждён: задаём каждой игре, сколько жетонов давать за уровень, и от этого считаем стадии.</p>
 </main>
 <dialog id="sheet" aria-label="Главный экран в выбранный день"><div id="sheetDay"></div><button class="shut" id="shut">Закрыть</button></dialog>
 <script>
@@ -147,14 +159,14 @@ const $=id=>document.getElementById(id);
 const runs=[];
 const add=(kind,g,a,b)=>runs.push({kind,name:g.name,pic:g.pic,ready:g.ready,note:g.note,a:num(a)-first,b:num(b)-first});
 for(const[k,a,b]of C.events)add('event',C.games[k],a,b);
-for(const[k,a]of C.minis)runs.push({kind:'mini',key:k,name:C.games[k].name,pic:C.games[k].pic,a:num(a)-first,b:num(a)-first+2});
+for(const[k,a]of C.minis)runs.push({kind:'mini',key:k,name:C.games[k].name,pic:C.games[k].pic,a:num(a)-first,b:num(a)-first+C.miniDays-1});
 for(const[k,a,n]of C.races)runs.push({kind:'race',key:k,name:C.games[k].name,short:C.games[k].short,pic:C.games[k].pic,a:num(a)-first,b:num(a)-first+n-1});
 for(const p of C.passes)add('pass',{name:'Пасс «'+p.name+'»',pic:'bubble-bloompass',ready:p.ready},p.from,p.to);
 for(const o of C.offers)add('offer',{name:o.name,pic:'bubble-offer-bloom-chest'},o.from,o.to);
 for(const s of C.always)runs.push({kind:'always',name:s.name,pic:s.pic,note:s.note,a:0,b:N-1});
 const at=i=>runs.filter(r=>r.a<=i&&i<=r.b),counts=[...Array(N).keys()].map(i=>at(i).length);
 const mean=counts.reduce((a,b)=>a+b)/N;
-for(const[v,t]of[[C.events.length,'больших ивентов, они занимают '+[...Array(N).keys()].filter(i=>at(i).some(r=>r.kind==='event')).length+' дней из '+N],[C.minis.length,'запусков мини-игр, 9 разных игр'],[C.races.length,'гонок: 6 улиток и 6 шаров'],[mean.toFixed(1).replace('.',','),'пузырьков на главном экране в среднем, не больше '+Math.max(...counts)]]){const d=el('div');d.append(el('dt','',t),el('dd','',v));$('facts').append(d)}
+for(const[v,t]of[[C.events.length,'больших ивентов, они занимают '+[...Array(N).keys()].filter(i=>at(i).some(r=>r.kind==='event')).length+' дней из '+N],[C.minis.length,'недель с мини-игрой, четыре игры героев по кругу'],[C.races.length,'гонок по выходным: улитки и шары по очереди'],[mean.toFixed(1).replace('.',','),'пузырьков на главном экране в среднем, не больше '+Math.max(...counts)]]){const d=el('div');d.append(el('dt','',t),el('dd','',v));$('facts').append(d)}
 
 let now=13;
 function left(r,i){const n=r.b-i;return n?'ещё '+(n+1)+' '+word(n+1,'день','дня','дней'):'последний день'}
@@ -185,17 +197,18 @@ for(let w=0;w<N/7;w++){
  lanes.forEach((l,k)=>{for(const r of l){const x=Math.max(r.a,a),y=Math.min(r.b,b),e=el('div','run '+r.kind+(r.a>=a?' from':'')+(r.b<=b?' to':'')+(x===y?' one':'')+(r.kind==='pass'?' thin':'')+(r.kind==='event'&&r.ready==='no'?' todo':''));e.style.gridColumn=(x-a+1)+'/'+(y-a+2);e.style.gridRow=k+2;if(r.kind!=='pass'&&r.pic)e.append(pic(r.pic));if(x!==y||r.kind==='pass')e.append(el('span','',r.short||r.name));row.append(e)}});
  cal.append(row)}
 
-const HAVE={garden:[6,'По номеру, сами'],slingshot:[6,'Генератор столов и проверка физикой'],nectar:[6,'По номеру, сами'],ladybug:[5,'По номеру, сами'],droplet:[10,'Стадия здесь просто число очков'],treasure:['3 карты','Новые длины и награды в настройках'],butterfly:[3,'По номеру, сами'],flowerpop:[6,'Генератор прудов и проверка решателем'],lucky:['без конца','Уже по номеру, сами']};
-for(const k in HAVE){const g=C.games[k],m=runs.filter(r=>r.key===k),t=el('tr'),n=el('td','nm');n.append(pic(g.pic),g.name);const free=k==='lucky'||k==='treasure';
- const cell=(l,c,x)=>{const d=el('td',c,x);d.dataset.l=l;return d};t.append(n,cell('Запуски','',m.map(r=>date(r.a).getUTCMonth()===date(r.b).getUTCMonth()?date(r.a).getUTCDate()+'–'+dm(r.b):dm(r.a)+' – '+dm(r.b)).join(', ')),cell('Стадий сейчас','n',HAVE[k][0]),cell('Нужно','n',free?(k==='lucky'?'хватает':m.length*3+' карт'):m.length*20),cell('Откуда','',HAVE[k][1]));$('games').append(t)}
+const HAVE={garden:['1–2 с, тап по грядке',31,6],slingshot:['около 2 с, выстрел',10,6],nectar:['10–25 с, проба рецепта',3,6],droplet:['2–3 с, капля падает',7,6]};
+for(const k in HAVE){const g=C.games[k],m=runs.filter(r=>r.key===k),h=HAVE[k],t=el('tr'),n=el('td','nm');n.append(pic(g.pic),g.name);
+ const cell=(l,c,x)=>{const d=el('td',c,x);d.dataset.l=l;return d};t.append(n,cell('Запуски','',m.map(r=>date(r.a).getUTCMonth()===date(r.b).getUTCMonth()?date(r.a).getUTCDate()+'–'+dm(r.b):dm(r.a)+' – '+dm(r.b)).join(', ')),cell('Один жетон','',h[0]),cell('Жетонов на стадию','n',h[1]),cell('Стадий сейчас','n',h[2]),cell('Нужно','n',m.length*20));$('games').append(t)}
 
 const LEVELS=450,EVENTLEVELS=103,TOKEN=19/15,HEARTS=200;
-function calc(){const w=+$('wins').value,need=w*N-EVENTLEVELS,fit=Math.round((LEVELS+EVENTLEVELS)/w),tok=Math.round(w*3*TOKEN),pass=HEARTS/(w*TOKEN*3);$('winsOut').textContent=w;$('calc').textContent='';
+function calc(){const w=+$('wins').value,need=w*N-EVENTLEVELS,fit=Math.round((LEVELS+EVENTLEVELS)/w),tok=Math.round(w*C.miniDays*TOKEN),pass=HEARTS/(w*TOKEN*3);$('winsOut').textContent=w;$('calc').textContent='';
  const f=x=>x.toLocaleString('ru-RU'),r1=x=>x.toFixed(1).replace('.',',').replace(',0','');
  for(const[t,b,s]of[['Уровни основной игры',f(Math.max(0,need)),fit>=N?'нужно к 2 мая. Готово 450, этого хватает':'нужно к 2 мая. Готово 450, вместе с ивентами их хватит на '+fit+' '+word(fit,'день','дня','дней')],
-  ['Жетоны за три дня мини-игры',f(tok),'это '+Math.min(20,Math.floor(tok/10))+' '+word(Math.min(20,Math.floor(tok/10)),'стол','стола','столов')+' рогатки из 20. Чтобы пройти все, нужно '+r1(Math.max(1,200/(w*3)))+' жёлудя за победу вместо 1,3'],
+  ['Жетоны за четыре дня мини-игры',f(tok),'хватит примерно на столько стадий из 20: '+['garden','slingshot','droplet','nectar'].map(k=>C.games[k].name+' '+Math.min(20,Math.round(tok/HAVE[k][1]))).join(', ')],
   ['Пасс',pass<1?'меньше дня':r1(pass)+' '+(pass%1&&r1(pass).includes(',')?'дня':word(Math.round(pass),'день','дня','дней')),'и все 20 ступеней пройдены. Для сезона в 28 дней ступени должны быть дороже примерно в '+Math.max(1,Math.round(28/pass))+' '+word(Math.max(1,Math.round(28/pass)),'раз','раза','раз')],
-  ['Полоса недели',f(w*7),'побед за неделю'+(w*7<100?', последний подарок на 100 достанется самым активным':', последний подарок на 100 берётся на '+Math.ceil(100/w)+'-й день')]]){const d=el('div'),q=el('dd');q.append(el('b','',b),' '+s);d.append(el('dt','',t),q);$('calc').append(d)}}
+  ['Время в уровнях',f(Math.round(w*2.4))+' мин','в день без раздумий, проигрышей и повторов'],
+  ['Полоса недели',f(w*7),'побед за неделю'+(w*7<50?', последний подарок на 50 достанется самым активным':', последний подарок на 50 берётся на '+Math.ceil(50/w)+'-й день')]]){const d=el('div'),q=el('dd');q.append(el('b','',b),' '+s);d.append(el('dt','',t),q);$('calc').append(d)}}
 $('wins').oninput=calc;calc();pick(now);
 document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')pick(now+1);if(e.key==='ArrowLeft')pick(now-1)});
 }

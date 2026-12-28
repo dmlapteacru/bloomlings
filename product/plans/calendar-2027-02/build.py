@@ -9,7 +9,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..')); ART = os.path.join(REPO, 'client/Assets/Bloomlings/Art')
 c = json.load(open(os.path.join(HERE, 'calendar.json'), encoding='utf-8')); D = dt.date.fromisoformat; ONE = dt.timedelta(1)
 first, last = D(c['from']), D(c['to']); days = [first + ONE * i for i in range((last - first).days + 1)]
-runs = [('event', k, D(a), D(b)) for k, a, b in c['events']] + [('mini', k, D(a), D(a) + ONE * 2) for k, a in c['minis']] + [('race', k, D(a), D(a) + ONE * (n - 1)) for k, a, n in c['races']]
+runs = [('event', k, D(a), D(b)) for k, a, b in c['events']] + [('mini', k, D(a), D(a) + ONE * (c['miniDays'] - 1)) for k, a in c['minis']] + [('race', k, D(a), D(a) + ONE * (n - 1)) for k, a, n in c['races']]
 on = lambda kind, d: [r for r in runs if r[0] == kind and r[2] <= d <= r[3]]
 bad = []
 def rule(ok, text): bad.append(text) if not ok else None
