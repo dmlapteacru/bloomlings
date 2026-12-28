@@ -85,15 +85,17 @@ export function columnsFor(N){return N<700?[3]:N<1000?[3,4]:[4,5];}
 export const classOf=n=>(n>100?n%10===0:n%15===0)?'Super Hard':n%5===0?'Hard':'Normal';
 // hidden cells ('cells') at 51/53 (the owner's amendment of 2026-11-01) and latch + acorn key ('latch') at 61/63 (the
 // owner's second amendment of 2026-11-01, wave plan v2: both new mechanics in the wave L51–L100; 17 §9)
-// (Bloom's seed, once 301 and 303, is put off with no number yet: the owner, 2026-12-26, 17 §9)
-export const INTRO=[['hidden',6,8],['links',11,13],['bridge',16,18],['cells',51,53],['latch',61,63],['canal',101,103],['shutters',121,123],['repair',201,203],['bud',251,253],['well',351,353],['stacks',451,453]];
+// Bloom's seed ('seed') at 451/453 (the owner, 2026-12-28; once 301 and 303, put off on 2026-12-26); the stacks of one
+// material ('stacks'), planned there before, wait for a number of the owner's (17 §9)
+export const INTRO=[['hidden',6,8],['links',11,13],['bridge',16,18],['cells',51,53],['latch',61,63],['canal',101,103],['shutters',121,123],['repair',201,203],['bud',251,253],['well',351,353],['seed',451,453]];
 export const MECH_RU={hidden:'скрытые поды',links:'связки',bridge:'мост Sprig',latch:'засов и ключ',canal:'водный канал Drop',shutters:'деревянные створки Twig',repair:'ремонт пятого места Twig',bud:'закрытый бутон Bloom',seed:'семечко Bloom',well:'колодец Drop',cells:'скрытые клетки',stacks:'стопки одного материала'};
 // what the round engine (tools/rounds/engine.mjs) really plays and the builder can place today; the rest waits for an
 // engine change (§14). The Drop water channel ('canal') and the Twig wooden shutters ('shutters') since 2026-11-05
 // (levels.mjs placeChannel, placeShutters; README «Channel», «Shutters»); Twig's repair of the fifth place ('repair') since 2026-12-13
 // (levels.mjs pickRepair; README «Repair»); Bloom's closed bud ('bud') since 2026-12-24 (levels.mjs placeBuds; README «Bud»);
-// Drop's well ('well') since 2026-12-27 (levels.mjs placeWells; README «Well»)
-export const SUPPORTED=new Set(['hidden','links','bridge','cells','latch','canal','shutters','repair','bud','well']);
+// Drop's well ('well') since 2026-12-27 (levels.mjs placeWells; README «Well»); Bloom's seed ('seed') since 2026-12-28
+// (levels.mjs pickSeeds; README «Seed»)
+export const SUPPORTED=new Set(['hidden','links','bridge','cells','latch','canal','shutters','repair','bud','well','seed']);
 // hidden pods and hidden cells are interchangeable unknowns and never on one level (17 §8, the owner, 2026-11-01)
 export const EXCLUSIVE=[['hidden','cells']];
 export const recipeAllowed=recipe=>{const t=(recipe||'none').split('+');return !EXCLUSIVE.some(g=>g.every(m=>t.includes(m)));};

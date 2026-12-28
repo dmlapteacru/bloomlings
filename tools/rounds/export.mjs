@@ -25,7 +25,7 @@ import {validate} from './schema.mjs';import {Worker,isMainThread,parentPort,wor
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 export const POLICY='17§5 extended: uniform over legal actions + wait before a state event';
 export const FIXTURE_POLICY='17§5 extended';
-const MECHANICS=['hidden','links','bridge','cells','latch','canal','shutters','repair','bud','well'];
+const MECHANICS=['hidden','links','bridge','cells','latch','canal','shutters','repair','bud','well','seed'];
 // owner decisions behind a level's exception string (content/rounds/levels keeps them as a note); the rule names the
 // audit failure it excuses, matched on the audit's own wording
 export const OWNER_EXCEPTIONS={
@@ -91,6 +91,8 @@ export function levelV1(L,engine,definitionVersion=1){const d=L.definition,n=L.l
   tray:d.tray,
   // latch + acorn key (17 §8, 2026-11-01): {column, depth, key} each, key a cell index of the rows (bottom first, y*w+x)
   ...(d.latches&&d.latches.length?{latches:d.latches.map(l=>({column:l.column,depth:l.depth,key:l.key}))}:{}),
+  // Bloom's seeds (17 §8, 2026-12-28): the pod that carries it, the capsule (a pod of `pods` in no column of `tray`), the two columns
+  ...(d.seeds&&d.seeds.length?{seeds:d.seeds.map(s=>({parent:s.parent,child:s.child,columns:s.columns.slice()}))}:{}),
   // Twig's repair of the fifth place (17 §8, 2026-12-13): four places at the start, capacity the full row
   ...(d.repair?{repair:{code:d.repair.material,count:d.repair.count}}:{}),
   mechanics:MECHANICS.filter(m=>recipe.includes(m)),...(ex?{exception:ex}:{}),engine};}
@@ -144,7 +146,7 @@ export function auditCheck(from,to,levels){const report=path.join(ROUNDS,`audit-
 
 // ---- the pilot's catalog hash (tools/gameplay-pilot-v12/build.mjs): did the owner play these very definitions? ----
 function pilotCatalogHash(levelsInOrder){return sha256(JSON.stringify(levelsInOrder.map(L=>{const d=L.definition;
- return {id:L.level,title:d.title,subject:L.picture,w:d.w,h:d.h,rowsBottomFirst:d.rowsBottomFirst,entries:d.entries,capacity:d.capacity,pods:d.pods,tray:d.tray,difficulty:L.cls,...(d.hero?{hero:d.hero}:{}),...(d.hiddenCells?{hiddenCells:d.hiddenCells}:{}),...(d.latches?{latches:d.latches}:{}),...(d.channel?{channel:d.channel}:{}),...(d.shutters?{shutters:d.shutters}:{}),...(d.repair?{repair:d.repair}:{}),...(d.buds?{buds:d.buds}:{}),...(d.wells?{wells:d.wells}:{})};})));}
+ return {id:L.level,title:d.title,subject:L.picture,w:d.w,h:d.h,rowsBottomFirst:d.rowsBottomFirst,entries:d.entries,capacity:d.capacity,pods:d.pods,tray:d.tray,difficulty:L.cls,...(d.hero?{hero:d.hero}:{}),...(d.hiddenCells?{hiddenCells:d.hiddenCells}:{}),...(d.latches?{latches:d.latches}:{}),...(d.channel?{channel:d.channel}:{}),...(d.shutters?{shutters:d.shutters}:{}),...(d.repair?{repair:d.repair}:{}),...(d.buds?{buds:d.buds}:{}),...(d.wells?{wells:d.wells}:{}),...(d.seeds?{seeds:d.seeds}:{})};})));}
 
 // ---- export ----
 // --repack (the owner, 2026-11-02: «не перегенерировать… записать какое-то исключение»): an already transferred wave,
@@ -242,7 +244,7 @@ export async function exportWave(from,to,{out,ownerResults=[],game=path.join(roo
  return {ok:!errors.length,failures:[],errors,manifest};}
 
 // the conformance fixture has no JSON schema; its contract shape is checked here
-export function fixtureShape(f){const e=[],sig=/^sha256:[0-9a-f]{64}$/,int=x=>Number.isInteger(x)&&x>=0,cmd=c=>c&&(c.type==='tap'?int(c.pod):c.type==='bridge'?int(c.choice):c.type==='channel'?int(c.exit):false)&&int(c.atUs);
+export function fixtureShape(f){const e=[],sig=/^sha256:[0-9a-f]{64}$/,int=x=>Number.isInteger(x)&&x>=0,cmd=c=>c&&(c.type==='tap'?int(c.pod):c.type==='bridge'?int(c.choice):c.type==='channel'?int(c.exit):c.type==='plant'?int(c.seed)&&int(c.column):false)&&int(c.atUs);
  if(f.format!=='round-conformance.v1')e.push('format');if(!int(f.number)||!int(f.definitionVersion))e.push('number / definitionVersion');
  if(!f.engine||['rules','timeline','palette','clock'].some(k=>!/^[0-9a-f]{64}$/.test(f.engine[k])))e.push('engine');
  const s=f.solution;if(!s||!Array.isArray(s.windows)||!s.windows.length)e.push('solution.windows');

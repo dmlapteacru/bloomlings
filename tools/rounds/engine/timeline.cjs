@@ -1,4 +1,11 @@
-/* Drop's well (17 §8, 2026-12-27; README «Well»): a walker sent to a well takes one of its deliveries still free (its number −
+/* Bloom's seed (17 §8, 2026-12-28; README «Seed»): the clear that ends a parent's work (nothing of it left to send, nobody of
+ * it on the way to a target; the returns are not awaited) ripens its seed last of all that clear's consequences (seedRipe,
+ * `at`). Everything due at that same moment still happens and the couriers of that moment leave; then the model time
+ * stands still until the capsule is planted (`pending` is false while a choice is open, advance does nothing), with the
+ * couriers where they are. The plant command commits at that time, free and at once ({plant}); with several ripe seeds the
+ * next choice is open right after it, and after the last one the time goes on. A checkpoint keeps the seeds' stages, the
+ * planted capsules and, with latches, which are closed; the parents' walkers on their way are counted from its jobs.
+ * Drop's well (17 §8, 2026-12-27; README «Well»): a walker sent to a well takes one of its deliveries still free (its number −
  * the walkers on their way), walks to its nearest cell (its job carries `well`; its cell is that cell) and is gone at its
  * clear: it jumps in, so it is home at once (done = clear) and nobody walks back. Its clear lowers the number (wellFill) and
  * the last one opens the area (wellOpen), then the shutters, buds, repair, reveals, latches and channel follow as after
@@ -37,7 +44,7 @@
  const order={clear:0,arrive:1,return:2,release:3,check:4};
  class Timeline{
   constructor(state,saved=null){
-   this.state=R.clone(state);this.shown=this.state;this.steps=[];this.cursor=0;this.now=0;this.serial=0;this.processedCells=0;this.jobs=new Map();this.reserved=new Int32Array(state.board.length).fill(-1);this.inFlight=new Int16Array(state.level.pods.length);this.departReady=new Float64Array(state.level.pods.length);this.wellOut=state.well?new Int16Array(state.well.length):null;this.clearLogs();
+   this.state=R.clone(state);this.shown=this.state;this.steps=[];this.cursor=0;this.now=0;this.serial=0;this.processedCells=0;this.jobs=new Map();this.reserved=new Int32Array(state.board.length).fill(-1);this.inFlight=new Int16Array(state.level.pods.length);this.departReady=new Float64Array(state.level.pods.length);this.wellOut=state.well?new Int16Array(state.well.length):null;this.out=state.seed?new Int16Array(state.level.pods.length):null;this.clearLogs();
    if(saved){
     if(saved.profile!==JSON.stringify({...PROFILE,tail:TAIL})||saved.definition!==JSON.stringify(state.level))throw Error('Stale checkpoint');
     // a repair level saved after its repair has five places (17 §8); syncRepair below checks them against the board
@@ -45,17 +52,27 @@
     Object.assign(this.state,{serial:saved.state.serial,bridge:saved.state.bridge,status:saved.state.status,_reach:null});
     if(this.state.meta.channel){const c=saved.state.channel;if(!Number.isInteger(c)||c<-1||c>=this.state.meta.channel.exits.length)throw Error('Invalid checkpoint');this.state.channel=c;}
     if(this.state.well){const w=saved.state.well;if(!Array.isArray(w)||w.length!==this.state.well.length||w.some((k,i)=>!Number.isInteger(k)||k<0||k>this.state.meta.wells[i].count))throw Error('Invalid checkpoint');this.state.well=Int16Array.from(w);R.syncWells(this.state);}
+    if(this.state.seed){
+     const st=saved.state,{seed,front}=st,m=this.state.meta.seeds,whole=(a,n,hi)=>Array.isArray(a)&&a.length===n&&a.every(k=>Number.isInteger(k)&&k>=0&&k<=hi);
+     if(!whole(seed,m.length,2)||!Array.isArray(front)||front.length!==this.state.front.length||front.some(f=>!Array.isArray(f))||front.flat().some((p,i,a)=>a.indexOf(p)!==i||!m.some((x,k)=>x.child===p&&seed[k]===2)))throw Error('Invalid checkpoint');
+     this.state.seed=Uint8Array.from(seed);this.state.front=front.map(f=>f.slice());
+    }
     R.syncShutters(this.state);R.syncBuds(this.state);
     if(this.state.meta.repair&&(this.state.slots.length===R.CAPACITY)!==R.repairDue(this.state))throw Error('Invalid checkpoint');
     R.syncCells(this.state);R.syncLatches(this.state);R.syncChannel(this.state);
+    // a planted capsule may cover an open latch, so on a level with seeds the latches are kept as saved
+    if(this.state.seed&&this.state.latched){const l=saved.state.latched,ls=this.state.meta.latches,h=this.state.heads;if(!Array.isArray(l)||l.length!==ls.length||l.some((k,i)=>(k!==0&&k!==1)||(k?h[ls[i].column]>ls[i].depth:h[ls[i].column]<ls[i].depth)))throw Error('Invalid checkpoint');this.state.latched=Uint8Array.from(l);this.state.latchedLeft=l.reduce((a,b)=>a+b,0);}
     this.steps=saved.steps.map(e=>({...e}));this.now=saved.now;this.serial=saved.serial;this.processedCells=saved.processedCells;this.jobs=new Map(saved.jobs.map(j=>[j.id,{...j,route:j.route.slice()}]));this.reserved=Int32Array.from(saved.reserved);this.inFlight=Int16Array.from(saved.inFlight);this.departReady=Float64Array.from(saved.departReady);
     if(this.wellOut)for(const j of this.jobs.values())if(j.well>=0&&j.clear>this.now)this.wellOut[j.well]++;
+    if(this.out)for(const j of this.jobs.values())if(j.clear>this.now)this.out[j.pod]++;
     if(!Number.isFinite(this.now)||this.now<0||this.steps.some(e=>e.at<this.now-1e-7))throw Error('Invalid event time');
    }
    this.updateStatus();this.assert();
   }
   clearLogs(){this.lastClears=[];this.lastEvents=[];this.lastPlans=[];this.lastAssignments=[];}
-  get pending(){return this.steps.length>0;}
+  // whether time moves on by itself: work is scheduled and no planting is open (17 §8 «Bloom Семечко»: the choice stops it)
+  get pending(){return this.steps.length>0&&!this.choosing;}
+  get choosing(){return R.ripeSeed(this.state)>=0;}
   get phase(){return this.now;}
   get status(){return this.pending?'Working':this.state.status;}
   get free(){return this.state.slots.reduce((n,p)=>n+(p<0),0);}
@@ -76,6 +93,7 @@
    const s=this.state;
    if(this.pending){s.status='Playing';return;}
    if(!R.workLeft(s)){s.status='Won';return;}
+   if(this.choosing){s.status='Playing';return;}
    if(R.bridgeChoices(s).length){s.status='Playing';return;}
    if(R.channelChoices(s).length){s.status='Playing';return;}
    if(!s.slots.includes(-1)){s.status='Jammed';return;}
@@ -92,7 +110,7 @@
      const route=R.routeTo(s,target),cell=well<0?target:route[route.length-1],ride=R.rideOf(s,route),id=++this.serial,distance=route.length-1,start=this.now,arrive=start+ride+Math.max(PROFILE.minOut,distance*PROFILE.outPerCell),clear=arrive+PROFILE.act,done=well<0?clear+Math.max(PROFILE.minReturn,distance*PROFILE.returnPerCell)+ride:clear;
      for(const c of route.slice(0,-1))if(s.board[c]!==R.OPEN)throw Error('Closed route at dispatch');
      const j={id,pod,cell,assigned:start,start,arrive,clear,done,route,frontier:offered,...(ride?{ride}:{}),...(well<0?{}:{well})};
-     this.jobs.set(id,j);if(well<0)this.reserved[cell]=id;else this.wellOut[well]++;this.inFlight[pod]++;s.remaining[pod]--;this.departReady[pod]=start+gap;
+     this.jobs.set(id,j);if(well<0)this.reserved[cell]=id;else this.wellOut[well]++;this.inFlight[pod]++;if(this.out)this.out[pod]++;s.remaining[pod]--;this.departReady[pod]=start+gap;
      const plan=[id,pod,cell,start,start,arrive,clear,done,route.length,j.frontier];this.lastPlans.push(plan);this.lastAssignments.push([id,pod,cell,start]);
      this.lastEvents.push({type:'assign',at:start,id},{type:'depart',at:start,id,plan});
      this.steps.push({type:'arrive',at:arrive,id},{type:'clear',at:clear,id},{type:'return',at:done,id});
@@ -108,9 +126,9 @@
    const reason=this.check(action);if(reason)return {accepted:false,reason,events:[]};this.clearLogs();const s=this.state,events=[];
    if(action.type==='tap'&&s.meta.groups[action.pod].length>1)R.compactSlots(s);
    if(action.type==='tap')for(const pod of s.meta.groups[action.pod]){
-    const column=s.level.tray.findIndex((stack,c)=>stack[s.heads[c]]===pod),slot=s.slots.indexOf(-1);
-    s.heads[column]++;s.slots[slot]=pod;s.ages[pod]=++s.serial;events.push({type:'commit',pod,slot});if(!s.revealed[pod]){s.revealed[pod]=1;events.push({type:'reveal',pod,mode:'sealed',color:s.level.pods[pod].color});}
-   }else if(action.type==='channel'){s.channel=action.exit;s._reach=null;events.push({type:'channelOpen',exit:action.exit});R.revealCells(s,events,this.now);}
+    const slot=s.slots.indexOf(-1);R.launch(s,pod);s.slots[slot]=pod;s.ages[pod]=++s.serial;events.push({type:'commit',pod,slot});if(!s.revealed[pod]){s.revealed[pod]=1;events.push({type:'reveal',pod,mode:'sealed',color:s.level.pods[pod].color});}
+   }else if(action.type==='plant')R.plant(s,action.seed,action.column,events);
+   else if(action.type==='channel'){s.channel=action.exit;s._reach=null;events.push({type:'channelOpen',exit:action.exit});R.revealCells(s,events,this.now);}
    else{const c=s.level.hero.choices[action.choice];s.board[c.cell]=R.OPEN;s.bridge=action.choice;s._reach=null;events.push({type:'bridge',cell:c.cell});R.revealCells(s,events,this.now);}
    // latch + key (17 §8): a latch the tap brought to the top, or whose key the bridge or the channel reached, opens now
    R.openLatches(s,events,this.now);
@@ -122,7 +140,7 @@
   advance(milliseconds,speed=1){
    if(!Number.isFinite(milliseconds)||milliseconds<0||![1,2,TAIL.speed].includes(speed))throw Error('Invalid time');this.clearLogs();if(!this.pending)return false;
    const end=this.now+milliseconds*speed;let changed=false;
-   while(this.steps.length&&this.steps[0].at<=end+1e-7){
+   while(this.pending&&this.steps[0].at<=end+1e-7){
     this.now=this.steps[0].at;const due=[];while(this.steps.length&&this.steps[0].at<=this.now)due.push(this.steps.shift());
     for(const e of due){
      if(e.type==='check')continue;
@@ -153,6 +171,9 @@
       if(R.openLatches(this.state,this.lastEvents,this.now))for(const p of R.topPods(this.state))if(!this.state.revealed[p]&&this.state.level.pods[p].mystery!=='sealed'){this.state.revealed[p]=1;this.lastEvents.push({type:'reveal',at:this.now,pod:p,mode:'depth',color:this.state.level.pods[p].color});}
       // water channel (17 §8): the clear that reached the spring makes the channel ready at its time
       R.readyChannel(this.state,this.lastEvents,this.now);
+      // seeds (17 §8): the clear that ended a parent's work ripens its seed at its time; after everything of this moment the
+      // time stands still until it is planted
+      if(this.out){this.out[j.pod]--;R.ripen(this.state,this.out,this.lastEvents,this.now);}
      }
      if(e.type==='return'){this.inFlight[j.pod]--;this.jobs.delete(j.id);}
     }
@@ -160,7 +181,7 @@
    }
    if(this.pending)this.now=Math.max(end,this.now);this.lastClears=this.lastClears.slice(-32);this.updateStatus();this.assert();return changed;
   }
-  snapshot(){const state={serial:this.state.serial,bridge:this.state.bridge,status:this.state.status,...(this.state.meta.channel?{channel:this.state.channel}:{}),...(this.state.well?{well:Array.from(this.state.well)}:{})};for(const k of fields)state[k]=Array.from(this.state[k]);return {profile:JSON.stringify({...PROFILE,tail:TAIL}),definition:JSON.stringify(this.state.level),state,steps:this.steps.map(e=>({...e})),now:this.now,serial:this.serial,processedCells:this.processedCells,jobs:[...this.jobs.values()].map(j=>({...j,route:j.route.slice()})),reserved:Array.from(this.reserved),inFlight:Array.from(this.inFlight),departReady:Array.from(this.departReady)};}
+  snapshot(){const state={serial:this.state.serial,bridge:this.state.bridge,status:this.state.status,...(this.state.meta.channel?{channel:this.state.channel}:{}),...(this.state.well?{well:Array.from(this.state.well)}:{}),...(this.state.seed?{seed:Array.from(this.state.seed),front:this.state.front.map(f=>f.slice()),...(this.state.latched?{latched:Array.from(this.state.latched)}:{})}:{})};for(const k of fields)state[k]=Array.from(this.state[k]);return {profile:JSON.stringify({...PROFILE,tail:TAIL}),definition:JSON.stringify(this.state.level),state,steps:this.steps.map(e=>({...e})),now:this.now,serial:this.serial,processedCells:this.processedCells,jobs:[...this.jobs.values()].map(j=>({...j,route:j.route.slice()})),reserved:Array.from(this.reserved),inFlight:Array.from(this.inFlight),departReady:Array.from(this.departReady)};}
   assert(){
    const s=this.state,cells=new Int32Array(R.CHANNELS.length),work=cells.slice(),out=s.well?new Int16Array(s.well.length):null,flights=new Int16Array(s.remaining.length),reserved=new Map();
    for(const c of s.board)if(c>=0)cells[c]++;if(s.well)s.well.forEach((k,i)=>{cells[s.meta.wells[i].material]+=k;});s.remaining.forEach((n,p)=>{if(n<0)throw Error('Negative quota');work[s.meta.colours[p]]+=n;});
@@ -171,9 +192,9 @@
    if(this.inFlight.some((n,p)=>n<0||n!==flights[p]))throw Error('Flight count mismatch');
    if(out&&out.some((n,i)=>n!==this.wellOut[i]||n>s.well[i]))throw Error('Well deliveries mismatch');
    if(this.reserved.some((id,c)=>id>=0&&reserved.get(c)!==id))throw Error('Orphan reservation');
-   const live=s.level.tray.flatMap((stack,c)=>stack.slice(s.heads[c])).concat(Array.from(s.slots).filter(p=>p>=0));
+   const live=R.queued(s).concat(Array.from(s.slots).filter(p=>p>=0));
    if(new Set(live).size!==live.length||s.remaining.some((n,p)=>n>0&&!live.includes(p)))throw Error('Pod location mismatch');
-   if(!this.pending&&(this.jobs.size||this.reserved.some(id=>id>=0)))throw Error('Lost scheduled work');
+   if(!this.steps.length&&(this.jobs.size||this.reserved.some(id=>id>=0)))throw Error('Lost scheduled work');
    return true;
   }
  }

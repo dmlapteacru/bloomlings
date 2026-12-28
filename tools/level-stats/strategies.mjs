@@ -6,7 +6,8 @@
 // "diagonal" goes round the columns (c1, c2, c3, c1, …). Ties: the leftmost column first. Bridges (v8E/v9 pictures with a choice of bridge): the first choice, the planner
 // tries each.
 export const rng=seed=>{let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296;};};
-const columnOf=(s,p)=>s.level.tray.findIndex((stack,c)=>stack[s.heads[c]]===p);
+// (a planted capsule stands before its column's own queue: Bloom's seed, 17 §8, 2026-12-28)
+const columnOf=(s,p)=>s.level.tray.findIndex((stack,c)=>(s.front&&s.front[c].length?s.front[c][0]:stack[s.heads[c]])===p);
 const taps=m=>m.filter(a=>a.type==='tap');
 // how many cells of a capsule's colour the ants can reach now, not yet claimed (targets: never a hidden cell not yet
 // revealed, the round engine reveals a hidden cell when it becomes a target, 17 §8; a target past the board's cells is
@@ -18,8 +19,9 @@ function rowOf(s,p){const col=s.meta.colours[p],w=s.level.w,h=s.level.h,v=s.veil
  // a well's deliveries to come stand at its middle (17 §10)
  if(s.well)s.meta.wells.forEach((o,k)=>{if(o.material===col&&s.well[k]>0){sum+=s.well[k]*(h-1-o.cells.reduce((a,i)=>a+Math.floor(i/w),0)/o.cells.length);n+=s.well[k];}});
  return n?sum/n:h;}
-// a hero's choice first: a bridge, or the exit of a ready water channel (17 §8, the owner, 2026-11-05; the first offered)
-const bridgeFirst=m=>m.find(a=>a.type==='bridge')||m.find(a=>a.type==='channel');
+// a hero's choice first: an open planting (17 §8, 2026-12-28: nothing else is possible; the left column), a bridge, or the
+// exit of a ready water channel (17 §8, the owner, 2026-11-05; the first offered)
+const bridgeFirst=m=>m.find(a=>a.type==='plant')||m.find(a=>a.type==='bridge')||m.find(a=>a.type==='channel');
 export const STRATEGIES={
  'left-to-right':{label:'слева направо',make:()=>(t,m)=>bridgeFirst(m)||taps(m).sort((a,b)=>columnOf(t.state,a.pod)-columnOf(t.state,b.pod))[0]},
  'right-to-left':{label:'справа налево',make:()=>(t,m)=>bridgeFirst(m)||taps(m).sort((a,b)=>columnOf(t.state,b.pod)-columnOf(t.state,a.pod))[0]},
@@ -38,6 +40,8 @@ export const STRATEGIES={
   // try each move on a copy and let the work it starts run out without further taps (no hidden capsule is read:
   // only the board and the places count); best: won, then free places, then cells cleared, then the tray's left column
   let best=null,bs=-Infinity;for(const a of m){const c=new E.T.Timeline(E.R.create(t.state.level,t.state.slots.length),t.snapshot());c.commit(a);c.advance(1e9);
+   // a seed that ripens on the way is planted left, so that every move is weighed with all its work done
+   while(c.choosing){c.commit(E.R.plantChoices(c.state)[0]);c.advance(1e9);}
    const s=c.state,free=s.slots.reduce((n,p)=>n+(p<0),0),score=(s.status==='Won'?1e9:0)+free*1e5+c.processedCells-(columnOf(t.state,a.pod)>=0?columnOf(t.state,a.pod):0)*1e-3;
    if(score>bs){bs=score;best=a;}}return best;}},
 };

@@ -52,4 +52,5 @@ export function run(E,level,{commands=null,player=null,capacity=null,limitMs=3.6
  for(const st of pod)if(st.stopped!=null){st.stops.push({from:st.stopped.from,to:clock(),left:st.stopped.left,open:true});st.stopped=null;}
  return {status:t.state.status==='Won'?'won':t.state.status==='Playing'&&t.pending?'unfinished':'lost',rawStatus:t.state.status,end:clock(),idle,capacity:cap,
   cells:cells.length,colours:cells.map(i=>s0.board[i]),cellIndex:cells,clearAt:cells.map(i=>clearAt[i]),samples,taps,releases,refused,pods:pod,w:level.w,h:level.h,
-  left:t.state.level.tray.reduce((a,stack,c)=>a+stack.length-t.state.heads[c],0)};}
+  // the pods never launched (with the round engine also the planted capsules and those still in their seeds)
+  left:R.queued?R.queued(t.state).length:t.state.level.tray.reduce((a,stack,c)=>a+stack.length-t.state.heads[c],0)};}

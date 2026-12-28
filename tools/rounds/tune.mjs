@@ -69,6 +69,8 @@ export async function greedyReach(level,cls){const E=await engine(),{R,T}=E;let 
  return best;}
 // the pods a link may take: not hidden, not at or behind a latch of its column (a group behind a latch waits for its key)
 function linkable(level){const ok=new Array(level.pods.length).fill(true);level.pods.forEach((p,i)=>{if(p.mystery||p.group)ok[i]=false;});
+ // (nor a seed's parent and capsule, 17 §8)
+ for(const p of LV.seedPods(level))ok[p]=false;
  for(const l of level.latches||[])for(const p of level.tray[l.column].slice(l.depth))ok[p]=false;return ok;}
 // the access key of each pod (its slice of its colour's cells, shallow first, over the deepest) and each colour's
 // shallowest depth (> 0: the colour has no cell on the start front — a member of such a pair makes a trap link, 17 §8)
@@ -122,7 +124,8 @@ export async function chooseLinks(level,want,cls,r,{limit=.35,quick=10,K=5,exact
 export function addInfo(level,recipe,cls,{intro=false,pos=null,r=rnd(1)}={}){const types=recipe==='none'?[]:recipe.split('+'),pods=level.pods.map(p=>({...p})),N=[...level.rowsBottomFirst.join('')].filter(ch=>CODES.includes(ch)).length;
  const dz=LV.doses(recipe,cls,pods.length,intro,N);if(dz.error)return {error:dz.error};let hiddenCells=level.hiddenCells||null;
  if(types.includes('hidden')){const [a,b]=dz.hidden,lead0=types.filter(m=>m!=='bridge')[0]==='hidden',want=pos===null||intro||!lead0?a+Math.floor(r()*(b-a+1)):a+Math.round(pos*(b-a));
-  const behind=new Set((level.latches||[]).flatMap(l=>level.tray[l.column].slice(l.depth)));
+  // (nor a seed's pods, nor in its two columns: the player plants by what he sees there, 17 §7, §8)
+  const behind=new Set([...(level.latches||[]).flatMap(l=>level.tray[l.column].slice(l.depth)),...LV.seedPods(level),...(level.seeds||[]).flatMap(s=>s.columns.flatMap(c=>level.tray[c]))]);
   let opts=level.tray.flatMap(st=>st.map((p,row)=>[p,row])).filter(([p,row])=>row>=1&&!pods[p].group&&!behind.has(p)).sort(()=>r()-.5);
   if(intro){const k=opts.findIndex(([,row])=>row===1);if(k<0)return {error:'нет подходящего места во втором ряду для скрытого'};opts=[opts[k],...opts.filter((_,i)=>i!==k)];}
   if(opts.length<want)return {error:'не хватило подов для скрытых'};opts.slice(0,want).forEach(([p])=>pods[p].mystery='depth');}
@@ -269,6 +272,8 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   if(!level)continue;
   log(`#${k} кол ${cols} связ ${linkWant} замеры ${steps.map(s=>`t ${s.t}: ${Math.round(s.q*100)} %`).join(', ')}${links&&links.forced!=null?` · вынужд. ${Math.round(links.forced*100)} %`:''}`);
   if(q<lo-.15||q>hi+.15){no('быстрая оценка вне зоны после поправок');continue;}
+  // a seed's two columns: the pair that matters most with the class still in its zone (17 §8; measure.mjs spreadSeeds)
+  if(level.seeds&&!intro)level=await M.spreadSeeds(level,[lo,hi]);
   // the class is set by the queue and its links: now the information overlays, without re-tuning
   const info=addInfo(level,rc,cls,{intro,pos,r:rnd(cseed^0x9e37)});if(info.error){no(info.error);continue;}level=info.level;
   // --refine (refine.mjs): the queue goes on by a local search before the full checks

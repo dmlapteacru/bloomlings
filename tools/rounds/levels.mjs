@@ -40,7 +40,7 @@ import {franchiseBlocked,packOf,waveRange,siteChoice,ROUNDS,PICTURES,LEVELS,BANK
 import {fitness} from './fitness.mjs';import {deltaE,labOf} from './colour-distance.mjs';
 import {tuneJob,ZONES} from './tune.mjs';
 import {GEN,breatherRecipeOk,BREATHER_ZONE,repeatClash,wideClash,medianPenalty,greedyQuota,MEDIAN} from './wave.mjs';
-import {channelExits,channelCheck,winningExit,shutterCheck,budCheck,wellCheck,repairCheck,latchCheck,LATCH_DEPTH,LATCH_BEHIND,cellsHiddenAtStart,cellFairness,randomTest,quickShare,solve,fairness,strategies,rhythm,bridgeChoicesWin,bridgeChoices,greedy,greedyBeaten,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,bridgeLoss,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
+import {channelExits,channelCheck,winningExit,shutterCheck,budCheck,wellCheck,seedCheck,seedColumns,repairCheck,latchCheck,LATCH_DEPTH,LATCH_BEHIND,cellsHiddenAtStart,cellFairness,randomTest,quickShare,solve,fairness,strategies,rhythm,bridgeChoicesWin,bridgeChoices,greedy,greedyBeaten,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,bridgeLoss,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
 // layer B of 17 §13: the bounds of the metrics of interest (content/rounds/quality.json)
 const QUALITY=readJSON(path.join(ROUNDS,'quality.json'),{pressure:{min:{},games:30,mode:'soft'}});import {engine,rulesSync} from './engine.mjs';import {createRequire as _cr} from 'node:module';
 // the engine synchronously (the latch timing runs inside candidate, which is synchronous)
@@ -100,11 +100,15 @@ export const SHUTTER_T={lead:[[1,1],[1,2],[2,3]],add:[[1,1],[1,1],[1,1]]};
 // one 1, an introduction 1; a small queue 1. Its deliveries and place: WELL below.
 export const WELL_T={lead:[[1,1],[1,2],[1,2]],add:[[1,1],[1,1],[1,1]]};
 export const BUD_T={lead:[[1,1],[1,2],[2,3]],add:[[1,1],[1,1],[1,1]]};
+// Bloom's seed (17 §7 table, §8 «Bloom Семечко», §9, the owner, 2026-12-28): Normal and Hard 1, Super Hard 1–2, an additional
+// one 1, an introduction 1; a small queue 1. Its parent, its capsule and its two columns: SEED, pickSeeds below.
+export const SEED_T={lead:[[1,1],[1,1],[1,2]],add:[[1,1],[1,1],[1,1]]};
 function doseRange(m,cls,role,P,N=0){const i=CLASSES.indexOf(cls);
  if(m==='latch')return P<16?[1,1]:LATCH_T[role][i].slice();
  if(m==='shutters')return P<16?[1,1]:SHUTTER_T[role][i].slice();
  if(m==='bud')return P<16?[1,1]:BUD_T[role][i].slice();
  if(m==='well')return P<16?[1,1]:WELL_T[role][i].slice();
+ if(m==='seed')return P<16?[1,1]:SEED_T[role][i].slice();
  if(m==='canal'||m==='repair')return [1,1];
  if(m==='cells'){const [a,b]=DOSE_T.cells[P<16?'lead':role][i];return [Math.ceil(a*N),Math.floor(b*N)];}
  if(P<16)return m==='hidden'?[[1,2],[2,3],[3,4]][i]:m==='links'?[[2,2],[4,4],[4,6]][i]:[1,1];
@@ -119,7 +123,7 @@ function podRoles(types){const pod=types.filter(m=>m!=='bridge'),bridge=pod.leng
 // of two sites
 export function doseShares(recipe,cls){const types=recipe==='none'?[]:recipe.split('+'),i=CLASSES.indexOf(cls),pr=podRoles(types);
  return types.map(m=>{if(m==='canal'||m==='repair')return {m,role:pr.role(m),count:[1,1]};
-  if(m==='shutters'||m==='bud'||m==='well'){const role=pr.role(m);let [a,b]=(m==='bud'?BUD_T:m==='well'?WELL_T:SHUTTER_T)[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
+  if(m==='shutters'||m==='bud'||m==='well'||m==='seed'){const role=pr.role(m);let [a,b]=(m==='bud'?BUD_T:m==='well'?WELL_T:m==='seed'?SEED_T:SHUTTER_T)[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
   if(m==='latch'){const role=pr.role(m);let [a,b]=LATCH_T[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
   if(!DOSE_T[m])return {m,role:'lead',choice:1};const role=pr.role(m);let [a,b]=DOSE_T[m][role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=(a+b)/2;return {m,role,range:[a,b]};});}
 export {doses};
@@ -181,6 +185,10 @@ export function dosesOk(level,cls,{breather=false}={}){const P=level.pods.length
  // Twig's repair (17 §8): the recipe and the level's repair agree, its count by class and role
  if(types.includes('repair')!==!!level.repair)return 'рецепт и ремонт не совпадают';
  if(level.repair){const bad=repairCountErrors(level,cls,podRoles(types).role('repair'));if(bad.length)return bad[0];}
+ // Bloom's seed (17 §7, §8, 2026-12-28): the recipe and the level's seeds agree, their number in the dose, each capsule's quota
+ {const sd=level.seeds||[];if(types.includes('seed')!==(sd.length>0))return 'рецепт и семечки не совпадают';
+  if(sd.length){if(sd.length<d.seed[0]||sd.length>Math.max(d.seed[1],d.seed[0]))return `семечек ${sd.length} вне ${d.seed.join('–')} для ${cls}`;
+   const bad=seedErrors(level,{special:types.length>=4});if(bad.length)return bad[0];}}
  // a Normal takes two types, three when one is the latch (the owner's amendment of 2026-11-03: keys, links and hidden)
  const max=cls==='Normal'&&!types.includes('latch')?2:3;if(types.length>max)return `типов ${types.length} больше ${max} для ${cls}`;if(P<16&&types.length>1)return 'очередь меньше 16 подов — только один тип';return null;}
 
@@ -257,18 +265,24 @@ export function candidate(pic,board,base,cols,recipe,cls,seed,intro,pos=null,opt
   const deep=[];tray.forEach((st,c)=>st.forEach((p,row)=>{if(row>=2&&!frontier.has(pods[p].color))deep.push([c,row]);}));deep.sort((a,b)=>pods[tray[a[0]][a[1]]].key-pods[tray[b[0]][b[1]]].key);
   const cs=[...Array(cols).keys()].filter(c=>tray[c].length>=2);if(deep.length&&cs.length){const [dc,dr]=deep[0],c=cs[Math.floor(r()*cs.length)];[tray[c][1],tray[dc][dr]]=[tray[dc][dr],tray[c][1]];}}
  const types=recipe==='none'?[]:recipe.split('+'),dz=doses(recipe,cls,pods.length,intro,[...g].filter(ch=>CODES.includes(ch)).length);if(dz.error)return {error:dz.error};
+ // Bloom's seed (17 §8, 2026-12-28): each capsule leaves its column for the seed its parent carries, before the links, the
+ // hidden pods and the latches are chosen, which then keep off the parents (seedPods)
+ let seeds=null;
+ if(types.includes('seed')){const want=dz.seed[0]+(intro||dz.seed[1]<=dz.seed[0]?0:pos===null?Math.floor(r()*(dz.seed[1]-dz.seed[0]+1)):Math.round(pos*(dz.seed[1]-dz.seed[0]))),
+   sp=pickSeeds(board,tray,pods,want,cls,r,{intro,special:types.length>=4,avoid:opts.accents});if(sp.error)return {error:sp.error};seeds=sp.seeds;}
+ const seedy=new Set(seeds?seeds.flatMap(s=>[s.parent,s.child]):[]);
  // opts.noLinks: the generator chooses the links itself, one pair at a time (tune.mjs chooseLinks)
  if(types.includes('links')&&!opts.noLinks){const want=pos===null||intro?dz.links[0]+2*Math.floor(r()*((dz.links[1]-dz.links[0])/2+1)):dz.links[0]+2*Math.round(pos*(dz.links[1]-dz.links[0])/2),pairs=[];const used=new Set();
   // pairs of neighbouring columns at the same depth; harder classes prefer a useful-now pod with a later one (§6.3)
   const opts=[];for(let c=0;c+1<cols;c++)for(let row=0;row<Math.min(tray[c].length,tray[c+1].length);row++)opts.push([tray[c][row],tray[c+1][row],row]);
   opts.sort((x,y)=>(cls==='Normal'?Math.abs(pods[x[0]].key-pods[x[1]].key)-Math.abs(pods[y[0]].key-pods[y[1]].key):Math.abs(pods[y[0]].key-pods[y[1]].key)-Math.abs(pods[x[0]].key-pods[x[1]].key))+(r()-.5)*.2);
-  for(const [a,b,row] of opts){if(pairs.length*2>=want)break;if(used.has(a)||used.has(b)||(intro&&row<1))continue;used.add(a);used.add(b);pairs.push([a,b]);}
+  for(const [a,b,row] of opts){if(pairs.length*2>=want)break;if(used.has(a)||used.has(b)||seedy.has(a)||seedy.has(b)||(intro&&row<1))continue;used.add(a);used.add(b);pairs.push([a,b]);}
   if(pairs.length*2<want)return {error:'не хватило пар соседних подов для дозы связок'};pairs.forEach(([a,b],i)=>{const gname=String.fromCharCode(65+i%26)+(i>=26?String(Math.floor(i/26)):'');pods[a].group=gname;pods[b].group=gname;});}
  // opts.noInfo: hidden pods and hidden cells come after the class is set (tune.mjs addInfo; the calibration: they change
  // none of the §5 tests)
  if(types.includes('hidden')&&!opts.noInfo){const want=pos===null||intro||types[0]!=='hidden'?dz.hidden[0]+Math.floor(r()*(dz.hidden[1]-dz.hidden[0]+1)):dz.hidden[0]+Math.round(pos*(dz.hidden[1]-dz.hidden[0]));
   // from the second row down, never in a group (the engine reveals a pod on reaching the top only)
-  let opts=tray.flatMap(st=>st.map((p,row)=>[p,row])).filter(([p,row])=>row>=1&&!pods[p].group).sort(()=>r()-.5);
+  let opts=tray.flatMap(st=>st.map((p,row)=>[p,row])).filter(([p,row])=>row>=1&&!pods[p].group&&!seedy.has(p)).sort(()=>r()-.5);
   // an introduction puts its first hidden pod in the second row, to reveal within the first launches (§8)
   if(intro){const k=opts.findIndex(([,row])=>row===1);if(k<0)return {error:'нет подходящего места во втором ряду для скрытого'};opts=[opts[k],...opts.filter((_,i)=>i!==k)];}
   if(opts.length<want)return {error:'не хватило подов для скрытых'};opts.slice(0,want).forEach(([p])=>pods[p].mystery='depth');}
@@ -281,7 +295,7 @@ export function candidate(pic,board,base,cols,recipe,cls,seed,intro,pos=null,opt
  // latch + acorn key (17 §8, 2026-11-01): the lead its dose place, an additional one its minimum, an introduction one
  let latches=null;
  if(types.includes('latch')){const [a,b]=dz.latch,lead0=types.filter(m=>m!=='bridge')[0]==='latch',want=opts.latchWant!=null?opts.latchWant:pos===null||intro||!lead0?a+Math.floor(r()*(b-a+1)):a+Math.round(pos*(b-a));
-  const lp=pickLatches(board,tray,pods,want,cls,r,{intro});if(lp.error)return {error:lp.error};latches=lp.latches;}
+  const lp=pickLatches(seeds?{...board,seeds}:board,tray,pods,want,cls,r,{intro});if(lp.error)return {error:lp.error};latches=lp.latches;}
  // Twig's repair of the fifth place (17 §8, 2026-12-13): its material and count; the level then has no fixed capacity (the
  // engine starts it with four places)
  let repair=null;
@@ -294,7 +308,7 @@ export function candidate(pic,board,base,cols,recipe,cls,seed,intro,pos=null,opt
  // a strip cuts a part off: without a bridge its cells cannot be reached
  if(board.hero&&!types.includes('bridge'))return {error:'на поле полоса с местами моста — нужен рецепт с мостом'};
  // a level on the generator's wall keeps the wall (picture coordinates), so its board is rebuilt from the approved picture
- const level={id:1,title:pic.title,subject:pic.id,w:board.w,h:board.h,rowsBottomFirst:board.rowsBottomFirst,entries:board.entries,...(repair?{repair}:{capacity:5}),pods:pods.map(({key,keyO,order,...p})=>p),tray,recipe,...(types.includes('bridge')?{hero:board.hero}:{}),...(board.overlay?{overlay:board.overlay}:{}),...(board.recolor?{recolor:board.recolor}:{}),...(board.strip?{strip:board.strip}:{}),...(hiddenCells?{hiddenCells}:{}),...(latches?{latches}:{}),...objectsOf(board)};
+ const level={id:1,title:pic.title,subject:pic.id,w:board.w,h:board.h,rowsBottomFirst:board.rowsBottomFirst,entries:board.entries,...(repair?{repair}:{capacity:5}),pods:pods.map(({key,keyO,order,...p})=>p),tray,recipe,...(types.includes('bridge')?{hero:board.hero}:{}),...(board.overlay?{overlay:board.overlay}:{}),...(board.recolor?{recolor:board.recolor}:{}),...(board.strip?{strip:board.strip}:{}),...(hiddenCells?{hiddenCells}:{}),...(latches?{latches}:{}),...(seeds?{seeds}:{}),...objectsOf(board)};
  return {level};}
 
 // ---- latch + acorn key (17 §8 «Засов и жёлудь-ключ», the owner, 2026-11-01; README «Latch and key») ----
@@ -320,11 +334,12 @@ export function keyHoles(board,skip=objectCells(board)){const {w,h,rowsBottomFir
 // settles before the next; the launch with the most reachable work now, a buildable bridge first): top[c][d] = the
 // launches made when column c's head reaches d (a latch at depth d would be on top from then), hole[k] = the launches made
 // when hole k's key is first reached (Infinity if never in that game).
-export function latchTiming(board,tray,pods,holes){const {idle:R}=engineSync(),lv={id:1,title:'t',w:board.w,h:board.h,rowsBottomFirst:board.rowsBottomFirst,entries:board.entries,capacity:5,pods,tray,...(board.hero?{hero:board.hero}:{}),...objectsOf(board)};
+// (a board may carry the level's `seeds` here: a ripe one is planted before its first column, no launch of its own)
+export function latchTiming(board,tray,pods,holes){const {idle:R}=engineSync(),lv={id:1,title:'t',w:board.w,h:board.h,rowsBottomFirst:board.rowsBottomFirst,entries:board.entries,capacity:5,pods,tray,...(board.hero?{hero:board.hero}:{}),...(board.seeds?{seeds:board.seeds}:{}),...objectsOf(board)};
  let s=R.create(lv,5),n=0;const top=tray.map(st=>new Array(st.length+1).fill(Infinity)),hole=holes.map(()=>Infinity);
  const mark=()=>{tray.forEach((_,c)=>{if(top[c][s.heads[c]]===Infinity)top[c][s.heads[c]]=n;});const d=R.reach(s).distance;holes.forEach((h,k)=>{if(hole[k]===Infinity&&d[h.key]>0)hole[k]=n;});};
  mark();
- for(let g=0;g<4*pods.length&&s.status==='Playing';g++){const mv=R.legal(s);if(!mv.length)break;let a=mv.find(x=>x.type==='bridge'||x.type==='channel');
+ for(let g=0;g<4*pods.length&&s.status==='Playing';g++){const mv=R.legal(s);if(!mv.length)break;let a=mv.find(x=>x.type==='bridge'||x.type==='channel'||x.type==='plant');
   if(!a){const t=R.reach(s).targets,work=c=>t.reduce((k,i)=>k+(R.targetColour(s,i)===c),0);a=mv.slice().sort((x,y)=>work(s.meta.colours[y.pod])-work(s.meta.colours[x.pod]))[0];}
   s=R.step(s,a).state;if(a.type==='tap')n++;mark();}
  return {top,hole};}
@@ -368,18 +383,18 @@ export function carveKeySpots(pic,overlay,need,r=Math.random,{avoid=[]}={}){if(n
 export const LATCH_WAIT={intro:[1,3],Normal:[0,3],Hard:[1,5],'Super Hard':[2,8]};
 export function pickLatches(board,tray,pods,want,cls,r,{intro=false}={}){const holes=keyHoles(board);
  if(holes.length<want)return {error:holes.length?`мест для ключа ${holes.length} — меньше ${want} засовов`:'нет пустой клетки для ключа, закрытой работой (засов)'};
- const [lo,hi]=LATCH_DEPTH[cls],band=LATCH_WAIT[intro?'intro':cls],mid=(band[0]+band[1])/2,R=rulesSync(),tm=latchTiming(board,tray,pods,holes);
+ const [lo,hi]=LATCH_DEPTH[cls],band=LATCH_WAIT[intro?'intro':cls],mid=(band[0]+band[1])/2,R=rulesSync(),tm=latchTiming(board,tray,pods,holes),parents=new Set((board.seeds||[]).map(s=>s.parent));
  for(let attempt=0;attempt<12;attempt++){const used=new Set(),usedCols=new Set(),out=[];
   for(let j=0;j<want;j++){const opts=[];
    for(let c=0;c<tray.length;c++){if(usedCols.has(c))continue;const len=tray[c].length,dmin=Math.max(lo,len-LATCH_BEHIND.want[1],len-LATCH_BEHIND.max),dmax=Math.min(hi,len-LATCH_BEHIND.want[0]);
-    for(let dep=dmin;dep<=dmax;dep++){if(tray[c].slice(dep).some(p=>pods[p].mystery))continue;
+    for(let dep=dmin;dep<=dmax;dep++){if(tray[c].slice(dep).some(p=>pods[p].mystery||parents.has(p)))continue;
      // a second latch of a three-column tray stands deeper than the first, so the two tend to block one after the other
      if(out.length&&tray.length<=3&&dep<Math.max(...out.map(l=>l.depth))+2)continue;
      holes.forEach((h,k)=>{if(used.has(h.key))return;const wait=tm.hole[k]-tm.top[c][dep],inside=wait>=band[0]&&wait<=band[1];
       opts.push({c,dep,k,score:(inside?0:10+Math.min(50,Math.abs(wait-mid)))+Math.abs(wait-mid)*.3+r()*(attempt?1.5:.6)});});}}
    if(!opts.length)break;opts.sort((a,b)=>a.score-b.score);const o=opts[0];used.add(holes[o.k].key);usedCols.add(o.c);out.push({column:o.c,depth:o.dep,key:holes[o.k].key});}
   if(out.length<want)continue;out.sort((a,b)=>a.column-b.column);
-  const lv={w:board.w,h:board.h,rowsBottomFirst:board.rowsBottomFirst,entries:board.entries,pods,tray,latches:out,...(board.hero?{hero:board.hero}:{}),...objectsOf(board)};
+  const lv={w:board.w,h:board.h,rowsBottomFirst:board.rowsBottomFirst,entries:board.entries,pods,tray,latches:out,...(board.hero?{hero:board.hero}:{}),...(board.seeds?{seeds:board.seeds}:{}),...objectsOf(board)};
   if(!R.latchKeysBlocked(lv).length)return {latches:out};}
  return {error:'засов: ключ недоступен (материал пути заперт за засовом) или не хватило колонок нужной глубины'};}
 
@@ -632,6 +647,59 @@ function pickRepair(board,g,d,tray,pods,cls,role,intro,pos,r){const by={};for(le
   let got=0,at=queue.length;for(let q=0;q<queue.length;q++)if(pods[queue[q]].color===c&&(got+=pods[queue[q]].count)>=count){at=q+1;break;}
   opts.push({material:c,count,score:Math.max(first.reduce((a,b)=>a+b,0)/count/maxD,at/queue.length)+.1*r()});}
  if(!opts.length)return null;opts.sort((a,b)=>a.score-b.score);return {material:opts[0].material,count:opts[0].count};}
+// Bloom's seed (17 §8 «Bloom Семечко», the owner, 2026-12-28; README «Seed»): one capsule of a pod's own material and count
+// waits in the pod that carries it (the parent) until the parent's work is done, then the player plants it before the top
+// of one of two columns, known from the start. SEED.quota: the capsule's count (preferred; the four-type recipe's 10–25,
+// 17 §7), smaller only for a material of less than SEED.small units; SEED.at: when the parent's work is done, a share of
+// the launches of a patient game; SEED.late: how many launches later than that the capsule's pod stood in the queue, the
+// more the longer it lies on its column without work (the choice of the column is which pods wait behind it); on the saved
+// solution the seed is ripe before 80 % W (measure.mjs SEED_BY, seedCheck).
+export const SEED={quota:[10,30],special:[10,25],small:20,
+ at:{intro:[.12,.4],Normal:[.12,.5],Hard:[.15,.55],'Super Hard':[.15,.6]},late:{intro:[1,5],Normal:[1,8],Hard:[3,14],'Super Hard':[4,18]}};
+// the pods of a level's seeds: parents and capsules, never linked, never hidden
+export const seedPods=level=>new Set((level.seeds||[]).flatMap(s=>[s.parent,s.child]));
+// the quota errors of a level's seeds (dosesOk, audit.mjs); the pods, columns and stages are the engine's to check (validate)
+export function seedErrors(level,{special=false}={}){const errs=[],[lo,hi]=special?SEED.special:SEED.quota;
+ for(const [i,s] of (level.seeds||[]).entries()){const p=level.pods[s.child],W=workOf(level,p.color);
+  if(p.count>hi||(p.count<lo&&W>=SEED.small))errs.push(`семечко ${i+1}: квота капсулы ${p.count} (${p.color}) вне ${lo}–${hi} (§8)`);}
+ return errs;}
+// One patient game on a queue (as latchTiming: every launch settles, the pod with the most reachable work first): the launch
+// each pod is made at (`tap`), the launch after which its work is done (`done`, Infinity if never in that game), and each
+// column's head after every launch (`heads`). (A board may carry seeds already picked, as latchTiming.)
+export function queueTiming(board,tray,pods){const {idle:R}=engineSync(),lv={id:1,title:'t',w:board.w,h:board.h,rowsBottomFirst:board.rowsBottomFirst,entries:board.entries,capacity:5,pods,tray,...(board.hero?{hero:board.hero}:{}),...(board.seeds?{seeds:board.seeds}:{}),...objectsOf(board)};
+ let s=R.create(lv,5),n=0;const tap=pods.map(()=>Infinity),done=pods.map(()=>Infinity),heads=[[...s.heads]];
+ for(let g=0;g<4*pods.length&&s.status==='Playing';g++){const mv=R.legal(s);if(!mv.length)break;let a=mv.find(x=>x.type!=='tap');
+  if(!a){const t=R.reach(s).targets,work=c=>t.reduce((k,i)=>k+(R.targetColour(s,i)===c),0);a=mv.slice().sort((x,y)=>work(s.meta.colours[y.pod])-work(s.meta.colours[x.pod]))[0];}
+  s=R.step(s,a).state;if(a.type==='tap'){for(const p of a.pods||[a.pod])tap[p]=n;n++;heads.push([...s.heads]);}
+  for(let p=0;p<pods.length;p++)if(done[p]===Infinity&&tap[p]<Infinity&&s.remaining[p]===0)done[p]=n;}
+ return {tap,done,heads,launches:n};}
+// `want` seeds on a candidate's dealt queue (`tray` is changed: each capsule leaves its column). On a patient game of the
+// queue (queueTiming) the parent is a pod of the upper half whose work is done in SEED.at of the launches; the capsule a pod
+// of the quota from the third row down, of another material, launched SEED.late after that moment (a pod that game never
+// reached counts as its last); the two columns still hold two pods at that moment, not on an introduction rather those
+// whose tops that game wants at different times (one now, one later), so that it matters which one waits. The start heights
+// stay within 2 (17 §6: the capsules are not part of them). avoid: the accents' materials. Returns {seeds} or {error}.
+export function pickSeeds(board,tray,pods,want,cls,r,{intro=false,special=false,avoid=null}={}){const key=intro?'intro':cls,[qLo,qHi]=special?SEED.special:SEED.quota,[aLo,aHi]=SEED.at[key],[lLo,lHi]=SEED.late[key],
+  acc=new Set(avoid||[]),work={},seeds=[],used=new Set();for(const p of pods)work[p.color]=(work[p.color]||0)+p.count;
+ for(let k=0;k<want;k++){const tm=queueTiming(seeds.length?{...board,seeds}:board,tray,pods),row=new Map(),col=new Map(),n=Math.max(1,tm.launches),order=pods.length;
+  tray.forEach((st,c)=>st.forEach((p,i)=>{row.set(p,i);col.set(p,c);}));const half=Math.ceil(Math.max(...tray.map(t=>t.length))/2);
+  const at=p=>tm.tap[p]<Infinity?tm.tap[p]:n+row.get(p),free=p=>!used.has(p)&&!pods[p].group&&!pods[p].mystery&&row.has(p),opts=[];
+  for(const p of row.keys()){if(!free(p)||row.get(p)>half||!(tm.done[p]<Infinity))continue;const share=tm.done[p]/order;
+   const early=share<aLo?aLo-share:share>aHi?share-aHi:0;if(early>.15)continue;
+   for(const q of row.keys()){if(q===p||!free(q)||row.get(q)<2||pods[q].color===pods[p].color||acc.has(pods[q].color))continue;const c=pods[q].count;
+    if(c>qHi||(c<qLo&&(intro||work[pods[q].color]>=SEED.small)))continue;
+    const hs=tray.map((t,i)=>t.length-(i===col.get(q)));if(Math.max(...hs)-Math.min(...hs)>2)continue;
+    const late=at(q)-tm.done[p];if(late<1)continue;const off=late<lLo?lLo-late:late>lHi?late-lHi:0;
+    opts.push({p,q,score:early*20+off+(intro?.05*c:0)+r()*3});}}
+  if(!opts.length)return {error:'семечко: нет родителя и капсулы на 10–30 с нужным временем созревания (17 §8)'};
+  opts.sort((a,b)=>a.score-b.score);let made=null;
+  for(const o of opts.slice(0,8)){const heads=tm.heads[tm.done[o.p]]||tm.heads.at(-1),next=tray.map((st,c)=>st.slice(heads[c]).filter(p=>p!==o.q)),pairs=[];
+   for(let a=0;a<tray.length;a++)for(let b=a+1;b<tray.length;b++){if(next[a].length<2||next[b].length<2)continue;
+    pairs.push({a,b,score:(intro?0:-Math.min(6,Math.abs(at(next[a][0])-at(next[b][0]))))+r()*3});}
+   if(!pairs.length)continue;pairs.sort((x,y)=>x.score-y.score);made={parent:o.p,child:o.q,columns:[pairs[0].a,pairs[0].b]};break;}
+  if(!made)return {error:'семечко: к созреванию нет двух колонок с подами (17 §8)'};
+  tray[col.get(made.child)].splice(row.get(made.child),1);used.add(made.parent);used.add(made.child);seeds.push(made);}
+ return {seeds:seeds.sort((a,b)=>a.parent-b.parent)};}
 // the access depth of every cell with `walls` (board indices) closed, as depths()
 function depthsWith(board,walls){const {w,h,rowsBottomFirst:rows,entries}=board,g=rows.join(''),wall=new Uint8Array(w*h),d=new Float64Array(w*h).fill(Infinity),dq=[];for(const i of [...walls,...wellCells(board)])wall[i]=1;
  for(const e of entries){d[e]=0;dq.push(e);}
@@ -985,6 +1053,8 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
  if(intro&&recipe==='bud'&&(level.buds||[]).length!==1)return {reason:`знакомство: бутонов ${(level.buds||[]).length}, нужен один (§9)`};
  // Drop's well (17 §8, §9): an introduction has exactly one; its way opens with work, never at the start
  if(intro&&recipe==='well'&&(level.wells||[]).length!==1)return {reason:`знакомство: колодцев ${(level.wells||[]).length}, нужен один (§9)`};
+ // Bloom's seed (17 §9): an introduction has exactly one
+ if(intro&&recipe==='seed'&&(level.seeds||[]).length!==1)return {reason:`знакомство: семечек ${(level.seeds||[]).length}, нужно одно (§9)`};
  if(level.wells){const {R}=await engine(),s=R.create(level,level.capacity||5);if(R.reach(s).targets.some(t=>R.wellAt(s,t)>=0))return {reason:'колодец доступен сразу — нужен расчищенный подход'};}
  // a breather (17 §5 «Передышка», the owner, 2026-11-02): the mandatory checks only
  if(breather)return evaluateBreather(level,{m,tick});
@@ -1025,6 +1095,11 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
  const bk=level.buds?await budCheck(level,sol.route):null;if(bk)tick('бутоны '+JSON.stringify(bk.buds.map(x=>x.atW)));if(bk&&!bk.ok)return {reason:'бутон: '+bk.problems[0]};
  // Drop's well (17 §8): filled on the saved solution, one that opens the next part before 80 % W
  const wk=level.wells?await wellCheck(level,sol.route):null;if(wk)tick('колодцы '+JSON.stringify(wk.wells.map(x=>x.atW)));if(wk&&!wk.ok)return {reason:wk.problems[0]};
+ // Bloom's seed (17 §8, §9): every seed ripe on the saved solution before 80 % W, its capsule before a column that still holds
+ // pods; each column solved alone with its random share (measure.mjs seedColumns); on both introductions each column wins
+ const sd=level.seeds?await seedCheck(level,sol.route):null;if(sd)tick('семечки '+JSON.stringify(sd.seeds.map(x=>x.ripeAtW)));if(sd&&!sd.ok)return {reason:sd.problems[0]};
+ const sk=level.seeds?await seedColumns(level):null;if(sk)tick('колонки посадки '+JSON.stringify(sk));
+ if(sk&&intro&&recipe==='seed'&&!sk.every(x=>x.each.every(y=>y.win===true)))return {reason:'знакомство с семечком: не каждая колонка ведёт к победе (§9)'};
  // Twig's repair (17 §8): the fifth place repaired on the saved solution by 60 % W (the places before and after, §10)
  const rc=level.repair?await repairCheck(level,sol.route):null;if(rc)tick('ремонт '+JSON.stringify({atW:rc.atW,before:rc.before,after:rc.after}));if(rc&&!rc.ok)return {reason:rc.problems[0]};
  // §5 for a bridge level (the owner, 2026-10-30): the class is measured with the best bridge, the one that alone wins or,
@@ -1068,7 +1143,7 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
   if(bridgeKind==='single'){bl=early||await bridgeLoss(level,bs.each.indexOf(false));tick('проигрыш с другим мостом '+JSON.stringify(bl));if(!bl.ok&&cls!=='Super Hard'&&rt.cls!=='Super Hard')return {reason:'мост: с другим мостом проигрыш сразу при выборе (§8)'};}}
  const st=await strategies(level),rh=rhythm(sol.trace,W),greedyLoses=!st['most-now|left']&&!st['most-now|right'],hold=await holdPod(level);
  return {random:rt,...(rtAll?{randomAll:rtAll}:{}),solution:{route:sol.route,forks:sol.decisions.forks,singleSafe:sol.decisions.single,unknown:sol.decisions.unknown,fast:sol.fast},fairness:fair,strategies:st,rhythm:rh,...(bc?{bridge:bc}:{}),
-  checks:{forced,opening,hold,greedyLoses,hiddenMatters:hm,bridgeKind,bridgeSingle:bs,...(bl?{bridgeLoss:bl}:{}),pressure:await pressure(level,QUALITY.pressure.games),calm,traps:{links:traps.length,traps:trapN,top:traps.filter(x=>x.trap&&x.row<=2).length},...(lc?{latch:lc}:{}),...(ch?{channel:ch}:{}),...(cc?{island:cc}:{}),...(exit!==null?{channelKind}:{}),...(sc?{shutters:sc}:{}),...(bk?{buds:bk}:{}),...(wk?{wells:wk}:{}),...(rc?{repair:rc}:{})}};}
+  checks:{forced,opening,hold,greedyLoses,hiddenMatters:hm,bridgeKind,bridgeSingle:bs,...(bl?{bridgeLoss:bl}:{}),pressure:await pressure(level,QUALITY.pressure.games),calm,traps:{links:traps.length,traps:trapN,top:traps.filter(x=>x.trap&&x.row<=2).length},...(lc?{latch:lc}:{}),...(ch?{channel:ch}:{}),...(cc?{island:cc}:{}),...(exit!==null?{channelKind}:{}),...(sc?{shutters:sc}:{}),...(bk?{buds:bk}:{}),...(wk?{wells:wk}:{}),...(sd?{seeds:{...sd,columns:sk}}:{}),...(rc?{repair:rc}:{})}};}
 
 // A breather (17 §5 «Передышка», the owner, 2026-11-02: «некоторые играются как "передышка", особенно те что < 500–550
 // клеток»): a Normal on a picture up to ~550 cells (BREATHER_N) or a position the wave plan marks `breather`. Zero or one

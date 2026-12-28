@@ -8,11 +8,12 @@ export const isStateEvent=e=>e.type!=='return'&&e.type!=='arrive';
 // one game of the extended random policy (§5): before each choice the events of the moment are processed; the bot
 // picks uniformly among all legal actions (a pod, a whole group, each bridge place) and, when a state-changing event
 // is scheduled, one extra option: wait until that event. With no action and a scheduled event, time moves on by itself.
+// While a planting is open (Bloom's seed, 2026-12-28) only its two columns are actions and nothing can be waited for.
 export function randomGame(E,level,seed,keep=null){const {R,T}=E,t=new T.Timeline(R.create(level,level.capacity||5)),r=rng(seed);let guard=0;
  const settleNow=()=>{while(t.pending&&t.steps[0].at<=t.now+1e-7)t.advance(0);};
  const waitEvent=()=>{while(t.pending){const e=t.steps[0];t.advance(Math.max(0,e.at-t.now));if(isStateEvent(e))break;}settleNow();};
  while(guard++<200000){settleNow();if(t.state.status==='Won')return true;
-  const moves=R.legal(t.state).filter(a=>!t.check(a)&&(!keep||keep(a))),canWait=t.steps.some(isStateEvent);
+  const moves=R.legal(t.state).filter(a=>!t.check(a)&&(!keep||keep(a))),canWait=t.pending&&t.steps.some(isStateEvent);
   if(!moves.length){if(t.pending){waitEvent();continue;}return false;}
   const k=Math.floor(r()*(moves.length+(canWait?1:0)));
   if(k===moves.length){waitEvent();continue;}
@@ -22,13 +23,15 @@ export function randomGame(E,level,seed,keep=null){const {R,T}=E,t=new T.Timelin
 export const keepBridge=bridge=>bridge===null||bridge===undefined?null:a=>a.type!=='bridge'||a.choice===bridge;
 // the keep filter of a test restricted to one exit of a water channel (measure.mjs channelExits)
 export const keepExit=exit=>a=>a.type!=='channel'||a.exit===exit;
+// the keep filter of a test restricted to one column of one seed (measure.mjs seedColumns): the other seeds stay free
+export const keepColumn=(seed,column)=>a=>a.type!=='plant'||a.seed!==seed||a.column===column;
 // the keep filter of a class test (randomTest, quickShare): at most one bridge and at most one channel exit (17 §5: a bridge
 // level's class with its best bridge, the owner, 2026-10-30; a deciding-exit Super Hard's with its winning exit, the
 // owner, 2026-11-05); with no exit it is keepBridge itself, so every other test plays exactly as before
 export const keepOf=(bridge,exit)=>{if(exit===null||exit===undefined)return keepBridge(bridge);const kb=keepBridge(bridge),ke=keepExit(exit);return kb?a=>kb(a)&&ke(a):ke;};
-// a hero's choice the strategies take at once by side: a bridge place or a water channel's exit (left the first offered,
-// right the last)
-export const heroChoices=m=>m.filter(a=>a.type==='bridge'||a.type==='channel');
+// a hero's choice the strategies take at once by side: a bridge place, a water channel's exit or the column of a ripe seed
+// (left the first offered, right the last)
+export const heroChoices=m=>m.filter(a=>a.type==='bridge'||a.type==='channel'||a.type==='plant');
 
 // a calm game (calmTest): before every choice the board plays until nothing more changes (the idle engine)
 // (bridge, exit: the class's best bridge and winning channel exit, null for any)
@@ -45,7 +48,7 @@ export function singleGame(E,level,seed,g,policy){const {R,T}=E,t=new T.Timeline
  while(k++<200000){settleNow();if(t.state.status==='Won')break;
   const moves=R.legal(t.state).filter(a=>!t.check(a)),br=moves.filter(a=>a.type==='bridge');br.forEach(a=>seen.push(a.choice));
   if(br.length||t.state.bridge>=0)break;
-  const canWait=t.steps.some(isStateEvent);if(!moves.length){if(t.pending){waitEvent();continue;}break;}
+  const canWait=t.pending&&t.steps.some(isStateEvent);if(!moves.length){if(t.pending){waitEvent();continue;}break;}
   const j=Math.floor(r()*(moves.length+(canWait?1:0)));if(j===moves.length){waitEvent();continue;}t.commit(moves[j]);}
  return seen;}
 
@@ -54,7 +57,7 @@ export function lossGame(E,level,seed,g,choice,restricted){const {R,T}=E,t=new T
  const settleNow=()=>{while(t.pending&&t.steps[0].at<=t.now+1e-7)t.advance(0);};
  const waitEvent=()=>{while(t.pending){const e=t.steps[0];t.advance(Math.max(0,e.at-t.now));if(isStateEvent(e))break;}settleNow();};
  while(k++<200000){settleNow();if(t.state.status==='Won'){if(built)won=true;break;}
-  const moves=R.legal(t.state).filter(a=>!t.check(a)&&(!restricted||a.type!=='bridge'||a.choice===choice)),canWait=t.steps.some(isStateEvent);
+  const moves=R.legal(t.state).filter(a=>!t.check(a)&&(!restricted||a.type!=='bridge'||a.choice===choice)),canWait=t.pending&&t.steps.some(isStateEvent);
   if(!moves.length){if(t.pending){waitEvent();continue;}break;}
   const j=Math.floor(r()*(moves.length+(canWait?1:0)));if(j===moves.length){waitEvent();continue;}
   const a=moves[j];if(a.type==='bridge'){if(a.choice===choice){built=true;free=moves.length>1;}}else if(built)n++;t.commit(a);}
@@ -79,6 +82,7 @@ export function playOne(E,level,kind,p,i){
   case 'quick':return randomGame(E,level,p.seed*31+i*977,keepOf(p.bridge,p.exit));
   case 'choice':return randomGame(E,level,p.seed*7919+i*104729+p.choice,keepBridge(p.choice));
   case 'exit':return randomGame(E,level,p.seed*7919+i*104729+p.exit+3,keepExit(p.exit));
+  case 'plant':return randomGame(E,level,p.seed*7919+i*104729+p.column+11*(p.plant+1),keepColumn(p.plant,p.column));
   case 'calm':return calmGame(E,level,p.seed*7919+i*104729+5,p.bridge,p.exit);
   case 'single':return singleGame(E,level,p.seed,i,p.policy);
   case 'loss':return lossGame(E,level,p.seed,i,p.choice,p.restricted);

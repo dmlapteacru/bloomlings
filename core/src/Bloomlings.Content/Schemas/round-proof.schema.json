@@ -242,6 +242,33 @@
               "minimum": 0
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "seed",
+            "column",
+            "atUs"
+          ],
+          "properties": {
+            "type": {
+              "const": "plant"
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "column": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "atUs": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
         }
       ]
     }

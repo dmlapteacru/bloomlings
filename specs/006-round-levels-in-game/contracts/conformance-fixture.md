@@ -30,7 +30,8 @@ One JSON file per round level: `content/game/rounds/conformance/L####.json`. It 
 ```
 
 A command (in `solution.windows[].command` and `owner[].commands`) is a tap `{"type": "tap", "pod", "atUs"}`, a bridge
-`{"type": "bridge", "choice", "atUs"}` or, since 2026-11-05, the water channel's exit `{"type": "channel", "exit", "atUs"}`.
+`{"type": "bridge", "choice", "atUs"}`, since 2026-11-05 the water channel's exit `{"type": "channel", "exit", "atUs"}` or, since
+2026-12-28, a seed's planting `{"type": "plant", "seed", "column", "atUs"}`.
 
 ## Canonical event log
 
@@ -51,6 +52,8 @@ next command, or to the end) are hashed together with SHA-256.
 | wellOpen | `t wellOpen well=<i>` (right after the `wellFill … left=0` line: the whole area is a passage from now on) |
 | budOpen | `t budOpen bud=<i>` (Bloom's closed bud, rules 17 §8, 2026-12-24, spec 006 FR-072: `i` indexes `board.buds`; at the time of the clear that made the work of all materials reach its count, right after that clear's shutterOpen lines and before its repair and cellReveal lines; several in increasing order) |
 | repair | `t repair slot=<s>` (Twig's repair of the fifth place, rules 17 §8, 2026-12-13, spec 006 FR-071: the clear that made the work of its material reach its count, at its time, right after that clear's line, its shutterOpen lines and its budOpen lines, before its cellReveal lines; `s` the added place, 4) |
+| seedRipe | `t seedRipe seed=<i>` (Bloom's seed, rules 17 §8, 2026-12-28, spec 006 FR-074: `i` indexes `seeds`; the parent's work is done, at the time of its last clear, after every other line of that change; nothing moves until the planting) |
+| plant | `t plant seed=<i> pod=<p> column=<c>` (the command `plant seed=<i> column=<c>`'s own line at the commit's time, which is the ripe moment; the reveal and latchOpen lines it causes follow at that time) |
 | depart | `t depart id=<j> pod=<p> cell=<c> arrive=<µs> clear=<µs> done=<µs> route=<len>` (a route that starts at the chosen channel exit includes its ride twice: `arrive` = start + ride + walk, `done` = clear + walk back + ride) |
 | arrive | `t arrive id=<j>` |
 | clear | `t clear id=<j> cell=<c>` |
@@ -75,6 +78,9 @@ The reference's `signature(state)` string, extended with the timeline:
   `…|revealed|bridge|channel|status|now|steps`; whether its spring is reached follows from the board and the choice.
 - shutters add nothing: a shutter is open exactly when the work done of its material (its start cells minus its cells on
   the board) is at least its count, so it follows from `board`.
+- the seeds add their stages (`0` growing, `1` ripe, `2` planted), the planted capsules by column (pods joined by `.`, columns
+  by `,`) and, on a level with latches, each latch's `1` closed / `0` open, after the channel and the wells, on a level with
+  seeds only: `…|bridge|…|seeds|front|latched|status|now|steps`.
 - the repair adds nothing: a repair level has four `slots` until the repair and five after it, so the places tell it.
 
 The signature is hashed with SHA-256.
@@ -84,7 +90,8 @@ The signature is hashed with SHA-256.
 - **Solution**: commit each command at its `atUs`. Before a command, advance the timeline to `atUs`; it must be
   accepted. After the last command, advance until nothing is pending. Compare the events hash and the signature per
   window, then the outcome and `endUs`.
-- **Random games**: the policy of research R5 with the recorded seed. Compare outcome, `endUs`, final signature.
+- **Random games**: the policy of research R5 with the recorded seed (while a seed waits for its planting its two columns are the
+  only moves and nothing can be waited for). Compare outcome, `endUs`, final signature.
   `wins` must equal the count of won games, and the proof's share.
   - A bridge level's class test plays its best bridge only (rules 17 §5 as amended on 2026-10-30): `random.bridge`
     (optional, equal to the proof's `randomTest.bridge`) is the only bridge choice the bot may build. Every other bridge

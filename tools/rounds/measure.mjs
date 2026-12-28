@@ -79,8 +79,9 @@ export async function quickShare(level,count=40,seed=11,bridge=null,exit=null){r
 
 // the saved winning solution: full-information search on the patient model, replayed on the live timeline (§1, §13.7)
 // (a water channel: the search tries an exit as soon as one may be chosen, exit 0 first, then exit 1, so the saved
-// solution shows the choice; R.legal offers the exits after the taps)
-export async function solve(level,budget=200000){const E=await engine(),S=solver(E,budget,null,level.channel?a=>a.type==='channel':null),cap=level.capacity||5;
+// solution shows the choice; R.legal offers the exits after the taps; a seed, 2026-12-28: likewise its parent as soon as it
+// is on top, so the saved solution comes to the planting early)
+export async function solve(level,budget=200000){const E=await engine(),parents=new Set((level.seeds||[]).map(s=>s.parent)),S=solver(E,budget,null,level.channel||level.seeds?a=>a.type==='channel'||a.type==='tap'&&parents.has(a.pod):null),cap=level.capacity||5;
  const r=S.route(level,cap);if(!r.route)return {win:r.win,route:null,nodes:r.nodes};
  const tr=run(E,level,{commands:r.route.map(a=>({t:0,action:a})),patient:true});
  const dec=S.decisions(level,cap,r.route);
@@ -145,7 +146,8 @@ export function rhythm(tr,W){const S=tr.samples,end=tr.end,seg=[0,1,2,3,4].map((
  for(let i=0;i<S.length;i++){const [t,free,,stalled,,done]=S[i],dt=(i+1<S.length?S[i+1][0]:end)-t,k=Math.min(4,Math.floor(5*done/W));const s=seg[k];
   s.t+=dt;s.free+=free*dt;s.min=Math.min(s.min,free);if(free===0)s.full+=dt;s.stalled=Math.max(s.stalled,stalled);}
  const doneAt=t=>{let d=0;for(const s of S){if(s[0]<=t)d=s[5];else break;}return d;};
- const after80=tr.taps.filter(x=>doneAt(x.t)>=.8*W).length,lastShare=tr.taps.length?Math.round(100*doneAt(tr.taps.at(-1).t)/W):null;
+ // (the plantings of a seed are not launches, 17 §10)
+ const launches=tr.taps.filter(x=>!x.action||x.action.type!=='plant'),after80=launches.filter(x=>doneAt(x.t)>=.8*W).length,lastShare=launches.length?Math.round(100*doneAt(launches.at(-1).t)/W):null;
  return {segments:seg.map((s,i)=>({from:i*20,to:i*20+20,meanFree:s.t?Math.round(s.free/s.t*100)/100:null,minFree:s.min===Infinity?null:s.min,fullShare:s.t?Math.round(s.full/s.t*100)/100:null,maxWaiting:s.stalled})),launchesAfter80:after80,lastLaunchAtW:lastShare,seconds:Math.round(end/100)/10};}
 
 // §9: on a bridge introduction every shown bridge keeps a winning continuation: the level is solved with only that bridge
@@ -167,6 +169,41 @@ export async function channelExits(level,n=60,seed=5){if(!level.channel)return n
  for(let i=0;i<level.channel.exits.length;i++){const win=solver(E,200000,a=>a.type!=='channel'||a.exit===i).winnable(E.idle.create(level,level.capacity||5));
   const sh=(await games('exit',level,{seed,exit:i},{count:n})).filter(Boolean).length;each.push({exit:i,win,share:Math.round(sh/n*100)/100});}
  const sh=each.map(x=>x.share);return {each,gap:Math.round((Math.max(...sh)-Math.min(...sh))*100)/100,decides:each.filter(x=>x.win===true).length===1&&each.filter(x=>x.win===false).length===each.length-1,better:sh.indexOf(Math.max(...sh))};}
+// Bloom's seed as a choice (17 §8 «Bloom Семечко», §9, the owner, 2026-12-28): for each seed, each of its two columns alone
+// (the other seeds stay free): does it keep a winning continuation from the start (solver, true / false / null) and the
+// random test's share when only that column is taken (n games); gap = the better share less the worse; better = its index.
+export async function seedColumns(level,n=60,seed=5){if(!level.seeds)return null;const E=await engine(),out=[];
+ for(const [k,s] of level.seeds.entries()){const each=[];
+  for(const column of s.columns){const win=solver(E,200000,a=>a.type!=='plant'||a.seed!==k||a.column===column).winnable(E.idle.create(level,level.capacity||5));
+   const w=(await games('plant',level,{seed,plant:k,column},{count:n})).filter(Boolean).length;each.push({column,win,share:Math.round(w/n*100)/100});}
+  const sh=each.map(x=>x.share);out.push({seed:k,each,gap:Math.round((Math.max(...sh)-Math.min(...sh))*100)/100,better:sh.indexOf(Math.max(...sh))});}
+ return out;}
+// The two columns of each seed chosen so that the choice matters (the generator, tune.mjs, once the class is set): the share
+// of the quick games with the capsule in every column of the queue alone, then the pair with the widest gap, up to `cap`,
+// whose mean (the random bot takes either half the time) stays in the zone [lo, hi]; the pair the level had when none does.
+export async function spreadSeeds(level,[lo,hi],{n=60,seed=17,cap=.4}={}){if(!level.seeds)return level;let cur=level;
+ for(const k of level.seeds.keys()){const cols=level.tray.map((_,c)=>c),share=[],on=columns=>({...cur,seeds:cur.seeds.map((s,i)=>i===k?{...s,columns}:s)});
+  for(const c of cols){const lv=on([Math.min(c,cols.find(x=>x!==c)),Math.max(c,cols.find(x=>x!==c))]);share[c]=(await games('plant',lv,{seed,plant:k,column:c},{count:n})).filter(Boolean).length/n;}
+  let best=null;for(const a of cols)for(const b of cols)if(a<b){const mean=(share[a]+share[b])/2,gap=Math.min(cap,Math.abs(share[a]-share[b]));if(mean>=lo&&mean<=hi&&(!best||gap>best.gap))best={columns:[a,b],gap};}
+  if(best)cur=on(best.columns);}
+ return cur;}
+// the seeds on the saved solution, replayed patiently on the timeline (as shutterCheck): when each is ripe (done work W as a
+// share, the command after which), the column its capsule goes to, the pods then waiting in each of the two, and how many
+// launches later it is launched; problems (mandatory): a seed never ripe, or ripe at SEED_BY (80 %) of W or later, or one of
+// its two columns empty by then (the choice is which pods wait behind the capsule: 17 §8 «выбор колонки»).
+export const SEED_BY=.8;
+export async function seedCheck(level,route){const ss=level.seeds||[];if(!ss.length)return null;const E=await engine(),{R,T}=E;
+ const W=level.pods.reduce((n,p)=>n+p.count,0),t=new T.Timeline(R.create(level,level.capacity||5)),ripe=ss.map(()=>null),put=ss.map(()=>null),out=ss.map(()=>null);let k=0,n=0;
+ const watch=events=>{for(const e of events)if(e.type==='seedRipe'&&!ripe[e.seed])ripe[e.seed]={atW:Math.round(t.processedCells/W*1000)/1000,command:k};};
+ const settle=()=>{while(t.pending){t.advance(Math.max(0,t.steps[0].at-t.now));watch(t.lastEvents);}};
+ for(const a of route||[]){settle();const s=t.state;
+  if(a.type==='plant')put[a.seed]={column:a.column,launch:n,behind:ss[a.seed].columns.map(c=>s.level.tray[c].length-s.heads[c]+s.front[c].length)};
+  const r=t.commit(a);if(!r.accepted)break;k++;if(a.type==='tap'){n++;for(const e of r.events)if(e.type==='commit')ss.forEach((x,i)=>{if(x.child===e.pod)out[i]=n;});}watch(r.events);watch(t.lastEvents);}
+ settle();const problems=[],notes=[],rows=ss.map((s,i)=>({seed:i,parent:s.parent,child:s.child,material:level.pods[s.child].color,count:level.pods[s.child].count,columns:s.columns,ripeAtW:ripe[i]&&ripe[i].atW,command:ripe[i]&&ripe[i].command,...(put[i]?{column:put[i].column,behind:put[i].behind}:{}),after:put[i]&&out[i]!==null?out[i]-put[i].launch-1:null}));
+ for(const x of rows){const tag=`семечко ${x.seed+1} (${x.material} ${x.count})`;if(x.ripeAtW===null||x.column===undefined){problems.push(`${tag}: не посажено на сохранённом решении (§8)`);continue;}
+  if(x.ripeAtW>=SEED_BY)problems.push(`${tag}: созрело при ${Math.round(x.ripeAtW*100)} % W на сохранённом решении, нужно до ${Math.round(SEED_BY*100)} % (§8, §10)`);
+  if(x.behind.some(b=>!b))problems.push(`${tag}: при посадке на сохранённом решении одна из двух колонок пуста (§8: выбор колонки)`);}
+ const ats=rows.map(x=>x.ripeAtW).filter(x=>x!=null);return {seeds:rows,lastRipeAtW:ats.length?Math.max(...ats):null,ok:!problems.length,problems,notes};}
 // the island behind water (17 §8 «Остров за водой», the owner, 2026-11-07): the colour cells the entries never reach without
 // the channel (every cell but '#' passable, the channel never chosen) are the island; its share of N is 25–40 %
 // (ISLAND_SHARE), both exits stand on it and the spring off it, and with either exit as the only new entry every colour
@@ -297,7 +334,8 @@ export const greedyBeaten=(g,cls)=>cls==='Hard'?!g['most-now|left']&&!g['most-no
 // strategies; Hard: "most work now", Super Hard: also "release a place fastest", at both hero choices. No 1-action
 // opening may win; after 3-action openings at most 35 % may win. Distinct action sequences are counted once.
 export async function openingTest(level,cls,{depth=3,limit=0.35}={}){const E=await engine(),{R,T}=E;
- const strats=cls==='Super Hard'?['most-now','fast-release']:['most-now'],sides=level.hero?['left','right']:['left'];
+ // (a seed's columns, left and right, are such choices too: 17 §11)
+ const strats=cls==='Super Hard'?['most-now','fast-release']:['most-now'],sides=level.hero||level.seeds?['left','right']:['left'];
  // the openings are played on the game workers (perf/games.mjs openingWins), counted in order
  const wins=async list=>(await games('opening',level,{openings:list,strats,sides},{count:list.length})).filter(Boolean).length;
  // all distinct openings of exactly k actions (shorter ones when the game ends earlier)
@@ -311,7 +349,7 @@ export async function openingTest(level,cls,{depth=3,limit=0.35}={}){const E=awa
 // one pod or group can be launched; at most 35 %
 export async function forcedShare(level,games=30,seed=12345){const E=await engine(),{R,T}=E,r=rng(seed);let one=0,all=0;
  for(let g=0;g<games;g++){const t=new T.Timeline(R.create(level,level.capacity||5));let k=0;
-  while(k++<100000){if(t.state.status==='Won')break;const m=R.legal(t.state).filter(a=>!t.check(a)),taps=m.filter(a=>a.type!=='bridge'&&a.type!=='channel');
+  while(k++<100000){if(t.state.status==='Won')break;const m=R.legal(t.state).filter(a=>!t.check(a)),taps=m.filter(a=>a.type!=='bridge'&&a.type!=='channel'&&a.type!=='plant');
    if(m.length){if(taps.length){all++;if(taps.length===1)one++;}t.commit(m[Math.floor(r()*m.length)]);continue;}
    if(!t.pending)break;t.advance(t.steps[0].at-t.now);}}
  return all?Math.round(one/all*100)/100:0;}
@@ -325,11 +363,11 @@ export async function holdPod(level){const {R}=await engine(),s=R.create(level,l
 // between its reveal and its own launch (a place had to be kept for a colour the player could not plan for)
 export async function hiddenMatters(level,route){const E=await engine(),{idle:R}=E,hid=level.pods.map((p,i)=>p.mystery?i:-1).filter(i=>i>=0);
  if(!hid.length||!route)return {ok:false,pods:[]};let s=R.create(level,level.capacity||5),launches=0;const at={},fresh={},out=[];
- const total=route.filter(a=>a.type!=='bridge').length;
+ const total=route.filter(a=>a.type!=='bridge'&&a.type!=='plant').length;
  // the column tops the player sees (a pod behind a closed latch is not one, 17 §8)
  const tops=()=>R.topPods(s);
  const seen=()=>{for(const p of hid)if(s.revealed[p]&&at[p]===undefined){at[p]=launches;fresh[p]=!tops().some(q=>q!==p&&level.pods[q].color===level.pods[p].color);}};seen();
- for(const a of route){const st=R.step(s,a);if(!st.accepted)break;s=st.state;if(a.type!=='bridge'){const ps=a.pods||[a.pod];launches++;for(const p of ps)if(hid.includes(p)&&at[p]!==undefined)out.push({pod:p,revealAt:at[p],gap:launches-1-at[p],newColour:fresh[p]});}seen();}
+ for(const a of route){const st=R.step(s,a);if(!st.accepted)break;s=st.state;if(a.type!=='bridge'&&a.type!=='plant'){const ps=a.pods||[a.pod];launches++;for(const p of ps)if(hid.includes(p)&&at[p]!==undefined)out.push({pod:p,revealAt:at[p],gap:launches-1-at[p],newColour:fresh[p]});}seen();}
  return {ok:out.some(x=>x.gap<=2&&x.newColour&&x.revealAt<total/2),pods:out};}
 
 // the bridge as a decision (§8, from the second introduction): exactly one bridge keeps a winning continuation, proven

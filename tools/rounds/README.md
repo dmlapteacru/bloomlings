@@ -597,6 +597,49 @@ Drop»; spec 006 FR-073). The engine's contract, which the C# port follows:
   (`specs/006-round-levels-in-game/contracts/presentation.md`).
 - *Builder*: «Well in the builder» below.
 
+**Seed** (17 §8 «Bloom Семечко», §9: introductions on 451 and 453; the owner's word of 2026-12-28: «Берём росток и грядки,
+начинай правила в движке»; mechanic name `seed`, «семечко Bloom»; spec 006 FR-074). The engine's contract, which the C# port
+follows:
+
+- *Level data.* `definition.seeds` (the same in `round-level.v1`) = `[{parent, child, columns: [a, b]}, …]`: `parent` a pod of
+  a column, `child` (the capsule) a pod of `pods` that stands in no column of `tray`, `a < b` the two columns it may go to.
+  Neither is hidden or linked, no pod is in two seeds. Index `i` is seed `i` of the events. A level without seeds has no
+  `seeds` key. The capsule's units are in the balance and it counts in P; the start heights (17 §6) do not count it.
+- *State.* `state.seed` (0 growing, 1 ripe, 2 planted) and `state.front[c]` (the planted capsules not launched yet before
+  column `c`, the top one first; the arrays are never changed in place); both `null` without seeds. `heads` stays an index
+  into `level.tray[c]`, so a latch's depth keeps its meaning. `R.firstOf(state, c)` is the pod on top of a column (a planted
+  capsule, else the head's), `R.queued(state)` every pod not launched yet, capsules in their seeds with them.
+- *Ripe* when the parent's work is **done** (its last clear or delivery, not its last departure; nobody has to be home): the
+  event `{type:'seedRipe', seed}` comes after everything else that clear causes. Several at one moment in increasing order.
+- *The choice.* While a seed is ripe the only legal command is `{type:'plant', seed, column}` of the first ripe one
+  (`R.plantChoices`: its columns in order); others are refused as `plant-first`, `seed-not-ripe`, `seed-column`. The
+  timeline stands still at that moment: `pending` is false with couriers under way (`choosing` tells it), `advance` does not
+  pass it, and nothing can be waited for (17 §5, the random bot takes one of the two columns). The planting's event is
+  `{type:'plant', seed, pod, column}`; then the clock goes on.
+- *In the column* the capsule is the top pod: it is tapped, takes a place and works as any other. It may put off a linked
+  member under it and stand before a closed latch; a latch already open stays open under it, a closed one opens only once it
+  is on top again (so on a level with seeds the signature and a checkpoint keep `latched`).
+- *The end.* No column is empty and no level won while a capsule grows, waits for its planting or stands in a column.
+- *Signature*, only on a level with seeds, after the wells' numbers: the stages (`012…`), the planted capsules by column
+  (`5.7,,` pods joined by `.`, columns by `,`) and, with latches, `latched`.
+- *The patient model* (`idle-rules.cjs`): a state that rests on a choice keeps its timeline, so its couriers go on after the
+  planting; `rest(timeline)` gives such a state, its `signature` tells the work under way too.
+- *Validation* (`R.validate`): `seeds` (an empty list), `seed` (pods or columns out of range, a hidden or linked pod, a pod in
+  two seeds, a parent in no column, a capsule in one, columns not two ascending). `R.objectsBlocked` takes a capsule's
+  material as free once its parent's is.
+- *Conformance lines*: `<µs> seedRipe seed=<i>` at the clear's time, after every other line of the change; `<µs> plant
+  seed=<i> pod=<p> column=<c>`, the command's own line.
+- *Tests*: `test/seed.test.mjs` on the toys of `perf/toys.mjs` (`seedCases`, also played by `perf/verify.mjs --fixtures`) and
+  on placed levels given a seed.
+- *C#* (2026-12-28, spec 006 FR-074): `RoundSeed` / `RoundLevel.Seeds`, `RoundState.Seed` (`RoundSeedStage`) / `RipeSeed` / `Front` /
+  `Waiting`, `RoundRules.Ripen` / `PlantChoices`, `RoundAction.Plant`, `RoundTimeline.Choosing`, `RoundSolver.Rest` (a state on a
+  choice keeps its timeline), the events' lines, `RoundLevelValidator` (`Seed`, introduction 451/453), `RoundJson` (`seeds`, the
+  command `{type: "plant", seed, column}`). The reference fixture's `seeds` (the nine toys of `perf/toys.mjs seedCases` and L5, L13, L28
+  given a seed by a fixed rule) are replayed by `RoundSeedTests`. *Boosters* (C# only): none while a planting is open; Return puts a
+  pod on top of what its column holds, a planted capsule back where it was planted; Shuffle moves planted capsules too; Bloom
+  Burst settles a capsule in its seed last, and ripens the seed of a parent whose work it ends.
+- *Builder*: «Seed in the builder» below.
+
 **Channel and shutters in the builder** (2026-11-05; `lib.mjs` `SUPPORTED` lists `canal` and `shutters`; generator
 revision `wave.mjs` `GEN` 2026-11-05). Both are placed once per job in `tune.mjs` `tuneJob`, before the queue is tuned,
 so the quick tests and every check see them; `levels.mjs candidate` copies the board's `channel` / `shutters` into the
@@ -736,6 +779,27 @@ keep off it; `levels.mjs candidate` copies the board's `wells` into the level an
   class and role; not reached at the start; an introduction exactly one; on the saved solution every well is filled, one
   that alone leads on to colour cells before 80 % W (17 §8, `measure.mjs wellCheck`, `WELL_BY`; recorded as `checks.wells`:
   `reachedAtW`, `atW`, `command`, `opens`); a well filled later without leading on is a note.
+
+**Seed in the builder** (2026-12-28; `lib.mjs` `SUPPORTED` lists `seed`, generator revision `wave.mjs` `GEN` 2026-12-28). Picked in
+`levels.mjs candidate` from the dealt queue, before the links, the hidden pods and the latches.
+
+- *Number* (`doses`, `SEED_T`; 17 §7): Normal and Hard 1, Super Hard 1–2, an additional one 1, an introduction 1, a queue
+  under 16 pods 1.
+- *Pods* (`pickSeeds`, `SEED`). On a patient game of the queue (`queueTiming`) the parent is a pod of the upper half whose work
+  is done in the first half of the launches; the capsule a pod of 10–30 (the four-type recipe 10–25; smaller only for a
+  material of less than 20 units), of another material, from the third row down, that this game launched some launches later
+  (`SEED.late`: 1–5 on an introduction, up to 18 on a Super Hard; the later, the longer it lies on its column without work).
+  It leaves its column; the heights stay within 2.
+- *Columns*: two that still hold two pods at that moment, rather those whose tops the game wants at different times. Once the
+  class is set (`tune.mjs`), `measure.mjs spreadSeeds` plays the capsule in every column and takes the pair with the widest
+  gap of the random games whose mean stays in the class's zone.
+- *Off it*: no link, no hidden pod and no latch takes a seed's pods, no latch stands before a parent, and no hidden pod stands
+  in the two columns (17 §7: the choice rests on what the player sees).
+- *Checks* (`dosesOk`, `seedErrors`, `evaluate`, `audit.mjs`): the recipe and the seeds agree; number and quota; on the saved
+  solution (which launches a parent as soon as it is on top) every seed is ripe before 80 % W with pods left in both of its
+  columns (`measure.mjs seedCheck`, recorded as `checks.seeds`: `ripeAtW`, `command`, `column`, `behind`, `after`); each
+  column alone solved and played 60 times (`seedColumns`, `checks.seeds.columns`), on both introductions each winning. A
+  planting is no launch: not in the launches after 80 % W nor in the forced decisions.
 
 **Picture selection** (the owner, 2026-11-01).
 
