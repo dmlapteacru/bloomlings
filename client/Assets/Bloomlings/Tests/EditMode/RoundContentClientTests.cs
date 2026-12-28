@@ -51,13 +51,7 @@ namespace Bloomlings.Client.Tests
             public List<string> Scenes { get; } = new List<string>();
         }
 
-        private static RoundInput Input(RoundCommand command) => command.Type switch
-        {
-            RoundCommandType.Tap => RoundInput.Tap(command.Index, command.AtUs),
-            RoundCommandType.Bridge => RoundInput.Bridge(command.Index, command.AtUs),
-            RoundCommandType.Channel => RoundInput.Channel(command.Index, command.AtUs),
-            _ => throw new ArgumentOutOfRangeException(nameof(command), command.Type, "Unknown round command type."),
-        };
+        private static RoundInput Input(RoundCommand command) => command.Input;
 
         /// <summary>Plays the saved solution of the attempt's level patiently, as the reference replays it; returns the timeline.</summary>
         private static RoundTimeline PlaySavedSolution(RoundAttempt attempt, RoundProof proof)

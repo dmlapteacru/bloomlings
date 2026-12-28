@@ -118,6 +118,12 @@ namespace Bloomlings.Core.Rounds
                 case RoundEventType.WellOpen:
                     sb.Append("wellOpen well=").Append(Num(e.Well));
                     break;
+                case RoundEventType.SeedRipe:
+                    sb.Append("seedRipe seed=").Append(Num(e.Seed));
+                    break;
+                case RoundEventType.Plant:
+                    sb.Append("plant seed=").Append(Num(e.Seed)).Append(" pod=").Append(Num(e.Pod)).Append(" column=").Append(Num(e.Column));
+                    break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(e), e.Type, "Unknown round event.");
             }

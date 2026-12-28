@@ -66,7 +66,7 @@ namespace Bloomlings.Playtest.Check
                 foreach (RoundCommand c in proof.Solution.Commands)
                 {
                     while (play.Timeline.Pending) play.Advance(1.0 / 60.0, 2);
-                    play.Commit(c.Type == RoundCommandType.Tap ? RoundAction.Tap(c.Index) : c.Type == RoundCommandType.Channel ? RoundAction.ChooseExit(c.Index) : RoundAction.BuildBridge(c.Index));
+                    play.Commit(c.Action);
                 }
 
                 while (play.Timeline.Pending) play.Advance(1.0 / 60.0, 2);

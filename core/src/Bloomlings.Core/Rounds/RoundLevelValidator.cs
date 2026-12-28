@@ -30,7 +30,14 @@ namespace Bloomlings.Core.Rounds
         public const string Entries = "entries are cells of the board";
         public const string BridgeSites = "bridge sites are walls with an orthogonal neighbour as anchor";
         public const string Mechanics = "mechanics match pods and hero";
-        public const string UnknownMechanic = "mechanics are hidden, links, bridge, cells, latch, canal, shutters, repair, bud or well";
+        public const string UnknownMechanic = "mechanics are hidden, links, bridge, cells, latch, canal, shutters, repair, bud, well or seed";
+
+        /// <summary>
+        /// 17 §8 «Bloom Семечко» (2026-12-28; reference "seed"): each seed's parent is a pod of a column and its capsule a pod of
+        /// none, both single and shown from the start, no pod is in two seeds, and it may be planted in two different existing
+        /// columns, the left one first.
+        /// </summary>
+        public const string Seed = "a seed joins a shown single pod of a column with a shown single pod of none and two columns, the left one first";
 
         /// <summary>17 §8 «Скрытые клетки» (2026-11-01): hidden cells are sorted, unique cell indices (reference "hidden cells").</summary>
         public const string HiddenCells = "hidden cells are sorted unique cells of the board";
@@ -169,6 +176,7 @@ namespace Bloomlings.Core.Rounds
             ("repair", 201, 203),
             ("bud", 251, 253),
             ("well", 351, 353),
+            ("seed", 451, 453),
         };
 
         /// <summary>
@@ -257,7 +265,8 @@ namespace Bloomlings.Core.Rounds
         }
 
         /// <summary>
-        /// The definition's errors, the reference's <c>validate</c> for round levels: board size, rows, tray partition,
+        /// The definition's errors, the reference's <c>validate</c> for round levels: board size, rows, tray partition (with the
+        /// seeds' capsules), Bloom's seeds,
         /// columns, capacity, pod counts, exact accounting, link pairs, hidden pods, hidden cells, entries, latches and their
         /// keys, the water channel, the wooden shutters, Bloom's closed buds, Drop's wells, Twig's repair, bridge sites and
         /// mechanics.
@@ -338,6 +347,41 @@ namespace Bloomlings.Core.Rounds
                     {
                         partition = false;
                     }
+                }
+            }
+
+            // Bloom's seeds (17 §8, 2026-12-28; reference validate "seed"): their capsules stand in no column, so columns and
+            // capsules together hold every pod once.
+            IReadOnlyList<RoundSeed> seeds = level.Seeds;
+            var seeded = new HashSet<int>();
+            foreach (RoundSeed s in seeds)
+            {
+                bool Single(int p) => p >= 0 && p < pods && seeded.Add(p) && level.Pods[p].Group == null && level.Pods[p].Mystery == RoundMystery.None;
+                bool InQueue(int p)
+                {
+                    foreach (IReadOnlyList<int> column in level.Tray)
+                    {
+                        if (Contains(column, p))
+                        {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }
+
+                bool parentOk = Single(s.Parent);
+                bool childOk = Single(s.Child);
+                if (!parentOk || !childOk || !InQueue(s.Parent) || InQueue(s.Child)
+                    || s.Columns.Count != 2 || s.Columns[0] < 0 || s.Columns[0] >= s.Columns[1] || s.Columns[1] >= level.Tray.Count)
+                {
+                    Add(errors, Seed);
+                }
+
+                listed++;
+                if (s.Child < 0 || s.Child >= pods || seen[s.Child]++ > 0)
+                {
+                    partition = false;
                 }
             }
 
@@ -852,7 +896,7 @@ namespace Bloomlings.Core.Rounds
 
             foreach (string m in level.Mechanics)
             {
-                if (m != "hidden" && m != "links" && m != "bridge" && m != "cells" && m != "latch" && m != "canal" && m != "shutters" && m != "repair" && m != "bud" && m != "well")
+                if (m != "hidden" && m != "links" && m != "bridge" && m != "cells" && m != "latch" && m != "canal" && m != "shutters" && m != "repair" && m != "bud" && m != "well" && m != "seed")
                 {
                     Add(errors, UnknownMechanic);
                 }
@@ -867,7 +911,8 @@ namespace Bloomlings.Core.Rounds
                 && Contains(level.Mechanics, "shutters") == (shutters.Count > 0)
                 && Contains(level.Mechanics, "repair") == (repair != null)
                 && Contains(level.Mechanics, "bud") == (buds.Count > 0)
-                && Contains(level.Mechanics, "well") == (wells.Count > 0);
+                && Contains(level.Mechanics, "well") == (wells.Count > 0)
+                && Contains(level.Mechanics, "seed") == (seeds.Count > 0);
             if (!mechanicsOk)
             {
                 Add(errors, Mechanics);
@@ -1051,11 +1096,26 @@ namespace Bloomlings.Core.Rounds
                     IReadOnlyList<int> column = level.Tray[c];
                     for (int d = 0; d < column.Count && d < first; d++)
                     {
-                        int material = RoundMaterial.IndexOf(level.Pods[column[d]].Code);
-                        if (material >= 0)
+                        Free(column[d]);
+
+                        // A seed's capsule may be had once its parent may (17 §8 «Bloom Семечко»): it is planted before every
+                        // closed latch.
+                        foreach (RoundSeed s in level.Seeds)
                         {
-                            free[material] = true;
+                            if (s.Parent == column[d] && s.Child >= 0 && s.Child < level.Pods.Count)
+                            {
+                                Free(s.Child);
+                            }
                         }
+                    }
+                }
+
+                void Free(int pod)
+                {
+                    int material = RoundMaterial.IndexOf(level.Pods[pod].Code);
+                    if (material >= 0)
+                    {
+                        free[material] = true;
                     }
                 }
 

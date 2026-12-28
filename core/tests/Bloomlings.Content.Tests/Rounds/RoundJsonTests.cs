@@ -712,6 +712,66 @@ namespace Bloomlings.Content.Tests.Rounds
             });
         }
 
+        // Bloom's seed: one unit of the sample's first pod as a capsule of its own, a pod that stands in no column.
+        private static JObject WithSeed(string seeds)
+        {
+            JObject root = JObject.Parse(LevelSample);
+            var pods = (JArray)root["pods"]!;
+            int child = pods.Count;
+            pods[0]["count"] = pods[0].Value<int>("count") - 1;
+            pods.Add(new JObject { ["code"] = pods[0].Value<string>("code"), ["count"] = 1 });
+            root["seeds"] = JToken.Parse(seeds.Replace("CHILD", child.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            root["mechanics"] = new JArray("seed");
+            return root;
+        }
+
+        [Test]
+        public void Level_WithASeed_RoundTrips()
+        {
+            // 17 §8 «Bloom Семечко» (the owner, 2026-12-28; spec 006 FR-074): root seeds; mechanic "seed".
+            JObject root = WithSeed("[{\"parent\": 0, \"child\": CHILD, \"columns\": [0, 1]}]");
+            root["introduction"] = JObject.Parse("{\"mechanic\": \"seed\", \"second\": false}");
+            string json = root.ToString();
+            RoundLevel level = RoundJson.ReadLevel(json);
+            string written = RoundJson.WriteLevel(level);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(ContractSchemas.IsValidRoundLevel(json), Is.True);
+                Assert.That(ContractSchemas.IsValidRoundLevel(written), Is.True);
+                Assert.That(level.Seeds.Select(x => (x.Parent, x.Child, string.Join(",", x.Columns))), Is.EqualTo(new[] { (0, level.Pods.Count - 1, "0,1") }));
+                Assert.That(level.Mechanics, Is.EqualTo(new[] { "seed" }));
+                Assert.That(level.Introduction!.Mechanic, Is.EqualTo("seed"));
+                Assert.That(RoundValidatorErrors(level), Is.Empty);
+                Assert.That(RoundJson.WriteLevel(RoundJson.ReadLevel(written)), Is.EqualTo(written));
+                Assert.That(JToken.DeepEquals(JObject.Parse(written)["seeds"], root["seeds"]), Is.True);
+                Assert.That(RoundJson.ReadLevel(LevelSample).Seeds, Is.Empty);
+                Assert.That(JObject.Parse(RoundJson.WriteLevel(RoundJson.ReadLevel(LevelSample)))["seeds"], Is.Null, "absent means none");
+            });
+        }
+
+        [TestCase("[]", true, TestName = "SeedsEmpty_IsRejectedByBoth")]
+        [TestCase("[{\"parent\": 0, \"child\": CHILD}]", true, TestName = "SeedWithoutColumns_IsRejectedByBoth")]
+        [TestCase("[{\"parent\": 0, \"child\": CHILD, \"columns\": [0]}]", true, TestName = "SeedOfOneColumn_IsRejectedByBoth")]
+        [TestCase("[{\"parent\": 0, \"child\": CHILD, \"columns\": [0, 1], \"count\": 5}]", true, TestName = "SeedWithACount_IsRejectedByBoth")]
+        [TestCase("[{\"child\": CHILD, \"columns\": [0, 1]}]", true, TestName = "SeedWithoutAParent_IsRejectedByBoth")]
+        [TestCase("[{\"parent\": 0, \"child\": 99, \"columns\": [0, 1]}]", false, TestName = "SeedOfNoPod_IsRejectedByTheReader")]
+        [TestCase("[{\"parent\": 0, \"child\": CHILD, \"columns\": [0, 9]}]", false, TestName = "SeedOfNoColumn_IsRejectedByTheReader")]
+        public void Level_BadSeeds_AreRejected(string value, bool bySchema)
+        {
+            string text = WithSeed(value).ToString();
+
+            Assert.Multiple(() =>
+            {
+                if (bySchema)
+                {
+                    Assert.That(ContractSchemas.IsValidRoundLevel(text), Is.False, "schema");
+                }
+
+                Assert.Throws<ContentFormatException>(() => RoundJson.ReadLevel(text), "reader");
+            });
+        }
+
         [TestCase("[{\"cells\": [30, 31], \"count\": 0}]", true, TestName = "BudCountZero_IsRejectedByBoth")]
         [TestCase("[{\"cells\": [30, 31]}]", true, TestName = "BudWithoutCount_IsRejectedByBoth")]
         [TestCase("[{\"cells\": [30, 31], \"count\": 1, \"code\": \"P\"}]", true, TestName = "BudWithAMaterial_IsRejectedByBoth")]
@@ -737,12 +797,13 @@ namespace Bloomlings.Content.Tests.Rounds
             });
         }
 
-        [Test]
-        public void Proof_WithAChannelCommand_RoundTrips()
+        [TestCase("{\"atUs\":99000000,\"exit\":1,\"type\":\"channel\"}", "channel exit=1 at=99000000", RoundCommandType.Channel, 1, -1, TestName = "Proof_WithAChannelCommand_RoundTrips")]
+        [TestCase("{\"atUs\":99000000,\"column\":2,\"seed\":1,\"type\":\"plant\"}", "plant seed=1 column=2 at=99000000", RoundCommandType.Plant, 2, 1, TestName = "Proof_WithAPlantingCommand_RoundTrips")]
+        public void Proof_WithACommand_RoundTrips(string command, string text, RoundCommandType type, int index, int seed)
         {
             JObject root = JObject.Parse(ProofSample);
             var commands = (JArray)root["solution"]!["commands"]!;
-            commands.Add(JObject.Parse("{\"atUs\": 99000000, \"exit\": 1, \"type\": \"channel\"}"));
+            commands.Add(JObject.Parse(command));
             string json = root.ToString();
             RoundProof proof = RoundJson.ReadProof(json);
             RoundCommand last = proof.Solution.Commands[proof.Solution.Commands.Count - 1];
@@ -750,12 +811,12 @@ namespace Bloomlings.Content.Tests.Rounds
             Assert.Multiple(() =>
             {
                 Assert.That(ContractSchemas.IsValidRoundProof(json), Is.True);
-                Assert.That((last.Type, last.Index, last.AtUs), Is.EqualTo((RoundCommandType.Channel, 1, 99000000L)));
-                Assert.That(last.Input.ToString(), Is.EqualTo("channel exit=1 at=99000000"));
-                Assert.That(last.Action, Is.EqualTo(RoundAction.ChooseExit(1)));
+                Assert.That((last.Type, last.Index, last.Seed, last.AtUs), Is.EqualTo((type, index, seed, 99000000L)));
+                Assert.That(last.Input.ToString(), Is.EqualTo(text));
+                Assert.That(last.Action, Is.EqualTo(RoundInput.Parse(text).Action));
                 Assert.That(RoundJson.WriteProof(RoundJson.ReadProof(RoundJson.WriteProof(proof))), Is.EqualTo(RoundJson.WriteProof(proof)));
                 Assert.That(JObject.Parse(RoundJson.WriteProof(proof))["solution"]!["commands"]!.Last!.ToString(Newtonsoft.Json.Formatting.None),
-                    Is.EqualTo("{\"atUs\":99000000,\"exit\":1,\"type\":\"channel\"}"));
+                    Is.EqualTo(command));
             });
         }
 

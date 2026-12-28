@@ -322,7 +322,7 @@ owner sees the same behaviour as in the playtest app.
 - **FR-044**: When Auto starts, the whole HUD MUST disappear and leave the board. The normal speed-up control stays
   available until then.
 - **FR-045**: The first introduction of each mechanic with a card (hidden pods, links, bridge, the latch since FR-068, the
-  channel since FR-069, the shutters since FR-070, the repair since FR-071, the bud since FR-072 and the well since FR-073) MUST show
+  channel since FR-069, the shutters since FR-070, the repair since FR-071, the bud since FR-072, the well since FR-073 and the seed since FR-074) MUST show
   its explanation popup. The second introduction shows a short reminder. Hidden cells (FR-066) have no popup at all (the
   owner, 2026-11-01: the player sees the «?» and the cells reveal by themselves). A hidden pod that has just revealed glows briefly.
 - **FR-046**: The class badge (Hard, Super Hard), the finished picture in the win screen and Collection, and the rewards
@@ -663,6 +663,31 @@ owner sees the same behaviour as in the playtest app.
     and faded. The number MUST stay readable on every size the builder makes (sides 5–10) and in every colour.
   - Popup (FR-045): its first meeting (L351) shows an explanation card, its second (L353) a short reminder
     (`RoundIntroCards.Well`, `RoundIntroWell`).
+- **FR-074** (Bloom's seed, rules 17 §8 «Bloom Семечко», §9: introduced on L451 and L453; the owner, 2026-12-28, choosing look
+  A: «Берём росток и грядки, начинай правила в движке»; the reference contract is `tools/rounds/README.md` "Seed"):
+  - Data: a round level MAY carry `seeds` = `[{parent, child, columns: [a, b]}, …]` (`mechanics` then includes `"seed"`):
+    `parent` a pod of a column, `child` the capsule, a pod of `pods` that stands in no column of `tray`, `a < b` the two
+    columns it may be planted in. Both are single and shown; no pod is in two seeds. Index `i` is seed `i` of the events.
+    The capsule's units are in the exact accounting. Validation MUST refuse anything else (`seed`), and count a capsule's
+    material as within reach only once its parent stands before its column's first closed latch (`ObjectsBlocked`).
+  - Known from the start: the capsule's material and quota and its two columns are shown with the parent from the first
+    moment, never a surprise.
+  - Rules: the parent does its ordinary work. When that work is **done** (its last clear or delivery; not its last departure,
+    and nobody has to be home) the seed is ripe: `seedRipe` (`<µs> seedRipe seed=<i>`) comes after everything else that
+    change causes, several of one moment in seed order. The model time then stands still with the couriers where they are
+    (`RoundTimeline.Choosing`; `Pending` is false) until the player plants it: the only legal command is the first ripe
+    seed's, `plant seed=<i> column=<c>` in one of its two columns (`RoundAction.Plant`); every other command, boosters
+    included, is refused as `plant-first`, a seed not ripe as `seed-not-ripe`, another column as `seed-column`. The planting
+    (`<µs> plant seed=<i> pod=<p> column=<c>`) puts the capsule before everything its column holds (`RoundState.Front`): a
+    closed latch and a linked member under it wait for it; a latch opens only once it is on top again. From then on the
+    capsule is an ordinary pod: its own tap, place and work. No automatic tail, no jam and no win while a capsule grows or
+    waits. The stages, the planted capsules and the latches are part of the state, its signature, a clone and a snapshot; a
+    level without seeds plays byte-identically.
+  - Boosters: Return puts a pod back on top of everything its column holds, a planted capsule goes back to the column it was
+    planted in. Shuffle moves planted capsules as other shown single pods, and a parent keeps its seed. Bloom Burst settles
+    a capsule still in its seed after the columns: one left with no work is never planted; a parent whose whole work the
+    burst did ripens its seed at once, last of all.
+  - Popup (FR-045): its first meeting (L451) shows an explanation card, its second (L453) a short reminder.
 
 **Transfer path**
 

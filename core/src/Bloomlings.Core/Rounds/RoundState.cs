@@ -13,6 +13,19 @@ namespace Bloomlings.Core.Rounds
         Stuck,
     }
 
+    /// <summary>The stage of one of Bloom's seeds (rules 17 §8 «Bloom Семечко»; reference <c>state.seed</c> 0, 1, 2).</summary>
+    public enum RoundSeedStage
+    {
+        /// <summary>Its parent's work is not done yet.</summary>
+        Growing,
+
+        /// <summary>Ripe: its planting is open, or next after an earlier ripe one's.</summary>
+        Ripe,
+
+        /// <summary>Its capsule was planted (or a Bloom Burst did all its work before that: nothing is left to plant).</summary>
+        Planted,
+    }
+
     /// <summary>
     /// The rules state of a round attempt (spec 006 data model RoundState), the port of the reference's state object in
     /// <c>rules.cjs</c>:
@@ -27,7 +40,9 @@ namespace Bloomlings.Core.Rounds
     /// - <see cref="Channel"/>: the chosen exit of the water channel or -1, and <see cref="SpringReached"/>;
     /// - <see cref="Shut"/>: per shutter, whether it is still closed (null without shutters);
     /// - <see cref="BudClosed"/>: per bud, whether it is still closed (null without buds);
-    /// - <see cref="Well"/>: per well, the deliveries still to come (null without wells).
+    /// - <see cref="Well"/>: per well, the deliveries still to come (null without wells);
+    /// - <see cref="Seed"/> and <see cref="Front"/>: per seed its stage and per column the planted capsules before it (null
+    ///   without seeds).
     /// The columns start as a copy of the level's tray. Only Return and Shuffle change them; without boosters they equal
     /// the tray, as the reference's fixed tray (research R10).
     /// </summary>
@@ -51,6 +66,15 @@ namespace Bloomlings.Core.Rounds
 
             Columns = new List<int>[level.Tray.Count];
             ColumnOf = new int[pods];
+            foreach (RoundSeed seed in level.Seeds)
+            {
+                // A seed's capsule belongs to no column until it is planted (17 §8 «Bloom Семечко»).
+                if (seed.Child >= 0 && seed.Child < pods)
+                {
+                    ColumnOf[seed.Child] = -1;
+                }
+            }
+
             for (int c = 0; c < Columns.Length; c++)
             {
                 Columns[c] = new List<int>(level.Tray[c]);
@@ -74,6 +98,15 @@ namespace Bloomlings.Core.Rounds
             Bridge = -1;
             Channel = -1;
             Status = RoundStatus.Playing;
+            if (level.Seeds.Count > 0)
+            {
+                Seed = new RoundSeedStage[level.Seeds.Count];
+                Front = new List<int>[Columns.Length];
+                for (int c = 0; c < Front.Length; c++)
+                {
+                    Front[c] = new List<int>();
+                }
+            }
         }
 
         private RoundState(RoundState other)
@@ -109,6 +142,16 @@ namespace Bloomlings.Core.Rounds
             BudsClosed = other.BudsClosed;
             Broken = other.Broken;
             Well = other.Well == null ? null : (int[])other.Well.Clone();
+            if (other.Seed != null)
+            {
+                Seed = (RoundSeedStage[])other.Seed.Clone();
+                Front = new List<int>[other.Front!.Length];
+                for (int c = 0; c < Front.Length; c++)
+                {
+                    Front[c] = new List<int>(other.Front[c]);
+                }
+            }
+
             _reach = other._reach;
         }
 
@@ -123,7 +166,7 @@ namespace Bloomlings.Core.Rounds
         /// <summary>Per column, its pods top first (a mutable copy of the tray; consumed pods stay before the head).</summary>
         public List<int>[] Columns { get; }
 
-        /// <summary>Per pod, the column it belongs to (Return sends a pod back there).</summary>
+        /// <summary>Per pod, the column it belongs to (Return sends a pod back there); -1 for a seed's capsule not planted yet.</summary>
         public int[] ColumnOf { get; }
 
         /// <summary>True once a booster changed the columns; the extended signature then lists them.</summary>
@@ -216,6 +259,50 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>The number still shown on well <paramref name="well"/> (reference <c>wellLeft</c>); 0 without wells.</summary>
         public int WellLeft(int well) => Well == null ? 0 : Well[well];
+
+        /// <summary>
+        /// Per seed, its stage (Bloom's seed, rules 17 §8 «Bloom Семечко», 2026-12-28; reference <c>state.seed</c>); null on a
+        /// level without seeds. The board does not tell it, so the signature and a snapshot hold it.
+        /// </summary>
+        public RoundSeedStage[]? Seed { get; internal set; }
+
+        /// <summary>
+        /// Per column, the pods that stand before its head and were not launched yet, the top one first (reference
+        /// <c>state.front</c>): the planted capsules, and a pod Return sent back on top of one. A planting never changes
+        /// <see cref="Columns"/> or <see cref="Heads"/>, so a latch keeps its depth. Null on a level without seeds.
+        /// </summary>
+        public List<int>[]? Front { get; internal set; }
+
+        /// <summary>The seed whose planting is open, the first ripe one (reference <c>ripeSeed</c>), or -1.</summary>
+        public int RipeSeed => Seed == null ? -1 : Array.IndexOf(Seed, RoundSeedStage.Ripe);
+
+        /// <summary>Whether a pod stands before column <paramref name="column"/>'s own queue.</summary>
+        internal bool Covered(int column) => Front != null && Front[column].Count > 0;
+
+        /// <summary>How many pods still wait in column <paramref name="column"/>, planted capsules included.</summary>
+        public int WaitingCount(int column) => (Front == null ? 0 : Front[column].Count) + Math.Max(0, Columns[column].Count - Heads[column]);
+
+        /// <summary>
+        /// The pods still waiting in column <paramref name="column"/>, the top one first: the planted capsules, then its own
+        /// queue (a closed latch keeps its place before the pod at its depth, <see cref="RoundLatch.Depth"/> of
+        /// <see cref="Columns"/>).
+        /// </summary>
+        public List<int> Waiting(int column)
+        {
+            var result = new List<int>(WaitingCount(column));
+            if (Front != null)
+            {
+                result.AddRange(Front[column]);
+            }
+
+            List<int> stack = Columns[column];
+            for (int k = Heads[column]; k < stack.Count; k++)
+            {
+                result.Add(stack[k]);
+            }
+
+            return result;
+        }
 
         /// <summary>Whether any work is left (reference <c>workLeft</c>): a colour cell or a delivery. None left is a win.</summary>
         public bool WorkLeft
@@ -378,11 +465,11 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>
         /// The closed latch on top of column <paramref name="column"/> (its index in <see cref="RoundLevel.Latches"/>), or
-        /// -1: the column's head stands at its first closed latch, so the column has no top pod.
+        /// -1: the column's head stands at its first closed latch and no planted capsule before it, so the column has no top pod.
         /// </summary>
         public int TopLatchOf(int column)
         {
-            if (Latched == null || LatchedLeft == 0)
+            if (Latched == null || LatchedLeft == 0 || Covered(column))
             {
                 return -1;
             }
@@ -424,29 +511,37 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>
         /// The pod on top of column <paramref name="column"/>, or -1 when the column is empty or its head stands at a closed
-        /// latch (reference <c>topPods</c>: a pod behind a closed latch is no top pod).
+        /// latch (reference <c>topPods</c>: a pod behind a closed latch is no top pod). A planted capsule stands before both.
         /// </summary>
         public int TopOf(int column)
         {
+            if (Covered(column))
+            {
+                return Front![column][0];
+            }
+
             List<int> stack = Columns[column];
             int head = Heads[column];
             return head < stack.Count && head < BlockAt(column) ? stack[head] : -1;
         }
 
-        /// <summary>True when every column is empty (the reference's <c>queueEmpty</c>).</summary>
+        /// <summary>
+        /// True when nothing is left to launch (the reference's <c>queueEmpty</c>): every column is empty, no planted capsule
+        /// waits and none is still to come.
+        /// </summary>
         public bool QueueEmpty
         {
             get
             {
                 for (int c = 0; c < Columns.Length; c++)
                 {
-                    if (Heads[c] < Columns[c].Count)
+                    if (Heads[c] < Columns[c].Count || Covered(c))
                     {
                         return false;
                     }
                 }
 
-                return true;
+                return Seed == null || Array.TrueForAll(Seed, k => k == RoundSeedStage.Planted);
             }
         }
 
@@ -490,7 +585,8 @@ namespace Bloomlings.Core.Rounds
         /// <summary>
         /// The reference's <c>signature(state)</c>, exactly: board letters with '.' and '#', remaining, heads, slots, the
         /// active pods by age, revealed as 0/1 digits, the bridge, the chosen channel exit (only on a channel level), the wells'
-        /// numbers (only on a level with wells) and the status, joined by '|'.
+        /// numbers (only on a level with wells), the seeds' stages, planted capsules and latches (only on a level with seeds) and
+        /// the status, joined by '|'.
         /// </summary>
         public string Signature()
         {
@@ -532,6 +628,40 @@ namespace Bloomlings.Core.Rounds
                 // The wells' numbers, only on a level with wells (17 §8, 2026-12-27).
                 sb.Append('|');
                 AppendJoined(sb, Well);
+            }
+
+            if (Seed != null)
+            {
+                // The seeds' stages, the planted capsules before each column and the latches they may cover, only on a level
+                // with seeds (17 §8, 2026-12-28).
+                sb.Append('|');
+                foreach (RoundSeedStage stage in Seed)
+                {
+                    sb.Append((char)('0' + (int)stage));
+                }
+
+                sb.Append('|');
+                for (int c = 0; c < Front!.Length; c++)
+                {
+                    if (c > 0)
+                    {
+                        sb.Append(',');
+                    }
+
+                    for (int k = 0; k < Front[c].Count; k++)
+                    {
+                        sb.Append(k > 0 ? "." : string.Empty).Append(Front[c][k].ToString(System.Globalization.CultureInfo.InvariantCulture));
+                    }
+                }
+
+                if (Latched != null)
+                {
+                    sb.Append('|');
+                    foreach (bool closed in Latched)
+                    {
+                        sb.Append(closed ? '1' : '0');
+                    }
+                }
             }
 
             sb.Append('|').Append(StatusText(Status));

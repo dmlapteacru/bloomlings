@@ -275,6 +275,10 @@ namespace Bloomlings.Pipeline.Rounds
                 {
                     yield return new RoundIssue(where, "proof", $"solution command {i}: {command} names a channel exit the level does not have");
                 }
+                else if (command.Type == RoundCommandType.Plant && (command.Seed >= level.Seeds.Count || !level.Seeds[command.Seed].Columns.Contains(command.Index)))
+                {
+                    yield return new RoundIssue(where, "proof", $"solution command {i}: {command} names a seed the level does not have or a column it may not go to");
+                }
 
                 if (command.AtUs < last)
                 {

@@ -479,6 +479,32 @@ namespace Bloomlings.Client.Gameplay.Rounds
             return true;
         }
 
+        /// <summary>
+        /// A tap on one of the two beds while a seed's planting is open (17 §8 «Bloom Семечко», FR-074): its new pod goes on top of
+        /// column <paramref name="column"/>, and the game goes on.
+        /// </summary>
+        public bool Plant(int seed, int column)
+        {
+            if (Targeting != null || Intro != null || Guide != null || ExternalPause || !HudLive)
+            {
+                return false;
+            }
+
+            RoundRefusal refusal = Play.Check(RoundAction.Plant(seed, column));
+            if (refusal != RoundRefusal.None)
+            {
+                LastRefusal = refusal;
+                _host.Sound(SoundCue.Refused);
+                Toasted?.Invoke(RefusalKey(refusal));
+                return false;
+            }
+
+            Play.Commit(RoundAction.Plant(seed, column));
+            _host.Sound(SoundCue.Special);
+            AfterCommand();
+            return true;
+        }
+
         /// <summary>The channel exits the rules let the player choose now.</summary>
         public List<int> ChannelChoices() => RoundRules.ChannelChoices(Play.Timeline.State);
 
@@ -735,6 +761,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             RoundRefusal.PairNeedsTwoSlots => "refusal.group",
             RoundRefusal.BridgeNotReady => "round.bridge_not_ready",
             RoundRefusal.ChannelNotReady => "round.channel_not_ready",
+            RoundRefusal.PlantFirst => "round.plant_first",
             _ => "refusal.no_free_slot",
         };
 

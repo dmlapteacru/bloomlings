@@ -142,7 +142,7 @@ namespace Bloomlings.Client.Tests
         private static RoundProof ProofOf(int level) =>
             RoundJson.ReadProof(File.ReadAllText(Path.Combine(DevContent.RepositoryContentFolder, "game", "rounds", "proofs", "L" + level.ToString("0000") + ".json")));
 
-        private static RoundInput Input(RoundCommand c) => c.Type == RoundCommandType.Tap ? RoundInput.Tap(c.Index, c.AtUs) : c.Type == RoundCommandType.Channel ? RoundInput.Channel(c.Index, c.AtUs) : RoundInput.Bridge(c.Index, c.AtUs);
+        private static RoundInput Input(RoundCommand c) => c.Input;
 
         [Test]
         public void ARoundAttempt_AlwaysPlaysOnTheRoundRules_NeverTheDevLevel()
@@ -198,6 +198,7 @@ namespace Bloomlings.Client.Tests
                     {
                         RoundCommandType.Tap => core.Tap(c.Index) == RoundTapOutcome.Accepted,
                         RoundCommandType.Channel => core.ChooseExit(c.Index),
+                        RoundCommandType.Plant => core.Plant(c.Seed, c.Index),
                         _ => core.BuildBridge(c.Index),
                     };
                     Assert.That(accepted, Is.True, $"L{n}: {c} accepted");

@@ -45,21 +45,22 @@ Validation:
 | `number` | the game position (1 …) |
 | `definitionVersion` | integer ≥ 1; bumps on any change after first publish |
 | `class` | Normal, Hard, Super Hard (calendar of 17 §5) |
-| `introduction` | none, hidden, links, bridge, cells (L51/L53, no card), latch (L61/L63), canal (L101/L103), shutters (L121/L123), repair (L201/L203), bud (L251/L253), well (L351/L353); plus `second: true` on the second meeting |
+| `introduction` | none, hidden, links, bridge, cells (L51/L53, no card), latch (L61/L63), canal (L101/L103), shutters (L121/L123), repair (L201/L203), bud (L251/L253), well (L351/L353), seed (L451/L453); plus `second: true` on the second meeting |
 | `picture` | `{id, version}` of an approved RoundPicture |
 | `board` | `{w, h, rowsBottomFirst, entries, hero?, overlay?}`: rows with the frame ring and wall, bottom first; `entries` cell indices (one gate, bottom middle); `hero.choices[] = {cell, anchor, label}` for the Sprig bridge; `overlay = {walls: [[x, y]…], sites: [[x, y]…]}` in picture coordinates (x from the left, y from the top): a strip laid over the picture (17 §8 "Где стоит мост", 2026-10-28), its walls `#`, its sites `b`; `channel? = {spring, exits: [{cell, route, rideUs} × 2]}` (the Drop water channel, FR-069: spring and exits empty non-entry cells, each route the drawn channel from the spring to its exit, `rideUs` the ride in whole ms); `shutters? = [{cells, code, count}]` (the wooden shutters, FR-070: sorted cells of a full rectangle of material cells, the material counted, the count ≥ 1); `buds? = [{cells, count}]` (Bloom's closed buds, FR-072, `RoundBud`: sorted cells of a full rectangle of material cells under no shutter or other bud, the count ≥ 1 units of work of any material); `wells? = [{cells, code, count}]` (Drop's wells, FR-073, `RoundWell`: sorted cells of a full rectangle of empty cells taken by nothing else, the one material it takes, the count ≥ 1 deliveries, which that material's pods carry on top of its cells) |
 | `capacity` | 5 (the full row; a level with `repair` starts with four places) |
 | `pods[]` | `{code, count ≥ 1, mystery?: "depth", group?: "A".."Z…"}` |
 | `tray[]` | columns (2–6) of pod indices, top first |
+| `seeds?` | Bloom's seeds (17 §8, 2026-12-28, FR-074, `RoundSeed`): `[{parent, child, columns: [a, b]}]`, `parent` a pod of a column, `child` the capsule, a pod that stands in no column of `tray`, `a < b` the columns it may be planted in; index `i` is seed `i` of `seedRipe` and `plant`; absent means none |
 | `latches?` | latch + acorn key (17 §8, 2026-11-01): `[{column, depth, key}]`, `depth` the pods of that column before the latch (at least one behind it), `key` an empty non-entry cell `y*w+x` of the rows; index `i` is latch `i` of `latchOpen`; absent means none |
 | `repair?` | Twig's repair of the fifth place (17 §8, 2026-12-13, FR-071): `{code, count}`, the material whose work counts and the units that repair the fifth place; absent means none |
-| `mechanics` | subset of hidden, links, bridge, cells, latch, canal, shutters, repair, bud, well |
+| `mechanics` | subset of hidden, links, bridge, cells, latch, canal, shutters, repair, bud, well, seed |
 | `exception?` | `{rule, reason, decidedBy, decidedAt}`, e.g. L18: rule "one deciding bridge from the second introduction", reason "owner kept both winning bridges" |
 | `engine` | reference fingerprints (rules, timeline, palette, clock) |
 
 Validation (all must hold; reference `rules.cjs validate` plus 17):
 - board 7–48 wide, 8–48 high;
-- tray is a partition of the pods;
+- tray is a partition of the pods, a seed's capsule apart;
 - exact accounting: cells of each code equal the sum of counts;
 - groups are pairs in different columns at equal start depth;
 - hidden pods are at most 6, never in a group, never in the first row on an introduction;
@@ -70,7 +71,8 @@ Validation (all must hold; reference `rules.cjs validate` plus 17):
 - buds: each a full rectangle of material cells (sorted, never an entry or a hidden cell, never under a shutter or another bud) and a count ≥ 1; every count can be reached without the cells under the buds and shutters still closed (`ObjectsBlocked`, the flooded colour cells of every material together);
 - wells: each a full rectangle of empty cells (sorted, never an entry, a latch's key, a channel cell, a bridge anchor or another well's cell), a known material and a count ≥ 1; every well can be filled (`ObjectsBlocked`: reached with the closed wells as walls, and enough of its material to take); pods = cells + deliveries of each material;
 - repair: a material code with cells on the board and a count from 1 to its cells; the count can be reached (`ObjectsBlocked`);
-- `mechanics` match the pods, hero, hidden cells, latches, channel, shutters, buds, wells and repair;
+- seeds: each parent a pod of a column, each capsule a pod of none, both single and shown, no pod in two seeds, two different existing columns in order;
+- `mechanics` match the pods, hero, hidden cells, latches, channel, shutters, buds, wells, repair and seeds;
 - `class` matches the calendar;
 - introductions follow 17 §9;
 - the board is the picture's board (`boardOf`) with the overlay laid: every strip cell on the picture's edge closes the ring cell outward, each site's anchor is its one neighbour the entry reaches while every site is a wall, sites in reading order;
@@ -95,6 +97,8 @@ Validation (all must hold; reference `rules.cjs validate` plus 17):
 | `shut[]` | per shutter: closed (null without shutters); its cells are no targets; recomputed from the board on restore (open when the material's start cells minus its cells now reach the count) |
 | `budClosed[]` | per bud: closed (null without buds; `budsClosed` the closed ones); its cells are no targets; recomputed from the board on restore (open when the colour cells on the start board minus those now, `workDone`, reach the count); `budLeft(i)` the count still shown, `budAt(cell)` |
 | `well[]` | per well: deliveries still to come (null without wells), `wellLeft(i)`; while above zero its cells are wall, at zero they open together; part of the signature, clone and snapshot (`RoundSnapshot.Well`), since the board does not tell it |
+| `seed[]` | per seed: growing, ripe or planted (null without seeds); `ripeSeed` the first ripe one, whose planting is open; part of the signature, clone and snapshot |
+| `front[][]` | per column: the planted capsules (and pods Return put on them) before its head, the top one first (null without seeds); `topOf`, `waiting(c)`, `queueEmpty` count them; `heads`, `columns` and a latch's depth never change by a planting; part of the signature (with `latched` on a level with latches), clone and snapshot |
 | `broken` | a repair level whose fifth place is not repaired yet; restored from the saved places (refused when they disagree with the board) |
 | `serial` | commit counter |
 
@@ -111,11 +115,12 @@ Validation (all must hold; reference `rules.cjs validate` plus 17):
 | `processedCells` | count |
 
 Transitions:
-- **commit(tap / bridge / booster, at)**: check legality, apply, reveal tops, dispatch.
+- **commit(tap / bridge / channel / plant / booster, at)**: check legality, apply, reveal tops, dispatch.
 - **advance(Δµs)**: process due steps in order; a `clear` frees its cell, then at its time the shutters it opens
-  (`shutterOpen`; before them, at a delivery, `wellFill` and at the last one `wellOpen`), the buds (`budOpen`), the repair (`repair`), the cell reveals, latches and the channel's readiness; a
+  (`shutterOpen`; before them, at a delivery, `wellFill` and at the last one `wellOpen`), the buds (`budOpen`), the repair (`repair`), the cell reveals, latches, the channel's readiness and last the seeds whose parent's work it ended (`seedRipe`); a
   `return` ends its job, a `release` empties the group's slots; dispatch after each moment.
-- **Status** while steps are pending: Playing (shown as working). With no steps: Won, Jammed or Stuck as in research R3.
+- **Choosing**: once a moment's steps and dispatch are done and a seed is ripe, time stands still with the couriers where they are; `pending` is false until the planting (FR-074).
+- **Status** while steps are pending or a planting is open: Playing (shown as working). With no steps: Won, Jammed or Stuck as in research R3.
 - **Tail** (Auto) when every column is empty and no bridge is left to choose. It is a flag for presentation only.
 
 Invariants, checked after every transition:
