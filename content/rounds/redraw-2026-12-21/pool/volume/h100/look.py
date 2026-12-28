@@ -1,7 +1,7 @@
 """python3 h100/look.py <out.png> [cols=3] [box=490] codes…: the pictures with rulers (rows and columns of the trimmed picture) and a small one at phone size."""
 import sys,json,os
 from PIL import Image,ImageDraw,ImageFont
-V=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));PAL=json.load(open(V+'/pal.json'));T={k:v for f in('hundred.json','hundred2.json') for k,v in json.load(open(V+'/'+f))['list'].items()}
+V=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));PAL=json.load(open(V+'/pal.json'));T={k:v for f in('hundred.json','hundred2.json','hundred3.json') for k,v in json.load(open(V+'/'+f))['list'].items()}
 F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',15);f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',9)
 hx=lambda h:tuple(int(h[i:i+2],16) for i in(1,3,5));BG=(221,212,196)
 def cube(r,px):
