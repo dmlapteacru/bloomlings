@@ -3,7 +3,7 @@
   451,
   500
  ],
- "created": "2026-12-28T17:51:34.435Z",
+ "created": "2026-12-28T18:09:45.102Z",
  "positions": [
   {
    "level": 451,
@@ -1067,7 +1067,7 @@
     "compact": true
    },
    "placed": true,
-   "picture": "P1311"
+   "picture": "P1259"
   },
   {
    "level": 486,
@@ -2645,13 +2645,13 @@
    "intro": null,
    "recipe": "links+well+hidden",
    "slot": "Hard",
-   "picture": "P1311",
-   "title": "Слайм в короне",
-   "N": 830,
+   "picture": "P1259",
+   "title": "Диван с подушками",
+   "N": 831,
    "band": "800–1200",
-   "pack": "batch-1299",
-   "hidden": 8,
-   "P": 24,
+   "pack": "batch-1249",
+   "hidden": 7,
+   "P": 25,
    "placed": true
   },
   {

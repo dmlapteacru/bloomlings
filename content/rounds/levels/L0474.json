@@ -4,7 +4,7 @@
  "intro": null,
  "gen": "2026-12-28",
  "picture": "P1314",
- "candidate": "P1314-Nseed+bud-g1228-6",
+ "candidate": "P1314-Nseed+bud-g1228-24",
  "recipe": "seed+bud",
  "N": 657,
  "W": 657,
@@ -15,14 +15,14 @@
  "hidden": 0,
  "random": {
   "runs": 400,
-  "wins": 230,
-  "share": 0.575,
+  "wins": 215,
+  "share": 0.538,
   "wilson95": [
-   0.526,
-   0.623
+   0.489,
+   0.586
   ],
   "cls": "Normal",
-  "borderline": false,
+  "borderline": true,
   "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
   "seedBase": 1
  },
@@ -30,12 +30,11 @@
   "route": [
    {
     "type": "tap",
-    "pod": 13
+    "pod": 15
    },
    {
-    "type": "plant",
-    "seed": 0,
-    "column": 0
+    "type": "tap",
+    "pod": 17
    },
    {
     "type": "tap",
@@ -43,11 +42,40 @@
    },
    {
     "type": "tap",
-    "pod": 15
+    "pod": 7
    },
    {
     "type": "tap",
-    "pod": 17
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "plant",
+    "seed": 0,
+    "column": 1
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 5
    },
    {
     "type": "tap",
@@ -63,19 +91,7 @@
    },
    {
     "type": "tap",
-    "pod": 0
-   },
-   {
-    "type": "tap",
-    "pod": 8
-   },
-   {
-    "type": "tap",
-    "pod": 12
-   },
-   {
-    "type": "tap",
-    "pod": 16
+    "pod": 3
    },
    {
     "type": "tap",
@@ -83,35 +99,19 @@
    },
    {
     "type": "tap",
-    "pod": 6
-   },
-   {
-    "type": "tap",
-    "pod": 2
-   },
-   {
-    "type": "tap",
-    "pod": 5
-   },
-   {
-    "type": "tap",
-    "pod": 7
-   },
-   {
-    "type": "tap",
-    "pod": 3
-   },
-   {
-    "type": "tap",
     "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 0
    }
   ],
-  "forks": 0,
-  "singleSafe": 0,
+  "forks": 6,
+  "singleSafe": 6,
   "unknown": 0,
   "fast": {
    "status": "won",
-   "seconds": 190.2
+   "seconds": 89.3
   }
  },
  "fairness": {
@@ -119,20 +119,20 @@
   "checked": 0
  },
  "strategies": {
-  "left-to-right|left": true,
-  "left-to-right|right": true,
-  "right-to-left|left": false,
-  "right-to-left|right": false,
+  "left-to-right|left": false,
+  "left-to-right|right": false,
+  "right-to-left|left": true,
+  "right-to-left|right": true,
   "top-down|left": true,
   "top-down|right": true,
   "bottom-up|left": true,
-  "bottom-up|right": true,
-  "diagonal|left": true,
-  "diagonal|right": true,
+  "bottom-up|right": false,
+  "diagonal|left": false,
+  "diagonal|right": false,
   "small-first|left": true,
   "small-first|right": true,
-  "most-now|left": true,
-  "most-now|right": true,
+  "most-now|left": false,
+  "most-now|right": false,
   "fast-release|left": false,
   "fast-release|right": false
  },
@@ -141,70 +141,70 @@
    {
     "from": 0,
     "to": 20,
-    "meanFree": 1.55,
-    "minFree": 0,
-    "fullShare": 0.57,
-    "maxWaiting": 4
+    "meanFree": 2.34,
+    "minFree": 1,
+    "fullShare": 0,
+    "maxWaiting": 3
    },
    {
     "from": 20,
     "to": 40,
-    "meanFree": 1.34,
-    "minFree": 0,
-    "fullShare": 0.34,
-    "maxWaiting": 4
+    "meanFree": 2.78,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 2
    },
    {
     "from": 40,
     "to": 60,
-    "meanFree": 3.94,
-    "minFree": 3,
-    "fullShare": 0,
-    "maxWaiting": 1
+    "meanFree": 1.26,
+    "minFree": 0,
+    "fullShare": 0.36,
+    "maxWaiting": 4
    },
    {
     "from": 60,
     "to": 80,
-    "meanFree": 4.29,
-    "minFree": 4,
-    "fullShare": 0,
-    "maxWaiting": 0
+    "meanFree": 2.24,
+    "minFree": 0,
+    "fullShare": 0.15,
+    "maxWaiting": 2
    },
    {
     "from": 80,
     "to": 100,
-    "meanFree": 4.22,
-    "minFree": 3,
+    "meanFree": 2.83,
+    "minFree": 2,
     "fullShare": 0,
-    "maxWaiting": 1
+    "maxWaiting": 2
    }
   ],
-  "launchesAfter80": 3,
-  "lastLaunchAtW": 93,
-  "seconds": 387.2
+  "launchesAfter80": 1,
+  "lastLaunchAtW": 87,
+  "seconds": 233.6
  },
  "dosePos": 0.5,
  "checks": {
-  "forced": 0.08,
+  "forced": 0.09,
   "opening": null,
   "hold": true,
-  "greedyLoses": false,
+  "greedyLoses": true,
   "hiddenMatters": null,
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 1.81,
-   "tight": 0.93
+   "stuck": 1.76,
+   "tight": 0.91
   },
   "calm": {
    "runs": 400,
-   "wins": 220,
-   "share": 0.55,
+   "wins": 201,
+   "share": 0.502,
    "wilson95": [
-    0.501,
-    0.598
+    0.454,
+    0.551
    ],
-   "borderline": false,
+   "borderline": true,
    "protocol": "§5 calm: uniform over legal actions, the board settled before each",
    "seedBase": 3
   },
@@ -225,15 +225,14 @@
       "share": 0.5
      },
      "atW": 0.205,
-     "command": 8,
-     "front": 0
+     "command": 6,
+     "front": 13
     }
    ],
    "lastOpenAtW": 0.205,
    "ok": true,
    "problems": [],
    "notes": [
-    "бутон 1 (135): при раскрытии ни одна клетка под ним не доступна сразу (§8: новый фронт)",
     "бутон 1 (135): под ним 50 % материала X (16 клеток; §8: раскрытие меняет полезность лотов)"
    ]
   },
@@ -241,25 +240,25 @@
    "seeds": [
     {
      "seed": 0,
-     "parent": 13,
-     "child": 4,
+     "parent": 16,
+     "child": 3,
      "material": "W",
-     "count": 24,
+     "count": 25,
      "columns": [
-      0,
+      1,
       2
      ],
-     "ripeAtW": 0.07,
-     "command": 1,
-     "column": 0,
+     "ripeAtW": 0.39,
+     "command": 9,
+     "column": 1,
      "behind": [
-      6,
-      5
+      2,
+      6
      ],
-     "after": 0
+     "after": 5
     }
    ],
-   "lastRipeAtW": 0.07,
+   "lastRipeAtW": 0.39,
    "ok": true,
    "problems": [],
    "notes": [],
@@ -268,18 +267,18 @@
      "seed": 0,
      "each": [
       {
-       "column": 0,
+       "column": 1,
        "win": true,
-       "share": 0.4
+       "share": 0.55
       },
       {
        "column": 2,
        "win": true,
-       "share": 0.6
+       "share": 0.53
       }
      ],
-     "gap": 0.2,
-     "better": 1
+     "gap": 0.02,
+     "better": 0
     }
    ]
   }
@@ -406,34 +405,34 @@
    [
     15,
     17,
-    14,
-    11,
-    1,
-    0
-   ],
-   [
-    13,
-    8,
-    12,
-    16,
-    10,
+    4,
+    7,
     6
    ],
    [
     2,
-    5,
-    7,
-    3,
+    8,
+    12,
+    16,
+    10,
     9
+   ],
+   [
+    13,
+    5,
+    14,
+    11,
+    1,
+    0
    ]
   ],
   "recipe": "seed+bud",
   "seeds": [
    {
-    "parent": 13,
-    "child": 4,
+    "parent": 16,
+    "child": 3,
     "columns": [
-     0,
+     1,
      2
     ]
    }

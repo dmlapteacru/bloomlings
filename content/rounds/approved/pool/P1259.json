@@ -1,7 +1,7 @@
 {
  "code": "P1259",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0485",
  "version": 2,
  "title": "Диван с подушками",
  "theme": "Сто картинок на разные темы",

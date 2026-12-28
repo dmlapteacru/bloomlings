@@ -14061,7 +14061,7 @@
    "status": "approved",
    "batch": "batch-1249",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0485"
   },
   {
    "id": "P1260",
@@ -14996,8 +14996,7 @@
    "colours": 9,
    "status": "approved",
    "batch": "batch-1299",
-   "note": null,
-   "usedBy": "L0485"
+   "note": null
   },
   {
    "id": "P1312",
