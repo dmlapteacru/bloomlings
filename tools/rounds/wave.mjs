@@ -18,8 +18,9 @@ export function bandCounts(n){const raw=SIZE_MIX.map(b=>({band:b.band,x:b.per50*
 // a position is a breather when its plan marks it (plan.breather) or, for a Normal that is no introduction, its picture
 // has at most BREATHER_N cells
 export const isBreather=(pos,N=null)=>pos.cls==='Normal'&&!pos.intro&&pos.level>3&&(!!pos.breather||(N!=null&&N<=BREATHER_N));
-// the pods of a recipe (17 §7): a queue under 16 pods takes one mechanic type only
-export const recipeFitsPods=(recipe,P)=>P>=16||(recipe||'none').split('+').filter(t=>t!=='none').length<=1;
+// the pods of a recipe (17 §7): a queue under 16 pods takes one mechanic type only, four types 28–48 pods (a Super Hard's; a
+// Normal's and a Hard's from 24: levels.mjs QUARTET)
+export const recipeFitsPods=(recipe,P)=>{const n=(recipe||'none').split('+').filter(t=>t!=='none').length;return n<=1||P>=(n>=4?28:16)&&(n<4||P<=48);};
 // a latch (17 §8) stands at a depth of its class's range (Normal 3–6, Hard 2–6, Super Hard 2–8 pods before it) with at
 // least 2 pods behind (levels.mjs pickLatches): its column needs that many pods, so the queue at least cols × that
 export const LATCH_MIN={Normal:3,Hard:2,'Super Hard':2};

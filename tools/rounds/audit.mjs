@@ -122,8 +122,10 @@ for(let n=from;n<=to;n++){const L=levels[n],bad=[],soft=[];
  {const sh=d.shutters||[];if(types.includes('shutters')!==(sh.length>0))bad.push('рецепт и створки не совпадают');
   if(sh.length){if(slot.intro==='shutters'){if(sh.length!==1)bad.push(`знакомство: створок ${sh.length}, нужны одни (§9)`);}
    else{const dz=LV.doses(L.recipe,L.cls,P,false,N);if(dz.shutters&&(sh.length<dz.shutters[0]||sh.length>Math.max(...dz.shutters)))bad.push(`створок ${sh.length} вне ${dz.shutters.join('–')} для ${L.cls} (§7)`);}
-   bad.push(...LV.shutterCountErrors(d,slot.intro==='shutters'?'Normal':L.cls));
+   bad.push(...LV.shutterCountErrors(d,slot.intro==='shutters'?'Normal':L.cls,{special:LV.quartetOf(types)}));
    const sc=await shutterCheck(d,L.solution.route);L._shutters=sc;bad.push(...sc.problems);soft.push(...sc.notes);}}
+ // four types at once (17 §7 «Редкие сочетания четырёх типов»): one of the built compositions, its own rules
+ if(types.length>=4)bad.push(...(LV.quartetOf(types)?LV.quartetErrors(d):[`типов ${types.length}: такого состава нет среди собираемых (§7)`]));
  // Bloom's closed bud (17 §7, §8, §9, the owner, 2026-12-24): the recipe and the buds agree, an introduction has one at the
  // lowest counter of Normal and its minimum area, the number, the counters and the area for class and role (three types:
  // the lead's lower half; levels.mjs budCountErrors, budAreaErrors), with shutters the
@@ -264,6 +266,9 @@ const placedAt=k=>k>=from&&k<=to?levels[k]:readJSON(path.join(LEVELS,lid(k)+'.js
 {const own=k=>{const L=placedAt(k),p=L&&picture(L.picture);return p?measure(p).colours:0;},wide=[];for(let k=Math.max(1,from-19);k<=to;k++)if(own(k)>=10)wide.push(k);
  const hit=[];for(let s0=from-19;s0<=to;s0++){const w=wide.filter(k=>k>=s0&&k<s0+20);if(w.length>2&&w.some(k=>k>=from))hit.push(w.join(','));}
  for(const w of [...new Set(hit)])seq.push(`картинок на 10+ цветов (без акцентов) ${w.split(',').length} в 20 уровнях: L${w.split(',').join(', L')} (§2)`);}
+// §7: at most one level of four types in any 20 consecutive ones
+{const four=[];for(let k=Math.max(1,from-LV.QUARTET.window+1);k<=to;k++){const L=placedAt(k);if(L&&(L.recipe||'none').split('+').length>=4)four.push(k);}
+ for(let i=1;i<four.length;i++)if(four[i]>=from&&four[i]-four[i-1]<LV.QUARTET.window)seq.push(`L${four[i-1]} и L${four[i]}: четыре типа ближе ${LV.QUARTET.window} уровней (§7)`);}
 const pics=Object.values(levels).filter(Boolean).map(L=>L.picture);if(new Set(pics).size!==pics.length)seq.push('одна картинка на двух уровнях');
 // report
 const lines=[`# Проверка уровней ${from}–${to} по правилам 17`,'',`| Уровень | Класс | Картинка | Вынужденных | «По цветам» | Дебют + цвета (1 / 3 запуска) | Стоят без работы | Спокойно | Обязательные правила | Замечания (мягкие ориентиры) |`,'|---|---|---|---|---|---|---|---|---|---|'];

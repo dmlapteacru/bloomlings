@@ -176,7 +176,7 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   const n=Math.min(most,D>LV.WELL.most?2:dz0.well[0]+Math.floor(wr()*(most-dz0.well[0]+1)));
   for(const k of n>1?[n,1]:[1]){wellAt=LV.placeWells(pic,overlay,{n:k,cls,role,intro,half,pos,r:wr,avoid:[...LV.channelSpots(channelAt),...face]});if(wellAt)break;}
   if(!wellAt)return fail('колодец: на картинке нет места под него среди одного цвета (17 §8)');overlay=wellAt.overlay;}
- if(types.includes('latch')){const tries=intro||cls==='Normal'?[1]:cls==='Hard'?[3,2]:[3];
+ if(types.includes('latch')){const tries=intro||cls==='Normal'||types.length>=4?[1]:cls==='Hard'?[3,2]:[3];
   for(const n of tries){const ov=LV.carveKeySpots(pic,overlay,n,rnd(seed*7+n),{avoid:[...LV.channelSpots(channelAt),...(wellAt?LV.wellSpots(wellAt.at):[])]});if(ov!==false){overlay=ov;latchWant=n;break;}}
   if(latchWant==null)return fail(`засов: нет места для ${tries[tries.length-1]} ключей и не вырезать (17 §8)`);}
  let board=boardOf(pic,overlay);if(wellAt)board=LV.withObjects(board,{wells:LV.wellsOf(board,wellAt.at)});
@@ -189,7 +189,7 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
  if(types.includes('shutters')){const roles=types.filter(t=>t!=='bridge'),role=roles.indexOf('shutters')>0?'add':'lead',dz0=LV.doses(recipe,cls,base.pods?base.pods.length:24,intro,m.N);
   const sr=rnd(seed*31+5),n=dz0.shutters?dz0.shutters[0]+Math.floor(sr()*(dz0.shutters[1]-dz0.shutters[0]+1)):1;
   const avoid=[...(board.channel?new Set([board.channel.spring,...board.channel.exits.flatMap(e=>[e.cell,...e.route])]):[]),...faceAt];
-  const sh=LV.placeShutters(board,{n,cls,role,intro,r:sr,avoid});if(!sh)return fail(`створки: нет прямоугольника ${n>1?'для '+n+' створок ':''}с материалом счётчика (17 §8)`);
+  const sh=LV.placeShutters(board,{n,cls,role,intro,r:sr,avoid,special:types.length>=4});if(!sh)return fail(`створки: нет прямоугольника ${n>1?'для '+n+' створок ':''}с материалом счётчика (17 §8)`);
   board=LV.withObjects(board,{shutters:LV.shuttersOf(sh)});}
  // Bloom's closed buds (17 §7, §8, §9, the owner, 2026-12-24): after the shutters, as they are (an introduction one at
  // Normal's minimum, the lead its dose, an additional one 1 at the class's lower bound), never over the channel's cells
@@ -230,7 +230,7 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   const budsAt=buds,jobBoard=buds===board.buds?board:LV.withObjects(board,{buds});
   if(av&&shut){const under=new Set(LV.shutterCells(board));
    if(av.recolor.some(([x,y])=>under.has((board.h-1-(y+2))*board.w+x+2))){no('акценты: под створками (строим без них)');av=null;}
-   else{shut=LV.refitShutters(av.board,shut,intro?'Normal':cls,{also:LV.budCells(board)});if(!shut){no('акценты: счётчик створок не подогнать (строим без них)');av=null;shut=board.shutters;}}}
+   else{shut=LV.refitShutters(av.board,shut,intro?'Normal':cls,{also:LV.budCells(board),special:types.length>=4});if(!shut){no('акценты: счётчик створок не подогнать (строим без них)');av=null;shut=board.shutters;}}}
   // (an accent never under a bud either; a bud's counter, of all the work, is fitted again on the accent's board: levels.mjs refitBuds)
   if(av&&buds){const under=new Set(LV.budCells(board));
    if(av.recolor.some(([x,y])=>under.has((board.h-1-(y+2))*board.w+x+2))){no('акценты: под бутоном (строим без них)');av=null;shut=board.shutters;}

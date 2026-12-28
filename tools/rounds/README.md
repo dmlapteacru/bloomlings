@@ -247,6 +247,20 @@ place` accepts a candidate on a planned position only with that recipe and, for 
 `latch`, `links+latch`, `latch+links`, `latch+cells`, `links+latch+cells`, `links+cells+latch` …; doses by §7 (the lead its range with the dose place cycle,
 an additional one its minimum admissible dose, three types the lead in its lower half).
 
+**Four types at once** (17 §7 «Редкие сочетания четырёх типов»; `levels.mjs` `QUARTET`, `quartetOf`, `quartetErrors`, built
+since 2026-12-28). Of the six compositions of 17 §7 the builder makes one, `links+hidden+latch+shutters`; any other recipe of
+four types is refused until a wave plan asks for it.
+
+- *Doses* (they go before every other range and before the limit of two or three types): 2 pairs, 1–2 hidden pods, one latch
+  with its key, one shutter on 2–4 % of N with the class's lowest counter, 24–48 pods. A Super Hard takes the stronger form:
+  28–48 pods, 20–30 % of them linked, one hidden pod.
+- *Neither waits for the other*: the key has a way with the shutter closed, and the pods outside the latch's back hold the
+  shutter's whole counter (`pickLatches` `special`). The hidden pod is not behind the latch. At most nine materials.
+- `dosesOk` and the audit refuse a level that breaks any of these; the audit also refuses two such levels within 20
+  (`QUARTET.window`). `recipeFitsPods` gives the recipe only a picture of 28–48 pods.
+- *By eye, not by script*: 17 §7 also asks that no single choice hangs on three or four of the mechanics at once. Look at that
+  in the owner's sample.
+
 **Hidden cells** (17 §8 «Скрытые клетки», the owner's amendment of 2026-11-01; recipe and mechanic name `cells`,
 «скрытые клетки»). The exact contract, which the C# port follows:
 
