@@ -63,7 +63,7 @@ bool butterflyBench = false;
 bool treasureMotion = false;
 bool rooftopMotion = false;
 bool earthDayMotion = false;
-bool passMotion = false;
+bool passMotion = false, passTwo = false;
 string? stagesMotion = null;
 (string Folder, string? Kind)? claimMotion = null;
 (string Folder, bool End)? shopAnimations = null;
@@ -513,7 +513,10 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--pass-motion")
     {
+        // --pass-motion [two]: the Bloom Pass' opening over one tier, or over two at once, and a claim
         passMotion = true;
+        passTwo = i + 1 < args.Length && args[i + 1] == "two";
+        i += passTwo ? 1 : 0;
     }
     else if (args[i] == "--bars-motion")
     {
@@ -1029,8 +1032,7 @@ if (stagesMotion != null)
 
 if (passMotion)
 {
-    Fixtures.PassMotionVideo(content, Path.Combine(outDir, "pass-motion"));
-    Console.WriteLine("pass-motion: the Bloom Pass' opening over two tiers and a claim, 30 frames a second");
+    Fixtures.PassMotionVideo(content, Path.Combine(outDir, "pass-motion"), passTwo);
     return 0;
 }
 

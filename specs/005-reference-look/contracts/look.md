@@ -2231,3 +2231,30 @@ coloured words are gone). The kit's `ExplainerLook` (`Layout`, `ExplainerClock`,
   pictures and the arrows, none shrunk below 0.74. Frames 450–452 (Slingshot+), 475, 485, 495, 505, 608, 629, 648, 679, 699, 729, 735, 757, 767, 797, 818, 893, 895, 916;
   `--explainer-motion` the film. `ExplainerLookTests`.
 - **A new page's (i)**: a function in `HowToPlay`, its texts, a line in `HowToCheck.All`.
+
+### 6.36 The Bloom Pass opens with new hearts (the owner, 2026-12-28; playtest, Unity not ported)
+
+"When I sent the pass' video I also meant how the progress bar fills, the padlock opens, the rewards scroll and the dividing line appears": the same
+recording, taken frame by frame. It replaces the opening of 2026-12-21, whose old line only faded and whose dimmed rows jumped to their new place. The
+kit's `BloomPassOpening` (pure functions of the seconds since the page opened), the playtest's `PassDivider`; pictures `Decor/bloompass-divider.png`
+(`tools/bloom-pass/divider_sheet.py`: a gold coin, and the owner's gold padlock of the Scene Album taken apart into its body and its shackle).
+
+| Moment (one tier) | What is seen |
+|---|---|
+| 0.30 s | the bar runs from the hearts last seen to the tier's end, faster and faster, 0.55 s for a whole tier, its count with it |
+| its end | full at "10/10" for 0.1 s, white hot along its edges, gold and pink stars thrown out of them, a ring round the node; then "0/10", the next tier on the node; after 0.4 s it fills to the rest and settles |
+| +0.25 s | the gold line runs back into its coin from both sides (0.28 s); the light comes on over the boundary |
+| then | the coin turns over to its empty face (0.28 s); as it stands edge on, the padlock springs up off it, growing |
+| 0.27 s later | at the top of its leap the shackle clicks open with nine stars; it tumbles down to the right over the cards and out of the well; the coin twirls away |
+| 0.30 s after the top | the padlock still falling, the rows go up (0.85 s, 0.16 s more for each further tier, 1.35 s at most). **The boundary keeps its place on the screen**: the new reward comes out of the dark into the light, its node turning green with a swell as it passes, the next one gold |
+| as they arrive | an empty coin pops up on the boundary with the new Claims, turns over, the padlock is stamped on it (from 1.45 of its size), and the line grows out of it both ways (0.42 s) |
+
+About 4.3 s for one tier, 5 s for two; a tap skips it, as before. With no tier before there is no line to take in and the rows go at once; with the last
+tier reached nothing appears after them. Sounds: each burst, the click of the shackle, the new padlock's stamp (`MomentSounds`).
+
+- **The divider at rest** has the same coin and padlock (it was a drawn disc with a brown sign), 90 units instead of 78, its line 14 instead of 12.
+- **A slow phone is never held**: what the rows will bring is asked for while the bar fills (`BloomPassScreen.Shows`). `--claim-loading` plays two openings, one of
+  them on a page never opened before.
+- **Every filling bar of the game** (`ProgressBars.ChannelAndFill`): the tube is one picture as long as the channel, its right end moved to where the fill stands. A picture for
+  every length was made anew in each frame, which held a slow phone's page for 99 of 133 draws here.
+- Frames 758, 847 (the padlock open), 848 (the rows on their way), 849 (the empty coin), 759, 801 (a tap skips it); `--pass-motion [two]` the film. `BloomPassTests`.

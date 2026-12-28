@@ -40,11 +40,7 @@ namespace Bloomlings.Playtest.Design
     /// </summary>
     public sealed class RewardShow
     {
-        /// <summary>How early a sound sets out (a phone takes longer to sound than to show), and how late it may still be played.</summary>
-        private const float Early = 0.04f, Late = 0.25f;
-
-        private readonly List<(float At, SoundCue Cue)> _cues = new List<(float, SoundCue)>();
-        private int _played;
+        private readonly MomentSounds _cues = new MomentSounds();
 
         /// <summary><paramref name="items"/>: a lone reward, or what the gift chest (<paramref name="chest"/>) holds, its coins first; <paramref name="coins"/> the coins before the claim, <paramref name="avatar"/> the avatar shown before it.</summary>
         public RewardShow(IReadOnlyList<RewardShowItem> items, ChestPlan? chest, float at, long coins, AvatarItem avatar)
@@ -65,7 +61,7 @@ namespace Bloomlings.Playtest.Design
 
             Held = held;
             LastLands = RewardShowLook.LastLands(items.Count, items[0].Coins > 0);
-            _cues.Add((at + (chest == null ? RewardShowLook.BurstAt : RewardShowLook.LandAt), chest == null ? SoundCue.Win : SoundCue.Dig));
+            _cues.Add(at + (chest == null ? RewardShowLook.BurstAt : RewardShowLook.LandAt), chest == null ? SoundCue.Win : SoundCue.Dig);
         }
 
         public IReadOnlyList<RewardShowItem> Items { get; }
@@ -112,8 +108,8 @@ namespace Bloomlings.Playtest.Design
                 if (T(now) >= RewardShowLook.FlyAt)
                 {
                     OpenedAt = Math.Max(now, At + RewardShowLook.OpenFrom);
-                    _cues.Add((OpenedAt + ChestOpening.OpenAt, SoundCue.Key));
-                    _cues.Add((OpenedAt + ChestOpening.CountAt, SoundCue.Win));
+                    _cues.Add(OpenedAt + ChestOpening.OpenAt, SoundCue.Key);
+                    _cues.Add(OpenedAt + ChestOpening.CountAt, SoundCue.Win);
                 }
 
                 return;
@@ -124,33 +120,18 @@ namespace Bloomlings.Playtest.Design
                 TakenAt = now;
                 for (int i = 0; i < Items.Count; i++)
                 {
-                    _cues.Add((now + RewardShowLook.Leaves(i) + RewardShowLook.FlightFor, SoundCue.Clear));
+                    _cues.Add(now + RewardShowLook.Leaves(i) + RewardShowLook.FlightFor, SoundCue.Clear);
                 }
 
                 if (Items[0].Coins > 0)
                 {
-                    _cues.Add((now + RewardShowLook.Lands(0, true), SoundCue.Clear));
+                    _cues.Add(now + RewardShowLook.Lands(0, true), SoundCue.Clear);
                 }
-
-                _cues.Sort(_played, _cues.Count - _played, Comparer<(float At, SoundCue Cue)>.Create((a, b) => a.At.CompareTo(b.At)));
             }
         }
 
-        /// <summary>The next sound due, each once; those long past (the page was away) are passed over.</summary>
-        internal bool Sound(float now, out SoundCue cue)
-        {
-            for (; _played < _cues.Count && now + Early >= _cues[_played].At; _played++)
-            {
-                if (now - _cues[_played].At < Late)
-                {
-                    cue = _cues[_played++].Cue;
-                    return true;
-                }
-            }
-
-            cue = default;
-            return false;
-        }
+        /// <summary>The next sound due, each once.</summary>
+        internal bool Sound(float now, out SoundCue cue) => _cues.Next(now, out cue);
     }
 
     /// <summary>
@@ -173,6 +154,15 @@ namespace Bloomlings.Playtest.Design
         /// (the pass' stars of 2026-12-21 were made anew at every size they passed through, and held a slow phone's page for them).
         /// </summary>
         public static void Glint(IPainter p, float x, float y, float side) => p.SpritePart(DigSheet, Dig.Glint, Box.FromCenter(x, y, side, side * 1.3f));
+
+        /// <summary>Asks for the stars' sheet.</summary>
+        public static void AskStars(IPainter p) => p.HasSprite(DigSheet);
+
+        /// <summary>One star of many of the same sheet, tinted, kept until <see cref="Stars"/> draws them all at once.</summary>
+        public static void Star(float x, float y, float side, float turn, float alpha, uint tint) => Sparks.Add(Dig.Glint, new ChestPose(x, y, side / Dig.Glint.Width, side / Dig.Glint.Width, turn, alpha), 0.5f, 0.5f, tint);
+
+        /// <summary>Draws the stars given since the last time, in one mesh.</summary>
+        public static void Stars(IPainter p, string slot) => Flush(p, Sparks, DigSheet, slot);
 
         public static RewardShowLayout Layout(IPainter p) =>
             RewardShowLook.Layout(new Box(0f, 0f, p.Width, p.Height), ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
@@ -610,11 +600,11 @@ namespace Bloomlings.Playtest.Design
             Flush(p, Sparks, DigSheet);
         }
 
-        private static void Flush(IPainter p, ChestMesh mesh, string sheet)
+        private static void Flush(IPainter p, ChestMesh mesh, string sheet, string slot = Slot)
         {
             if (mesh.IndexCount > 0)
             {
-                p.Mark(Slot);
+                p.Mark(slot);
                 p.Triangles(MeshTexture.Sprite(sheet), mesh.Positions, mesh.Uvs, mesh.Indices, 0, mesh.VertexCount, 0, mesh.IndexCount, 1f, null, mesh.Tints);
             }
 

@@ -10,7 +10,8 @@ namespace Bloomlings.Playtest.Preview
     /// <summary>
     /// A claimed reward's show on the Bloom Pass (<see cref="RewardShowView"/>) on a slow phone (<see cref="SlowPhone"/>): two and a half seconds after the page
     /// opened, claims of every kind (coins, a booster, a booster without limit, a gift chest, an avatar) play from the tap to the page again without holding it, and
-    /// nothing in them is drawn before it was there. On every preview run.
+    /// nothing in them is drawn before it was there; then hearts come in and the page's opening (the bar, the padlock, the rows, the new divider) plays the same way.
+    /// On every preview run.
     /// </summary>
     public static class RewardShowLoadingCheck
     {
@@ -62,6 +63,54 @@ namespace Bloomlings.Playtest.Preview
                         }
                     });
                 }
+
+                // The page left, a tier's hearts won, the page opened again: its opening from the first frame to the last.
+                phone.For(0.5f);
+                app.CloseOverlay();
+                phone.For(0.5f);
+                app.Pass.AddHearts(9);
+                phone.Part("the opening with new hearts", () =>
+                {
+                    app.OpenPass();
+                    phone.Draw();
+                    if (!(app.Pass.Opening is BloomPassOpening opening) || opening.Crossed != 1)
+                    {
+                        phone.Fail("no opening over one tier");
+                        return;
+                    }
+
+                    phone.For(opening.Total + 0.3f);
+                    if (app.Pass.Opening != null || app.Pass.Game.Unseen)
+                    {
+                        phone.Fail("the opening did not end");
+                    }
+                });
+            });
+
+            // A player who comes with hearts not seen yet, to a page never opened before: only its first pictures may be waited for.
+            SlowPhone.InFolder("pass-opening-loading", folder =>
+            {
+                using var phone = new SlowPhone("pass opening", root, pack, folder, failures);
+                DesignApp app = phone.App;
+                app.Pass.Ensure(app.LocalNow);
+                app.Pass.AddHearts(36);
+                app.Pass.SeenAll();
+                app.Pass.AddHearts(21);
+                phone.For(1f);
+                phone.Slow();
+                phone.Part("the page opens", () =>
+                {
+                    app.OpenPass();
+                    phone.Until("the page is there", () => app.Pass.Opening is BloomPassOpening o && app.Now - app.Pass.OpeningAt > 0.15f);
+                }, counts: false);
+                phone.Part("the first opening", () =>
+                {
+                    phone.For(app.Pass.Opening!.Total + 0.3f);
+                    if (app.Pass.Opening != null || app.Pass.Game.Unseen)
+                    {
+                        phone.Fail("the opening did not end");
+                    }
+                });
             });
             return failures;
         }

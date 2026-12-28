@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Bloomlings.Client.UI.Design;
 using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
@@ -80,7 +81,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The channel in its thick outline and the fill in <paramref name="tint"/> up to <paramref name="end"/>: a tube that
-        /// keeps its round ends (at least as long as it is high, cut at its end while it is shorter).
+        /// keeps its round ends (at least as long as it is high, cut at its end while it is shorter). It is one picture, as long as the channel, at any
+        /// length: its left part from the start, its right end moved to <paramref name="end"/> (between its ends it is the same all along). A picture for
+        /// each length was made anew in every frame of a filling bar, and a slow phone held the page for them (2026-12-28).
         /// </summary>
         public static void ChannelAndFill(IPainter p, Box channel, float end, ProgressTint tint, string key)
         {
@@ -92,10 +95,38 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            float fw = Math.Max(well.Height, end - well.Left);
-            p.PushClip(new Box(well.Left, well.Top - 1f, end, well.Bottom + 1f));
-            p.Picture(key + ".fill." + tint.Name, new Box(well.Left, well.Top, well.Left + fw, well.Bottom), (w, h) => UiRaster.ProgressFill(w, h, tint));
+            float tube = Math.Max(well.Height, end - well.Left);
+            (string name, Func<int, int, byte[]> fill) = FillOf(key, tint);
+            if (tube > well.Width - 0.5f)
+            {
+                p.Picture(name, well, fill);
+                return;
+            }
+
+            // The two parts meet a ball's width before the end (in the middle of a short tube), a pixel over one another.
+            float right = well.Left + tube, seam = (float)Math.Floor(right - Math.Min(well.Height, tube / 2f));
+            p.PushClip(new Box(well.Left, well.Top - 1f, Math.Min(end, seam + 1f), well.Bottom + 1f));
+            p.Picture(name, well, fill);
             p.PopClip();
+            if (end > seam)
+            {
+                p.PushClip(new Box(seam, well.Top - 1f, end, well.Bottom + 1f));
+                p.Picture(name, well.Offset(right - well.Right, 0f), fill);
+                p.PopClip();
+            }
+        }
+
+        private static readonly Dictionary<(string, string), (string Name, Func<int, int, byte[]> Make)> Fills = new Dictionary<(string, string), (string, Func<int, int, byte[]>)>();
+
+        /// <summary>The fill's picture: its name and how it is made, put together once.</summary>
+        private static (string Name, Func<int, int, byte[]> Make) FillOf(string key, ProgressTint tint)
+        {
+            if (!Fills.TryGetValue((key, tint.Name), out (string Name, Func<int, int, byte[]> Make) fill))
+            {
+                Fills[(key, tint.Name)] = fill = (key + ".fill." + tint.Name, (w, h) => UiRaster.ProgressFill(w, h, tint));
+            }
+
+            return fill;
         }
 
         /// <summary>The count over the bar ("3/10"): white letters outlined in ink, centred at <paramref name="cx"/>.</summary>

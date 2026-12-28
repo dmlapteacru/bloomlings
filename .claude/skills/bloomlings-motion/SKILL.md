@@ -32,6 +32,8 @@ Ready shows to use as they are, before inventing one:
 
 | Need | Take |
 |---|---|
+| A lock springing off, a dividing line taken in and grown again, rows going up through a light that stands still | `BloomPassOpening`, `PassDivider` |
+| A show's sounds, each at its moment | `MomentSounds` |
 | A stage's reward seen at the bar | `StageReward` + `StageRewardView` |
 | A reward claimed on a page: large on the dark, "Tap to claim", into its place | `RewardShow` + `RewardShowView.Draw` (kit `RewardShowLook`); a gift chest opens in it |
 | A page's (i) | `HowToPlay`: three or four steps from the game's own pictures; never point at the page's parts |
@@ -74,6 +76,9 @@ a press to 0.94 in 0.1 s; prints or steps 0.8–0.9 s for a win.
   `IPictureWarmer.Warm` (idle work), or draw under `ITransientPictures.Transient` what may come late. `HasSprite` only says that a picture exists.
 - The opening waits for its pictures, but never longer than about 0.8 s.
 - Names of pictures are made once, not joined in a frame. One mesh, one action, refilled.
+- Nothing that grows frame by frame is a picture of its own size (a filling bar held a slow phone for 99 of 133 draws, 2026-12-28): one picture at its full size, its
+  parts moved or clipped, as `ProgressBars.ChannelAndFill`. What a scroll will bring into view is asked for before it starts.
+- `FillRoundGradient` fades wholly with its first colour: one that comes out of nothing is drawn upside down from its strong end (`PushSquash(1, -1, ...)`).
 - Outlined letters fade as one layer (`PainterBase.FadesWhole`) or are scaled away; never pass by pass (they turn brown).
 - New sheets: `PhoneTextureProfile`, `AndroidPainter`'s mipmap list, how heavy (skill `bloomlings-art` §5). Cells on whole pixels.
 - Prove it: a check with the phone's late pictures (`WinLoadingCheck.PhonePictures`, as `MemoryLoadingCheck`, `LoadingScreenCheck`) that no frame of the

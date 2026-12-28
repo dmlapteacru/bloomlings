@@ -1018,3 +1018,14 @@ The owner's word of 2026-12-26 ("we make the bingo"), made by `tools/summer-bing
 | `summerbingo-beach.jpg` | Summer Bingo: the shore behind the first two cards, softened | `content/events/summer-fest/scenes/summer-fest-sunny_beach_day-background.jpg` | 927 × 1648 JPEG | `7a95889c9d629b01b1a840828af3c2c2e8911cecb7e71d954ab89cfdd7313968` |
 | `summerbingo-meadow.jpg` | Summer Bingo: the festival meadow behind the other two cards, softened | `content/events/summer-fest/scenes/summer-fest-festival_meadow-background.jpg` | 927 × 1648 JPEG | `1e2819445c2ca458b2b69def1a59e5a28e68ce9d653ce6cf5f6af00e5adc5317` |
 <!-- /artkit:summer-bingo -->
+
+<!-- artkit:bloom-pass-divider -->
+## The Bloom Pass' divider in parts (2026-12-28)
+
+The owner's word of 2026-12-28 on their recording of a pass ("how the progress bar fills, the padlock opens, the rewards scroll and the dividing line
+appears"): the coin the line grows out of, and the padlock that springs open over it.
+
+| File | What | Source | Size | SHA-256 |
+|---|---|---|---|---|
+| `bloompass-divider.png` | Bloom Pass: the divider's gold coin and the gold padlock in two parts, its body and its shackle | the owner's padlock of the Scene Album (`Album/padlock.png`); the coin is made by the script | 640 × 188 | `0608af14fcae56cd9980488c4be92f46caac06c161ffc803354098cd126dbd6d` |
+<!-- /artkit:bloom-pass-divider -->
