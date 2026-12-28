@@ -1,0 +1,158 @@
+{
+ "format": "round-proof.v1",
+ "number": 499,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 19600000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 19600000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 41850000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 41850000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 41850000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 94100000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 103975000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 112075000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 175450000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 193450000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 201375000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 209350000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 223200000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 233375000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 247250000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 258675000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 290050000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 305350000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 324350000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 337500000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 82,
+  "share": 0.82,
+  "wilson95": [
+   0.733,
+   0.883
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "breather": true,
+  "forced": 0.09,
+  "opening": null,
+  "hold": null,
+  "greedyLoses": null,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.01,
+   "tight": 0.89
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0451-L0500.md",
+  "notes": [
+   "место дозы не записано (уровень собран до поправки)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 19.5 с (ориентир 40–100 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

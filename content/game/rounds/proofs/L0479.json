@@ -1,0 +1,147 @@
+{
+ "format": "round-proof.v1",
+ "number": 479,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 20425000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 20425000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 45900000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 53025000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 59225000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 83425000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 100475000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 138075000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 157400000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 195700000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 203125000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 213675000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 239100000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 256425000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 278350000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 287850000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 302000000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 319150000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 90,
+  "share": 0.9,
+  "wilson95": [
+   0.826,
+   0.945
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "breather": true,
+  "forced": 0.13,
+  "opening": null,
+  "hold": null,
+  "greedyLoses": null,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.25,
+   "tight": 0.81
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0451-L0500.md",
+  "notes": [
+   "место дозы не записано (уровень собран до поправки)",
+   "последний запуск при 94 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

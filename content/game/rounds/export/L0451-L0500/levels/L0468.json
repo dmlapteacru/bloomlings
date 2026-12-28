@@ -1,0 +1,255 @@
+{
+ "format": "round-level.v1",
+ "number": 468,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "picture": {
+  "id": "P1365",
+  "version": 1
+ },
+ "board": {
+  "w": 35,
+  "h": 48,
+  "rowsBottomFirst": [
+   "#################.#################",
+   "#.................................#",
+   "#.................................#",
+   "#..........EEEEEEEEEEEEE..........#",
+   "#.........EDDDDDDDDDJJJJE.........#",
+   "#........EDDDDDDDDDDDJJJJE........#",
+   "#.......EDDDDDDDDDDDDJJJJJE.......#",
+   "#.......EDDDDDDDDDDDJJJJJJE.......#",
+   "#.......EDDDDDDDDDDJJJJJJJE.......#",
+   "#.......EDDDDDDDDDJJJJJJJJE.......#",
+   "#.......EDDDDDDDJJJJJJJJJJE.......#",
+   "#.......EDDDDDDJJJJJJJJJJJE.......#",
+   "#.......EERRRRRRRRRRRRRRREE.......#",
+   "#.......ERRRRRRRRRRRRRRRRRE.......#",
+   "#.......EEEEEEEEEEEEEEEEEEE.......#",
+   "#....JJJDDDDDDDDDDDDDDDDDDDJJJ....#",
+   "#...JDDDDDDDDDDDDDDDDDDDDDDDDDJ...#",
+   "#...JDDDDDEEEDDDDDDDDDEEEDDDDDJ...#",
+   "#...JDDDJEWWWEJDDDDDJEWWWEJDDDJ...#",
+   "#....JDDDJWWWWJJWEWJJWWWWJDDDJ....#",
+   "#.....JJJDJJJJXXWEWWWJJJJDJJJ.....#",
+   "#........JJJWWWWEEEWWWJJJJ........#",
+   "#.........EEWWWWWPWWWWWEE.........#",
+   "#.........EEWWWWPPPWWWWEE.........#",
+   "#.........EWEJJWWWWWJJEXE.........#",
+   "#....Y...EWWJJJJWWWJJJJXXE........#",
+   "#...YYY..EWWJWJJWWWJWJJXXE........#",
+   "#....Y....EWJWJJWWWJWJJXE.........#",
+   "#.........EWWJJWWWWWJJWXE....Y....#",
+   "#..........EWWWWWWWWWWWE.....Y....#",
+   "#...........EWWWWWWWWWE....YYYYY..#",
+   "#...........EEWWWWWWWEE......Y....#",
+   "#..........EEEPEEEEEPEEE.....Y....#",
+   "#....Y.....EEPPEE.EWPPEE..........#",
+   "#....Y.....EWPPEE.EWPPPE..........#",
+   "#..YYYYY..EWWPPEE.EWPPPEE.........#",
+   "#....Y....EEPPPEE.EWPPPEE.........#",
+   "#....Y....EEPPPEE.EEPPPEE.....Y...#",
+   "#.........EEPPWEE.EWWPPEE....YYY..#",
+   "#.........EWPPWE...EWPPWE.....Y...#",
+   "#.........EWPPWE...EWPPWE.........#",
+   "#.........EWWWWE...EWWWWE.........#",
+   "#.........EWWWE.....EWWWE.........#",
+   "#..........EWE.......EWE..........#",
+   "#...........E.........E...........#",
+   "#.................................#",
+   "#.................................#",
+   "###################################"
+  ],
+  "entries": [
+   17
+  ],
+  "hiddenCells": [
+   327,
+   328,
+   329,
+   330,
+   361,
+   362,
+   363,
+   364,
+   365,
+   396,
+   397,
+   398,
+   399,
+   400,
+   401,
+   432,
+   433,
+   434,
+   435,
+   436,
+   437,
+   438,
+   467,
+   468,
+   469,
+   470,
+   471,
+   472,
+   473,
+   474,
+   504,
+   505,
+   506,
+   507,
+   508,
+   509
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "E",
+   "count": 34
+  },
+  {
+   "code": "E",
+   "count": 34
+  },
+  {
+   "code": "E",
+   "count": 34
+  },
+  {
+   "code": "E",
+   "count": 34
+  },
+  {
+   "code": "E",
+   "count": 34
+  },
+  {
+   "code": "W",
+   "count": 35
+  },
+  {
+   "code": "W",
+   "count": 35
+  },
+  {
+   "code": "W",
+   "count": 34
+  },
+  {
+   "code": "W",
+   "count": 34
+  },
+  {
+   "code": "P",
+   "count": 22
+  },
+  {
+   "code": "P",
+   "count": 22
+  },
+  {
+   "code": "Y",
+   "count": 14
+  },
+  {
+   "code": "Y",
+   "count": 14
+  },
+  {
+   "code": "J",
+   "count": 32
+  },
+  {
+   "code": "J",
+   "count": 32
+  },
+  {
+   "code": "J",
+   "count": 32
+  },
+  {
+   "code": "J",
+   "count": 32
+  },
+  {
+   "code": "X",
+   "count": 9
+  },
+  {
+   "code": "D",
+   "count": 40
+  },
+  {
+   "code": "D",
+   "count": 39
+  },
+  {
+   "code": "D",
+   "count": 39
+  },
+  {
+   "code": "D",
+   "count": 39
+  },
+  {
+   "code": "R",
+   "count": 16
+  },
+  {
+   "code": "R",
+   "count": 16
+  }
+ ],
+ "tray": [
+  [
+   16,
+   20,
+   15,
+   19,
+   14,
+   3,
+   13,
+   2
+  ],
+  [
+   23,
+   4,
+   7,
+   17,
+   6,
+   18,
+   0
+  ],
+  [
+   21,
+   8,
+   10,
+   22,
+   9,
+   5,
+   1,
+   11
+  ]
+ ],
+ "seeds": [
+  {
+   "parent": 19,
+   "child": 12,
+   "columns": [
+    0,
+    2
+   ]
+  }
+ ],
+ "mechanics": [
+  "cells",
+  "seed"
+ ],
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
