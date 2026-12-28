@@ -407,7 +407,7 @@ namespace Bloomlings.Playtest.Design
 
             Header(p, app, r);
             Footer(p, app, r, g, live);
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, !app.DrawingCovered ? () => app.OpenExplainer(pp => Guide(pp, app)) : (Action?)null);
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, !app.DrawingCovered ? () => app.OpenExplainer(HowToPlay.Balloon()) : (Action?)null);
             if (waits)
             {
                 Result(p, app, g.Place(utc), since, !app.DrawingCovered);
@@ -788,45 +788,6 @@ namespace Bloomlings.Playtest.Design
             Box button = ScreenLayout.CardButton(c.Body, y, true, p.Scale);
             Kit.PrimaryButton(p, button, PlaytestText.T(prize != null ? "gardenrace.claim" : "gardenrace.next"), interactive ? () => app.Balloon.Race.TakeResult(app.LocalNow) : (Action?)null);
             Kit.EndCard(p);
-        }
-
-        /// <summary>The page's explainer: the balloons (win levels to fly higher), the chests, the streak.</summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            BalloonRegions r = Regions(p);
-            float u = p.U(1f);
-            var ex = new Explainer { Logo = (pp, box) => Picture(pp, s_logo, box), LogoBox = r.Logo };
-
-            Box me = BalloonBox(r, app.Balloon, 0, BalloonBattleLook.EntrySeconds + 5f, 0f);
-            var goal = new ExplainItem(PlaytestText.T("balloonbattle.explain.goal")) { CaptionUnits = 42f };
-            (_, float goalLine, _) = Explainers.Caption(p, goal);
-            bool below = me.CenterY < r.Field.CenterY;
-            goal.At(p.Width / 2f, below ? me.Bottom + p.U(120f) + goalLine : me.Top - p.U(120f) - goalLine)
-                .SpotCircle(me.CenterX, me.CenterY, (me.Height * 0.55f) / u)
-                .ArrowTo(me, below ? ExplainerEdge.Bottom : ExplainerEdge.Top, below ? ExplainerEdge.Top : ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(goal);
-
-            int leader = 0;
-            for (int id = 0; id < 5; id++)
-            {
-                leader = app.Balloon.ToPlace(id) == 1 ? id : leader;
-            }
-
-            Box chest = BalloonBattleLook.Chest(BalloonBox(r, app.Balloon, leader, BalloonBattleLook.EntrySeconds + 5f, 0f));
-            var prize = new ExplainItem(PlaytestText.T("balloonbattle.explain.chests")) { CaptionUnits = 42f };
-            (_, float prizeLine, _) = Explainers.Caption(p, prize);
-            prize.At(p.Width / 2f, chest.Bottom + p.U(140f) + prizeLine)
-                .SpotCircle(chest.CenterX, chest.CenterY, (chest.Width * 0.75f) / u)
-                .ArrowTo(chest, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-            ex.Items.Add(prize);
-
-            var row = new ExplainItem(PlaytestText.T("balloonbattle.explain.streak")) { CaptionUnits = 42f };
-            (_, float rowLine, _) = Explainers.Caption(p, row);
-            row.At(p.Width / 2f, r.Streak.Top - p.U(110f) - rowLine)
-                .Spot(r.Streak, 6f, 26f)
-                .ArrowTo(r.Streak, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(row);
-            return ex;
         }
 
         /// <summary>A picture fitted in <paramref name="box"/> (its proportions kept).</summary>

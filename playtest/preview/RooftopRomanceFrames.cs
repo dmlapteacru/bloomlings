@@ -240,40 +240,10 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.2f);
             });
 
-            yield return new Fixture(648, "rooftop-explainer", "Rooftop Romance's explainer: the bar lit (every chapter opens a chest), the hand lit where the next piece goes (tap it to build), the hearts' plaque lit (win levels to earn hearts)", (p, data) =>
+            yield return new Fixture(648, "rooftop-explainer", "Rooftop Romance's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect hearts, build the terrace, finish it for the grand chest; the hands in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data, 7, 8);
-                // On every step (and once done) the captions stay apart from each other and from every lit part.
-                for (int progress = 0; progress <= RooftopPlan.LastStep; progress++)
-                {
-                    app.Rooftop.Set(progress, 8, app.Now);
-                    Explainer guide = RooftopRomanceScreen.Guide(p, app);
-                    var blocks = guide.Items.Select(item => Explainers.Caption(p, item).Block).ToList();
-                    Expect(guide.Items.Count == (progress == RooftopPlan.LastStep ? 3 : 4), "the magnifier's, and the hand's item only while a hand shows (" + progress + ")");
-                    for (int i = 0; i < blocks.Count; i++)
-                    {
-                        for (int j = i + 1; j < blocks.Count; j++)
-                        {
-                            Expect(!Overlap(blocks[i], blocks[j]), "captions " + i + " and " + j + " apart at progress " + progress);
-                        }
-
-                        foreach (ExplainItem item in guide.Items)
-                        {
-                            foreach ((Box part, _, _, _) in item.Spots)
-                            {
-                                Expect(!Overlap(blocks[i], part), "caption " + i + " clear of the lit parts at progress " + progress + " " + blocks[i] + " vs " + part + " n" + guide.Items.Count);
-                            }
-                        }
-
-                        Expect(guide.TapY > blocks[i].Bottom || guide.TapY < blocks[i].Top, "Tap to continue clear of caption " + i + " at progress " + progress);
-                    }
-                }
-
-                app.Rooftop.Set(7, 8, app.Now);
-                Run(app, p, 0.1f);
-                Tap(p, RooftopRomanceScreen.Regions(p).Info);
-                Run(app, p, 4.5f);
-                Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the (i) opens the explainer");
+                ExpectHowTo(app, p, RooftopRomanceScreen.Regions(p).Info, 4, "minigame.rooftop.howto.note");
             });
 
             yield return new Fixture(649, "rooftop-chest-tip", "A tap on the first chapter's chest three pieces in: its tooltip under it, 2 more pieces to earn: over its prizes joined by + (coins +50 and a booster ×1); a tap anywhere closes it", (p, data) =>

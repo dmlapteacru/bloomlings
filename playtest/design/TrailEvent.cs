@@ -349,8 +349,14 @@ namespace Bloomlings.Playtest.Design
         {
         }
 
-        /// <summary>The (i)'s explainer over the page (<see cref="TrailScreen.Guide"/>: the bar, the next stop, the Level button).</summary>
-        public virtual Explainer Guide(IPainter p, TrailSession s) => TrailScreen.Guide(p, s);
+        /// <summary>The (i)'s "How to play?" (<see cref="HowToPlay.Trail"/>): the event's levels, its way up, its stops and the grand one.</summary>
+        public virtual Explainer Guide() => HowToPlay.Trail(this);
+
+        /// <summary>The way up as a picture for it, in <paramref name="box"/> (<see cref="HowToPlay.MapPiece"/>).</summary>
+        public void DrawWay(IPainter p, Box box) => HowToPlay.MapPiece(p, box, TileNames[Way.Tile], Way.Piece);
+
+        /// <summary>The piece of the map that shows the way best: its tile and the square of it, in the picture's pixels.</summary>
+        protected abstract (int Tile, Box Piece) Way { get; }
 
         /// <summary>The page's own state forgotten: it opens, comes back from a level, or starts over.</summary>
         public virtual void Reset(TrailSession s, float now)

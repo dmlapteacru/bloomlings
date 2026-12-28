@@ -212,14 +212,10 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.5f);
             });
 
-            yield return new Fixture(608, "ladybug-explainer", "Ladybug Match's explainer: the bar lit (find the pairs for rewards), the golden pair's card (it shows every card for a moment), the leaves' card lit (a miss costs a leaf, a pair is free)", (p, data) =>
+            yield return new Fixture(608, "ladybug-explainer", "Ladybug Match's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect leaves, find all the pairs, finish the scenes for the chest; a miss takes a leaf in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                LadybugRegions r = Regions(p, app);
-                Tap(p, r.Info);
-                Run(app, p, 4f);
-                Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the (i) opens the explainer");
-                Expect(Shows(p, "Tap to continue") || p.Slots.Contains("ui.explainer.tap"), "everything shown");
+                ExpectHowTo(app, p, Regions(p, app).Info, 4, "minigame.ladybug.howto.note");
             });
 
             yield return new Fixture(609, "ladybug-done", "Every layout done: the curtains showed Bravo!, the chest and You won the grand prize!, then opened on the bare stage, where the purple chest leapt down off the bar and was tapped open: its rewards, a few of the cards' pictures on the boards, All pairs found! on the sign, Play again (tapped here first into a fresh first layout, then all of it once more)", (p, data) =>

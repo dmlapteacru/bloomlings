@@ -148,18 +148,11 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.album.padlock"), "its padlock");
             });
 
-            yield return new Fixture(735, "bloomrewards-explainer", "Bloom Rewards' (i) at Level 161: the explainer over the popup, the bar lit (win levels to fill the bar), then the next milestone's card lit (reach the level for its rewards), Tap to continue", (p, data) =>
+            yield return new Fixture(735, "bloomrewards-explainer", "Bloom Rewards' (i) at Level 161: the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, fill the bar, reach the next mark for the coins; the further the more in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data, 160, 1.4f);
                 IReadOnlyList<BloomStep> steps = BloomRewardsCard.Steps(app);
-                BloomRewardsRegions r = BloomRewardsCard.Regions(p, app, steps.Count, BloomRewardsLook.CurrentIndex(steps));
-                Tap(p, r.Info);
-                Run(app, p, 2.6f);
-                Expect(app.IsOpen(Overlay.Explainer), "the (i) opens the explainer");
-                Expect(app.OpenExplainerClock is { } clock && clock.Items == 2, "two items: the bar and the next card");
-                Expect(p.Texts.Any(t => t.Text.Contains("fill the bar", StringComparison.Ordinal)), "the bar's caption");
-                Expect(p.Texts.Any(t => t.Text.Contains("rewards", StringComparison.Ordinal)), "the next card's caption");
-                Expect(Shows(p, PlaytestText.T("explainer.tap")), "Tap to continue");
+                ExpectHowTo(app, p, BloomRewardsCard.Regions(p, app, steps.Count, BloomRewardsLook.CurrentIndex(steps)).Info, 3, "bloomrewards.howto.prize");
             });
 
             yield return new Fixture(736, "bloomrewards-card-tip", "Bloom Rewards at Level 161, its cards tapped (the owner's word of 2026-12-25): a granted milestone's says that its rewards were claimed, then the next one's what wins it, on the tooltip over the card", (p, data) =>

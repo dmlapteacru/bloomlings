@@ -222,7 +222,10 @@ namespace Bloomlings.Client.UI.Design
             Beach(0), Beach(1), Beach(2),
         }, small: ChestRig.Purple);
 
-        public static IReadOnlyList<ChestPlan> All { get; } = new[] { Garden, Slingshot, Nectar, Droplet, Ladybug, Butterfly, FlowerPop, Bingo };
+        /// <summary>The Bloom Pass' gift (the owner's word of 2026-12-28), opened over the darkened page: hearts of its season among the coins.</summary>
+        public static readonly ChestPlan Pass = new ChestPlan(ChestRig.Purple, "bloompass.title", new[] { new ChestThing(OwnerPictures.RooftopHeart, 104f) });
+
+        public static IReadOnlyList<ChestPlan> All { get; } = new[] { Garden, Slingshot, Nectar, Droplet, Ladybug, Butterfly, FlowerPop, Bingo, Pass };
 
         /// <summary>A thing of the beach (<c>Decor/summerbingo-things.png</c>, tools/summer-bingo): a shell, a starfish, a ball, three square cells beside each other.</summary>
         private static ChestThing Beach(int i) => new ChestThing(OwnerPictures.BingoThings, 116f, new Box(i * 200f, 0f, (i + 1) * 200f, 200f));

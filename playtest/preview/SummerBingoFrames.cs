@@ -353,12 +353,10 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, BingoLook.FlashAt(BingoLook.DrawSteps) + 0.14f);
             });
 
-            yield return new Fixture(916, "bingo-explainer", "Summer Bingo: its explainer: the four cards, a picture, a row's prize, the card's chest", (p, data) =>
+            yield return new Fixture(916, "bingo-explainer", "Summer Bingo's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: pick a picture, win its level, fill a line for a prize, all four cards for the grand one", (p, data) =>
             {
                 (DesignApp app, _) = At(p, data, BingoHalf);
-                Tap(p, BingoPage(p).Info);
-                Run(app, p, 5f);
-                Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the info button opens the explainer");
+                ExpectHowTo(app, p, BingoPage(p).Info, 4, "summerbingo.howto.prize");
             });
         }
     }

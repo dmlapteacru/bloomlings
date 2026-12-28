@@ -871,7 +871,7 @@ namespace Bloomlings.Playtest.Design
         private static void Top(IPainter p, DesignApp app, FlowerPopRegions r, FlowerPopSession s, FlowerPopGame game, float now, float passage)
         {
             Logo(p, r, r.Title);
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(HowToPlay.FlowerPop()));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
 
             // The bar: the fill runs to the stages done once a watering's show is over, the chests popping as it reaches them.
@@ -1075,59 +1075,6 @@ namespace Bloomlings.Playtest.Design
         private static readonly TextLook s_lightLook = new TextLook(C.TextOnColor, C.TextOnColor, C.FlowerPopInk, 0.08f, 0.03f, 0.16f);
         private static readonly TextLook s_titleLook = new TextLook(C.FlowerPopTitle, C.FlowerPopTitle, C.FlowerPopOutline, 0.1f, 0.04f, 0.2f);
         private static readonly TextLook s_digitLook = new TextLook(C.FlowerPopDigit, C.FlowerPopDigit, C.FlowerPopDigitOutline, 0.09f, 0f, 0.1f);
-
-        /// <summary>The page's explainer (its (i)): choosing, watering, the number's reach, the chain, the bar's chests, the cans.</summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            FlowerPopRegions r = Regions(p);
-            float u = p.U(1f);
-            Box safe = r.Safe;
-            if (app.FlowerPop.Chest.Runs(app.FlowerPop.Clock))
-            {
-                return ChestOpeningView.Guide(p, app.FlowerPop.Chest.Plan, (pp, box) => Logo(pp, r, box), r.Title, ChestBox(r, FlowerPopPlanData.Stages - 1), ChestOpening.SignPlace(r.Pill, u));
-            }
-
-            var ex = new Explainer { Logo = (pp, box) => Logo(pp, r, box), LogoBox = r.Title };
-
-            var bar = new ExplainItem(PlaytestText.T("minigame.flowerpop.explain.bar")) { CaptionUnits = 44f };
-            (_, float barLine, _) = Explainers.Caption(p, bar);
-            bar.At(safe.Left + (safe.Width * 0.5f), r.Pill.Bottom + p.U(70f) + barLine)
-                .Spot(r.Track, 8f, (r.Track.Height / 2f / u) + 8f)
-                .ArrowTo(r.Track, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-            ex.Items.Add(bar);
-
-            var pick = new ExplainItem(PlaytestText.T("minigame.flowerpop.explain.pick")) { CaptionUnits = 44f };
-            (_, float pickLine, _) = Explainers.Caption(p, pick);
-            Box centre = r.Pad(12);
-            pick.At(safe.CenterX, r.Pad(7).CenterY - pickLine)
-                .SpotCircle(centre.CenterX, centre.CenterY, (FlowerPopLook.RingSize * r.K / 2f / u) + 4f)
-                .ArrowTo(Box.FromCenter(centre.CenterX, centre.CenterY, FlowerPopLook.RingSize * r.K, FlowerPopLook.RingSize * r.K), ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(pick);
-
-            var reach = new ExplainItem(PlaytestText.T("minigame.flowerpop.explain.reach")) { CaptionUnits = 44f };
-            float art = p.U(180f);
-            reach.Art(Box.FromCenter(safe.CenterX, r.Pad(17).CenterY, art * 2.4f, art), (pp, box) =>
-            {
-                // Three flowers with their numbers: how far each one's rays reach.
-                for (int k = 0; k < 3; k++)
-                {
-                    Box cell = new Box(box.Left + (box.Width * k / 3f), box.Top, box.Left + (box.Width * (k + 1) / 3f), box.Bottom);
-                    float side = Math.Min(cell.Width, cell.Height) * 0.9f;
-                    Kit.OwnerPicture(pp, Flower(k == 0 ? 2 : k == 1 ? 0 : 4), Box.FromCenter(cell.CenterX, cell.CenterY, side, side));
-                    Number(pp, r, cell.CenterX, cell.CenterY + (FlowerPopLook.DigitDrop * r.K * side / (FlowerPopLook.FlowerSize * r.K)), k + 1);
-                }
-            });
-            ex.Items.Add(reach);
-
-            var can = new ExplainItem(PlaytestText.T("minigame.flowerpop.explain.can")) { CaptionUnits = 44f };
-            (_, float canLine, _) = Explainers.Caption(p, can);
-            can.At(safe.CenterX, r.Can.Top - p.U(110f) - canLine)
-                .Spot(r.Can, 8f, (r.Can.Height / 2f / u) + 6f)
-                .ArrowTo(r.Can, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(can);
-            ex.TapY = Math.Min(r.Safe.Bottom - p.U(30f), r.Can.Bottom + p.U(40f));
-            return ex;
-        }
     }
 
     /// <summary>Flower Pop's small pop (a chest reached).</summary>

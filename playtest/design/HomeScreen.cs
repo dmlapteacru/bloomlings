@@ -1120,7 +1120,7 @@ namespace Bloomlings.Playtest.Design
         /// The mockup's Coins in the header (2026-12-14): a dark pill (<see cref="UiRaster.HeaderPill"/>) with the coin over its
         /// left end, the "+" badge on the coin while the Store is open, the amount in white. Returns the coin's box.
         /// </summary>
-        private static Box CoinPill(IPainter p, ReferenceHomeRegions r, long coins, Action? onPlus)
+        internal static Box CoinPill(IPainter p, ReferenceHomeRegions r, long coins, Action? onPlus)
         {
             p.Mark("ui.pill.petals");
             p.Mark("ui.home.coins");

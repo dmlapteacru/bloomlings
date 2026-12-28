@@ -235,7 +235,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// The owner's sketch of the finished scene by the painter's name (none: no magnifier): shown on the first entry once and from
         /// the magnifier, in a card over the darkened page (<see cref="MakeoverLook.SketchCard"/>), its caption the event's
-        /// <c>sketch_note</c> and the magnifier's explainer <c>explain.magnifier</c>.
+        /// <c>sketch_note</c>.
         /// </summary>
         public virtual string? SketchPicture => null;
 
@@ -341,7 +341,7 @@ namespace Bloomlings.Playtest.Design
         {
         }
 
-        /// <summary>The (i)'s explainer over the page (<see cref="MakeoverScreen.Guide"/>: the bar, the plaque, the hand).</summary>
-        public virtual Explainer Guide(IPainter p, DesignApp app, MakeoverSession s) => MakeoverScreen.Guide(p, app, s);
+        /// <summary>The (i)'s "How to play?" (<see cref="HowToPlay"/>).</summary>
+        public abstract Explainer Guide();
     }
 }

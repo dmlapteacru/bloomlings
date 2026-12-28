@@ -182,12 +182,10 @@ namespace Bloomlings.Playtest.Preview
                 TapBarStops(app, p, s, EggTrailPage(p), "ui.reward.tip", s.Track.Final);
             });
 
-            yield return new Fixture(895, "eggtrail-golden-explainer", "Egg Trail: the explainer with the golden egg next: its caption under it, the bar's beside it", (p, data) =>
+            yield return new Fixture(895, "eggtrail-golden-explainer", "Egg Trail's (i) with the golden egg next, the map at its top: the same steps in the same places as from its start (frame 893)", (p, data) =>
             {
                 (DesignApp app, _) = At(p, data, 47);
-                Tap(p, EggTrailPage(p).Info);
-                Run(app, p, 4f);
-                Expect(app.IsOpen(Overlay.Explainer), "the explainer");
+                ExpectHowTo(app, p, EggTrailPage(p).Info, 4, "eggtrail.howto.prize");
             });
 
             (DesignApp App, TrailSession S) Golden(SkiaPainter p, string data)
@@ -266,12 +264,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!s.FinaleOn(app.Now) && Shows(p, PlaytestText.T("eggtrail.done")), "back on the map, the trail done");
             });
 
-            yield return new Fixture(893, "eggtrail-explainer", "Egg Trail: its explainer, the bar, the next egg and the Level button lit", (p, data) =>
+            yield return new Fixture(893, "eggtrail-explainer", "Egg Trail's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win its levels, go up the trail (a piece of the map), an egg at every stop, the golden egg for the grand prize", (p, data) =>
             {
                 (DesignApp app, _) = At(p, data, 0);
-                Tap(p, EggTrailPage(p).Info);
-                Run(app, p, 4f);
-                Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the info button opens the explainer");
+                ExpectHowTo(app, p, EggTrailPage(p).Info, 4, "eggtrail.howto.stop");
             });
         }
     }

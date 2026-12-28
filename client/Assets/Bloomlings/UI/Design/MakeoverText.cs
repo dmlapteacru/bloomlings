@@ -21,7 +21,7 @@ namespace Bloomlings.Client.UI.Design
         public static readonly IReadOnlyList<string> Names = new[]
         {
             "title", "skip", "tap_open", "complete", "collect", "retry", "tip", "tip_one", "tip_final", "tip_final_one", "tip_done", "ready",
-            "chapter", "empty", "watch", "again", "sketch_note", "explain.magnifier", "explain.chests", "explain.currency", "explain.hand",
+            "chapter", "empty", "watch", "again", "sketch_note", "howto.collect", "howto.act", "howto.prize", "howto.note",
         };
 
         /// <summary>The names a grand chest with avatars adds: the pick's line, and "1 of 2" in its tooltip with two or more.</summary>

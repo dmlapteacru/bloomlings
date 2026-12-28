@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace Bloomlings.Client.UI.Design
 {
@@ -20,7 +19,7 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// The timing of an explainer (the info principle of the owner's other game, Squeeze Pop, the owner's word of
     /// 2026-12-15: "copy the whole mechanic, we will make such explanations on certain screens"): the elements are its items
-    /// in order, then the warning band when there is one, then "Tap to continue". The first item shows
+    /// in order, then the note when there is one, then "Tap to continue". The first step shows
     /// <see cref="FirstSeconds"/> after the (i), each next one <see cref="StepSeconds"/> later, "Tap to continue"
     /// <see cref="TapGapSeconds"/> after the last. A tap while some are still to come shows the next one at once and the
     /// rest one after another from there; once all have shown, a tap closes it (not within <see cref="CloseGuardSeconds"/>
@@ -28,7 +27,7 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public sealed class ExplainerClock
     {
-        /// <summary>The first item this long after the (i), then one every <see cref="StepSeconds"/>, "Tap to continue" <see cref="TapGapSeconds"/> after the last.</summary>
+        /// <summary>The first step this long after the (i), then one every <see cref="StepSeconds"/>, "Tap to continue" <see cref="TapGapSeconds"/> after the last.</summary>
         public const float FirstSeconds = 0.3f, StepSeconds = 0.7f, TapGapSeconds = 0.6f;
 
         /// <summary>A tap closes only this long after "Tap to continue" showed; after closing, taps are swallowed <see cref="AfterCloseSeconds"/> (the second tap of a double tap would land on the page).</summary>
@@ -39,12 +38,12 @@ namespace Bloomlings.Client.UI.Design
 
         private readonly float[] _at;
 
-        public ExplainerClock(int items, bool warning, float openedAt)
+        public ExplainerClock(int items, bool note, float openedAt)
         {
             Items = Math.Max(0, items);
-            HasWarning = warning;
+            HasNote = note;
             OpenedAt = openedAt;
-            _at = new float[Items + (warning ? 1 : 0) + 1];
+            _at = new float[Items + (note ? 1 : 0) + 1];
             for (int i = 0; i < _at.Length; i++)
             {
                 _at[i] = Pending;
@@ -53,20 +52,20 @@ namespace Bloomlings.Client.UI.Design
             Schedule(0, openedAt + FirstSeconds, openedAt);
         }
 
-        /// <summary>When the (i) opened it (the veil and the logo pop in from here).</summary>
+        /// <summary>When the (i) opened it (the dark and the title come in from here).</summary>
         public float OpenedAt { get; }
 
-        /// <summary>The items' count.</summary>
+        /// <summary>The steps' count.</summary>
         public int Items { get; }
 
-        /// <summary>Whether a warning band follows the items.</summary>
-        public bool HasWarning { get; }
+        /// <summary>Whether a note follows the steps.</summary>
+        public bool HasNote { get; }
 
-        /// <summary>The elements: the items, the warning band, "Tap to continue".</summary>
+        /// <summary>The elements: the steps, the note, "Tap to continue".</summary>
         public int Count => _at.Length;
 
-        /// <summary>The warning band's element, or −1.</summary>
-        public int Warning => HasWarning ? Items : -1;
+        /// <summary>The note's element, or −1.</summary>
+        public int Note => HasNote ? Items : -1;
 
         /// <summary>"Tap to continue"'s element (the last).</summary>
         public int TapLine => _at.Length - 1;
@@ -137,104 +136,6 @@ namespace Bloomlings.Client.UI.Design
         }
     }
 
-    /// <summary>A caption's ink: the plain white letters, a key word (sky blue, <c>*word*</c>) or a prize (gold, <c>^word^</c>).</summary>
-    public enum ExplainerInk
-    {
-        Plain,
-        Key,
-        Prize,
-    }
-
-    /// <summary>A marked run of a caption line: its letters from <see cref="Start"/> to before <see cref="End"/> in <see cref="Ink"/>.</summary>
-    public readonly struct ExplainerMark
-    {
-        public ExplainerMark(int start, int end, ExplainerInk ink)
-        {
-            Start = start;
-            End = end;
-            Ink = ink;
-        }
-
-        public int Start { get; }
-
-        public int End { get; }
-
-        public ExplainerInk Ink { get; }
-    }
-
-    /// <summary>One caption line: its letters without the marks, and its marked runs.</summary>
-    public sealed class ExplainerLine
-    {
-        public ExplainerLine(string plain, IReadOnlyList<ExplainerMark> marks)
-        {
-            Plain = plain;
-            Marks = marks;
-        }
-
-        public string Plain { get; }
-
-        public IReadOnlyList<ExplainerMark> Marks { get; }
-    }
-
-    /// <summary>The side of a box an arrow lands on (the page's part) or leaves (its caption); <see cref="Auto"/>: the one facing the other end.</summary>
-    public enum ExplainerEdge
-    {
-        Auto,
-        Left,
-        Right,
-        Top,
-        Bottom,
-    }
-
-    /// <summary>How an item's arrow is aimed: at a box's edge, at a round part's rim, or at a point along a way in.</summary>
-    public enum ExplainerAim
-    {
-        ToBox,
-        ToCircle,
-        ToPoint,
-    }
-
-    /// <summary>
-    /// An item's arrow as its page gives it (screen pixels; sizes in reference units): what it aims at and how, its bow and
-    /// its size. <see cref="ExplainerArrow.Resolve"/> makes its way from the caption.
-    /// </summary>
-    public sealed class ExplainerArrowSpec
-    {
-        public ExplainerAim Aim { get; set; }
-
-        /// <summary>The part's box (<see cref="ExplainerAim.ToBox"/>), or the round part's bounding box (<see cref="ExplainerAim.ToCircle"/>).</summary>
-        public Box Target { get; set; }
-
-        /// <summary>The part's edge the tip lands on (<see cref="ExplainerAim.ToBox"/>).</summary>
-        public ExplainerEdge Onto { get; set; }
-
-        /// <summary>The caption's side the tail leaves from.</summary>
-        public ExplainerEdge Leave { get; set; }
-
-        /// <summary>Where along the edge the tip lands (0 its left or top end, 1 its other end); for a round part, the rim's angle in degrees (0 right, 90 down, −90 up).</summary>
-        public float Along { get; set; } = 0.5f;
-
-        /// <summary>The point itself (<see cref="ExplainerAim.ToPoint"/>) and the way the arrow arrives there.</summary>
-        public float ToX { get; set; }
-
-        public float ToY { get; set; }
-
-        public float InX { get; set; }
-
-        public float InY { get; set; } = 1f;
-
-        /// <summary>Bows the way further, a share of its length: above 0 to the left of the way from tail to tip.</summary>
-        public float Bend { get; set; }
-
-        /// <summary>The shaft's width at the head, reference units (the head is nearly twice as wide).</summary>
-        public float SizeUnits { get; set; } = ExplainerLook.ArrowUnits;
-
-        /// <summary>The room between the tip and its part, and between the caption and the tail (reference units).</summary>
-        public float TipGapUnits { get; set; } = 6f;
-
-        public float TailGapUnits { get; set; } = 12f;
-    }
-
     /// <summary>An arrow's way, a cubic curve in screen pixels (tail, two control points, tip), and its width's share (thinner round a tight turn).</summary>
     public readonly struct ExplainerCurve
     {
@@ -278,9 +179,7 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// The explainer's thick 3D arrow (the reference's chunky yellow arrows): its way from an item's caption to the part of
-    /// the page it is about (<see cref="Resolve"/>: the tip just off the part's edge, arriving square to it, the tail off the
-    /// caption's side heading straight out, the way a round arc), and its outline (<see cref="Outline"/>: a quadratic-free
+    /// The explainer's thick 3D arrow (chunky, yellow): its outline along its way (<see cref="Outline"/>: a closed
     /// polygon from a thin rounded tail swelling to the shaft's width, then a big head with rounded corners). Engine-free.
     /// </summary>
     public static class ExplainerArrow
@@ -292,109 +191,6 @@ namespace Bloomlings.Client.UI.Design
         public static float[] NewBuffer() => new float[2 * ((2 * (Samples + 1)) + (5 * RoundSteps) + 8)];
 
         private const int RoundSteps = 4;
-
-        /// <summary>
-        /// The way of <paramref name="spec"/>'s arrow from the caption block <paramref name="caption"/> (screen pixels;
-        /// <paramref name="u"/> pixels a reference unit).
-        /// </summary>
-        public static ExplainerCurve Resolve(ExplainerArrowSpec spec, Box caption, float u)
-        {
-            float tx, ty, inX, inY;
-            switch (spec.Aim)
-            {
-                case ExplainerAim.ToCircle:
-                {
-                    double a = spec.Along * Math.PI / 180.0;
-                    float c = (float)Math.Cos(a), s = (float)Math.Sin(a), r = (spec.Target.Width / 2f) + (spec.TipGapUnits * u);
-                    tx = spec.Target.CenterX + (c * r);
-                    ty = spec.Target.CenterY + (s * r);
-                    inX = -c;
-                    inY = -s;
-                    break;
-                }
-
-                case ExplainerAim.ToPoint:
-                {
-                    tx = spec.ToX;
-                    ty = spec.ToY;
-                    float l = (float)Math.Sqrt((spec.InX * spec.InX) + (spec.InY * spec.InY));
-                    inX = l > 0f ? spec.InX / l : 0f;
-                    inY = l > 0f ? spec.InY / l : 1f;
-                    break;
-                }
-
-                default:
-                {
-                    ExplainerEdge e = spec.Onto != ExplainerEdge.Auto ? spec.Onto : Facing(spec.Target, caption.CenterX, caption.CenterY);
-                    EdgePoint(spec.Target, e, spec.Along, out float ex, out float ey, out float nx, out float ny);
-                    tx = ex + (nx * spec.TipGapUnits * u);
-                    ty = ey + (ny * spec.TipGapUnits * u);
-                    inX = -nx;
-                    inY = -ny;
-                    break;
-                }
-            }
-
-            float fx, fy, ox, oy, g = spec.TailGapUnits * u;
-            if (spec.Leave == ExplainerEdge.Auto)
-            {
-                // The caption's point nearest the tip, and straight out of it (from a corner, diagonally).
-                float px = Clamp(tx, caption.Left, caption.Right), py = Clamp(ty, caption.Top, caption.Bottom);
-                ox = tx - px;
-                oy = ty - py;
-                float l = (float)Math.Sqrt((ox * ox) + (oy * oy));
-                ox = l > 0.5f ? ox / l : 0f;
-                oy = l > 0.5f ? oy / l : -1f;
-                fx = px + (ox * g);
-                fy = py + (oy * g);
-            }
-            else
-            {
-                // The side's point nearest the tip (kept off its ends), straight out of the side.
-                bool across = spec.Leave == ExplainerEdge.Top || spec.Leave == ExplainerEdge.Bottom;
-                float a = across
-                    ? (caption.Width > 0f ? (tx - caption.Left) / caption.Width : 0.5f)
-                    : (caption.Height > 0f ? (ty - caption.Top) / caption.Height : 0.5f);
-                EdgePoint(caption, spec.Leave, Clamp(a, across ? 0.12f : 0.3f, across ? 0.88f : 0.7f), out float px, out float py, out ox, out oy);
-                fx = px + (ox * g);
-                fy = py + (oy * g);
-            }
-
-            float dx = tx - fx, dy = ty - fy, len = Math.Max(1f, (float)Math.Sqrt((dx * dx) + (dy * dy)));
-            float cx = dx / len, cy = dy / len;
-
-            // The way out: the way in mirrored about the chord, so the arrow is a round arc, the turn shared by its two
-            // ends; never back into the caption (at least a little out of its side).
-            float dot = (inX * cx) + (inY * cy);
-            float mx = (2f * dot * cx) - inX, my = (2f * dot * cy) - inY;
-            float o = (mx * ox) + (my * oy);
-            if (o < 0.35f)
-            {
-                mx += ox * (0.35f - o) * 1.6f;
-                my += oy * (0.35f - o) * 1.6f;
-            }
-
-            float ml = (float)Math.Sqrt((mx * mx) + (my * my));
-            ox = ml > 0.001f ? mx / ml : cx;
-            oy = ml > 0.001f ? my / ml : cy;
-
-            // The arc's arms: (4/3) tan(turn / 4) of its radius (a straight way: a third of it each).
-            float turn = (float)Math.Acos(Clamp((ox * inX) + (oy * inY), -1f, 1f));
-            float radius = turn > 0.05f ? len / (2f * (float)Math.Sin(turn / 2f)) : float.MaxValue;
-            float arm = turn > 0.05f ? Math.Min(0.75f * len, 4f / 3f * (float)Math.Tan(turn / 4f) * radius) : len / 3f;
-            float w = spec.SizeUnits * u;
-
-            // A tight turn takes a thinner arrow (its inner edge would fold): its radius at least 1.4 shaft widths.
-            float share = Clamp(radius / (1.4f * w), 0.62f, 1f);
-            w *= share;
-
-            // The way in at least the head's length and a bit, so the head sits on a straight last stretch.
-            float arm1 = Math.Max(1.4f * w, arm);
-
-            // Sideways (the bow): to the left of the way from tail to tip.
-            float sx = dy * spec.Bend, sy = -dx * spec.Bend;
-            return new ExplainerCurve(fx, fy, fx + (ox * arm) + sx, fy + (oy * arm) + sy, tx - (inX * arm1) + sx, ty - (inY * arm1) + sy, tx, ty, share);
-        }
 
         /// <summary>
         /// The arrow's outline grown to <paramref name="grow"/> of its length (0–1), shaft <paramref name="width"/> pixels wide at
@@ -529,61 +325,6 @@ namespace Bloomlings.Client.UI.Design
             return count;
         }
 
-        /// <summary>The side of <paramref name="r"/> that faces (<paramref name="x"/>, <paramref name="y"/>) most.</summary>
-        public static ExplainerEdge Facing(Box r, float x, float y)
-        {
-            ExplainerEdge best = ExplainerEdge.Top;
-            float bestScore = float.MinValue;
-            foreach (ExplainerEdge e in Sides)
-            {
-                EdgePoint(r, e, 0.5f, out float mx, out float my, out float nx, out float ny);
-                float dx = x - mx, dy = y - my, l = (float)Math.Sqrt((dx * dx) + (dy * dy));
-                float score = l > 0f ? ((dx * nx) + (dy * ny)) / l : 0f;
-                if (score > bestScore)
-                {
-                    bestScore = score;
-                    best = e;
-                }
-            }
-
-            return best;
-        }
-
-        /// <summary>The point <paramref name="along"/> side <paramref name="e"/> of <paramref name="r"/> (0: its left or top end) and the side's outward normal.</summary>
-        public static void EdgePoint(Box r, ExplainerEdge e, float along, out float x, out float y, out float nx, out float ny)
-        {
-            float ax = r.Left + (r.Width * along), ay = r.Top + (r.Height * along);
-            switch (e)
-            {
-                case ExplainerEdge.Left:
-                    x = r.Left;
-                    y = ay;
-                    nx = -1f;
-                    ny = 0f;
-                    break;
-                case ExplainerEdge.Right:
-                    x = r.Right;
-                    y = ay;
-                    nx = 1f;
-                    ny = 0f;
-                    break;
-                case ExplainerEdge.Bottom:
-                    x = ax;
-                    y = r.Bottom;
-                    nx = 0f;
-                    ny = 1f;
-                    break;
-                default:
-                    x = ax;
-                    y = r.Top;
-                    nx = 0f;
-                    ny = -1f;
-                    break;
-            }
-        }
-
-        private static readonly ExplainerEdge[] Sides = { ExplainerEdge.Top, ExplainerEdge.Bottom, ExplainerEdge.Left, ExplainerEdge.Right };
-
         private static int Put(float[] points, int count, float x, float y)
         {
             if ((2 * count) + 1 < points.Length)
@@ -641,231 +382,218 @@ namespace Bloomlings.Client.UI.Design
         private static float Clamp(float v, float lo, float hi) => v < lo ? lo : v > hi ? hi : v;
     }
 
-    /// <summary>A part of the page lit through the veil (screen pixels): its lit box, its corners' radius, round or not.</summary>
-    public readonly struct ExplainerHole
+    /// <summary>One step of a page's "How to play?" for its layout: how many lines its caption has, and whether its picture is a wide one (the last, the prize).</summary>
+    public readonly struct ExplainerShape
     {
-        public ExplainerHole(Box box, float radius, bool round)
+        public ExplainerShape(int lines, bool wide)
         {
-            Box = box;
-            Radius = radius;
-            Round = round;
+            Lines = lines;
+            Wide = wide;
         }
 
-        public Box Box { get; }
+        public int Lines { get; }
 
-        public float Radius { get; }
-
-        public bool Round { get; }
+        public bool Wide { get; }
     }
 
     /// <summary>
-    /// The look and motion of the explainer (the owner's word of 2026-12-15, after Squeeze Pop's (i): "the info that shows
-    /// how a screen or a feature works"): the whole page dims under a dark veil (<c>ui.explainer.veil</c>), the page's logo
-    /// comes back bright and a little larger on top, and the items pop in one after another down the page (<see
-    /// cref="ExplainerClock"/>): a picture, a caption of one or two short lines in heavy white letters with a dark outline,
-    /// its key words sky blue (<c>*word*</c>) or gold (<c>^word^</c>), the part of the page it is about lit through the veil
-    /// in a yellow ring, and where there is a gap to cross a short thick yellow 3D arrow onto it (<see cref="ExplainerArrow"/>).
-    /// A dark-red band may follow for a real caution, then "Tap to continue", breathing. Sizes in reference units, times in
-    /// seconds. Engine-free; the playtest draws it (<c>Explainers</c>).
+    /// Where a "How to play?" stands on a screen (<see cref="ExplainerLook.Layout"/>): the title, each step's picture and caption, the arrows
+    /// between the steps, the note and "Tap to continue". <see cref="V"/> is its unit in pixels: the page's, or smaller where the screen is short.
+    /// </summary>
+    public sealed class ExplainerPage
+    {
+        internal ExplainerPage(float v, float x, float titleY, Box[] pictures, float[] captions, ExplainerCurve[] arrows, float noteTop, float tapY)
+        {
+            V = v;
+            X = x;
+            TitleY = titleY;
+            Pictures = pictures;
+            Captions = captions;
+            Arrows = arrows;
+            NoteTop = noteTop;
+            TapY = tapY;
+        }
+
+        public float V { get; }
+
+        /// <summary>The middle across the screen.</summary>
+        public float X { get; }
+
+        public float TitleY { get; }
+
+        public IReadOnlyList<Box> Pictures { get; }
+
+        /// <summary>The top of each step's caption (its lines in the middle under its picture, kept on the screen).</summary>
+        public IReadOnlyList<float> Captions { get; }
+
+        /// <summary>The arrow from step i to step i + 1.</summary>
+        public IReadOnlyList<ExplainerCurve> Arrows { get; }
+
+        public float NoteTop { get; }
+
+        public float TapY { get; }
+    }
+
+    /// <summary>
+    /// The look and motion of a page's explainer, "How to play?" (the owner's word and screenshot of 2026-12-28: "the info is tied to what is on
+    /// the screen, the moment something scrolls it all slides off; make every info so that it does not look at the screen at all"; before it,
+    /// since 2026-12-15, captions pointed at the page's own parts): the page dims under one dark veil (<c>ui.explainer.veil</c>) and three or four steps come one after another
+    /// (<see cref="ExplainerClock"/>), left, right, left, and the prize last, wide: each a picture of the game's own and a short caption under it, a
+    /// short thick yellow arrow (<see cref="ExplainerArrow"/>) from one to the next, then a note, if the game has something to add, and "Tap to
+    /// continue", breathing. Nothing of it is measured on the page: only the screen's size counts. Sizes in reference units, times in seconds.
+    /// Engine-free; the playtest draws it (<c>Explainers</c>).
     /// </summary>
     public static class ExplainerLook
     {
-        /// <summary>The captions' size, their line height (a share of the size) and their side margin (reference units).</summary>
-        public const float CaptionUnits = 50f, LineShare = 1.22f, MarginUnits = 22f;
+        /// <summary>The title's, a caption's, the note's and "Tap to continue"'s letters, and a line's height (a share of its letters).</summary>
+        public const float TitleUnits = 104f, CaptionUnits = 56f, NoteUnits = 48f, TapUnits = 84f, LineShare = 1.16f;
 
-        /// <summary>The arrows' shaft width at the head (reference units): short, slim arrows.</summary>
-        public const float ArrowUnits = 38f;
+        /// <summary>A picture's side, a wide one's width, and the steps' middles from the screen's: left, right, and the wide one of four and of three.</summary>
+        public const float PictureUnits = 336f, WideUnits = 620f, SideUnits = 262f, WideFourUnits = 122f, WideThreeUnits = -40f;
 
-        /// <summary>The bright logo: this much larger about its box's centre and this much lower (reference units).</summary>
-        public const float LogoScale = 1.15f, LogoShiftUnits = 16f;
+        /// <summary>A caption under its picture: the gap, and the most room its lines have (a wide picture's, any other's).</summary>
+        public const float CaptionGap = 12f, WideRoom = 760f, Room = 500f;
 
-        /// <summary>The warning band's height, its lines' size and its icon's share of the height (reference units).</summary>
-        public const float BandUnits = 140f, BandTextUnits = 38f, BandIconShare = 0.84f;
+        /// <summary>The arrows' shaft width.</summary>
+        public const float ArrowUnits = 54f;
 
-        /// <summary>"Tap to continue"'s size and its centre line over the screen's bottom (reference units).</summary>
-        public const float TapUnits = 44f, TapFromBottomUnits = 64f;
+        /// <summary>The title's middle under the safe area's top, the first picture's top, how much lower the second one is, and the gaps under a caption, over the note, over "Tap to continue" and under it.</summary>
+        private const float TitleAt = 78f, FirstAt = 186f, SecondLower = 196f, UnderCaption = 34f, OverNote = 44f, OverTap = 96f, UnderTap = 74f;
 
-        /// <summary>A lit part: how much of the veil stays over it once lit, how long its light takes to open, and its rings' widths (reference units) and strengths.</summary>
-        public const float SpotVeil = 0.22f, SpotSeconds = 0.32f, SpotGlowUnits = 12f, SpotLineUnits = 4f, SpotGlowAlpha = 0.24f, SpotLineAlpha = 0.9f;
+        /// <summary>How dark the page gets under it.</summary>
+        public const float Dark = 0.9f;
 
-        /// <summary>A lit part's default padding and corner radius (reference units).</summary>
-        public const float SpotPadUnits = 10f, SpotRadiusUnits = 28f;
-
-        /// <summary>The veil's picture is rendered at this share of the screen and stretched (the rings hide its soft edges).</summary>
-        public const float VeilShare = 0.5f;
-
-        /// <summary>An element's pop-in, the veil's fade-in and the arrow's growth after its item started (seconds).</summary>
-        public const float PopSeconds = 0.42f, VeilSeconds = 0.22f, ArrowDelay = 0.17f, ArrowSeconds = 0.34f;
-
-        /// <summary>A settled arrow pulls back this far (reference units) and pokes its part again, once every <see cref="NudgePeriod"/> seconds.</summary>
-        public const float NudgeUnits = 7f, NudgePeriod = 1.3f;
+        /// <summary>A step's pop-in, the dark's fade-in, and an arrow's growth, which begins before its step does (seconds).</summary>
+        public const float PopSeconds = 0.42f, VeilSeconds = 0.22f, ArrowBefore = 0.2f, ArrowSeconds = 0.34f;
 
         /// <summary>A settled picture floats up and down this far (reference units).</summary>
         public const float BobUnits = 4f;
 
-        /// <summary>The caption's letters: their outline and extrusion (shares of the size) and their shadow.</summary>
-        public const float OutlineEm = 0.085f, ExtrudeEm = 0.04f, ShadowAlpha = 0.45f;
+        /// <summary>The letters: soft light ones in a thick dark outline, the chests' "Tap to open" ones.</summary>
+        public static readonly TextLook Letters = ChestOpening.WordsLook;
 
-        /// <summary>
-        /// The caption's type: the game's round display letters (Lilita One, as the offers' and the bar's,
-        /// <c>type.shop.*</c>), at <see cref="CaptionUnits"/>.
-        /// </summary>
+        /// <summary>The type of every line of it: the game's round display letters.</summary>
         public static readonly TypeStyle CaptionType = new TypeStyle("type.shop.explainer", CaptionUnits, true, false, 0f, 20f);
 
-        /// <summary>The caption lines of <paramref name="text"/>: lines split at <c>|</c>, each parsed by <see cref="Parse"/>.</summary>
-        public static IReadOnlyList<ExplainerLine> Lines(string text)
+        /// <summary>A text's lines, parted by <c>|</c>.</summary>
+        public static string[] Lines(string text)
         {
-            string[] parts = text.Split('|');
-            var lines = new ExplainerLine[parts.Length];
-            for (int i = 0; i < parts.Length; i++)
+            string[] lines = text.Split('|');
+            for (int i = 0; i < lines.Length; i++)
             {
-                lines[i] = Parse(parts[i].Trim());
+                lines[i] = lines[i].Trim();
             }
 
             return lines;
         }
 
         /// <summary>
-        /// A caption line without its marks and its marked runs: <c>*key*</c> sky blue, <c>^prize^</c> gold (a pair may
-        /// take several words; an unclosed mark runs to the line's end; the other mark inside a run is a letter).
+        /// The steps on a screen's safe area <paramref name="safe"/>, <paramref name="u"/> pixels a unit, with <paramref name="note"/> lines of note (0: none): as large as
+        /// the page's unit where they fit, else smaller; the height left over goes between the rows.
         /// </summary>
-        public static ExplainerLine Parse(string line)
+        public static ExplainerPage Layout(Box safe, float u, IReadOnlyList<ExplainerShape> steps, int note)
         {
-            var plain = new StringBuilder(line.Length);
-            var marks = new List<ExplainerMark>();
-            int open = -1;
-            char mark = '\0';
-            foreach (char c in line)
+            float need = Place(steps, note, 0f, null, null, out _, out _), v = Math.Min(u, Math.Min(safe.Height / need, safe.Width / 1060f));
+            float slack = Math.Min(48f, Math.Max(0f, (safe.Height / v) - need) / (steps.Count + 3f));
+            var tops = new float[steps.Count];
+            var captions = new float[steps.Count];
+            float height = Place(steps, note, slack, tops, captions, out float noteTop, out float tapY), top = safe.Top + (0.35f * Math.Max(0f, safe.Height - (height * v)));
+            var pictures = new Box[steps.Count];
+            for (int i = 0; i < steps.Count; i++)
             {
-                if ((c == '*' || c == '^') && (open < 0 || c == mark))
+                float w = (steps[i].Wide ? WideUnits : PictureUnits) * v, x = safe.CenterX + (Middle(steps, i) * v);
+                pictures[i] = new Box(x - (w / 2f), top + (tops[i] * v), x + (w / 2f), top + ((tops[i] + PictureUnits) * v));
+                captions[i] = top + (captions[i] * v);
+            }
+
+            var arrows = new ExplainerCurve[Math.Max(0, steps.Count - 1)];
+            for (int i = 0; i < arrows.Length; i++)
+            {
+                arrows[i] = Between(pictures[i], pictures[i + 1], steps[i + 1].Wide, v);
+            }
+
+            return new ExplainerPage(v, safe.CenterX, top + (TitleAt * v), pictures, captions, arrows, top + (noteTop * v), top + (tapY * v));
+        }
+
+        private static float Middle(IReadOnlyList<ExplainerShape> steps, int i) =>
+            steps[i].Wide ? (i % 2 == 1 ? WideFourUnits : WideThreeUnits) : i % 2 == 0 ? -SideUnits : SideUnits;
+
+        /// <summary>The rows from the title down, in units from the top, each gap <paramref name="slack"/> wider: the pictures' tops, their captions' and the rest. Gives the whole height.</summary>
+        private static float Place(IReadOnlyList<ExplainerShape> steps, int note, float slack, float[]? tops, float[]? captions, out float noteTop, out float tapY)
+        {
+            float left = FirstAt + slack, right = left + SecondLower, end = 0f;
+            for (int i = 0; i < steps.Count; i++)
+            {
+                // Each side goes on under its own last caption; a wide one lies under both.
+                float at = i == 0 ? left : i == 1 && !steps[i].Wide ? right : steps[i].Wide ? Math.Max(left, right) : i % 2 == 0 ? left : right;
+                float caption = at + PictureUnits + CaptionGap, below = caption + (steps[i].Lines * CaptionUnits * LineShare) + UnderCaption + slack;
+                if (tops != null && captions != null)
                 {
-                    if (open < 0)
-                    {
-                        open = plain.Length;
-                        mark = c;
-                    }
-                    else
-                    {
-                        if (plain.Length > open)
-                        {
-                            marks.Add(new ExplainerMark(open, plain.Length, mark == '^' ? ExplainerInk.Prize : ExplainerInk.Key));
-                        }
-
-                        open = -1;
-                    }
-
-                    continue;
+                    tops[i] = at;
+                    captions[i] = caption;
                 }
 
-                plain.Append(c);
+                if (i % 2 == 0)
+                {
+                    left = below;
+                    right = Math.Max(right, at + SecondLower);
+                }
+                else
+                {
+                    right = below;
+                    left = Math.Max(left, at + SecondLower);
+                }
+
+                end = Math.Max(end, below - UnderCaption - slack);
             }
 
-            if (open >= 0 && plain.Length > open)
-            {
-                marks.Add(new ExplainerMark(open, plain.Length, mark == '^' ? ExplainerInk.Prize : ExplainerInk.Key));
-            }
-
-            return new ExplainerLine(plain.ToString(), marks);
+            noteTop = end + OverNote + slack;
+            float noteEnd = note > 0 ? noteTop + (note * NoteUnits * LineShare) : end;
+            tapY = noteEnd + OverTap + slack;
+            return tapY + UnderTap;
         }
 
-        /// <summary>A part's lit box (<paramref name="part"/> grown by <paramref name="pad"/> pixels each way) with its corners' radius, at most half its short side; round: the disc round it.</summary>
-        public static ExplainerHole Spot(Box part, float pad, float radius, bool round)
+        /// <summary>The short way from a picture to the next one: out of the side that faces it, bending down onto it.</summary>
+        private static ExplainerCurve Between(Box from, Box to, bool wide, float v)
         {
-            Box box = part.Inset(-pad);
-            if (round)
+            bool right = to.CenterX > from.CenterX;
+            float side = right ? 1f : -1f, x0 = (right ? from.Right : from.Left) + (side * 4f * v), y0 = from.Top + (0.62f * from.Height);
+            if (wide)
             {
-                float r = (Math.Max(part.Width, part.Height) / 2f) + pad;
-                box = Box.FromCenter(part.CenterX, part.CenterY, 2f * r, 2f * r);
-                return new ExplainerHole(box, r, true);
+                // Short, down onto the wide picture, beside the caption between them.
+                float y3 = to.Top - (4f * v);
+                x0 += side * 72f * v;
+                y0 = Math.Max(y0, y3 - (196f * v));
+                float x3 = x0 + (side * 98f * v);
+                return new ExplainerCurve(x0, y0, x0 + (side * 62f * v), y0 + (2f * v), x3 - (side * 4f * v), y3 - (104f * v), x3, y3, 1f);
             }
 
-            return new ExplainerHole(box, Math.Min(radius, Math.Min(box.Width, box.Height) / 2f), false);
+            float tx = (right ? to.Left : to.Right) + (side * (right ? 6f : -8f) * v), ty = to.Top + ((right ? 0.24f : 0.10f) * to.Height);
+            return new ExplainerCurve(x0, y0, x0 + (side * 84f * v), y0 - (12f * v), tx - (side * 62f * v), ty - (66f * v), tx, ty, 1f);
         }
-
-        /// <summary>The veil picture's cache key for the lit parts <paramref name="holes"/> (in its pixels) on a screen of that size.</summary>
-        public static string VeilKey(IReadOnlyList<ExplainerHole> holes, int width, int height)
-        {
-            var key = new StringBuilder("ui.explainer.veil/" + width + "x" + height);
-            foreach (ExplainerHole h in holes)
-            {
-                key.Append('/').Append((int)h.Box.Left).Append(',').Append((int)h.Box.Top).Append(',').Append((int)h.Box.Right).Append(',').Append((int)h.Box.Bottom)
-                    .Append(h.Round ? "o" : "r").Append((int)h.Radius);
-            }
-
-            return key.ToString();
-        }
-
-        /// <summary>The veil picture's size for a screen side.</summary>
-        public static int VeilSize(float pixels) => Math.Max(8, (int)Math.Round(pixels * VeilShare));
 
         /// <summary>Back-out ease: 0 to 1 with a small overshoot past 1.</summary>
-        public static float Back(float t)
-        {
-            t = Clamp01(t);
-            const float C1 = 1.70158f, C3 = C1 + 1f;
-            float u = t - 1f;
-            return 1f + (C3 * u * u * u) + (C1 * u * u);
-        }
+        public static float Back(float t) => Motion.Back(t);
 
-        /// <summary>A soft ease-out.</summary>
-        public static float EaseOut(float t)
-        {
-            t = Clamp01(t);
-            return 1f - ((1f - t) * (1f - t) * (1f - t));
-        }
+        /// <summary>The dark's strength <paramref name="t"/> seconds after the (i).</summary>
+        public static float Veil(float t) => Dark * Motion.Clamp01(t / VeilSeconds);
 
-        /// <summary>The veil's strength <paramref name="t"/> seconds after the (i).</summary>
-        public static float Veil(float t) => Clamp01(t / VeilSeconds);
+        /// <summary>The title's scale <paramref name="t"/> seconds after the (i): it pops up from nothing.</summary>
+        public static float Title(float t) => t <= 0f ? 0f : Motion.Back(t / PopSeconds);
 
-        /// <summary>The bright logo's scale (times its box) and alpha <paramref name="t"/> seconds after the (i).</summary>
-        public static (float Scale, float Alpha) Logo(float t) => (LogoScale * (0.84f + (0.16f * Back(t / PopSeconds))), Clamp01(t / 0.16f));
+        /// <summary>A picture's scale <paramref name="t"/> seconds after its step started.</summary>
+        public static float Picture(float t) => t <= 0f ? 0f : Motion.Back(t / PopSeconds);
 
-        /// <summary>An item's fade-in <paramref name="t"/> seconds after it started.</summary>
-        public static float ItemAlpha(float t) => Clamp01(t / 0.15f);
+        /// <summary>A settled picture's float (reference units) <paramref name="clock"/> seconds after the (i), step <paramref name="index"/> out of step with the others; none until it has settled.</summary>
+        public static float Bob(float t, float clock, int index) => BobUnits * Motion.Smooth((t - PopSeconds) / 0.5f) * (float)Math.Sin((clock / 0.64) + (index * 1.9));
 
-        /// <summary>An item's picture's scale: popping from 0.6 with a small overshoot.</summary>
-        public static float ArtScale(float t) => 0.6f + (0.4f * Back(t / PopSeconds));
+        /// <summary>A caption's (and the note's) scale: a moment after its picture.</summary>
+        public static float Caption(float t) => t <= 0.08f ? 0f : Motion.Back((t - 0.08f) / PopSeconds);
 
-        /// <summary>A settled picture's float (reference units) <paramref name="clock"/> seconds after the (i), item <paramref name="index"/> out of step with the others.</summary>
-        public static float Bob(float t, float clock, int index) => t < PopSeconds ? 0f : (float)Math.Sin((clock / 0.64) + (index * 1.9)) * BobUnits;
+        /// <summary>How much of its way the arrow to a step has grown (0–1), <paramref name="t"/> seconds after that step started: it points there before the step comes.</summary>
+        public static float ArrowGrow(float t) => Motion.Out((t + ArrowBefore) / ArrowSeconds);
 
-        /// <summary>A caption's scale and alpha: a moment after its picture, popping from 0.72.</summary>
-        public static (float Scale, float Alpha) Caption(float t)
-        {
-            float p = Clamp01((t - 0.07f) / PopSeconds);
-            return (0.72f + (0.28f * Back(p)), Clamp01((t - 0.07f) / 0.15f));
-        }
-
-        /// <summary>How much of its way the arrow has grown (0–1).</summary>
-        public static float ArrowGrow(float t) => EaseOut((t - ArrowDelay) / ArrowSeconds);
-
-        /// <summary>How far a settled arrow is drawn back from its part (reference units): it pokes the part again and again.</summary>
-        public static float Nudge(float t)
-        {
-            float settled = t - ArrowDelay - ArrowSeconds;
-            return settled <= 0f ? 0f : (float)(0.5 - (0.5 * Math.Cos(2.0 * Math.PI * settled / NudgePeriod))) * NudgeUnits;
-        }
-
-        /// <summary>A lit part's light (0–1): it opens with its item.</summary>
-        public static float SpotLight(float t) => EaseOut(t / SpotSeconds);
-
-        /// <summary>The band's opening (its height's share, from its centre line), alpha, its icon's pop and its lines' alpha <paramref name="t"/> seconds after it started.</summary>
-        public static (float Open, float Alpha, float Icon, float Text) Band(float t) =>
-            (0.35f + (0.65f * Back(t / 0.36f)), Clamp01(t / 0.16f), Back((t - 0.1f) / 0.38f), Clamp01((t - 0.14f) / 0.26f));
-
-        /// <summary>"Tap to continue"'s scale and alpha: it fades in, then breathes.</summary>
-        public static (float Scale, float Alpha) Tap(float t)
-        {
-            float a = Clamp01(t / 0.3f);
-            if (t <= 0.3f)
-            {
-                return (1f, a);
-            }
-
-            double ph = 2.0 * Math.PI * (t - 0.3f) / 1.5;
-            return (1f + (0.035f * (float)Math.Sin(ph)), a * (0.84f + (0.16f * (float)(0.5 + (0.5 * Math.Sin(ph))))));
-        }
-
-        private static float Clamp01(float v) => v < 0f ? 0f : v > 1f ? 1f : v;
+        /// <summary>"Tap to continue"'s scale: it pops up, then breathes.</summary>
+        public static float Tap(float t) => t <= 0f ? 0f : Motion.Back(t / 0.3f) * (1f + (0.035f * (float)Math.Sin(2.0 * Math.PI * (t - 0.3f) / 1.5) * Motion.Smooth((t - 0.3f) / 0.3f)));
     }
 }

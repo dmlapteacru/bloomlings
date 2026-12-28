@@ -537,18 +537,8 @@ namespace Bloomlings.Client.UI.Design
             /// </summary>
             public static readonly Rgba ExplainerVeil = Rgba.FromHex("#080216D8");
 
-            /// <summary>The explainer's captions: white letters, a touch bluer at the bottom, in a dark navy outline.</summary>
-            public static readonly Rgba ExplainerCaptionTop = Rgba.FromHex("#FFFFFF");
-            public static readonly Rgba ExplainerCaptionBottom = Rgba.FromHex("#EAF0FF");
-            public static readonly Rgba ExplainerOutline = Rgba.FromHex("#08306C");
-
-            /// <summary>A caption's key words (<c>*word*</c>): sky blue, lighter at the top.</summary>
-            public static readonly Rgba ExplainerKeyTop = Rgba.FromHex("#B2F4FF");
-            public static readonly Rgba ExplainerKey = Rgba.FromHex("#60D2FC");
-
-            /// <summary>A caption's prizes (<c>^word^</c>): gold, lighter at the top.</summary>
-            public static readonly Rgba ExplainerPrizeTop = Rgba.FromHex("#FFF080");
-            public static readonly Rgba ExplainerPrize = Rgba.FromHex("#FFC424");
+            /// <summary>The dark a claimed reward's show plays on (<see cref="RewardShowLook"/>, the owner's word of 2026-12-28): a warm near black.</summary>
+            public static readonly Rgba RewardShowDark = Rgba.FromHex("#12040C");
 
             /// <summary>
             /// The explainer's thick 3D arrow: its yellow face (lighter on its upper half), the light rim along its upper
@@ -560,19 +550,6 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba ExplainerArrowSide = Rgba.FromHex("#E27008");
             public static readonly Rgba ExplainerArrowEdge = Rgba.FromHex("#964202");
             public static readonly Rgba ExplainerShadow = Rgba.FromHex("#0C001A");
-
-            /// <summary>The ring round a part lit through the veil, the arrows' yellow (caption, arrow and part read as one).</summary>
-            public static readonly Rgba ExplainerSpot = Rgba.FromHex("#FFE66E");
-
-            /// <summary>The warning band: dark red, brighter in the middle, darker to the screen's edges; its lines' maroon outline.</summary>
-            public static readonly Rgba ExplainerBand = Rgba.FromHex("#CC141E");
-            public static readonly Rgba ExplainerBandEdge = Rgba.FromHex("#5C040C");
-            public static readonly Rgba ExplainerBandOutline = Rgba.FromHex("#540008");
-
-            /// <summary>"Tap to continue": lilac grey letters in a navy outline.</summary>
-            public static readonly Rgba ExplainerTapTop = Rgba.FromHex("#E2E0F4");
-            public static readonly Rgba ExplainerTapBottom = Rgba.FromHex("#B2B2CE");
-            public static readonly Rgba ExplainerTapOutline = Rgba.FromHex("#0E3474");
 
             /// <summary>
             /// Heart Week's chest tooltip (the owner's word of 2026-12-15: "the tooltip's outline is quite thick; softer, none at
@@ -1007,26 +984,13 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.progress.red.fill"] = ProgressRed,
                 ["ui.progress.red.deep"] = ProgressRedDeep,
                 ["ui.explainer.veil"] = ExplainerVeil,
-                ["ui.explainer.caption_top"] = ExplainerCaptionTop,
-                ["ui.explainer.caption_bottom"] = ExplainerCaptionBottom,
-                ["ui.explainer.outline"] = ExplainerOutline,
-                ["ui.explainer.key_top"] = ExplainerKeyTop,
-                ["ui.explainer.key"] = ExplainerKey,
-                ["ui.explainer.prize_top"] = ExplainerPrizeTop,
-                ["ui.explainer.prize"] = ExplainerPrize,
+                ["ui.reward.show.dark"] = RewardShowDark,
                 ["ui.explainer.arrow"] = ExplainerArrow,
                 ["ui.explainer.arrow_light"] = ExplainerArrowLight,
                 ["ui.explainer.arrow_rim"] = ExplainerArrowRim,
                 ["ui.explainer.arrow_side"] = ExplainerArrowSide,
                 ["ui.explainer.arrow_edge"] = ExplainerArrowEdge,
                 ["ui.explainer.shadow"] = ExplainerShadow,
-                ["ui.explainer.spot"] = ExplainerSpot,
-                ["ui.explainer.band"] = ExplainerBand,
-                ["ui.explainer.band_edge"] = ExplainerBandEdge,
-                ["ui.explainer.band_outline"] = ExplainerBandOutline,
-                ["ui.explainer.tap_top"] = ExplainerTapTop,
-                ["ui.explainer.tap_bottom"] = ExplainerTapBottom,
-                ["ui.explainer.tap_outline"] = ExplainerTapOutline,
                 ["ui.eggtrail.sky"] = EggTrailSky,
                 ["ui.eggtrail.sand"] = EggTrailSand,
                 ["ui.eggtrail.crack"] = EggTrailCrack,

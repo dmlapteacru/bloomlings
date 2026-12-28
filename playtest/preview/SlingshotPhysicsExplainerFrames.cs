@@ -9,13 +9,10 @@ using Bloomlings.Playtest.Design;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// The explainer (frames 450–452; the owner's word of 2026-12-15: Squeeze Pop's (i), "the info that shows how a screen or a
-    /// feature works, copy the whole mechanic"), on Twig's Slingshot+, whose header's info button opens it: the page dimmed with
-    /// its logo bright, the first three items popped in one after another (the bar lit with an arrow onto the chest at its end,
-    /// the acorns lit, the structure lit with an arrow down onto it); everything shown (what pops, what cracks, the red band of
-    /// what never breaks, "Tap to continue"); and its taps (each shows the next item at once, a tap just after "Tap to
+    /// The explainer (frames 450–452; "How to play?" since the owner's word and screenshot of 2026-12-28), on Twig's Slingshot+, whose header's info button opens it: the
+    /// first three steps popped in one after another; everything shown; and its taps (each shows the next step at once, a tap just after "Tap to
     /// continue" waits, the next one closes, the page's buttons wait a moment after it, the system back closes it too), ending
-    /// on a reveal mid-pop.
+    /// on a step mid-pop. Every page's is held to its screen by <see cref="HowToCheck"/>.
     /// </summary>
     public static partial class Fixtures
     {
@@ -32,40 +29,29 @@ namespace Bloomlings.Playtest.Preview
                 return clock!;
             }
 
-            bool Says(SkiaPainter p, string key) => Shows(p, PlaytestText.T(key).Split('|')[0].Replace("*", string.Empty).Replace("^", string.Empty));
+            bool Says(SkiaPainter p, string key) => Shows(p, PlaytestText.T(key).Split('|')[0]);
 
-            yield return new Fixture(450, "explainer-open", "The explainer over Twig's Slingshot+ (the owner's word of 2026-12-15, Squeeze Pop's (i)): the page dimmed, its logo bright, the bar lit with its caption and an arrow onto the chest at its end, the acorns lit, the structure lit with its caption and an arrow down onto it", (p, data) =>
+            yield return new Fixture(450, "explainer-open", "The explainer over Twig's Slingshot+ (the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page): the page dark, How to play?, win levels (a board of the game's cubes with the check), collect acorns with the arrow to it, the things to knock off just popping in", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 Run(app, p, 2.15f);
                 ExplainerClock clock = Clock(app);
-                Expect(clock.Items == 5 && clock.HasWarning, "five items and the band");
-                Expect(clock.Shown(2, app.Now) && !clock.Shown(3, app.Now), "the first three items have popped in, one after another");
-                Expect(p.Slots.Contains("ui.explainer") && p.Slots.Contains("ui.explainer.caption") && p.Slots.Contains("ui.explainer.arrow"), "the veil, the captions and the arrows");
+                Expect(clock.Items == 4 && clock.HasNote, "four steps and the note");
+                Expect(clock.Shown(2, app.Now) && !clock.Shown(3, app.Now), "the first three have popped in, one after another");
+                Expect(p.Slots.Contains("ui.explainer") && p.Slots.Contains("ui.explainer.caption") && p.Slots.Contains("ui.explainer.arrow") && p.Slots.Contains("ui.explainer.picture"), "the dark, the pictures, the captions and the arrows");
                 Expect(p.Slots.Contains("ui.minigame.slingshot_physics"), "the page drawn under it");
-                Expect(!p.Slots.Contains("ui.explainer.band") && !p.Slots.Contains("ui.explainer.tap"), "no band and no Tap to continue yet");
-                foreach (string key in new[] { "bar", "acorns", "shoot" })
-                {
-                    Expect(Says(p, "minigame.slingshot_physics.explain." + key), "it says " + key);
-                }
-
-                Expect(!Says(p, "minigame.slingshot_physics.explain.pop"), "not yet what pops");
+                Expect(Says(p, "explainer.title") && Says(p, "explainer.win") && Says(p, "minigame.slingshot_physics.howto.collect") && Says(p, "minigame.slingshot_physics.howto.act"), "it says so far");
+                Expect(!Says(p, "minigame.slingshot_physics.howto.prize") && !Says(p, "explainer.tap"), "not yet what for");
             });
 
-            yield return new Fixture(451, "explainer-all", "The explainer over Twig's Slingshot+ with everything shown: what pops and what cracks as pictures under the table, the red band (what never breaks must be knocked off) and Tap to continue", (p, data) =>
+            yield return new Fixture(451, "explainer-all", "The same with everything shown: the four steps left, right, left, and the purple chest among its treasures, what breaks and what never does in the note, Tap to continue", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                Run(app, p, 4.9f);
+                Run(app, p, 4.4f);
                 ExplainerClock clock = Clock(app);
                 Expect(clock.Finished(app.Now), "everything has shown");
-                Expect(p.Slots.Contains("ui.explainer.band") && p.Slots.Contains("ui.explainer.tap"), "the band and Tap to continue");
-                Expect(Shows(p, PlaytestText.T("explainer.tap")), "Tap to continue");
-                foreach (string key in new[] { "bar", "acorns", "shoot", "pop", "crack", "solid" })
-                {
-                    Expect(Says(p, "minigame.slingshot_physics.explain." + key), "it says " + key);
-                }
-
-                Expect(p.Slots.Contains("font.shop"), "in the game's Lilita One");
+                Expect(Says(p, "explainer.tap") && Says(p, "minigame.slingshot_physics.howto.prize") && Says(p, "minigame.slingshot_physics.howto.note"), "the chest, the note and Tap to continue");
+                Expect(p.Slots.Contains("ui.explainer.tap") && p.Slots.Contains("font.shop"), "in the game's Lilita One");
             });
 
             yield return new Fixture(452, "explainer-taps", "The explainer's taps: each shows the next item at once, a tap just after Tap to continue waits, the next closes it, the page's buttons wait a moment after it, the system back closes it too; ending on the second item popping in after a tap", (p, data) =>
@@ -107,7 +93,7 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, new Box(0f, 0f, p.Width, p.Height));
                 Expect(clock.Shown(1, app.Now) && !clock.Shown(2, app.Now), "the tap shows the second item at once");
                 Run(app, p, 0.2f);
-                Expect(p.Texts.Any(t => t.Text == PlaytestText.T("minigame.slingshot_physics.explain.acorns").Split('|')[0].Replace("^", string.Empty)), "the second item popping in");
+                Expect(p.Texts.Any(t => t.Text == PlaytestText.T("minigame.slingshot_physics.howto.collect")), "the second item popping in");
             });
         }
 
@@ -131,7 +117,7 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// The explainer's video frames (<c>--explainer-motion</c>, 19.5×9 at 30 frames a second): Slingshot+ for a moment, the
-        /// (i) tapped, the items popping in one after another, the band and "Tap to continue", a tap closing it, the page again.
+        /// (i) tapped, the steps popping in one after another, the note and "Tap to continue", a tap closing it, the page again.
         /// </summary>
         public static void ExplainerMotion(ContentSet content, string folder)
         {

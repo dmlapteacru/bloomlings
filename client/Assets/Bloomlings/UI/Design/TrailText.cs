@@ -18,7 +18,7 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static readonly IReadOnlyList<string> Names = new[]
         {
-            "title", "bubble", "level", "sign", "count", "done", "test", "reset", "explain.bar", "explain.chest", "explain.level",
+            "title", "bubble", "level", "sign", "count", "done", "test", "reset", "howto.win", "howto.way", "howto.stop", "howto.prize",
         };
 
         /// <summary>The names a grand stop that waits adds: the line over it until the tap, the line once it is open, Collect, its retry note and the one for a tap that could not be kept.</summary>

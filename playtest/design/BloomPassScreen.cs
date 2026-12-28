@@ -64,6 +64,28 @@ namespace Bloomlings.Playtest.Design
             OpeningAt = now;
         }
 
+        /// <summary>The show of the reward claimed last (<see cref="RewardShow"/>; the owner's word and recording of 2026-12-28), or null once it is over.</summary>
+        public RewardShow? Show { get; private set; }
+
+        /// <summary>The page is left, or its show is over: what was claimed is credited long since.</summary>
+        public void EndShow() => Show = null;
+
+        /// <summary>A tap on a Claim: <see cref="Claim"/>, and the reward's show over the page.</summary>
+        public void ClaimWithShow(int tier, BloomPassTrack track, float now)
+        {
+            if (_app == null)
+            {
+                return;
+            }
+
+            long coins = _app.ShownPetals;
+            AvatarItem avatar = _app.Meta.Profile.Avatar;
+            if (Claim(tier, track, now))
+            {
+                Show = BloomPassScreen.ShowOf(BloomPassScreen.RewardOf(tier, track), now, coins, avatar);
+            }
+        }
+
         /// <summary>The page has shown every heart (its opening played or was skipped, or the page closed): written once.</summary>
         public void SeenAll()
         {
@@ -106,6 +128,7 @@ namespace Bloomlings.Playtest.Design
             Game.StartAt(localNow.ToUniversalTime());
             UnlockAt = Never;
             Opening = null;
+            Show = null;
             _claimedAt.Clear();
             Save();
         }
@@ -159,7 +182,7 @@ namespace Bloomlings.Playtest.Design
             Game.Claim(tier, track);
             _claimedAt[Index(tier, track)] = now;
             Save();
-            _app.Sound.Play(SoundCue.Win);
+            _app.Sound.Play(SoundCue.Clear);
             return true;
         }
 
@@ -211,8 +234,6 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A button under the explainer: it does nothing there, but keeps its look (none would grey it).</summary>
         private static readonly Action s_covered = () => { };
 
-        private static readonly string s_gift = PainterBase.DecorPrefix + OwnerPictures.RooftopChest;
-
         /// <summary>The page laid out now: its rows scrolled where the player left them, or to the tier being earned.</summary>
         public static BloomPassRegions Regions(IPainter p, DesignApp app)
         {
@@ -249,7 +270,8 @@ namespace Bloomlings.Playtest.Design
             }
 
             BloomPassRegions r = Regions(p, app);
-            bool live = !app.DrawingCovered;
+            bool shows = s.Show != null && s.Show.Covers(app.Now);
+            bool live = !app.DrawingCovered && !shows;
             bool playing = s.Playing(app.Now);
             p.Mark("ui.bloompass");
             p.FillRect(new Box(0f, 0f, p.Width, p.Height), C.BloomPassWell);
@@ -262,7 +284,7 @@ namespace Bloomlings.Playtest.Design
             WellAndRows(p, app, r, since, live, playing);
             BarSparkles(p, r.Bar, UiRaster.ProgressWell(r.Bar), Pose(app).BurstAge);
             LogoAndTimer(p, app, r);
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, live ? () => app.OpenExplainer(pp => Guide(pp, app)) : (Action?)null);
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, live ? () => app.OpenExplainer(HowToPlay.Pass()) : (Action?)null);
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", live ? app.CloseOverlay : (Action?)null);
             Tips(p, app, r, since);
 
@@ -277,7 +299,89 @@ namespace Bloomlings.Playtest.Design
                     app.PassScroll = Math.Max(0f, Math.Min(max, (app.PassScroll ?? scroll) - dy));
                 });
             }
+
+            Shows(p, app, r, since);
         }
+
+        /// <summary>The claimed reward's show over the page (<see cref="RewardShowView"/>), and what the next ones will need asked for ahead while Claims wait.</summary>
+        private static void Shows(IPainter p, DesignApp app, BloomPassRegions r, float since)
+        {
+            BloomPassSession s = app.Pass;
+            if (s.Show != null)
+            {
+                if (!RewardShowView.Draw(p, app, s.Show))
+                {
+                    s.EndShow();
+                }
+
+                return;
+            }
+
+            // The Claims in view: their rewards at the show's size and the places they go to.
+            if (p is IPictureWarmer { WarmsPictures: true } && s.Game.Claimable > 0)
+            {
+                s_claims.Clear();
+                for (int i = 0; i < BloomPassPlan.Tiers.Count && s_claims.Count < MostWarmed; i++)
+                {
+                    foreach (BloomPassTrack track in s_tracks)
+                    {
+                        if (s.Game.CanClaim(i + 1, track) == BloomPassClaim.Claimed && r.Free[i].Bottom > r.View.Top && r.Free[i].Top < r.View.Bottom)
+                        {
+                            s_claims.Add(ShowOf(RewardOf(i + 1, track), 0f, 0L, app.Meta.Profile.Avatar));
+                        }
+                    }
+                }
+
+                RewardShowView.Warm(p, app, s_claims);
+            }
+        }
+
+        private const int MostWarmed = 8;
+
+        private static readonly BloomPassTrack[] s_tracks = { BloomPassTrack.Free, BloomPassTrack.Premium };
+
+        private static readonly List<RewardShow> s_claims = new List<RewardShow>();
+
+        /// <summary>The show of <paramref name="reward"/> claimed at <paramref name="at"/>, the page's coins and avatar before it given: the reward alone, or a gift chest with what it holds.</summary>
+        internal static RewardShow ShowOf(BloomPassReward reward, float at, long coins, AvatarItem avatar)
+        {
+            var items = new List<RewardShowItem>();
+            if (reward.Kind != BloomPassRewardKind.Gift)
+            {
+                RewardShowPlace place = reward.Kind == BloomPassRewardKind.Coins ? RewardShowPlace.Coins : reward.Kind == BloomPassRewardKind.Avatar ? RewardShowPlace.Avatar : RewardShowPlace.Level;
+                items.Add(new RewardShowItem((p, box) => Reward(p, reward, box), Amount(reward), place, reward.Kind == BloomPassRewardKind.Coins ? reward.Amount : 0));
+                return new RewardShow(items, null, at, coins, avatar);
+            }
+
+            void Holds(SlingshotStage held, RewardShowPlace place, int sum) =>
+                items.Add(new RewardShowItem((p, box) => SlingshotScreen.RewardIcon(p, held, box), string.Empty, place, sum, held));
+            if (reward.Amount > 0)
+            {
+                Holds(SlingshotStage.Of(SlingshotRewardKind.Coins, reward.Amount), RewardShowPlace.Coins, reward.Amount);
+            }
+
+            if (reward.Gift is BoosterGrant grant)
+            {
+                foreach ((string id, int count) in new[] { (BloomPassPlan.ExtraSlot, grant.ExtraSlot), (BloomPassPlan.Shuffle, grant.Shuffle), (BloomPassPlan.Return, grant.Return), (BloomPassPlan.BloomBurst, grant.BloomBurst) })
+                {
+                    if (count > 0)
+                    {
+                        Holds(SlingshotStage.Of(SlingshotRewardKind.Booster, count, id), RewardShowPlace.Level, 0);
+                    }
+                }
+            }
+
+            return new RewardShow(items, ChestPlan.Pass, at, coins, avatar);
+        }
+
+        /// <summary>What a reward's count says: coins "+N", boosters "×N" (the owner's word of 2026-12-21), minutes; nothing for a gift or an avatar.</summary>
+        private static string Amount(BloomPassReward reward) => reward.Kind switch
+        {
+            BloomPassRewardKind.Unlimited => PlaytestText.F("bloompass.minutes", reward.Amount),
+            BloomPassRewardKind.Coins => PlaytestText.F("bloompass.plus", NumberText.Group(reward.Amount)),
+            BloomPassRewardKind.Booster => PlaytestText.F("offer.times", NumberText.Group(reward.Amount)),
+            _ => string.Empty,
+        };
 
         /// <summary>The cards' tooltips over the page, shared with the reward popups (<see cref="RewardCards"/>; the owner's word of 2026-12-25: "in the pass too").</summary>
         private static void Tips(IPainter p, DesignApp app, BloomPassRegions r, float since)
@@ -296,7 +400,7 @@ namespace Bloomlings.Playtest.Design
 
         private static BloomPassTrack Track(int card) => card % 2 == 0 ? BloomPassTrack.Free : BloomPassTrack.Premium;
 
-        private static BloomPassReward RewardOf(int tier, BloomPassTrack track) => track == BloomPassTrack.Free ? BloomPassPlan.Tiers[tier - 1].Free : BloomPassPlan.Tiers[tier - 1].Premium;
+        internal static BloomPassReward RewardOf(int tier, BloomPassTrack track) => track == BloomPassTrack.Free ? BloomPassPlan.Tiers[tier - 1].Free : BloomPassPlan.Tiers[tier - 1].Premium;
 
         /// <summary>What a gift chest holds: its coins, then its boosters (null: another reward).</summary>
         private static IReadOnlyList<RewardCards.Item>? Held(IPainter p, BloomPassReward reward)
@@ -442,7 +546,7 @@ namespace Bloomlings.Playtest.Design
                 p.PushAlpha(alpha);
                 if (star)
                 {
-                    p.Picture("frame.sparkle", Box.FromCenter(cx, cy, side, side * 1.3f), (w, h) => ProfileFrameMotion.Star(w, h));
+                    RewardShowView.Glint(p, cx, cy, side);
                 }
                 else
                 {
@@ -625,7 +729,7 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 p.PushAlpha(starAlpha);
-                p.Picture("frame.sparkle", Box.FromCenter(copy.CenterX + (dx * copy.Width), copy.CenterY + (dy * copy.Height), side, side * 1.3f), (w, h) => ProfileFrameMotion.Star(w, h));
+                RewardShowView.Glint(p, copy.CenterX + (dx * copy.Width), copy.CenterY + (dy * copy.Height), side);
                 p.PopAlpha();
             }
         }
@@ -746,22 +850,15 @@ namespace Bloomlings.Playtest.Design
             Reward(p, reward, icon);
             if (counted && box.Bottom <= r.View.Bottom && box.Top >= r.View.Top)
             {
-                // Coins "+N", boosters "×N" (the owner's word of 2026-12-21).
-                string amount = reward.Kind switch
-                {
-                    BloomPassRewardKind.Unlimited => PlaytestText.F("bloompass.minutes", reward.Amount),
-                    BloomPassRewardKind.Coins => PlaytestText.F("bloompass.plus", NumberText.Group(reward.Amount)),
-                    _ => PlaytestText.F("offer.times", NumberText.Group(reward.Amount)),
-                };
                 Box count = claimable ? Box.FromCenter(parts.Icon.Right, parts.Icon.Bottom - (parts.Icon.Height * 0.12f), parts.Icon.Width * 0.9f, parts.Count.Height * 0.8f) : amountBox;
-                RewardCards.Count(p, amount, count);
+                RewardCards.Count(p, Amount(reward), count);
             }
 
             // While the opening plays a Claim's tap only skips it to its end (the next tap claims).
             Action claim = playing ? s.SeenAll : (Action)(() =>
             {
                 app.CardTip.Close(app.Now);
-                s.Claim(tier, track, app.Now);
+                s.ClaimWithShow(tier, track, app.Now);
             });
             if (claimable && box.Bottom <= r.View.Bottom && box.Top >= r.View.Top)
             {
@@ -807,11 +904,8 @@ namespace Bloomlings.Playtest.Design
                     RewardCards.Stopwatch(p, box);
                     break;
                 case BloomPassRewardKind.Gift:
-                    if (!Kit.OwnerPicture(p, s_gift, box))
-                    {
-                        Kit.Petal(p, box.Scale(0.8f, 0.8f));
-                    }
-
+                    // The game's own chest, which opens as every chest does once it is claimed (the owner's word of 2026-12-28; it was the rooftop's before).
+                    ChestOpeningView.Rest(p, ChestPlan.Pass.Rig, ChestOpening.RestIn(ChestPlan.Pass.Rig, box, 0.98f));
                     break;
                 case BloomPassRewardKind.Avatar:
                     if (reward.Avatar != null && AvatarCatalog.Get(reward.Avatar) is AvatarItem avatar)
@@ -833,53 +927,6 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.bloompass.node");
             string text = tier.ToString(System.Globalization.CultureInfo.InvariantCulture);
             RewardCards.Node(p, node, text, (BloomRowState)(int)state, text.Length > 1 ? 0.4f : 0.46f, label);
-        }
-
-        /// <summary>The page's explainer (its (i)): the bar, the tier being earned's free card, and the Unlock pill while premium is locked.</summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            BloomPassGame g = app.Pass.Game;
-            BloomPassRegions r = Regions(p, app);
-            float u = p.U(1f);
-            var ex = new Explainer { Logo = (pp, box) => TicketLogo(pp, box), LogoBox = r.Logo };
-
-            var bar = new ExplainItem(PlaytestText.T("bloompass.explain.bar")) { CaptionUnits = 44f };
-            (_, float barLine, _) = Explainers.Caption(p, bar);
-            bar.At(p.Width * 0.7f, r.Timer.CenterY - (barLine * 0.5f))
-                .Spot(new Box(r.Heart.Left, r.Badge.Top, r.Badge.Right, r.Badge.Bottom), 4f, (r.Badge.Height / 2f / u) + 4f)
-                .ArrowTo(r.Bar, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(bar);
-
-            int index = Math.Max(0, Math.Min(BloomPassPlan.Tiers.Count - 1, g.Current - 1));
-            Box free = r.Free[index];
-            if (free.Top >= r.View.Top && free.Bottom <= r.View.Bottom)
-            {
-                var item = new ExplainItem(PlaytestText.T("bloompass.explain.free")) { CaptionUnits = 44f };
-                (_, float line, _) = Explainers.Caption(p, item);
-                bool below = free.Bottom + p.U(80f) + (line * 2f) < r.View.Bottom;
-                if (below)
-                {
-                    item.At(p.Width / 2f, free.Bottom + p.U(70f) + line).Spot(free, 6f, 24f).ArrowTo(free, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-                }
-                else
-                {
-                    item.At(p.Width / 2f, free.Top - p.U(70f) - line).Spot(free, 6f, 24f).ArrowTo(free, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-                }
-
-                ex.Items.Add(item);
-            }
-
-            if (!g.Premium)
-            {
-                var premium = new ExplainItem(PlaytestText.T("bloompass.explain.premium")) { CaptionUnits = 44f };
-                (_, float line, _) = Explainers.Caption(p, premium);
-                premium.At(p.Width / 2f, r.Unlock.Bottom + p.U(130f) + line)
-                    .Spot(r.Unlock, 6f, (r.Unlock.Height / 2f / u) + 6f)
-                    .ArrowTo(r.Unlock, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-                ex.Items.Add(premium);
-            }
-
-            return ex;
         }
 
         /// <summary>His logo for the explainer's top (bright over the veil).</summary>

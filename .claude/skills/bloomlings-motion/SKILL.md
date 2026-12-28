@@ -33,6 +33,8 @@ Ready shows to use as they are, before inventing one:
 | Need | Take |
 |---|---|
 | A stage's reward seen at the bar | `StageReward` + `StageRewardView` |
+| A reward claimed on a page: large on the dark, "Tap to claim", into its place | `RewardShow` + `RewardShowView.Draw` (kit `RewardShowLook`); a gift chest opens in it |
+| A page's (i) | `HowToPlay`: three or four steps from the game's own pictures; never point at the page's parts |
 | A last chest opening | `ChestOpening*` + `ChestOpeningView` |
 | A stop's thing opening: it rocks, breaks, its top flies off, light, the reward out and away | `EggTrailLook.Opening / Top / Light / Burst / Reward`, drawn as `EggTrailScreen.Egg` does; a box with a lid, from the model to the film: `tools/artkit/examples/present/` |
 | A bar filling, a checkpoint reached | `ProgressMotion`, `ProgressBars`, `CheckpointTrack` |

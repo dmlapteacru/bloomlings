@@ -263,13 +263,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(((Silence)later.Sound).Cues.Count == 0 && later.Meta.Save.Wallet.Petals == petals && kept.Game.Finished, "no sound and no second payment");
             });
 
-            yield return new Fixture(699, "flowerpop-explainer", "Flower Pop's explainer: the bar lit (clear every pond to reach the chests), the centre's flower in a ring (tap to see its rays, again to water), three flowers with 1, 2 and 3 (how far the rays fly, setting off what they meet), the can lit (one can for the whole chain)", (p, data) =>
+            yield return new Fixture(699, "flowerpop-explainer", "Flower Pop's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect cans, water one flower to pop the others, clear the ponds for the red chest; the number on a flower in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                FlowerPopRegions r = FlowerPopScreen.Regions(p);
-                Tap(p, r.Info);
-                Run(app, p, 4.5f);
-                Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the (i) opens the explainer");
+                ExpectHowTo(app, p, FlowerPopScreen.Regions(p).Info, 4, "minigame.flowerpop.howto.note");
                 float before = app.FlowerPop.Clock;
                 Run(app, p, 0.5f);
                 Expect(app.FlowerPop.Clock == before, "the page's clock stops under the explainer");

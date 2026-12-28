@@ -80,6 +80,11 @@ full playtest also compiles the designed screens of `playtest/design/` and the h
     card as a chest with what it holds on its tooltip, and a tap on a chest on a mini-game's bar opens the same (the owner's word of
     2026-12-25, `contracts/look.md` §6.31; the kit's `RewardTipLook`, `design/RewardTips.cs`; `--stages-motion [garden|butterfly|pass]`
     writes the video frames);
+  - a reward claimed on the Bloom Pass comes in large over the darkened page, waits for "Tap to claim" and flies into the coins' pill, the avatar or "Level N"; a gift opens as a chest
+    (the owner's word of 2026-12-28, `contracts/look.md` §6.34; the kit's `RewardShowLook`, `design/RewardShowView.cs`, for any page with a Claim; frames 804-809): `--claim-motion <dir>
+    [coins|booster|gift|avatar]` films it at the true speed; `--claim-loading` plays it alone on a slow phone (`RewardShowLoadingCheck` on every preview run);
+  - every page's (i) is the same "How to play?" of three or four pictures and arrows, tied to nothing on the page (the owner's word of 2026-12-28, §6.35; the kit's `ExplainerLook`,
+    `design/Explainers.cs`, all of them in `design/HowToPlay.cs`): `--explainer-motion` writes Slingshot+'s video frames, `--how-to` holds every page's to every screen (`HowToCheck`, also on every run);
   - Drop's well on a round level (spec 006 FR-073; the owner's look B1 of 2026-12-27; the kit's `WellLook`, `design/KitWell.cs`; frames 299-307 on dev levels;
     the wave L351-L400 has the first): `--well-motion <dir>` films it from its first Bloomlings to the way through its place, at the true
     speed; `--well-loading` plays it alone on a slow phone (`WellLoadingCheck` on every preview run);

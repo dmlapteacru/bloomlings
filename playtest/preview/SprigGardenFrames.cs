@@ -703,14 +703,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(counts.All(a => a.Top > Show(p, r).Sign.Bottom), "under the sign");
             });
 
-            yield return new Fixture(485, "garden-explainer", "Sprig's Garden's explainer: the bar and Find: lit with their caption, the shovel lit with its, Tap to continue", (p, data) =>
+            yield return new Fixture(485, "garden-explainer", "Sprig's Garden's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect shovels, dig up all the gems, finish the gardens for the chest; a shovel a bed in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                SprigGardenRegions r = Page(p, app.Garden.Game);
-                Tap(p, r.Info);
-                Run(app, p, 3.2f);
-                Expect(app.IsOpen(Overlay.Explainer), "the (i) opens the explainer");
-                Expect(Shows(p, PlaytestText.T("explainer.tap")), "every item shown, Tap to continue");
+                ExpectHowTo(app, p, Page(p, app.Garden.Game).Info, 4, "minigame.garden.howto.note");
             });
         }
     }

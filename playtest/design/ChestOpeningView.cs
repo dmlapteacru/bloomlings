@@ -329,26 +329,6 @@ namespace Bloomlings.Playtest.Design
             p.SpritePart(Fx, Sheet.Veil, Box.FromCenter(s.CenterX, s.CenterY, s.Width * 1.02f, s.Height * 1.02f));
             p.PopAlpha();
         }
-
-        /// <summary>
-        /// The page's explainer while the show runs (the page's own things are gone by then): the logo bright, the chest on the ground lit, its
-        /// caption over it with an arrow down onto it.
-        /// </summary>
-        public static Explainer Guide(IPainter p, ChestPlan plan, Action<IPainter, Box> logo, Box logoBox, Box onBar, Box sign, float floor = 0f)
-        {
-            Box screen = new Box(0f, 0f, p.Width, p.Height), safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-            ChestRig rig = plan.Rig;
-            ChestOpeningLayout l = ChestOpening.Layout(screen, safe, onBar, sign, p.U(1f), floor);
-            float half = 0.6f * ChestOpening.ChestWidth * l.V;
-            var lit = new Box(l.X - half, l.Ground - ((rig.FootY - rig.TopOpen) * l.Scale(rig)), l.X + half, l.Ground + (70f * l.V));
-            var chest = new ExplainItem(PlaytestText.T("minigame.explain.chest")) { CaptionUnits = 48f };
-            chest.At(l.X, l.RewardY - (30f * l.V)).Spot(lit, 8f, 60f).ArrowTo(lit, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            // "Tap to continue" in the strip between the lit chest and what stands under it: "Tap to open", then "Play again".
-            var ex = new Explainer { Logo = logo, LogoBox = logoBox, TapY = l.Ground + (130f * l.V) };
-            ex.Items.Add(chest);
-            return ex;
-        }
-
         // ---- The show -----------------------------------------------------------------------------------------------------
 
         /// <summary>
@@ -424,6 +404,49 @@ namespace Bloomlings.Playtest.Design
             {
                 BarBack(p, show, rewards.Count);
                 Again(p, l, tau, rewards.Count, again);
+            }
+        }
+
+        /// <summary>
+        /// The chest alone over a darkened page (a claimed gift, <see cref="RewardShowView"/>), standing as <paramref name="chest"/> says: its light, the chest opening, its treasure,
+        /// "Tap to open" and the ring of the tap, with no sign, no ground, no bar and no button; the rewards over it are the caller's to draw
+        /// (<see cref="Held"/>), but for their way up inside the box.
+        /// </summary>
+        internal static void Alone(IPainter p, in ChestShow show, in ChestPose chest, IReadOnlyList<SlingshotStage> rewards)
+        {
+            ChestOpeningLayout l = show.Layout;
+            float t = show.T, tau = show.Tau;
+            p.Mark("ui.minigame.chest_opening");
+            Mesh.Clear();
+            ChestOpening.AddLight(Mesh, l, chest, t, tau);
+            Flush(p, "ui.minigame.chest_opening.light");
+            ChestOpening.AddLeak(Mesh, l, show.Rig, chest, t, tau);
+            Flush(p, "ui.minigame.chest_opening.light");
+            Chest(p, show, chest, rewards);
+            if (tau >= 0f)
+            {
+                ChestOpening.AddFlash(Mesh, l, show.Rig, chest, ChestOpening.LidTurn(tau), tau);
+                Flush(p, "ui.minigame.chest_opening.light");
+                Pieces(p, show, inside: false);
+            }
+
+            Words(p, l, t, tau);
+            ChestOpening.AddTapRing(Mesh, l, tau);
+            Flush(p, "ui.minigame.chest_opening.tap");
+            if (t > ChestOpening.LandAt)
+            {
+                // Before the landing they are a bar's, and there is none.
+                Glints(p, show, chest);
+            }
+        }
+
+        /// <summary>The rewards of a chest that are out of it, over it (<see cref="Alone"/>).</summary>
+        internal static void Held(IPainter p, in ChestShow show, IReadOnlyList<SlingshotStage> rewards)
+        {
+            if (show.Tau >= 0f)
+            {
+                Mesh.Clear();
+                Rewards(p, show.Layout, show.Tau, rewards, inside: false);
             }
         }
 
@@ -926,7 +949,7 @@ namespace Bloomlings.Playtest.Design
         // ---- Small tools --------------------------------------------------------------------------------------------------
 
         /// <summary>The game's letters <paramref name="size"/> pixels big, their line's middle at (<paramref name="x"/>, <paramref name="y"/>).</summary>
-        private static void Letters(IPainter p, string text, float x, float y, float size, float room, TextLook look)
+        internal static void Letters(IPainter p, string text, float x, float y, float size, float room, TextLook look)
         {
             p.Mark("font.shop");
             p.Text(text, x, y, NavigationSkin.Balance, look.FillTop, room, size / p.U(NavigationSkin.Balance.Size), look);

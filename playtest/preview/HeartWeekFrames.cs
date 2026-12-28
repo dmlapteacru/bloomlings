@@ -172,14 +172,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.heartweek.grand_chest"), "the grand chest");
             });
 
-            yield return new Fixture(475, "heartweek-explainer", "Heart Week: its explainer, the bar, the next chest and the red button lit", (p, data) =>
+            yield return new Fixture(475, "heartweek-explainer", "Heart Week's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win its levels, go up the trail (a piece of the map), a chest at every stop, the grand chest at the top", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                TrailRegions r = Page(p);
-                Tap(p, r.Info);
-                Run(app, p, 4f);
-                Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the info button opens the explainer");
-                Expect(Shows(p, "Tap to continue") || p.Slots.Contains("ui.explainer.tap"), "everything shown");
+                ExpectHowTo(app, p, Page(p).Info, 4, "heartweek.howto.prize");
             });
 
             yield return new Fixture(476, "heartweek-level", "Heart Week: the red button opens the next season level; back returns to the page, a win counts and the next one opens", (p, data) =>

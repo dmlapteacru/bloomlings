@@ -299,7 +299,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The header: the blue info button (the explainer), the owner's logo, the red round close.</summary>
         private static void Header(IPainter p, DesignApp app, SprigGardenRegions r)
         {
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(HowToPlay.Garden()));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
             DrawLogo(p, r.Logo);
         }
@@ -811,45 +811,6 @@ namespace Bloomlings.Playtest.Design
             }
 
             return -1;
-        }
-
-        /// <summary>
-        /// Sprig's Garden's explainer (<see cref="Explainers"/>, as Slingshot+'s): the logo bright; the bar and the "Find:" panel
-        /// lit, their caption under the panel over the beds with an arrow up onto it (find the shapes for the rewards); the
-        /// shovel lit, its caption over it (a tap digs a bed for a shovel).
-        /// </summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            SprigGardenGame game = app.Garden.Game;
-            float u = p.U(1f);
-            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-            SprigGardenRegions r = SprigGardenLook.Page(safe, u, game.Width, game.Height, game.FitColumns, game.FitRows);
-            if (app.Garden.Chest.Runs(app.Now))
-            {
-                return ChestOpeningView.Guide(p, app.Garden.Chest.Plan, DrawLogo, r.Logo, ProgressBarLook.Parts(r.Bar).Final, r.Find);
-            }
-
-            var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
-
-            var find = new ExplainItem(PlaytestText.T("minigame.garden.explain.find")) { CaptionUnits = 48f };
-            (_, float findLine, Box findBlock) = Explainers.Caption(p, find);
-            find.At(safe.CenterX, r.Find.Bottom + p.U(110f) + findLine)
-                .Spot(new Box(r.Bar.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Bar.Right, r.Bar.Bottom), 8f, (r.Bar.Height / 2f / u) + 8f)
-                .Spot(r.Find, 8f, (r.Find.Height * 0.22f / u) + 8f)
-                .ArrowTo(r.Find, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-            ex.Items.Add(find);
-
-            Box shovel = r.Shovel;
-            var dig = new ExplainItem(PlaytestText.T("minigame.garden.explain.dig")) { CaptionUnits = 46f };
-            (_, float digLine, _) = Explainers.Caption(p, dig);
-            dig.At(safe.CenterX, shovel.Top - p.U(170f) - digLine)
-                .Spot(shovel, 8f, (shovel.Height * 0.24f / u) + 8f)
-                .ArrowTo(shovel, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(dig);
-            _ = findBlock;
-            // "Tap to continue" over the beds' middle (the tools at the page's bottom are lit).
-            ex.TapY = r.Board.CenterY;
-            return ex;
         }
     }
 }

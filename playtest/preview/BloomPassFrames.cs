@@ -213,16 +213,12 @@ namespace Bloomlings.Playtest.Preview
                 ExpectPage(app, p);
             });
 
-            yield return new Fixture(757, "bloompass-explainer", "The pass' (i) with 86 hearts: the explainer over the page, the bar lit (win levels to earn hearts), the tier being earned's free card lit, the green $9.99 lit (unlock Premium for a second reward on every tier), Tap to continue", (p, data) =>
+            yield return new Fixture(757, "bloompass-explainer", "The pass' (i) with 86 hearts, its rows scrolled halfway between two tiers: the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect hearts, claim the tiers' rewards, unlock Premium for one more on every tier; ten hearts a tier in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data, 86, 1.2f, claimed: 8);
-                BloomPassRegions r = BloomPassScreen.Regions(p, app);
-                Tap(p, r.Info);
-                Run(app, p, 3.2f);
-                Expect(app.IsOpen(Overlay.Explainer), "the (i) opens the explainer");
-                Expect(app.OpenExplainerClock is { } clock && clock.Items == 3, "three items: the bar, the free card and the price");
-                Expect(p.Texts.Any(t => t.Text.Contains("hearts", StringComparison.Ordinal)), "the bar's caption");
-                Expect(Shows(p, PlaytestText.T("explainer.tap")), "Tap to continue");
+                app.PassScroll = BloomPassScreen.Regions(p, app).Scroll + (0.4f * BloomPassLook.RowPitch * BloomPassScreen.Regions(p, app).K);
+                Run(app, p, 0.1f);
+                ExpectHowTo(app, p, BloomPassScreen.Regions(p, app).Info, 4, "bloompass.howto.act");
             });
 
             yield return new Fixture(758, "bloompass-opening-burst", "The owner's word of 2026-12-21: 36 hearts seen (tiers 1 to 3 claimed), 21 more from three wins; the page opened from its bubble plays them in: the bar started on 6/10 toward tier 4, filled it to its end and burst 0.1 s ago (a white flash, glints and stars along it), empty at 0/10 with its node popping to 5; the rows still as last seen (the divider under tier 3, the rows past it dimmed), no Claim", (p, data) =>

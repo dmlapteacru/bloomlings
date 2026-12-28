@@ -416,7 +416,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The header: the blue info button (the explainer), the owner's logo, the red round close.</summary>
         private static void Header(IPainter p, DesignApp app, LadybugRegions r)
         {
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(HowToPlay.Ladybug()));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
             DrawLogo(p, r.Logo);
         }
@@ -830,48 +830,6 @@ namespace Bloomlings.Playtest.Design
 
                     break;
             }
-        }
-
-        /// <summary>
-        /// Ladybug Match's explainer (<see cref="Explainers"/>, as the garden's): the logo bright; the bar and the cards lit, the
-        /// caption over the cards (find the pairs for the rewards); the leaves' card lit, its caption over it (a miss costs a
-        /// leaf, a pair is free); the golden pair's card drawn, its caption under it (it shows every card for a moment).
-        /// </summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            LadybugMatchGame game = app.Ladybug.Game;
-            float u = p.U(1f);
-            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-            LadybugRegions r = LadybugMatchLook.Page(safe, u, game.Columns, game.Rows);
-            if (app.Ladybug.Chest.Runs(app.Now))
-            {
-                return ChestOpeningView.Guide(p, app.Ladybug.Chest.Plan, DrawLogo, r.Logo, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, u));
-            }
-
-            var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
-
-            var pairs = new ExplainItem(PlaytestText.T("minigame.ladybug.explain.pairs")) { CaptionUnits = 48f };
-            (_, float pairsLine, _) = Explainers.Caption(p, pairs);
-            pairs.At(safe.CenterX, r.Board.Top + p.U(40f) + pairsLine)
-                .Spot(new Box(r.Bar.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Bar.Right, r.Bar.Bottom), 8f, (r.Bar.Height / 2f / u) + 8f)
-                .ArrowTo(r.Bar, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-            ex.Items.Add(pairs);
-
-            float card = Math.Min(r.Card, p.U(220f));
-            Box gold = Box.FromCenter(safe.CenterX, r.Board.CenterY - p.U(20f), card, card);
-            var golden = new ExplainItem(PlaytestText.T("minigame.ladybug.explain.golden")) { CaptionUnits = 46f };
-            golden.Art(gold, (pp, box) => DrawCard(pp, box, LadybugItem.Star, true, 1f, 0f));
-            ex.Items.Add(golden);
-
-            Box leaves = r.Leaves;
-            var miss = new ExplainItem(PlaytestText.T("minigame.ladybug.explain.leaves")) { CaptionUnits = 46f };
-            (_, float missLine, _) = Explainers.Caption(p, miss);
-            miss.At(safe.CenterX, leaves.Top - p.U(170f) - missLine)
-                .Spot(leaves, 8f, (leaves.Height * 0.24f / u) + 8f)
-                .ArrowTo(leaves, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(miss);
-            ex.TapY = r.Board.Top + (r.Board.Height * 0.78f);
-            return ex;
         }
     }
 }

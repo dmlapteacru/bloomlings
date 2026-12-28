@@ -50,9 +50,9 @@ everything of its own is in the files below, and it took no change of the shared
 6. **One line** in `TrailEvents.Pages`, the `"page"` in `events.json`, texts `<prefix>.*` (the names in `TrailText`; the check `TrailTextTests` gets a line), slots
    `<ui.prefix>.*`, `PhoneTextureProfile`, `AndroidPainter`'s mipmap list, `-- --inventory`.
 7. **Frames** (`EggTrailFrames.cs` is the list to follow: start, a win on the way, cracking, rewards, on the way, tooltip, top, grand waiting / breaking / open / not
-   saved / collected, the grand stop's tooltip, the explainer at the start and at the end) at 19.5x9, 16x9 and 21x9; the film. Every preview run checks each
-   event by itself: `TrailLoadingCheck` (a slow phone; alone with `--trail-loading`) and `TrailEventsCheck` (its texts, its own launch, file and slots, the explainer at every
-   stop).
+   saved / collected, the grand stop's tooltip, the "How to play?") at 19.5x9, 16x9 and 21x9; the film. Every preview run checks each
+   event by itself: `TrailLoadingCheck` (a slow phone; alone with `--trail-loading`) and `TrailEventsCheck` (its texts, its own launch, file and slots). Its (i) is `HowToPlay.Trail`:
+   give it the piece of the map that shows the way best (`Way`) and the `howto.*` texts; `HowToCheck` holds it to every screen.
 
 ## What went wrong before
 

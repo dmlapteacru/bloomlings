@@ -218,13 +218,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(s.Game.BasketBoosters.Count == 2 && Shows(p, PlaytestText.F("minigame.lucky.risk", 3, 10)), "both boosters in the basket, three snails in ten");
             });
 
-            yield return new Fixture(629, "lucky-explainer", "Lucky Mushrooms' explainer: the snails' pill lit (one comes out, the basket is lost), the baskets' pill lit (a basket opens a glade, its mushrooms are free), a crystal ×3 (it multiplies the basket's coins), the plate lit (Take keeps the finds safe)", (p, data) =>
+            yield return new Fixture(629, "lucky-explainer", "Lucky Mushrooms' (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect baskets, look under the mushrooms, take the basket in time; the snail and the crystal in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                LuckyRegions r = LuckyRegionsOf(p, app);
-                Tap(p, r.Info);
-                Run(app, p, 4.5f);
-                Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the (i) opens the explainer");
+                ExpectHowTo(app, p, LuckyRegionsOf(p, app).Info, 4, "minigame.lucky.howto.note");
             });
 
             yield return new Fixture(630, "lucky-walls-big", "The walls before the glade of sixteen: the snail with ×3 at the top, under it the coins' total, two boosters ×1 and the crystals ×3 and ×5 in rows of three", (p, data) =>

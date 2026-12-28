@@ -426,6 +426,8 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        protected override (int Tile, Box Piece) Way => (2, new Box(90f, 560f, 1010f, 1480f));
+
         public override void DrawStopIcon(IPainter p, int stop, Box box, bool grand)
         {
             SheetCell icon = EggTrailSheet.Icons[grand ? EggTrailSheet.Icons.Length - 1 : stop];

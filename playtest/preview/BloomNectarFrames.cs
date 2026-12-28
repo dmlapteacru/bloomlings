@@ -263,14 +263,10 @@ namespace Bloomlings.Playtest.Preview
                 NoStages(app, p, "meanwhile");
             });
 
-            yield return new Fixture(495, "nectar-explainer", "Bloom's Nectar's explainer: the bar and the jar lit with their caption, the marks' three colours, the tray and Mix lit with theirs, Tap to continue", (p, data) =>
+            yield return new Fixture(495, "nectar-explainer", "Bloom's Nectar's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect nectar, guess the recipe (the jar over a mixed row: green, yellow, grey), brew them all for the chest; what the colours mean in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                BloomNectarRegions r = Page(p, app.Nectar.Game);
-                Tap(p, r.Info);
-                Run(app, p, 3.2f);
-                Expect(app.IsOpen(Overlay.Explainer), "the (i) opens the explainer");
-                Expect(Shows(p, PlaytestText.T("explainer.tap")), "every item shown, Tap to continue");
+                ExpectHowTo(app, p, Page(p, app.Nectar.Game).Info, 4, "minigame.nectar.howto.note");
             });
 
             yield return new Fixture(496, "nectar-last", "The last recipe (five places of six ingredients, the chest's) after four mixes, every row its marks, the row being filled: the places the first recipe's size, the grid five wide", (p, data) =>
