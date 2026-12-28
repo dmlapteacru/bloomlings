@@ -1,7 +1,7 @@
 {
  "code": "P1423",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0476",
  "version": 1,
  "title": "Трубочист на крыше",
  "theme": "Ещё сто: герои с характером и маленькие истории",

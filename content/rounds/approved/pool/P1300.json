@@ -1,7 +1,7 @@
 {
  "code": "P1300",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0489",
  "version": 2,
  "title": "Шахматный ферзь",
  "theme": "Сто картинок на разные темы",

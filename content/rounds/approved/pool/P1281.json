@@ -1,7 +1,7 @@
 {
  "code": "P1281",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0493",
  "version": 2,
  "title": "Красный степлер",
  "theme": "Сто картинок на разные темы",

@@ -1,7 +1,7 @@
 {
  "code": "P1333",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0496",
  "version": 1,
  "title": "Сатурн крутит обруч",
  "theme": "Ещё сто: герои с характером и маленькие истории",

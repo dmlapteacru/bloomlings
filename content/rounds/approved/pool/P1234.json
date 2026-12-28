@@ -1,7 +1,7 @@
 {
  "code": "P1234",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0472",
  "version": 2,
  "title": "Ослик",
  "theme": "Сто картинок на разные темы",

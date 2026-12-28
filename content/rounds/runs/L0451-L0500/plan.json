@@ -3,7 +3,7 @@
   451,
   500
  ],
- "created": "2026-12-28T17:11:11.286Z",
+ "created": "2026-12-28T17:51:34.435Z",
  "positions": [
   {
    "level": 451,
@@ -23,8 +23,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1400"
   },
   {
    "level": 452,
@@ -53,8 +53,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1233"
   },
   {
    "level": 453,
@@ -74,8 +74,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1295"
   },
   {
    "level": 454,
@@ -105,8 +105,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1257"
   },
   {
    "level": 455,
@@ -136,8 +136,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1135"
   },
   {
    "level": 456,
@@ -167,8 +167,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1342"
   },
   {
    "level": 457,
@@ -198,8 +198,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1299"
   },
   {
    "level": 458,
@@ -229,8 +229,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1389"
   },
   {
    "level": 459,
@@ -260,8 +260,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1287"
   },
   {
    "level": 460,
@@ -291,8 +291,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0939"
   },
   {
    "level": 461,
@@ -322,8 +322,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1271"
   },
   {
    "level": 462,
@@ -353,8 +353,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1309"
   },
   {
    "level": 463,
@@ -384,8 +384,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0903"
   },
   {
    "level": 464,
@@ -415,8 +415,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1282"
   },
   {
    "level": 465,
@@ -446,8 +446,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1239"
   },
   {
    "level": 466,
@@ -477,8 +477,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1206"
   },
   {
    "level": 467,
@@ -508,8 +508,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1396"
   },
   {
    "level": 468,
@@ -539,8 +539,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1365"
   },
   {
    "level": 469,
@@ -570,8 +570,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1276"
   },
   {
    "level": 470,
@@ -601,8 +601,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1264"
   },
   {
    "level": 471,
@@ -632,8 +632,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1420"
   },
   {
    "level": 472,
@@ -663,8 +663,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1234"
   },
   {
    "level": 473,
@@ -694,8 +694,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1328"
   },
   {
    "level": 474,
@@ -725,8 +725,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1314"
   },
   {
    "level": 475,
@@ -756,8 +756,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1270"
   },
   {
    "level": 476,
@@ -787,8 +787,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1423"
   },
   {
    "level": 477,
@@ -818,8 +818,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1293"
   },
   {
    "level": 478,
@@ -849,8 +849,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1338"
   },
   {
    "level": 479,
@@ -880,8 +880,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1241"
   },
   {
    "level": 480,
@@ -911,8 +911,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1142"
   },
   {
    "level": 481,
@@ -942,8 +942,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1381"
   },
   {
    "level": 482,
@@ -973,8 +973,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1298"
   },
   {
    "level": 483,
@@ -1004,8 +1004,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1401"
   },
   {
    "level": 484,
@@ -1035,8 +1035,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1261"
   },
   {
    "level": 485,
@@ -1066,8 +1066,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1311"
   },
   {
    "level": 486,
@@ -1097,8 +1097,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0917"
   },
   {
    "level": 487,
@@ -1128,8 +1128,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1243"
   },
   {
    "level": 488,
@@ -1159,8 +1159,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1354"
   },
   {
    "level": 489,
@@ -1190,8 +1190,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1300"
   },
   {
    "level": 490,
@@ -1221,8 +1221,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1317"
   },
   {
    "level": 491,
@@ -1252,8 +1252,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1126"
   },
   {
    "level": 492,
@@ -1283,8 +1283,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1258"
   },
   {
    "level": 493,
@@ -1314,8 +1314,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1281"
   },
   {
    "level": 494,
@@ -1345,8 +1345,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1272"
   },
   {
    "level": 495,
@@ -1376,8 +1376,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1349"
   },
   {
    "level": 496,
@@ -1407,8 +1407,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1333"
   },
   {
    "level": 497,
@@ -1438,8 +1438,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1286"
   },
   {
    "level": 498,
@@ -1469,8 +1469,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1404"
   },
   {
    "level": 499,
@@ -1500,8 +1500,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1262"
   },
   {
    "level": 500,
@@ -1531,62 +1531,11 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1383"
   }
  ],
- "open": [
-  451,
-  452,
-  453,
-  454,
-  455,
-  456,
-  457,
-  458,
-  459,
-  460,
-  461,
-  462,
-  463,
-  464,
-  465,
-  466,
-  467,
-  468,
-  469,
-  470,
-  471,
-  472,
-  473,
-  474,
-  475,
-  476,
-  477,
-  478,
-  479,
-  480,
-  481,
-  482,
-  483,
-  484,
-  485,
-  486,
-  487,
-  488,
-  489,
-  490,
-  491,
-  492,
-  493,
-  494,
-  495,
-  496,
-  497,
-  498,
-  499,
-  500
- ],
+ "open": [],
  "blockers": [],
  "mechanics": {
   "levels": [
@@ -2151,54 +2100,18 @@
   "sides": {}
  },
  "need": {
-  "Normal": 38,
-  "Hard": 5,
-  "Super Hard": 5,
-  "intro": 2,
+  "Normal": 0,
+  "Hard": 0,
+  "Super Hard": 0,
+  "intro": 0,
   "bridge": 0
  },
  "supply": {
-  "pictures": 245,
-  "strong": 221,
+  "pictures": 0,
+  "strong": 0,
   "stream": 0,
-  "bank": {
-   "знакомство: hidden": 8,
-   "знакомство: links": 8,
-   "знакомство: cells": 4,
-   "знакомство: latch": 2,
-   "Normal": 153,
-   "Hard": 1
-  },
-  "packs": {
-   "batch-0011": 7,
-   "batch-0061": 3,
-   "packs-0268-0467 · Уютная мистика": 1,
-   "packs-0268-0467 · Новые герои игр": 1,
-   "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01": 11,
-   "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02": 21,
-   "heroes-2026-12-25": 1,
-   "batch-1224": 25,
-   "batch-1249": 25,
-   "batch-1274": 25,
-   "batch-1299": 25,
-   "batch-1324": 25,
-   "batch-1349": 25,
-   "batch-1374": 25,
-   "batch-1399": 25
-  },
-  "latch": {
-   "positions": [
-    454,
-    464,
-    473,
-    475,
-    483,
-    494,
-    498,
-    500
-   ],
-   "pictures": 239
-  },
+  "bank": {},
+  "packs": {},
   "overlay": {}
  },
  "assign": [
@@ -2214,7 +2127,8 @@
    "band": "800–1200",
    "pack": "batch-1399",
    "hidden": 8,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 452,
@@ -2228,7 +2142,8 @@
    "band": "700–900",
    "pack": "batch-1224",
    "hidden": 4,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 453,
@@ -2242,7 +2157,8 @@
    "band": "800–1200",
    "pack": "batch-1274",
    "hidden": 5,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 454,
@@ -2250,14 +2166,18 @@
    "intro": null,
    "recipe": "latch+links+cells",
    "slot": "regular",
-   "picture": "P1350",
-   "title": "Снежная королева",
-   "N": 758,
+   "picture": "P1257",
+   "title": "Луноход",
+   "N": 892,
    "band": "700–900",
-   "pack": "batch-1349",
-   "hidden": 4,
-   "P": 24,
-   "wantLoss": true
+   "pack": "batch-1249",
+   "hidden": 6,
+   "P": 26,
+   "tried": [
+    "P1350"
+   ],
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 455,
@@ -2271,7 +2191,8 @@
    "band": "800–1200",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
    "hidden": 8,
-   "P": 30
+   "P": 30,
+   "placed": true
   },
   {
    "level": 456,
@@ -2285,7 +2206,8 @@
    "band": "800–1200",
    "pack": "batch-1324",
    "hidden": 8,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 457,
@@ -2299,7 +2221,8 @@
    "band": "400–700",
    "pack": "batch-1299",
    "hidden": 5,
-   "P": 19
+   "P": 19,
+   "placed": true
   },
   {
    "level": 458,
@@ -2314,7 +2237,8 @@
    "pack": "batch-1374",
    "hidden": 5,
    "P": 24,
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 459,
@@ -2322,13 +2246,14 @@
    "intro": null,
    "recipe": "hidden",
    "slot": "breather",
-   "picture": "P1108",
-   "title": "Синий краб с большими клешнями",
-   "N": 453,
+   "picture": "P1287",
+   "title": "Дрон с посылкой",
+   "N": 553,
    "band": "400–700",
-   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 2,
-   "P": 18
+   "pack": "batch-1274",
+   "hidden": 7,
+   "P": 19,
+   "placed": true
   },
   {
    "level": 460,
@@ -2342,7 +2267,8 @@
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 8,
-   "P": 27
+   "P": 27,
+   "placed": true
   },
   {
    "level": 461,
@@ -2356,7 +2282,8 @@
    "band": "800–1200",
    "pack": "batch-1249",
    "hidden": 7,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 462,
@@ -2364,13 +2291,17 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0327",
-   "title": "Журавлик из ночного неба",
-   "N": 763,
+   "picture": "P1309",
+   "title": "Мексиканская пиньята",
+   "N": 795,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Уютная мистика",
-   "hidden": 2,
-   "P": 24
+   "pack": "batch-1299",
+   "hidden": 6,
+   "P": 24,
+   "tried": [
+    "P0327"
+   ],
+   "placed": true
   },
   {
    "level": 463,
@@ -2385,7 +2316,8 @@
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 3,
    "P": 30,
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 464,
@@ -2399,7 +2331,8 @@
    "band": "800–1200",
    "pack": "batch-1274",
    "hidden": 4,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 465,
@@ -2413,7 +2346,8 @@
    "band": "700–900",
    "pack": "batch-1224",
    "hidden": 8,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 466,
@@ -2427,7 +2361,8 @@
    "band": "800–1200",
    "pack": "heroes-2026-12-25",
    "hidden": 6,
-   "P": 30
+   "P": 30,
+   "placed": true
   },
   {
    "level": 467,
@@ -2442,7 +2377,8 @@
    "pack": "batch-1374",
    "hidden": 4,
    "P": 24,
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 468,
@@ -2456,7 +2392,8 @@
    "band": "700–900",
    "pack": "batch-1349",
    "hidden": 5,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 469,
@@ -2464,13 +2401,14 @@
    "intro": null,
    "recipe": "bud",
    "slot": "breather",
-   "picture": "P0051",
-   "title": "Баночка мёда",
-   "N": 357,
+   "picture": "P1276",
+   "title": "Каменный топор",
+   "N": 585,
    "band": "400–700",
-   "pack": "batch-0011",
-   "hidden": 1,
-   "P": 13
+   "pack": "batch-1274",
+   "hidden": 5,
+   "P": 18,
+   "placed": true
   },
   {
    "level": 470,
@@ -2484,7 +2422,8 @@
    "band": "800–1200",
    "pack": "batch-1249",
    "hidden": 8,
-   "P": 26
+   "P": 26,
+   "placed": true
   },
   {
    "level": 471,
@@ -2498,7 +2437,8 @@
    "band": "800–1200",
    "pack": "batch-1399",
    "hidden": 7,
-   "P": 30
+   "P": 30,
+   "placed": true
   },
   {
    "level": 472,
@@ -2513,7 +2453,8 @@
    "pack": "batch-1224",
    "hidden": 5,
    "P": 24,
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 473,
@@ -2527,7 +2468,8 @@
    "band": "800–1200",
    "pack": "batch-1324",
    "hidden": 4,
-   "P": 30
+   "P": 30,
+   "placed": true
   },
   {
    "level": 474,
@@ -2542,7 +2484,8 @@
    "pack": "batch-1299",
    "hidden": 3,
    "P": 18,
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 475,
@@ -2556,7 +2499,8 @@
    "band": "700–900",
    "pack": "batch-1249",
    "hidden": 8,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 476,
@@ -2570,7 +2514,8 @@
    "band": "800–1200",
    "pack": "batch-1399",
    "hidden": 7,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 477,
@@ -2584,7 +2529,8 @@
    "band": "800–1200",
    "pack": "batch-1274",
    "hidden": 4,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 478,
@@ -2599,7 +2545,8 @@
    "pack": "batch-1324",
    "hidden": 5,
    "P": 24,
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 479,
@@ -2607,13 +2554,14 @@
    "intro": null,
    "recipe": "hidden",
    "slot": "breather",
-   "picture": "P0063",
-   "title": "Вишенки",
-   "N": 271,
+   "picture": "P1241",
+   "title": "Гусеница на листе",
+   "N": 600,
    "band": "400–700",
-   "pack": "batch-0061",
-   "hidden": 1,
-   "P": 9
+   "pack": "batch-1224",
+   "hidden": 6,
+   "P": 18,
+   "placed": true
   },
   {
    "level": 480,
@@ -2627,7 +2575,8 @@
    "band": "800–1200",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
    "hidden": 8,
-   "P": 30
+   "P": 30,
+   "placed": true
   },
   {
    "level": 481,
@@ -2641,7 +2590,8 @@
    "band": "800–1200",
    "pack": "batch-1374",
    "hidden": 7,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 482,
@@ -2655,7 +2605,8 @@
    "band": "700–900",
    "pack": "batch-1274",
    "hidden": 5,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 483,
@@ -2670,7 +2621,8 @@
    "pack": "batch-1399",
    "hidden": 5,
    "P": 30,
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 484,
@@ -2684,7 +2636,8 @@
    "band": "700–900",
    "pack": "batch-1249",
    "hidden": 5,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 485,
@@ -2698,7 +2651,8 @@
    "band": "800–1200",
    "pack": "batch-1299",
    "hidden": 8,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 486,
@@ -2712,7 +2666,8 @@
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 7,
-   "P": 30
+   "P": 30,
+   "placed": true
   },
   {
    "level": 487,
@@ -2727,7 +2682,8 @@
    "pack": "batch-1224",
    "hidden": 5,
    "P": 30,
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 488,
@@ -2741,7 +2697,8 @@
    "band": "700–900",
    "pack": "batch-1349",
    "hidden": 6,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 489,
@@ -2749,13 +2706,14 @@
    "intro": null,
    "recipe": "links",
    "slot": "breather",
-   "picture": "P0026",
-   "title": "Кружка какао",
-   "N": 334,
+   "picture": "P1300",
+   "title": "Шахматный ферзь",
+   "N": 608,
    "band": "400–700",
-   "pack": "batch-0011",
-   "hidden": 1,
-   "P": 12
+   "pack": "batch-1299",
+   "hidden": 6,
+   "P": 18,
+   "placed": true
   },
   {
    "level": 490,
@@ -2769,7 +2727,8 @@
    "band": "800–1200",
    "pack": "batch-1299",
    "hidden": 8,
-   "P": 25
+   "P": 25,
+   "placed": true
   },
   {
    "level": 491,
@@ -2783,7 +2742,8 @@
    "band": "800–1200",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
    "hidden": 7,
-   "P": 30
+   "P": 30,
+   "placed": true
   },
   {
    "level": 492,
@@ -2791,14 +2751,19 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P1238",
-   "title": "Муравьед",
-   "N": 643,
+   "picture": "P1258",
+   "title": "Аист на гнезде",
+   "N": 669,
    "band": "400–700",
-   "pack": "batch-1224",
-   "hidden": 3,
-   "P": 18,
-   "wantLoss": true
+   "pack": "batch-1249",
+   "hidden": 6,
+   "P": 21,
+   "tried": [
+    "P1238",
+    "P1402"
+   ],
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 493,
@@ -2812,7 +2777,8 @@
    "band": "700–900",
    "pack": "batch-1274",
    "hidden": 5,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 494,
@@ -2827,7 +2793,8 @@
    "pack": "batch-1249",
    "hidden": 5,
    "P": 30,
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 495,
@@ -2841,7 +2808,8 @@
    "band": "700–900",
    "pack": "batch-1349",
    "hidden": 8,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 496,
@@ -2855,7 +2823,8 @@
    "band": "800–1200",
    "pack": "batch-1324",
    "hidden": 7,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 497,
@@ -2869,7 +2838,8 @@
    "band": "800–1200",
    "pack": "batch-1274",
    "hidden": 5,
-   "P": 24
+   "P": 24,
+   "placed": true
   },
   {
    "level": 498,
@@ -2884,7 +2854,8 @@
    "pack": "batch-1399",
    "hidden": 6,
    "P": 24,
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true
   },
   {
    "level": 499,
@@ -2892,13 +2863,14 @@
    "intro": null,
    "recipe": "cells",
    "slot": "breather",
-   "picture": "P0041",
-   "title": "Клубок с вязанием",
-   "N": 332,
+   "picture": "P1262",
+   "title": "Яичница на сковородке",
+   "N": 598,
    "band": "400–700",
-   "pack": "batch-0011",
-   "hidden": 1,
-   "P": 11
+   "pack": "batch-1249",
+   "hidden": 8,
+   "P": 20,
+   "placed": true
   },
   {
    "level": 500,
@@ -2906,21 +2878,22 @@
    "intro": null,
    "recipe": "links+hidden+latch+shutters",
    "slot": "Super Hard",
-   "picture": "P1323",
-   "title": "Солонка и перечница",
-   "N": 1196,
+   "picture": "P1383",
+   "title": "Горгона с весёлыми змейками",
+   "N": 1169,
    "band": "800–1200",
-   "pack": "batch-1299",
-   "hidden": 8,
-   "P": 30
+   "pack": "batch-1374",
+   "hidden": 6,
+   "P": 30,
+   "placed": true
   }
  ],
  "assignMissing": [],
  "assignQuota": {
-  "800–1200": 25,
-  "700–900": 15,
-  "400–700": 8,
-  "1200–1500": 2
+  "800–1200": 0,
+  "700–900": 0,
+  "400–700": 0,
+  "1200–1500": 0
  },
  "hand": [],
  "order": {
@@ -2936,7 +2909,7 @@
   },
   "strips": [],
   "scenes": [],
-  "sceneSources": 82,
+  "sceneSources": 69,
   "splits": [],
   "avoidMotifs": [
    "лисы (3)",

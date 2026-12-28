@@ -1,7 +1,7 @@
 {
  "code": "P1286",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0497",
  "version": 2,
  "title": "Якорь с канатом",
  "theme": "Сто картинок на разные темы",

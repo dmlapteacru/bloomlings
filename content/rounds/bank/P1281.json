@@ -1,0 +1,33 @@
+{
+ "picture": "P1281",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+well||tune|2026-12-28",
+   "tune": {
+    "slot": "regular",
+    "t": 0.68,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 22
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|links+well|regular": {
+   "t": 0.68,
+   "cols": 3,
+   "offset": -0.27,
+   "quick": 0.5,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1281-Nlinks+well-g1228-0"
+ ]
+}

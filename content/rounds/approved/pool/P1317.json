@@ -1,7 +1,7 @@
 {
  "code": "P1317",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0490",
  "version": 2,
  "title": "Огнетушитель",
  "theme": "Сто картинок на разные темы",

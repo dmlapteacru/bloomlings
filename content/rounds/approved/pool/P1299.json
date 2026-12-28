@@ -1,7 +1,7 @@
 {
  "code": "P1299",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0457",
  "version": 2,
  "title": "Наковальня с молотом",
  "theme": "Сто картинок на разные темы",

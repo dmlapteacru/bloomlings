@@ -1,7 +1,7 @@
 {
  "code": "P1261",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0484",
  "version": 2,
  "title": "Наушники с кошачьими ушками",
  "theme": "Сто картинок на разные темы",

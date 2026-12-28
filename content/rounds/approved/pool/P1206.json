@@ -1,7 +1,7 @@
 {
  "code": "P1206",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0466",
  "version": 1,
  "title": "Золотая рыбка в короне",
  "theme": "heroes-2026-12-25",

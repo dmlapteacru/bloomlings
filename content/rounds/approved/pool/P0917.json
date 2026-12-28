@@ -1,7 +1,7 @@
 {
  "code": "P0917",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0486",
  "version": 2,
  "title": "Яблоко из лоскутов",
  "theme": "100 новых картинок основной кампании — 2026-11-01",

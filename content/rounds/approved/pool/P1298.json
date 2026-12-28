@@ -1,7 +1,7 @@
 {
  "code": "P1298",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0482",
  "version": 2,
  "title": "Тарелка борща",
  "theme": "Сто картинок на разные темы",

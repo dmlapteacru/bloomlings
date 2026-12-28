@@ -1,7 +1,7 @@
 {
  "code": "P1396",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0467",
  "version": 1,
  "title": "Горный козёл на вершине",
  "theme": "Ещё сто: герои с характером и маленькие истории",

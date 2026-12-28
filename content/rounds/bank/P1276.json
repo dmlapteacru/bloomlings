@@ -1,0 +1,33 @@
+{
+ "picture": "P1276",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|bud||tune|breather|2026-12-28",
+   "tune": {
+    "slot": "breather",
+    "t": 0.49,
+    "attempts": 1,
+    "quick": 5,
+    "evaluated": 1,
+    "seconds": 7
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|bud|breather": {
+   "t": 0.49,
+   "cols": 3,
+   "offset": -1.95,
+   "quick": 0.85,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1276-Nbud-g1228-br-0"
+ ]
+}

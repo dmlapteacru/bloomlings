@@ -1,7 +1,7 @@
 {
  "code": "P1276",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0469",
  "version": 3,
  "title": "Каменный топор",
  "theme": "Сто картинок на разные темы",

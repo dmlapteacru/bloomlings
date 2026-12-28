@@ -1,0 +1,1151 @@
+{
+ "picture": "P1287",
+ "candidates": [
+  {
+   "id": "P1287-Nhidden-g1228-br-0",
+   "picture": "P1287",
+   "requested": "Normal",
+   "cls": "Normal",
+   "intro": false,
+   "recipe": "hidden",
+   "gen": "2026-12-28",
+   "level": {
+    "id": 1,
+    "title": "Дрон с посылкой",
+    "subject": "P1287",
+    "w": 47,
+    "h": 34,
+    "rowsBottomFirst": [
+     "#######################.#######################",
+     "#.............................................#",
+     "#.............................................#",
+     "#...............EEEEEEEEEEEEEEE...............#",
+     "#..............EZZZZZZRRRZZZZZEE..............#",
+     "#..............EZZZZZZRRRZZWWWEE..............#",
+     "#..............EZZZZZZRRRZZWWWEE..............#",
+     "#..............EZZZZZZRRRZZWWWEE..............#",
+     "#..............EZZZZZZRRRZZZZZEE..............#",
+     "#..............EZZZZZZRRRZZZZZEE..............#",
+     "#..............ERRRRRRRRRRRRRRRE..............#",
+     "#..............ERRRRRRRRRRRRRRRE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZRRRRRRRZZZZE..............#",
+     "#...............EEERRRRERRRREEE...............#",
+     "#................EXXRREEERRXXE................#",
+     "#.................EXEEEEEEEXE.................#",
+     "#.................EEEEJJJEEEE.................#",
+     "#................EWWWEJJJJEWWE................#",
+     "#........EEEEEEEEWWWEJWJJJEWWWEEEEEEEE........#",
+     "#.......EDXXXXXXXEWWWEJJJJEWWWXXXXXXXDE.......#",
+     "#.......EDDXXXXXXEWWWWEJEEWWWEXXXXXXDDE.......#",
+     "#.......EDDDEEEEEEWWWWWEWWWWWEEEEEEDDDE.......#",
+     "#.......EEEEE.....EEWWWWWWWEE.....EEEEE.......#",
+     "#...NNNNNSSSNNNNN...EEEEEEE...NNNNNSSSNNNNN...#",
+     "#..NNSSSSSSSSSSNNN...........NNSSSSSSSSSSNNN..#",
+     "#...NSSSSSSSSSSSN.............NSSSSSSSSSSSN...#",
+     "#....NNNNNNNNNNN...............NNNNNNNNNNN....#",
+     "#.............................................#",
+     "#.............................................#",
+     "###############################################"
+    ],
+    "entries": [
+     23
+    ],
+    "capacity": 5,
+    "pods": [
+     {
+      "color": "N",
+      "count": 28
+     },
+     {
+      "color": "N",
+      "count": 28
+     },
+     {
+      "color": "S",
+      "count": 24
+     },
+     {
+      "color": "S",
+      "count": 24
+     },
+     {
+      "color": "E",
+      "count": 49
+     },
+     {
+      "color": "E",
+      "count": 49
+     },
+     {
+      "color": "E",
+      "count": 48,
+      "mystery": "depth"
+     },
+     {
+      "color": "W",
+      "count": 26
+     },
+     {
+      "color": "W",
+      "count": 25
+     },
+     {
+      "color": "D",
+      "count": 12
+     },
+     {
+      "color": "X",
+      "count": 16
+     },
+     {
+      "color": "X",
+      "count": 16
+     },
+     {
+      "color": "J",
+      "count": 16
+     },
+     {
+      "color": "R",
+      "count": 27
+     },
+     {
+      "color": "R",
+      "count": 26
+     },
+     {
+      "color": "R",
+      "count": 26
+     },
+     {
+      "color": "Z",
+      "count": 38
+     },
+     {
+      "color": "Z",
+      "count": 38
+     },
+     {
+      "color": "Z",
+      "count": 37,
+      "mystery": "depth"
+     }
+    ],
+    "tray": [
+     [
+      15,
+      14,
+      18,
+      4,
+      11,
+      9,
+      2
+     ],
+     [
+      5,
+      16,
+      7,
+      8,
+      17,
+      13
+     ],
+     [
+      3,
+      10,
+      12,
+      1,
+      0,
+      6
+     ]
+    ],
+    "recipe": "hidden"
+   },
+   "N": 553,
+   "W": 553,
+   "colours": 9,
+   "P": 19,
+   "columns": 3,
+   "linked": 0,
+   "hidden": 2,
+   "breather": true,
+   "slot": "breather",
+   "inZone": false,
+   "random": {
+    "runs": 100,
+    "wins": 72,
+    "share": 0.72,
+    "wilson95": [
+     0.625,
+     0.799
+    ],
+    "cls": "Normal",
+    "borderline": false,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 15
+     },
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 18
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     },
+     {
+      "type": "tap",
+      "pod": 2
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 17
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 12
+     },
+     {
+      "type": "tap",
+      "pod": 1
+     },
+     {
+      "type": "tap",
+      "pod": 0
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     }
+    ],
+    "forks": 0,
+    "singleSafe": 0,
+    "unknown": 0,
+    "fast": {
+     "status": "won",
+     "seconds": 71.9
+    }
+   },
+   "fairness": {
+    "checked": 1,
+    "unfair": 0,
+    "unknown": 0,
+    "fair": true,
+    "note": "перестановки материала и числа между скрытыми подами с тем же балансом"
+   },
+   "strategies": {},
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 1.31,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 3
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 2.83,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 3
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 2.99,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 1.58,
+      "minFree": 0,
+      "fullShare": 0.16,
+      "maxWaiting": 4
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 2.86,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 2
+     }
+    ],
+    "launchesAfter80": 2,
+    "lastLaunchAtW": 88,
+    "seconds": 206.4
+   },
+   "dosePos": null,
+   "blend": 0.52,
+   "tune": {
+    "steps": [
+     {
+      "t": 0,
+      "q": 0.975
+     },
+     {
+      "t": 0.15,
+      "q": 0.975
+     },
+     {
+      "t": 0.32,
+      "q": 0.975
+     },
+     {
+      "t": 0.52,
+      "q": 0.825
+     }
+    ],
+    "seconds": 1
+   },
+   "checks": {
+    "breather": true,
+    "forced": 0.08,
+    "opening": null,
+    "hold": null,
+    "greedyLoses": null,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 1.74,
+     "tight": 0.87
+    },
+    "traps": {
+     "links": 0,
+     "traps": 0,
+     "top": 0
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+   "seed": 1,
+   "attempt": 0
+  },
+  {
+   "id": "P1287-Nhidden-g1228-br-1",
+   "picture": "P1287",
+   "requested": "Normal",
+   "cls": "Normal",
+   "intro": false,
+   "recipe": "hidden",
+   "gen": "2026-12-28",
+   "level": {
+    "id": 1,
+    "title": "Дрон с посылкой",
+    "subject": "P1287",
+    "w": 47,
+    "h": 34,
+    "rowsBottomFirst": [
+     "#######################.#######################",
+     "#.............................................#",
+     "#.............................................#",
+     "#...............EEEEEEEEEEEEEEE...............#",
+     "#..............EZZZZZZRRRZZZZZEE..............#",
+     "#..............EZZZZZZRRRZZWWWEE..............#",
+     "#..............EZZZZZZRRRZZWWWEE..............#",
+     "#..............EZZZZZZRRRZZWWWEE..............#",
+     "#..............EZZZZZZRRRZZZZZEE..............#",
+     "#..............EZZZZZZRRRZZZZZEE..............#",
+     "#..............ERRRRRRRRRRRRRRRE..............#",
+     "#..............ERRRRRRRRRRRRRRRE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZRRRRRRRZZZZE..............#",
+     "#...............EEERRRRERRRREEE...............#",
+     "#................EXXRREEERRXXE................#",
+     "#.................EXEEEEEEEXE.................#",
+     "#.................EEEEJJJEEEE.................#",
+     "#................EWWWEJJJJEWWE................#",
+     "#........EEEEEEEEWWWEJWJJJEWWWEEEEEEEE........#",
+     "#.......EDXXXXXXXEWWWEJJJJEWWWXXXXXXXDE.......#",
+     "#.......EDDXXXXXXEWWWWEJEEWWWEXXXXXXDDE.......#",
+     "#.......EDDDEEEEEEWWWWWEWWWWWEEEEEEDDDE.......#",
+     "#.......EEEEE.....EEWWWWWWWEE.....EEEEE.......#",
+     "#...NNNNNSSSNNNNN...EEEEEEE...NNNNNSSSNNNNN...#",
+     "#..NNSSSSSSSSSSNNN...........NNSSSSSSSSSSNNN..#",
+     "#...NSSSSSSSSSSSN.............NSSSSSSSSSSSN...#",
+     "#....NNNNNNNNNNN...............NNNNNNNNNNN....#",
+     "#.............................................#",
+     "#.............................................#",
+     "###############################################"
+    ],
+    "entries": [
+     23
+    ],
+    "capacity": 5,
+    "pods": [
+     {
+      "color": "N",
+      "count": 28
+     },
+     {
+      "color": "N",
+      "count": 28
+     },
+     {
+      "color": "S",
+      "count": 24
+     },
+     {
+      "color": "S",
+      "count": 24
+     },
+     {
+      "color": "E",
+      "count": 49
+     },
+     {
+      "color": "E",
+      "count": 49
+     },
+     {
+      "color": "E",
+      "count": 48
+     },
+     {
+      "color": "W",
+      "count": 26
+     },
+     {
+      "color": "W",
+      "count": 25
+     },
+     {
+      "color": "D",
+      "count": 12
+     },
+     {
+      "color": "X",
+      "count": 16
+     },
+     {
+      "color": "X",
+      "count": 16
+     },
+     {
+      "color": "J",
+      "count": 16
+     },
+     {
+      "color": "R",
+      "count": 27
+     },
+     {
+      "color": "R",
+      "count": 26
+     },
+     {
+      "color": "R",
+      "count": 26,
+      "mystery": "depth"
+     },
+     {
+      "color": "Z",
+      "count": 38
+     },
+     {
+      "color": "Z",
+      "count": 38
+     },
+     {
+      "color": "Z",
+      "count": 37
+     }
+    ],
+    "tray": [
+     [
+      2,
+      1,
+      8,
+      9,
+      18,
+      14
+     ],
+     [
+      10,
+      5,
+      13,
+      3,
+      17,
+      12
+     ],
+     [
+      4,
+      11,
+      0,
+      16,
+      7,
+      6,
+      15
+     ]
+    ],
+    "recipe": "hidden"
+   },
+   "N": 553,
+   "W": 553,
+   "colours": 9,
+   "P": 19,
+   "columns": 3,
+   "linked": 0,
+   "hidden": 1,
+   "breather": true,
+   "slot": "breather",
+   "inZone": false,
+   "random": {
+    "runs": 100,
+    "wins": 98,
+    "share": 0.98,
+    "wilson95": [
+     0.93,
+     0.994
+    ],
+    "cls": "Normal",
+    "borderline": false,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 2
+     },
+     {
+      "type": "tap",
+      "pod": 1
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     },
+     {
+      "type": "tap",
+      "pod": 18
+     },
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 17
+     },
+     {
+      "type": "tap",
+      "pod": 12
+     },
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 0
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     },
+     {
+      "type": "tap",
+      "pod": 15
+     }
+    ],
+    "forks": 1,
+    "singleSafe": 1,
+    "unknown": 0,
+    "fast": {
+     "status": "won",
+     "seconds": 74.1
+    }
+   },
+   "fairness": {
+    "checked": 0,
+    "fair": true,
+    "note": "одна скрытая — нечего переставлять"
+   },
+   "strategies": {},
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 3.14,
+      "minFree": 0,
+      "fullShare": 0.23,
+      "maxWaiting": 4
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 1.53,
+      "minFree": 0,
+      "fullShare": 0.09,
+      "maxWaiting": 3
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 4.18,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 0
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 3.53,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 3.42,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 2
+     }
+    ],
+    "launchesAfter80": 2,
+    "lastLaunchAtW": 95,
+    "seconds": 220.3
+   },
+   "dosePos": null,
+   "blend": 0.37,
+   "tune": {
+    "steps": [
+     {
+      "t": 0.51,
+      "q": 0.175
+     },
+     {
+      "t": 0.16,
+      "q": 1
+     },
+     {
+      "t": 0.31,
+      "q": 0.95
+     },
+     {
+      "t": 0.37,
+      "q": 0.9
+     }
+    ],
+    "seconds": 2
+   },
+   "checks": {
+    "breather": true,
+    "forced": 0.12,
+    "opening": null,
+    "hold": null,
+    "greedyLoses": null,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 0.86,
+     "tight": 0.83
+    },
+    "traps": {
+     "links": 0,
+     "traps": 0,
+     "top": 0
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+   "seed": 1,
+   "attempt": 1
+  },
+  {
+   "id": "P1287-Nhidden-g1228-br-2",
+   "picture": "P1287",
+   "requested": "Normal",
+   "cls": "Normal",
+   "intro": false,
+   "recipe": "hidden",
+   "gen": "2026-12-28",
+   "level": {
+    "id": 1,
+    "title": "Дрон с посылкой",
+    "subject": "P1287",
+    "w": 47,
+    "h": 34,
+    "rowsBottomFirst": [
+     "#######################.#######################",
+     "#.............................................#",
+     "#.............................................#",
+     "#...............EEEEEEEEEEEEEEE...............#",
+     "#..............EZZZZZZRRRZZZZZEE..............#",
+     "#..............EZZZZZZRRRZZWWWEE..............#",
+     "#..............EZZZZZZRRRZZWWWEE..............#",
+     "#..............EZZZZZZRRRZZWWWEE..............#",
+     "#..............EZZZZZZRRRZZZZZEE..............#",
+     "#..............EZZZZZZRRRZZZZZEE..............#",
+     "#..............ERRRRRRRRRRRRRRRE..............#",
+     "#..............ERRRRRRRRRRRRRRRE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZZZRRRZZZZZZE..............#",
+     "#..............EZZZZRRRRRRRZZZZE..............#",
+     "#...............EEERRRRERRRREEE...............#",
+     "#................EXXRREEERRXXE................#",
+     "#.................EXEEEEEEEXE.................#",
+     "#.................EEEEJJJEEEE.................#",
+     "#................EWWWEJJJJEWWE................#",
+     "#........EEEEEEEEWWWEJWJJJEWWWEEEEEEEE........#",
+     "#.......EDXXXXXXXEWWWEJJJJEWWWXXXXXXXDE.......#",
+     "#.......EDDXXXXXXEWWWWEJEEWWWEXXXXXXDDE.......#",
+     "#.......EDDDEEEEEEWWWWWEWWWWWEEEEEEDDDE.......#",
+     "#.......EEEEE.....EEWWWWWWWEE.....EEEEE.......#",
+     "#...NNNNNSSSNNNNN...EEEEEEE...NNNNNSSSNNNNN...#",
+     "#..NNSSSSSSSSSSNNN...........NNSSSSSSSSSSNNN..#",
+     "#...NSSSSSSSSSSSN.............NSSSSSSSSSSSN...#",
+     "#....NNNNNNNNNNN...............NNNNNNNNNNN....#",
+     "#.............................................#",
+     "#.............................................#",
+     "###############################################"
+    ],
+    "entries": [
+     23
+    ],
+    "capacity": 5,
+    "pods": [
+     {
+      "color": "N",
+      "count": 28,
+      "mystery": "depth"
+     },
+     {
+      "color": "N",
+      "count": 28
+     },
+     {
+      "color": "S",
+      "count": 24
+     },
+     {
+      "color": "S",
+      "count": 24
+     },
+     {
+      "color": "E",
+      "count": 49,
+      "mystery": "depth"
+     },
+     {
+      "color": "E",
+      "count": 49
+     },
+     {
+      "color": "E",
+      "count": 48
+     },
+     {
+      "color": "W",
+      "count": 26
+     },
+     {
+      "color": "W",
+      "count": 25
+     },
+     {
+      "color": "D",
+      "count": 12
+     },
+     {
+      "color": "X",
+      "count": 16
+     },
+     {
+      "color": "X",
+      "count": 16
+     },
+     {
+      "color": "J",
+      "count": 16
+     },
+     {
+      "color": "R",
+      "count": 27
+     },
+     {
+      "color": "R",
+      "count": 26
+     },
+     {
+      "color": "R",
+      "count": 26
+     },
+     {
+      "color": "Z",
+      "count": 38
+     },
+     {
+      "color": "Z",
+      "count": 38
+     },
+     {
+      "color": "Z",
+      "count": 37
+     }
+    ],
+    "tray": [
+     [
+      14,
+      8,
+      3,
+      7,
+      16,
+      1
+     ],
+     [
+      18,
+      17,
+      13,
+      11,
+      2,
+      4
+     ],
+     [
+      5,
+      12,
+      6,
+      9,
+      10,
+      15,
+      0
+     ]
+    ],
+    "recipe": "hidden"
+   },
+   "N": 553,
+   "W": 553,
+   "colours": 9,
+   "P": 19,
+   "columns": 3,
+   "linked": 0,
+   "hidden": 2,
+   "breather": true,
+   "slot": "breather",
+   "inZone": false,
+   "random": {
+    "runs": 100,
+    "wins": 72,
+    "share": 0.72,
+    "wilson95": [
+     0.625,
+     0.799
+    ],
+    "cls": "Normal",
+    "borderline": false,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 1
+     },
+     {
+      "type": "tap",
+      "pod": 18
+     },
+     {
+      "type": "tap",
+      "pod": 17
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 2
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 12
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 15
+     },
+     {
+      "type": "tap",
+      "pod": 0
+     }
+    ],
+    "forks": 1,
+    "singleSafe": 1,
+    "unknown": 0,
+    "fast": {
+     "status": "won",
+     "seconds": 78.6
+    }
+   },
+   "fairness": {
+    "checked": 1,
+    "unfair": 0,
+    "unknown": 0,
+    "fair": true,
+    "note": "перестановки материала и числа между скрытыми подами с тем же балансом"
+   },
+   "strategies": {},
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 0.84,
+      "minFree": 0,
+      "fullShare": 0.35,
+      "maxWaiting": 4
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 2.08,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 3
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 1.56,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 3
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 3.74,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 4.52,
+      "minFree": 4,
+      "fullShare": 0,
+      "maxWaiting": 0
+     }
+    ],
+    "launchesAfter80": 4,
+    "lastLaunchAtW": 95,
+    "seconds": 257.6
+   },
+   "dosePos": null,
+   "blend": 0.93,
+   "tune": {
+    "steps": [
+     {
+      "t": 0.4,
+      "q": 1
+     },
+     {
+      "t": 0.62,
+      "q": 0.975
+     },
+     {
+      "t": 0.93,
+      "q": 0.8
+     }
+    ],
+    "seconds": 3
+   },
+   "checks": {
+    "breather": true,
+    "forced": 0.1,
+    "opening": null,
+    "hold": null,
+    "greedyLoses": null,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 1.46,
+     "tight": 0.81
+    },
+    "traps": {
+     "links": 0,
+     "traps": 0,
+     "top": 0
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+   "seed": 1,
+   "attempt": 2
+  }
+ ],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|hidden||tune|breather|2026-12-28",
+   "tune": {
+    "slot": "breather",
+    "t": 0.53,
+    "attempts": 4,
+    "quick": 16,
+    "evaluated": 4,
+    "seconds": 4
+   },
+   "tried": 4,
+   "found": 1,
+   "reasons": {
+    "вне зоны позиции (проходит фильтры)": 3
+   }
+  }
+ ],
+ "tune": {
+  "Normal|hidden|breather": {
+   "t": 0.53,
+   "cols": 3,
+   "offset": -0.16,
+   "quick": 0.8,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1287-Nhidden-g1228-br-3"
+ ]
+}

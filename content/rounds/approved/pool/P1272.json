@@ -1,7 +1,7 @@
 {
  "code": "P1272",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0494",
  "version": 2,
  "title": "Бейсбольная перчатка",
  "theme": "Сто картинок на разные темы",

@@ -1,0 +1,35 @@
+{
+ "picture": "P1311",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+well+hidden||tune|2026-12-28",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.52,
+    "attempts": 3,
+    "quick": 9,
+    "evaluated": 3,
+    "seconds": 47
+   },
+   "tried": 3,
+   "found": 1,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает (§5)": 2
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+well+hidden|Hard": {
+   "t": 0.52,
+   "cols": 3,
+   "offset": -2.51,
+   "quick": 0.375,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1311-Hlinks+well+hidden-g1228-a-2"
+ ]
+}

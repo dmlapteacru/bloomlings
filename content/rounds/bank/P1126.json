@@ -21,11 +21,31 @@
     "evaluate: спокойная игра: Super Hard выигрывается в 45 % (не больше 25 %, §5)": 1,
     "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
    }
+  },
+  {
+   "combo": "Normal|bud||tune|after-hard|2026-12-28",
+   "tune": {
+    "slot": "after-hard",
+    "t": null,
+    "attempts": 1,
+    "quick": 2,
+    "evaluated": 1,
+    "seconds": 20
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
   "Hard|links+repair+hidden|Hard": {
    "offset": -4.65
+  },
+  "Normal|bud|after-hard": {
+   "offset": -2.02
   }
- }
+ },
+ "placed": [
+  "P1126-Nbud-g1228-0"
+ ]
 }

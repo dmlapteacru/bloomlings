@@ -1,7 +1,7 @@
 {
  "code": "P1270",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0475",
  "version": 2,
  "title": "Бензоколонка",
  "theme": "Сто картинок на разные темы",

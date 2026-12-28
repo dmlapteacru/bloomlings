@@ -1,7 +1,7 @@
 {
  "code": "P1271",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0461",
  "version": 2,
  "title": "Волшебник с посохом",
  "theme": "Сто картинок на разные темы",

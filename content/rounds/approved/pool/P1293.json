@@ -1,7 +1,7 @@
 {
  "code": "P1293",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0477",
  "version": 2,
  "title": "Аксолотль",
  "theme": "Сто картинок на разные темы",

@@ -1,0 +1,35 @@
+{
+ "picture": "P1271",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|seed||tune|after-hard|2026-12-28",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.02,
+    "attempts": 2,
+    "quick": 5,
+    "evaluated": 2,
+    "seconds": 8
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|seed|after-hard": {
+   "t": 0.02,
+   "cols": 3,
+   "offset": 0.27,
+   "quick": 0.85,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1271-Nseed-g1228-a-1"
+ ]
+}

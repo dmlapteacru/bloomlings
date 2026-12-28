@@ -1,7 +1,7 @@
 {
  "code": "P1243",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0487",
  "version": 2,
  "title": "Каменный голем",
  "theme": "Сто картинок на разные темы",

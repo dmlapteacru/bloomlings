@@ -1,7 +1,7 @@
 {
  "code": "P1420",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0471",
  "version": 1,
  "title": "Снеговик загорает",
  "theme": "Ещё сто: герои с характером и маленькие истории",

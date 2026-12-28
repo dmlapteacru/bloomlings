@@ -1,0 +1,33 @@
+{
+ "picture": "P1383",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+hidden+latch+shutters||tune|2026-12-28",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.55,
+    "attempts": 1,
+    "quick": 3,
+    "evaluated": 1,
+    "seconds": 29
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Super Hard|links+hidden+latch+shutters|Super Hard": {
+   "t": 0.55,
+   "cols": 4,
+   "offset": -0.67,
+   "quick": 0.15,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1383-Slinks+hidden+latch+shutters-g1228-a-0"
+ ]
+}

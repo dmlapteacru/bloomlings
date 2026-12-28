@@ -1,7 +1,7 @@
 {
  "code": "P1257",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0454",
  "version": 2,
  "title": "Луноход",
  "theme": "Сто картинок на разные темы",

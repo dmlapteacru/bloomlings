@@ -1,7 +1,7 @@
 {
  "code": "P1233",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0452",
  "version": 2,
  "title": "Корабельный штурвал",
  "theme": "Сто картинок на разные темы",

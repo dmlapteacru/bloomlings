@@ -1,7 +1,7 @@
 {
  "code": "P1314",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0474",
  "version": 2,
  "title": "Жёлтое такси",
  "theme": "Сто картинок на разные темы",

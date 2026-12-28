@@ -2,8 +2,33 @@
  "picture": "P1142",
  "candidates": [],
  "rejected": [],
- "searched": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+repair+cells||tune|2026-12-28",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.36,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 12
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
  "tune": {
-  "Super Hard|links+shutters+latch|Super Hard": {}
- }
+  "Super Hard|links+shutters+latch|Super Hard": {},
+  "Super Hard|links+repair+cells|Super Hard": {
+   "t": 0.36,
+   "cols": 4,
+   "offset": 0.71,
+   "quick": 0.175,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1142-Slinks+repair+cells-g1228-a-0"
+ ]
 }
