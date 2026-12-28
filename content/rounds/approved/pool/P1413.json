@@ -1,0 +1,115 @@
+{
+ "code": "P1413",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Весёлый зомби",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Волшебные существа",
+ "subject": "зомби",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 810,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 277,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 169,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "G": {
+   "cells": 151,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 91,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 52,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "M": {
+   "cells": 23,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "W": {
+   "cells": 20,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 17,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 10,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  "................E...E..............",
+  "...........EE..EJE.EJE.............",
+  "..........EJJEEJJEEJJEEEE..........",
+  "..........EJJJJJJJJJJJJJJE.........",
+  "..........EJJJJJJJJJJJJJJE.........",
+  ".........EJJJJJJJJJJJJJJJE.........",
+  "........EJJJJJJJJJJJJJJJJJE........",
+  "........EJJJJJJJJJJJJJJJJJE........",
+  "........EGGGGGGGGGGGGRRRRRE........",
+  "........EGGGGGGGGGGGGRGRGRE........",
+  ".......EGGGGEEEGGGGGGGGGGGGE.......",
+  "......EEGGGEWWWEGGGGGEEEGGGEE......",
+  ".....EGEGGEWWJWWEGGGEEYEEGGEGE.....",
+  ".....EGGGGEWJJJWEGGGEYJYEGGGGE.....",
+  ".....EGGEGEWWJWWEGGGEEYEEGEGGE.....",
+  ".....EEEEGGEWWWEGGGGGEEEGMEEEE.....",
+  "......EEEGGGEEEGGGGGGGGMMMEEE......",
+  ".........EGGGGGGGGGGGGMMME.........",
+  "..........EGGEEEEEEEEEMME..........",
+  "...........EMEWWEEEWWEME...........",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "..EGGGGEBBBBEBBBBBBBBBEBBBBEGGGGE..",
+  ".EGGGGGEBBBBBBBBBBBBBBEBBBBEGGGGGE.",
+  ".EGGGGGMEBBBBBBBBBBBBBBBBBEGGGGGGE.",
+  ".EGGGGMEBBBBBBBBBBBBBBBBBBBEGGGMME.",
+  "..EMMMMEBBBBBBBBBBBBBBBBBBBEMMMME..",
+  "...EEEEEEEEBBBBYYYYYBBBBEEEEEEEE...",
+  ".........EBBBBBYRYRYBBBBBE.........",
+  ".........EBBBBBYYYYYBBBBBE.........",
+  ".........EBBBBBBBBBBBBBBBE.........",
+  "..........EBBBBBBBBBBBBBE..........",
+  "...........EBBBBBBBBBBBE...........",
+  "..........EEEEBBBBBBBEEEE..........",
+  ".........EAAAAABBBBBAAAAAE.........",
+  ".........EAAAAAAEEEAAAAAAE.........",
+  ".........EAAAAAAAEAAAAAAAE.........",
+  ".........EAAAAAAAEAAAAAAAE.........",
+  ".........EAEEEEEEEEEEEEEAE.........",
+  "..........EEEEEEEEEEEEEEE..........",
+  "..........EEEEEEEEEEEEEEE..........",
+  "...........EEEEEE.EEEEEE...........",
+  "............EEEE...EEEE............",
+  "..................................."
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "code": "P1342",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Плащеносная ящерица",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Саванна и джунгли",
+ "subject": "плащеносная ящерица",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 42,
+ "N": 923,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 259,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 166,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "G": {
+   "cells": 163,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "R": {
+   "cells": 158,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 59,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "L": {
+   "cells": 48,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "J": {
+   "cells": 44,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "M": {
+   "cells": 16,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "W": {
+   "cells": 10,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".....................................",
+  ".................EEE.................",
+  "............EEE.ERRRE.EEE............",
+  "...........EYYYERRRRREYYYE...........",
+  "...........EYYYYRRRRRYYYYE...........",
+  ".......EEEEYYYYYRRRRRYYYYOEEEE.......",
+  "......ERRRRYYYYYYRRRYYYYOORRRRE......",
+  "......ERRRRRYYYYYRRRYYYYORRRRRE......",
+  "......ERRRRRYYYOORRRYYYOORRRRRE......",
+  "....EEERRRRRROOOORRRYYOORRRRRREEE....",
+  "...EYYYYYRRRREEEOORYEEEERRRRYYYYYE...",
+  "...EYYYYYYRREJJJEEEEEJJJERRYYYYYYE...",
+  "...EOYYYYYYEJWWJJEGEJWWJJEYYYYYYOE...",
+  "....EOYYYYYEJWWJJGGGJWWJJEYYYYOOE....",
+  "...ERROYYYOEJJJJJGGGJJJJJEOYYOORRE...",
+  "..ERRRRROOOEJJJJJGGGJJJJJEOOORRRRRE..",
+  ".ERRRRRRRRREGJJJGGGGGJJJMERRRRRRRRRE.",
+  "..ERRRRRRRREGGGGGGGGGGGGMERRRRRRRRE..",
+  "...ERRRRRYYEGGGGGEGEGGMMMEYYRRRRRE...",
+  "...EYYYYYYYEGGEEEEEEEEEMMEYYYYYYYE...",
+  "..EYYYYYYYYYEEEWRRRRRWEEEOYYYYYYYYE..",
+  "..EYYYYYYYYOOEERRRRRRREEOOYYYYYYYYE..",
+  "..EYYYYYYOOOOOEERRRRREEOOOOOYYYYYYE..",
+  "...EOOOOOOOOEEEEEEEEEEEEEOOOOYYYYE...",
+  "....EEEEEEEE...EGEEEGE...EEEEEEEE....",
+  "..............EGGGGGGGE..............",
+  ".............EGGGGLGGGME.............",
+  "...........EEEGGGLLLGGMEEE...........",
+  "..........EGGGGGLGGGLGMMMME..........",
+  ".........EGGGGGELLLLLEGMMGGE.........",
+  "........EGGGGGGELGGGLLEMGGGGE........",
+  "........EGGGEEELLLLLLLEEEGGGE........",
+  "........EGGGEGELLGGGLLEEEGGGE........",
+  "........EGGGEGELLLLLLLEEEGGGE........",
+  ".......EGGGGEEGELGGGLLEEEGGGGE.......",
+  ".......EGGGEEEGELLLLLEEEEGGGEE.......",
+  "........EEEEEEEELLLLLEEEEEEEE........",
+  "...........EGGGGELLLEGGGGE...........",
+  "..........EGGGGGGEEEGGGGGGE..........",
+  "..........EGGGGGGEEEGGGGGGE..........",
+  "...........EEEEEE...EEEEEE...........",
+  "....................................."
+ ]
+}

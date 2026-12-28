@@ -69,8 +69,10 @@
   "B": 169,
   "A": 52
  },
- "status": "draft",
+ "status": "approved",
  "batch": "batch-1399",
  "createdAt": "2026-12-28",
- "history": []
+ "history": [],
+ "note": null,
+ "decidedAt": "2026-12-28"
 }

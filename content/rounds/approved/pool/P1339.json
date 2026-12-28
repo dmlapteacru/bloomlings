@@ -1,0 +1,115 @@
+{
+ "code": "P1339",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Принцесса на горошине",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Фольклор и легенды",
+ "subject": "принцесса на горошине",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 959,
+ "colours": 9,
+ "volumes": {
+  "A": {
+   "cells": 213,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "B": {
+   "cells": 202,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "P": {
+   "cells": 172,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "Y": {
+   "cells": 138,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "E": {
+   "cells": 129,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 44,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Z": {
+   "cells": 35,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "G": {
+   "cells": 14,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 12,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  "...................A...............",
+  "................A.AYA.A............",
+  "...............AYAYYAAYA...........",
+  "...............AYYYYYYYA...........",
+  "...............AYYYYYYYA...........",
+  "..............AYYYYYYYAYA..........",
+  ".............AYYYZZZZAYYYA.........",
+  ".............AYAAYYYYYAYYA.........",
+  "............AYAZZZZZZZZAYA.........",
+  "............AYAZZJJZJJZZAYA........",
+  "............AYAZZJJZJJZZAA.........",
+  ".............AAZZJJZJJZZAA.........",
+  ".............AAZPZEZEZPAE..........",
+  ".........EEEEEEEZZZEZBBBBE.........",
+  ".......EEWWWWEBBBBBBBBBBBBE........",
+  "......EWWWWWWWBBBBBBBBBBBBE........",
+  ".....EWWWWWWWWBBBBBBBBBBBBEE.......",
+  "......EEEEEEEEEEEEBBBBEEEEPPE......",
+  ".....EPPPPPPPPPPPPPPPPPPPPPPE......",
+  ".....EPPPPPPPPPPPPPPPPPPPPPPE......",
+  ".....EPPPPPPPPPPPPPPPPPPPPPPE......",
+  "......EPPWWPPPWWPPPWWPPPWWPPEE.....",
+  "......EEPPPPPPPPPPPPPPPPPPPEBE.....",
+  "......EBBBBBBBBBBBBBBBBBBBBBBE.....",
+  "......EBBBBBBBBBBBBBBBBBBBBBBE.....",
+  "...AAEEBBBBBBBBBBBBBBBBBBBBBBEAA...",
+  "..AYYAYYBBBBBBBBBBBBBBBBBBBEEAYYA..",
+  ".AYYYAYYYYYYYYYYYYYYYYYYYYYYYAYYYA.",
+  ".AAAAAYYYYYYYYYYYYYYYYYYYYYYYAAAAA.",
+  ".EAAAAYYWWYYYWWYYYWWYYYWWYYYAAAAAE.",
+  ".EAAAAAYYYYYYYYYYYYYYYYYYYYPAAAAAE.",
+  ".EAAAAPPPPPPPPPPPPPPPPPPPPPPPAAAAE.",
+  ".EAAAAPPPPPPPPPPPPPPPPPPPPPPPAAAAE.",
+  ".EAAAAPPPPPPPPPPPPPPPPPPPPPPPAAAAE.",
+  ".EAAAABBBBBBBBBBBBBBBBBBBBBBBAAAAE.",
+  ".EAAAABBBBBBBBBBBBBBBBBBBBBBBAAAAE.",
+  ".EAAAABWWBBBWWBEEEEEBBWWBBBWWAAAAE.",
+  ".EAAAABBBBBBBBEGGGGGEBBBBBBBBAAAAE.",
+  ".EAAAAAAAAAAAAEGWGGGEAAAAAAAAAAAAE.",
+  ".EAAAAAAAAAAAAEGGGGGEAAAAAAAAAAAAE.",
+  "..EAAAAAAAAAAAAEEEEEAAAAAAAAAAAAE..",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "..................................."
+ ]
+}

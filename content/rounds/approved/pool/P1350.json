@@ -1,0 +1,105 @@
+{
+ "code": "P1350",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Снежная королева",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Фольклор и легенды",
+ "subject": "снежная королева",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 27,
+ "h": 44,
+ "N": 758,
+ "colours": 7,
+ "volumes": {
+  "B": {
+   "cells": 211,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 125,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 125,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 118,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "N": {
+   "cells": 116,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "Z": {
+   "cells": 51,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 12,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................",
+  ".............N.............",
+  "............NSN............",
+  "............NSN............",
+  "..........N.NSN.N..........",
+  ".........NSNNSNNSN.........",
+  "......NNNSSNSSSNSSNNN......",
+  ".....NSSNSSNSSSNSSNSSN.....",
+  ".....NSSNSSSSWSSSSNSSN.....",
+  ".....NSSSSWSSWSSWSSSSN.....",
+  ".....NSSSSWWWWWSWSSSSN.....",
+  ".....NSSSWNNNNNNNWSSSN.....",
+  ".....NSSWWWWWWWWWWWSSN.....",
+  ".....EEEWWWWWWWWWWWEEE.....",
+  ".....EWEZEEZZZZZEEZEWE.....",
+  ".....EWEZJJEEZEEJJZEWE.....",
+  ".....EWEZJWBZZZBWJZEWE.....",
+  ".....EWEZJBBZZZBBJZEWE.....",
+  ".....EWEZZJJZZZJJZZEWE.....",
+  ".....EWEZZZZZZZZZZZEEE.....",
+  "......EWEZZZZZZZZZEEE......",
+  ".......EEEZZEEEZZEEE.......",
+  "....BBBBWWWEEEEEWWWBBBB....",
+  "...BWWWWWWWWWWWWWWWWWWWB...",
+  "..BWWWWWWWWWWWWWWWWWWWWWB..",
+  "..BWWWWBWWWBBBBBWWWBWWWWB..",
+  "..BWWBBBBWBSSSSSBWBBBBWWB..",
+  "..BBBBBBBBESSSSSSEBBBBBBB..",
+  "..EBBBBBNESSSSSSSEBBBBBNE..",
+  "..EBBBBNNESSSSSSSEBBBBBNE..",
+  "..EBBBNNBESSSSSSSENBBBBNE..",
+  "..EBBBNNBESSSWSSSENNNBBNE..",
+  "..EBNNNBBESWSWSWSENNNNNNE..",
+  "..ENNNBBBBESWWWSEBNNNNNNE..",
+  "...EEEBBBBBWSWSWBBBNNEEE...",
+  "...EBBBBBBBSSWSSBBBNNNNE...",
+  "...EBBBBBBBBBSBBBBBNNNNE...",
+  "..EBBBBBBBBBBBBBBBBNNNNNE..",
+  "..EBBBBBBBBBBBBBBBBBNNNNE..",
+  ".EBBBBBBBBBBBBBBBBBBNNNNNE.",
+  ".EBBBBBBBBBBBBBBBBBBNNNNNE.",
+  "..EBBBBBBBBBBBBBBBNNNNNNE..",
+  "...EEEEEEEEEEEEEEEEEEEEE...",
+  "..........................."
+ ]
+}

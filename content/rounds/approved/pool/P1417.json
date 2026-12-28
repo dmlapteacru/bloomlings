@@ -1,0 +1,114 @@
+{
+ "code": "P1417",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Нептун с трезубцем",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Герои приключений",
+ "subject": "нептун",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 44,
+ "N": 1067,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 309,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 180,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "T": {
+   "cells": 178,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "Y": {
+   "cells": 162,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "S": {
+   "cells": 109,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "B": {
+   "cells": 79,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 22,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 16,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 12,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "........................................",
+  "..................E.....................",
+  "...........E.....EYE.....E......E.......",
+  "..........EYE...EYYYE...EYE....EYE......",
+  "..........EYYEEEYYYYYEEEYYEEE..EYE..E...",
+  "...........EYYYYYYYYYYYYYEEYYEEYYE.EYE..",
+  "...........EYYYYYYYYYYYYYEEYYEEYYE.EYE..",
+  "...........EYYYYYYRYYYYYYEEYYEEYYEEYYE..",
+  "...........EYRYYYRRRYYYRYEEYYEEYYEEYYE..",
+  "...........EYRYYYEREYYYRYEEYYEEYYYEYYE..",
+  "............EEEZZZZZZZEEE.EYYEEYYEEYYYE.",
+  "...........ETETTTTZTTTTETEEYYYYYYYYYYE..",
+  "..........ETEZZZZTZTZZZZETEYYYYYYYYYYE..",
+  "..........ETEZJJJZZZJJJZETEEEEEYYEEEE...",
+  ".........ETTEZJWJZZZJWJZETTE..EYYE......",
+  ".........ETTEZJJJZZZJJJZETTE..EYYE......",
+  ".........ETTEZZZZZZZZZZZETTE..EYYE......",
+  "..........ETEETTTTTTTTTEETE...EYYE......",
+  "..........ETETTTTTTTTTTTETE...EYYE......",
+  "..........EETTTTTTTTTTTTTEE...EYYE......",
+  "...........ETTTTTRRRTTTTTE....EYYE......",
+  "...........ETTTTTTTTTTTTTE....EYYE......",
+  "...........ETTTTTTTTTTTTTE....EYYE......",
+  ".........EEEETTETTTTTTTTEEEE..EYYE......",
+  "........EZZZZETTETTTTTTTEZZZE.EYYE......",
+  ".......EZZZZZETTETTTTETEZZZZZEEYYE......",
+  "......EZZZZZZETTTTTTETTEZZZZZZEYYE......",
+  "....EEZZZZZZZETTTTTTETTEZZZZZZEEEE......",
+  "...EZZEZZZZZZETTTTTTTTTEZZZZZEZZZZE.....",
+  "..EZZZZZZZZZZZETTTTTTTEZZZZZZEZZZZE.....",
+  "..EZZZZZEZEZZZETTTTTTTEZZZEZEZZZZZZE....",
+  "..EZZZZZEEZZZZZETTTTTEZZZZZEZEZZZZE.....",
+  "...EZZZZE.EZZZZZETTTTEZZZZE.EEZZZZE.....",
+  "....EZEEEEEEEEEEETTTEEEEEEEEE.EEEE......",
+  ".....EEESSSSSSSSSEEESSSSSSSSSEEYYE......",
+  "...EESSSSSSSSSSSSSSSSSSSSSSSSSEYYE......",
+  "..ESSSSSSSSSSSSSSSSSSSSSSSSSSSSYYEE.....",
+  ".ESSSWWWSSWWWSSSSSSSSWWWSSWWWSSSYEBE....",
+  ".ESSSSSWWWSSWSSSSSSSSSSWWWSSWSBBBBBE....",
+  "..EBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBE.....",
+  "...EEEBBBBBBBBBBBBBBBBBBBBBBBBBEEE......",
+  "......EEEEBBBBBBBBBBBBBBBBBEEEE.........",
+  "..........EEEEEEEEEEEEEEEEE.............",
+  "........................................"
+ ]
+}

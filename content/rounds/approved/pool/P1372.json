@@ -1,0 +1,110 @@
+{
+ "code": "P1372",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Сэндвич-башня с оливкой",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Блюда и напитки",
+ "subject": "сэндвич",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 44,
+ "N": 965,
+ "colours": 8,
+ "volumes": {
+  "Z": {
+   "cells": 269,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "E": {
+   "cells": 212,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 178,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 110,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 58,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "P": {
+   "cells": 56,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 54,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  "..............EEE..............",
+  ".............ERRRE.............",
+  ".............ERRRE.............",
+  ".............ERRRE.............",
+  ".............EEEEE.............",
+  "............EGGGGGE............",
+  "...........EGGGGGGGE...........",
+  "...........EGGGGGGGE...........",
+  "..........EGGGGGGGGGE..........",
+  "....EEEEEEEEGGGGGGGEEEEEEEE....",
+  "...EZZZZZZZZEGGGGGEZZZZZZZZE...",
+  "..EZZZZZZZZZZEEEEEZZZZZZZZZAE..",
+  "..EZZZZZZZZZZZZZZZZZZZZZZZZAE..",
+  "..EZZZZZZZZZZZZZZZZZZZZZZZZAE..",
+  ".EEZZZZZZZZZZZZZZZZZZZZZZZZAE..",
+  ".EEZZZZZZZZZZZZZZZZZZZZZZZAAE..",
+  ".EYEAAAAAAAAAAAAAAAAAAAAAAEEE..",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYE..",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYEE.",
+  ".EEPPPPPPPPPPPPPPPPPPPPPPPPEGE.",
+  ".EEPPPPPPPPPPPPPPPPPPPPPPPPEGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "..EZZZZZZZJJZZZZZZZJJZZZZZZAE..",
+  "..EZZZZZZJYJJZZZZZJYJJZZZZZAE..",
+  "..EZZZZZZJYJJZZZZZJYJJZZZZZAE..",
+  "..EZZZZZZJJJJEZZZEJJJJZZZZZAE..",
+  "..EZZZPPZZJJZEEEEEZJJZZPPZZAEE.",
+  "..EZZZPPZZZZZZEEEZZZZZZPPZAAEE.",
+  "..EEAAAAAAAAAAAAAAAAAAAAAAAEYE.",
+  "..EYYYYYYYYYYYYYYYYYYYYYYYYYYE.",
+  "..EYYYYYYYYYYYYYYYYYYYYYYYYYYE.",
+  ".EGERRRRRRRRRRRRRRRRRRRRRREEEE.",
+  ".EGERRRRRRRRRRRRRRRRRRRRRRREGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  "..EGGGGGGGGGGGGGGGGGGGGGGGGGE..",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "..EZZZZZZZZZZZZZZZZZZZZZZZZEE..",
+  "...EZZZZZZZZZZZZZZZZZZZZZZEE...",
+  "....EEEEEEEEEEEEEEEEEEEEEEE....",
+  "..............................."
+ ]
+}

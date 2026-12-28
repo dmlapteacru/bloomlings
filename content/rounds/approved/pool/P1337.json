@@ -1,0 +1,102 @@
+{
+ "code": "P1337",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Горилла-йог в позе лотоса",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Саванна и джунгли",
+ "subject": "горилла",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 1080,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 315,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "D": {
+   "cells": 257,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "X": {
+   "cells": 216,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 109,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Z": {
+   "cells": 80,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "H": {
+   "cells": 68,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "V": {
+   "cells": 35,
+   "name": "Слива",
+   "hex": "#6C489B"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "..................EEEEE..................",
+  ".................EDDDDDE.................",
+  "................EDDDDDDDE................",
+  "................EDDDDDDDE................",
+  "...............EDDDDDDDDDE...............",
+  "..............EDDDDDDDDDDDE..............",
+  ".............EDDDDEEEEEDDDDE.............",
+  "............EEDDEEZZZZZEEDJEE............",
+  "...........EXEDEZZZZZZZZZEJJEE...........",
+  "..........EXEDEJZZZJZJZZZJEJEXE..........",
+  "..........EXEDEZJJJZZZJJJZEJEXE..........",
+  "..........EXEDDEZZZZZZZZZEJJEXE..........",
+  "...........EEDDEZZZZZZZZZEJJEE...........",
+  ".............EEZZZEEZEEZZZEE.............",
+  "..........EEEEEZZZZZZZZZZZEEEEE..........",
+  ".........EDDDJEZZEZZZZZEZZEJJJDE.........",
+  "........EDDDDDJEZZEEEEEZZEJJJDDDE........",
+  ".......EDDDDDJJEEEZZZZZEEEJJJDDDDE.......",
+  "......EDDDDDJJEXXXXXXXXXXXEJJDDDDDE......",
+  ".....EDDDDDDJJEXXXXXXXXXXXEJJDDDDDDE.....",
+  "....EDDDDDDJJEXXXXXXXXXXXXXEJDDDDDDDE....",
+  "....EDDDDDJJJEXXXXXXXXXXXXXEJJDDDDDDE....",
+  "...EDDDDDJJJDDEXXXXXXXXXXXEDJJJDDDDDJE...",
+  "...EDDDDJJJEDDEXXXXXXXXXXXEDJEJDDDDDJE...",
+  "...EDDDDJJEDDDDDXXXXXXXXXDDJJJEDDDDDJE...",
+  "...EDDDDJEEDDDDDXXXXXXXXXDDJJJEEDDDDJE...",
+  "...EDDDDJEEDDDEXXXXXXXXXXXEJJJEEDDDDJE...",
+  "...EEEEEEEEEEDEXXXXXXXXXXXEJEEEEEEEEEE...",
+  "...EXXXXXXEDDEEXXXXXEXXXXXEEDDEXXXXXXE...",
+  "..EEXEXEXEDDDDEXXXXXXXXXXXEDDDDEXEXEXEE..",
+  "..EDEXXXXEDDDDDEXXXXXXXXXEDDDDDEXXXXEJE..",
+  "..EDDEEEEDDDDDDDDEEXXXEEDDDDDDDDEEEEJJE..",
+  "..EDDDDJJJDDDEEEEEEEEEEEEEEEDDDDDDDDJJE..",
+  "..EDDDJJJJJJEXXXXXXXEXXXXXXXEDDDDDDJJJE..",
+  "..EEJJJJJJJEXXXXXXXXEXXXXXXXXEJJJJJJJEE..",
+  ".EEEEEEEEEEEEEXXXXXEEEXXXXXEEEEEEEEEEEEE.",
+  ".EHHHHHHHHHHHHEEEHHHHHHHEEEHHHHHHHHHHHHE.",
+  ".EHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHE.",
+  "..EVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVE..",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "........................................."
+ ]
+}

@@ -69,8 +69,10 @@
   "A": 97,
   "O": 163
  },
- "status": "draft",
+ "status": "approved",
  "batch": "batch-1349",
  "createdAt": "2026-12-28",
- "history": []
+ "history": [],
+ "note": null,
+ "decidedAt": "2026-12-28"
 }

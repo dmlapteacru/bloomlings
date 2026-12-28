@@ -1,0 +1,107 @@
+{
+ "code": "P1367",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Жар-птица",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Фольклор и легенды",
+ "subject": "жар-птица",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 41,
+ "N": 954,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 294,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 230,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 202,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 117,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "B": {
+   "cells": 35,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "A": {
+   "cells": 27,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "F": {
+   "cells": 27,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "J": {
+   "cells": 22,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  ".....................E.....................",
+  "....................EOE....................",
+  ".............E.....EOEOE.....E.............",
+  "............EREE..EOEYEEE..EERE............",
+  "...........EREEEE.EEYBYYE.EEEERE...........",
+  "..........EREYYYEEEYBBBYEEEYYYERE..........",
+  "..........EEYYBYEEEYYBYYEEEYBYYEE..........",
+  "..........EEYBBBYEOEYYYEOEYBBBYEE..........",
+  "......EEEE.EYYBYYRROEEEORRYYBYYE.EEEE......",
+  ".....EOEEEEEEYYYRRROOEOORRRYYYEEEEEEOE.....",
+  "....EOEYYYEOREERRREOEREOERRREEROEYYYEOE....",
+  "....EOEYBYYEORRRREREERRERERRRROEYYBYEOE....",
+  "....EOEBBBYEOORRRERRRRRRRERRROOEYBBBYEE....",
+  ".....EEYBYYEOORRREREEEEERERRROOEYYBYEE.....",
+  "......EEYYEOOOORREEYYYYYEERROOOOEYYEE......",
+  ".....EEEEEOOOOOOEYYYYYYYYYEOOOOOOEEEEE.....",
+  "...EEEEERROOOOOOEJJJYYYJJJEOOOOOORREEEEE...",
+  "..EREYYYRRRRRROOEJYJYYYJYJYEORRRRRRYYYERE..",
+  ".EREYYBYYRRRRRREYJJJYEYJJJOERRRRRRYYBYYERE.",
+  ".EREYBBBYRRRRRRREJJJEAEJJJOERRRRRRYBBBYERE.",
+  "..EEYYBYYRRRRRRREYYEAAAEOOERRRRRRRYYBYYEE..",
+  "...EEEYERRRRRRREEYYEAAAEOOEERRRRRRREYEEE...",
+  "....EEERRRRRREERREEEEEEOOERREERRRRRREEE....",
+  ".......EEEEEERRRRYYYYYYOORRRRREEEEEE.......",
+  "............ERRRRYYYYYYYOORRRRE............",
+  "...........ERRRRRYYYYYYYYORRRRRE...........",
+  "...........ERRRRRYYOYOYOYYRRRRRE...........",
+  "..........ERRRRRRYYYOYOYYYORRRRFE..........",
+  "..........ERRRRRYYYOYOYOYYORRRRFE..........",
+  "..........ERRRRFYYYYOYOYYYORRRRFE..........",
+  "..........ERRRFFYYYYYYYYYOORRRRFE..........",
+  "..........ERRFFFYYYYYYYYOOORRRFFE..........",
+  "..........ERFFFFOYYYYYYOOOOFFFFFE..........",
+  "...........EFFFEEOYYYYOOOOEEFFFE...........",
+  "............EEE..EOOOOOOOE..EEE............",
+  "................EEAEEOEEAEE................",
+  "...............EAAAAAEAAAAAE...............",
+  "................EAAAAEAAAAE................",
+  ".................EEEE.EEEE.................",
+  "..........................................."
+ ]
+}

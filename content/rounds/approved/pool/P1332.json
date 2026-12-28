@@ -1,0 +1,110 @@
+{
+ "code": "P1332",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Гусь-пилот в лётных очках",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Птицы",
+ "subject": "гусь",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 799,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 257,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 251,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 90,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 65,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "X": {
+   "cells": 50,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "A": {
+   "cells": 46,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "S": {
+   "cells": 24,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "J": {
+   "cells": 16,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  ".............EEEEEEE.............",
+  "...........EEAAAAAAAEE...........",
+  "..........EAAAAAAAAAEEE..........",
+  ".........EAAAAAAAAAAEEEE.........",
+  ".........EAAAAAAAAAEEEEE.........",
+  ".........EWWEEEWWWEEEWEE.........",
+  ".........EWESSSEWESSSEWE.........",
+  "........EEESWJJSESWJJSEEE........",
+  "........EEESJJJSESJJJSEEE........",
+  "........EWESJJJSESJJJSEXE........",
+  "........EWWESSSEWESSSEXXE........",
+  ".........EWWEEEWWWEEEXXE.........",
+  ".........EWWEEEEEEEEEXXE.........",
+  "..........EEOOOOOOOOOEE..........",
+  "..........EOOOOEOEOOOOE..........",
+  "..........EOOOOOOOOOOAE..........",
+  "..........EOEOOOOAAAEAE..........",
+  "...........EAEEEEEEEAE...........",
+  "...........EEEEEEEEEEE...........",
+  "...........EWWWWWWWWEE...........",
+  "..........EEEEWWWWWEEEE..........",
+  ".........ERRRREEEEERRRRE.........",
+  "........ERRRRRRRRRRRRRRRE........",
+  "......EEERRRRRRRRRRREEEEEEE......",
+  ".....EWWEERRRRRRRRRRRRRREWWE.....",
+  "....EWWWWWERRRRRRRERRRRREWWWE....",
+  "...EWWWWWWWWEEEEEEEERRRREWWWWE...",
+  "...EWWWWWWWWWWWWWWWERRRREWWWWE...",
+  "..EWWWWWWWWWWWWWWWWERRRRREWWWWE..",
+  "..EWWWWWWWWWWWWWWWWERRRRREWWWWE..",
+  "..EWWWWWWWWWWWWWWWWWERRRREWWWWE..",
+  "..EWWWWWWWWWWWWWWWWWERRRREWWWWE..",
+  ".EWWWWWXWWWWWWWWWWWWEWWWWREWWWXE.",
+  ".EWWWWXXWWWWWWWWWWWWERRREEWWWWXE.",
+  "..EWWWXXWWWWWWWWWWWWWEEEXXWWWXE..",
+  "..EWWXXXWWWWWWWWWWWWWWXXXEXXXXE..",
+  "..EWXXXEXWWWWWWWWWWWXXXXXEXXXXE..",
+  "...EEEE.EEEEXXXXXXXXXEEEE.EEEE...",
+  "........EEOOOEEEXEEEOOOEE........",
+  ".......EOOOOOOOOEOOOOOOOOE.......",
+  "........EOOAOAOOEOOAOAOOE........",
+  ".........EEEEEEE.EEEEEEE.........",
+  "................................."
+ ]
+}

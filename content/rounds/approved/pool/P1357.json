@@ -1,0 +1,86 @@
+{
+ "code": "P1357",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Гоночный болид",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Наземный транспорт",
+ "subject": "гоночный болид",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "4–9",
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 24,
+ "N": 585,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 168,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "J": {
+   "cells": 153,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 63,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 62,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 54,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 48,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "X": {
+   "cells": 37,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "..EEEEEEEE.........EEEEE....................",
+  ".EYYYYYYYYE.......EBBBBBE...................",
+  ".EYYYYYYYYE......EBBBBBBBE..................",
+  ".EYYYYYYYYE.....EBBWWBBBBBE.................",
+  ".EYYYYYYYYEEEEEEEBBBBBEEEEE.................",
+  ".EYYYYYYYEERRRRREBBBBEWWWWE.................",
+  "..EEEEEEEERRRRRRRBBBBEWWWWE.................",
+  "....EXXE.ERRRRRRRBBBBBEEEEE.................",
+  "....EXXEEERRRRRRRRBBBBBBBE....EE............",
+  "....EXEEJJEEERRRWWWBBBBEEEEEEEJJEE..........",
+  "....EEJJJJJJJERWWWWWRRRRRREJJJJJJJEE........",
+  "....EJJJJJJJJJEWWYYWRRRRRREJJJJJJJJJEE......",
+  "...EJJJJXXXJJJJWWYYWRRRRREJJJXXXJJJJEEEEE...",
+  "...EJJJXWWWXJJJEWWWRRRRWWWWJXWWWXJJJJEYYYE..",
+  "...EJJXWWRWWXJJEEEEEEEEEEJJXWWRWWXJJJEYYYYE.",
+  "...EJJXWRRRWXJJEJJJJJJJJEJJXWRRRWXJJJEYYYYE.",
+  "...EJJXWWRWWXJJEJJJJJJJJEJJXWWRWWXJJJEEEEE..",
+  "...EJJJXWWWXJJJEEEEEEEEEEEJJXWWWXJJJE.......",
+  "....EJJJXXXJJJE..........EJJJXXXJJJJE.......",
+  ".....EJJJJJJJE............EJJJJJJJJE........",
+  "......EJJJJJE..............EEJJJJEE.........",
+  ".......EEEEE.................EEEE...........",
+  "............................................"
+ ]
+}

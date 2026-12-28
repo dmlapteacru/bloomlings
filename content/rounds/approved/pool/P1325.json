@@ -1,0 +1,98 @@
+{
+ "code": "P1325",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Месяц в ночном колпаке",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Космос",
+ "subject": "месяц",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 42,
+ "N": 688,
+ "colours": 6,
+ "volumes": {
+  "Y": {
+   "cells": 219,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "E": {
+   "cells": 183,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 92,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 87,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 64,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "N": {
+   "cells": 43,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  ".........EEEE..................",
+  ".......EEBBBBEE................",
+  "......EBBBBBBBBEE..............",
+  ".....EBBBBBBBBBBBE.............",
+  "....EBBBBNNBBYBBBEE............",
+  "...EBBBBNNNNYYYBBBNEE..........",
+  "...EBBBNNNENNYNNBBNNNE.........",
+  "..EBBBNNEE.EENNBBBBNYNE........",
+  "..EBBNNNE...ENBBBBBYYYNE.......",
+  "..EBBNNE....ENBBBBBBYNNNE......",
+  "..EBBNNE.EEEEEBBYBBBBNNNNEEE...",
+  "..EEEEEEEYYYYYBYYYBBBYNNNEWWE..",
+  ".EWWWWWE.EYYYYBBYBBBYYYEEWWWE..",
+  ".EWWWWWWE.EEYYBBBBBBEYWWWWWWWE.",
+  ".EWWWWWWE...EYBBBEEEWWWWWWWWE..",
+  ".EWWWWWE....EEEEEWWWWWWWWWEE...",
+  "..EWWWWE...EEEWWWWWWWWWWEE.....",
+  "...EEEE....EWWWWWWWWWWEEOE.....",
+  "...........EWWWWWWWEEEOOOE.....",
+  "...........EWWWWWEEOOOOOOOE....",
+  "............EEEEEOOOOOOOOOE....",
+  "...............EOOOOOOOOOOE....",
+  "...............EYYOOOOOOOOOE...",
+  "...............EYYEYYOEOYOOE...",
+  "..............EEYYYEEEYYYYOE...",
+  ".............EYYYYYYYYYYYYOE...",
+  "............EYYYYYYYYYYYYYOE...",
+  "............EYYYYYYYYYYYYYE....",
+  ".............EEYYYYYYYEEYYE....",
+  "............EYYYYYYYYYEEYYE....",
+  "...........EYYYYYYYYYYYYYE.....",
+  ".........EEYYYYEYYEYYYYYOE.....",
+  "......EEEYYYYYYYEEYYYYYOE......",
+  "..EEEEYYYYYYYYYYYYYYYYOOE......",
+  ".EYYYYYYYYYYYYYYYYYYYOOE.......",
+  "..EYYYYYYYYYYYYYYYYYOOE........",
+  "...EYYYYYYYYYYYYYYYOOE.........",
+  "....EEYYYYYYYYYYYYOEE..........",
+  "......EEEOOOOOOOEEE............",
+  ".........EEEEEEE...............",
+  "..............................."
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "code": "P1390",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Лесоруб с топором",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Профессии и увлечения",
+ "subject": "лесоруб",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 44,
+ "N": 1073,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 309,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 218,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 116,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 114,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "X": {
+   "cells": 88,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Z": {
+   "cells": 81,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "B": {
+   "cells": 62,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "D": {
+   "cells": 44,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "W": {
+   "cells": 41,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "..............EEEEE......................",
+  "...........EEEDDDDDEEE...................",
+  "..........EDDDDDDDDDDDE..................",
+  ".........EDDDDDDDDDDDDDE.................",
+  "........EDDDDDDDDDDDDDDDE................",
+  ".......EEEEEEEEEEEEEEEEEEE........EEE....",
+  "......EXXXXXXXXXXXXXXXXXXXE...EEEEWWWE...",
+  "......EXXXXXXXXXXXXXXXXXXXE.EEAAAEWWWWE..",
+  ".......EXXXXXXXXXXXXXXXXXE.EXXXAXEWWWWE..",
+  "........EEEEXXXXXXXXXEEEE..EXXXAXEWWWWE..",
+  "........EZZZJJEEEEEJJZZZE..EXXXAXEWWWWWE.",
+  "........EZZZJWZZZZZJWZZZE..EXXXAXEWWWWWE.",
+  "........EZZZJJZZZZZJJZZZE..EXXXAXEWWWWE..",
+  "........EEAAAAAZZZAAAAEEE..EXXXAXEWWWWE..",
+  "........EAAAAAAZZZAAAAAEE...EEAAAEWWWWE..",
+  ".......EAAAAAAAAAAAAAAAAEE...EAAAEEWWE...",
+  ".......EAAAAAAEAAAEAAAAAEE...EAAAE.EE....",
+  ".......EAAAAAAAEEEAAAAAEEE...EAAAE.......",
+  ".......EAAAAAAAAAAAAAEEEEE...EAAAE.......",
+  "......EEEAAAAAAAAAAEEEEEEEE..EAAAE.......",
+  ".....EJJJEAAAAAAAAAEEEEEJJJE.EAAAE.......",
+  ".....EJRRREAAAAAAAAAEEERRRJE.EAAAE.......",
+  "....ERJRRRJEAAAAAAAAEEJRRRJREEAAAE.......",
+  "....ERJRRRJRAAAAAAEEERJRRRJREEAAAE.......",
+  "...EJJJJJJJJJJEEEEEJJJJJJJJJJEAAAE.......",
+  "..ERRRJRRRJRRRJRRRJRRRJRRRJRREAAAE.......",
+  "..ERRRJRRRJRRRJRRRJRRRJRRRJRREAAAE.......",
+  ".EJRRRJRRRJRRRJRRRJRRRJRRRJRREEEEE.......",
+  ".EJJJJJJJJJJJJJJJJJJJJJJEJJJEZZZZE.......",
+  ".EJRRRJRERJBBRJRRRJRBBJRERJEZZZZZZE......",
+  ".EZZZZZEERJBBRJRRRJRBBJREEZEZZZZZZE......",
+  ".EZZZZZEERJAARJRRRJRAAJREEZEZZZZZZE......",
+  ".EZZZZZEEBBBBJJJJJJJBBBBEEZZEZZZZE.......",
+  "..EEZEE.EBBBBBJRRRJBBBBBE.EEZEEEEE.......",
+  "....E...EBBBBBERRREBBBBBE...EEAAAE.......",
+  "........EBBBBBBEEEBBBBBBE....EAAAE.......",
+  "........EBBBBBBBEBBBBBBBE....EAAAE.......",
+  "........EEEEEEEE.EEEEEEEE....EAAAE.......",
+  "........EAAAAAAE.EAAAAAAE....EAAAE.......",
+  "........EAAAAAAE.EAAAAAAE.....EEE........",
+  ".........EAAAAAE.EAAAAAE.................",
+  "..........EEEEE...EEEEE..................",
+  "........................................."
+ ]
+}

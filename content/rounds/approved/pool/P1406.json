@@ -1,0 +1,115 @@
+{
+ "code": "P1406",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Вратарь ловит мяч",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Спорт и активные игры",
+ "subject": "вратарь",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 44,
+ "N": 789,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 189,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 177,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "W": {
+   "cells": 94,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 80,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 66,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "B": {
+   "cells": 64,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Z": {
+   "cells": 45,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "A": {
+   "cells": 38,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "M": {
+   "cells": 36,
+   "name": "Мох",
+   "hex": "#2B793D"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".............................",
+  "............EEEEE............",
+  "...........EWWWWWE...........",
+  "..........EWWWWWWWE..........",
+  ".........EJJWWWWWJJE.........",
+  "......EEEWWJWWWWWWJWEEE......",
+  ".....EOOOWWWWWWWWWWWOOOE.....",
+  "....EOOOOWWWWWJWWWWWOOOOE....",
+  "....EOOOOWWWWJJJWWWWOOOOE....",
+  "...EOOOOOOWWJJJJJWWOOOOOOE...",
+  "...EOOOOOOWWWJJJWWWOOOOOOE...",
+  "....EOOOOOWWWWWWWWWOOOOOE....",
+  "...EEOOOOOOWWWWWWWOOOOOOEE...",
+  "...EGGOOOOEEEWWWEEEOOOOGGE...",
+  "...EGGMEEEAAAAAAAAAEEEGGGE...",
+  "..EGGGMEEAAAAAAAAAAAEEGGGGE..",
+  "..EGGGMEAAAAAAAAAAAAAEGGGGE..",
+  "..EGGMMEEZZZAAAAAZZZEEGGGGE..",
+  ".EGGGME.EZZJJZZZJJZZE.EGGGME.",
+  ".EGGGGE.EZZJWZZZJWZZE.EGGGME.",
+  ".EGGGGE.EZZJJZZZJJZZE.EGGGME.",
+  ".EGGGGGEEOOZEEEEEZOOEEGGGGME.",
+  ".EGGGGGGGEZZEWWWEZZEMGGGGGME.",
+  "..EGGGGGGGEZZEEEZZEMGGGGGME..",
+  "...EGGGGGGGGEEEEEGMGGGGGME...",
+  "....EGGGGGGGGGGGGGGGGGGME....",
+  ".....EEGGGGGGGWGGGGGMMEE.....",
+  ".......EGGGGGGWGGGGGME.......",
+  ".......EGGGGGGWGGGGGME.......",
+  ".......EGGGGGGWGGGGMME.......",
+  ".......EGGGGGGWGGGMMME.......",
+  "........EGGGGGGGGMMME........",
+  ".......EBBBBGGMMMBBBBE.......",
+  ".......EBBBBBMMMBBBBBE.......",
+  "......EBBBBBBEMEBBBBBBE......",
+  "......EBBBBBBEEEBBBBBBE......",
+  ".....EEBBBBBBE.EBBBBBBEE.....",
+  "....EZZZBBBBE...EBBBBZZZE....",
+  "...EJEEEZEBE.....EBEZEEEJE...",
+  "..EJJJJJJEE.......EEJJJJJJE..",
+  ".EJJJJJJJE.........EJJJJJJJE.",
+  "..EJJJJJE...........EJJJJJE..",
+  "...EEEEE.............EEEEE...",
+  "............................."
+ ]
+}

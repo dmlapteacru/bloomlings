@@ -1,0 +1,110 @@
+{
+ "code": "P1423",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Трубочист на крыше",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Профессии и увлечения",
+ "subject": "трубочист",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 918,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 346,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "D": {
+   "cells": 147,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "R": {
+   "cells": 126,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 109,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Z": {
+   "cells": 77,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "O": {
+   "cells": 73,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 24,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "X": {
+   "cells": 16,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  ".......EEEEEEEEEEE...............",
+  "......EDDDDDDDDDDDE..............",
+  ".....EDDDDDDDDDDJJJE....EE.......",
+  "......EDDDDDDJJJJJE...EEJJEE.....",
+  "......EDDDDDJJJJJJE..EJEJJEJE....",
+  "......EDDDDDJJJJJJE.EEJJJJJJEE...",
+  "......EDDDDDJJJJJJEEJJJJJJJJJJE..",
+  ".....EEDDDDDJJJJJJEEJJJEXXEJJJE..",
+  "....EDEERRRRRRRRREEJJJEXXXXEJJE..",
+  "...EDDDDEEEEEEEEEJEEJJEXXXXEJJJE.",
+  "..EDDDDDDDDDDDDJJJJJJJEXXXXEJJE..",
+  "...EEDDDDDDDDDJJJJJJEJJEXXEJJJE..",
+  ".....EEEEEEEEEEEEEEEJJEEEEEEJJE..",
+  ".....EZZZJJZZZJJZZZEEE.EAAE.EE...",
+  ".....EZZZJZZZZJZZZZE...EAAE......",
+  ".....EZZZJJZZZJJZZZE...EAAE......",
+  "......EDDZEEEEEZDDE....EAAE......",
+  "......EZDZEZZZEZZZEEEEEEEEE......",
+  "......EEZZZEEEZZZEDDDDDEZZE......",
+  ".....EDDDDDZZZZZDDDDDDEZZZZE.....",
+  "....EDDDDDDDDDDDDDDDDDEZZZZE.....",
+  "...EDDDDDDDDDDDDDDDDDDEZZZZE.....",
+  "..EDEEDDEDDDODDDDJEEEEEEEEE......",
+  "..EEZZEDEDDDDDDDJJJEOOEEAAE......",
+  ".EEZZZZEEEEEOEEEEEOOOOEEAAE......",
+  ".EEZZZZEOOOOOOOOOOOOOOEEAAE......",
+  "..EEZZZOOOOOOOOOOOOOOOEEAAE......",
+  "..EOEEOOOOOOOOOOOOOOOOEEAAE......",
+  "..EOOOOOOOOOOOOOOOOOOOEEAAE......",
+  "...EEEEEEEEEEEEEEEEEEE.EAAE......",
+  "...ERRRRERRRRRRRERRRRE.EAAE......",
+  "...ERRRRERRRRRRRERRRRE..EE.......",
+  "...EEEEEEEEEEEEEEEEEEE...........",
+  "...EERRRRRRRERRRRRRREE...........",
+  "...EERRRRRRRERRRRRRREE...........",
+  "...EERRRRRRRERRRRRRREE...........",
+  "...EEEEEEEEEEEEEEEEEEE...........",
+  "...ERRRRERRRRRRRERRRRE...........",
+  "...ERRRRERRRRRRRERRRRE...........",
+  "...ERRRRERRRRRRRERRRRE...........",
+  "...EEEEEEEEEEEEEEEEEEE...........",
+  "....EEEEEEEEEEEEEEEEE............",
+  "................................."
+ ]
+}

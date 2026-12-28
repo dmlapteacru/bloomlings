@@ -1,0 +1,109 @@
+{
+ "code": "P1407",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Царевна Несмеяна",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Фольклор и легенды",
+ "subject": "царевна несмеяна",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 44,
+ "N": 1089,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 280,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 257,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "B": {
+   "cells": 229,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 129,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 96,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Z": {
+   "cells": 79,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "W": {
+   "cells": 11,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 8,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".....................................",
+  "...............EEEEEEE...............",
+  ".............EERRRRRRREE.............",
+  "...........EERRRRRRRRRRREE...........",
+  "..........ERRRRRRRYRRRRRRRE..........",
+  ".........ERRRRRRRYWYRRRRRRRE.........",
+  ".........ERRRYRRRRYRRRRYRRRE.........",
+  "........ERRRYWYEEYYYEEYWYRRRE........",
+  "........EYRREYYYYYYYYYYYERRYE........",
+  ".......ERWREYYYYYYYYYYYYYERWRE.......",
+  ".......ERYRYYYYYYYYYYYYYYYRYRE.......",
+  ".......ERREYYYYYYYYYYYYYYYERRE.......",
+  ".......ERREYYYZZZZZZZZZYYYERRE.......",
+  ".......EEEEEZEEZZZZZZZEEZEEEEE.......",
+  "......ESSSSSEZZEEZZZEEZZESSSSSE......",
+  ".....ESSSSSSSJEZJZZZJZEJSSSSSSSE.....",
+  "....ESSSSSSSSSJJZZZZZJJSSSSSSSSSE....",
+  "...ESSSSSEEZSSSSSZZZSSSSSZEESSSSSE...",
+  "...ESSSSEEZZZZSEZZZZZESZZZZEESSSSE...",
+  "..ESSSSSEZZZZZEZEEEEEZEZZZZZESSSSSE..",
+  "..ESSSSEEEZZZZEERRRRREEZZZZEEESSSSE..",
+  "..ESSSSEEBBZZEEERRRRREEEZZBBEESSSSE..",
+  ".ESSSSSE.EBEEBEZEEEEEZEBEEBE.ESSSSSE.",
+  ".ESSSSE..EBBBBBBBBBBBBBBEEEE..ESSSSE.",
+  ".ESSSSE..EBBBBBBBBBBBBBEYYYE..ESSSSE.",
+  ".ESSSSE...EBBBBBBBBBBBEYYYYE..ESSSSE.",
+  ".ESSSSE....EEBBBBBBBBBEYYYYE..ESSSSE.",
+  ".ESSSSSE...EBBBBBBBBBBBEYYYYEESSSSSE.",
+  ".ESSSSSE..EBBBBBBBYBBBBEYYYYEESSSSSE.",
+  ".ESSSSSE..EBBBBBBBBBBBBEYYYYEESSSSSE.",
+  ".ESSSSE...EBBBBBBBYBBBBYYYYE..ESSSSE.",
+  "..ESSSE..EBBBBBBBBBBBBBYYYYE..ESSSE..",
+  "...EEE...EBBBBBBBBYBBBBBYYYE...EEE...",
+  "........EBBBBBBBBBBBBBBBYYYYE........",
+  "........EBBBBBBBBBYBBBBBYYYYE........",
+  "........EBBBBBBBBBBBBBBBBYYEE........",
+  "......EEBBBBBBBBBBBBBBBBBYYEEEE......",
+  "...EEESSEEBBBBBBBBBBBBBBBYYEESSEEE...",
+  "..ESSSSSSSEBBBBBBBBBBBBBBBESSSSSSSE..",
+  ".ESSSSSSSSSSSBBBBBBBBBBBSSSSSSSSSSSE.",
+  "..EESSSSSSSSWWWEEEEEEEWWWSSSSSSSSEE..",
+  "....EEEEEESSSSSSSSSSSSSSSSSEEEEEE....",
+  "..........EEEEEEEEEEEEEEEEE..........",
+  "....................................."
+ ]
+}

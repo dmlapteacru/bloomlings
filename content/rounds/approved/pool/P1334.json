@@ -1,0 +1,98 @@
+{
+ "code": "P1334",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Суши спит под одеялом",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Блюда и напитки",
+ "subject": "суши",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 32,
+ "N": 978,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 251,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 205,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "W": {
+   "cells": 163,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "K": {
+   "cells": 162,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "O": {
+   "cells": 139,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "G": {
+   "cells": 40,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 10,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "......................EE....................",
+  ".....................EKKE..EEEEEEEEE........",
+  "....................EKKKKEEOOOOOOOOOEEE.....",
+  "....................EKKKKEOOKKOOKKOOOKKE....",
+  "..........EEEEEEEEEEEKKKKEOOKKOOKKOOOKKOE...",
+  "........EEWWWWWWWWWWEKKKKEOOKKOOKKOOOKKOE...",
+  ".......EWWWWWWWWWWWWEKKKKEOOOKKOOKKOOOKKAE..",
+  "......EWWWWWWWWWWWWWEKKKKEOOOKKOOKKOOOKKAE..",
+  "......EWWWWWWWWWWWWWEKKKKEOOOKKOOKKOOOKKAE..",
+  ".....EWWWWWWWWWWWWWWEKKKKOOOKKOOKKOOOKKOAE..",
+  ".....EWWWWWWWWWWWWWWEKKKKOOOKKOOKKOOOKKAAE..",
+  "....EEWWWWWWWWWWWWWWEKKKKOOOKKOOKKOOOKAAAE..",
+  "...EGEWWJWWWJWWWJWWWJKKKKOOOOKKOOKKOOOAAAE..",
+  "..EGGEWWWJJJWWWWWJJJEKKKKOOOOKKOOKKOOOAAAE..",
+  ".EGGGGEWWWWWWWWWWWWWEKKKKOOOOKKOOKKOOOAAAE..",
+  ".EGGGGGWPPWWWWWWWWWPPKKKKOOOKKOOKKOOOKAAAE..",
+  ".EGGGGGGPPWWWEWEWWWPPKKKKOOOKKOOKKOOOKAAAE..",
+  ".EGGGGGGGGWWWWEWWWWWEKKKKOOOKKOOKKOOOKAAAEE.",
+  "..EGGGGGGGGEWWWWWWWWEKKKKAOOOKKOOKKOOAAAEEE.",
+  "..EEEEGGGGGGEWWWWWWWEKKKKEAAAAAAAAAAAAAEEEE.",
+  "..EAAAAAEEEEEEEEEEEEEKKKKEAAAAAAAAAAAAEEEEE.",
+  "..EAAAAAAAAAAAAAAAAAAAEEEAAAAAAEEEEAAAAAAEE.",
+  "..EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEE.",
+  "..EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEE.",
+  "..EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEE.",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  ".......EEEEEEE.................EEEEEEE......",
+  ".......EEEEEE...................EEEEEE......",
+  "........EEEE.....................EEEE.......",
+  "............................................"
+ ]
+}

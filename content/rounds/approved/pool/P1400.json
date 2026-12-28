@@ -1,0 +1,113 @@
+{
+ "code": "P1400",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Будильник убегает",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Свет и домашний декор",
+ "subject": "убегающий будильник",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 42,
+ "N": 845,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 353,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 163,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 153,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 68,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 46,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 22,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "X": {
+   "cells": 19,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "O": {
+   "cells": 13,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..........................................",
+  "...................EEE....................",
+  "..........EE......EXXXE......EE...........",
+  ".........EEEEEE..EXXXXXE..EEEEEE..........",
+  ".........EEEYYYEEEXXXXXEEEYYYEEE..........",
+  ".........EYYYYYYOEEXXXEEYYYYYYYE..........",
+  "........EYYYYYYYOEEXXXEEYYYYYYYYE.........",
+  "........EYYYYYYYOERRRRREYYYYYYYYE.........",
+  ".......EEYYYYYYOERRRRRRREYYYYYYOE.........",
+  "......EWWEYYYYERRRRRRRRRRREYYYOOE.........",
+  ".....EWWWWEEEERRRREEEEERRRREOOOOE.........",
+  "....EWWWWWEEERRREEWWWWWEERRREEOOE.........",
+  ".....EWWWWERRREEWWWWEWWWWEERRREE..........",
+  ".....EWWWEERRREWWWWWEWWWWWERRRE...........",
+  "....EEEEEERRREWWWWWWWWWWWWWERRRE.....EE...",
+  "....EEEEEERRREWWJJJWWWJJJWWERRRE....EWWE..",
+  ".....EEEEERREWWWJWJWWWJWJWWWERRE...EWWWWE.",
+  ".....EEEEERREWWWJJJWWWJJJWWWERRRE.EWWWWWE.",
+  "......EEEERREWWWJJJWWWJJJWWWERRRE..EWWWWE.",
+  "........EERREPPWWWWWWWWWWWPPERREEEEEEWWE..",
+  ".........ERREPPWWWEEEEEWWWPPERREEEEEEEE...",
+  ".........ERRREWWWERRRRREWWWERRREEEEEEE....",
+  ".........ERRREWWWWEEEEEWWWWERRREEEEEE.....",
+  "..........ERRREWWWWWWWWWWWERRRE..EEE......",
+  "..........ERRREEWWWWWWWWWEERRRE...........",
+  "...EEE.....ERRRREEWWWWWEERRRRE............",
+  "..EBBBE.....ERRRRREEEEERRRRRE.............",
+  ".EBBBBE......ERRRRRRRRRRRRRE..............",
+  ".EBBBBEEEEEEEEEERRRRRRRRREEE..............",
+  ".EBBBBEEEEEEEEEEEEEEREEEEEEEE.............",
+  ".EBBBBEEEEEEEEEE....E...EEEEEE............",
+  ".EBBBEEEEEEEEEE..........EEEEE............",
+  "..EEE...EEEEE............EEEEE............",
+  ".........................EEEEE............",
+  "........................EEEEE.............",
+  ".......................EEEEEEE............",
+  ".......................EBBBBBBE...........",
+  "......................EBBBBBBBE...........",
+  "......................EBBBBBBBE...........",
+  ".......................EEBBBBE............",
+  ".........................EEEE.............",
+  ".........................................."
+ ]
+}

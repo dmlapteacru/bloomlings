@@ -1,0 +1,108 @@
+{
+ "code": "P1421",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Тушканчик в прыжке",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Лесные и горные животные",
+ "subject": "тушканчик",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 42,
+ "N": 654,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 233,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 158,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "Y": {
+   "cells": 66,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 53,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 48,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "P": {
+   "cells": 38,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 33,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "O": {
+   "cells": 25,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  ".....................E.....EE......",
+  "....................EZE...EZZE.....",
+  "...................EZZZE.EZZZE.....",
+  "...................EZPZEEEZPZZE....",
+  "...................EZPPZEZZPPEE....",
+  "...................EZPPZAZPPPEE....",
+  "..EEEE.............EZPPPAZPPPEE....",
+  ".EWWWJE............EEPPPAZPPPEE....",
+  ".EWWJJJE...........EZZPPAZPPPE.....",
+  "..EJJJJE............EZPPAZPPEE.....",
+  "..EJJJAE............EEPZZZZZEE.....",
+  "...EEAAAE............EZZZZJJJE.....",
+  ".....EAAAE...........EZZZJWWJJE....",
+  "......EAAE..........EZZZZJWWJJZE...",
+  ".......EAAE.....EEEEEZZZZJJJJJEEE..",
+  ".......EAAE....EZZZZEZZZZJJJJJWPPE.",
+  ".......EAAE...EZZZZZZEZZZZJJJWWWPE.",
+  ".......EAAE..EZZZZZZZZAZZZZPPWEWE..",
+  ".......EAAE.EZZZZZZZZZAAAAAAWEWE...",
+  "........EAAEEZZZZZZZZZAAEEEEEEE....",
+  "........EAAAEZZZZZZZZWWEZZZE.......",
+  ".........EEAEZZZZZZWWWWWZZZZE......",
+  "...........EEAAAAAWWWWWWWEZZEE.....",
+  ".............EAEEEWWWWWWWEEEE......",
+  "..............EAEAWWWWWWE..........",
+  "..............EEAEEEEWEE...........",
+  "............EEZEEEZZZZE............",
+  "...........EZZEZZZZZZEE............",
+  "..........EZZEZZZZZZEE.............",
+  "...........EZEZZZEEE...............",
+  "...........EZEZZZZE................",
+  "............EEEZZZZEEEE............",
+  "..............EEEZZZWWWE...........",
+  "...............EEEEWWWWWE..........",
+  "...........EEEEEEEEEEEEEEEE........",
+  "......EEEEEYYYYYYYYYYYYYYYYEEEEEE..",
+  ".....EYYYYYYYYYYYYYYYYYYYYYYYYYYYE.",
+  "....EYYYYYYYYYYYYYYYYYYYYYYYOOOOOE.",
+  ".....EEEEOOOOOOOOOOOOOOOOOOOOEEEE..",
+  ".........EEEEEEEEEEEEEEEEEEEE......",
+  "..................................."
+ ]
+}

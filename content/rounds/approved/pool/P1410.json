@@ -1,0 +1,110 @@
+{
+ "code": "P1410",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Мушкетёр со шпагой",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Герои приключений",
+ "subject": "мушкетёр",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 44,
+ "N": 925,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 291,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 258,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 120,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 91,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Z": {
+   "cells": 53,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "X": {
+   "cells": 38,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Y": {
+   "cells": 32,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "......................................",
+  "...........................EEEE.......",
+  "................EEEEE....EEWWWWE......",
+  "..............EEBBBBBEE.EWWWWWWWEE....",
+  "............EEBBBBBBBBBEWWWWWWWWWWE...",
+  "...........EBBBBBBBBBBEWWWWWWWWWWWWE..",
+  "...........EBBBBBBBBBBWWWWWWWEWWWWWWE.",
+  "..........EBBBBBBBBBBBWWWWWWE.EEWWWWE.",
+  "..E.......EBBEEEEEEEEWWWWWWEEEE.EEEE..",
+  ".EXE..EEEEEYYYYYYYYYEEEEEEEBBBBE......",
+  ".EXXEEBEEEEEEEEEEEEEBBBBBBBBBBBBE.....",
+  ".EXXEBBBBBBBBBBBBBBBBBBBBBBBBBBE......",
+  ".EXXEEBBBBBBBBBBBBBBBBBBBBBEEEE.......",
+  ".EXXXEEEBBBBBBBBEEEEEEEEEEE...........",
+  "..EXXE..EEEEEEEEZZZZZZZZE.............",
+  "..EXXE.....EZZZJJZZZJJZZZE............",
+  "..EXXE....EEZZZJWZZZJWZZZEE...........",
+  "..EXXE....EEZZZJJZZZJJZZZEE...........",
+  "...EXXE..EAAEZAZZZZZZZAZEAAE..........",
+  "...EXXE...EAEZAAAAZAAAAZEAE...........",
+  "...EXXE..EAAAEZAAAAAAAZEAAAE..........",
+  "...EXXE.EAAAAAEZZAAAZZEAAAAAE.........",
+  "....EXXEEAAAAEEEEEAEEEEEAAAAE.........",
+  "....EXXEEAEEWWWWBBBBBWWWWEEAE.........",
+  "....EXXE.EWWWWWBBBBBBBWWWWWE..........",
+  "....EXXEEWWWWBBBBBBBBBBBWWWWE.........",
+  ".....EXXEWWWWBBBBBYBBBBBWWWWWE........",
+  ".....EXXEEEWWBBBBBYBBBBBWWWWWWE.......",
+  ".....EEEEYYEWBBYYYYYYYBBWWWWWWWE......",
+  "....EYYYYYYEBBBBBBYBBBBBBWWWWWEE......",
+  "....EYYYEEEEBBBBBBYBBBBBBEEAAAAE......",
+  ".....EEEAAEBBBBBBBYBBBBBBBEAAAAE......",
+  ".....EAAAAEBBBBBBBBBBBBBBBEAAAAE......",
+  "......EAAEEBBBBBBBBBBBBBBBEEAAE.......",
+  ".......EE.EBBBBBBBBBBBBBBBE.EE........",
+  "...........EEEBBBBBBBBBEEE............",
+  "...........EAAEEEEEEEEEAAE............",
+  "...........EAAAAAAEAAAAAAE............",
+  "...........EEEEEEEEEEEEEEE............",
+  "...........EJJJJJJEJJJJJJE............",
+  "...........EJJJJJJEJJJJJJE............",
+  "............EJJJJE.EJJJJE.............",
+  ".............EEEE...EEEE..............",
+  "......................................"
+ ]
+}

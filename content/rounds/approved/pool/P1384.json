@@ -1,0 +1,110 @@
+{
+ "code": "P1384",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Набитый холодильник",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Посуда и кухонные вещи",
+ "subject": "холодильник",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 35,
+ "h": 41,
+ "N": 1245,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 478,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 290,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "W": {
+   "cells": 232,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 76,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "G": {
+   "cells": 62,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "O": {
+   "cells": 39,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Y": {
+   "cells": 34,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "P": {
+   "cells": 18,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "B": {
+   "cells": 16,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  "..EEEEEEEEEEEEEEEEEEEE.............",
+  ".ESSSSSSSSSSSSSSSSSSSSE.EEEEEEEEE..",
+  ".ESSEEEEEEEEEEEEEEEESSEESSSSSSSSSE.",
+  ".ESSEWWWWWWWWWWRRWWESSEESSSSSSSSSE.",
+  ".ESSEWWWWWWWWWRRRRWESSEESEEEEEEESE.",
+  ".ESSEWPPPPPWWWRRRRWESSEESEWWWWWESE.",
+  ".ESSEPPWPPPPWWRRRRWESSEESEWWOWWESE.",
+  ".ESSEPPPPPPPWWOOOOWESSEESEWWOWWESE.",
+  ".ESSEEEEEEEEWWOOOOWESSEESEWOOOWESE.",
+  ".ESSEEBBBBBEWWOOOOWESSEESEOOOOOESE.",
+  ".ESSEEBWWWBEWWWEEWWESSEESEOWWWOESE.",
+  ".ESSEEBBBBBEWWWEEWWESSEESEOOOOOESE.",
+  ".ESSEEEEEEEEEEEEEEEESSEESEOOOOOESE.",
+  ".ESSSSSSSSSSSSSSSSSSSSEESEEEEEEESE.",
+  ".ESSEEEEEEEEEEEEEEEESSEESEWWWWWESE.",
+  ".ESSEWEEEWWWWWWWWWWESSEESEWWWWWESE.",
+  ".ESSEWEBEWWWWWWWYYWESSEESEWWRWWESE.",
+  ".ESSEEWWWEWWWWYYYYWESSEESEWWRWWESE.",
+  ".ESSEEBBBEWWYYYOOYWESSEESEWRRRWESE.",
+  ".ESSEEWWWEWYYOYOOYWESSEESERRRRRESE.",
+  ".ESSEEWWWEWYYYYYYYWESSEESERWWWRESE.",
+  ".ESSEEEEEEEEEEEEEEEESSEESERRRRRESE.",
+  ".ESSEWWWWWWWWWWWWWWESSEESERRRRRESE.",
+  ".ESSEGRRERRERRERRGWESSEESEEEEEEESE.",
+  ".ESSEGRRRRERRRRRRGWESSEESEWWWWWESE.",
+  ".ESSEWGRRRRRRRRRGWWESSEESEWWWWWESE.",
+  ".ESSEWWGGGGGGGGGWWWESSEESEWWGWWESE.",
+  ".ESSEWWWGGGGGGGWWWWESSEESEWWGWWESE.",
+  ".ESSEEEEEEEEEEEEEEEESSEESEWGGGWESE.",
+  ".ESSEWWWWWWWWWWWWWWESSEESEGGGGGESE.",
+  ".ESSEWEWWWWEWWWWWWWESSEESEGWWWGESE.",
+  ".ESSERRRRWGGGGWYYYYESSEESEGGGGGESE.",
+  ".ESSERWRRWGWGGWYWYYESSEESEGGGGGESE.",
+  ".ESSERRRRWGGGGWYYYYESSEESEGGGGGESE.",
+  ".ESSEWRRWWWGGWWWYYWESSEESEEEEEEESE.",
+  ".ESSEEEEEEEEEEEEEEEESSEESSSSSSSSSE.",
+  ".ESSSSSSSSSSSSSSSSSSSSEESSSSSSSSSE.",
+  "..EEEEEEEEEEEEEEEEEEEE..EEEEEEEEE..",
+  "...EEEEE........EEEEE..............",
+  "..................................."
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "code": "P1403",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Пасечник с пчелой",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Профессии и увлечения",
+ "subject": "пасечник",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 44,
+ "N": 977,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 288,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 260,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 126,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "X": {
+   "cells": 95,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "O": {
+   "cells": 72,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Z": {
+   "cells": 65,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "A": {
+   "cells": 49,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "S": {
+   "cells": 11,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "J": {
+   "cells": 11,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "......................................",
+  "...........EEEEEEEEEEE................",
+  "..........EYYYYYYYYYYYE.......SS.SS...",
+  ".........EYYYYYYYYYYYYOE.....SSSSSSS..",
+  "........EYYYYYYYYYYYOOOOE.....EEYEYE..",
+  "........EYYYYYYYYYYYOOOOE....EYYEYEYE.",
+  "......EEEEEEEEEEEEEEEEEEEEE..EYJEYEYE.",
+  "...EEEEEAAAAAAAAAAAAAAAAAEEEEEYYEYEYE.",
+  "..EYYYEEEEEEEEEEEEEEEEEEEEEYYYEEYEYE..",
+  "..EYYYYYYYYYYYYYYYYYYYYYYYYYOOEEEEE...",
+  "..EYYYYYYYYYYYYYYYYYYYYYOOOOOOE.......",
+  "...EEEEYYYYYYYYYYYYYYOOOOOEEEE........",
+  "......EXWXWXEEEEEEEEEXWXWXE...........",
+  "......EWXWXZZJJZZZJJZZXWXWE...........",
+  "......EXWXZXZJWZZZJWZXZXWXE...........",
+  "......EWXWXZZJJZZZJJZZXWXWE...........",
+  "......EXWXZXOZZZZZZZOXZXWXE...........",
+  "......EWXWXZZZEZZZEZZZXWXWE...........",
+  "......EXWXZXZZZEEEZZZXZXWXE...........",
+  "......EWXWXZZZZZZZZZZZXWXWE...........",
+  "......EXWXWXEZZZZZZZEXWXWXE...........",
+  "......EWXWXWWWWWWWWWWWXWXWE...........",
+  "......EXWXWXWWWWWWWWWXWXWXE...........",
+  ".....EEEEEEEEEEEEEEEEEEEEEEE..........",
+  ".....EWWWWWWWWWWWWWWWWWWWXXE..........",
+  "....EWWWWWWWWWWWEWWWWWWWWWWXE.........",
+  "....EWWWWXWWWWWWWWWWWWWWWWWWE.........",
+  "...EWWWWXXWWWWWWEWWWWWWWWWWWWE........",
+  "...EWWWWXWWWWWWWWWWWWWWWWWWWWE........",
+  "..EWWWWWXEEEEEWWEWWEEEEEWWWWWWE.......",
+  "..EEWWWXXEEWWEWWWWWEWWEEWWWWWEE.......",
+  "..EOOOOOEXEEEEWWWWWEEEEXEOOOOOE.......",
+  ".EOOOOOOEXXWWWWWWWWWXXXXEOOOOOOE......",
+  ".EOOOOOOEEXXWWWWWWXXXXXEEOOOOOOE......",
+  "..EOOOOOEWWWWXXXXXXXWWWXEOOOOOE.......",
+  "...EOOEEEWWWWWEXXXEWWWWXEEEOOE........",
+  "....EE..EWWWWWWEEEWWWWWXE..EE.........",
+  "........EWWWWWWEEWWWWWWXE.............",
+  "........EEEEEEEEEWEEEEEEE.............",
+  "........EAAAAAAE.EAAAAAAE.............",
+  "........EAAAAAAE.EAAAAAAE.............",
+  ".........EAAAAE...EAAAAE..............",
+  "..........EEEE.....EEEE...............",
+  "......................................"
+ ]
+}

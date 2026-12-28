@@ -1,0 +1,105 @@
+{
+ "code": "P1408",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Сердитый дуриан",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Фрукты и ягоды",
+ "subject": "дуриан",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 923,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 312,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 296,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "M": {
+   "cells": 106,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "A": {
+   "cells": 93,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "L": {
+   "cells": 60,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "W": {
+   "cells": 48,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 8,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  "...............EEEEE...............",
+  "..............EAAAAAE..............",
+  "..............EAAAAAE..............",
+  "..............EAAAAAE..............",
+  "..............EAAAAAE..............",
+  "..............EAAAAAE..............",
+  ".............EEAAAAAEE.............",
+  ".........EE.EGGEAAAAGE.EE..........",
+  "........ELLEEGGGEEEGGGEGGE.........",
+  "........ELLGGGGGEEGGGGGEGE.E.......",
+  ".......EEGGEEGGGELEGGGGEEEEGE......",
+  "......EGGGELLEGGGELLGGGEGGGGEE.....",
+  "......EGGGELLEGGGGLEEGEGGGGGGGE....",
+  "...EEEEGGGEEEEGGGLELLMEGGGGEGGE....",
+  "..ELLLLGGGGGGLLGLLLLGMEGGGGEEME....",
+  "..EGLLELLEGGGLLLLLGGGMEGGGGGMEEE...",
+  "...EGGEEEEGGGLLLLLGGMMGGGGGMGLLLE..",
+  "...EGGGGGEGGGLEELLGGGGGEEGMMEGGGE..",
+  "..EEEGGGGLLLEEEEGGGGGEEEEMMEMEEE...",
+  "...EEGGGGLEEEELGGGGEEEEGGGGMEEE....",
+  "..EEGGGGGLLWWWWGGGGGWWWWGGGMGGEE...",
+  ".EEEGEEEGGWWWWWWGGGWWWWWWGGGGGGGE..",
+  "..EGGEGGEGWJJWWWGGGWJJWWWGMEGGMMME.",
+  "..EEGEGEGGWJJWWWGGGWJJWWWMEMMMMMME.",
+  ".EGGEEEGGGGWWWWGGGGGWWWWLLLEEEEEE..",
+  ".EGGEEGGGGGGGGGGGGGGGGGMGGGGEEE....",
+  "..EEEGGGGGGGGGGGGGGGGGMMGGGGMMME...",
+  "....EGGGEEGGGGEEEEEEEGGGGMEEEMMEE..",
+  "...EEGGGEEELGEWEWEWEWEGGEEMMEMME...",
+  "....EEGGEELLGEEEEEEEEEGGEMMMEMME...",
+  "....EGGEEELLGMMMMMMMMGGEEMMMEEE....",
+  "....EGGEEEGGMMMMGGGMEEEMMMMME......",
+  "....EEEEEGGGEEMMGGGMEMMMEMMME......",
+  ".....E..EGGGEMMMMGGEMMMEEMMME......",
+  "........EGGMMEEMMMEEMMMEEEEE.......",
+  "........EGMEEEMMMMEEMMMEE..........",
+  "........EEAAAEEMMEMMEEMEAEE........",
+  ".......EAAAAAAEME.EEAAEAAAAE.......",
+  "......EAAAAAAAAEE.EAAAAAAAAAE......",
+  ".......EAAAAAAAAE.EAAAAAAAAE.......",
+  "........EAAAAAEE...EEAAAAAE........",
+  ".........EEEEE.......EEEEE.........",
+  "..................................."
+ ]
+}

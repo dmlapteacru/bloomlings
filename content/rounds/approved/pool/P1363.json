@@ -1,0 +1,100 @@
+{
+ "code": "P1363",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Раффлезия",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Цветы и букеты",
+ "subject": "раффлезия",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 43,
+ "h": 41,
+ "N": 1257,
+ "colours": 7,
+ "volumes": {
+  "R": {
+   "cells": 479,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 235,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 141,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "G": {
+   "cells": 135,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "F": {
+   "cells": 121,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "W": {
+   "cells": 90,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 56,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "....................EEE....................",
+  "..................EERRREE..................",
+  "................EERRRRRRREE................",
+  "...............ERRRRRRRRRRRE...............",
+  "...............EWWRRRRRRRWWE...............",
+  "....EEEEE.....ERRRRRWWWRRRRFE.....EEEEE....",
+  "...EGGGGGEEE..ERRRRRWWWRRRRFE..EEEGGGGGE...",
+  "..EGGGGGGGGGEERRRRRRRRRRRRRFFEEGGGGGGGGGE..",
+  ".EGGGGGGGGGGGERRRRRRRRRRRRRFFEGGGGGGGGGGGE.",
+  ".EGGGGGEEEEEEERRRWWRRRRRWWRFFEEEEEEEGGGGGE.",
+  "..EGGEERRRRRRRRRRWWRRRRRWWFFFRRRRRRREEGGE..",
+  "..EGERWWRRRRRRRRRRREEEEEFFFFFRRRRRRWWREGE..",
+  "..EERRRRRRRRRRRRREEOOOOOEEFFRRRRRRRRRRREE..",
+  "...ERRRRRRRRWWRREOOOOOOOOOEFRWWRRRRRRRRE...",
+  "..ERRRRRRRRRWWREOOOOOOOOOOOERWWRRRRRRRRRE..",
+  "..ERRRWWWRRRRREOOOOOAAOOOOOOERRRRRWWWRRRE..",
+  "..ERRRWWWRRRREOOOOAAAAAAOOOOOERRRRWWWRRRE..",
+  "..ERRRRRRRRRREOOOAAAEEEAAOOOOERRRRRRRRRRE..",
+  "..ERRRRRRRRREOOOOAAFFOFFAOOOOAERRRRRRRRFE..",
+  "..ERWWRRRRRREOOOAAFFFFFFFOOOOAERRRRRRWWFE..",
+  "...ERRRRRWWREOOOOAFOFOFOFOOOOAERWWRRRFFE...",
+  "...EFFRRRWWFEOOOOOFFFFFFFOOOAAEFWWRRFFFE...",
+  "....EFFFFFFFEOOOOOFFFOFFOOOOAAEFRRFFFFE....",
+  ".....EFFFFFFEOOOOOOFFFFOOOOOAAERFFFFFE.....",
+  "......EEEFFFREOOOOOOOOOOOOOAAERRRREEE......",
+  ".....EGGERRRREAOOOOOOOOOOOAAAERRRREGGE.....",
+  "....EGGERRRWWREAAOOOOOOOOAAAERWWRRREGGE....",
+  "...EGGGERRRWWRREAAAAAOAAAAAERRWWRRREGGGE...",
+  "...EGGERRRRRRRRREEAAAAAAAEERRRRRRRRREGGE...",
+  "..EGGGERRRRRRRRRRREEEEEEERRRRRRRRRRREGGGE..",
+  "..EGGGERRRRRRRRRRWWFFFFFWWRRRRRRRRRREGGGE..",
+  ".EGGGGERWWRRWWWRRWWRFRRRWWRRWWWRRWWREGGGGE.",
+  ".EGGGGGERRRRWWWRRRRRFRRRRRRRWWWRRRRREGGGGE.",
+  "..EGGGGERRRRRRRRRRRRFRRRRRRRRRRRRRREGGGGE..",
+  "..EGGGGERRRRRRRRRRFFFERRRRRRRRRRRRFEGGGGE..",
+  "...EEGGGERRRRRRRRFFFE.ERRRRRRRRRFFEGGGEE...",
+  ".....EEE.EFFFFWWFFFE...ERRRWWRRFFE.EEE.....",
+  "..........EEFFFFEEE.....EEEFFFFEE..........",
+  "............EEEE...........EEEE............",
+  "..........................................."
+ ]
+}

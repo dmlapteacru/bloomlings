@@ -1,0 +1,115 @@
+{
+ "code": "P1374",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Скарабей катит солнце",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Насекомые и маленькие существа",
+ "subject": "скарабей",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 44,
+ "N": 907,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 436,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 170,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 100,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "T": {
+   "cells": 94,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "M": {
+   "cells": 35,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "B": {
+   "cells": 24,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 12,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 8,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  "...............E...............",
+  "..............EOE..............",
+  ".........E....EOE....E.........",
+  "........EOE..EOOOE..EOE........",
+  "........EOOEEEOOOEEEOOE........",
+  "........EOOOEEEEEEEOOOE........",
+  "........EOEEYYYYYYYEEOE........",
+  "....EEEEEEYYYYYYYYYYYEEEEEE....",
+  "...EOOOOEYYYYYYYYYYYYYEOOOOE...",
+  "....EOOEYYYYYYYYYYYYYYYEOOE....",
+  ".....EEYYYYYYYYYYYYYYYYYEE.....",
+  ".....EEYYYYJJYYYYYJJYYYYEE.....",
+  "....EEYYYYJWJJYYYJWJJYYYOEE....",
+  "..EEOOEYYYJWJJYYYJWJJYYYOEOEE..",
+  ".EOOOEYYYYJJJJYYYJJJJYYYOEOOOE.",
+  "..EEOEYYYYYJJYYYYYJJYYYOOEOEE..",
+  "....EEYYRRYYEYYYYYEYYRROOEE....",
+  ".....EEYRRYYYEEEEEYYYRROEE.....",
+  ".....EEEYYYYYYYYYYYYOOOEEE.....",
+  "....EEEEEYYYYYYYYYYOOOEEEEE....",
+  "...EEEEEEOYYYYYYYOOOOOEEEEEE...",
+  "..EEEEEEEOOYYOOOOOOOOOEEEEEEE..",
+  "..EEEEE.EEEOOOOOOOOOEEE.EEEEE..",
+  "..EEEEE.EOOEEOOOOOEEOOE.EEEEE..",
+  "..EEEEE.EOOEETTTTTEEOOE.EEEEE..",
+  "..EEEEE.EOEETTWTWTTEEOE.EEEEE..",
+  "...EEEEEEEEETTTTTTTEEEEEEEEE...",
+  "...EEEEEEEEBBBBBBBBBEEEEEEEE...",
+  "....EEEEEEEBBYBYBYBBEEEEEEE....",
+  "....EEEEEEEBBBBBBBBBEEEEEEE....",
+  "...EEEEEEETTTTTTTTTTTEEEEEEE...",
+  "..EEEEEEETTTTTTETTTTTTEEEEEEE..",
+  ".EEEEEEEETTWWTTETTWWTTEEEEEEEE.",
+  ".EEEEEEETTTWTTTETTWTTTMEEEEEEE.",
+  ".EEEE..ETTTTTTTETTTTTMME..EEEE.",
+  ".EEEEEEETTTTTTTETTTTMMMEEEEEEE.",
+  "..EEEEEEETTTTTTETTMMMMEEEEEEE..",
+  "...EEEEEEMMTTTTEMMMMMMEEEEEE...",
+  "..EEEEEEEEMMMMMEMMMMMEEEEEEEE..",
+  "..EEEEE...EEMMMMMMMEE...EEEEE..",
+  "..EEEEE.....EEEEEEE.....EEEEE..",
+  "...EEE...................EEE...",
+  "..............................."
+ ]
+}

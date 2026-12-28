@@ -1,0 +1,100 @@
+{
+ "code": "P1389",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Поросёнок на батуте",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Спорт и активные игры",
+ "subject": "батут",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 814,
+ "colours": 6,
+ "volumes": {
+  "E": {
+   "cells": 267,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "K": {
+   "cells": 267,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "J": {
+   "cells": 101,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "B": {
+   "cells": 83,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "P": {
+   "cells": 58,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "X": {
+   "cells": 38,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  "..........EE.........EE..........",
+  ".........EKKE.......EKKE.........",
+  "........EKKKKEEEEEEEKKKKE........",
+  "........EKKKKEKKKKKEKKKPE........",
+  "........EKKKEKKKKKKKEKPPE........",
+  ".........EEKKKKKKKKKKKEE.........",
+  ".........EKKKKKKKKKKKKKE.........",
+  ".........EKKJJKKKKKJJKKE.........",
+  ".........EKJKJJKKKJKJJKE.........",
+  "....EEE.EKKJKJJKKKJKJJKEE.EEE....",
+  "...EKKKE.EKJJJJKKKJJJJKE.EKKKE...",
+  "..EKKEKKEEKKJJKKKKKJJKPEEKKEKKE..",
+  "..EKKKKKKEKKEKKEKEPPEPPEKKKKKPE..",
+  "...EKKKKKKEKKEPPPPPEPPEKKKKKPE...",
+  "....EKKKKKKEEKEEEEEPEEKKKKKPE....",
+  ".....EEKKKKKKKEPPPEKKKKKKKEE.....",
+  ".......EPPKKKKKEEEKKKPPPPE.......",
+  "........EPEKKKKKKKKKKPPPE........",
+  ".........EKKKKKKKKKKPPPE.........",
+  ".........EKKKKKKKKKKPPPE.........",
+  ".........EKKKKKKKKKKPPPE.........",
+  ".........EEKKKKKKKKPPPEE.........",
+  ".........EKKKKKKKPPPKKKE.........",
+  "........EKKKKEPPPPPEKKKKE........",
+  ".......EKKKKPPEEEEEPKKKKKE.......",
+  "......EKKKKKPE.....EKKKKKKE......",
+  "......EKKKKPEEEEEEEEEKKKKPE......",
+  ".....EEEEEEEJJJJJJJJJEEEEEEE.....",
+  "...EEBEJEEEJJJJJJJJJJJEEEJEBEE...",
+  "..EBBEJJJJJJJJJJJJJJJJJJJJJEBBE..",
+  "..EBBEEJJJJJJJJJJJJJJJJJJJEEBBE..",
+  ".EBBBBBEEEEJJJJJJJJJJJEEEEBBBBBE.",
+  "..EBBBBBBBBEEEEEEEEEEEBBBBBBBBE..",
+  "...EBBBBBBBBBBBBBBBBBBBBBBBBBE...",
+  "...EEEEBBBBBBBBBBBBBBBBBBBEEEE...",
+  "..EXXXEEEEEEEEEBBBEEEEEEEEEXXXE..",
+  "..EXXE...EXXE..EEE..EXXE...EXXE..",
+  "..EXXE...EXXE.......EXXE...EXXE..",
+  "..EXXE...EXXE.......EXXE...EXXE..",
+  "...EE....EXXE.......EXXE....EE...",
+  ".........EXXE.......EXXE.........",
+  "..........EE.........EE..........",
+  "................................."
+ ]
+}

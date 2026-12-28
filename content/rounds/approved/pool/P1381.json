@@ -1,0 +1,110 @@
+{
+ "code": "P1381",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Арахис-близнецы в скорлупе",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Деревья, листья и плоды",
+ "subject": "арахис",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 44,
+ "N": 908,
+ "colours": 8,
+ "volumes": {
+  "Z": {
+   "cells": 247,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "E": {
+   "cells": 235,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 156,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 128,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 53,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 41,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 38,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 10,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  "..............EEE..............",
+  ".............EAAAE.............",
+  "............EEAAAEE............",
+  ".........EEEZZEEEZZEEE.........",
+  "........EZZZEEZAZEEZZZE........",
+  "......EEZZZERREEERREEZZEE......",
+  ".....EZAZZERRRRRRRRRREZAZE.....",
+  ".....EZZAERRRRRRRRRRREAZZE.....",
+  "....EZZZZERRRRERERRRREZZZZE....",
+  "...EZZZZZEEEREEEEEREEEZZZZZE...",
+  "...EZZAZEOOOEOOOOOEOOOEZAZZE...",
+  "...EZZZAEOOOJJOOOJJOOOEAZZZE...",
+  "...EZZZZEOOJWJJOJWJJOOEZZZZE...",
+  "...EZZZZEOOJWJJOJWJJOOEEZZZE...",
+  "...EZAZZEOOJJJJOJJJJOOEZZAAE...",
+  "...EZZAZERROJJOOOJJORREZAAAE...",
+  "...EZZZZERROOEOOOEOORREZZAAE...",
+  "....EZZZAEOOOOEEEOAAAEAZAAE....",
+  ".....EZZZAEOOOAAAAAAEAAAAE.....",
+  ".....EZZZZZEEAEEEAEEZAAAAE.....",
+  "......EZZZZAZEWWWEZAZZAAE......",
+  "......EAZZZZEEWWWEEZZZZAE......",
+  ".....EZZAZEEBBBBBBBEEZAZZE.....",
+  "....EZZZZEBBBBBBBBBBBEZZZZE....",
+  "...EZZZZZEBBBBBBBBBBBEZZZZZE...",
+  "..EZZZAZEEEBBBBBBBBBEEAZAZZZE..",
+  "..EZZZZEEOOEEEBBBEEEAAEAZZZZE..",
+  "..EAZZZEOOOOOOOOOOOOOAAEZZZAE..",
+  ".EZZZZAEOOOOOOOOOOOOOOAEZZZZZE.",
+  ".EZZZAAEOOOOOOOOOOOOOOOEZAZZZE.",
+  ".EZZZZAEOOJOOOJOJOOOJOOEEZZZZE.",
+  ".EAZZZAEOOOJJJOOOJJJOOOEZZZZAE.",
+  ".EZZZZZEOOOOOOOOOOOOOOAEZZZZZE.",
+  "..EZAZZEORROOOEEEOOORRAEZZAZE..",
+  "..EZZAZZERROOOEREOOORREZZAZAE..",
+  "...EZZZZZEOOOOEEEOAAAEZZZZAE...",
+  "....EZZAZZEOOOOOAAAAEZZAAAE....",
+  ".....EZZAZZEEAAAAAEEZAAAAE.....",
+  "......EZZZZZZEEEEEAAAAAAE......",
+  ".......EZZAZZZZAAAAAAAAE.......",
+  "........EEEAAAAAAAAAEEE........",
+  "...........EEEEEEEEE...........",
+  "..............................."
+ ]
+}

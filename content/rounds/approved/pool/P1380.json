@@ -1,0 +1,110 @@
+{
+ "code": "P1380",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Горностай в королевской мантии",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Лесные и горные животные",
+ "subject": "горностай",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 978,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 424,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 241,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 106,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 80,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 70,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "X": {
+   "cells": 25,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "F": {
+   "cells": 24,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................................",
+  "..............E........................",
+  "........E....EYE....E..................",
+  ".......EYEE.EYYYE.EEYE.................",
+  "........EYYEYYYYYEYYE..................",
+  "........EYYYYYYYYYYYE..................",
+  "........EYYYYYYYYYYYE..................",
+  "........EYYYYYYYYYYYE..................",
+  "........EYYRYYRYYRYYE..................",
+  "......EEEYYRYEREYRYYEEE................",
+  ".....EWWWEWWWWWWWWWEWWWE...............",
+  ".....EWWWWWWWWWWWWWWWWWE...............",
+  ".....EWWEWWWWWWWWWWWEWWE...............",
+  ".....EEEWWJJWWWWWJJWWEEE...............",
+  "......EWWJWJJWWWJWJJWWE................",
+  "......EWWJWJJWWWJWJJWWE..........EEE...",
+  "......EWWJJJJEEEJJJJWXE.........EJJJE..",
+  "......EWWWJJWWWWWJJWXXE........EJJJJJE.",
+  ".......EPPEWWPPPWWEPPE........EJJJJJJE.",
+  "........EWEWWWPWWWEXE.........EJJJJJJE.",
+  "......EEEEEWEWEWEWEXEEE.......EJJJJJJE.",
+  ".....EWWWEEEWEWEWEEEWWWE......EJJJJJE..",
+  "....EWWWWWWWWWWWWWWWWWWWE....EWWWWWJE..",
+  "...EWWWJWWWWWWWWWWWWWJWWWE..EWWWWWWEE..",
+  "...EWEWJWWWJWWWWWJWWWJWEWE..EWWWWWWE...",
+  "....EWWWWWWJWYYYWJWWWWWWE..EWWWWWWWE...",
+  "....EWWWEWWWWYRYWWWWEWWWE..EWWWWWWE....",
+  "....EWWEWWWWWYYYWWWWWEWWE..EWWWWWWE....",
+  "....EWWEWWWWEEEEEWWWWEWWE..EWWWWWWE....",
+  "...EWWWEWWWWWWWWWWWWWEWWWE.EWWWWWWE....",
+  "...EWJWEWWWWWWWWWWWWXEWJWE.EWWWWWWE....",
+  "...EWJWWEWWWXWWWWWWXEWWJWE.EWWWWWWE....",
+  "...EWWWWREXXEWWWEXXEFWWWWE.EWWWWWWE....",
+  "...EWWWWRREEWWWWWEEFFWWWWEEEWWWWWWE....",
+  "...EWJWWRRRRRRWRRRFFFWWJWEWWWWWWWWE....",
+  "..EEWJWRRRRRRRRRRRRRFFWJWEEWWWWWWXE....",
+  "..EEWWWRRRRRRRRRRRRRRFWWWEEWWWWWXXE....",
+  "..EEWWWRRRRRRRRRRRRRRRWWWEEWWXXXXE.....",
+  ".EEEWJWRRRRRRRRRRRRRRRWJWEEXXXXXE......",
+  ".EEEWJRRRRRRRRRRRRRRRFFJWWEEXEEE.......",
+  "..EWWWRRRRRRRRRRRRRRRFFWWWEEE..........",
+  "...EWWEEEFFFFFFFFFFFEEEWWE.............",
+  "....EE...EEEEEEEEEEE...EE..............",
+  "......................................."
+ ]
+}

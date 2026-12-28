@@ -1,0 +1,105 @@
+{
+ "code": "P1347",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Мармеладный мишка",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Десерты и сладости",
+ "subject": "мармеладный мишка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 44,
+ "N": 857,
+ "colours": 7,
+ "volumes": {
+  "G": {
+   "cells": 372,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "E": {
+   "cells": 169,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "M": {
+   "cells": 141,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "L": {
+   "cells": 116,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "R": {
+   "cells": 27,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 16,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 16,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".............................",
+  "......EEE...........EEE......",
+  "....EELLGE.........ELLGEE....",
+  "...ELLLGGGE...E...ELLLGGGE...",
+  "...EGWWGGGEEEELEEEGGWGGGGE...",
+  "...EGWGGGGELLLLLGGEGGGGGGE...",
+  "...EGGGGWWLLLLLLGGGGGGGGME...",
+  "...EGGGMWLLLLLLGGGGGGGMMME...",
+  "....EMMMLLLLLLGGGGGGGMMME....",
+  ".....EGGGLLGGGGGGGGGGGME.....",
+  ".....EGGGGJJGGGGGJJGGGME.....",
+  ".....EGGGGJJGGGGGJJGGGME.....",
+  ".....EGGGGJJGGGGGJJGGGME.....",
+  ".....EGGGGGELJJJLEGGGMME.....",
+  ".....EGGGGELLLJLLGEGMMME.....",
+  ".....EGGGGELLLLLGGMEMMME.....",
+  "......EGGGEGGEGEGMEMMME......",
+  "......EEMMMEGGEGMEMMMEE......",
+  ".....ELGEMMMEEEEEMMMELLE.....",
+  "....ELLGGEEMMMMMMMEELLLLE....",
+  "...ELLGGGMEGGGMMMMEMLLLLGE...",
+  "..ELLGGGGMELLLLGGGEMLLLGGGE..",
+  ".ELLGGGGGMLLLLLLGGGMGGGGGGGE.",
+  ".EGGGGGGWWLLLLLLLGGGGGGGGGGE.",
+  ".EGGGGGMWLLLLLLLGGGGGGGGGGME.",
+  ".EGGGGMMMLLLLLGGGGGGGGGGGMME.",
+  ".EGGMMMEGLLLRRGRRGGGGEMMMMME.",
+  "..EMMMEMGGGRRRRRRRGGGGEMMME..",
+  "...EEEMGGGGRRRRRRRGGGGMEEE...",
+  "....EMGGGGGGRRRRRGGGGMMME....",
+  "....EMGGGGGGGRRRGGGGGMMME....",
+  ".....EGGGGGGGGRGGGGMMMME.....",
+  ".....EEEEGGGGGGGGGMMEEEE.....",
+  ".....ELLLGGGGGGGMMGLLGGE.....",
+  "....ELWWLGGGMMMMMGWWLGGGE....",
+  "....ELWLGGGGMMMMGLWLGGGGE....",
+  "...EGGGGGGGGMEMEGLLGGGGGME...",
+  "...EGGGGGGGGMEEEGGGGGGGGME...",
+  "...EGGGGGGGMME.EGGGGGGGMME...",
+  "....EGGGGGMMME.EGGGGGMMME....",
+  "....EGGGMMMME...EGGMMMMME....",
+  ".....EMMMMME.....EMMMMME.....",
+  "......EEEEE.......EEEEE......",
+  "............................."
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "code": "P1420",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Снеговик загорает",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Времена года и погода",
+ "subject": "снеговик",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 44,
+ "N": 1137,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 295,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 258,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 245,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "S": {
+   "cells": 131,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "O": {
+   "cells": 88,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 61,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 38,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 21,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..........................................",
+  ".................EEEEEEE..................",
+  "..............EEEYYYYYYYEEE...............",
+  ".............EYYYYYYYYYYYYYE..............",
+  ".............EYYYYYYYYYYYYOE..............",
+  "............EYYYYYYYYYYYOOOOE.............",
+  "..........EEEEYYYYYYYYYOOOOEEEE...........",
+  ".......EEEEEEEEEEEYYYYOEEEEEEEEEEE........",
+  "......EYYEEEEEERRRRRRRRRRREEEEEEYYE.......",
+  "......EYYYYYYYYEEEEEEEEEEEYYYYYYYOE..EE...",
+  "......EYYYYYYYYYYYYYYYYYYYYYYYYOOOE.ERRE..",
+  ".......EYYYYYYYYYYYYYYYYYYYYYYOOOE..ERRE..",
+  "........EEEEEEEYYYYYYYYYYYEEEEEEE..ERRE...",
+  "...........EWJJJJJJJEJJJJJJJWE.EEEEEEEE...",
+  "...........EWJWJJJJJJJWJJJJJWEEOOOOOOOOE..",
+  "...........EWJWJJJJJWJWJJJJJWEEOOOOOOOOOE.",
+  "...E.......EWWJJJJJEEEJJJJJWSEEOOOOOOOOE..",
+  "..EAE......EWWWWWWEOOOEWWWWSSE.EOOOOOOOE..",
+  ".EAAAE.....EWWWWWWEOOOEWWWSSSE.EOOOOOOOE..",
+  "..EAAE......ERRWWWWEOEWWWSRRE..EOOOOOOOE..",
+  "..EAAAE......EWWWEWWEWWESSSE...EOOOOOOOE..",
+  "...EAAAEE....EEWWWEEEEESSSEE...EOOOOOOE...",
+  "....EAAAAEE.EWWWWWWSSSSSSSSSE...EOOOOOE...",
+  ".....EAAAAAEWWWSWWWWWWWWWWWWSEEEEEEEEE....",
+  "......EEAAAAWWWWWWWWWWWWWWWWSAAAAAAAE.....",
+  "........EEAWWWWWWWWWWWWWWWWWSSAAAAAE......",
+  ".........EWWWWWWWWWWWWWWWWWWWSEEEEE.......",
+  ".........EWWWWWWWWWJJJWWWWWWWWSE..........",
+  "........EWWWWWWWWWWJJJWWWWWWWWSSE.........",
+  "........EWWWWWWWWWWWWWWWWWWWWWSSE.........",
+  "........EWWWWWWWWWWWWWWWWWWWWSSSE.........",
+  ".........EWWWWWWWWWWWWWWWWWWWSSE..........",
+  ".........EWWWWWWWWWJJJWWWWWWSSSE..........",
+  ".........EWWWWWWWWWJJJWWWWSSSSSE..........",
+  "..........EWWWWWWWWWWWWSSSSSSSE...........",
+  "......EEEESEEEESSSSSSSSSSSEEEESEEEE.......",
+  "..EEEEEESSSSSSSSSSSSSSSSSSSSSSSSSEEEEEE...",
+  ".EYYYYYYESSSSSSSSSSSSSSSSSSSSSSSEYYYYYYE..",
+  ".EYYYYYYYYYYSSSSSSSSSSSSSSSSSYYYYYYYYYYE..",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE..",
+  "..EEEEYYYYYYYYYYYYYYYYYYYYYYYYYYYYYEEEE...",
+  "......EEEEEEEYYYYYYYYYYYYYYYEEEEEEE.......",
+  ".............EEEEEEEEEEEEEEE..............",
+  ".........................................."
+ ]
+}

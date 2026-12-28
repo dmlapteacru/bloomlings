@@ -1,0 +1,108 @@
+{
+ "code": "P1377",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Силач со штангой",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Ярмарки и праздники",
+ "subject": "силач",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 895,
+ "colours": 8,
+ "volumes": {
+  "Z": {
+   "cells": 282,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "E": {
+   "cells": 264,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "J": {
+   "cells": 126,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "D": {
+   "cells": 83,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "R": {
+   "cells": 49,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 39,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 33,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "X": {
+   "cells": 19,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  ".....EEE.........................EEE.....",
+  "...EEDDDEE.....................EEDDDEE...",
+  "..EDDDDDDDE...................EDDDDDDDE..",
+  ".EDDDDDDDDJEEE.............EEEDDDDDDDDJE.",
+  ".EDDDDWWDDJZZZEEEEEEEEEEEEEZZZDDDWWDDDJE.",
+  ".EDDDDWWDDJZZZZEXXXXXXXXXXEZZZDDDWWDDDJE.",
+  ".EDDDDDDDJJZZZZEXXXXXXXXXEZZZZDDDDDDDJJE.",
+  ".EDDDDDJJJJZZZEEEEEEEEEEEEEZZZJDDDDJJJJE.",
+  ".EJJJJJJJJJZZEE...........EEZZJJJJJJJJJE.",
+  "..EJJJJJJJZZZEE...EEEEE...EZZZZJJJJJJJE..",
+  "...EJJJJJEZZZE..EEZZZZZEE..EZZZEJJJJJE...",
+  "....EEEEEZZZZE.EZZZZZZZZZE.EZZZZEEEEE....",
+  "........EZZZZEEZZZZZZZZZZZEEZZZZE........",
+  "........EZZZZEEZEEEZZZEEEZEEZZZZE........",
+  ".......EZZZZAEZZZJJZZZJJZZZEZZZZZE.......",
+  ".......EZZZZAEZZZJWZZZJWZZZEZZZZZE.......",
+  ".......EZZZZAEZZZJJZZZJJZZZEZZZZZE.......",
+  ".......EZZZZZEZZZEEZZZEEZZAEZZZZZE.......",
+  ".......EZZZZZEEZEEEEEEEEEAEEZZZZZE.......",
+  ".......EZZZZZEEZEZEEZEEZEAEEZZZZZE.......",
+  ".......EZZZZZZZEZZZEEEAAAEAZZZZZZE.......",
+  ".......EZZZZZZZZEEAAAAAEEAZZZZZZAE.......",
+  "........EZZZZZZZRRRRRRRRRZZZZZZAE........",
+  ".........EZZZZZZRRRRRRRRRZZZZAAE.........",
+  "..........EZZZZRRRRRRRRRRRZZAAE..........",
+  "...........EEWWWWWWWWWWWWWWAEE...........",
+  "............EWWWWWWWWWWWWWWWE............",
+  "............ERRRRRRRRRRRRRRRE............",
+  ".............EREEEEEEEEEEERE.............",
+  ".............EJJJJJJJJJJJJJE.............",
+  ".............EJJJJJAAAJJJJJE.............",
+  "..............EJJJJAAAJJJJE..............",
+  "..............EEEEEEEEEEEEE..............",
+  ".............EZZZZZRRRZZZZAE.............",
+  ".............EZZZZZEEZZZZZAE.............",
+  ".............EZZZZZEEZZZZAAE.............",
+  ".............EEEJJEEEEEJJEEE.............",
+  ".............EJJJJJJEJJJJJJE.............",
+  "..............EJJJJE.EJJJJE..............",
+  "...............EEEE...EEEE...............",
+  "........................................."
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "code": "P1388",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Гадалка с волшебным шаром",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Ярмарки и праздники",
+ "subject": "гадалка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 766,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 164,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 155,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "H": {
+   "cells": 153,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "Y": {
+   "cells": 101,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "Z": {
+   "cells": 93,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "V": {
+   "cells": 44,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 17,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 11,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  "..............EEEEE..............",
+  ".............EHHHHHE.............",
+  "............EHHHHHHVE............",
+  "...........EHHHHHHHVVE...........",
+  "..........EHHHHHHHVHHHE..........",
+  ".........EHHHHHHHHHHHHHE.........",
+  "........EHHHHHHHHHHHHHHHE........",
+  "........EHHHHHHHHHHHHHHVE........",
+  ".......EHHHHHHHYYYHHHHVVVE.......",
+  "........EHHHHHYRRRYHVVVVE........",
+  "........EHHHHHYRWRYVVVVVE........",
+  ".........EVVVVYRRRYVVVVE.........",
+  "..........EVVVZYYYZVVVE..........",
+  "..........EZZJJZZZJJZZE..........",
+  ".........EZZJWJJZJWJJZZE.........",
+  ".........EZZJWJJZJWJJZZE.........",
+  "........EEZZJJJJZJJJJZZEE........",
+  ".......EYYERRJJZZZJJRREYYE.......",
+  ".......EYEEEZZRZZZRZZEEEYE.......",
+  ".......EYEYYZZZRRRZZZYYEYE.......",
+  ".......EYYYEEEEZZZEEEEYYYE.......",
+  "......EEHHHHHHEEEEEVVVHHHEE......",
+  ".....EHHHHHVEESSSSSEEHHHHHHE.....",
+  "....EHHHHHVESSSSSSSSSEHHHHHHE....",
+  "...EHHHHHVESSSSSSSSSSSEHHHHHHE...",
+  "..EHHHHHVESSSSSSSSSSSSSEHHHHHHE..",
+  ".EHHHEEEEESWWWSSSSSSSSSSEEEEHHVE.",
+  ".EHHEZZZZESWWSSSYSSSSSSEZZZZEVVE.",
+  ".EHEEZZZZESSSSSSYSSSSSSEZZZZEVVE.",
+  "..EEEZZZZSSSSYYYYYYYSSSSZZZZEVE..",
+  "...EEZZZZSSSSSYYYYYSSSSSZZZZEE...",
+  "....EZZZZSSSSSSYYYSSSSSSZZZZE....",
+  ".....EZZZESSSSYYSYYSSSSEZZZE.....",
+  ".....EZZESSSSSYSSSYSSWSSEZZE.....",
+  "......EE.ESSSSSSSSSSSSSE.EE......",
+  "..........ESSSSSSSSSSSE..........",
+  "...........ESSSSSSSSSE...........",
+  "..........EYYYYYYYYYYYE..........",
+  ".........EYYYYYYYYYYYYYE.........",
+  ".........EYYYYYYYYYYYYYE.........",
+  "..........EYYYYYYYYYYYE..........",
+  "...........EEEEEEEEEEE...........",
+  "................................."
+ ]
+}

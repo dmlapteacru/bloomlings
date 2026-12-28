@@ -1,0 +1,115 @@
+{
+ "code": "P1376",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Солнце и луна в одном лице",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Фигуры, знаки и эмблемы",
+ "subject": "солнце и луна",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 44,
+ "N": 976,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 255,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 208,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 159,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "W": {
+   "cells": 125,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "N": {
+   "cells": 97,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "S": {
+   "cells": 89,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "R": {
+   "cells": 19,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 16,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 8,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "........................................",
+  "....................E...................",
+  "...................EOE..................",
+  "..................EOOE..................",
+  "..................EOOE..................",
+  "..............E...EOOOEEEEE.............",
+  ".............EOE..EOOONNNNNEE...........",
+  ".......EE....EOOEEOOOONNNNNNNEE.........",
+  "......EOOEE..EOOOEEOOOEEENNNNNNE........",
+  "......EOOOOEEEOOEEYYYEWWWEEENNNNY.......",
+  ".......EOOOOOEEEYYYYYYWWWWWWENNYYY......",
+  ".......EOOOOOEYYYYYYYYWWWWWWWENNYNE.....",
+  "........EOOOOYYYYYYYYYWWWWWWWWENNNNE....",
+  ".........EOOYYEEEEYYYYWWWEEEEWWENNNNE...",
+  ".....EEEEEEYYEYYYYEYYYWWEWWWWEWWENNYE...",
+  "....EOOOOEYYYYYYYYYYYYWWWWWWWWWWWEYYYE..",
+  ".....EOOOEYYYEEEEEYYYYWWWEEEEEWWWENYNE..",
+  "......EOEYYYEWWWWWEYYYWWEWWWWWEWWSENNE..",
+  ".......EEYYYEWJJWWEYYYWWEWWJJWEWSSENNNE.",
+  "...EEEEOEYYYYEJJWEYYYYEWWEWJJEWWSSENYNE.",
+  "..EOOOOOEYYYYYEEEYYYYYEWWWEEEWWWSSSYYYE.",
+  ".EOOOOOOEYYYYYYYYYYYYYEWWWWWWWWSSSSEYNE.",
+  "..EEOOOOEYYYYYYYYYYYYYEWWWWWWWWSSSSENNE.",
+  "....EEEOEYYYPPYYYYYYYEEWWWWWWPPSSSSENNE.",
+  ".......EEYYPPPPYYYYYEEEWWWWWPPPPSSENNNE.",
+  "......EOEYYYPPYYYYYYYYWWWWWWSPPSSSENNNE.",
+  ".....EOOEYYYYYYYYYYRRYRRWWWSSSSSSSENNE..",
+  "....EOOOOEYYYYYYYYRRRRRRRSSSSSSSSENYNE..",
+  ".....EEEEEOYYYYYYYEEEEEEESSSSSSSSEYYYE..",
+  "........EOEOYYYYYYYRRRRRSSSSSSSSENNYE...",
+  ".......EOOOOOOYYYYYYRRRSSSSSSSSENNNNE...",
+  ".......EOOOOEOOOOOOOOOSSSSSSSSENYNNE....",
+  "......EOOOOOOEOOOOOOOOSSSSSSSENYYYE.....",
+  "......EOOOEEEOEEOOOOOOSSSSSSENNNYE......",
+  ".....EOOEE..EOOOEEOOOOSSSEEENNNNE.......",
+  "......EE....EOOOEOOOOEEEENNNNNNE........",
+  "............EOEEEOOOOONNNNNNNEE.........",
+  ".............E...EOOONNNNNNEE...........",
+  ".................EOOOEEEEEE.............",
+  ".................EOOE...................",
+  ".................EOOE...................",
+  ".................EOE....................",
+  "..................E.....................",
+  "........................................"
+ ]
+}

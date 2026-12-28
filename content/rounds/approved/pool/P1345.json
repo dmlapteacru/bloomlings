@@ -1,0 +1,109 @@
+{
+ "code": "P1345",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Маска пекинской оперы",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Маски и костюмы",
+ "subject": "маска пекинской оперы",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 1018,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 416,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 207,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 120,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 74,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 70,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "E": {
+   "cells": 57,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "N": {
+   "cells": 41,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "A": {
+   "cells": 33,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................................",
+  "..................AAA..................",
+  "..............A..ARRRA..A..............",
+  ".........A..AAYAARRRRRAAYAA..A.........",
+  ".......AARAAYYYYYRRRRRYYYYYAARAA.......",
+  "......ARRRRYYYYYYRRRRRYYYYYYRRRRA......",
+  "......ARRRRRYYYYBBBBBBBYYYYRRRRRA......",
+  ".....ARRRRRBBBBBBBEEEBBBBBBBRRRRRA.....",
+  "......ARRRBBBBBBEEYYYEEBBBBBBRRRA......",
+  "......EERBBBBBBEYYYYYYYEBBBBBNREE......",
+  "......EBBBBBBBBEYYYYYYYEBBBNNNNNE......",
+  "......ENBBBBBBBEYYYYYYYENNNNNNNNE......",
+  ".......ENNNNNNNEYYYYYYYENNNNNNNE.......",
+  "........ENNNNNNEYYYYYYYENNNNNNE........",
+  ".........JWWWWWWJYYRYYJWWWWWWJ.........",
+  ".........JJJJWWWWJRRRJWWWWJJJJ.........",
+  "........JWJJJJJWWWRRRWWWJJJJJWJ........",
+  ".......JWWWWWJJJWWWRWWWJJJWWWWWJ.......",
+  ".......JWWWRRRRRWWWWWWWRRRRRWWWJ.......",
+  "....EEEJWWRRRRRRRWWWWWRRRRRRRWWJEEE....",
+  "...ERREWWWRRJJJJRWWWWWRJJJJRRWWWERRE...",
+  "..ERRRRWWWRJJJWWJWWWWWJWWJJJRWWWRRRRE..",
+  "..ERRRRWWWRRJJJJRWWWWWRJJJJRRWWWRRRRE..",
+  ".ERRRRRWWWWRRRRRRWWWWWRRRRRRWWWWRRRRRE.",
+  ".ERRRRRWWWWWRRRRWWWWWWWRRRRWWWWWRRRRRE.",
+  "..ERRRRWWWWWWWWWWWJWJWWWWWWWWWWWRRRRE..",
+  "...ERREWWWWWWWWWWWJJJWWWWWWWWWWWERRE...",
+  "....EEJWWWWWWWWWWWWWWWWWWWWWWWWWJEE....",
+  "......JWWWWRRWWWWWWWWWWWWWRRWWWWJ......",
+  "......JWWWRRWWWWWRRWRRWWWWWRRWWWJ......",
+  "......JWWWRWWWWWRRRRRRRWWWWWRWWWJ......",
+  ".......JWWRRWWWWJJJJJJJWWWWRRWWJ.......",
+  ".......JWWWWWWWWWRRRRRWWWWWWWWWJ.......",
+  ".......JWWWWWWWWWWRRRWWWWWWWWWWJ.......",
+  "........JWWWWWWWWWWWWWWWWWWWWWJ........",
+  "........JWWWWWBBWWWWWWWBBWWWWWJ........",
+  ".........JWWWWBBWWJJJWWBBWWWWJ.........",
+  "..........JWWWWWWWJJJWWWWWWWJ..........",
+  "...........JWWWWWWWJWWWWWWWJ...........",
+  "............JWWWWWWWWWWWWWJ............",
+  ".............JWWWWWWWWWWWJ.............",
+  "..............JJWWWWWWWJJ..............",
+  "................JJJJJJJ................",
+  "......................................."
+ ]
+}

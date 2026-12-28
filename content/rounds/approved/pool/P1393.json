@@ -1,0 +1,108 @@
+{
+ "code": "P1393",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Катапульта с арбузом",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Лаборатории и изобретения",
+ "subject": "катапульта",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 42,
+ "N": 660,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 260,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 140,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "O": {
+   "cells": 96,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "G": {
+   "cells": 60,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "X": {
+   "cells": 53,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "M": {
+   "cells": 29,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "D": {
+   "cells": 12,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "J": {
+   "cells": 10,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "......................................",
+  "...........................EEEEE......",
+  ".........................EEGGGGGEE....",
+  "........................EGGMGMMMGGE...",
+  ".......................EGGGMMGMGMGGE..",
+  ".......................EGGMGMGMGMGGE..",
+  ".......................EGGMJGGJGGMGGE.",
+  "......................EGGGMJJGJJGMGGE.",
+  ".......................EGGMJJGJJGMGE..",
+  ".......................EGGMGAAAMGMGE..",
+  "........................EGMGMGMGGMGE..",
+  "........................EGMGMGMGMGE...",
+  ".......................EOEOOOOEEEE....",
+  "......................EOEOOOOOEE......",
+  "....................EEOOOOOOOE........",
+  "...................EOOOOOEEEE.........",
+  ".................EEOOOOOE.............",
+  "...............EEEOOOOOE..............",
+  "..............EXXXEOOEE...............",
+  ".............EEXXXXEE.................",
+  "............EOEXXXXE..................",
+  "..EEEEEE..EEOEAAXXEE..................",
+  ".EXXXXXXEEOOOEAAEAAAE.................",
+  ".EXXXXXXEOOOEAAAEAAAAE................",
+  ".EXXXXXXEOOEAAAAEEAAAE................",
+  ".EXXXXXXEOOEAAAE.EAAAAE...............",
+  ".EXXXXXDEOEAAAAE..EAAAE...............",
+  ".EXDDDDDEEEAAAE...EAAAAE..............",
+  ".EDDDDDDEEAAAE.....EAAAE..............",
+  "..EEEEEEEAAAEEEEEEEEEAAAEEEEEEEE......",
+  "..EAEEEEEEAEEEEAAAAAEAAAEEEEEEAAE.....",
+  "..EAEAAAAAEAAAAAAAAAAAAAEAAAAAEEE.....",
+  "..EEAAOOOAAEAAAAAAAAAAAEAAOOOAAEE.....",
+  "..EAAOOEOOAEEAAAAAAAAAEEAOOEOOAEE.....",
+  "..EAOOXEXOOEEEEEEEEEEEEAOOXEXOOEE.....",
+  "..EAOEEXEEOEE.........EAOEEXEEOEE.....",
+  "..EAOOXEXOOEE.........EAOOXEXOOEE.....",
+  "..EEAOOEOOAE...........EAOOEOOAEE.....",
+  "...EEAOOOAEE...........EEAOOOAEE......",
+  "....EEEEEEE.............EEEEEEE.......",
+  ".....EEEEE...............EEEEE........",
+  "......................................"
+ ]
+}

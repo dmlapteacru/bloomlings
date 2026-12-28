@@ -1,0 +1,115 @@
+{
+ "code": "P1336",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Чёртик из табакерки",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Игрушки и настольные игры",
+ "subject": "чёртик из табакерки",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 853,
+ "colours": 9,
+ "volumes": {
+  "B": {
+   "cells": 213,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "E": {
+   "cells": 208,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 133,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 105,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "N": {
+   "cells": 69,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "A": {
+   "cells": 45,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 44,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "F": {
+   "cells": 21,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "W": {
+   "cells": 15,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  "...........A.........A...........",
+  "..........AYA.......AYA..........",
+  ".........AYYA.......AYYA.........",
+  ".........AYYA.......AYYA.........",
+  "........AYYYA.......AYYYA........",
+  ".........AYYAEEEEEEEAYYA.........",
+  ".........AYYARRRRRRRAYYA.........",
+  "......EEE.AARRRRRRRRRAA.EEE......",
+  ".....ERRREEREEERRREEEREERRRE.....",
+  ".....ERRREREJJJRRRJJJERERRRE.....",
+  ".....ERRRERJWWJJRJWWJJRERREE.....",
+  "......EEERRJWWJJRJWWJJRREEE......",
+  "........ERRJJJJJRJJJJJRRE........",
+  "..EEEE.EERRJJJJJRJJJJJRFEE.EEEE..",
+  ".ERRRREBBERRJJJRRRJJJRFFEBERRRRE.",
+  ".ERRRREBBERRREEEEEEERFFEBBERRRRE.",
+  ".ERRRFEBBBERREWWWWWEFFEBBBERRRFE.",
+  ".ERRFFEEBEERRREWRWEFFFEEBEERRFFE.",
+  "..EEERRRERREEFFEEEFFFERRERRREEE..",
+  "....ERRRRRRREAYYYYYYYERRRRREE....",
+  ".....ERRRRREYAAYYYYYEERRRREE.....",
+  "......EEEEEEYYYYYYYYENEEEEE......",
+  "......EBBBBEYYYYYYYYENNNNNE......",
+  "......EBBBNNEAAAAAAYYENNNNE......",
+  "......EBBNNNEYYYYYYYYENNNNE......",
+  "......EBEEEEYYYYYYYYEEEEENE......",
+  "......EENNNEYYYYYYYYENNNNEE......",
+  "......EBBBBBEAAAAAAENNBBBNE......",
+  "......EBBBBBBBBBBBBBBBBBBNE......",
+  "......EBBBBBBBBBBBBBBBBBBNE......",
+  "......EBBBBBBBBBBBBBBBBBNNE......",
+  "......EBBBBBBBBBYBBBBBBBNNE......",
+  "......EBBBBBBBBBYBBBBBBBNNE......",
+  "......EBBBBBBYYYYYYYBBBBNNE......",
+  "......EBBBBBBBYYYYYBBBBBNNE......",
+  "......EBBBBBBBBYYYBBBBBBNNE......",
+  "......EBBBBBBBYYYYYBBBBBNNE......",
+  "......EBBBBBBBYYBYYBBBBBNNE......",
+  "......EBBBBBBBBBBBBBBBBBNNE......",
+  "......EBBBBBBBBBBBBBBBBBNNE......",
+  ".......ENNNNNNNNNNNNNNNNNE.......",
+  "........EEEEEEEEEEEEEEEEE........",
+  "................................."
+ ]
+}

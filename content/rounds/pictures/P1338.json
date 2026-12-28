@@ -67,8 +67,10 @@
   "Z": 202,
   "A": 79
  },
- "status": "draft",
+ "status": "approved",
  "batch": "batch-1324",
  "createdAt": "2026-12-28",
- "history": []
+ "history": [],
+ "note": null,
+ "decidedAt": "2026-12-28"
 }

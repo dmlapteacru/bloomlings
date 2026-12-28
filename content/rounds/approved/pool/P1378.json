@@ -1,0 +1,110 @@
+{
+ "code": "P1378",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Ворона с кусочком сыра",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Птицы",
+ "subject": "ворона",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 39,
+ "N": 810,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 259,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "D": {
+   "cells": 166,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "J": {
+   "cells": 112,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 86,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 55,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "G": {
+   "cells": 48,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "O": {
+   "cells": 40,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "W": {
+   "cells": 22,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 22,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "....................EE......................",
+  ".................EEEDDE.....................",
+  "................EDDEDEE.....................",
+  "................EDDEEEEEEE..................",
+  ".................EEEDDDDDDE.................",
+  ".................EEDDDDDDDDE................",
+  ".................EDDDDDWWWWDEEE.............",
+  "................EDDDDDWWWWWWXXXEEE..........",
+  "................EDDDDDWWWJJWXXXXXXEEE.......",
+  "................EDDDDDWWWJJWXXXXXXXXXE......",
+  "................EDDDDDDWWWWJJXXEEEEEEEE.....",
+  "................EDDDDDDDDDJJJXEYYYYYYYYEEE..",
+  "..............EEEDDDDDDDJJJJEXEYOOYYYYOYYEE.",
+  "............EEDDDDDDDDJJJJJJEEEYOOOYYYYYYE..",
+  "...........EDDDDDDDDDDJJJJEE..EYYOOYYYYYYE..",
+  "..........EDDDDDDDEEEDDJJE....EYYYYYYOOYYE..",
+  ".........EDDDDDDDDDDDJDDJE...EYYYYYYYOOYOE..",
+  ".........EDDDDDDDDDDJJDDDJE..EYYYYYYYYYOOE..",
+  "........EDDDEEDDDDDJJJDDJJE...EEEEEEEEEEE...",
+  "........EDDEDEEDDJJJJJDDJJE.................",
+  ".......EEDEDDDEEEEJJJDDJJE..................",
+  "......EDEEDDDDJJJEEJJJJJJE..................",
+  ".....EDDEEDDJJJJJJEEJJJJE.........EEE.......",
+  "....EDDDDEJJJJJJJJEJJJJE........EEGGGE......",
+  "...EDDDDDEJJJJJJEEJJJJOOE......EGGGGGE......",
+  "...EDDDDJJEJJJEEJJJJJEOOE.....EGGGGGGE......",
+  "...EDDDDJJJEEEJJJJOEEEOOEEEEEEGGGGGGE.......",
+  "..EEJJJJJJJEEEEEEOOOOOOOOOEAAGGGGGGAAE......",
+  ".EAAAAAAAAAAAAAAEOOOOOOOOOEAAAAAAAAAAE......",
+  ".EAAAAAAAAAAAAAAAEEEEEEEEEAAAAAAAAAAAE......",
+  ".EAAAAAAAAAAAAAAAAAEEEEEEEEAAAAAAAAEEE......",
+  ".EAAAAAAAEEEEEEEEEEEEEEEEEEEEEEEEEEEE.......",
+  ".EGGGGGGGEEEEEEEEEEEEEEEEE..................",
+  "..EGGGGGGGE.................................",
+  "...EGGGGGGE.................................",
+  "....EEEGGE..................................",
+  ".......EE...................................",
+  "............................................"
+ ]
+}

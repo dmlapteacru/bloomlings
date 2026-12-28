@@ -1,0 +1,115 @@
+{
+ "code": "P1331",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Меч в камне",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Магические предметы",
+ "subject": "меч в камне",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 763,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 192,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 174,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Y": {
+   "cells": 114,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "G": {
+   "cells": 108,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "D": {
+   "cells": 75,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "O": {
+   "cells": 38,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 25,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 25,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "S": {
+   "cells": 12,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  "...............EEE...............",
+  "..............EYYYE..............",
+  ".............EYYYYYE.............",
+  "............EYYYYYYOE............",
+  ".....Y......EYYYYYOOE............",
+  "....YYY......EYYOOOE........Y....",
+  ".....Y.......EYYYYYE.......YYY...",
+  ".............ERRRRRE........Y....",
+  ".............ERRRRRE.............",
+  ".............EYYYYYE.............",
+  "......E......ERRRRRE......E......",
+  ".....EYEEEEEEERRRRREEEEEEEYE.....",
+  "....EYYYYYYYYYYYYYYYYYYYYYYYE....",
+  "...EYYYYYYYYYYYYRYYYYYYYYYYYOE...",
+  "...EYYOOOOYYYYYRRRYYYYYOOYYOOE...",
+  "....EOOOOOOOOOOOROOOOOOOOYOOE....",
+  ".....EOEEEEEEEEEEEEEEEEEEEOE.....",
+  "......E.....EWWWXSSWE.....E......",
+  "............EWWWXSSWE............",
+  "......Y.....EWWWXSSWE............",
+  ".....YYY....EWWWXSSWE............",
+  "......Y.....EWWWXSSWE............",
+  "............EWWWXSSWE......Y.....",
+  "...........EEEEEEEEWE.....YYY....",
+  ".........EEXXXXXXXXEE......Y.....",
+  "........EXXXXXXXXXXXXE...........",
+  ".......EXXXXXXXXXXXXXXEEEE.......",
+  "......EXXXXXXXXXXXXXXXXXXXEE.....",
+  "......EXXXXXXXXXXXXXXXXXXXXXE....",
+  "....EEEXXXXXXXXXXXXXXXXXXXXXEE...",
+  "...EGGGGXXXXXXXXXXXXXXXXXXXEEE...",
+  "..EGGGGGXXXXXXXXXDDXXXXXXXGGGGE..",
+  "..EGGGGGXXXXXXDDDDDXXXXXXDGGGGGE.",
+  "..EEGGEXEEXXXXDDDDXXXXXXDDGGGGGE.",
+  "..EEEEXXXXEXXXDDDDXXXXDDEEDEEGE..",
+  "..EDDDXXXXEEDDDDDDDDDDDEDDDDDEE..",
+  "...EDDDDDDDDDDDDDDDDDDEDDDDDDE...",
+  "..EGEGEEEEEDDDDDDDDDDDEEEEEGEGE..",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  "..EGGGGGGGGGGGGGGGGGGGGGGGGGGGE..",
+  "...EEEEEGGGGGGGGGGGGGGGGGEEEEE...",
+  "........EEEEEEEEEEEEEEEEE........",
+  "................................."
+ ]
+}

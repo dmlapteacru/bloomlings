@@ -1,0 +1,108 @@
+{
+ "code": "P1326",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Лось с гирляндой на рогах",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Лесные и горные животные",
+ "subject": "лось",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 42,
+ "N": 772,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 259,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 221,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "A": {
+   "cells": 138,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 49,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 44,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "B": {
+   "cells": 28,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 25,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "..EE..EE..E.....................E..EE..EE..",
+  ".EZZEEZZEEZE.EE.............EE.EZEEZZEEZZE.",
+  ".EZZZEZZEZZZEZZE...........EZZEZZZEZZEZZZE.",
+  ".EZZZZZZEZZZZZZE...........EZZZZZZEZZZZZZE.",
+  "..EZZZZZZZZZZZZE...........EZZZZZZZZZZZZE..",
+  "..EZZZZZZZZZZZZE...........EZZZZZZZZZZZZE..",
+  "..EZEBBBZZZZZZZE...........EZZZZZZZBBBEZE..",
+  "...EZBBBEZZZZZZE...........EZZZZZZEBBBZE...",
+  "...EZZBZEEZZZZZE...........EZZZZZEEZBZAE...",
+  "....EZZZZYYYRRRZEE.......EEZRRRYYYZZAAE....",
+  ".....EAAAYYYRRREEZEEEEEEEZEERRRYYYAAAE.....",
+  "......EEAAYAARAAEEEAAEAAEEEZZRAAYAAEE......",
+  "........EEEAAEEABBBEYYYEBBBZEEAAEEE........",
+  "...........EEEEEBBBAYYYABBBEEEEE...........",
+  "...........EEAAEABAAAYAAABAEAAEE...........",
+  "..........EAAAAEAJJJAAAJJJAEAAAAE..........",
+  ".........EAAAAAEJWWJJAJWWJJEAAAAAE.........",
+  ".........EAAAAEAJWWJJAJWWJJEEAAAEE.........",
+  "..........EEEEEEJJJJJAJJJJJEEEEEE..........",
+  "...............EJJJJJAJJJJJE...............",
+  "...............EAJJJAAAJJJEE...............",
+  "................EEZZZZZZZEE................",
+  "................EZZZZZZZZZE................",
+  "...............EZZZZZZZZZZZE...............",
+  "...............EZZEEZZZEEZZE...............",
+  "..............EZZZEEZZZEEZZAE..............",
+  "...............EZZZZZZZZZZAE...............",
+  "...............EZZEZZZZZEAAE...............",
+  "................EZZEEEEEAAE................",
+  "...............EREEEEEEEEERE...............",
+  "..............ERRRRRRRRRRRRRE..............",
+  "..............ERRRYYRRRYYRRRE..............",
+  ".............EAERRRRRRRRRRREAE.............",
+  ".............EAAEEEEEEEEEEEAAE.............",
+  ".............EAAAAAAAAAAAAAAAE.............",
+  ".............EAAAAAAAAAAAAAAEE.............",
+  "..............EAAAAAAAAAAAEEE..............",
+  "...............EAAAAAEEEEEEE...............",
+  "................EEEEEEEEEEE................",
+  "..................EEEEEEE..................",
+  "..........................................."
+ ]
+}

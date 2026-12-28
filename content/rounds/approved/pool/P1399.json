@@ -1,0 +1,107 @@
+{
+ "code": "P1399",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Утка-мандаринка",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Птицы",
+ "subject": "утка-мандаринка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 36,
+ "N": 944,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 196,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 165,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "W": {
+   "cells": 151,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 125,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "T": {
+   "cells": 93,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "A": {
+   "cells": 84,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "V": {
+   "cells": 80,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "R": {
+   "cells": 39,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 11,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "...........................EEEEEEE..........",
+  "........................EEETTTTTTTE.........",
+  ".......................ETTTTTTTTTTTE........",
+  "......................ETTTTTTTTTTTTTE.......",
+  ".....................ETTTTTTTTTTTTTE........",
+  "....................ETTTTTTTTTTWWWWWE.......",
+  "...................ETTTTTTTTTWWWWWWWWE......",
+  "....................EEERRRRWWWWJJJWWWE......",
+  "...............E....ERRRRRRWWWWJWJWWWEEEE...",
+  ".............EEOEEEERRRRRRWWWWWJJJWWWWRRRE..",
+  "............EOOOOOORRRRRRWWWWWWJJJWWWRRRRRE.",
+  "...........EOOOOOOOORRREEWWWWWWWWWWWWRRRRRE.",
+  "..........EOOOOOOOOOOEE.EEOOOWWWWWWWWEREEE..",
+  "..EE......EOOOOOWOOOOOE.EOOOOOOOWWWWWEE.....",
+  ".ETTE.....EOOOOOWOOOOOE.EOOOOOOOOEWWE.......",
+  ".ETTTE...EOOOOOOWOOOOOOEEOOOOOOOEWEE........",
+  "..ETTTEE.EOOOOOOWOOOOOOOEOOOOOOEEE..........",
+  "..ETTTTTEEOOOOOOOOOOOOOEWEEEEEEVVVE.........",
+  "..ETTTTTTEOOOOOOOOOOOWWWWVVVVVWWVVVE........",
+  "...ETTTTTEAAAAAAAAAAAAWWWVVVVWWVVVVE........",
+  "....ETTTEAAAAAAAAAAAAAAWWVVVVWWVVVVVE.......",
+  ".....ETTEAAAAAAAAAAAAAAWWWVVVWWVVVVVE.......",
+  "......ETEAAAAAAAAAAAAAAWWWVVVVVVVVVVE.......",
+  ".......EEAAAAAAAAAAAAAWWWWVVVVVVVVVVE.......",
+  ".......EWEAAAAAAAAAAAWWWWWVVVVVVVVVE........",
+  "........EWEEAAAAAAWWWWWWWWWVVVVVVVVE........",
+  "......EEEWWWEEEEEWWWWWWWWWWVVVVVVVEEE.......",
+  "...EEESSSSSSSEEEEEEEEEEEEEESSEEESSSSSEEE....",
+  "..ESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSE...",
+  ".ESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSE..",
+  "..ESSWWWWSSSSSSWWWWSSSSSSWWWWSSSSSWWWWSSE...",
+  "...EESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSEE....",
+  ".....EEEEEESSSSSSSSSSSSSSSSSSSSSEEEEEE......",
+  "...........EEEEEEEEEEEEEEEEEEEEE............",
+  "............................................"
+ ]
+}

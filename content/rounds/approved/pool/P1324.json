@@ -1,0 +1,112 @@
+{
+ "code": "P1324",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Крот-шахтёр с киркой",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Профессии и увлечения",
+ "subject": "крот",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 42,
+ "N": 1048,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 322,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 304,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "W": {
+   "cells": 89,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 88,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "O": {
+   "cells": 65,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 56,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "D": {
+   "cells": 56,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "Y": {
+   "cells": 46,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 22,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..........................................",
+  ".............EEEEEEE......................",
+  "...........EEYYYYYYYEE....................",
+  ".........EEYYYEEEEEYYYEE..................",
+  "........EYYYYEEWWWEEYYYOE.................",
+  ".......EYYYYYEWWWWWEEYYOOE................",
+  "......EYYYYYEEWWWWWEEYYOOOE..EEEEE........",
+  "......EYYYYYEEWWWWWEEOOOOOEEEWWWWWEE......",
+  ".....EYYYYYYYEEWWWEEOOOOOOEWWWWWWWWWE.....",
+  "....EEEEEEEEEEEEEEEEEEEEEEEWWWWWWWWWWE....",
+  "....EOOOOOOOOOOOOOOOOOOOOOOWWWWWWWWWWWE...",
+  "....EOOOOOOOOOOOOOOOOOOOOOEWWEAAAEWWWWWE..",
+  ".....EEEEEEJJJOOOOOJJJEEEEWWEEAAAEEWWWWE..",
+  ".....EXXXXXJWJEEEEEJWJXWWWWE.EAAAE.EWWWWE.",
+  ".....EXXXXXJJJEEPEEJJJXWWWEE.EAAAE..EWWWE.",
+  ".....EXXXXXJJJEPPPPJJJXWWEDE.EAAAE...EWWE.",
+  "......EXXXXEXEPPPPPEXEXXEDE..EAAAE....EE..",
+  "......EXXXXEXEPPPPPEXEXDDDE..EAAAE........",
+  "......EXXXXEXXEPPPEXXEDDDDE..EAAAE........",
+  ".......EXXXEXXXEEEXXXEDDDE...EAAAE........",
+  ".......EEEXXEXEXXXEXEDDEEE...EAAAE........",
+  "......EXXXXXXEEEEEEEXXXXXXE..EAAAE........",
+  "....EEEEXXXXXXXXXXXXXXXXXXE..EEEEE........",
+  "...EXXXXEXXXXXXXXXXXXXXXXXDEEPPPPE........",
+  "..EXXXXXDXXXXXXXXXXXXXXXXDDEPPPPPPE.......",
+  ".EXXXXXXDXXXXXXXXXXXXXXXXDDEPPPPPPE.......",
+  ".EXXXXXXDXXXXXXXXXXXXXXXXDDEPPPPPPE.......",
+  ".EXXXXXDDXEXXXXXXXXXXXEXDDDEPPPPPPE.......",
+  ".EXXXXDDEEXXXXXXXXXXXXXEDDDEEPPPPE........",
+  "..EXDDDDXEXXXXXXXXXXXXXEDDDE.EEEEE........",
+  "...EDDDEXEXXXXXXXXXXXXXEDDDE.EAAAE........",
+  "....EEEXXEXXXXXXXXXXXXXEDDE..EAAAE........",
+  "......EXXXEXXXXXXXXXXXEDDDE..EAAAE........",
+  ".......EXXEXXXXXXXXXXXEDDE...EAAAE........",
+  "........EXXEXXXXXXXXXEDDE....EAAAE........",
+  ".........EEEXXXXXXXXXEEE.....EAAAE........",
+  "........EPPPEEXXXXXEEPPPE....EAAAE........",
+  ".......EPPEPEPEEEEEPEPEPPE...EAAE.........",
+  ".......EPPPPPPPEEEPPPPPPPE....EE..........",
+  "........EPPPPPE...EPPPPPE.................",
+  ".........EEEEE.....EEEEE..................",
+  ".........................................."
+ ]
+}

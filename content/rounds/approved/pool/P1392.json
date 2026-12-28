@@ -1,0 +1,115 @@
+{
+ "code": "P1392",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Мандрил",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Саванна и джунгли",
+ "subject": "мандрил",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 888,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 347,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 197,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "S": {
+   "cells": 85,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "R": {
+   "cells": 71,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 68,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 40,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "P": {
+   "cells": 38,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 24,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "O": {
+   "cells": 18,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  "................EEE................",
+  "...........E...EAAAE...E...........",
+  ".........EEAEEEAAAAAEEEAEE.........",
+  "........EAAAAAAAAAAAEAAAAAE........",
+  ".......EAAAAAAAAAAAEEAAAAAEE.......",
+  ".......EAAAAAAEAAEEEAAAAAAEE.......",
+  ".....EEEAAAAEEEEEEEEEAAAAEEEEE.....",
+  "....EAAAAAEEEEAAAAAAAEEEEEEAAAE....",
+  "...EAAAAAEEEAAAAEEEAAAAEEEAAAAAE...",
+  "...EAAAAAAEEEEEEAAAEEEEEEAAAAAEE...",
+  "...EAAAAAEEAAAAAAAAAAAAAEEAAAEEE...",
+  "...EEEEEEEAAAAAAAAAEEEEEEEEAEEEE...",
+  "...EPPEEEAEEEEEEEEEEEEEEEEEEEPPE...",
+  "..EPPPPEEAAEJJJEEREEJJJEEEEEPPPPE..",
+  "..EPPPPPAAAJOOJJRRRJOOJJEEEPPPPPE..",
+  ".EEPPPPPAAAJOSJJRRRJOSJJEEEPPPPPEE.",
+  ".EAEPPPEAAESJJJERRREJJJSEEEEPPPEEE.",
+  ".EAAEEEEAABBBSSERRRESSBBBEEEEEEEEE.",
+  "..EAAAEEAESSBBSERRRRSBBSSEEEAAEEE..",
+  "...EEEAEAESSSSSERRRRSSSSSEEEAEEE...",
+  "...EAAAEAEBBBSSRRRRRSSBBBEEEAAAE...",
+  "...EAAAAEESSBBSRRRRRSBBSSSEAAAAE...",
+  "...EAAAAESBBBSSRRRRRSSBBBSEAAAAE...",
+  "...EAAAAESSSBBSERRRRSBBSSSEEAAAE...",
+  "...EEEEEESBBBSSERRRRSSBBBSEEEEEE...",
+  "....EEEEESSSBBEERRREEBBSSSEEEEE....",
+  "......EEESSSSERRRRRRRESSSSEEE......",
+  ".........ESSSERRRRRRRESSSE.........",
+  ".........ESSSERERRRERESSSE.........",
+  ".........EESSEERRRRREESSEE.........",
+  ".........EYEEEYEEEEEYEEEOE.........",
+  ".........EYYYYEEEEEEEYOOOE.........",
+  ".........EYYYYYYYYYYYOOOOE.........",
+  "..........EYYYEEEEEEEOOOE..........",
+  "..........EYEYYYYYYYYYEOE..........",
+  "...........EEYYYYYYYYYEE...........",
+  "............EEYYYYYYYEE............",
+  ".............EYYYYYYYE.............",
+  "..............EYYYYYE..............",
+  "..............EYYYYYE..............",
+  "...............EYYYE...............",
+  "................EEE................",
+  "..................................."
+ ]
+}

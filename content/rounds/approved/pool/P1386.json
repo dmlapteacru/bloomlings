@@ -1,0 +1,115 @@
+{
+ "code": "P1386",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Птенец в рыцарском шлеме",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Птицы",
+ "subject": "шлем с птенцом",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 44,
+ "N": 826,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 224,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 160,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 120,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 97,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "X": {
+   "cells": 95,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 40,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "D": {
+   "cells": 35,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "F": {
+   "cells": 29,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "O": {
+   "cells": 26,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..............................",
+  "........EEEEE.................",
+  ".....EEERRRRREE...............",
+  "...EERRRRRRRRRRE..............",
+  "..ERRRRRRRRRRRRRE.............",
+  "..ERRRRRRRRRRRRRRE............",
+  ".ERRRRRRRRRRRRRRRRE...........",
+  ".ERRRRRRFFFFFRRRRRE...........",
+  ".ERRRRFFFFFFFRRRRRFE..........",
+  "..EFFFFFFEEEFFRRRRFE..........",
+  "...EEFFEE...EFRRRRFE..........",
+  ".....EE......ERRRRFE..........",
+  "..........EEEERRRFFEEEE.......",
+  "........EEWWEEEEEEEEEWWEE.....",
+  ".......EWWWWWWWWWWWWWWWWWE....",
+  "......EWWWWWWWWWWWWWWWWWWWE...",
+  "......EWWWWWWWWWWWWWWWWWWWE...",
+  ".....EWWWWWWWWWWWWWWWWWWWWWE..",
+  ".....EWWWWWWWWWWWWWWWWWWWWWE..",
+  "....EWWWEWWEWWEWWWEWWEWWEWWWE.",
+  "....EWWWEWWEWWEWWWEWWEWWEWWWE.",
+  ".....EWWWWWWWWWWWWWWWWWWWWWE..",
+  "......EEEEEEEEEEEEEEEEEEEEE...",
+  "......EXXXXXXXXXXXXXXXXXDDE...",
+  ".....EXXXXXXXEEEEEEEXXXXDDDE..",
+  ".....EXXXXXJEYYYYYYYEJXXDDDE..",
+  ".....EXXXEJEYYYYYYYYYEJEDDDE..",
+  ".....EXXEJEYYJJYYYJJYYEJEDDE..",
+  ".....EXXEJEYJWJJYJWJJYEJEDDE..",
+  ".....EXXEJEYJWJJYJWJJYEJEDDE..",
+  "......EXEJEYJJJJYJJJJYOEEDE...",
+  "......EXEJEYYJJOOOJJYOEEEDE...",
+  "......EXXEERRYOOOOOYRREEDDE...",
+  "......YYXXXEYYYOOOYOOEDDDYY...",
+  "......YYXXXXEOOOOOOOEXDDDYY...",
+  "......EXXXXXXXOOOOXXXXDDDDE...",
+  "......EXXXXXXXXXXXXXXXDDDDE...",
+  ".....EEEEEXXXXXXXXXXXXXEEEEE..",
+  "....EYYYYYEEEEEEEEEEEEEYYYYYE.",
+  "....EYYYYYYYYYYYYYYYYYYYYYYYE.",
+  ".....EYYYYYYYYYYYYYYYYYYYYYE..",
+  "......EEYYYYYYYYYYYYYYYYYEE...",
+  "........EEEEEEEEEEEEEEEEE.....",
+  ".............................."
+ ]
+}

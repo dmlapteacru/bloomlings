@@ -1,0 +1,93 @@
+{
+ "code": "P1369",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Очки с носом и усами",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Маски и костюмы",
+ "subject": "очки с носом и усами",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 38,
+ "N": 1156,
+ "colours": 6,
+ "volumes": {
+  "A": {
+   "cells": 337,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "E": {
+   "cells": 285,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "J": {
+   "cells": 190,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "S": {
+   "cells": 190,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Z": {
+   "cells": 133,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "W": {
+   "cells": 21,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  ".....EEEEEEEE.................EEEEEEEE.....",
+  "...EEAAAAAAAAEEE...........EEEAAAAAAAAEE...",
+  "..EAAAAAAAAAAAAAEE.......EEAAAAAAAAAAAAAE..",
+  "..EAAAAAEEAAEEAAAAE.....EAAAAEEAAEEAAAAAE..",
+  "...EAAAAAAEEAAAAAAAE...EAAAAAAAEEAAAAAAE...",
+  "....EAAAAAAAAAAAAAAE...EAAAAAAAAAAAAAAE....",
+  ".....EEEAAAAAAAAAAE.....EAAAAAAAAAAEEE.....",
+  "......EEEEEEEEEEEE.......EEEEEEEEEEEE......",
+  ".....EJJJJJJJJJE...........EJJJJJJJJJE.....",
+  "....EJJJSSSSSJJJE.........EJJJSSSSSJJJE....",
+  "...EJJSSSSSSWWWJJE..EEE..EJJSSSSSSWWWJJE...",
+  "..EJJSSSSSSSSWWSJJEEZZZEEJJSSSSSSSSWWSJJE..",
+  "..EJJSSSSSSSSSSSJJEZZZZZEJJSSSSSSSSSSSJJE..",
+  "..EJSSSSSJJJSSSSSJEZZZZZEJSSSSSJJJSSSSSJE..",
+  ".EJJSSSSJJJJJSSSSJEZZZZZEJSSSSJJJJJSSSSJJE.",
+  ".EJJSSSJWWJJJJSSSJEZZZZZEJSSSJWWJJJJSSSJJE.",
+  ".EJJSSSJWWJJJJSSSJEZZZZZZESSSJWWJJJJSSSJJE.",
+  "..EJSSSJJJJJJJSSSJEZZZZZZESSSJJJJJJJSSSJE..",
+  "..EJJSSSJJJJJSSSJEZZZZZZZEJSSSJJJJJSSSJJE..",
+  "..EJJSSSSJJJSSSSJEZZZZZZZEJSSSSJJJSSSSJJE..",
+  "...EJJSSSSSSSSSEEZZZZZZZZZEESSSSSSSSSJJE...",
+  "....EJJJSSSSSJEZZZWWZZZZZZZZEJSSSSSJJJE....",
+  ".....EJJJJJJJEZZZZWZZZZZZZZZZEJJJJJJJE.....",
+  "......EEJJJJEZZZZZZZZZZZZZZZZZEJJJJEE......",
+  "........EEEEEZZZZZZZZZZZZZZZZAEEEEE........",
+  ".............EZZZZZZZZZZZAAAAE.............",
+  "...EEE.......EEZZZEEZZZEEAAAEE.......EEE...",
+  "..EAAAEE...EEAAAAAAAAAAAAAAAAAEE...EEAAAE..",
+  "..EAAAAAEEEAAAAAAAAEEEEEAAAAAAAAEEEAAAAAE..",
+  "..EAAAAAEEEAAAAAEEEAAAAAEEEAAAAAEEEAAAAAE..",
+  "...EAAAAAAAAAEEEAAAAAAAAAAAEEEAAAAAAAAAE...",
+  "....EAAAEEEAAAAAEEEAAAAAEEEAAAAAEEEAAAE....",
+  ".....EAAAAAAAEEEAAAAAAAAAAAEEEAAAAAAAE.....",
+  "......EAAAAAAAAAAAAAEEEAAAAAAAAAAAAAE......",
+  ".......EEAAAAAAAAEEE...EEEAAAAAAAAEE.......",
+  ".........EEEEEEEE.........EEEEEEEE.........",
+  "..........................................."
+ ]
+}

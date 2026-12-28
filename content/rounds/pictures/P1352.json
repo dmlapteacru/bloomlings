@@ -69,8 +69,10 @@
   "O": 69,
   "Y": 37
  },
- "status": "draft",
+ "status": "approved",
  "batch": "batch-1349",
  "createdAt": "2026-12-28",
- "history": []
+ "history": [],
+ "note": null,
+ "decidedAt": "2026-12-28"
 }

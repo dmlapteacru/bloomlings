@@ -1,0 +1,110 @@
+{
+ "code": "P1354",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Корова на парашюте",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Воздушный транспорт",
+ "subject": "корова на парашюте",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 44,
+ "N": 859,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 209,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 171,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 171,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 135,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 69,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 55,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 26,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "X": {
+   "cells": 23,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".....................................",
+  "..............AAAAAAAAA..............",
+  "..........AAAAYRRRRYYYRAAAA..........",
+  "........AARYYYYRRRRYYYYRRRYAA........",
+  ".......ARRRYYYRRRRRYYYYRRRRYYA.......",
+  ".....AARRRYYYYRRRRRYYYYYRRRRYYAA.....",
+  "....AYRRRYYYYYRRRRRYYYYYRRRRYYYAA....",
+  "....AYRRRYYYYYRRRRRYYYYYRRRRRYYYA....",
+  "...AYRRRRYYYYYRRRRRYYYYYRRRRRYYYRA...",
+  "..AYYRRRYYYYYYRRRRRYYYYYRRRRRYYYYRA..",
+  "..AYRRRRYYYYYRRRRRRYYYYYYRRRRRYYYRA..",
+  ".AYYRRRRYYYYYRRRRRRYYYYYYRRRRRYYYRRA.",
+  ".AYYRRRRYYYYYRRRRRRYYYYYYRRRRRYYYYRA.",
+  ".AYYRRRRYYYYYRRRRRRYYYYYYRRRRRYYYYRA.",
+  "..EERRRRYYYYYRRRRRRYYYYYYRRRRRYYYEE..",
+  "...EEEEAAAAAEEEAAAAAAAEEEAAAAAEEEE...",
+  "....EEE.....EEE.......EEE.....EEE....",
+  ".....EEE....EEEE.....EEEE....EEE.....",
+  ".....EEEE...EEEA.....AEEE...EEEE.....",
+  "......EEEE...EEAAEEEAAEE...EEEE......",
+  ".......EEE...EEAEWWWEAEE...EEE.......",
+  "........EEE..EJJJWWWWWEE..EEE........",
+  "........EEEE.EJJWWWWWWWE.EEEE........",
+  "........EEEEEWWJJWWWJJWXEEEEE........",
+  ".......EJJEEEWWJWWWWJWXXEEEJJE.......",
+  "........EJJEEWWJJWWWJJWXEEJJE........",
+  ".........EEWEWWJJWWWJJWXEWEE.........",
+  ".........EWWWWEPPPPPPPEXWWWE.........",
+  ".........EWWWEPPEEPEEPPEWWWE.........",
+  ".........EWWWEPPEPPPEPPEWWWE.........",
+  "..........EWWWEPPEEEPPEWWWE..........",
+  "..........EXXXWEEPPPEEWXXXE..........",
+  "...........EEWWWWEEEWWWXEE...........",
+  "...........EWWWJJJWWWWWXXE...........",
+  "...........EWWJJJJWWWJJXXE...........",
+  "...........EWWJJJWWWJJJXXE...........",
+  "...........EWEWWWWWWJJJEXE...........",
+  "............EWWWWWWWWWWWE............",
+  "...........EWWWWWWWEEWWWWE...........",
+  "...........EWWWWXEEEWWWWWE...........",
+  "...........EJJJJJEEEJJJJJE...........",
+  "............EWXXE...EWWEE............",
+  ".............EEE.....EEE.............",
+  "....................................."
+ ]
+}

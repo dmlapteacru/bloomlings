@@ -1,0 +1,105 @@
+{
+ "code": "P1338",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Человек-невидимка",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Маски и костюмы",
+ "subject": "человек-невидимка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 857,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 216,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 202,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "D": {
+   "cells": 122,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "R": {
+   "cells": 122,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "A": {
+   "cells": 79,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 64,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 52,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  "...........EEEEEEEEEEE...........",
+  "..........EDDDDDDDDDDDE..........",
+  ".........EDDDDDDDDDDDDDE.........",
+  ".........EDDDDDDDDDDDDDE.........",
+  ".........EDDDDDDDDDDDDDE.........",
+  ".........EEDDDDDDDDDDDEE.........",
+  "........ERRDDDDDDDDDDDRRE........",
+  "......EEEERRRRRRRRRRRRREEEE......",
+  ".....EDDDDEEEEEEEEEEEEEDDDDE.....",
+  ".....EDDDDDDDDDDDDDDDDDDDDDE.....",
+  ".....EDDDDDDDDDDDDDDDDDDDDDE.....",
+  "......EEEEEEEEEEEEEEEEEEEEE......",
+  ".................................",
+  "..........EEEEEEEEEEEEE..........",
+  "........EJJJJJJJJJJJJJJJE........",
+  ".......EJJWWJJJJJJWWJJJJJE.......",
+  "........EJWJJJJJEJWJJJJJE........",
+  ".........JJJJJJJ.JJJJJJJ.........",
+  "..........JJJJJ...JJJJJ..........",
+  ".............EEEEEEE.............",
+  "..........EEERRRRRRREEE..........",
+  ".........ERRRRRRRRRRRRRE.........",
+  "........ERRRRRRRRRRRRRRRE........",
+  "........ERRRRRRRRRRRRRRRE........",
+  "......EEERRRRRRRRRREEERREEE......",
+  ".....EZZZERRRRRRRRRRRREEAZZE.....",
+  ".....EZZEZZZZZZZZRRRRREAEZZE.....",
+  "....EZZZZZZZZZZZZZRRRREAAZZZE....",
+  "....EZZZZZZZZZZZZZRRRREAAZZZE....",
+  "...EZZZZAZZZZZZZZZRRRRREAZZZZE...",
+  "...EZZZAEZZZZZZZZZRRRRREEAZZZE...",
+  "..EZZZZAEZZZZZZEEERRRRREEAZZZZE..",
+  "..EZZZZAEZZZZZZEAEWWWWREAAZZZZE..",
+  ".EZZZZAAZZZZZZZEEEZRREEAAAZZZZAE.",
+  ".EZZZAAAZZZZZZZZZZZZAAAAAAZZZZAE.",
+  ".EAAAAAAZZZZZZZEEEZZZAAAAAAZZAAE.",
+  ".EWWWWWWZZZZZZZEAEZZZAAAAEWWWWWE.",
+  ".EWWWWWWZZZZZZZEEEZZZAAAAEWWWWWE.",
+  ".EWWWWWWZZZZZZZZZZZZZAAAAEWWWWWE.",
+  "..EWWWWWZZZZZZZZZZZZZAAAAAWWWWE..",
+  "...EEEEEEAAAAAAAAAAAAAAAEEEEEE...",
+  ".........EEEEEEEEEEEEEEE.........",
+  "................................."
+ ]
+}

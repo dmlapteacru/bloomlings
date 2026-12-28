@@ -1,0 +1,115 @@
+{
+ "code": "P1340",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Перчик чили дышит огнём",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Овощи и урожай",
+ "subject": "перец чили",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 44,
+ "N": 762,
+ "colours": 9,
+ "volumes": {
+  "R": {
+   "cells": 309,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 134,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "F": {
+   "cells": 87,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "O": {
+   "cells": 85,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "G": {
+   "cells": 43,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 28,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 23,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "M": {
+   "cells": 11,
+   "name": "Мох",
+   "hex": "#2B793D"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "........................................",
+  "................EE......................",
+  "..............EEGGE.....................",
+  ".............EGGGGGE....................",
+  "............EGGGGGE.....................",
+  "............EGGGGE......................",
+  ".........EEEEEEEEEE.....................",
+  ".......EEGGGGGGGGMMEE...................",
+  "......EGGGGGGGGGGMMMME..................",
+  "......EGGGGGGGGGMMMMME..................",
+  "......ERRRRRRRRRRRREEE..................",
+  "......ERRRRRRRRRRRRRFE..................",
+  "......EREEERRRRRRREEEFE.......RRRRRR....",
+  ".....ERRRJJERRRRJEJFFFE......ROOOOOOR...",
+  ".....ERRJWWJJRRJWWJJFFE.....ROOOOOOOOR..",
+  ".....ERRJWWJJRRJWWJJFFE.RRRRROOOOOOOOOR.",
+  ".....ERRJJJJJRRJJJJJFERROOORRRROOOOOOOR.",
+  ".....ERRJJJJJRRJJJJJFROORRRYYYYROOOOOOR.",
+  ".....ERRRJJJRRRFJJJFEOORYOOOOYYYYOOOOOR.",
+  "......ERRRRRRRRFFFEEEERYOWWWWYYYYYROOR..",
+  "......ERRRRRRRRFFEWWWWRYOWWWWWYYYYROR...",
+  "......ERRRRRRRFFFEFFFFORYOWWOOYYYYROOR..",
+  "......ERRRRRRRRFFFEEEERORRROYYYRRROOOR..",
+  "....EEEERRRRRRRFFFFE...RRRORRRROOOOOOR..",
+  "...ERRRRRRRRRRRFFFFE......RRRROOOOOOR...",
+  "..ERRRRRERRRRRRFFFFE..........ROOOOR....",
+  ".ERRRRRRERRRRRRFFFE............RRRR.....",
+  ".ERRRRRFERRRRRRFFFE.....................",
+  "..ERRRFFERRRRRRRFFFE....................",
+  "..EFFFFEERRRRRRRFFFE....................",
+  "...EEEE..ERRRRRRRFFE....................",
+  ".........ERRRRRRRRFE....................",
+  "..........ERRRRRRRRFE...................",
+  "..........EFRRRRRRRRE...................",
+  "...........EFRRRRRRRRE..................",
+  "............EFRRRRRRRRE.................",
+  ".............EFFRRRRRRREE...............",
+  "..............EFFRRRRRRRREE.............",
+  "...............EFFFRRRRRRRREE...........",
+  "................EEFFFFRRRRRRRE..........",
+  "..................EEFFFFFFRRRE..........",
+  "....................EEEEEFFFFE..........",
+  ".........................EEEE...........",
+  "........................................"
+ ]
+}

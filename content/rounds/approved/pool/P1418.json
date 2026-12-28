@@ -1,0 +1,108 @@
+{
+ "code": "P1418",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Король червей",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Игрушки и настольные игры",
+ "subject": "король червей",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 43,
+ "N": 1177,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 531,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 154,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 120,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 100,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 96,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 96,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Z": {
+   "cells": 64,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 16,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "..EWWWWWWWWWWWWWWWWWWWWWWWWWE..",
+  ".EWRRWRRWWWWWWWWWWWWWWWWWWWWWE.",
+  ".EWRRRRRWWWWYWWYYYWWYWWWWWWWWE.",
+  ".EWRRRRRWWWWYYWYRYWYYWWWWWWWWE.",
+  ".EWWRRRWWWWWYYYYYYYYYWWWWWWWWE.",
+  ".EWWWRWWWWWWYRYYBYYRYWWWWWWWWE.",
+  ".EWWWWWWWWWWEEEEEEEEEWWWRRWRRE.",
+  ".EWWWWWWWWWAAZZZZZZZAAWWRRRRRE.",
+  ".EWWWWWWWWWAZZEEZEEZZAWWRRRRRE.",
+  ".EWWWWWWWWWAZZJJZJJZZAWWWRRRWE.",
+  ".EWWWWWWWWWAZZJJZJJZZAWWWWRWWE.",
+  ".EWWWWWWWWWAZRZZZZZRZAWWWWWWWE.",
+  ".EWWWWWWWWWAZAAAZAAAZAWWWWWWWE.",
+  ".EWWWWWWWWWAAAARRRAAAAWWWWWWWE.",
+  ".EWWWWWWWWWWAAAAAAAAAWWWWWWWWE.",
+  ".EWWWWBBBBBWWAAAAAAAWWBBBBBWWE.",
+  ".EWWWBBBBBBBYWWAAAWWYBBBBBBBWE.",
+  ".EWWBBBBBBBYYYYWAWYYYYBBBBBBBE.",
+  ".EWBBYBBRRRRYYYYYYYYYRRRRBBYBE.",
+  ".EWBBBBRRRRRRRYRRRYRRRRRRBBBBE.",
+  ".EBYBBRRRRYYYYYYYYYRRRRBBYBBWE.",
+  ".EBBBBBBBYYYYWAWYYYYBBBBBBBWWE.",
+  ".EWBBBBBBBYWWAAAWWYBBBBBBBWWWE.",
+  ".EWWBBBBBWWAAAAAAAWWBBBBBWWWWE.",
+  ".EWWWWWWWWAAAAAAAAAWWWWWWWWWWE.",
+  ".EWWWWWWWAAAARRRAAAAWWWWWWWWWE.",
+  ".EWWWWWWWAZAAAZAAAZAWWWWWWWWWE.",
+  ".EWWWWWWWAZRZZZZZRZAWWWWWWWWWE.",
+  ".EWWRWWWWAZZJJZJJZZAWWWWWWWWWE.",
+  ".EWRRRWWWAZZJJZJJZZAWWWWWWWWWE.",
+  ".ERRRRRWWAZZEEZEEZZAWWWWWWWWWE.",
+  ".ERRRRRWWAAZZZZZZZAAWWWWWWWWWE.",
+  ".ERRWRRWWWEEEEEEEEEWWWWWWWWWWE.",
+  ".EWWWWWWWWYRYYBYYRYWWWWWWRWWWE.",
+  ".EWWWWWWWWYYYYYYYYYWWWWWRRRWWE.",
+  ".EWWWWWWWWYYWYRYWYYWWWWRRRRRWE.",
+  ".EWWWWWWWWYWWYYYWWYWWWWRRRRRWE.",
+  ".EWWWWWWWWWWWWWWWWWWWWWRRWRRWE.",
+  "..EWWWWWWWWWWWWWWWWWWWWWWWWWE..",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "..............................."
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "code": "P1396",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Горный козёл на вершине",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Лесные и горные животные",
+ "subject": "горный козёл",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 913,
+ "colours": 6,
+ "volumes": {
+  "E": {
+   "cells": 257,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 211,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "W": {
+   "cells": 170,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 142,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "D": {
+   "cells": 117,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "J": {
+   "cells": 16,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................................",
+  "..........EEEE...........EEEE..........",
+  "........EEAAAAE.........EAAAAEE........",
+  ".......EAAAEAAAE.......EAAAEAAAE.......",
+  "......EAAAAEAAAAE.....EAAAAEAAAAE......",
+  ".....EAEAAAAAAEAAE...EAAEAAAAAAEAE.....",
+  "....EAAEAAEEAAEAAAE.EAAAEAAEEAAEAAE....",
+  "....EAAAAE..EAAAAAEEEAAAAAE..EAAAAE....",
+  "....EAEAE....EAAAAWWWAAAAE....EAEAE....",
+  "....EAEAE....EAAAWWWWWAAAE....EAEAE....",
+  "....EAAAE...EEEWWWWWWWWWEEE...EAAAE....",
+  "....EAEAEEEEWWEJJJWWWJJJEWWEEEEAEAE....",
+  "....EAEAAAEWWWEJWJWWWJWJXEWWEAAAEAE....",
+  ".....EAAAAAWWEWJJJWWWJJJXEWWAAAAAE.....",
+  "......EEEAEEEEEWWWWWWWXXEEEEEAEEE......",
+  ".........E....EWWWWWWWXXE....E.........",
+  "...............EWWWWWWWE...............",
+  "...............EWWWWWWWE...............",
+  "..............EEWWEWEWXEE..............",
+  ".............EWEWWEWEXXEWE.............",
+  ".............EWWEEWEXEEWWE.............",
+  "............EWWWWEWWXEWWWWE............",
+  "............EWWWWEWWXEWWWXE............",
+  ".............EWWWWEXEWWXXE.............",
+  ".............EWWWWWEWWXXXE.............",
+  "..............EWWWWWWWWXE..............",
+  "..............EWWWEEEWWWE..............",
+  "..............EWWWEEEWWWE..............",
+  ".............EEWWXXXDDWWEE.............",
+  "............EXEXXXXXXDDDEDE............",
+  ".......EEEEEWWWXXXXXXDDWWWE............",
+  "......EXXXXXXWWWXXXXXXDDWWWEEEEE.......",
+  ".....EWWWWXXXXWWXXXXXXDDDWWDXWWWW......",
+  ".....EWWXWXXXXXXXXXXXXDDDDDDXWWDWE.....",
+  "....EXXXXXXXXXXXXXXXXXDDDDDDXXXDDDE....",
+  "...EXXXXXXXXXXXXXXXXXXXDDDDDDXXDDDE....",
+  "..EXXXXXXXXXXXEXXXXXXXEDDDDDDXXDDDDE...",
+  "..EXXXXXXXXXXXEEXXXXXXEEDDDDDDDDDDDDE..",
+  ".EXXXXXXXXXXXXXEEXXXXXXEEDDDDDDDDDDDDE.",
+  ".EXXXXXXXXXXXXXXXXXXXXXXDDDDDDDDDDDDDE.",
+  "..EEEXXXXXXXXXXXXXXXXXXXDDDDDDDDDDEEE..",
+  ".....EEEEDDDDDDDDDDDDDDDDDDDDDEEEE.....",
+  ".........EEEEEEEEEEEEEEEEEEEEE.........",
+  "......................................."
+ ]
+}
