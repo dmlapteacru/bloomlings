@@ -32,17 +32,11 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void Upcoming_ListsTheNextMilestones_InOrder_EachItemOnce_AndGrantsNothing()
+        public void Upcoming_ListsTheNextMilestones_InOrder_AndGrantsNothing()
         {
             int petals = _economy.Petals, owned = _save.Cosmetics.Owned.Count;
             IReadOnlyList<MilestoneGrant> ahead = _milestones.Upcoming(29, 8);
             Assert.That(ahead.Select(g => g.Level), Is.EqualTo(new[] { 50, 75, 100, 125, 150, 175, 200, 225 }));
-            Assert.That(ahead[0].Item, Is.EqualTo("frame.daisy"), "Level 50 the cosmetic cadence's first item");
-            Assert.That(ahead[4].Item, Is.EqualTo("badge.sprout"), "Level 150 its second: the first is taken by Level 50");
-            Assert.That(ahead[2].Item, Is.EqualTo("frame.ivy"), "Level 100 the major cadence's");
-            Assert.That(ahead[6].Item, Is.Not.EqualTo("frame.ivy"), "Level 200 not Level 100's item again");
-            var items = ahead.Where(g => g.Item != null).Select(g => g.Item).ToList();
-            Assert.That(items.Distinct().Count(), Is.EqualTo(items.Count), "no item twice");
             Assert.That(_economy.Petals, Is.EqualTo(petals), "nothing granted");
             Assert.That(_save.Cosmetics.Owned.Count, Is.EqualTo(owned));
             Assert.That(_save.Milestones.Claimed, Is.Empty);

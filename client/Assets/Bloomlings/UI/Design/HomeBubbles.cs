@@ -318,12 +318,15 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The pictures at the progress bar's two ends (the owner's word of 2026-12-14: "booster icons for now, placeholders we
-        /// can change for each bar"): booster ids drawn by the hosts' booster icon. Change them when a bar gets its own.
+        /// can change for each bar"): booster ids drawn by the hosts' booster icon, or <see cref="ProgressCoin"/>. Change them when a bar gets its own.
         /// </summary>
         public static string ProgressLeftIcon { get; set; } = "extra_slot";
 
-        /// <summary>The picture at the progress bar's right end (a placeholder, as <see cref="ProgressLeftIcon"/>).</summary>
-        public static string ProgressRightIcon { get; set; } = "bloom_burst";
+        /// <summary>The coin as a picture at the bar's end.</summary>
+        public const string ProgressCoin = "coin";
+
+        /// <summary>The picture at the progress bar's right end: what the milestone gives, coins (only coins since the owner's word of 2026-12-27).</summary>
+        public static string ProgressRightIcon { get; set; } = ProgressCoin;
 
         /// <summary>The channel's height, a share of the bar's.</summary>
         public const float ChannelHeightShare = 0.82f;

@@ -114,7 +114,10 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   under it, neighbours touch with only the cube's own darker edge between them (no grey gaps) and a small gloss dot, `BoardCubeLook.Default` from the `RoundScreenLook` constants; pods keep
   their own look); three pods a column, no "+N", the number
   in the middle of the cube. The owner's bridge batch of 2026-10-31 (spec 006 FR-065, 17 §8): the link tube is twice as
-  thick, the stream is deep water with cream stone banks (`RoundBoardLayout.Banks`), a bridge is a big wooden footbridge
+  thick (since the owner's word of 2026-12-27, "1-4 are linked and 2-3, and only one tube is seen", a tube with another column between
+  its pods runs in the free lane between two rows, each a lane of its own, 0.18 of a cube thick, neighbours two or more rows apart
+  down the strip between their columns, in the places from cube to cube; straight tubes only between neighbours: the kit's
+  `LinkRoutes`, `Kit.LinkWay`, preview frames 317–319; Unity keeps the straight tubes until it is ported), the stream is deep water with cream stone banks (`RoundBoardLayout.Banks`), a bridge is a big wooden footbridge
   (`UiRaster.FootBridge`) over the cubes, and each site's `shown` (level data; `rounds.mjs bridges` writes the round
   level's `bridgeShown`: Normal both shown, Hard alternating in a wave, Super Hard hidden but a losing lure) decides
   whether it is drawn faintly from the start or only once its approach opens. The legacy `Bloomlings.Core.Simulation` path still builds
@@ -324,7 +327,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   header's side button, `HomeScreen.MockAvatar`, `MockSettings`); under them a progress bar (the wins toward the
   next milestone, `HomeBubbles.Bar`; since the owner's word of 2026-12-14 no wooden plank: a channel in a thick outline with
   a cream rim and a volumetric green tube filling it, `UiRaster.ProgressChannel`, `ProgressFill`, the `ui.progress.*` tokens,
-  and a picture at each end, booster icons as placeholders, `HomeBubbles.ProgressLeftIcon` / `ProgressRightIcon`, to be
+  and a picture at each end, a booster icon as a placeholder at the left, the coin at the right since 2026-12-27, `HomeBubbles.ProgressLeftIcon` / `ProgressRightIcon`, to be
   swapped per bar); the bubbles on the owner's blue disc
   (`Decor/bubble-disc.png`) with cream labels at the left and purple ones at the right, a timer on a cream pill under its
   label (`HomeBubbles.Mock*`, `SkinSlices.PillPurple`, `PillCream`): at the left the slingshots and the Daily Challenge,
@@ -372,7 +375,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   made from the owner's Settings button by `tools/navigation/controls_2026_12_16.py`; `GameNavigationDesign.OwnControl`). The owner's booster icons of 2026-12-14 (the second set of that day, "use these",
   `tools/navigation/boosters_2026_12_14.py`): `Icons/booster-*.png` and the same four as the sheet `Shop/booster-atlas-v3.png`
   that every booster icon draws (the bar, the bundles, the cards); the Store sells no boosters since the owner's word of that
-  day (`ShopBodyDesign.Build` has no booster cards, Unity's Store items none), so boosters come from bundles, milestones, the
+  day (`ShopBodyDesign.Build` has no booster cards, Unity's Store items none), so boosters come from bundles, the
   Daily Reward and the level's own offers; the bottom menu's selected tile is 1.28 of its place wide
   (`GameNavigationDesign.NavButton`, the owner's word of that day). Every popup's close is the owner's red round close (`Decor/close-round.png`, the picture of 2026-12-14, `OwnerPictures.CloseRound`, slot
   `ui.close.round`; the drawn stand-in `UiRaster.RoundClose` after Squeeze Pop's, tokens `close.*`), drawn by
@@ -714,9 +717,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the hero, confetti and a button with the reward", and of the six shown: "Finale dark is excellent. We use it"): the playtest's
   `WinLooks` (`WinLook.Dark`, the default of `WinLooks.Shown`) on every round level: the level darkens to 86 % (its board fading out),
   confetti shoots from both lower corners, a hero of the team plays its Joy in a soft light, and the green button carries the coins
-  counting up ("Continue" where a win gives none, an event's picture); nothing else, no Pause. A milestone's "Level N", frame or badge
-  and boosters stand on the same screen, its coins in the button's sum (no second card), and the system back does what the button does
-  (an event's picture is left for Home). The hero is about twice as tall as on Home, so each take has a large cut of its Home Pose and
+  counting up ("Continue" where a win gives none, an event's picture); nothing else, no Pause. A milestone's "Level N"
+  stands on the same screen, its coins in the button's sum (no second card; no frame, badge or boosters since the owner's word of
+  2026-12-27, Bloom Rewards, below), and the system back does what the button does
+  (an event's picture is left for Home). The hero is about twice as tall as on Home (hero and button a seventh smaller since
+  the owner's word of 2026-12-27), so each take has a large cut of its Home Pose and
   Joy with a smoothed edge (`playtest/herovideo/win-*.webp`, `HomeTeamWinTakes`, the importer's `--win`, `tools/home-team/README.md`; the
   3D Sprig keeps his frames), asked for ahead while the board clears, as the light and the button are (`HomeTeamScreen.WarmWin`,
   `WinLooks.WarmDark`; the preview's `WinLoadingCheck` plays the finale with its pictures late, as on a phone: it must never hold the
@@ -1319,7 +1324,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `bloomrewards-well-sand.jpg`, `tools/bloom-pass/recolour_cards.py`); a lime fill climbs the track over the granted milestones and
   the current one's part (the wins of its 25; `BloomRewardsLook.Fill`), never up to a node not reached, as the popup opens, the granted nodes popping, the current one and its card still but for one soft
   swell as the fill gets there (`BloomRewardsLook.Arrive`, the owner's word of 2026-12-25; the pass' too since his next word that day); the
-  rewards are those the win grants (`MilestoneService.Upcoming`; a cadence's items one to each coming milestone; grants nothing); the rows scroll (`DesignApp.BloomRewardsScroll`); its (i) the explainer (the bar,
+  rewards are those the win grants (`MilestoneService.Upcoming`; grants nothing): coins only since the owner's word of 2026-12-27 («убери эти награды. они
+  скрытые. найди все награды за уровни кроме монет и убери»; `content/roadmap/milestones.json`: every 25th level 50, every 50th 100,
+  every 100th 300, every 250th 500, the largest one alone), so no level gives a frame, a badge, a leaderboard marker or a booster any
+  more, nor every tenth one a booster (what was removed: `archive/level-rewards-2026-12-27/`; a save naming a removed item skips it;
+  a booster's one free charge at its unlock stays), and the bar's right end shows the coin (`HomeBubbles.ProgressCoin`, `Kit.BarEnd`); the rows scroll (`DesignApp.BloomRewardsScroll`); its (i) the explainer (the bar,
   the next card). The mockup's fire "×2", gift and timer are not taken: the game has no such multiplier or deadline (the pill
   says the wins to go). Pictures by `tools/bloom-rewards/prepare_bloomrewards.py` (originals and the mockup in
   `tools/bloom-rewards/source/`); tokens `ui.bloomrewards.*`; `BloomRewardsLookTests`; preview frames 730–735. Unity is not ported.
@@ -1529,7 +1538,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the windows: Heart Week 5–15 February, Egg Trail 19 March–5 April 2027), `TrailRewards.cs` (each stop paid once through
   `EventRewards`, before its show), `EventFile.cs` (a state written whole with a `.bak`, the makeovers' too); the kit's `TrailLook`,
   `TrailText`; the playtest's `TrailEvent` (the hooks; `TrailEvents.Pages`, one line an event, named by `"page"` in
-  `content/events/events.json`), `TrailSession`, `TrailScreen`. Heart Week runs on it with its look unchanged, its wins in
+  `content/events/events.json`), `TrailSession`, `TrailScreen`. A tap on a stop opens its tooltip, on the map and
+  on the bar alike (the owner's word of 2026-12-27; frames 896, 897). Heart Week runs on it with its look unchanged, its wins in
   `heart-week.txt`. An event level's bar back leaves the round as the system back does, so in its middle it costs a life. Egg Trail
   (`EggTrailEvent`, `EggTrailLook`, `EggTrailSheet`, `EggTrailData`; `egg-trail.txt`; Home's `event:easter` bubble, the owner's hen):
   Easter's 52 levels on ten eggs in nests along a sand trail over a spring meadow; after a win a hare's prints run on up the trail, toes

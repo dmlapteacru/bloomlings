@@ -115,7 +115,7 @@ namespace Bloomlings.Client.UI.Screens
         /// </summary>
         private void ShowFrame(CosmeticItem? frame)
         {
-            string? asset=frame==null ? null : ProfileGameDesign.FrameAsset(frame.Id)??ShopCatalogDesign.Accessory(frame.Id);
+            string? asset=frame==null ? null : ShopCatalogDesign.Accessory(frame.Id);
             if(asset!=null&&ShopArt.Get(asset)!=null)
             {
                 _frame.sprite=ShopArt.Get(asset);_frame.color=Color.white;_frame.gameObject.SetActive(true);return;
@@ -146,7 +146,7 @@ namespace Bloomlings.Client.UI.Screens
             }
 
             bool achievement = item.Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix, System.StringComparison.Ordinal);
-            Sprite? badge = achievement ? OwnerArt.Badge(item.Id.Substring(CosmeticCatalog.AchievementBadgePrefix.Length)) : ShopCatalogDesign.Accessory(item.Id) != null ? ShopArt.Get(ShopCatalogDesign.Accessory(item.Id)!) : item.Id=="badge.sprout" ? OwnerArt.Badge("first_bloom") : null;
+            Sprite? badge = achievement ? OwnerArt.Badge(item.Id.Substring(CosmeticCatalog.AchievementBadgePrefix.Length)) : ShopCatalogDesign.Accessory(item.Id) != null ? ShopArt.Get(ShopCatalogDesign.Accessory(item.Id)!) : null;
             image.sprite = badge ?? ProceduralSprites.Accessory(item.Shape);
             image.color = badge != null ? Color.white : BloomlingFigure.Tint(item);
             image.gameObject.SetActive(true);

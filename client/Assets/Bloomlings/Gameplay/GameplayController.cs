@@ -472,7 +472,7 @@ namespace Bloomlings.Client.Gameplay
                 int paid = _reward == null && daily != null ? daily.Complete(attempt) : 0;
                 if (paid > 0)
                 {
-                    _reward = new LevelReward(paid, null);
+                    _reward = new LevelReward(paid);
                     Analytics?.DailyChallengeComplete(attempt.DailyUtcDate!);
                 }
 
@@ -1049,16 +1049,7 @@ namespace Bloomlings.Client.Gameplay
             return economy.Charges(kind) > 0 ? UI.Design.Cost.Charges(economy.Charges(kind)) : UI.Design.Cost.Petals(economy.Price(kind));
         }
 
-        private static string RewardText(LevelReward? reward)
-        {
-            if (reward == null)
-            {
-                return string.Empty;
-            }
-
-            string text = Loc.F("common.petals_plus", reward.Petals);
-            return reward.DroppedBooster.HasValue ? text + "  " + Loc.F("win.drop", JamScreen.Label(RecoveryOf(reward.DroppedBooster.Value))) : text;
-        }
+        private static string RewardText(LevelReward? reward) => reward == null ? string.Empty : Loc.F("common.petals_plus", reward.Petals);
 
         private static BoosterKind KindOf(Recovery recovery) => recovery switch
         {
@@ -1373,7 +1364,7 @@ namespace Bloomlings.Client.Gameplay
             {
                 _milestoneShown = true;
                 _win.Hide();
-                _milestoneCard.Show(_milestone, Service<WardrobeService>()?.Catalog, _session?.Definition);
+                _milestoneCard.Show(_milestone, _session?.Definition);
                 return;
             }
 

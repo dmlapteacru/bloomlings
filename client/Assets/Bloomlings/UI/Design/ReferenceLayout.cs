@@ -448,8 +448,8 @@ namespace Bloomlings.Client.UI.Design
     /// The full-screen win celebration (spec 005 FR-023, contracts/look.md §6.3), no top bar: the wooden sign with
     /// flowers, the finished picture large in its stone frame (fit inside <see cref="Picture"/>), the celebrating hero
     /// (or the group) standing on the stone pedestal and overlapping the picture's foot, the light rays behind it, the
-    /// reward pill on the pedestal's front with the ×2 offer (<see cref="Double"/>) at its right and a dropped booster
-    /// (<see cref="Drop"/>) at its left, and the big Next button at the bottom. Engine-free.
+    /// reward pill on the pedestal's front with the ×2 offer (<see cref="Double"/>) at its right, and
+    /// the big Next button at the bottom. Engine-free.
     /// </summary>
     public sealed record WinRegions(
         Box Safe,
@@ -463,7 +463,6 @@ namespace Bloomlings.Client.UI.Design
         float RaysRadius,
         Box Reward,
         Box Double,
-        Box Drop,
         Box Next)
     {
         /// <summary>Everything a finger can press.</summary>
@@ -1209,9 +1208,8 @@ namespace Bloomlings.Client.UI.Design
             float side = Math.Min(0.21f * w, (safe.Right - (0.02f * w)) - (reward.Right + (0.02f * w)));
             float sideHeight = Math.Min(reward.Height, 0.13f * w);
             Box @double = Box.FromCenter(reward.Right + (0.02f * w) + (side / 2f), reward.CenterY, side, sideHeight);
-            Box drop = Box.FromCenter(reward.Left - (0.02f * w) - (side / 2f), reward.CenterY, side, sideHeight);
             var next = new Box(safe.CenterX - (0.42f * w), Y(0.86f), safe.CenterX + (0.42f * w), Y(0.96f));
-            return new WinRegions(safe, w, sign, picture, hero, pedestal, hero.CenterX, hero.CenterY, 0.6f * w, reward, @double, drop, next);
+            return new WinRegions(safe, w, sign, picture, hero, pedestal, hero.CenterX, hero.CenterY, 0.6f * w, reward, @double, next);
         }
 
         /// <summary>

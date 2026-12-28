@@ -1,6 +1,6 @@
 {
   "catalog": {
-    "version": "economy-1-3150cc0e9b7d1f6b",
+    "version": "economy-1-eefe84700ddaa4ff",
     "cosmetics": {
       "frame.orange": {
         "price": 0,
@@ -46,56 +46,6 @@
         "price": 0,
         "free": true,
         "minLevel": 1
-      },
-      "frame.daisy": {
-        "price": 0,
-        "free": false,
-        "minLevel": 44
-      },
-      "badge.sprout": {
-        "price": 0,
-        "free": false,
-        "minLevel": 44
-      },
-      "frame.ivy": {
-        "price": 0,
-        "free": false,
-        "minLevel": 44
-      },
-      "frame.silver_vine": {
-        "price": 0,
-        "free": false,
-        "minLevel": 44
-      },
-      "marker.silver_leaf": {
-        "price": 0,
-        "free": false,
-        "minLevel": 44
-      },
-      "frame.silver_bloom": {
-        "price": 0,
-        "free": false,
-        "minLevel": 44
-      },
-      "badge.golden_leaf": {
-        "price": 0,
-        "free": false,
-        "minLevel": 44
-      },
-      "badge.golden_bloom": {
-        "price": 0,
-        "free": false,
-        "minLevel": 44
-      },
-      "marker.crown": {
-        "price": 0,
-        "free": false,
-        "minLevel": 44
-      },
-      "frame.aurora": {
-        "price": 0,
-        "free": false,
-        "minLevel": 44
       },
       "frame.bramble": {
         "price": 350,
@@ -254,7 +204,7 @@
   "initialState": {
     "schemaVersion": 1,
     "ownerId": "alice",
-    "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
+    "catalogVersion": "economy-1-eefe84700ddaa4ff",
     "revision": 0,
     "petals": 10000,
     "highestCompletedLevel": 100,
@@ -277,7 +227,7 @@
     "kind": "buy_cosmetic",
     "installationId": "fixture-phone",
     "sequence": 1,
-    "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
+    "catalogVersion": "economy-1-eefe84700ddaa4ff",
     "itemId": "frame.bramble"
   },
   "read": {
@@ -285,7 +235,7 @@
     "code": "loaded",
     "consumed": false,
     "retryable": false,
-    "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
+    "catalogVersion": "economy-1-eefe84700ddaa4ff",
     "catalog": {
       "cosmetics": {
         "frame.orange": {
@@ -332,56 +282,6 @@
           "price": 0,
           "free": true,
           "minLevel": 1
-        },
-        "frame.daisy": {
-          "price": 0,
-          "free": false,
-          "minLevel": 44
-        },
-        "badge.sprout": {
-          "price": 0,
-          "free": false,
-          "minLevel": 44
-        },
-        "frame.ivy": {
-          "price": 0,
-          "free": false,
-          "minLevel": 44
-        },
-        "frame.silver_vine": {
-          "price": 0,
-          "free": false,
-          "minLevel": 44
-        },
-        "marker.silver_leaf": {
-          "price": 0,
-          "free": false,
-          "minLevel": 44
-        },
-        "frame.silver_bloom": {
-          "price": 0,
-          "free": false,
-          "minLevel": 44
-        },
-        "badge.golden_leaf": {
-          "price": 0,
-          "free": false,
-          "minLevel": 44
-        },
-        "badge.golden_bloom": {
-          "price": 0,
-          "free": false,
-          "minLevel": 44
-        },
-        "marker.crown": {
-          "price": 0,
-          "free": false,
-          "minLevel": 44
-        },
-        "frame.aurora": {
-          "price": 0,
-          "free": false,
-          "minLevel": 44
         },
         "frame.bramble": {
           "price": 350,
@@ -540,7 +440,7 @@
     "state": {
       "schemaVersion": 1,
       "ownerId": "alice",
-      "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
+      "catalogVersion": "economy-1-eefe84700ddaa4ff",
       "revision": 0,
       "petals": 10000,
       "highestCompletedLevel": 100,
@@ -571,11 +471,11 @@
     "consumed": true,
     "retryable": false,
     "replayed": false,
-    "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
+    "catalogVersion": "economy-1-eefe84700ddaa4ff",
     "state": {
       "schemaVersion": 1,
       "ownerId": "alice",
-      "catalogVersion": "economy-1-3150cc0e9b7d1f6b",
+      "catalogVersion": "economy-1-eefe84700ddaa4ff",
       "revision": 1,
       "petals": 9650,
       "highestCompletedLevel": 100,

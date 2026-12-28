@@ -1173,14 +1173,14 @@ namespace Bloomlings.Playtest.Design
             Box bar = HomeBubbles.Bar(r);
             p.Mark("ui.home.progress");
             // The owner's word of 2026-12-14: a channel in a thick outline (no wooden plank), the fill a volumetric tube, and
-            // a picture at each end (booster icons as placeholders, HomeBubbles.ProgressLeftIcon / ProgressRightIcon).
+            // a picture at each end (HomeBubbles.ProgressLeftIcon, a booster icon as a placeholder, and ProgressRightIcon, the coin).
             Box channel = HomeBubbles.Channel(bar);
             Box well = UiRaster.ProgressWell(channel);
             p.Mark("ui.progress.bar");
             ProgressBars.ChannelAndFill(p, channel, shown > 1e-3f ? well.Left + Math.Max(well.Height * Math.Min(1f, shown), well.Width * shown / span) : well.Left, ProgressTints.Green, "ui.home.progress");
             p.Mark("ui.home.progress.end");
-            Kit.BoosterIcon(p, HomeBubbles.ProgressLeftIcon, HomeBubbles.BarEnd(bar, false));
-            Kit.BoosterIcon(p, HomeBubbles.ProgressRightIcon, HomeBubbles.BarEnd(bar, true));
+            Kit.BarEnd(p, HomeBubbles.ProgressLeftIcon, HomeBubbles.BarEnd(bar, false));
+            Kit.BarEnd(p, HomeBubbles.ProgressRightIcon, HomeBubbles.BarEnd(bar, true));
             ProgressBars.OnBar(p, channel, channel.CenterX, well.Width, (int)Math.Floor(shown + 1e-3f) + "/" + span);
         }
 

@@ -21,12 +21,11 @@ namespace Bloomlings.Client.Meta.Wardrobe
 
     /// <summary>
     /// One profile cosmetic (FR-063). <see cref="Shape"/> names the placeholder art; <see cref="Tint"/> is
-    /// <c>#RRGGBB</c>. An item with a <see cref="Price"/> can be bought for Petals; the others come from milestones only.
-    /// <see cref="MilestoneLevel"/> is set on the generated level badges and markers. <see cref="Free"/> items (the five
-    /// drawn profile frames, spec 005 FR-037 as amended 2026-10-06) are every player's from Level 1 without being stored
+    /// <c>#RRGGBB</c>. An item with a <see cref="Price"/> can be bought for Petals.
+    /// <see cref="Free"/> items (the owner's profile frames, spec 005 FR-037 as amended) are every player's from Level 1 without being stored
     /// in the save, and the profile's edit card lists them first.
     /// </summary>
-    public sealed record CosmeticItem(string Id, CosmeticKind Kind, string Name, string Shape, string Tint, int Price = 0, int? MilestoneLevel = null, bool Free = false)
+    public sealed record CosmeticItem(string Id, CosmeticKind Kind, string Name, string Shape, string Tint, int Price = 0, bool Free = false)
     {
         public bool ForSale => Price > 0;
     }
@@ -35,16 +34,14 @@ namespace Bloomlings.Client.Meta.Wardrobe
     /// The profile cosmetic catalog (T143), read from <c>Meta/Wardrobe/Resources/CosmeticCatalog.json</c>: the frames,
     /// badges and markers of the profile and the leaderboard row. Cosmetics have no gameplay effect.
     /// <para>
-    /// Milestone rewards never run out (FR-061): once a cadence's listed items are all owned, it grants a generated
-    /// level badge (<c>badge.level_N</c>) or, for prestige cadences, a level marker (<c>marker.level_N</c>).
-    /// <see cref="TryGet"/> resolves those ids without listing them. Ids of the removed hero outfits (<c>hat.*</c>,
-    /// <c>clothes.*</c> and the others, 2026-12-09) are unknown: a save that still names one simply skips it.
+    /// <see cref="TryGet"/> also resolves the achievements' badges (<c>badge.achievement.*</c>). Ids of the removed hero outfits
+    /// (<c>hat.*</c>, <c>clothes.*</c> and the others, 2026-12-09) and of the removed level rewards (<c>frame.daisy</c>,
+    /// <c>badge.level_N</c>, <c>marker.*</c> and the others, 2026-12-27, the owner: levels give coins only) are unknown: a save that
+    /// still names one simply skips it. No item is a <see cref="CosmeticKind.Marker"/> today.
     /// </para>
     /// </summary>
     public sealed class CosmeticCatalog
     {
-        private const string LevelBadgePrefix = "badge.level_";
-        private const string LevelMarkerPrefix = "marker.level_";
         public const string AchievementBadgePrefix = "badge.achievement.";
 
         /// <summary>The shapes the placeholder art can draw, by kind.</summary>
@@ -79,7 +76,7 @@ namespace Bloomlings.Client.Meta.Wardrobe
         /// <summary>The profile kinds, in the profile's order.</summary>
         public static IReadOnlyList<CosmeticKind> ProfileKinds { get; } = new[] { CosmeticKind.Frame, CosmeticKind.Badge, CosmeticKind.Marker };
 
-        /// <summary>The listed items (generated level badges and markers are not listed).</summary>
+        /// <summary>The listed items (the achievements' badges are not listed).</summary>
         public IReadOnlyList<CosmeticItem> Items { get; }
 
         /// <summary>The free items of one kind in catalog order, everyone's from Level 1 (<see cref="CosmeticItem.Free"/>).</summary>
@@ -97,7 +94,7 @@ namespace Bloomlings.Client.Meta.Wardrobe
             return items;
         }
 
-        /// <summary>A listed item, or a generated level or achievement badge or level marker.</summary>
+        /// <summary>A listed item, or an achievement's badge.</summary>
         public bool TryGet(string id, out CosmeticItem? item)
         {
             if (_byId.TryGetValue(id, out item))
@@ -109,39 +106,16 @@ namespace Bloomlings.Client.Meta.Wardrobe
             return item != null;
         }
 
-        /// <summary>The generated badge of a milestone level (a profile reward that never runs out).</summary>
-        public static string LevelBadgeId(int level) => LevelBadgePrefix + level.ToString(CultureInfo.InvariantCulture);
-
-        /// <summary>The generated leaderboard marker of a prestige milestone level.</summary>
-        public static string LevelMarkerId(int level) => LevelMarkerPrefix + level.ToString(CultureInfo.InvariantCulture);
-
-        /// <summary>
-        /// The generated item behind <c>badge.level_N</c>, <c>marker.level_N</c> or <c>badge.achievement.*</c>, or null.
-        /// A level item's tint grows with the level: neutral, silver from every 250th level, gold from every 1000th.
-        /// </summary>
+        /// <summary>The generated item behind <c>badge.achievement.*</c>, or null.</summary>
         public static CosmeticItem? Generated(string id)
         {
-            if (id.StartsWith(AchievementBadgePrefix, StringComparison.Ordinal))
-            {
-                AchievementDef? achievement = Achievements.ById(id.Substring(AchievementBadgePrefix.Length));
-                return achievement == null ? null : new CosmeticItem(id, CosmeticKind.Badge, achievement.NameKey, "badge", "#FFFFFF");
-            }
-            bool badge = id.StartsWith(LevelBadgePrefix, StringComparison.Ordinal);
-            if (!badge && !id.StartsWith(LevelMarkerPrefix, StringComparison.Ordinal))
+            if (!id.StartsWith(AchievementBadgePrefix, StringComparison.Ordinal))
             {
                 return null;
             }
 
-            string number = id.Substring(badge ? LevelBadgePrefix.Length : LevelMarkerPrefix.Length);
-            if (number.Length == 0 || number[0] == '0'
-                || !int.TryParse(number, NumberStyles.None, CultureInfo.InvariantCulture, out int level) || level < 1)
-            {
-                return null;
-            }
-
-            string tint = level % 1000 == 0 ? "#D9C27A" : level % 250 == 0 ? "#C0C4C8" : "#B8C4A8";
-            // The display name comes from the localization table (cosmetic.level_badge, cosmetic.level_marker).
-            return new CosmeticItem(id, badge ? CosmeticKind.Badge : CosmeticKind.Marker, id, badge ? "badge" : "marker", tint, 0, level);
+            AchievementDef? achievement = Achievements.ById(id.Substring(AchievementBadgePrefix.Length));
+            return achievement == null ? null : new CosmeticItem(id, CosmeticKind.Badge, achievement.NameKey, "badge", "#FFFFFF");
         }
 
         /// <summary>Reads <c>{"items": [{id, kind, name, shape, tint, price?, free?}]}</c>.</summary>
@@ -229,7 +203,7 @@ namespace Bloomlings.Client.Meta.Wardrobe
             return true;
         }
 
-        /// <summary>The kind named by an id's prefix (<c>frame.ivy</c> → Frame), or null (also for a removed outfit kind).</summary>
+        /// <summary>The kind named by an id's prefix (<c>frame.orange</c> → Frame), or null (also for a removed outfit kind).</summary>
         public static CosmeticKind? KindOfId(string id)
         {
             int dot = id.IndexOf('.');

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Bloomlings.Client.App.Progression;
 using Bloomlings.Client.Services.Config;
 using Bloomlings.Client.Services.Economy;
@@ -105,28 +106,20 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void Drops_StartAtL20_AndNeverContainBloomBurst()
+        public void Levels_GiveCoinsOnly_NeverABooster()
         {
-            Unlock("booster.extra_slot");
-            Unlock("booster.shuffle");
-            Unlock("booster.return");
-            Unlock("booster.bloom_burst");
-            var drops = new List<BoosterKind?>();
-            for (int level = 1; level <= 60; level++)
+            foreach ((string id, BoosterKind _) in EconomyService.BoosterUnlocks)
             {
-                drops.Add(_economy.DropFor(level));
+                Unlock(id);
             }
 
-            Assert.That(drops[9], Is.Null, "nothing on L10");
-            Assert.That(drops[19], Is.EqualTo(BoosterKind.ExtraSlot));
-            Assert.That(drops[29], Is.EqualTo(BoosterKind.Shuffle));
-            Assert.That(drops[39], Is.EqualTo(BoosterKind.Return));
-            Assert.That(drops[49], Is.Null, "L50 gives its milestone reward instead");
-            Assert.That(drops[59], Is.EqualTo(BoosterKind.ExtraSlot), "the rotation skips the milestone level");
-            Assert.That(drops.FindAll(d => d.HasValue).Count, Is.EqualTo(4));
-            Assert.That(_economy.DropFor(100), Is.Null, "L100 gives its major milestone instead");
-            Assert.That(_economy.DropFor(110), Is.EqualTo(BoosterKind.Shuffle));
-            Assert.That(drops, Has.None.EqualTo(BoosterKind.BloomBurst));
+            int[] before = EconomyService.BoosterUnlocks.Select(b => _economy.Charges(b.Kind)).ToArray();
+            for (int level = 1; level <= 130; level++)
+            {
+                Assert.That(_economy.GrantLevelReward(level, DifficultyClass.Normal, 0), Is.EqualTo(new LevelReward(_economy.WinPetals(DifficultyClass.Normal, 0))));
+            }
+
+            Assert.That(EconomyService.BoosterUnlocks.Select(b => _economy.Charges(b.Kind)), Is.EqualTo(before), "coins only (the owner, 2026-12-27)");
         }
 
         [Test]
@@ -138,14 +131,12 @@ namespace Bloomlings.Client.Tests
                 ["economy.price.extraSlot"] = 1,
                 ["economy.price.bloomBurst"] = 20,
                 ["economy.price.return"] = 80,
-                ["economy.drop.everyLevels"] = 0,
             };
 
             EconomyConfig config = EconomyConfig.Read(key => remote.TryGetValue(key.Name, out int v) ? v : key.Default);
 
             Assert.That(config.PetalsBase, Is.EqualTo(50));
             Assert.That(config.PriceExtraSlot, Is.EqualTo(10));
-            Assert.That(config.DropEveryLevels, Is.EqualTo(2));
             Assert.That(config.PriceBloomBurst, Is.EqualTo(20));
 
             // A single Bloom Burst can cost less than a three-charge pack.

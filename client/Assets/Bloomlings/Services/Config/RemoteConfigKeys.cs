@@ -94,7 +94,6 @@ namespace Bloomlings.Client.Services.Config
         public static readonly IntKey AlbumChestReturn = new IntKey("economy.album.chest.return", 1, 0, 5);
         public static readonly IntKey AlbumChestSlot = new IntKey("economy.album.chest.slot", 1, 0, 5);
         public static readonly IntKey UnlockGrant = new IntKey("economy.unlockGrant", 1, 1, 3);
-        public static readonly IntKey DropEveryLevels = new IntKey("economy.drop.everyLevels", 10, 2, 20);
 
         // Daily reward (FR-055 as amended on 2026-10-09 by the owner: five steps a day, 1 and 4 claimed as they are, 2, 3 and 5
         // after a rewarded ad; they were one claim of daily.reward.petals 20 with a streak bonus of 5 a day for up to 7 days).
@@ -131,7 +130,7 @@ namespace Bloomlings.Client.Services.Config
         {
             PetalsBase, PetalsCleanBonus, PetalsHardBonus, PetalsSuperHardBonus,
             PriceExtraSlot, PriceShuffle, PriceReturn, PriceBloomBurst,
-            PriceAvatarCommon, PriceAvatarRare, PriceAvatarSpecial, PriceClearingIntro, PriceClearing, PriceClearingPremium, AlbumChestPetals, AlbumChestReturn, AlbumChestSlot, UnlockGrant, DropEveryLevels,
+            PriceAvatarCommon, PriceAvatarRare, PriceAvatarSpecial, PriceClearingIntro, PriceClearing, PriceClearingPremium, AlbumChestPetals, AlbumChestReturn, AlbumChestSlot, UnlockGrant,
             DailyRewardStep1, DailyRewardStep2, DailyRewardStep3, DailyRewardStep4, DailyRewardStep5,
             InterstitialFirstLevel, InterstitialMinSeconds, InterstitialMinLevels, RescuePerAttempt,
             FxBacklogThresholdMs,

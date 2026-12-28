@@ -86,10 +86,10 @@ full playtest also compiles the designed screens of `playtest/design/` and the h
   - Summer Bingo, Summer Fest's page (the owner's word of 2026-12-26, `contracts/look.md` §6.33; frames 900-918; `BingoScreen`, `BingoSession`, pictures and cards by `tools/summer-bingo`):
     `--summer-bingo-motion <dir> 1` films a picture chosen, its level, the win coming back with two lines, the other cards and a full card's chest, `2` the last picture and the grand prize, `3` "Pick for me!", at the
     true speed; `--bingo-loading` plays it alone on a slow phone (`BingoLoadingCheck` on every preview run).
-  - Egg Trail, Easter's map page (the owner's word of 2026-12-25, `contracts/look.md` §6.32; the shared trail page of Heart Week, frames 880-895;
+  - Egg Trail, Easter's map page (the owner's word of 2026-12-25, `contracts/look.md` §6.32; the shared trail page of Heart Week, frames 880-895 and 897, a tap on the eggs of its bar;
     `--egg-trail-motion <dir> 1` films the way down the map and five wins, `2` the golden egg, at the true speed through `Film.cs`; pictures by
     `tools/egg-trail`; a new event of the kind: the skill `bloomlings-trail-event`);
-  - the trail events' shared page (Heart Week, frames 470-479, and Egg Trail; `design/TrailEvent.cs`, `TrailSession.cs`, `TrailScreen.cs`): the wins, what
+  - the trail events' shared page (Heart Week, frames 470-479 and 896, a tap on the chests of its bar, and Egg Trail; `design/TrailEvent.cs`, `TrailSession.cs`, `TrailScreen.cs`): the wins, what
     the page has shown and a waiting grand stop are kept in the data folder (`heart-week.txt`, `egg-trail.txt`, through the kit's `EventFile`), each
     stop paid once through the save's ledger the moment it is reached; a new profile starts fresh, "Start over (test)" pays no stop again.
     Every level won in an event (the bingo's too) pays a main level's coins for its class on the win's button, once a level

@@ -45,7 +45,8 @@ Milestones can unlock:
 - new gameplay mechanic;
 - profile/leaderboard badge.
 
-The exact unlock roadmap lives in `13_UNLOCK_AND_MILESTONE_ROADMAP.md`.
+The exact unlock roadmap lives in `13_UNLOCK_AND_MILESTONE_ROADMAP.md`. Rewards for levels are coins only (the owner, 2026-12-27, 13's last
+amendment): no cosmetics, badges or boosters.
 
 ## 4. Leaderboard
 

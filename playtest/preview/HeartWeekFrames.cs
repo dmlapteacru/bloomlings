@@ -150,6 +150,15 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 1f);
             });
 
+            yield return new Fixture(896, "heartweek-bar-tip", "Heart Week: a tap on a chest on the bar opens the same tooltip under the bar (the owner's word of 2026-12-27)", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                TrailSession s = app.TrailOf(launch)!;
+                Wins(app, p, 23);
+                Run(app, p, 1f);
+                TapBarStops(app, p, s, Page(p), "ui.heartweek.tip", s.NextStop);
+            });
+
             yield return new Fixture(474, "heartweek-top", "Heart Week: 50 wins, the map at its top, the grand chest's tooltip under the arch", (p, data) =>
             {
                 DesignApp app = Open(p, data);

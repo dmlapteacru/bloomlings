@@ -38,7 +38,7 @@ namespace Bloomlings.Client.Tests
         {
             CosmeticCatalog catalog = Catalog;
             Assert.That(catalog.ReadabilityProblems(), Is.Empty);
-            Assert.That(catalog.Items.Select(i => i.Kind).Distinct().OrderBy(k => k), Is.EqualTo(new[] { CosmeticKind.Frame, CosmeticKind.Badge, CosmeticKind.Marker }));
+            Assert.That(catalog.Items.Select(i => i.Kind).Distinct().OrderBy(k => k), Is.EqualTo(new[] { CosmeticKind.Frame, CosmeticKind.Badge }), "no leaderboard marker since levels give coins only (2026-12-27)");
             Assert.That(catalog.FreeOf(CosmeticKind.Frame).Count, Is.EqualTo(9), "the owner's four standard frames, his four animated ones and Summer Bingo's are everyone's");
         }
 
@@ -69,21 +69,11 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void EveryMilestoneItem_IsInTheCatalog()
-        {
-            CosmeticCatalog catalog = Catalog;
-            foreach (string id in MilestoneTable.Default.Cadences.SelectMany(c => c.Items))
-            {
-                Assert.That(catalog.TryGet(id, out _), Is.True, id);
-            }
-        }
-
-        [Test]
         public void OldSaves_DropTheHeroesOutfits_AndKeepTheProfile()
         {
             PlayerSave save = PlayerSave.CreateNew("p1", DateTime.UtcNow);
             JObject json = JObject.Parse(SaveSerializer.Write(save));
-            json["cosmetics"]!["owned"] = new JArray("hat.sprig_daisy", "frame.daisy");
+            json["cosmetics"]!["owned"] = new JArray("hat.sprig_daisy", "frame.daisy", "badge.level_200", "marker.level_250", "frame.bramble");
             json["cosmetics"]!["equipped"] = new JObject
             {
                 ["drop"] = new JObject { ["hat"] = "hat.drop_side_wave", ["clothes"] = "clothes.drop_overalls" },
@@ -96,7 +86,8 @@ namespace Bloomlings.Client.Tests
                 "the heroes' slots are dropped on read");
             Assert.That(read.Cosmetics.Owned, Does.Contain("frame.daisy"));
             var wardrobe = new WardrobeService(read, Catalog, () => { });
-            Assert.That(wardrobe.Owned.Select(i => i.Id), Does.Not.Contain("hat.sprig_daisy"), "an old hat id is no catalog item");
+            Assert.That(wardrobe.Owned.Where(i => !i.Free).Select(i => i.Id), Is.EqualTo(new[] { "frame.bramble" }), "an old hat's id is no catalog item, nor is a removed level reward's");
+            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.bramble"), "a removed frame still worn in the save gives way to an owned one");
             json["cosmetics"]!["equipped"] = new JObject { ["profile"] = new JObject { ["hat"] = "hat.leaf_cap" } };
             Assert.Throws<ContentFormatException>(() => SaveSerializer.Read(json.ToString()), "the profile shows frames, badges and markers only");
         }
@@ -109,17 +100,16 @@ namespace Bloomlings.Client.Tests
             Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.orange"), "the standard frame worn until another is chosen or earned (the owner, 2026-12-18)");
             Assert.That(wardrobe.Profile.Badge == null && wardrobe.Profile.Marker == null, Is.True);
 
-            save.Cosmetics.Owned.Add("frame.daisy");
-            save.Cosmetics.Owned.Add("frame.ivy");
-            save.Cosmetics.Owned.Add(CosmeticCatalog.LevelMarkerId(750));
-            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.ivy"), "the newest owned frame by default");
-            Assert.That(wardrobe.Profile.Marker!.MilestoneLevel, Is.EqualTo(750));
+            save.Cosmetics.Owned.Add("frame.bramble");
+            save.Cosmetics.Owned.Add("badge.watering_can");
+            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.bramble"), "the newest owned frame by default");
+            Assert.That(wardrobe.Profile.Badge!.Id, Is.EqualTo("badge.watering_can"));
 
-            Assert.That(wardrobe.Show("frame.daisy"), Is.True);
+            Assert.That(wardrobe.Show("frame.pink"), Is.True);
             Assert.That(wardrobe.Show("hat.sprout_cap"), Is.False, "not a catalog item");
-            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.daisy"));
-            Assert.That(save.Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.daisy"));
-            Assert.That(SaveSerializer.Read(SaveSerializer.Write(save)).Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.daisy"));
+            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.pink"));
+            Assert.That(save.Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.pink"));
+            Assert.That(SaveSerializer.Read(SaveSerializer.Write(save)).Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.pink"));
         }
 
         [TestCase(null)]
@@ -155,7 +145,7 @@ namespace Bloomlings.Client.Tests
             CosmeticItem bramble = wardrobe.ForSale.Single(i => i.Id == "frame.bramble");
             save.Wallet.AddPetals(bramble.Price + 10);
 
-            Assert.That(wardrobe.TryBuy("frame.daisy"), Is.False, "milestone items are not sold");
+            Assert.That(wardrobe.TryBuy("frame.pink"), Is.False, "a free frame is not sold");
             Assert.That(wardrobe.TryBuy(bramble.Id), Is.True, "no Wardrobe gate since its removal");
             Assert.That(economy.Petals, Is.EqualTo(10));
             Assert.That(wardrobe.OwnedOf(CosmeticKind.Frame).Select(i => i.Id), Does.Contain(bramble.Id));
@@ -165,27 +155,6 @@ namespace Bloomlings.Client.Tests
             CosmeticItem can = wardrobe.ForSale.Single(i => i.Id == "badge.watering_can");
             Assert.That(wardrobe.TryBuy(can.Id), Is.False, "Petals are short");
             Assert.That((economy.Petals, save.Cosmetics.Owned.Contains(can.Id)), Is.EqualTo((10, false)));
-        }
-
-        [Test]
-        public void CatalogRules_SoldItemsAreNotMilestoneItems_AndEveryKindHasItems()
-        {
-            CosmeticCatalog catalog = Catalog;
-            var milestoneItems = MilestoneTable.Default.Cadences.SelectMany(c => c.Items).ToHashSet();
-            Assert.That(catalog.Items.Where(i => i.ForSale).Select(i => i.Id).Where(milestoneItems.Contains), Is.Empty, "milestone and prestige items are never sold");
-            foreach (CosmeticKind kind in Enum.GetValues(typeof(CosmeticKind)))
-            {
-                Assert.That(catalog.Items.Any(i => i.Kind == kind), Is.True, kind.ToString());
-            }
-
-            Assert.That(catalog.TryGet("badge.level_350", out CosmeticItem? badge), Is.True);
-            Assert.That((badge!.Kind, badge.MilestoneLevel), Is.EqualTo((CosmeticKind.Badge, (int?)350)));
-            Assert.That(catalog.TryGet("marker.level_1250", out CosmeticItem? marker), Is.True);
-            Assert.That(marker!.Kind, Is.EqualTo(CosmeticKind.Marker));
-            foreach (string bad in new[] { "badge.level_0", "badge.level_07", "badge.level_", "badge.level_x", "hat.level_50" })
-            {
-                Assert.That(catalog.TryGet(bad, out _), Is.False, bad);
-            }
         }
 
         [Test]

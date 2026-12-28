@@ -65,8 +65,8 @@ namespace Bloomlings.Client.Meta.Wardrobe
                 && Achievements.Unlocked(_save, item.Id.Substring(CosmeticCatalog.AchievementBadgePrefix.Length)));
 
         /// <summary>
-        /// Owned items: the listed ones in catalog order (the free ones among them), the reached achievement badges, then
-        /// the generated level badges and markers by level (unknown ids, such as a removed hero outfit's, are skipped).
+        /// Owned items: the listed ones in catalog order (the free ones among them), then the reached achievement badges
+        /// (unknown ids, such as a removed hero outfit's or level reward's, are skipped).
         /// </summary>
         public IReadOnlyList<CosmeticItem> Owned => ListOwned(achievements: true);
 
@@ -93,20 +93,6 @@ namespace Bloomlings.Client.Meta.Wardrobe
                 }
             }
 
-            var generated = new List<CosmeticItem>();
-            foreach (string id in _save.Cosmetics.Owned)
-            {
-                CosmeticItem? item = CosmeticCatalog.Generated(id);
-                if (item?.MilestoneLevel != null)
-                {
-                    generated.Add(item);
-                }
-            }
-
-            generated.Sort((a, b) => a.MilestoneLevel!.Value != b.MilestoneLevel!.Value
-                ? a.MilestoneLevel.Value.CompareTo(b.MilestoneLevel.Value)
-                : a.Kind.CompareTo(b.Kind));
-            owned.AddRange(generated);
             return owned;
         }
 

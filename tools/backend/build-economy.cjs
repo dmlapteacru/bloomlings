@@ -39,7 +39,7 @@ const boosters = Object.fromEntries([
 ].map(([kind, unlock, quantity]) => [kind, { price: value('economy.price.' + kind), quantity, minLevel: level('booster.' + unlock) }]));
 const catalog = {
   version: 'economy-1', maxLevel: 2500, cosmetics, boosters,
-  rewards: { base: value('economy.petals.base'), clean: value('economy.petals.cleanBonus'), hard: value('economy.petals.hardBonus'), superHard: value('economy.petals.superHardBonus'), unlockGrant: value('economy.unlockGrant'), dropEvery: value('economy.drop.everyLevels') },
+  rewards: { base: value('economy.petals.base'), clean: value('economy.petals.cleanBonus'), hard: value('economy.petals.hardBonus'), superHard: value('economy.petals.superHardBonus'), unlockGrant: value('economy.unlockGrant') },
   challenge: {minLevel:level('system.daily_challenge'),petals:challengePetals},
   daily: { minLevel: level('system.daily_reward'), petals: [1,2,3,4,5].map(n => value('daily.reward.step' + n)), ads: [false,true,true,false,true] },
   milestones: read('content/roadmap/milestones.json').cadences,

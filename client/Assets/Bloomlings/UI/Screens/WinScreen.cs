@@ -65,8 +65,6 @@ namespace Bloomlings.Client.UI.Screens
         private CanvasGroup _riseFade = null!;
         private RewardPlateView _reward = null!;
         private CountUp _count = null!;
-        private RectTransform _drop = null!;
-        private Image _dropIcon = null!;
         private Button _next = null!;
         private Button _double = null!;
         private RectTransform _petals = null!;
@@ -102,15 +100,12 @@ namespace Bloomlings.Client.UI.Screens
             screen._mark = UiKit.TextPill("Milestone", t, CostKind.Charges, Loc.T("milestone.reached"));
             screen._medal = UiKit.GoldMedal("Medal", screen._mark.transform).rectTransform;
 
-            // The reward rises in after the fade (motion.reward): the lotus plate counting up on the pedestal's front, a
-            // dropped booster on its left.
+            // The reward rises in after the fade (motion.reward): the lotus plate counting up on the pedestal's front.
             screen._rise = UiFactory.Stretch(UiFactory.CreateRect("Reward", t));
             screen._riseFade = screen._rise.gameObject.AddComponent<CanvasGroup>();
             screen._riseFade.blocksRaycasts = false;
             screen._reward = UiKit.RewardPlate("Plate", screen._rise);
             screen._count = CountUp.On(screen._reward.Label, NumberText.Plus);
-            screen._dropIcon = UiKit.BoosterIcon("DropIcon", screen._rise, "extra_slot");
-            screen._drop = UiKit.DropTile("Drop", screen._rise, screen._dropIcon, NumberText.Plus(1));
 
             // The ×2 rewarded ad at the plate's right, and Next in its wooden rim, decorated and breathing while it waits
             // (spec 003 FR-011a, FR-019).
@@ -195,13 +190,6 @@ namespace Bloomlings.Client.UI.Screens
             _reward.Label.text = lotus ? NumberText.Plus(petals) : rewardText;
             _petalsShown = petals;
 
-            BoosterKind? drop = reward?.DroppedBooster;
-            _drop.gameObject.SetActive(drop.HasValue);
-            if (drop.HasValue)
-            {
-                UiKit.SetBoosterIcon(_dropIcon, BoosterId(drop.Value), false);
-            }
-
             int won = session?.Definition.LevelNumber ?? round?.LevelNumber ?? 0;
             bool level = session != null || round != null;
             Family? celebrant = level ? CharacterArt.CelebrantOf(won) : (Family?)null;
@@ -274,7 +262,6 @@ namespace Bloomlings.Client.UI.Screens
             _lotusAt = new Vector3(plate.CenterX - ((icon + gap + textWidth) / 2f) + (icon / 2f), h - plate.CenterY, 0f);
             _pillAt = new Vector3(plate.CenterX, h - plate.CenterY, 0f);
 
-            UiKit.PlaceBox(_drop, r.Drop, screen);
             UiKit.PlaceBox((RectTransform)_double.transform, r.Double, screen);
             UiKit.PlaceBox((RectTransform)_next.transform, r.Next, screen);
             UiKit.PlaceBox(_petals, r.Safe, screen);
@@ -330,14 +317,6 @@ namespace Bloomlings.Client.UI.Screens
             float width = KitText.Measure(label, fontPx / ppu) * ppu;
             return width > 0f ? width : fontPx * 0.56f * label.text.Length;
         }
-
-        private static string BoosterId(BoosterKind kind) => kind switch
-        {
-            BoosterKind.ExtraSlot => "extra_slot",
-            BoosterKind.Shuffle => "shuffle",
-            BoosterKind.Return => "return",
-            _ => "bloom_burst",
-        };
     }
 
     /// <summary>

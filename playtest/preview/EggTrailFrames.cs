@@ -46,6 +46,25 @@ namespace Bloomlings.Playtest.Preview
 
         internal static Box EggTrailStop(SkiaPainter p, TrailSession s, int stop) => TrailLook.StopBox(EggTrailPage(p), s.View, stop);
 
+        /// <summary>A trail page's bar: a tap on every stop's picture it shows opens that stop's tooltip <paramref name="slot"/>, a tap elsewhere lets it go; <paramref name="last"/>'s stays open.</summary>
+        internal static void TapBarStops(DesignApp app, SkiaPainter p, TrailSession s, TrailRegions r, string slot, int last)
+        {
+            int[] shown = Enumerable.Range(0, s.Plan.Stops).Where(k => s.BarBoxes[k].HasValue).ToArray();
+            Expect(shown.Length > 1 && shown.Contains(s.Track.Final) && shown.Contains(last), "the bar shows the next stops and the grand one");
+            foreach (int k in shown.Where(k => k != last).Append(last))
+            {
+                Tap(p, s.BarBoxes[k]!.Value);
+                Run(app, p, 0.5f);
+                Expect(s.Tip.Shown >= 0 && s.OnBar(s.Tip.Shown) && s.StopOf(s.Tip.Shown) == k && p.Slots.Contains(slot), $"a tap on stop {k + 1} on the bar opens its tooltip");
+                if (k != last)
+                {
+                    Tap(p, r.Logo);
+                    Run(app, p, 0.4f);
+                    Expect(s.Tip.Shown < 0 && app.IsOpen(Overlay.Trail), "a tap elsewhere lets it go");
+                }
+            }
+        }
+
         public static IEnumerable<Fixture> EggTrail(string root)
         {
             if (EventSeries(root).All(e => e.Page != "egg_trail"))
@@ -155,6 +174,12 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, EggTrailStop(p, s, 9));
                 Run(app, p, 0.5f);
                 Expect(s.Tip.Shown == 9 && Shows(p, PlaytestText.F("eggtrail.one_of", 2)), "one of the two avatars is the player's");
+            });
+
+            yield return new Fixture(897, "eggtrail-bar-tip", "Egg Trail: a tap on an egg on the bar opens its tooltip under the bar, the golden one's too (the owner's word of 2026-12-27)", (p, data) =>
+            {
+                (DesignApp app, TrailSession s) = At(p, data, 23);
+                TapBarStops(app, p, s, EggTrailPage(p), "ui.reward.tip", s.Track.Final);
             });
 
             yield return new Fixture(895, "eggtrail-golden-explainer", "Egg Trail: the explainer with the golden egg next: its caption under it, the bar's beside it", (p, data) =>

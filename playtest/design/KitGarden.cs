@@ -784,6 +784,19 @@ namespace Bloomlings.Playtest.Design
             IconParts(p, box, GardenLook.BoosterIcon(boosterId), grey);
         }
 
+        /// <summary>A picture at an end of Home's progress bar: the coin (<see cref="HomeBubbles.ProgressCoin"/>), else a booster's icon.</summary>
+        public static void BarEnd(IPainter p, string picture, Box box)
+        {
+            if (picture == HomeBubbles.ProgressCoin)
+            {
+                Petal(p, box);
+            }
+            else
+            {
+                BoosterIcon(p, picture, box);
+            }
+        }
+
         /// <summary>
         /// One of the owner's pictures (spec 005 pictures.md D) fitted into <paramref name="box"/>, mirrored left to right
         /// about the box's middle when <paramref name="mirror"/> and upside down when <paramref name="turn"/> (both: turned

@@ -18,8 +18,7 @@ namespace Bloomlings.Client.Services.Economy
         int PriceShuffle,
         int PriceReturn,
         int PriceBloomBurst,
-        int UnlockGrant,
-        int DropEveryLevels)
+        int UnlockGrant)
     {
         /// <summary>The bundled defaults, used offline and before Remote Config answers.</summary>
         public static EconomyConfig Bundled { get; } = Read(key => key.Default);
@@ -47,8 +46,7 @@ namespace Bloomlings.Client.Services.Economy
                 Get(RemoteConfigKeys.PriceShuffle),
                 Get(RemoteConfigKeys.PriceReturn),
                 Get(RemoteConfigKeys.PriceBloomBurst),
-                Get(RemoteConfigKeys.UnlockGrant),
-                Get(RemoteConfigKeys.DropEveryLevels));
+                Get(RemoteConfigKeys.UnlockGrant));
         }
 
         public int Price(BoosterKind kind) => kind switch

@@ -315,7 +315,10 @@ owner sees the same behaviour as in the playtest app.
 - **FR-042**: The cubes' clearing ("eating") animation MUST be kept and play at each cell's clear moment on the live
   timeline.
 - **FR-043**: Linked pods MUST be joined by a tube attached to their front faces, in the columns and in the places. Half
-  of the tube is in one member's colour and half in the other's. The tube is not drawn above or on top of the pods.
+  of the tube is in one member's colour and half in the other's. The tube is not drawn above or on top of the pods. Tubes that
+  meet MUST each be seen from end to end (the owner, 2026-12-27: "1-4 are linked and 2-3, and only one tube is seen; with 1-3 and
+  2-4 it is not clear which tube leads from where to where"): one that would pass behind another column's pod runs in the free lane
+  between the rows, a lane of its own (`LinkRoutes`).
 - **FR-044**: When Auto starts, the whole HUD MUST disappear and leave the board. The normal speed-up control stays
   available until then.
 - **FR-045**: The first introduction of each mechanic with a card (hidden pods, links, bridge, the latch since FR-068, the

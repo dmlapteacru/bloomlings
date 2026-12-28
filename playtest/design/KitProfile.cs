@@ -70,13 +70,13 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// A profile frame in place of an avatar's wood rim that is not one of the owner's (a milestone frame): its picture
+        /// A profile frame in place of an avatar's wood rim that is not one of the owner's (Bramble): its picture
         /// where the shop has one, else the plain <c>cosmetic.frame</c> rounded-square band in its tint
         /// (<see cref="AvatarLook.ShapeFrame"/>).
         /// </summary>
         public static void Frame(IPainter p, Box avatar, CosmeticItem frame)
         {
-            string? asset=ProfileGameDesign.FrameAsset(frame.Id)??ShopCatalogDesign.Accessory(frame.Id);
+            string? asset=ShopCatalogDesign.Accessory(frame.Id);
             if(asset!=null&&p.HasSprite(asset)){p.Mark("cosmetic.frame");p.Sprite(asset,AvatarLook.Frame(avatar));return;}
             p.Shape("cosmetic.frame", AvatarLook.ShapeFrame(avatar), Visuals.Tint(frame));
         }

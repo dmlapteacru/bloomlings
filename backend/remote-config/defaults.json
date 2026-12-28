@@ -76,12 +76,6 @@
       "min": 0,
       "type": "int"
     },
-    "economy.drop.everyLevels": {
-      "default": 10,
-      "max": 20,
-      "min": 2,
-      "type": "int"
-    },
     "economy.petals.base": {
       "default": 12,
       "max": 50,

@@ -429,7 +429,7 @@ namespace Bloomlings.Client.Tests
             {
                 WinRegions r = ScreenLayout.WinScreen(w, h, insets);
                 string at = w + "x" + h;
-                foreach (Box box in new[] { r.Sign, r.Picture, r.Hero, r.Pedestal, r.Reward, r.Double, r.Drop, r.Next })
+                foreach (Box box in new[] { r.Sign, r.Picture, r.Hero, r.Pedestal, r.Reward, r.Double, r.Next })
                 {
                     Assert.That(box.Within(r.Safe), Is.True, at + ": " + box + " leaves the safe area");
                     Assert.That(box.IsEmpty, Is.False, at);
@@ -441,7 +441,6 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Reward.Overlaps(r.Pedestal), Is.True, at + ": the reward pill sits on the pedestal's front");
                 Assert.That(r.Next.Top, Is.GreaterThanOrEqualTo(r.Reward.Bottom), at);
                 Assert.That(r.Double.Overlaps(r.Reward), Is.False, at);
-                Assert.That(r.Drop.Overlaps(r.Reward), Is.False, at);
                 Assert.That(r.Picture.Width, Is.LessThanOrEqualTo(0.8f * r.W + 0.5f), at);
                 Assert.That(r.RaysX, Is.EqualTo(r.Hero.CenterX).Within(0.5f), at);
                 float touch = Touch(w, h) * 0.95f;

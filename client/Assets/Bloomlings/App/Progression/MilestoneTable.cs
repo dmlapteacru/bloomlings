@@ -6,27 +6,17 @@ using Newtonsoft.Json.Linq;
 
 namespace Bloomlings.Client.App.Progression
 {
-    /// <summary>The reward tier of a milestone cadence (FR-061).</summary>
-    public enum MilestoneTier
-    {
-        Bundle,
-        Cosmetic,
-        Major,
-        Prestige,
-    }
-
     /// <summary>
-    /// One milestone cadence: every <see cref="Every"/> levels, <see cref="Petals"/>, <see cref="BoosterCharges"/> of
-    /// the unlocked booster with the fewest charges, <see cref="EachBooster"/> charges of every booster, and the first
-    /// item of <see cref="Items"/> the player does not own yet (a generated level badge or marker once all are owned).
+    /// One milestone cadence: every <see cref="Every"/> levels, <see cref="Petals"/> (the game's coins) on top of
+    /// the level's own.
     /// </summary>
-    public sealed record MilestoneCadence(int Every, MilestoneTier Tier, int Petals, int BoosterCharges, int EachBooster, IReadOnlyList<string> Items);
+    public sealed record MilestoneCadence(int Every, int Petals);
 
     /// <summary>
     /// The milestone cadences (FR-061, T142). <see cref="Default"/> mirrors <c>content/roadmap/milestones.json</c>
-    /// (a client test keeps them equal): every 25 levels a bundle, every 50 a cosmetic or profile reward, every 100 a
-    /// major milestone, and every 250, 500 and 1000 a prestige reward. A level that matches several cadences gets only
-    /// the largest cadence's reward.
+    /// (a client test keeps them equal). A level that matches several cadences gets only the largest cadence's reward.
+    /// Coins only: the frames, badges, markers and
+    /// boosters left with the owner's word of 2026-12-27.
     /// </summary>
     public sealed class MilestoneTable
     {
@@ -54,18 +44,12 @@ namespace Bloomlings.Client.App.Progression
         /// </summary>
         public static MilestoneTable Default { get; } = new MilestoneTable(new[]
         {
-            new MilestoneCadence(25, MilestoneTier.Bundle, 50, 1, 0, Array.Empty<string>()),
-            new MilestoneCadence(50, MilestoneTier.Cosmetic, 100, 0, 0, new[]
-            {
-                "frame.daisy", "badge.sprout",
-            }),
-            new MilestoneCadence(100, MilestoneTier.Major, 300, 0, 1, new[]
-            {
-                "frame.ivy",
-            }),
-            new MilestoneCadence(250, MilestoneTier.Prestige, 500, 0, 0, new[] { "frame.silver_vine", "marker.silver_leaf", "frame.silver_bloom" }),
-            new MilestoneCadence(500, MilestoneTier.Prestige, 500, 0, 0, new[] { "badge.golden_leaf", "badge.golden_bloom" }),
-            new MilestoneCadence(1000, MilestoneTier.Prestige, 500, 0, 0, new[] { "marker.crown", "frame.aurora" }),
+            new MilestoneCadence(25, 50),
+            new MilestoneCadence(50, 100),
+            new MilestoneCadence(100, 300),
+            new MilestoneCadence(250, 500),
+            new MilestoneCadence(500, 500),
+            new MilestoneCadence(1000, 500),
         });
 
         /// <summary>The cadence whose reward <paramref name="level"/> grants: the largest one it is a multiple of, or null.</summary>
@@ -114,43 +98,13 @@ namespace Bloomlings.Client.App.Progression
             {
                 string path = JsonDoc.Index("cadences", i);
                 JObject item = JsonDoc.Object(array[i], path);
-                JsonDoc.AllowOnly(item, path, "every", "tier", "petals", "boosterCharges", "eachBooster", "items");
-                string tier = JsonDoc.String(JsonDoc.Required(item, path, "tier"), JsonDoc.Join(path, "tier"));
-                var items = new List<string>();
-                JToken? list = JsonDoc.Optional(item, "items");
-                if (list != null)
-                {
-                    foreach (JToken id in JsonDoc.Array(list, JsonDoc.Join(path, "items")))
-                    {
-                        items.Add(JsonDoc.String(id, JsonDoc.Join(path, "items")));
-                    }
-                }
-
+                JsonDoc.AllowOnly(item, path, "every", "petals");
                 cadences.Add(new MilestoneCadence(
                     JsonDoc.Int(JsonDoc.Required(item, path, "every"), JsonDoc.Join(path, "every"), min: 1),
-                    ParseTier(tier, JsonDoc.Join(path, "tier")),
-                    OptionalInt(item, path, "petals"),
-                    OptionalInt(item, path, "boosterCharges"),
-                    OptionalInt(item, path, "eachBooster"),
-                    items));
+                    JsonDoc.Int(JsonDoc.Required(item, path, "petals"), JsonDoc.Join(path, "petals"), min: 1)));
             }
 
             return new MilestoneTable(cadences);
         }
-
-        private static int OptionalInt(JObject item, string path, string name)
-        {
-            JToken? token = JsonDoc.Optional(item, name);
-            return token == null ? 0 : JsonDoc.Int(token, JsonDoc.Join(path, name), min: 0);
-        }
-
-        private static MilestoneTier ParseTier(string text, string path) => text switch
-        {
-            "bundle" => MilestoneTier.Bundle,
-            "cosmetic" => MilestoneTier.Cosmetic,
-            "major" => MilestoneTier.Major,
-            "prestige" => MilestoneTier.Prestige,
-            _ => throw new ContentFormatException(path, string.Format(CultureInfo.InvariantCulture, "'{0}' is not bundle, cosmetic, major or prestige", text)),
-        };
     }
 }

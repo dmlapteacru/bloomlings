@@ -38,12 +38,6 @@ namespace Bloomlings.Client.UI.Design
             yield return icon.Offset(0,-edge);yield return icon.Offset(0,edge);yield return icon;
         }
         public static (int Left,int Top,int Width,int Height) GoldCrop(int w,int h) => (88*w/1254,100*h/1254,1079*w/1254,1054*h/1254);
-        public static string? FrameAsset(string id) => id=="frame.daisy" ? "shop/profile-frame-daisy" : id=="frame.ivy" ? "shop/profile-frame-ivy" : null;
-        public static (int Left,int Top,int Width,int Height) FrameCrop(string name,int w,int h)
-        {
-            Box b=name=="shop/profile-frame-daisy" ? new Box(116,88,828,782) : new Box(930,89,1650,778);
-            return ((int)(b.Left*w/1774),(int)(b.Top*h/887),(int)(b.Width*w/1774),(int)(b.Height*h/887));
-        }
         public static ProfileGameEditRegions Edit(float width,float height,Insets insets)
         {
             var store=ScreenLayout.ReferenceStore(width,height,insets,false,false);

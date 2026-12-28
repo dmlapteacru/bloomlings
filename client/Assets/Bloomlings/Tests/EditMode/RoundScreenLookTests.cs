@@ -390,6 +390,99 @@ namespace Bloomlings.Client.Tests.EditMode
             Assert.That(LinkTube.CubeThicknessShare, Is.EqualTo(0.3f).Within(1e-6));
         }
 
+        // The owner's words of 2026-12-27: "the first is linked with the fourth and the second with the third, and only one tube is seen"; "when 1-3 and 2-4, it is
+        // not clear which tube leads from where to where".
+        [TestCase("0:0 3:0, 1:0 2:0", 4)]
+        [TestCase("0:0 2:0, 1:0 3:0", 4)]
+        [TestCase("0:0 2:0, 1:0 3:0, 1:1 3:2, 0:2 2:1", 4)]
+        [TestCase("0:0 3:0, 1:0 4:0, 2:1 4:1, 0:2 3:2", 5)]
+        [TestCase("0:1 4:0, 1:0 3:0, 2:2 4:2", 5)]
+        [TestCase("0:0 3:2, 1:0 2:2", 4)]
+        public void LinkTubes_NeverShareALane_NorGoBehindAPodThatIsNotTheirs(string links, int columns)
+        {
+            (LinkPair[] pairs, LinkRoutes routes) = Led(links);
+            foreach ((float w, float h) in Screens)
+            {
+                ReferenceGameplayRegions r = ScreenLayout.RoundGameplay(w, h, InsetsOf(h), columns, 5, true, true);
+                Box Cube(int column, int row) => LinkTube.CubeOf(r, column, row);
+                float gap = Cube(0, 1).Top - Cube(0, 0).Bottom, strip = Cube(1, 0).Left - Cube(0, 0).Right, thick = LinkRoutes.Thickness(Cube(0, 0).Width, gap);
+                var line = new float[2 * LinkRoutes.MostPoints];
+                var level = new List<(float Y, float From, float To)>();
+                foreach (LinkPair pair in pairs)
+                {
+                    int lane = routes.LaneOf(pair.Left, pair.Right);
+                    string at = $"{links} on {w}x{h}: {pair.Left}-{pair.Right} in lane {lane}";
+                    Assert.That(lane, pair.Passes ? Is.InRange(-1, 2) : pair.Rows > 1 ? Is.EqualTo(LinkRoutes.Strip) : (NUnit.Framework.Constraints.IResolveConstraint)Is.EqualTo(LinkRoutes.Straight), at);
+                    if (lane == LinkRoutes.Straight)
+                    {
+                        continue;
+                    }
+
+                    Box left = Cube(pair.LeftColumn, pair.LeftRow), right = Cube(pair.RightColumn, pair.RightRow);
+                    (int count, int middle) = LinkRoutes.Line(pair, lane, left, right, gap, strip, left.Height * 0.1f, thick * 0.9f, line);
+                    Assert.That(count, Is.InRange(2, LinkRoutes.MostPoints), at);
+                    Assert.That(middle, Is.InRange(1, count - 2), at);
+                    Assert.That(left.Contains(line[0], line[1]) && right.Contains(line[2 * (count - 1)], line[(2 * count) - 1]), Is.True, at + ": from its one pod to its other");
+                    for (int i = 0; i < count - 1; i++)
+                    {
+                        for (int part = 0; part <= 8; part++)
+                        {
+                            float x = line[2 * i] + ((line[(2 * i) + 2] - line[2 * i]) * part / 8f), y = line[(2 * i) + 1] + ((line[(2 * i) + 3] - line[(2 * i) + 1]) * part / 8f);
+                            for (int c = 0; c < columns; c++)
+                            {
+                                for (int row = 0; row < r.PodRows; row++)
+                                {
+                                    bool own = (c == pair.LeftColumn && row == pair.LeftRow) || (c == pair.RightColumn && row == pair.RightRow);
+                                    Assert.That(own || !Cube(c, row).Contains(x, y), Is.True, at + $": behind the pod {row + 1} of column {c + 1}");
+                                }
+                            }
+                        }
+                    }
+
+                    if (lane != LinkRoutes.Strip)
+                    {
+                        float y = line[(2 * middle) + 1];
+                        foreach ((float other, float from, float to) in level)
+                        {
+                            Assert.That(Math.Abs(other - y) >= thick || Math.Min(to, right.CenterX) <= Math.Max(from, left.CenterX), Is.True, at + ": a lane of its own");
+                        }
+
+                        level.Add((y, left.CenterX, right.CenterX));
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void ALinkTube_KeepsItsLane_WhileItsPodsStand_AndChangesOverAMoment()
+        {
+            (LinkPair[] pairs, LinkRoutes routes) = Led("0:0 2:0, 1:0 3:0");
+            int[] lanes = pairs.Select(q => routes.LaneOf(q.Left, q.Right)).ToArray();
+            Assert.That(lanes, Is.EquivalentTo(new[] { -1, 0 }), "one over the front row, one under it");
+            int stays = Array.IndexOf(lanes, -1);
+            routes.Lead(new[] { pairs[stays] }, 3, true, 5f);
+            Assert.That(routes.LaneOf(pairs[stays].Left, pairs[stays].Right), Is.EqualTo(0), "alone it takes the best one, under its pods");
+            Assert.That(routes.At(pairs[stays].Left, pairs[stays].Right, 5f).Share, Is.EqualTo(0f).Within(1e-6), "the old one still seen");
+            Assert.That(routes.At(pairs[stays].Right, pairs[stays].Left, 5f + LinkRoutes.ChangeSeconds), Is.EqualTo((0, -1, 1f)), "either way round");
+            routes.Lead(Array.Empty<LinkPair>(), 3, true, 6f);
+            Assert.That(routes.LaneOf(pairs[stays].Left, pairs[stays].Right), Is.EqualTo(LinkRoutes.Straight), "forgotten once gone");
+        }
+
+        /// <summary>The links "column:row column:row" as led for three rows with room under the last.</summary>
+        private static (LinkPair[] Pairs, LinkRoutes Routes) Led(string links)
+        {
+            int[] At(string pod) => pod.Split(':').Select(int.Parse).ToArray();
+            LinkPair[] pairs = links.Split(new[] { ", " }, StringSplitOptions.None).Select((link, i) =>
+            {
+                string[] ends = link.Split(' ');
+                int[] a = At(ends[0]), b = At(ends[1]);
+                return new LinkPair(2 * i, a[0], a[1], (2 * i) + 1, b[0], b[1]);
+            }).ToArray();
+            var routes = new LinkRoutes();
+            routes.Lead(pairs, 3, true, 0f);
+            return (pairs, routes);
+        }
+
         // ---- The board box ----
 
         [Test]

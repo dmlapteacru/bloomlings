@@ -108,12 +108,12 @@ namespace Bloomlings.Client.Meta.MiniGames
             string key = id + ":" + player + (run > 1 ? ":run" + run.ToString(CultureInfo.InvariantCulture) : string.Empty);
             if (_economy.IsAuthoritative || Credited(key))
             {
-                return new LevelReward(0, null);
+                return new LevelReward(0);
             }
 
             int coins = _economy.WinPetals(difficulty, boostersUsed);
             TryCredit(key, id, coins, null);
-            return new LevelReward(coins, null);
+            return new LevelReward(coins);
         }
 
         /// <summary>

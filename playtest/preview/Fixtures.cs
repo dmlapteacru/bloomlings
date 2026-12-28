@@ -1003,7 +1003,7 @@ namespace Bloomlings.Playtest.Preview
                 var own=new LeaderboardEntry(248,"You",87,true);
                 var rows=new List<LeaderboardEntry>
                 {
-                    new LeaderboardEntry(1,"AVeryLongGardenersNameThatMustNotCoverTheLevel",50000,false,Appearance:new LeaderboardAppearance("avatar.drop_sailor_sticker","frame.royal_hearts","badge.sprout",null)),
+                    new LeaderboardEntry(1,"AVeryLongGardenersNameThatMustNotCoverTheLevel",50000,false,Appearance:new LeaderboardAppearance("avatar.drop_sailor_sticker","frame.royal_hearts","badge.achievement.first_bloom",null)),
                     new LeaderboardEntry(2,"Rosie",49999,false,Appearance:new LeaderboardAppearance("avatar.bloom_default","frame.pink","badge.achievement.natural_talent",null)),
                     new LeaderboardEntry(3,"Sprig",49998,false,Appearance:new LeaderboardAppearance("avatar.sprig_default","frame.green","badge.achievement.key_keeper",null)),
                     own,
@@ -1281,11 +1281,11 @@ namespace Bloomlings.Playtest.Preview
             {
                 // Level 45, the Wardrobe open: the pencil opens the card on Name, "Change name" asks the host (here "Rosie")
                 // and Save keeps it; the card again on Frame lists the owner's standard and animated frames, then the owned ones,
-                // on the avatar; the shown one (the newest owned, Ivy) is checked until a tap picks the Pink Frame.
+                // on the avatar; the shown one (the newest owned, Bramble) is checked until a tap picks the Pink Frame.
                 DesignApp app = Progressed(App(data), content, 44);
                 CloseAll(app);
-                // Two frames and a badge as later milestones give them.
-                foreach (string item in new[] { "frame.daisy", "frame.ivy", "badge.sprout" })
+                // A frame and a badge bought.
+                foreach (string item in new[] { "frame.bramble", "badge.watering_can" })
                 {
                     app.Meta.Save.Cosmetics.Owned.Add(item);
                 }
@@ -1311,8 +1311,8 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.ProfileEditor!.Tab == ProfileTab.Frame, "the Frame tab");
                 Run(app, p, 0.5f);
                 ProfileEditor editor = app.ProfileEditor;
-                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 11, "the owner's four standard and four animated frames, the summer's and the two owned ones at Level 45");
-                Expect(editor.FrameId == "frame.ivy", "the newest owned frame is shown by default before the standard one");
+                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 10, "the owner's four standard and four animated frames, the summer's and the bought one");
+                Expect(editor.FrameId == "frame.bramble", "the newest owned frame is shown by default before the standard one");
                 Expect(p.Slots.Contains("cosmetic.frame"), "visible frame cards and the fixed profile preview");
                 Tap(p, ProfileCell(r, 1, true));
                 Run(app, p, 0.2f);
@@ -1325,8 +1325,8 @@ namespace Bloomlings.Playtest.Preview
             DesignApp Ready(string data)
             {
                 var app=Progressed(new DesignApp(data,content,new Silence(),false){TextPrompt=new FixedPrompt("Rosie")},content,44);CloseAll(app);
-                foreach(string id in new[]{"frame.daisy","frame.ivy","badge.sprout","badge.watering_can"})app.Meta.Save.Cosmetics.Owned.Add(id);
-                app.Meta.Profile.Rename("Rosie");app.Meta.Profile.Choose(AvatarCatalog.DefaultId);app.Meta.Wardrobe.Show("frame.pink");app.Meta.Wardrobe.Show("badge.sprout");app.OpenProfile();return app;
+                foreach(string id in new[]{"frame.bramble","badge.watering_can"})app.Meta.Save.Cosmetics.Owned.Add(id);
+                app.Meta.Profile.Rename("Rosie");app.Meta.Profile.Choose(AvatarCatalog.DefaultId);app.Meta.Wardrobe.Show("frame.pink");app.Meta.Wardrobe.Show("badge.watering_can");app.OpenProfile();return app;
             }
             yield return new Fixture(57,"profile-game-avatar","Game profile: Avatar, unchanged shared summary",(p,data)=>
             {
@@ -1347,8 +1347,8 @@ namespace Bloomlings.Playtest.Preview
                 int petals=app.Meta.Economy.Petals;Tap(p,ProfileCell(r,0));Run(app,p,.1f);Expect(app.ProfileEditor!.BadgeId==null&&app.Meta.Wardrobe.Profile.Badge!=null,"No badge is pending until Save");
                 Tap(p,r.Button);Run(app,p,.1f);Expect(app.Meta.Wardrobe.Profile.Badge==null&&app.Meta.Economy.Petals==petals,"No badge saves without spending");
                 app.OpenProfileEdit(ProfileTab.Badge);Run(app,p,.1f);
-                int sprout=app.ProfileEditor!.Owned(Client.Meta.Wardrobe.CosmeticKind.Badge).ToList().FindIndex(i=>i.Id=="badge.sprout")+1;PickProfileCell(app,p,sprout);Run(app,p,.1f);
-                Tap(p,r.Button);Run(app,p,.1f);Expect(app.Meta.Wardrobe.Profile.Badge!.Id=="badge.sprout","selected badge saved");app.OpenProfileEdit(ProfileTab.Badge);Run(app,p,.1f);
+                int can=app.ProfileEditor!.Owned(Client.Meta.Wardrobe.CosmeticKind.Badge).ToList().FindIndex(i=>i.Id=="badge.watering_can")+1;PickProfileCell(app,p,can);Run(app,p,.1f);
+                Tap(p,r.Button);Run(app,p,.1f);Expect(app.Meta.Wardrobe.Profile.Badge!.Id=="badge.watering_can","selected badge saved");app.OpenProfileEdit(ProfileTab.Badge);Run(app,p,.1f);
             });
             yield return new Fixture(59,"profile-game-name","Game profile: direct name field",(p,data)=>
             {
@@ -1394,9 +1394,9 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(65,"profile-game-frame","Game profile: Frame with the same summary as every other tab",(p,data)=>{var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Frame);Run(app,p,.1f);});
             yield return new Fixture(64,"profile-game-store-return","Game profile: shopping retains the edit draft",(p,data)=>
             {
-                var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Frame);Run(app,p,.1f);var editor=app.ProfileEditor!;editor.PickFrame("frame.ivy");
+                var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Frame);Run(app,p,.1f);var editor=app.ProfileEditor!;editor.PickFrame("frame.bramble");
                 app.OpenStoreFromProfileEdit();Run(app,p,.1f);Expect(app.Screen==Design.Screen.Store,"plus opens Shop");app.CloseStore();Run(app,p,.1f);
-                Expect(app.ProfileEditor==editor&&editor.FrameId=="frame.ivy"&&editor.Tab==ProfileTab.Frame,"return from Shop retains draft and tab");
+                Expect(app.ProfileEditor==editor&&editor.FrameId=="frame.bramble"&&editor.Tab==ProfileTab.Frame,"return from Shop retains draft and tab");
             });
         }
 
@@ -1405,9 +1405,9 @@ namespace Bloomlings.Playtest.Preview
             DesignApp Ready(string data)
             {
                 var app=Progressed(new DesignApp(data,content,new Silence(),false),content,87);CloseAll(app);
-                app.Meta.Profile.Rename("Rosie");app.Meta.Profile.Choose(AvatarCatalog.DefaultId);app.Meta.Save.Cosmetics.Owned.Add("badge.watering_can");app.Meta.Save.Cosmetics.Owned.Add("badge.sprout");return app;
+                app.Meta.Profile.Rename("Rosie");app.Meta.Profile.Choose(AvatarCatalog.DefaultId);app.Meta.Save.Cosmetics.Owned.Add("badge.watering_can");return app;
             }
-            var examples=new[]{(Number:66,Slug:"home-controls-wood",Frame:"frame.orange",Badge:(string?)null),(Number:67,Slug:"home-controls-leaf",Frame:"frame.green",Badge:(string?)"badge.sprout"),(Number:68,Slug:"home-controls-gold",Frame:"frame.royal_hearts",Badge:(string?)"badge.watering_can")};
+            var examples=new[]{(Number:66,Slug:"home-controls-wood",Frame:"frame.orange",Badge:(string?)null),(Number:67,Slug:"home-controls-leaf",Frame:"frame.green",Badge:(string?)"badge.achievement.first_bloom"),(Number:68,Slug:"home-controls-gold",Frame:"frame.royal_hearts",Badge:(string?)"badge.watering_can")};
             foreach(var example in examples)
             {
                 var item=example;

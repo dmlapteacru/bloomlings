@@ -113,7 +113,7 @@ namespace Bloomlings.Playtest.Preview
                     Expect(r.Rows[i].Top >= r.View.Top && r.Rows[i].Bottom <= r.View.Bottom, "row " + i + " in view, the granted ones under the next");
                 }
 
-                Expect(BloomRewardsCard.Rewards(p, steps[current + 1].Grant!).Count >= 5, "Level 200's coins, boosters and item side by side");
+                Expect(steps.Where(s => s.Grant != null).All(s => BloomRewardsCard.Rewards(p, s.Grant!).Count == 1), "coins only on every card (the owner, 2026-12-27)");
             });
 
             yield return new Fixture(733, "bloomrewards-opening", "Bloom Rewards opening at Level 161: the card popping in, the bar's and the track's fills on their way up, a granted node popping as the fill passes", (p, data) =>

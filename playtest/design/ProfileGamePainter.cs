@@ -42,7 +42,7 @@ namespace Bloomlings.Playtest.Design
             if(badge==null){float side=Math.Min(b.Width,b.Height)*.74f;p.FillCircle(b.CenterX,b.CenterY,side*.5f,ShopBodyDesign.Well.Face);Box dash=Box.FromCenter(b.CenterX,b.CenterY,side*.30f,side*.075f);p.FillRound(dash,dash.Height*.5f,ShopBodyDesign.InsetBorder.Line);return;}
             string? asset=ShopCatalogDesign.Accessory(badge.Id);
             if(asset!=null&&p.HasSprite(asset)){p.Sprite(asset,b);return;}
-            string? image=badge.Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix,StringComparison.Ordinal) ? PainterBase.BadgePrefix+badge.Id.Substring(CosmeticCatalog.AchievementBadgePrefix.Length) : badge.Id=="badge.sprout" ? PainterBase.BadgePrefix+"first_bloom" : badge.Id=="badge.golden_leaf" ? PainterBase.BadgePrefix+"young_gardener" : null;
+            string? image=badge.Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix,StringComparison.Ordinal) ? PainterBase.BadgePrefix+badge.Id.Substring(CosmeticCatalog.AchievementBadgePrefix.Length) : null;
             if(image!=null&&p.HasSprite(image))p.Sprite(image,b);else OutlinedShape(p,"cosmetic.badge",b,Visuals.Tint(badge));
         }
 

@@ -167,8 +167,8 @@ test('outdated operation catalog, future schema and malformed state fail closed'
   assert.equal((await service(store)('alice',request)).code,'catalog-changed'); assert.equal(store.writes,0);
 });
 
-test('retired, default, unknown, locked and milestone-only items cannot be bought', async () => {
-  for (const [itemId,code,highest] of [['hat.acorn_cap','unknown-item',100],['not.real','unknown-item',100],['frame.daisy','not-for-sale',100],[item,'item-locked',10]]) {
+test('retired, default, unknown and locked items cannot be bought', async () => {
+  for (const [itemId,code,highest] of [['hat.acorn_cap','unknown-item',100],['not.real','unknown-item',100],['frame.daisy','unknown-item',100],[item,'item-locked',10]]) {
     const store=initialized({highestCompletedLevel:highest});assert.equal((await service(store)('alice',op('buy_cosmetic',{itemId}))).code,code);assert.equal(store.value().petals,10000);
   }
 });
@@ -201,17 +201,17 @@ test('untrusted, expired, wrong-owner and wrong-level tickets cannot create rewa
   assert.equal((await service(store)('alice',op('claim_level',{level:10,ticketId:'missing'},2))).code,'level-gap');
 });
 
-test('basic booster unlocks and regular drops mirror the current roadmap', async () => {
+test('basic booster unlocks mirror the current roadmap and levels drop no booster', async () => {
   const store=initialized({petals:0,highestCompletedLevel:1});store.ticket(2);
   await service(store)('alice',op('claim_level',{level:2,ticketId:'level-2'}));assert.equal(store.value().boosters.extraSlot,1);
   const drop=initialized({highestCompletedLevel:19});drop.ticket(20);await service(drop)('alice',op('claim_level',{level:20,ticketId:'level-20'}));
-  assert.equal(drop.value().boosters.extraSlot,1);
+  assert.deepEqual(drop.value().boosters,{extraSlot:0,shuffle:0,return:0,bloomBurst:0});
 });
 
-test('milestone bundles are chosen on server, highest cadence wins and repeated claims do not pay', async () => {
+test('milestone coins are chosen on server, highest cadence wins and repeated claims do not pay', async () => {
   const store=initialized({petals:0});const handle=service(store);
   const result=await handle('alice',op('claim_milestone',{level:100}));
-  assert.equal(result.ok,true);assert.equal(store.value().petals,300);assert.deepEqual(store.value().boosters,{extraSlot:1,shuffle:1,return:1,bloomBurst:1});assert.deepEqual(store.value().owned,['frame.ivy']);
+  assert.equal(result.ok,true);assert.equal(store.value().petals,300);assert.deepEqual(store.value().boosters,{extraSlot:0,shuffle:0,return:0,bloomBurst:0});assert.deepEqual(store.value().owned,[]);
   assert.equal((await handle('alice',op('claim_milestone',{level:100},2))).code,'already-claimed');
   assert.equal((await handle('alice',op('claim_milestone',{level:125},3))).code,'level-not-completed');
 });
@@ -238,9 +238,10 @@ test('daily uses server UTC and strict step order; ad steps require protected au
 });
 
 test('a capped reward bundle rolls back every effect and keeps a stable rejection', async () => {
-  const store=initialized({petals:0});store.value().boosters.bloomBurst=core.LIMITS.charges;
-  const result=await service(store)('alice',op('claim_milestone',{level:100}));
-  assert.equal(result.code,'booster-limit');assert.equal(store.value().petals,0);assert.deepEqual(store.value().milestones,[]);assert.deepEqual(store.value().owned,[]);assert.equal(store.value().installations['phone-a'],1);
+  // Level 2 pays its coins and Extra Slot's free charge (its unlock at Level 3), which is over the cap.
+  const store=initialized({petals:0,highestCompletedLevel:1});store.value().boosters.extraSlot=core.LIMITS.charges;store.ticket(2);
+  const result=await service(store)('alice',op('claim_level',{level:2,ticketId:'level-2'}));
+  assert.equal(result.code,'booster-limit');assert.equal(store.value().petals,0);assert.equal(store.value().highestCompletedLevel,1);assert.equal(store.value().installations['phone-a'],1);
 });
 
 // Exercise the generated deployable endpoint and the actual UGS adapter against a strict REST stand-in.

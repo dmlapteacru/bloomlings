@@ -131,10 +131,6 @@ namespace Bloomlings.Playtest.Design
             else if (reward != null)
             {
                 RewardPill(p, r.Reward, reward.Petals, since - 0.15f);
-                if (reward.DroppedBooster.HasValue)
-                {
-                    DroppedBooster(p, r.Drop, reward.DroppedBooster.Value);
-                }
             }
 
             p.PopTransform();
@@ -156,34 +152,9 @@ namespace Bloomlings.Playtest.Design
         {
             MilestoneGrant grant = s.Payout!.Milestone!;
             var items = new List<(Action<Box> Icon, string Amount)>();
-            if (grant.Item != null)
-            {
-                string itemId = grant.Item;
-                CosmeticItem? item = PlaytestMeta.Cosmetics.TryGet(itemId, out CosmeticItem? found) ? found : null;
-                string name = PlaytestText.Has("cosmetic." + itemId) ? PlaytestText.T("cosmetic." + itemId) : item?.Name ?? PlaytestText.T("wardrobe.kind_hat");
-                items.Add((box =>
-                {
-                    string shape = item != null ? ShapeLibrary.CosmeticId(item.Shape) : "ui.star";
-                    p.Shape(ShapeLibrary.Has(shape) ? shape : "ui.star", box, item != null ? Visuals.Tint(item) : C.MedalGold);
-                }, name));
-            }
-
             if (grant.Petals > 0)
             {
                 items.Add((box => Kit.Petal(p, box), NumberText.Plus(grant.Petals)));
-            }
-
-            BoosterGrant? boosters = grant.Boosters;
-            if (boosters != null)
-            {
-                foreach ((string id, int count) in new[] { ("extra_slot", boosters.ExtraSlot), ("shuffle", boosters.Shuffle), ("return", boosters.Return), ("bloom_burst", boosters.BloomBurst) })
-                {
-                    if (count > 0)
-                    {
-                        string booster = id;
-                        items.Add((box => Kit.BoosterIcon(p, booster, box), NumberText.Plus(count)));
-                    }
-                }
             }
 
             WinRegions r = ScreenLayout.WinScreen(p.Width, p.Height, p.Insets);
@@ -763,16 +734,6 @@ namespace Bloomlings.Playtest.Design
 
                 p.PopAlpha();
             }
-        }
-
-        /// <summary>A booster charge dropped by the win, beside the reward pill: its icon on a cream tile with a green "+1" badge.</summary>
-        private static void DroppedBooster(IPainter p, Box area, BoosterKind kind)
-        {
-            float tile = Math.Min(area.Width, area.Height);
-            Box tileBox = Box.FromCenter(area.CenterX, area.CenterY, tile, tile);
-            Box face = Kit.RaisedButton(p, tileBox, GardenLook.White, 0.26f, 0f);
-            Kit.BoosterIcon(p, IdOf(kind), Box.FromCenter(face.CenterX, face.CenterY, face.Width * 0.86f, face.Width * 0.86f));
-            Kit.CountBadge(p, tileBox.Right - (tile * 0.1f), tileBox.Bottom - (tile * 0.1f), tile * 0.34f, NumberText.Plus(1));
         }
 
         /// <summary>

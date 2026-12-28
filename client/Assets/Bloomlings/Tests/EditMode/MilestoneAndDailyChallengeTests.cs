@@ -62,7 +62,7 @@ namespace Bloomlings.Client.Tests
             MilestoneGrant? first = _milestones.OnLevelCompleted(25);
 
             Assert.That(first, Is.Not.Null);
-            Assert.That(first!.Cadence.Tier, Is.EqualTo(MilestoneTier.Bundle));
+            Assert.That(first!.Cadence.Every, Is.EqualTo(25));
             Assert.That(_economy.Petals, Is.EqualTo(50));
             Assert.That(_milestones.OnLevelCompleted(25), Is.Null, "a second completion of L25 grants nothing");
             Assert.That(_economy.Petals, Is.EqualTo(50));
@@ -77,39 +77,11 @@ namespace Bloomlings.Client.Tests
 
             Assert.That(grant.Cadence.Every, Is.EqualTo(100));
             Assert.That(_economy.Petals, Is.EqualTo(300), "not 50 + 100 + 300");
-            Assert.That(grant.Boosters, Is.EqualTo(new BoosterGrant(1, 1, 1, 1)), "one charge of each booster");
-            Assert.That(grant.Item, Is.EqualTo("frame.ivy"));
-            Assert.That(_save.Cosmetics.Owned, Does.Contain("frame.ivy"));
+            Assert.That(_save.Cosmetics.Owned, Is.Empty, "coins only (the owner, 2026-12-27): no frame, badge or marker");
+            Assert.That(EconomyService.BoosterUnlocks.Sum(b => _economy.Charges(b.Kind)), Is.Zero, "nor a booster");
             Assert.That(MilestoneTable.Default.CadenceFor(1000)!.Every, Is.EqualTo(1000));
             Assert.That(MilestoneTable.Default.CadenceFor(750)!.Every, Is.EqualTo(250));
             Assert.That(MilestoneTable.Default.CadenceFor(1500)!.Every, Is.EqualTo(500));
-        }
-
-        [Test]
-        public void Items_SkipWhatIsOwned_AndTheBundleBoosterGoesToTheFewestCharges()
-        {
-            _save.Cosmetics.Owned.Add("frame.daisy");
-            Assert.That(_milestones.OnLevelCompleted(50)!.Item, Is.EqualTo("badge.sprout"));
-
-            _save.Boosters.Add(BoosterKind.ExtraSlot, 3);
-            _save.Boosters.Add(BoosterKind.Shuffle, 3);
-            _save.Boosters.Add(BoosterKind.BloomBurst, 3);
-            Assert.That(_milestones.OnLevelCompleted(75)!.Boosters, Is.EqualTo(new BoosterGrant(0, 0, 1, 0)));
-        }
-
-        [Test]
-        public void Rewards_NeverRunOut_ALevelBadgeOrMarkerFollowsTheLists()
-        {
-            foreach (MilestoneCadence cadence in MilestoneTable.Default.Cadences)
-            {
-                _save.Cosmetics.Owned.UnionWith(cadence.Items);
-            }
-
-            Assert.That(_milestones.OnLevelCompleted(50)!.Item, Is.EqualTo(CosmeticCatalog.LevelBadgeId(50)));
-            Assert.That(_milestones.OnLevelCompleted(4900)!.Item, Is.EqualTo(CosmeticCatalog.LevelBadgeId(4900)), "major");
-            Assert.That(_milestones.OnLevelCompleted(750)!.Item, Is.EqualTo(CosmeticCatalog.LevelMarkerId(750)), "prestige");
-            Assert.That(_milestones.OnLevelCompleted(125)!.Item, Is.Null, "a bundle has no item");
-            Assert.That(_save.Cosmetics.Owned, Does.Contain("badge.level_50").And.Contain("marker.level_750"));
         }
 
         [Test]
@@ -132,8 +104,7 @@ namespace Bloomlings.Client.Tests
             {
                 MilestoneCadence a = file.Cadences[i];
                 MilestoneCadence b = MilestoneTable.Default.Cadences[i];
-                Assert.That((a.Every, a.Tier, a.Petals, a.BoosterCharges, a.EachBooster), Is.EqualTo((b.Every, b.Tier, b.Petals, b.BoosterCharges, b.EachBooster)));
-                Assert.That(a.Items, Is.EqualTo(b.Items), $"items of cadence {a.Every}");
+                Assert.That((a.Every, a.Petals), Is.EqualTo((b.Every, b.Petals)));
             }
         }
 
