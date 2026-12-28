@@ -12,7 +12,9 @@ export const BREATHER_N=550;
 // compact pictures under 400, 17 §2)
 export const bandsOf=N=>SIZE_MIX.filter(b=>N>=b.lo&&N<=b.hi).map(b=>b.band);
 // how many positions of n take each band: per50 × n / 50, rounded by largest remainders so they add up to n
-export function bandCounts(n){const raw=SIZE_MIX.map(b=>({band:b.band,x:b.per50*n/50})),out=Object.fromEntries(raw.map(r=>[r.band,Math.floor(r.x)]));
+// (a wave plan the owner approved with other sizes carries its own numbers per 50, mechanics.json `sizeMix`: mixOf)
+export const mixOf=sizes=>sizes?SIZE_MIX.map(b=>({...b,per50:sizes[b.band]??0})):SIZE_MIX;
+export function bandCounts(n,mix=SIZE_MIX){const raw=mix.map(b=>({band:b.band,x:b.per50*n/50})),out=Object.fromEntries(raw.map(r=>[r.band,Math.floor(r.x)]));
  let rest=n-Object.values(out).reduce((a,b)=>a+b,0);for(const r of raw.slice().sort((a,b)=>(b.x%1)-(a.x%1)||SIZE_MIX.findIndex(m=>m.band===a.band)-SIZE_MIX.findIndex(m=>m.band===b.band))){if(rest<=0)break;out[r.band]++;rest--;}
  return out;}
 // a position is a breather when its plan marks it (plan.breather) or, for a Normal that is no introduction, its picture
@@ -181,9 +183,9 @@ export function eligible(p,q){if(!p.fits.has(q.level))return false;const t=types
 // Normal avoids one: it would become a breather); a pack already used in the wave costs a little. Returns {assign:
 // [{level, picture, band, N, relaxed}], missing: [{level, reason}]}.
 // waveStart, waveEnd: the wave's first and last level (the repeat rule counts appearances in the wave)
-export function assignPictures(positions,pool,{pinned=new Map(),before=[],picOf=null,seed=1,waveStart=null,waveEnd=null}={}){
+export function assignPictures(positions,pool,{pinned=new Map(),before=[],picOf=null,seed=1,waveStart=null,waveEnd=null,sizeMix=null}={}){
  const byId=new Map(pool.map(p=>[p.id,p])),info=id=>byId.get(id)||(picOf&&picOf(id))||{id},used=new Set(before.map(x=>x.picture)),at=new Map(before.map(x=>[x.level,x.picture]));
- const out=new Map(),bandAt=new Map(),n=positions.length,quota=bandCounts(n),count=Object.fromEntries(SIZE_MIX.map(b=>[b.band,0]));
+ const out=new Map(),bandAt=new Map(),n=positions.length,quota=bandCounts(n,mixOf(sizeMix)),count=Object.fromEntries(SIZE_MIX.map(b=>[b.band,0]));
  const bandFor=(N,prefer)=>{const bs=bandsOf(N);return bs.find(b=>b===prefer)||bs.find(b=>count[b]<quota[b])||bs[0]||SIZE_MIX[0].band;};
  // pins first: on their positions, their band counted
  for(const q of positions){const id=pinned.get(q.level);if(!id||!byId.has(id))continue;const p=byId.get(id),b=bandFor(p.N);out.set(q.level,{level:q.level,picture:id,band:b,N:p.N,pinned:true});bandAt.set(q.level,b);count[b]++;used.add(id);at.set(q.level,id);}

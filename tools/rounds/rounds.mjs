@@ -128,7 +128,7 @@ function pictureFirst(a,b,open,pics,pins,placed){const pool=pfPool(pics),dir=wav
  const prevBand=new Map(((prev&&prev.assign)||[]).map(x=>[x.level,x.band]));
  // (and never back to the picture it is sent away from: free again once taken off, it would score best again)
  const away=new Set(reb.levels.filter(x=>x.reassign&&!x.done&&x.from).map(x=>x.from.picture));
- const r=assignPictures(positions.map(q=>({...posOfQ(q),...(reassign.has(q.level)&&prevBand.get(q.level)?{band:prevBand.get(q.level)}:{})})),pool.filter(p=>!away.has(p.id)),{pinned,before,picOf,waveStart:a,waveEnd:b});
+ const r=assignPictures(positions.map(q=>({...posOfQ(q),...(reassign.has(q.level)&&prevBand.get(q.level)?{band:prevBand.get(q.level)}:{})})),pool.filter(p=>!away.has(p.id)),{pinned,before,picOf,waveStart:a,waveEnd:b,sizeMix:(mechanicsPlans().find(p=>p.wave[0]===a&&p.wave[1]===b)||{}).sizeMix||null});
  const byId=new Map(pool.map(p=>[p.id,p]));
  const assign=r.assign.map(x=>{const q=positions.find(q=>q.level===x.level),p=byId.get(x.picture),old=keep.get(x.level),slot=slotOfPos(q,p.N),was=((prev&&prev.assign)||[]).find(y=>y.level===x.level);
   const tried=old?old.tried:was&&was.picture!==x.picture?[...(was.tried||[]),was.picture]:null;
