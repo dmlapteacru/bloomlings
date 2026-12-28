@@ -69,8 +69,10 @@
   "G": 154,
   "W": 8
  },
- "status": "draft",
+ "status": "approved",
  "batch": "batch-1299",
  "createdAt": "2026-12-28",
- "history": []
+ "history": [],
+ "note": null,
+ "decidedAt": "2026-12-28"
 }

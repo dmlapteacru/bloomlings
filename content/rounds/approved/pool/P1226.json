@@ -1,0 +1,98 @@
+{
+ "code": "P1226",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Деревянные санки",
+ "theme": "Сто картинок на разные темы",
+ "family": "Времена года и погода",
+ "subject": "санки",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 32,
+ "N": 847,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 277,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 189,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 112,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 107,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 56,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 36,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 35,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "X": {
+   "cells": 35,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  ".......................E.........E..........",
+  ".....................EEREEE...EEEREE........",
+  "....................ERRRRRREEERRRRRRE.......",
+  "....E...............ERRRRRRERERRRRRRE.......",
+  "...EAE...............ERRRRRRRRRRRRRE........",
+  "..EAAE..............EBERRRERRRERRREBE.......",
+  "..EAAE.............EBBBBBEEEEEEEBBBBBE......",
+  "..EAE..............EBBBBBBBWWWBBBBBBBE......",
+  ".EAAE..............EBBBBBBBWWWBBBBBBBE......",
+  ".EAAE..............EBBBBBBBWWWBBBBBBBE......",
+  ".EAAE..............EBBBBBBBWWWBBBBBBBE......",
+  ".EAAE..............EWWWWWWWWWWWWWWWWBE......",
+  ".EAAE..............EWWWWWWWWWWWWWWWWBE......",
+  "..EAAEEE...........EBBBBBBBWWWBBBBBBBE......",
+  "..EAAAEEE.EEEEEEEEEEBBBBBBBWWWBBBBBBBEEE....",
+  "...EEAAAEEYYYYYYYYYEBBBBBBBWWWBBBBBBBEOOE...",
+  "....EEAAAEYYYYYYYYYEEEEEEEEWWWEEEEEEEEOOOE..",
+  "...EERRAAYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE..",
+  "...ERRRREYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE..",
+  "..ERRRREEYAAAAAAYYYYYYYYYYYYYYYYYYYYYYYYOE..",
+  "..ERRRE..EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOE...",
+  "..ERRREE..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE....",
+  "...ERREE.....EXXXE......EXXXE......EXXXE....",
+  "...ERRREEEEEEEXXXE......EXXXEEEEEEEEXXXE....",
+  "...ERRRERRRRREXXXEEEEEEEEXXXERRRRRREXXXEEE..",
+  "....ERRREEEEEEXXXEEEEEEEEEXXEEEEEEEEXXXEEEE.",
+  ".....ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.",
+  "......ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.",
+  ".......EEERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE..",
+  "..........EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "............................................"
+ ]
+}

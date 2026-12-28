@@ -1,0 +1,105 @@
+{
+ "code": "P1268",
+ "state": "free",
+ "usedBy": null,
+ "version": 3,
+ "title": "Кенгуру с малышом",
+ "theme": "Сто картинок на разные темы",
+ "family": "Саванна и джунгли",
+ "subject": "кенгуру",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 34,
+ "h": 44,
+ "N": 859,
+ "colours": 7,
+ "volumes": {
+  "O": {
+   "cells": 291,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 265,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "C": {
+   "cells": 126,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "Z": {
+   "cells": 58,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "A": {
+   "cells": 51,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 26,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..................................",
+  ".....EEE.........EEE..............",
+  "....EOOOE.......EOOOE.............",
+  "....EOOOOE.....EOOOOE.............",
+  "....EOPPOOE...EOOPPOE.............",
+  "....EOPPPOE...EOPPPEE.............",
+  "....EEPPPOEE.EOOPPPEE.............",
+  "....EEPPPEEEEEEEPPPEE.............",
+  ".....EEEEOOOOOOOEEEE..............",
+  ".....EEOOOOOOOOOOOEE..............",
+  ".....EOOOOOOOOOOOOOE..............",
+  "....EOOJJOOOOOOOJJOOE.............",
+  "...EOOJCJJOOOOOJCJJOAE............",
+  "...EOOJCJJOOOOOJCJJAAE............",
+  "...EOOJJJJOOCOOJJJJAAE............",
+  "....EPPJJCCJJJCCJJPPE.............",
+  "....EAOECCCCJCCCCEAAE.............",
+  ".....EAECCCCCCCCCEAE..............",
+  "......EAECCECECCEAE...............",
+  "....EEOEEECCECCEEEOEE.............",
+  "...EOOOOOOEEEEEOOOOOOE............",
+  "..EOOOOOEEOOOOOEEAAOOOE...........",
+  ".EOOOOOEZZEOOOEZZEAOOOOE..........",
+  ".EOOOOEEZZZEEEZZZZEOOOOE..........",
+  ".EOOOOEEZZEZZZEZZEEOOOOE..........",
+  ".EOOOOEEZZZZZZZZZEEOOOOE.....EEE..",
+  "..EOOOEEZJJZZZJJZEEOOOE.....EOOOE.",
+  "..EOOEEEZJCZZZJCZEEOOEE....EOOOOE.",
+  "...EEEOEZJJZZZJJZEOEEE.....EOOOOE.",
+  "..EOOOOEZZZEEEZZZEOOAAE....EOOOOE.",
+  "..EOOOOOEZZZZZZZEOOOAAE....EOOOOE.",
+  "..EOOOOECCCZZZCCCEAAAAE....EOOOOE.",
+  "..EOOOEEEEEEEEEEEEEAAAE...EOOOOOE.",
+  "...EOECCCCCCCCCCCCCEAAEEEEOOOOOAE.",
+  "...EOECCCCCCCCCCCCCEAEOOOOOOOOAAE.",
+  "...EOECCCCCCCCCCCCCEAEOOOOOOOOAE..",
+  "....EECCCCCCCCCCCCCEEOOOOOOOOAAE..",
+  "....EECCCCCCCCCCCCCEEOOOOOOAAAE...",
+  "...EOOECCCCCCCCCCCEOOEAAOAAAEE....",
+  "..EOOOOOOCCCCCCCOOOOOOEAAAAE......",
+  "..EOOOOOOEEEEEEEOOOOOOAEEEE.......",
+  "..EOOOOOOE.....EOOOOAAE...........",
+  "...EEEEEE.......EEEEEE............",
+  ".................................."
+ ]
+}

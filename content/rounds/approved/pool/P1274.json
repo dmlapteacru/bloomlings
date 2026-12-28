@@ -1,0 +1,109 @@
+{
+ "code": "P1274",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Пятнистый телёнок",
+ "theme": "Сто картинок на разные темы",
+ "family": "Домашние животные",
+ "subject": "телёнок",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 43,
+ "N": 993,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 342,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 303,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 152,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "K": {
+   "cells": 57,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "H": {
+   "cells": 54,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "J": {
+   "cells": 44,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 21,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "Y": {
+   "cells": 20,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..........................................",
+  ".............E...........E................",
+  "............EYE.........EYE...............",
+  "...........EYYYE.......EYYYE..............",
+  "...........EYYYE..AAA..EYYYE..............",
+  "...........EYYYEEAAAAAEEYYYE..............",
+  "...........EEEEWWWAAAWWWEEEE..............",
+  "...EEEEE...EWWWWWWWAWWWWWWWE...EEEEE......",
+  "..EAAAAAEEEWWWWWWWWWWWWWWWWWEEEAAAAAE.....",
+  ".EAAAAAAAEAAAAWWWWWWWWWWWAAAAEAAAAAAAE....",
+  ".EAAAAAAAEAAAJJJWWWWWWWJJJAAAEAAAAAAAE....",
+  "..EAAAAAAEAAJWWJJWWWWWJWWJJAAHEAAAAAE.....",
+  "...EAAAAEWAAJWWJJWWWWWJWWJJAAHEAAAAE......",
+  "....EEAAEWWAJJJJJWWWWWJJJJJAHHEAAEE.......",
+  "......EEEWWWJJJJJWWWWWJJJJJHHHEEE.........",
+  "........EWWWWJJJWWWWWWWJJJHHHHE...........",
+  "........EPPWWWKKKKKKKKKKKHHHPPE...........",
+  ".........EEEKKKKEEKKKEEKKKKEHE............",
+  ".........EEEKKKKEEKKKEEKKKKEHE............",
+  "..........EEKKKKEEKKKEEKKKPEE.............",
+  "...........EKKKKKKKKKKKKPPPE........EE....",
+  "............EPPPEKKPPPEPPPE........EAAE...",
+  "............EEEPPEEEEEPPEEE.......EAAAAE..",
+  "...........EWWWEEEEEEEEEWWWE.....EAAAAAE..",
+  "..........EWWWWWWWWWWWWWWWWHE....EAAAAAAE.",
+  ".........EWWWWWWWWWWWWWWAAAHHE...EAAAAAAE.",
+  ".........EWAAAWWWWWWWWWWAAAHHE...EAAAAAE..",
+  ".........EAAAAAWWWWWWWWWWAWHHE....EAAAAE..",
+  "........EWAAAAAWWWWWWWWWWWWWHHE...EWWWE...",
+  "........EWWAAAEEEWWWWWEEEEEWHHE...EWWWE...",
+  "........EWWEWWWWWWWWWWWWWWHEHHE...EWWWE...",
+  "........EEWEWWWWWWWWWWWWWWHEHEE...EWWE....",
+  ".......EWWEEWWWWWWWWWWWWWWHEEWWE.EWWWE....",
+  "......EWWWWEWWWWWWWWWWWWWWHEWWWWEEWWWE....",
+  "......EWWWWEWWWWWHEWEWWWWWHEWWWWEWWWEE....",
+  ".....EWWWWWEWWWWHHEWEWWWWWHEWWWWWEWEE.....",
+  "......EWWWWEWWWWHHEEEWWWWHHEWWWWHEEE......",
+  "......EWWWHEEWWWHEEEEEWWWHEEWWWHEE........",
+  ".......EHHHEEEEEEEEEEEEEEEEEHHHE..........",
+  "........EEEEEEEEEEEEEEEEEEEEEEE...........",
+  "............EEEEEEE.EEEEEEE...............",
+  ".............EEEE.....EEEE................",
+  ".........................................."
+ ]
+}

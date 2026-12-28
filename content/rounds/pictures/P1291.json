@@ -66,7 +66,7 @@
   "M": 31,
   "Z": 51
  },
- "status": "draft",
+ "status": "approved",
  "batch": "batch-1274",
  "createdAt": "2026-12-28",
  "history": [
@@ -122,5 +122,7 @@
     ".........................................."
    ]
   }
- ]
+ ],
+ "note": null,
+ "decidedAt": "2026-12-28"
 }

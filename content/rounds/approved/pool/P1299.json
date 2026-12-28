@@ -1,0 +1,103 @@
+{
+ "code": "P1299",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Наковальня с молотом",
+ "theme": "Сто картинок на разные темы",
+ "family": "Кафе и мастерские",
+ "subject": "наковальня",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 42,
+ "N": 609,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 208,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 126,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "X": {
+   "cells": 121,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Y": {
+   "cells": 68,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "D": {
+   "cells": 36,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "R": {
+   "cells": 30,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 20,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  ".................E.............",
+  "................EAE............",
+  "...............EAAAE...........",
+  "...............EAAAE...........",
+  "...............EAAAE...........",
+  "...............EAAAE...........",
+  "...............EAAAE...........",
+  "...............EAAAE...........",
+  "...............EAAAE...........",
+  "...............EAAAE...........",
+  ".......YY....EEEAAAEEE....YY...",
+  "........YY..EYYYEEEYYYE..YY....",
+  ".........YYEYYYYYYYYYYOEYY.....",
+  "...........EYYYYYYYYYOOE.......",
+  "...........EYYYYYYYYYOOE.......",
+  "...........EYYYYYYYYYOOE.......",
+  "...........EYYYYYYYYYOOE.......",
+  "...EEEEEEEEEOOOOOOOOOOOEEEEEE..",
+  "..EXXXXXXXXXEEEEEEEEEEEXXXXXXE.",
+  ".EXXXXXXXDXXXXXXXXXXXXXXXXXXXE.",
+  "..EEDDDXDDDYYYYXXXXXXXXXXXXXXE.",
+  "....EEDDDDDXXXXXXXXXXXXXXXXXXE.",
+  "......EEEDDXXXXXXXXXXXXXXXXXDE.",
+  ".........EXDDDDDDDDDDDDDDDDDDE.",
+  "..........EEEEEEEEEEEEEEEEEEE..",
+  "..........EEEEXXXXXXXEEEE......",
+  ".........EXXXXEEEEEEEXXXDE.....",
+  ".........EXXXXXXXXXXXXXXDE.....",
+  ".........EXEEEEEEEEEEEEEDE.....",
+  "........EAAAAAAAAAAAAAAEEEE....",
+  "........EAAAAAAAAAAAAAEEEEE....",
+  "........EAAAAAAAAAAAAAEEEEE....",
+  "........EAAAAAARRRRRAAAEEEE....",
+  "........EAAAAARRRRRRRAAEEEE....",
+  "........EAAAAARREAERRAAEEEE....",
+  "........EAAAAARREAERRAAEEEE....",
+  "........EAAAAARREAERRAAEEEE....",
+  "........EAAAAARRRARRRAAEEEE....",
+  ".........EEAAAAAAAAAAEEEEE.....",
+  "...........EEEEEEEEEEEEE.......",
+  "..............................."
+ ]
+}

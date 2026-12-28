@@ -1,0 +1,86 @@
+{
+ "code": "P1238",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Муравьед",
+ "theme": "Сто картинок на разные темы",
+ "family": "Саванна и джунгли",
+ "subject": "муравьед",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 35,
+ "N": 643,
+ "colours": 5,
+ "volumes": {
+  "D": {
+   "cells": 254,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "X": {
+   "cells": 161,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "E": {
+   "cells": 146,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "J": {
+   "cells": 50,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 32,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "...............................EEEEEE.......",
+  "..............................EDDDDDDE......",
+  ".............................EDDDDDDDDE.....",
+  "............................EDDDDDDDDDDE....",
+  "............................EDDDXXDDDDDDE...",
+  "............................EDDDXDDDDXXDE...",
+  "............................EDDDXDDDDXDDDE..",
+  "............................EDDDDDDXXXDDDE..",
+  ".............................EDDDDDXDDDDDDE.",
+  "..............................EDDDDXDDDDDDE.",
+  "...............................EDDDDDDXXDDE.",
+  "............EE.E................XXDDDDXDDDE.",
+  "...........EXXEXE...............XDDDDDXDDE..",
+  "...........EXXXXXE.............EXDDDDDDDDE..",
+  "..........EEDDDXXEEEEEEEEE....EDDDDDDDDDDE..",
+  ".........EXJJXXWWXXXXXXXXXEE.EDDDDDDDDDDE...",
+  "........EXJWJJXJWWWXXXXXXXXXEDDDDDDDDDDE....",
+  ".......EXXJWJJXJJJWWWXXXXXXXXDDDDDDDDDDE....",
+  "......EXXXJJJJXJJJJJWWWXXXXXXDDDDDDDDDE.....",
+  ".....EXXXXXJJXXWJJJJJJWWWXXXXDDDDDDDEE......",
+  "....EXXXXEEDDDXXWWJJJJJJWWWXXDDDDDDE........",
+  "....EXXXXEEEDDDXXXWWJJJJJJWDDDDDDEE.........",
+  "...EXXXXDDE.EEXXXXXXWWJJJJJDDDDEE...........",
+  "...EXXXDDE...EEXXXDDDDWWJJJXXDE.............",
+  "..EXXXDEE.....EXXXDDDDDDWWJXXDE.............",
+  "..EXXDDE......EXXXDDDDDDDEWXXDE.............",
+  ".EXXDDE.......EXXXDEEDDDEEXXXDE.............",
+  ".EXXDE........EXXXDE.EEE.EXXXDE.............",
+  ".EXEE.........EXXXDE.....EXXXDE.............",
+  "..EE..........EXXDDE.....EXXXDE.............",
+  "...E.........EDDDDDE....EDDDDDE.............",
+  ".............EDDDDDE....EDDDDDE.............",
+  "..............EEEEE......EEEEE..............",
+  "............................................"
+ ]
+}

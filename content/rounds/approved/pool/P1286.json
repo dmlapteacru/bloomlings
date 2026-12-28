@@ -1,0 +1,103 @@
+{
+ "code": "P1286",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Якорь с канатом",
+ "theme": "Сто картинок на разные темы",
+ "family": "Подводные экспедиции",
+ "subject": "якорь",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 855,
+ "colours": 7,
+ "volumes": {
+  "B": {
+   "cells": 361,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "E": {
+   "cells": 255,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "N": {
+   "cells": 104,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "Z": {
+   "cells": 97,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "O": {
+   "cells": 14,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Y": {
+   "cells": 12,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 12,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "..................EEEEE..................",
+  ".................EBBBBBE.................",
+  "................EBBBBBBBE................",
+  "...............EBBBBBBBBNE...............",
+  "...............EBBBBEBBBNE...............",
+  "...............EBBBE.EBBNE...............",
+  "...............EBBBEEEBBNE...............",
+  "...............EBBBBBBBBNE...............",
+  "...............EBBBBBBBNNE...............",
+  "................EBBBBBNNE................",
+  ".................EBBBBNE.................",
+  "...........EEEEEEEBBBBNEEEEEEE...........",
+  "..........EBBBBBBBBBBBBBBBBBBBE..........",
+  "..........YYBBBBBBBBBBBBBBBBBYY..........",
+  "..........YYBBBBBBBBBBBBBBBBBYY..........",
+  "..........YYNNNNNNNBBBNNNNNNNYY..........",
+  "......EE...EEEEEEEEEEEEEEEEEEE...EE......",
+  ".....EBEE......EEZZZAZZZEE......EBEE.....",
+  ".....EBBE.....EZZAZZZZZAZZE.....EBBE.....",
+  "....EBBBBE...EZZZZZEEEZZZZZE...EBBBBE....",
+  "...EBBBBBE...EZZZEEBBNEEZZZE...EBBBBBE...",
+  "..EBBBBBBBE.EZZAEEBBBBNEEAZZE.EBBBBBBBE..",
+  ".EBBBBBBBBE.EZZZEEBBBBNEEZZZE.EBBBBBBBBE.",
+  ".ENNNBBBBBNEEZZZEEBBBBNEEZZZEEBNNBBBNNNE.",
+  "..EEBBBBNNNEEZAZEEBBBBNEEZAZEENNBBBNNEE..",
+  "...EBBBBNEE.EZZZEEBBBBNEEZZZE.EEBBBNNE...",
+  "...EBBBBNNE.EZZZEEBBBBNEEZZZE.EBBBBNNE...",
+  "...EBBBBBNE..EZAZEBBBBNEZAZE..EBBBBNNE...",
+  "....EBBBBBE..EZZZZEEEEEZZZZE..EBBBBNE....",
+  "....EBBBBBBE..EZZAZZZZZAZZE..EBBBBNNE....",
+  "....EBBBBBBBE..EZZZZAZZZZE..EBBBBBNNE....",
+  ".....EBBBBBBBE..EEZZZZZEE..EBBBBBNNE.....",
+  "......EBBBBBBBEEEEEEEEEEEEEBBBBBNNE......",
+  "......EBBBBBBBBBBEBBBBEEBBBBBBBNNNE......",
+  ".......EEBBBBBBBBBBBOBBBBBBBBBNNEE.......",
+  ".........ENNBBBBBBBOOOBBBBBBNNNE.........",
+  "..........ENNNBBBBOOOOOBBBNNNNE..........",
+  "...........EENNNNNNOOONNNNNNEE...........",
+  ".............EEENNNONONNNEEE.............",
+  "................EEEEEEEEE................",
+  "........................................."
+ ]
+}

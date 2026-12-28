@@ -1,0 +1,97 @@
+{
+ "code": "P1261",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Наушники с кошачьими ушками",
+ "theme": "Сто картинок на разные темы",
+ "family": "Музыка",
+ "subject": "наушники",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 41,
+ "N": 836,
+ "colours": 6,
+ "volumes": {
+  "H": {
+   "cells": 318,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "E": {
+   "cells": 194,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "V": {
+   "cells": 174,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "D": {
+   "cells": 94,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "R": {
+   "cells": 32,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 24,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  ".........EE.....................EE.........",
+  "........EHHE...................EHHE........",
+  "........EHHHEE...............EEHHHE........",
+  "........EHHHHHE.....EEE.....EHHHHVE........",
+  "........EHHPHHHEEEEEHHHEEEEEHHHPVVE........",
+  "........EHHPPPHHHHHHHHHHHHHHHPPPVVE........",
+  "........EHVPPPPHHHHHHHHHHHHHPPPPVVE........",
+  "........EHVPPPHHHHHHHHHHHHHHHPPPVVE........",
+  "........EHVPHHHHHVVVVVVVVHHHHHHPHVE........",
+  "........EHHHHHHVVVVVVVVVVVVVHHHHHVE........",
+  ".......EHHHHHVVVVVVEEEEEVVVVVHHHHHHE.......",
+  "......EHHHHHVVVVEEE.....EEEVVVHHHHHHE......",
+  "......EHHHHVVVEE...........EEVVHHHHHE......",
+  ".....EHHHHVVVE...............EVVHHHHHE.....",
+  "....EHHHHVVVE.................EVHHHHHVE....",
+  "....EHHHHVVE...................EHHHHHVE....",
+  "....EHHHVVVE...................EHHHHHVE....",
+  "...EHHHHVVE.....................EHHHHVVE...",
+  "...EHHHHVVE.....................EHHHHVVE...",
+  "...EHHHHVVE.....................EHHHHVVE...",
+  "...EHHHHVVE.....................EHHHVVVE...",
+  "...EHHHHVVE.....................EHHHVVVE...",
+  "....EHHHVVE.....................EHHHVVE....",
+  "....EEEEEEEEEE...............EEEEEEEEEE....",
+  "...EHHHHHHHDDDE.............EDDDHHHHHHHE...",
+  "..EHHHHHHHHDDDDE...........EDDDDHHHHHHHHE..",
+  "..EHHHHHHHHDDDDE...........EDDDDHHHHHHHHE..",
+  "..EHHRHRHHHDDDDE...........EDDDDHHHRHRHHE..",
+  ".EHHRRRRRHVVDDDDE.........EDDDDDHHRRRRRVVE.",
+  ".EHHRRRRRHVVDDDDE.........EDDDDDHHRRRRRVVE.",
+  ".EHHHRRRHVVVDDDDE.........EDDDDDHHHRRRVVVE.",
+  ".EHHHHRHHVVVDDDDE.........EDDDDDHHHHRHVVVE.",
+  "..EHHHHHVVVDDDDE...........EDDDDHHHHHVVVE..",
+  "..EHHHHVVVVDDDDE...........EDDDDHHHHVVVVE..",
+  "..EVVVVVVVVDDDDE...........EDDDDHHHVVVVVE..",
+  "...EVVVVVVVEDDE.............EDDEVVVVVVVE...",
+  "....EVVVVVEEEE...............EEEEVVVVVE....",
+  ".....EEVEE.......................EEVEE.....",
+  ".......E...........................E.......",
+  "..........................................."
+ ]
+}

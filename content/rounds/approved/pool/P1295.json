@@ -1,0 +1,98 @@
+{
+ "code": "P1295",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Кабанчик",
+ "theme": "Сто картинок на разные темы",
+ "family": "Лесные и горные животные",
+ "subject": "кабан",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 42,
+ "N": 910,
+ "colours": 6,
+ "volumes": {
+  "A": {
+   "cells": 441,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "E": {
+   "cells": 243,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 110,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 80,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 20,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 16,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  "................E................",
+  "............E..EEE..E............",
+  "...........EEE.EEE.EEE...........",
+  "..EE....EE.EEEEEEEEEEE.EE....EE..",
+  ".EAAEE.EEEEEEEEEEEEEEEEEEE..EAAE.",
+  "..EAAAEEEEEEEEAAEAAEEEEEEEEEAAE..",
+  "..EAAAEEEEEAAAAAAAAAAAEEEEEEAAE..",
+  "..EAEPPEEAAAAAAAAAAAAAAAEEPPEAE..",
+  "...EEPPEAAAAAAAAAAAAAAAAAEPPEE...",
+  "...EAEEAAAAAAAAAAAAAAAAAAAEEAE...",
+  "...EAEAAAAJJJAAAAAAAJJJAAAAEAE...",
+  "....EAAAAJWWJJAAAAAJWWJJAAAAE....",
+  "....EAAAAJWWJJAAAAAJWWJJAAAAE....",
+  "....EAAAAJJJJJEEEEEJJJJJAAAAE....",
+  "....EAAAAJJJJJZZZZZJJJJJAAAAE....",
+  "....EAAAAAJJJZZZZZZZJJJAAAAAE....",
+  "....EAAAAAEZZZZZZZZZZZEAAAAAE....",
+  "....EAAPPAEZZZZZZZZZZZEAPPAAE....",
+  ".....EAPPAEZZEEZZZEEZZEAPPAE.....",
+  ".....EEAAAEZZEEZZZEEZZEAAAEE.....",
+  "....EAAEAAEWZEEZZZEEZWEAAEAAE....",
+  "....EAAAAEWWZZZZZZZZZWWEAAAAE....",
+  "...EAAAAAWWWZZZZZZZZZWWWAAAAAE...",
+  "...EAAAAAEEEEZZZZZZZEEEEAAAAAE...",
+  "...EAAAAAAAAAEZZZZZEAAAAAAAAAE...",
+  "...EAAAAAAAAAAEEEEEAAAAAAAAAAE...",
+  "...EAAAZZAAAAAAAAAAAAAAAZZAAAE...",
+  "...EAAAZZAAZZAAAAAAAZZAAZZAAAE...",
+  "....EAAZZAAZZAAAZAAAZZAAZZAAE....",
+  "....EAAAAAAZZAAAZAAAZZAAAAAAE....",
+  ".....EAAAAAAAAAAZAAAAAAAAAAE.....",
+  "......EAAAAAAAAAAAAAAAAAAAE......",
+  "......EAAAAAAAAAAAAAAAAAAAE......",
+  "......EAAAAAAAAAAAAAAAAAAAE......",
+  "......EAAAAAAAAAAAAEAAAAAAE......",
+  "......EAAAAAAAEAAAEAAAAAAAE......",
+  "......EJJAAAJJEEEEEJJAAAJJE......",
+  ".....EJJJJJJJJE...EJJJJJJJJE.....",
+  "......EJJJJJJE.....EJJJJJJE......",
+  ".......EEEEEE.......EEEEEE.......",
+  "................................."
+ ]
+}

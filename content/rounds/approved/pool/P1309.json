@@ -1,0 +1,110 @@
+{
+ "code": "P1309",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Мексиканская пиньята",
+ "theme": "Сто картинок на разные темы",
+ "family": "Ярмарки и праздники",
+ "subject": "пиньята",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 795,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 213,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 119,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 115,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 98,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 89,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "B": {
+   "cells": 72,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 49,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 40,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................................",
+  ".......E......E.....AA.................",
+  "......EEE....EEE....AA.................",
+  ".....EPEPE..EPEPE...AA.................",
+  ".....EPPPPEEPPPPE...AA.................",
+  ".....EPPPPEEPPPBE...AA.................",
+  ".....EBBBBEEBBBBE...AA.................",
+  ".....EBBBBEBBBBE....AA.................",
+  "......EBGGEBGGBWE...AA.................",
+  "......EEEEGGGWWWWE..AA.................",
+  "......EGGGGGGWWWWE..AA.................",
+  ".....EYYGGYGGWWWWE..AA.................",
+  "....EYYYYWWWYYYEWWE.AA.................",
+  "...EYYYYWWEEWYYEWWWEAA.................",
+  "...ERYYRWWEEWRREWWWEAA.................",
+  "..ERRRRRRWWWRRREWWEEAA.................",
+  ".ERRRRRRRRRRRRREEWWWAA.................",
+  ".ERRRPRRPRPPPPPEWWWWAA.................",
+  ".EPPEPPPPPEPPPPEWWWWAA...........EE....",
+  ".EPPEEPPEEBPPBPBWWWEAA.........EEGEE...",
+  "..EEEEEEBBBBBBBBBEEEAAEEE.....EGGGGGE..",
+  "....E...EBBBBBBBBEEGGGGGGEEEEEGGGGGGE..",
+  "........EGGBGGGGGEGGGGGGGGGGEGGGGGGGE..",
+  "........EGGGGGGGGGEGGGGGGGYGYEGYYYYYYE.",
+  "........EGGGGYGGYGYYGYYGYYYYYYEYEYYYYE.",
+  ".........EYYYYYYYYYYYYYYYYYYYEEEERRYRE.",
+  ".........EYYYYYYYYYYYYYYYYYRYRREERRRRE.",
+  ".........EYYRRYYRERRYRRYRRRRRRRE.ERRE..",
+  "..........ERRRRRRRERRRRRRRRRRRRRE.EE...",
+  "...........EERRRRRRERRRRPRRPRRPPE......",
+  "...........EEPPRRPREPPPPPPPPPPPPE......",
+  "...........EEPPPPPPEPPPPPPBPPPPPE......",
+  "...........EEPPPPPPEEEPEEEBBBPBBE......",
+  "...........EEBBPBBBEEEE.EEBBBBBBE......",
+  "...........EEBBBBBBE....EEGGBBGBE......",
+  "...........EEGBBBBBE....EEGGGGGGE......",
+  "...........EEGGGGGGE....EEGGGGGGE......",
+  "...........EEGGGGGGE....EEYYGGYE.......",
+  "...........EEYYGGYGE....EEYYYYYE.......",
+  "...........EEYYYYYE......EYYYYYE.......",
+  "............EYYYYYE.......ERRRE........",
+  ".............EYYEE.........EEE.........",
+  "..............EEE......................",
+  "......................................."
+ ]
+}

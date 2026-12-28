@@ -1,0 +1,114 @@
+{
+ "code": "P1239",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Маракасы с бантом",
+ "theme": "Сто картинок на разные темы",
+ "family": "Музыка",
+ "subject": "маракасы",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 43,
+ "N": 875,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 201,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 157,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 130,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 124,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 78,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "A": {
+   "cells": 61,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "G": {
+   "cells": 58,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "R": {
+   "cells": 52,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "M": {
+   "cells": 14,
+   "name": "Мох",
+   "hex": "#2B793D"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "......EEEEEE.................EEEEEE......",
+  ".....EBBBBBBEE.............EEPPPPPPE.....",
+  "....EBBBBBBBBWE...........EWPPPPPPPPE....",
+  "...EBBBBBBBWWWWE.........EWWWWPPPPPPPE...",
+  "..EBBBBBBWWWWWBBE.......EPPWWWWWPPPPPRE..",
+  "..EBBBBWWWWWBBBBYE.....EYPPPPWWWWWPPPRE..",
+  "..EBBWWWWWBBBBYYYYE...EYYYYPPPPWWWWWRRE..",
+  ".EBWWWWWWBBBBYYYYYE...EYYYYYPPPPWWWWWWRE.",
+  ".EWWWWWBBBBYYYYYYBBE.EPPYYYYYYPPPPWWWWWE.",
+  ".EWWWBBBBYYYYYYYBBBE.EPPPYYYYYYYPPPRWWWE.",
+  "..EBBBBYYYYYYYBBBBWE.EWPPPPYYYYYYYRRRRE..",
+  "..EBBYYYYYYYBBBBWWWE.EWWWPPPPYYYYYYYRRE..",
+  "..EYYYYYYYBBBBWWWWWE.EWWWWWPPPPYYYYYYYE..",
+  "..EYYYYYBBBBBWWWWBBE.EPPWWWWPPRRRYYYYYE..",
+  "...EYYBBBBBWWWWBBBBE.EPPPPWWWWRRRRRYYE...",
+  "....EBBBBWWWWBBBBBE...EPPPRRWWWWRRRRE....",
+  ".....EWWWWWBBBBBBBE...ERRRRRRRWWWWWE.....",
+  "......EWWBBBBBBBBE.....ERRRRRRRRWWE......",
+  ".......EBBBBBBBBEAE...EAERRRRRRRRE.......",
+  "........EEEBBBEEAAE...EAAAERRREEE........",
+  "...........EEEAAAAAE.EAAAAAEEE...........",
+  ".............EAAAAAE.EAAAAAE.............",
+  "..............EEEEAAEAAEEEE..............",
+  ".............EGGGGEAEAEGGGGE.............",
+  ".............EGGGGGEGEGGGGGE.............",
+  ".............EGGGGGGGGGGGGGE.............",
+  ".............EMGGGGGGGGGGGME.............",
+  ".............EMMGGGEGEGGGMME.............",
+  "..............EMMMEAEAEMMME..............",
+  "...............EEEGEEEGEEE...............",
+  "................EGGEAEGGE................",
+  "...............EEGMEAEGMEE...............",
+  "...............EEEEAAAEEEE...............",
+  "..............EAAAAAAAAAAAE..............",
+  ".............EYYAAAAEAAAAYYE.............",
+  "............EYYYYYAE.EAYYYYYE............",
+  "............EYYYYYYE.EYYYYYYE............",
+  "............EYYYYYYE.EYYYYYYE............",
+  "............EYYYYYYE.EYYYYYE.............",
+  ".............EEYYYE...EYYYE..............",
+  "...............EEE.....EEE...............",
+  "........................................."
+ ]
+}

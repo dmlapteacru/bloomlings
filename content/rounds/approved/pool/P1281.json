@@ -1,0 +1,89 @@
+{
+ "code": "P1281",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Красный степлер",
+ "theme": "Сто картинок на разные темы",
+ "family": "Книги, учёба и открытия",
+ "subject": "степлер",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 28,
+ "N": 843,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 216,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 193,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "D": {
+   "cells": 182,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "X": {
+   "cells": 136,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "P": {
+   "cells": 75,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "Y": {
+   "cells": 29,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 12,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "....EEEEEEEEEEEEEE..........................",
+  "...EPPPPPPPPPPPPPPEEEEEEEE..................",
+  "..EPPPPPPPPPPPPPPPPPPPPPPPEEEEEEEE..........",
+  "..EPPRRRRRRRRRRRRPPPPPPPPPPPPPPPPPEEE.......",
+  ".EPPRRRRRRRRRRRWWWWWWRRRRPPPPPPPPPPPPE......",
+  ".EPPRRRRRRRRRRRRRRRRRRRRRRRRRRRRRPPPRRE.....",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.....",
+  "..EEEERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE....",
+  "....EEEEEEERRRRRYYYYYYYYYYRRRRRRRRRRRRRRE...",
+  "...EXXXXXEEEEEEEYYYYYYYYYYRRRRRRRRRRRRRRE...",
+  "...EXXXXXXXXXXXEEEEEERRRRRRRRRRRRRRRRRRE....",
+  "...EXXXXXXXXXXXXXXXXXEEEEERRRRRRRRRRRRE.....",
+  "..EXXXXXXXXXXXXXXXXXXXXXXXEEEEERRREEEEE.....",
+  "...EEXXXXXXXXXXXXXXXXXXXXXXXXXXEEEEYYYE.....",
+  ".....EEEEEEXXXXXXXXXXXXXXXXXXXXXXXEYYYEE....",
+  "...........EEEEEEXXXXXXXXXXXXXXXXXEYYYEE....",
+  ".................EEEEEEEXXXXXXXXXXEEEEEDE...",
+  "........................EEEEEEXXXXDDDDDDDE..",
+  "..............................EEEDDDDDDDDE..",
+  "................................EDDDDDDDDE..",
+  "...WWWWEEEEEEEEEEEEEEEEEEEEEEEEEEDDDDDDDDE..",
+  "..EWDDWDDDDDDDDDDDDDDDDDDDDDDDDDDEDDDDDDEE..",
+  "..EDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDE.",
+  "..EDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDE.",
+  "..EDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDE..",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "............................................"
+ ]
+}

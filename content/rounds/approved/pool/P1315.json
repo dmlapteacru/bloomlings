@@ -1,0 +1,115 @@
+{
+ "code": "P1315",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Сакура у камня",
+ "theme": "Сто картинок на разные темы",
+ "family": "Деревья, листья и плоды",
+ "subject": "сакура",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 44,
+ "N": 974,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 226,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "K": {
+   "cells": 212,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "P": {
+   "cells": 183,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "G": {
+   "cells": 108,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "A": {
+   "cells": 97,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "X": {
+   "cells": 55,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "M": {
+   "cells": 39,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "D": {
+   "cells": 30,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "W": {
+   "cells": 24,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "........................................",
+  ".....................EEEEEE.............",
+  "...................EEKKKKKKE............",
+  "............EEEEEEEKKKKKKKKKE...........",
+  "..........EEKKKKKEKKKWKKKKKKKE..........",
+  ".........EKKKKKKKEKKWPWKKKKKPPE.........",
+  "........EKKKWKKKKKKKKWKKKKKPPPE.........",
+  "........EKKWPWKKKKKKKKKKKKPPPPEEE.......",
+  ".....EEEEKKKWKKKKPPKKKKKPPPPPPKKKEE.....",
+  "....EKKKEKKKKKKKPPPPPPPPPPPPPKKKKKKE....",
+  "...EKKKKEPPPPPPPPPPPPPPPPPPPKWKKKKKKE...",
+  "..EKKWKKKEPPPPPPPPPEEEPPPPKKWPWKKKKKE...",
+  "..EKWPWKKKEPPPPPPPPEKKKKKKKKKWKKKKKPPE..",
+  "..EKKWKKKPEKKKKKKEEKKKKKKKKKKKKKKPPPPE..",
+  "..EPKKKKPEKKKWKKKEKKKKWKKKKPKKKPPPPPE...",
+  "..EPPPPPPEKKWPWKKPKKKWPWKKPPPPPPPPPPE...",
+  "...EPPPPPEKKKWKKPPEKKKWKPPPPEPPPPPPE....",
+  "....EPPPPEPKKPPPPPEPPPPPPPPPEPPPPEE.....",
+  ".....EEEEEEPPPPPPPEEPPPPPPPE.EEEE.......",
+  ".........EAEEPPPEEAAEEPPPEE.............",
+  "..........EAAEEEEAAAAEEEE...............",
+  "...........EAAAEAAAAAE..................",
+  "....PP......EAAAAAAAAE..................",
+  ".....P.......EAAAAAAE..........PP.......",
+  "..............EAAAAAE...........P.......",
+  ".........PP....EAAAAE...................",
+  "..........P....EAAAAAE..................",
+  "...............EAAAAAAE.................",
+  "...............EAAAAAAAE................",
+  "......EEEE......EAAAAAAAE...............",
+  "....EEXXXXEE.....EAAAAAAE..PP.....PP....",
+  "...EXXXXXXXXE.....EAAAAAAE..P......P....",
+  "..EXXXXXXXXXDE....EAAAAAAE..............",
+  "..EXXXXXXXXXDDE....EAAAAAE..............",
+  ".EXXXXXXXXDEEEEEEEEEAAAAAEEEE...........",
+  "..EXXXDDDDDXXXXXEGGEEAAAAEGGGEEEEE......",
+  ".EEDDDDDDDXXXXXXDEGGGEEEEGGGGGGGGGEEE...",
+  ".EEEDDDDDDDXXXDDDEGGGGGGGGGGGGGGGGGGGE..",
+  ".EMMGGGGGGGDDDGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  "..EEMGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGEE.",
+  "....EEEEMMMMMMMMMMMGGGGGGGGGMMMMMMMMEE..",
+  "........EEEEEEEMMMMMMMMMMMMMMMMMEEEE....",
+  "...............EEEEEEEEEEEEEEEEE........",
+  "........................................"
+ ]
+}

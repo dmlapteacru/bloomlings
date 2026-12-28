@@ -1,0 +1,115 @@
+{
+ "code": "P1319",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Детская горка",
+ "theme": "Сто картинок на разные темы",
+ "family": "Городские пространства",
+ "subject": "горка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 44,
+ "N": 936,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 313,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 154,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 150,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "O": {
+   "cells": 129,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 84,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 57,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "Y": {
+   "cells": 26,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 15,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..........................................",
+  "............................EEE...........",
+  "...........................EYYYE..........",
+  "...........................EYYYE..........",
+  "..........................EEYYYE..........",
+  "........................EEPPPRRRE.........",
+  "......................EEPPPPPRRPPEE.......",
+  "....................EEPPPPPPRRRPPPPE......",
+  "...................EPPPPPPPPRRRRRPPRE.....",
+  "..................EPPPPPPPPPRRRRRRRRREE...",
+  "...................EPPPPPPPRRRRRRRRRRRRE..",
+  "....................EEPPPPPRRRRRRRRRRRRRE.",
+  ".....................EEEPPPRRRRRRRREEEEE..",
+  ".....................EBBEPEEEEEEEEEBBE....",
+  ".....................EBBEEBBE.EBBEEBBE....",
+  ".....................EBBEBBBE.EBBEEBBE....",
+  ".....................EBBEBBBE.EBBEEBBE....",
+  ".....................EBBEBBBE.EEEEEBBE....",
+  "....................EEBOEBBBEERRRRRBBE....",
+  "...................EOOOOEBBBRRRRRRRRBE....",
+  "..................EOOOEEEBBBRRRRRRRRBE....",
+  ".................EOOEEEOOOBBRRRRRRRBBE....",
+  "................EOOEEEOOOOBBAAAAAAAABE....",
+  "...............EOOEYEOOOOOBBAAAAAAABBE....",
+  "...............EOOYEOOOOOBBBEEEEEEEBBE....",
+  "..............EOOYEOOOOEEBBBE.EBEEEBBE....",
+  ".............EOOYYEOOOOEEBBBE.EBBEEBBE....",
+  "............EOOEYEOOOOEBEBBBE.EBBEEBBE....",
+  "............EOOYEOOOOEBBEBBBE.EBEEEBBE....",
+  "...........EOOYEOOOOEEBBEBBBE.EBBEEBBE....",
+  ".........EEOOEEEOOOOEEBBEBBBE.EBBEEBBE....",
+  "........EOOOYYEOOOOE.EBBEBBBE.EBBEEBBE....",
+  ".....EEEOOOYEEOOOOE..EBBEBBBE.EBEEEBBE....",
+  "..EEEOOOOOYEOOOOOEEEEEBBEBBBEEEBBEEBBE....",
+  ".EOOOOOEEEEOOOOOEEGGGEEEEEBBEGGGEGEBBEE...",
+  ".EOEEYEEOOOOOOOEGGGGGGGGGEBBEGGGGGEBBEGE..",
+  "..EYYEOOOOOOOOEGGGGGGGGGGEBBEGGGGGGEEEGGE.",
+  "..EYYEOOOOOOOEGGGGGGGGGGGGEGGGGGGGGGGGGE..",
+  ".EGEEEOOOEEEEGGGGGGGGWGGGGGGGGGGGGGGGEE...",
+  ".EGGGEEEEGGGGGGGGGGGWPWGGGGGGGGGGGEEE.....",
+  ".EGGGGGGGGGWGGGGGGGGGWGGGGGGGGEEEE........",
+  "..EEEEGGGGWPWGGGGGGGGGGGEEEEEE............",
+  "......EEEEEWEEEEEEEEEEEE..................",
+  ".........................................."
+ ]
+}

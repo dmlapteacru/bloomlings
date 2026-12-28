@@ -1,0 +1,103 @@
+{
+ "code": "P1235",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Жёлтый самосвал",
+ "theme": "Сто картинок на разные темы",
+ "family": "Наземный транспорт",
+ "subject": "самосвал",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 33,
+ "N": 1073,
+ "colours": 9,
+ "volumes": {
+  "Y": {
+   "cells": 343,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "E": {
+   "cells": 256,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "J": {
+   "cells": 144,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 92,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "O": {
+   "cells": 86,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "D": {
+   "cells": 55,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "X": {
+   "cells": 48,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "S": {
+   "cells": 27,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "W": {
+   "cells": 22,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "............................EEEEEEE.........",
+  ".......................EEEEEAAAAAAAEE.......",
+  "....................EEEAAAAAAAAAAAAAAE......",
+  "...EEEEEEEEEEEEE...EAAAAAAAAAAAEEAAAAAE.....",
+  "..EYYYYYYYYYYYYYE.EAAAAAAAAAAAAEEAAAAAE.....",
+  "..EYYYYYYYYYYYYYYEAAAAAAEEAAAAAAAAAAAAAE....",
+  "..EYYYYYYYYYYYYYYEAAAAAAEEAAAAAAAAAAAAAEEE..",
+  ".EYYYYYYOOOOOOOOEEEEEEEEEEEEEEEEEEEEEEEYYYE.",
+  ".EYYEEEEEEEEYYOEYYYYYYYYYYYYYYYYYYYYYYYYYYE.",
+  ".EYYEWWSSSSEYYOEYYYYYYYYYYYYYYYYYYYYYYYYYYE.",
+  ".EYYEWSSSSSEYYOEYYYYYYYYYYYYYYYYYYYYYYYYYE..",
+  ".EYYESSSSSSEYYOEYYYYYOYYYYYOYYYYYOYYYYYYOE..",
+  ".EYYESSSSSSEYYOEYYYYYOYYYYYOYYYYYOYYYYYOOE..",
+  ".EYYESSSSSSEYYOEYYYYYOYYYYYOYYYYYOYYYYYOE...",
+  ".EYYEEEEEEEEYYOEYYYYYOYYYYYOYYYYYOYYYYYOE...",
+  ".EYYYYYYYYYYYYOEYYYYYOYYYYYOYYYYYOYYYYOOE...",
+  ".EYYYYYYYYYYYYOEYYYYYOYYYYYOYYYYYOYYYYOE....",
+  ".EYYYYYYYYYYYYOEYYYYYOYYYYYOYYYYYOYYYYOE....",
+  ".EWWYOOOOOOYYYOEOOOOOOOOOOOOOOOOOOOOOOEE....",
+  ".EWWYYYYYYYYYYOOEEEEEEEEEEEEEEEEEEEEEEDDE...",
+  ".EEOOOOEEEEEOOODDDDDDDDDEEEEEDDDDDEEEEEDDE..",
+  ".EDDDDEJJJJJEDDDDDDDDDDEJJJJJEDDDEJJJJJEDE..",
+  ".EDDDEJJJJJJJEDDDDDDDDEJJJJJJJEDEJJJJJJJEE..",
+  "..EDEJJJXXXJJJEDDDDDDEJJJXXXJJJEJJJXXXJJJE..",
+  "...EEJJXXWXXJJEEEEEEEEJJXXWXXJJEJJXXWXXJJE..",
+  "....EJJXWWWXJJE......EJJXWWWXJJEJJXWWWXJJE..",
+  "....EJJXXWXXJJE......EJJXXWXXJJEJJXXWXXJJE..",
+  "....EJJJXXXJJJE......EJJJXXXJJJEJJJXXXJJJE..",
+  ".....EJJJJJJJE........EJJJJJJJE.EJJJJJJJE...",
+  "......EJJJJJE..........EJJJJJE...EJJJJJE....",
+  ".......EEEEE............EEEEE.....EEEEE.....",
+  "............................................"
+ ]
+}

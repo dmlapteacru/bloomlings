@@ -1,0 +1,105 @@
+{
+ "code": "P1322",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Неваляшка",
+ "theme": "Сто картинок на разные темы",
+ "family": "Игрушки и настольные игры",
+ "subject": "неваляшка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 794,
+ "colours": 7,
+ "volumes": {
+  "R": {
+   "cells": 297,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 168,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "P": {
+   "cells": 133,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "Z": {
+   "cells": 71,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "Y": {
+   "cells": 53,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 44,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  "...............EEE...............",
+  "..............EYYYE..............",
+  ".............EYYYYYE.............",
+  ".............EYYYYYE.............",
+  "............EEEEEEEEE............",
+  "...........EPPPPRRRRRE...........",
+  "..........EPPPPPPRRRRRE..........",
+  ".........EPPPPPPPRRRRRRE.........",
+  "........EPPPPPPRRRRRRRRRE........",
+  ".......ERPPPPPRRRRRRRRRRRE.......",
+  ".......ERRRRZZZZZZZZZRRRRE.......",
+  ".......ERREZZZZZZZZZZZERRE.......",
+  ".......EREZZJJZZZZZJJZZERE.......",
+  ".......EREZJWJJZZZJWJJZERE.......",
+  ".......EREZJWJJZZZJWJJZERE.......",
+  ".......EREZJJJJZZZJJJJZERE.......",
+  ".......EREZZJJZZZZZJJZZERE.......",
+  "........EREPPZEZZZEZPPERE........",
+  ".........EREZZZEEEZZZERE.........",
+  ".........EWWWZZZZZZZWWWE.........",
+  "........EEEWWWWWWWWWWWEEE........",
+  "...EEEEEPPPPPPPWWWPPRRRRREEEEE...",
+  "..EPPPRPPPPPPPPPPPPPRRRRRRRRPPE..",
+  ".EPPPRRPPPPPPPPPPPPPRRRRRRRPPPRE.",
+  ".EPRRRPPPPPPPPPPPPPPRRRRRRRPPRRE.",
+  ".ERRRRPPPPPPPPPPPPPRRRRRRRRRRRRE.",
+  ".ERRREPPPPPPPPEEEEERRRRRRRRERRRE.",
+  "..ERREPPPPPPPEYYYYYERRRRRRRERRE..",
+  "...EERPPPPPPEYYYWYYYERRRRRRREE...",
+  "....ERRPPPPEYYWWWWWYYERRRRRRE....",
+  "....ERRRRRREYYWRRRWYYERRRRRRE....",
+  "....ERRRRRREYWWRRRWWYERRRRRRE....",
+  "....ERRRRRREYYWRRRWYYERRRRRRE....",
+  ".....ERRRRREYYWWWWWYYERRRRRE.....",
+  ".....ERRRRRREYYYWYYYERRRRRRE.....",
+  "......ERRRRRREYYYYYERRRRRRE......",
+  "......ERRRRRRREEEEERRRRRRRE......",
+  ".......ERRRRRRRRRRRRRRRRRE.......",
+  "........ERRRRRRRRRRRRRRRE........",
+  ".........EERRRRRRRRRRREE.........",
+  "...........EEERRRRREEE...........",
+  "..............EEEEE..............",
+  "................................."
+ ]
+}

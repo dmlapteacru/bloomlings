@@ -1,0 +1,115 @@
+{
+ "code": "P1245",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Башня с часами",
+ "theme": "Сто картинок на разные темы",
+ "family": "Дома и архитектура",
+ "subject": "башня с часами",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 23,
+ "h": 44,
+ "N": 622,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 230,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 72,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "C": {
+   "cells": 72,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "B": {
+   "cells": 71,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Z": {
+   "cells": 56,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "Y": {
+   "cells": 44,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 39,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "W": {
+   "cells": 30,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "N": {
+   "cells": 8,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................",
+  "...........E...........",
+  "..........EYE..........",
+  ".........EYEYE.........",
+  ".........EEBEE.........",
+  "........EEBBNEE........",
+  "........EBBBBNE........",
+  ".......EBBBBBBNE.......",
+  "......EBBBBBBBBNE......",
+  ".....EBBBBBBBBBBNE.....",
+  "....EBBBBBBBBBBBBNE....",
+  "...EBBBBBBBBBBBBBBNE...",
+  "..EEBBBBBBBBBBBBBBNEE..",
+  "..EXEEEEEEEEEEEEEEEXE..",
+  "..EXXXXXXXXXXXXXXXXXE..",
+  "...EZZZZZEEEEEZZZZZE...",
+  "...EZZZZEEEWWEEZZZZE...",
+  "...EZZZEEWEWWWEEZZZE...",
+  "...EZZZEWWEWWWWEZZZE...",
+  "...EZZZEWWEEEEWEZZZE...",
+  "...EZZZEWWWWWWWEZZZE...",
+  "...EZZZEEWWWWWEEZZZE...",
+  "..EEZZZZEEWWWEEZZZZEE..",
+  "..EXXXXXXEEEEEXXXXXXE..",
+  "..EXXXXXEEEEEEEXXXXXE..",
+  "...EEEEEEYYYYYEEEEEE...",
+  "....ECCCEYYYYYECCCE....",
+  "....ECCCEYYYYYECCCE....",
+  "....ECCCEYYYYYECCCE....",
+  "....ECCCEEEEEEECCCE....",
+  "....ECCCEYYYYYECCCE....",
+  "....ECCCEYYYYYECCCE....",
+  "....ECCCEYYYYYECCCE....",
+  "....ECCCEYYYYYECCCE....",
+  "....ECCCEEEEEEECCCE....",
+  "....ECCCEAAAAAECCCE....",
+  "....ECCEAAAAAAAECCE....",
+  "...EECCEAAAAAAAECCEE...",
+  "..EEECCEAAAAAYAECCEEE..",
+  ".EXXEEEEAAAAAAAEEEEXXE.",
+  ".EXXXXXEAAAAAAAEXXXXXE.",
+  "..EXXXXXXXXXXXXXXXXXE..",
+  "...EEEEEEEEEEEEEEEEE...",
+  "......................."
+ ]
+}

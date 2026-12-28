@@ -1,0 +1,112 @@
+{
+ "code": "P1297",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Грифончик",
+ "theme": "Сто картинок на разные темы",
+ "family": "Волшебные существа",
+ "subject": "грифон",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 42,
+ "N": 1025,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 263,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 187,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 158,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "B": {
+   "cells": 126,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 84,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 83,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "N": {
+   "cells": 57,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "H": {
+   "cells": 53,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "J": {
+   "cells": 14,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "................E..........................",
+  "...............EWE.........................",
+  "..............EWWE.........................",
+  ".............EWWWHEEE..EEE...E.............",
+  ".............EWWHEWWWEEBBBE.EBE............",
+  ".........EEEEEEHHEWWWEBBBBEEBBNE...........",
+  "........EWWWWWWEEEWWEEBBBBEBBBNE.E.........",
+  ".......EWWWWWWWWWEWEEEBBBEBBBBNEEBE.EE.....",
+  "......EWWWWWWWWWWWEEWWEBBEBBBNNBBBNEAAE....",
+  "....EEEWWWWWJJWWWWEWWWEBBEBBBNBBBNNEAAAE...",
+  "..EEYYYEWWWJWJJWWWHEWEENEBBBNNBBBNNEAAAAE..",
+  ".EYYYYYYWWWJWJJWWWHEEENNEBBBNBBBNNEAAAAAE..",
+  ".EYYYYYYYWWJJJJWWHHEENNBEBBNNBBNNBBEAAAE...",
+  ".EYYYYYOOWWWJJWWHHHENNBNEBBNBBBNBBBNEAAE...",
+  ".EYYOOOOOWWWWWWHHHHENNNBEBBBBBBBBBNNEEOOE..",
+  ".EYYOOOOEHHWWWWHHHHENNBNEBBBBBBBBNNNEOOOE..",
+  ".EYYOEEEHHHHWWWHHHHEENBBEBBBBBBBNNNE.EOOAE.",
+  ".EYOOE..EHHHWWWWWHHE.EBBBEEBBBBBBBBE.EOOAE.",
+  "..EOOE...EHHWWWWWWHHEEBBBEEBBBBBBBNE.EOOAE.",
+  "...EE....EHHWWWWWWWHEEEEEEEBBBBBBNNE.EOOAE.",
+  ".........EHHWWWWWWWHHEOOOOOEBBNNNNE..EOOE..",
+  ".........EHWWWWWWWWWHEOOOOOOENNNNE..EOOOE..",
+  ".........EHWWWWWWWWWWEOOOOOOOEEEEEEEEOOAE..",
+  ".........EHWWWWWWWWWWWOOOOOOOOAAAAEOOOAE...",
+  "..........EWWWWWWWWWWWOOOOOOOOOAEEEAAAE....",
+  "..........EWWWWWWWWWWEOOOOOOOOOOOAEEEE.....",
+  "..........EWWWWWWWWWEEOOOOOOOOOOOOAE.......",
+  "..........EHWWWWWYYYEOOOOOOOOOOOOOAE.......",
+  "...........EHWWWYYYYEOOOOOOOOAOOOOAE.......",
+  "............EHHEYYYYEAOOOOAAAOOOOOAE.......",
+  ".............EEYYYYYEAAAAAAAAOOOOAAE.......",
+  ".............EYEYYYYEAAAAAAAAOOOOAAE.......",
+  ".............EYEYYYYEAAAAAAAEAOOAAE........",
+  ".............EYEYYYEEEEEEEEEEEAOOAE........",
+  "............EYEYYYYE....EEOEOOOOAEE........",
+  "...........EYEEEYYYE.....EEOOOOOOOE........",
+  "...........EEYYYYYYE......EOOOAAAAE........",
+  "............EYYYYYYYE......EEAAAEE.........",
+  ".............EYYYYEE.........EEE...........",
+  "..............EEEE.........................",
+  "..........................................."
+ ]
+}

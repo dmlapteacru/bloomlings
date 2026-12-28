@@ -1,0 +1,107 @@
+{
+ "code": "P1275",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Медуза с бантиком",
+ "theme": "Сто картинок на разные темы",
+ "family": "Морские и пресноводные обитатели",
+ "subject": "медуза",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 1025,
+ "colours": 8,
+ "volumes": {
+  "H": {
+   "cells": 335,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "E": {
+   "cells": 258,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "P": {
+   "cells": 146,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "V": {
+   "cells": 144,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "J": {
+   "cells": 44,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "K": {
+   "cells": 44,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "R": {
+   "cells": 43,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 11,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "...............RRREEEEERRR...............",
+  "..............ERRRRRHRRRRRE..............",
+  "............EEHRRRRRRRRRRRHEE............",
+  "...........EHHHRRRRRHRRRRRHHHE...........",
+  ".........EEHHHHRRRHHHHHRRRHHHHEE.........",
+  "........EHWWHHHHHHHHHHHHHHHHHHVVE........",
+  ".......EHHWHHHHHHHHHHHHHHHHHHHVVVE.......",
+  ".......EHHHHHHHHHHHHHHHHHHHHHHVVVE.......",
+  "......EHHHHHHJJJHHHHHHHHHJJJHHVVVVE......",
+  ".....EHHHHHHJWWJJHHHHHHHJWWJJVVVVVVE.....",
+  ".....EHHHHHHJWWJJHHHHHHHJWWJJVVVVVVE.....",
+  "....EHHHHHHHJJJJJHHHHHHHJJJJJVVVVVVVE....",
+  "....EHHHHHHHJJJJJHHHHHHHJJJJJVVVVVVVE....",
+  "....EHHHHHPPHJJJHHEHHHEHHJJJVPPVVVVVE....",
+  "...EEHHHHHPPHHHHHHHEEEHHVVVVVPPVVVVVEE...",
+  "...EEHHHHHHHHHHHHHHHHHHVVVVVVVVVVVVVEE...",
+  "..EKEHHHHHHHHHHHHHHHHVVVVVVVVVVVVVVVEKE..",
+  ".EKKKEHHHHHHHHHHHHHVVVVVVVVVVVVVVVVVKKKE.",
+  ".EKKKEHHHHHHHHHHHVVVVVVVVVVVVVVVVVVEKKKE.",
+  "..EKKKEEEEEEEEEVVVVVVVVVVVEEEEEEEEEKKKE..",
+  "..EKKKKKKKKKKKKEEEEEEEEEEEKKKKKKKKKKKKE..",
+  "...EEEEEEEEEEEPPPEEEEEEEPPPEEEEEEEEEEE...",
+  "....EHHVVVE.EPPPPPE...EPPPPPE.EEHHHVE....",
+  "....EHHHVE..EPPPPE.....EPPPPE..EHHHVE....",
+  "....EHHHHE..EPPPPE.....EPPPPE..EHHHVE....",
+  "....EHHHHHE.EPPPPE.....EPPPPE.EHHHVVE....",
+  ".....EHHHHHEEPPPPPE...EPPPPPEEHHHVVE.....",
+  "......EHHHHE.EPPPPPE.EPPPPPE.EHHHVE......",
+  ".......EHHHVE.EPPPPE.EPPPPE.EHHHHE.......",
+  ".......EHHHVE.EPPPPPEPPPPPE.EHHHEE.......",
+  "........EHHVE..EPPPPEPPPPE..EHHHE........",
+  ".......EHHHVE..EPPPPEPPPPE..EHHHHE.......",
+  ".......EHHHE...EPPPE.EPPPE...EHHHE.......",
+  "......EHHHHE...EPPPE.EPPPE...EHHHHE......",
+  "......EHHHE...EPPPPE.EPPPPE...EHHHE......",
+  ".....EHHHE....EPPPE...EPPPE....EHHHE.....",
+  "......EEEE....EPPPE...EPPPE....EHHE......",
+  ".......EE....EPPPPE...EPPPPE....EE.......",
+  "..............EPPE.....EPPE..............",
+  "...............EE.......EE...............",
+  "........................................."
+ ]
+}

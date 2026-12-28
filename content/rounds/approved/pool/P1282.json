@@ -1,0 +1,92 @@
+{
+ "code": "P1282",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Мумия",
+ "theme": "Сто картинок на разные темы",
+ "family": "Маски и костюмы",
+ "subject": "мумия",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 41,
+ "N": 842,
+ "colours": 5,
+ "volumes": {
+  "C": {
+   "cells": 489,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "E": {
+   "cells": 209,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 94,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 22,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "........................................",
+  "...............EEEEEEEEE................",
+  ".............EECCCCCCCCCEE..............",
+  "............EZCCCCCCCCCCCCE.............",
+  "...........ECCZZZCCCCCCCCCCE............",
+  "..........ECCCCCCZZZZZCCCCCCE...........",
+  "..........ECCCCCCCCCCCZZZCCCE...........",
+  ".........ECCCEEEEEEEEEEEEEZZZE..........",
+  ".........ECCEJYYYJJJJJYYYJECCE..........",
+  ".........ECCEJYCYJJJJJYCYJECCE..........",
+  ".........ECCEJYYYJJJJJYYYJECCE..........",
+  ".........ECCEJYYYJJJJJYYYJECCE..........",
+  ".........ECCCEEEEEEEEEEEEECCCE..........",
+  "..........ECCCCCCCCCCCCCCCCCE...........",
+  "...EEE....ECCCCCCCCCCCCCCCCZE....EEE....",
+  "..ECCCE....ECCCCCCCCCCZZZZZE....ECCCE...",
+  ".ECCCCCE....ECCCCZZZZZCCCCE....ECCCCCE..",
+  ".ECCCCCCEEEEEEEZZEEEEECCEEEEEEECCCCCCE..",
+  ".ECCCCCCCZZZCCCCCCCCCCCCCCCCCCCCCCCCCE..",
+  "..ECCCCCZCCCZZZCCCCCCCCCCCCCCCZCCCCCE...",
+  "...ECCCZCCCCCCCZZZCCCCCCCCCCCCCZCCCE....",
+  "....ECZCCCCCCCCCCCZZZCCCCCCCCCCCZCE.....",
+  ".....ECCCCCCCCCCCCCCCZZZCCCCCCCCCE......",
+  "......EEEEEEECCCCCCCCCCCZZEEEEEEE.......",
+  "............ECCCCCCCCZZZCCE.............",
+  "............ECCCCCZZZCCCCCE.............",
+  "............ECCZZZCCCCCCCCEEEEE.........",
+  "............EZZCCCCCCCCCCCCCCCCEE.......",
+  "............ECCZZZCCCCCCCCCCCCCCCE......",
+  "............ECCCCCZZZCCCCCEEEECCCE......",
+  "............ECCCCCCCCZZZCCE...ECCE......",
+  "............ECCCCCCCCCZZZZE...ECCCE.....",
+  "............ECCCCZEZEZCCCCE...ECCCE.....",
+  "............EZZZZCCECCCCCCE...ECCCEEE...",
+  "............ECCCCCCECCCCCCE....ECCCCCE..",
+  "............EZZZZCCECCCCCCE.....ECCCCCE.",
+  "............ECCCCZZEZZCCCCE......EEECE..",
+  "............ECCCCCCECCZZZZE.........E...",
+  ".............ECCCCE.ECCCCE..............",
+  "..............EEEE...EEEE...............",
+  "........................................"
+ ]
+}

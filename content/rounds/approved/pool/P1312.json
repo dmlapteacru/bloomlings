@@ -1,0 +1,102 @@
+{
+ "code": "P1312",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Баскетбольный мяч в кольце",
+ "theme": "Сто картинок на разные темы",
+ "family": "Спорт и активные игры",
+ "subject": "баскетбол",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 42,
+ "N": 1070,
+ "colours": 7,
+ "volumes": {
+  "W": {
+   "cells": 420,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 262,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 125,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "B": {
+   "cells": 105,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "R": {
+   "cells": 73,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "X": {
+   "cells": 52,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "A": {
+   "cells": 33,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  ".EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWE.",
+  ".EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWE.",
+  ".EWWWBBBBBBBBBBBBBBBBBBBBBBBBBWWWE.",
+  ".EWWWBBBBBBBBBBEEEEEBBBBBBBBBBWWWE.",
+  ".EWWWBBWWWWWWEEOOOOOEEWWWWWWBBWWWE.",
+  ".EWWWBBWWWWWEOOOOOOOOOEWWWWWBBWWWE.",
+  ".EWWWBBWWWWEOOOOOEOOOOOEWWWWBBWWWE.",
+  ".EWWWBBWWWEOOOOOOEOOOOOOEWWWBBWWWE.",
+  ".EWWWBBWWEOOOOOOOEOOOOOOOEWWBBWWWE.",
+  ".EWWWBBWWEOEEOOOOEOOOOEEOEWWBBWWWE.",
+  ".EWWWBBWWEOOEEOOOEOOOEEOOAEWBBWWWE.",
+  ".EWWWBBWEOOOOEOOOEOOOEOOOAEWBBWWWE.",
+  ".EWWWBBWEOOOOEOOOEOOOEOOAAEWBBWWWE.",
+  ".EWWWBBWEOEEEEEEEEEEEEEEEAEWBBWWWE.",
+  ".EWWWBBWWEOOOEOOOEOOOEOAAEWWBBWWWE.",
+  ".EWWWBBWWEOOOEOOOEOOOEAAAEWWBBWWWE.",
+  ".EWWWBBWWWEOEEOOOEOOAEEAAEWWBBWWWE.",
+  ".EWWWBBWWWEEEOOOOEAAAAEEEWWWBBWWWE.",
+  ".EWWWBBWWWWEAAAAAEAAAAAEWWWWBBWWWE.",
+  ".EWWWWWWEEEEEEAAAEAAAEEEEEEWWWWWWE.",
+  ".EWWWWWERRRRRREEEEEEERRRRRREWWWWWE.",
+  ".EWWWWERRRRRRRRRRRRRRRRRRRRREWWWWE.",
+  ".EWWWWERRRRRRRRRRRRRRRRRRRRREWWWWE.",
+  "..EEEEEERRRRRRRRRRRRRRRRRRREEEEEE..",
+  "........EEEEEEEEEEEEEEEEEEE........",
+  "........EWWXWWWWWXWWWWWXWWE........",
+  "........EWXWXWWWXWXWWWXWXWE........",
+  "........EXWWWXWXWWWXWXWWWXE........",
+  ".........EWWWWXWWWWWXWWWWE.........",
+  ".........EWWWXWXWWWXWXWWWE.........",
+  ".........EXWXWWWXWXWWWXWXE.........",
+  ".........EWXWWWWWXWWWWWXWE.........",
+  ".........EXWXWWWXWXWWWXWXE.........",
+  "..........EWWXWXWWWXWXWWE..........",
+  "..........EWWWXWWWWWXWWWE..........",
+  "..........EWWXWXWWWXWXWWE..........",
+  "..........EWXWWWXWXWWWXWE..........",
+  "..........EXWWWWWXWWWWWEE..........",
+  "...........EEEEEEEEEEEEE...........",
+  "..................................."
+ ]
+}

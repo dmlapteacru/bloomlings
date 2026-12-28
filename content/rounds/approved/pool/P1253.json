@@ -1,0 +1,110 @@
+{
+ "code": "P1253",
+ "state": "free",
+ "usedBy": null,
+ "version": 3,
+ "title": "Стремянка с краской",
+ "theme": "Сто картинок на разные темы",
+ "family": "Профессии и увлечения",
+ "subject": "стремянка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 44,
+ "N": 706,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 275,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 167,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 118,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "W": {
+   "cells": 50,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "N": {
+   "cells": 31,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "X": {
+   "cells": 27,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "B": {
+   "cells": 22,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 16,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".............................",
+  "..........EEEEEEEEE..........",
+  ".........ENNNNNNNNNE.........",
+  "........ENNNNNNNNNNNE........",
+  "........ENNNNNNNNNNNE........",
+  "........EBBWBBBBBWBBE........",
+  "........EBWWWBBBWWWBE........",
+  "........EWWWWBBBWWWWE........",
+  "........EWWWWBBBWWWWE........",
+  "........EWWWWBBWWWWWE........",
+  "........EEWWWWWWWWWEE........",
+  ".......EEEEWWWWWWWWEEE.......",
+  "......EYYYYYEEEEEYYYYYE......",
+  "......EYYYYYYYYYYYYYYYE......",
+  ".......EYYYYYYYYYYYYYE.......",
+  ".......EEYEEEEEEEEEYEE.......",
+  ".......EYYYEEEEEEEYYYE.......",
+  "......EEYYAAAAAAAAAYYEE......",
+  "......EEYAAAAAAAAAAAYEE......",
+  "......EEYYAAAAAAAAAYYEE......",
+  "......EEYYEEEEEEEEEYYYE......",
+  ".....EEYYYE.......EYYYEE.....",
+  ".....EEYYYEEEEEEEEEYYYEE.....",
+  ".....EEYYYEAAAAAAAEYYYEE.....",
+  ".....EEYYAAAAAAAAAAAYYEE.....",
+  "....EEEYYAAAAAAAAAAAYYEEE....",
+  "....EEEYYYEEEEEEEEEYYYEEE....",
+  "....EEYYYE.........EYYYEE....",
+  "....EEYYYE.........EYYYEE....",
+  "...EXEYYYEEEEEEEEEEEYYYEXE...",
+  "...EXEYYYAAAAAAAAAAAYYYEXE...",
+  "...EXEYYYAAAAAAAAAAAAYYEXE...",
+  "...EXEYYYAAAAAAAAAAAYYYEXE...",
+  "..EXXEYYEEEEEEEEEEEEEYYYEXE..",
+  "..EXEYYYE...........EYYYEXE..",
+  "..EXEYYYEEEEEEEEEEEEEYYYEXE..",
+  "..EXEYYYAAAAAAAAAAAAAYYYEXE..",
+  ".EXXEYYYAAAAAAAAAAAAAYYYEXXE.",
+  ".EXXEYYYEEEEEEEEEEEEEYYYEXXE.",
+  ".EXEEYYEE...........EEYYEEXE.",
+  "..EEJJJJE...........EJJJJEE..",
+  "...EJJJJE...........EJJJJE...",
+  "....EEEE.............EEEE....",
+  "............................."
+ ]
+}

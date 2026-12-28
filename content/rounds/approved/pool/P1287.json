@@ -1,0 +1,102 @@
+{
+ "code": "P1287",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Дрон с посылкой",
+ "theme": "Сто картинок на разные темы",
+ "family": "Воздушный транспорт",
+ "subject": "дрон",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "4–9",
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 30,
+ "N": 553,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 146,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 113,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "R": {
+   "cells": 79,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "N": {
+   "cells": 56,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "W": {
+   "cells": 51,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "S": {
+   "cells": 48,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "X": {
+   "cells": 32,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 16,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "D": {
+   "cells": 12,
+   "name": "Земля",
+   "hex": "#394D47"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "...NNNNNNNNNNN...............NNNNNNNNNNN...",
+  "..NSSSSSSSSSSSN.............NSSSSSSSSSSSN..",
+  ".NNSSSSSSSSSSNNN...........NNSSSSSSSSSSNNN.",
+  "..NNNNNSSSNNNNN...EEEEEEE...NNNNNSSSNNNNN..",
+  "......EEEEE.....EEWWWWWWWEE.....EEEEE......",
+  "......EDDDEEEEEEWWWWWEWWWWWEEEEEEDDDE......",
+  "......EDDXXXXXXEWWWWEJEEWWWEXXXXXXDDE......",
+  "......EDXXXXXXXEWWWEJJJJEWWWXXXXXXXDE......",
+  ".......EEEEEEEEWWWEJWJJJEWWWEEEEEEEE.......",
+  "...............EWWWEJJJJEWWE...............",
+  "................EEEEJJJEEEE................",
+  "................EXEEEEEEEXE................",
+  "...............EXXRREEERRXXE...............",
+  "..............EEERRRRERRRREEE..............",
+  ".............EZZZZRRRRRRRZZZZE.............",
+  ".............EZZZZZZRRRZZZZZZE.............",
+  ".............EZZZZZZRRRZZZZZZE.............",
+  ".............EZZZZZZRRRZZZZZZE.............",
+  ".............EZZZZZZRRRZZZZZZE.............",
+  ".............ERRRRRRRRRRRRRRRE.............",
+  ".............ERRRRRRRRRRRRRRRE.............",
+  ".............EZZZZZZRRRZZZZZEE.............",
+  ".............EZZZZZZRRRZZZZZEE.............",
+  ".............EZZZZZZRRRZZWWWEE.............",
+  ".............EZZZZZZRRRZZWWWEE.............",
+  ".............EZZZZZZRRRZZWWWEE.............",
+  ".............EZZZZZZRRRZZZZZEE.............",
+  "..............EEEEEEEEEEEEEEE..............",
+  "..........................................."
+ ]
+}

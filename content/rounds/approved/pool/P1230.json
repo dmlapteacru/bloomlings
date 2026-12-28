@@ -1,0 +1,95 @@
+{
+ "code": "P1230",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Кухонный миксер",
+ "theme": "Сто картинок на разные темы",
+ "family": "Посуда и кухонные вещи",
+ "subject": "миксер",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 43,
+ "h": 41,
+ "N": 1340,
+ "colours": 6,
+ "volumes": {
+  "P": {
+   "cells": 508,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "E": {
+   "cells": 318,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 184,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 182,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 103,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "C": {
+   "cells": 45,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "............EEEEEEEEEEEEEEEEEEE............",
+  ".........EEEPPPPPPPPPPPPPPPPPPPEEE.........",
+  "......EEEPPPPPPPPPPPPPPPPPPPPPPPPPEEE......",
+  "....EEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEE....",
+  "...EPPPWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE...",
+  "..EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE..",
+  "..EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPCCPPPE..",
+  "..EPPPPPPPPPPPWWWWWWWWWWWWWWWPPPPPPCCPRRE..",
+  "..EPPPPPPPPPPPWWWWWWWWWWWWWWWPPPPPPRRRRRE..",
+  "...EPPPPPPPPPPPPPPPPPPPPPPPPPPRRRRRRRRRE...",
+  "....EERRRRRRRRRRRPRRRRRRRRRRRRRRREEEERE....",
+  "......EERRRRRRRRRRRRRRRRRRRRRRPPPPPPPPRE...",
+  "........EEEEEERRRRRRRRRRRRRREPPPPPPPPPRE...",
+  ".........EXXXXEEEERRRRRRREEEEPPPPPPPPRRE...",
+  ".........EXXXXXXE.EEEEEEE...EPPPPPPPPRRE...",
+  "..........EEEEEEEEEE........EPPPPPPPPRRE...",
+  "........EEECEECCCCCCEEEE....EPPPPPPPPRRE...",
+  "......EECCCCCCCCCCCCCCCCEE..EPPPPPPPPRRE...",
+  "....EEECCCCCCCCCCCCCCCCCCEE.EPPPPPPPPRRE...",
+  "...EXXXEEEEEEEEEEEEEEEEEEXXEEPPPPPPPPRRE...",
+  "...EXXXXXXXXXXXXXXXXXXXXXXXEEPPPPPPPPRRE...",
+  "....EEEXXXXXXXXXXXXXXXXXXEEEEPPEEEEEPRRE...",
+  "....EWWEEEEEEWWWWWWEEEEEEXXEEPPEWRWEPRRE...",
+  "....EWWWWWWWWWWWWWWWWWWWXXE.EPPEWWWEPRRE...",
+  "....EWWWWWWWWWWWWWWWWWWWXXE.EPPEWWWEPRRE...",
+  "....EWWWWWWWWWWWWWWWWWWWXXE.EPPEWWWEPRRE...",
+  ".....EWWWWWWWWWWWWWWWWWXXXE.EPPEWWWEPRRE...",
+  ".....EWWWWWWWWWWWWWWWWWXXXE.EPPEEEEEPRRE...",
+  ".....EWWWWWWWWWWWWWWWWWXXE..EPPPPPPPPRRE...",
+  "......EWWWWWWWWWWWWWWWWXXE..EPPPPPPPPRRE...",
+  ".......EXXWWWWXXXXXXXXXEE...EPPPPPPPPRRE...",
+  "...EEEEEEXXXXXXXXXXXXXEEEEEEEPPPPPPPRRRE...",
+  "..EEEEEEEEEEEXXXXXEEEEEEEEEEEEEEEEEEEEEEE..",
+  ".EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRE.",
+  ".EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRE.",
+  ".EPPPPPPPPPPRRRRRRRRRRRRRRRRRRPPPPPPPPPPRE.",
+  "..EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE..",
+  "...ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE...",
+  "....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE....",
+  "..........................................."
+ ]
+}

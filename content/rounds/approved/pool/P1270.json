@@ -1,0 +1,113 @@
+{
+ "code": "P1270",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Бензоколонка",
+ "theme": "Сто картинок на разные темы",
+ "family": "Городские пространства",
+ "subject": "бензоколонка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 28,
+ "h": 42,
+ "N": 744,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 255,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 160,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 110,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 57,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "S": {
+   "cells": 52,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Y": {
+   "cells": 46,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "D": {
+   "cells": 38,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "B": {
+   "cells": 14,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "G": {
+   "cells": 12,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................",
+  ".........EEEEE..............",
+  "........EYYYYYE.............",
+  ".......EYYYRYYYE............",
+  ".......EYYRRRYYE............",
+  "......EYYYRRRYYYE...........",
+  "......EYYRRRRRYYE...........",
+  "......EYYRRRRRYYE...........",
+  "....EEEEEERRREEEEEE.........",
+  "...EWWWWWWWWWWWWWWWE........",
+  "...EWWWWWWWWWWWWWWWE........",
+  "...EWWWRRRRRRRRRWWWE.EEE....",
+  "...EWWWRRRRRRRRRWWWEEYYYE...",
+  "...EWWWWWWWWWWWWWWWEEYYYE...",
+  "...EEEEEEEEEEEEEEEEEEYYYE...",
+  "...ERESSSSSSSSSSSEREEYYYE...",
+  "...ERESSBBBBBBBSSEREEYYYE...",
+  "...ERESSSSSSSSSSSERE.EYYDE..",
+  "...ERESSBBBBBBBSSERE..EDDE..",
+  "...ERESSSSSSSSSSSERE..EDDE..",
+  "...ERESSSSSSSSSSSERE..EDDE..",
+  "...EREEEEEEEEEEEEERE..EDDE..",
+  "...ERRRRRRRRRRRRRRRE...EDDE.",
+  "...ERRRRRRRRRRRRRRRE...EDDE.",
+  "...ERRRRRRRRRRRRRRRE...EDDE.",
+  "...ERRWWWWWWWWWWWRRE...EDDE.",
+  "...ERRRRRRRRRRRRRRRE...EDDE.",
+  "...ERRRRRRRRRRRRRRRE..EDDE..",
+  "...EREEEEEEEEEEEEERE..EDDE..",
+  "...EREWWWWWGWWWWWERE..EDDE..",
+  "...EREWWWWGGGWWWWEREE.EDDE..",
+  "...EREWWWGGGGGWWWEREDEEDDE..",
+  "...EREWWWWGGGWWWWEREDDDDDE..",
+  "...EREWWWWWEWWWWWEREEDDDE...",
+  "...EREEEEEEEEEEEEERE.EEE....",
+  "...ERRRRRRRRRRRRRRRE........",
+  "..EEEEEEEEEEEEEEEEEEE.......",
+  ".EXXXXXXXXXXXXXXXXXXXE......",
+  ".EXXXXXXXXXXXXXXXXXXXE......",
+  ".EXXXXXXXXXXXXXXXXXXXE......",
+  "..EEEEEEEEEEEEEEEEEEE.......",
+  "............................"
+ ]
+}

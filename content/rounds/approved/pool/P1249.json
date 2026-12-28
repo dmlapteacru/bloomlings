@@ -1,0 +1,109 @@
+{
+ "code": "P1249",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Пудинг с карамелью",
+ "theme": "Сто картинок на разные темы",
+ "family": "Десерты и сладости",
+ "subject": "пудинг",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 38,
+ "N": 687,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 174,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 161,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 111,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 96,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 66,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 31,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 12,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "M": {
+   "cells": 8,
+   "name": "Мох",
+   "hex": "#2B793D"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  ".......................EE................",
+  ".....................EEMME...............",
+  "....................EMMME................",
+  "....................EMEE.................",
+  "...................EMME..................",
+  "..................ERRRE..................",
+  ".................ERRRRRE.................",
+  "................ERRWRRRRE................",
+  "................ERRRRRRRE................",
+  "................ERRRRRRRE................",
+  "...............EEEERRREEEE...............",
+  "..............EWWWWWWWWWWWE..............",
+  ".............EEWWWWWWWWWWWEE.............",
+  "............EOOEEEEEEEEEEEOOEE...........",
+  "...........EOOOOOOOOOOOOOOOOAAE..........",
+  "..........EOOOOOAAOOOOOOOOAAAAE..........",
+  "..........EOOOOOAAAAOOOOOOAAAAE..........",
+  ".........EOOOEOOAAYYYYYOOAAEAAAE.........",
+  ".........EOOEEOOAAYYYYYOOAAEEAAE.........",
+  ".........EAAEEOAAAYYYYYYAAAEEAAE.........",
+  ".........EAAYEAAAAYYYYYYAAAEOAAE.........",
+  "..........EEYEAAAYYYYYYYAAAEOAAE.........",
+  "..........EYYEAAJJYYYYYJJAAEOEAE.........",
+  ".........EYYYEAJWJJYYYJWJJAEOOEE.........",
+  ".........EYYYEAJWJJYYYJWJJOOOOEE.........",
+  ".........EYYYYYJJJJYYYJJJJYOOOOE.........",
+  ".........EYYYYYYJJYYYYYJJYYOOOOE.........",
+  "........EYYYPPPYYYYYYYYYYYPPPOOOE........",
+  "........EYYYPPPYYYEYYYEYYYPPPOOOE........",
+  "........EYYYYYYYYYYEEEYYYYYOOOOOE........",
+  "....EEEEEYYYYYYYYYYYYYYYYYYOOOOOEEEEE....",
+  "..EEWWWWWEEYYYYYYYYYYYYYYYYOOOEEWWWWWEE..",
+  ".EWWWWWWWWWWYYYYYYYYYYYYYYOOWWWWWWWWWWWE.",
+  "..EWWWWWWWWWWWWWWEEEEEEEWWWWWWWWWWWWWWE..",
+  "...EEEEEWWWWWWWWWWWWWWWWWWWWWWWWWEEEEE...",
+  "........EEEEEEEEEEEEEEEEEEEEEEEEE........",
+  "........................................."
+ ]
+}

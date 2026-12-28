@@ -1,0 +1,113 @@
+{
+ "code": "P1264",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Баобаб",
+ "theme": "Сто картинок на разные темы",
+ "family": "Деревья, листья и плоды",
+ "subject": "баобаб",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 964,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 264,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 227,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "G": {
+   "cells": 164,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "A": {
+   "cells": 119,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "M": {
+   "cells": 70,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "Y": {
+   "cells": 63,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 24,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 21,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "O": {
+   "cells": 12,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "..................EEEEE..................",
+  "................EEGGGGGEE................",
+  "...........EEEEEGGGGGGGGGEEEEE...........",
+  ".....EEEEEEGGGEGGGGGGGGGGGEGGGEEEEEE.....",
+  "...EEGGGGEGGGGGGGGGGRRGGGGGGGGGGGGGGEE...",
+  "..EGGGGGGGGGGGGGGGGGRRGRRMGGGGGGGGGGGGE..",
+  ".EGGGGGGGGGGGGGGGGGGGGGRRMGGGGGGGGGGGGGE.",
+  ".EGGGGRRGGGGGGMMGGGGMMMMMMGGGMMGGRRGGGGE.",
+  ".EGGGGRRGRRMMMMMMMMMMMMMMMMMMMGGGRRGRRME.",
+  ".EMGGGGMMRREMMMEEMMMMMMMEEMMMEGGGGGMRRME.",
+  "..EMMMMMMMMEEEE..EEEEEEE..EEEEMMMMMMMME..",
+  "...EEEMMEEEZZZE...EZZEE...EZZZEEEMMEEE...",
+  "......EEAAAZZZZE..EZZZE..EZZZZZAAEE......",
+  ".......EEEAAZZZZEEZZZZEEEZZZZZAEEE.......",
+  "..........EAZZEEEEEEEEEEEEEZZAE..........",
+  "...........EZEZZZZZZZZZZZZAEAE...........",
+  "............EZZZZZZZZZZZZZAAE............",
+  "...........EZZZZZZZAZAZZZZAAAE...........",
+  "...........EZZZZZZZAZAZZZAAAAE...........",
+  "...........EZZZAZZZAAAAAAAAAAE...........",
+  "...........EZZZAZZZZAAAAAAAAAE...........",
+  "...........EZZZAZZZEEEAAAAAAAE...........",
+  "............EZZZZZEJJJEAAAAAE............",
+  "............EZZZZEJJJJJEAAAAE............",
+  "............EZZZZEJJJJJEAAAAE............",
+  "............EZZZZEJJJJJEAAAAE............",
+  "............EZZZZZEJJJEAAAAAE............",
+  "............EZZZZZZEEEAAAAAAE............",
+  "............EZZZZZZZZZAAAAAAE............",
+  "............EZZZZZZZZZAAAAAAE............",
+  "...........EZZZZZZZZZZAAAAAAAE...........",
+  "...........EZZZEZZZZZZAAAEAAAE...........",
+  "...........EZZZEZZZZZZAAAEAAAE...........",
+  "...........EZZZEZZEZZZEZZEZAAE...........",
+  "....EEEEEEEEZZZEZZEZZZEZZEZAAEEEEEEEE....",
+  "...EYYYYYYYEEZZZZZEZZZEZZZZAEEYYYYYYYE...",
+  "..EYYYYYYYYYYZZZZZZZZZZZZZZAYYYYYYYYYYE..",
+  "...EYYYYYYYYYYEEEEEEEEEEEEEYYYYYYYYYYE...",
+  "....EEEEEEYYYYYYYYYOOOOOOOOOOOOEEEEEE....",
+  "..........EEEEEEEEEEEEEEEEEEEEE..........",
+  "........................................."
+ ]
+}

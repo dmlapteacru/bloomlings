@@ -1,0 +1,97 @@
+{
+ "code": "P1248",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Жёлтый гидроцикл",
+ "theme": "Сто картинок на разные темы",
+ "family": "Водный транспорт",
+ "subject": "гидроцикл",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 26,
+ "N": 631,
+ "colours": 9,
+ "volumes": {
+  "Y": {
+   "cells": 133,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "N": {
+   "cells": 98,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "E": {
+   "cells": 93,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 78,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "R": {
+   "cells": 69,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 46,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 42,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "X": {
+   "cells": 41,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "S": {
+   "cells": 31,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..........................................",
+  ".....................EEEE.................",
+  "....................ERRRRE................",
+  "..................EERRRRRE................",
+  "................EEXXXEEEE.................",
+  "...............EEXXXXEE...................",
+  "..............EYYYYYYEE...................",
+  ".............SSSSYYYYYEEEEEEEEEEE.........",
+  "............ESSSSYYYYYEXXXXXXXXXXE........",
+  "...........EYYYYYYYYYYXXXXXXXXXXXXE.......",
+  ".........EEEEYYYYOOOYYXXXXXXXXXXXXE.......",
+  "......EEEYYYYYYYYEEEEEEEEEEEEEEEEEE.......",
+  ".....EYYYYWWWYYYYYYYYYYYYYYYYYYYYYE...N...",
+  "....EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE..NWN..",
+  "....EOYYYYYYYYYYYYYYYYYYYYYYYYYYYONNNWWWN.",
+  ".....EORRRRRRRRRRRRRRRRRRRRRRRRRRRRRRWWSN.",
+  "....NNERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRWSSN.",
+  "...NWWNEOOYYYYYYOOOOOOOOOYYYYYYOOWWWWWSN..",
+  "..NWWWWNNOOOOOOOOOOOOOOOOOOOOOOOWWWWWWSN..",
+  ".NWWWWSWWWEEEEEEEEEEEEEEEEEEEEEWWWWWSSSN..",
+  ".NWWSSSWWWBBBBBBBBBBBBBBBBBBBBBWWSSSSSSN..",
+  ".NNSSSBBBBBBBBBBBBBBBBBBBBBBBBBBBSBNSNNN..",
+  "..NNNBBBBBBBBBBBBBBBBBBBBBBBBBBBBBNNNNN...",
+  "...NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN....",
+  ".......NNNNNNNNNNNNNNNNNNNNNNNNNNN........",
+  ".........................................."
+ ]
+}

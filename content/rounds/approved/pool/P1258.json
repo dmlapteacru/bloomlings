@@ -1,0 +1,108 @@
+{
+ "code": "P1258",
+ "state": "free",
+ "usedBy": null,
+ "version": 3,
+ "title": "Аист на гнезде",
+ "theme": "Сто картинок на разные темы",
+ "family": "Птицы",
+ "subject": "аист",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 42,
+ "N": 669,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 205,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 144,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 83,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 78,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "O": {
+   "cells": 48,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 47,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 33,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "H": {
+   "cells": 31,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..........................................",
+  "...............EEE........................",
+  ".............EEWWWE.......................",
+  "............EWWWWWWE......................",
+  "..........EEWWJJJWWWE.....................",
+  ".......EEERRWWJWJWWWE.....................",
+  "...EEEERRRRRRWJJJWWHE.....................",
+  "..ERRRRRRRRRRWWWWWHHE.....................",
+  ".ERRRRRREEEEEHHHHHHE......................",
+  "..EEEEEE.....EEWWWHE......................",
+  ".............EWWWHHE......................",
+  "............EWWWWHHE......................",
+  "............EWWWWWWEEEEEEE................",
+  "............EWWWWWWWWWWWWWEEE.............",
+  ".............EWWWWWWWWWWWWWWWEE...........",
+  ".............EWWWWWWWWWWWWWWWWWE..........",
+  "..............EWWWWWWWWWWEEEEEEEE.........",
+  "..............EHWWWWWWWWWWWWWJJJEE........",
+  "...............EHHWWWWWJJJJJJJJJJJE.......",
+  "...............EWWWWWWWJJJJJJJJJJJJE......",
+  "...............EWWWWWWWWJJJJJJJJJJJEE.....",
+  "................EWWWWWWWWJJJJJJJJJJEJEE...",
+  ".................EEHHWWWWEJJJJJJJJEJJJJE..",
+  "...................EHHHHHHEEEEJJEEJJJJJE..",
+  "....................EEEHHHHHHEEE.EEEEJJJE.",
+  ".....................ERREEREE........EEE..",
+  ".....................ERRERRE..............",
+  ".....................ERRERRE..............",
+  ".....................ERRERRE..............",
+  ".....................ERRERRE..............",
+  ".....................ERRERRE..............",
+  "...............EEEEEEEEEEEEEEEEEE.........",
+  "............EEEOOOOOOOOOOOOOOOOAAEEE......",
+  "...........EOOOOOOOOOOOOOOOOOOOAAAAAEE....",
+  "..........EOYYYOOOOOOOOOYYYOAAAAAAAEEEE...",
+  ".........EAAOOYYYAYYYAAAAAYYEEEYAEEEAAE...",
+  "..........EAAAAAAEEEYYYAAAEEEAAYYYAAAAE...",
+  "...........EAAAEEEAAAAAAAAAAAAAAAAAAAE....",
+  "............EEAAAAAAAYYYAAAYYYAAAAEEE.....",
+  "..............EEEEEAAAAYYYAAAYYYEE........",
+  "...................EEEEEEEEEEE............",
+  ".........................................."
+ ]
+}

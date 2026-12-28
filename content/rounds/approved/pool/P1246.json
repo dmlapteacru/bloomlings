@@ -1,0 +1,101 @@
+{
+ "code": "P1246",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Двухэтажный автобус",
+ "theme": "Сто картинок на разные темы",
+ "family": "Наземный транспорт",
+ "subject": "двухэтажный автобус",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 43,
+ "h": 37,
+ "N": 1307,
+ "colours": 8,
+ "volumes": {
+  "R": {
+   "cells": 397,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 275,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 186,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "W": {
+   "cells": 165,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 96,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 86,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "Y": {
+   "cells": 70,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "X": {
+   "cells": 32,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE....",
+  "...EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWE...",
+  "...EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWE...",
+  "..EEWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWEE..",
+  "..ERWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWRE..",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.",
+  ".ERRRPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRRRE.",
+  ".ERRRPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRRRE.",
+  ".ERRREEEEEEEEEEEEEEEEEEEEEEEEEEEEEEERRRRRE.",
+  ".ERRREWWSSSEWWSSSEWWSSSEWWSSSEWWSSSERRRRRE.",
+  ".ERRREWSSSSEWSSSSEWSSSSEWSSSSEWSSSSERRRRRE.",
+  ".ERRRESSSSSESSSSSESSSSSESSSSSESSSSSERRRRRE.",
+  ".ERRRESSSSSESSSSSESSSSSESSSSSESSSSSERRRRRE.",
+  ".ERRREEEEEEEEEEEEEEEEEEEEEEEEEEEEEEERRRRRE.",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.",
+  ".ERRYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYRRE.",
+  ".ERRYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYRRE.",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.",
+  ".ERRREEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEERRRRE.",
+  ".ERRRESSSSSESSSSSESSSSSESSSSSEESSESSERRRRE.",
+  ".ERRRESSSSSESSSSSESSSSSESSSSSEESSESSERRRRE.",
+  ".ERRRESSSSSESSSSSESSSSSESSSSSEESSESSERRRRE.",
+  ".ERRRESSSSSESSSSSESSSSSESSSSSEESSESSERRRRE.",
+  ".ERRPPPPPPPPPPPPPPPPPPPPEEEEEEESSESSERRRRE.",
+  ".ERRRRRRJJJJJRRRRRRRRRRRRRRRRRJJJJJSERRRRE.",
+  ".ERRRRRJJJJJJJRRRRRRRRRRRRRRRJJJJJJJERRRRE.",
+  ".ERRRRJJJXXXJJJRRRRRRRRRRRRRJJJXXXJJJRRRRE.",
+  "..ERRRJJXXWXXJJRRRRRRRRRRRRRJJXXWXXJJRRRE..",
+  "...EEEJJXWWWXJJEEEEEEEEEEEEEJJXWWWXJJEEE...",
+  "......JJXXWXXJJ.............JJXXWXXJJ......",
+  "......JJJXXXJJJ.............JJJXXXJJJ......",
+  ".......JJJJJJJ...............JJJJJJJ.......",
+  "........JJJJJ.................JJJJJ........",
+  "..........................................."
+ ]
+}

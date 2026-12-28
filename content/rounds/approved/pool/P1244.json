@@ -1,0 +1,109 @@
+{
+ "code": "P1244",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Саблезубый тигрёнок",
+ "theme": "Сто картинок на разные темы",
+ "family": "Доисторический мир",
+ "subject": "саблезубый тигр",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 43,
+ "N": 978,
+ "colours": 8,
+ "volumes": {
+  "Y": {
+   "cells": 325,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "E": {
+   "cells": 246,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "C": {
+   "cells": 172,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "O": {
+   "cells": 92,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 44,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 43,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "P": {
+   "cells": 28,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "W": {
+   "cells": 28,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".....................................",
+  ".....EEE.............EEE.............",
+  "...EEYYYE...........EYYYEE...........",
+  "..EYYYYYYE.........EYYYYYYE..........",
+  "..EYYPPYYEEEEEEEEEEYYYPPYYE..........",
+  "..EYPPPPEEYYAYAYAYYEEPPPPOE..........",
+  "..EYPPPEYYYYAYAYAYYYYEPPPOE..........",
+  "..EOOPEYYYYYYYAYYYYYYYEPOOE..........",
+  "...EOEYYYYYYYYYYYYYYYYYEOE...........",
+  "....EYYYYYYYYYYYYYYYYYYYE............",
+  "...EYYYYJJJYYYYYYYJJJYYYOE...........",
+  "...AAAYJWWJJYYYYYJWWJJYAAA...........",
+  "...EYYYJWWJJYYYYYJWWJJYOOE...........",
+  "...AAAYJJJJJYYYYYJJJJJOAAA...........",
+  "...EYYYJJJJJYYYYYJJJJJOOOE...........",
+  "...EYYYYJJJYYYYYYYJJJOOOOE...........",
+  "...EYYPPECCCCEEECCCCEPPOOE...........",
+  "....EYPPCCCCCCECCCCCCPPOE............",
+  "....EOOECCCCCCCCCCCCCEOOE............",
+  ".....EOECCCCCCCCCCCCCEOE.............",
+  "......EECCCCCCCCCCCCCEE......EEEE....",
+  ".......EEEWWEEEEEWWEEE......EYYYYE...",
+  ".......EYEWWEEEEEWWEOE.....EYYYYYE...",
+  "......EYYEWWECCCEWWEYOE....EYYYYYYE..",
+  ".....EYYYEWWECCCEWWEYYOE....EYYYYYE..",
+  ".....EYYYEWWECCCEWWEYYOE....EYAAAAE..",
+  "....EYYYYEEECCCCCEEEYOOOE...EYYYYYOE.",
+  "....EYYYYECCCCCCCCCEYOOOE....EYYYYOE.",
+  "....AAYYYECCCCCCCCCCEYAAE....EYYYYOE.",
+  "....AAAYEECCCCCCCCCEEYAAA....EYYYYOE.",
+  "...EEYYEYYYCCCCCCCYYYEOOEE...EAAAAE..",
+  "..EYYYYEYYYOCCCCCYYYYOEYYYE.EYYYYYE..",
+  ".EYYYYEYYAAACCCCCAAAOOEYYYYEEYYYYOE..",
+  ".EYYYYEYYYYOCCCCCYYYOOEYYYYEYYYOOOE..",
+  ".EYYYYYEYYYOCCCCCYYYOOEYYYYEYYYOOE...",
+  ".EYYYYYEYYYOOCCCYYYYOOEYYYOEOOOOOE...",
+  ".EYYYOOEYYYOOCCCYYYYOOEYYOOEOOOOE....",
+  "..EOOOECEEEEEEEEEEEEECEOOOEEEEEE.....",
+  "...EOOECCCCCCCECCCCCCCEOOE...........",
+  "....EEECCCCCCCECCCCCCCEEE............",
+  ".......ECCCCEEEEECCCCE...............",
+  "........EEEE.....EEEE................",
+  "....................................."
+ ]
+}

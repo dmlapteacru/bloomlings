@@ -1,0 +1,115 @@
+{
+ "code": "P1302",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Страусёнок в скорлупе",
+ "theme": "Сто картинок на разные темы",
+ "family": "Птицы",
+ "subject": "страусёнок",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 774,
+ "colours": 9,
+ "volumes": {
+  "C": {
+   "cells": 193,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "X": {
+   "cells": 167,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "E": {
+   "cells": 161,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 80,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "D": {
+   "cells": 76,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "W": {
+   "cells": 46,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 20,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 18,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 13,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  "................E................",
+  "............E..EDE..E............",
+  "...........EDEEDDDEEDE...........",
+  "...........EDDEDDDEDDE...........",
+  "...........EDDDDDDDDDE...........",
+  "............EEEXXXEEE............",
+  "...........EXXXXXXXXXE...........",
+  "..........EXXXXXXXXXXXE..........",
+  ".........EXWWWWXXXWWWWXE.........",
+  ".........EWWJJWWXWWJJWWE.........",
+  "........EXWJWJWWXWJWJWWDE........",
+  "........EXWJJJWWXWJJJWWDE........",
+  "........EXWWJJWWXWWJJWWDE........",
+  ".........EXWWWWYYYWWWWDE.........",
+  ".........EDDEYYYYYYYEDDE.........",
+  "..........EDEYYYAAAAEDE..........",
+  "...........EDEEAAAEEDE...........",
+  "............EEEEEEEEE............",
+  "......EEE...EZZZZZZZE...EEE......",
+  "....EEXXXEEEXEZZZZZEDEEEXXXEE....",
+  "...EXXXXXDEXXXXXXXDDDDEDXXXXXE...",
+  "..EXXXXXXDEXXXXXXXXDDDEDXXXXXXE..",
+  "..EXXXXXDDXXXXXXXXXXDDDDXXXXXXE..",
+  ".EXXXXXXDDXXXXXXXXXXXXDDXXXXXXDE.",
+  ".EXXXXDDDXXXXXXXXXXXXXDDXXXXXXDE.",
+  ".EXXXXDEEEEEXXXXXXXXEEEEEEXXXXDE.",
+  ".EXXXDCCCCCCEEEEEEEEECCCCCCDDDDE.",
+  "..EDDDCCCCCCCCCCCCCCCCCCCCCDDDE..",
+  "...EECCCCCCCCCCCCCCCCCCCCCCZEE...",
+  "...ECCCCCCCCCACCCCCACCCCCCZZZE...",
+  "....ECCCCCCCCCCCCCCCCCCCCCZZE....",
+  "....ECCCCAACCCCCCCCCCCAACZZZE....",
+  "....ECCCCAACCCCCCCCCCCAAZZZZE....",
+  ".....ECCCCCCCCCCCCCCCCCCZZZE.....",
+  ".....ECCCCCCCCCCCCCCCCZZZZZE.....",
+  "......ECCCCCCCCAAACCCZZZZZE......",
+  ".......ECCCCCCCCCCCCZZZZZE.......",
+  ".......ECCCCCCCCCZZZZZZZZE.......",
+  "........EEZZZZZZZZZZZZZEE........",
+  "..........EZZZZZZZZZZZE..........",
+  "...........EEEZZZZZEEE...........",
+  "..............EEEEE..............",
+  "................................."
+ ]
+}

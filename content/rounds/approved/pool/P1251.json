@@ -1,0 +1,110 @@
+{
+ "code": "P1251",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Леший",
+ "theme": "Сто картинок на разные темы",
+ "family": "Фольклор и легенды",
+ "subject": "леший",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 906,
+ "colours": 8,
+ "volumes": {
+  "A": {
+   "cells": 284,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "E": {
+   "cells": 274,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 229,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "M": {
+   "cells": 50,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "W": {
+   "cells": 32,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 15,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 12,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "O": {
+   "cells": 10,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................................",
+  "..EEE.......E.............E.......EEE..",
+  ".EGGGEE....EAE...........EAE....EEGGGE.",
+  ".EGGGGGE..EAAE...........EAAE..EGGGGGE.",
+  "..EGGGGE..EAAE...........EAAE..EGGGGE..",
+  "...EGGGAEEAAAE...........EAAAEEAGGGE...",
+  "....EEAAAAAAAE.....E.....EAAAAAAAEE....",
+  "......EEAAAAE..EEERRREEE..EAAAAEE......",
+  "........EEAEEEEGGRWRWRGGEEEEAEE........",
+  ".........EEGGGGGGRRRRRGGGGGGEE.........",
+  ".........EGGGGGGGGGGGGGGGGGGGE.........",
+  "........EGGGGGGGGGGGGGGGGGGGGME........",
+  "........EGGGGGGGGEEEEEGGGGGGMME........",
+  "........EGGGGMMAAAAAAAAAGGGMMME........",
+  "........EMMMMMAAAAAAAAAAAMMMMME........",
+  ".........EMMMAAAAAAAAAAAAAMMME.........",
+  "..........EMEAWWWAAAAAWWWAEME..........",
+  "...........EAWJJWWAAAWWJJWAE...........",
+  "...........EAWJJWWEEEWWJJWAE...........",
+  "..EEE......EAWJJWWOOOWWJJWAE......EEE..",
+  ".EGGGE.....EAAWWWEOOOOWWWAAE.....EGGGE.",
+  ".EGGGE.....EEEEEAEOOOEAEEEEE.....EGGGE.",
+  ".EGGGGE....EGRRGGGEEEMMGRRGE....EGGGGE.",
+  "..EGAAE...EEGGGGGGGMMMMGGGGEE...EAAGE..",
+  "...EAAAEEEAAEGGGGEEEEEMGGGEAAEEEAAAE...",
+  "...EAAAAAAAAEGGGGGEEEGGGGGEAAAAAAAAE...",
+  "...EAAAAAAAAEGGGGGGGGGGGGMEAAAAAAAAE...",
+  "....EAAAAAAAEGGGGGGGGGGGMMEAAAAAAAE....",
+  ".....EAAAAEEEEGGGGGGGGGGMEEEEAAAAE.....",
+  "......EEEE..EEGGGGGGGGGGMEE..EEEE......",
+  "............EEGGGGGGGGGMMEE............",
+  "............EAEGGGGGGGMMEAE............",
+  "...........EAAAEGGGGGMMEAAAE...........",
+  "...........EAAAEEGGGMMEEAAAE...........",
+  "...........EAAAEAEMMMEAEAAAE...........",
+  "...........EAAAEAAAMAAAEAAAE...........",
+  "...........EAAAAAAAAAAAAAAAE...........",
+  "...........EEAAAAEAAAEAAAAEE...........",
+  "..........EAAEAAAEAAAEAAAEAAE..........",
+  ".........EAAAAAAAAAAAAAAAAAAAE.........",
+  ".........EAAAAAAAAAAAAAAAAAAAE.........",
+  "..........EAAAAEEEEEEEEEAAAAE..........",
+  "...........EEEEEE.....EEEEEE...........",
+  "......................................."
+ ]
+}

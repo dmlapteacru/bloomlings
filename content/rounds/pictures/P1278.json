@@ -51,7 +51,7 @@
   "A": 274,
   "W": 24
  },
- "status": "draft",
+ "status": "approved",
  "batch": "batch-1274",
  "createdAt": "2026-12-28",
  "history": [
@@ -153,5 +153,7 @@
     "......................................"
    ]
   }
- ]
+ ],
+ "note": null,
+ "decidedAt": "2026-12-28"
 }

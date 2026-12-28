@@ -1,0 +1,108 @@
+{
+ "code": "P1292",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Марионетка",
+ "theme": "Сто картинок на разные темы",
+ "family": "Игрушки и настольные игры",
+ "subject": "марионетка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 27,
+ "h": 42,
+ "N": 625,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 223,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 122,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Z": {
+   "cells": 83,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "A": {
+   "cells": 76,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "O": {
+   "cells": 60,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "B": {
+   "cells": 22,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "P": {
+   "cells": 11,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................",
+  "............EEE............",
+  "...........EAAAE...........",
+  "...EEEEEEEEEAAAEEEEEEEEE...",
+  "..EAAAAAAAAAAAAAAAAAAAAAE..",
+  "..EAAAAAAAAAAAAAAAAAAAAAE..",
+  "...EEEEEEEEEEEEEEEEEEEEE...",
+  "...E.........E.........E...",
+  "...E.........E.........E...",
+  "...E......EEEEEEE......E...",
+  "...EE....EOOOOOOOE....EE...",
+  "..EEZE..EOOOOOOOOOE..EZEE..",
+  ".EZZZZEEOOOOOOOOOOOEEZZZZE.",
+  ".EZZZZEOOOOOOOOOOOOOEZZZZE.",
+  "..EZZEEOOOOOOOOOOOOOEEZZE..",
+  "..EZZEEZZZJJZZZJJZZZEEZZE..",
+  "..EZZZEZZJZJJZJZJJZZEZZZE..",
+  "..EEEEEZZJZJJZJZJJZZEEEEE..",
+  "..EZZZEZZJJJJZJJJJZZEZZZE..",
+  "..ERRREEPPJJPPPJJPPEERRRE..",
+  "..ERRRREPPZEZZZEZPPERRRRE..",
+  "...ERRRREEZZEEEZZEERRRRE...",
+  "....ERRERRRRRRRRRRRERRE....",
+  ".....ERERRRRRORRRRRERE.....",
+  ".....ERERRRRRRRRRRRERE.....",
+  "......EERRRRRORRRRREE......",
+  ".......ERRRRRRRRRRRE.......",
+  ".......ERRRRRORRRRRE.......",
+  ".......ERRRRRRRRRRRE.......",
+  ".......ERRRRRRRRRRRE.......",
+  ".......ERROORRROORRE.......",
+  ".......EEEEEEEEEEEEE.......",
+  ".......EBBBBBEBBBBBE.......",
+  ".......EBBBBBEBBBBBE.......",
+  "........EEEEBEBEEEE........",
+  "........EZZZE.EZZZE........",
+  "........EEEZE.EZEEE........",
+  ".......EAAAAE.EAAAAE.......",
+  "......EAAAAAAEAAAAAAE......",
+  ".......EAAAAE.EAAAAE.......",
+  "........EEEE...EEEE........",
+  "..........................."
+ ]
+}

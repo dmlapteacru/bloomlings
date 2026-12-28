@@ -68,7 +68,7 @@
   "H": 92,
   "P": 8
  },
- "status": "draft",
+ "status": "approved",
  "batch": "batch-1249",
  "createdAt": "2026-12-28",
  "history": [
@@ -120,5 +120,7 @@
     ".........................................."
    ]
   }
- ]
+ ],
+ "note": null,
+ "decidedAt": "2026-12-28"
 }

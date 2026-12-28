@@ -1,0 +1,107 @@
+{
+ "code": "P1229",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Весёлый морж",
+ "theme": "Сто картинок на разные темы",
+ "family": "Морские и пресноводные обитатели",
+ "subject": "морж",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 36,
+ "N": 812,
+ "colours": 9,
+ "volumes": {
+  "Z": {
+   "cells": 266,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "E": {
+   "cells": 144,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 107,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "A": {
+   "cells": 70,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "C": {
+   "cells": 56,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "J": {
+   "cells": 55,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "B": {
+   "cells": 55,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 51,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  ".................EEEEEEE.................",
+  "...............EEZZZZZZZEE...............",
+  "..............EZZZZZZZZZZZE..............",
+  ".............EZZZZZZZZZZZZZE.............",
+  "............EZJJJZZZZZZZJJJZE............",
+  "...........EZJWWJJZZZZZJWWJJAE...........",
+  "...........EZJWWJJZZZZZJWWJJAE...........",
+  "..........EZZJJJJJZZZZZJJJJJAAE..........",
+  "..........EZZJJJJJEEEEEJJJJJAAE..........",
+  "..........EZZZJJJEJJJJJEJJJAAAE..........",
+  "...........EPPCCCCJJJJJCCCCPPE...........",
+  "...........EPPCCCCCEJECCCCCPPE...........",
+  "...........ECCCACACCECCACACCCE...........",
+  "...........EECCCCCCCCCCCCCCCEE...........",
+  "..........EZECCACACCCCCACACCEZE..........",
+  ".........EZZZEEWWWEEEEEWWWEEZZZE.........",
+  ".........EZZZZEWWWEZZZEWWWEZZZZE.........",
+  "........EZZZZZEWWWEZZZEWWWEZZZZZE........",
+  "........EZZZZZZEWWEZZZEWWWEZZZZZE........",
+  "........EZZZZZZEWWEZZZEWWEZZZZZZE........",
+  ".......EZZZZZZZEWWEZZZEWWEZZZZZZEE.......",
+  "........EZZZZZZEWWEZZZEWWEZZZZZZE........",
+  "........EZZZZZZEWWEZZZEWWEZZZZZAE........",
+  "........EZZZZZZEWWEZZZEWWEZZZAAAE........",
+  ".........EEEEZZZEEZZZZZEEZZZEEEE.........",
+  "......EEEZZZZZZZZZZZZZZZZZZAZZZZEEE......",
+  "....EEZZZZZZZZAAZZZZAAAZZAAAZZZZZZZEE....",
+  "...EZZZZZZZAAAAAZZZZAAAAAAAAAZZZZZZZZE...",
+  "..BZZZZZAAAAASSSEEEEEEEEESSAAAAAZZZZZZB..",
+  ".BBAAAAAAAAASSSSSSSSSSSSSSSSSSSAAAAAAABB.",
+  ".BBBBBBSSSSSSSSSSSSSSSSSSSSSSSSSSSBBBBBB.",
+  "..BBSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSBB..",
+  "....BBBBBSSSSSSSSSSSSSSSSSSSSSSSBBBBB....",
+  ".........BBBBBBBBBBBBBBBBBBBBBBB.........",
+  "........................................."
+ ]
+}

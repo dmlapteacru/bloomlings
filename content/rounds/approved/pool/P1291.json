@@ -1,0 +1,108 @@
+{
+ "code": "P1291",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Орхидея",
+ "theme": "Сто картинок на разные темы",
+ "family": "Цветы и букеты",
+ "subject": "орхидея",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 42,
+ "N": 949,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 275,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "K": {
+   "cells": 275,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "G": {
+   "cells": 122,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "A": {
+   "cells": 94,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "P": {
+   "cells": 60,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "Z": {
+   "cells": 51,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "F": {
+   "cells": 41,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "M": {
+   "cells": 31,
+   "name": "Мох",
+   "hex": "#2B793D"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".....................................",
+  ".................EEE.................",
+  "................EKKKE................",
+  "...............EKKKKKE...............",
+  "..............EKKKKKKPE..............",
+  "..............EKKKKKKPE..............",
+  "...........EEEEKKKKKPPEEEE...........",
+  "........EEEKKKEKKKKKPPEKKKEEE........",
+  ".......EKKKKKKKKKKKPPKKKKKKKKE.......",
+  "......EKKKKKKKKKKKPKKKKKKKKKKKE......",
+  "......EKKKKKKKKKKEEEKKKKKKKKKKE......",
+  ".....EKKKKKKKKKKEFFFEKKKKKKKKKPE.....",
+  "......EKKKKKKKKEFFFFFEKKKKKKKPE......",
+  "......EPKKKKKKKEFAFAFEKKKKKKPPE......",
+  ".......EPPKKKPPEFAAAFEPKKKPPPE.......",
+  "........EPPPPPPEFFAFFEPPPPPPE........",
+  "........EEEEPPPEFFFFFEPPPEEEE........",
+  ".......EKKKKKKKKEEFEEPKKKKKKKE.......",
+  ".......EKKKKKKKKEEEEPPKKKKKKKE.......",
+  "....EEEKKKPKKKKEEGGEEEPKKKKKKEEEE....",
+  "...EKKKEKPPKKKEEGGE..EEKKKKKEEKKKE...",
+  "..EKKKKKKEKKKKKKEGE.EKKKKKKEKKKKKKE..",
+  ".EKKKKKKEFEKKKKKEGE.EKKKKKEFEKKKKKPE.",
+  "..EKKKKEFFFEKKKPEGE.EKKKKEFFFEKKKPE..",
+  "...EPPPEFFFEPPPEGGEEEEPPPEFFFEKKPE...",
+  "...EEEEEFFEEEEEGGGGGGGEEEEEFFEEEEE...",
+  "...EEEEEEEEKKKEGGGGGGEEKKKEEEEEEEE...",
+  "...EGGGGGGEEEE.EGGGEE..EEEEGGGGGGE...",
+  "...EGGGGGGGGGEE.EGGE..EEGGGGGGGMME...",
+  "....EGGGGGGGGGGEEGGEEEGGGGGGGMMME....",
+  ".....EEMMMGGGGGGGEGEGGGGGGGMMMEE.....",
+  ".......EEMMMMGGGEEEEEGGGGGMMEE.......",
+  "......EZZEEGGGGGGGGGGGGGMMEEAAE......",
+  ".....EZZZZZGGGGGGGGMGGGGMMZZZZAE.....",
+  ".....EZZZZZZZZMMMMMMMMMAZZZZZZAE.....",
+  ".....EZZZZZZZZZZZZZZAAAAZZZZZZAE.....",
+  ".....EZZZZEEEAAAAAAAAAAAEEEZZAAE.....",
+  ".....EAAAAAAAAAAEAAAEAAAAAAAAAAE.....",
+  ".....EAAAEEEAAAAAAAAAAAAAEEEAAAE.....",
+  "......EAAAAAAAAAAAAAAAAAAAAAAAE......",
+  ".......EEEEEEEEEEEEEEEEEEEEEEE.......",
+  "....................................."
+ ]
+}

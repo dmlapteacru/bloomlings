@@ -1,0 +1,111 @@
+{
+ "code": "P1307",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Пегас",
+ "theme": "Сто картинок на разные темы",
+ "family": "Волшебные существа",
+ "subject": "пегас",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 40,
+ "N": 918,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 293,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 224,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "P": {
+   "cells": 157,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "S": {
+   "cells": 111,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "H": {
+   "cells": 47,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "Y": {
+   "cells": 35,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "K": {
+   "cells": 25,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "B": {
+   "cells": 15,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 11,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "............EEE.............................",
+  "...........EWEPE............................",
+  "..........EWWPPPEE..........................",
+  "........EEEWWPPPPPE.........................",
+  ".......EWWWWWPPPPPPE........................",
+  "......EWJJJWWWEPPPPPE.......................",
+  "....EEWWJWJWWWEPPPPPE.......................",
+  "...EKKKWJJJWWHHEPPPPPE..EEE...EEE...........",
+  "..EKKKKWJJJWHHEEPPPPPE.ESSSEEESSSE..........",
+  ".EKEKKKKWWWHWWWEEPPPPE.ESSSSSSSSSE..........",
+  ".EKKKKKKKWWWWWWWEPPPPPESSSSSSSSSSEEE........",
+  ".EKKKKKKPPWWWWWWWEPPPESSSSSSSSSSEESSEE......",
+  "..EPPPPEEWWWWWWWWEPPPESSSSSSSSSBSSSSSSE.....",
+  "...EEEE.EWWWWWWWWWEPPESSSSSSSSBSSSSSSE......",
+  "........EWWWWWWWWWWPPESSSSSSSBSSSSSSE.......",
+  ".........EWWWWWWWWWPPESSSBSSBSSSSSSEEEE.....",
+  ".........EWWWWWWWWWHPESSBSSBSSSSSSEPPPPE....",
+  "..........EWWWWWWWWHWEBBBBSSSSSSEEPPPPPPE...",
+  "..........EWWWWWWWWHWWEBBSSSSSEEPPPPPPPPE...",
+  "...........EWWWWWWWHWWWEBBEEEEWWPPPPPPPPPE..",
+  "...........EWWWWWWHWWWWWWEWWWWWWPPPPPPPPPE..",
+  "............EWWWHHHWWWWWWWWWWWWWWPPEEPPPPE..",
+  ".............EHHHHWWWWWWWWWWWWWWWHE.EPPPPPE.",
+  "..............EHEWWWWWWWWWWWWWWWHEE.EPPPPPE.",
+  "..............EEWWWWWWWWWWWWWWWEHEE.EPPPPPE.",
+  "...............EWWWWWWWWWWWHWWWEEWE.EPPPPPE.",
+  "...............EWWWWHHHHHHHWWWWEWWE.EPPPPE..",
+  "...............EWWWWEHHHHHEWWWWEWWEEPPPPPE..",
+  "...............EWWWWEEEEEEEWWWWEWWEEPPPPPE..",
+  "...............EWWWHEWWE..EWWWHEWWEPPPPPE...",
+  "...............EWWWHEWWE..EWWWHEWWEPPPPPE...",
+  "...............EWWWHEWWE..EWWWHEWHEPPPPPE...",
+  "...............EWWWHEWWE..EWWWHEWHEEPPPE....",
+  "...............EWWWHEWWE..EWWWHEWHE.EEE.....",
+  "...............EYYYYEYYYE.EYYYYEYYE.........",
+  "..............EYYYYYEYYE.EYYYYYEYYE.........",
+  "...............EYYYYEEE...EYYYYEEE..........",
+  "................EEEE.......EEEE.............",
+  "............................................"
+ ]
+}

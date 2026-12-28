@@ -1,0 +1,115 @@
+{
+ "code": "P1320",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Весёлый циклоп",
+ "theme": "Сто картинок на разные темы",
+ "family": "Фольклор и легенды",
+ "subject": "циклоп",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 44,
+ "N": 894,
+ "colours": 9,
+ "volumes": {
+  "B": {
+   "cells": 361,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "E": {
+   "cells": 253,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 96,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "N": {
+   "cells": 75,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "W": {
+   "cells": 53,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 25,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "G": {
+   "cells": 11,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "P": {
+   "cells": 11,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 9,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".....................................",
+  "..................E..................",
+  ".................EYE.................",
+  ".................EYE.................",
+  "................EYYYE................",
+  "................EYYYE................",
+  "................EYYYE................",
+  ".............EEEEEEEEEEE.............",
+  "............EBBBBBBBBBBBE............",
+  "..........EEBBBBEEEEEBBBBEE..........",
+  ".........EBBBBBEWWWWWEBBBBBE.........",
+  ".........EBBBBEWWWWWWWEBBBBE.........",
+  "........EBBBBEWWWGGGWWWEBBBBE........",
+  ".....EEEEBBBBEWWWJJJGWWEBBBBEEEE.....",
+  "....EBBEBBBBBEWWGJJJGWWEBBBBNEBBE....",
+  "...EBBBEBBBBBEWWGJJJGWWEBBBBNEBBBE...",
+  "...EBBBEBBBBBEWWWGGGWWWEBBBBNEBBEE...",
+  "....EEEEBBBBBBEWWWWWWWEBBBBNNEBEE....",
+  ".....EEEBBBBBBBEWWWWWEBBBBBNNEEE.....",
+  ".......EEBBBBBBBEEEEEBBBBNNNEE.......",
+  "...EEE..EBPPBBEBBBBBBBEBNPPNE..EEE...",
+  "..EBBBE..EPPBBEEEEEEEEENNPPE..EBBBE..",
+  ".EBBBBBE..EBBBEWWEEEWWENNNE..EBBBBBE.",
+  ".EBBBBBE..EENNNEEPPPEENNNEE..EBBBBBE.",
+  ".EBBBBBEEEBBEEEENEEENEEEENBEEEBBBBNE.",
+  ".EBBBBBBBBBBBBBBBBBBBBBNNBBBBBBBBNNE.",
+  "..EBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBNE..",
+  "..EBBBBBBBBBBBBBBBEBBBBBBNBBBBBBBNE..",
+  "..EBBBBBBNNBBBBBBBBBBBBBBNBBBBBBNNE..",
+  "...ENNNNNNBBBBBBBBBBBBBBNNNNNBBNNE...",
+  "....ENNNNEEBBBBBBBBBBBNNNNEENNNNE....",
+  ".....EEEEAAEEEEBBBBBBNEEEEAAEEEE.....",
+  "........EAAAAAAAAAAAAAAAAAAAE........",
+  "........EAAAAYYAAAAAAAYYAAAAE........",
+  ".........EAAAYYAAAAAAAYYAAAE.........",
+  ".........EAAAAAAAAAAAAAAAAAE.........",
+  ".........EAAAAAAAYYYAAAAAAAE.........",
+  ".........EAAAAAAAYYYAAAAAAAE.........",
+  ".........EEEEEEEEEEEEEEEEEEE.........",
+  ".........EBBBBBBBNEBBBBBBBBE.........",
+  ".........EBBBBBBNNEBBBBBBBNE.........",
+  "..........EBBBBNEE.EENNNNNE..........",
+  "...........EEEEE.....EEEEE...........",
+  "....................................."
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "code": "P1294",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Магнит с гайками",
+ "theme": "Сто картинок на разные темы",
+ "family": "Лаборатории и изобретения",
+ "subject": "магнит",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 43,
+ "N": 827,
+ "colours": 7,
+ "volumes": {
+  "R": {
+   "cells": 275,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 215,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 119,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 112,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "Y": {
+   "cells": 55,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "X": {
+   "cells": 35,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "O": {
+   "cells": 16,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  "....EEEE...............EEEE....",
+  "...EYYYYE.............EYYYYE...",
+  "..EYYYYYYE...........EYYYYYYE..",
+  ".EYYYEEEYYE.........EYYEEEYYYE.",
+  ".EYYEEXEEYE.........EYEEXEEYYE.",
+  ".EYYEXXXEYEE.......EYYEXXXEYYE.",
+  ".EYYEEXEEYE.........EYEEXEEYYE.",
+  ".EOYYEEEYOE.........EOYEEEYYOE.",
+  "..EOOOOOOE...........EOOOOOOE..",
+  "..EEEEEEEEE.........EEEEEEEEE..",
+  ".EWWWWWWWWXE.......EWWWWWWWWWE.",
+  ".EWWWWWWWWXE.......EWWWWWWWWWE.",
+  ".EWWWWWWWWXE.......EWWWWWWWWWE.",
+  ".EWWWWWWWWXE.......EWWWWWWWWWE.",
+  ".EWWWWWWWWXE.......EWWWWWWWWWE.",
+  ".EWWWWWWWWXE.......EWWWWWWWWWE.",
+  ".EWWWWWWWWXE.......EWWWWWWWWWE.",
+  ".EXXXXXXXXXE.......EXXXXXXXXXE.",
+  ".EEEPPRRREEE.......EEEPPRRREEE.",
+  ".EPPPRRRRRRE.......EPPPPRRRRRE.",
+  ".EPPPRRRRRRE.......EPPPPRRRRRE.",
+  ".EPPPRRRRRE.........EPPPRRRRRE.",
+  ".EPPPRRRRRE.........EPPPRRRRRE.",
+  ".EPPPRRRRRE.........EPPPRRRRRE.",
+  ".EPPPRRRRRRE.......EPPPPRRRRRE.",
+  ".ERPPRRRRRRE.......EPPPPRRRRRE.",
+  ".ERRRRRRRRRE.......EPPPPRRRRRE.",
+  ".ERRRRRRRRRE.......EPPPPRRRRRE.",
+  ".ERRRRRRRRRRE.....EPPPPPRRRRRE.",
+  "..ERRRRRRRRRE.....EPPPPRRRRRE..",
+  "..ERRRRRRRRRREEEEEPPPPPRRRRRE..",
+  "..ERRRRRRRRPPPPPPPPPPPRRRRRRE..",
+  "...ERRRRRRRPPPPPPPPPPPRRRRRE...",
+  "...ERRRRRRRPPPPPPPPPPRRRRRRE...",
+  "....ERRRRRRRPPPPPPPRRRRRRRE....",
+  ".....ERRRRRRRRRPPRRRRRRRRE.....",
+  "......ERRRRRRRRRRRRRRRRRE......",
+  ".......ERRRRRRRRRRRRRRRE.......",
+  "........ERRRRRRRRRRRRRE........",
+  ".........EEERRRRRRREEE.........",
+  "............EEEEEEE............",
+  "..............................."
+ ]
+}

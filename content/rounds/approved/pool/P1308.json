@@ -1,0 +1,108 @@
+{
+ "code": "P1308",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Спутник с антеннами",
+ "theme": "Сто картинок на разные темы",
+ "family": "Космос",
+ "subject": "спутник",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 37,
+ "N": 711,
+ "colours": 9,
+ "volumes": {
+  "B": {
+   "cells": 174,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "N": {
+   "cells": 168,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "E": {
+   "cells": 143,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 66,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "W": {
+   "cells": 59,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 47,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 22,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 16,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "S": {
+   "cells": 16,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  ".....................E.....................",
+  "....................ERE....................",
+  "...................ERRRE...................",
+  "...................ERRRE...................",
+  "....................ERE....................",
+  "....................EEE....................",
+  "...............EEEEEEEEEEEEE...............",
+  "..............EWWWWWEEEWWWWWE..............",
+  "..............EWWWWWWWWWWWWWE..............",
+  "..............EWWWWWWWWWWWWWE..............",
+  "...............EWWWWWWWWWWWE...............",
+  "................EEWWWWWWWEE................",
+  "................EEEEEEEEEEE................",
+  "...............EXXXEEEEEXXXE...............",
+  "..NNNNNNNNNNN..EXXXXXXXXXXXE..NNNNNNNNNNN..",
+  ".NBBNBBNBBNBBN.EXXXXXXXXXXXE.NBBNBBNBBNBBN.",
+  ".NBBNBBNBBNBBBNEEOOOOOOOOOEENBBBNBBNBBNBBN.",
+  ".NBBNBBNBBNBBBNEYYYYYYYYYYOENBBBNBBNBBNBBN.",
+  ".NBBNBBNBBNBBBNEYYYYEEEYYYOENBBBNBBNBBNBBN.",
+  ".NBBNBBNBBNBBBEEYYYESSSEYYOEEBBBNBBNBBNBBN.",
+  ".NNNNNNNNNNNNNXEYYESSWSSEYOEXNNNNNNNNNNNNN.",
+  ".NBBNBBNBBNBXXXEYYESWWWSEYOEXXXBNBBNBBNBBN.",
+  ".NBBNBBNBBNBBBNEYYESSWSSEYOENBBBNBBNBBNBBN.",
+  ".NBBNBBNBBNBBBNEYYYESSSEYYOENBBBNBBNBBNBBN.",
+  ".NBBNBBNBBNBBBNEYYYYEEEYYYOENBBBNBBNBBNBBN.",
+  ".NBBNBBNBBNBBBNEEYYYYOOOOOEENBBBNBBNBBNBBN.",
+  "..NNNNNNNNNNNN.EXXXXXXXXXXXE.NNNNNNNNNNNN..",
+  "...............EXXXXXXXXXXXE...............",
+  "................EEEEEEEEEEE................",
+  ".................EXE...EXE.................",
+  "................EXXE...EXXE................",
+  "................EXE.....EXE................",
+  "...............ERRE.....ERRE...............",
+  "...............ERRE.....ERRE...............",
+  "................EE.......EE................",
+  "..........................................."
+ ]
+}

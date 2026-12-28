@@ -1,0 +1,105 @@
+{
+ "code": "P1303",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Красный амбар",
+ "theme": "Сто картинок на разные темы",
+ "family": "Дома и архитектура",
+ "subject": "амбар",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 40,
+ "N": 1064,
+ "colours": 8,
+ "volumes": {
+  "R": {
+   "cells": 322,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 258,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 149,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "D": {
+   "cells": 132,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "A": {
+   "cells": 88,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "G": {
+   "cells": 73,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "M": {
+   "cells": 26,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "Y": {
+   "cells": 16,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  ".....................E.....................",
+  "...................EEEEE...................",
+  ".................EEEDDEEEE.................",
+  "...............EEEDDDDDDDEEE...............",
+  ".............EEEDDDDDDDDDDDEEE.............",
+  "...........EEEDDDDDDDEDDDDDDDEEE...........",
+  "..........EEDDDDDDDEEREEDDDDDDDEE..........",
+  "..........EEDDDDDEERRRRREEDDDDDEE..........",
+  ".........EEDDDDEEEEEEEEEEEEEDDDDEE.........",
+  ".........EDDDEERREWWWWWWWERREEDDDE.........",
+  "........EDDDDERRREWYYWYYWERRRREDDDE........",
+  ".......EEDDDERRRREWYYWYYWERRRREDDDEE.......",
+  ".......EDDDERRRRREWWWWWWWERRRRREDDDE.......",
+  "......EDDDDERRRRREWYYWYYWERRRRREDDDDE......",
+  ".....EEDDDERRRRRREWYYWYYWERRRRRREDDDEE.....",
+  ".....EDDDERRRRRRREWWWWWWWERRRRRRREDDDE.....",
+  "....EDDDDERRRRRRREEEEEEEEERRRRRRREDDDDE....",
+  "....EDDDERRRRRRRRRRRRRRRRRRRRRRRRREDDDE....",
+  "....EDDDERRRRRRRRRRRRRRRRRRRRRRRRRREDDE....",
+  ".....EDERRRRRRRRRRRRRRRRRRRRRRRRRRREDE.....",
+  "......ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRE......",
+  "......ERRRRREEEEEEEEEEEEEEEEEEERRRRRE......",
+  "......ERRRRREWWWWWWWWWWWWWWWWWERRRRRE......",
+  "......ERRRRREWWAAAAAWWWAAAAAWWERRRRRE......",
+  "......ERRRRREWWWAAAWWWWWAAAWWWERRRRRE......",
+  "......ERRRRREWAWAAAWAWAWAAAWAWERRRRRE......",
+  "......ERRRRREWAAWAWAAWAAWAWAAWERRRRRE......",
+  "......ERRRRREWAAWWWAAWAAWWWAAWERRRRRE......",
+  "......ERRRRREWAAWWWAAWAAWWWAAWERRRRRE......",
+  "......ERRRRREWAAWAWAAWAAWAWAAWERRRRRE......",
+  "......ERRRRREWAWAAAWAWAWAAAWAWERRRRRE......",
+  "......ERRRRREWWWAAAWWWWWAAAWWWERRRRRE......",
+  "......ERRRRREWWAAAAAWWWAAAAAWWERRRRRE......",
+  "..EEEEERRRRREWWWWWWWWWWWWWWWWWERRRRREEEEE..",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  "..EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGMMME..",
+  "...EEEEEEEMMMMMMMMMMMMMMMMMMMMMMMEEEEEEE...",
+  "..........EEEEEEEEEEEEEEEEEEEEEEE..........",
+  "..........................................."
+ ]
+}

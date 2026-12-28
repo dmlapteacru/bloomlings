@@ -1,0 +1,100 @@
+{
+ "code": "P1227",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Пожарная машина с лестницей",
+ "theme": "Сто картинок на разные темы",
+ "family": "Наземный транспорт",
+ "subject": "пожарная машина",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 29,
+ "N": 915,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 286,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 143,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "X": {
+   "cells": 129,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Y": {
+   "cells": 102,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 88,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 80,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 43,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "S": {
+   "cells": 36,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "B": {
+   "cells": 8,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "......EEEE.................................",
+  ".....EBBBBEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  ".....EBBYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY..",
+  "...EEEBBYEEYEEYEEYEEYEEYEEYEEYEEYEEYEEYEE..",
+  "..EPPEEEYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY..",
+  "..EPPPPPPPPPPPPREYYYYYYYYYYYYYYYYYYYYYYE...",
+  "..EEEEEEEEEEEPPREEEEEEEEEEEEEEEEEEEEEEEPE..",
+  "..EESWWSSSSSERRREPPPPPPPPPPPPPPPPPPPPPPPE..",
+  "..EESWWSSSSSERRRRPEEEEEEEEEEEEEEEEEEEEEPE..",
+  "..EESSSSSSSSERRRRREXXXXXEEXXXXXEEXXXXXERE..",
+  "..EESSSSSSSSERRRRREXXXXXEEXXXXXEEXXXXXERE..",
+  "..EESSSSSSSSERRRRREXXXXXEEXXXXXEEXXXXXERE..",
+  "..YEEEEEEEEEERRRRREEEEEEEEEEEEEEEEEEEEERE..",
+  "..YPRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE..",
+  "..YWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWE..",
+  "..EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWE..",
+  "..ERRRRRREEERRRRRRRRRRRRRRRRRREEERRRRRRRE..",
+  ".EERRRREEJJJEERRRRRRRRRRRRRREEJJJEERRRRRRE.",
+  ".EERRREJJJJJJJERRRRRRRRRRRREJJJJJJJERRRREE.",
+  ".EXXXEEJJXXXJJEXXXXXXXXXXXXEJJXXXJJEXXXXXE.",
+  ".EXXXEJJXXWXXJJEXXXXXXXXXXEJJXXWXXJJEXXXXE.",
+  "..EXXEJJXWWWXJJEXXXXXXXXXXEJJXWWWXJJEXXXE..",
+  "...EEEJJXXWXXJJEEEEEEEEEEEEJJXXWXXJJEEEE...",
+  "......EJJXXXJJE............EJJXXXJJE.......",
+  "......EJJJJJJJE............EJJJJJJJE.......",
+  ".......EEJJJEE..............EEJJJEE........",
+  ".........EEE..................EEE..........",
+  "..........................................."
+ ]
+}

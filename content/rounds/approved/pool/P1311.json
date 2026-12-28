@@ -1,0 +1,111 @@
+{
+ "code": "P1311",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Слайм в короне",
+ "theme": "Сто картинок на разные темы",
+ "family": "Волшебные существа",
+ "subject": "слайм",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 40,
+ "N": 830,
+ "colours": 9,
+ "volumes": {
+  "L": {
+   "cells": 326,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "G": {
+   "cells": 158,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "E": {
+   "cells": 153,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 108,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 44,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 13,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 12,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "B": {
+   "cells": 8,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "R": {
+   "cells": 8,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".....................................",
+  "..................E..................",
+  ".................EYE.................",
+  "..........E.....EYYYE.....E..........",
+  ".........EYE....EYYYE....EYE.........",
+  ".........EYYEE.EYYYYYE.EEYYE.........",
+  "..........EYYYEYYYYYYYEYYYE..........",
+  "..........EYYYYYYYYYYYYYYYE..........",
+  "..........EYYYYYYYYYYYYYYYE..........",
+  "..........EYYYYYYYYYYYYYYYE..........",
+  "..........EYEEEEEEEEEEEEEYE..........",
+  "..........EYYBBYYYRYYYBBYYE..........",
+  "..........EYYBBYYRRRYYBBYYE..........",
+  "...........EYYYYYYRYYYYYYE...........",
+  "..........EEEEEELLLLLEEEEEE..........",
+  ".........ELLLLLLLLLLLLLLGGGE.........",
+  "........EWWLLLLLLLLLLLLLLLGGE........",
+  ".......ELWWLLLLLLLLLLLLLLLLLGE.......",
+  ".......ELWLLLLLLLLLLLLLLLLLLGE.......",
+  "......ELLLLLLLLLLLLLLLLLLLLLGGE......",
+  "......ELLLLJJJLLLLLLLLLJJJLLGGE......",
+  ".....ELLLLJWWJJLLLLLLLJWWJJLGGGE.....",
+  ".....ELLLLJWWJJLLLLLLLJWWJJGGGGE.....",
+  ".....ELLLLJJJJJLLLLLLLJJJJJGGGGE.....",
+  ".....ELLLLJJJJJLLLLLLLJJJJJGGGGE.....",
+  ".....ELLPPPJJJLELLLLLELJJJPPPGGE.....",
+  ".....ELLPPPLLLLEEEEEEEGGGGPPPGGE.....",
+  ".....ELLLLLLLLLLERRREGGGGGGGGGGE.....",
+  "......ELLLLLLLLLLEEEGGGGGGGGGGE......",
+  "......ELLLLLLLLLLLLGGGGGGGGGGGE......",
+  ".....ELLLLLLLLLLLLLLLLGGGGGGGGGE.....",
+  "...EELLLLLLLLLLLLLLLLLLLLLLLLGGGEE...",
+  "..ELLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLE..",
+  ".ELLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLE.",
+  ".ELLLLGGGLLLLLLLLLLLLLLLLLLLGGGGGGGE.",
+  "..EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE..",
+  "...EEEGGGGGGGGGGGGGGGGGGGGGGGGGEEE...",
+  "......EEEEEGGGGGGGGGGGGGGGEEEEE......",
+  "...........EEEEEEEEEEEEEEE...........",
+  "....................................."
+ ]
+}
