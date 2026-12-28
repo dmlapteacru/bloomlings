@@ -151,7 +151,7 @@ export function slotProblems(e,level,cls,slot,pic,planRecipe=null){const k=e.che
 // pic, cls, recipe, slot (regular | after-hard | breather | intro | Hard | Super Hard), want (levels in the zone that pass
 // the slot's filters), wantLoss (a regular Normal keeps going until one that "most work now" loses, 17 §5), attempts and
 // minutes (the budget; 17 §13.5: at most 64 candidates), maxColours (accents never take the level beyond), memory (the picture's bank.tune, read and written), seed,
-// accentMode (levels.mjs build --accents), face (picture cells [x,y], y from the top, no well, shutter or bud covers: the
+// accentMode (levels.mjs build --accents), face (picture cells [x,y], y from the top, no well, shutter, bud or key covers: the
 // hero's face, levels.mjs build --face), save() after each attempt, log. Returns {banked, accepted, stats, memory}:
 // banked = every candidate that passed evaluate (any measured class, for the bank), accepted = those in the zone that
 // pass the slot's filters.
@@ -177,7 +177,7 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   for(const k of n>1?[n,1]:[1]){wellAt=LV.placeWells(pic,overlay,{n:k,cls,role,intro,half,pos,r:wr,avoid:[...LV.channelSpots(channelAt),...face]});if(wellAt)break;}
   if(!wellAt)return fail('колодец: на картинке нет места под него среди одного цвета (17 §8)');overlay=wellAt.overlay;}
  if(types.includes('latch')){const tries=intro||cls==='Normal'||types.length>=4?[1]:cls==='Hard'?[3,2]:[3];
-  for(const n of tries){const ov=LV.carveKeySpots(pic,overlay,n,rnd(seed*7+n),{avoid:[...LV.channelSpots(channelAt),...(wellAt?LV.wellSpots(wellAt.at):[])]});if(ov!==false){overlay=ov;latchWant=n;break;}}
+  for(const n of tries){const ov=LV.carveKeySpots(pic,overlay,n,rnd(seed*7+n),{avoid:[...LV.channelSpots(channelAt),...(wellAt?LV.wellSpots(wellAt.at):[]),...face]});if(ov!==false){overlay=ov;latchWant=n;break;}}
   if(latchWant==null)return fail(`засов: нет места для ${tries[tries.length-1]} ключей и не вырезать (17 §8)`);}
  let board=boardOf(pic,overlay);if(wellAt)board=LV.withObjects(board,{wells:LV.wellsOf(board,wellAt.at)});
  const m=LV.withWork(measure(overlaid(pic,overlay)),board.wells),f=pictureFeatures(pic),base=LV.splitPods(m.volumes,m.W??m.N,null);

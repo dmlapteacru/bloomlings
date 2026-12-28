@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The boards of placed round levels as a sheet, with their wells, buds and shutters outlined: the look after a wave is
+"""The boards of placed round levels as a sheet, with their wells, buds, shutters and keys outlined: the look after a wave is
 built that the builder cannot take itself (it does not know where a hero's face is; owner-notes.md, 2026-12-27).
 
-    python3 tools/rounds/boards.py <out.png> 351-400 [--all]      the levels with a well, a bud or shutters (--all: every level)
+    python3 tools/rounds/boards.py <out.png> 351-400 [--all]      the levels with a well, a bud, shutters or a key (--all: every level)
     python3 tools/rounds/boards.py <out.png> 358 380              these levels
     python3 tools/rounds/boards.py <out.png> P0937                the banked candidates of a picture with such an object
 
@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 KINDS = (('wells', 'колодец', '#2050c0'), ('buds', 'бутон', '#c000ff'), ('shutters', 'створки', '#603000'))
+MARKED = [k for k, _, _ in KINDS] + ['latches']
 
 
 def palette():
@@ -35,7 +36,7 @@ def boards(args, everything):
     for a in args:
         if a.startswith('P'):
             for c in load(f'bank/{a}.json')['candidates']:
-                if any(c['level'].get(k) for k, _, _ in KINDS):
+                if any(c['level'].get(k) for k in MARKED):
                     yield c['id'], c['level'], c
             continue
         lo, _, hi = a.lstrip('L').partition('-')
@@ -44,7 +45,7 @@ def boards(args, everything):
                 d = load(f'levels/L{n:04d}.json')
             except FileNotFoundError:
                 continue
-            if everything or hi == '' or any(d['definition'].get(k) for k, _, _ in KINDS):
+            if everything or hi == '' or any(d['definition'].get(k) for k in MARKED):
                 yield f'L{n}', d['definition'], d
 
 
@@ -63,6 +64,10 @@ def tile(name, level, card, colours, font):
             xs, ys = [c % w for c in o['cells']], [h - 1 - c // w for c in o['cells']]
             dr.rectangle([min(xs) * s, min(ys) * s, (max(xs) + 1) * s - 1, (max(ys) + 1) * s - 1], outline=colour, width=3)
             notes.append(f"{word} {o['count']}: {min(xs) - 2},{min(ys) - 2},{max(xs) - 2},{max(ys) - 2}")
+    for o in level.get('latches') or []:
+        x, y = o['key'] % w, h - 1 - o['key'] // w
+        dr.ellipse([x * s - s, y * s - s, x * s + 2 * s, y * s + 2 * s], outline='#ff00ff', width=3)
+        notes.append(f'ключ {x - 2},{y - 2}')
     im.thumbnail((450, 450))
     t = Image.new('RGB', (460, 500), 'white')
     t.paste(im, (5, 22))

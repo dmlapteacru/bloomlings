@@ -11,7 +11,7 @@
 //      [--slot regular|after-hard|breather] [--want n] [--want-loss] [--minutes m] [--intro] [--max-colours n] [--legacy]: every non-bridge level of a
 //      free picture is built by the generator's tuning (tune.mjs, README «The generator (2026-11-02)»): the model's blend, ≤ 5
 //      quick tests, links under the forced limit, hidden pods / cells after the class; --legacy the old random blend
-//      [--face x0,y0,x1,y1[;…]]: the picture's cells (y from the top) no well, shutter or bud may cover: the hero's face, after
+//      [--face x0,y0,x1,y1[;…]]: the picture's cells (y from the top) no well, shutter, bud or key may cover: the hero's face, after
 //      a look at the built level (the builder cannot see a face)
 //      [--channel-kind single]: a Super Hard with a water channel must decide (exactly one exit wins) and its class is
 //      measured with that exit only (17 §5, the owner, 2026-11-05; evaluate's channelKind)

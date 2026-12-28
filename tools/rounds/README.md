@@ -37,7 +37,7 @@ node tools/rounds/levels.mjs build P0012 --overlay up,left --recipes bridge,brid
 node tools/rounds/levels.mjs build P0042 --classes Hard --recipes links --accents on   # accents (17 §6): auto (default) | on | off
 node tools/rounds/levels.mjs build P0165 --classes Hard --recipes links+hidden --pairs Hard:links+hidden --want 1 --minutes 15   # the generator (tune.mjs)
 node tools/rounds/levels.mjs build P0341 --classes Normal --recipes none --slot breather --want 1   # a breather (17 §5)
-python3 tools/rounds/boards.py out.png 351-400            # after a wave: the levels with a well, a bud or shutters, to see that none covers a face
+python3 tools/rounds/boards.py out.png 351-400            # after a wave: the levels with a well, a bud, shutters or a key, to see that none covers a face
 node tools/rounds/levels.mjs build P0937 --classes Normal --recipes bud+shutters --want 1 --fresh --seed 2 --face 11,13,24,22   # … and one built again off the face
 node tools/rounds/levels.mjs bank
 node tools/rounds/levels.mjs place 1 30
@@ -122,7 +122,8 @@ breathers and a picture-first wave. `levels.mjs build` runs it for every non-bri
   link (`breather: true` on the level). A small picture never takes a Normal position whose recipe is not light.
 - **Picture-first wave** (the owner's principle 17): `rounds.mjs plan` gives each open non-bridge, non-hand position of a
   planned wave one free picture (`plan.json` `assign`, the table «Картинки волны»; `wave.mjs assignPictures`): the size
-  mix per 50 (30 × 800–1200, 10 × 700–900, 5 × 400–700, 5 × 1200–1500, scaled), each free position the band furthest
+  mix per 50 (30 × 800–1200, 10 × 700–900, 5 × 400–700, 5 × 1200–1500, scaled; a wave whose plan the owner
+  approved with other sizes carries them as `sizeMix` in its `mechanics.json`, as 451–500: 8 / 15 / 25 / 2), each free position the band furthest
   behind its even share and never three of one band in a row, pins on their reserved positions, breathers the small
   band (pictures up to ~550 cells, 3–4 colours hidden at the start and the larger first), Hard and Super Hard pictures with 3+ colours hidden at the start
   (more first), a regular Normal 2–4 colours hidden at the start (a weaker picture stays near 100 % with any queue), a
