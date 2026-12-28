@@ -48,41 +48,38 @@ def _():
     s.add(at(ball(.85),.3,.3,0),Mat('Y'))
     for x,z in((-2.6,1.4),(3.2,1.2),(.6,-2.4)): s.add(cap((.3,.1,0),(x,-5.4,z),.42,.36),Mat('A'));s.add(at(ball(.5),x,-5.4,z),Mat('D'))
     s.add(at(cyl(1.25,.22,.1),.35,-2.5,0),Mat('Y'))
-    s.add(at(STAR(1.0),3.6,4.2,0),Mat('W'))
+    s.add(at(STAR(1.15),3.9,4.2,0),Mat('Y'))
     return s
 @hand('P1267')
 def _(c): c.st(-2.6,3.6,1.6,'SSS|SS.').cut()
 
 @pic('P1268',40,39)
 def _():
-    s=Scene(yaw=-26,pitch=10);b=lambda sh=(.3,.7):Mat('AO',share=sh)
-    s.add(melt(1.0,at(ell(2.4,2.8,2.1),0,-1.9,0),at(ell(1.5,2.0,1.3),0,.9,.4)),b());s.add(at(ell(1.75,1.45,1.5),0,3.3,.9),b((.2,.8)));s.add(at(ell(1.1,.8,1.1),0,2.8,2.1),Mat('ZC',share=(.3,.7)))
+    s=Scene(yaw=-24,pitch=10);b=lambda sh=(.3,.7):Mat('AO',share=sh)
+    s.add(melt(1.0,at(ell(2.7,2.9,2.2),0,-2.0,0),at(ell(1.6,2.0,1.3),0,.9,.2)),b());s.add(at(ell(1.8,1.5,1.5),0,3.5,.6),b((.2,.8)));s.add(at(ell(1.15,.85,1.1),0,2.95,1.8),Mat('C'))
     for x in(-1,1):
-        s.add(at(ell(.75,1.45,.4),x*1.15,5.0,.3,rz=-x*20),b());s.add(at(ell(.4,.95,.2),x*1.15,5.0,.7,rz=-x*20),Mat('P'))
-        s.add(at(ell(1.0,1.8,1.7),x*1.95,-3.2,.2),b());s.add(at(ell(.85,.55,2.0),x*1.75,-4.9,1.5),b());s.add(tube([(x*1.4,1.0,.8),(x*2.3,.2,1.5),(x*2.0,-.6,2.3)],.45),b())
-    s.add(tube([(1.0,-3.6,-1.6),(3.2,-4.6,-2.4),(5.2,-3.6,-3),(6.0,-2.0,-3)],1.1,.5),b())
-    s.add(at(ell(1.7,1.6,1.0),0,-3.0,1.75),Mat('ZC',share=(.35,.65)));s.add(at(ell(1.2,1.0,.9),0,-1.1,2.2),b((.1,.9)))
-    for x in(-1,1): s.add(at(ell(.42,.85,.25),x*.75,.1,2.1,rz=-x*18),b())
-    s.add(at(ell(1.6,.42,.5),0,-2.1,2.6),Mat('ZC',share=(.5,.5)))
+        s.add(at(ell(.8,1.5,.4),x*1.2,5.3,.1,rz=-x*22),b());s.add(at(ell(.42,1.0,.2),x*1.2,5.3,.5,rz=-x*22),Mat('P'))
+        s.add(at(ell(.95,.6,2.0),x*1.95,-4.9,1.4),b());s.add(tube([(x*1.4,1.2,.5),(x*2.7,.6,.9),(x*3.0,-.4,1.5)],.5),b())
+    s.add(tube([(1.4,-3.6,-1.6),(3.4,-4.6,-2.4),(5.2,-3.6,-3),(6.0,-2.0,-3)],1.1,.5),b())
+    s.add(at(ell(1.45,1.2,.9),0,-.9,2.3),Mat('Z'));s.add(at(ell(2.0,1.55,1.1),0,-3.2,2.0),Mat('C'))
+    for x in(-1,1): s.add(at(ell(.45,.8,.25),x*.95,.45,2.2,rz=-x*24),Mat('Z'))
     return s
 @hand('P1268')
-def _(c): c.eyes(1.0,3.65,2.1,EYE3).st(0,3.05,3.2,'JJ').st(0,2.4,3.0,'E..E|.EE.').st(0,-1.0,3.2,'JJ..JJ|JJ..JJ|..EE..').cut()
+def _(c): c.st(-.75,-.75,3.3,'JJ|JJ').st(.75,-.75,3.3,'JJ|JJ').cut().put(8,7,'CJ|JJ|JJ').put(8,12,'CJ|JJ|JJ').put(12,8,'EEE|.E.').put(27,8,'EE')
 
 @pic('P1269',40,34)
 def _():
-    s=Scene(yaw=-22,pitch=18)
-    s.add(melt(.5,at(ell(4.3,2.3,2.4),0,.6,0),at(box(3.9,1.3,2.1,.7),0,-.7,0)),Mat('AOY',share=(.33,.45,.22)))
-    for x in(-2.4,-.8,.8,2.4): s.add(at(ell(.5,.45,1.5),x,2.75-.13*x*x,.5,ry=-24,rz=-9*x),Mat('C'))
-    s.add(at(box(5.0,.4,3.0,.3),0,-2.4,0),Mat('AZ',share=(.4,.6)))
-    for k,(x0,y,z,a) in enumerate(((-4.2,-1.2,3.2,-14),(-3.4,-2.6,4.0,6))):
-        r=math.radians(a);q=lambda t,u:(x0+t*math.cos(r)-u*math.sin(r),y+t*math.sin(r)+u*math.cos(r),z)
-        s.add(cap(q(1.0,0),q(7.4,0),.2),Mat('G',small=True))
-        for i in range(4):
-            for sg in(-1,1): s.add(at(ell(.66,.42,.45),*q(i*.95,sg*.42),rz=sg*28+a),Mat('Y'))
-        s.add(at(ell(.6,.4,.4),*q(-.8,0),rz=a),Mat('Y'))
+    s=Scene(yaw=-16,pitch=18)
+    s.add(at(box(5.0,.45,3.0,.3),0,-3.1,0),Mat('R'))
+    s.add(melt(.6,at(ell(4.4,2.5,2.4),0,.6,0),at(box(3.9,1.3,2.0,.7),0,-1.0,0)),Mat('AOY',share=(.3,.45,.25)))
+    for x in(-2.5,0,2.5): s.add(at(ell(.62,.45,1.7),x,2.75-.13*x*x,.7,ry=-24,rz=-9*x),Mat('C'))
+    for x0,sg in((-3.9,1),(3.9,-1)):
+        s.add(cap((x0,-4.2,3.4),(x0+sg*3.4,-2.2,3.4),.22),Mat('G',small=True))
     return s
 @hand('P1269')
-def _(c): c.cut()
+def _(c):
+    W='..EE..|.EYYE.|EEYYEE|YEYYEY|YYEEYY|EYYYYE|EEYYEE|YEYYEY|YYEEYY|EYYYYE|.EYYE.|..GG..|..GG..'
+    c.st(-4.1,-1.3,3.4,W).st(4.4,-1.5,3.4,W).cut()
 
 @pic('P1270',40,40)
 def _():
@@ -138,6 +135,6 @@ def _():
     for x in(-1.2,1.2): s.add(cap((x*.7,2.2,.6),(x*1.15,3.6,1.6),.3),Mat('Y'))
     return s
 @hand('P1273')
-def _(c): c.st(-.9,4.6,1.6,'.WW|WWW|WW.').st(3.6,5.0,0,'..W..|..W..|WWWWW|..W..|..W..').st(-3.7,3.2,0,'.W.|WWW|.W.').cut()
+def _(c): c.st(-.9,4.6,1.6,'.WWW|WWWW|WWW.').st(3.6,5.0,0,'..Y..|..Y..|YYYYY|..Y..|..Y..').st(-3.7,3.2,0,'.Y.|YYY|.Y.').cut()
 
 if __name__=='__main__': main()
