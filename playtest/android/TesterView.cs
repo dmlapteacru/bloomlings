@@ -438,6 +438,7 @@ namespace Bloomlings.Playtest
             RoundRefusal.PairNeedsTwoSlots => PlaytestText.T("refusal.group"),
             RoundRefusal.BridgeNotReady => PlaytestText.T("round.bridge_not_ready"),
             RoundRefusal.ChannelNotReady => PlaytestText.T("round.channel_not_ready"),
+            RoundRefusal.PlantFirst => PlaytestText.T("round.plant_first"),
             _ => PlaytestText.T("refusal.no_free_slot"),
         };
 
@@ -1118,7 +1119,7 @@ namespace Bloomlings.Playtest
             DrawRoundBoosters(canvas, new RectF(pad, top + (usable * 0.685f), width - pad, top + (usable * 0.735f)));
             DrawRoundTray(canvas, new RectF(pad, top + (usable * 0.75f), width - pad, bottom));
             DrawToast(canvas, boardArea);
-            if (_play.Timeline.Pending || _play.Animator.Busy)
+            if (_play.Timeline.Pending || _play.Timeline.Choosing || _play.Animator.Busy)
             {
                 PostInvalidateOnAnimation();
             }
@@ -1504,6 +1505,26 @@ namespace Bloomlings.Playtest
             float gap = 0.12f;
             float size = Math.Min(columnWidth * 0.86f, area.Height() / (visible + ((visible - 1) * gap)));
             var items = new List<Bloomlings.Client.UI.Design.RoundQueueItem>();
+
+            // Bloom's seeds (17 §8, FR-074): a green bed under both columns of every seed not planted yet, bright while it waits to be.
+            int choosing = a.ChoosingSeed;
+            RectF Bed(int column)
+            {
+                float middle = area.Left + (columnWidth * (column + 0.5f));
+                return new RectF(middle - (size * 0.58f), area.Top - (size * 0.08f), middle + (size * 0.58f), area.Top + (((visible - 1) * (1f + gap)) + 1.08f) * size);
+            }
+
+            for (int i = 0; i < level.Seeds.Count; i++)
+            {
+                foreach (int column in level.Seeds[i].Columns)
+                {
+                    if (a.SeedWaits(i))
+                    {
+                        Fill(canvas, Bed(column), Color.ParseColor(i == choosing ? "#5FA83A" : "#35502A"), size * 0.24f);
+                    }
+                }
+            }
+
             for (int s = 0; s < stacks; s++)
             {
                 float cx = area.Left + (columnWidth * (s + 0.5f));
@@ -1555,11 +1576,31 @@ namespace Bloomlings.Playtest
                         PadlockGlyph(canvas, rect, size, a.LatchPips(items[n - 1].Id), KeyColor(a.KeyMaterial(items[n - 1].Id)));
                     }
 
+                    for (int seed = 0; seed < level.Seeds.Count; seed++)
+                    {
+                        if (a.SeedPod(seed) == index)
+                        {
+                            SeedChip(canvas, new RectF(rect.Right - (size * 0.36f), rect.Top - (size * 0.12f), rect.Right + (size * 0.1f), rect.Top + (size * 0.34f)), level.Pods[level.Seeds[seed].Child]);
+                        }
+                    }
+
                     if (item.Depth == 0 && !held)
                     {
                         int tapped = index;
                         Hit(rect, () => CommitRound(RoundAction.Tap(tapped)));
                     }
+                }
+            }
+
+            // A seed's planting: the new pod at the head of both its columns, each whole bed taking the tap over the pods.
+            if (choosing >= 0)
+            {
+                foreach (int column in level.Seeds[choosing].Columns)
+                {
+                    int seed = choosing, at = column;
+                    float middle = area.Left + (columnWidth * (column + 0.5f));
+                    SeedChip(canvas, new RectF(middle - (size * 0.4f), area.Top + (size * 0.1f), middle + (size * 0.4f), area.Top + (size * 0.9f)), level.Pods[level.Seeds[choosing].Child]);
+                    Hit(Bed(column), () => CommitRound(RoundAction.Plant(seed, at)));
                 }
             }
 
@@ -1580,6 +1621,15 @@ namespace Bloomlings.Playtest
                 _paint.SetStyle(Paint.Style.Fill);
                 Text(canvas, "∞" + level.Pods[mark.Partner].Group, toX, toY + (size * 0.14f), size * 0.22f, EntryColor);
             }
+        }
+
+        // A seed's new pod while it is no column's (17 §8, FR-074): its colour in a white rim with its letter and number.
+        private void SeedChip(Canvas canvas, RectF box, RoundPod pod)
+        {
+            float side = box.Width();
+            Fill(canvas, box, Color.White, side * 0.24f);
+            Fill(canvas, Inset(box, side * 0.07f), MaterialColor(pod.Code), side * 0.2f);
+            Text(canvas, pod.Code + " " + pod.Count.ToString(CultureInfo.InvariantCulture), box.CenterX(), box.CenterY(), side * 0.34f, Ink(MaterialColor(pod.Code)));
         }
 
         // The colour of a latch's key and padlock body: the held pod's material, brass for a hidden pod (RoundLook.KeyMetal, which

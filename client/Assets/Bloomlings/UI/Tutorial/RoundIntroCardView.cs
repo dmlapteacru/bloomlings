@@ -166,6 +166,12 @@ namespace Bloomlings.Client.UI.Tutorial
                     break;
                 }
 
+                case RoundIntroPicture.Seed:
+                    // Bloom's seed (17 §8, FR-074; the owner's look A of 2026-12-28; the playtest's IntroPicture): the pod with the sprout
+                    // does its work, the sprout hops into Bloom's hands and is planted on one of the two beds, in a loop.
+                    holder.gameObject.AddComponent<SeedIntroLoop>().Build(holder, area);
+                    break;
+
                 case RoundIntroPicture.LinkedPair:
                 {
                     Image tube = RoundTubes.Create("LinkTube", holder);
@@ -315,6 +321,88 @@ namespace Bloomlings.Client.UI.Tutorial
                 BoxLayout.Place(_ring.rectTransform, Box.FromCenter(kx, ky, 2f * r, 2f * r));
                 _ring.color = UiTheme.Of(C.GardenGlow.WithAlpha(ringAlpha));
             }
+        }
+    }
+
+    /// <summary>
+    /// The seed card's loop (<see cref="RoundIntroSeed"/>; the playtest's <c>IntroPicture</c>): a waiting place between two columns of the
+    /// level's own pods with the level's own <c>SeedView</c> behind, under and over them, played in the card's own unscaled time.
+    /// </summary>
+    public sealed class SeedIntroLoop : MonoBehaviour
+    {
+        private readonly List<RoundIntroPod> _now = new List<RoundIntroPod>();
+        private readonly List<(GridPodView View, CanvasGroup Fade)> _pods = new List<(GridPodView, CanvasGroup)>();
+        private readonly SeedMoment[] _moment = new SeedMoment[1];
+        private RoundIntroSeed _look = null!;
+        private global::Bloomlings.Client.Gameplay.Tray.SeedView _seeds = null!;
+        private SlotPlateView _plate = null!;
+        private RectTransform _columns = null!;
+        private Func<SeedLook, Box?> _grows = null!;
+        private Box _area;
+        private int _left = -1;
+        private float _start;
+
+        /// <summary>Builds the loop in <paramref name="holder"/>, whose screen box is <paramref name="area"/>.</summary>
+        public void Build(RectTransform holder, Box area)
+        {
+            _start = Time.unscaledTime;
+            _area = area;
+            _look = RoundIntroSeed.In(area);
+            RectTransform behind = UiFactory.Stretch(UiFactory.CreateRect("Behind", holder));
+            _plate = UiKit.SlotPlate("Place", holder);
+            UiKit.PlaceBox((RectTransform)_plate.transform, _look.Plate, area);
+            RectTransform under = UiFactory.Stretch(UiFactory.CreateRect("Beds", holder));
+            _columns = UiFactory.Stretch(UiFactory.CreateRect("Columns", holder));
+            RectTransform over = UiFactory.Stretch(UiFactory.CreateRect("Over", holder));
+            _seeds = global::Bloomlings.Client.Gameplay.Tray.SeedView.Create(behind, under, over);
+            _seeds.Lay(new[] { _look.Look }, area);
+            _grows = _ => _left > 0 ? ReferenceGameplayRegions.SlotTile(_look.Plate) : (Box?)null;
+            Tick();
+        }
+
+        private void Update() => Tick();
+
+        private void OnDestroy() => _seeds?.Dispose();
+
+        private void Tick()
+        {
+            float seconds = Time.unscaledTime - _start;
+            int left = RoundIntroSeed.Left(seconds);
+            if (left != _left)
+            {
+                _left = left;
+                if (left > 0)
+                {
+                    _plate.ShowMaterial(SlotPlateState.Working, RoundIntroSeed.Material, left, false);
+                }
+                else
+                {
+                    _plate.Show(SlotPlateState.Empty);
+                }
+            }
+
+            _look.Pods(seconds, _now);
+            for (int i = 0; i < Math.Max(_now.Count, _pods.Count); i++)
+            {
+                if (i == _pods.Count)
+                {
+                    GridPodView made = UiKit.GridPod("Pod", _columns);
+                    _pods.Add((made, made.gameObject.AddComponent<CanvasGroup>()));
+                }
+
+                (GridPodView view, CanvasGroup fade) = _pods[i];
+                view.gameObject.SetActive(i < _now.Count);
+                if (i < _now.Count)
+                {
+                    RoundIntroPod pod = _now[i];
+                    UiKit.PlaceBox((RectTransform)view.transform, pod.Place, _area);
+                    view.ShowRound(pod.Material, pod.Count, PodLook.Exposed, pod.Waiting);
+                    fade.alpha = pod.Alpha;
+                }
+            }
+
+            _moment[0] = _look.Moment(seconds);
+            _seeds.Show(_moment, _grows);
         }
     }
 

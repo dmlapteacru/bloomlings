@@ -12,7 +12,8 @@ namespace Bloomlings.Client.UI.Design
     /// ×2), accumulated as whole µs with the fraction carried, so no frame rate or speed changes an outcome.</description></item>
     /// <item><description>While work is pending that time moves the model clock (<see cref="RoundTimeline.Advance"/>);
     /// while nothing is pending the model clock stands still, as in the reference, and the time is kept apart
-    /// (<see cref="IdleUs"/>), so the walkers' and the cubes' effects still play out on the display clock.</description></item>
+    /// (<see cref="IdleUs"/>), so the walkers' and the cubes' effects still play out on the display clock; while a seed's
+    /// planting is open it stands still with walkers on their way (<see cref="RoundAnimator.Hold"/>).</description></item>
     /// <item><description>Taps, bridge choices and boosters are committed at the current model time and recorded with it
     /// (<see cref="Inputs"/>); a <see cref="RoundReplay"/> of them gives the same outcome.</description></item>
     /// <item><description>Every event goes to the <see cref="Animator"/>, at its model time plus the idle offset.</description></item>
@@ -75,8 +76,8 @@ namespace Bloomlings.Client.UI.Design
 
         public RoundStatus Status => Timeline.Status;
 
-        /// <summary>Whether the board has settled: nothing pending and the last effects shown (the end cards may show).</summary>
-        public bool Settled => !Timeline.Pending && !Animator.Busy;
+        /// <summary>Whether the board has settled: nothing pending, no planting open and the last effects shown (the end cards may show).</summary>
+        public bool Settled => !Timeline.Pending && !Timeline.Choosing && !Animator.Busy;
 
         /// <summary>The display speed now: ×2 under Auto, else ×2 with the speed-up on, else ×1. Presentation only.</summary>
         public int Speed(bool speedUp) => Auto ? RoundProfile.TailDisplaySpeed : speedUp ? SpeedUp : 1;
@@ -112,7 +113,14 @@ namespace Bloomlings.Client.UI.Design
                 Animator.Sync(Timeline);
             }
 
-            IdleUs += deltaUs - (Timeline.Now - before);
+            long idle = deltaUs - (Timeline.Now - before);
+            if (Timeline.Choosing)
+            {
+                // The planting stops the model time with walkers on their way: they stand still with it (17 §8 «Bloom Семечко»).
+                Animator.Hold(idle, ClockUs);
+            }
+
+            IdleUs += idle;
             Animator.SetTime(ClockUs);
             return _fresh;
         }
@@ -120,7 +128,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Why <paramref name="action"/> would be refused now, or <see cref="RoundRefusal.None"/>.</summary>
         public RoundRefusal Check(RoundAction action) => Timeline.Check(action);
 
-        /// <summary>Commits a tap, a bridge or a channel exit at the current model time; an accepted one is recorded and animated.</summary>
+        /// <summary>Commits a tap, a bridge, a channel exit or a planting at the current model time; an accepted one is recorded and animated.</summary>
         public RoundCommitResult Commit(RoundAction action) => Apply(RoundInput.Of(action, 0));
 
         /// <summary>Applies a recorded kind of command (a player action or a booster) at the current model time.</summary>
@@ -132,7 +140,7 @@ namespace Bloomlings.Client.UI.Design
             if (result.Accepted)
             {
                 _inputs.Add(at);
-                if (at.Type != RoundInputType.Tap && at.Type != RoundInputType.Bridge && at.Type != RoundInputType.Channel)
+                if (at.Action == null)
                 {
                     BoostersUsed++;
                 }

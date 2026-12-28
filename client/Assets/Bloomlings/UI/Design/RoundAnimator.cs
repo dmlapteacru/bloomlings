@@ -61,6 +61,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The well it jumps into (its index in <see cref="RoundLevel.Wells"/>), or -1.</summary>
         public int Well { get; }
+
+        /// <summary>The same walk <paramref name="us"/> later: the time stood still while it was on its way (<see cref="RoundAnimator.Hold"/>).</summary>
+        public RoundWalk Later(long us) => new RoundWalk(Id, Pod, Material, Cell, Start + us, Arrive + us, Clear + us, Done + us, Route, RideUs, Well);
     }
 
     /// <summary>
@@ -278,6 +281,16 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How long a well's water takes to rise by a delivery (display µs; <see cref="WellLook.RiseSeconds"/>).</summary>
         public const long WellRiseUs = 300_000;
 
+        /// <summary>
+        /// Bloom's seed (17 §8 «Bloom Семечко», FR-074; the owner's look A «Росток и грядки» of 2026-12-28): the sprout's hop from
+        /// its pod's place into Bloom's hands, the capsule's flight to its column and its settling there.
+        /// </summary>
+        public const long SeedHopUs = 500_000;
+
+        public const long SeedFlyUs = 500_000;
+
+        public const long SeedSettleUs = 450_000;
+
         private readonly RoundPrepared _prepared;
         private readonly sbyte[] _shown;
         private readonly long[] _clearedAt;
@@ -354,6 +367,15 @@ namespace Bloomlings.Client.UI.Design
         private int[][] _columns = Array.Empty<int[]>();
         private int[] _heads = Array.Empty<int>();
 
+        // Bloom's seed (17 §8 «Bloom Семечко», FR-074): how many planted capsules stand before each column's own head; they lie
+        // in _columns right after the taken pods, so a latch's depth moves on by as many.
+        private int[] _fronts = Array.Empty<int>();
+        private readonly long[] _seedFreedAt;
+        private readonly long[] _seedRipeAt;
+        private readonly long[] _seedPlantedAt;
+        private readonly int[] _seedColumn;
+        private readonly int[] _seedPlace;
+
         public RoundAnimator(RoundLevel level)
         {
             Level = level ?? throw new ArgumentNullException(nameof(level));
@@ -416,6 +438,11 @@ namespace Bloomlings.Client.UI.Design
 
             _wellOpenedAt = new long[level.Wells.Count];
             _wellBefore = new int[level.Wells.Count];
+            _seedFreedAt = new long[level.Seeds.Count];
+            _seedRipeAt = new long[level.Seeds.Count];
+            _seedPlantedAt = new long[level.Seeds.Count];
+            _seedColumn = new int[level.Seeds.Count];
+            _seedPlace = new int[level.Seeds.Count];
             _revealedAt = new long[pods];
             _committedAt = new long[pods];
             _recalledAt = new long[pods];
@@ -475,7 +502,7 @@ namespace Bloomlings.Client.UI.Design
         public int ColumnCount => _columns.Length;
 
         /// <summary>Whether the board still moves: a walker on the way, or a clear's effects within <see cref="SettleUs"/>.</summary>
-        public bool Busy => _walkers.Count > 0 || _homing.Count > 0 || Now - LastEventAt < SettleUs || BudOpening || WellOpening;
+        public bool Busy => _walkers.Count > 0 || _homing.Count > 0 || Now - LastEventAt < SettleUs || BudOpening || WellOpening || SeedMoving;
 
         /// <summary>Whether a bud's opening plays now (it lasts past <see cref="SettleUs"/>).</summary>
         public bool BudOpening
@@ -551,6 +578,18 @@ namespace Bloomlings.Client.UI.Design
                 _wellBefore[i] = Level.Wells[i].Count - rs.WellLeft(i);
             }
 
+            for (int i = 0; i < _seedRipeAt.Length; i++)
+            {
+                RoundSeedStage stage = rs.Seed![i];
+                int parent = Level.Seeds[i].Parent;
+                bool standing = Array.IndexOf(rs.Slots, parent) >= 0 || rs.Remaining[parent] > 0;
+                _seedFreedAt[i] = standing && stage == RoundSeedStage.Growing ? NotYet : Before;
+                _seedRipeAt[i] = stage == RoundSeedStage.Growing ? NotYet : Before;
+                _seedPlantedAt[i] = stage == RoundSeedStage.Planted ? Before : NotYet;
+                _seedColumn[i] = -1;
+                _seedPlace[i] = -1;
+            }
+
             _budDoneAt = long.MinValue;
             _repairSlot = Level.Repair != null && !rs.Broken ? RoundRules.Capacity - 1 : -1;
 
@@ -582,6 +621,23 @@ namespace Bloomlings.Client.UI.Design
                 if (ShownUntilUs(_homing[w]) <= Now)
                 {
                     _homing.RemoveAt(w);
+                    _drawnDirty = true;
+                }
+            }
+        }
+
+        /// <summary>
+        /// The model time stood still for <paramref name="us"/> of the display clock from display time <paramref name="fromUs"/> on
+        /// (a seed's planting is open, 17 §8 «Bloom Семечко»): whoever is on the way to a cube then stands where they are, and all
+        /// of their walk comes that much later; who has cleared one already walks on home.
+        /// </summary>
+        public void Hold(long us, long fromUs)
+        {
+            for (int w = 0; us > 0 && w < _walkers.Count; w++)
+            {
+                if (_walkers[w].Clear > fromUs)
+                {
+                    _walkers[w] = _walkers[w].Later(us);
                     _drawnDirty = true;
                 }
             }
@@ -684,7 +740,24 @@ namespace Bloomlings.Client.UI.Design
                         }
 
                         break;
+                    case RoundEventType.SeedRipe:
+                        _seedRipeAt[e.Seed] = at;
+                        _seedFreedAt[e.Seed] = Math.Min(_seedFreedAt[e.Seed], at);
+                        break;
+                    case RoundEventType.Plant:
+                        _seedPlantedAt[e.Seed] = at;
+                        _seedColumn[e.Seed] = e.Column;
+                        break;
                     case RoundEventType.Complete:
+                        for (int seed = 0; seed < _seedFreedAt.Length; seed++)
+                        {
+                            if (Level.Seeds[seed].Parent == e.Pod)
+                            {
+                                _seedFreedAt[seed] = Math.Min(_seedFreedAt[seed], at);
+                                _seedPlace[seed] = e.Slot;
+                            }
+                        }
+
                         if (e.Slot >= 0)
                         {
                             EnsureLeaving(e.Slot + 1);
@@ -732,22 +805,32 @@ namespace Bloomlings.Client.UI.Design
             {
                 _columns = new int[s.Columns.Length][];
                 _heads = new int[s.Columns.Length];
+                _fronts = new int[s.Columns.Length];
             }
 
             for (int c = 0; c < _columns.Length; c++)
             {
                 List<int> stack = s.Columns[c];
-                if (_columns[c] == null || _columns[c].Length != stack.Count)
+                int front = s.Front == null ? 0 : s.Front[c].Count;
+                if (_columns[c] == null || _columns[c].Length != stack.Count + front)
                 {
-                    _columns[c] = new int[stack.Count];
+                    _columns[c] = new int[stack.Count + front];
                 }
 
-                stack.CopyTo(_columns[c]);
+                int[] column = _columns[c];
                 _heads[c] = s.Heads[c];
-                for (int k = _heads[c]; k < stack.Count; k++)
+                _fronts[c] = front;
+                stack.CopyTo(0, column, 0, _heads[c]);
+                stack.CopyTo(_heads[c], column, _heads[c] + front, stack.Count - _heads[c]);
+                if (front > 0)
                 {
-                    _columnOf[stack[k]] = c;
-                    _depthOf[stack[k]] = k - _heads[c];
+                    s.Front![c].CopyTo(column, _heads[c]);
+                }
+
+                for (int k = _heads[c]; k < column.Length; k++)
+                {
+                    _columnOf[column[k]] = c;
+                    _depthOf[column[k]] = k - _heads[c];
                 }
             }
         }
@@ -1297,22 +1380,141 @@ namespace Bloomlings.Client.UI.Design
             return -1;
         }
 
+        // ---- Bloom's seeds (17 §8 «Bloom Семечко», FR-074) ----
+
+        public int SeedCount => _seedRipeAt.Length;
+
+        /// <summary>
+        /// The pod seed <paramref name="seed"/> still grows on (its sprout is drawn on that pod, in its column, on its way and in its
+        /// place), or -1 once that pod has left its place or the seed is planted.
+        /// </summary>
+        public int SeedPod(int seed) => _seedFreedAt[seed] <= Now ? -1 : Level.Seeds[seed].Parent;
+
+        /// <summary>When the sprout left its pod for Bloom's hands (display µs), or <see cref="NotYet"/>.</summary>
+        public long SeedFreedAt(int seed) => _seedFreedAt[seed];
+
+        /// <summary>The place its pod left (the sprout hops up from there), or -1.</summary>
+        public int SeedPlace(int seed) => _seedPlace[seed];
+
+        /// <summary>When the capsule was planted (display µs), or <see cref="NotYet"/>.</summary>
+        public long SeedPlantedAt(int seed) => _seedPlantedAt[seed];
+
+        /// <summary>The column the capsule was planted in during play, or -1.</summary>
+        public int SeedColumn(int seed) => _seedColumn[seed];
+
+        /// <summary>Whether the seed's two columns are still marked: its capsule is not planted yet.</summary>
+        public bool SeedWaits(int seed) => _seedPlantedAt[seed] > Now;
+
+        /// <summary>Whether the capsule is on its way from Bloom's hands to its column: it is drawn there only after.</summary>
+        public bool SeedFlies(int seed) => _seedPlantedAt[seed] <= Now && Now < _seedPlantedAt[seed] + SeedFlyUs + SeedSettleUs;
+
+        /// <summary>The seed whose capsule <paramref name="pod"/> is, or -1.</summary>
+        public int SeedOfCapsule(int pod)
+        {
+            for (int i = 0; i < Level.Seeds.Count; i++)
+            {
+                if (Level.Seeds[i].Child == pod)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        /// <summary>
+        /// When seed <paramref name="seed"/>'s planting shows: once it is ripe, its sprout is in Bloom's hands and the capsule
+        /// planted before it has settled; <see cref="NotYet"/> before.
+        /// </summary>
+        public long SeedChoiceAt(int seed)
+        {
+            if (_seedRipeAt[seed] >= NotYet)
+            {
+                return NotYet;
+            }
+
+            long at = Math.Max(_seedRipeAt[seed], _seedFreedAt[seed] + SeedHopUs);
+            for (int i = 0; i < SeedCount; i++)
+            {
+                if (i < seed && _seedPlantedAt[i] >= NotYet && _seedRipeAt[i] < NotYet)
+                {
+                    return NotYet;
+                }
+
+                if (i != seed && _seedPlantedAt[i] < NotYet)
+                {
+                    at = Math.Max(at, _seedPlantedAt[i] + SeedFlyUs + SeedSettleUs);
+                }
+            }
+
+            return at;
+        }
+
+        /// <summary>Whether a sprout, a new pod or Bloom is on the move: from its leaving its pod, from its planting's opening, from the planting.</summary>
+        public bool SeedMoving
+        {
+            get
+            {
+                for (int i = 0; i < SeedCount; i++)
+                {
+                    long choice = SeedChoiceAt(i), planted = _seedPlantedAt[i];
+                    if ((_seedFreedAt[i] <= Now && Now < _seedFreedAt[i] + SeedHopUs)
+                        || (choice < NotYet && planted >= NotYet && Now < choice + SeedHopUs)
+                        || (planted <= Now && Now < planted + SeedFlyUs + SeedSettleUs))
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
+
+        /// <summary>The seed the player plants now (the rules' first ripe one, once its planting shows), or -1.</summary>
+        public int ChoosingSeed
+        {
+            get
+            {
+                for (int i = 0; i < SeedCount; i++)
+                {
+                    if (_seedPlantedAt[i] >= NotYet && SeedChoiceAt(i) <= Now)
+                    {
+                        return i;
+                    }
+                }
+
+                return -1;
+            }
+        }
+
+        /// <summary>
+        /// Rows column <paramref name="column"/> has made free before its top pod: one while the capsule may be planted there, so
+        /// that the player sees where it would stand.
+        /// </summary>
+        public int RoomIn(int column)
+        {
+            int seed = ChoosingSeed;
+            return seed >= 0 && (Level.Seeds[seed].Columns[0] == column || Level.Seeds[seed].Columns[1] == column) ? 1 : 0;
+        }
+
         /// <summary>
         /// Column <paramref name="column"/>'s queue as drawn (FR-068), top first, into <paramref name="into"/> (cleared): its
         /// waiting pods with every shown latch (<see cref="LatchShown"/>) of the column at its place among them, a latch
         /// just before the pod at its depth, each item at its row; at most <paramref name="maxRows"/> rows (0: all). A latch
         /// shares the row of the pod it holds (<see cref="RoundQueueItem.Holds"/>: the padlock is drawn on that pod); an
         /// opening latch whose pod has already left is drawn over the row it stood in, taking none; a closed latch with no
-        /// pod right behind it takes a row of its own.
+        /// pod right behind it takes a row of its own. While a capsule may be planted in the column everything stands a row
+        /// lower (<see cref="RoomIn"/>).
         /// </summary>
         public void ColumnItems(int column, int maxRows, List<RoundQueueItem> into)
         {
             into.Clear();
             int head = _heads[column];
+            int front = _fronts[column];
             int waiting = _columns[column].Length - head;
             int limit = maxRows > 0 ? maxRows : int.MaxValue;
             IReadOnlyList<RoundLatch> latches = Level.Latches;
-            int row = 0;
+            int row = RoomIn(column);
             for (int k = 0; k <= waiting && row < limit; k++)
             {
                 // The latches standing before the pod at depth k (an opening one the head has passed stays on top).
@@ -1321,7 +1523,7 @@ namespace Bloomlings.Client.UI.Design
                     int found = -1;
                     for (int i = 0; i < latches.Count; i++)
                     {
-                        if (latches[i].Column == column && LatchShown(i) && Math.Max(0, latches[i].Depth - head) == k
+                        if (latches[i].Column == column && LatchShown(i) && Math.Max(0, latches[i].Depth + front - head) == k
                             && (found < 0 || latches[i].Depth < latches[found].Depth) && !Listed(into, i))
                         {
                             found = i;
@@ -1333,7 +1535,7 @@ namespace Bloomlings.Client.UI.Design
                         break;
                     }
 
-                    bool holds = k < waiting && head + k == latches[found].Depth;
+                    bool holds = k < waiting && head + k == latches[found].Depth + front;
                     into.Add(new RoundQueueItem(true, found, k, row, holds));
                     if (!holds && LatchClosed(found))
                     {
@@ -1403,7 +1605,10 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The pod that last left place <paramref name="place"/> and when (its puff), or (-1, <see cref="Before"/>).</summary>
         public (int Pod, long At) Leaving(int place) => place < _leaving.Length ? _leaving[place] : (-1, Before);
 
-        /// <summary>Column <paramref name="column"/>'s pods top first, the taken ones before <see cref="Head"/>.</summary>
+        /// <summary>
+        /// Column <paramref name="column"/>'s pods top first, the taken ones before <see cref="Head"/>; a planted capsule (17 §8
+        /// «Bloom Семечко») stands before the pods it was planted on.
+        /// </summary>
         public IReadOnlyList<int> Column(int column) => _columns[column];
 
         /// <summary>The index of column <paramref name="column"/>'s top pod in <see cref="Column"/>.</summary>
@@ -1605,6 +1810,12 @@ namespace Bloomlings.Client.UI.Design
                     difference = Diagnostic("column {0}: its head differs", c);
                     return false;
                 }
+
+                if (Waiting(c) != s.WaitingCount(c) || (s.Front != null && s.Front[c].Count > 0 && At(c, 0) != s.Front[c][0]))
+                {
+                    difference = Diagnostic("column {0}: its waiting pods differ", c);
+                    return false;
+                }
             }
 
             for (int i = 0; i < _latched.Length; i++)
@@ -1651,6 +1862,16 @@ namespace Bloomlings.Client.UI.Design
                 if (left != s.WellLeft(i) || (_wellOpenedAt[i] == NotYet) != (s.WellLeft(i) > 0))
                 {
                     difference = Diagnostic("well {0}: {1} to go shown, the rules hold {2}", i, left, s.WellLeft(i));
+                    return false;
+                }
+            }
+
+            for (int i = 0; i < _seedRipeAt.Length; i++)
+            {
+                RoundSeedStage shown = _seedPlantedAt[i] < NotYet ? RoundSeedStage.Planted : _seedRipeAt[i] < NotYet ? RoundSeedStage.Ripe : RoundSeedStage.Growing;
+                if (shown != s.Seed![i])
+                {
+                    difference = Diagnostic("seed {0}: {1} shown, the rules hold {2}", i, shown, s.Seed[i]);
                     return false;
                 }
             }

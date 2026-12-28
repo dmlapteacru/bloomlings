@@ -21,10 +21,15 @@ namespace Bloomlings.Playtest.Preview
     /// using var draft = new Film(dir, (p, now) => Draw(p, now), shape: "16x9");
     /// draft.Shoot(4f);
     /// </code>
-    /// Strips of its consecutive frames: <c>tools/artkit/strip.py</c>.
+    /// Strips of its consecutive frames: <c>tools/artkit/strip.py</c>. A long film is shared between processes, each writing its own frames into the
+    /// one folder: <c>BLOOMLINGS_FRAME_FROM</c> (the first one written) and <c>BLOOMLINGS_FRAME_UNTIL</c> (the first one not); empty the folder before.
     /// </summary>
     internal sealed class Film : IDisposable
     {
+        private static readonly int From = int.TryParse(Environment.GetEnvironmentVariable("BLOOMLINGS_FRAME_FROM"), out int from) ? from : 0;
+
+        private static readonly int UntilFrame = int.TryParse(Environment.GetEnvironmentVariable("BLOOMLINGS_FRAME_UNTIL"), out int until) ? until : int.MaxValue;
+
         private readonly string _folder;
 
         private readonly DesignApp? _app;
@@ -61,7 +66,8 @@ namespace Bloomlings.Playtest.Preview
             _folder = folder;
             Fps = fps;
             Directory.CreateDirectory(folder);
-            foreach (string old in Directory.GetFiles(folder, "*.jpg"))
+            bool shared = From > 0 || UntilFrame < int.MaxValue;
+            foreach (string old in shared ? Array.Empty<string>() : Directory.GetFiles(folder, "*.jpg"))
             {
                 File.Delete(old);
             }
@@ -132,7 +138,11 @@ namespace Bloomlings.Playtest.Preview
             {
                 each?.Invoke();
                 Until(start + (i / (float)Fps));
-                Keep(Path.Combine(_folder, Frames.ToString("00000", CultureInfo.InvariantCulture) + ".jpg"), _width, _height);
+                if (Frames >= From && Frames < UntilFrame)
+                {
+                    Keep(Path.Combine(_folder, Frames.ToString("00000", CultureInfo.InvariantCulture) + ".jpg"), _width, _height);
+                }
+
                 Frames++;
             }
         }

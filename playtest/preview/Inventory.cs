@@ -12,9 +12,8 @@ namespace Bloomlings.Playtest.Preview
     /// </summary>
     public static class Inventory
     {
-        public static string Markdown(ISet<string> playtest, string root)
+        public static string Markdown()
         {
-            ISet<string> unity = Coverage.UnityReferences(root);
             var md = new StringBuilder();
             md.AppendLine("# Asset Inventory: the art and audio that replace the placeholders");
             md.AppendLine();

@@ -200,7 +200,7 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>A preview copy of <paramref name="src"/>: its rows (top first), entries, a plain tray and the shown number.</summary>
-        internal static RoundLevel Copy(RoundLevel src, int number, char[][] rowsTop, IReadOnlyList<int> entries, (char Code, int Count)[][] columns, IReadOnlyList<RoundWell>? wells = null, RoundIntroduction? introduction = null, IReadOnlyList<string>? mechanics = null)
+        internal static RoundLevel Copy(RoundLevel src, int number, char[][] rowsTop, IReadOnlyList<int> entries, (char Code, int Count)[][] columns, IReadOnlyList<RoundWell>? wells = null, RoundIntroduction? introduction = null, IReadOnlyList<string>? mechanics = null, IReadOnlyList<(int Column, char Code, int Count, int A, int B)>? capsules = null)
         {
             var bottom = new List<string>();
             for (int y = rowsTop.Length - 1; y >= 0; y--)
@@ -248,6 +248,15 @@ namespace Bloomlings.Playtest.Preview
                 lists.Add(ids);
             }
 
+            // The new pods of Bloom's seeds stand in no column (17 §8 «Bloom Семечко»): each on the first pod of its column.
+            var seeds = new List<RoundSeed>();
+            foreach ((int column, char code, int count, int a, int b) in capsules ?? Array.Empty<(int, char, int, int, int)>())
+            {
+                seeds.Add(new RoundSeed(lists[column][0], pods.Count, new[] { a, b }));
+                pods.Add(new RoundPod(code, count));
+                left[code] -= count;
+            }
+
             int next = 0;
             var codes = new List<char>(left.Keys);
             codes.Sort();
@@ -263,7 +272,7 @@ namespace Bloomlings.Playtest.Preview
 
             var tray = new List<IReadOnlyList<int>>(lists);
 
-            return new RoundLevel(number, src.Width, src.Height, bottom, pods, tray, entries, introduction: introduction, pictureId: src.PictureId, pictureVersion: src.PictureVersion, mechanics: mechanics, wells: wells);
+            return new RoundLevel(number, src.Width, src.Height, bottom, pods, tray, entries, introduction: introduction, pictureId: src.PictureId, pictureVersion: src.PictureVersion, mechanics: mechanics, wells: wells, seeds: seeds);
         }
 
         internal static char[][] RowsTop(RoundLevel src)

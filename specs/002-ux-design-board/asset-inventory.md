@@ -32,7 +32,7 @@ How to read the columns:
 | Variant symbols | 8 | 4 | 12 |
 | Board tiles and overlays | 40 | 8 | 48 |
 | Specials | 7 | 0 | 7 |
-| Pods and slots | 21 | 0 | 21 |
+| Pods and slots | 22 | 0 | 22 |
 | Booster icons | 11 | 0 | 11 |
 | UI kit | 174 | 391 | 565 |
 | Materials | 3 | 0 | 3 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 21 | 9 | 30 |
 | Typography | 3 | 0 | 3 |
 | Audio | 13 | 3 | 16 |
-| **All** | **362** | **440** | **802** |
+| **All** | **363** | **440** | **803** |
 
 ## Brand
 
@@ -203,6 +203,7 @@ the fallback when a picture is missing.
 | Id | What | Frames | Where | States or variants | Size | Readable | Priority | Placeholder now |
 |---|---|---|---|---|---|---|---|---|
 | `pod.round.padlock` | Latch: the hero of the held pod's colour (Twig for a hidden pod) holding a padlock in that colour, standing in that pod's place instead of it (rules 17 §8; the owner's look of 2026-11-02; spec 006 FR-068) | 7, 8, 9 | Round levels with a latch: the tray's columns, in the held pod's place; the latch introduction card | closed (the held pod not drawn; its colour's hero (Twig for a hidden pod) in his stock look on a soft contact shadow, the padlock in front of his belly, his hands over its sides; lightened in rows 2 and 3 as the waiting pods); opening (the key flies into the keyhole and turns, the shackle springs open with a click ring, the padlock drops and fades, the hero steps aside and fades; the pod is drawn behind him and takes taps from the latchOpen event) | Small | yes | Launch | The owner's modular V2 stock frame of RoundLook.LatchFamily (StockHeroArt.Front, HeroGearView) in RoundLook.HeroCell of the place, his hands drawn again clipped to RoundLook.HeroHands discs fitted per family (RoundLook.HeroFit), a white veil of RoundLook.HeroWaitingVeil in rows 2 and 3, UiRaster.SoftOval under his feet (RoundLook.HeroShadow); UiRaster.Padlock at RoundLook.HeroLock: a body in the held pod's colour (RoundLook.KeyMetal; brass RoundLook.KeyBrass for a hidden pod or a latch with no pod of its own) with a darker front face, a lit rim, a shine and a dark keyhole in a light steel ring under a steel shackle (RoundLook.PadlockSteel), outlined in RoundLook.PadlockInk; 1–3 white pips under the keyhole only when two latches hold pods of one colour (RoundAnimator.LatchPips); opening by RoundLook.KeyFlight, KeyClick, PadlockOpen and HeroStep over RoundLook.LatchOpenSeconds (0.9 s) |
+| `pod.seed` | Bloom's seed: the sprout on a pod with the new pod it grows, the two green beds it may be planted in, and Bloom holding it up (rules 17 §8 «Bloom Семечко»; the owner's look A of 2026-12-28, «Берём росток и грядки»; spec 006 FR-074) | 920, 921, 922, 923, 924, 925, 927, 928, 929 | Round levels with a seed: the tray's columns and places; the seed introduction card | growing (the small cube of the new pod's colour with its number on a stem at its pod's corner, the two columns on beds); hopping (its pod's last walkers set off, it hops into the hands of Bloom, who comes up behind the places); choosing (the game waits: it grows, both columns make room, the new pod pale in a dashed outline on each, the beds breathing, a tap anywhere on a bed plants it); planted (it flies over in an arc and settles with a few leaves, the other column closes up, Bloom goes down, the beds fade) | Medium | yes | Launch | SeedLook / SeedArt on the kit's vector raster (VectorRaster): small still pictures made once with the tray (the bed and its light, the stem with its leaf, the white rim, the dashed outline, the tap's ring, a spark, a leaf), only moved, turned, scaled and faded; the new pod in the places' and the columns' own cubes (`pod.cube`) with its count (`pod.count`); Bloom in her stock look (StockHeroArt) |
 | `pod.card` | Spirit Pod (owner's visual update, 2026-10-13) | 7, 8, 9, 12 | Tray | exposed (bright, takes the tap); waiting in its column (muted); pressed (sunk) | Small | yes | Launch | GameplaySkin.Pod: a smooth rim in the variant's color around a raised tinted face, generated pod-atlas icon in the center, white count with brown outline at the lower right; waiting icons and faces are softer; mystery and lock remain readable |
 | `pod.state.locked` | Locked pod | 12 | Tray | locked; unlocking | Small | yes | Launch | the wooden frame around a grey panel with a padlock and the softer count |
 | `pod.state.mystery` | Mystery pod | 12 | Tray; slots | hidden; revealing | Small | yes | Launch | the lilac mystery tile with a white ? (`tile.mystery`) and its count; it flips over to the variant tile in its slot |

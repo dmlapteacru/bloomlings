@@ -616,6 +616,12 @@ round.intro.well.1,A well waits for Bloomlings of its color. Its number is how m
 round.intro.well.2,Take a pod of that color: once the way is open its Bloomlings jump in
 round.intro.well.3,"At zero the well is gone, and its place is a free way"
 round.intro.well.reminder,"Remember: Bloomlings of the well's color jump in, and at zero its place is a free way"
+round.intro.seed.title,The sprout
+round.intro.seed.1,A pod with a sprout grows one more pod. You see its color and number from the start
+round.intro.seed.2,"Once all its cubes are cleared, the game waits and Bloom holds up the new pod"
+round.intro.seed.3,"Plant it on one of the two green beds. It goes on top of that column, so choose well"
+round.intro.seed.reminder,"Remember: when the pod with the sprout is done, plant the new pod on one of the two green beds"
+round.plant_first,Plant the new pod on a green bed first
 round.channel_not_ready,Clear the way to the spring first
 round.soon.title,New levels soon
 round.soon.body,"You have played all {0} levels. New levels are on the way, come back soon!"
