@@ -1,0 +1,212 @@
+{
+ "format": "round-level.v1",
+ "number": 548,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "picture": {
+  "id": "P1284",
+  "version": 2
+ },
+ "board": {
+  "w": 47,
+  "h": 36,
+  "rowsBottomFirst": [
+   "#######################.#######################",
+   "#.............................................#",
+   "#.............................................#",
+   "#...........JJ...................JJ...........#",
+   "#..........JVVJ.................JVVJ..........#",
+   "#..........JVVJ.................JVVJ..........#",
+   "#......J...JVVJ.................JVVJ...J......#",
+   "#.....JVJ..JVVVJ...............JVVVJ..JVJ.....#",
+   "#.....JVVJ..JVVJ.......J.......JVVJ..JVVJ.....#",
+   "#.....JVVJ..JVVJ...JJJJVJJJJ...JVVJ..JVVJ.....#",
+   "#.....JVVVJ.JVVJ..JVVVVVVVVVJ..JVVJ.JVVVJ.....#",
+   "#......JVVJ..JVVJJVVVVWVWVVVVJJVVJ..JVVJ......#",
+   "#...J..JVVJ..JVVVVVVVJJJJJVVVVVVVJ..JVVJ..J...#",
+   "#..JVJ.JVVVJ.JVVVHHHJVVVVVJVVVVVVJ.JVVVJ.JVJ..#",
+   "#..JVVJ.JVVJ..JVPPHHHHHHVVVVVPPVJ..JVVJ.JVVJ..#",
+   "#..JVVVJJVVVJJJHHHWWWWHHHWWWWVVVJJJVVVJJVVVJ..#",
+   "#...JVVJ.JVVVVVJHWWWWWWHWWWWWWVVVVVVVJ.JVVJ...#",
+   "#...JVVVJJVVVVVJHWWJJWWHWWJJWWVVVVVVVJJVVVJ...#",
+   "#....JVVJ.JJVVVHHWWJJWWHWWJJWWVVVVVJJ.JVVJ....#",
+   "#....JVVVJ..JJJJHWWWWWWHWWWWWWVJJJJ..JVVVJ....#",
+   "#...JVJVVJ...JVVHHWWWWHHHWWWWHVVVJ...JVVJVJ...#",
+   "#..JVVVVVVJJJVVVJHHHHHHHHVVVVVJVVVJJJVVVVVVJ..#",
+   "#...JVVVVVVVVVVJVJJJJJJJJJJJJJVJVVVVVVVVVVJ...#",
+   "#....JVVJVVVVVJVVJPPPPPPRRRRRJVVJVVVVVJVVJ....#",
+   "#.....JVVJJJJJJVJPPPPPPPRRRRRRJVJJJJJJVVJ.....#",
+   "#.....JVVVJ..JVVVPPJJJJJJJJJJJVVVJ..JVVVJ.....#",
+   "#......JVVVJ.JVVJJYYYYRRRYYYYJJVVJ.JVVVJ......#",
+   "#.......JVVVJVVVJ.JPPPPWRRRRJ.JVVVJVVVJ.......#",
+   "#........JVVVVVJ..JPPPWYWRRRJ..JVVVVVJ........#",
+   "#.........JVVVJ...JPPPPWRRRRJ...JVVVJ.........#",
+   "#..........JJJ....JPPPPPPPRRJ....JJJ..........#",
+   "#..................JPPPPPPPJ..................#",
+   "#...................JJJJJJJ...................#",
+   "#.............................................#",
+   "#.............................................#",
+   "###############################################"
+  ],
+  "entries": [
+   23
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "J",
+   "count": 41
+  },
+  {
+   "code": "J",
+   "count": 41
+  },
+  {
+   "code": "J",
+   "count": 41
+  },
+  {
+   "code": "J",
+   "count": 40
+  },
+  {
+   "code": "J",
+   "count": 40
+  },
+  {
+   "code": "J",
+   "count": 40
+  },
+  {
+   "code": "J",
+   "count": 40
+  },
+  {
+   "code": "P",
+   "count": 22
+  },
+  {
+   "code": "P",
+   "count": 22
+  },
+  {
+   "code": "R",
+   "count": 14
+  },
+  {
+   "code": "R",
+   "count": 13
+  },
+  {
+   "code": "V",
+   "count": 47
+  },
+  {
+   "code": "V",
+   "count": 47
+  },
+  {
+   "code": "V",
+   "count": 47
+  },
+  {
+   "code": "V",
+   "count": 47
+  },
+  {
+   "code": "V",
+   "count": 46
+  },
+  {
+   "code": "V",
+   "count": 46
+  },
+  {
+   "code": "V",
+   "count": 46
+  },
+  {
+   "code": "W",
+   "count": 21
+  },
+  {
+   "code": "W",
+   "count": 21
+  },
+  {
+   "code": "W",
+   "count": 20,
+   "group": "A"
+  },
+  {
+   "code": "Y",
+   "count": 9
+  },
+  {
+   "code": "H",
+   "count": 19
+  },
+  {
+   "code": "H",
+   "count": 19,
+   "group": "A"
+  }
+ ],
+ "tray": [
+  [
+   20,
+   16,
+   8,
+   9,
+   7,
+   2
+  ],
+  [
+   23,
+   22,
+   10,
+   0,
+   1,
+   3
+  ],
+  [
+   6,
+   18,
+   5,
+   4,
+   13,
+   11
+  ],
+  [
+   17,
+   19,
+   15,
+   21,
+   14,
+   12
+  ]
+ ],
+ "latches": [
+  {
+   "column": 0,
+   "depth": 4,
+   "key": 975
+  }
+ ],
+ "repair": {
+  "code": "J",
+  "count": 30
+ },
+ "mechanics": [
+  "links",
+  "latch",
+  "repair"
+ ],
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

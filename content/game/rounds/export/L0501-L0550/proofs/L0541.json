@@ -1,0 +1,216 @@
+{
+ "format": "round-proof.v1",
+ "number": 541,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 19050000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 19050000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 62375000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 72750000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 108675000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 134550000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 161950000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 176175000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 209250000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 221400000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 235550000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 251950000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 277075000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 294175000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 317850000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 346325000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 351475000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 363925000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 373050000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 413275000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 437725000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 449175000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 457650000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 467075000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 84,
+  "share": 0.84,
+  "wilson95": [
+   0.756,
+   0.899
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.1,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.26,
+   "tight": 0.88
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 159,
+   "share": 0.795,
+   "wilson95": [
+    0.734,
+    0.845
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "R",
+     "name": "Ягода",
+     "from": "W",
+     "cells": 3,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 24,
+       "count": 3,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 3,
+   "pressure": {
+    "with": 1.26,
+    "without": 1.14
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0501-L0550.md",
+  "notes": [
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 97 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

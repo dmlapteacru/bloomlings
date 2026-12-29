@@ -1,0 +1,327 @@
+{
+ "format": "round-proof.v1",
+ "number": 544,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 13975000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 56675000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 87575000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 87575000
+   },
+   {
+    "type": "plant",
+    "seed": 0,
+    "column": 1,
+    "atUs": 95375000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 139700000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 148400000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 177000000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 243675000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 260150000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 277100000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 292250000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 331425000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 376125000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 385875000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 397600000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 413625000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 423425000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 438350000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 450250000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 465975000
+   },
+   {
+    "type": "tap",
+    "pod": 30,
+    "atUs": 482650000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 491200000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 508750000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 518725000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 529275000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 559825000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 581475000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 597125000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 202,
+  "share": 0.505,
+  "wilson95": [
+   0.456,
+   0.554
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.06,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.09,
+   "tight": 0.91
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 188,
+   "share": 0.47,
+   "wilson95": [
+    0.422,
+    0.519
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 0,
+     "depth": 4,
+     "behind": 2,
+     "key": 1337,
+     "atW": 0.771,
+     "command": 25,
+     "waitMs": 465150
+    }
+   ],
+   "maxBlocked": 1,
+   "limit": 3,
+   "lastOpenAtW": 0.771,
+   "waits": true,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "seeds": {
+   "seeds": [
+    {
+     "seed": 0,
+     "parent": 19,
+     "child": 28,
+     "material": "G",
+     "count": 27,
+     "columns": [
+      1,
+      2
+     ],
+     "ripeAtW": 0.192,
+     "command": 8,
+     "column": 1,
+     "behind": [
+      2,
+      6
+     ],
+     "after": 0
+    }
+   ],
+   "lastRipeAtW": 0.192,
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "columns": [
+    {
+     "seed": 0,
+     "each": [
+      {
+       "column": 1,
+       "win": true,
+       "share": 0.38
+      },
+      {
+       "column": 2,
+       "win": true,
+       "share": 0.5
+      }
+     ],
+     "gap": 0.12,
+     "better": 1
+    }
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "R",
+     "name": "Ягода",
+     "from": "W",
+     "cells": 4,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 21,
+       "count": 2,
+       "row": 2
+      },
+      {
+       "pod": 22,
+       "count": 2,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 4,
+   "pressure": {
+    "with": 1.09,
+    "without": 0.5
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0501-L0550.md",
+  "notes": [
+   "спокойная игра 47 % на границе по Wilson — решение человека (§5)",
+   "класс на границе по Wilson 46 %–55 % — нужно решение владельца (§5)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

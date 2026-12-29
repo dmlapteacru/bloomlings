@@ -1,0 +1,171 @@
+{
+ "format": "round-proof.v1",
+ "number": 507,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 18750000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 18750000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 38175000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 38175000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 58775000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 80075000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 80075000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 115050000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 126425000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 150650000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 157650000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 176600000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 196275000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 220275000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 231900000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 244650000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 203,
+  "share": 0.507,
+  "wilson95": [
+   0.459,
+   0.556
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.15,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.45,
+   "tight": 0.89
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 223,
+   "share": 0.558,
+   "wilson95": [
+    0.509,
+    0.605
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 2,
+   "traps": 2,
+   "top": 1
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "G",
+     "count": 10,
+     "cells": 15,
+     "atW": 0.445,
+     "command": 9,
+     "front": 8
+    }
+   ],
+   "lastOpenAtW": 0.445,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0501-L0550.md",
+  "notes": [
+   "класс на границе по Wilson 46 %–56 % — нужно решение владельца (§5)",
+   "опасных развилок 5 (ориентир 0–2, §5)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

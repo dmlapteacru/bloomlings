@@ -1,0 +1,245 @@
+{
+ "format": "round-proof.v1",
+ "number": 525,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 35100000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 77025000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 99550000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 128175000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 165225000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 188450000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 204900000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 204900000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 239650000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 265400000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 286575000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 304575000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 312225000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 332575000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 348050000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 357275000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 377425000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 39,
+  "share": 0.39,
+  "wilson95": [
+   0.3,
+   0.488
+  ],
+  "classOfShare": "Hard",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.26,
+  "opening": {
+   "first": {
+    "openings": 3,
+    "wins": 0
+   },
+   "three": {
+    "openings": 34,
+    "wins": 1,
+    "share": 0.03
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 13,
+     "revealAt": 1,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 20,
+     "revealAt": 16,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.59,
+   "tight": 0.9
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 192,
+   "share": 0.48,
+   "wilson95": [
+    0.431,
+    0.529
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 3,
+   "traps": 3,
+   "top": 1
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "R",
+     "count": 50,
+     "cells": 28,
+     "atW": 0.488,
+     "command": 10,
+     "front": 8
+    }
+   ],
+   "lastOpenAtW": 0.488,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "Y",
+     "cells": 4,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 11,
+       "count": 4,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 4,
+   "pressure": {
+    "with": 1.59,
+    "without": 1.49
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0501-L0550.md",
+  "notes": [
+   "спокойная игра 48 % на границе по Wilson — решение человека (§5)",
+   "опасных развилок 10 (ориентир 2–5, §5)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 94 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

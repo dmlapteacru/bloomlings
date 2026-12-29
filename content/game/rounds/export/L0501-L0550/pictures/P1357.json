@@ -1,0 +1,43 @@
+{
+ "format": "round-picture.v1",
+ "id": "P1357",
+ "version": 2,
+ "title": "Гоночный болид",
+ "family": "Наземный транспорт",
+ "subject": "гоночный болид",
+ "source": "оригинал Bloomlings",
+ "w": 44,
+ "h": 24,
+ "rows": [
+  "............................................",
+  "..EEEEEEEE.........EEEEE....................",
+  ".EYYYYYYYYE.......EBBBBBE...................",
+  ".EYYYYYYYYE......EBBBBBBBE..................",
+  ".EYYYYYYYYE.....EBBWWBBBBBE.................",
+  ".EYYYYYYYYEEEEEEEBBBBBEEEEE.................",
+  ".EYYYYYYYEERRRRREBBBBEWWWWE.................",
+  "..EEEEEEEERRRRRRRBBBBEWWWWE.................",
+  "....EXXE.ERRRRRRRBBBBBEEEEE.................",
+  "....EXXEEERRRRRRRRBBBBBBBE....EE............",
+  "....EXEEJJEEERRRWWWBBBBEEEEEEEJJEE..........",
+  "....EEJJJJJJJERWWWWWRRRRRREJJJJJJJEE........",
+  "....EJJJJJJJJJEWWYYWRRRRRREJJJJJJJJJEE......",
+  "...EJJJJXXXJJJJWWYYWRRRRREJJJXXXJJJJEEEEE...",
+  "...EJJJXWWWXJJJEWWWRRRRWWWWJXWWWXJJJJEYYYE..",
+  "...EJJXWWRWWXJJEEEEEEEEEEJJXWWRWWXJJJEYYYYE.",
+  "...EJJXWRRRWXJJEJJJJJJJJEJJXWRRRWXJJJEYYYYE.",
+  "...EJJXWWRWWXJJEJJJJJJJJEJJXWWRWWXJJJEEEEE..",
+  "...EJJJXWWWXJJJEEEEEEEEEEEJJXWWWXJJJE.......",
+  "....EJJJXXXJJJE..........EJJJXXXJJJJE.......",
+  ".....EJJJJJJJE............EJJJJJJJJE........",
+  "......EJJJJJE..............EEJJJJEE.........",
+  ".......EEEEE.................EEEE...........",
+  "............................................"
+ ],
+ "approval": {
+  "status": "approved",
+  "by": "owner",
+  "decidedAt": "2026-12-28"
+ },
+ "rights": "own"
+}
