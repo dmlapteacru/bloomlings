@@ -1022,3 +1022,55 @@ memories.month,MMM yyyy
 memories.guide.avatar,Your picture is saved here!
 memories.guide.plaque,Tap to open your memories!
 memories.guide.view,Tap to see your picture!
+challenge.count,{0}/{1}
+challenge.levels,Win {0} levels
+challenge.levels.one,Win a level
+challenge.hard,Win {0} Hard levels
+challenge.hard.one,Win a Hard level
+challenge.hard_sign,Hard
+challenge.first_try,Win {0} levels on the first try
+challenge.first_try.one,Win a level on the first try
+challenge.cubes,Clear {0} cubes
+challenge.cubes.one,Clear a cube
+challenge.flowers,Collect {0} flowers
+challenge.flowers.one,Collect a flower
+challenge.slingshot,Clear {0} Slingshot tables
+challenge.slingshot.one,Clear a Slingshot table
+challenge.garden,Dig {0} garden beds
+challenge.garden.one,Dig a garden bed
+challenge.nectar,Guess {0} nectar recipes
+challenge.nectar.one,Guess a nectar recipe
+challenge.droplet,Score {0} points in Droplet Drop
+challenge.droplet.one,Score a point in Droplet Drop
+challenge.treasure,Roll the die {0} times
+challenge.treasure.one,Roll the die once
+luckycatch.bubble,Lucky Catch
+luckycatch.pick,Pick a challenge
+luckycatch.on,Your challenge
+luckycatch.note,Finish one to get three new ones
+luckycatch.pick_button,Pick
+luckycatch.switch,Switch
+luckycatch.active,Active
+luckycatch.switch_title,Switch challenge?
+luckycatch.switch_note,Your progress on this one will be lost.
+luckycatch.keep,Keep going
+luckycatch.all_done,Lucky catch!
+luckycatch.howto.pick,Pick one|challenge!
+luckycatch.howto.fill,Play to|fill its bar!
+luckycatch.howto.fish,Twig catches|your fish!
+luckycatch.howto.prize,Fill the big bar|to open the chests!
+luckycatch.howto.note,Switching starts the new challenge from zero.
+movienight.bubble,Movie Night
+movienight.get_popcorn,Get the popcorn
+movienight.get_drinks,Get the drinks
+movienight.get_reel,Get the film
+movienight.get_tickets,Get the tickets
+movienight.enjoy,Enjoy the film!
+movienight.line,Complete all {0} challenges
+movienight.line_done,All challenges complete!
+movienight.claim,Claim
+movienight.all_done,What a night!
+movienight.howto.list,Complete every|challenge on the list!
+movienight.howto.things,Each list brings|a new surprise!
+movienight.howto.prize,Get all four|to open the chest!
+movienight.howto.note,All challenges count at the same time.

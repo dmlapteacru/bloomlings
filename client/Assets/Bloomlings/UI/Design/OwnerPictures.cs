@@ -210,6 +210,22 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const string ChestPurple = "chest-purple";
 
+        /// <summary>The wooden chest in its parts (tools/challenges).</summary>
+        public const string ChestWood = "chest-wood";
+
+        /// <summary>The challenge pages' pictures (the owner's of 2026-12-29, tools/challenges): the fish, his logos, Home's bubbles, the sky over the pond, the caught fish, the film strip, the pond and the lawn going on under the scenes.</summary>
+        public const string ChallengeFish = "challenge-fish", LuckyCatchLogo = "luckycatch-logo", MovieNightLogo = "movienight-logo", LuckyCatchBubble = "bubble-luckycatch", MovieNightBubble = "bubble-movienight",
+            LuckyCatchSky = "luckycatch-top", LuckyCatchFish = "luckycatch-catch", MovieNightStrip = "movienight-strip", MovieNightTwo = "movienight-count-2", MovieNightOne = "movienight-count-1",
+            LuckyCatchFoot = "luckycatch-foot", LuckyCatchFootFile = LuckyCatchFoot + ".jpg", MovieNightFoot = "movienight-foot", MovieNightFootFile = MovieNightFoot + ".jpg";
+
+        /// <summary>His chests on Lucky Catch's bar, in their order, and Movie Night's on its strip (the purple one).</summary>
+        public static readonly string[] ChallengeChests = { "challenge-chest-wood", "challenge-chest-purple", "challenge-chest-red" };
+
+        private static readonly string[] MovieThings = { "movienight-popcorn", "movienight-drinks", "movienight-reel", "movienight-tickets" };
+
+        /// <summary>One of the four things of Movie Night.</summary>
+        public static string MovieThing(Meta.MiniGames.MovieThing thing) => MovieThings[(int)thing];
+
         public const string ChestRed = "chest-red";
 
         /// <summary>
@@ -1010,6 +1026,17 @@ namespace Bloomlings.Client.UI.Design
             _ when FlowerPopSlot(picture) is string slot => slot,
             EarthDayMorning or EarthDayDay or EarthDaySunset => "ui.minigame.earthday.ground",
             EarthDayBubble => "ui.home.bubble.earthday",
+            LuckyCatchBubble => "ui.home.bubble.luckycatch",
+            MovieNightBubble => "ui.home.bubble.movienight",
+            ChallengeFish or LuckyCatchFish => "ui.luckycatch.fish",
+            LuckyCatchLogo => "ui.luckycatch.logo",
+            LuckyCatchSky or LuckyCatchFoot or LuckyCatchFootFile => "ui.luckycatch.scene",
+            MovieNightFoot or MovieNightFootFile => "ui.movienight.scene",
+            MovieNightLogo => "ui.movienight.logo",
+            MovieNightStrip => "ui.movienight.strip",
+            MovieNightTwo or MovieNightOne => "ui.movienight.count",
+            _ when System.Array.IndexOf(ChallengeChests, picture) is int chest && chest >= 0 => chest == 1 ? "ui.movienight.chest" : "ui.luckycatch.chest",
+            _ when System.Array.IndexOf(MovieThings, picture) >= 0 => "ui.movienight.thing",
             EarthDayShovel => "ui.minigame.earthday.shovel",
             EarthDayZoom => "ui.minigame.earthday.magnifier",
             EarthDayBroom => "ui.minigame.earthday.broom",

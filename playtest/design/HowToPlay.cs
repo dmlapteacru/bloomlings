@@ -250,6 +250,69 @@ namespace Bloomlings.Playtest.Design
             }, T("summerbingo.howto.line"))
             .Prize((p, box) => Treasures(p, box, b => ChestOpeningView.Rest(p, ChestPlan.Bingo.Rig, ChestOpening.RestIn(ChestPlan.Bingo.Rig, b, 1f))), T("summerbingo.howto.prize"));
 
+        // ---- The challenges -----------------------------------------------------------------------------------------------------
+
+        public static Explainer LuckyCatch() => new Explainer()
+            .Step((p, box) =>
+            {
+                // A picked challenge among three.
+                for (int i = 0; i < 3; i++)
+                {
+                    Box card = Box.FromCenter(box.Left + ((0.18f + (0.32f * i)) * box.Width), box.Top + ((i == 1 ? 0.48f : 0.42f) * box.Height), (i == 1 ? 0.40f : 0.30f) * box.Width, (i == 1 ? 0.74f : 0.58f) * box.Height);
+                    Kit.RaisedRow(p, card, 0.07f * box.Width, i == 1 ? GardenLook.RowYou : null);
+                    float side = 0.80f * card.Width;
+                    ChallengePages.Icon(p, s_challenges[i], Box.FromCenter(card.CenterX, card.Top + (0.10f * card.Height) + (side / 2f), side, side));
+                    Box own = new Box(card.Left + (0.10f * card.Width), card.Top + (0.68f * card.Height), card.Right - (0.10f * card.Width), card.Top + (0.84f * card.Height));
+                    ProgressBars.ChannelAndFill(p, own, own.Left + ((i == 1 ? 0.6f : 0f) * own.Width), ProgressTints.Green, "ui.challenge.bar");
+                }
+
+                Fit(p, OwnerPictures.RooftopHand, Part(box, 0.74f, 0.84f, 0.36f));
+            }, T("luckycatch.howto.pick"))
+            .Step((p, box) =>
+            {
+                Board(p, new Box(box.Left + (0.12f * box.Width), box.Top, box.Right - (0.12f * box.Width), box.Top + (0.76f * box.Height)));
+                Box bar = new Box(box.Left, box.Top + (0.80f * box.Height), box.Right, box.Bottom);
+                ChallengePages.Bar(p, bar, 0.7f, "7/10");
+            }, T("luckycatch.howto.fill"))
+            .Step((p, box) =>
+            {
+                Glow(p, box);
+                Fit(p, OwnerPictures.ChallengeFish, box.Inset(0.06f * box.Width));
+            }, T("luckycatch.howto.fish"))
+            .Prize((p, box) => Treasures(p, box, b => Fit(p, OwnerPictures.ChallengeChests[2], b)), T("luckycatch.howto.prize"))
+            .WithNote(T("luckycatch.howto.note"));
+
+        public static Explainer MovieNight() => new Explainer()
+            .Step((p, box) =>
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    Box row = new Box(box.Left, box.Top + (((0.07f + (0.30f * i))) * box.Height), box.Right, box.Top + ((0.33f + (0.30f * i)) * box.Height));
+                    Kit.RaisedRow(p, row, 0.07f * box.Width, i == 0 ? GardenLook.RowYou : null);
+                    float side = 0.84f * row.Height;
+                    ChallengePages.Icon(p, s_challenges[i], Box.FromCenter(row.Left + (0.62f * row.Height), row.CenterY, side, side));
+                    if (i == 0)
+                    {
+                        Kit.CheckBadge(p, row.Right - (0.60f * row.Height), row.CenterY, 0.70f * row.Height);
+                    }
+
+                    Box bar = new Box(row.Left + (1.25f * row.Height), row.CenterY - (0.20f * row.Height), row.Right - ((i == 0 ? 1.20f : 0.30f) * row.Height), row.CenterY + (0.20f * row.Height));
+                    ProgressBars.ChannelAndFill(p, bar, bar.Left + ((i == 0 ? 1f : i == 1 ? 0.6f : 0.35f) * bar.Width), ProgressTints.Green, "ui.challenge.bar");
+                }
+            }, T("movienight.howto.list"))
+            .Step((p, box) =>
+            {
+                Glow(p, box);
+                Fit(p, OwnerPictures.MovieThing(MovieThing.Popcorn), Part(box, 0.30f, 0.34f, 0.56f));
+                Fit(p, OwnerPictures.MovieThing(MovieThing.Drinks), Part(box, 0.74f, 0.36f, 0.50f));
+                Fit(p, OwnerPictures.MovieThing(MovieThing.Reel), Part(box, 0.30f, 0.78f, 0.52f));
+                Fit(p, OwnerPictures.MovieThing(MovieThing.Tickets), Part(box, 0.76f, 0.78f, 0.48f));
+            }, T("movienight.howto.things"))
+            .Prize((p, box) => Treasures(p, box, b => Fit(p, OwnerPictures.ChallengeChests[1], b)), T("movienight.howto.prize"))
+            .WithNote(T("movienight.howto.note"));
+
+        private static readonly ChallengeKind[] s_challenges = { ChallengeKind.Flowers, ChallengeKind.SlingshotTables, ChallengeKind.TreasureRolls };
+
         // ---- What they share ----------------------------------------------------------------------------------------------------
 
         private static string T(string key) => PlaytestText.T(key);
@@ -270,8 +333,10 @@ namespace Bloomlings.Playtest.Design
             .Step(act, T(prefix + ".howto.act"))
             .Prize((p, box) => Treasures(p, box, b => ChestOpeningView.Rest(p, chest.Rig, ChestOpening.RestIn(chest.Rig, b, 1f))), T(prefix + ".howto.prize"));
 
-        /// <summary>A won level: nine cubes of its board in the cream frame, the green check over the corner.</summary>
-        private static void Board(IPainter p, Box box)
+        private static void Board(IPainter p, Box box) => Board(p, box, check: true);
+
+        /// <summary>A won level: nine cubes of its board in the cream frame, the green check over the corner (<paramref name="check"/> off: a level to play).</summary>
+        internal static void Board(IPainter p, Box box, bool check)
         {
             Framed(p, box, inner =>
             {
@@ -284,7 +349,10 @@ namespace Bloomlings.Playtest.Design
                     Kit.BoardCube(p, cube, RoundMaterial.All[s_cubes[i]], look);
                 }
             });
-            Kit.CheckBadge(p, box.Right - (0.12f * box.Width), box.Bottom - (0.12f * box.Height), 0.50f * box.Width);
+            if (check)
+            {
+                Kit.CheckBadge(p, box.Right - (0.12f * box.Width), box.Bottom - (0.12f * box.Height), 0.50f * box.Width);
+            }
         }
 
         /// <summary>A cream frame with a thin wooden line round it and what stands in it.</summary>
@@ -362,7 +430,7 @@ namespace Bloomlings.Playtest.Design
             Box.FromCenter(box.Left + (x * box.Width), box.Top + (y * box.Height), side * box.Height * 1.2f, side * box.Height);
 
         /// <summary>A Decor picture fitted in <paramref name="box"/> with its proportions.</summary>
-        private static void Fit(IPainter p, string picture, Box box)
+        internal static void Fit(IPainter p, string picture, Box box)
         {
             string name = Decor(picture);
             if (p.SpriteSize(name) is (int Width, int Height) size && size.Width > 0)

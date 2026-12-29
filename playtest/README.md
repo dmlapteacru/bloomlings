@@ -95,6 +95,9 @@ full playtest also compiles the designed screens of `playtest/design/` and the h
   - Summer Bingo, Summer Fest's page (the owner's word of 2026-12-26, `contracts/look.md` §6.33; frames 900-918; `BingoScreen`, `BingoSession`, pictures and cards by `tools/summer-bingo`):
     `--summer-bingo-motion <dir> 1` films a picture chosen, its level, the win coming back with two lines, the other cards and a full card's chest, `2` the last picture and the grand prize, `3` "Pick for me!", at the
     true speed; `--bingo-loading` plays it alone on a slow phone (`BingoLoadingCheck` on every preview run).
+  - The two challenge pages, Lucky Catch and Movie Night (the owner's word of 2026-12-29, `contracts/look.md` §6.37; frames 930-948): `design/ChallengeSession.cs` (the saves
+    `lucky-catch.txt`, `movie-night.txt` and what counts for them), `design/ChallengePages.cs`, `LuckyCatchScreen.cs`, `MovieNightScreen.cs`. `--challenge-motion <dir> lucky` (or `movie`) films
+    one at its true speed; `--challenge-loading` plays both alone on a slow phone (`ChallengeLoadingCheck` on every preview run).
   - Egg Trail, Easter's map page (the owner's word of 2026-12-25, `contracts/look.md` §6.32; the shared trail page of Heart Week, frames 880-895 and 897, a tap on the eggs of its bar;
     `--egg-trail-motion <dir> 1` films the way down the map and five wins, `2` the golden egg, at the true speed through `Film.cs`; pictures by
     `tools/egg-trail`; a new event of the kind: the skill `bloomlings-trail-event`);

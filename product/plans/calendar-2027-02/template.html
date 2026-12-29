@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Календарь игры</title>
+<meta name="claude:search" content="Планировщик на 91 день, с 1 февраля по 2 мая 2027 года: какие ивенты, мини-игры, гонки, пассы, задания и продажи идут в игре каждый день. Можно листать дни и видеть главный экран телефона с пузырьками, смотреть календарь по неделям и список всех образов, аватарок, рамок и анимаций с датами. Лайвопс-календарь, расписание ивентов, контент-план.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4ef;--panel:#fff;--ink:#17241c;--soft:#51635a;--line:#d3dfd6;--hush:#e3ece5;--event:#c92a5e;--mini:#2368c4;--race:#9a5b00;--pass:#7a3fb5;--bar:#1f7a3d;--on:#fff;--pick:#17241c;--shade:31,122,61}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1712;--panel:#17211b;--ink:#eaf2ec;--soft:#a3b5aa;--line:#2c3b32;--hush:#202d25;--event:#f0567f;--mini:#4f9bff;--race:#c98a2b;--pass:#a884e8;--bar:#3fae6a;--on:#0c120e;--pick:#eaf2ec;--shade:63,174,106}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1712;--panel:#17211b;--ink:#eaf2ec;--soft:#a3b5aa;--line:#2c3b32;--hush:#202d25;--event:#f0567f;--mini:#4f9bff;--race:#c98a2b;--pass:#a884e8;--bar:#3fae6a;--on:#0c120e;--pick:#eaf2ec;--shade:63,174,106}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;font-weight:900;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;font-weight:900;margin:52px 0 6px}
+p{margin:0 0 12px;max-width:68ch}.soft{color:var(--soft)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mini);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 28px;margin:22px 0 0;padding:0}
+.facts div{display:flex;flex-direction:column}.facts dt{order:2;color:var(--soft);font-size:14px;line-height:1.35}.facts dd{margin:0;font-weight:900;font-size:34px;line-height:1.1}
+.look{display:grid;grid-template-columns:292px minmax(0,1fr);gap:32px;align-items:start;margin-top:30px}
+.look h2{margin-top:0}
+aside{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;scrollbar-width:thin}
+.step{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;margin-bottom:10px;text-align:center}
+.step b{display:block;font-weight:900;font-size:19px;line-height:1.2}.step span{font-size:13px;color:var(--soft)}
+.step button,.shut{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:900;font-size:20px;line-height:1}
+.step button:disabled{opacity:.35;cursor:default}
+.phone{position:relative;width:272px;height:560px;margin:0 auto;border-radius:34px;border:7px solid #1b2420;overflow:hidden;background:#8cc56b center/cover;color:#fff;font-weight:900;user-select:none}
+.top{position:absolute;inset:14px 10px auto;display:flex;justify-content:flex-end;gap:7px;font-size:12px}
+.pill{background:rgba(24,34,58,.72);border-radius:20px;padding:3px 9px 3px 3px;display:flex;align-items:center;gap:4px}.pill img{width:20px;height:20px;object-fit:contain}
+.week{position:absolute;left:34px;right:34px;top:50px;height:22px;border-radius:12px;background:#4b2f1c;border:2px solid #fff1cf;font-size:11px;text-align:center;line-height:18px;overflow:hidden}
+.week i{position:absolute;inset:0 auto 0 0;background:#58b537}.week em{position:relative;font-style:normal;text-shadow:0 1px 2px #23400f}
+.col{position:absolute;top:80px;display:flex;flex-direction:column;gap:3px;width:62px}.col.l{left:5px}.col.r{right:5px}
+.bub{position:relative;height:73px;text-align:center}
+.bub>img,.bub>.none{width:54px;height:54px;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 2px 2px rgba(20,40,20,.35))}
+.bub .none{border-radius:50%;border:3px dashed #fff;background:rgba(201,42,94,.75);display:grid;place-items:center;font-size:20px}
+.bub .duo{height:58px;display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(0 2px 2px rgba(20,40,20,.35))}.bub .duo img{height:56px;width:auto;margin:0 -8px}.bub .duo.four img{height:42px;margin:0 -10px}.bub .shot{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.bub .pad{width:46px;height:52px;margin:1px auto 0;border-radius:9px;background:#fff6df;border:3px solid #b06a2c;display:block;padding:5px 5px 0}.bub .pad i{display:block;height:5px;border-radius:3px;background:#5cb83a;margin-bottom:6px}.bub .pad i:last-child{background:#d9c6a0}
+.bub small{position:absolute;left:50%;transform:translateX(-50%);bottom:5px;white-space:nowrap;background:#fff6df;color:#4a2c12;border-radius:9px;padding:0 6px;font-size:10.5px;line-height:16px;font-weight:800;box-shadow:0 1px 2px rgba(20,40,20,.35)}
+.team{position:absolute;left:42px;right:42px;bottom:112px}.team img{width:100%;display:block}
+.play{position:absolute;left:62px;right:62px;bottom:66px;height:42px;border-radius:22px;background:#5cb83a;border:3px solid #e9ffd4;text-align:center;line-height:35px;font-size:17px;text-shadow:0 1px 2px #23400f}
+.menu{position:absolute;left:12px;right:12px;bottom:12px;height:42px;border-radius:21px;background:#9b5f2d;display:flex;justify-content:space-around;align-items:center}.menu i{width:22px;height:22px;border-radius:7px;background:rgba(255,241,207,.75)}.menu i:nth-child(3){background:#6cc244;width:34px;height:34px}
+.list{list-style:none;margin:14px 0 0;padding:0;font-size:14.5px;line-height:1.35}
+.list li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:4px;display:inline-block}.list span:last-child{color:var(--soft);font-size:13px}
+.event{background:var(--event)}.mini{background:var(--mini)}.race{background:var(--race)}.pass{background:var(--pass)}.sale{background:var(--bar)}.always{background:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0 0 14px;color:var(--soft)}.key .dot{margin-right:6px;vertical-align:-1px}
+.names,.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.names{font-size:13px;color:var(--soft);font-weight:700}.names span{padding:0 7px}
+.row{position:relative;background:var(--panel);border-radius:12px;margin-bottom:8px;grid-auto-rows:26px;row-gap:3px;padding-bottom:3px;overflow:hidden}
+.day{grid-row:1/-1;appearance:none;border:0;border-left:1px solid var(--hush);background:none;cursor:pointer;padding:4px 6px 5px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.day:first-of-type{border-left:0}.day:hover{background:var(--hush)}.day[aria-pressed=true]{background:var(--hush);box-shadow:inset 0 0 0 2.5px var(--pick);border-radius:12px}
+.day:focus-visible{outline-offset:-3px}
+.day b{font-weight:800;font-size:14px;line-height:18px;white-space:nowrap}.day .fest{color:var(--event)}
+.day u{text-decoration:none;align-self:flex-start;font-size:12.5px;font-weight:800;line-height:19px;min-width:21px;text-align:center;border-radius:7px}
+.run{pointer-events:none;z-index:1;color:var(--on);display:flex;align-items:center;gap:5px;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;margin:0 2px;padding:0 6px 0 3px;border-radius:0}
+.run img{width:22px;height:22px;object-fit:contain;flex:none}.run img.shot{object-fit:cover;border-radius:6px}.run.from{border-top-left-radius:9px;border-bottom-left-radius:9px;margin-left:4px}.run.to{border-top-right-radius:9px;border-bottom-right-radius:9px;margin-right:4px}
+.run.one{padding:0;justify-content:center}.run span{overflow:hidden;text-overflow:ellipsis}.run.thin{font-size:11.5px;align-self:end;line-height:18px;height:18px;padding-left:7px}
+.run.todo{--k:var(--event);background:repeating-linear-gradient(135deg,var(--k) 0 9px,color-mix(in srgb,var(--k) 76%,#000) 9px 18px)}.run.sale.todo{--k:var(--bar)}.run.pass.todo{--k:var(--pass)}
+.wide{overflow-x:auto;margin:14px 0 0}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th{text-align:left;font-size:13.5px;color:var(--soft);font-weight:700;padding:0 14px 6px 0;vertical-align:bottom}td{border-top:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+#games td{vertical-align:middle}td img{width:30px;height:30px;object-fit:contain;vertical-align:-9px;margin-right:8px}.nm{font-weight:800;white-space:nowrap}
+.goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin:12px 0 0}
+.good{background:var(--panel);border-radius:16px;padding:12px 10px 11px;text-align:center;font-size:13.5px;line-height:1.3;color:var(--soft)}.good img{height:104px;max-width:100%;object-fit:contain;display:block;margin:0 auto 7px}.good.flat img{height:auto;width:100%;border-radius:11px}.good b{display:block;color:var(--ink);font-weight:800;font-size:14.5px}
+.good .none{height:104px;display:grid;place-items:center;font-size:40px;font-weight:900;color:var(--soft);border:3px dashed var(--line);border-radius:14px;margin-bottom:7px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 28px;margin-top:12px}.sets b{display:block;font-weight:800;margin-bottom:6px}.sets div div{display:flex;flex-wrap:wrap;gap:7px}.sets img{width:58px;height:58px;object-fit:contain;border-radius:15px}
+h3{font-size:18px;font-weight:900;margin:30px 0 2px}
+.today{margin:14px 0 0;font-size:14.5px;line-height:1.35}.today b{font-weight:800}.today ol{margin:6px 0 0;padding-left:20px}.today li{margin-bottom:4px;padding-left:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px 40px}
+ol{padding-left:22px;margin:10px 0 0;max-width:76ch}ol li{margin-bottom:11px;padding-left:4px}ol b,.two b{font-weight:800}
+ul.plain{padding-left:20px;margin:6px 0 12px}ul.plain li{margin-bottom:6px}
+dialog{border:0;border-radius:24px 24px 0 0;margin:auto auto 0;width:100%;max-width:460px;max-height:94vh;overflow:auto;background:var(--bg);color:var(--ink);padding:14px 16px 24px}
+dialog::backdrop{background:rgba(8,14,10,.6)}.shut{display:block;margin:14px auto 0;width:auto;padding:0 22px;font-size:16px}
+@media (max-width:940px){.look{grid-template-columns:minmax(0,1fr);gap:34px}aside{position:static;max-height:none}aside .list{max-width:420px;margin-inline:auto}aside .step{max-width:420px;margin-inline:auto}}
+@media (max-width:560px){main{padding:20px 10px 48px}main>*:not(.look){margin-inline:4px}.run{font-size:11.5px;gap:3px;padding-right:3px}.run img{width:19px;height:19px}.day{padding:4px 4px 5px}.day b{font-size:12.5px}.names span{padding:0 4px}.stack thead{display:none}.stack tr{display:block;border-top:1px solid var(--line);padding:9px 0}.stack td{display:block;border:0;padding:1px 0}.stack td.n{text-align:left}.stack .nm{white-space:normal}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}}
+@media (prefers-reduced-motion:no-preference){.bub{animation:pop .22s ease-out both}@keyframes pop{from{transform:scale(.8);opacity:0}}}
+</style>
+</head>
+<body>
+<main>
+<h1>Календарь игры: 1&nbsp;февраля – 2&nbsp;мая&nbsp;2027</h1>
+<p>Черновик на 13 недель. Со вторника по четверг одна мини-игра, с пятницы по воскресенье вторая, в выходные ещё и гонка. В четырёх неделях, когда открывается большой ивент, второй мини-игры нет. Каждый день три задания, и почти всегда на главном экране что-то продаётся.</p>
+<dl class="facts" id="facts"></dl>
+
+<section class="look">
+<aside aria-label="Главный экран в выбранный день"><div id="day"></div></aside>
+<div>
+<h2>Что идёт каждый день</h2>
+<p class="soft">Нажмите на день, чтобы увидеть главный экран и задания. Число внизу дня показывает, сколько пузырьков стоит на экране. Полоски в косую линию ещё не сделаны.</p>
+<div class="key"><span><i class="dot event"></i>большой ивент</span><span><i class="dot mini"></i>мини-игра</span><span><i class="dot race"></i>гонка</span><span><i class="dot pass"></i>пасс</span><span><i class="dot sale"></i>продажа</span></div>
+<div id="cal"></div>
+</div>
+</section>
+
+<h2>Какие мини-игры нам подходят</h2>
+<p>Жетоны у нас копятся медленно: уровень идёт полторы минуты и дольше. Поэтому важны две вещи. Одна победа должна сразу что-то менять в мини-игре. А когда игрок поймал множитель и получил целую кучу жетонов, игра должна уметь её съесть.</p>
+<div class="wide"><table class="stack"><thead><tr><th>Игра</th><th>Что даёт одна победа</th><th>Если жетонов сразу много</th><th>Решение</th></tr></thead><tbody id="fit"></tbody></table></div>
+
+<h2>Задания</h2>
+<div class="two">
+<div><p>Каждый день три задания: одно про уровни, одно про то, что идёт сегодня (мини-игра, ивент или гонка), одно про то, как играть. За большую часть заданий недели отдельный сундук.</p><p>Задание зовёт в мини-игру, мини-игра просит жетоны, жетоны дают уровни. А награда за задание сама даёт жетоны, монеты или бустер.</p></div>
+<div><p><b>Сколько их нужно.</b> <span id="tasksCount"></span> Они повторяются с разными числами, и этого хватает на все три месяца.</p><p><b>Чего избегать.</b> Заданий вида «собери 150 красных кубиков»: на следующем уровне красных может не быть вовсе. Поэтому считаем любые кубики.</p></div>
+</div>
+
+<h2>Что продаём, а что дарим</h2>
+<p>Образы героев только продаются, за прохождение их не дают. Рамки и аватарки игрок выигрывает в ивентах или берёт в платной половине пасса. Анимации продаются, две из них за монеты.</p>
+<h3>Образы героев</h3>
+<div class="goods" id="skins"></div>
+<h3>Анимации</h3>
+<div class="goods" id="anims"></div>
+<h3>Аватарки</h3>
+<div class="sets" id="avatars"></div>
+<h3>Рамки</h3>
+<div class="sets" id="frames"></div>
+<p class="soft" style="margin-top:14px">Для четырёх пассов нужны свои рамки, их ещё нет. Старая Bramble Frame за монеты сейчас нигде не продаётся, в план она не входит.</p>
+
+<h2>Сколько контента уходит и что нужно сделать</h2>
+<div class="wide"><table class="stack"><thead><tr><th>Что</th><th>Есть сейчас</th><th>Уходит за три месяца</th><th>Нужно сделать</th></tr></thead><tbody>
+<tr><td class="nm">Образы героев</td><td>19: четыре бесплатных, 15 на продажу</td><td>11 в продаже, ещё четыре летних ждут июня</td><td>4 новых, по одному на паузу между праздниками</td></tr>
+<tr><td class="nm">Анимации</td><td>10</td><td>7 за деньги, 2 за монеты, 1 бесплатно</td><td>Ничего. С мая нужны новые, по две в месяц</td></tr>
+<tr><td class="nm">Аватарки</td><td>20</td><td>4 выигрываются, 2 в золотых пассах</td><td>2 новые, для ивент-пассов</td></tr>
+<tr><td class="nm">Рамки</td><td>9</td><td>4 в ивентах</td><td>4 новые, по одной на пасс</td></tr>
+<tr><td class="nm">Большие ивенты</td><td>Heart Week, Rooftop Romance, Egg Trail, Earth Day, на лето Summer Bingo</td><td>5</td><td>1, к 8 Марта</td></tr>
+<tr><td class="nm">Пассы</td><td>1, Sweet Hearts</td><td>4</td><td>3 оформления: шапка, логотип, награды</td></tr>
+<tr><td class="nm">Мини-игры</td><td>По 6 стадий, у тропы одна карта из трёх берегов</td><td id="stages"></td><td>Стадии делает программа. Карты тропы задаются настройками</td></tr>
+<tr><td class="nm">Гонки</td><td>2 вида, но длятся 2 часа</td><td>13 выходных</td><td>Длину в два дня и соперников под неё</td></tr>
+<tr><td class="nm">Задания</td><td>Нет</td><td>3 в день, 273 за всё время</td><td>Страницу заданий, картинку пузырька и счётчики</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">Новые образы удобно делать про ту мини-игру, которая идёт на этой неделе: садовник к Саду, пират к Пиратской тропе, зельевар к Нектару. Тогда пузырёк с образом и пузырёк с игрой рекламируют друг друга.</p>
+
+<h2>Что отложено</h2>
+<ul class="plain">
+<li><b>Множители.</b> x2 от полосы недели и x2, x3 за победы подряд. Полоса на главном экране обнуляется каждый понедельник, место под неё в календаре уже есть.</li>
+<li><b>Сколько жетонов давать за уровень.</b> Считаем после вашей статистики и вместе с множителями.</li>
+<li><b>Цены.</b> Для образов раньше предлагались $2.99 за один, $4.99 за пару, $7.99 за всех четверых. Здесь я их не трогал.</li>
+</ul>
+
+<h2>Что решить вам</h2>
+<ol>
+<li><b>Пять игр.</b> Четыре игры героев и Пиратская тропа. При двух играх в неделю четырёх мало: каждая возвращалась бы раз в две недели.</li>
+<li><b>Пассы по очереди.</b> Во время ивента идёт ивент-пасс, между ними золотой. Два платных пасса сразу мешали бы друг другу.</li>
+<li><b>Аватарки Дня Валентина.</b> Heart Princess и Heart King сейчас дают и Rooftop Romance, и пасс. Предлагаю оставить их за Rooftop Romance, а пассу сделать свою.</li>
+<li><b>Четыре новых образа и ивент к 8 Марта.</b> Картинки генерируете вы, я подготовлю промпты.</li>
+</ol>
+</main>
+<dialog id="sheet" aria-label="Главный экран в выбранный день"><div id="sheetDay"></div><button class="shut" id="shut">Закрыть</button></dialog>
+<script>
+{
+const C=/*DATA*/,P=/*PICS*/;
+const DAY=864e5,num=s=>Date.parse(s+'T00:00:00Z')/DAY,first=num(C.from),last=num(C.to),N=last-first+1;
+const MON=['января','февраля','марта','апреля','мая'],WD=['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'],WS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const date=i=>new Date((first+i)*DAY),dm=i=>date(i).getUTCDate()+' '+MON[date(i).getUTCMonth()],iso=i=>date(i).toISOString().slice(0,10);
+const word=(n,a,b,c)=>{const t=n%100,o=n%10;return t>10&&t<20||o>4||!o?c:o===1?a:b};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pic=k=>{const i=new Image();i.src=P[k];i.alt='';return i};
+const $=id=>document.getElementById(id);
+const runs=[];
+const add=(kind,g,a,b,id)=>runs.push({kind,id,name:g.name,pic:g.pic,ready:g.ready,note:g.note,a:num(a)-first,b:num(b)-first});
+for(const[k,a,b]of C.events)add('event',C.games[k],a,b,k);
+for(const[k,a]of C.minis)runs.push({kind:'mini',key:k,name:C.games[k].name,pic:C.games[k].pic,a:num(a)-first,b:num(a)-first+C.miniDays-1});
+for(const[k,a,n]of C.races)runs.push({kind:'race',key:k,name:C.games[k].name,short:C.games[k].short,pic:C.games[k].pic,a:num(a)-first,b:num(a)-first+n-1});
+for(const p of C.passes)add('pass',{name:p.name,pic:'bubble-bloompass',ready:p.ready},p.from,p.to);
+for(const o of C.sales)runs.push({kind:'sale',sale:o.kind,name:o.name,pic:o.pic,items:o.items||[],ready:o.ready,a:num(o.from)-first,b:num(o.to)-first});
+for(const s of C.always)runs.push({kind:'always',name:s.name,pic:s.pic,note:s.note,key:s.key,a:0,b:N-1});
+const at=i=>runs.filter(r=>r.a<=i&&i<=r.b),counts=[...Array(N).keys()].map(i=>at(i).length);
+const mean=counts.reduce((a,b)=>a+b)/N;
+const some=k=>[...Array(N).keys()].filter(i=>at(i).some(r=>r.kind===k)).length;
+for(const[v,x]of[[C.events.length,'больших ивентов, они занимают '+some('event')+' дней из '+N],[C.minis.length,'запуска мини-игр, пять игр по кругу'],[C.races.length,'гонок, каждые выходные'],[C.sales.length,'окон продаж, без продаж только '+(N-some('sale'))+' '+word(N-some('sale'),'день','дня','дней')],[mean.toFixed(1).replace('.',','),'пузырьков на главном экране в среднем, не больше '+Math.max(...counts)]]){const d=el('div');d.append(el('dt','',x),el('dd','',v));$('facts').append(d)}
+// a day's three tasks: one of levels, one of what is on, one of how to play
+function tasks(i){const T=C.tasks,on=at(i),m=on.find(r=>r.kind==='mini'),e=on.find(r=>r.kind==='event'),c=on.find(r=>r.kind==='race'),key=r=>r.key||r.id,take=(k,n)=>T[k][n%T[k].length],now=m&&(!e||i%2)?key(m):e?key(e):m?key(m):null;
+ return[take('level',i),now?take(now,i):take('style',i+3),c?take(key(c),i/7|0):take('style',i)]}
+
+let now=13;
+function left(r,i){const n=r.b-i;return n?'ещё '+(n+1)+' '+word(n+1,'день','дня','дней'):'последний день'}
+function tag(r,i){return r.kind==='always'?r.name.split(' R')[0]:(r.b-i)?(r.b-i+1)+' дн.':'до 24:00'}
+function face(r){if(r.pic)return pic(r.pic);if(r.key==='tasks'){const d=el('span','pad');for(let k=0;k<4;k++)d.append(el('i'));return d}if(r.sale==='anim'){const m=pic(r.items[0]);m.className='shot';return m}if(r.items&&r.items.length){const d=el('div','duo'+(r.items.length>2?' four':''));for(const k of r.items.slice(0,3))d.append(pic(k));return d}return el('span','none','?')}
+function show(box,i){
+ box.textContent='';const s=el('div','step'),p=el('button','','‹'),q=el('button','','›'),m=el('div');
+ p.setAttribute('aria-label','Предыдущий день');q.setAttribute('aria-label','Следующий день');p.disabled=!i;q.disabled=i===N-1;p.onclick=()=>pick(i-1);q.onclick=()=>pick(i+1);
+ const fest=C.days[iso(i)];m.append(el('b','',dm(i)),el('span','',WD[i%7]+(fest?', '+fest:'')+' · неделя '+(1+i/7|0)));s.append(p,m,q);
+ const f=el('div','phone');f.setAttribute('role','img');f.setAttribute('aria-label','Главный экран, '+dm(i)+': '+at(i).map(r=>r.name).join(', '));f.style.backgroundImage='url('+P.garden+')';
+ const t=el('div','top');for(const[k,x]of[['life','5'],['coin','1 240']]){const l=el('span','pill');l.append(pic(k),el('span','',x));t.append(l)}
+ const w=el('div','week'),fill=el('i'),done=Math.min(100,(i%7+1)*14);fill.style.width=done+'%';w.append(fill,el('em','','Полоса недели · день '+(i%7+1)));
+ const L=el('div','col l'),R=el('div','col r');
+ for(const r of at(i)){const b=el('div','bub');b.append(face(r),el('small','',tag(r,i)));(r.kind==='event'||r.kind==='mini'||r.kind==='race'||r.key==='tasks'?L:R).append(b)}
+ const h=el('div','team');h.append(pic('heroes'));const menu=el('div','menu');for(let k=0;k<5;k++)menu.append(el('i'));
+ f.append(t,w,h,L,R,el('div','play','Уровень'),menu);
+ const day=el('div','today'),ol=el('ol');day.append(el('b','','Задания дня'),ol);for(const x of tasks(i))ol.append(el('li','',x));
+ const u=el('ul','list');for(const r of at(i)){const l=el('li');l.append(el('i','dot '+r.kind),el('span','',r.name),el('span','',r.kind==='always'?r.note||'всегда':r.a===i&&r.b>i?'первый день из '+(r.b-r.a+1):left(r,i)));u.append(l)}
+ box.append(s,f,day,u)}
+function pick(i,open){if(i<0||i>=N)return;now=i;show($('day'),i);show($('sheetDay'),i);for(const b of document.querySelectorAll('.day'))b.setAttribute('aria-pressed',+b.dataset.i===i);if(open&&innerWidth<=940&&!$('sheet').open)$('sheet').showModal()}
+$('shut').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
+
+const cal=$('cal'),names=el('div','names');for(const w of WS)names.append(el('span','',w));cal.append(names);
+for(let w=0;w<N/7;w++){
+ const a=w*7,b=a+6,row=el('div','row'),here=k=>runs.filter(r=>r.kind===k&&r.a<=b&&r.b>=a).sort((x,y)=>x.a-y.a);
+ const lanes=[];for(const r of here('event')){let l=lanes.find(q=>q.every(o=>o.b<r.a||o.a>r.b));if(!l)lanes.push(l=[]);l.push(r)}
+ for(const k of['mini','race'])if(here(k).length)lanes.push(here(k));const ls=[];for(const r of here('sale')){let l=ls.find(q=>q.every(o=>o.b<r.a||o.a>r.b));if(!l)ls.push(l=[]);l.push(r)}lanes.push(...ls);if(here('pass').length)lanes.push(here('pass'));
+ const rows=lanes.length+2;row.style.gridTemplateRows='22px repeat('+(lanes.length)+',26px) 24px';
+ for(let d=0;d<7;d++){const i=a+d,t=el('button','day'),fest=C.days[iso(i)],g=date(i).getUTCDate();t.dataset.i=i;t.style.gridColumn=d+1;t.style.gridRow='1/'+(rows+1);t.append(el('b',fest?'fest':'',d&&g>1?g:g+' '+MON[date(i).getUTCMonth()].slice(0,3)));const n=el('u','',counts[i]);n.style.background='rgba(var(--shade),'+(.08+(counts[i]-3)*.13)+')';t.append(n);t.title=(fest?fest+'. ':'')+counts[i]+' '+word(counts[i],'пузырёк','пузырька','пузырьков');t.setAttribute('aria-label',dm(i)+', '+WD[d]+(fest?', '+fest:'')+': '+at(i).filter(r=>r.kind!=='always').map(r=>r.name).join(', '));t.onclick=()=>pick(i,true);row.append(t)}
+ lanes.forEach((l,k)=>{for(const r of l){const x=Math.max(r.a,a),y=Math.min(r.b,b),e=el('div','run '+r.kind+(r.a>=a?' from':'')+(r.b<=b?' to':'')+(x===y?' one':'')+(r.kind==='pass'?' thin':'')+(r.ready==='no'?' todo':''));e.style.gridColumn=(x-a+1)+'/'+(y-a+2);e.style.gridRow=k+2;const im=r.pic||(r.items&&r.items[0]);if(r.kind!=='pass'&&im){const m=pic(im);if(r.sale==='anim')m.className='shot';e.append(m)}if(x!==y||r.kind==='pass'||!im)e.append(el('span','',r.short||r.name));row.append(e)}});
+ cal.append(row)}
+
+const dates=(a,b)=>date(a).getUTCMonth()===date(b).getUTCMonth()?date(a).getUTCDate()+'–'+dm(b):dm(a)+' – '+dm(b);
+const FIT=[['garden','Несколько грядок. Видно, как открывается фигура','Копает сразу много грядок подряд','Берём'],['slingshot','Пара выстрелов, каждый роняет по 3–4 предмета','Проходит несколько столов подряд','Берём'],['droplet','Несколько капель, очки сразу летят в полосу','Лучшая для множителей: очкам нет предела','Берём'],['treasure','Бросок кубика: несколько шагов и приз на клетке','Едет дальше, карту можно сделать длиннее','Берём пятой'],['nectar','Одна проба рецепта с подсказкой','Лишнее пропадает: рецепту хватает трёх проб','Берём. Одна проба должна стоить несколько капель'],
+ ['bubble-butterfly','Один бросок сачка. Промах сжигает то, что копил целый уровень','Бросает дальше','В запас','Бабочки'],['bubble-ladybug','Почти ничего: жетон тратится только за ошибку','Хорошему игроку жетоны не нужны','В запас','Божьи коровки'],['bubble-flowerpop','Одна цепочка цветов','Пруду хватает 3–5 леек, остальное лишнее','В запас','Flower Pop'],[null,'','','Убираем, ваше решение','Грибы']];
+for(const[k,a,b,c,n]of FIT){const g=C.games[k],tr=el('tr'),h=el('td','nm'),cell=(l,x)=>{const d=el('td','',x);if(x)d.dataset.l=l;return d};if(g)h.append(pic(g.pic));h.append(g?g.name:n);tr.append(h,cell('Одна победа',a),cell('Если много',b),el('td','nm',c));$('fit').append(tr)}
+const kinds=Object.values(C.tasks).reduce((n,l)=>n+l.length,0);$('tasksCount').textContent='В черновике '+kinds+' '+word(kinds,'задание','задания','заданий')+'.';
+const tally=k=>C.minis.filter(m=>m[0]===k).length;$('stages').textContent='По 20 стадий на запуск: '+['garden','slingshot','nectar','droplet'].map(k=>C.games[k].name+' '+tally(k)*20).join(', ')+'. Тропе '+tally('treasure')+' карты';
+const windows=k=>runs.filter(r=>r.items&&r.items.includes(k)).map(r=>dates(r.a,r.b)+(r.name==='Последний шанс'?', последний шанс':r.name.startsWith('Все четверо')?', все четверо':'')),good=(box,k,name,note,flat)=>{const d=el('div','good'+(flat?' flat':''));d.append(k?pic(k):el('div','none','?'),el('b','',name));for(const x of[].concat(note))d.append(el('div','',x));$(box).append(d)};
+for(const[k,name,how]of C.skins)good('skins',k,name,how==='free'?'бесплатно, у всех':how==='summer'?'ждёт лета':windows(k));
+for(const r of runs)if(r.sale==='skin'&&!r.items.length)good('skins',null,r.name.replace('Новый: ',''),['нужно сделать',dates(r.a,r.b)]);
+for(const[k,name,how]of C.animations)good('anims',k,name,how||windows(k),true);
+for(const[box,list,pre]of[['avatars',C.avatars,''],['frames',C.frames,'frame-']])for(const[name,l]of list){const d=el('div'),w=el('div');for(const k of l)w.append(pic(pre+k));d.append(el('b','',name),w);$(box).append(d)}
+for(const T of document.querySelectorAll('table.stack')){const h=[...T.querySelectorAll('th')].map(x=>x.textContent);for(const r of T.tBodies[0].rows)[...r.cells].forEach((d,k)=>{if(k&&d.textContent&&!d.dataset.l)d.dataset.l=h[k]})}
+pick(now);
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')pick(now+1);if(e.key==='ArrowLeft')pick(now-1)});
+}
+</script>
+</body>
+</html>
