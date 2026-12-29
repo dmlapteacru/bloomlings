@@ -8,7 +8,7 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// Movie Night's page (the owner's mockup, video and words of 2026-12-29): Sprig and Drop before their screen in the garden, the film strip with the four
-    /// things they still need and the chest, and the list for the next thing. A done challenge is claimed with one big button; with the list claimed its thing
+    /// things they still need and the chest, and the list for the next thing. A done challenge is one big button, as large as its row; with the list claimed its thing
     /// comes into the scene and stays; with the tickets the film counts down and the chest opens.
     /// </summary>
     public static class MovieNightScreen
@@ -63,8 +63,9 @@ namespace Bloomlings.Playtest.Design
                 ChallengeRow c = r.Rows[0];
                 if (step == 0)
                 {
+                    Kit.RaisedRow(p, c.Row, 40f * r.V);
                     Kit.RaisedRow(p, c.Row, 40f * r.V, GardenLook.RowYou);
-                    Claim(p, c, r.V, 1f, null);
+                    Claim(p, c, null);
                     Kit.CheckBadge(p, c.Mark.CenterX, c.Mark.CenterY, c.Mark.Width);
                 }
                 else if (step == 1)
@@ -89,7 +90,7 @@ namespace Bloomlings.Playtest.Design
         private static void LastChest(IPainter p, DesignApp app, MovieNightRegions r, MovieNightSession s, float now)
         {
             p.Mark("ui.movienight.chest");
-            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, now, r.Screen, r.Safe, r.Chest, ChestOpening.SignPlace(r.Timer, p.U(1f)), (pp, _) => Scene(pp, r, s, now));
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, now, r.Screen, r.Safe, r.Chest, ChestOpening.NoSignPlace(r.Logo, p.U(1f)), (pp, _) => Scene(pp, r, s, now));
             if (ChestOpeningView.PushDrop(p, show, r.Panel, 0f, 1.2f))
             {
                 Panel(p, app, r, s, now);
@@ -117,14 +118,14 @@ namespace Bloomlings.Playtest.Design
             p.FillRect(r.Screen, C.MovieNightDusk);
             p.FillRect(new Box(r.Screen.Left, r.Scene.Bottom - 1f, r.Screen.Right, r.Screen.Bottom), C.MovieNightGrass);
             ChallengePages.Scene(p, s, ChallengeReelData.MovieNight, r.Screen, r.Scene, k => (ChallengeLook.Film(got, t < 0f ? t : t + k, t < 0f ? rest + k : rest), null, 0f));
+            if (s.Chest.Runs(now) || r.Scene.Bottom < r.Panel.Top + (30f * r.V))
+            {
+                ChallengePages.Foot(p, r.Screen, r.Scene, Lawn);
+            }
+
             if (!s.Game.Finished)
             {
                 return;
-            }
-
-            if (s.Chest.Runs(now))
-            {
-                ChallengePages.Foot(p, r.Screen, r.Scene, Lawn);
             }
 
             (float two, float one, float flash) = ChallengeLook.Countdown(t < 0f ? float.MaxValue : t);
@@ -256,34 +257,50 @@ namespace Bloomlings.Playtest.Design
             ChallengeTask task = fresh ? game.Tasks[i] : s.Before[i];
             bool claimed = !fresh || game.Claimed(i), ready = fresh && game.Ready(i);
             float v = r.V, since = claimed ? s.SinceClaim(i, now) : float.MaxValue;
-            Kit.RaisedRow(p, c.Row, 40f * v, claimed ? GardenLook.RowYou : null);
-            ChallengePages.Icon(p, task.Kind, c.Icon);
             if (claimed)
             {
-                ChallengePages.Words(p, task, new Box(c.Text.Left, c.Row.Top, c.Mark.Left - (12f * v), c.Row.Bottom), 48f * v, 2, left: true);
-                float mark = Motion.Back(since / ChallengeLook.MarkSeconds);
-                p.PushTransform(0f, 0f, Math.Max(0.01f, mark), c.Mark.CenterX, c.Mark.CenterY);
-                Kit.CheckBadge(p, c.Mark.CenterX, c.Mark.CenterY, c.Mark.Width);
-                p.PopTransform();
-                float gone = 1f - Motion.In(since / 0.2f);
-                if (gone > 0f)
+                (float tall, bool back) = ChallengeLook.ClaimOut(since);
+                p.PushSquash(1f, tall, c.Row.CenterX, c.Row.CenterY);
+                if (back)
                 {
-                    Claim(p, c, v, gone, null);
+                    Kit.RaisedRow(p, c.Row, 40f * v, GardenLook.RowYou);
+                    ChallengePages.Icon(p, task.Kind, c.Icon);
+                    ChallengePages.Words(p, task, new Box(c.Text.Left, c.Row.Top, c.Mark.Left - (12f * v), c.Row.Bottom), 52f * v, 2, left: true);
+                    float mark = Motion.Back((since - ChallengeLook.MarkFrom) / ChallengeLook.MarkSeconds);
+                    p.PushTransform(0f, 0f, Math.Max(0.01f, mark), c.Mark.CenterX, c.Mark.CenterY);
+                    Kit.CheckBadge(p, c.Mark.CenterX, c.Mark.CenterY, c.Mark.Width);
+                    p.PopTransform();
+                }
+                else
+                {
+                    Claim(p, c, null);
                 }
 
+                p.PopTransform();
                 return;
             }
 
-            float share = s.Share(i, game.Progress(i) / (float)task.Target, now);
-            if (ready && share >= 0.999f)
+            float share = s.Share(i, game.Progress(i) / (float)task.Target, now), full = ready ? s.SinceFull(i, now) : -1f;
+            if (full < ChallengeLook.ClaimSeconds)
+            {
+                Kit.RaisedRow(p, c.Row, 40f * v);
+                ChallengePages.Icon(p, task.Kind, c.Icon);
+                ChallengePages.Words(p, task, c.Text, 50f * v, 1, left: true);
+                ChallengePages.Bar(p, c.Bar, share, s.Counts[i].For((int)Math.Round(share * task.Target), task.Target));
+            }
+
+            if (full >= 0f)
             {
                 bool free = !s.Busy(now) && !app.DrawingCovered;
-                Claim(p, c, v, 1f, free ? () => s.Claim(i, app.Now) : null);
+                (float size, float alpha) = ChallengeLook.ClaimIn(full);
+                p.PushAlpha(alpha);
+                p.PushTransform(0f, 0f, size, c.Row.CenterX, c.Row.CenterY);
+                Claim(p, c, free ? () => s.Claim(i, app.Now) : null);
+                p.PopTransform();
+                p.PopAlpha();
                 return;
             }
 
-            ChallengePages.Words(p, task, c.Text, 46f * v, 1, left: true);
-            ChallengePages.Bar(p, c.Bar, share, s.Counts[i].For((int)Math.Round(share * task.Target), task.Target));
             if (!ready && !app.DrawingCovered && fresh && !s.Busy(now))
             {
                 // The prototype's test: a tap on a challenge adds a third of it.
@@ -293,14 +310,14 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly Action s_none = () => { };
 
-        /// <summary>The big Claim over the whole row but its picture (the owner's word of 2026-12-29).</summary>
-        private static void Claim(IPainter p, ChallengeRow c, float v, float scale, Action? action)
+        /// <summary>The Claim's letters: larger than the pills', as its button is.</summary>
+        private static readonly TypeStyle s_claim = NavigationSkin.Balance with { Size = 64 };
+
+        /// <summary>The Claim, as large as the whole row (the owner's word of 2026-12-29).</summary>
+        private static void Claim(IPainter p, ChallengeRow c, Action? action)
         {
             p.Mark("ui.movienight.claim");
-            Box box = new Box(c.Text.Left - (8f * v), c.Row.Top + (0.10f * c.Row.Height), c.Row.Right - (22f * v), c.Row.Bottom - (0.12f * c.Row.Height));
-            p.PushTransform(0f, 0f, scale, box.CenterX, box.CenterY);
-            HomeTeamScreen.Pill(p, box, PlaytestText.T("movienight.claim"), action ?? s_none, SkinSlices.PillGreen, NavigationSkin.Balance, hit: action != null);
-            p.PopTransform();
+            HomeTeamScreen.Pill(p, c.Row, PlaytestText.T("movienight.claim"), action ?? s_none, SkinSlices.PillGreen, s_claim, hit: action != null);
         }
     }
 }

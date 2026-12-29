@@ -5,11 +5,11 @@
     playtest/herovideo/luckycatch-NNN.webp, movienight-NNN.webp      the frames, a clip's only the rows that move (`rows`)
     playtest/herovideo/<scene>-plate-<clip>.webp                     what stands still behind such a clip
     client/Assets/Bloomlings/UI/Design/ChallengeReelData.cs          the clips for the kit (never edited by hand)
-    client/Assets/Bloomlings/Art/Decor/Resources/Decor/luckycatch-catch.png    the caught fish cut out of its frame: the game flies it to the bar
 
-Lucky Catch: Twig's rest is closed into a loop along the optical flow (tools/home-team/preprocess.py); from the frame after the fish leaps off the
-hook the sky is painted clean, for from there the fish is the game's. Movie Night: a rest is played there and back, so it needs no seam; the first one
-is short, so it gets in-betweens; the wait before the projector starts is shortened.
+Lucky Catch: Twig's rest is closed into a loop along the optical flow (tools/home-team/preprocess.py); the fish leaps off the hook and is gone as in his video,
+and the game's light sets out from there (`GONE`). Movie Night: a rest is played there and back, so it needs no seam; the first one is short, so it gets
+in-betweens; none of its frames may hold a thing that is not there yet (a cup's edge comes in at 104). What happens between two rests goes faster than in the
+videos (the owner's word of 2026-12-29: about twice in Lucky Catch, the reel three times): `take` leaves frames out, evenly, more of them where nothing happens.
 
     python3 tools/challenges/frames.py            (ffmpeg, numpy, opencv, scipy, Pillow; about two minutes on four cores)
 """
@@ -23,15 +23,17 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.normpath(os.pa
 sys.path[:0] = [os.path.join(REPO, 'tools/home-team'), os.path.join(REPO, 'tools/artkit')]
 import preprocess  # noqa: E402
 import sheet  # noqa: E402
-OUT = os.path.join(REPO, 'playtest/herovideo'); W, H, QUALITY = 836, 1116, 70
+OUT = os.path.join(REPO, 'playtest/herovideo'); W, H, QUALITY = 836, 1116, 80
 
 # name, the source's frames (a, b both in), how they are taken, the rows that move (None: all)
 TIP, FLOAT = 442, 838                                # the rows the line hangs over, between the rod's tip and the float
-LUCKY = [('Rest', 9, 57, 'loop', None), ('Catch', 58, 176, 'all', None), ('After', 177, 240, 'clean', None)]
-MOVIE = [('Rest0', 0, 18, 'between', (430, 890)), ('Popcorn', 19, 57, 'all', None), ('Rest1', 58, 106, 'all', (430, 1096)), ('Drinks', 107, 139, 'all', (430, 1096)),
-         ('Rest2', 140, 214, 'all', (430, 1090)), ('Reel', 215, 425, 'short', None), ('Rest3', 426, 455, 'all', (220, 800)), ('Tickets', 456, 511, 'all', None), ('Rest4', 512, 576, 'all', (220, 930))]
-CLEAN = 190                                          # Lucky Catch's sky without the fish
-SHORT = (344, 401, 3)                                # the reel has landed, nothing happens until the projector starts: every third frame
+# (first, last, every how many) one after another; the frames taken are played 24 a second
+LUCKY = [('Rest', 'loop', (9, 57), None), ('Catch', 'take', [(58, 92, 2), (94, 116, 2), (118, 170, 4), (172, 182, 1)], None), ('After', 'clean', [(183, 213, 2), (214, 240, 1)], None)]
+MOVIE = [('Rest0', 'between', (0, 18), (430, 890)), ('Popcorn', 'take', [(19, 47, 1), (49, 57, 2)], None), ('Rest1', 'take', [(58, 93, 1)], (430, 1096)),
+         ('Drinks', 'take', [(94, 102, 4), (104, 120, 1), (122, 142, 2)], (430, 1096)), ('Rest2', 'take', [(143, 214, 1)], (430, 1090)),
+         ('Reel', 'take', [(215, 230, 3), (236, 311, 3), (315, 359, 4), (369, 393, 12), (401, 425, 2)], None), ('Rest3', 'take', [(426, 455, 1)], (220, 800)),
+         ('Tickets', 'take', [(456, 458, 2), (460, 496, 1), (499, 511, 3)], None), ('Rest4', 'take', [(512, 552, 2), (553, 576, 1)], (220, 930))]
+CLEAN, GONE = 190, 182                               # Lucky Catch's sky without the fish, and the last frame with some of it
 
 
 def decode(name):
@@ -47,11 +49,9 @@ def fish(frame, sky):
     body = nd.binary_opening(body, iterations=3); return np.where(nd.binary_dilation(body, iterations=2), np.maximum(soft, nd.binary_erosion(body, iterations=2)), 0)
 
 
-def caught(frame, sky):
-    """Writes the fish of the last frame it is in as a picture of its own: without the float at its chin, the sky taken back out of its edge. Its box in the frame."""
-    m = fish(frame, sky); y, x = np.mgrid[:H, :W]; m[(y > 343) & (x < 495 + (y - 343) * .64)] = 0; m = np.clip((m - .3) / .62, 0, 1); ys, xs = np.nonzero(m > .02); box = tuple(int(v) for v in (xs.min() - 2, ys.min() - 2, xs.max() + 3, ys.max() + 3))
-    a = m[..., None]; own = np.where(a > .05, np.clip((frame - (1 - a) * sky) / np.maximum(a, .05), 0, 255), frame); far = nd.distance_transform_edt(m < .97, return_indices=True)[1]; own = np.where(a < .97, own * .35 + own[far[0], far[1]] * .65, own)
-    im = Image.fromarray((np.dstack([own, m * 255])[box[1]:box[3], box[0]:box[2]] + .5).astype(np.uint8), 'RGBA'); sheet.bleed(im).save(os.path.join(sheet.DECOR, 'luckycatch-catch.png'), optimize=True); print('the fish', box); return box
+def gone(frame, sky):
+    """Where the fish was last seen: the middle of what is left of it."""
+    ys, xs = np.nonzero(fish(frame, sky) > .5); at = (int(xs.mean() + .5), int(ys.mean() + .5)); print('the fish is gone at', at); return at
 
 
 def cleaned(frame, sky):
@@ -75,16 +75,18 @@ def with_line(seam, a, b, t):
     return (o + .5).clip(0, 255).astype(np.uint8)
 
 
+def taken(parts): return [i for a, b, step in parts for i in range(a, b + 1, step)]
+
+
 def frames(f, clip):
-    name, a, b, how, _ = clip
-    if how == 'all': return [f[i] for i in range(a, b + 1)]
+    name, how, at, _ = clip
+    if how == 'take': return [f[i] for i in taken(at)]
+    if how == 'clean': return [cleaned(f[i], f[CLEAN]) if i < 186 else f[i] for i in taken(at)]
+    a, b = at
     if how == 'between': return [x for i in range(a, b) for x in (f[i], preprocess.between(f[i], f[i + 1], .5, None)[0])] + [f[b]]
-    if how == 'short': return [f[i] for i in range(a, SHORT[0])] + [f[i] for i in range(*SHORT)] + [f[i] for i in range(SHORT[1], b + 1)]
-    if how == 'loop':                                # the frames after the end turn into those before the start, both going on, along the flow
-        seam = []
-        for k in range(a): t = (k + 1) / (a + 1); t = t * t * (3 - 2 * t); seam.append(with_line(preprocess.between(f[b + 1 + k], f[k], t, None)[0], f[b + 1 + k], f[k], t))
-        return [f[i] for i in range(a, b + 1)] + seam
-    return [cleaned(f[i], f[CLEAN]) if i < 186 else f[i] for i in range(a, b + 1)]
+    seam = []                                        # 'loop': the frames after the end turn into those before the start, both going on, along the flow
+    for k in range(a): t = (k + 1) / (a + 1); t = t * t * (3 - 2 * t); seam.append(with_line(preprocess.between(f[b + 1 + k], f[k], t, None)[0], f[b + 1 + k], f[k], t))
+    return [f[i] for i in range(a, b + 1)] + seam
 
 
 def save(job):
@@ -95,24 +97,24 @@ def scene(name, source, clips, pool):
     f = decode(source); jobs, rows, at = [], [], 1
     for old in glob.glob(f'{OUT}/{name}-*.webp'): os.remove(old)
     for clip in clips:
-        pics = frames(f, clip); top, bottom = clip[4] or (0, H)
-        if clip[4]:
+        pics = frames(f, clip); top, bottom = clip[3] or (0, H)
+        if clip[3]:
             plate = np.median(np.stack(pics[::3]), axis=0).astype(np.uint8); jobs.append((f'{OUT}/{name}-plate-{clip[0].lower()}.webp', plate)); still = np.stack(pics)[:, [y for y in range(0, H, 4) if y < top or y >= bottom]].astype(np.int16)
             print(f'  {name} {clip[0]}: what is left still differs from its plate by {np.abs(still - plate[[y for y in range(0, H, 4) if y < top or y >= bottom]].astype(np.int16)).mean():.2f} of 255')
         for k, p in enumerate(pics): jobs.append((f'{OUT}/{name}-{at + k:03d}.webp', p[top:bottom]))
-        rows.append((clip[0], at - 1, len(pics), top, bottom, bool(clip[4]))); at += len(pics)
+        rows.append((clip[0], at - 1, len(pics), top, bottom, bool(clip[3]))); at += len(pics)
     size = sum(pool.map(save, jobs, chunksize=8)); print(f'{name}: {at - 1} frames, {size / 1e6:.1f} MB'); return f, rows, at - 1
 
 
 def main():
     with ProcessPoolExecutor(4) as pool:
         lucky, a, na = scene('luckycatch', 'lucky-catch.mp4', LUCKY, pool); _, b, nb = scene('movienight', 'movie-night.mp4', MOVIE, pool)
-    box = caught(lucky[LUCKY[1][2]], lucky[CLEAN])
+    at = gone(lucky[GONE], lucky[CLEAN])
     src = lambda n: hashlib.sha256(open(os.path.join(HERE, 'source', n), 'rb').read()).hexdigest()
     clip = lambda r: f'            new ReelClip("{r[0]}", {r[1]}, {r[2]}, {r[3]}, {r[4]}, {str(r[5]).lower()}),'
-    lines = ['// Written by tools/challenges/frames.py from the owner\'s videos; never edited by hand.', 'namespace Bloomlings.Client.UI.Design', '{', '    /// <summary>The challenge pages\' scenes: their clips (<see cref="ReelClip"/>) and where the caught fish is in its frame.</summary>',
-             '    public static class ChallengeReelData', '    {', f'        public const int Width = {W}, Height = {H};', '', '        /// <summary>The caught fish\'s box in the last frame of Lucky Catch\'s Catch (`Decor/luckycatch-catch.png`).</summary>',
-             f'        public static readonly Box Fish = new Box({box[0]}f, {box[1]}f, {box[2]}f, {box[3]}f);', '']
+    lines = ['// Written by tools/challenges/frames.py from the owner\'s videos; never edited by hand.', 'namespace Bloomlings.Client.UI.Design', '{', '    /// <summary>The challenge pages\' scenes: their clips (<see cref="ReelClip"/>) and where the caught fish is gone.</summary>',
+             '    public static class ChallengeReelData', '    {', f'        public const int Width = {W}, Height = {H};', '', '        /// <summary>Where the caught fish is seen last, as Lucky Catch\'s Catch ends: the light sets out from there.</summary>',
+             f'        public const float GoneX = {at[0]}f, GoneY = {at[1]}f;', '']
     for title, prefix, n, r in (('LuckyCatch', 'luckycatch', na, a), ('MovieNight', 'movienight', nb, b)):
         lines += [f'        public static readonly ChallengeReel {title} = new ChallengeReel("{prefix}", {n}, new[]', '        {'] + [clip(x) for x in r] + ['        });', '']
     lines[-1:] = ['    }', '}', '']; open(os.path.join(REPO, 'client/Assets/Bloomlings/UI/Design/ChallengeReelData.cs'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))

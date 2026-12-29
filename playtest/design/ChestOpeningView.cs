@@ -500,6 +500,11 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         private static void Sign(IPainter p, in ChestShow show)
         {
+            if (!(show.Plan.TitleKey is string titleKey))
+            {
+                return;
+            }
+
             ChestOpeningLayout l = show.Layout;
             float height = -1f, near = 1f, lift, rock, alpha = 1f;
             if (show.Plan.Turns)
@@ -523,7 +528,7 @@ namespace Bloomlings.Playtest.Design
             p.PushSquash(near, Math.Max(0.02f, -height), 0f, 0f);
             float w = ChestOpening.SignWidth * l.U, h = ChestOpening.SignHeight * l.U;
             Box sign = new Box(-w / 2f, -h / 2f, w / 2f, h / 2f);
-            string title = PlaytestText.T(show.Plan.TitleKey);
+            string title = PlaytestText.T(titleKey);
             if (Kit.HasSkin(p, SkinSlices.SignFlowers))
             {
                 p.Mark("ui.skin.sign");

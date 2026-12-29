@@ -1,32 +1,32 @@
 // Written by tools/challenges/frames.py from the owner's videos; never edited by hand.
 namespace Bloomlings.Client.UI.Design
 {
-    /// <summary>The challenge pages' scenes: their clips (<see cref="ReelClip"/>) and where the caught fish is in its frame.</summary>
+    /// <summary>The challenge pages' scenes: their clips (<see cref="ReelClip"/>) and where the caught fish is gone.</summary>
     public static class ChallengeReelData
     {
         public const int Width = 836, Height = 1116;
 
-        /// <summary>The caught fish's box in the last frame of Lucky Catch's Catch (`Decor/luckycatch-catch.png`).</summary>
-        public static readonly Box Fish = new Box(482f, 188f, 785f, 404f);
+        /// <summary>Where the caught fish is seen last, as Lucky Catch's Catch ends: the light sets out from there.</summary>
+        public const float GoneX = 628f, GoneY = 299f;
 
-        public static readonly ChallengeReel LuckyCatch = new ChallengeReel("luckycatch", 241, new[]
+        public static readonly ChallengeReel LuckyCatch = new ChallengeReel("luckycatch", 156, new[]
         {
             new ReelClip("Rest", 0, 58, 0, 1116, false),
-            new ReelClip("Catch", 58, 119, 0, 1116, false),
-            new ReelClip("After", 177, 64, 0, 1116, false),
+            new ReelClip("Catch", 58, 55, 0, 1116, false),
+            new ReelClip("After", 113, 43, 0, 1116, false),
         });
 
-        public static readonly ChallengeReel MovieNight = new ChallengeReel("movienight", 557, new[]
+        public static readonly ChallengeReel MovieNight = new ChallengeReel("movienight", 389, new[]
         {
             new ReelClip("Rest0", 0, 37, 430, 890, true),
-            new ReelClip("Popcorn", 37, 39, 0, 1116, false),
-            new ReelClip("Rest1", 76, 49, 430, 1096, true),
-            new ReelClip("Drinks", 125, 33, 430, 1096, true),
-            new ReelClip("Rest2", 158, 75, 430, 1090, true),
-            new ReelClip("Reel", 233, 173, 0, 1116, false),
-            new ReelClip("Rest3", 406, 30, 220, 800, true),
-            new ReelClip("Tickets", 436, 56, 0, 1116, false),
-            new ReelClip("Rest4", 492, 65, 220, 930, true),
+            new ReelClip("Popcorn", 37, 34, 0, 1116, false),
+            new ReelClip("Rest1", 71, 36, 430, 1096, true),
+            new ReelClip("Drinks", 107, 31, 430, 1096, true),
+            new ReelClip("Rest2", 138, 72, 430, 1090, true),
+            new ReelClip("Reel", 210, 60, 0, 1116, false),
+            new ReelClip("Rest3", 270, 30, 220, 800, true),
+            new ReelClip("Tickets", 300, 44, 0, 1116, false),
+            new ReelClip("Rest4", 344, 45, 220, 930, true),
         });
     }
 }

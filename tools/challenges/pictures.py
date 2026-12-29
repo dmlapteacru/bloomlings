@@ -109,7 +109,7 @@ def foot(h=880, w=F.W):
     frame = lambda name: np.asarray(Image.open(os.path.join(F.OUT, name)).convert('RGB')).astype(np.float32); y = np.arange(h)[:, None, None] / h
     def on(scene, under, keep, fade):
         k = np.clip((keep + fade - np.arange(h)[:, None]) / fade, 0, 1); k = (k * k * (3 - 2 * k))[..., None]; m = np.zeros_like(under); m[:200] = scene[::-1][:200]; return Image.fromarray((under * (1 - k) + m * k).clip(0, 255).astype(np.uint8))
-    lake = frame('luckycatch-150.webp')[540:780, 520:785]; calm = np.asarray(Image.fromarray(lake.astype(np.uint8)).resize((3, 4), Image.BOX).resize((265, 240), Image.BICUBIC)).astype(np.float32); near = 1.7
+    lake = frame('luckycatch-097.webp')[540:780, 520:785]; calm = np.asarray(Image.fromarray(lake.astype(np.uint8)).resize((3, 4), Image.BOX).resize((265, 240), Image.BICUBIC)).astype(np.float32); near = 1.7
     waves = quilt(lake - calm + 128, int(w / near) + 2, int(h / near) + 2, 120, 52, 4) - 128; waves = np.stack([np.asarray(Image.fromarray(waves[..., c]).resize((w, h), Image.BICUBIC)) for c in range(3)], -1)
     x = np.arange(w); stones = np.clip(np.maximum((225 - x) / 20, (x - 690) / 20), 0, 1)
     out('luckycatch-foot.jpg', on(frame('luckycatch-001.webp'), np.array([6, 120, 128.]) * (1 - y) + np.array([4, 72, 100.]) * y + waves * 1.25, 4 + 28 * stones, 44 + 32 * stones), 'the pond under Lucky Catch\'s scene, seen before the last chest: its stones whole, its ripples nearer and deeper', 'the owner\'s `tools/challenges/source/lucky-catch.mp4` (2026-12-29): its last rows mirrored, its own ripples')
@@ -122,7 +122,6 @@ def main():
     for n in ('wood', 'purple', 'red'): own(f'chest-{n}.png', f'challenge-chest-{n}.png', 360, f'a challenge page\'s {n} chest on its bar')
     for n, what in (('popcorn', 'the popcorn'), ('drinks', 'the drinks'), ('reel', 'the film reel'), ('tickets', 'the tickets')): own(n + '.png', f'movienight-{n}.png', 320, what + ' of Movie Night\'s film strip')
     own('fish.png', 'bubble-luckycatch.png', 480, 'Lucky Catch\'s bubble on Home: the fish'); own('reel.png', 'bubble-movienight.png', 480, 'Movie Night\'s bubble on Home: the film reel')
-    F.sheet.DECOR and ROWS.append(('luckycatch-catch.png', 'the fish Twig caught, flown by the game from the scene to the bar', 'the owner\'s `tools/challenges/source/lucky-catch.mp4` (2026-12-29), cut out of its last frame by `frames.py`', 'The owner'))
     top(); strip(); count(); foot(); wood()
     records.records('challenges', 'The challenge pages, Lucky Catch and Movie Night (2026-12-29)', 'By `tools/challenges/frames.py` and `pictures.py` from the owner\'s pictures, logos and two videos in `tools/challenges/source/` (his mockups are kept beside them).', '`tools/challenges`', ROWS)
 

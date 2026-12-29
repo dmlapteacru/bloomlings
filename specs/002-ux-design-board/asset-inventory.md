@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 22 | 0 | 22 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 174 | 416 | 590 |
+| UI kit | 174 | 417 | 591 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 21 | 9 | 30 |
 | Typography | 3 | 0 | 3 |
 | Audio | 13 | 3 | 16 |
-| **All** | **363** | **465** | **828** |
+| **All** | **363** | **466** | **829** |
 
 ## Brand
 
@@ -565,7 +565,8 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.luckycatch.scene` | Lucky Catch's pond: the owner's video in clips (`playtest/herovideo/luckycatch-NNN.webp`, tools/challenges/frames.py), Twig fishing round and round, the catch once through, and the same sky and boughs over it (`Decor/luckycatch-top.png`) | 930, 931, 932, 933, 934, 935, 936, 937, 938 | the upper part of the page | resting for ever; the catch; after it | Large | no | Later | nothing: the page does without it |
 | `ui.luckycatch.logo` | Lucky Catch's title (the owner's, `Decor/luckycatch-logo.png`) | 930, 931, 932, 933, 934, 935, 936, 937, 938 | the header | still | Medium | no | Later | nothing: the page does without it |
 | `ui.luckycatch.bar` | Lucky Catch's bar: the game's progress bar in blue with the owner's three chests at 10, 20 and 30 fish and the count on its plaque | 930, 931, 932, 933, 934, 935, 936, 937, 938 | under the title | filling; a chest reached; full | Medium | no | Later | nothing: the page does without it |
-| `ui.luckycatch.fish` | The owner's blue fish at the bar's head and in each challenge's prize (`Decor/challenge-fish.png`), and the orange one Twig caught (`luckycatch-catch.png`) leaping out of the scene into the bar, turning into it on its way with drops of water | 930, 931, 932, 933, 934, 935, 936, 937, 938 | the bar's head, the cards, between them | still; leaping; landing with a knock | Medium | no | Later | nothing: the page does without it |
+| `ui.luckycatch.fish` | The owner's blue fish at the bar's head and in each challenge's prize (`Decor/challenge-fish.png`) | 930, 931, 932, 933, 934, 935, 936, 937, 938 | the bar's head, the cards | still | Medium | no | Later | nothing: the page does without it |
+| `ui.luckycatch.light` | The light the caught fish is gone in (the owner's word of 2026-12-29): a flare where it vanishes, a ray with a long tail into the end of the bar's fill, shining there with a few sparkles while the fill runs up (`ChallengeLook.Light`, from the chest openings' glow) | 935, 936, 937 | from the scene into the bar | flaring; flying; in the bar | Medium | no | Later | nothing: the page does without it |
 | `ui.luckycatch.panel` | Lucky Catch's cream panel: the title, the three cards and the line under them | 930, 931, 932, 933, 934, 935, 936, 937, 938 | the lower half | to pick; one on | Medium | no | Later | nothing: the page does without it |
 | `ui.luckycatch.card` | A challenge's card: its picture, its words, the fish it brings, its own bar and Pick, Switch or, on the light green one that is on, that it is; turning over to the next challenge after a catch | 930, 931, 932, 933, 934, 935, 936, 937, 938 | the panel | to pick; on; another on; done; turning over | Medium | no | Later | nothing: the page does without it |
 | `ui.luckycatch.prize` | The pale pill with the fish a challenge brings (+3, +5, +8) | 930, 931, 932, 933, 934, 935, 936, 937, 938 | a card | still | Small | no | Later | nothing: the page does without it |
@@ -579,8 +580,8 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.movienight.thing` | The owner's popcorn, drinks, film reel and tickets (`Decor/movienight-popcorn.png` ...) on the strip: with its check, framed in gold as the next one, or dim under a padlock | 940, 941, 942, 943, 944, 945, 946, 947 | the strip | there; next; locked | Medium | no | Later | nothing: the page does without it |
 | `ui.movienight.panel` | Movie Night's cream panel: what the list is for and its rows | 940, 941, 942, 943, 944, 945, 946, 947 | the lower half | a list; turning over to the next | Medium | no | Later | nothing: the page does without it |
 | `ui.movienight.counter` | How many of the list are claimed, on a cream pill | 940, 941, 942, 943, 944, 945, 946, 947 | the panel's top right | 0/4 to 4/4 | Small | no | Later | nothing: the page does without it |
-| `ui.movienight.row` | A challenge's row: its picture, its words and its bar; done, the big Claim over it; claimed, light green with its check | 940, 941, 942, 943, 944, 945, 946, 947 | the panel | filling; done; claimed; turning over | Medium | no | Later | nothing: the page does without it |
-| `ui.movienight.claim` | The big green Claim over a done challenge's row (the owner's word of 2026-12-29) | 942, 943 | a row | waiting; pressed; shrinking away | Medium | no | Later | nothing: the page does without it |
+| `ui.movienight.row` | A challenge's row: its picture, its words and its bar; done, the Claim as large as it in its place; claimed, light green with its check | 940, 941, 942, 943, 944, 945, 946, 947 | the panel | filling; done; claimed; turning over | Medium | no | Later | nothing: the page does without it |
+| `ui.movienight.claim` | The green Claim as large as a done challenge's whole row (the owner's word of 2026-12-29) | 941, 942 | a row | coming; waiting; pressed; turning over | Medium | no | Later | nothing: the page does without it |
 | `ui.movienight.chest` | The owner's purple chest at the strip's end (`Decor/challenge-chest-purple.png`), and its opening on the grass (the game's purple `ChestRig`) | 940, 941, 942, 943, 944, 945, 946, 947 | the strip, then the grass | shut; opening; open | Medium | no | Later | nothing: the page does without it |
 | `ui.home.bubble.bloompass` | Home's Bloom Pass bubble (`Decor/bubble-bloompass.png`, his golden ticket with the winged heart) at the right under Treasure Trail, the season's time left on it and the "!" while a reward waits, opening the pass' full page | 2, 3, 750 | Home's right column | idle; pressed; a reward waiting | Medium | no | Later | the bubble's drawn stand-in |
 | `ui.home.bubble.gardenrace` | Home's Garden Race bubble (`Decor/bubble-gardenrace.png`, his Home icon: Sprig on the snail with the chequered flag) at the right under the Bloom Pass, the race's time left on it, calling once its result waits; opening the race | 2, 3, 760 | Home's right column | idle; pressed; result waiting | Medium | no | Later | the bubble's drawn stand-in |

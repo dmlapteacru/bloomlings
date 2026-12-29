@@ -215,7 +215,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The challenge pages' pictures (the owner's of 2026-12-29, tools/challenges): the fish, his logos, Home's bubbles, the sky over the pond, the caught fish, the film strip, the pond and the lawn going on under the scenes.</summary>
         public const string ChallengeFish = "challenge-fish", LuckyCatchLogo = "luckycatch-logo", MovieNightLogo = "movienight-logo", LuckyCatchBubble = "bubble-luckycatch", MovieNightBubble = "bubble-movienight",
-            LuckyCatchSky = "luckycatch-top", LuckyCatchFish = "luckycatch-catch", MovieNightStrip = "movienight-strip", MovieNightTwo = "movienight-count-2", MovieNightOne = "movienight-count-1",
+            LuckyCatchSky = "luckycatch-top", MovieNightStrip = "movienight-strip", MovieNightTwo = "movienight-count-2", MovieNightOne = "movienight-count-1",
             LuckyCatchFoot = "luckycatch-foot", LuckyCatchFootFile = LuckyCatchFoot + ".jpg", MovieNightFoot = "movienight-foot", MovieNightFootFile = MovieNightFoot + ".jpg";
 
         /// <summary>His chests on Lucky Catch's bar, in their order, and Movie Night's on its strip (the purple one).</summary>
@@ -1028,7 +1028,7 @@ namespace Bloomlings.Client.UI.Design
             EarthDayBubble => "ui.home.bubble.earthday",
             LuckyCatchBubble => "ui.home.bubble.luckycatch",
             MovieNightBubble => "ui.home.bubble.movienight",
-            ChallengeFish or LuckyCatchFish => "ui.luckycatch.fish",
+            ChallengeFish => "ui.luckycatch.fish",
             LuckyCatchLogo => "ui.luckycatch.logo",
             LuckyCatchSky or LuckyCatchFoot or LuckyCatchFootFile => "ui.luckycatch.scene",
             MovieNightFoot or MovieNightFootFile => "ui.movienight.scene",

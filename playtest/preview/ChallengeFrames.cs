@@ -12,7 +12,7 @@ namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
     /// The two challenge pages (the owner's word, mockups and videos of 2026-12-29; frames 930–948): Lucky Catch to pick from, with one on, a chest's tooltip, the
-    /// question before a switch, the catch, the fish's leap, a chest on the way, the new challenges turning up, the last chest, its explainer; Movie Night's
+    /// question before a switch, the catch, the light it leaves flying into the bar, a chest on the way, the new challenges turning up, the last chest, its explainer; Movie Night's
     /// list, a Claim, a thing coming, the next list, the tickets, the countdown, the chest, its explainer. <see cref="ChallengeFilm"/> plays both as films.
     /// </summary>
     public static partial class Fixtures
@@ -113,14 +113,15 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(934, "luckycatch-catch", "Lucky Catch: the challenge done, Twig pulling its fish out of the pond", (p, data) =>
             {
                 (DesignApp app, LuckyCatchSession s, _) = Lucky(p, data, 12, 1, 3);
-                Into(app, p, 3.4f);
+                Into(app, p, ChallengeLook.FishAt - 0.9f);
                 Expect(s.Game.Fish == 17 && s.Caught!.From == 12 && Shows(p, PlaytestText.F("challenge.count", 12, 30)), "the fish written, still on its way on the page");
             });
 
-            yield return new Fixture(935, "luckycatch-leap", "Lucky Catch: the caught fish leaping out of the scene toward the bar's head, turning into the bar's blue one", (p, data) =>
+            yield return new Fixture(935, "luckycatch-light", "Lucky Catch: the fish gone, its light on the way into the bar", (p, data) =>
             {
                 (DesignApp app, _, _) = Lucky(p, data, 12, 1, 3);
-                Into(app, p, ChallengeLook.FishAt + 0.38f);
+                Into(app, p, ChallengeLook.FishAt + 0.36f);
+                Expect(p.Slots.Contains("ui.luckycatch.light") && Shows(p, PlaytestText.F("challenge.count", 12, 30)), "the light on its way, the bar not yet");
             });
 
             yield return new Fixture(936, "luckycatch-chest", "Lucky Catch: the purple chest reached, off the bar and open over the pond", (p, data) =>
@@ -143,7 +144,7 @@ namespace Bloomlings.Playtest.Preview
                 Into(app, p, ChallengeLook.ChestAt + ChestOpening.TapFrom + 0.3f);
                 p.Dispatch(p.Width / 2f, p.Height * 0.6f);
                 Run(app, p, 2.6f);
-                Expect(s.Game.Finished && Shows(p, PlaytestText.T("luckycatch.all_done")), "the last chest");
+                Expect(s.Game.Finished && Shows(p, PlaytestText.T("minigame.slingshot.again")) && !p.Slots.Contains("ui.skin.sign"), "the last chest: its rewards and no sign");
             });
 
             yield return new Fixture(939, "luckycatch-explainer", "Lucky Catch's (i): pick one of three, fill its bar, Twig catches the fish, the chests", (p, data) =>
@@ -186,7 +187,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(s.Calling && Shows(p, PlaytestText.T("movienight.claim")) && Shows(p, PlaytestText.F("challenge.count", 2, 4)), "a Claim waits");
             });
 
-            yield return new Fixture(942, "movienight-claim", "Movie Night: a Claim just tapped: the button going, the check coming", (p, data) =>
+            yield return new Fixture(942, "movienight-claim", "Movie Night: a Claim just tapped, turning over to the light green row", (p, data) =>
             {
                 (DesignApp app, MovieNightSession s, MovieNightRegions r) = Movie(p, data, 1, new[] { "61", "3", "6!", "15!" }, 1.4f);
                 Tap(p, new Box(r.Rows[1].Row.CenterX, r.Rows[1].Row.Top, r.Rows[1].Row.Right, r.Rows[1].Row.Bottom));
@@ -225,7 +226,7 @@ namespace Bloomlings.Playtest.Preview
                 Claimed(app, p, r, 2, ChallengeLook.StartAt + ChestOpening.TapFrom + 0.3f);
                 p.Dispatch(p.Width / 2f, p.Height * 0.6f);
                 Run(app, p, 2.6f);
-                Expect(Shows(p, PlaytestText.T("movienight.all_done")), "the chest");
+                Expect(Shows(p, PlaytestText.T("minigame.slingshot.again")) && !p.Slots.Contains("ui.skin.sign"), "the chest: its rewards and no sign");
             });
 
             yield return new Fixture(948, "movienight-explainer", "Movie Night's (i): the list, what each brings, the chest", (p, data) =>
@@ -264,7 +265,7 @@ namespace Bloomlings.Playtest.Preview
                 film.Tap(Box.FromCenter(p.Width / 2f, p.Height / 2f + 200f, 10f, 10f));
                 film.Shoot(1.2f, "the other one from zero");
                 app.Fishing.Count(ChallengeKind.SlingshotTables, 3);
-                film.Shoot(ProgressMotion.Seconds + 1.2f + ChallengeLook.PickFrom(0) + 1f, "done: the catch, the leap, the new challenges");
+                film.Shoot(ProgressMotion.Seconds + 1.2f + ChallengeLook.PickFrom(0) + 1f, "done: the catch, the light, the new challenges");
                 film.Tap(r.Cards[2].Button);
                 film.Shoot(0.8f, "the next one picked");
                 app.Fishing.Count(app.Fishing.Game.Tasks[2].Kind, 100000);

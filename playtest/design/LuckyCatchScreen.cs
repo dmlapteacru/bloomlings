@@ -8,8 +8,8 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// Lucky Catch's page (the owner's mockup, video and words of 2026-12-29): Twig fishing by the pond, the fish's bar with its three chests at the top as in
-    /// the other games, and on the cream panel three challenges to pick from. A picked one fills its bar; full, Twig pulls its fish out, the fish leaps into
-    /// the big bar and fills it, and all three cards turn over to new challenges.
+    /// the other games, and on the cream panel three challenges to pick from. A picked one fills its bar; full, Twig pulls its fish out, the fish is gone
+    /// and a light flies from there into the big bar and fills it, and all three cards turn over to new challenges.
     /// </summary>
     public static class LuckyCatchScreen
     {
@@ -19,7 +19,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly CheckpointTrack Track = new CheckpointTrack(LuckyCatchGame.ChestAt.Count);
 
-        private static readonly string Sky = PainterBase.DecorPrefix + OwnerPictures.LuckyCatchSky, Ground = PainterBase.DecorPrefix + OwnerPictures.LuckyCatchFootFile, Orange = PainterBase.DecorPrefix + OwnerPictures.LuckyCatchFish, Blue = PainterBase.DecorPrefix + OwnerPictures.ChallengeFish;
+        private static readonly string Sky = PainterBase.DecorPrefix + OwnerPictures.LuckyCatchSky, Ground = PainterBase.DecorPrefix + OwnerPictures.LuckyCatchFootFile, Blue = PainterBase.DecorPrefix + OwnerPictures.ChallengeFish;
 
         private static readonly string[] Chests = Array.ConvertAll(OwnerPictures.ChallengeChests, name => PainterBase.DecorPrefix + name);
 
@@ -52,7 +52,7 @@ namespace Bloomlings.Playtest.Design
             ProgressBarParts parts = Bar(p, app, r, s, now);
             Panel(p, app, r, s, now);
             Timer(p, app, r, s);
-            Fish(p, r, t);
+            Light(p, r, s, parts, t);
             Fetched(p, r, s, parts, t);
             ChestOpeningView.Sounds(app, s.First, now);
             ChestOpeningView.Sounds(app, s.Chest, now);
@@ -76,7 +76,8 @@ namespace Bloomlings.Playtest.Design
                     Kit.RaisedRow(p, c.Card, 40f * r.V, GardenLook.RowYou);
                     HomeTeamScreen.Pill(p, c.Button, PlaytestText.T("luckycatch.switch"), s_none, SkinSlices.PillBlue, NavigationSkin.Balance);
                     Kit.CheckBadge(p, c.Button.CenterX, c.Button.CenterY, 96f * r.V);
-                    p.Sprite(Orange, c.Card);
+                    p.SpritePart(ChestOpeningView.Fx, ChestOpeningSheet.Glow, c.Card);
+                    Star(p, c.Card.CenterX, c.Card.CenterY, 40f * r.S);
                 }
                 else if (step == 1)
                 {
@@ -105,7 +106,7 @@ namespace Bloomlings.Playtest.Design
         {
             p.Mark("ui.luckycatch.chest");
             Box last = ProgressBarLook.Parts(r.Bar).Final;
-            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, now, r.Screen, r.Safe, last, ChestOpening.SignPlace(r.Timer, p.U(1f)), (pp, _) => Scene(pp, r, s, now));
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, now, r.Screen, r.Safe, last, ChestOpening.NoSignPlace(r.Timer, p.U(1f)), (pp, _) => Scene(pp, r, s, now));
             if (ChestOpeningView.PushDrop(p, show, r.Panel, 0f, 1.2f))
             {
                 Panel(p, app, r, s, now);
@@ -186,11 +187,8 @@ namespace Bloomlings.Playtest.Design
             }
 
             Box head = Head(r);
-            float bump = 1f + (0.26f * Motion.Bump(t, ChallengeLook.LandAt - 0.03f, 0.34f));
             p.Mark("ui.luckycatch.fish");
-            p.PushTransform(0f, 0f, bump, head.CenterX, head.CenterY);
             p.Sprite(Blue, head);
-            p.PopTransform();
             if (!s.Chest.Runs(now) && !app.DrawingCovered)
             {
                 for (int k = 0; k < LuckyCatchGame.ChestAt.Count; k++)
@@ -253,34 +251,90 @@ namespace Bloomlings.Playtest.Design
             return Box.FromCenter(r.Count.CenterX - (2f * r.V), r.Bar.CenterY, w, w * 235f / 320f);
         }
 
-        /// <summary>The caught fish out of the scene into the bar's head, turning into the bar's blue one on the way, and the drops it lands with.</summary>
-        private static void Fish(IPainter p, LuckyCatchRegions r, float t)
+        /// <summary>
+        /// The light the caught fish is gone in (the owner's word of 2026-12-29): it flares where the video's fish vanishes, flies with a long tail into the end of the bar's fill, and
+        /// shines there while the fill runs up.
+        /// </summary>
+        private static void Light(IPainter p, LuckyCatchRegions r, LuckyCatchSession s, ProgressBarParts parts, float t)
         {
-            p.Mark("ui.luckycatch.fish");
-            Box to = Head(r), from = ChallengeLook.At(r.Scene, ChallengeReelData.Fish);
-            for (int i = 0; i < ChallengeLook.Drops; i++)
-            {
-                (float X, float Y, float Radius, float Alpha) d = ChallengeLook.Drop(t, i, from, to);
-                if (d.Alpha > 0f)
-                {
-                    p.FillCircle(d.X, d.Y, d.Radius, C.LuckyCatchDrop.WithAlpha(d.Alpha));
-                    p.FillCircle(d.X - (0.28f * d.Radius), d.Y - (0.3f * d.Radius), 0.36f * d.Radius, C.TextOnColor.WithAlpha(0.8f * d.Alpha));
-                }
-            }
-
-            (Box Box, float Turn, float Wide, bool Blue)? flying = ChallengeLook.Fish(t, from, to);
-            if (flying == null)
+            if (s.Caught == null || t < ChallengeLook.FishAt - 0.2f || t > ChallengeLook.LandAt + 1f)
             {
                 return;
             }
 
-            (Box Box, float Turn, float Wide, bool Blue) f = flying.Value;
-            p.PushRotate(f.Turn, f.Box.CenterX, f.Box.CenterY);
-            p.PushSquash(f.Wide, 1f, f.Box.CenterX, f.Box.CenterY);
-            p.Sprite(f.Blue ? Blue : Orange, f.Box);
-            p.PopTransform();
+            p.Mark("ui.luckycatch.light");
+            float v = r.S;
+            (float X, float Y) from = ChallengeLook.At(r.Scene, ChallengeReelData.GoneX, ChallengeReelData.GoneY), to = (parts.X(s.Caught.From / (float)LuckyCatchGame.Goal), parts.Bar.CenterY);
+            float gone = ChallengeLook.Vanish(t);
+            if (gone > 0f)
+            {
+                Shine(p, from.X, from.Y, 330f * v * Motion.Mix(0.5f, 1f, gone), gone);
+                Stars(p, from.X, from.Y, 150f * v, t - ChallengeLook.FishAt + 0.04f, 7, 0.07f);
+            }
+
+            for (int i = ChallengeLook.LightBits - 1; i >= 0; i--)
+            {
+                (float X, float Y, float Size, float Alpha) b = ChallengeLook.Light(t, i, from, to);
+                if (b.Alpha > 0f)
+                {
+                    p.PushAlpha(b.Alpha * 0.75f);
+                    p.SpritePart(ChestOpeningView.Fx, ChestOpeningSheet.Glow, Box.FromCenter(b.X, b.Y, 190f * v * b.Size, 190f * v * b.Size));
+                    p.PopAlpha();
+                }
+            }
+
+            for (int i = ChallengeLook.LightBits - 1; i >= 0; i--)
+            {
+                (float X, float Y, float Size, float Alpha) b = ChallengeLook.Light(t, i, from, to);
+                if (b.Alpha > 0f)
+                {
+                    p.PushAlpha(b.Alpha);
+                    p.SpritePart(ChestOpeningView.Fx, ChestOpeningSheet.Flash, Box.FromCenter(b.X, b.Y, 74f * v * b.Size, 74f * v * b.Size));
+                    p.PopAlpha();
+                }
+            }
+
+            float fills = ChallengeLook.Fills(t);
+            if (fills > 0f)
+            {
+                float x = parts.X(Math.Min(1f, s.ShownFish(p.Now) / LuckyCatchGame.ChestAt.Count));
+                Shine(p, x, to.Y, 210f * v, fills);
+                Stars(p, x, to.Y, 120f * v, t - ChallengeLook.LandAt, 8, 0f);
+            }
+        }
+
+        private static void Shine(IPainter p, float x, float y, float side, float alpha)
+        {
+            p.PushAlpha(alpha);
+            p.SpritePart(ChestOpeningView.Fx, ChestOpeningSheet.Glow, Box.FromCenter(x, y, side, side));
+            p.SpritePart(ChestOpeningView.Fx, ChestOpeningSheet.Flash, Box.FromCenter(x, y, 0.42f * side, 0.42f * side));
+            p.PopAlpha();
+        }
+
+        /// <summary>The game's four-pointed sparkles thrown out round a point.</summary>
+        private static void Stars(IPainter p, float x, float y, float far, float age, int count, float turn)
+        {
+            foreach (BurstSparkle b in HomeRewardFlight.Burst(age, count, turn))
+            {
+                if (b.Scale > 0.05f)
+                {
+                    p.PushAlpha(b.Alpha);
+                    Star(p, x + (b.Dx * far), y + (b.Dy * far), 0.34f * far * b.Scale);
+                    p.PopAlpha();
+                }
+            }
+        }
+
+        /// <summary>One sparkle: a single picture, scaled (one for every size held a slow phone's page).</summary>
+        private static void Star(IPainter p, float x, float y, float side)
+        {
+            float full = p.U(StarSide);
+            p.PushTransform(0f, 0f, side / full, x, y);
+            p.Picture("frame.sparkle", Box.FromCenter(x, y, full, full * 1.3f), (w, h) => ProfileFrameMotion.Star(w, h));
             p.PopTransform();
         }
+
+        private const float StarSide = 50f;
 
         /// <summary>The scene grows a little darker while a chest on the way opens over it.</summary>
         private static void Fetching(IPainter p, LuckyCatchRegions r, LuckyCatchSession s, float t)

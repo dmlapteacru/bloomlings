@@ -68,7 +68,7 @@ namespace Bloomlings.Playtest.Preview
                             seen.Add(s.ShownFrame);
                         }
 
-                        if (seen.Count < 150)
+                        if (seen.Count < 120)
                         {
                             phone.Fail(what + " showed only " + seen.Count + " frames of the video");
                         }

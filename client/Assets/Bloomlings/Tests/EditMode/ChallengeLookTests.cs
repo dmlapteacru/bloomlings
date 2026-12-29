@@ -10,7 +10,7 @@ namespace Bloomlings.Client.Tests
 {
     /// <summary>
     /// The two challenge pages' look (<see cref="ChallengeLook"/>, <see cref="ChallengeReel"/>; the owner's word of 2026-12-29): everything in its place on every
-    /// screen, the video's clips following one another without a jump, the fish's leap from the scene into the bar, the order of what a page shows.
+    /// screen, the video's clips following one another without a jump, the light from the vanished fish into the bar, a Claim's coming and going, the order of what a page shows.
     /// </summary>
     public sealed class ChallengeLookTests
     {
@@ -33,12 +33,22 @@ namespace Bloomlings.Client.Tests
                 Assert.That(l.Cards[0].Card.Right < l.Cards[1].Card.Left && l.Cards[1].Card.Right < l.Cards[2].Card.Left, on + ": three beside each other");
                 Assert.That(l.Scene.Bottom, Is.GreaterThanOrEqualTo(l.Panel.Top + (40f * l.V)), on + ": the pond reaches under the panel");
                 Assert.That(ChallengeLook.ChestPlace(l).Bottom, Is.LessThan(l.Panel.Top + (20f * l.V)), on + ": a chest opens over the pond");
+                if (h > 2f * w)
+                {
+                    Assert.That(ChallengeLook.At(l.Scene, 0f, 905f).Y, Is.LessThan(l.Panel.Top - (30f * l.V)), on + ": Twig's float whole over the panel, with water round it");
+                    Assert.That(ChallengeLook.At(l.Scene, 0f, 186f).Y, Is.GreaterThan(l.Bar.Bottom), on + ": the caught fish under the bar");
+                }
+
                 MovieNightRegions m = ChallengeLook.MovieNight(screen, safe);
                 Assert.That(new[] { m.Info, m.Close, m.Logo, m.Timer, m.Title, m.Counter, m.Line }.All(b => b.Within(safe)), on + ": Movie Night's header and panel");
                 Assert.That(m.Things.Count == MovieNightGame.Things && m.Things.All(b => b.Within(m.Strip)), on + ": the things on the strip");
                 Assert.That(m.Rows.All(c => c.Row.Within(safe) && new[] { c.Icon, c.Text, c.Bar, c.Mark }.All(b => b.Within(c.Row))), on + ": its rows");
                 Assert.That(m.Rows.Zip(m.Rows.Skip(1), (a, b) => a.Row.Bottom < b.Row.Top).All(x => x), on + ": one under another");
-                Assert.That(m.Scene.Bottom, Is.GreaterThanOrEqualTo(m.Strip.Bottom - (60f * m.V)), on + ": the garden reaches under the strip");
+                Assert.That(m.Scene.Bottom, Is.GreaterThanOrEqualTo(m.Strip.Top + (20f * m.V)), on + ": the garden reaches under the strip");
+                Assert.That(ChallengeLook.At(m.Scene, 0f, h > 2f * w ? 1000f : 860f).Y, Is.LessThan(m.Strip.Top), on + ": the popcorn whole over the strip, on a short screen the heroes");
+                Assert.That(ChallengeLook.At(m.Scene, 0f, 285f).Y, Is.GreaterThanOrEqualTo(m.Logo.Bottom - 1f), on + ": the countdown clear of the title");
+                Assert.That(!m.Timer.Within(m.Logo) && m.Timer.Top >= m.Logo.Bottom && m.Timer.Left > ChallengeLook.At(m.Scene, ChallengeLook.CountBox).Right, on + ": the time left off the title and off the countdown");
+                Assert.That(m.Rows.All(c => c.Row.Height > 128f * m.S && c.Bar.Height > 0.34f * c.Row.Height), on + ": rows higher than a finger with bars to match");
                 foreach ((Box scene, float v) in new[] { (l.Scene, l.V), (m.Scene, m.V) })
                 {
                     Assert.That(scene.Bottom + (ChallengeLook.FootRows * scene.Width / ChallengeReelData.Width), Is.GreaterThanOrEqualTo(h), on + ": the ground reaches the screen's end once the panel is gone");
@@ -149,42 +159,57 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheFish_LeapsFromTheSceneIntoTheBar_AndTurnsBlueOnce()
+        public void TheLight_SetsOutWhereTheFishVanished_HaltsNowhere_AndEndsInTheBar()
         {
-            Box from = new Box(560f, 420f, 950f, 700f), to = new Box(0f, 330f, 150f, 440f);
-            Assert.That(ChallengeLook.Fish(ChallengeLook.FishAt - 0.01f, from, to), Is.Null);
-            Assert.That(ChallengeLook.Fish(ChallengeLook.LandAt + 0.01f, from, to), Is.Null);
-            (Box Box, float Turn, float Wide, bool Blue)? last = null;
-            for (float t = ChallengeLook.FishAt + 0.0001f; t < ChallengeLook.LandAt; t += Step)
+            foreach ((float X, float Y) to in new[] { (150f, 380f), (490f, 380f), (980f, 380f) })
             {
-                (Box Box, float Turn, float Wide, bool Blue) now = ChallengeLook.Fish(t, from, to)!.Value;
-                Assert.That(now.Wide, Is.InRange(0.03f, 1f));
-                if (last == null)
+                (float X, float Y) from = (813f, 610f);
+                Assert.That(ChallengeLook.Light(ChallengeLook.FishAt - 0.01f, 0, from, to).Alpha, Is.Zero, "nothing before the fish is gone");
+                (float X, float Y, float Size, float Alpha) last = ChallengeLook.Light(ChallengeLook.FishAt, 0, from, to);
+                Assert.That(Math.Abs(last.X - from.X) + Math.Abs(last.Y - from.Y), Is.LessThan(1f));
+                for (float t = ChallengeLook.FishAt + Step; t < ChallengeLook.LandAt; t += Step)
                 {
-                    Assert.That(Math.Abs(now.Box.CenterX - from.CenterX) + Math.Abs(now.Box.CenterY - from.CenterY), Is.LessThan(2f), "it sets out where the video leaves it");
-                    Assert.That(now.Wide > 0.99f && !now.Blue && Math.Abs(now.Box.Width - from.Width) < 2f);
-                }
-                else
-                {
-                    Assert.That(Math.Abs(now.Box.CenterX - last.Value.Box.CenterX) + Math.Abs(now.Box.CenterY - last.Value.Box.CenterY), Is.LessThan(24f), "no jump at " + t);
-                    Assert.That(now.Box.Width, Is.LessThanOrEqualTo(last.Value.Box.Width + 0.01f), "smaller all the way");
-                    Assert.That(now.Blue || !last.Value.Blue, "blue once, it stays blue");
-                    Assert.That(now.Blue == last.Value.Blue || now.Wide < 0.15f, "it changes its side edge on");
+                    (float X, float Y, float Size, float Alpha) now = ChallengeLook.Light(t, 0, from, to);
+                    double gone = Math.Sqrt(((now.X - last.X) * (now.X - last.X)) + ((now.Y - last.Y) * (now.Y - last.Y)));
+                    Assert.That(gone, Is.InRange(0.8, 40.0), "always on its way, without a jump, at " + t);
+                    last = now;
                 }
 
-                last = now;
+                Assert.That(Math.Abs(last.X - to.X) + Math.Abs(last.Y - to.Y), Is.LessThan(40f), "into the end of the fill");
+                for (int i = 0; i < ChallengeLook.LightBits; i++)
+                {
+                    for (float t = -1f; t < ChallengeLook.LandAt + 3f; t += 0.02f)
+                    {
+                        (float x, float y, float size, float alpha) = ChallengeLook.Light(t, i, from, to);
+                        Assert.That(!float.IsNaN(x + y) && alpha >= 0f && alpha <= 1f && size >= 0f && size <= 1f);
+                        Assert.That(alpha == 0f || (t >= ChallengeLook.FishAt && t < ChallengeLook.LandAt + 0.3f), "its tail is in soon after its head");
+                    }
+                }
             }
 
-            Assert.That(last!.Value.Blue && last.Value.Wide > 0.99f && Math.Abs(last.Value.Box.CenterX - to.CenterX) < 6f && Math.Abs(last.Value.Box.Width - to.Width) < 6f, "it arrives as the bar's fish");
-            for (int i = 0; i < ChallengeLook.Drops; i++)
+            for (float t = -1f; t < 12f; t += 0.02f)
             {
-                for (float t = -1f; t < ChallengeLook.LandAt + 3f; t += 0.02f)
-                {
-                    (float x, float y, float radius, float alpha) = ChallengeLook.Drop(t, i, from, to);
-                    Assert.That(alpha, Is.InRange(0f, 1f));
-                    Assert.That(!float.IsNaN(x + y + radius) && !float.IsInfinity(x + y + radius));
-                    Assert.That(alpha == 0f || t >= ChallengeLook.FishAt, "no water before the fish");
-                }
+                Assert.That(ChallengeLook.Vanish(t), Is.InRange(0f, 1f));
+                Assert.That(ChallengeLook.Fills(t), Is.InRange(0f, 1f));
+            }
+
+            Assert.That(ChallengeLook.Vanish(ChallengeLook.FishAt) > 0.8f && ChallengeLook.Fills(ChallengeLook.LandAt + 0.1f) > 0.95f && ChallengeLook.Fills(ChallengeLook.LandAt + 1f) == 0f);
+        }
+
+        [Test]
+        public void AClaim_ComesOverItsRow_AndTurnsOverToTheClaimedOne()
+        {
+            Assert.That(ChallengeLook.ClaimIn(-1f).Alpha, Is.Zero);
+            Assert.That(ChallengeLook.ClaimIn(ChallengeLook.ClaimSeconds), Is.EqualTo((1f, 1f)), "as large as the row");
+            Assert.That(ChallengeLook.ClaimIn(float.MaxValue), Is.EqualTo((1f, 1f)), "one done long ago just stands there");
+            Assert.That(ChallengeLook.ClaimOut(0f), Is.EqualTo((1f, false)));
+            Assert.That(ChallengeLook.ClaimOut(float.MaxValue).Row && ChallengeLook.ClaimOut(float.MaxValue).Tall > 0.999f);
+            bool row = false;
+            for (float t = 0f; t < 1f; t += Step)
+            {
+                (float tall, bool back) = ChallengeLook.ClaimOut(t);
+                Assert.That((back || !row) && (back == row || tall < 0.12f), "its other side comes edge on, once");
+                row = back;
             }
         }
 
@@ -193,6 +218,8 @@ namespace Bloomlings.Client.Tests
         {
             Assert.That(ChallengeLook.ChestAt, Is.GreaterThanOrEqualTo(ChallengeLook.LandAt + ProgressMotion.Seconds), "the bar is full before its chest leaves it");
             Assert.That(ChallengeLook.NewAt(0), Is.GreaterThan(ChallengeLook.LandAt));
+            Assert.That(ChallengeLook.LandAt, Is.LessThan(3.3f), "the owner's word of 2026-12-29: about twice as fast as the 6.5 s it was");
+            Assert.That(ChallengeLook.ComesFor((int)MovieThing.Reel), Is.LessThan(2.8f), "and the reel no longer takes seven seconds");
             foreach (int rewards in new[] { 1, 2, 5 })
             {
                 Assert.That(ChallengeLook.ChestStays(rewards), Is.GreaterThan(ChestOpening.FetchedBackAt(rewards) + 1f), "a chest's rewards hang a second");

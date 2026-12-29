@@ -1054,7 +1054,6 @@ luckycatch.active,Active
 luckycatch.switch_title,Switch challenge?
 luckycatch.switch_note,Your progress on this one will be lost.
 luckycatch.keep,Keep going
-luckycatch.all_done,Lucky catch!
 luckycatch.howto.pick,Pick one|challenge!
 luckycatch.howto.fill,Play to|fill its bar!
 luckycatch.howto.fish,Twig catches|your fish!
@@ -1069,7 +1068,6 @@ movienight.enjoy,Enjoy the film!
 movienight.line,Complete all {0} challenges
 movienight.line_done,All challenges complete!
 movienight.claim,Claim
-movienight.all_done,What a night!
 movienight.howto.list,Complete every|challenge on the list!
 movienight.howto.things,Each list brings|a new surprise!
 movienight.howto.prize,Get all four|to open the chest!

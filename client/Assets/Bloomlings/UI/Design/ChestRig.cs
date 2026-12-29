@@ -159,7 +159,7 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public sealed class ChestPlan
     {
-        public ChestPlan(ChestRig rig, string titleKey, IReadOnlyList<ChestThing> things, bool earth = false, bool turns = false, string? pad = null, ChestRig? small = null)
+        public ChestPlan(ChestRig rig, string? titleKey, IReadOnlyList<ChestThing> things, bool earth = false, bool turns = false, string? pad = null, ChestRig? small = null)
         {
             Rig = rig;
             TitleKey = titleKey;
@@ -175,7 +175,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The chest of a stage on the way.</summary>
         public ChestRig Small { get; }
 
-        public string TitleKey { get; }
+        /// <summary>The words on the sign over the rewards; none on a page that needs no sign (the owner's word of 2026-12-29 on Movie Night: "just the rewards and that is all").</summary>
+        public string? TitleKey { get; }
 
         public IReadOnlyList<ChestThing> Things { get; }
 
@@ -231,12 +232,12 @@ namespace Bloomlings.Client.UI.Design
         public static readonly ChestPlan Pass = new ChestPlan(ChestRig.Purple, "bloompass.title", new[] { new ChestThing(OwnerPictures.RooftopHeart, 104f) });
 
         /// <summary>Lucky Catch's (the owner's word of 2026-12-29): his fish among the coins, on a lily pad of the pond; the purple chest on the way, and the wooden one before it.</summary>
-        public static readonly ChestPlan LuckyCatch = new ChestPlan(ChestRig.Red, "luckycatch.all_done", new[] { new ChestThing(OwnerPictures.ChallengeFish, 128f) }, pad: OwnerPictures.FlowerPopUi("pad"), small: ChestRig.Purple);
+        public static readonly ChestPlan LuckyCatch = new ChestPlan(ChestRig.Red, null, new[] { new ChestThing(OwnerPictures.ChallengeFish, 128f) }, pad: OwnerPictures.FlowerPopUi("pad"), small: ChestRig.Purple);
 
-        public static readonly ChestPlan LuckyCatchFirst = new ChestPlan(ChestRig.Red, "luckycatch.all_done", new[] { new ChestThing(OwnerPictures.ChallengeFish, 128f) }, small: ChestRig.Wood);
+        public static readonly ChestPlan LuckyCatchFirst = new ChestPlan(ChestRig.Red, null, new[] { new ChestThing(OwnerPictures.ChallengeFish, 128f) }, small: ChestRig.Wood);
 
         /// <summary>Movie Night's (the owner's word of 2026-12-29): the popcorn and the tickets among the coins.</summary>
-        public static readonly ChestPlan MovieNight = new ChestPlan(ChestRig.Purple, "movienight.all_done", new[]
+        public static readonly ChestPlan MovieNight = new ChestPlan(ChestRig.Purple, null, new[]
         {
             new ChestThing(OwnerPictures.MovieThing(Meta.MiniGames.MovieThing.Popcorn), 124f), new ChestThing(OwnerPictures.MovieThing(Meta.MiniGames.MovieThing.Tickets), 120f),
         });

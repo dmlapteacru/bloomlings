@@ -178,7 +178,7 @@ namespace Bloomlings.Playtest.Design
 
     /// <summary>
     /// Lucky Catch as it is played (<see cref="LuckyCatchGame"/>) and what its page shows: the picked challenge's bar filling, and once it is full, by itself,
-    /// the catch: Twig pulls the fish out, it leaps into the big bar, a chest it reached opens, and the three cards turn over to new challenges.
+    /// the catch: Twig pulls the fish out, it is gone in a light that flies into the big bar, a chest it reached opens, and the three cards turn over to new challenges.
     /// The fish and the chest are written and paid as the catch begins, so leaving loses only the show.
     /// </summary>
     public sealed class LuckyCatchSession : ChallengeSession
@@ -190,7 +190,7 @@ namespace Bloomlings.Playtest.Design
 
         private readonly ProgressMotion[] _cards = { new ProgressMotion(), new ProgressMotion(), new ProgressMotion() };
         private float _doneAt = Never;
-        private bool _tracked;
+        private bool _tracked, _landed;
 
         public LuckyCatchSession(string? folder)
             : base(folder, FileName)
@@ -358,6 +358,12 @@ namespace Bloomlings.Playtest.Design
                 App?.Sound.Track("luckycatch-catch");
             }
 
+            if (!_landed && t >= ChallengeLook.LandAt)
+            {
+                _landed = true;
+                App?.Sound.Play(SoundCue.Clear);
+            }
+
             if (Game.Finished && t >= ChallengeLook.LandAt)
             {
                 Chest.Start(CaughtAt + ChallengeLook.ChestAt);
@@ -377,7 +383,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             _doneAt = Never;
-            _tracked = false;
+            _tracked = _landed = false;
             Caught = caught;
             RestHeld = now - RestAt;
             CaughtAt = now;
@@ -582,6 +588,13 @@ namespace Bloomlings.Playtest.Design
         internal float SinceClaim(int row, float now) => _claimedAt[row] == Never ? float.MaxValue : now - _claimedAt[row];
 
         internal float Share(int row, float target, float now) => _rows[row].Shown(target, now);
+
+        /// <summary>The seconds since row <paramref name="row"/>'s bar was seen to fill up: less than none before, <see cref="float.MaxValue"/> when it was full as the page opened.</summary>
+        internal float SinceFull(int row, float now)
+        {
+            float at = _rows[row].ReachedAt(0.9999f);
+            return float.IsPositiveInfinity(at) ? -1f : float.IsNegativeInfinity(at) ? float.MaxValue : now - at;
+        }
 
         internal void Advance(float now)
         {

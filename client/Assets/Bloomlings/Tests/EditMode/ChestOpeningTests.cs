@@ -382,7 +382,7 @@ namespace Bloomlings.Client.Tests
             string folder = Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", OwnerPictures.DecorFolder), strings = File.ReadAllText(Path.Combine(Application.dataPath, "Bloomlings", "UI", "Localization", "Resources", "Strings_en.csv"));
             foreach (ChestPlan plan in ChestPlan.All)
             {
-                Assert.That(strings, Does.Contain("\n" + plan.TitleKey + ","), plan.TitleKey);
+                Assert.That(plan.TitleKey == null || strings.Contains("\n" + plan.TitleKey + ","), Is.True, plan.TitleKey);
                 Assert.That(plan.Things, Is.Not.Empty, plan.TitleKey);
                 Assert.That(plan.Pad == null || File.Exists(Path.Combine(folder, plan.Pad + ".png")), Is.True, plan.TitleKey);
                 foreach (ChestThing thing in plan.Things)

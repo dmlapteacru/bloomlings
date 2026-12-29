@@ -205,6 +205,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The sign's place on a page without a panel: under its timer <paramref name="timer"/>, as Sprig's Garden's panel stands.</summary>
         public static Box SignPlace(Box timer, float u) => Box.FromCenter(timer.CenterX, timer.Bottom + (112f * u), SignWidth * u, 196f * u);
 
+        /// <summary>The same for a show without a sign (<see cref="ChestPlan.TitleKey"/>): the rewards begin a little under the page's header.</summary>
+        public static Box NoSignPlace(Box header, float u) => Box.FromCenter(header.CenterX, header.Bottom - (52f * u), SignWidth * u, 196f * u);
+
         /// <summary>
         /// The show on a page (<paramref name="screen"/>, its safe area <paramref name="safe"/>, <paramref name="u"/> px a unit) whose
         /// progress bar ends in the chest's box <paramref name="bar"/> and whose panel <paramref name="panel"/> turns into the sign (or in whose place it drops, <see cref="SignPlace"/>):

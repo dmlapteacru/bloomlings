@@ -2266,7 +2266,7 @@ The owner's words, mockups, pictures and two videos of 2026-12-29: "two types of
 `ChallengeSession.cs`, `ChallengePages.cs`, `LuckyCatchScreen.cs`, `MovieNightScreen.cs`; pictures and frames by `tools/challenges`.
 
 - **The scene is his video**, streamed frame by frame. Between two events it never stands still: Twig's fishing goes round, the heroes' waiting there and back. A show goes on
-  from wherever that rest is: in 0.5 s (Movie Night 0.7 s) they come to the frame the video itself has before the event, so nothing fades or doubles. No page ever waits for a frame: the
+  from wherever that rest is: in 0.3 s (Movie Night 0.5 s) they come to the frame the video itself has before the event, so nothing fades or doubles. No page ever waits for a frame: the
   latest one that is there stands in.
 - **Lucky Catch**: the game's bar at the top in blue, his fish at its head, his chests at 10, 20 and 30; three cards. Pick starts one; the others then say Switch (blue), which asks first
   ("Switch challenge?", with the bar of the one on). Only the one on counts.
@@ -2274,15 +2274,21 @@ The owner's words, mockups, pictures and two videos of 2026-12-29: "two types of
 | From the bar full | What is seen |
 |---|---|
 | 0.25 s | the catch begins by itself (the fish and its chest are already saved and paid) |
-| 0.5–5.5 s | his video: the float goes under, Twig pulls, the fish hangs before him |
-| 5.5 s | the fish is the game's: it leaps off the hook in an arc, turns right over once in the air and is the bar's blue one (1.05 s), a few drops after it |
-| 6.5 s | it knocks into the fish at the bar's head with a splash; the bar and its count run up (0.6 s) |
+| 0.3–2.6 s | his video, about twice as fast (frames left out evenly, most of them where the fish only hangs): the float goes under, Twig pulls, the fish hangs before him half a second, leaps off the hook and is gone |
+| 2.6 s | it is gone in a flare, and a light with a long tail flies from there into the end of the bar's fill (0.5 s), faster all the way |
+| 3.1 s | the light shines at the end of the fill while the bar and its count run up (0.6 s), a few sparkles round it |
 | then | no chest reached: the three cards turn over, one after another, to new challenges. A chest: it comes off the bar over the pond, opens by itself, its rewards hang a second, then the cards turn |
 
 - The last chest: the panel drops away, the red chest leaps onto a lily pad, "Tap to open" (§ the mini-games' chests).
 - **Movie Night**: the film strip with the four things (there with a check, the next one lit in a gold frame, those after it dim under a padlock) and the chest; four rows filling side by side. A done one
-  is one big Claim over its row, then light green with a check. With the fourth claimed the thing comes into the scene and stays, and the rows turn over to the next list. After the tickets
+  is one Claim as large as its whole row, which turns over to the light green row with a check. With the fourth claimed the thing comes into the scene and stays, and the rows turn over to the next list. After the tickets
   the screen counts 3, 2, 1, the light flares, the strip and the panel drop away and the purple chest leaps onto the grass.
+- **The owner's second word of the same day** (after the first films): the fish turned into the blue one in the air and that looked strange, so it just vanishes; the hanging fish and the
+  reel took too long (the catch 6.5 s → 3.1 s, the reel 7.2 s → 2.5 s, the drinks, the tickets and the countdown a little); a cup's edge showed in the heroes' rest after the popcorn
+  (its frames now end before the cup comes in); the rows and their bars are higher (133 → 163 units, bars 43 → 59), the Claim takes the whole row; the last chest has no sign
+  ("just the rewards and that is all", `ChestPlan.TitleKey` null, on both pages).
+- **How much of a video is seen**: his videos are 836 × 1116 (3:4), shown as wide as the screen, 1.29 times their size on a 1080 px phone. The header and the panel lie over them, so the
+  scenes stand as high as the header allows: Twig's float and the popcorn are whole on every phone taller than 2:1. To fill the whole height a video must itself be tall: 1080 × 1920.
 - On a screen shorter than 19:9 the scene, the header and the cards keep the screen's width and the panel's rows get lower; under the scenes the pond and the lawn go on
   (`luckycatch-foot.jpg`, `movienight-foot.jpg`), seen only once the panel is gone.
 - In the playtest both are on at once, three days a launch, and a tap on a challenge's bar adds a third of it. The list of challenges is a first one (`ChallengePlan`).

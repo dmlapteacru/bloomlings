@@ -209,7 +209,7 @@ namespace Bloomlings.Playtest.Preview
             int petals = app.Meta.Economy.Petals;
             Expect(chest.Runs(clock()), "the chest's show");
             Run(app, p, Math.Max(0f, ChestOpening.ReadyAt + 0.3f - chest.Since(clock())));
-            Expect(Shows(p, PlaytestText.T("minigame.tap_open")) && Shows(p, PlaytestText.T(chest.Plan.TitleKey)) && !Shows(p, PlaytestText.T("minigame.slingshot.again")), "the title on the sign, Tap to open");
+            Expect(Shows(p, PlaytestText.T("minigame.tap_open")) && Shows(p, PlaytestText.T(chest.Plan.TitleKey!)) && !Shows(p, PlaytestText.T("minigame.slingshot.again")), "the title on the sign, Tap to open");
             Box anywhere = Box.FromCenter(p.Width * 0.5f, p.Height * 0.6f, 4f, 4f);
             Tap(p, anywhere);
             Run(app, p, ChestOpening.ButtonAt + ChestOpening.Later(gives.Count) + 0.4f);
@@ -596,7 +596,7 @@ namespace Bloomlings.Playtest.Preview
                     Expect(chest.Runs(app.Now), game + ": the last stage won, the chest's show instead of a card");
                     Expect(chest.Since(app.Now) < 0.1f, game + ": from its beginning (" + chest.Since(app.Now) + ")");
                     Run(app, p, ChestOpening.ReadyAt + 0.3f);
-                    Expect(Shows(p, PlaytestText.T("minigame.tap_open")) && Shows(p, PlaytestText.T(chest.Plan.TitleKey)), game + ": the title on the sign, Tap to open");
+                    Expect(Shows(p, PlaytestText.T("minigame.tap_open")) && Shows(p, PlaytestText.T(chest.Plan.TitleKey!)), game + ": the title on the sign, Tap to open");
                     Tap(p, Box.FromCenter(p.Width * 0.5f, p.Height * 0.6f, 4f, 4f));
                     Run(app, p, ChestOpening.DoneAt + 0.8f);
                     Expect(Shows(p, PlaytestText.T("minigame.slingshot.again")), game + ": Play again");

@@ -87,16 +87,17 @@ namespace Bloomlings.Client.UI.Design
             var bar = new Box(count.Left + (74f * s), barTop, right - (BarSide * s), barTop + (BarHeight * s));
             Box timer = Box.FromCenter(cx, bar.Bottom + (2f * s) + (PillHeight * s / 2f), TimerWidth * s, PillHeight * s);
 
-            // The panel's own height, then the scene between: its float (row 880 of the video) just over the panel, its fish (row 188) under the bar.
-            float foot = Math.Max(safe.Bottom, screen.Bottom - (96f * v)) - (26f * v), panelTop = foot - (PanelRoom * v);
-            float sceneTop = panelTop - (18f * v) - (900f / ChallengeReelData.Height * SceneHeight * s), under = bar.Bottom + (14f * v) - (186f / ChallengeReelData.Height * SceneHeight * s);
-            sceneTop = Math.Max(sceneTop, Math.Min(under, panelTop + (40f * v) - (SceneHeight * s) + (300f * v)));
+            // The panel's own height, then the scene as high as its fish (row 188 of the video) under the bar allows, so that as much of the pond as can be shows over the
+            // panel: the float (row 905) whole wherever there is room.
+            float foot = Math.Max(safe.Bottom, screen.Bottom - (64f * v)) - (18f * v), panelTop = foot - (PanelRoom * v), row = SceneHeight * s / ChallengeReelData.Height;
+            float sceneTop = Math.Min(bar.Bottom + (14f * v) - (186f * row), Math.Max(panelTop - (18f * v) - (905f * row), panelTop + (340f * v) - (SceneHeight * s)));
+            sceneTop = Math.Max(sceneTop, panelTop + (40f * v) - (SceneHeight * s));
             Box scene = SceneAt(cx, sceneTop, s);
             float k = scene.Width / ChallengeReelData.Width;
             var sky = new Box(scene.Left, scene.Top - (SkyRows * k), scene.Right, scene.Top + (SkyOver * k));
             var panel = new Box(screen.Left - (22f * v), panelTop, screen.Right + (22f * v), screen.Bottom + (70f * v));
-            var title = new Box(cx - half + (60f * v), panelTop + (22f * v), cx + half - (60f * v), panelTop + (114f * v));
-            float gap = 16f * v, margin = 22f * v, w = ((2f * half) - (2f * margin) - (2f * gap)) / 3f, cardTop = title.Bottom + (6f * v), cardBottom = foot - (74f * v);
+            var title = new Box(cx - half + (60f * v), panelTop + (20f * v), cx + half - (60f * v), panelTop + (104f * v));
+            float gap = 16f * v, margin = 22f * v, w = ((2f * half) - (2f * margin) - (2f * gap)) / 3f, cardTop = title.Bottom + (4f * v), cardBottom = foot - (64f * v);
             var cards = new ChallengeCard[LuckyCatchGame.Offers];
             for (int i = 0; i < cards.Length; i++)
             {
@@ -115,15 +116,18 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>How much of the page Lucky Catch's panel takes.</summary>
-        private const float PanelRoom = 832f;
+        private const float PanelRoom = 784f;
 
         /// <summary>The film strip's picture (<c>Decor/movienight-strip.png</c>): its size, its four frames and the chest's place on it.</summary>
         public const float StripWidth = 1000f, StripHeight = 204f;
 
         private static readonly Box ChestOnStrip = new Box(764f, -6f, 972f, 196f);
 
-        /// <summary>The least from one row to the next: a finger's height.</summary>
-        private const float RowPitch = 133f;
+        /// <summary>From one row to the next on a short screen, and the panel's height on the others: the rows a good deal higher than a finger, their bars with them (the owner's word of 2026-12-29).</summary>
+        private const float RowPitch = 146f, ListRoom = 850f;
+
+        /// <summary>How much of the garden stands over the strip: the popcorn whole, the cups but for their feet; a tall screen shows them whole.</summary>
+        private const float GardenRoom = 1318f;
 
         /// <summary>Movie Night's page: the strip under the popcorn and the cups, the panel under the strip.</summary>
         public static MovieNightRegions MovieNight(Box screen, Box safe)
@@ -135,14 +139,15 @@ namespace Bloomlings.Client.UI.Design
             float logoW = LogoWidth * s, logoH = logoW / LogoAspect;
             var logo = new Box(cx - (logoW / 2f), top - (2f * s), cx + (logoW / 2f), top - (2f * s) + logoH);
 
-            // On a short screen the time left goes under the close button, off the heroes' screen, and the panel does without its second line, so that its rows keep a finger's height.
+            // The time left stands at the right under the title's end, off the numbers on the heroes' screen; on a short screen the panel does without its second line, so that its rows keep their height.
             bool low = s > 1.05f * v;
-            Box timer = Box.FromCenter(low ? close.Right - (TimerWidth * s / 2f) : cx, low ? close.Bottom + (PillHeight * s * 0.62f) : logo.Bottom + (PillHeight * s * 0.42f), TimerWidth * s, PillHeight * s);
+            Box timer = Box.FromCenter(close.Right - (TimerWidth * s / 2f), logo.Bottom + (PillHeight * s * 0.56f), TimerWidth * s, PillHeight * s);
 
-            float foot = Math.Max(safe.Bottom, screen.Bottom - (96f * v)) - (20f * v);
+            float foot = Math.Max(safe.Bottom, screen.Bottom - (64f * v)) - (16f * v);
             float stripW = 1036f * s, stripH = stripW * StripHeight / StripWidth, k = stripW / StripWidth;
-            float room = low ? (126f * v) + (4f * RowPitch * s) : 742f * v, panelTop = Math.Min(foot - room, screen.Top + ((SceneHeight + 6f) * s)), stripTop = panelTop + (30f * v) - stripH;
-            float sceneTop = Math.Min(screen.Top, stripTop - (1262f * s));
+            float room = low ? (126f * v) + (4f * RowPitch * s) : ListRoom * v, panelTop = foot - room, stripTop = panelTop + (30f * v) - stripH;
+            // On a short screen the garden goes further under the strip rather than its countdown (row 285 of the video on) behind the title.
+            float sceneTop = Math.Min(screen.Top, Math.Max(stripTop - (GardenRoom * s), logo.Bottom - (285f * SceneHeight * s / ChallengeReelData.Height)));
             var strip = new Box(cx - (stripW / 2f), stripTop, cx + (stripW / 2f), stripTop + stripH);
             var things = new Box[MovieNightGame.Things];
             for (int i = 0; i < things.Length; i++)
@@ -152,18 +157,18 @@ namespace Bloomlings.Client.UI.Design
 
             var chest = new Box(strip.Left + (ChestOnStrip.Left * k), strip.Top + (ChestOnStrip.Top * k), strip.Left + (ChestOnStrip.Right * k), strip.Top + (ChestOnStrip.Bottom * k));
             var panel = new Box(screen.Left - (22f * v), panelTop, screen.Right + (22f * v), screen.Bottom + (70f * v));
-            var title = new Box(cx - half + (56f * v), panelTop + (38f * v), cx + half - (240f * v), panelTop + (118f * v));
+            var title = new Box(cx - half + (56f * v), panelTop + (34f * v), cx + half - (240f * v), panelTop + (112f * v));
             Box counter = new Box(cx + half - (216f * v), title.CenterY - (38f * v), cx + half - (52f * v), title.CenterY + (38f * v));
             var line = new Box(title.Left, title.Bottom - (4f * v), cx + half - (56f * v), low ? title.Bottom - (4f * v) : title.Bottom + (42f * v));
-            float rowsTop = line.Bottom + (8f * v), gap = 12f * v, h = Math.Min(176f * v, (foot - rowsTop - (3f * gap)) / MovieNightGame.PerThing), margin = 36f * v;
+            float rowsTop = line.Bottom + (8f * v), gap = 12f * v, h = Math.Min(190f * v, (foot - rowsTop - (3f * gap)) / MovieNightGame.PerThing), margin = 36f * v;
             var rows = new ChallengeRow[MovieNightGame.PerThing];
             for (int i = 0; i < rows.Length; i++)
             {
                 float y = rowsTop + (i * (h + gap));
                 var row = new Box(cx - half + margin, y, cx + half - margin, y + h);
                 float icon = h * 0.82f, textLeft = row.Left + (30f * v) + icon + (22f * v), textRight = row.Right - (34f * v);
-                rows[i] = new ChallengeRow(row, Box.FromCenter(row.Left + (22f * v) + (icon / 2f), row.CenterY, icon, icon), new Box(textLeft, row.Top + (h * 0.12f), textRight, row.Top + (h * 0.50f)),
-                    new Box(textLeft, row.Top + (h * 0.54f), textRight, row.Top + (h * 0.86f)), Box.FromCenter(row.Right - (74f * v), row.CenterY, 92f * v, 92f * v));
+                rows[i] = new ChallengeRow(row, Box.FromCenter(row.Left + (22f * v) + (icon / 2f), row.CenterY, icon, icon), new Box(textLeft, row.Top + (h * 0.10f), textRight, row.Top + (h * 0.48f)),
+                    new Box(textLeft, row.Top + (h * 0.51f), textRight, row.Top + (h * 0.87f)), Box.FromCenter(row.Right - (82f * v), row.CenterY, 104f * v, 104f * v));
             }
 
             return new MovieNightRegions(screen, safe, v, s, info, close, logo, timer, SceneAt(cx, sceneTop, s), strip, things, chest, panel, title, counter, line, rows);
@@ -180,10 +185,13 @@ namespace Bloomlings.Client.UI.Design
         private const int CalmEnds = 48, CalmFrom = 46;
 
         /// <summary>How long Twig takes from wherever his rest is to the frame the catch begins with, so nothing fades or jumps.</summary>
-        public const float RunUp = 0.5f;
+        public const float RunUp = 0.3f;
 
-        /// <summary>From a catch's beginning: the fish leaves the scene (from then on it is the game's), it is on the bar, and Twig is fishing again.</summary>
-        public const float FishAt = RunUp + (119 / ChallengeReel.Fps), FlySeconds = 1.05f, LandAt = FishAt + FlySeconds, CalmAt = FishAt + (64 / ChallengeReel.Fps);
+        /// <summary>
+        /// From a catch's beginning: the fish, off the hook, is gone in the scene and a light sets out from there; the light is in the bar; and Twig is fishing again. The
+        /// owner's word of 2026-12-29: the fish simply vanishes, "some ray flies into the progress bar and fills it", and all of it about twice as fast as at first.
+        /// </summary>
+        public const float FishAt = RunUp + (55 / ChallengeReel.Fps), FlySeconds = 0.5f, LandAt = FishAt + FlySeconds, CalmAt = FishAt + (43 / ChallengeReel.Fps);
 
         /// <summary>How far Twig's rest is, in seconds, when it is <see cref="CalmAt"/>.</summary>
         public const float CalmPhase = CalmFrom / ChallengeReel.Fps;
@@ -214,65 +222,44 @@ namespace Bloomlings.Client.UI.Design
             return t < CalmAt ? (after, null, 0f) : t < CalmAt + FadeSeconds ? (after, again, Motion.Smooth((t - CalmAt) / FadeSeconds)) : (again, null, 0f);
         }
 
+        /// <summary>The light's head and the bits of its tail, each on the same way a little after the one before it.</summary>
+        public const int LightBits = 34;
+
+        private const float LightLag = 0.0068f;
+
         /// <summary>
-        /// The caught fish on its way, from where the video leaves it (<paramref name="from"/>) to the fish at the bar's head (<paramref name="to"/>): a leap
-        /// up first, then an arc into the bar, growing smaller. On its way it turns right over once (<c>Wide</c>, its width seen), and its other side is the
-        /// bar's blue fish. Null before and after.
+        /// Bit <paramref name="i"/> of the light on its way from where the fish vanished to the end of the bar's fill: a dip down over the water and up into the bar, setting out at
+        /// once and faster all the way, so it halts nowhere. Its size is a share of the head's; nothing of it before and after.
         /// </summary>
-        public static (Box Box, float Turn, float Wide, bool Blue)? Fish(float t, Box from, Box to)
+        public static (float X, float Y, float Size, float Alpha) Light(float t, int i, (float X, float Y) from, (float X, float Y) to)
         {
-            float k = (t - FishAt) / FlySeconds;
+            float k = (t - FishAt - (i * LightLag)) / FlySeconds;
             if (k < 0f || k >= 1f)
-            {
-                return null;
-            }
-
-            float over = Motion.Smooth((k - 0.26f) / 0.36f), way = Motion.Smooth(k), lift = (float)Math.Sin(Math.PI * k);
-            float x = Motion.Mix(from.CenterX, to.CenterX, way), y = Motion.Mix(from.CenterY, to.CenterY, way) - (lift * from.Height * 0.34f);
-            float size = Motion.Mix(from.Width, to.Width, Motion.Smooth((k - 0.12f) / 0.88f)), high = Motion.Mix(from.Height / from.Width, to.Height / to.Width, way);
-            return (Box.FromCenter(x, y, size, size * high), (float)Math.Sin(Math.PI * 3.0 * k) * 13f * (1f - k), Math.Max(0.04f, Math.Abs((float)Math.Cos(Math.PI * over))), over >= 0.5f);
-        }
-
-        /// <summary>The water the fish loses on its way (the first half of them) and lands with.</summary>
-        public const int Drops = 16;
-
-        /// <summary>One of its drops: where it is, how big, how much of it still shows (0: not there).</summary>
-        public static (float X, float Y, float Radius, float Alpha) Drop(float t, int i, Box from, Box to)
-        {
-            float size = to.Width * Motion.Mix(0.040f, 0.075f, Motion.Vary(5, i));
-            if (i < Drops / 2)
-            {
-                float off = 0.04f + (i * 0.075f), age = t - FishAt - off;
-                if (age < 0f || age > 0.5f || !(Fish(FishAt + off, from, to) is (Box Box, float Turn, float Wide, bool Blue) f))
-                {
-                    return default;
-                }
-
-                float side = ((Motion.Vary(1, i) - 0.5f) * f.Box.Width * (0.5f + age)) + f.Box.CenterX;
-                return (side, f.Box.CenterY + (f.Box.Height * 0.28f) + (from.Height * 1.9f * age * age), size * 1.5f, Motion.Smooth((0.5f - age) / 0.22f));
-            }
-
-            float s = t - LandAt;
-            if (s < 0f || s > 0.55f)
             {
                 return default;
             }
 
-            double angle = Math.PI * (1.08 + (0.84 * (i - (Drops / 2)) / ((Drops / 2) - 1.0)));
-            float far = to.Width * Motion.Mix(0.75f, 1.15f, Motion.Vary(2, i)) * Motion.Out(s / 0.55f);
-            return (to.CenterX + ((float)Math.Cos(angle) * far), to.CenterY + ((float)Math.Sin(angle) * far) + (to.Height * 1.5f * s * s / 0.3f), size, Motion.Smooth((0.55f - s) / 0.25f));
+            float dx = to.X - from.X, dy = to.Y - from.Y, far = (float)Math.Sqrt((dx * dx) + (dy * dy)), way = k * (0.72f + (0.28f * k)), rest = 1f - way;
+            float cx = from.X + (0.42f * dx), cy = Math.Max(from.Y, to.Y) + (0.24f * far), near = 1f - (i / (float)LightBits);
+            return ((rest * rest * from.X) + (2f * rest * way * cx) + (way * way * to.X), (rest * rest * from.Y) + (2f * rest * way * cy) + (way * way * to.Y),
+                Motion.Mix(0.16f, 1f, near) * Motion.Mix(0.6f, 1f, Motion.Span(t, FishAt, 0.12f)), near * near);
         }
+
+        /// <summary>How bright it flares where the fish vanishes, and at the end of the fill as the light comes in and while the bar runs up.</summary>
+        public static float Vanish(float t) => Motion.Bump(t, FishAt - 0.16f, 0.42f);
+
+        public static float Fills(float t) => t < LandAt - 0.03f ? 0f : Math.Min(Motion.Span(t, LandAt - 0.03f, 0.06f), 1f - Motion.Smooth((t - LandAt - 0.2f) / 0.55f));
 
         /// <summary>How dark the scene is while a chest opens before it, <paramref name="t"/> seconds after it left the bar and until its stay ends.</summary>
         public static float Veil(float t, float stays) => t <= 0f || t >= stays ? 0f : 0.34f * Math.Min(Motion.Smooth(t / 0.3f), Motion.Smooth((stays - t) / 0.3f));
 
-        /// <summary>From the fish on the bar: the bar has filled up (<see cref="ProgressMotion"/>), so a chest it reached opens; and how long it is away.</summary>
+        /// <summary>From the light in the bar: the bar has filled up (<see cref="ProgressMotion"/>), so a chest it reached opens; and how long it is away.</summary>
         public const float ChestAt = LandAt + ProgressMotion.Seconds + 0.15f;
 
         /// <summary>How long a chest that opens by itself stays before the page, and when it is back on the bar.</summary>
         public static float ChestStays(int rewards) => ChestOpening.FetchedBackAt(rewards) + 1.1f;
 
-        /// <summary>When the three new challenges come: with the fish on the bar, or once the chest is on its way back.</summary>
+        /// <summary>When the three new challenges come: with the bar running up, or once the chest is on its way back.</summary>
         public static float NewAt(int chestRewards) => chestRewards > 0 ? ChestAt + ChestStays(chestRewards) - 0.35f : LandAt + 0.25f;
 
         /// <summary>A card turning over to its next challenge: how wide it is, and whether the new one shows.</summary>
@@ -292,19 +279,19 @@ namespace Bloomlings.Client.UI.Design
         private static readonly ReelClip[] Comes = { ChallengeReelData.MovieNight["Popcorn"], ChallengeReelData.MovieNight["Drinks"], ChallengeReelData.MovieNight["Reel"], ChallengeReelData.MovieNight["Tickets"] };
 
         /// <summary>The rests' pace, frames a second: the first (its frames doubled) and the one by the running projector are short, so they go slowly.</summary>
-        private static readonly float[] RestFps = { 17f, 20f, 21f, 15f, 20f };
+        private static readonly float[] RestFps = { 17f, 20f, 21f, 15f, 24f };
 
         /// <summary>
         /// From a thing's last claim: the row's mark and the strip's frame first, while the heroes come from wherever their rest is to its last frame; then the
         /// scene plays the thing's coming, which goes on from there.
         /// </summary>
-        public const float ThingAt = 0.7f;
+        public const float ThingAt = 0.5f;
 
         /// <summary>How long thing <paramref name="thing"/> takes to come, from <see cref="ThingAt"/>.</summary>
         public static float ComesFor(int thing) => ChallengeReel.Seconds(Comes[thing]);
 
-        /// <summary>When the next list comes, from the last claim: the thing has landed (the reel is on the projector) and the heroes are at rest again.</summary>
-        public static float NextListAt(int thing) => ThingAt + (thing == (int)MovieThing.Reel ? 5.3f : ComesFor(thing));
+        /// <summary>When the next list comes, from the last claim: the thing is there.</summary>
+        public static float NextListAt(int thing) => ThingAt + ComesFor(thing) - 0.25f;
 
         /// <summary>
         /// What the film's scene shows with <paramref name="got"/> things there, <paramref name="t"/> seconds after the last one was claimed (negative:
@@ -344,7 +331,7 @@ namespace Bloomlings.Client.UI.Design
         private static float Watch(float t) => (1f - (float)Math.Cos(t * 1.3f)) * 5f;
 
         /// <summary>From the last claim of all: the countdown's 2, its 1, and the end of it, when the chest leaves the strip.</summary>
-        public static readonly float TwoAt = ThingAt + ComesFor((int)MovieThing.Tickets) + (44f / 20f), OneAt = TwoAt + 0.9f, StartAt = OneAt + 0.9f;
+        public static readonly float TwoAt = ThingAt + ComesFor((int)MovieThing.Tickets) + 0.65f, OneAt = TwoAt + 0.7f, StartAt = OneAt + 0.7f;
 
         /// <summary>The screen's middle in the video's frame (<c>Decor/movienight-count-2.png</c>, <c>-1.png</c>).</summary>
         public static readonly Box CountBox = new Box(438f, 245f, 588f, 415f);
@@ -353,9 +340,24 @@ namespace Bloomlings.Client.UI.Design
         public static (float Two, float One, float Flash) Countdown(float t) =>
             (Motion.Span(t, TwoAt, 0.08f), Motion.Span(t, OneAt, 0.08f), t < StartAt ? 0f : Motion.Bump(t, StartAt - 0.12f, 0.7f));
 
-        /// <summary>A row's Claim shrinks away as its mark pops up; and when the last row of the next list has turned over, so it takes a Claim.</summary>
-        public const float MarkSeconds = 0.36f;
+        /// <summary>
+        /// A done challenge's Claim, as big as its whole row (the owner's word of 2026-12-29), <paramref name="t"/> seconds after its bar was full: how big it is and how much of it
+        /// shows; the row stands behind it until it is all there.
+        /// </summary>
+        public static (float Size, float Alpha) ClaimIn(float t) => (Motion.Mix(0.82f, 1f, Motion.Back(t / ClaimSeconds)), Motion.Span(t, 0f, 0.1f));
 
+        public const float ClaimSeconds = 0.3f;
+
+        /// <summary>The Claim tapped: it turns over about its middle line and its back is the light green row; the mark pops up on that (<see cref="MarkFrom"/>).</summary>
+        public static (float Tall, bool Row) ClaimOut(float t)
+        {
+            float k = Motion.Span(t, 0f, 0.32f);
+            return (Math.Max(0.02f, Math.Abs((float)Math.Cos(Math.PI * k))), k >= 0.5f);
+        }
+
+        public const float MarkFrom = 0.2f, MarkSeconds = 0.36f;
+
+        /// <summary>When the last row of the next list has turned over, so it takes a Claim.</summary>
         public static float ClaimFrom(int thing) => NextListAt(thing) + (TurnGap * (MovieNightGame.PerThing - 1)) + TurnSeconds;
     }
 }
