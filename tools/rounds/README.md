@@ -249,16 +249,18 @@ place` accepts a candidate on a planned position only with that recipe and, for 
 an additional one its minimum admissible dose, three types the lead in its lower half).
 
 **Four types at once** (17 §7 «Редкие сочетания четырёх типов»; `levels.mjs` `QUARTET`, `quartetOf`, `quartetErrors`, built
-since 2026-12-28). Of the six compositions of 17 §7 the builder makes one, `links+hidden+latch+shutters`; any other recipe of
-four types is refused until a wave plan asks for it.
+since 2026-12-28). Of the six compositions of 17 §7 the builder makes two, `links+hidden+latch+shutters` and, since
+2026-12-29, `seed+links+hidden+bud`; any other recipe of four types is refused until a wave plan asks for it.
 
-- *Doses* (they go before every other range and before the limit of two or three types): 2 pairs, 1–2 hidden pods, one latch
+- *The seed's composition*: one seed with a capsule of 10–25, one linked pair, one hidden pod outside the two columns of the
+  planting, one bud on 2–4 % of N opening at 10–20 % of W, 24–48 pods, the same in every class; the seed's pods single and open.
+- *Doses* of `links+hidden+latch+shutters` (they go before every other range and before the limit of two or three types): 2 pairs, 1–2 hidden pods, one latch
   with its key, one shutter on 2–4 % of N with the class's lowest counter, 24–48 pods. A Super Hard takes the stronger form:
   28–48 pods, 20–30 % of them linked, one hidden pod.
 - *Neither waits for the other*: the key has a way with the shutter closed, and the pods outside the latch's back hold the
   shutter's whole counter (`pickLatches` `special`). The hidden pod is not behind the latch. At most nine materials.
 - `dosesOk` and the audit refuse a level that breaks any of these; the audit also refuses two such levels within 20
-  (`QUARTET.window`). `recipeFitsPods` gives the recipe only a picture of 28–48 pods.
+  (`QUARTET.window`). `recipeFitsPods` gives a recipe of four only a picture of 28–48 pods.
 - *By eye, not by script*: 17 §7 also asks that no single choice hangs on three or four of the mechanics at once. Look at that
   in the owner's sample.
 

@@ -122,7 +122,7 @@ function podRoles(types){const pod=types.filter(m=>m!=='bridge'),bridge=pod.leng
 // (three pod types: its lower half), an additional one its minimum (alone after a bridge: its range), a bridge one choice
 // of two sites
 export function doseShares(recipe,cls){const types=recipe==='none'?[]:recipe.split('+'),i=CLASSES.indexOf(cls),pr=podRoles(types);
- if(types.length>=4){const d=doses(recipe,cls,cls==='Super Hard'?28:24,false),q=QUARTET.links;return types.map(m=>m==='links'&&cls==='Super Hard'?{m,role:pr.role(m),range:q.slice()}:{m,role:pr.role(m),count:m==='links'?d[m].map(x=>x/2):d[m]||[1,1]});}
+ if(types.length>=4){const d=doses(recipe,cls,cls==='Super Hard'?28:24,false),q=QUARTET.links;return types.map(m=>m==='links'&&cls==='Super Hard'&&types.includes('latch')?{m,role:pr.role(m),range:q.slice()}:{m,role:pr.role(m),count:m==='links'?d[m].map(x=>x/2):d[m]||[1,1]});}
  return types.map(m=>{if(m==='canal'||m==='repair')return {m,role:pr.role(m),count:[1,1]};
   if(m==='shutters'||m==='bud'||m==='well'||m==='seed'){const role=pr.role(m);let [a,b]=(m==='bud'?BUD_T:m==='well'?WELL_T:m==='seed'?SEED_T:SHUTTER_T)[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
   if(m==='latch'){const role=pr.role(m);let [a,b]=LATCH_T[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
@@ -132,19 +132,25 @@ export {doses};
 // here, each with the small doses of its row, which go before every other range and before the limit of two or three types;
 // the rest of 17 §7's six are refused until a plan asks for one. «Связки + скрытые поды + засов + створки»: 2 pairs, 1–2
 // hidden pods, one latch with its key, one shutter on 2–4 % N with the class's lowest counter, 24–48 pods; a Super Hard its
-// stronger form: 28–48 pods, 20–30 % of them linked, one hidden pod. At most one such level in any 20 (audit.mjs).
-export const QUARTET={sets:[['hidden','latch','links','shutters']],pods:{Normal:[24,48],Hard:[24,48],'Super Hard':[28,48]},links:[.2,.3],shutterArea:[.02,.04],colours:9,window:20};
+// stronger form: 28–48 pods, 20–30 % of them linked, one hidden pod. «Семечко + связки + скрытый под + бутон» (2026-12-29,
+// for the plan of L501–L550): one seed with a capsule of 10–25, one pair, one hidden pod outside the two columns, one bud on
+// 2–4 % N opening at 10–20 % W, 24–48 pods in every class. At most one level of four types in any 20 (audit.mjs).
+export const QUARTET={sets:[['hidden','latch','links','shutters'],['bud','hidden','links','seed']],pods:{Normal:[24,48],Hard:[24,48],'Super Hard':[28,48]},links:[.2,.3],shutterArea:[.02,.04],colours:9,window:20};
 export const quartetOf=types=>{const t=(types||[]).filter(x=>x&&x!=='none');return t.length===4&&QUARTET.sets.some(q=>q.every(m=>t.includes(m)));};
 function quartetDoses(types,cls,P){if(!quartetOf(types))return {error:`четыре типа ${types.join('+')}: такого состава сборщик не строит (§7)`};
+ if(types.includes('seed')){const [lo,hi]=QUARTET.pods.Normal,out={seed:[1,1],links:[2,2],hidden:[1,1],bud:[1,1]};if(P<lo||P>hi)out.error=`четыре типа: подов ${P}, нужно ${lo}–${hi} (§7)`;return out;}
  const strong=cls==='Super Hard',[lo,hi]=QUARTET.pods[cls],out={links:strong?[2*Math.ceil(QUARTET.links[0]*P/2),2*Math.floor(QUARTET.links[1]*P/2)]:[4,4],hidden:strong?[1,1]:[1,2],latch:[1,1],shutters:[1,1]};
  if(P<lo||P>hi)out.error=`четыре типа: подов ${P}, нужно ${lo}–${hi} для ${cls} (§7)`;return out;}
 // what 17 §7 asks of the four types together (dosesOk, audit.mjs): the hidden pods not behind the latch; the key reached and
 // the shutter opened without each other: with the shutter a wall the key still has a way, and the pods before the latch hold
-// the shutter's whole counter; at most nine materials
+// the shutter's whole counter; at most nine materials; the seed's parent and capsule single and
+// open, the hidden pod outside the two columns it may be planted in (the choice rests on what the player sees there)
 export function quartetErrors(level){const errs=[],behind=new Set((level.latches||[]).flatMap(l=>level.tray[l.column].slice(l.depth)));
  if(level.pods.some((p,i)=>p.mystery&&behind.has(i)))errs.push('четыре типа: скрытый под за засовом (§7)');
  const dw=depthsWith(level,shutterCells(level));if((level.latches||[]).some(l=>!(dw[l.key]<Infinity)))errs.push('четыре типа: к ключу не пройти, пока закрыты створки (§7)');
  for(const s of level.shutters||[]){const free=level.pods.reduce((n,p,i)=>n+(p.color===s.material&&!behind.has(i)?p.count:0),0);if(free<s.count)errs.push(`четыре типа: материал створок ${s.material} заперт за засовом (${free} из ${s.count}, §7)`);}
+ for(const q of level.seeds||[]){if([q.parent,q.child].some(i=>level.pods[i].group||level.pods[i].mystery))errs.push('четыре типа: семечко в связке или скрыто (§7)');
+  if(q.columns.some(c=>level.tray[c].some(i=>level.pods[i].mystery)))errs.push('четыре типа: скрытый под в колонке посадки (§7)');}
  const k=new Set(level.pods.map(p=>p.color)).size;if(k>QUARTET.colours)errs.push(`четыре типа: материалов ${k}, не больше ${QUARTET.colours} (§7)`);return errs;}
 // recipe → concrete doses: one type uses its full range, two types: the additional at its minimum, three: the lead in
 // the lower half (§7); the introduction levels use the minimum teaching doses (§9)
@@ -791,8 +797,7 @@ export const BUD_SHAPES=(()=>{const s=new Set();for(let a=BUD.side[0];a<=BUD.sid
 // with shutters on the same level the closed area of both kinds together (17 §8): at most 15 / 20 / 25 % N by class
 export const CLOSED_MAX=[.15,.2,.25];
 // a special recipe of 17 §7 (four types, «… + бутон на 2–4% N»): the bud's threshold 10–20 % W, its area 2–4 % N (2–3 % N
-// beside shutters, the two together at most 6 % N: BUD.specialArea, specialCap). (dosesOk takes only the four types of QUARTET, so the
-// recipes with a bud are not built yet: QUARTET lists the one that is.)
+// beside shutters, the two together at most 6 % N: BUD.specialArea, specialCap). (dosesOk takes only the four types of QUARTET.)
 export const budSpecial=types=>(types||[]).filter(t=>t&&t!=='none').length>=4;
 // three pod types with the bud leading (17 §7: «для трёх типов нижняя половина диапазона ведущей механики применяется к
 // каждой её численной дозе»): the lower half of its number (doses), its area and its counter (budDose)
