@@ -1597,15 +1597,19 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `Meta/MiniGames/ChallengeTasks.cs` (the kinds of tasks and their sizes), `LuckyCatchGame.cs`, `MovieNightGame.cs`; the list of challenges
   (`ChallengePlan`) and the prizes are a first draft (the owner: later). Lucky Catch, Twig fishing: three challenges, Pick starts one, only
   it counts; the others then say Switch, which asks first (`Overlay.ChallengeSwitch`), as the active one's count is lost; once done, by
-  itself, the owner's catch plays, the fish turns over into the blue one, flies into the page's bar and fills it, and all three are new;
-  chests at 10, 20 and 30 fish. Movie Night, Sprig and Drop: four lists of four parallel challenges, each done one's big Claim over its
-  row, then a check; the list done, its thing comes into the scene and stays (popcorn, drinks, the reel, the tickets); after the tickets the film
-  begins, 3, 2, 1, and the chest opens. `ChallengeCounter` counts won levels and what the mini-games grew by. The kit's `ChallengeLook`,
+  itself, the owner's catch plays about twice as fast as his video, the fish vanishes in a flare and a light with a long tail flies from there
+  into the end of the bar's fill, which runs up (`ChallengeLook.Light`, slot `ui.luckycatch.light`; 3.1 s in all; the owner's second word of that
+  day, "just let it vanish, and some ray flies into the progress bar and fills it"; before it the fish turned into the bar's blue one), and all
+  three are new; chests at 10, 20 and 30 fish. Movie Night, Sprig and Drop: four lists of four parallel challenges, each done one's Claim as large as
+  its whole row, turning over to the light green row with a check; the time left at the right under the title; the list done, its thing comes into the scene and stays (popcorn, drinks, the reel, 2.5 s, the tickets); after the tickets the film
+  begins, 3, 2, 1, and the chest opens. On both pages the last chest has no sign, only its rewards (`ChestPlan.TitleKey` null,
+  `ChestOpening.NoSignPlace`). `ChallengeCounter` counts won levels and what the mini-games grew by. The kit's `ChallengeLook`,
   `ChallengeReel` (whole video frames only, never blended: blending doubled the eyes; a frame not there yet leaves the latest one standing),
   `ChallengeReelData` (generated); chests by `ChestRig` / `ChestOpening`; the playtest's `ChallengeSession.cs` (`lucky-catch.txt`,
   `movie-night.txt`, a three-day window, chests paid once through `EventPayer` before their show), `ChallengePages.cs`. A tap on a
   challenge's bar or row adds a third of it (the prototype's test). Pictures, video frames and sounds by `tools/challenges/` (its README;
-  about 42 MB of frames in `playtest/herovideo/`). `ChallengeGamesTests`, `ChallengeLookTests`; preview frames 930–948,
+  `sounds.py` lays the videos' sounds on the faster frames; about 35 MB of frames in `playtest/herovideo/`; the videos are 836 × 1116, a new one
+  should be 1080 × 1920). `ChallengeGamesTests`, `ChallengeLookTests`; preview frames 930–948,
   `--challenge-motion <dir> lucky|movie`, `--challenge-loading` (a slow phone, on every preview run). Unity is not ported.
 - The workshop for pictures and motions (the owner, 2026-12-25: "so we do not reinvent the wheel each time"): three skills, to be used
   before drawing or animating anything off the board: `bloomlings-art` (`tools/artkit`: `toy.py`, models lit by Blender offline and
