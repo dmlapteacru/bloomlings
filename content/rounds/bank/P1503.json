@@ -1,0 +1,35 @@
+{
+ "picture": "P1503",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|hidden||tune|breather|2026-12-28",
+   "tune": {
+    "slot": "breather",
+    "t": 0.41,
+    "attempts": 2,
+    "quick": 12,
+    "evaluated": 1,
+    "seconds": 2
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|hidden|breather": {
+   "t": 0.41,
+   "cols": 3,
+   "offset": -1.64,
+   "quick": 0.825,
+   "at": "2026-12-29"
+  }
+ },
+ "placed": [
+  "P1503-Nhidden-g1228-br-1"
+ ]
+}

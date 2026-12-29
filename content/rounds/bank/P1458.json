@@ -1,0 +1,38 @@
+{
+ "picture": "P1458",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+latch+hidden||tune|2026-12-28",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0,
+    "attempts": 12,
+    "quick": 5,
+    "evaluated": 3,
+    "seconds": 25
+   },
+   "tried": 12,
+   "found": 1,
+   "reasons": {
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 8,
+    "связки: доза снижена до минимума (вынужденные решения)": 3,
+    "evaluate: нет решения": 2,
+    "засов: ключ недоступен (материал пути заперт за засовом) или не хватило колонок нужной глубины": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+latch+hidden|Super Hard": {
+   "t": 0,
+   "cols": 4,
+   "offset": -3.2,
+   "quick": 0.05,
+   "at": "2026-12-29"
+  }
+ },
+ "placed": [
+  "P1458-Slinks+latch+hidden-g1228-a-11"
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "code": "P1387",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0526",
  "version": 1,
  "title": "Золотая маска фараона",
  "theme": "Ещё сто: герои с характером и маленькие истории",

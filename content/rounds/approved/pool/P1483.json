@@ -1,7 +1,7 @@
 {
  "code": "P1483",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0531",
  "version": 2,
  "title": "Хорёк-Ньютон и яблоко",
  "theme": "Сто картинок с отсылками",

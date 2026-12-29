@@ -1,7 +1,7 @@
 {
  "code": "P1487",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0540",
  "version": 2,
  "title": "Петух-гладиатор",
  "theme": "Сто картинок с отсылками",

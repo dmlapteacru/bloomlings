@@ -1,7 +1,7 @@
 {
  "code": "P1350",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0512",
  "version": 1,
  "title": "Снежная королева",
  "theme": "Ещё сто: герои с характером и маленькие истории",

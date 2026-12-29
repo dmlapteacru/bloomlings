@@ -1,7 +1,7 @@
 {
  "code": "P1414",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0528",
  "version": 1,
  "title": "Жук-олень",
  "theme": "Ещё сто: герои с характером и маленькие истории",

@@ -1,7 +1,7 @@
 {
  "code": "P1480",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0524",
  "version": 2,
  "title": "Крокодил проглотил будильник",
  "theme": "Сто картинок с отсылками",

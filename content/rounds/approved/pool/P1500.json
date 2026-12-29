@@ -1,7 +1,7 @@
 {
  "code": "P1500",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0504",
  "version": 2,
  "title": "Вавилонская башня из кубиков",
  "theme": "Сто картинок с отсылками",

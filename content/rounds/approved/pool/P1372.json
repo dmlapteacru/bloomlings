@@ -1,7 +1,7 @@
 {
  "code": "P1372",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0546",
  "version": 1,
  "title": "Сэндвич-башня с оливкой",
  "theme": "Ещё сто: герои с характером и маленькие истории",

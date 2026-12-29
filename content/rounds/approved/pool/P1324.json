@@ -1,7 +1,7 @@
 {
  "code": "P1324",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0511",
  "version": 1,
  "title": "Крот-шахтёр с киркой",
  "theme": "Ещё сто: герои с характером и маленькие истории",

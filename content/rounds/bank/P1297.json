@@ -1,0 +1,38 @@
+{
+ "picture": "P1297",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+seed+well||tune|2026-12-28",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.05,
+    "attempts": 4,
+    "quick": 7,
+    "evaluated": 3,
+    "seconds": 218
+   },
+   "tried": 4,
+   "found": 1,
+   "reasons": {
+    "связки: доза снижена до минимума (вынужденные решения)": 2,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 38 % (не больше 25 %, §5)": 1,
+    "evaluate: жадная стратегия выигрывает (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+seed+well|Super Hard": {
+   "t": 0.05,
+   "cols": 3,
+   "offset": -1.71,
+   "quick": 0.2,
+   "at": "2026-12-29"
+  }
+ },
+ "placed": [
+  "P1297-Slinks+seed+well-g1228-a-3"
+ ]
+}

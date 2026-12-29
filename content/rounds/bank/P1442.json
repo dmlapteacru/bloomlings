@@ -1,0 +1,40 @@
+{
+ "picture": "P1442",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+bud+cells||tune|2026-12-28",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.59,
+    "attempts": 10,
+    "quick": 26,
+    "evaluated": 7,
+    "seconds": 231
+   },
+   "tried": 10,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 3,
+    "evaluate: жадная стратегия выигрывает (§5)": 1,
+    "связки: доза снижена до минимума (вынужденные решения)": 2,
+    "evaluate: дебют + цвета: больше 35 % после трёх запусков (§5)": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 3,
+    "evaluate: спокойная игра: Super Hard выигрывается в 42 % (не больше 25 %, §5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+bud+cells|Hard": {
+   "t": 0.59,
+   "cols": 3,
+   "offset": 2.75,
+   "quick": 0.4,
+   "at": "2026-12-29"
+  }
+ },
+ "placed": [
+  "P1442-Hlinks+bud+cells-g1228-a-9"
+ ]
+}

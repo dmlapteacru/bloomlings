@@ -1,7 +1,7 @@
 {
  "code": "P1357",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0542",
  "version": 2,
  "title": "Гоночный болид",
  "theme": "Ещё сто: герои с характером и маленькие истории",

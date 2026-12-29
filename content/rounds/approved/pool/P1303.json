@@ -1,7 +1,7 @@
 {
  "code": "P1303",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0538",
  "version": 2,
  "title": "Красный амбар",
  "theme": "Сто картинок на разные темы",

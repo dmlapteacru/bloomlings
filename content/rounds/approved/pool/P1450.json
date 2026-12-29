@@ -1,7 +1,7 @@
 {
  "code": "P1450",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0507",
  "version": 2,
  "title": "Картофелина-мыслитель",
  "theme": "Сто картинок с отсылками",

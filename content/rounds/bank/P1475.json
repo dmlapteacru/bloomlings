@@ -1,0 +1,35 @@
+{
+ "picture": "P1475",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|cells||tune|breather|2026-12-28",
+   "tune": {
+    "slot": "breather",
+    "t": 0.42,
+    "attempts": 2,
+    "quick": 11,
+    "evaluated": 1,
+    "seconds": 2
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|cells|breather": {
+   "t": 0.42,
+   "cols": 3,
+   "offset": 0.37,
+   "quick": 0.875,
+   "at": "2026-12-29"
+  }
+ },
+ "placed": [
+  "P1475-Ncells-g1228-br-1"
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "code": "P1278",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0502",
  "version": 3,
  "title": "Бизон",
  "theme": "Сто картинок на разные темы",

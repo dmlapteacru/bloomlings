@@ -1,7 +1,7 @@
 {
  "code": "P1504",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0529",
  "version": 2,
  "title": "Крыса тащит кусок пиццы",
  "theme": "Сто картинок с отсылками",
