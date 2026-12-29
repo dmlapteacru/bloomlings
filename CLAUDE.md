@@ -1601,15 +1601,20 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   into the end of the bar's fill, which runs up (`ChallengeLook.Light`, slot `ui.luckycatch.light`; 3.1 s in all; the owner's second word of that
   day, "just let it vanish, and some ray flies into the progress bar and fills it"; before it the fish turned into the bar's blue one), and all
   three are new; chests at 10, 20 and 30 fish. Movie Night, Sprig and Drop: four lists of four parallel challenges, each done one's Claim as large as
-  its whole row, turning over to the light green row with a check; the time left at the right under the title; the list done, its thing comes into the scene and stays (popcorn, drinks, the reel, 2.5 s, the tickets); after the tickets the film
+  its whole row, turning over to the light green row with a check; the list done, its thing comes into the scene and stays (popcorn, drinks, the reel, 2.5 s, the tickets); after the tickets the film
   begins, 3, 2, 1, and the chest opens. On both pages the last chest has no sign, only its rewards (`ChestPlan.TitleKey` null,
-  `ChestOpening.NoSignPlace`). `ChallengeCounter` counts won levels and what the mini-games grew by. The kit's `ChallengeLook`,
+  `ChestOpening.NoSignPlace`). Since the owner's third word of that day («красивую шапочку, которая будет на всю ширину экрана», with a
+  screenshot: no new videos, the scene in the middle, the challenges of the same material, outlines) each page is three parts of one plate: a
+  header from edge to edge (the (i), the title, the close; under them Lucky Catch's bar on a cream field, Movie Night's film strip; the time
+  left in a tab in the middle of its lower edge), the scene in a window of about 1080 × 1000, and the panel with the cards or rows; the plate
+  blue with faint fish or violet with faint popcorn, tickets and reels, in a band, a gold line and a dark outline
+  (`tools/challenges/plates.py`, slots `ui.challenge.header`, `ui.challenge.panel`; `ChallengeLook`'s `Hat`, `HatEdge`, `Plate`). `ChallengeCounter` counts won levels and what the mini-games grew by. The kit's `ChallengeLook`,
   `ChallengeReel` (whole video frames only, never blended: blending doubled the eyes; a frame not there yet leaves the latest one standing),
   `ChallengeReelData` (generated); chests by `ChestRig` / `ChestOpening`; the playtest's `ChallengeSession.cs` (`lucky-catch.txt`,
   `movie-night.txt`, a three-day window, chests paid once through `EventPayer` before their show), `ChallengePages.cs`. A tap on a
   challenge's bar or row adds a third of it (the prototype's test). Pictures, video frames and sounds by `tools/challenges/` (its README;
-  `sounds.py` lays the videos' sounds on the faster frames; about 35 MB of frames in `playtest/herovideo/`; the videos are 836 × 1116, a new one
-  should be 1080 × 1920). `ChallengeGamesTests`, `ChallengeLookTests`; preview frames 930–948,
+  `sounds.py` lays the videos' sounds on the faster frames; about 35 MB of frames in `playtest/herovideo/`; the videos are 836 × 1116, 3:4,
+  which fills the window whole; a new scene between a header and a panel is 3:4 too, at least 1080 wide, a full-screen video 9:16, an avatar 1:1). `ChallengeGamesTests`, `ChallengeLookTests`; preview frames 930–948,
   `--challenge-motion <dir> lucky|movie`, `--challenge-loading` (a slow phone, on every preview run). Unity is not ported.
 - The workshop for pictures and motions (the owner, 2026-12-25: "so we do not reinvent the wheel each time"): three skills, to be used
   before drawing or animating anything off the board: `bloomlings-art` (`tools/artkit`: `toy.py`, models lit by Blender offline and
