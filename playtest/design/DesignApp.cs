@@ -219,6 +219,18 @@ namespace Bloomlings.Playtest.Design
         /// and bring it back to life step by step; opened from its Home bubble.
         /// </summary>
         MiniGameEarthDay,
+
+        /// <summary>
+        /// Lucky Catch (<see cref="LuckyCatchScreen"/>; the owner's word of 2026-12-29): one of three challenges picked, Twig fishing for it; opened from
+        /// its Home bubble.
+        /// </summary>
+        LuckyCatch,
+
+        /// <summary>"Switch challenge?" over Lucky Catch's page (<see cref="LuckyCatchScreen.Confirm"/>): the count of the one on is lost.</summary>
+        ChallengeSwitch,
+
+        /// <summary>Movie Night (<see cref="MovieNightScreen"/>; the owner's word of 2026-12-29): a list of challenges for each of the four things; opened from its Home bubble.</summary>
+        MovieNight,
     }
 
     /// <summary>
@@ -454,6 +466,7 @@ namespace Bloomlings.Playtest.Design
             Stats.Suspend();
             Rooftop.Leave(Now, Sound);
             EarthDay.Leave(Now, Sound);
+            if (IsOpen(Overlay.LuckyCatch) || IsOpen(Overlay.MovieNight)) Sound.Track(null);
         }
 
         /// <summary>The app is back in front: the round statistics' clock runs on.</summary>
@@ -503,6 +516,15 @@ namespace Bloomlings.Playtest.Design
             Race.Attach(this);
             Balloon = new BalloonBattleSession(dataFolder);
             Balloon.Race.Attach(this);
+            Fishing = new LuckyCatchSession(dataFolder);
+            Fishing.Attach(this);
+            Film = new MovieNightSession(dataFolder);
+            Film.Attach(this);
+            Counter = new ChallengeCounter((kind, amount) =>
+            {
+                Fishing.Count(kind, amount);
+                Film.Count(kind, amount);
+            });
             Lives = new LivesSession(dataFolder);
             // A level of the main run ended without a win after a tap (restarted, left): the race's streak ends.
             Stats.Ended = a => { if (a.Set == "main" && a.Outcome != Bloomlings.Client.Meta.Stats.RoundOutcome.Won && (a.Taps > 0 || a.Jams > 0)) { Race.Lose(); Balloon.Race.Lose(); } };
@@ -968,6 +990,8 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.GardenRace)
             || IsOpen(Overlay.BalloonBattle)
             || IsOpen(Overlay.NoLives)
+            || IsOpen(Overlay.LuckyCatch)
+            || IsOpen(Overlay.MovieNight)
             || (Screen == Screen.Home && LivesUi.Moving(this))
             || IsOpen(Overlay.Explainer)
             || Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds
@@ -993,7 +1017,7 @@ namespace Bloomlings.Playtest.Design
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && (Round.OnlyCelebrating || (_overlays.Count == 0 && !Transitioning && !SplashOpening && Round.OnlyIdling)))
                 || (Screen == Screen.Home && _overlays.Count == 0 && HomeReward == null && !BubbleTuner && !Transitioning && !SplashOpening && Now - _promoOpenedAt >= HomeSettleSeconds)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.BalloonBattle) && !IsOpen(Overlay.NoLives) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameEarthDay) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.Trail) && (!IsOpen(Overlay.Bingo) || (Bingo != null && Bingo.Resting(Now))) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.BalloonBattle) && !IsOpen(Overlay.NoLives) && !(IsOpen(Overlay.LuckyCatch) && !Fishing.Resting(Now)) && !(IsOpen(Overlay.MovieNight) && !Film.Resting(Now)) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameEarthDay) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.Trail) && (!IsOpen(Overlay.Bingo) || (Bingo != null && Bingo.Resting(Now))) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
                 || ((Kit.MotionDrawn || Memory.Breathing) && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
@@ -1814,6 +1838,8 @@ namespace Bloomlings.Playtest.Design
 
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Trail) Trail?.Leave();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Bingo) Bingo?.Leave();
+                if (_overlays[_overlays.Count - 1].Overlay == Overlay.LuckyCatch) Fishing.Leave();
+                if (_overlays[_overlays.Count - 1].Overlay == Overlay.MovieNight) Film.Leave();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Account) Account.Close();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Explainer)
                 {
@@ -1844,6 +1870,8 @@ namespace Bloomlings.Playtest.Design
 
             if (IsOpen(Overlay.Trail)) Trail?.Leave();
             if (IsOpen(Overlay.Bingo)) Bingo?.Leave();
+            if (IsOpen(Overlay.LuckyCatch)) Fishing.Leave();
+            if (IsOpen(Overlay.MovieNight)) Film.Leave();
             _overlays.Clear();
             Purchase.Close();
             PurchasePicture = null;
@@ -2081,6 +2109,8 @@ namespace Bloomlings.Playtest.Design
                 case Overlay.BalloonBattle:
                 case Overlay.Trail:
                 case Overlay.Bingo:
+                case Overlay.LuckyCatch:
+                case Overlay.MovieNight:
                     return true;
                 default:
                     return false;
@@ -2151,6 +2181,41 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>The pass page's rows' scroll (pixels), or null for the one that shows the tier being earned.</summary>
         public float? PassScroll { get; set; }
+
+        /// <summary>The two challenge events (the owner's word of 2026-12-29: "two types of challenges that take turns"), kept in the data folder; both are on in the playtest.</summary>
+        public LuckyCatchSession Fishing { get; }
+
+        public MovieNightSession Film { get; }
+
+        /// <summary>What the challenges count, from the whole game.</summary>
+        public ChallengeCounter Counter { get; }
+
+        /// <summary>Opens Lucky Catch's page from its Home bubble.</summary>
+        public void OpenLuckyCatch()
+        {
+            Fishing.Opened(Now);
+            OpenOverlay(Overlay.LuckyCatch);
+        }
+
+        /// <summary>Lucky Catch asks before the challenge on is given up for another.</summary>
+        public void OpenChallengeSwitch() => OpenOverlay(Overlay.ChallengeSwitch);
+
+        /// <summary>Opens Movie Night's page from its Home bubble.</summary>
+        public void OpenMovieNight()
+        {
+            Film.Opened(Now);
+            OpenOverlay(Overlay.MovieNight);
+        }
+
+        /// <summary>What grew in the mini-games since the last frame counts for the challenges.</summary>
+        private void FollowChallenges()
+        {
+            Counter.Follow(ChallengeKind.SlingshotTables, SlingshotPhysics.Game.Stage + (SlingshotPhysics.Game.StageCleared ? 1 : 0));
+            Counter.Follow(ChallengeKind.GardenBeds, Garden.Game.Digs.Count);
+            Counter.Follow(ChallengeKind.NectarRecipes, Nectar.Game.Stage + (Nectar.Game.Solved ? 1 : 0));
+            Counter.Follow(ChallengeKind.DropletPoints, Droplet.Game.Points);
+            Counter.Follow(ChallengeKind.TreasureRolls, Treasure.Game.Rolls);
+        }
 
         /// <summary>The player's lives (the owner's word of 2026-12-20), kept in the data folder.</summary>
         public LivesSession Lives { get; }
@@ -2629,6 +2694,8 @@ namespace Bloomlings.Playtest.Design
             Pass.NewSeason(LocalNow);
             Race.NewRace(LocalNow);
             Balloon.Race.NewRace(LocalNow);
+            Fishing.NextRun();
+            Film.NextRun();
             foreach (TrailSession trail in Trails)
             {
                 trail.Ensure();
@@ -2741,6 +2808,7 @@ namespace Bloomlings.Playtest.Design
 
             // The round statistics follow the level's screen (an attempt's start, its end, the checkpoint).
             Stats.Observe(this);
+            FollowChallenges();
 
             if (warmer != null && Screen == Screen.Level && Level != null && !_levelPrepared)
             {
@@ -2958,6 +3026,15 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.Bingo:
                         BingoScreen.Draw(p, this);
+                        break;
+                    case Overlay.LuckyCatch:
+                        LuckyCatchScreen.Draw(p, this, since);
+                        break;
+                    case Overlay.ChallengeSwitch:
+                        LuckyCatchScreen.Confirm(p, this, since);
+                        break;
+                    case Overlay.MovieNight:
+                        MovieNightScreen.Draw(p, this, since);
                         break;
                     case Overlay.Explainer:
                         if (_explainer != null)

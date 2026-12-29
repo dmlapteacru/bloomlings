@@ -44,6 +44,7 @@ namespace Bloomlings.Client.Tests
             {
                 foreach (string? part in Parts(act))
                 {
+                    // Lucky Catch's fish alone jumps (the owner's word of 2026-12-29: "just the fish, jumping").
                     string what = act.Picture + ": " + part;
                     BubblePose last = BubblePose.Rest;
                     for (float t = -0.1f; t < act.Seconds + 0.1f; t += step)
@@ -56,7 +57,7 @@ namespace Bloomlings.Client.Tests
                         Assert.That(Math.Abs(p.Turn), Is.LessThanOrEqualTo(rounds ? 360f : whole ? 9f : 21f), what);
                         Assert.That(p.ScaleX, Is.InRange(whole ? 0.95f : 0.55f, whole ? 1.05f : 1.18f), what);
                         Assert.That(p.ScaleY, Is.InRange(whole ? 0.94f : 0.35f, whole ? 1.05f : 1.4f), what);
-                        Assert.That(Math.Max(Math.Abs(p.Right), Math.Abs(p.Down)), Is.LessThanOrEqualTo(whole ? 0.1f : 0.18f), what);
+                        Assert.That(Math.Max(Math.Abs(p.Right), Math.Abs(p.Down)), Is.LessThanOrEqualTo(act.Picture == OwnerPictures.LuckyCatchBubble ? 0.24f : whole ? 0.1f : 0.18f), what);
                         Assert.That(turned, Is.LessThan(rounds ? 4f : 2.5f), what);
                         Assert.That(Math.Abs(p.ScaleX - last.ScaleX) + Math.Abs(p.ScaleY - last.ScaleY), Is.LessThan(0.04f), what);
                         Assert.That(Math.Abs(p.Right - last.Right) + Math.Abs(p.Down - last.Down), Is.LessThan(0.006f), what);

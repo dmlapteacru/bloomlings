@@ -375,8 +375,9 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void EveryGamesPlan_HasItsTitleAndItsThings()
         {
-            Assert.That(ChestPlan.All.Select(q => q.Rig), Is.EqualTo(new[] { ChestRig.Sprout, ChestRig.Purple, ChestRig.Purple, ChestRig.Purple, ChestRig.Purple, ChestRig.Red, ChestRig.Red, ChestRig.Red, ChestRig.Purple }), "the garden's, Slingshot+'s, the nectar's, the drip's, Ladybug Match's, Butterfly Catch's, Flower Pop's, Summer Bingo's, the pass' gift");
+            Assert.That(ChestPlan.All.Select(q => q.Rig), Is.EqualTo(new[] { ChestRig.Sprout, ChestRig.Purple, ChestRig.Purple, ChestRig.Purple, ChestRig.Purple, ChestRig.Red, ChestRig.Red, ChestRig.Red, ChestRig.Purple, ChestRig.Red, ChestRig.Red, ChestRig.Purple }), "the garden's, Slingshot+'s, the nectar's, the drip's, Ladybug Match's, Butterfly Catch's, Flower Pop's, Summer Bingo's, the pass' gift, Lucky Catch's (its last and its first), Movie Night's");
             Assert.That((ChestPlan.Butterfly.Small, ChestPlan.FlowerPop.Small, ChestPlan.Bingo.Small), Is.EqualTo((ChestRig.Purple, ChestRig.Purple, ChestRig.Purple)), "purple chests on the way to the red one");
+            Assert.That((ChestPlan.LuckyCatchFirst.Small, ChestPlan.LuckyCatch.Small), Is.EqualTo((ChestRig.Wood, ChestRig.Purple)), "Lucky Catch's wooden one, then its purple one");
             Assert.That(ChestPlan.Garden.Turns && ChestPlan.Garden.Earth && !ChestPlan.Droplet.Turns && !ChestPlan.Droplet.Earth, Is.True, "the garden's panel turns over and its chest lands in earth");
             string folder = Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", OwnerPictures.DecorFolder), strings = File.ReadAllText(Path.Combine(Application.dataPath, "Bloomlings", "UI", "Localization", "Resources", "Strings_en.csv"));
             foreach (ChestPlan plan in ChestPlan.All)

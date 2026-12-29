@@ -808,12 +808,14 @@ namespace Bloomlings.Playtest.Design
                 // won again without them), then counts there, what it reached paid at once. A series without a page is only looked at.
                 Payout = new WinPayout(Browse.Page?.Pay(Browse.Index, Difficulty, Play.BoostersUsed - DemoBoosterUses), null);
                 Browse.Page?.Won(Browse.Index);
+                _app.Counter.Won(Round, Difficulty, _app.Stats.Current?.Try ?? 1);
             }
 
             if (Won && Payout == null)
             {
                 RoundWinFacts facts = RoundWinFacts.Of(Level, Round, Play.LatchesOpened, Play.BoostersUsed, DemoBoosterUses, Play.PeakPlaces);
                 Payout = Meta.CompleteLevel(Level, Difficulty, facts.OwnBoosters, round: facts) ?? new WinPayout(null, null);
+                _app.Counter.Won(Round, Difficulty, _app.Stats.Current?.Try ?? 1);
             }
 
             if (Play.Settled && (Won || Blocked) && !_endSounded)

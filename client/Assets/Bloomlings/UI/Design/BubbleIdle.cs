@@ -608,6 +608,17 @@ namespace Bloomlings.Client.UI.Design
                     Bump("flag", 0f, 1.4f, 5, wide: -0.32f), Swing("flag", 0f, 1.4f, 3, 20f), Bump(null, 0.05f, 0.6f, turn: 2.5f, high: -0.02f),
                     Bump(null, 0.6f, 0.5f, turn: -1.2f, high: 0.015f))),
 
+            // The fish jumps: up out of the bubble with a wriggle, down on its belly, and once more, lower (the owner's word of 2026-12-29).
+            new BubbleAct(
+                "bubble-luckycatch",
+                Moves(
+                    Bump(null, 0f, 0.3f, wide: 0.045f, high: -0.055f), Bump(null, 0.2f, 0.66f, down: -0.23f), Swing(null, 0.2f, 0.72f, 1, -11.5f),
+                    Bump(null, 0.76f, 0.26f, wide: 0.045f, high: -0.05f), Bump(null, 0.94f, 0.46f, down: -0.14f), Swing(null, 0.94f, 0.54f, 1, 9f),
+                    Bump(null, 1.34f, 0.24f, wide: 0.025f, high: -0.04f))),
+
+            // The reel turns once round, as if the film ran (the owner's word of 2026-12-29).
+            new BubbleAct("bubble-movienight", Moves(Round("wheel", 0f, 1.7f), Swing(null, 0f, 1.7f, 2, 3f))),
+
             // The shirt swings by its collar.
             new BubbleAct("bubble-looks", Moves(Swing(null, 0f, 1.5f, 2, 9f))).About(4f, 0.8f),
 

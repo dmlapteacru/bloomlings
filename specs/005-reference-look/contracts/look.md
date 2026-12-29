@@ -2258,3 +2258,32 @@ tier reached nothing appears after them. Sounds: each burst, the click of the sh
 - **Every filling bar of the game** (`ProgressBars.ChannelAndFill`): the tube is one picture as long as the channel, its right end moved to where the fill stands. A picture for
   every length was made anew in each frame, which held a slow phone's page for 99 of 133 draws here.
 - Frames 758, 847 (the padlock open), 848 (the rows on their way), 849 (the empty coin), 759, 801 (a tap skips it); `--pass-motion [two]` the film. `BloomPassTests`.
+
+### 6.37 The two challenge pages, Lucky Catch and Movie Night (the owner, 2026-12-29; playtest, Unity not ported)
+
+The owner's words, mockups, pictures and two videos of 2026-12-29: "two types of challenges that take turns". Rules engine-free
+(`Meta/MiniGames/ChallengeTasks.cs`, `LuckyCatchGame.cs`, `MovieNightGame.cs`), look `ChallengeLook`, `ChallengeReel` (the video's clips), the playtest's
+`ChallengeSession.cs`, `ChallengePages.cs`, `LuckyCatchScreen.cs`, `MovieNightScreen.cs`; pictures and frames by `tools/challenges`.
+
+- **The scene is his video**, streamed frame by frame. Between two events it never stands still: Twig's fishing goes round, the heroes' waiting there and back. A show goes on
+  from wherever that rest is: in 0.5 s (Movie Night 0.7 s) they come to the frame the video itself has before the event, so nothing fades or doubles. No page ever waits for a frame: the
+  latest one that is there stands in.
+- **Lucky Catch**: the game's bar at the top in blue, his fish at its head, his chests at 10, 20 and 30; three cards. Pick starts one; the others then say Switch (blue), which asks first
+  ("Switch challenge?", with the bar of the one on). Only the one on counts.
+
+| From the bar full | What is seen |
+|---|---|
+| 0.25 s | the catch begins by itself (the fish and its chest are already saved and paid) |
+| 0.5–5.5 s | his video: the float goes under, Twig pulls, the fish hangs before him |
+| 5.5 s | the fish is the game's: it leaps off the hook in an arc, turns right over once in the air and is the bar's blue one (1.05 s), a few drops after it |
+| 6.5 s | it knocks into the fish at the bar's head with a splash; the bar and its count run up (0.6 s) |
+| then | no chest reached: the three cards turn over, one after another, to new challenges. A chest: it comes off the bar over the pond, opens by itself, its rewards hang a second, then the cards turn |
+
+- The last chest: the panel drops away, the red chest leaps onto a lily pad, "Tap to open" (§ the mini-games' chests).
+- **Movie Night**: the film strip with the four things (there with a check, the next one lit in a gold frame, those after it dim under a padlock) and the chest; four rows filling side by side. A done one
+  is one big Claim over its row, then light green with a check. With the fourth claimed the thing comes into the scene and stays, and the rows turn over to the next list. After the tickets
+  the screen counts 3, 2, 1, the light flares, the strip and the panel drop away and the purple chest leaps onto the grass.
+- On a screen shorter than 19:9 the scene, the header and the cards keep the screen's width and the panel's rows get lower; under the scenes the pond and the lawn go on
+  (`luckycatch-foot.jpg`, `movienight-foot.jpg`), seen only once the panel is gone.
+- In the playtest both are on at once, three days a launch, and a tap on a challenge's bar adds a third of it. The list of challenges is a first one (`ChallengePlan`).
+- Frames 930–948; `--challenge-motion <dir> lucky|movie` the films; `--challenge-loading` both on a slow phone. `ChallengeGamesTests`, `ChallengeLookTests`.

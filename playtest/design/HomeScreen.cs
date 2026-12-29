@@ -881,6 +881,15 @@ namespace Bloomlings.Playtest.Design
             list.Add(new Bubble(EarthDayScreen.BubbleKey, PlaytestText.T("minigame.earthday.bubble"), OwnerPictures.EarthDayBubble, "ui.home.bubble.earthday",
                 app.OpenEarthDay, earth.CanBuy && !earth.Finished, false, left++, OfferCatalog.TimeLeft(EarthDayLook.EndsAt(app.LocalNow) - app.LocalNow)));
 
+            // The two challenge events (the owner's word of 2026-12-29: "for the bubbles, in one just the fish, jumping, and in the other the film reel,
+            // turning"): in the game one at a time, in the playtest both, at the right column's bottom, calling while something done waits there.
+            app.Fishing.Ensure();
+            list.Add(new Bubble(LuckyCatchScreen.BubbleKey, PlaytestText.T("luckycatch.bubble"), OwnerPictures.LuckyCatchBubble, "ui.home.bubble.luckycatch",
+                app.OpenLuckyCatch, app.Fishing.Calling, true, right++, app.Fishing.TimerText(app.LocalNow)));
+            app.Film.Ensure();
+            list.Add(new Bubble(MovieNightScreen.BubbleKey, PlaytestText.T("movienight.bubble"), OwnerPictures.MovieNightBubble, "ui.home.bubble.movienight",
+                app.OpenMovieNight, app.Film.Calling, true, right++, app.Film.TimerText(app.LocalNow)));
+
             if (looksRow)
             {
                 list.Add(new Bubble("looks", PlaytestText.T("team.bubble"), OwnerPictures.LooksBubble, "ui.home.bubble.looks",

@@ -125,7 +125,12 @@ namespace Bloomlings.Client.UI.Design
             ChestRedSheet.Front, ChestRedSheet.Lid, ChestRedSheet.LidOpen, ChestRedSheet.Back, ChestRedSheet.Pile, ChestRedSheet.Halo,
             ChestRedSheet.FootX, ChestRedSheet.FootY, ChestRedSheet.Rim, ChestRedSheet.Seam, ChestRedSheet.Hinge, ChestRedSheet.Lip, ChestRedSheet.TopShut, ChestRedSheet.TopOpen, ChestRedSheet.HalfWidth, ChestRedSheet.Clasped);
 
-        public static IReadOnlyList<ChestRig> All { get; } = new[] { Sprout, Purple, Red };
+        /// <summary>The purple one in wood (<c>tools/challenges/pictures.py</c>): Lucky Catch's first chest.</summary>
+        public static readonly ChestRig Wood = new ChestRig(OwnerPictures.ChestWood,
+            ChestPurpleSheet.Front, ChestPurpleSheet.Lid, ChestPurpleSheet.LidOpen, ChestPurpleSheet.Back, ChestPurpleSheet.Pile, ChestPurpleSheet.Halo,
+            ChestPurpleSheet.FootX, ChestPurpleSheet.FootY, ChestPurpleSheet.Rim, ChestPurpleSheet.Seam, ChestPurpleSheet.Hinge, ChestPurpleSheet.Lip, ChestPurpleSheet.TopShut, ChestPurpleSheet.TopOpen, ChestPurpleSheet.HalfWidth, ChestPurpleSheet.Clasped);
+
+        public static IReadOnlyList<ChestRig> All { get; } = new[] { Sprout, Purple, Red, Wood };
     }
 
     /// <summary>A little thing of a game that flies out of its chest among the coins: its picture (<see cref="OwnerPictures"/>), its cell in it (none: all of it) and its longer side (show units).</summary>
@@ -225,7 +230,18 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The Bloom Pass' gift (the owner's word of 2026-12-28), opened over the darkened page: hearts of its season among the coins.</summary>
         public static readonly ChestPlan Pass = new ChestPlan(ChestRig.Purple, "bloompass.title", new[] { new ChestThing(OwnerPictures.RooftopHeart, 104f) });
 
-        public static IReadOnlyList<ChestPlan> All { get; } = new[] { Garden, Slingshot, Nectar, Droplet, Ladybug, Butterfly, FlowerPop, Bingo, Pass };
+        /// <summary>Lucky Catch's (the owner's word of 2026-12-29): his fish among the coins, on a lily pad of the pond; the purple chest on the way, and the wooden one before it.</summary>
+        public static readonly ChestPlan LuckyCatch = new ChestPlan(ChestRig.Red, "luckycatch.all_done", new[] { new ChestThing(OwnerPictures.ChallengeFish, 128f) }, pad: OwnerPictures.FlowerPopUi("pad"), small: ChestRig.Purple);
+
+        public static readonly ChestPlan LuckyCatchFirst = new ChestPlan(ChestRig.Red, "luckycatch.all_done", new[] { new ChestThing(OwnerPictures.ChallengeFish, 128f) }, small: ChestRig.Wood);
+
+        /// <summary>Movie Night's (the owner's word of 2026-12-29): the popcorn and the tickets among the coins.</summary>
+        public static readonly ChestPlan MovieNight = new ChestPlan(ChestRig.Purple, "movienight.all_done", new[]
+        {
+            new ChestThing(OwnerPictures.MovieThing(Meta.MiniGames.MovieThing.Popcorn), 124f), new ChestThing(OwnerPictures.MovieThing(Meta.MiniGames.MovieThing.Tickets), 120f),
+        });
+
+        public static IReadOnlyList<ChestPlan> All { get; } = new[] { Garden, Slingshot, Nectar, Droplet, Ladybug, Butterfly, FlowerPop, Bingo, Pass, LuckyCatch, LuckyCatchFirst, MovieNight };
 
         /// <summary>A thing of the beach (<c>Decor/summerbingo-things.png</c>, tools/summer-bingo): a shell, a starfish, a ball, three square cells beside each other.</summary>
         private static ChestThing Beach(int i) => new ChestThing(OwnerPictures.BingoThings, 116f, new Box(i * 200f, 0f, (i + 1) * 200f, 200f));

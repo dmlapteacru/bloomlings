@@ -975,7 +975,7 @@ themselves stay as they are.
 
 | File | What | Source | Size | SHA-256 |
 |---|---|---|---|---|
-| `bubble-idle.png` | 19 of Home's bubble pictures without their moving parts, the parts and the glint's mask, three lights; its cells in the kit's `BubbleIdleSheet` | `bubble-*.png` of this folder and `promo-challenge-board.png` (the list is the tool's `PICTURES`) | 1493 × 1097 | `8d33409915b8c9253d778ca0f58e6c457e8fd48d8b516319fff1159cd1c5ccee` |
+| `bubble-idle.png` | 20 of Home's bubble pictures without their moving parts, the parts and the glint's mask, three lights; its cells in the kit's `BubbleIdleSheet` | `bubble-*.png` of this folder and `promo-challenge-board.png` (the list is the tool's `PICTURES`) | 1493 × 1097 | `c827842bfabffad35c0c416972a465d25b64911175f0415d64e2f7f836d84674` |
 
 <!-- artkit:egg-trail -->
 ## Egg Trail's map page (Easter, 2026-12-25)
@@ -1029,3 +1029,32 @@ appears"): the coin the line grows out of, and the padlock that springs open ove
 |---|---|---|---|---|
 | `bloompass-divider.png` | Bloom Pass: the divider's gold coin and the gold padlock in two parts, its body and its shackle | the owner's padlock of the Scene Album (`Album/padlock.png`); the coin is made by the script | 640 × 188 | `0608af14fcae56cd9980488c4be92f46caac06c161ffc803354098cd126dbd6d` |
 <!-- /artkit:bloom-pass-divider -->
+
+<!-- artkit:challenges -->
+## The challenge pages, Lucky Catch and Movie Night (2026-12-29)
+
+By `tools/challenges/frames.py` and `pictures.py` from the owner's pictures, logos and two videos in `tools/challenges/source/` (his mockups are kept beside them).
+
+| File | What | Source | Size | SHA-256 |
+|---|---|---|---|---|
+| `luckycatch-logo.png` | Lucky Catch's logo | the owner's `tools/challenges/source/logo-lucky-catch.png` (2026-12-29), cut to its own and scaled | 1100 × 250 | `0d7ec7887ada8c742cf1a92b560948686d17b153b0eec16cfcda966f3280cc43` |
+| `movienight-logo.png` | Movie Night's logo | the owner's `tools/challenges/source/logo-movie-night.png` (2026-12-29), cut to its own and scaled | 1100 × 252 | `4482ff5b16510044bb8099ccee2272975e4edea65a33a45fbabb3a7b56c79f29` |
+| `challenge-fish.png` | the fish Lucky Catch counts | the owner's `tools/challenges/source/fish.png` (2026-12-29), cut to its own and scaled | 320 × 235 | `093476d480a40fbf6e10d121d41e4cd2b95c9fdbbddb405ece3783006321e4ea` |
+| `challenge-chest-wood.png` | a challenge page's wood chest on its bar | the owner's `tools/challenges/source/chest-wood.png` (2026-12-29), cut to its own and scaled | 360 × 302 | `8928d22ad07c8c9e04b5e42dc85538daf837da4722685810718c3c4c216bc7cf` |
+| `challenge-chest-purple.png` | a challenge page's purple chest on its bar | the owner's `tools/challenges/source/chest-purple.png` (2026-12-29), cut to its own and scaled | 360 × 296 | `08cc15cc3067848efff1d2c8608d5af7292d72fb735dc4e11804fe3e52b80712` |
+| `challenge-chest-red.png` | a challenge page's red chest on its bar | the owner's `tools/challenges/source/chest-red.png` (2026-12-29), cut to its own and scaled | 360 × 286 | `e18d2d2d29d858aaeff823123792ff3dc9d4ac384f6d05df5ce28b6ce94958f4` |
+| `movienight-popcorn.png` | the popcorn of Movie Night's film strip | the owner's `tools/challenges/source/popcorn.png` (2026-12-29), cut to its own and scaled | 273 × 320 | `8c281ecb289414ebb934b5945a14e7a8f720109c68b80079562686ac811fceb6` |
+| `movienight-drinks.png` | the drinks of Movie Night's film strip | the owner's `tools/challenges/source/drinks.png` (2026-12-29), cut to its own and scaled | 304 × 320 | `c123a16044af128c18abf2ad70bfd64be8ff87348493a758be56f744672d4256` |
+| `movienight-reel.png` | the film reel of Movie Night's film strip | the owner's `tools/challenges/source/reel.png` (2026-12-29), cut to its own and scaled | 320 × 267 | `ad22275edcafa494dac4ff4ec46667ac99bcd42b3e89bf0f9a209c916a394b27` |
+| `movienight-tickets.png` | the tickets of Movie Night's film strip | the owner's `tools/challenges/source/tickets.png` (2026-12-29), cut to its own and scaled | 320 × 289 | `927a95b819505092ebbbc074e42d0d7e6ff1e66e5d542ad945a73d527a4a3b8f` |
+| `bubble-luckycatch.png` | Lucky Catch's bubble on Home: the fish | the owner's `tools/challenges/source/fish.png` (2026-12-29), cut to its own and scaled | 480 × 353 | `903f36d4654c7ccb6e877309614323601e8ee28bf05e3f2f47397b7df3d413ce` |
+| `bubble-movienight.png` | Movie Night's bubble on Home: the film reel | the owner's `tools/challenges/source/reel.png` (2026-12-29), cut to its own and scaled | 480 × 401 | `37f7f4a403086d77c8fe0244da369422de3f1f0baa2f89d251ccfecc08788a73` |
+| `luckycatch-catch.png` | the fish Twig caught, flown by the game from the scene to the bar | the owner's `tools/challenges/source/lucky-catch.mp4` (2026-12-29), cut out of its last frame by `frames.py` | 303 × 216 | `8878f79b2d4d0ffe21377bc5c433bfe63fdd13029f0299861410ca7064bf31e5` |
+| `luckycatch-top.png` | the sky and the tree over Lucky Catch's scene on a tall phone (320 rows over it, its leaves hanging 120 down over the edge) | the owner's `tools/challenges/source/lucky-catch.mp4` (2026-12-29): its sky carried on, its own leaves | 836 × 440 | `2b81109a5697e551e2d6053e089ee13cfb207d252e6f2841b411d78174f14245` |
+| `movienight-strip.png` | Movie Night's film strip: two rows of holes, four sunk frames for the four things, the arrow on to the chest | none: made by the script | 1000 × 204 | `ba0b39de8697a0017922ea1eaf0e8f5cdc1f73df534a3744f38cf84646e7e502` |
+| `movienight-count-2.png` | the 2 on Movie Night's screen, laid over the video's 3 while it counts down | the owner's `tools/challenges/source/movie-night.mp4` (2026-12-29), the 3 painted out, the figure set in Liberation Sans Bold | 150 × 170 | `77bb4ef8209a40e59e8cf766e33941e223dd6f13079554fed53ad71ce9113872` |
+| `movienight-count-1.png` | the 1 on Movie Night's screen, laid over the video's 3 while it counts down | the owner's `tools/challenges/source/movie-night.mp4` (2026-12-29), the 3 painted out, the figure set in Liberation Sans Bold | 150 × 170 | `f0b3a81348e80e8bd60147ccbfc3d4c74e1ffbd57dcdf1e011812d817ecee473` |
+| `luckycatch-foot.jpg` | the pond under Lucky Catch's scene, seen before the last chest: its stones whole, its ripples nearer and deeper | the owner's `tools/challenges/source/lucky-catch.mp4` (2026-12-29): its last rows mirrored, its own ripples | 836 × 880 JPEG | `6f67cc6b5699bc5a50b735efa086eee9bb17f68d3d976972c063067826a8910b` |
+| `movienight-foot.jpg` | the lawn under Movie Night's scene as the film runs | the owner's `tools/challenges/source/movie-night.mp4` (2026-12-29): its own grass | 836 × 880 JPEG | `cf9f84a8dc1dcdd374a048e1204045aacbf8a62837ede1a8ad0eceedb28ebcaf` |
+| `chest-wood.png` | the wooden chest in its parts for its opening, its cells those of `ChestPurpleSheet` | `chest-purple.png` of this folder, its purple turned to wood | 1510 × 762 | `4617e996daa65f57ee6f5bfe6103a768b5a8b741aca5555d8c23846fdee3e27a` |
+<!-- /artkit:challenges -->

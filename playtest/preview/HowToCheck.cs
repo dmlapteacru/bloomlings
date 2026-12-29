@@ -33,6 +33,8 @@ namespace Bloomlings.Playtest.Preview
             yield return ("gardenrace", HowToPlay.GardenRace());
             yield return ("balloon", HowToPlay.Balloon());
             yield return ("bloomrewards", HowToPlay.BloomRewards());
+            yield return ("luckycatch", HowToPlay.LuckyCatch());
+            yield return ("movienight", HowToPlay.MovieNight());
             foreach (EventPack pack in Fixtures.EventSeries(root))
             {
                 if (pack.Page == BingoEvent.Page)

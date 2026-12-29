@@ -1038,7 +1038,8 @@ namespace Bloomlings.Playtest.Design
         /// pill in its cream rim in <paramref name="slice"/>'s colour, pressed and sprung back as the game's buttons, its label in
         /// the green buttons' letters, faded when it takes no tap, breathing while <paramref name="breathe"/>.
         /// </summary>
-        private static void Pill(IPainter p, Box box, string label, Action? action, SkinSlice slice, TypeStyle style, bool breathe = false)
+        /// <param name="hit">Off: it looks ready but takes no tap yet, or no more.</param>
+        internal static void Pill(IPainter p, Box box, string label, Action? action, SkinSlice slice, TypeStyle style, bool breathe = false, bool hit = true)
         {
             p.Mark("ui.team.button");
             bool enabled = action != null;
@@ -1069,7 +1070,7 @@ namespace Bloomlings.Playtest.Design
                 p.PopTransform();
             }
 
-            if (enabled)
+            if (enabled && hit)
             {
                 p.Hit(Kit.Touch(p, box), action!);
             }

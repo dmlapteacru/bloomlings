@@ -392,6 +392,15 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba TreasureNightBottom = Rgba.FromHex("#0F1A55");
             public static readonly Rgba TreasureShadow = Rgba.FromHex("#00374B");
             public static readonly Rgba TreasureLight = Rgba.FromHex("#FFE88D");
+
+            /// <summary>The challenge pages (the owner's of 2026-12-29): the sky over the pond and its water drops, the scene darker behind a chest, the fish's pale pill, the evening round the film, the grass under it and the lit frame of its strip.</summary>
+            public static readonly Rgba LuckyCatchSky = Rgba.FromHex("#0681F5");
+            public static readonly Rgba LuckyCatchDrop = Rgba.FromHex("#6FD0F5");
+            public static readonly Rgba LuckyCatchVeil = Rgba.FromHex("#062A44");
+            public static readonly Rgba LuckyCatchPrize = Rgba.FromHex("#CDEFF4");
+            public static readonly Rgba MovieNightDusk = Rgba.FromHex("#483353");
+            public static readonly Rgba MovieNightGrass = Rgba.FromHex("#5E7010");
+            public static readonly Rgba MovieNightLit = Rgba.FromHex("#7C5A78");
             public static readonly Rgba TreasureChoice = Rgba.FromHex("#FFF27A");
             public static readonly Rgba TreasureFog = Rgba.FromHex("#E9F7FB");
             public static readonly Rgba TreasureWood = Rgba.FromHex("#C98A4B");
@@ -1258,6 +1267,13 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.treasure.night_bottom"] = TreasureNightBottom,
                 ["minigame.treasure.shadow"] = TreasureShadow,
                 ["minigame.treasure.light"] = TreasureLight,
+                ["luckycatch.sky"] = LuckyCatchSky,
+                ["luckycatch.drop"] = LuckyCatchDrop,
+                ["luckycatch.veil"] = LuckyCatchVeil,
+                ["luckycatch.prize"] = LuckyCatchPrize,
+                ["movienight.dusk"] = MovieNightDusk,
+                ["movienight.grass"] = MovieNightGrass,
+                ["movienight.lit"] = MovieNightLit,
                 ["minigame.treasure.choice"] = TreasureChoice,
                 ["minigame.treasure.fog"] = TreasureFog,
                 ["minigame.treasure.wood"] = TreasureWood,

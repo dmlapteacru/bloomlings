@@ -65,10 +65,11 @@ bool rooftopMotion = false;
 bool earthDayMotion = false;
 bool passMotion = false, passTwo = false;
 string? stagesMotion = null;
+(string Folder, string Which)? challengeFilm = null;
 (string Folder, string? Kind)? claimMotion = null;
 (string Folder, bool End)? shopAnimations = null;
 (string Folder, float Seconds)? clearDrafts = null;
-bool memoryMotion = false, memoryLoading = false, trailLoading = false, bingoLoading = false, wellLoading = false, seedLoading = false, claimLoading = false, howTo = false;
+bool memoryMotion = false, memoryLoading = false, trailLoading = false, bingoLoading = false, wellLoading = false, seedLoading = false, claimLoading = false, challengeLoading = false, howTo = false;
 string? bubblesMotion = null;
 bool barsMotion = false;
 bool gardenMotion = false;
@@ -465,6 +466,12 @@ for (int i = 0; i < args.Length; i++)
         SummerBingoFilm.Run(root, Path.GetFullPath(args[i + 1]), i + 2 < args.Length ? int.Parse(args[i + 2]) : 1);
         return 0;
     }
+    else if (args[i] == "--challenge-motion" && i + 2 < args.Length)
+    {
+        // --challenge-motion <dir> lucky|movie: a challenge page as a film at its true speed, 30 frames a second
+        challengeFilm = (Path.GetFullPath(args[i + 1]), args[i + 2]);
+        i += 2;
+    }
     else if (args[i] == "--trail-loading")
     {
         // --trail-loading: only every trail event's page on a slow phone (TrailLoadingCheck)
@@ -494,6 +501,11 @@ for (int i = 0; i < args.Length; i++)
     {
         // --bingo-loading: only the bingo's page on a slow phone (BingoLoadingCheck)
         bingoLoading = true;
+    }
+    else if (args[i] == "--challenge-loading")
+    {
+        // --challenge-loading: only the two challenge pages on a slow phone (ChallengeLoadingCheck)
+        challengeLoading = true;
     }
     else if (args[i] == "--memory-motion")
     {
@@ -1001,9 +1013,9 @@ if (memoryLoading)
     return held.Length > 0 ? 1 : 0;
 }
 
-if (trailLoading || bingoLoading || wellLoading || seedLoading || claimLoading)
+if (trailLoading || bingoLoading || wellLoading || seedLoading || claimLoading || challengeLoading)
 {
-    string[] late = (claimLoading ? RewardShowLoadingCheck.Run(root) : trailLoading ? TrailLoadingCheck.Run(root) : wellLoading ? WellLoadingCheck.Run(root) : seedLoading ? SeedLoadingCheck.Run(root) : BingoLoadingCheck.Run(root)).ToArray();
+    string[] late = (claimLoading ? RewardShowLoadingCheck.Run(root) : challengeLoading ? ChallengeLoadingCheck.Run(root) : trailLoading ? TrailLoadingCheck.Run(root) : wellLoading ? WellLoadingCheck.Run(root) : seedLoading ? SeedLoadingCheck.Run(root) : BingoLoadingCheck.Run(root)).ToArray();
     foreach (string line in late)
     {
         Console.WriteLine("FAIL " + line);
@@ -1035,6 +1047,12 @@ if (shopAnimations is (string shopFolder, bool shopEnd))
 if (claimMotion is { } claims)
 {
     Fixtures.ClaimMotion(content, claims.Folder, claims.Kind);
+    return 0;
+}
+
+if (challengeFilm is (string, string) filmed)
+{
+    ChallengeFilm.Run(content, filmed.Item1, filmed.Item2);
     return 0;
 }
 
@@ -1119,7 +1137,7 @@ var problems = new List<string>();
 var sheetImages = new List<(int Number, string Title, SKImage Image)>();
 var times = new List<string>();
 int turn = 0;
-foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Buds(root)).Concat(Fixtures.Wells(root)).Concat(Fixtures.Seeds(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.LinkCrossings(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.EggTrail(root)).Concat(Fixtures.SummerBingo(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.WinLookFrames(root)).Concat(Fixtures.LoadingScreens(content)).Concat(Fixtures.Bubbles(content)).Concat(ClearDraftsFilm.Frames()).Concat(Fixtures.MemoryLaneFrames(content)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.RewardShows(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
+foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.AlbumContents(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Buds(root)).Concat(Fixtures.Wells(root)).Concat(Fixtures.Seeds(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.LinkCrossings(root)).Concat(Fixtures.HeartWeek(root)).Concat(Fixtures.EggTrail(root)).Concat(Fixtures.SummerBingo(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.SprigGarden(content)).Concat(Fixtures.ChestEnds(content)).Concat(Fixtures.BloomNectar(content)).Concat(Fixtures.DropletDrop(content)).Concat(Fixtures.DropletPassages(content)).Concat(Fixtures.LadybugMatch(content)).Concat(Fixtures.LuckyMushrooms(content)).Concat(Fixtures.RooftopRomance(content)).Concat(Fixtures.EarthDay(content)).Concat(Fixtures.ButterflyCatch(content)).Concat(Fixtures.FlowerPop(content)).Concat(Fixtures.TreasureTrail(content)).Concat(Fixtures.HomeTeam(content)).Concat(Fixtures.HomeTeamWin(content)).Concat(Fixtures.ProfileMotion(content)).Concat(Fixtures.HomeRewardFlights(root)).Concat(Fixtures.WinLookFrames(root)).Concat(Fixtures.LoadingScreens(content)).Concat(Fixtures.Bubbles(content)).Concat(ClearDraftsFilm.Frames()).Concat(Fixtures.MemoryLaneFrames(content)).Concat(Fixtures.RoundStats(root)).Concat(Fixtures.MiniGameStages(content)).Concat(Fixtures.BloomRewards(content)).Concat(Fixtures.BloomPass(content)).Concat(Fixtures.Challenges(content)).Concat(Fixtures.RewardShows(content)).Concat(Fixtures.GardenRace(content)).Concat(Fixtures.BalloonBattle(content)).Concat(Fixtures.LivesFrames(root)).Concat(Fixtures.Leaderboard(content)).Concat(Fixtures.Lab(content)).Concat(Fixtures.Lab2Bars(content)).Concat(Fixtures.Lab2Cards(content)).Concat(Fixtures.Lab2Popups(content)).Concat(Fixtures.ProgressBarDemos(content)))
 {
     if (only != null && !only.Contains(frame.Number) || turn++ % part.Count != part.Index)
     {
@@ -1205,6 +1223,7 @@ if (!quick && part.Index == 0)
     problems.AddRange(HowToCheck.Run(root, shapes));
     problems.AddRange(TrailLoadingCheck.Run(root));
     problems.AddRange(BingoLoadingCheck.Run(root));
+    problems.AddRange(ChallengeLoadingCheck.Run(root));
 }
 
 Console.WriteLine($"slots used by the playtest screens: {usedSlots.Count} of {AssetSlots.All.Count}");
