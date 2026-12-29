@@ -238,13 +238,13 @@ namespace Bloomlings.Playtest.Preview
     }
 
     /// <summary>
-    /// The challenge pages as films (<c>--challenge-motion &lt;dir&gt; lucky|movie</c>), every move by a finger's tap, at the game's true speed.
+    /// The challenge pages as films (<c>--challenge-motion &lt;dir&gt; lucky|movie</c>), every move by a finger's tap, at the game's true speed and the phone's own size.
     /// </summary>
     internal static class ChallengeFilm
     {
         public static void Run(ContentSet content, string folder, string which)
         {
-            using var film = new Film(content, folder, "challenge-" + which, wins: 39, fps: 30);
+            using var film = new Film(content, folder, "challenge-" + which, wins: 39, fps: 30, width: 1080);
             DesignApp app = film.App;
             SkiaPainter p = film.P;
             Box Bubble(string key) => HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, key);
