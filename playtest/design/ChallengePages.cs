@@ -195,23 +195,79 @@ namespace Bloomlings.Playtest.Design
             p.Sprite(frame, new Box(scene.Left, scene.Top + (clip.Top * k), scene.Right, scene.Top + (clip.Bottom * k)));
         }
 
-        /// <summary>The header: the info button, the owner's title and the close.</summary>
-        public static void Header(IPainter p, DesignApp app, Box info, Box logo, Box close, string picture, string slot, Func<Explainer> how)
+        /// <summary>
+        /// The header across the whole screen (the owner's word and screenshot of 2026-12-29; its picture by tools/challenges/plates.py), and on it the info button, the owner's title,
+        /// the close, and the time left in its tab; <paramref name="field"/> draws what lies under the title.
+        /// </summary>
+        public static void Header(IPainter p, DesignApp app, Box hat, string plate, Box info, Box logo, Box close, Box timer, string picture, string slot, Func<Explainer> how, string left, Rgba ink, Action? field = null)
         {
+            p.Mark("ui.challenge.header");
+            p.Sprite(plate, hat);
+            field?.Invoke();
             Kit.InfoButton(p, info.CenterX, info.CenterY, info.Width, () => app.OpenExplainer(how()));
             p.Mark(slot);
             HowToPlay.Fit(p, picture, logo);
             Kit.RoundButton(p, close.CenterX, close.CenterY, close.Width, "ui.close", app.CardClose);
+            Timer(p, timer, left, ink);
         }
 
-        /// <summary>The time left on a cream pill, as on the owner's mockups.</summary>
-        public static void Timer(IPainter p, Box box, string text)
+        /// <summary>The panel of the header's material, down to the screen's end.</summary>
+        public static void Plate(IPainter p, Box screen, Box plate, string picture, Rgba body)
+        {
+            p.Mark("ui.challenge.panel");
+            if (plate.Bottom < screen.Bottom + 1f)
+            {
+                p.FillRect(new Box(screen.Left, plate.Bottom - 2f, screen.Right, screen.Bottom + 2f), body);
+            }
+
+            p.Sprite(picture, plate);
+        }
+
+        /// <summary>A cream field or card in the two outlines all of a page has: the gold (green round the one that is on), and the page's dark one round it.</summary>
+        public static void Framed(IPainter p, Box box, float radius, float unit, Rgba ink, ColorSet? set = null, bool on = false)
+        {
+            Outlined(p, box, radius, unit, ink, on);
+            Kit.RaisedRow(p, box, radius, set);
+        }
+
+        /// <summary>The two outlines round a box.</summary>
+        public static void Outlined(IPainter p, Box box, float radius, float unit, Rgba ink, bool on = false)
+        {
+            p.FillRound(new Box(box.Left - (10f * unit), box.Top - (10f * unit), box.Right + (10f * unit), box.Bottom + (11f * unit)), radius + (10f * unit), ink);
+            p.FillRound(box.Inset(-7f * unit), radius + (7f * unit), on ? C.ButtonPrimary : C.ChallengeGold);
+        }
+
+        /// <summary>Light letters in the page's dark outline, on its panel.</summary>
+        public static void Bright(IPainter p, string text, float cx, float cy, float size, float room, Rgba ink, bool left = false)
+        {
+            p.Mark("font.shop");
+            var look = new TextLook(C.TextOnColor, C.CreamFace, ink, 0.075f, 0.035f, 0.12f);
+            float scale = size / p.U(NavigationSkin.Balance.Size);
+            if (left)
+            {
+                p.TextLeft(text, cx, cy, NavigationSkin.Balance, look.FillTop, room, scale, look);
+            }
+            else
+            {
+                p.Text(text, cx, cy, NavigationSkin.Balance, look.FillTop, room, scale, look);
+            }
+        }
+
+        /// <summary>A place sunk a little into the panel, for a title or a count.</summary>
+        public static void Sunk(IPainter p, Box box, float unit, Rgba ink)
+        {
+            p.FillRound(box, box.Height * 0.42f, ink.WithAlpha(0.42f));
+            p.StrokeRound(box, box.Height * 0.42f, 3f * unit, C.TextOnColor.WithAlpha(0.22f));
+        }
+
+        /// <summary>The time left in the header's tab: the stopwatch and light letters on the header's own colour.</summary>
+        public static void Timer(IPainter p, Box box, string text, Rgba ink)
         {
             p.Mark("ui.offer.timer");
-            Kit.ParchmentPill(p, box);
-            Box watch = Box.FromCenter(box.Left + (box.Height * 0.68f), box.CenterY - (0.03f * box.Height), box.Height * 0.70f, box.Height * 0.70f);
+            Sunk(p, box, box.Height / 58f, ink);
+            Box watch = Box.FromCenter(box.Left + (box.Height * 0.66f), box.CenterY - (0.02f * box.Height), box.Height * 0.78f, box.Height * 0.78f);
             p.Picture("ui.offer.stopwatch", watch, (w, h) => UiRaster.Stopwatch(Math.Max(w, h), C.MedalGold, C.CreamFace, C.InkBrown));
-            Letters(p, text, (watch.Right + box.Right - (0.24f * box.Height)) / 2f, box.CenterY - (0.03f * box.Height), 0.56f * box.Height, box.Right - watch.Right - (0.34f * box.Height), C.InkBrown);
+            Bright(p, text, (watch.Right + box.Right - (0.22f * box.Height)) / 2f, box.CenterY - (0.02f * box.Height), 0.64f * box.Height, box.Right - watch.Right - (0.30f * box.Height), ink);
         }
 
         /// <summary>The game's plain brown letters <paramref name="size"/> pixels big.</summary>

@@ -27,30 +27,32 @@ namespace Bloomlings.Client.Tests
                 var safe = new Box(0f, top, w, h - bottom);
                 string on = w + "x" + h;
                 LuckyCatchRegions l = ChallengeLook.LuckyCatch(screen, safe);
-                Assert.That(new[] { l.Info, l.Close, l.Logo, l.Bar, l.Timer, l.Title, l.Foot }.All(b => b.Within(safe)), on + ": Lucky Catch's header and panel");
+                Assert.That(new[] { l.Info, l.Close, l.Logo, l.Field, l.Timer, l.Title, l.Foot }.All(b => b.Within(safe)), on + ": Lucky Catch's header and panel");
+                Assert.That(l.Bar.Within(l.Field) && l.Count.Within(l.Field) && l.Field.Bottom < l.HatEdge && l.Timer.Bottom < l.HatEdge + (ChallengeLook.TabDeep * w / ChallengeLook.Wide), on + ": the bar and the time left on the header");
                 Assert.That(l.Cards.All(c => c.Card.Within(safe) && new[] { c.Icon, c.Text, c.Bar, c.Prize, c.Button }.All(b => b.Within(c.Card))), on + ": its cards");
                 Assert.That(l.Cards.All(c => c.Icon.Width > 60f * l.V && c.Icon.Bottom <= c.Text.Top + 1f && c.Text.Bottom <= c.Prize.Top && c.Prize.Bottom <= c.Bar.Top && c.Bar.Bottom <= c.Button.Top), on + ": nothing on a card lies on another thing");
                 Assert.That(l.Cards[0].Card.Right < l.Cards[1].Card.Left && l.Cards[1].Card.Right < l.Cards[2].Card.Left, on + ": three beside each other");
                 Assert.That(l.Scene.Bottom, Is.GreaterThanOrEqualTo(l.Panel.Top + (40f * l.V)), on + ": the pond reaches under the panel");
+                Assert.That(l.Panel.Top - l.HatEdge, Is.GreaterThan(0.66f * Math.Min(w, 1.22f * ChallengeLook.Wide * l.V)), on + ": the window between the header and the panel");
                 Assert.That(ChallengeLook.ChestPlace(l).Bottom, Is.LessThan(l.Panel.Top + (20f * l.V)), on + ": a chest opens over the pond");
                 if (h > 2f * w)
                 {
                     Assert.That(ChallengeLook.At(l.Scene, 0f, 905f).Y, Is.LessThan(l.Panel.Top - (30f * l.V)), on + ": Twig's float whole over the panel, with water round it");
-                    Assert.That(ChallengeLook.At(l.Scene, 0f, 186f).Y, Is.GreaterThan(l.Bar.Bottom), on + ": the caught fish under the bar");
+                    Assert.That(ChallengeLook.At(l.Scene, 0f, 186f).Y, Is.GreaterThanOrEqualTo(l.HatEdge), on + ": the caught fish under the header");
                 }
 
                 MovieNightRegions m = ChallengeLook.MovieNight(screen, safe);
-                Assert.That(new[] { m.Info, m.Close, m.Logo, m.Timer, m.Title, m.Counter, m.Line }.All(b => b.Within(safe)), on + ": Movie Night's header and panel");
+                Assert.That(new[] { m.Info, m.Close, m.Logo, m.Strip, m.Timer, m.Title, m.Counter }.All(b => b.Within(safe)), on + ": Movie Night's header and panel");
                 Assert.That(m.Things.Count == MovieNightGame.Things && m.Things.All(b => b.Within(m.Strip)), on + ": the things on the strip");
                 Assert.That(m.Rows.All(c => c.Row.Within(safe) && new[] { c.Icon, c.Text, c.Bar, c.Mark }.All(b => b.Within(c.Row))), on + ": its rows");
                 Assert.That(m.Rows.Zip(m.Rows.Skip(1), (a, b) => a.Row.Bottom < b.Row.Top).All(x => x), on + ": one under another");
-                Assert.That(m.Scene.Bottom, Is.GreaterThanOrEqualTo(m.Strip.Top + (20f * m.V)), on + ": the garden reaches under the strip");
-                Assert.That(ChallengeLook.At(m.Scene, 0f, h > 2f * w ? 1000f : 860f).Y, Is.LessThan(m.Strip.Top), on + ": the popcorn whole over the strip, on a short screen the heroes");
-                Assert.That(ChallengeLook.At(m.Scene, 0f, 285f).Y, Is.GreaterThanOrEqualTo(m.Logo.Bottom - 1f), on + ": the countdown clear of the title");
-                Assert.That(!m.Timer.Within(m.Logo) && m.Timer.Top >= m.Logo.Bottom && m.Timer.Left > ChallengeLook.At(m.Scene, ChallengeLook.CountBox).Right, on + ": the time left off the title and off the countdown");
+                Assert.That(m.Strip.Bottom < m.HatEdge && m.Scene.Bottom >= m.Panel.Top + (40f * m.V), on + ": the strip on the header, the garden reaches under the panel");
+                Assert.That(ChallengeLook.At(m.Scene, 0f, h > 2f * w ? 970f : 770f).Y, Is.LessThan(m.Panel.Top), on + ": the popcorn over the panel, on a short screen the heroes");
+                Assert.That(ChallengeLook.At(m.Scene, 0f, 285f).Y, Is.GreaterThanOrEqualTo(m.HatEdge + (0.9f * ChallengeLook.TabDeep * w / ChallengeLook.Wide)), on + ": the countdown clear of the header's tab");
                 Assert.That(m.Rows.All(c => c.Row.Height > 128f * m.S && c.Bar.Height > 0.34f * c.Row.Height), on + ": rows higher than a finger with bars to match");
-                foreach ((Box scene, float v) in new[] { (l.Scene, l.V), (m.Scene, m.V) })
+                foreach ((Box scene, float edge) in new[] { (l.Scene, l.HatEdge), (m.Scene, m.HatEdge) })
                 {
+                    Assert.That(scene.Top, Is.LessThan(edge), on + ": the video's top is behind the header");
                     Assert.That(scene.Bottom + (ChallengeLook.FootRows * scene.Width / ChallengeReelData.Width), Is.GreaterThanOrEqualTo(h), on + ": the ground reaches the screen's end once the panel is gone");
                     Assert.That(scene.Left - (scene.Width), Is.LessThanOrEqualTo(0f), on + ": its mirrored sides reach the screen's");
                 }

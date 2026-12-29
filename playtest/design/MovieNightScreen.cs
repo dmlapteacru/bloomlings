@@ -7,15 +7,15 @@ using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// Movie Night's page (the owner's mockup, video and words of 2026-12-29): Sprig and Drop before their screen in the garden, the film strip with the four
-    /// things they still need and the chest, and the list for the next thing. A done challenge is one big button, as large as its row; with the list claimed its thing
+    /// Movie Night's page (the owner's mockup, video and words of 2026-12-29): the header with the film strip, the four things
+    /// they still need and the chest on it, Sprig and Drop before their screen in the garden, and the list for the next thing. A done challenge is one big button, as large as its row; with the list claimed its thing
     /// comes into the scene and stays; with the tickets the film counts down and the chest opens.
     /// </summary>
     public static class MovieNightScreen
     {
         public const string BubbleKey = "challenge:movienight";
 
-        private static readonly string Strip = PainterBase.DecorPrefix + OwnerPictures.MovieNightStrip, Two = PainterBase.DecorPrefix + OwnerPictures.MovieNightTwo, One = PainterBase.DecorPrefix + OwnerPictures.MovieNightOne, Lawn = PainterBase.DecorPrefix + OwnerPictures.MovieNightFootFile;
+        private static readonly string Hat = PainterBase.DecorPrefix + OwnerPictures.MovieNightHat, Board = PainterBase.DecorPrefix + OwnerPictures.MovieNightPlate, Strip = PainterBase.DecorPrefix + OwnerPictures.MovieNightStrip, Two = PainterBase.DecorPrefix + OwnerPictures.MovieNightTwo, One = PainterBase.DecorPrefix + OwnerPictures.MovieNightOne, Lawn = PainterBase.DecorPrefix + OwnerPictures.MovieNightFootFile;
 
         private static readonly string ShutChest = PainterBase.DecorPrefix + OwnerPictures.ChallengeChests[1];
 
@@ -44,9 +44,8 @@ namespace Bloomlings.Playtest.Design
             }
 
             Scene(p, r, s, now);
-            Header(p, app, r, s);
             Panel(p, app, r, s, now);
-            Film(p, app, r, s, now);
+            Header(p, app, r, s, now);
             ChallengePages.Tips(p, s, now, new Box(r.Safe.Left + (14f * r.V), r.Safe.Top, r.Safe.Right - (14f * r.V), r.Panel.Bottom), _ => r.Chest, _ => MovieNightGame.Chest);
         }
 
@@ -63,8 +62,8 @@ namespace Bloomlings.Playtest.Design
                 ChallengeRow c = r.Rows[0];
                 if (step == 0)
                 {
-                    Kit.RaisedRow(p, c.Row, 40f * r.V);
-                    Kit.RaisedRow(p, c.Row, 40f * r.V, GardenLook.RowYou);
+                    Kit.RaisedRow(p, c.Row, 36f * r.V);
+                    Kit.RaisedRow(p, c.Row, 36f * r.V, GardenLook.RowYou);
                     Claim(p, c, null);
                     Kit.CheckBadge(p, c.Mark.CenterX, c.Mark.CenterY, c.Mark.Width);
                 }
@@ -86,25 +85,19 @@ namespace Bloomlings.Playtest.Design
             });
         }
 
-        /// <summary>The page once the film has begun: the strip and the panel drop away and the purple chest leaps onto the grass.</summary>
+        /// <summary>The page once the film has begun: the panel drops away and the purple chest leaps off the strip onto the grass.</summary>
         private static void LastChest(IPainter p, DesignApp app, MovieNightRegions r, MovieNightSession s, float now)
         {
             p.Mark("ui.movienight.chest");
-            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, now, r.Screen, r.Safe, r.Chest, ChestOpening.NoSignPlace(r.Logo, p.U(1f)), (pp, _) => Scene(pp, r, s, now));
+            ChestShow show = ChestOpeningView.Begin(p, app, s.Chest, now, r.Screen, r.Safe, r.Chest, ChestOpening.NoSignPlace(r.Timer, p.U(1f)), (pp, _) => Scene(pp, r, s, now));
             if (ChestOpeningView.PushDrop(p, show, r.Panel, 0f, 1.2f))
             {
                 Panel(p, app, r, s, now);
                 ChestOpeningView.PopDrop(p);
             }
 
-            if (ChestOpeningView.PushDrop(p, show, r.Strip, 0.06f, -2.4f))
-            {
-                Film(p, app, r, s, now);
-                ChestOpeningView.PopDrop(p);
-            }
-
             ChestOpeningView.Taps(p, s.Chest, now, r.Screen);
-            Header(p, app, r, s);
+            Header(p, app, r, s, now);
             ChestOpeningView.Dim(p, show);
             ChestOpeningView.Draw(p, show, MovieNightSession.Held, s.NextRun);
         }
@@ -115,7 +108,7 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.movienight.scene");
             int got = s.Game.Got;
             float t = s.Since(now), rest = s.RestFor(t);
-            p.FillRect(r.Screen, C.MovieNightDusk);
+            p.FillRect(r.Screen, C.MovieNightBody);
             p.FillRect(new Box(r.Screen.Left, r.Scene.Bottom - 1f, r.Screen.Right, r.Screen.Bottom), C.MovieNightGrass);
             ChallengePages.Scene(p, s, ChallengeReelData.MovieNight, r.Screen, r.Scene, k => (ChallengeLook.Film(got, t < 0f ? t : t + k, t < 0f ? rest + k : rest), null, 0f));
             if (s.Chest.Runs(now) || r.Scene.Bottom < r.Panel.Top + (30f * r.V))
@@ -152,16 +145,16 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        private static void Header(IPainter p, DesignApp app, MovieNightRegions r, MovieNightSession s)
+        private static void Header(IPainter p, DesignApp app, MovieNightRegions r, MovieNightSession s, float now)
         {
-            ChallengePages.Header(p, app, r.Info, r.Logo, r.Close, OwnerPictures.MovieNightLogo, "ui.movienight.logo", HowToPlay.MovieNight);
-            ChallengePages.Timer(p, r.Timer, s.TimerText(app.LocalNow));
+            ChallengePages.Header(p, app, r.Hat, Hat, r.Info, r.Logo, r.Close, r.Timer, OwnerPictures.MovieNightLogo, "ui.movienight.logo", HowToPlay.MovieNight, s.TimerText(app.LocalNow), C.MovieNightInk, () => Film(p, app, r, s, now));
         }
 
         /// <summary>The film strip: a thing that is there with its check, the next one framed in gold, those after it dim under a padlock, and the chest at its end.</summary>
         private static void Film(IPainter p, DesignApp app, MovieNightRegions r, MovieNightSession s, float now)
         {
             p.Mark("ui.movienight.strip");
+            ChallengePages.Outlined(p, new Box(r.Strip.Left, r.Strip.Top, r.Strip.Right, r.Strip.Bottom - (0.03f * r.Strip.Height)), 26f * r.S, 0.9f * r.S, C.MovieNightInk);
             p.Sprite(Strip, r.Strip);
             float t = s.Since(now), v = r.V;
             int got = s.Game.Got, coming = t >= 0f && (s.Game.Finished || t < ChallengeLook.NextListAt(got - 1)) ? got - 1 : -1, next = coming >= 0 ? coming : got;
@@ -206,7 +199,8 @@ namespace Bloomlings.Playtest.Design
                 p.Sprite(ShutChest, Box.FromCenter(r.Chest.CenterX, r.Chest.CenterY, r.Chest.Width * 0.96f, r.Chest.Width * 0.96f * 296f / 360f));
                 if (!app.DrawingCovered)
                 {
-                    p.Hit(r.Chest, () =>
+                    // Under the close button's own touch, which reaches a little over it.
+                    p.Hit(new Box(r.Chest.Left, Math.Max(r.Chest.Top, r.Close.CenterY + (0.64f * r.Close.Height)), r.Chest.Right, r.Chest.Bottom), () =>
                     {
                         app.Sound.Play(Bloomlings.Client.Services.Feedback.SoundCue.Click);
                         s.Tip.Tap(0, app.Now);
@@ -215,24 +209,18 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The cream panel: what the list is for, how much of it is claimed, and its challenges.</summary>
+        /// <summary>The panel: what the list is for, how much of it is claimed, and its challenges.</summary>
         private static void Panel(IPainter p, DesignApp app, MovieNightRegions r, MovieNightSession s, float now)
         {
+            ChallengePages.Plate(p, r.Screen, r.Plate, Board, C.MovieNightBody);
             p.Mark("ui.movienight.panel");
-            Kit.PopupFrame(p, r.Panel);
             float t = s.Since(now), v = r.V, turned = t < 0f ? float.MaxValue : s.Game.Finished ? -1f : t - ChallengeLook.NextListAt(s.Game.Got - 1);
             bool before = turned < ChallengeLook.TurnSeconds / 2f || s.Game.Finished;
             int thing = Math.Min(MovieNightGame.Things - 1, before ? s.Game.Got - 1 : s.Game.Got);
-            Title(p, s.Game.Finished && t >= ChallengeLook.ThingAt ? PlaytestText.T("movienight.enjoy") : PlaytestText.T(s_get[thing]), r.Title, 70f * v);
+            Title(p, s.Game.Finished && t >= ChallengeLook.ThingAt ? PlaytestText.T("movienight.enjoy") : PlaytestText.T(s_get[thing]), r.Title, 66f * v);
             p.Mark("ui.movienight.counter");
-            Kit.ParchmentPill(p, r.Counter);
-            ChallengePages.Letters(p, s.Claims.For(before ? MovieNightGame.PerThing : s.Game.ClaimedCount, MovieNightGame.PerThing), r.Counter.CenterX, r.Counter.CenterY - (2f * v), 50f * v, r.Counter.Width * 0.8f, C.InkBrown);
-            if (r.Line.Height > 1f)
-            {
-                p.Mark("font.shop");
-                p.TextLeft(before ? PlaytestText.T("movienight.line_done") : PlaytestText.F("movienight.line", MovieNightGame.PerThing), r.Line.Left, r.Line.CenterY, NavigationSkin.Balance, C.InkBrownSoft, r.Line.Width, 38f * v / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrownSoft));
-            }
-
+            ChallengePages.Sunk(p, r.Counter, v, C.MovieNightInk);
+            ChallengePages.Bright(p, s.Claims.For(before ? MovieNightGame.PerThing : s.Game.ClaimedCount, MovieNightGame.PerThing), r.Counter.CenterX, r.Counter.CenterY - (1f * v), 48f * v, r.Counter.Width * 0.8f, C.MovieNightInk);
             for (int i = 0; i < r.Rows.Count; i++)
             {
                 (float tall, bool fresh) = turned == float.MaxValue ? (1f, true) : ChallengeLook.Turn(turned, i);
@@ -245,8 +233,7 @@ namespace Bloomlings.Playtest.Design
 
         private static void Title(IPainter p, string text, Box box, float size)
         {
-            p.Mark("font.shop");
-            p.TextLeft(text, box.Left, box.CenterY, NavigationSkin.Balance, C.InkBrown, box.Width, size / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrown));
+            ChallengePages.Bright(p, text, box.Left, box.CenterY, size, box.Width, C.MovieNightInk, left: true);
         }
 
         private static void Row(IPainter p, DesignApp app, MovieNightRegions r, MovieNightSession s, float now, int i, bool fresh)
@@ -263,7 +250,7 @@ namespace Bloomlings.Playtest.Design
                 p.PushSquash(1f, tall, c.Row.CenterX, c.Row.CenterY);
                 if (back)
                 {
-                    Kit.RaisedRow(p, c.Row, 40f * v, GardenLook.RowYou);
+                    ChallengePages.Framed(p, c.Row, 36f * v, v, C.MovieNightInk, GardenLook.RowYou, on: true);
                     ChallengePages.Icon(p, task.Kind, c.Icon);
                     ChallengePages.Words(p, task, new Box(c.Text.Left, c.Row.Top, c.Mark.Left - (12f * v), c.Row.Bottom), 52f * v, 2, left: true);
                     float mark = Motion.Back((since - ChallengeLook.MarkFrom) / ChallengeLook.MarkSeconds);
@@ -283,7 +270,7 @@ namespace Bloomlings.Playtest.Design
             float share = s.Share(i, game.Progress(i) / (float)task.Target, now), full = ready ? s.SinceFull(i, now) : -1f;
             if (full < ChallengeLook.ClaimSeconds)
             {
-                Kit.RaisedRow(p, c.Row, 40f * v);
+                ChallengePages.Framed(p, c.Row, 36f * v, v, C.MovieNightInk);
                 ChallengePages.Icon(p, task.Kind, c.Icon);
                 ChallengePages.Words(p, task, c.Text, 50f * v, 1, left: true);
                 ChallengePages.Bar(p, c.Bar, share, s.Counts[i].For((int)Math.Round(share * task.Target), task.Target));

@@ -4,7 +4,7 @@
     luckycatch-logo, movienight-logo       his logos
     challenge-fish, -chest-wood, -chest-purple, -chest-red, movienight-popcorn, -drinks, -reel, -tickets       his pictures at the size they are shown
     bubble-luckycatch, bubble-movienight   his fish and his reel for Home's bubbles (their moving parts: tools/home-bubbles)
-    luckycatch-top                         the sky and leaves over the scene on a tall phone, made of the video's own
+    luckycatch-header, -panel, movienight-header, -panel       the header and the panel of one material (plates.py)
     movienight-strip                       the film strip the four things and the chest stand on, drawn here after his mockup
     chest-wood                             the wooden chest's parts for its opening: the purple one's (tools/mini-chests), turned to wood
     luckycatch-foot, movienight-foot       the pond and the lawn going on under the scene, seen once the panel drops away before the last chest
@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../artkit')]
 import frames as F  # noqa: E402
+import plates  # noqa: E402
 from sheet import DECOR, bleed, fit, jpeg  # noqa: E402
 import records  # noqa: E402
 SRC = os.path.join(HERE, 'source'); ROWS = []
@@ -66,22 +67,6 @@ def count():
         out(f'movienight-count-{n}.png', Image.fromarray(np.dstack([np.clip(clean * (1 - t) + ink * t, 0, 255), edge * 255]).astype(np.uint8), 'RGBA'), f'the {n} on Movie Night\'s screen, laid over the video\'s 3 while it counts down', 'the owner\'s `tools/challenges/source/movie-night.mp4` (2026-12-29), the 3 painted out, the figure set in Liberation Sans Bold')
 
 
-BOUGHS = ((-10, 196, 5, 1.06, False), (0, 128, -4, 1.12, False), (-30, 60, 6, 1.12, False), (0, -10, -4, 1.16, False), (-40, -80, 5, 1.2, False), (0, -150, -3, 1.2, False), (-60, -215, 4, 1.3, False))
-TOP, OVER = 320, 120                                 # luckycatch-top.png: rows over the scene, and rows that hang down over its top
-
-
-def top():
-    """The sky carried on up, and the tree's own leaves hung over the edge in several turns, so no mirror shows."""
-    a = np.median(F.decode('lucky-catch.mp4')[:58:4], axis=0).astype(np.uint8); w = a.shape[1]; hsv = cv2.cvtColor(a, cv2.COLOR_RGB2HSV); sky = np.median(a[2:12, 640:760], axis=(0, 1)).astype(np.float32); low = np.median(a[60:80, 640:760], axis=(0, 1)).astype(np.float32)
-    rows = np.arange(TOP)[::-1, None, None]; paper = np.zeros((TOP + OVER, w, 4), np.float32); paper[:TOP, :, :3] = np.clip(sky + (sky - low) / 63 * 60 * (1 - np.exp(-rows / 60)), 0, 255); paper[:TOP, :, 3] = 255; paper[TOP:TOP + 14, :, 3] = 0
-    leaf = a[:200, :640].astype(np.float32); green = ((hsv[:200, :640, 0] > 18) & (hsv[:200, :640, 0] < 62) & (hsv[:200, :640, 1] > 120)).astype(np.uint8); green = nd.binary_fill_holes(nd.binary_opening(green, iterations=1)); label, n = nd.label(green); green = label == max(range(1, n + 1), key=lambda k: (label == k).sum())
-    alpha = np.clip(cv2.GaussianBlur(nd.binary_erosion(green, iterations=1).astype(np.float32), (0, 0), .9) * 1.15 - .1, 0, 1) * 255; bough = Image.fromarray(np.dstack([leaf, alpha]).astype(np.uint8), 'RGBA'); bough = bough.crop(bough.getbbox()); im = Image.fromarray(paper.astype(np.uint8), 'RGBA')
-    for x, y, turn, k, flip in BOUGHS:                # the lower ones first: each one's straight top (the video's edge) lies under the next one's leaves
-        q = fit(bough.transpose(Image.FLIP_LEFT_RIGHT) if flip else bough, k).rotate(turn, Image.BICUBIC, expand=True); layer = Image.new('RGBA', im.size); layer.paste(q, (x, y)); shade = Image.new('RGBA', im.size); sh = layer.getchannel('A').filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * .28)); shade.paste((20, 60, 40, 255), (4, 12), sh.crop((0, 0, im.width - 4, im.height - 12)))
-        on = im.getchannel('A'); shade.putalpha(Image.fromarray(np.minimum(np.asarray(shade.getchannel('A')), np.asarray(on)))); im = Image.alpha_composite(Image.alpha_composite(im, shade), layer)
-    out('luckycatch-top.png', im, f'the sky and the tree over Lucky Catch\'s scene on a tall phone ({TOP} rows over it, its leaves hanging {OVER} down over the edge)', 'the owner\'s `tools/challenges/source/lucky-catch.mp4` (2026-12-29): its sky carried on, its own leaves')
-
-
 def wood():
     """The wooden chest's parts for its opening: the purple chest's sheet (tools/mini-chests), its purple turned to the owner's wood, its gem to amber."""
     a = np.asarray(Image.open(os.path.join(DECOR, 'chest-purple.png')).convert('RGBA')).copy(); h = cv2.cvtColor(a[..., :3], cv2.COLOR_RGB2HSV).astype(np.float32); m = np.clip((cv2.GaussianBlur(((h[..., 0] > 118) & (h[..., 0] < 172) & (h[..., 1] > 50)).astype(np.float32), (0, 0), .7) - .15) / .6, 0, 1)[..., None]
@@ -122,7 +107,9 @@ def main():
     for n in ('wood', 'purple', 'red'): own(f'chest-{n}.png', f'challenge-chest-{n}.png', 360, f'a challenge page\'s {n} chest on its bar')
     for n, what in (('popcorn', 'the popcorn'), ('drinks', 'the drinks'), ('reel', 'the film reel'), ('tickets', 'the tickets')): own(n + '.png', f'movienight-{n}.png', 320, what + ' of Movie Night\'s film strip')
     own('fish.png', 'bubble-luckycatch.png', 480, 'Lucky Catch\'s bubble on Home: the fish'); own('reel.png', 'bubble-movienight.png', 480, 'Movie Night\'s bubble on Home: the film reel')
-    top(); strip(); count(); foot(); wood()
+    strip(); count(); foot(); wood(); plates.main()
+    for n, t in (('luckycatch', 'Lucky Catch'), ('movienight', 'Movie Night')):
+        for part in ('header', 'panel'): ROWS.append((f'{n}-{part}.png', f'{t}\'s {part}: its colour with its own things faintly in it, a dark outline, a bevelled band and a gold line along its edge', 'drawn by `plates.py`, the faint things after the owner\'s pictures of 2026-12-29', 'The owner'))
     records.records('challenges', 'The challenge pages, Lucky Catch and Movie Night (2026-12-29)', 'By `tools/challenges/frames.py` and `pictures.py` from the owner\'s pictures, logos and two videos in `tools/challenges/source/` (his mockups are kept beside them).', '`tools/challenges`', ROWS)
 
 

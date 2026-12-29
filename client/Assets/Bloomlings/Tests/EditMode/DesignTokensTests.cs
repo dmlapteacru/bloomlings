@@ -49,9 +49,9 @@ namespace Bloomlings.Client.Tests
             // card's tooltip (ui.reward.tip_*: its face, line and letters; the owner's word of 2026-12-25), and the 5 of Egg Trail (ui.eggtrail.*:
             // its sky, sand, crack, the number's ink and the dusk round the golden egg; the owner's word of 2026-12-25), and the 6 of Summer Bingo (ui.bingo.*:
             // the drawings' paper, a won place, the green ring and its deeper edge, the dusk behind a picture in front, the gold of a picture lit up by the draw; the owner's words of 2026-12-26),
-            // and the dark of a claimed reward's show (ui.reward.show.dark), and the 6 of the challenge pages (luckycatch.*, movienight.*: the sky over the pond, the dusk
-            // behind a chest, the fish's pill, the evening, its grass and the strip's lit frame; the owner's word of 2026-12-29); without the 14 the explainer had while it pointed at its page (the owner's words of 2026-12-28).
-            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(504));
+            // and the dark of a claimed reward's show (ui.reward.show.dark), and the 9 of the challenge pages (challenge.gold, luckycatch.*, movienight.*: the gold of their outlines, each page's dark ink and
+            // its panel's colour, the dusk behind a chest, the fish's pill, the evening's grass and the strip's lit frame; the owner's words of 2026-12-29); without the 14 the explainer had while it pointed at its page (the owner's words of 2026-12-28).
+            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(507));
             Assert.That(DesignTokens.Colors.All.Keys, Has.Member("wood.light").And.Member("stone.face").And.Member("parchment.line").And.Member("ray.light").And.Member("foliage.deep"));
             Assert.That(DesignTokens.Type.All.Select(t => t.Name).Distinct().Count(), Is.EqualTo(DesignTokens.Type.All.Count));
             Assert.That(DesignTokens.Type.All.All(t => t.Min > 0f && t.Min <= t.Size), Is.True);

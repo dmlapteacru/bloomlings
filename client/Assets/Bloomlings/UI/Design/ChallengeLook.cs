@@ -5,21 +5,22 @@ using Bloomlings.Client.Meta.MiniGames;
 namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
-    /// Lucky Catch's page: the header (info, his logo, close, the bar with its three chests, the time left), the scene (<see cref="Scene"/>, the video's box; a
-    /// phone taller than it has the sky and the tree over it, <see cref="Sky"/>), and the cream panel with the title, three cards and the line under them.
+    /// Lucky Catch's page: the header (<see cref="Hat"/>, the picture across the whole screen with the time's tab under it; on it info, his logo, close and the bar with its three
+    /// chests in a cream field), the scene in the window under it (<see cref="Scene"/>, the video's box, its top always behind the header), and the panel of the same material
+    /// (<see cref="Plate"/>, the picture; <see cref="Panel"/>, from its edge down) with the title, three cards and the line under them.
     /// </summary>
-    public sealed record LuckyCatchRegions(Box Screen, Box Safe, float V, float S, Box Info, Box Close, Box Logo, Box Timer, Box Count, Box Bar, Box Scene, Box Sky, Box Panel, Box Title,
+    public sealed record LuckyCatchRegions(Box Screen, Box Safe, float V, float S, Box Hat, float HatEdge, Box Info, Box Close, Box Logo, Box Field, Box Bar, Box Count, Box Timer, Box Scene, Box Plate, Box Panel, Box Title,
         IReadOnlyList<ChallengeCard> Cards, Box Foot);
 
     /// <summary>A challenge's card on Lucky Catch: the picture, the words, its own little bar, the fish it brings and the button.</summary>
     public sealed record ChallengeCard(Box Card, Box Icon, Box Text, Box Bar, Box Prize, Box Button);
 
     /// <summary>
-    /// Movie Night's page: the header, the scene, the film strip with the four things and the chest (<see cref="Strip"/>), and the panel with the thing to
-    /// get, how many are claimed, and the list.
+    /// Movie Night's page, made as Lucky Catch's: the header with the film strip, the four things and the chest on it (<see cref="Strip"/>), the scene in the window under it, and the
+    /// panel with the thing to get, how many are claimed, and the list.
     /// </summary>
-    public sealed record MovieNightRegions(Box Screen, Box Safe, float V, float S, Box Info, Box Close, Box Logo, Box Timer, Box Scene, Box Strip, IReadOnlyList<Box> Things, Box Chest, Box Panel, Box Title,
-        Box Counter, Box Line, IReadOnlyList<ChallengeRow> Rows);
+    public sealed record MovieNightRegions(Box Screen, Box Safe, float V, float S, Box Hat, float HatEdge, Box Info, Box Close, Box Logo, Box Strip, IReadOnlyList<Box> Things, Box Chest, Box Timer, Box Scene, Box Plate, Box Panel,
+        Box Title, Box Counter, IReadOnlyList<ChallengeRow> Rows);
 
     /// <summary>A challenge's row on Movie Night: the picture, the words, its bar, and the mark of a claimed one.</summary>
     public sealed record ChallengeRow(Box Row, Box Icon, Box Text, Box Bar, Box Mark);
@@ -27,21 +28,25 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// The two challenge pages (the owner's mockups, pictures and videos of 2026-12-29), engine-free: where everything is, and the moments of what they
     /// show. Sizes in reference units, <c>V</c> pixels each: 1080 across, and smaller on a screen shorter than <see cref="Tall"/>; what goes across the page
-    /// has <c>S</c> pixels a unit. A tablet has the scene's own sides mirrored beside it.
+    /// has <c>S</c> pixels a unit. A header and a panel of one material (the owner's word of 2026-12-29) leave a window between them, about as high as wide: his videos (3:4) fill it on
+    /// every phone, a little of their top behind the header and of their foot behind the panel. A tablet has the scene's own sides mirrored beside it.
     /// </summary>
     public static class ChallengeLook
     {
         /// <summary>The page's width, and the height it needs at full size.</summary>
         public const float Wide = 1080f, Tall = 2300f;
 
-        /// <summary>The header's sizes, as the other mini-games': the margins, the round buttons, the logo (his pictures' proportion), the bar and the time left.</summary>
-        public const float HeaderSide = 24f, HeaderTop = 10f, ButtonSize = 112f, LogoAspect = 1100f / 250f, LogoWidth = 700f, BarSide = 14f, BarHeight = 168f, TimerWidth = 210f, PillHeight = 58f;
+        /// <summary>The header's sizes: the margins, the round buttons, the logo (his pictures' proportion), the cream field with the bar in it, the time left.</summary>
+        public const float HeaderSide = 24f, ButtonSize = 108f, LogoAspect = 1100f / 250f, LogoWidth = 640f, FieldHeight = 196f, BarHeight = 132f, TimerWidth = 214f, PillHeight = 58f;
+
+        /// <summary>
+        /// The plates' pictures (tools/challenges/plates.py), as wide as the screen: the header's size and its lower edge in it, the panel's size and its upper edge; how deep their
+        /// outline, band and gold line are; and the header's tab for the time left, under its edge.
+        /// </summary>
+        public const float HatHeight = 860f, HatEdgeAt = 760f, PlateHeight = 1290f, PlateEdgeAt = 34f, RimDeep = 42f, TabDeep = 64f;
 
         /// <summary>The scene's height at the page's width (his videos' proportion).</summary>
         public const float SceneHeight = Wide * ChallengeReelData.Height / ChallengeReelData.Width;
-
-        /// <summary>The sky's picture over Lucky Catch's scene, in the video's pixels: its rows over the scene, and those hanging down over its edge.</summary>
-        public const float SkyRows = 320f, SkyOver = 120f;
 
         /// <summary>What lies under a scene (<c>Decor/luckycatch-foot.jpg</c>, <c>movienight-foot.jpg</c>), the video's pixels high.</summary>
         public const float FootRows = 880f;
@@ -50,7 +55,7 @@ namespace Bloomlings.Client.UI.Design
         public static Box ChestPlace(LuckyCatchRegions r)
         {
             float side = 360f * r.V, x = r.Scene.CenterX + (0.215f * r.Scene.Width);
-            return Box.FromCenter(x, ((r.Timer.Bottom + r.Panel.Top) / 2f) + (120f * r.V), side, side);
+            return Box.FromCenter(x, ((r.HatEdge + r.Panel.Top) / 2f) + (110f * r.V), side, side);
         }
 
         /// <summary>The scene's box with its top at <paramref name="top"/>.</summary>
@@ -73,105 +78,116 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The unit across the page (<c>S</c>): on a short screen the scene, the header and the cards stay as wide as the screen while the panel's rows get lower.</summary>
         private static float Across(Box screen, float v) => Math.Min(screen.Width / Wide, 1.22f * v);
 
-        /// <summary>Lucky Catch's page. The float stays over the panel, the caught fish hangs right under the bar it flies to.</summary>
+        /// <summary>The header's row: info, the logo, close; and the space over them.</summary>
+        private static (Box Info, Box Logo, Box Close) Row(Box safe, float cx, float left, float right, float s)
+        {
+            float w = LogoWidth * s, h = w / LogoAspect, top = safe.Top, y = top + (h / 2f), side = HeaderSide * s, half = ButtonSize * s / 2f;
+            return (Box.FromCenter(left + side + half, y, 2f * half, 2f * half), Box.FromCenter(cx, y, w, h), Box.FromCenter(right - side - half, y, 2f * half, 2f * half));
+        }
+
+        /// <summary>The header's picture with its lower edge at <paramref name="edge"/>, the panel's with its upper one there, and the place of the time left in the header's tab.</summary>
+        private static Box HatOf(Box screen, float edge)
+        {
+            float k = screen.Width / Wide;
+            return new Box(screen.Left, edge - (HatEdgeAt * k), screen.Right, edge + ((HatHeight - HatEdgeAt) * k));
+        }
+
+        private static Box PlateOf(Box screen, float edge)
+        {
+            float k = screen.Width / Wide;
+            return new Box(screen.Left, edge - (PlateEdgeAt * k), screen.Right, edge + ((PlateHeight - PlateEdgeAt) * k));
+        }
+
+        private static Box TimerOf(Box screen, float edge)
+        {
+            float k = screen.Width / Wide;
+            return Box.FromCenter(screen.CenterX, edge - (7f * k), TimerWidth * k, PillHeight * k);
+        }
+
+        /// <summary>How much of the page Lucky Catch's panel takes from its edge down to what is last on it.</summary>
+        private const float PanelRoom = 816f;
+
+        /// <summary>
+        /// Lucky Catch's page. The header and the panel take what they need, the window between them shows the rest: the scene hangs so that the caught fish (row 188 of the video)
+        /// is right under the header; on a tall phone the float (row 905) and the water round it are whole over the panel.
+        /// </summary>
         public static LuckyCatchRegions LuckyCatch(Box screen, Box safe)
         {
-            float v = Unit(screen), s = Across(screen, v), cx = screen.CenterX, half = Wide * s / 2f, top = safe.Top + (HeaderTop * s), side = HeaderSide * s, button = ButtonSize * s;
-            float left = Math.Max(safe.Left, cx - half), right = Math.Min(safe.Right, cx + half);
-            var info = new Box(left + side, top, left + side + button, top + button);
-            var close = new Box(right - side - button, top, right - side, top + button);
-            float logoW = LogoWidth * s, logoH = logoW / LogoAspect;
-            var logo = new Box(cx - (logoW / 2f), top - (2f * s), cx + (logoW / 2f), top - (2f * s) + logoH);
-            float barTop = logo.Bottom + (6f * v) + (ProgressBarLook.PlaqueRise * BarHeight * s);
-            var count = new Box(left + (BarSide * s), barTop, left + (BarSide * s) + (150f * s), barTop + (BarHeight * s));
-            var bar = new Box(count.Left + (74f * s), barTop, right - (BarSide * s), barTop + (BarHeight * s));
-            Box timer = Box.FromCenter(cx, bar.Bottom + (2f * s) + (PillHeight * s / 2f), TimerWidth * s, PillHeight * s);
+            float v = Unit(screen), s = Across(screen, v), k = screen.Width / Wide, cx = screen.CenterX, half = Wide * s / 2f, left = Math.Max(safe.Left, cx - half), right = Math.Min(safe.Right, cx + half);
+            (Box info, Box logo, Box close) = Row(safe, cx, left, right, s);
+            var field = new Box(left + (28f * s), logo.Bottom - (20f * s), right - (28f * s), logo.Bottom + ((FieldHeight - 20f) * s));
+            float barTop = field.Top + (22f * s), edge = field.Bottom + ((RimDeep + 6f) * k);
+            var bar = new Box(field.Left + (112f * s), barTop, field.Right - (18f * s), barTop + (BarHeight * s));
+            Box count = Box.FromCenter(field.Left + (88f * s), field.Bottom - (32f * s), 126f * s, 45f * s);
 
-            // The panel's own height, then the scene as high as its fish (row 188 of the video) under the bar allows, so that as much of the pond as can be shows over the
-            // panel: the float (row 905) whole wherever there is room.
-            float foot = Math.Max(safe.Bottom, screen.Bottom - (64f * v)) - (18f * v), panelTop = foot - (PanelRoom * v), row = SceneHeight * s / ChallengeReelData.Height;
-            float sceneTop = Math.Min(bar.Bottom + (14f * v) - (186f * row), Math.Max(panelTop - (18f * v) - (905f * row), panelTop + (340f * v) - (SceneHeight * s)));
-            sceneTop = Math.Max(sceneTop, panelTop + (40f * v) - (SceneHeight * s));
-            Box scene = SceneAt(cx, sceneTop, s);
-            float k = scene.Width / ChallengeReelData.Width;
-            var sky = new Box(scene.Left, scene.Top - (SkyRows * k), scene.Right, scene.Top + (SkyOver * k));
-            var panel = new Box(screen.Left - (22f * v), panelTop, screen.Right + (22f * v), screen.Bottom + (70f * v));
-            var title = new Box(cx - half + (60f * v), panelTop + (20f * v), cx + half - (60f * v), panelTop + (104f * v));
-            float gap = 16f * v, margin = 22f * v, w = ((2f * half) - (2f * margin) - (2f * gap)) / 3f, cardTop = title.Bottom + (4f * v), cardBottom = foot - (64f * v);
+            float foot = Math.Max(safe.Bottom, screen.Bottom - (64f * v)) - (14f * v), panelTop = foot - (PanelRoom * v), row = SceneHeight * s / ChallengeReelData.Height;
+            float sceneTop = Math.Min(edge + (6f * s) - (186f * row), Math.Max(panelTop - (31f * v) - (905f * row), panelTop + (340f * v) - (SceneHeight * s)));
+            Box scene = SceneAt(cx, Math.Max(sceneTop, panelTop + (60f * k) - (SceneHeight * s)), s);
+            var panel = new Box(screen.Left, panelTop, screen.Right, screen.Bottom);
+            var title = new Box(cx - (330f * v), panelTop + (RimDeep * k) + (16f * v), cx + (330f * v), panelTop + (RimDeep * k) + (94f * v));
+            float gap = 18f * v, margin = 26f * v, w = ((2f * half) - (2f * margin) - (2f * gap)) / 3f, cardTop = title.Bottom + (20f * v), cardBottom = foot - (62f * v);
             var cards = new ChallengeCard[LuckyCatchGame.Offers];
             for (int i = 0; i < cards.Length; i++)
             {
-                float x = cx - half + margin + (i * (w + gap)), mid = x + (w / 2f), h = cardBottom - cardTop;
+                float x = cx - half + margin + (i * (w + gap)), mid = x + (w / 2f);
                 var card = new Box(x, cardTop, x + w, cardBottom);
-                float buttonH = 104f * v, barH = 46f * v, prizeH = 70f * v, y = card.Bottom - (20f * v);
-                Box push = new Box(x + (14f * v), y - buttonH, x + w - (14f * v), y);
-                Box own = new Box(x + (22f * v), push.Top - (14f * v) - barH, x + w - (22f * v), push.Top - (14f * v));
-                Box prize = Box.FromCenter(mid, own.Top - (12f * v) - (prizeH / 2f), 190f * v, prizeH);
-                Box text = new Box(x + (14f * v), prize.Top - (12f * v) - (118f * v), x + w - (14f * v), prize.Top - (12f * v));
-                float icon = Math.Min(190f * v, text.Top - card.Top - (18f * v));
-                cards[i] = new ChallengeCard(card, Box.FromCenter(mid, card.Top + (12f * v) + (icon / 2f), icon, icon), text, own, prize, push);
+                float buttonH = 104f * v, barH = 46f * v, prizeH = 68f * v, y = card.Bottom - (24f * v);
+                Box push = new Box(x + (18f * v), y - buttonH, x + w - (18f * v), y);
+                Box own = new Box(x + (24f * v), push.Top - (12f * v) - barH, x + w - (24f * v), push.Top - (12f * v));
+                Box prize = Box.FromCenter(mid, own.Top - (10f * v) - (prizeH / 2f), 190f * v, prizeH);
+                Box text = new Box(x + (16f * v), prize.Top - (10f * v) - (116f * v), x + w - (16f * v), prize.Top - (10f * v));
+                float icon = Math.Min(190f * v, text.Top - card.Top - (20f * v));
+                cards[i] = new ChallengeCard(card, Box.FromCenter(mid, card.Top + (16f * v) + (icon / 2f), icon, icon), text, own, prize, push);
             }
 
-            return new LuckyCatchRegions(screen, safe, v, s, info, close, logo, timer, count, bar, scene, sky, panel, title, cards, new Box(title.Left, cardBottom + (10f * v), title.Right, foot));
+            return new LuckyCatchRegions(screen, safe, v, s, HatOf(screen, edge), edge, info, close, logo, field, bar, count, TimerOf(screen, edge), scene, PlateOf(screen, panelTop), panel, title, cards,
+                new Box(cx - half + (60f * v), cardBottom + (10f * v), cx + half - (60f * v), foot));
         }
-
-        /// <summary>How much of the page Lucky Catch's panel takes.</summary>
-        private const float PanelRoom = 784f;
 
         /// <summary>The film strip's picture (<c>Decor/movienight-strip.png</c>): its size, its four frames and the chest's place on it.</summary>
         public const float StripWidth = 1000f, StripHeight = 204f;
 
         private static readonly Box ChestOnStrip = new Box(764f, -6f, 972f, 196f);
 
-        /// <summary>From one row to the next on a short screen, and the panel's height on the others: the rows a good deal higher than a finger, their bars with them (the owner's word of 2026-12-29).</summary>
-        private const float RowPitch = 146f, ListRoom = 850f;
+        /// <summary>From one row to the next on a short screen, and the panel's height on the others: rows a good deal higher than a finger, their bars with them (the owner's words of 2026-12-29).</summary>
+        private const float RowPitch = 134f, ListRoom = 812f;
 
-        /// <summary>How much of the garden stands over the strip: the popcorn whole, the cups but for their feet; a tall screen shows them whole.</summary>
-        private const float GardenRoom = 1318f;
+        /// <summary>The video's row that stands right under Movie Night's header (the top of the heroes' screen), and the lowest it may be: over the countdown's figures.</summary>
+        private const float ScreenRow = 226f, FiguresRow = 230f;
 
-        /// <summary>Movie Night's page: the strip under the popcorn and the cups, the panel under the strip.</summary>
+        /// <summary>Movie Night's page: the strip on the header, the heroes' screen right under it, the popcorn and the cups whole over the panel where there is room.</summary>
         public static MovieNightRegions MovieNight(Box screen, Box safe)
         {
-            float v = Unit(screen), s = Across(screen, v), cx = screen.CenterX, half = Wide * s / 2f, top = safe.Top + (HeaderTop * s), side = HeaderSide * s, button = ButtonSize * s;
-            float left = Math.Max(safe.Left, cx - half), right = Math.Min(safe.Right, cx + half);
-            var info = new Box(left + side, top, left + side + button, top + button);
-            var close = new Box(right - side - button, top, right - side, top + button);
-            float logoW = LogoWidth * s, logoH = logoW / LogoAspect;
-            var logo = new Box(cx - (logoW / 2f), top - (2f * s), cx + (logoW / 2f), top - (2f * s) + logoH);
-
-            // The time left stands at the right under the title's end, off the numbers on the heroes' screen; on a short screen the panel does without its second line, so that its rows keep their height.
-            bool low = s > 1.05f * v;
-            Box timer = Box.FromCenter(close.Right - (TimerWidth * s / 2f), logo.Bottom + (PillHeight * s * 0.56f), TimerWidth * s, PillHeight * s);
-
-            float foot = Math.Max(safe.Bottom, screen.Bottom - (64f * v)) - (16f * v);
-            float stripW = 1036f * s, stripH = stripW * StripHeight / StripWidth, k = stripW / StripWidth;
-            float room = low ? (126f * v) + (4f * RowPitch * s) : ListRoom * v, panelTop = foot - room, stripTop = panelTop + (30f * v) - stripH;
-            // On a short screen the garden goes further under the strip rather than its countdown (row 285 of the video on) behind the title.
-            float sceneTop = Math.Min(screen.Top, Math.Max(stripTop - (GardenRoom * s), logo.Bottom - (285f * SceneHeight * s / ChallengeReelData.Height)));
+            float v = Unit(screen), s = Across(screen, v), k = screen.Width / Wide, cx = screen.CenterX, half = Wide * s / 2f, left = Math.Max(safe.Left, cx - half), right = Math.Min(safe.Right, cx + half);
+            (Box info, Box logo, Box close) = Row(safe, cx, left, right, s);
+            float stripW = 984f * s, stripH = stripW * StripHeight / StripWidth, q = stripW / StripWidth, stripTop = logo.Bottom - (16f * s), edge = stripTop + stripH + ((RimDeep + 8f) * k);
             var strip = new Box(cx - (stripW / 2f), stripTop, cx + (stripW / 2f), stripTop + stripH);
             var things = new Box[MovieNightGame.Things];
             for (int i = 0; i < things.Length; i++)
             {
-                things[i] = new Box(strip.Left + ((44f + (i * 164f)) * k), strip.Top + (35f * k), strip.Left + ((196f + (i * 164f)) * k), strip.Top + (166f * k));
+                things[i] = new Box(strip.Left + ((44f + (i * 164f)) * q), strip.Top + (35f * q), strip.Left + ((196f + (i * 164f)) * q), strip.Top + (166f * q));
             }
 
-            var chest = new Box(strip.Left + (ChestOnStrip.Left * k), strip.Top + (ChestOnStrip.Top * k), strip.Left + (ChestOnStrip.Right * k), strip.Top + (ChestOnStrip.Bottom * k));
-            var panel = new Box(screen.Left - (22f * v), panelTop, screen.Right + (22f * v), screen.Bottom + (70f * v));
-            var title = new Box(cx - half + (56f * v), panelTop + (34f * v), cx + half - (240f * v), panelTop + (112f * v));
-            Box counter = new Box(cx + half - (216f * v), title.CenterY - (38f * v), cx + half - (52f * v), title.CenterY + (38f * v));
-            var line = new Box(title.Left, title.Bottom - (4f * v), cx + half - (56f * v), low ? title.Bottom - (4f * v) : title.Bottom + (42f * v));
-            float rowsTop = line.Bottom + (8f * v), gap = 12f * v, h = Math.Min(190f * v, (foot - rowsTop - (3f * gap)) / MovieNightGame.PerThing), margin = 36f * v;
+            var chest = new Box(strip.Left + (ChestOnStrip.Left * q), strip.Top + (ChestOnStrip.Top * q), strip.Left + (ChestOnStrip.Right * q), strip.Top + (ChestOnStrip.Bottom * q));
+
+            float foot = Math.Max(safe.Bottom, screen.Bottom - (64f * v)) - (16f * v), row = SceneHeight * s / ChallengeReelData.Height;
+            float room = s > 1.05f * v ? (RimDeep * k) + (128f * v) + (4f * RowPitch * s) : ListRoom * v, panelTop = foot - room;
+            float sceneTop = Math.Max(Math.Min(edge - (ScreenRow * row), panelTop - (1050f * row)), Math.Max(edge - (Math.Min(FiguresRow, 285f - (0.95f * TabDeep * k / row)) * row), panelTop + (60f * k) - (SceneHeight * s)));
+            var panel = new Box(screen.Left, panelTop, screen.Right, screen.Bottom);
+            var title = new Box(cx - half + (52f * v), panelTop + (RimDeep * k) + (8f * v), cx + half - (240f * v), panelTop + (RimDeep * k) + (80f * v));
+            Box counter = new Box(cx + half - (212f * v), title.CenterY - (35f * v), cx + half - (48f * v), title.CenterY + (35f * v));
+            float rowsTop = title.Bottom + (15f * v), gap = 14f * v, h = Math.Min(190f * v, (foot - rowsTop - (3f * gap)) / MovieNightGame.PerThing), margin = 30f * v;
             var rows = new ChallengeRow[MovieNightGame.PerThing];
             for (int i = 0; i < rows.Length; i++)
             {
                 float y = rowsTop + (i * (h + gap));
-                var row = new Box(cx - half + margin, y, cx + half - margin, y + h);
-                float icon = h * 0.82f, textLeft = row.Left + (30f * v) + icon + (22f * v), textRight = row.Right - (34f * v);
-                rows[i] = new ChallengeRow(row, Box.FromCenter(row.Left + (22f * v) + (icon / 2f), row.CenterY, icon, icon), new Box(textLeft, row.Top + (h * 0.10f), textRight, row.Top + (h * 0.48f)),
-                    new Box(textLeft, row.Top + (h * 0.51f), textRight, row.Top + (h * 0.87f)), Box.FromCenter(row.Right - (82f * v), row.CenterY, 104f * v, 104f * v));
+                var line = new Box(cx - half + margin, y, cx + half - margin, y + h);
+                float icon = h * 0.80f, textLeft = line.Left + (34f * v) + icon + (22f * v), textRight = line.Right - (38f * v);
+                rows[i] = new ChallengeRow(line, Box.FromCenter(line.Left + (26f * v) + (icon / 2f), line.CenterY, icon, icon), new Box(textLeft, line.Top + (h * 0.11f), textRight, line.Top + (h * 0.48f)),
+                    new Box(textLeft, line.Top + (h * 0.51f), textRight, line.Top + (h * 0.86f)), Box.FromCenter(line.Right - (86f * v), line.CenterY, 104f * v, 104f * v));
             }
 
-            return new MovieNightRegions(screen, safe, v, s, info, close, logo, timer, SceneAt(cx, sceneTop, s), strip, things, chest, panel, title, counter, line, rows);
+            return new MovieNightRegions(screen, safe, v, s, HatOf(screen, edge), edge, info, close, logo, strip, things, chest, TimerOf(screen, edge), SceneAt(cx, sceneTop, s), PlateOf(screen, panelTop), panel, title, counter, rows);
         }
 
         // ---------------------------------------------------------------- the scenes

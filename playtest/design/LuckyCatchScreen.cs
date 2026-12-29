@@ -19,7 +19,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly CheckpointTrack Track = new CheckpointTrack(LuckyCatchGame.ChestAt.Count);
 
-        private static readonly string Sky = PainterBase.DecorPrefix + OwnerPictures.LuckyCatchSky, Ground = PainterBase.DecorPrefix + OwnerPictures.LuckyCatchFootFile, Blue = PainterBase.DecorPrefix + OwnerPictures.ChallengeFish;
+        private static readonly string Hat = PainterBase.DecorPrefix + OwnerPictures.LuckyCatchHat, Board = PainterBase.DecorPrefix + OwnerPictures.LuckyCatchPlate, Ground = PainterBase.DecorPrefix + OwnerPictures.LuckyCatchFootFile, Blue = PainterBase.DecorPrefix + OwnerPictures.ChallengeFish;
 
         private static readonly string[] Chests = Array.ConvertAll(OwnerPictures.ChallengeChests, name => PainterBase.DecorPrefix + name);
 
@@ -48,15 +48,14 @@ namespace Bloomlings.Playtest.Design
             float t = s.Since(now);
             Scene(p, r, s, now);
             Fetching(p, r, s, t);
-            Header(p, app, r);
-            ProgressBarParts parts = Bar(p, app, r, s, now);
             Panel(p, app, r, s, now);
-            Timer(p, app, r, s);
+            Header(p, app, r, s);
+            ProgressBarParts parts = Bar(p, app, r, s, now);
             Light(p, r, s, parts, t);
             Fetched(p, r, s, parts, t);
             ChestOpeningView.Sounds(app, s.First, now);
             ChestOpeningView.Sounds(app, s.Chest, now);
-            ChallengePages.Tips(p, s, now, new Box(r.Safe.Left + (14f * r.V), r.Safe.Top, r.Safe.Right - (14f * r.V), r.Panel.Top), k => ChestBox(parts, k), k => LuckyCatchGame.Chests[k]);
+            ChallengePages.Tips(p, s, now, new Box(r.Safe.Left + (14f * r.V), r.Safe.Top, r.Safe.Right - (14f * r.V), r.Panel.Bottom), k => ChestBox(parts, k), k => LuckyCatchGame.Chests[k]);
         }
 
         /// <summary>What may come next, made while the page stands: the chest the fish may reach and what it holds, a card in its other looks, the question before a switch.</summary>
@@ -73,7 +72,7 @@ namespace Bloomlings.Playtest.Design
                 ChallengeCard c = r.Cards[0];
                 if (step == 0)
                 {
-                    Kit.RaisedRow(p, c.Card, 40f * r.V, GardenLook.RowYou);
+                    Kit.RaisedRow(p, c.Card, 36f * r.V, GardenLook.RowYou);
                     HomeTeamScreen.Pill(p, c.Button, PlaytestText.T("luckycatch.switch"), s_none, SkinSlices.PillBlue, NavigationSkin.Balance);
                     Kit.CheckBadge(p, c.Button.CenterX, c.Button.CenterY, 96f * r.V);
                     p.SpritePart(ChestOpeningView.Fx, ChestOpeningSheet.Glow, c.Card);
@@ -114,43 +113,32 @@ namespace Bloomlings.Playtest.Design
             }
 
             ChestOpeningView.Taps(p, s.Chest, now, r.Screen);
-            Header(p, app, r);
+            Header(p, app, r, s);
             Bar(p, app, r, s, now);
-            Timer(p, app, r, s);
             ChestOpeningView.Dim(p, show);
             ChestOpeningView.Draw(p, show, LuckyCatchSession.Held[LuckyCatchGame.Chests.Count - 1], s.NextRun);
         }
 
-        /// <summary>The pond with Twig on his planks, and over it the same sky and boughs on up to the screen's top.</summary>
+        /// <summary>The pond with Twig on his planks, in the window between the header and the panel.</summary>
         private static void Scene(IPainter p, LuckyCatchRegions r, LuckyCatchSession s, float now)
         {
             p.Mark("ui.luckycatch.scene");
             float t = s.Since(now), rest = s.RestFor(t);
-            p.FillRect(r.Screen, C.LuckyCatchSky);
+            p.FillRect(r.Screen, C.LuckyCatchBody);
             ChallengePages.Scene(p, s, ChallengeReelData.LuckyCatch, r.Screen, r.Scene, k => ChallengeLook.Fishing(t < 0f ? t : t + k, t < 0f ? rest + k : rest));
-            if (r.Sky.Left > r.Screen.Left + 0.5f)
-            {
-                p.PushSquash(-1f, 1f, r.Sky.Left, r.Sky.CenterY);
-                p.Sprite(Sky, r.Sky);
-                p.PopTransform();
-                p.PushSquash(-1f, 1f, r.Sky.Right, r.Sky.CenterY);
-                p.Sprite(Sky, r.Sky);
-                p.PopTransform();
-            }
-
-            p.Sprite(Sky, r.Sky);
             if (s.Chest.Runs(now))
             {
                 ChallengePages.Foot(p, r.Screen, r.Scene, Ground);
             }
         }
 
-        private static void Timer(IPainter p, DesignApp app, LuckyCatchRegions r, LuckyCatchSession s) => ChallengePages.Timer(p, r.Timer, s.TimerText(app.LocalNow));
+        private static void Header(IPainter p, DesignApp app, LuckyCatchRegions r, LuckyCatchSession s)
+        {
+            ChallengePages.Header(p, app, r.Hat, Hat, r.Info, r.Logo, r.Close, r.Timer, OwnerPictures.LuckyCatchLogo, "ui.luckycatch.logo", HowToPlay.LuckyCatch, s.TimerText(app.LocalNow), C.LuckyCatchInk,
+                () => ChallengePages.Framed(p, r.Field, 44f * r.S, 0.9f * r.S, C.LuckyCatchInk));
+        }
 
-        private static void Header(IPainter p, DesignApp app, LuckyCatchRegions r) =>
-            ChallengePages.Header(p, app, r.Info, r.Logo, r.Close, OwnerPictures.LuckyCatchLogo, "ui.luckycatch.logo", HowToPlay.LuckyCatch);
-
-        /// <summary>The fish's bar: the owner's blue fish at its head, the chests at 10, 20 and 30, how many of the last one's fish are there on its plaque.</summary>
+        /// <summary>The fish's bar: the owner's blue fish at its head, the chests at 10, 20 and 30, how many fish are there under it, all in the header's cream field.</summary>
         internal static ProgressBarParts Bar(IPainter p, DesignApp app, LuckyCatchRegions r, LuckyCatchSession s, float now)
         {
             float shown = s.ShownFish(now), t = s.Since(now);
@@ -160,8 +148,7 @@ namespace Bloomlings.Playtest.Design
             {
                 Tint = ProgressTints.Blue,
                 Track = Track,
-                Label = ProgressLabel.Plaque,
-                Text = s.Fish.For(fish, LuckyCatchGame.Goal),
+                Label = ProgressLabel.None,
                 Progress = Math.Min(LuckyCatchGame.ChestAt.Count - (s.Chest.Runs(now) ? 1f : 0.001f), shown),
                 Offset = 0f,
                 SinceReached = away >= 0 && fetched < 0f ? now - s.Bar.ReachedAt(away + 1) : -1f,
@@ -176,19 +163,20 @@ namespace Bloomlings.Playtest.Design
             ProgressBarParts parts = ProgressBars.Draw(p, r.Bar, state, Key, (pp, k, box) => Chest(pp, s, k, box, k < state.Reached, k == away, fetched, now));
             for (int k = 0; k < s_marks.Length; k++)
             {
-                // How many fish each chest takes, on a cream tag under it, as on the owner's mockup.
-                Box chest = ChestBox(parts, k), tag = Box.FromCenter(chest.CenterX, parts.Final.Bottom + (4f * r.S), 84f * r.S, 42f * r.S);
+                // How many fish each chest takes, under it, as on the owner's mockup.
+                Box chest = ChestBox(parts, k);
                 if (k >= state.Reached && !s.Chest.Runs(now))
                 {
                     p.Mark("ui.luckycatch.bar");
-                    Kit.ParchmentPill(p, tag);
-                    ChallengePages.Letters(p, s_marks[k], tag.CenterX, tag.CenterY - (1f * r.S), 34f * r.S, tag.Width * 0.8f, C.InkBrown);
+                    ChallengePages.Letters(p, s_marks[k], chest.CenterX, r.Count.CenterY, 38f * r.S, 90f * r.S, C.InkBrown);
                 }
             }
 
             Box head = Head(r);
             p.Mark("ui.luckycatch.fish");
             p.Sprite(Blue, head);
+            p.FillRound(r.Count, r.Count.Height / 2f, C.LuckyCatchInk);
+            ChallengePages.Bright(p, s.Fish.For(fish, LuckyCatchGame.Goal), r.Count.CenterX, r.Count.CenterY - (1f * r.S), 36f * r.S, r.Count.Width * 0.84f, C.LuckyCatchInk);
             if (!s.Chest.Runs(now) && !app.DrawingCovered)
             {
                 for (int k = 0; k < LuckyCatchGame.ChestAt.Count; k++)
@@ -247,8 +235,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The blue fish at the bar's head.</summary>
         internal static Box Head(LuckyCatchRegions r)
         {
-            float w = 152f * r.S;
-            return Box.FromCenter(r.Count.CenterX - (2f * r.V), r.Bar.CenterY, w, w * 235f / 320f);
+            float w = 150f * r.S;
+            return Box.FromCenter(r.Count.CenterX, r.Bar.CenterY - (10f * r.S), w, w * 235f / 320f);
         }
 
         /// <summary>
@@ -361,11 +349,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The cream panel: the title, the three challenges, and what happens once one is done.</summary>
         private static void Panel(IPainter p, DesignApp app, LuckyCatchRegions r, LuckyCatchSession s, float now)
         {
+            ChallengePages.Plate(p, r.Screen, r.Plate, Board, C.LuckyCatchBody);
             p.Mark("ui.luckycatch.panel");
-            Kit.PopupFrame(p, r.Panel);
+            ChallengePages.Sunk(p, r.Title, r.V, C.LuckyCatchInk);
             float t = s.Since(now), turned = s.Caught == null || t < 0f ? float.MaxValue : s.Game.Finished ? -1f : t - ChallengeLook.NewAt(s.ChestRewards);
             bool picked = turned < 0f || s.Game.Active != LuckyCatchGame.None;
-            ChallengePages.Letters(p, PlaytestText.T(picked ? "luckycatch.on" : "luckycatch.pick"), r.Title.CenterX, r.Title.CenterY, 74f * r.V, r.Title.Width, C.InkBrown);
+            ChallengePages.Bright(p, PlaytestText.T(picked ? "luckycatch.on" : "luckycatch.pick"), r.Title.CenterX, r.Title.CenterY, 58f * r.V, r.Title.Width * 0.92f, C.LuckyCatchInk);
             for (int i = 0; i < r.Cards.Count; i++)
             {
                 (float wide, bool fresh) = turned == float.MaxValue ? (1f, true) : ChallengeLook.Turn(turned, i);
@@ -375,7 +364,7 @@ namespace Bloomlings.Playtest.Design
                 p.PopTransform();
             }
 
-            ChallengePages.Letters(p, PlaytestText.T("luckycatch.note"), r.Foot.CenterX, r.Foot.CenterY, 40f * r.V, r.Foot.Width, C.InkBrownSoft);
+            ChallengePages.Bright(p, PlaytestText.T("luckycatch.note"), r.Foot.CenterX, r.Foot.CenterY, 40f * r.V, r.Foot.Width, C.LuckyCatchInk);
         }
 
         private static void Card(IPainter p, DesignApp app, LuckyCatchRegions r, LuckyCatchSession s, float now, int i, bool fresh)
@@ -386,14 +375,10 @@ namespace Bloomlings.Playtest.Design
             ChallengeTask task = fresh ? game.Tasks[i] : s.Before[i];
             int active = fresh ? game.Active : s.BeforeActive;
             bool on = i == active, done = on && (!fresh || game.Done);
-            float v = r.V, radius = 40f * v;
+            float v = r.V, radius = 36f * v;
             float nod = on && s.PickedAt != ChallengeSession.Never ? 1f + (0.045f * Motion.Bump(now, s.PickedAt, 0.34f)) : 1f;
             p.PushTransform(0f, 0f, nod, c.Card.CenterX, c.Card.CenterY);
-            Kit.RaisedRow(p, c.Card, radius, on ? GardenLook.RowYou : null);
-            if (on)
-            {
-                p.StrokeRound(c.Card.Inset(2f * v), radius - (2f * v), 7f * v, C.ButtonPrimary);
-            }
+            ChallengePages.Framed(p, c.Card, radius, v, C.LuckyCatchInk, on ? GardenLook.RowYou : null, on);
 
             ChallengePages.Icon(p, task.Kind, c.Icon);
             ChallengePages.Words(p, task, c.Text, 42f * v, 3);

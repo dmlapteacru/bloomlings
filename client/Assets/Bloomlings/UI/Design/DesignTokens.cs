@@ -394,10 +394,13 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba TreasureLight = Rgba.FromHex("#FFE88D");
 
             /// <summary>The challenge pages (the owner's of 2026-12-29): the sky over the pond and its water drops, the scene darker behind a chest, the fish's pale pill, the evening round the film, the grass under it and the lit frame of its strip.</summary>
-            public static readonly Rgba LuckyCatchSky = Rgba.FromHex("#0681F5");
+            public static readonly Rgba ChallengeGold = Rgba.FromHex("#FFC445");
+            public static readonly Rgba LuckyCatchInk = Rgba.FromHex("#0B2B4C");
+            public static readonly Rgba LuckyCatchBody = Rgba.FromHex("#124A80");
             public static readonly Rgba LuckyCatchVeil = Rgba.FromHex("#062A44");
             public static readonly Rgba LuckyCatchPrize = Rgba.FromHex("#CDEFF4");
-            public static readonly Rgba MovieNightDusk = Rgba.FromHex("#483353");
+            public static readonly Rgba MovieNightInk = Rgba.FromHex("#200B38");
+            public static readonly Rgba MovieNightBody = Rgba.FromHex("#3A1764");
             public static readonly Rgba MovieNightGrass = Rgba.FromHex("#5E7010");
             public static readonly Rgba MovieNightLit = Rgba.FromHex("#7C5A78");
             public static readonly Rgba TreasureChoice = Rgba.FromHex("#FFF27A");
@@ -1266,10 +1269,13 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.treasure.night_bottom"] = TreasureNightBottom,
                 ["minigame.treasure.shadow"] = TreasureShadow,
                 ["minigame.treasure.light"] = TreasureLight,
-                ["luckycatch.sky"] = LuckyCatchSky,
+                ["challenge.gold"] = ChallengeGold,
+                ["luckycatch.ink"] = LuckyCatchInk,
+                ["luckycatch.body"] = LuckyCatchBody,
                 ["luckycatch.veil"] = LuckyCatchVeil,
                 ["luckycatch.prize"] = LuckyCatchPrize,
-                ["movienight.dusk"] = MovieNightDusk,
+                ["movienight.ink"] = MovieNightInk,
+                ["movienight.body"] = MovieNightBody,
                 ["movienight.grass"] = MovieNightGrass,
                 ["movienight.lit"] = MovieNightLit,
                 ["minigame.treasure.choice"] = TreasureChoice,

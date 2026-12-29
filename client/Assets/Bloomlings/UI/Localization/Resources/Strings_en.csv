@@ -1065,8 +1065,6 @@ movienight.get_drinks,Get the drinks
 movienight.get_reel,Get the film
 movienight.get_tickets,Get the tickets
 movienight.enjoy,Enjoy the film!
-movienight.line,Complete all {0} challenges
-movienight.line_done,All challenges complete!
 movienight.claim,Claim
 movienight.howto.list,Complete every|challenge on the list!
 movienight.howto.things,Each list brings|a new surprise!
