@@ -1,7 +1,7 @@
 {
  "code": "P1224",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0536",
  "version": 2,
  "title": "Весёлая комета",
  "theme": "Сто картинок на разные темы",

@@ -1,0 +1,193 @@
+{
+ "format": "round-proof.v1",
+ "number": 547,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 22600000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 50700000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 79575000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 79575000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 102650000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 119525000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 135525000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 148100000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 165075000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 180375000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 220625000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 248775000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 266450000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 282025000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 318025000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 327400000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 348400000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 369125000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 212,
+  "share": 0.53,
+  "wilson95": [
+   0.481,
+   0.578
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.26,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.45,
+   "tight": 0.92
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 208,
+   "share": 0.52,
+   "wilson95": [
+    0.471,
+    0.569
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 3,
+   "traps": 3,
+   "top": 1
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "Z",
+     "count": 50,
+     "cells": 18,
+     "atW": 0.318,
+     "command": 8,
+     "front": 6
+    }
+   ],
+   "lastOpenAtW": 0.318,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0501-L0550.md",
+  "notes": [
+   "спокойная игра 52 % на границе по Wilson — решение человека (§5)",
+   "класс на границе по Wilson 48 %–58 % — нужно решение владельца (§5)",
+   "опасных развилок 3 (ориентир 0–2, §5)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 95 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

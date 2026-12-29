@@ -1,7 +1,7 @@
 {
  "code": "P1467",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0501",
  "version": 2,
  "title": "Ёжик-Сизиф катит яблоко в гору",
  "theme": "Сто картинок с отсылками",

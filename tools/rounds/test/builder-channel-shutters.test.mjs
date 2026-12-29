@@ -93,7 +93,7 @@ test('candidate: the board\'s channel and shutters go into the level; the recipe
 test('four types at once (17 §7): one built composition with its small doses, neither the key nor the shutter waits for the other, the rest refused',()=>{const four='links+hidden+latch+shutters';
  for(const c of ['Normal','Hard'])assert.deepEqual(LV.doses(four,c,24,false),{links:[4,4],hidden:[1,2],latch:[1,1],shutters:[1,1]});
  assert.deepEqual(LV.doses(four,'Super Hard',32,false),{links:[8,8],hidden:[1,1],latch:[1,1],shutters:[1,1]},'the stronger form: 20–30 % linked');
- assert.match(LV.doses(four,'Super Hard',24,false).error,/28–48/);assert.match(LV.doses(four,'Normal',49,false).error,/24–48/);assert.match(LV.doses('links+seed+hidden+bud','Hard',30,false).error,/не строит/);
+ assert.match(LV.doses(four,'Super Hard',24,false).error,/28–48/);assert.match(LV.doses(four,'Normal',49,false).error,/24–48/);assert.match(LV.doses('repair+well+shutters+bud','Hard',30,false).error,/не строит/);
  assert.ok(recipeFitsPods(four,28)&&!recipeFitsPods(four,27)&&!recipeFitsPods(four,49)&&recipeFitsPods('links+hidden',16)&&!recipeFitsPods('links+hidden',15)&&recipeFitsPods('none',8));
  // a round picture of six colours in rings with two key holes
  const RING={id:'RING4',title:'rings',rows:Array.from({length:38},(_,y)=>Array.from({length:40},(_,x)=>{const d=Math.hypot((x-19.5)/20,(y-18.5)/19);return (y===15||y===16)&&(x===12||x===13||x===27||x===28)?'.':d>1?'.':'GRBYPA'[Math.min(5,Math.floor((1-d)*6.5))];}).join(''))};

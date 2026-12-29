@@ -1,7 +1,7 @@
 {
  "code": "P1347",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0522",
  "version": 1,
  "title": "Мармеладный мишка",
  "theme": "Ещё сто: герои с характером и маленькие истории",

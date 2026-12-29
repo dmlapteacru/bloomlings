@@ -1,0 +1,251 @@
+{
+ "format": "round-proof.v1",
+ "number": 534,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 50800000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 50800000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 71925000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 71925000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 105425000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 143425000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 219775000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 235050000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 235050000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 251800000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 255125000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 270725000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 289425000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 294550000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 294550000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 331775000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 344900000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 412900000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 436750000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 458725000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 201,
+  "share": 0.502,
+  "wilson95": [
+   0.454,
+   0.551
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.05,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.75,
+   "tight": 0.92
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 216,
+   "share": 0.54,
+   "wilson95": [
+    0.491,
+    0.588
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 1,
+   "traps": 0,
+   "top": 0
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 1,
+     "depth": 4,
+     "behind": 2,
+     "key": 420,
+     "atW": 0.486,
+     "command": 13,
+     "waitMs": 131375
+    }
+   ],
+   "maxBlocked": 1,
+   "limit": 2,
+   "lastOpenAtW": 0.486,
+   "waits": true,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "Z",
+     "count": 15,
+     "cells": 18,
+     "atW": 0.269,
+     "command": 8,
+     "front": 0
+    }
+   ],
+   "lastOpenAtW": 0.269,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "створки 1 (Z 15): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "Y",
+     "name": "Солнце",
+     "from": "R",
+     "cells": 5,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 21,
+       "count": 5,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 5,
+   "pressure": {
+    "with": 1.75,
+    "without": 1.18
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0501-L0550.md",
+  "notes": [
+   "створки 1 (Z 15): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)",
+   "спокойная игра 54 % на границе по Wilson — решение человека (§5)",
+   "класс на границе по Wilson 45 %–55 % — нужно решение владельца (§5)",
+   "опасных развилок 11 (ориентир 0–2, §5)",
+   "последний запуск при 94 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 166.7 с (ориентир 70–160 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

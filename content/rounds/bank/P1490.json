@@ -1,0 +1,36 @@
+{
+ "picture": "P1490",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|seed+links+hidden+bud||tune|2026-12-28",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.47,
+    "attempts": 2,
+    "quick": 7,
+    "evaluated": 2,
+    "seconds": 25
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "акценты: под бутоном (строим без них)": 2,
+    "evaluate: жадная стратегия выигрывает (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|seed+links+hidden+bud|Super Hard": {
+   "t": 0.47,
+   "cols": 3,
+   "offset": -0.08,
+   "quick": 0.075,
+   "at": "2026-12-29"
+  }
+ },
+ "placed": [
+  "P1490-Sseed+links+hidden+bud-g1228-1"
+ ]
+}

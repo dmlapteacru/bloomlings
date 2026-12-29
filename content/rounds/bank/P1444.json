@@ -1,0 +1,35 @@
+{
+ "picture": "P1444",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|cells||tune|after-hard|2026-12-28",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.4,
+    "attempts": 2,
+    "quick": 6,
+    "evaluated": 2,
+    "seconds": 4
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|cells|after-hard": {
+   "t": 0.4,
+   "cols": 3,
+   "offset": 1.83,
+   "quick": 0.9,
+   "at": "2026-12-29"
+  }
+ },
+ "placed": [
+  "P1444-Ncells-g1228-a-1"
+ ]
+}

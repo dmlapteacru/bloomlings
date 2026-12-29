@@ -1,7 +1,7 @@
 {
  "code": "P1522",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0532",
  "version": 2,
  "title": "Замок на бобовом стебле",
  "theme": "Сто картинок с отсылками",

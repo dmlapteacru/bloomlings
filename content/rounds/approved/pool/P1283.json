@@ -1,7 +1,7 @@
 {
  "code": "P1283",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0515",
  "version": 2,
  "title": "Юрта",
  "theme": "Сто картинок на разные темы",

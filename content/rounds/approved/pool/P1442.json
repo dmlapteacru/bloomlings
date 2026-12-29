@@ -1,7 +1,7 @@
 {
  "code": "P1442",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0535",
  "version": 2,
  "title": "Заяц с перевязанным ухом",
  "theme": "Сто картинок с отсылками",

@@ -1,0 +1,29 @@
+{
+ "picture": "P1414",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|well+bud||tune|2026-12-28",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 16
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|well+bud|regular": {
+   "offset": -2.01
+  }
+ },
+ "placed": [
+  "P1414-Nwell+bud-g1228-0"
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "picture": "P1240",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+shutters+hidden||tune|2026-12-28",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.26,
+    "attempts": 6,
+    "quick": 24,
+    "evaluated": 3,
+    "seconds": 179
+   },
+   "tried": 6,
+   "found": 1,
+   "reasons": {
+    "evaluate: дозы не подходят фактическому классу: связанных 6 вне 4–4 для Normal": 1,
+    "быстрая оценка вне зоны после поправок": 3,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+shutters+hidden|Hard": {
+   "t": 0.26,
+   "cols": 4,
+   "offset": -0.15,
+   "quick": 0.25,
+   "at": "2026-12-29"
+  }
+ },
+ "placed": [
+  "P1240-Hlinks+shutters+hidden-g1228-a-5"
+ ]
+}

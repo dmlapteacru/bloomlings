@@ -1,7 +1,7 @@
 {
  "code": "P1419",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0543",
  "version": 1,
  "title": "Богатырь с булавой",
  "theme": "Ещё сто: герои с характером и маленькие истории",

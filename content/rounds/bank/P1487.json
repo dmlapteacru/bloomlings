@@ -1,0 +1,39 @@
+{
+ "picture": "P1487",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+repair+shutters||tune|2026-12-28",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.07,
+    "attempts": 8,
+    "quick": 16,
+    "evaluated": 6,
+    "seconds": 225
+   },
+   "tried": 8,
+   "found": 1,
+   "reasons": {
+    "evaluate: спокойная игра: Super Hard выигрывается в 35 % (не больше 25 %, §5)": 1,
+    "evaluate: нет решения": 3,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 2,
+    "evaluate: ниже 5 %": 1,
+    "связки: доза снижена до минимума (вынужденные решения)": 2
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+repair+shutters|Super Hard": {
+   "t": 0.07,
+   "cols": 3,
+   "offset": -2.53,
+   "quick": 0.15,
+   "at": "2026-12-29"
+  }
+ },
+ "placed": [
+  "P1487-Slinks+repair+shutters-g1228-a-7"
+ ]
+}

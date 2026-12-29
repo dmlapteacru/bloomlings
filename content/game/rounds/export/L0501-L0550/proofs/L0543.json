@@ -1,0 +1,222 @@
+{
+ "format": "round-proof.v1",
+ "number": 543,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 25325000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 52775000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 69250000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 93625000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 101325000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 124825000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 140775000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 157175000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 171925000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 211600000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 226275000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 245350000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 265125000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 286925000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 300175000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 332925000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 354150000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 367800000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 392700000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 407725000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 422275000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 62,
+  "share": 0.62,
+  "wilson95": [
+   0.522,
+   0.709
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.22,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.87,
+   "tight": 0.93
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 159,
+   "share": 0.795,
+   "wilson95": [
+    0.734,
+    0.845
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 3,
+   "traps": 2,
+   "top": 0
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 175,
+     "cells": 28,
+     "held": {
+      "material": "Y",
+      "under": 14,
+      "share": 0.157
+     },
+     "atW": 0.201,
+     "command": 3,
+     "front": 0
+    }
+   ],
+   "lastOpenAtW": 0.201,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (175): при раскрытии ни одна клетка под ним не доступна сразу (§8: новый фронт)",
+    "бутон 1 (175): под ним 16 % материала Y (14 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "W",
+     "name": "Снег",
+     "from": "D",
+     "cells": 2,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 20,
+       "count": 2,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 2,
+   "pressure": {
+    "with": 0.87,
+    "without": 0.59
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0501-L0550.md",
+  "notes": [
+   "бутон 1 (175): при раскрытии ни одна клетка под ним не доступна сразу (§8: новый фронт)",
+   "бутон 1 (175): под ним 16 % материала Y (14 клеток; §8: раскрытие меняет полезность лотов)",
+   "слой Б: стоят без работы 0.87 < 0.9 (§13, quality.json)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

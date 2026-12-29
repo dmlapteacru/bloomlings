@@ -41,6 +41,13 @@ test('the links, the hidden pods and the latches keep off the seed: neither its 
   for(const l of x.level.latches)assert.ok(!x.level.tray[l.column].slice(l.depth).includes(x.level.seeds[0].parent));}
  assert.ok(seen>0);});
 
+test('four types at once (17 §7), the seed\'s composition: one seed, one pair, one hidden pod off the two columns, one small bud',async()=>{const four='seed+links+hidden+bud',BIG={...TOY,rows:Array.from({length:38},(_,y)=>Array.from({length:40},(_,x)=>{const d=Math.hypot((x-19.5)/20,(y-18.5)/19);return d>1?'.':RINGS[Math.min(5,Math.floor((1-d)*6.5))];}).join(''))},b0=L.boardOf(BIG),bm=L.measure(BIG),ps=LV.splitPods(bm.volumes,bm.N,null).pods,b=LV.withObjects(b0,{buds:LV.budsOf(LV.placeBuds(b0,{cls:'Super Hard',role:'add',special:true,r:rnd(4)}))});
+ for(const c of CL)assert.deepEqual(LV.doses(four,c,28,false),{seed:[1,1],links:[2,2],hidden:[1,1],bud:[1,1]});assert.match(LV.doses(four,'Super Hard',49,false).error,/24–48/);let made=0;
+ for(const seed of [1,2,3,4,5,6]){if(made===2)break;const c=LV.candidate(BIG,b,ps,4,four,'Super Hard',seed,false,null,{noInfo:true,noLinks:true});if(c.error)continue;const k=await T.chooseLinks(c.level,2,'Super Hard',rnd(seed)),h=k.level?T.addInfo(k.level,four,'Super Hard',{r:rnd(seed)}):k;if(h.error)continue;made++;const lv=h.level,[s]=lv.seeds;
+  assert.deepEqual(R.validate(lv),[]);assert.deepEqual(LV.quartetErrors(lv),[]);assert.equal(LV.dosesOk(lv,'Super Hard'),null);assert.ok(lv.pods[s.child].count<=25);
+  const put=(i,q)=>({...lv,pods:lv.pods.map((p,j)=>j===i?{...p,...q}:p)});assert.match(LV.quartetErrors(put(s.parent,{group:'Z'})).join(),/семечко в связке/);assert.match(LV.quartetErrors(put(lv.tray[s.columns[0]].find(i=>i!==s.parent&&!lv.pods[i].group),{mystery:'depth'})).join(),/в колонке посадки/);}
+ assert.ok(made>=2,`${made} of 6`);});
+
 test('the checks: the recipe and the seeds agree, the quota, ripe early enough, both columns still with pods, each column alone',async()=>{
  const lv=[1,2,3,4,5,6].map(s=>make('Normal',s)).find(x=>x.level).level;
  assert.match(LV.dosesOk({...lv,recipe:'none'},'Normal'),/семечки/);assert.match(LV.dosesOk({...lv,seeds:undefined},'Normal'),/семечки/);

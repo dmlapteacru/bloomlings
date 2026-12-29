@@ -1,7 +1,7 @@
 {
  "code": "P1490",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0550",
  "version": 2,
  "title": "Гигантская коала на небоскрёбе",
  "theme": "Сто картинок с отсылками",

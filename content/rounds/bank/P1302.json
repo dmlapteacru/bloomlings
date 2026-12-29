@@ -1,0 +1,38 @@
+{
+ "picture": "P1302",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+well+hidden||tune|2026-12-28",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.54,
+    "attempts": 5,
+    "quick": 17,
+    "evaluated": 3,
+    "seconds": 110
+   },
+   "tried": 5,
+   "found": 1,
+   "reasons": {
+    "evaluate: нет решения": 1,
+    "evaluate: дебют + цвета: больше 35 % после трёх запусков (§5)": 1,
+    "быстрая оценка вне зоны после поправок": 1,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+well+hidden|Hard": {
+   "t": 0.54,
+   "cols": 3,
+   "offset": 0.3,
+   "quick": 0.2,
+   "at": "2026-12-29"
+  }
+ },
+ "placed": [
+  "P1302-Hlinks+well+hidden-g1228-a-4"
+ ]
+}

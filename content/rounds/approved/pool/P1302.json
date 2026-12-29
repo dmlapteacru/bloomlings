@@ -1,7 +1,7 @@
 {
  "code": "P1302",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0545",
  "version": 2,
  "title": "Страусёнок в скорлупе",
  "theme": "Сто картинок на разные темы",

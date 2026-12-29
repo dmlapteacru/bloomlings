@@ -1,7 +1,7 @@
 {
  "code": "P1470",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0516",
  "version": 2,
  "title": "Несси в клетчатом шарфе",
  "theme": "Сто картинок с отсылками",

@@ -1096,6 +1096,20 @@
     "evaluate: канал: выигрывают не оба выхода (better)": 2,
     "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
    }
+  },
+  {
+   "combo": "Normal|links||tune|after-hard|2026-12-28",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.44,
+    "attempts": 1,
+    "quick": 3,
+    "evaluated": 1,
+    "seconds": 5
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
@@ -1111,6 +1125,16 @@
   },
   "Super Hard|links+canal+shutters|Super Hard": {
    "offset": -4.97
+  },
+  "Normal|links|after-hard": {
+   "t": 0.44,
+   "cols": 3,
+   "offset": 2.62,
+   "quick": 0.825,
+   "at": "2026-12-29"
   }
- }
+ },
+ "placed": [
+  "P1165-Nlinks-g1228-0"
+ ]
 }

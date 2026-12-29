@@ -1,0 +1,30 @@
+{
+ "picture": "P1388",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+repair+cells||tune|2026-12-28",
+   "tune": {
+    "slot": "Hard",
+    "t": null,
+    "attempts": 6,
+    "quick": 7,
+    "evaluated": 1,
+    "seconds": 14
+   },
+   "tried": 6,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 4,
+    "evaluate: спокойная игра: Super Hard выигрывается в 32 % (не больше 25 %, §5)": 1,
+    "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+repair+cells|Hard": {
+   "offset": -5.33
+  }
+ }
+}

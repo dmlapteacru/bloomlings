@@ -1,0 +1,261 @@
+{
+ "format": "round-proof.v1",
+ "number": 537,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 23925000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 49500000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 49500000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 75250000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 75250000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 89750000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 108175000
+   },
+   {
+    "type": "tap",
+    "pod": 31,
+    "atUs": 171400000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 179950000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 193700000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 209600000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 253400000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 273125000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 273125000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 359375000
+   },
+   {
+    "type": "tap",
+    "pod": 30,
+    "atUs": 378650000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 381975000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 404100000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 430550000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 478575000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 543275000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 558300000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 574225000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 599975000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 638300000
+   },
+   {
+    "type": "tap",
+    "pod": 33,
+    "atUs": 653550000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 663850000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 693025000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 711975000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 733650000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 214,
+  "share": 0.535,
+  "wilson95": [
+   0.486,
+   0.583
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.22,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.8,
+   "tight": 0.96
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 123,
+   "share": 0.615,
+   "wilson95": [
+    0.546,
+    0.68
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 4,
+   "traps": 2,
+   "top": 0
+  },
+  "wells": {
+   "wells": [
+    {
+     "well": 0,
+     "count": 70,
+     "material": "E",
+     "cells": 42,
+     "opens": 0,
+     "reachedAtW": 0.252,
+     "atW": 0.32,
+     "command": 11
+    }
+   ],
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "Y",
+     "name": "Солнце",
+     "from": "E",
+     "cells": 4,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 30,
+       "count": 4,
+       "row": 3
+      }
+     ]
+    }
+   ],
+   "cells": 4,
+   "pressure": {
+    "with": 0.8,
+    "without": 0.97
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0501-L0550.md",
+  "notes": [
+   "слой Б: стоят без работы 0.8 < 0.9 (§13, quality.json)",
+   "класс на границе по Wilson 49 %–58 % — нужно решение владельца (§5)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 95 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 294.6 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

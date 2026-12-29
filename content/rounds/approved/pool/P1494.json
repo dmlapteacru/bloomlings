@@ -1,7 +1,7 @@
 {
  "code": "P1494",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0533",
  "version": 2,
  "title": "Орлан в цилиндре показывает пальцем",
  "theme": "Сто картинок с отсылками",

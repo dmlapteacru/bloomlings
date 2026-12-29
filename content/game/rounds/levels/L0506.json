@@ -1,0 +1,211 @@
+{
+ "format": "round-level.v1",
+ "number": 506,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "picture": {
+  "id": "P1089",
+  "version": 2
+ },
+ "board": {
+  "w": 38,
+  "h": 43,
+  "rowsBottomFirst": [
+   "###################.##################",
+   "#....................................#",
+   "#................AAAA................#",
+   "#............AAAAZZZZA...............#",
+   "#.........AAAZZZZZZAZZA..............#",
+   "#......AAAZZZZZCCZZAZZA..............#",
+   "#....AAZZZZCCCZCCCZZAZZA.............#",
+   "#..AAZZCCCZCCCZCCCZZAZZA.............#",
+   "#..AZCZCCCZCCCZCCCZZAZZA.............#",
+   "#.AZCCZCCCZCCCZCCCZZAZZAA............#",
+   "#.AZZCCZCCCZCCCZCCCZZAZZA............#",
+   "#.ACZCCZCCCZCCCZCCCZZAZZA............#",
+   "#.ACZCCZCCCZCCCZCEEEEEAA.............#",
+   "#.ACCZCCZCCCZCEEEEEEEEEEE............#",
+   "#.ACCZCCZCCEEERRRRRRREEEEEE..........#",
+   "#..ACZCCZCERRRRRRRRRRRRREEEEE........#",
+   "#..ACCZCCERRRRRRRRRRRRRRRRREEE.......#",
+   "#...ACZCERRRRRRRRRRRRRRRRRRRREE......#",
+   "#...ACCAERRRRRRRRRSRRRRRRRRRRRREE....#",
+   "#....AAERRRRRRRSSRSRSSRRRRRRRRRREE...#",
+   "#......ERRRRRRRRSSSSSRRRRRRRRRRRREE..#",
+   "#......ERRRRRRRRRSSSRRRRRRRRRRRRRREE.#",
+   "#......ERRRWWRWRRRSRRRSRSSRPPRRRRRRE.#",
+   "#......ERRRRWWWRRSSSRRSSSRRPPPPRRRRE.#",
+   "#......ERRRWWWWWRWSSRSSSSRERPPPPPRRE.#",
+   "#......ERRRRRRRWWWWSSSRRRREERRPPPPRE.#",
+   "#.......ERRRRRRRWWWWSRRRRRREERRRRRE..#",
+   "#.......ERRRRRRWWWWWWSRRRRREEEEEEE...#",
+   "#.......ERRWWWWWRWWWRWSSSSREE........#",
+   "#.......ERRRWWWRRWWWRRWSSRREE........#",
+   "#........EPWWRWRRRWRRRWRSSREE........#",
+   "#........EPPPRRRRWWWRRRRRRREE........#",
+   "#........EPPPPRRWWWWWRRRRRREE........#",
+   "#.........EPPPPWWRWRWWRRRREEE........#",
+   "#.........EPPPPPRRWRRRRRRREE.........#",
+   "#..........EPPPPRRRRRRRRRREE.........#",
+   "#..........EPPPPPRRRRRRRRE...........#",
+   "#...........EPPPPPPRRRRREE...........#",
+   "#............EEPPPPRRRRE.............#",
+   "#..............EEPPRREE..............#",
+   "#................EEEE................#",
+   "#....................................#",
+   "######################################"
+  ],
+  "entries": [
+   19
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "E",
+   "count": 38
+  },
+  {
+   "code": "E",
+   "count": 38
+  },
+  {
+   "code": "E",
+   "count": 38
+  },
+  {
+   "code": "P",
+   "count": 27,
+   "group": "A"
+  },
+  {
+   "code": "P",
+   "count": 26,
+   "group": "B"
+  },
+  {
+   "code": "R",
+   "count": 52,
+   "group": "A"
+  },
+  {
+   "code": "R",
+   "count": 52
+  },
+  {
+   "code": "R",
+   "count": 52
+  },
+  {
+   "code": "R",
+   "count": 52
+  },
+  {
+   "code": "R",
+   "count": 51
+  },
+  {
+   "code": "R",
+   "count": 51,
+   "mystery": "depth"
+  },
+  {
+   "code": "W",
+   "count": 21
+  },
+  {
+   "code": "W",
+   "count": 20
+  },
+  {
+   "code": "W",
+   "count": 20,
+   "group": "C"
+  },
+  {
+   "code": "S",
+   "count": 22
+  },
+  {
+   "code": "S",
+   "count": 21,
+   "group": "C"
+  },
+  {
+   "code": "A",
+   "count": 26
+  },
+  {
+   "code": "A",
+   "count": 26,
+   "group": "B"
+  },
+  {
+   "code": "C",
+   "count": 33,
+   "mystery": "depth"
+  },
+  {
+   "code": "C",
+   "count": 32
+  },
+  {
+   "code": "C",
+   "count": 32
+  },
+  {
+   "code": "Z",
+   "count": 28
+  },
+  {
+   "code": "Z",
+   "count": 28
+  },
+  {
+   "code": "Z",
+   "count": 28
+  }
+ ],
+ "tray": [
+  [
+   3,
+   22,
+   18,
+   7,
+   14,
+   6,
+   20,
+   15
+  ],
+  [
+   16,
+   1,
+   4,
+   19,
+   8,
+   23,
+   12,
+   9
+  ],
+  [
+   5,
+   0,
+   17,
+   21,
+   11,
+   10,
+   2,
+   13
+  ]
+ ],
+ "mechanics": [
+  "hidden",
+  "links"
+ ],
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
