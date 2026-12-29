@@ -319,13 +319,11 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.5f);
             });
 
-            yield return new Fixture(729, "treasure-explainer", "Treasure Trail's explainer: Roll lit (a die a roll, 1 to 4 cells), the path ahead lit (a cell pays where Twig stops), a fork (left coins, right boosters), the chest at a region's end, the map's scroll lit", (p, data) =>
+            yield return new Fixture(729, "treasure-explainer", "Treasure Trail's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect dice, roll and hop along the trail, reach the last chest; a stop's prize in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 Run(app, p, 0.3f);
-                Tap(p, TreasureTrailScreen.Regions(p).Info);
-                Run(app, p, 4.5f);
-                Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the (i) opens the explainer");
+                ExpectHowTo(app, p, TreasureTrailScreen.Regions(p).Info, 4, "minigame.treasure.howto.note");
             });
         }
 

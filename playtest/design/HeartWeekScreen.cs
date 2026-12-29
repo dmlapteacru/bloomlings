@@ -163,6 +163,8 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        protected override (int Tile, Box Piece) Way => (1, new Box(90f, 220f, 1010f, 1140f));
+
         /// <summary>A chest's picture as a checkpoint (the grand chest at the bar's end).</summary>
         public override void DrawStopIcon(IPainter p, int stop, Box box, bool grand)
         {

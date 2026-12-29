@@ -355,7 +355,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The header: the blue info button (the explainer), the owner's logo, the red round close.</summary>
         private static void Header(IPainter p, DesignApp app, DropletDropRegions r)
         {
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(HowToPlay.Droplet()));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
             DrawLogo(p, r.Logo);
         }
@@ -1032,51 +1032,6 @@ namespace Bloomlings.Playtest.Design
                 s.EmptyAt = app.Now;
                 app.Sound.Play(SoundCue.Refused);
             }
-        }
-
-        /// <summary>
-        /// Droplet Drop's explainer (<see cref="Explainers"/>, as the other mini-games'): the logo bright; the bar and the points lit,
-        /// their caption under them (points fill the bar for the rewards); the branch lit, its caption under it (tap a drop: it
-        /// bounces down the leaves for one drop); the pots lit, their caption over them (each pot its points, 50 in the middle).
-        /// </summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            float u = p.U(1f);
-            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-            DropletDropRegions r = Regions(p);
-            if (app.Droplet.Chest.Runs(app.Now))
-            {
-                return ChestOpeningView.Guide(p, app.Droplet.Chest.Plan, DrawLogo, r.Logo, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, u));
-            }
-
-            var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
-
-            // The bar and the points lit, their caption just under the hanging drops (no arrow: the branch lies between).
-            Box hanging = new Box(r.Branch.Left, r.Branch.Top, r.Branch.Right, r.HangY + (r.DropHeight * 0.6f));
-            var points = new ExplainItem(PlaytestText.T("minigame.droplet.explain.points")) { CaptionUnits = 46f };
-            (_, float pointsLine, _) = Explainers.Caption(p, points);
-            points.At(safe.CenterX, hanging.Bottom + p.U(70f) + pointsLine)
-                .Spot(new Box(r.Bar.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Bar.Right, r.Bar.Bottom), 2f, 30f);
-            ex.Items.Add(points);
-
-            // The drops lit, their caption over the leaves' middle, its arrow from its right side up past the first caption.
-            var drop = new ExplainItem(PlaytestText.T("minigame.droplet.explain.drop")) { CaptionUnits = 44f };
-            (_, float dropLine, _) = Explainers.Caption(p, drop);
-            float middle = (r.RowYs[0] + r.RowYs[r.RowYs.Count - 1]) / 2f;
-            drop.At(safe.CenterX, middle + dropLine)
-                .Spot(hanging, 6f, 30f)
-                .ArrowTo(hanging, ExplainerEdge.Bottom, ExplainerEdge.Right, 0.9f);
-            ex.Items.Add(drop);
-
-            Box pots = new Box(r.Plank.Left, r.Pots[0].Top, r.Plank.Right, r.Plank.Bottom);
-            var gain = new ExplainItem(PlaytestText.T("minigame.droplet.explain.pots")) { CaptionUnits = 44f };
-            (_, float gainLine, _) = Explainers.Caption(p, gain);
-            gain.At(safe.CenterX, pots.Top - p.U(90f) - gainLine)
-                .Spot(pots, 6f, 30f)
-                .ArrowTo(r.Pots[BestPot], ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(gain);
-            ex.TapY = r.Drops.CenterY;
-            return ex;
         }
     }
 }

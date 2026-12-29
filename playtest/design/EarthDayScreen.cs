@@ -30,6 +30,8 @@ namespace Bloomlings.Playtest.Design
 
         public override MakeoverPlan Plan => EarthDayPlan.Plan;
 
+        public override Explainer Guide() => HowToPlay.EarthDay();
+
         public override string FileName => "earth-day.txt";
 
         public override string TrackName => EarthDaySession.TrackName;
@@ -255,9 +257,6 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Earth Day's page at <paramref name="app"/>'s now.</summary>
         public static void Draw(IPainter p, DesignApp app, float since) => MakeoverScreen.Draw(p, app, app.EarthDay, since);
-
-        /// <summary>The (i)'s explainer over the page.</summary>
-        public static Explainer Guide(IPainter p, DesignApp app) => EarthDayEvent.Instance.Guide(p, app, app.EarthDay);
 
         private static MakeoverSlots Slots => EarthDayEvent.Instance.Slots;
 

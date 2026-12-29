@@ -293,7 +293,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The header: the blue info button (the explainer), the owner's logo, the red round close.</summary>
         private static void Header(IPainter p, DesignApp app, LuckyRegions r)
         {
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(HowToPlay.Lucky()));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
             DrawLogo(p, r.Logo);
         }
@@ -749,50 +749,6 @@ namespace Bloomlings.Playtest.Design
                     app.Sound.Play(SoundCue.Refused);
                     break;
             }
-        }
-
-        /// <summary>
-        /// Lucky Mushrooms' explainer (its (i)): the snails' pill lit (snails hide among the mushrooms, one loses the basket), the
-        /// crystals' picture (a crystal multiplies the basket's coins), the basket and its plate lit (Take keeps the finds safe),
-        /// and the baskets' pill lit (one basket opens a glade, its mushrooms are free).
-        /// </summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            LuckyMushroomsGame game = app.Lucky.Game;
-            float u = p.U(1f);
-            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-            LuckyRegions r = Regions(p, game.Glade);
-            var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
-
-            var risk = new ExplainItem(PlaytestText.T("minigame.lucky.explain.risk")) { CaptionUnits = 44f };
-            (_, float riskLine, _) = Explainers.Caption(p, risk);
-            float band1 = r.Risk.Bottom + p.U(130f) + riskLine;
-            risk.At(safe.CenterX, band1)
-                .Spot(r.Risk, 8f, (r.Risk.Height / 2f / u) + 8f)
-                .ArrowTo(r.Risk, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-            ex.Items.Add(risk);
-
-            var baskets = new ExplainItem(PlaytestText.T("minigame.lucky.explain.baskets")) { CaptionUnits = 44f };
-            (_, float basketsLine, _) = Explainers.Caption(p, baskets);
-            baskets.At(safe.CenterX, band1 + p.U(90f) + (2f * basketsLine))
-                .Spot(r.Baskets, 8f, (r.Baskets.Height / 2f / u) + 8f)
-                .ArrowTo(r.Baskets, ExplainerEdge.Right, ExplainerEdge.Right, 0.5f, -0.45f);
-            ex.Items.Add(baskets);
-
-            float art = p.U(190f);
-            var crystal = new ExplainItem(PlaytestText.T("minigame.lucky.explain.crystal")) { CaptionUnits = 44f };
-            crystal.Art(Box.FromCenter(safe.CenterX, r.Board.Bottom - (art * 0.9f), art, art), (pp, box) => Find(pp, box, new LuckyFind(LuckyFindKind.Multiplier, 3), 1f));
-            ex.Items.Add(crystal);
-
-            var take = new ExplainItem(PlaytestText.T("minigame.lucky.explain.take")) { CaptionUnits = 44f };
-            (_, float takeLine, _) = Explainers.Caption(p, take);
-            take.At(safe.CenterX, r.Twig.Top + p.U(40f))
-                .Spot(r.Plate, 8f, (r.Plate.Height / 2f / u) + 8f)
-                .ArrowTo(r.Plate, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.6f);
-            ex.Items.Add(take);
-            _ = takeLine;
-            ex.TapY = r.Action.CenterY;
-            return ex;
         }
     }
 }

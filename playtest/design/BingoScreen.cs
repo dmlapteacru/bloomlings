@@ -341,7 +341,7 @@ namespace Bloomlings.Playtest.Design
 
         private static void Corners(IPainter p, DesignApp app, BingoRegions r, BingoSession s, bool live, bool info)
         {
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, info ? () => app.OpenExplainer(pp => Guide(pp, s)) : (Action?)null);
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, info ? () => app.OpenExplainer(HowToPlay.Bingo(s)) : (Action?)null);
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", live ? app.CardClose : null);
         }
 
@@ -507,6 +507,13 @@ namespace Bloomlings.Playtest.Design
             {
                 HardMark(p, box);
             }
+        }
+
+        /// <summary>Picture <paramref name="index"/> of the first card for the page's "How to play?" (<see cref="HowToPlay.Bingo"/>).</summary>
+        internal static void Sample(IPainter p, BingoSession s, int index, Box box, bool pale)
+        {
+            BingoPicture picture = s.PictureOf(index);
+            Picture(p, picture, BingoLook.Picture(box, picture.Width, picture.Height), pale);
         }
 
         /// <summary>An empty place in the card.</summary>
@@ -1190,27 +1197,5 @@ namespace Bloomlings.Playtest.Design
         }
 
         // ---- The explainer --------------------------------------------------------------------------------------------------------------------
-
-        /// <summary>The (i)'s explainer: a picture to play, a row's prize, the card's chest, the grand prize for all four cards.</summary>
-        public static Explainer Guide(IPainter p, BingoSession s)
-        {
-            BingoRegions r = Regions(p);
-            var ex = new Explainer { Logo = (pp, box) => Kit.WoodSign(pp, box, PlaytestText.T("summerbingo.title"), T.Title, SignDecor.Ivy), LogoBox = r.Sign };
-            float cell = r.Cell;
-            // A picture not won yet in one of the middle rows, the prize of the other.
-            int row = s.Game.Won((s.View * BingoPlan.Cells) + 4) && !s.Game.Won((s.View * BingoPlan.Cells) + 8) ? 2 : 1, other = 3 - row;
-            Box picture = r.Cells[row * BingoPlan.Side], prize = r.Prizes[other], beside = r.Cells[other * BingoPlan.Side], chest = ChestBox(r), bar = new Box(r.Bar.Left, r.Bar.Top, chest.Right, r.Bar.Bottom);
-            var tabs = new Box(r.Tabs[0].Left, r.Tabs[0].Top, r.Grand.Right, r.Tabs[0].Bottom);
-            ex.Items.Add(new ExplainItem(PlaytestText.T("summerbingo.explain.grand")) { CaptionUnits = 46f }.At(r.Safe.CenterX, r.Cells[0].Top + (0.42f * cell))
-                .Spot(tabs, 6f, 30f).ArrowTo(r.Grand, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.8f, 0.2f));
-            ex.Items.Add(new ExplainItem(PlaytestText.T("summerbingo.explain.picture")) { CaptionUnits = 46f }.At(picture.Right + (1.55f * cell), picture.CenterY)
-                .Spot(picture, 8f, 30f).ArrowTo(picture, ExplainerEdge.Right, ExplainerEdge.Left, 0.5f, 0f));
-            ex.Items.Add(new ExplainItem(PlaytestText.T("summerbingo.explain.line")) { CaptionUnits = 46f }.At(beside.Left + (1.55f * cell), beside.CenterY)
-                .Spot(prize, 8f, 30f).ArrowTo(prize, ExplainerEdge.Left, ExplainerEdge.Right, 0.5f, 0f));
-            ex.Items.Add(new ExplainItem(PlaytestText.T("summerbingo.explain.card")) { CaptionUnits = 46f }.At(r.Safe.CenterX, r.Cells[12].CenterY + (0.55f * cell))
-                .Spot(bar, 6f, 30f).ArrowTo(bar, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.8f, 0.2f));
-            ex.TapY = (r.Bar.Bottom + r.Safe.Bottom) / 2f;
-            return ex;
-        }
     }
 }

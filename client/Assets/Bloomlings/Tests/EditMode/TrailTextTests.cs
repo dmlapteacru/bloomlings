@@ -65,7 +65,9 @@ namespace Bloomlings.Client.Tests
                 }
             }
 
-            Assert.That(asked, Does.Contain("explain.bar").And.Contain("reset").And.Contain("sign"), "the pages' texts found");
+            // Their "How to play?" stands with every other page's.
+            asked.AddRange(new Regex(@"\be\.T\(""([a-z0-9_.]+)""\)").Matches(File.ReadAllText(Path.Combine(folder, "HowToPlay.cs"))).Cast<Match>().Select(m => m.Groups[1].Value));
+            Assert.That(asked, Does.Contain("howto.win").And.Contain("reset").And.Contain("sign"), "the pages' texts found");
             Assert.That(asked.Where(n => !listed.Contains(n) && n != TrailText.AvatarPrefix), Is.Empty);
         }
     }

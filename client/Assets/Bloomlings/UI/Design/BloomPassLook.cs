@@ -192,7 +192,10 @@ namespace Bloomlings.Client.UI.Design
         public const float CornerShare = 0.37f, CornerInsetX = 0.26f, CornerInsetY = 0.4f, ClaimY = 0.88f;
 
         /// <summary>The divider: its gold line's thickness, its ends' gap from the well's sides and the padlock disc's size (units).</summary>
-        public const float DividerThickness = 12f, DividerInset = 10f, DiscSize = 78f;
+        public const float DividerThickness = 14f, DividerInset = 10f, DiscSize = 90f;
+
+        /// <summary>The padlock's height on the coin (a share of the coin's width).</summary>
+        public const float LockOnDisc = 0.6f;
 
         /// <summary>How strongly the rows past the divider are dimmed (the well's dim over them).</summary>
         public const float DimAlpha = 0.6f;
@@ -200,21 +203,10 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The padlock picture's box over the corner badge's: its picture has a clear edge, so it is drawn larger to stand as big as the check.</summary>
         public const float PadlockScaleUp = 1.4f;
 
-        /// <summary>
-        /// The opening's timings (s; the owner's word of 2026-12-21 and the reference game's pass): a wait before the bar moves, a
-        /// whole tier's fill (a part tier's in proportion, never shorter than <see cref="MinFillSeconds"/>), the burst at a full tier
-        /// before the next fill, the sparkles' life, the pause after the bar, the scroll to the new tier, the old divider's fade,
-        /// the padlock disc's pop (the Claims popping with it), the line's growth out of it.
-        /// </summary>
-        public const float OpenDelay = 0.3f, TierFillSeconds = 0.55f, MinFillSeconds = 0.2f, BurstSeconds = 0.3f, SparkleSeconds = 0.5f,
-            AfterBarSeconds = 0.15f, ScrollSeconds = 0.45f, OldLineFadeSeconds = 0.15f, DiscSeconds = 0.2f, LineSeconds = 0.3f,
-            ClaimShowSeconds = 0.3f;
+        /// <summary>The bar's burst at a full tier (s): its flash and the node's swell, and the life of its sparkles; how many of them.</summary>
+        public const float BurstSeconds = 0.34f, SparkleSeconds = 0.62f;
 
-        /// <summary>The bursts an opening shows at most (more tiers crossed: the bar starts that many tiers before the end).</summary>
-        public const int MaxBursts = 3;
-
-        /// <summary>The sparkles a burst throws along the bar.</summary>
-        public const int BarSparkles = 14;
+        public const int BarSparkles = 30;
 
         /// <summary>A claim's flight (s): the reward's copy jumping up out of the card with little stars and fading above it.</summary>
         public const float ClaimFlySeconds = 0.75f;
@@ -361,6 +353,21 @@ namespace Bloomlings.Client.UI.Design
             reached > 0 && reached < free.Count ? (free[reached - 1].Bottom + free[reached].Top) / 2f : (float?)null;
 
         /// <summary>
+        /// The y of the boundary after <paramref name="tiers"/> tiers, a whole number (<see cref="LineAt"/>'s place) or any part between two: an
+        /// opening moves it through the rows.
+        /// </summary>
+        public static float EdgeY(IReadOnlyList<Box> free, float tiers)
+        {
+            if (free.Count == 0)
+            {
+                return 0f;
+            }
+
+            float pitch = free.Count > 1 ? free[1].Top - free[0].Top : free[0].Height;
+            return free[0].Top - ((pitch - free[0].Height) / 2f) + (tiers * pitch);
+        }
+
+        /// <summary>
         /// Where the rows past the divider start being dimmed (the owner's word of 2026-12-21, after the reference game's pass: the
         /// tiers not reached sit darker): the divider's y, the view's top while none is reached, or null once all are.
         /// </summary>
@@ -489,37 +496,27 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static (float X, float Dy, float Scale, float Alpha, bool Star)? BarSparkle(int i, float age)
         {
-            if (age < 0f || age >= SparkleSeconds || i < 0 || i >= BarSparkles)
+            float life = SparkleSeconds * (0.7f + (0.3f * Motion.Vary(7, i, 1)));
+            if (age < 0f || age >= life || i < 0 || i >= BarSparkles)
             {
                 return null;
             }
 
-            float u = age / SparkleSeconds;
-
-            // Spread evenly along the bar with a fixed jitter, half thrown up and half down.
-            float x = (i + 0.5f) / BarSparkles;
-            x += 0.03f * (float)Math.Sin(i * 2.399);
+            // Out of the bar's two edges, spread along them, up and down in turn, the farther the slower.
+            float u = age / life;
+            float x = ((i + 0.5f) / BarSparkles) + (0.05f * (Motion.Vary(7, i, 2) - 0.5f)) + (0.03f * (Motion.Vary(7, i, 3) - 0.5f) * u);
             float side = i % 2 == 0 ? -1f : 1f;
-            float throwOut = (0.5f + (0.35f * (float)Math.Abs(Math.Cos(i * 1.7)))) * (1f - ((1f - u) * (1f - u)));
-            float scale = (u < 0.25f ? u / 0.25f : 1f - ((u - 0.25f) / 0.75f * 0.6f)) * (i % 3 == 0 ? 0.95f : 0.65f);
-            float alpha = u < 0.5f ? 1f : Math.Max(0f, 1f - ((u - 0.5f) / 0.5f));
-            return (Math.Max(0f, Math.Min(1f, x)), side * throwOut, scale, alpha, i % 3 == 0);
+            float far = 0.42f + ((0.25f + (0.75f * Motion.Vary(7, i, 4))) * Motion.Out(u));
+            bool star = i % 3 == 0;
+            float scale = (star ? 0.5f + (0.35f * Motion.Vary(7, i, 5)) : 0.22f + (0.26f * Motion.Vary(7, i, 5))) * (u < 0.15f ? u / 0.15f : 1f - (0.7f * Motion.Span(u, 0.15f, 0.85f)));
+            return (Motion.Clamp01(x), side * far, scale, 1f - Motion.Smooth(Motion.Span(u, 0.45f, 0.55f)), star);
         }
 
-        /// <summary>The bar's white flash at a burst (alpha), fading over <see cref="BurstSeconds"/>.</summary>
-        public static float BurstFlash(float age) => age < 0f || age >= BurstSeconds ? 0f : 0.85f * (1f - (age / BurstSeconds));
+        /// <summary>The bar's flash at a burst (alpha): at once, then gone over <see cref="BurstSeconds"/>.</summary>
+        public static float BurstFlash(float age) => age < 0f || age >= BurstSeconds ? 0f : (1f - (age / BurstSeconds)) * (1f - (age / BurstSeconds));
 
         /// <summary>The bar's node popping to the next tier at a burst: a swell and back over <see cref="BurstSeconds"/>.</summary>
-        public static float NodePop(float age)
-        {
-            if (age < 0f || age >= BurstSeconds)
-            {
-                return 1f;
-            }
-
-            float u = age / BurstSeconds;
-            return 1f + (0.3f * (float)Math.Sin(Math.PI * u) * (1f - (0.3f * u)));
-        }
+        public static float NodePop(float age) => age < 0f ? 1f : 1f + (0.28f * Motion.Bump(age, 0f, BurstSeconds));
 
         /// <summary>An ease that overshoots a little and settles (the divider's disc, the Claims popping in).</summary>
         public static float PopIn(float since, float seconds)
@@ -539,256 +536,5 @@ namespace Bloomlings.Client.UI.Design
             float v = u - 1f;
             return 1f + (v * v * (((s + 1f) * v) + s));
         }
-    }
-
-    /// <summary>One fill of the opening's bar: within the tier <see cref="Tier"/> (its number) from one share to another, then a burst if it ends full.</summary>
-    public readonly struct BloomPassFill
-    {
-        public BloomPassFill(int tier, float from, float to, float start, float end, bool burst)
-        {
-            Tier = tier;
-            From = from;
-            To = to;
-            Start = start;
-            End = end;
-            Burst = burst;
-        }
-
-        /// <summary>The tier being filled (its number, 1 first; the bar's node shows it).</summary>
-        public int Tier { get; }
-
-        public float From { get; }
-
-        public float To { get; }
-
-        /// <summary>When the fill starts and reaches <see cref="To"/> (s since the page opened).</summary>
-        public float Start { get; }
-
-        public float End { get; }
-
-        /// <summary>Whether it ends at the tier's end, so the bar bursts, empties and its node pops to the next tier.</summary>
-        public bool Burst { get; }
-    }
-
-    /// <summary>What the opening's bar shows at a moment: its fill share, the hearts on it, its node's tier and state, the last burst's age.</summary>
-    public readonly struct BloomPassBarPose
-    {
-        public BloomPassBarPose(float share, int hearts, int node, bool nodeReached, float burstAge)
-        {
-            Share = share;
-            Hearts = hearts;
-            Node = node;
-            NodeReached = nodeReached;
-            BurstAge = burstAge;
-        }
-
-        public float Share { get; }
-
-        /// <summary>The hearts toward the node's tier (the "n/10" on the bar).</summary>
-        public int Hearts { get; }
-
-        /// <summary>The tier at the bar's right (its number).</summary>
-        public int Node { get; }
-
-        /// <summary>Whether that tier is reached (the pass complete).</summary>
-        public bool NodeReached { get; }
-
-        /// <summary>Seconds since the last burst, or a negative number when none went off yet.</summary>
-        public float BurstAge { get; }
-    }
-
-    /// <summary>
-    /// The pass page's opening after hearts came in (the owner's word of 2026-12-21, "update the golden pass slightly: the
-    /// animations and a bit of the layout with the padlocks and the divider; this is how it must work", after the reference game's
-    /// pass), as a timeline in seconds from the page's opening: the bar starts at the hearts the player last saw and fills to the
-    /// new ones, bursting at each tier's end (sparkles and stars along it), emptying and its node popping to the next tier, then
-    /// filling to the rest (<see cref="Bar"/>); then, if a tier was reached, the rows scroll to the new tier being earned
-    /// (<see cref="ScrollShare"/>) as the old divider fades and the dimmed rows move with it, the padlock disc pops in at the new
-    /// boundary with the new Claims (<see cref="DiscAt"/>) and the gold line grows out of it both ways (<see cref="LineGrowth"/>).
-    /// Engine-free.
-    /// </summary>
-    public sealed class BloomPassOpening
-    {
-        private readonly BloomPassFill[] _fills;
-
-        public BloomPassOpening(int from, int to, int perTier, int tiers)
-        {
-            int total = Math.Max(1, perTier) * Math.Max(0, tiers);
-            perTier = Math.Max(1, perTier);
-            To = Math.Max(0, Math.Min(total, to));
-            From = Math.Max(0, Math.Min(To, from));
-            Tiers = tiers;
-            PerTier = perTier;
-            FromReached = Math.Min(tiers, From / perTier);
-            ToReached = Math.Min(tiers, To / perTier);
-
-            // More tiers crossed than the bursts shown: the bar starts that many tiers before the end.
-            int barFrom = ToReached - FromReached > BloomPassLook.MaxBursts ? (ToReached - BloomPassLook.MaxBursts) * perTier : From;
-            BarFrom = barFrom;
-            var fills = new List<BloomPassFill>();
-            float t = BloomPassLook.OpenDelay;
-            int v = barFrom;
-            while (v < To)
-            {
-                int tierStart = (v / perTier) * perTier;
-                int end = Math.Min(To, tierStart + perTier);
-                float span = (end - v) / (float)perTier;
-                float seconds = Math.Max(BloomPassLook.MinFillSeconds, BloomPassLook.TierFillSeconds * span);
-                bool burst = end == tierStart + perTier;
-                fills.Add(new BloomPassFill((v / perTier) + 1, (v - tierStart) / (float)perTier, (end - tierStart) / (float)perTier, t, t + seconds, burst));
-                t += seconds + (burst ? BloomPassLook.BurstSeconds : 0f);
-                v = end;
-            }
-
-            _fills = fills.ToArray();
-            BarEnd = t;
-            if (ToReached > FromReached)
-            {
-                ScrollStart = BarEnd + BloomPassLook.AfterBarSeconds;
-                DiscAt = ScrollStart + BloomPassLook.ScrollSeconds;
-                LineStart = DiscAt + BloomPassLook.DiscSeconds;
-                Total = LineStart + BloomPassLook.LineSeconds;
-            }
-            else
-            {
-                ScrollStart = DiscAt = LineStart = Total = BarEnd;
-            }
-        }
-
-        /// <summary>The hearts last seen and now.</summary>
-        public int From { get; }
-
-        public int To { get; }
-
-        /// <summary>The hearts the bar starts at (<see cref="From"/>, or <see cref="BloomPassLook.MaxBursts"/> tiers before the end).</summary>
-        public int BarFrom { get; }
-
-        public int Tiers { get; }
-
-        public int PerTier { get; }
-
-        /// <summary>The tiers reached as last seen and now.</summary>
-        public int FromReached { get; }
-
-        public int ToReached { get; }
-
-        /// <summary>The tiers newly reached (the bar's bursts are at most <see cref="BloomPassLook.MaxBursts"/> of them).</summary>
-        public int Crossed => ToReached - FromReached;
-
-        /// <summary>The bar's fills in order.</summary>
-        public IReadOnlyList<BloomPassFill> Fills => _fills;
-
-        /// <summary>When the bar is done, the scroll starts (the old divider fading, the dimmed rows moving), the disc pops with the new Claims, the line starts growing, and all is done (s).</summary>
-        public float BarEnd { get; }
-
-        public float ScrollStart { get; }
-
-        public float DiscAt { get; }
-
-        public float LineStart { get; }
-
-        public float Total { get; }
-
-        /// <summary>Whether the opening is over at <paramref name="t"/>.</summary>
-        public bool Done(float t) => t >= Total;
-
-        /// <summary>The bar at <paramref name="t"/>.</summary>
-        public BloomPassBarPose Bar(float t)
-        {
-            float burstAge = -1f;
-            if (_fills.Length == 0 || t >= BarEnd)
-            {
-                bool complete = ToReached >= Tiers;
-                int node = complete ? Tiers : ToReached + 1;
-                foreach (BloomPassFill f in _fills)
-                {
-                    if (f.Burst && t >= f.End)
-                    {
-                        burstAge = t - f.End;
-                    }
-                }
-
-                return new BloomPassBarPose(complete ? 1f : (To - (ToReached * PerTier)) / (float)PerTier, complete ? PerTier : To - (ToReached * PerTier), node, complete, burstAge);
-            }
-
-            BloomPassFill shown = _fills[0];
-            float share = shown.From;
-            int tier = shown.Tier;
-            bool reached = false;
-            for (int i = 0; i < _fills.Length; i++)
-            {
-                BloomPassFill f = _fills[i];
-                if (t < f.Start)
-                {
-                    break;
-                }
-
-                if (t < f.End)
-                {
-                    float u = (t - f.Start) / Math.Max(1e-4f, f.End - f.Start);
-                    float eased = 1f - ((1f - u) * (1f - u));
-                    share = f.From + ((f.To - f.From) * eased);
-                    tier = f.Tier;
-                    break;
-                }
-
-                // The fill is done: full and burst (then empty, the node on the next tier, or full on the last), or at its end.
-                if (f.Burst)
-                {
-                    burstAge = t - f.End;
-                    bool last = f.Tier >= Tiers;
-                    share = last ? 1f : 0f;
-                    tier = last ? Tiers : f.Tier + 1;
-                    reached = last;
-                }
-                else
-                {
-                    share = f.To;
-                    tier = f.Tier;
-                }
-            }
-
-            int hearts = (int)Math.Floor((share * PerTier) + 1e-3f);
-            return new BloomPassBarPose(share, hearts, tier, reached, burstAge);
-        }
-
-        /// <summary>The tiers the rows show reached at <paramref name="t"/> (the nodes, the dim, the divider's place): the old ones until the scroll starts.</summary>
-        public int RowsReached(float t) => t < ScrollStart ? FromReached : ToReached;
-
-        /// <summary>The scroll's progress from the old tier being earned to the new one (0 to 1, eased in and out).</summary>
-        public float ScrollShare(float t)
-        {
-            if (Crossed <= 0 || t <= ScrollStart)
-            {
-                return 0f;
-            }
-
-            float u = Math.Min(1f, (t - ScrollStart) / BloomPassLook.ScrollSeconds);
-            return u * u * (3f - (2f * u));
-        }
-
-        /// <summary>The old divider's alpha as it fades when the scroll starts.</summary>
-        public float OldLineAlpha(float t) => Crossed <= 0 || t < ScrollStart ? 1f : Math.Max(0f, 1f - ((t - ScrollStart) / BloomPassLook.OldLineFadeSeconds));
-
-        /// <summary>The new divider's disc scale (0 before <see cref="DiscAt"/>, popping to 1).</summary>
-        public float DiscScale(float t) => Crossed <= 0 ? 1f : BloomPassLook.PopIn(t - DiscAt, BloomPassLook.DiscSeconds);
-
-        /// <summary>The new divider's line growth out of the disc (0 to 1, ease-out).</summary>
-        public float LineGrowth(float t)
-        {
-            if (Crossed <= 0 || t >= Total)
-            {
-                return 1f;
-            }
-
-            float u = Math.Max(0f, Math.Min(1f, (t - LineStart) / BloomPassLook.LineSeconds));
-            return 1f - ((1f - u) * (1f - u));
-        }
-
-        /// <summary>Whether tier <paramref name="tier"/>'s Claims are shown at <paramref name="t"/> (a newly reached tier's from <see cref="DiscAt"/>).</summary>
-        public bool ClaimShown(int tier, float t) => tier <= FromReached || t >= DiscAt;
-
-        /// <summary>A newly reached tier's Claim's scale as it pops in with the disc.</summary>
-        public float ClaimScale(int tier, float t) => tier <= FromReached ? 1f : BloomPassLook.PopIn(t - DiscAt, BloomPassLook.ClaimShowSeconds);
     }
 }

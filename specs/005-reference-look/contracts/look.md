@@ -2177,3 +2177,84 @@ the playtest's `BingoScreen`, `BingoSession`; tokens `ui.bingo.*`, slots `ui.bin
 - **A tap on a line's prize** says what wins it ("Win all four pictures / of this row!"), on a chest or the grand chest what it holds, in the reward tooltip (§6.31), which takes the next tap for itself. The
   system back lets a tooltip or the picture in front go first; the grand chest waiting can be left by the cross and comes out again.
 - What is won is the player's before its show; a page closed in the middle counts as seen, a grand prize not collected comes again.
+
+### 6.34 A claimed reward's show on the Bloom Pass (the owner, 2026-12-28; playtest, Unity not ported)
+
+"In the video you can see the animation of getting a reward out of the pass. We need the same", with a recording of a pass where a claimed
+pack leaps out of its card, comes in large over the darkened page, bursts, waits for "Tap to claim" and flies into its place. The kit's
+`RewardShowLook` (pure functions of the seconds since the claim, since the tap that opens a gift, since the tap that takes the rewards), the
+playtest's `RewardShow` (the moments) and `RewardShowView`; slot `ui.reward.show`, token `ui.reward.show.dark`, text `reward.tap_claim`.
+
+| Moment | What is seen |
+|---|---|
+| the Claim | credited and written at once; the check pops in, a copy of the reward leaps up over the card with little stars (0.75 s, since 2026-12-21) |
+| 0.38 s | the page darkens to 86 % in 0.32 s |
+| 0.46–1.14 s | the reward comes in from the right on an arc, turning, golden sparkles behind it, 0.54 of the screen's width large, and settles with a swing |
+| 1.00 s | rays shoot out of it, a white flash, sixteen stars; a soft crown of rays stays behind it, turning slowly; its count under it (coins run up) |
+| 1.60 s | "Tap to claim"; it waits as long as the player does. A tap from 1.36 s on takes it |
+| the tap | the words shrink away; the places slide in: the coins' pill or the profile's avatar from the top, "Level N" from the bottom for boosters |
+| +0.20 s | each reward swells and flies into its place in 0.60 s with a golden trail and a flash; coins one by one out of the shrinking heap, nine of them, the number running up from what it was; the avatar changes as the new one lands |
+| after the last landing | 0.42 s, then the dark lifts and the places slide away; the page takes taps again as it begins to lift |
+
+- **A gift** is the game's purple chest, on its card too (it was the rooftop event's blue one, which cannot open): it flies in and lands, "Tap to
+  open", then opens as every chest of the game does (`ChestOpening`), hearts among its coins, its coins and boosters over it with their counts,
+  "Tap to claim", and all of them fly at once, 0.11 s apart, each kind to its own place, while the chest goes.
+- A tap before its time does nothing, but one while the chest still flies is kept: it opens as it lands. The system back does what a tap does.
+  Leaving the page ends the show; nothing is lost, as everything was paid before it.
+- The stars are cells of one sheet at any size. The pass' own little stars (the copy's, the bar's burst) come from it too since then: they were
+  pictures made anew at every size, and a slow phone held the page for them the first time.
+- Asked for ahead while a Claim is in view, never held for: `RewardShowLoadingCheck` on every preview run, alone with `--claim-loading`. Frames
+  804–809, `--claim-motion <dir> [coins|booster|gift|avatar]` the film. `RewardShowLookTests`.
+
+### 6.35 "How to play?", every page's (i) (the owner, 2026-12-28; playtest, Unity not ported)
+
+"It is tied to what is on the screen at that moment, the focus is on the screen's parts. So everywhere we have trouble with scrolling: if the
+screen scrolls even a little, all of the info slides off. Make every info so that it does not look at the screen at all", with a screenshot of
+another game's. It replaces the explainers of 2026-12-15 that lit the page's parts and pointed at them (their veil with holes, rings, red band and
+coloured words are gone). The kit's `ExplainerLook` (`Layout`, `ExplainerClock`, `ExplainerArrow`), the playtest's `Explainers` (the drawing) and
+`HowToPlay` (every page's steps, in one file); slots `ui.explainer*`, texts `explainer.title`, `.win`, `.tap` and each game's `*.howto.*`.
+
+- **Nothing is measured on the page**: only the screen's size and the steps count. The same steps stand in the same places whatever is played,
+  scrolled or open there.
+- **The page** goes under one dark veil at 90 %; "How to play?" on top in 104 u letters.
+- **Three or four steps**, left, right, left, and the prize wide at the end: win levels (nine cubes of a board in a cream frame, the green check
+  over the corner), collect what the game is played with, what one does there, and what for (the game's own chest, closed, among coins and
+  boosters in a soft light; the race's three chests; the pass' gold card). A picture is 336 u, the wide one 620 u, put together from the game's own
+  art; its caption is one or two short lines of 56 u under it.
+- **An arrow** from each step to the next: short, thick, yellow, growing from its tail 0.2 s before that step comes; it passes no picture and no words.
+- **A note** of one or two lines under the steps where the game has something to add (what never breaks, what a bee does), then "Tap to continue".
+- **Letters**: the chests' soft light ones in a thick dark brown outline.
+- **Times** as before: the first step after 0.3 s, one every 0.7 s, "Tap to continue" 0.6 s after the last; each pops up in 0.42 s, its caption a moment
+  later; a tap brings the next one at once, a tap once all have shown closes it.
+- As large as the page's unit where it fits, on a short screen smaller (at least 0.74 of it); the height left over goes between the rows.
+- `HowToCheck` holds every page's to every screen on every preview run (alone with `--how-to`): words on the screen, apart from each other, the
+  pictures and the arrows, none shrunk below 0.74. Frames 450–452 (Slingshot+), 475, 485, 495, 505, 608, 629, 648, 679, 699, 729, 735, 757, 767, 797, 818, 893, 895, 916;
+  `--explainer-motion` the film. `ExplainerLookTests`.
+- **A new page's (i)**: a function in `HowToPlay`, its texts, a line in `HowToCheck.All`.
+
+### 6.36 The Bloom Pass opens with new hearts (the owner, 2026-12-28; playtest, Unity not ported)
+
+"When I sent the pass' video I also meant how the progress bar fills, the padlock opens, the rewards scroll and the dividing line appears": the same
+recording, taken frame by frame. It replaces the opening of 2026-12-21, whose old line only faded and whose dimmed rows jumped to their new place. The
+kit's `BloomPassOpening` (pure functions of the seconds since the page opened), the playtest's `PassDivider`; pictures `Decor/bloompass-divider.png`
+(`tools/bloom-pass/divider_sheet.py`: a gold coin, and the owner's gold padlock of the Scene Album taken apart into its body and its shackle).
+
+| Moment (one tier) | What is seen |
+|---|---|
+| 0.30 s | the bar runs from the hearts last seen to the tier's end, faster and faster, 0.55 s for a whole tier, its count with it |
+| its end | full at "10/10" for 0.1 s, white hot along its edges, gold and pink stars thrown out of them, a ring round the node; then "0/10", the next tier on the node; after 0.4 s it fills to the rest and settles |
+| +0.25 s | the gold line runs back into its coin from both sides (0.28 s); the light comes on over the boundary |
+| then | the coin turns over to its empty face (0.28 s); as it stands edge on, the padlock springs up off it, growing |
+| 0.27 s later | at the top of its leap the shackle clicks open with nine stars; it tumbles down to the right over the cards and out of the well; the coin twirls away |
+| 0.30 s after the top | the padlock still falling, the rows go up (0.85 s, 0.16 s more for each further tier, 1.35 s at most). **The boundary keeps its place on the screen**: the new reward comes out of the dark into the light, its node turning green with a swell as it passes, the next one gold |
+| as they arrive | an empty coin pops up on the boundary with the new Claims, turns over, the padlock is stamped on it (from 1.45 of its size), and the line grows out of it both ways (0.42 s) |
+
+About 4.3 s for one tier, 5 s for two; a tap skips it, as before. With no tier before there is no line to take in and the rows go at once; with the last
+tier reached nothing appears after them. Sounds: each burst, the click of the shackle, the new padlock's stamp (`MomentSounds`).
+
+- **The divider at rest** has the same coin and padlock (it was a drawn disc with a brown sign), 90 units instead of 78, its line 14 instead of 12.
+- **A slow phone is never held**: what the rows will bring is asked for while the bar fills (`BloomPassScreen.Shows`). `--claim-loading` plays two openings, one of
+  them on a page never opened before.
+- **Every filling bar of the game** (`ProgressBars.ChannelAndFill`): the tube is one picture as long as the channel, its right end moved to where the fill stands. A picture for
+  every length was made anew in each frame, which held a slow phone's page for 99 of 133 draws here.
+- Frames 758, 847 (the padlock open), 848 (the rows on their way), 849 (the empty coin), 759, 801 (a tap skips it); `--pass-motion [two]` the film. `BloomPassTests`.

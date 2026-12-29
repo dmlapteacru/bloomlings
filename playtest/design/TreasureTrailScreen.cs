@@ -155,7 +155,7 @@ namespace Bloomlings.Playtest.Design
         public void Attach(DesignApp app)
         {
             _app = app;
-            Info = () => app.OpenExplainer(pp => TreasureTrailScreen.Guide(pp, app));
+            Info = () => app.OpenExplainer(HowToPlay.Treasure());
             Close = app.CloseOverlay;
         }
 
@@ -1758,67 +1758,5 @@ namespace Bloomlings.Playtest.Design
         internal static void DieIcon(IPainter p, Box box) => Fit(p, Die, box, C.TreasureDie);
 
         // ---- The explainer ---------------------------------------------------------------------------------------------------
-
-        /// <summary>
-        /// Treasure Trail's explainer (its (i)): Roll lit (a die a roll, 1 to 4 steps), the dice left lit (win levels to get dice),
-        /// the path ahead lit (a cell pays where Twig stops), a fork (left coins, right boosters), the chest at a region's end, and
-        /// the map's scroll lit.
-        /// </summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            TreasureTrailSession s = app.Treasure;
-            float u = p.U(1f);
-            TreasureRegions r = Regions(p);
-            var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
-            float margin = p.U(ExplainerLook.MarginUnits);
-
-            Box safe = r.Safe;
-            float h = safe.Height;
-
-            // The path ahead at the top, its arrow down onto the cell two steps on.
-            TreasureExpedition route = s.Game.Expedition;
-            int ahead = Math.Min(route.Total, s.Game.Position + 2);
-            TreasureCellPose cellPose = TreasureTrailLook.Point(route, ahead, s.Game.BranchAt(ahead), s.Game.Position);
-            Box cell = r.World.Box(cellPose.X, cellPose.Y, cellPose.W, cellPose.W * TreasureTrailLook.PlatformAspect);
-            var path = new ExplainItem(PlaytestText.T("minigame.treasure.explain.path")) { CaptionUnits = 44f };
-            (_, float pathLine, _) = Explainers.Caption(p, path);
-            path.At(safe.CenterX, r.Timer.Bottom + p.U(40f) + pathLine)
-                .Spot(cell, 8f, 40f)
-                .ArrowTo(cell, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(path);
-
-            // A fork and a chest as pictures in the middle, their captions under them, side by side.
-            float art = p.U(170f);
-            float artY = safe.Top + (h * 0.29f);
-            var fork = new ExplainItem(PlaytestText.T("minigame.treasure.explain.fork")) { CaptionUnits = 40f };
-            fork.Art(Box.FromCenter(safe.Left + (safe.Width * 0.27f), artY, art * 2f, art), (pp, box) =>
-            {
-                Box a = new Box(box.Left, box.Top, box.CenterX - (box.Width * 0.06f), box.Bottom), b = new Box(box.CenterX + (box.Width * 0.06f), box.Top, box.Right, box.Bottom);
-                Kit.Petal(pp, a.Inset(a.Width * 0.18f));
-                Kit.BoosterIcon(pp, "shuffle", b.Inset(b.Width * 0.12f));
-            });
-            ex.Items.Add(fork);
-
-            var chest = new ExplainItem(PlaytestText.T("minigame.treasure.explain.chest")) { CaptionUnits = 40f };
-            chest.Art(Box.FromCenter(safe.Left + (safe.Width * 0.74f), artY, art * 1.3f, art * 1.15f), (pp, box) => Fit(pp, Chest(TreasureChestTier.Grand, false), box, C.TreasureWood));
-            ex.Items.Add(chest);
-
-            // The map's scroll and Roll at the bottom: the map's caption higher at the left, Roll's right over its pill.
-            var map = new ExplainItem(PlaytestText.T("minigame.treasure.explain.map")) { CaptionUnits = 42f };
-            (_, float mapLine, Box mapBlock) = Explainers.Caption(p, map);
-            map.At(safe.Left + margin + (mapBlock.Width / 2f), r.Scroll.Top - p.U(330f) - mapLine)
-                .SpotCircle(r.Scroll.CenterX, r.Scroll.CenterY, r.Scroll.Width / 2f)
-                .ArrowTo(r.Scroll, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(map);
-
-            var roll = new ExplainItem(PlaytestText.T("minigame.treasure.explain.roll")) { CaptionUnits = 42f };
-            (_, float rollLine, Box rollBlock) = Explainers.Caption(p, roll);
-            roll.At(Math.Min(safe.Right - margin - (rollBlock.Width / 2f), r.Roll.CenterX + p.U(80f)), r.Roll.Top - p.U(120f) - rollLine)
-                .Spot(r.Roll, 8f, (r.Roll.Height / 2f / u) + 8f)
-                .ArrowTo(r.Roll, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(roll);
-            ex.TapY = safe.Top + (h * 0.58f);
-            return ex;
-        }
     }
 }

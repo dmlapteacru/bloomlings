@@ -219,13 +219,10 @@ namespace Bloomlings.Playtest.Preview
                 }
             });
 
-            yield return new Fixture(679, "butterfly-explainer", "Butterfly Catch's explainer: the bar lit (every meadow opens a chest), the goals' plaque lit (catch every butterfly), the oval net (tap to throw, hold to aim), the current net lit and the next one (a throw costs a net), the bee's warning band", (p, data) =>
+            yield return new Fixture(679, "butterfly-explainer", "Butterfly Catch's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect nets, catch all the butterflies, clear the meadows for the red chest; the bee in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                ButterflyRegions r = ButterflyCatchScreen.Regions(p);
-                Tap(p, r.Info);
-                Run(app, p, 4.5f);
-                Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the (i) opens the explainer");
+                ExpectHowTo(app, p, ButterflyCatchScreen.Regions(p).Info, 4, "minigame.butterfly.howto.note");
                 ButterflyCatchSession s = app.Butterfly;
                 ButterflyPose before = s.Motion.Pose(0);
                 Run(app, p, 0.5f);

@@ -352,7 +352,7 @@ namespace Bloomlings.Playtest.Design
         private static void Header(IPainter p, DesignApp app, TrailRegions r, TrailSession s, float now, bool live)
         {
             TrailEvent e = s.Event;
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, live ? () => app.OpenExplainer(pp => e.Guide(pp, s)) : (Action?)null);
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, live ? () => app.OpenExplainer(e.Guide()) : (Action?)null);
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", live ? app.CardClose : null);
             e.DrawLogo(p, r.Logo);
             OfferCards.Timer(p, r.Timer, s.TimerText(app.LocalNow), prefix: false);
@@ -478,105 +478,6 @@ namespace Bloomlings.Playtest.Design
                     item.Draw(p, new Box(0f, 0f, side, side));
                 }
             }
-        }
-
-        /// <summary>
-        /// A trail page's explainer (the owner's word of 2026-12-15: the (i) that shows how a screen works): the logo bright; the
-        /// bar lit, its caption under it (win levels to fill it); the next stop lit, its caption beside it (what it holds, tap
-        /// to see it); the Level button lit, its caption over it (play the next level); "Tap to continue" between.
-        /// </summary>
-        public static Explainer Guide(IPainter p, TrailSession s)
-        {
-            TrailEvent e = s.Event;
-            float u = p.U(1f);
-            TrailRegions r = Regions(p, e);
-            Box safe = r.Safe;
-            var ex = new Explainer { Logo = e.DrawLogo, LogoBox = r.Logo };
-            float margin = p.U(ExplainerLook.MarginUnits);
-
-            Box chest = TrailLook.StopBox(r, s.View, s.NextStop);
-            var bar = new ExplainItem(e.T("explain.bar")) { CaptionUnits = 46f };
-            (_, float barLine, Box barBlock) = Explainers.Caption(p, bar);
-            float barY = r.Test.Bottom + p.U(34f) + barLine, beside = chest.Left - p.U(26f) - (safe.Left + margin);
-            if (barY + barLine > chest.Top - p.U(20f) && beside < barBlock.Width)
-            {
-                // The grand stop high under the bar: the caption as small as fits beside it.
-                bar.CaptionUnits *= Math.Max(0.6f, beside / barBlock.Width);
-                (_, barLine, barBlock) = Explainers.Caption(p, bar);
-            }
-
-            bar.At(safe.Left + margin + (barBlock.Width / 2f), barY)
-                .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
-                .ArrowTo(r.Bar, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.35f, 0.3f);
-            ex.Items.Add(bar);
-
-            var tip = new ExplainItem(e.T("explain.chest")) { CaptionUnits = 44f };
-            (_, float tipLine, Box tipBlock) = Explainers.Caption(p, tip);
-            bool chestLeft = chest.CenterX < safe.CenterX;
-            float tipX = chestLeft ? safe.Right - margin - (tipBlock.Width / 2f) : safe.Left + margin + (tipBlock.Width / 2f);
-            float tipY = Math.Max(barY + (2.6f * barLine) + tipLine, chest.CenterY - (chest.Height * 0.9f));
-            float side = chestLeft ? tipX - (tipBlock.Width / 2f) - chest.Right : chest.Left - tipX - (tipBlock.Width / 2f);
-            if (side < p.U(30f) && tipY + tipLine > chest.Top)
-            {
-                // Neither beside it nor over its corner (a wide one high in the page's middle): under it, the arrow straight up.
-                tipX = chest.CenterX;
-                tipY = chest.Bottom + p.U(130f) + tipLine;
-                tip.At(tipX, tipY).Spot(chest, 10f, 40f).ArrowTo(chest, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f, 0.12f);
-            }
-            else
-            {
-                tip.At(tipX, tipY)
-                    .Spot(chest, 10f, 40f)
-                    .ArrowTo(chest, chestLeft ? ExplainerEdge.Right : ExplainerEdge.Left, ExplainerEdge.Bottom, 0.45f, 0.25f);
-            }
-
-            ex.Items.Add(tip);
-
-            // The Level button's caption over the button; when the next chest stands there (the first one, low on the map), beside
-            // it under the chest's caption, on the same side.
-            var level = new ExplainItem(e.T("explain.level")) { CaptionUnits = 46f };
-            (_, float levelLine, Box levelBlock) = Explainers.Caption(p, level);
-            float levelX = safe.CenterX, levelY = r.Level.Top - p.U(80f) - levelLine, along = 0.3f;
-            if (chest.Bottom > levelY - levelLine - p.U(12f))
-            {
-                levelX = chestLeft ? safe.Right - margin - (levelBlock.Width / 2f) : safe.Left + margin + (levelBlock.Width / 2f);
-                levelY = Math.Max(tipY + tipLine + p.U(110f), chest.CenterY) + levelLine;
-                along = chestLeft ? 0.85f : 0.15f;
-            }
-
-            level.At(levelX, levelY)
-                .Spot(r.Level, 10f, (r.Level.Height / 2f / u) + 10f)
-                .ArrowTo(r.Level, ExplainerEdge.Top, ExplainerEdge.Bottom, along, 0.2f);
-            ex.Items.Add(level);
-
-            // "Tap to continue" in the middle of the widest free band between the bar and the button.
-            var taken = new List<(float Top, float Bottom)>
-            {
-                (barY - barLine, barY + barLine),
-                (tipY - tipLine, tipY + tipLine),
-                (chest.Top, chest.Bottom),
-                (levelY - levelLine, levelY + levelLine),
-            };
-            taken.Sort((a, b) => a.Top.CompareTo(b.Top));
-            float from = r.Test.Bottom, best = -1f;
-            ex.TapY = (r.Test.Bottom + r.Level.Top) / 2f;
-            foreach ((float top, float bottom) in taken)
-            {
-                if (top - from > best)
-                {
-                    best = top - from;
-                    ex.TapY = (from + top) / 2f;
-                }
-
-                from = Math.Max(from, bottom);
-            }
-
-            if (r.Level.Top - from > best)
-            {
-                ex.TapY = (from + r.Level.Top) / 2f;
-            }
-
-            return ex;
         }
     }
 }

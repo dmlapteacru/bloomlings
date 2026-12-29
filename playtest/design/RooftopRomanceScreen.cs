@@ -24,6 +24,8 @@ namespace Bloomlings.Playtest.Design
         public static readonly RooftopEvent Instance = new RooftopEvent();
         public override MakeoverPlan Plan => RooftopPlan.Plan;
 
+        public override Explainer Guide() => HowToPlay.Rooftop();
+
         public override string FileName => "rooftop-romance.txt";
 
         public override string TrackName => RooftopRomanceSession.TrackName;
@@ -125,9 +127,6 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>The marker's touch box for step <paramref name="step"/> on this page (the preview's taps).</summary>
         internal static Box MarkerTouch(IPainter p, MakeoverSession s, int step) => MakeoverScreen.MarkerTouch(p, s, step);
-
-        /// <summary>The (i)'s explainer over the page.</summary>
-        public static Explainer Guide(IPainter p, DesignApp app) => MakeoverScreen.Guide(p, app, app.Rooftop);
 
         /// <summary>The terrace's slots (<see cref="RooftopEvent.Slots"/>).</summary>
         private static MakeoverSlots Slots => RooftopEvent.Instance.Slots;

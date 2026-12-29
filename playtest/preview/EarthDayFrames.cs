@@ -400,40 +400,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.earthday.watch")), "Watch Again");
             });
 
-            yield return new Fixture(797, "earthday-explainer", "The (i)'s explainer: the magnifier lit first (Tap the magnifier to see the park finished), then the chests, the shovels and the hand", (p, data) =>
+            yield return new Fixture(797, "earthday-explainer", "Earth Day's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect shovels, bring the park back to life, finish it for the Earth's chest; the hands in the note", (p, data) =>
             {
-                DesignApp app = Open(p, data, 6, 8);
-                Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-                // On every step (the cleanup's too, and once done) the captions stay in the safe area, apart from each other and from every lit part.
-                for (int progress = 0; progress <= EarthDayPlan.LastStep; progress++)
-                {
-                    app.EarthDay.Set(progress, 8, app.Now);
-                    Explainer guide = EarthDayScreen.Guide(p, app);
-                    var blocks = guide.Items.Select(item => Explainers.Caption(p, item).Block).ToList();
-                    Expect(guide.Items[0].Lines.Count > 0 && guide.Items.Count == (progress == EarthDayPlan.LastStep ? 3 : 4), "the magnifier, the chests, the shovels and the hand while a hand shows (" + progress + ")");
-                    for (int i = 0; i < blocks.Count; i++)
-                    {
-                        Expect(blocks[i].Within(safe.Inset(-1f)), "caption " + i + " in the safe area at progress " + progress);
-                        for (int j = i + 1; j < blocks.Count; j++)
-                        {
-                            Expect(!Overlap(blocks[i], blocks[j]), "captions " + i + " and " + j + " apart at progress " + progress);
-                        }
-
-                        foreach (ExplainItem item in guide.Items)
-                        {
-                            foreach ((Box part, _, _, _) in item.Spots)
-                            {
-                                Expect(!Overlap(blocks[i], part), "caption " + i + " clear of the lit parts at progress " + progress);
-                            }
-                        }
-                    }
-                }
-
-                app.EarthDay.Set(0, 8, app.Now);
-                Run(app, p, 0.1f);
-                Tap(p, EarthDayScreen.Regions(p).Info);
-                Run(app, p, 4.5f);
-                Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the (i) opens the explainer");
+                DesignApp app = Open(p, data, 0, 8);
+                ExpectHowTo(app, p, EarthDayScreen.Regions(p).Info, 4, "minigame.earthday.howto.note");
                 Expect(app.EarthDay.Game.Progress == 0 && !app.EarthDay.SketchOpen, "nothing built, no sketch");
             });
 

@@ -1,26 +1,25 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Bloomlings.Client.UI.Design;
 using NUnit.Framework;
-using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
 namespace Bloomlings.Client.Tests
 {
     /// <summary>
-    /// The explainer (the owner's word of 2026-12-15: Squeeze Pop's (i), "the info that shows how a screen or a feature works"):
-    /// its items' timing and taps, its captions' marks, its arrows' way from the caption onto the part, its lit parts and its
-    /// pictures.
+    /// A page's explainer, "How to play?" (the owner's words of 2026-12-15 and 2026-12-28): its steps' timing and taps, where they stand on every screen, whatever
+    /// is on the page, its arrows' way and its motion.
     /// </summary>
     public class ExplainerLookTests
     {
         private const float Close = 1e-4f;
 
         [Test]
-        public void TheElements_ComeOneAfterAnother_TheBandAfterTheItems_TapToContinueLast()
+        public void TheElements_ComeOneAfterAnother_TheNoteAfterTheSteps_TapToContinueLast()
         {
             var clock = new ExplainerClock(3, true, 10f);
             Assert.That(clock.Count, Is.EqualTo(5));
-            Assert.That(clock.Warning, Is.EqualTo(3));
+            Assert.That(clock.Note, Is.EqualTo(3));
             Assert.That(clock.TapLine, Is.EqualTo(4));
             float[] at = Enumerable.Range(0, clock.Count).Select(clock.StartOf).ToArray();
             Assert.That(at, Is.EqualTo(new[] { 10.3f, 11.0f, 11.7f, 12.4f, 13.0f }).Within(Close));
@@ -34,7 +33,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(clock.NextDue(13.5f), Is.EqualTo(ExplainerClock.Pending));
 
             var plain = new ExplainerClock(2, false, 0f);
-            Assert.That(plain.Warning, Is.EqualTo(-1));
+            Assert.That(plain.Note, Is.EqualTo(-1));
             Assert.That(Enumerable.Range(0, plain.Count).Select(plain.StartOf), Is.EqualTo(new[] { 0.3f, 1.0f, 1.6f }).Within(Close));
         }
 
@@ -63,68 +62,100 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ACaption_SplitsIntoLines_ItsKeysSkyBlue_ItsPrizesGold()
+        public void ACaption_IsSplitAtItsBars() =>
+            Assert.That(ExplainerLook.Lines("Clear all the tables| to get rewards!"), Is.EqualTo(new[] { "Clear all the tables", "to get rewards!" }));
+
+        private static IEnumerable<(Box Safe, float U, string Name)> Screens()
         {
-            var lines = ExplainerLook.Lines("Clear the *tables*| for ^rewards^ ");
-            Assert.That(lines.Select(l => l.Plain), Is.EqualTo(new[] { "Clear the tables", "for rewards" }));
-            Assert.That(lines[0].Marks.Single(), Is.EqualTo(new ExplainerMark(10, 16, ExplainerInk.Key)));
-            Assert.That(lines[1].Marks.Single(), Is.EqualTo(new ExplainerMark(4, 11, ExplainerInk.Prize)));
+            foreach ((float w, float h, float top, float bottom) in new[] { (1080f, 2340f, 110f, 63f), (1080f, 1920f, 63f, 0f), (1080f, 2520f, 120f, 70f), (1536f, 2048f, 48f, 32f), (720f, 1280f, 48f, 0f) })
+            {
+                yield return (new Box(0f, top, w, h - bottom), DesignTokens.ScaleFor(w, h), w + "×" + h);
+            }
+        }
 
-            ExplainerLine two = ExplainerLook.Parse("*Stone* and *tin* never break");
-            Assert.That(two.Plain, Is.EqualTo("Stone and tin never break"));
-            Assert.That(two.Marks.Select(m => (m.Start, m.End)), Is.EqualTo(new[] { (0, 5), (10, 13) }));
+        private static readonly ExplainerShape[][] Guides =
+        {
+            new[] { new ExplainerShape(1, false), new ExplainerShape(1, false), new ExplainerShape(2, false), new ExplainerShape(2, true) },
+            new[] { new ExplainerShape(2, false), new ExplainerShape(2, false), new ExplainerShape(2, false), new ExplainerShape(2, true) },
+            new[] { new ExplainerShape(1, false), new ExplainerShape(1, false), new ExplainerShape(1, false), new ExplainerShape(1, true) },
+            new[] { new ExplainerShape(1, false), new ExplainerShape(1, false), new ExplainerShape(2, true) },
+        };
 
-            ExplainerLine nested = ExplainerLook.Parse("*a^b* c");
-            Assert.That(nested.Plain, Is.EqualTo("a^b c"), "the other mark inside a run is a letter");
-            Assert.That(nested.Marks.Single(), Is.EqualTo(new ExplainerMark(0, 3, ExplainerInk.Key)));
+        [Test]
+        public void TheSteps_StandLeftAndRight_OneUnderAnother_AllOnTheScreen()
+        {
+            foreach ((Box safe, float u, string name) in Screens())
+            {
+                foreach (ExplainerShape[] steps in Guides)
+                {
+                    for (int note = 0; note <= 2; note++)
+                    {
+                        ExplainerPage page = ExplainerLook.Layout(safe, u, steps, note);
+                        float line = ExplainerLook.CaptionUnits * ExplainerLook.LineShare * page.V;
+                        Assert.That(page.V, Is.InRange(0.74f * u, u + Close), name + ": hardly smaller than the page");
+                        Assert.That(page.TitleY - (0.6f * ExplainerLook.TitleUnits * page.V), Is.GreaterThanOrEqualTo(safe.Top), name);
+                        Assert.That(page.TapY + (0.6f * ExplainerLook.TapUnits * page.V), Is.LessThanOrEqualTo(safe.Bottom + 0.5f), name);
+                        for (int i = 0; i < steps.Length; i++)
+                        {
+                            Box picture = page.Pictures[i];
+                            float end = page.Captions[i] + (steps[i].Lines * line);
+                            Assert.That(picture.Within(safe), Is.True, name + ": picture " + i);
+                            Assert.That(page.Captions[i], Is.GreaterThan(picture.Bottom));
+                            Assert.That(steps[i].Wide || (i % 2 == 0) == (picture.CenterX < page.X), Is.True, "left, right, left");
+                            Assert.That(i == 0 || picture.Top > page.Pictures[i - 1].Top, Is.True, "one under another");
+                            Assert.That(end, Is.LessThan(note > 0 ? page.NoteTop : page.TapY - (0.5f * ExplainerLook.TapUnits * page.V)), name);
+                            for (int j = i + 1; j < steps.Length; j++)
+                            {
+                                Box other = page.Pictures[j];
+                                Assert.That(picture.Overlaps(other), Is.False, name + ": pictures " + i + " and " + j);
+                                bool under = Math.Abs(other.CenterX - picture.CenterX) < 0.5f * (picture.Width + other.Width);
+                                Assert.That(!under || other.Top >= end - 0.5f, Is.True, name + ": picture " + j + " under caption " + i);
+                            }
+                        }
 
-            ExplainerLine open = ExplainerLook.Parse("knock them ^off the table!");
-            Assert.That(open.Marks.Single(), Is.EqualTo(new ExplainerMark(11, 25, ExplainerInk.Prize)), "an unclosed mark runs to the end");
-            Assert.That(ExplainerLook.Parse("**x").Marks, Is.Empty, "an empty pair marks nothing");
+                        Assert.That(note == 0 || page.NoteTop + (note * ExplainerLook.NoteUnits * ExplainerLook.LineShare * page.V) < page.TapY - (0.5f * ExplainerLook.TapUnits * page.V), Is.True, name + ": the note over Tap to continue");
+                    }
+                }
+            }
         }
 
         [Test]
-        public void AnArrow_LandsJustOffItsPartsEdge_ArrivingSquare_FromOutsideItsCaption()
+        public void AnArrow_LeadsFromAStepToTheNext_Short_AndPastNoPicture()
         {
-            var caption = new Box(400f, 600f, 700f, 700f);
-            var part = new Box(100f, 200f, 300f, 300f);
-            var spec = new ExplainerArrowSpec { Aim = ExplainerAim.ToBox, Target = part, Onto = ExplainerEdge.Bottom, Leave = ExplainerEdge.Top, Along = 0.25f };
-            ExplainerCurve way = ExplainerArrow.Resolve(spec, caption, 2f);
-            Assert.That(way.X3, Is.EqualTo(150f).Within(Close), "a quarter along the bottom edge");
-            Assert.That(way.Y3, Is.EqualTo(300f + (6f * 2f)).Within(Close), "the tip gap below it");
-            Assert.That(way.Y2, Is.GreaterThan(way.Y3), "arriving upward, square to the edge");
-            Assert.That(way.Y0, Is.EqualTo(600f - (12f * 2f)).Within(Close), "the tail the tail gap above the caption's top");
-            Assert.That(way.X0, Is.InRange(caption.Left, caption.Right));
-            Assert.That(way.At(0f).X, Is.EqualTo(way.X0).Within(Close));
-            Assert.That(way.At(1f).Y, Is.EqualTo(way.Y3).Within(Close));
-
-            var auto = new ExplainerArrowSpec { Aim = ExplainerAim.ToBox, Target = part };
-            ExplainerCurve facing = ExplainerArrow.Resolve(auto, new Box(500f, 200f, 700f, 300f), 1f);
-            Assert.That(facing.X3, Is.EqualTo(part.Right + 6f).Within(Close), "the edge facing the caption");
-            Assert.That(ExplainerArrow.Facing(part, 200f, 900f), Is.EqualTo(ExplainerEdge.Bottom));
-            Assert.That(ExplainerArrow.Facing(part, -500f, 250f), Is.EqualTo(ExplainerEdge.Left));
-        }
-
-        [Test]
-        public void AnArrowOntoARoundPart_LandsOffItsRimAtItsAngle()
-        {
-            var spec = new ExplainerArrowSpec { Aim = ExplainerAim.ToCircle, Target = Box.FromCenter(500f, 500f, 100f, 100f), Along = 90f };
-            ExplainerCurve way = ExplainerArrow.Resolve(spec, new Box(400f, 800f, 600f, 900f), 1f);
-            Assert.That(way.X3, Is.EqualTo(500f).Within(0.01f));
-            Assert.That(way.Y3, Is.EqualTo(500f + 50f + 6f).Within(0.01f), "below the rim by the tip gap");
+            foreach ((Box safe, float u, string name) in Screens())
+            {
+                foreach (ExplainerShape[] steps in Guides)
+                {
+                    ExplainerPage page = ExplainerLook.Layout(safe, u, steps, 1);
+                    Assert.That(page.Arrows.Count, Is.EqualTo(steps.Length - 1));
+                    for (int i = 0; i < page.Arrows.Count; i++)
+                    {
+                        ExplainerCurve way = page.Arrows[i];
+                        Box from = page.Pictures[i], to = page.Pictures[i + 1];
+                        Assert.That(way.Y3, Is.GreaterThan(way.Y0), "down the page");
+                        Assert.That((way.X3 > way.X0) == (to.CenterX > from.CenterX), Is.True, "to the next one's side");
+                        float length = (float)Math.Sqrt(((way.X3 - way.X0) * (way.X3 - way.X0)) + ((way.Y3 - way.Y0) * (way.Y3 - way.Y0)));
+                        Assert.That(length, Is.InRange(120f * page.V, 330f * page.V), name + ": arrow " + i);
+                        for (float t = 0.1f; t <= 0.95f; t += 0.05f)
+                        {
+                            (float x, float y) = way.At(t);
+                            Assert.That(page.Pictures.Any(b => b.Contains(x, y)), Is.False, name + ": arrow " + i + " over a picture");
+                        }
+                    }
+                }
+            }
         }
 
         [Test]
         public void AnArrowsOutline_IsAClosedShapeAlongItsWay_GrowingFromItsTail()
         {
-            var spec = new ExplainerArrowSpec { Aim = ExplainerAim.ToBox, Target = new Box(100f, 100f, 300f, 200f), Onto = ExplainerEdge.Bottom };
-            ExplainerCurve way = ExplainerArrow.Resolve(spec, new Box(150f, 500f, 450f, 600f), 1f);
+            var way = new ExplainerCurve(300f, 480f, 300f, 380f, 220f, 320f, 200f, 212f, 1f);
             float[] points = ExplainerArrow.NewBuffer();
-            int full = ExplainerArrow.Outline(way, 38f, 1f, points, out float ax, out float ay, out float top, out float bottom);
+            int full = ExplainerArrow.Outline(way, 38f, 1f, points, out _, out float ay, out float top, out float bottom);
             Assert.That(full, Is.GreaterThan(2 * ExplainerArrow.Samples));
             Assert.That(2 * full, Is.LessThanOrEqualTo(points.Length));
             Assert.That(points.Take(2 * full).All(v => !float.IsNaN(v) && !float.IsInfinity(v)), Is.True);
-            Assert.That(ay, Is.LessThan(0f), "the head points up, onto the part");
+            Assert.That(ay, Is.LessThan(0f), "the head points along its way");
             Assert.That(top, Is.LessThanOrEqualTo(way.Y3 + 1f));
             Assert.That(bottom, Is.GreaterThanOrEqualTo(way.Y0 - 1f));
 
@@ -134,62 +165,20 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ALitPart_IsItsBoxGrown_ItsCornersAtMostHalfItsShortSide_OrADiscRoundIt()
-        {
-            var part = new Box(100f, 100f, 300f, 140f);
-            ExplainerHole box = ExplainerLook.Spot(part, 10f, 100f, false);
-            Assert.That(box.Box.Left, Is.EqualTo(90f).Within(Close));
-            Assert.That(box.Box.Height, Is.EqualTo(60f).Within(Close));
-            Assert.That(box.Radius, Is.EqualTo(30f).Within(Close));
-            ExplainerHole disc = ExplainerLook.Spot(part, 10f, 0f, true);
-            Assert.That(disc.Round, Is.True);
-            Assert.That(disc.Radius, Is.EqualTo(110f).Within(Close));
-            Assert.That(disc.Box.CenterX, Is.EqualTo(200f).Within(Close));
-
-            Assert.That(ExplainerLook.VeilKey(new[] { box }, 540, 1170), Is.Not.EqualTo(ExplainerLook.VeilKey(new[] { disc }, 540, 1170)));
-            Assert.That(ExplainerLook.VeilSize(1080f), Is.EqualTo(540));
-            Assert.That(ExplainerLook.VeilSize(4f), Is.EqualTo(8));
-        }
-
-        [Test]
-        public void TheVeil_IsDark_ClearInsideTheLitParts()
-        {
-            Assert.That(C.ExplainerVeil.A, Is.EqualTo(216), "the reference's dark veil");
-            var holes = new[] { new ExplainerHole(new Box(10f, 10.5f, 30f, 30f), 4f, false), new ExplainerHole(Box.FromCenter(60f, 60f, 20f, 20f), 10f, true) };
-            byte[] veil = UiRaster.ExplainerVeil(80, 80, holes);
-            Assert.That(veil.Length, Is.EqualTo(80 * 80 * 4));
-            int Alpha(int x, int y) => veil[(((y * 80) + x) * 4) + 3];
-            Assert.That(Alpha(20, 20), Is.EqualTo(0), "inside the lit box");
-            Assert.That(Alpha(60, 60), Is.EqualTo(0), "inside the lit disc");
-            Assert.That(Alpha(75, 5), Is.EqualTo(216), "the veil elsewhere");
-            Assert.That(Alpha(20, 10), Is.InRange(1, 215), "its edge soft");
-            Assert.That(Alpha(10, 11), Is.EqualTo(216), "its rounded corner");
-            Assert.That(UiRaster.ExplainerVeil(80, 80, holes), Is.EqualTo(veil), "the same picture every time");
-
-            byte[] band = UiRaster.ExplainerBand(64, 16);
-            Assert.That(band.Length, Is.EqualTo(64 * 16 * 4));
-            int mid = ((8 * 64) + 32) * 4;
-            Assert.That(band[mid], Is.GreaterThan(band[mid + 1] + 60), "red");
-        }
-
-        [Test]
         public void TheMotion_SettlesWhereItShould()
         {
-            Assert.That(ExplainerLook.Veil(0f), Is.EqualTo(0f));
-            Assert.That(ExplainerLook.Veil(1f), Is.EqualTo(1f));
-            Assert.That(ExplainerLook.Logo(2f).Scale, Is.EqualTo(ExplainerLook.LogoScale).Within(Close));
-            Assert.That(ExplainerLook.ArtScale(2f), Is.EqualTo(1f).Within(Close));
-            Assert.That(ExplainerLook.Caption(2f).Scale, Is.EqualTo(1f).Within(Close));
-            Assert.That(ExplainerLook.Caption(2f).Alpha, Is.EqualTo(1f));
-            Assert.That(ExplainerLook.ArrowGrow(ExplainerLook.ArrowDelay), Is.EqualTo(0f));
-            Assert.That(ExplainerLook.ArrowGrow(2f), Is.EqualTo(1f));
-            Assert.That(ExplainerLook.Nudge(ExplainerLook.ArrowDelay + ExplainerLook.ArrowSeconds), Is.EqualTo(0f));
-            Assert.That(ExplainerLook.Nudge(ExplainerLook.ArrowDelay + ExplainerLook.ArrowSeconds + (ExplainerLook.NudgePeriod / 2f)), Is.EqualTo(ExplainerLook.NudgeUnits).Within(0.01f));
-            Assert.That(ExplainerLook.Bob(0.1f, 3f, 0), Is.EqualTo(0f), "still while it pops");
-            Assert.That(ExplainerLook.Band(2f).Open, Is.EqualTo(1f).Within(Close));
-            Assert.That(ExplainerLook.Tap(0f).Alpha, Is.EqualTo(0f));
-            Assert.That(ExplainerLook.Tap(5f).Alpha, Is.InRange(0.84f, 1f));
+            Assert.That(ExplainerLook.Veil(0f), Is.Zero);
+            Assert.That(ExplainerLook.Veil(1f), Is.EqualTo(ExplainerLook.Dark));
+            Assert.That(new[] { ExplainerLook.Title(0f), ExplainerLook.Picture(0f), ExplainerLook.Caption(0f), ExplainerLook.Tap(0f), ExplainerLook.ArrowGrow(-ExplainerLook.ArrowBefore) }, Is.All.EqualTo(0f), "nothing before its time");
+            Assert.That(new[] { ExplainerLook.Title(2f), ExplainerLook.Picture(2f), ExplainerLook.Caption(2f), ExplainerLook.ArrowGrow(2f) }, Is.All.EqualTo(1f).Within(Close));
+            Assert.That(ExplainerLook.ArrowGrow(0f), Is.GreaterThan(0.5f), "the arrow is on its way before the step comes");
+            Assert.That(ExplainerLook.Bob(0.1f, 3f, 0), Is.Zero, "still while it pops");
+            Assert.That(ExplainerLook.Tap(5f), Is.InRange(0.96f, 1.04f));
             Assert.That(ExplainerLook.CaptionType.Name, Does.StartWith("type.shop."), "the game's round display letters");
+            for (float t = 0f; t < 3f; t += 1f / 120f)
+            {
+                Assert.That(Math.Abs(ExplainerLook.Bob(t + (1f / 120f), t + (1f / 120f), 1) - ExplainerLook.Bob(t, t, 1)), Is.LessThan(0.2f), "it floats without a jump");
+            }
         }
     }
 }

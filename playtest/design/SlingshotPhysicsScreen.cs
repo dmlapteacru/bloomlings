@@ -367,7 +367,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The page's header (the owner's word of 2026-12-14): the owner's blue info button at the top left opening the page's
-        /// explainer (<see cref="Guide"/>, the owner's word of 2026-12-15; it opened the "How to play" card before), the owner's
+        /// explainer (<see cref="HowToPlay"/>, the owner's word of 2026-12-15; it opened the "How to play" card before), the owner's
         /// red round close at the top right doing what back did (closing the page, as the system back does), the owner's logo
         /// between them, bigger than the old title place's (the wooden sign with the title while it is missing), and the time
         /// left to Friday's end on a pill under it.
@@ -403,7 +403,7 @@ namespace Bloomlings.Playtest.Design
 
         private static void Header(IPainter p, DesignApp app, SlingshotRegions r)
         {
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(HowToPlay.Slingshot(app)));
             Kit.RoundButton(p, r.Back.CenterX, r.Back.CenterY, r.Back.Width, "ui.close", app.CardClose);
             DrawLogo(p, r.Title);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
@@ -423,91 +423,6 @@ namespace Bloomlings.Playtest.Design
                 Box sign = Box.FromCenter(title.CenterX, title.CenterY, title.Width, title.Height * 0.62f);
                 Kit.WoodSign(p, sign, PlaytestText.T("minigame.slingshot_physics.title"), T.Title, SignDecor.Ivy);
             }
-        }
-
-        /// <summary>
-        /// Slingshot+'s explainer (<see cref="Explainers"/>, the owner's word of 2026-12-15: Squeeze Pop's (i)), laid out from the
-        /// page's regions, so it keeps its aim on any screen: the logo bright; the bar lit with its caption at the right under
-        /// the acorns' row and a short arrow up onto the chest at its end (tables for rewards); the acorns lit with their
-        /// caption under them on the same row (a shot takes an acorn); the structure on the table lit with its caption above it and a short
-        /// arrow down onto it (tap a thing to shoot it); what pops and what cracks as pictures of a few things side by side under
-        /// the table; then the red band: what never breaks must be knocked off; "Tap to continue" at the bottom.
-        /// </summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            SlingshotPhysicsSession s = app.SlingshotPhysics;
-            SlingshotPhysicsGame game = s.Game;
-            float u = p.U(1f);
-            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-            SlingshotRegions r = SlingshotPhysicsLook.Page(safe, u);
-            if (s.Chest.Runs(app.Now))
-            {
-                return ChestOpeningView.Guide(p, s.Chest.Plan, DrawLogo, r.Title, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, u), BeforeTable(r));
-            }
-
-            var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Title };
-
-            // 1. The bar: lit whole, its caption at the right under the row under it (the test button's), a short arrow up onto
-            //    the chest at its end.
-            // 2. The acorns: their caption on the same row at the left beside a picture of the acorns' stack (the stack itself
-            //    stands at the page's bottom, under the band; the owner's word of 2026-12-15 moved it there).
-            var bar = new ExplainItem(PlaytestText.T("minigame.slingshot_physics.explain.bar")) { CaptionUnits = 46f };
-            var acorns = new ExplainItem(PlaytestText.T("minigame.slingshot_physics.explain.acorns")) { CaptionUnits = 46f };
-            ProgressBarParts parts = ProgressBarLook.Parts(r.Bar);
-            (_, float rowLine, Box barBlock) = Explainers.Caption(p, bar);
-            float rowY = r.Test.Bottom + p.U(30f) + rowLine;
-            bar.At(safe.Right - p.U(ExplainerLook.MarginUnits) - (barBlock.Width / 2f), rowY)
-                .Spot(new Box(r.Bar.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Bar.Right, r.Bar.Bottom), 8f, (r.Bar.Height / 2f / u) + 8f)
-                .ArrowTo(parts.Final, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f, 0.35f);
-            ex.Items.Add(bar);
-            Box acornsBlock = Explainers.Caption(p, acorns).Block;
-            float pileW = p.U(PileUnits), pileH = pileW * AcornStack.Aspect;
-            float pileLeft = safe.Left + p.U(ExplainerLook.MarginUnits);
-            Box pile = new Box(pileLeft, rowY - (pileH / 2f), pileLeft + pileW, rowY + (pileH / 2f));
-            if (p.HasSprite(AcornSackPicture))
-            {
-                float sackH = pileW * AcornSack.Aspect;
-                pile = new Box(pileLeft, rowY - (sackH / 2f), pileLeft + pileW, rowY + (sackH / 2f));
-            }
-
-            acorns.At(pile.Right + p.U(10f) + (acornsBlock.Width / 2f), rowY)
-                .Art(pile, (pp, box) => Pile(pp, box, AcornStack.Most, count: false));
-            ex.Items.Add(acorns);
-
-            // 3. The structure on the table: lit, its caption above it at the right, a short arrow down onto its top.
-            Box structure = Structure(r, game);
-            var shoot = new ExplainItem(PlaytestText.T("minigame.slingshot_physics.explain.shoot"));
-            (_, float shootLine, Box shootBlock) = Explainers.Caption(p, shoot);
-            float shootY = structure.Top - p.U(70f) - shootLine;
-            shoot.At(Math.Min(safe.Right - p.U(ExplainerLook.MarginUnits) - (shootBlock.Width / 2f), structure.CenterX + (structure.Width * 0.3f)), shootY)
-                .Spot(structure, 12f, 36f)
-                .ArrowTo(structure, ExplainerEdge.Top, ExplainerEdge.Left, 0.42f);
-            ex.Items.Add(shoot);
-
-            // 4, 5. What pops and what cracks, as pictures under the table; then the band (what never breaks) and "Tap to continue".
-            float tapY = p.Height - p.Insets.Bottom - p.U(ExplainerLook.TapFromBottomUnits);
-            float bandY = tapY - p.U(52f) - p.U(ExplainerLook.BandUnits / 2f);
-            float captionBottom = bandY - p.U(ExplainerLook.BandUnits / 2f) - p.U(28f);
-            var pop = new ExplainItem(PlaytestText.T("minigame.slingshot_physics.explain.pop")) { CaptionUnits = 44f };
-            var crack = new ExplainItem(PlaytestText.T("minigame.slingshot_physics.explain.crack")) { CaptionUnits = 44f };
-            (_, float matLine, _) = Explainers.Caption(p, pop);
-            float artBottom = captionBottom - (2f * matLine) - p.U(2f);
-            float floor = r.Planks.Length > 0 ? r.Planks[0].Bottom + p.U(16f) : structure.Bottom + p.U(16f);
-            float artH = Math.Max(p.U(90f), Math.Min(p.U(190f), artBottom - floor));
-            float artW = safe.Width * 0.4f;
-            Box popArt = new Box(safe.Left + (safe.Width * 0.06f), artBottom - artH, safe.Left + (safe.Width * 0.06f) + artW, artBottom);
-            Box crackArt = new Box(safe.Right - (safe.Width * 0.06f) - artW, artBottom - artH, safe.Right - (safe.Width * 0.06f), artBottom);
-            pop.Art(popArt, (pp, box) => Volumes(pp, app, new[] { PhysicsItemKind.Preserve, PhysicsItemKind.Toadstool }, box));
-            crack.Art(crackArt, (pp, box) => Volumes(pp, app, new[] { PhysicsItemKind.Planter, PhysicsItemKind.Block, PhysicsItemKind.Barrel }, box));
-            ex.Items.Add(pop);
-            ex.Items.Add(crack);
-
-            ex.Warning = new ExplainWarning(bandY, PlaytestText.T("minigame.slingshot_physics.explain.solid"))
-            {
-                Icon = (pp, box) => Volumes(pp, app, new[] { PhysicsItemKind.Beam }, box),
-            };
-            ex.TapY = tapY;
-            return ex;
         }
 
         /// <summary>The page box round the things standing on the table (each one's box turned as it is and projected), or the scene's area when none stands.</summary>
@@ -828,6 +743,27 @@ namespace Bloomlings.Playtest.Design
 
             float span = x - Gap;
             VolumeViewport view = VolumeViewport.Fit(art, -0.1f, -0.25f, span + 0.1f, height + 0.35f);
+            SlingshotPhysicsVolumeArt.Paint(p, renderer.Build(), view);
+        }
+
+        private static readonly PhysicsItemKind[] s_pile = { PhysicsItemKind.Barrel, PhysicsItemKind.Block, PhysicsItemKind.Planter, PhysicsItemKind.Preserve, PhysicsItemKind.Toadstool };
+
+        /// <summary>A small table's pack for the page's "How to play?" (<see cref="HowToPlay"/>): three things and two on them, fitted in <paramref name="art"/>.</summary>
+        internal static void Pile(IPainter p, DesignApp app, Box art)
+        {
+            VolumeRenderer renderer = app.SlingshotPhysics.Samples;
+            renderer.Begin();
+            float side = PhysicsVolumes.Size(PhysicsItemKind.Block).Width, floor = 0f, top = 0f;
+            for (int i = 0; i < s_pile.Length; i++)
+            {
+                (float w, float h, _) = PhysicsVolumes.Size(s_pile[i]);
+                bool upper = i >= 3;
+                renderer.Add(VolumeItem.Resting(s_pile[i], PhysicsPose.Upright, (upper ? i - 2f : i + 0.5f) * side * 1.04f, 0f, upper ? floor : 0f));
+                side = Math.Max(side, w);
+                (floor, top) = upper ? (floor, Math.Max(top, floor + h)) : (Math.Max(floor, h), top);
+            }
+
+            VolumeViewport view = VolumeViewport.Fit(art, -0.05f, -0.15f, (3f * side * 1.04f) + 0.05f, top + 0.2f);
             SlingshotPhysicsVolumeArt.Paint(p, renderer.Build(), view);
         }
 

@@ -308,7 +308,7 @@ namespace Bloomlings.Playtest.Design
         private static void Header(IPainter p, DesignApp app, BloomNectarRegions r, BloomNectarSession s)
         {
             // While the solving mix turns over the passage is due: the explainer would hide it.
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered || s.PassageAt > app.Now ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered || s.PassageAt > app.Now ? (Action?)null : () => app.OpenExplainer(HowToPlay.Nectar()));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
             DrawLogo(p, r.Logo);
         }
@@ -569,7 +569,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>A mixed place: the ingredient on a candy tile of its mark's colour (cream while it turns over before its mark shows).</summary>
-        private static void Place(IPainter p, Box face, NectarMark? mark, NectarIngredient kind, float scale)
+        internal static void Place(IPainter p, Box face, NectarMark? mark, NectarIngredient kind, float scale)
         {
             if (face.Height < 1f)
             {
@@ -832,63 +832,6 @@ namespace Bloomlings.Playtest.Design
             p.Mark("font.shop");
             TextLook look = NavigationSkin.TitleLetters;
             p.Text(text, box.CenterX, box.CenterY, OfferLook.CountType, look.FillTop, box.Width * 1.2f, box.Height * 0.92f / p.U(OfferLook.CountType.Size), look);
-        }
-
-        /// <summary>
-        /// Bloom's Nectar's explainer (<see cref="Explainers"/>, as the other mini-games'): the logo bright; the bar and the jar lit,
-        /// their caption under the jar (guess the recipe for the rewards); the marks' three colours as a picture with their caption
-        /// over the grid; the tray and Mix lit, their caption over the tray (tap the ingredients, then Mix, a drop a mix).
-        /// </summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            BloomNectarGame game = app.Nectar.Game;
-            float u = p.U(1f);
-            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-            BloomNectarRegions r = Regions(p, game);
-            if (app.Nectar.Chest.Runs(app.Now))
-            {
-                return ChestOpeningView.Guide(p, app.Nectar.Chest.Plan, DrawLogo, r.Logo, ProgressBarLook.Parts(r.Bar).Final, ChestOpening.SignPlace(r.Timer, u));
-            }
-
-            var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
-
-            var recipe = new ExplainItem(PlaytestText.T("minigame.nectar.explain.recipe")) { CaptionUnits = 48f };
-            (_, float recipeLine, _) = Explainers.Caption(p, recipe);
-            recipe.At(safe.CenterX, r.Panel.Top + p.U(90f) + recipeLine)
-                .Spot(new Box(r.Bar.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Bar.Right, r.Bar.Bottom), 8f, (r.Bar.Height / 2f / u) + 8f)
-                .SpotCircle(r.Jar.CenterX, r.Jar.CenterY, r.Jar.Width * 0.62f)
-                .ArrowTo(r.Jar, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-            ex.Items.Add(recipe);
-
-            var marks = new ExplainItem(PlaytestText.T("minigame.nectar.explain.marks")) { CaptionUnits = 40f };
-            (_, float marksLine, _) = Explainers.Caption(p, marks);
-            float cell = p.U(150f);
-            Box art = Box.FromCenter(safe.CenterX, r.Panel.CenterY - p.U(10f), (cell * 3f) + p.U(40f), cell * BloomNectarLook.CellAspect);
-            marks.Art(art, (pp, box) =>
-            {
-                float w = (box.Width - pp.U(40f)) / 3f;
-                NectarMark[] order = { NectarMark.Right, NectarMark.Elsewhere, NectarMark.Absent };
-                NectarIngredient[] kinds = { NectarIngredient.Hibiscus, NectarIngredient.Lemon, NectarIngredient.Mint };
-                for (int i = 0; i < 3; i++)
-                {
-                    Box face = new Box(box.Left + (i * (w + pp.U(20f))), box.Top, box.Left + (i * (w + pp.U(20f))) + w, box.Bottom);
-                    Place(pp, face, order[i], kinds[i], 1f);
-                }
-            });
-            marks.At(safe.CenterX, art.Bottom + p.U(40f) + marksLine);
-            ex.Items.Add(marks);
-
-            var mix = new ExplainItem(PlaytestText.T("minigame.nectar.explain.mix")) { CaptionUnits = 46f };
-            (_, float mixLine, _) = Explainers.Caption(p, mix);
-            mix.At(safe.CenterX, r.Tray.Top - p.U(130f) - mixLine)
-                .Spot(r.Tray, 6f, (r.Tray.Height / 2f / u) + 6f)
-                .Spot(r.Mix, 8f, (r.Mix.Height / 2f / u) + 8f)
-                .ArrowTo(r.Tray, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(mix);
-            // "Tap to continue" between the marks' caption and the tray's.
-            float marksBottom = art.Bottom + p.U(40f) + (2f * marksLine), mixTop = r.Tray.Top - p.U(130f) - (2f * mixLine);
-            ex.TapY = (marksBottom + mixTop) / 2f;
-            return ex;
         }
     }
 }

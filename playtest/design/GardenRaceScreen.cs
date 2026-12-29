@@ -352,7 +352,7 @@ namespace Bloomlings.Playtest.Design
                 Tooltip(p, r, s.Tip, r.Rows[s.Lanes[standings[s.Tip].Racer.Id]]);
             }
 
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, !app.DrawingCovered ? () => app.OpenExplainer(pp => Guide(pp, app)) : (Action?)null);
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, !app.DrawingCovered ? () => app.OpenExplainer(HowToPlay.GardenRace()) : (Action?)null);
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", !app.DrawingCovered ? app.CloseOverlay : (Action?)null);
             if (waits)
             {
@@ -695,39 +695,6 @@ namespace Bloomlings.Playtest.Design
             Box button = ScreenLayout.CardButton(c.Body, y, true, p.Scale);
             Kit.PrimaryButton(p, button, PlaytestText.T(prize != null ? "gardenrace.claim" : "gardenrace.next"), interactive ? () => app.Race.TakeResult(app.LocalNow) : (Action?)null);
             Kit.EndCard(p);
-        }
-
-        /// <summary>The page's explainer: the goal plaque, the streak, the chests.</summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            GardenRaceRegions r = GardenRaceLook.Layout(p.Width, p.Height, p.Insets);
-            float u = p.U(1f);
-            var ex = new Explainer { Logo = (pp, box) => Picture(pp, D(OwnerPictures.GardenRaceLogo), box), LogoBox = r.Logo };
-
-            var goal = new ExplainItem(PlaytestText.T("gardenrace.explain.goal")) { CaptionUnits = 42f };
-            (_, float goalLine, _) = Explainers.Caption(p, goal);
-            goal.At(p.Width / 2f, r.Goal.Bottom + p.U(80f) + goalLine)
-                .Spot(r.Goal, 6f, (r.Goal.Height / 2f / u) + 4f)
-                .ArrowTo(r.Goal, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-            ex.Items.Add(goal);
-
-            Box chests = GardenRaceLook.Chest(r, 0);
-            chests = new Box(chests.Left, chests.Top, chests.Right, GardenRaceLook.Chest(r, r.Rows.Count - 1).Bottom);
-            var prize = new ExplainItem(PlaytestText.T("gardenrace.explain.chests")) { CaptionUnits = 42f };
-            (_, float prizeLine, _) = Explainers.Caption(p, prize);
-            prize.At(p.Width * 0.42f, chests.CenterY)
-                .Spot(chests, 6f, 30f)
-                .ArrowTo(chests, ExplainerEdge.Left, ExplainerEdge.Right, 0.5f);
-            ex.Items.Add(prize);
-
-            Box streak = new Box(r.Streak[0].Left, r.Streak[0].Top, r.Streak[r.Streak.Count - 1].Right, r.Streak[0].Bottom);
-            var row = new ExplainItem(PlaytestText.T("gardenrace.explain.streak")) { CaptionUnits = 42f };
-            (_, float rowLine, _) = Explainers.Caption(p, row);
-            row.At(p.Width / 2f, streak.Top - p.U(110f) - rowLine)
-                .Spot(streak, 6f, 26f)
-                .ArrowTo(streak, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(row);
-            return ex;
         }
 
         /// <summary>His picture fitted in <paramref name="box"/> (its proportions kept), or stretched to it.</summary>

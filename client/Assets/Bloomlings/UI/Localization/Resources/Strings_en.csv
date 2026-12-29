@@ -179,10 +179,10 @@ heartweek.count,{0}/{1}
 heartweek.done,Completed!
 heartweek.test,+1 win (test)
 heartweek.reset,Start over (test)
-heartweek.explain.bar,"Win *Heart Week* levels|to fill the bar"
-heartweek.explain.chest,"Every chest holds ^prizes^:|tap one to see them"
-heartweek.explain.grand,"The *grand chest*|waits at the top"
-heartweek.explain.level,"Play the next level|with the *red button*"
+heartweek.howto.win,Win event levels!
+heartweek.howto.way,Go up the trail!
+heartweek.howto.stop,Open a chest|at every stop!
+heartweek.howto.prize,Reach the top|for the grand prize!
 eggtrail.title,Egg Trail
 eggtrail.bubble,Egg Trail
 eggtrail.level,Level
@@ -191,9 +191,10 @@ eggtrail.count,{0}/{1}
 eggtrail.done,Completed!
 eggtrail.test,+1 win (test)
 eggtrail.reset,Start over (test)
-eggtrail.explain.bar,"Win *Egg Trail* levels|to go up the trail"
-eggtrail.explain.chest,"Every egg hides ^prizes^:|tap one to see them"
-eggtrail.explain.level,"Play the next level|with *this button*"
+eggtrail.howto.win,Win event levels!
+eggtrail.howto.way,Go up the trail!
+eggtrail.howto.stop,Find an egg|at every stop!
+eggtrail.howto.prize,Reach the golden egg|for the grand prize!
 eggtrail.tap_open,Tap to open
 eggtrail.complete,Egg Trail complete!
 eggtrail.pick,Choose your avatar
@@ -229,10 +230,10 @@ summerbingo.test,+1 win (test)
 summerbingo.reset,Again (test)
 summerbingo.tip_row,Win all four pictures|of this row!
 summerbingo.tip_column,Win all four pictures|of this column!
-summerbingo.explain.grand,"Fill all four cards|for the ^grand prize^!"
-summerbingo.explain.picture,"*Tap a picture*|and win its level"
-summerbingo.explain.line,"Fill a *row* or a *column*|for its ^prize^"
-summerbingo.explain.card,"Fill the *whole card*|to open its ^chest^"
+summerbingo.howto.pick,Pick a picture!
+summerbingo.howto.win,Win its level!
+summerbingo.howto.line,Fill a line|to get a prize!
+summerbingo.howto.prize,Fill all four cards|for the grand prize!
 daily.description,"A new puzzle every day, the same challenge for everyone."
 daily.reward,+{0} Coins
 daily.reward_collected,Collected
@@ -711,7 +712,7 @@ minigame.reward.more,+{0}
 minigame.reward.and_more,{0} +{1}
 minigame.prototype_note,"Prototype: rewards are shown, not credited"
 minigame.tap_open,Tap to open
-minigame.explain.chest,"Every *stage* done:|the ^chest^ is yours"
+reward.tap_claim,Tap to claim
 minigame.slingshot_physics.title,Twig's Slingshot+
 minigame.slingshot_physics.combo,Combo ×{0}!
 minigame.slingshot_physics.acorns,{0}
@@ -724,8 +725,10 @@ minigame.garden.number,Garden {0}
 minigame.garden.all_done,All gardens done!
 minigame.next_reward,Next reward
 minigame.passage.next_rewards,Next rewards
-minigame.garden.explain.find,"Dig up these *shapes*|for ^rewards^"
-minigame.garden.explain.dig,"Tap a *bed* to dig it:|one ^shovel^ each"
+minigame.garden.howto.collect,Collect shovels!
+minigame.garden.howto.act,Dig up all the gems!
+minigame.garden.howto.prize,Finish all the gardens|to get amazing rewards!
+minigame.garden.howto.note,Every bed you dig takes one shovel.
 minigame.nectar.title,Bloom's Nectar
 minigame.nectar.bubble,Nectar
 minigame.nectar.guess,Guess the nectar recipe!
@@ -735,9 +738,10 @@ minigame.nectar.empty,"No drops left: win levels to get more"
 minigame.nectar.fill,"Fill every place, then Mix!"
 minigame.nectar.recipe,Recipe {0}
 minigame.nectar.all_done,Every recipe brewed!
-minigame.nectar.explain.recipe,"Guess the *recipe*: brew it|for ^rewards^"
-minigame.nectar.explain.marks,"Green: in its place. Yellow:|in the recipe elsewhere. Grey: not in it"
-minigame.nectar.explain.mix,"Tap *ingredients*, then *Mix!*|one ^drop^ a mix"
+minigame.nectar.howto.collect,Collect nectar!
+minigame.nectar.howto.act,Guess the recipe!
+minigame.nectar.howto.prize,Brew all the recipes|to get amazing rewards!
+minigame.nectar.howto.note,"Green: in its place. Yellow: in another place.|Grey: not in the recipe."
 minigame.droplet.title,Droplet Drop
 minigame.droplet.bubble,Drops
 minigame.droplet.left,{0}
@@ -748,9 +752,10 @@ minigame.droplet.gain,+{0}
 minigame.droplet.empty,"No drops left: win levels to get more"
 minigame.droplet.written,Stage {0}
 minigame.droplet.all_done,Every reward reached!
-minigame.droplet.explain.points,"Fill the bar with *points*|for ^rewards^"
-minigame.droplet.explain.drop,"Tap a *drop*: it bounces down|the leaves, one ^drop^ each"
-minigame.droplet.explain.pots,"Each *pot* gives its points:|^50^ in the middle"
+minigame.droplet.howto.collect,Collect drops!
+minigame.droplet.howto.act,Drop them|into the pots!
+minigame.droplet.howto.prize,Fill the bar with points|to get amazing rewards!
+minigame.droplet.howto.note,The pot in the middle gives the most!
 minigame.slingshot_physics.rush_count,{0}m
 minigame.slingshot_physics.all_done,All tables cleared!
 minigame.slingshot.table,Table {0}
@@ -761,13 +766,13 @@ minigame.slingshot_physics.info.pop,Glass and toadstools pop at one hit
 minigame.slingshot_physics.info.crack,"Clay and wood crack first, then break"
 minigame.slingshot_physics.info.solid,Tin and stone never break: knock them off
 minigame.slingshot_physics.info.ok,Got it
-minigame.slingshot_physics.explain.bar,"Clear the *tables*|for ^rewards^"
-minigame.slingshot_physics.explain.acorns,"Every shot takes|one ^acorn^"
-minigame.slingshot_physics.explain.shoot,"Tap a *thing*|to ^shoot^ it"
-minigame.slingshot_physics.explain.pop,"*Glass* pops|at one hit"
-minigame.slingshot_physics.explain.crack,"*Clay* and *wood*|crack, then break"
-minigame.slingshot_physics.explain.solid,"*Stone* and *tin* never break:|knock them ^off the table!^"
+minigame.slingshot_physics.howto.collect,Collect acorns!
+minigame.slingshot_physics.howto.act,Knock everything|off the tables!
+minigame.slingshot_physics.howto.prize,Clear all the tables|to get amazing rewards!
+minigame.slingshot_physics.howto.note,"Glass pops, clay and wood crack,|stone and tin never break!"
 explainer.tap,Tap to continue
+explainer.title,How to play?
+explainer.win,Win levels!
 dev.bubbles,Bubbles
 dev.bubbles.reset,Reset
 dev.bubbles.fold,Hide
@@ -815,9 +820,10 @@ minigame.ladybug.find,Find the pairs · {0} / {1}
 minigame.ladybug.remember,Remember them!
 minigame.ladybug.all_done,All pairs found!
 minigame.ladybug.empty,"No leaves left: win levels to get more"
-minigame.ladybug.explain.pairs,"Turn two *cards* at a time:|find the pairs for ^rewards^"
-minigame.ladybug.explain.golden,"The *golden pair* shows|every card for a moment"
-minigame.ladybug.explain.leaves,"A *miss* costs a ^leaf^,|a pair is free"
+minigame.ladybug.howto.collect,Collect leaves!
+minigame.ladybug.howto.act,Find all the pairs!
+minigame.ladybug.howto.prize,Finish all the scenes|to get amazing rewards!
+minigame.ladybug.howto.note,Pairs are free: only a miss takes a leaf.
 minigame.ladybug.scene,Scene {0}
 minigame.ladybug.win_it,Find {0} pairs to win it!
 minigame.ladybug.bravo,Bravo!
@@ -840,10 +846,10 @@ minigame.lucky.saved,Saved +{0}
 minigame.lucky.lost,Lost {0}
 minigame.lucky.plus,+{0}
 minigame.lucky.empty,"No baskets left: win levels to get more"
-minigame.lucky.explain.risk,"*Snails* hide under the mushrooms:|one comes out, the basket is ^lost^"
-minigame.lucky.explain.baskets,"One *basket* opens a glade,|its mushrooms are free"
-minigame.lucky.explain.crystal,"A *crystal* multiplies|the basket's coins"
-minigame.lucky.explain.take,"*Take* the basket|to keep its finds ^safe^"
+minigame.lucky.howto.collect,Collect baskets!
+minigame.lucky.howto.act,Look under|the mushrooms!
+minigame.lucky.howto.prize,Take your basket in time|to keep what is in it!
+minigame.lucky.howto.note,"If a snail comes out, the basket is lost.|A crystal multiplies its coins!"
 minigame.rooftop.title,Rooftop Romance
 minigame.rooftop.bubble,Rooftop
 minigame.rooftop.ready,The terrace is ready!
@@ -865,9 +871,10 @@ minigame.rooftop.retry,Not saved yet: tap Collect again
 minigame.rooftop.watch,Watch Again
 minigame.rooftop.avatar.bloom_heart_princess_motion,Heart Princess
 minigame.rooftop.avatar.sprig_heart_king_motion,Heart King
-minigame.rooftop.explain.chests,"Every chapter opens|a ^chest^: tap one|to see its prizes"
-minigame.rooftop.explain.hand,"Tap any *hand* to build|that piece there"
-minigame.rooftop.explain.currency,"Win levels to earn|*hearts*: each piece|costs a few"
+minigame.rooftop.howto.collect,Collect hearts!
+minigame.rooftop.howto.act,Build the terrace!
+minigame.rooftop.howto.prize,Finish the terrace|to get amazing rewards!
+minigame.rooftop.howto.note,Tap any hand: you choose what comes next.
 minigame.earthday.title,Earth Day
 minigame.earthday.bubble,Earth Day
 minigame.earthday.ready,The park is green again!
@@ -887,10 +894,10 @@ minigame.earthday.retry,Not saved yet: tap Collect again
 minigame.earthday.watch,Watch Again
 minigame.earthday.sketch,How the park will look
 minigame.earthday.sketch_close,Tap to return to the park
-minigame.earthday.explain.chests,"Every chapter opens|a ^chest^: tap one|to see its prizes"
-minigame.earthday.explain.hand,"Tap litter to sweep its pile|into the bin, then any *hand*|to build that piece there"
-minigame.earthday.explain.currency,"Win levels to earn|*shovels*: each piece|costs a few"
-minigame.earthday.explain.magnifier,"Tap the *magnifier*|to see the park|as it will be"
+minigame.earthday.howto.collect,Collect shovels!
+minigame.earthday.howto.act,Bring the park|back to life!
+minigame.earthday.howto.prize,Finish the park|to get amazing rewards!
+minigame.earthday.howto.note,Tap any hand: you choose what comes next.
 dev.fps,FPS
 minigame.butterfly.title,Butterfly Catch
 minigame.butterfly.bubble,Butterflies
@@ -903,11 +910,10 @@ minigame.butterfly.bee,A bee! The catch flew off
 minigame.butterfly.empty,Tap the nets for 10 more (test)
 minigame.butterfly.done,Meadow {0} done!
 minigame.butterfly.all,All butterflies caught!
-minigame.butterfly.explain.bar,"Every meadow opens|a ^chest^"
-minigame.butterfly.explain.goal,"Catch every *butterfly*|of the meadow"
-minigame.butterfly.explain.throw,"*Tap* to throw a net:|it snaps shut on the catch"
-minigame.butterfly.explain.nets,"A throw costs a *net*;|the next one waits here"
-minigame.butterfly.explain.bee,"A bee in the net frees|the whole catch!"
+minigame.butterfly.howto.collect,Collect nets!
+minigame.butterfly.howto.act,Catch all|the butterflies!
+minigame.butterfly.howto.prize,Clear all the meadows|to get amazing rewards!
+minigame.butterfly.howto.note,Mind the bees: a bee in the net|frees the whole catch!
 minigame.flowerpop.title,Flower Pop
 minigame.flowerpop.bubble,Flowers
 minigame.flowerpop.stage,Stage {0}/{1}
@@ -918,10 +924,10 @@ minigame.flowerpop.out,Out of water!
 minigame.flowerpop.out_hint,Win levels to fill the can
 minigame.flowerpop.empty,Tap the can for 10 more (test)
 minigame.flowerpop.done,The pond is in bloom!
-minigame.flowerpop.explain.bar,"Clear every pond|to reach the ^chests^"
-minigame.flowerpop.explain.pick,"*Tap* a flower to see its rays,|tap it *again* to water it"
-minigame.flowerpop.explain.reach,"The *number* is how far its rays fly:|they set off every flower they meet"
-minigame.flowerpop.explain.can,"One *can* waters the whole chain;|win levels for more"
+minigame.flowerpop.howto.collect,Collect cans!
+minigame.flowerpop.howto.act,Water one flower|to pop the others!
+minigame.flowerpop.howto.prize,Clear all the ponds|to get amazing rewards!
+minigame.flowerpop.howto.note,The number on a flower shows|how far its petals fly.
 minigame.treasure.title,Treasure Trail
 minigame.treasure.bubble,Treasure
 minigame.treasure.roll,Roll
@@ -939,11 +945,10 @@ minigame.treasure.plus,+{0}
 minigame.treasure.tip,{0} steps to go
 minigame.treasure.tip_one,1 step to go
 minigame.treasure.tip_done,Received
-minigame.treasure.explain.roll,"One *die* a Roll:|Twig hops ^1 to 4^ cells"
-minigame.treasure.explain.path,"A cell pays only|where Twig *stops*"
-minigame.treasure.explain.fork,"At a *fork*: left gives ^coins^,|right gives *boosters*"
-minigame.treasure.explain.chest,"Every region ends|at a ^chest^"
-minigame.treasure.explain.map,"The *map* shows|the whole expedition"
+minigame.treasure.howto.collect,Collect dice!
+minigame.treasure.howto.act,Roll and hop|along the trail!
+minigame.treasure.howto.prize,Reach the last chest|to get amazing rewards!
+minigame.treasure.howto.note,You win what lies where Twig stops.
 settings.bubbles,Bubbles on Home
 rewardtip.stage,Complete stage {0}|to win this reward!
 rewardtip.stage_many,Complete stage {0}|to win these rewards!
@@ -957,8 +962,9 @@ rewardtip.premium_tier,Unlock Premium and reach|tier {0} to win this reward!
 bloomrewards.title,Bloom Rewards
 bloomrewards.togo,{0} wins to go
 bloomrewards.togo_one,1 win to go
-bloomrewards.explain.bar,"Win levels to|*fill the bar*"
-bloomrewards.explain.next,"Reach the level|for its ^rewards^"
+bloomrewards.howto.act,Fill the bar!
+bloomrewards.howto.prize,Reach the next mark|to get your coins!
+bloomrewards.howto.note,"The further you go, the bigger the rewards!"
 minigame.treasure.left,{0} steps left
 minigame.treasure.left_one,1 step left
 bloompass.bubble,Bloom Pass
@@ -968,9 +974,10 @@ bloompass.premium,Premium
 bloompass.claim,Claim
 bloompass.minutes,{0}m
 bloompass.plus,+{0}
-bloompass.explain.bar,"Win levels to earn *hearts*|Every 10 hearts open a tier"
-bloompass.explain.free,"Claim the ^free reward^|of every tier you reach"
-bloompass.explain.premium,"Unlock *Premium*|for a second reward on every tier"
+bloompass.howto.collect,Collect hearts!
+bloompass.howto.act,Open tiers and|claim rewards!
+bloompass.howto.prize,Unlock Premium for one more|reward on every tier!
+bloompass.howto.note,Every 10 hearts open the next tier.
 bloompass.not_saved,Not saved yet: tap Claim again
 gardenrace.bubble,Garden Race
 gardenrace.goal,Collect the most snails!
@@ -982,15 +989,17 @@ gardenrace.claim,Claim
 gardenrace.next,Next race
 gardenrace.no_prize,The top three win a chest
 gardenrace.not_saved,Not saved yet: tap Claim again
-gardenrace.explain.goal,"Win levels to collect *snails*|Normal 1 · Hard 2 · Super Hard 3"
-gardenrace.explain.chests,"The top three win ^chests^|when the time runs out"
-gardenrace.explain.streak,"Win in a row: *×2, ×5, ×10*|A lost level ends the streak"
+gardenrace.howto.collect,Collect snails!
+gardenrace.howto.act,Get ahead|of the others!
+gardenrace.howto.prize,Finish in the top three|to win a chest!
+gardenrace.howto.note,"Win in a row for more snails: ×2, ×5, ×10!"
 balloonbattle.bubble,Balloon Battle
 balloonbattle.you,YOU
 balloonbattle.timer,{0}h {1}m
-balloonbattle.explain.goal,"Win levels to fly *higher*|Normal 1 · Hard 2 · Super Hard 3"
-balloonbattle.explain.chests,"The top three win ^chests^|when the time runs out"
-balloonbattle.explain.streak,"Win in a row: *×2, ×5, ×10*|A lost level ends the streak"
+balloonbattle.howto.collect,Collect balloons!
+balloonbattle.howto.act,Fly higher|than the others!
+balloonbattle.howto.prize,Finish in the top three|to win a chest!
+balloonbattle.howto.note,"Win in a row to fly faster: ×2, ×5, ×10!"
 lives.full,Full
 lives.lost,−1
 lives.none.title,Out of lives
@@ -998,7 +1007,6 @@ lives.none.next,Next life in {0}
 lives.none.note,A life comes back every {0} minutes
 minigame.earthday.sketch_note,"Finish the park before|the event ends to keep it|and win amazing rewards!"
 minigame.rooftop.sketch_note,"Finish the terrace before|the event ends to keep it|and win amazing rewards!"
-minigame.rooftop.explain.magnifier,"Tap the *magnifier*|to see the terrace|as it will be"
 profile.next_goals,Next goals
 profile.done,Done!
 profile.new,NEW

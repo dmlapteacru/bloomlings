@@ -217,14 +217,10 @@ namespace Bloomlings.Playtest.Preview
                 ExpectPage(app, p);
             });
 
-            yield return new Fixture(818, "balloonbattle-explainer", "The (i) mid-race: the explainer over the page, the player's balloon lit (win levels to fly higher), the leader's chest, the win streak; Tap to continue", (p, data) =>
+            yield return new Fixture(818, "balloonbattle-explainer", "The (i) mid-race: the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect balloons, fly higher than the others, finish in the top three to win a chest; the streak in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data, 3.2f);
-                Tap(p, BalloonBattleScreen.Regions(p).Info);
-                Run(app, p, 3f);
-                Expect(app.IsOpen(Overlay.Explainer), "the (i) opens the explainer");
-                Expect(app.OpenExplainerClock is { } clock && clock.Items == 3, "three items");
-                Expect(Shows(p, PlaytestText.T("explainer.tap")), "Tap to continue");
+                ExpectHowTo(app, p, BalloonBattleScreen.Regions(p).Info, 4, "balloonbattle.howto.note");
             });
         }
 

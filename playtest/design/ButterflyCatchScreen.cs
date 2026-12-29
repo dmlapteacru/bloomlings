@@ -1005,7 +1005,7 @@ namespace Bloomlings.Playtest.Design
             Kit.OwnerPicture(p, Ui("info"), r.Info);
             if (!app.DrawingCovered)
             {
-                p.Hit(Kit.Touch(p, r.Info), () => app.OpenExplainer(pp => Guide(pp, app)));
+                p.Hit(Kit.Touch(p, r.Info), () => app.OpenExplainer(HowToPlay.Butterfly()));
             }
 
             // The bar: his track, the fill running to the meadows done and the catches landed so far, the chests over it (the
@@ -1263,71 +1263,5 @@ namespace Bloomlings.Playtest.Design
         /// <summary>White, red or gold letters in the plum outline (made once each).</summary>
         private static TextLook LightLook(Rgba color) =>
             color.Equals(C.TextOnColor) ? s_lightWhite : color.Equals(C.ButterflyAimBee) ? s_lightBee : color.Equals(C.ButterflyTitle) ? s_lightTitle : Light(color);
-
-        /// <summary>
-        /// The page's explainer (its (i)): the goal (catch every butterfly), the bar and its chests, the nets' stock, the current
-        /// and the next net, how to throw and aim, and the bee's warning.
-        /// </summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            ButterflyRegions r = Regions(p);
-            float u = p.U(1f);
-            Box safe = r.Safe;
-            ButterflyCatchSession session = app.Butterfly;
-            if (session.Chest.Runs(session.Clock))
-            {
-                int meadows = session.Game.Meadows.Count;
-                return ChestOpeningView.Guide(p, session.Chest.Plan, (pp, box) => Logo(pp, r, box), r.Header, ChestBox(r, meadows - 1, meadows), ChestOpening.SignPlace(r.Goal, u), Grass(new Box(0f, 0f, p.Width, p.Height)));
-            }
-
-            var ex = new Explainer { Logo = (pp, box) => Logo(pp, r, box), LogoBox = r.Header };
-
-            var bar = new ExplainItem(PlaytestText.T("minigame.butterfly.explain.bar")) { CaptionUnits = 44f };
-            (_, float barLine, _) = Explainers.Caption(p, bar);
-            // The bar's caption at the left, its arrow onto the track between the meadow's name and its butterfly; the goal's
-            // caption lower at the right, its arrow onto the count: the two arrows never cross a caption.
-            bar.At(safe.Left + (safe.Width * 0.36f), r.Goal.Bottom + p.U(90f) + barLine)
-                .Spot(r.Track, 8f, (r.Track.Height / 2f / u) + 8f)
-                .ArrowTo(r.Track, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.43f);
-            ex.Items.Add(bar);
-
-            var goal = new ExplainItem(PlaytestText.T("minigame.butterfly.explain.goal")) { CaptionUnits = 44f };
-            (_, float goalLine, _) = Explainers.Caption(p, goal);
-            goal.At(safe.Left + (safe.Width * 0.66f), r.Goal.Bottom + p.U(260f) + (3f * goalLine))
-                .Spot(r.Goal, 8f, (r.Goal.Height / 2f / u) + 8f)
-                .ArrowTo(r.Goal, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.8f);
-            ex.Items.Add(goal);
-
-            var aim = new ExplainItem(PlaytestText.T("minigame.butterfly.explain.throw")) { CaptionUnits = 44f };
-            float art = p.U(220f);
-            aim.Art(Box.FromCenter(safe.CenterX, r.ScreenY(870f), art * 1.6f, art * 0.8f), (pp, box) =>
-            {
-                // Three of the nets side by side.
-                for (int k = 0; k < 3; k++)
-                {
-                    NetShape net = ButterflyNets.At(k);
-                    (float hw, float hh) = ButterflyNetArt.Half(net);
-                    Box cell = new Box(box.Left + (box.Width * k / 3f), box.Top, box.Left + (box.Width * (k + 1) / 3f), box.Bottom);
-                    float s = Math.Min(cell.Width * 0.9f / (2f * hw), cell.Height * 0.9f / (2f * hh));
-                    NetPicture(pp, net, Box.FromCenter(cell.CenterX, cell.CenterY, 2f * hw * s, 2f * hh * s));
-                }
-            });
-            ex.Items.Add(aim);
-
-            var nets = new ExplainItem(PlaytestText.T("minigame.butterfly.explain.nets")) { CaptionUnits = 44f };
-            (_, float netsLine, _) = Explainers.Caption(p, nets);
-            nets.At(safe.CenterX, r.Tray.Top - p.U(70f) - netsLine)
-                .Spot(r.Net, 8f, (r.Net.Height / 2f / u) * 0.6f)
-                .ArrowTo(r.NextNet, ExplainerEdge.Top, ExplainerEdge.Right, 0.5f, -0.3f);
-            ex.Items.Add(nets);
-
-            ex.Warning = new ExplainWarning(r.ScreenY(1180f), PlaytestText.T("minigame.butterfly.explain.bee"))
-            {
-                Icon = (pp, box) => Kit.OwnerPicture(pp, Bee("angry"), box),
-            };
-            // "Tap to continue" between the aim's caption and the bee's band, clear of the lit net.
-            ex.TapY = r.ScreenY(1180f) - (120f * r.K);
-            return ex;
-        }
     }
 }

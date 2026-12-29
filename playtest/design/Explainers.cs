@@ -5,140 +5,66 @@ using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
 namespace Bloomlings.Playtest.Design
 {
+    /// <summary>One step of a page's "How to play?": a picture and the caption under it.</summary>
+    public sealed class ExplainStep
+    {
+        public ExplainStep(Action<IPainter, Box> picture, string caption, bool wide)
+        {
+            Picture = picture;
+            Lines = ExplainerLook.Lines(caption);
+            Wide = wide;
+        }
+
+        public Action<IPainter, Box> Picture { get; }
+
+        public string[] Lines { get; }
+
+        /// <summary>The last step's picture is wide: the prize.</summary>
+        public bool Wide { get; }
+    }
+
     /// <summary>
-    /// What an explainer shows over its page (the owner's word of 2026-12-15: Squeeze Pop's (i), "the info that shows how a
-    /// screen or a feature works; copy the whole mechanic, we will make such explanations on certain screens"), all in
-    /// screen pixels from the page's own layout. The page builds it every frame (<see cref="DesignApp.OpenExplainer"/>), so
-    /// it follows the page on any screen and after a size change; its items must keep their order.
+    /// A page's explainer, "How to play?" (the owner's word and screenshot of 2026-12-28): its steps in order and a note. It knows nothing of the
+    /// page it is opened from: nothing there can move it. The pages' own are in <see cref="HowToPlay"/>.
     /// </summary>
     public sealed class Explainer
     {
-        /// <summary>Draws the page's logo or title in its box as the page itself draws it; the explainer draws it bright over the veil, a little larger. Null: none.</summary>
-        public Action<IPainter, Box>? Logo { get; set; }
+        private ExplainerShape[]? _shapes;
 
-        /// <summary>The page's logo box (the bright logo's pivot).</summary>
-        public Box LogoBox { get; set; }
+        public List<ExplainStep> Steps { get; } = new List<ExplainStep>();
 
-        /// <summary>The items in the order they show (zig-zag them down the page: left, right, left …).</summary>
-        public List<ExplainItem> Items { get; } = new List<ExplainItem>();
+        /// <summary>What the game has to add after the steps, or null.</summary>
+        public string[]? Note { get; private set; }
 
-        /// <summary>The red band after the items (only for a real caution), or null.</summary>
-        public ExplainWarning? Warning { get; set; }
+        public Explainer Step(Action<IPainter, Box> picture, string caption)
+        {
+            Steps.Add(new ExplainStep(picture, caption, false));
+            return this;
+        }
 
-        /// <summary>The centre line of "Tap to continue" (screen pixels); NaN: <see cref="ExplainerLook.TapFromBottomUnits"/> over the safe area's bottom.</summary>
-        public float TapY { get; set; } = float.NaN;
+        /// <summary>The last step: what all of it is for, its picture wide.</summary>
+        public Explainer Prize(Action<IPainter, Box> picture, string caption)
+        {
+            Steps.Add(new ExplainStep(picture, caption, true));
+            return this;
+        }
+
+        public Explainer WithNote(string note)
+        {
+            Note = ExplainerLook.Lines(note);
+            return this;
+        }
+
+        public ExplainerPage Layout(IPainter p)
+        {
+            _shapes ??= Steps.ConvertAll(s => new ExplainerShape(s.Lines.Length, s.Wide)).ToArray();
+            return ExplainerLook.Layout(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f), _shapes, Note?.Length ?? 0);
+        }
     }
 
     /// <summary>
-    /// One item of an explainer: a picture (optional), a caption of one or two short lines (<c>|</c> breaks a line; <c>*key*</c>
-    /// sky blue, <c>^prize^</c> gold), the parts of the page it is about lit through the veil, and an optional short arrow
-    /// from the caption onto its part. The caption stands under the picture unless <see cref="At"/> puts it elsewhere.
-    /// </summary>
-    public sealed class ExplainItem
-    {
-        public ExplainItem(string caption)
-        {
-            Lines = ExplainerLook.Lines(caption);
-        }
-
-        public IReadOnlyList<ExplainerLine> Lines { get; }
-
-        /// <summary>The caption's size (reference units; shrunk to fit the screen's width).</summary>
-        public float CaptionUnits { get; set; } = ExplainerLook.CaptionUnits;
-
-        public Box ArtBox { get; private set; }
-
-        public Action<IPainter, Box>? DrawArt { get; private set; }
-
-        /// <summary>The caption block's centre (screen pixels); NaN: centred under the picture.</summary>
-        public float CaptionX { get; private set; } = float.NaN;
-
-        public float CaptionY { get; private set; } = float.NaN;
-
-        public ExplainerArrowSpec? Arrow { get; private set; }
-
-        /// <summary>The lit parts: each part, its padding and corner radius (reference units), round or not.</summary>
-        public List<(Box Part, float PadUnits, float RadiusUnits, bool Round)> Spots { get; } = new List<(Box, float, float, bool)>();
-
-        /// <summary>A picture drawn by <paramref name="draw"/> in <paramref name="box"/> (screen pixels).</summary>
-        public ExplainItem Art(Box box, Action<IPainter, Box> draw)
-        {
-            ArtBox = box;
-            DrawArt = draw;
-            return this;
-        }
-
-        /// <summary>Puts the caption block's centre at (<paramref name="x"/>, <paramref name="y"/>) (screen pixels; it is kept on the screen).</summary>
-        public ExplainItem At(float x, float y)
-        {
-            CaptionX = x;
-            CaptionY = y;
-            return this;
-        }
-
-        /// <summary>
-        /// An arrow from the caption onto the page's part <paramref name="target"/>: its tip just off the edge
-        /// <paramref name="onto"/> at <paramref name="along"/> of it, arriving square to it; its tail off the caption's side
-        /// <paramref name="leave"/> (<see cref="ExplainerEdge.Auto"/>: the facing ones). <paramref name="bend"/> bows it more.
-        /// </summary>
-        public ExplainItem ArrowTo(Box target, ExplainerEdge onto = ExplainerEdge.Auto, ExplainerEdge leave = ExplainerEdge.Auto, float along = 0.5f, float bend = 0f)
-        {
-            Arrow = new ExplainerArrowSpec { Aim = ExplainerAim.ToBox, Target = target, Onto = onto, Leave = leave, Along = along, Bend = bend };
-            return this;
-        }
-
-        /// <summary>An arrow from the caption onto a round part (centre, radius): its tip off the rim at <paramref name="degrees"/> (0 right, 90 down, −90 up), arriving at the centre.</summary>
-        public ExplainItem ArrowToCircle(float cx, float cy, float r, float degrees, ExplainerEdge leave = ExplainerEdge.Auto, float bend = 0f)
-        {
-            Arrow = new ExplainerArrowSpec { Aim = ExplainerAim.ToCircle, Target = Box.FromCenter(cx, cy, 2f * r, 2f * r), Along = degrees, Leave = leave, Bend = bend };
-            return this;
-        }
-
-        /// <summary>An arrow from the caption to the point (<paramref name="x"/>, <paramref name="y"/>), arriving along (<paramref name="inX"/>, <paramref name="inY"/>): for a part that is not a box's edge.</summary>
-        public ExplainItem ArrowAt(float x, float y, float inX, float inY, ExplainerEdge leave = ExplainerEdge.Auto, float bend = 0f)
-        {
-            Arrow = new ExplainerArrowSpec { Aim = ExplainerAim.ToPoint, ToX = x, ToY = y, InX = inX, InY = inY, Leave = leave, Bend = bend };
-            return this;
-        }
-
-        /// <summary>Lights <paramref name="part"/> through the veil when the item shows: a rounded box <paramref name="padUnits"/> larger each way (lit parts must not overlap).</summary>
-        public ExplainItem Spot(Box part, float padUnits = ExplainerLook.SpotPadUnits, float radiusUnits = ExplainerLook.SpotRadiusUnits)
-        {
-            Spots.Add((part, padUnits, radiusUnits, false));
-            return this;
-        }
-
-        /// <summary>Lights a round part (centre, radius) through the veil: a disc <paramref name="padUnits"/> larger.</summary>
-        public ExplainItem SpotCircle(float cx, float cy, float r, float padUnits = ExplainerLook.SpotPadUnits)
-        {
-            Spots.Add((Box.FromCenter(cx, cy, 2f * r, 2f * r), padUnits, 0f, true));
-            return this;
-        }
-    }
-
-    /// <summary>The full-width dark-red band after the items (a real caution only): an icon at its left and one or two lines.</summary>
-    public sealed class ExplainWarning
-    {
-        public ExplainWarning(float centerY, string text)
-        {
-            CenterY = centerY;
-            Lines = ExplainerLook.Lines(text);
-        }
-
-        /// <summary>The band's centre line (screen pixels).</summary>
-        public float CenterY { get; }
-
-        public IReadOnlyList<ExplainerLine> Lines { get; }
-
-        /// <summary>Draws the band's icon in its square at the band's left, or null.</summary>
-        public Action<IPainter, Box>? Icon { get; set; }
-    }
-
-    /// <summary>
-    /// Draws an open explainer (<see cref="Explainer"/>, <see cref="ExplainerLook"/>) over its page: the veil with the parts
-    /// of the items shown so far lit through it in a yellow ring, the page's logo bright on top, the items popping in one
-    /// after another (picture, caption, arrow growing onto its part and poking it), the warning band unfolding, and "Tap to
-    /// continue" breathing. It takes every tap (<paramref name="tap"/>); nothing in it is pressable.
+    /// Draws an open explainer (<see cref="Explainer"/>, <see cref="ExplainerLook"/>) over its page: one dark veil, the title, the steps popping in one
+    /// after another with the arrows between them, the note, and "Tap to continue" breathing. It takes every tap (<paramref name="tap"/>).
     /// </summary>
     public static class Explainers
     {
@@ -147,256 +73,160 @@ namespace Bloomlings.Playtest.Design
         public static void Draw(IPainter p, Explainer ex, ExplainerClock clock, float now, Action tap)
         {
             p.Mark("ui.explainer");
-            p.Hit(new Box(0f, 0f, p.Width, p.Height), tap);
-            float u = p.U(1f);
+            var screen = new Box(0f, 0f, p.Width, p.Height);
+            p.Hit(screen, tap);
             float t = now - clock.OpenedAt;
-            Veil(p, ex, clock, now, ExplainerLook.Veil(t));
+            p.FillRect(screen, C.ExplainerVeil.WithAlpha(ExplainerLook.Veil(t)));
+            ExplainerPage page = ex.Layout(p);
+            Warm(p, ex, page, t);
 
-            if (ex.Logo != null)
+            // Whatever is not there yet comes in when it is: the page is never held for it.
+            if (p is ITransientPictures transient)
             {
-                (float scale, float alpha) = ExplainerLook.Logo(t);
-                Box b = ex.LogoBox;
-                p.PushAlpha(alpha);
-                p.PushTransform(0f, ExplainerLook.LogoShiftUnits * u, scale, b.CenterX, b.CenterY);
-                ex.Logo(p, b);
-                p.PopTransform();
-                p.PopAlpha();
+                transient.Transient(() => Steps(p, ex, page, clock, now, t));
             }
-
-            for (int i = 0; i < ex.Items.Count && i < clock.Items; i++)
+            else
             {
-                float lt = clock.Since(i, now);
-                if (lt >= 0f)
-                {
-                    Item(p, ex.Items[i], i, lt, t);
-                }
-            }
-
-            if (ex.Warning != null && clock.HasWarning)
-            {
-                float lt = clock.Since(clock.Warning, now);
-                if (lt >= 0f)
-                {
-                    Band(p, ex.Warning, lt);
-                }
-            }
-
-            float tt = clock.Since(clock.TapLine, now);
-            if (tt >= 0f)
-            {
-                TapLine(p, ex, tt);
+                Steps(p, ex, page, clock, now, t);
             }
         }
 
-        /// <summary>A caption's lines laid out: its size scale for <see cref="ExplainerLook.CaptionType"/>, its line height and its block (screen pixels).</summary>
-        public static (float Scale, float Line, Box Block) Caption(IPainter p, ExplainItem item)
+        /// <summary>Every line block of it as it stands once all is shown, and how much it was shrunk to fit (1: not), for the checks: the title, the captions, the note, "Tap to continue".</summary>
+        public static IEnumerable<(string What, Box Box, float Shrunk)> Blocks(IPainter p, Explainer ex)
         {
-            float margin = p.U(ExplainerLook.MarginUnits);
-            float scale = Fit(p, item.Lines, item.CaptionUnits, p.Width - (2f * margin));
-            float line = p.U(ExplainerLook.CaptionType.Size) * scale * ExplainerLook.LineShare;
-            float half = Widest(p, item.Lines, scale) / 2f;
-            float height = line * item.Lines.Count;
-            float cx = float.IsNaN(item.CaptionX) ? item.ArtBox.CenterX : item.CaptionX;
-            float top = float.IsNaN(item.CaptionY) ? item.ArtBox.Bottom + p.U(2f) : item.CaptionY - (height / 2f);
-            cx = Math.Max(margin + half, Math.Min(Math.Max(margin + half, p.Width - margin - half), cx));
-            return (scale, line, new Box(cx - half, top, cx + half, top + height));
+            ExplainerPage page = ex.Layout(p);
+            float v = page.V;
+            yield return Block(p, s_title, page.X, page.TitleY - (0.5f * Line(ExplainerLook.TitleUnits, v)), ExplainerLook.TitleUnits * v, p.Width * 0.94f);
+            for (int i = 0; i < ex.Steps.Count; i++)
+            {
+                yield return Block(p, ex.Steps[i].Lines, page.Pictures[i].CenterX, page.Captions[i], ExplainerLook.CaptionUnits * v, Room(p, ex.Steps[i], page.Pictures[i], v));
+            }
+
+            if (ex.Note != null)
+            {
+                yield return Block(p, ex.Note, page.X, page.NoteTop, ExplainerLook.NoteUnits * v, p.Width - (40f * v));
+            }
+
+            yield return Block(p, s_tap, page.X, page.TapY - (0.5f * Line(ExplainerLook.TapUnits, v)), ExplainerLook.TapUnits * v, p.Width * 0.9f);
         }
 
-        /// <summary>The lit parts of the items shown so far, the veil with them cut out at its strength, and each part's thinning veil and ring.</summary>
-        private static void Veil(IPainter p, Explainer ex, ExplainerClock clock, float now, float strength)
+        private static (string What, Box Box, float Shrunk) Block(IPainter p, string[] lines, float x, float top, float size, float room)
         {
-            float u = p.U(1f);
-            var holes = new List<ExplainerHole>();
-            for (int i = 0; i < ex.Items.Count && i < clock.Items; i++)
-            {
-                if (!clock.Shown(i, now))
-                {
-                    continue;
-                }
+            float widest = Widest(p, lines, size / p.U(ExplainerLook.CaptionType.Size)), shrunk = Math.Min(1f, room / widest);
+            float half = 0.5f * widest * shrunk;
+            return (string.Join(" ", lines), new Box(x - half, top, x + half, top + (size * ExplainerLook.LineShare * lines.Length)), shrunk);
+        }
 
-                foreach ((Box part, float pad, float radius, bool round) in ex.Items[i].Spots)
-                {
-                    holes.Add(ExplainerLook.Spot(part, pad * u, radius * u, round));
-                }
+        private static float Widest(IPainter p, string[] lines, float letters)
+        {
+            float widest = 1f;
+            foreach (string text in lines)
+            {
+                widest = Math.Max(widest, p.MeasureText(text, ExplainerLook.CaptionType, letters));
             }
 
-            float k = ExplainerLook.VeilShare;
-            int pw = ExplainerLook.VeilSize(p.Width), ph = ExplainerLook.VeilSize(p.Height);
-            float sx = pw / Math.Max(1f, p.Width), sy = ph / Math.Max(1f, p.Height);
-            var scaled = new List<ExplainerHole>(holes.Count);
-            foreach (ExplainerHole h in holes)
+            return widest;
+        }
+
+        /// <summary>The room of a step's caption: its own, and no more than the screen has round the picture's middle.</summary>
+        private static float Room(IPainter p, ExplainStep step, Box picture, float v) =>
+            Math.Min((step.Wide ? ExplainerLook.WideRoom : ExplainerLook.Room) * v, 2f * (Math.Min(picture.CenterX, p.Width - picture.CenterX) - (14f * v)));
+
+        private const float WarmSeconds = 1f;
+
+        /// <summary>The pictures of all the steps asked for as it opens, a moment before the first comes.</summary>
+        private static void Warm(IPainter p, Explainer ex, ExplainerPage page, float t)
+        {
+            if (t < WarmSeconds && p is IPictureWarmer warmer && warmer.WarmsPictures)
             {
-                scaled.Add(new ExplainerHole(new Box(h.Box.Left * sx, h.Box.Top * sy, h.Box.Right * sx, h.Box.Bottom * sy), h.Radius * sx, h.Round));
-            }
-
-            p.PushAlpha(strength);
-            p.PushTransform(0f, 0f, 1f / k, 0f, 0f);
-            p.Picture(ExplainerLook.VeilKey(scaled, pw, ph), new Box(0f, 0f, p.Width * k, p.Height * k), (w, h) => UiRaster.ExplainerVeil(w, h, Rescale(scaled, w / (float)pw, h / (float)ph)));
-            p.PopTransform();
-
-            // Each lit part: the veil over it thinning as its item pops in, ringed in a soft yellow glow and a fine line.
-            int at = 0;
-            for (int i = 0; i < ex.Items.Count && i < clock.Items; i++)
-            {
-                if (!clock.Shown(i, now))
+                warmer.Warm(() =>
                 {
-                    continue;
-                }
-
-                float o = ExplainerLook.SpotLight(clock.Since(i, now));
-                Rgba veil = C.ExplainerVeil.WithAlpha((C.ExplainerVeil.A / 255f) * (1f - (o * (1f - ExplainerLook.SpotVeil))));
-                for (int j = 0; j < ex.Items[i].Spots.Count; j++, at++)
-                {
-                    ExplainerHole h = holes[at];
-                    if (h.Round)
+                    for (int i = 0; i < ex.Steps.Count; i++)
                     {
-                        float cx = h.Box.CenterX, cy = h.Box.CenterY;
-                        p.FillCircle(cx, cy, h.Radius, veil);
-                        p.StrokeCircle(cx, cy, h.Radius, ExplainerLook.SpotGlowUnits * u, C.ExplainerSpot.WithAlpha(ExplainerLook.SpotGlowAlpha * o));
-                        p.StrokeCircle(cx, cy, h.Radius, ExplainerLook.SpotLineUnits * u, C.ExplainerSpot.WithAlpha(ExplainerLook.SpotLineAlpha * o));
+                        ex.Steps[i].Picture(p, page.Pictures[i]);
                     }
-                    else
-                    {
-                        p.FillRound(h.Box, h.Radius, veil);
-                        p.StrokeRound(h.Box, h.Radius, ExplainerLook.SpotGlowUnits * u, C.ExplainerSpot.WithAlpha(ExplainerLook.SpotGlowAlpha * o));
-                        p.StrokeRound(h.Box, h.Radius, ExplainerLook.SpotLineUnits * u, C.ExplainerSpot.WithAlpha(ExplainerLook.SpotLineAlpha * o));
-                    }
-                }
+                });
             }
-
-            p.PopAlpha();
         }
 
-        private static IReadOnlyList<ExplainerHole> Rescale(List<ExplainerHole> holes, float sx, float sy)
+        private static void Steps(IPainter p, Explainer ex, ExplainerPage page, ExplainerClock clock, float now, float t)
         {
-            if (Math.Abs(sx - 1f) < 0.001f && Math.Abs(sy - 1f) < 0.001f)
+            float v = page.V;
+            Words(p, s_title, page.X, page.TitleY - (0.5f * Line(ExplainerLook.TitleUnits, v)), ExplainerLook.TitleUnits * v, p.Width * 0.94f, ExplainerLook.Title(t));
+            for (int i = 0; i < ex.Steps.Count; i++)
             {
-                return holes;
-            }
-
-            var list = new List<ExplainerHole>(holes.Count);
-            foreach (ExplainerHole h in holes)
-            {
-                list.Add(new ExplainerHole(new Box(h.Box.Left * sx, h.Box.Top * sy, h.Box.Right * sx, h.Box.Bottom * sy), h.Radius * sx, h.Round));
-            }
-
-            return list;
-        }
-
-        /// <summary>An item <paramref name="lt"/> seconds after it started: it fades in, its picture pops and then floats, its caption pops a moment later, its arrow grows onto its part and pokes it.</summary>
-        private static void Item(IPainter p, ExplainItem item, int index, float lt, float clock)
-        {
-            float u = p.U(1f);
-            p.PushAlpha(ExplainerLook.ItemAlpha(lt));
-            (float scale, float line, Box block) = Caption(p, item);
-            if (item.Arrow != null)
-            {
-                float grow = ExplainerLook.ArrowGrow(lt);
+                float since = clock.Since(i, now);
+                float grow = i == 0 ? 0f : ExplainerLook.ArrowGrow(since);
                 if (grow > 0f)
                 {
-                    ExplainerCurve curve = ExplainerArrow.Resolve(item.Arrow, block, u);
-                    Arrow(p, curve, item.Arrow.SizeUnits * u * curve.WidthShare, grow, grow < 1f ? 0f : ExplainerLook.Nudge(lt) * u);
+                    Arrow(p, page.Arrows[i - 1], ExplainerLook.ArrowUnits * v, grow);
                 }
-            }
 
-            if (item.DrawArt != null && !item.ArtBox.IsEmpty)
-            {
-                Box art = item.ArtBox;
-                p.PushTransform(0f, ExplainerLook.Bob(lt, clock, index) * u, ExplainerLook.ArtScale(lt), art.CenterX, art.CenterY);
-                item.DrawArt(p, art);
+                float scale = ExplainerLook.Picture(since);
+                if (scale <= 0f)
+                {
+                    continue;
+                }
+
+                ExplainStep step = ex.Steps[i];
+                Box picture = page.Pictures[i];
+                p.PushTransform(0f, ExplainerLook.Bob(since, t, i) * v, scale, picture.CenterX, picture.CenterY);
+                p.Mark("ui.explainer.picture");
+                step.Picture(p, picture);
                 p.PopTransform();
+
+                Words(p, step.Lines, picture.CenterX, page.Captions[i], ExplainerLook.CaptionUnits * v, Room(p, step, picture, v), ExplainerLook.Caption(since));
             }
 
-            (float cs, float ca) = ExplainerLook.Caption(lt);
-            if (ca > 0f)
+            if (ex.Note != null)
             {
-                p.PushAlpha(ca);
-                p.PushTransform(0f, 0f, cs, block.CenterX, block.CenterY);
-                p.Mark("ui.explainer.caption");
-                Lines(p, item.Lines, block.CenterX, block.Top, line, scale, CaptionLook);
-                p.PopTransform();
-                p.PopAlpha();
+                Words(p, ex.Note, page.X, page.NoteTop, ExplainerLook.NoteUnits * v, p.Width - (40f * v), ExplainerLook.Caption(clock.Since(clock.Note, now)));
             }
 
-            p.PopAlpha();
+            p.Mark("ui.explainer.tap");
+            Words(p, s_tap, page.X, page.TapY - (0.5f * Line(ExplainerLook.TapUnits, v)), ExplainerLook.TapUnits * v, p.Width * 0.9f, ExplainerLook.Tap(clock.Since(clock.TapLine, now)));
         }
 
-        /// <summary>The caption's letters: white, a touch bluer at the bottom, in a thick dark navy outline over a short block and a soft shadow.</summary>
-        private static readonly TextLook CaptionLook = new TextLook(C.ExplainerCaptionTop, C.ExplainerCaptionBottom, C.ExplainerOutline, ExplainerLook.OutlineEm, ExplainerLook.ExtrudeEm, ExplainerLook.ShadowAlpha);
+        private static readonly string[] s_title = { PlaytestText.T("explainer.title") }, s_tap = { PlaytestText.T("explainer.tap") };
 
-        private static readonly TextLook KeyLook = new TextLook(C.ExplainerKeyTop, C.ExplainerKey, C.ExplainerKey, 0f, 0f, 0f);
+        private static float Line(float letters, float v) => letters * v * ExplainerLook.LineShare;
 
-        private static readonly TextLook PrizeLook = new TextLook(C.ExplainerPrizeTop, C.ExplainerPrize, C.ExplainerPrize, 0f, 0f, 0f);
-
-        private static readonly TextLook BandLook = new TextLook(C.ExplainerCaptionTop, C.ExplainerCaptionTop, C.ExplainerBandOutline, 0.075f, 0.035f, 0.3f);
-
-        private static readonly TextLook TapLook = new TextLook(C.ExplainerTapTop, C.ExplainerTapBottom, C.ExplainerTapOutline, ExplainerLook.OutlineEm, 0.035f, 0.4f);
-
-        /// <summary>Caption lines centred on <paramref name="cx"/> from <paramref name="top"/>: each line whole in <paramref name="look"/>, then its marked words' faces over it.</summary>
-        private static void Lines(IPainter p, IReadOnlyList<ExplainerLine> lines, float cx, float top, float line, float scale, TextLook look)
+        /// <summary>Lines of letters <paramref name="size"/> pixels big from <paramref name="top"/> down, shrunk together so that the widest fits <paramref name="room"/>, all at <paramref name="scale"/> about their middle.</summary>
+        private static void Words(IPainter p, string[] lines, float x, float top, float size, float room, float scale)
         {
+            if (scale <= 0f)
+            {
+                return;
+            }
+
+            p.Mark("ui.explainer.caption");
             p.Mark("font.shop");
-            TypeStyle type = ExplainerLook.CaptionType;
-            for (int i = 0; i < lines.Count; i++)
+            float letters = size / p.U(ExplainerLook.CaptionType.Size), line = size * ExplainerLook.LineShare;
+            letters *= Math.Min(1f, room / Widest(p, lines, letters));
+            p.PushTransform(0f, 0f, scale, x, top + (0.5f * line * lines.Length));
+            for (int i = 0; i < lines.Length; i++)
             {
-                string text = lines[i].Plain;
-                if (text.Length == 0)
-                {
-                    continue;
-                }
-
-                float cy = top + (line * (i + 0.5f));
-                p.Text(text, cx, cy, type, look.FillTop, 0f, scale, look);
-                if (lines[i].Marks.Count == 0)
-                {
-                    continue;
-                }
-
-                float left = cx - (p.MeasureText(text, type, scale) / 2f);
-                foreach (ExplainerMark m in lines[i].Marks)
-                {
-                    float x = left + (m.Start > 0 ? p.MeasureText(text.Substring(0, m.Start), type, scale) : 0f);
-                    TextLook face = m.Ink == ExplainerInk.Prize ? PrizeLook : KeyLook;
-                    p.TextLeft(text.Substring(m.Start, m.End - m.Start), x, cy, type, face.FillTop, 0f, scale, face);
-                }
-            }
-        }
-
-        /// <summary>The size scale (for <see cref="ExplainerLook.CaptionType"/>) of lines at <paramref name="units"/>, shrunk so the widest fits <paramref name="room"/>.</summary>
-        private static float Fit(IPainter p, IReadOnlyList<ExplainerLine> lines, float units, float room)
-        {
-            float scale = units / ExplainerLook.CaptionType.Size;
-            float widest = Widest(p, lines, scale);
-            return widest > room && widest > 0f ? scale * room / widest : scale;
-        }
-
-        private static float Widest(IPainter p, IReadOnlyList<ExplainerLine> lines, float scale)
-        {
-            float max = 0f;
-            foreach (ExplainerLine l in lines)
-            {
-                max = Math.Max(max, p.MeasureText(l.Plain, ExplainerLook.CaptionType, scale));
+                p.Text(lines[i], x, top + (line * (i + 0.5f)), ExplainerLook.CaptionType, ExplainerLook.Letters.FillTop, 0f, letters, ExplainerLook.Letters);
             }
 
-            return max;
+            p.PopTransform();
         }
 
         /// <summary>
-        /// The thick 3D arrow, as the reference's: a soft dark shadow, a dark edge, an orange side under the face (the face
+        /// The thick 3D arrow: a soft dark shadow, a dark edge, an orange side under the face (the face
         /// lifted off it, so the side shows along the lower edges), a light rim and the yellow face, lighter on its upper part.
-        /// <paramref name="nudge"/> draws it back from its tip along its head's direction.
         /// </summary>
-        private static void Arrow(IPainter p, ExplainerCurve curve, float w, float grow, float nudge)
+        private static void Arrow(IPainter p, ExplainerCurve curve, float w, float grow)
         {
             p.Mark("ui.explainer.arrow");
-            int n = ExplainerArrow.Outline(curve, w, grow, Buffer, out float ax, out float ay, out float top, out float bottom);
+            int n = ExplainerArrow.Outline(curve, w, grow, Buffer, out _, out _, out float top, out float bottom);
             if (n < 3)
             {
                 return;
             }
 
             float depth = 0.17f * w, slant = 0.22f, lift = 0.055f * w;
-            float bx = (-ax * nudge) - (slant * lift), by = (-ay * nudge) - lift;
+            float bx = -slant * lift, by = -lift;
             for (int i = 0; i < 3; i++)
             {
                 p.PushTransform(bx + (0.06f * w), by + (0.3f * w), 1f, 0f, 0f);
@@ -430,68 +260,17 @@ namespace Bloomlings.Playtest.Design
             // The face a little lower over the rim (the rim shows along the upper edges), lighter toward its top in soft steps.
             p.PushTransform(bx + (slant * lift), by + lift, 1f, 0f, 0f);
             p.FillPolygon(Buffer, 0, n, C.ExplainerArrow);
-            const int Steps = 4;
+            const int Shades = 4;
             float span = bottom - top;
-            for (int s = 0; s < Steps; s++)
+            for (int s = 0; s < Shades; s++)
             {
-                float edge = top + (span * 0.55f * (Steps - s) / Steps);
+                float edge = top + (span * 0.55f * (Shades - s) / Shades);
                 p.PushClip(new Box(-1e5f, top - span, 1e5f, edge));
-                p.FillPolygon(Buffer, 0, n, C.ExplainerArrow.Mix(C.ExplainerArrowLight, (s + 1f) / Steps));
+                p.FillPolygon(Buffer, 0, n, C.ExplainerArrow.Mix(C.ExplainerArrowLight, (s + 1f) / Shades));
                 p.PopClip();
             }
 
             p.PopTransform();
-        }
-
-        /// <summary>The red band: it unfolds from its centre line, its icon pops at its left, its lines beside it.</summary>
-        private static void Band(IPainter p, ExplainWarning w, float lt)
-        {
-            p.Mark("ui.explainer.band");
-            float u = p.U(1f);
-            (float open, float alpha, float icon, float textAlpha) = ExplainerLook.Band(lt);
-            float h = ExplainerLook.BandUnits * u, cy = w.CenterY;
-            p.PushAlpha(alpha);
-            p.PushSquash(1f, open, p.Width / 2f, cy);
-            p.Picture("ui.explainer.band", new Box(0f, cy - (h / 2f), p.Width, cy + (h / 2f)), (pw, ph) => UiRaster.ExplainerBand(pw, ph));
-            p.PopTransform();
-
-            float side = h * ExplainerLook.BandIconShare, iconLeft = 36f * u;
-            float textLeft = w.Icon != null ? iconLeft + side + (10f * u) : 30f * u, textRight = Math.Max(textLeft + u, p.Width - (30f * u));
-            if (w.Icon != null && icon > 0f)
-            {
-                Box box = new Box(iconLeft, cy - (side / 2f), iconLeft + side, cy + (side / 2f));
-                p.PushTransform(0f, 0f, 0.5f + (0.5f * icon), box.CenterX, box.CenterY);
-                w.Icon(p, box);
-                p.PopTransform();
-            }
-
-            if (textAlpha > 0f)
-            {
-                float scale = Fit(p, w.Lines, ExplainerLook.BandTextUnits, textRight - textLeft);
-                float line = p.U(ExplainerLook.CaptionType.Size) * scale * ExplainerLook.LineShare;
-                p.PushAlpha(textAlpha);
-                Lines(p, w.Lines, (textLeft + textRight) / 2f, cy - (line * w.Lines.Count / 2f), line, scale, BandLook);
-                p.PopAlpha();
-            }
-
-            p.PopAlpha();
-        }
-
-        /// <summary>"Tap to continue": it fades in, then breathes.</summary>
-        private static void TapLine(IPainter p, Explainer ex, float lt)
-        {
-            p.Mark("ui.explainer.tap");
-            float u = p.U(1f);
-            float y = float.IsNaN(ex.TapY) ? p.Height - p.Insets.Bottom - (ExplainerLook.TapFromBottomUnits * u) : ex.TapY;
-            (float s, float a) = ExplainerLook.Tap(lt);
-            var lines = new[] { ExplainerLook.Parse(PlaytestText.T("explainer.tap")) };
-            float scale = Fit(p, lines, ExplainerLook.TapUnits, p.Width - (60f * u));
-            float line = p.U(ExplainerLook.CaptionType.Size) * scale * ExplainerLook.LineShare;
-            p.PushAlpha(a);
-            p.PushTransform(0f, 0f, s, p.Width / 2f, y);
-            Lines(p, lines, p.Width / 2f, y - (line / 2f), line, scale, TapLook);
-            p.PopTransform();
-            p.PopAlpha();
         }
     }
 }

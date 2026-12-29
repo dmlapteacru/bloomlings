@@ -1698,6 +1698,13 @@ namespace Bloomlings.Playtest.Design
                 return true;
             }
 
+            // The pass: while a claimed reward's show covers the page back does what a tap does there.
+            if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.BloomPass && Pass.Show != null && Pass.Show.Covers(Now))
+            {
+                Pass.Show.Tap(Now);
+                return true;
+            }
+
             // The bingo: back puts the picture in front into its place first, then closes the page.
             if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.Bingo && Bingo != null && Bingo.Back(Now))
             {
@@ -1799,7 +1806,12 @@ namespace Bloomlings.Playtest.Design
             {
                 MakeoverOn(_overlays[_overlays.Count - 1].Overlay)?.Leave(Now, Sound);
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameTreasure) Treasure.Leave();
-                if (_overlays[_overlays.Count - 1].Overlay == Overlay.BloomPass) Pass.SeenAll();
+                if (_overlays[_overlays.Count - 1].Overlay == Overlay.BloomPass)
+                {
+                    Pass.SeenAll();
+                    Pass.EndShow();
+                }
+
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Trail) Trail?.Leave();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Bingo) Bingo?.Leave();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Account) Account.Close();
@@ -1824,7 +1836,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Closes presentation; sent online purchases remain in their durable owner-scoped outbox.</summary>
         private void ClearOverlays()
         {
-            if (IsOpen(Overlay.BloomPass)) Pass.SeenAll();
+            if (IsOpen(Overlay.BloomPass))
+            {
+                Pass.SeenAll();
+                Pass.EndShow();
+            }
+
             if (IsOpen(Overlay.Trail)) Trail?.Leave();
             if (IsOpen(Overlay.Bingo)) Bingo?.Leave();
             _overlays.Clear();
@@ -2265,8 +2282,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>How far the player has scrolled the stages popup's list up (pixels), or null while the view follows the green to the current stage.</summary>
         public float? StagesScroll { get; set; }
 
-        /// <summary>The open explainer's builder (from its page's layout, every frame) and its clock (made at its first frame).</summary>
-        private Func<IPainter, Explainer>? _explainer;
+        /// <summary>The open explainer (<see cref="HowToPlay"/>) and its clock (made at its first frame).</summary>
+        private Explainer? _explainer;
 
         private ExplainerClock? _explainerClock;
 
@@ -2278,13 +2295,12 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// Opens an explainer over the page on screen (the owner's word of 2026-12-15: Squeeze Pop's (i), "the info that shows
-        /// how a screen or a feature works"): <paramref name="build"/> makes it from the page's layout every frame, so it
-        /// follows the page on any screen. A tap shows the next item at once, or closes it once everything has shown; the
+        /// how a screen or a feature works"; since his word of 2026-12-28 a "How to play?" that knows nothing of the page). A tap shows the next step at once, or closes it once everything has shown; the
         /// system back closes it.
         /// </summary>
-        public void OpenExplainer(Func<IPainter, Explainer> build)
+        public void OpenExplainer(Explainer explainer)
         {
-            _explainer = build;
+            _explainer = explainer;
             _explainerClock = null;
             OpenOverlay(Overlay.Explainer);
         }
@@ -2946,9 +2962,8 @@ namespace Bloomlings.Playtest.Design
                     case Overlay.Explainer:
                         if (_explainer != null)
                         {
-                            Explainer explainer = _explainer(p);
-                            _explainerClock ??= new ExplainerClock(explainer.Items.Count, explainer.Warning != null, openedAt);
-                            Explainers.Draw(p, explainer, _explainerClock, Now, TapExplainer);
+                            _explainerClock ??= new ExplainerClock(_explainer.Steps.Count, _explainer.Note != null, openedAt);
+                            Explainers.Draw(p, _explainer, _explainerClock, Now, TapExplainer);
                         }
 
                         break;

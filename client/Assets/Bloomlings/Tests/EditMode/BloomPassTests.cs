@@ -266,10 +266,10 @@ namespace Bloomlings.Client.Tests
             Assert.That(o.Fills[0].From, Is.EqualTo(0.6f).Within(1e-5f));
             Assert.That(o.Fills[0].To, Is.EqualTo(1f));
             Assert.That(o.Fills[2].To, Is.EqualTo(0.7f).Within(1e-5f));
-            Assert.That(o.Fills[0].Start, Is.EqualTo(BloomPassLook.OpenDelay));
-            Assert.That(o.Fills[0].End - o.Fills[0].Start, Is.EqualTo(BloomPassLook.TierFillSeconds * 0.4f).Within(1e-4f), "a part tier in proportion");
-            Assert.That(o.Fills[1].End - o.Fills[1].Start, Is.EqualTo(BloomPassLook.TierFillSeconds).Within(1e-4f), "a whole tier");
-            Assert.That(o.Fills[1].Start - o.Fills[0].End, Is.EqualTo(BloomPassLook.BurstSeconds).Within(1e-4f), "the burst between");
+            Assert.That(o.Fills[0].Start, Is.EqualTo(BloomPassOpening.OpenDelay));
+            Assert.That(o.Fills[0].End - o.Fills[0].Start, Is.EqualTo(BloomPassOpening.TierFillSeconds * 0.4f).Within(1e-4f), "a part tier in proportion");
+            Assert.That(o.Fills[1].End - o.Fills[1].Start, Is.EqualTo(BloomPassOpening.TierFillSeconds).Within(1e-4f), "a whole tier");
+            Assert.That(o.Fills[1].Start - o.Fills[0].End, Is.EqualTo(BloomPassOpening.NextFillAfter).Within(1e-4f), "the burst between");
             Assert.That(o.BarEnd, Is.EqualTo(o.Fills[2].End).Within(1e-4f));
 
             BloomPassBarPose start = o.Bar(0f);
@@ -277,52 +277,175 @@ namespace Bloomlings.Client.Tests
             BloomPassBarPose filling = o.Bar((o.Fills[0].Start + o.Fills[0].End) / 2f);
             Assert.That(filling.Share, Is.GreaterThan(0.6f).And.LessThan(1f));
             Assert.That(filling.Node, Is.EqualTo(1));
-            BloomPassBarPose burst = o.Bar(o.Fills[0].End + 0.05f);
-            Assert.That((burst.Share, burst.Hearts, burst.Node), Is.EqualTo((0f, 0, 2)), "full: it bursts, empties and its node pops to tier 2");
-            Assert.That(burst.BurstAge, Is.EqualTo(0.05f).Within(1e-4f));
-            BloomPassBarPose second = o.Bar(o.Fills[1].End + 0.01f);
+            BloomPassBarPose full = o.Bar(o.Fills[0].End + 0.05f);
+            Assert.That((full.Share, full.Hearts, full.Node), Is.EqualTo((1f, 10, 1)), "full for a moment: 10/10 is seen");
+            Assert.That(full.BurstAge, Is.EqualTo(0.05f).Within(1e-4f));
+            BloomPassBarPose burst = o.Bar(o.Fills[0].End + BloomPassOpening.FullSeconds + 0.01f);
+            Assert.That((burst.Share, burst.Hearts, burst.Node), Is.EqualTo((0f, 0, 2)), "then empty, tier 2 on its node");
+            BloomPassBarPose second = o.Bar(o.Fills[1].End + BloomPassOpening.FullSeconds + 0.01f);
             Assert.That((second.Share, second.Node), Is.EqualTo((0f, 3)));
             BloomPassBarPose end = o.Bar(o.Total + 1f);
             Assert.That((end.Hearts, end.Node, end.NodeReached), Is.EqualTo((7, 3, false)));
             Assert.That(end.Share, Is.EqualTo(0.7f).Within(1e-5f));
 
-            // Then the rows: the scroll, the old divider fading, the disc and the Claims, the line growing out of the disc.
-            Assert.That(o.ScrollStart, Is.EqualTo(o.BarEnd + BloomPassLook.AfterBarSeconds).Within(1e-4f));
-            Assert.That(o.DiscAt, Is.EqualTo(o.ScrollStart + BloomPassLook.ScrollSeconds).Within(1e-4f));
-            Assert.That(o.LineStart, Is.EqualTo(o.DiscAt + BloomPassLook.DiscSeconds).Within(1e-4f));
-            Assert.That(o.Total, Is.EqualTo(o.LineStart + BloomPassLook.LineSeconds).Within(1e-4f));
-            Assert.That(o.RowsReached(o.ScrollStart - 0.01f), Is.EqualTo(0));
-            Assert.That(o.RowsReached(o.ScrollStart), Is.EqualTo(2));
-            Assert.That(o.ScrollShare(o.ScrollStart), Is.EqualTo(0f));
-            Assert.That(o.ScrollShare(o.DiscAt), Is.EqualTo(1f));
-            Assert.That(o.OldLineAlpha(o.ScrollStart + BloomPassLook.OldLineFadeSeconds), Is.EqualTo(0f));
-            Assert.That(o.DiscScale(o.DiscAt - 0.01f), Is.EqualTo(0f));
-            Assert.That(o.DiscScale(o.LineStart), Is.EqualTo(1f));
-            Assert.That(o.LineGrowth(o.LineStart), Is.EqualTo(0f));
-            Assert.That(o.LineGrowth(o.LineStart + (BloomPassLook.LineSeconds / 2f)), Is.GreaterThan(0.5f).And.LessThan(1f));
-            Assert.That(o.LineGrowth(o.Total), Is.EqualTo(1f));
-            Assert.That(o.ClaimShown(2, o.DiscAt - 0.01f) || o.ClaimShown(1, o.DiscAt - 0.01f), Is.False, "the new Claims wait for the disc");
-            Assert.That(o.ClaimShown(2, o.DiscAt), Is.True);
+            // From no tier there is no old line: the rows go at once.
+            Assert.That((o.HadLine, o.HasLine), Is.EqualTo((false, true)));
+            Assert.That(o.ScrollStart, Is.EqualTo(o.BarEnd + BloomPassOpening.AfterBarSeconds).Within(1e-4f));
+            Assert.That((o.LineGrowth(0f), o.Coin(0f).Scale, o.Padlock(o.LeapAt + 0.1f, 1000f)), Is.EqualTo((0f, 0f, (BloomPassLockPose?)null)));
+            Assert.That(o.ScrollEnd - o.ScrollStart, Is.EqualTo(BloomPassOpening.ScrollSeconds + BloomPassOpening.ScrollMore).Within(1e-4f), "a little longer over two tiers");
+            Assert.That((o.RowsReached(o.ScrollStart), o.RowsReached(o.ScrollEnd)), Is.EqualTo((0, 2)));
+            Assert.That((o.ScrollShare(o.ScrollStart), o.ScrollShare(o.ScrollEnd)), Is.EqualTo((0f, 1f)));
+            Assert.That(o.ClaimShown(2, o.CoinAt - 0.01f) || o.ClaimShown(1, o.CoinAt - 0.01f), Is.False, "the new Claims wait for the coin");
+            Assert.That(o.ClaimShown(2, o.CoinAt), Is.True);
             Assert.That(o.Done(o.Total) && !o.Done(o.Total - 0.01f), Is.True);
-            Assert.That(o.Total, Is.LessThan(4f), "about three seconds for two tiers");
 
             // Hearts within one tier: only the fill.
             var small = new BloomPassOpening(13, 15, 10, 20);
             Assert.That((small.Crossed, small.Fills.Count, small.Total), Is.EqualTo((0, 1, small.BarEnd)));
-            Assert.That(small.Fills[0].End - small.Fills[0].Start, Is.EqualTo(BloomPassLook.MinFillSeconds).Within(1e-4f), "never shorter than the least fill");
-            Assert.That((small.DiscScale(0f), small.LineGrowth(0f), small.RowsReached(0f)), Is.EqualTo((1f, 1f, 1)));
+            Assert.That(small.Fills[0].End - small.Fills[0].Start, Is.EqualTo(BloomPassOpening.MinFillSeconds).Within(1e-4f), "never shorter than the least fill");
+            Assert.That((small.Coin(0f).Scale, small.Coin(0f).Padlock, small.LineGrowth(0f), small.RowsReached(0f)), Is.EqualTo((1f, 1f, 1f, 1)));
 
             // Many tiers crossed: the bar shows the last three bursts only; the rows still move from the seen tier.
             var many = new BloomPassOpening(0, 86, 10, 20);
             Assert.That((many.BarFrom, many.FromReached, many.ToReached), Is.EqualTo((50, 0, 8)));
-            Assert.That(many.Fills.Count(f => f.Burst), Is.EqualTo(BloomPassLook.MaxBursts));
+            Assert.That(many.Fills.Count(f => f.Burst), Is.EqualTo(BloomPassOpening.MaxBursts));
             Assert.That(many.Bar(0f).Node, Is.EqualTo(6));
 
             // The pass completed: the last tier bursts and stays full on its node.
             var last = new BloomPassOpening(195, 200, 10, 20);
-            BloomPassBarPose full = last.Bar(last.BarEnd - 0.01f);
-            Assert.That((full.Share, full.Node, full.NodeReached), Is.EqualTo((1f, 20, true)));
+            BloomPassBarPose all = last.Bar(last.BarEnd - 0.01f);
+            Assert.That((all.Share, all.Node, all.NodeReached), Is.EqualTo((1f, 20, true)));
             Assert.That(last.Bar(last.Total + 1f).Hearts, Is.EqualTo(10));
+            Assert.That((last.HadLine, last.HasLine, last.LineGrowth(last.Total), last.Coin(last.Total).Scale), Is.EqualTo((true, false, 0f, 0f)), "nothing left to lock: no new line");
+        }
+
+        [Test]
+        public void TheOpening_TakesTheOldLineIn_ThePadlockSpringsOffOpen_TheRowsGoThroughTheBoundary_AndTheNewLineGrows()
+        {
+            var o = new BloomPassOpening(83, 94, 10, 20);
+            Assert.That((o.FromReached, o.ToReached, o.HadLine, o.HasLine), Is.EqualTo((8, 9, true, true)));
+            Assert.That(o.Total, Is.GreaterThan(3.5f).And.LessThan(5f), "about four seconds for one tier, as in the owner's recording");
+
+            // One after another, nothing standing still between.
+            float[] order = { o.BarEnd, o.LineInAt, o.LeapAt, o.TopAt, o.ScrollStart, o.CoinAt, o.StampedAt, o.LineStart, o.Total };
+            Assert.That(order, Is.Ordered);
+            Assert.That(o.Padlock(o.ScrollStart, 700f), Is.Not.Null, "the padlock still falls as the rows set out");
+            Assert.That(o.CoinAt, Is.LessThan(o.ScrollEnd), "the coin comes as the rows arrive");
+
+            // The old line goes into its coin, which turns over to its empty face as the padlock leaps.
+            Assert.That(o.LineGrowth(o.LineInAt), Is.EqualTo(1f));
+            Assert.That(o.LineGrowth(o.LineInAt + BloomPassOpening.LineInSeconds), Is.EqualTo(0f).Within(1e-4f));
+            Assert.That((o.Coin(0f).Padlock, o.Coin(o.LeapAt + 0.01f).Padlock), Is.EqualTo((1f, 0f)));
+            Assert.That(o.Coin(o.LeapAt).Turn, Is.LessThan(0.1f), "edge on as the padlock leaves it");
+            Assert.That(o.Coin(o.TopAt).Scale, Is.GreaterThan(1f));
+            Assert.That(o.Coin(o.ScrollStart + 0.05f).Scale, Is.EqualTo(0f));
+
+            // Up shut, open at the top, down over the rows and gone.
+            BloomPassLockPose first = o.Padlock(o.LeapAt, 700f)!.Value, top = o.Padlock(o.TopAt + 0.05f, 700f)!.Value, falling = o.Padlock(o.TopAt + 0.4f, 700f)!.Value;
+            Assert.That((first.X, first.Y, first.Open), Is.EqualTo((0f, 0f, 0f)), "off the coin's middle, shut");
+            Assert.That(first.Height, Is.EqualTo(BloomPassLook.DiscSize * BloomPassLook.LockOnDisc).Within(0.5f), "as large as it was on the coin");
+            Assert.That(top.Y, Is.LessThan(-90f));
+            Assert.That(top.Open, Is.GreaterThan(0.9f));
+            Assert.That(falling.Y, Is.GreaterThan(100f));
+            Assert.That(falling.X, Is.GreaterThan(top.X));
+            Assert.That(falling.Turn, Is.GreaterThan(40f));
+            Assert.That(o.Padlock(o.TopAt + 0.8f, 700f), Is.Null);
+            Assert.That(o.Padlock(o.LeapAt - 0.01f, 700f), Is.Null);
+
+            // The boundary keeps its place on the screen while the rows go up through it; the node it passes is reached then.
+            var insets = new Insets(110f, 63f);
+            BloomPassRegions Rows(float t)
+            {
+                BloomPassRegions still = BloomPassLook.Layout(1080f, 2340f, insets, 20, 8);
+                float from = BloomPassLook.Focus(still, 8), to = BloomPassLook.Focus(still, 9);
+                return BloomPassLook.Layout(1080f, 2340f, insets, 20, 8, Motion.Mix(from, to, o.ScrollShare(t)));
+            }
+
+            float line = BloomPassLook.EdgeY(Rows(0f).Free, o.Edge(0f));
+            Assert.That(line, Is.EqualTo(Rows(0f).Line!.Value).Within(0.01f), "at rest it is the divider's place");
+            for (float t = o.ScrollStart; t <= o.ScrollEnd; t += 1f / 60f)
+            {
+                BloomPassRegions r = Rows(t);
+                Assert.That(BloomPassLook.EdgeY(r.Free, o.Edge(t)), Is.EqualTo(line).Within(0.5f), "at " + t);
+                Assert.That(o.RowsReached(t), Is.EqualTo(r.Nodes[8].CenterY <= line + 0.01f ? 9 : 8), "at " + t);
+            }
+
+            Assert.That((o.Light(0f), o.Light(o.ScrollStart), o.Light(o.Total)), Is.EqualTo((0f, 1f, 0f)));
+
+            // The new coin: empty, over, its padlock stamped on, the line out of it.
+            Assert.That((o.Coin(o.CoinAt + 0.1f).Padlock, o.Coin(o.StampedAt + 0.01f).Padlock > 1.2f, o.LineGrowth(o.LineStart)), Is.EqualTo((0f, true, 0f)));
+            BloomPassCoinPose rest = o.Coin(o.Total);
+            Assert.That(rest.Scale, Is.EqualTo(1f).Within(0.01f));
+            Assert.That(rest.Turn, Is.EqualTo(1f).Within(0.01f));
+            Assert.That(rest.Padlock, Is.EqualTo(1f).Within(0.02f));
+            Assert.That(o.LineGrowth(o.Total), Is.EqualTo(1f));
+        }
+
+        [TestCase(83, 94)]
+        [TestCase(36, 57)]
+        [TestCase(3, 11)]
+        [TestCase(0, 200)]
+        [TestCase(188, 200)]
+        public void TheOpening_NeverJumps(int from, int to)
+        {
+            var o = new BloomPassOpening(from, to, 10, 20);
+            const float step = 1f / 240f;
+            (float Line, float Scroll, float Light, float Coin, float Turn, float Swell) before = At(-1f);
+            BloomPassLockPose? lockBefore = null;
+            for (float t = -1f; t < o.Total + 1f; t += step)
+            {
+                var now = At(t);
+                foreach (float v in new[] { now.Line, now.Scroll, now.Light, now.Coin, now.Turn, now.Swell, o.Bar(t).Share, o.Coin(t).Padlock })
+                {
+                    Assert.That(float.IsFinite(v) && v >= 0f && v < 1.6f, Is.True, v + " at " + t);
+                }
+
+                Assert.That(Math.Abs(now.Line - before.Line), Is.LessThan(0.04f), "the line at " + t);
+                Assert.That(now.Scroll - before.Scroll, Is.InRange(0f, 0.02f), "the rows only go up, at " + t);
+                Assert.That(Math.Abs(now.Light - before.Light), Is.LessThan(0.03f), "the light at " + t);
+                Assert.That(Math.Abs(now.Coin - before.Coin), Is.LessThan(0.09f), "the coin at " + t);
+                Assert.That(Math.Abs(now.Turn - before.Turn) * Math.Max(now.Coin, before.Coin), Is.LessThan(0.09f), "its turn at " + t);
+                Assert.That(Math.Abs(now.Swell - before.Swell), Is.LessThan(0.03f), "the node at " + t);
+                BloomPassLockPose? padlock = o.Padlock(t, 900f);
+                if (padlock is BloomPassLockPose p && lockBefore is BloomPassLockPose q)
+                {
+                    Assert.That(Math.Abs(p.X - q.X) + Math.Abs(p.Y - q.Y), Is.LessThan(16f), "the padlock at " + t);
+                    Assert.That(Math.Abs(p.Turn - q.Turn), Is.LessThan(4f), "the padlock's turn at " + t);
+                    Assert.That(p.Open, Is.InRange(0f, 1.25f));
+                }
+
+                (before, lockBefore) = (now, padlock);
+            }
+
+            (float Line, float Scroll, float Light, float Coin, float Turn, float Swell) At(float t) => (o.LineGrowth(t), o.ScrollShare(t), o.Light(t), o.Coin(t).Scale, o.Coin(t).Turn, o.NodeSwell(o.ToReached, t));
+        }
+
+        [Test]
+        public void TheDividersPictures_LieInsideTheirSheet_AndAreRecorded()
+        {
+            Assert.That(OwnerPictures.SlotOf(BloomPassDividerSheet.BloompassDivider), Is.EqualTo("ui.bloompass.divider"));
+            foreach (string record in new[] { Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "SOURCE.md"), Path.Combine(Application.dataPath, "..", "THIRD_PARTY_NOTICES.md") })
+            {
+                Assert.That(File.ReadAllText(record), Does.Contain("bloompass-divider.png"), record);
+            }
+
+            SheetCell[] cells = { BloomPassDividerSheet.Coin, BloomPassDividerSheet.Body, BloomPassDividerSheet.Shackle };
+            for (int i = 0; i < cells.Length; i++)
+            {
+                Box a = cells[i].Source;
+                Assert.That(a.Left >= 0f && a.Top >= 0f && a.Right <= 640f && a.Bottom <= 188f, Is.True);
+                for (int k = 0; k < i; k++)
+                {
+                    Assert.That(a.Overlaps(cells[k].Source), Is.False);
+                }
+            }
+
+            // The shackle shut stands where the owner's whole padlock has it: over the body, its feet hidden behind it.
+            Box body = BloomPassDividerSheet.Body.At(0f, 0f, 1f), bow = BloomPassDividerSheet.Shackle.At(BloomPassDividerSheet.HingeX, BloomPassDividerSheet.HingeY, 1f);
+            Assert.That(bow.Top, Is.EqualTo(-0.5f).Within(0.02f));
+            Assert.That(body.Bottom, Is.EqualTo(0.5f).Within(0.02f));
+            Assert.That(bow.Bottom, Is.GreaterThan(body.Top).And.LessThan(body.CenterY));
+            Assert.That(bow.CenterX, Is.EqualTo(body.CenterX).Within(0.02f));
         }
 
         [Test]

@@ -206,14 +206,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.minigame.droplet.splash"), "the splash drawn over the 50");
             });
 
-            yield return new Fixture(505, "droplet-explainer", "Droplet Drop's explainer: the bar and the points lit with their caption, the branch with its drops, the pots with theirs, Tap to continue", (p, data) =>
+            yield return new Fixture(505, "droplet-explainer", "Droplet Drop's (i): the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect drops, drop them into the pots, fill the bar for the chest; the middle pot in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                DropletDropRegions r = DropletDropScreen.Regions(p);
-                Tap(p, r.Info);
-                Run(app, p, 3.2f);
-                Expect(app.IsOpen(Overlay.Explainer), "the (i) opens the explainer");
-                Expect(Shows(p, PlaytestText.T("explainer.tap")), "every item shown, Tap to continue");
+                ExpectHowTo(app, p, DropletDropScreen.Regions(p).Info, 4, "minigame.droplet.howto.note");
             });
 
             yield return new Fixture(506, "droplet-further", "Further on: three milestones reached, the bar near the fourth, a drop sinking into the 50's gilded pot with +50, another hopping down", (p, data) =>

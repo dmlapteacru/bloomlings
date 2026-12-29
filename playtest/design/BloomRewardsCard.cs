@@ -65,7 +65,7 @@ namespace Bloomlings.Playtest.Design
                 }
             }, app.CardTip, app);
             Title(p, r);
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(HowToPlay.BloomRewards()));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
             RewardCards.Tip(p, r, app.CardTip, app, i => RewardTips.Said("level", steps[i].Level, steps[i].Grant is { } grant ? Rewards(p, grant).Count : 1, i < current), _ => null);
             p.PopTransform();
@@ -140,36 +140,6 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>What a milestone gives: its coins (the coin heap that fits the amount), nothing else since the owner's word of 2026-12-27.</summary>
         internal static List<RewardCards.Item> Rewards(IPainter p, MilestoneGrant grant) => new List<RewardCards.Item> { RewardCards.CoinsItem(p, grant.Petals) };
-
-        /// <summary>The popup's explainer (its (i)): the bar, then the next milestone's card under it.</summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            IReadOnlyList<BloomStep> steps = Steps(app);
-            int current = BloomRewardsLook.CurrentIndex(steps);
-            BloomRewardsRegions r = Regions(p, app, steps.Count, current);
-            float u = p.U(1f);
-            var ex = new Explainer { Logo = (pp, box) => Kit.WoodSign(pp, box, PlaytestText.T("bloomrewards.title"), T.Title, SignDecor.Ivy), LogoBox = r.Sign };
-
-            var bar = new ExplainItem(PlaytestText.T("bloomrewards.explain.bar")) { CaptionUnits = 44f };
-            (_, float barLine, _) = Explainers.Caption(p, bar);
-            bar.At(r.Card.CenterX, r.Pill.Bottom + p.U(60f) + barLine)
-                .Spot(r.Bar, 6f, (r.Bar.Height / 2f / u) + 6f)
-                .ArrowTo(r.Bar, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-            ex.Items.Add(bar);
-
-            if (current < steps.Count && Visible(r, current))
-            {
-                Box row = r.Rows[current];
-                var next = new ExplainItem(PlaytestText.T("bloomrewards.explain.next")) { CaptionUnits = 44f };
-                (_, float nextLine, _) = Explainers.Caption(p, next);
-                next.At(r.Card.CenterX, row.Bottom + p.U(80f) + nextLine)
-                    .Spot(row, 6f, 24f)
-                    .ArrowTo(row, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-                ex.Items.Add(next);
-            }
-
-            return ex;
-        }
 
         /// <summary>Whether row <paramref name="index"/> is whole in the well's view.</summary>
         private static bool Visible(BloomRewardsRegions r, int index) => r.Rows[index].Top >= r.View.Top && r.Rows[index].Bottom <= r.View.Bottom;

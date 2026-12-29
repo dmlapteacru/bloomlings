@@ -153,15 +153,10 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 1f);
             });
 
-            yield return new Fixture(767, "gardenrace-explainer", "The race's (i) mid-race: the explainer over the page, the goal plaque lit (win levels to collect snails), the chests lit, the win streak lit, Tap to continue", (p, data) =>
+            yield return new Fixture(767, "gardenrace-explainer", "The race's (i) mid-race: the owner's \"How to play?\" of 2026-12-28, nothing of it tied to the page: win levels, collect snails, get ahead of the others, finish in the top three to win a chest; the streak in the note", (p, data) =>
             {
                 DesignApp app = Open(p, data, 0.6f, TimeSpan.FromMinutes(35), 74, 2);
-                GardenRaceRegions r = GardenRaceLook.Layout(p.Width, p.Height, p.Insets);
-                Tap(p, r.Info);
-                Run(app, p, 3f);
-                Expect(app.IsOpen(Overlay.Explainer), "the (i) opens the explainer");
-                Expect(app.OpenExplainerClock is { } clock && clock.Items == 3, "three items");
-                Expect(Shows(p, PlaytestText.T("explainer.tap")), "Tap to continue");
+                ExpectHowTo(app, p, GardenRaceLook.Layout(p.Width, p.Height, p.Insets).Info, 4, "gardenrace.howto.note");
             });
         }
     }

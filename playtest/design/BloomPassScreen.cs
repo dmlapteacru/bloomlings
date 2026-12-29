@@ -62,6 +62,64 @@ namespace Bloomlings.Playtest.Design
         {
             Opening = Game.Unseen ? new BloomPassOpening(Game.Seen, Game.Points, BloomPassPlan.PointsPerTier, BloomPassPlan.Tiers.Count) : null;
             OpeningAt = now;
+            _openingSounds = null;
+            if (!(Opening is BloomPassOpening o))
+            {
+                return;
+            }
+
+            // Its sounds: each burst of the bar, the padlock clicking open, the new one stamped on its coin.
+            _openingSounds = new MomentSounds();
+            foreach (BloomPassFill fill in o.Fills)
+            {
+                if (fill.Burst)
+                {
+                    _openingSounds.Add(now + fill.End, SoundCue.Clear);
+                }
+            }
+
+            if (o.Crossed > 0 && o.HadLine)
+            {
+                _openingSounds.Add(now + o.TopAt - 0.07f, SoundCue.Key);
+            }
+
+            if (o.Crossed > 0 && o.HasLine)
+            {
+                _openingSounds.Add(now + o.StampedAt, SoundCue.Click);
+            }
+        }
+
+        /// <summary>The opening's sounds due now, each once.</summary>
+        internal void PlayOpening(float now)
+        {
+            while (Opening != null && _openingSounds != null && _openingSounds.Next(now, out SoundCue cue))
+            {
+                _app?.Sound.Play(cue);
+            }
+        }
+
+        private MomentSounds? _openingSounds;
+
+        /// <summary>The show of the reward claimed last (<see cref="RewardShow"/>; the owner's word and recording of 2026-12-28), or null once it is over.</summary>
+        public RewardShow? Show { get; private set; }
+
+        /// <summary>The page is left, or its show is over: what was claimed is credited long since.</summary>
+        public void EndShow() => Show = null;
+
+        /// <summary>A tap on a Claim: <see cref="Claim"/>, and the reward's show over the page.</summary>
+        public void ClaimWithShow(int tier, BloomPassTrack track, float now)
+        {
+            if (_app == null)
+            {
+                return;
+            }
+
+            long coins = _app.ShownPetals;
+            AvatarItem avatar = _app.Meta.Profile.Avatar;
+            if (Claim(tier, track, now))
+            {
+                Show = BloomPassScreen.ShowOf(BloomPassScreen.RewardOf(tier, track), now, coins, avatar);
+            }
         }
 
         /// <summary>The page has shown every heart (its opening played or was skipped, or the page closed): written once.</summary>
@@ -106,6 +164,7 @@ namespace Bloomlings.Playtest.Design
             Game.StartAt(localNow.ToUniversalTime());
             UnlockAt = Never;
             Opening = null;
+            Show = null;
             _claimedAt.Clear();
             Save();
         }
@@ -159,7 +218,7 @@ namespace Bloomlings.Playtest.Design
             Game.Claim(tier, track);
             _claimedAt[Index(tier, track)] = now;
             Save();
-            _app.Sound.Play(SoundCue.Win);
+            _app.Sound.Play(SoundCue.Clear);
             return true;
         }
 
@@ -211,8 +270,6 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A button under the explainer: it does nothing there, but keeps its look (none would grey it).</summary>
         private static readonly Action s_covered = () => { };
 
-        private static readonly string s_gift = PainterBase.DecorPrefix + OwnerPictures.RooftopChest;
-
         /// <summary>The page laid out now: its rows scrolled where the player left them, or to the tier being earned.</summary>
         public static BloomPassRegions Regions(IPainter p, DesignApp app)
         {
@@ -222,7 +279,7 @@ namespace Bloomlings.Playtest.Design
             BloomPassOpening? o = s.Opening;
             if (o != null)
             {
-                // The opening: the rows as last seen, then scrolling to the new tier being earned.
+                // The opening: the rows as last seen, then on their way up to the new tier being earned.
                 float t = app.Now - s.OpeningAt;
                 BloomPassRegions rows = BloomPassLook.Layout(p.Width, p.Height, p.Insets, count, o.RowsReached(t));
                 float from = BloomPassLook.Focus(rows, Math.Min(count, o.FromReached + 1) - 1);
@@ -235,7 +292,7 @@ namespace Bloomlings.Playtest.Design
             return BloomPassLook.Layout(p.Width, p.Height, p.Insets, count, g.Reached, scroll);
         }
 
-        /// <summary>The tiers the rows show reached now (the opening's until its scroll starts).</summary>
+        /// <summary>The tiers the rows show reached now (on an opening those the boundary has passed).</summary>
         private static int RowsReached(DesignApp app) =>
             app.Pass.Opening is BloomPassOpening o ? o.RowsReached(app.Now - app.Pass.OpeningAt) : app.Pass.Game.Reached;
 
@@ -248,8 +305,10 @@ namespace Bloomlings.Playtest.Design
                 s.SeenAll();
             }
 
+            s.PlayOpening(app.Now);
             BloomPassRegions r = Regions(p, app);
-            bool live = !app.DrawingCovered;
+            bool shows = s.Show != null && s.Show.Covers(app.Now);
+            bool live = !app.DrawingCovered && !shows;
             bool playing = s.Playing(app.Now);
             p.Mark("ui.bloompass");
             p.FillRect(new Box(0f, 0f, p.Width, p.Height), C.BloomPassWell);
@@ -262,7 +321,7 @@ namespace Bloomlings.Playtest.Design
             WellAndRows(p, app, r, since, live, playing);
             BarSparkles(p, r.Bar, UiRaster.ProgressWell(r.Bar), Pose(app).BurstAge);
             LogoAndTimer(p, app, r);
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, live ? () => app.OpenExplainer(pp => Guide(pp, app)) : (Action?)null);
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, live ? () => app.OpenExplainer(HowToPlay.Pass()) : (Action?)null);
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", live ? app.CloseOverlay : (Action?)null);
             Tips(p, app, r, since);
 
@@ -277,7 +336,112 @@ namespace Bloomlings.Playtest.Design
                     app.PassScroll = Math.Max(0f, Math.Min(max, (app.PassScroll ?? scroll) - dy));
                 });
             }
+
+            Shows(p, app, r, since);
         }
+
+        /// <summary>The claimed reward's show over the page (<see cref="RewardShowView"/>), and what the next ones will need asked for ahead while Claims wait.</summary>
+        private static void Shows(IPainter p, DesignApp app, BloomPassRegions r, float since)
+        {
+            BloomPassSession s = app.Pass;
+            if (s.Show != null)
+            {
+                if (!RewardShowView.Draw(p, app, s.Show))
+                {
+                    s.EndShow();
+                }
+
+                return;
+            }
+
+            if (p is IPictureWarmer { WarmsPictures: true } warmer)
+            {
+                // What an opening brings into view: asked for while its bar fills, so the rows never stop for it on their way; and always the little
+                // that any opening needs, for the next one.
+                warmer.Warm(() =>
+                {
+                    RewardShowView.AskStars(p);
+                    RewardCards.AskChips(p);
+                    p.HasSprite(PassDivider.Sheet);
+                    for (int i = s.Opening?.FromReached ?? BloomPassPlan.Tiers.Count; i < Math.Min(BloomPassPlan.Tiers.Count, (s.Opening?.ToReached ?? 0) + RowsAhead); i++)
+                    {
+                        foreach (BloomPassTrack track in s_tracks)
+                        {
+                            BloomPassReward reward = RewardOf(i + 1, track);
+                            Reward(p, reward, BloomPassLook.Card(track == BloomPassTrack.Free ? r.Free[i] : r.Premium[i], Counts(reward)).Icon);
+                        }
+                    }
+                });
+            }
+
+            // The Claims in view: their rewards at the show's size and the places they go to.
+            if (p is IPictureWarmer { WarmsPictures: true } && s.Game.Claimable > 0)
+            {
+                s_claims.Clear();
+                for (int i = 0; i < BloomPassPlan.Tiers.Count && s_claims.Count < MostWarmed; i++)
+                {
+                    foreach (BloomPassTrack track in s_tracks)
+                    {
+                        if (s.Game.CanClaim(i + 1, track) == BloomPassClaim.Claimed && r.Free[i].Bottom > r.View.Top && r.Free[i].Top < r.View.Bottom)
+                        {
+                            s_claims.Add(ShowOf(RewardOf(i + 1, track), 0f, 0L, app.Meta.Profile.Avatar));
+                        }
+                    }
+                }
+
+                RewardShowView.Warm(p, app, s_claims);
+            }
+        }
+
+        /// <summary>The rows under the new divider that may come into view (a tall phone's).</summary>
+        private const int RowsAhead = 6;
+
+        private const int MostWarmed = 8;
+
+        private static readonly BloomPassTrack[] s_tracks = { BloomPassTrack.Free, BloomPassTrack.Premium };
+
+        private static readonly List<RewardShow> s_claims = new List<RewardShow>();
+
+        /// <summary>The show of <paramref name="reward"/> claimed at <paramref name="at"/>, the page's coins and avatar before it given: the reward alone, or a gift chest with what it holds.</summary>
+        internal static RewardShow ShowOf(BloomPassReward reward, float at, long coins, AvatarItem avatar)
+        {
+            var items = new List<RewardShowItem>();
+            if (reward.Kind != BloomPassRewardKind.Gift)
+            {
+                RewardShowPlace place = reward.Kind == BloomPassRewardKind.Coins ? RewardShowPlace.Coins : reward.Kind == BloomPassRewardKind.Avatar ? RewardShowPlace.Avatar : RewardShowPlace.Level;
+                items.Add(new RewardShowItem((p, box) => Reward(p, reward, box), Amount(reward), place, reward.Kind == BloomPassRewardKind.Coins ? reward.Amount : 0));
+                return new RewardShow(items, null, at, coins, avatar);
+            }
+
+            void Holds(SlingshotStage held, RewardShowPlace place, int sum) =>
+                items.Add(new RewardShowItem((p, box) => SlingshotScreen.RewardIcon(p, held, box), string.Empty, place, sum, held));
+            if (reward.Amount > 0)
+            {
+                Holds(SlingshotStage.Of(SlingshotRewardKind.Coins, reward.Amount), RewardShowPlace.Coins, reward.Amount);
+            }
+
+            if (reward.Gift is BoosterGrant grant)
+            {
+                foreach ((string id, int count) in new[] { (BloomPassPlan.ExtraSlot, grant.ExtraSlot), (BloomPassPlan.Shuffle, grant.Shuffle), (BloomPassPlan.Return, grant.Return), (BloomPassPlan.BloomBurst, grant.BloomBurst) })
+                {
+                    if (count > 0)
+                    {
+                        Holds(SlingshotStage.Of(SlingshotRewardKind.Booster, count, id), RewardShowPlace.Level, 0);
+                    }
+                }
+            }
+
+            return new RewardShow(items, ChestPlan.Pass, at, coins, avatar);
+        }
+
+        /// <summary>What a reward's count says: coins "+N", boosters "×N" (the owner's word of 2026-12-21), minutes; nothing for a gift or an avatar.</summary>
+        private static string Amount(BloomPassReward reward) => reward.Kind switch
+        {
+            BloomPassRewardKind.Unlimited => PlaytestText.F("bloompass.minutes", reward.Amount),
+            BloomPassRewardKind.Coins => PlaytestText.F("bloompass.plus", NumberText.Group(reward.Amount)),
+            BloomPassRewardKind.Booster => PlaytestText.F("offer.times", NumberText.Group(reward.Amount)),
+            _ => string.Empty,
+        };
 
         /// <summary>The cards' tooltips over the page, shared with the reward popups (<see cref="RewardCards"/>; the owner's word of 2026-12-25: "in the pass too").</summary>
         private static void Tips(IPainter p, DesignApp app, BloomPassRegions r, float since)
@@ -296,7 +460,7 @@ namespace Bloomlings.Playtest.Design
 
         private static BloomPassTrack Track(int card) => card % 2 == 0 ? BloomPassTrack.Free : BloomPassTrack.Premium;
 
-        private static BloomPassReward RewardOf(int tier, BloomPassTrack track) => track == BloomPassTrack.Free ? BloomPassPlan.Tiers[tier - 1].Free : BloomPassPlan.Tiers[tier - 1].Premium;
+        internal static BloomPassReward RewardOf(int tier, BloomPassTrack track) => track == BloomPassTrack.Free ? BloomPassPlan.Tiers[tier - 1].Free : BloomPassPlan.Tiers[tier - 1].Premium;
 
         /// <summary>What a gift chest holds: its coins, then its boosters (null: another reward).</summary>
         private static IReadOnlyList<RewardCards.Item>? Held(IPainter p, BloomPassReward reward)
@@ -378,8 +542,18 @@ namespace Bloomlings.Playtest.Design
             float flash = BloomPassLook.BurstFlash(pose.BurstAge);
             if (flash > 0f)
             {
+                // White hot along the whole channel, the hottest at its edges (over the full bar, then over the empty one: no white veil on the dark).
                 p.Mark("ui.bloompass.fx");
-                p.FillRound(well, well.Height / 2f, Rgba.White.WithAlpha(flash));
+                float u = channel.Height;
+                if (pose.Share > 0.99f)
+                {
+                    p.FillRound(well, well.Height / 2f, Rgba.White.WithAlpha(0.8f * flash));
+                }
+
+                for (int ring = 3; ring >= 1; ring--)
+                {
+                    p.StrokeRound(well.Inset(-0.04f * u), (well.Height / 2f) + (0.04f * u), 0.11f * u * ring, (ring == 1 ? Rgba.White : C.BloomPassLine).WithAlpha(flash * (ring == 1 ? 1f : 0.5f)));
+                }
             }
 
             ProgressBars.OnBar(p, channel, channel.CenterX, well.Width, pose.Hearts + "/" + BloomPassPlan.PointsPerTier);
@@ -400,7 +574,9 @@ namespace Bloomlings.Playtest.Design
             float pop = BloomPassLook.NodePop(pose.BurstAge);
             if (flash > 0f)
             {
-                p.FillCircle(r.Badge.CenterX, r.Badge.CenterY, r.Badge.Height * 0.5f * pop, Rgba.White.WithAlpha(flash * 0.8f));
+                float wide = r.Badge.Height * 0.5f * pop;
+                p.FillCircle(r.Badge.CenterX, r.Badge.CenterY, wide * 1.14f, C.BloomPassLine.WithAlpha(flash));
+                p.StrokeCircle(r.Badge.CenterX, r.Badge.CenterY, wide * (1.05f + (0.55f * Motion.Out(pose.BurstAge / BloomPassLook.BurstSeconds))), wide * 0.16f, C.BloomPassLine.WithAlpha(flash));
             }
 
             Node(p, r.Badge.Scale(pop, pop), pose.Node, pose.NodeReached ? BloomPassRowState.Reached : BloomPassRowState.Current);
@@ -424,34 +600,21 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            p.Mark("ui.bloompass.fx");
+            // Gold, orange and pink: white ones would be lost on the cream panel.
             for (int i = 0; i < BloomPassLook.BarSparkles; i++)
             {
-                if (!(BloomPassLook.BarSparkle(i, age) is (float x, float dy, float scale, float alpha, bool star)))
+                if (BloomPassLook.BarSparkle(i, age) is (float x, float dy, float scale, float alpha, bool star))
                 {
-                    continue;
+                    float side = channel.Height * scale * (star ? 1f : 0.8f);
+                    RewardShowView.Star(well.Left + (well.Width * x), channel.CenterY + (dy * channel.Height), side, star ? 0f : 45f, alpha, s_sparkles[i % s_sparkles.Length]);
                 }
-
-                float side = channel.Height * scale;
-                if (side < 1f)
-                {
-                    continue;
-                }
-
-                float cx = well.Left + (well.Width * x), cy = channel.CenterY + (dy * channel.Height);
-                p.PushAlpha(alpha);
-                if (star)
-                {
-                    p.Picture("frame.sparkle", Box.FromCenter(cx, cy, side, side * 1.3f), (w, h) => ProfileFrameMotion.Star(w, h));
-                }
-                else
-                {
-                    p.Shape("fx.sparkle", Box.FromCenter(cx, cy, side * 0.7f, side * 0.7f), Rgba.White);
-                }
-
-                p.PopAlpha();
             }
+
+            RewardShowView.Stars(p, "ui.bloompass.fx");
         }
+
+        /// <summary>The burst's sparkles (0xRRGGBB).</summary>
+        private static readonly uint[] s_sparkles = { 0xFFC21Au, 0xFF7FB4u, 0xFFA21Fu, 0xFFE27Au, 0xFF5C93u };
 
         /// <summary>His logo and the season's time left on the cream pill with the stopwatch under it.</summary>
         private static void LogoAndTimer(IPainter p, DesignApp app, BloomPassRegions r)
@@ -473,9 +636,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// His red well with the head row, the track, the rows past the divider dimmed, the cards, the nodes and the divider (the
-        /// owner's word of 2026-12-21: the thick gold line under the last reached tier with the padlock disc on the track; on an
-        /// opening the old one fades as the rows scroll, the disc pops in at the new place and the line grows out of it), the rows
-        /// clipped to its view; then the claims' copies of their rewards jumping out over everything.
+        /// owner's word of 2026-12-21: the thick gold line under the last reached tier with the padlock's coin on the track; on an opening the
+        /// line runs into its coin, the padlock springs off it, the rows go up through the boundary's light and the new coin grows the line
+        /// again, <see cref="PassDivider"/>), the rows clipped to its view; then the claims' copies of their rewards jumping out over everything.
         /// </summary>
         private static void WellAndRows(IPainter p, DesignApp app, BloomPassRegions r, float since, bool live, bool playing)
         {
@@ -500,14 +663,20 @@ namespace Bloomlings.Playtest.Design
 
             // The rows, clipped to the view under the head row; those not reached yet sit darker.
             p.PushClipRound(r.View, 0f);
-            if (BloomPassLook.DimFrom(r, rows) is float dim && dim < r.View.Bottom)
+            float? edge = o != null && o.Crossed > 0 ? BloomPassLook.EdgeY(r.Free, o.Edge(t)) : BloomPassLook.DimFrom(r, rows);
+            if (edge is float dim && dim < r.View.Bottom)
             {
+                if (o != null)
+                {
+                    PassDivider.Light(p, r, dim, o.Light(t), t);
+                }
+
                 p.Mark("ui.bloompass.divider");
                 p.FillRect(new Box(r.Well.Left, Math.Max(r.View.Top, dim), r.Well.Right, r.Well.Bottom), C.BloomPassDim.WithAlpha(BloomPassLook.DimAlpha));
             }
 
             p.Mark("ui.bloompass.track");
-            float reachedY = rows <= 0 ? r.Track.Top : rows >= count ? r.Track.Bottom : r.Line ?? r.Track.Top;
+            float reachedY = o != null && o.Crossed > 0 ? edge!.Value : rows <= 0 ? r.Track.Top : rows >= count ? r.Track.Bottom : r.Line ?? r.Track.Top;
             p.FillRound(r.Track, r.Track.Width / 2f, C.BloomPassTrack);
             if (reachedY > r.Track.Top)
             {
@@ -549,27 +718,17 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 BloomPassRowState state = BloomPassLook.State(i + 1, rows, count);
-                float scale = state == BloomPassRowState.Current ? BloomPassLook.CurrentNodeScale * swell : 1f;
+                float scale = (state == BloomPassRowState.Current ? BloomPassLook.CurrentNodeScale * swell : 1f) * (o?.NodeSwell(i + 1, t) ?? 1f);
                 Node(p, r.Nodes[i].Scale(scale, scale), i + 1, state, r.Nodes[i].Top >= r.View.Top && r.Nodes[i].Bottom <= r.View.Bottom);
             }
 
-            if (o != null && t >= o.ScrollStart && o.Crossed > 0)
+            if (o != null && o.Crossed > 0)
             {
-                // The opening's divider: the old one fading, then the disc at the new place and the line growing out of it.
-                float old = o.OldLineAlpha(t);
-                if (old > 0f && BloomPassLook.LineAt(r.Free, o.FromReached) is float oldY)
-                {
-                    Divider(p, r, oldY, 1f, 1f, old);
-                }
-
-                if (r.Line is float y && t >= o.DiscAt)
-                {
-                    Divider(p, r, y, o.LineGrowth(t), o.DiscScale(t), 1f);
-                }
+                PassDivider.Opening(p, r, o, edge!.Value, t);
             }
             else if (r.Line is float y)
             {
-                Divider(p, r, y, 1f, 1f, 1f);
+                PassDivider.Rest(p, r, y);
             }
 
             p.PopClip();
@@ -582,12 +741,8 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The divider at <paramref name="y"/>: the gold line grown to <paramref name="growth"/> and the padlock disc at <paramref name="disc"/> of its size.</summary>
-        private static void Divider(IPainter p, BloomPassRegions r, float y, float growth, float disc, float alpha)
-        {
-            (Box line, Box discBox) = BloomPassLook.Divider(r, y, growth);
-            RewardCards.Divider(p, line, discBox, r.K, disc, alpha);
-        }
+        /// <summary>Whether a reward's card has a count on it.</summary>
+        private static bool Counts(BloomPassReward reward) => reward.Kind == BloomPassRewardKind.Coins || reward.Kind == BloomPassRewardKind.Booster || reward.Kind == BloomPassRewardKind.Unlimited;
 
         /// <summary>
         /// A claim's copy of its reward jumping up out of its card with little stars and fading above it (the owner's word of
@@ -603,8 +758,7 @@ namespace Bloomlings.Playtest.Design
 
             BloomPassTier t = BloomPassPlan.Tiers[tier - 1];
             BloomPassReward reward = track == BloomPassTrack.Free ? t.Free : t.Premium;
-            bool counted = reward.Kind == BloomPassRewardKind.Coins || reward.Kind == BloomPassRewardKind.Booster || reward.Kind == BloomPassRewardKind.Unlimited;
-            Box icon = BloomPassLook.Card(card, counted).Icon;
+            Box icon = BloomPassLook.Card(card, Counts(reward)).Icon;
             Box copy = Box.FromCenter(icon.CenterX, icon.CenterY - (rise * card.Height), icon.Width * scale, icon.Height * scale);
             p.Mark("ui.bloompass.fx");
             p.PushAlpha(alpha);
@@ -625,7 +779,7 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 p.PushAlpha(starAlpha);
-                p.Picture("frame.sparkle", Box.FromCenter(copy.CenterX + (dx * copy.Width), copy.CenterY + (dy * copy.Height), side, side * 1.3f), (w, h) => ProfileFrameMotion.Star(w, h));
+                RewardShowView.Glint(p, copy.CenterX + (dx * copy.Width), copy.CenterY + (dy * copy.Height), side);
                 p.PopAlpha();
             }
         }
@@ -746,22 +900,15 @@ namespace Bloomlings.Playtest.Design
             Reward(p, reward, icon);
             if (counted && box.Bottom <= r.View.Bottom && box.Top >= r.View.Top)
             {
-                // Coins "+N", boosters "×N" (the owner's word of 2026-12-21).
-                string amount = reward.Kind switch
-                {
-                    BloomPassRewardKind.Unlimited => PlaytestText.F("bloompass.minutes", reward.Amount),
-                    BloomPassRewardKind.Coins => PlaytestText.F("bloompass.plus", NumberText.Group(reward.Amount)),
-                    _ => PlaytestText.F("offer.times", NumberText.Group(reward.Amount)),
-                };
                 Box count = claimable ? Box.FromCenter(parts.Icon.Right, parts.Icon.Bottom - (parts.Icon.Height * 0.12f), parts.Icon.Width * 0.9f, parts.Count.Height * 0.8f) : amountBox;
-                RewardCards.Count(p, amount, count);
+                RewardCards.Count(p, Amount(reward), count);
             }
 
             // While the opening plays a Claim's tap only skips it to its end (the next tap claims).
             Action claim = playing ? s.SeenAll : (Action)(() =>
             {
                 app.CardTip.Close(app.Now);
-                s.Claim(tier, track, app.Now);
+                s.ClaimWithShow(tier, track, app.Now);
             });
             if (claimable && box.Bottom <= r.View.Bottom && box.Top >= r.View.Top)
             {
@@ -807,11 +954,8 @@ namespace Bloomlings.Playtest.Design
                     RewardCards.Stopwatch(p, box);
                     break;
                 case BloomPassRewardKind.Gift:
-                    if (!Kit.OwnerPicture(p, s_gift, box))
-                    {
-                        Kit.Petal(p, box.Scale(0.8f, 0.8f));
-                    }
-
+                    // The game's own chest, which opens as every chest does once it is claimed (the owner's word of 2026-12-28; it was the rooftop's before).
+                    ChestOpeningView.Rest(p, ChestPlan.Pass.Rig, ChestOpening.RestIn(ChestPlan.Pass.Rig, box, 0.98f));
                     break;
                 case BloomPassRewardKind.Avatar:
                     if (reward.Avatar != null && AvatarCatalog.Get(reward.Avatar) is AvatarItem avatar)
@@ -833,53 +977,6 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.bloompass.node");
             string text = tier.ToString(System.Globalization.CultureInfo.InvariantCulture);
             RewardCards.Node(p, node, text, (BloomRowState)(int)state, text.Length > 1 ? 0.4f : 0.46f, label);
-        }
-
-        /// <summary>The page's explainer (its (i)): the bar, the tier being earned's free card, and the Unlock pill while premium is locked.</summary>
-        public static Explainer Guide(IPainter p, DesignApp app)
-        {
-            BloomPassGame g = app.Pass.Game;
-            BloomPassRegions r = Regions(p, app);
-            float u = p.U(1f);
-            var ex = new Explainer { Logo = (pp, box) => TicketLogo(pp, box), LogoBox = r.Logo };
-
-            var bar = new ExplainItem(PlaytestText.T("bloompass.explain.bar")) { CaptionUnits = 44f };
-            (_, float barLine, _) = Explainers.Caption(p, bar);
-            bar.At(p.Width * 0.7f, r.Timer.CenterY - (barLine * 0.5f))
-                .Spot(new Box(r.Heart.Left, r.Badge.Top, r.Badge.Right, r.Badge.Bottom), 4f, (r.Badge.Height / 2f / u) + 4f)
-                .ArrowTo(r.Bar, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(bar);
-
-            int index = Math.Max(0, Math.Min(BloomPassPlan.Tiers.Count - 1, g.Current - 1));
-            Box free = r.Free[index];
-            if (free.Top >= r.View.Top && free.Bottom <= r.View.Bottom)
-            {
-                var item = new ExplainItem(PlaytestText.T("bloompass.explain.free")) { CaptionUnits = 44f };
-                (_, float line, _) = Explainers.Caption(p, item);
-                bool below = free.Bottom + p.U(80f) + (line * 2f) < r.View.Bottom;
-                if (below)
-                {
-                    item.At(p.Width / 2f, free.Bottom + p.U(70f) + line).Spot(free, 6f, 24f).ArrowTo(free, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-                }
-                else
-                {
-                    item.At(p.Width / 2f, free.Top - p.U(70f) - line).Spot(free, 6f, 24f).ArrowTo(free, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-                }
-
-                ex.Items.Add(item);
-            }
-
-            if (!g.Premium)
-            {
-                var premium = new ExplainItem(PlaytestText.T("bloompass.explain.premium")) { CaptionUnits = 44f };
-                (_, float line, _) = Explainers.Caption(p, premium);
-                premium.At(p.Width / 2f, r.Unlock.Bottom + p.U(130f) + line)
-                    .Spot(r.Unlock, 6f, (r.Unlock.Height / 2f / u) + 6f)
-                    .ArrowTo(r.Unlock, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-                ex.Items.Add(premium);
-            }
-
-            return ex;
         }
 
         /// <summary>His logo for the explainer's top (bright over the veil).</summary>

@@ -504,6 +504,9 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const string BloomPassFreeCard = "bloompass-card-free", BloomPassPremiumCard = "bloompass-card-premium";
 
+        /// <summary>The divider's gold coin and the owner's padlock in two parts (tools/bloom-pass/divider_sheet.py; <see cref="BloomPassDividerSheet"/>).</summary>
+        public const string BloomPassDivider = "bloompass-divider";
+
         // The lives (the owner's two hearts of 2026-12-20, tools/lives/prepare_lives.py): cleaned of specks, 512 px at most.
 
         /// <summary>His whole red heart: a life (Home's lives pill).</summary>
@@ -1002,6 +1005,7 @@ namespace Bloomlings.Client.UI.Design
             BloomPassWell or BloomPassWellFile => "ui.bloompass.well",
             BloomPassBubble => "ui.home.bubble.bloompass",
             BloomPassFreeCard or BloomPassPremiumCard => "ui.bloompass.card",
+            BloomPassDivider => "ui.bloompass.divider",
             FlowerPopBubble => "ui.home.bubble.flowerpop",
             _ when FlowerPopSlot(picture) is string slot => slot,
             EarthDayMorning or EarthDayDay or EarthDaySunset => "ui.minigame.earthday.ground",

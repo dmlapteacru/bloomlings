@@ -14,12 +14,21 @@ namespace Bloomlings.Playtest.Design
     /// popups that open from a progress bar with rewards (<see cref="BloomRewardsCard"/>, <see cref="MiniGameStagesCard"/>), so one
     /// look serves them all (the owner's word of 2026-12-21: "this is the ideal; bring the popups to this format, the cream popup and
     /// the same cards as in the pass, in texture and structure"; since his word of 2026-12-22 the popups' cards are cream, still, and
-    /// without the divider): the card stretched by its middle with a gold one's shimmer, beam and rising motes (the pass'), the count in the offers' letters, the check and the padlock over its corner, the numbered node, the gold
-    /// divider with the padlock disc and the time left on the cream pill.
+    /// without the divider): the card stretched by its middle with a gold one's shimmer, beam and rising motes (the pass'), the count in the offers' letters, the check and the padlock over its corner, the numbered node and
+    /// the time left on the cream pill (the pass' divider is <see cref="PassDivider"/>).
     /// </summary>
     internal static class RewardCards
     {
         /// <summary>The nodes' pictures by state: reached, the one being earned, ahead.</summary>
+        /// <summary>Asks for the nodes' chips in all their states, before a row that is still out of view needs one.</summary>
+        public static void AskChips(IPainter p)
+        {
+            foreach (string chip in s_chips)
+            {
+                p.HasSprite(chip);
+            }
+        }
+
         private static readonly string[] s_chips = Array.ConvertAll(new[] { BloomRowState.Claimed, BloomRowState.Current, BloomRowState.Later }, st => PainterBase.DecorPrefix + OwnerPictures.BloomRewardsChip(st));
 
         /// <summary>The gold card (the pass' premium row's).</summary>
@@ -112,33 +121,6 @@ namespace Bloomlings.Playtest.Design
                 p.PopTransform();
                 p.PopAlpha();
             }
-        }
-
-        /// <summary>The divider: the gold <paramref name="line"/> (as far as it has grown) and the padlock <paramref name="disc"/> at <paramref name="scale"/> of its size; <paramref name="k"/> screen pixels a mockup unit.</summary>
-        public static void Divider(IPainter p, Box line, Box disc, float k, float scale, float alpha)
-        {
-            p.Mark("ui.bloompass.divider");
-            p.PushAlpha(alpha);
-            if (line.Width > line.Height)
-            {
-                float rim = 2.5f * k;
-                p.FillRound(line.Offset(0f, 3f * k), line.Height / 2f, C.GardenShadow.WithAlpha(0.3f));
-                p.FillRound(line.Inset(-rim), (line.Height / 2f) + rim, C.BloomPassDiscRim);
-                p.FillRoundGradient(line, line.Height / 2f, C.BloomPassGlow, C.BloomPassLine);
-            }
-
-            if (scale > 0.01f)
-            {
-                Box d = disc.Scale(scale, scale);
-                float rim = d.Width * 0.08f;
-                p.FillCircle(d.CenterX, d.CenterY + (3f * k * scale), d.Width / 2f, C.GardenShadow.WithAlpha(0.35f));
-                p.FillCircle(d.CenterX, d.CenterY, d.Width / 2f, C.BloomPassDiscRim);
-                Box face = d.Inset(rim);
-                p.FillRoundGradient(face, face.Width / 2f, C.BloomPassGlow, C.BloomPassLine);
-                p.Shape("ui.lock", face.Scale(0.62f, 0.62f).Offset(0f, -face.Height * 0.02f), C.BloomPassDiscRim);
-            }
-
-            p.PopAlpha();
         }
 
         /// <summary>A reward's count in the offers' letters.</summary>
