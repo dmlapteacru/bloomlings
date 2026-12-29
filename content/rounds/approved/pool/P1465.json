@@ -1,0 +1,101 @@
+{
+ "code": "P1465",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Морская свинка-Цербер",
+ "theme": "Сто картинок с отсылками",
+ "family": "Волшебные существа",
+ "subject": "морская свинка-цербер",
+ "source": "оригинал Bloomlings",
+ "reference": "миф о Цербере",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 34,
+ "N": 905,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 264,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 199,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 119,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "O": {
+   "cells": 108,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "P": {
+   "cells": 70,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 66,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 61,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 18,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  "...............EEE.EEEEE.EEE...............",
+  "..............EPPEEOWWWOEEPPE..............",
+  ".............EPPEOOOWWWOOOEPPE.............",
+  "....EE..EEEEEEPEOOOOOWOOOOOEPEEEEEE..EE....",
+  "...EPPEEAAAAAEEOOOOOOOOOOOOOEEAAAAAEEPPE...",
+  "..EPPEAAAAAAAAEOOJJOOOOOJJOOEAAAAAAAAEPPE..",
+  ".EPPEAAAAAAAAAEOJWJJOOOJWJJOEAAAAAAAAAEPPE.",
+  "..EEAAAAAAAAAAEOJJJJWWWJJJJAEAAAAAAAAAAEE..",
+  "...EAAAJJAAAJJAOOJJWPPPWJJAAJJAAAAAJJAAE...",
+  "..EAAAJWJJAJWJJEOEWWWPWWWWEJWJJAAAJWJJAAE..",
+  "..EAAAJJJJWJJJJEEEWWEWEWWEEJJJJAWWJJJJAAE..",
+  "...EAEWJJPPPJJEEEEEWWWWWEEEEJJWPPPWJJEAE...",
+  "...EAEWWWWPWWWEERRRRRRRRRRREEWWWPWWWWEEE...",
+  "....EEWWWEWEWWEERRYYYYRYYRREEWWEWEWWWEE....",
+  ".....EEWWWWWEERREERRRRRRREERREEWWWWWEE.....",
+  "......EEEERRRRRRROEEEEEEEORRRRRRREEEE......",
+  ".....ERRYYRYYYYREOOEEEEEOOERYYYYRYYRRE.....",
+  ".....ERRRRRREEEEOOEWWWWWEOOEEEERRRRRRE.....",
+  "......EEEEEEOOOEOWWWWWWWWWOEOOOEEEEEE......",
+  ".........EEOOOOEWWWWWWWWWWWEOOOOEE.........",
+  "........EOEOOOOEWWWWWWWWWWWEOOOOEEE........",
+  "........EEOOOOAWWWWWWWWWWWWWOOOOAEE........",
+  "........EOEOOAAWWWWWWWWWWWWWOOOAAEE........",
+  ".........EEAAAEWWWWWWWWWWWWWEAAAEE.........",
+  ".........EOEEEOEWWWWWWWWWWWWEEEEAE.........",
+  "..........EOOOOEWWWWWWWWWWWEAAAAE..........",
+  "...........EOOOOEWWWWWWWWWWEAAAE...........",
+  "............EEEEEWWWWWWWWWEEEEE............",
+  "...........EPPPPPPEWWWWWEPPPPPPE...........",
+  "...........EPPPPPPPEEEEEPPPPPPPE...........",
+  "............EPPPPPEEEEEEEPPPPPE............",
+  ".............EEEEE.......EEEEE.............",
+  "..........................................."
+ ]
+}

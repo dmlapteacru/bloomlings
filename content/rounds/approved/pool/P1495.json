@@ -1,0 +1,106 @@
+{
+ "code": "P1495",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Лягушка-путешественница",
+ "theme": "Сто картинок с отсылками",
+ "family": "Воздушный транспорт",
+ "subject": "лягушка-путешественница",
+ "source": "оригинал Bloomlings",
+ "reference": "«Лягушка-путешественница», Всеволод Гаршин, 1887",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 34,
+ "N": 746,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 223,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 158,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "W": {
+   "cells": 104,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "S": {
+   "cells": 86,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Y": {
+   "cells": 75,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 38,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "A": {
+   "cells": 38,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 14,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "O": {
+   "cells": 10,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  "....EEE.............................EEE....",
+  "...ESSSE...........................ESSSE...",
+  "...ESSSSE..E...................E..ESSSSE...",
+  "...ESSSSEEEBEE...EEE...EEE...EEBEEESSSSE...",
+  "...ESSSSSBBBBBE.EGGGE.EGGGE.EBBBBBSSSSSE...",
+  "...ESSSSSBBJWBEEWWWWGEGWWWWEEBJWBBSSSSSE...",
+  "...ESSSSSBBJJBEEWJJWGEGWJJWEEBJJBBSSSSSE...",
+  "...ESSSSSBBBBEEEWJJWGEGWJJWEEEBBBBSSSSSE...",
+  "..EEESSSSBBBEEEEWWWWEEEWWWWEEEEBBBSSSSEEE..",
+  ".EWWESSSSSEEAAAAAAAAAAAAAAAAAAAEESSSSSEWWE.",
+  "..EWWWSSSWWEAAAAAAAAAAAAAAAAAAAEWWSSSWWWE..",
+  "..EWWWWWWWWWEEEEEEEEEEEEEEEEEEEWWWWWWWWWE..",
+  "..EWWWWWWWWWE.EGGGEEEEEEEGGGE.EWWWWWWWWWE..",
+  "...EWWWWWWWWE..EGGGGGGGGGGGE..EWWWWWWWWE...",
+  "....EWWWWWWE....EGGGGGGGGGE....EWWWWWWE....",
+  ".....EOOOEE......EGGGGGGGE......EEOOOE.....",
+  ".....EOOE.......EEEEGGGEEEE.......EOOE.....",
+  "......EE.......EGGGGYYYGGGGE.......EE......",
+  "..............EGGGYYYYYYYGGGE..............",
+  ".............EGGGGYYYYYYYGGGGE.............",
+  ".............EGGGYYYYYYYYYGGGE.............",
+  "............EGGGGYYYYYYYYYGGGGE............",
+  "............EGGGGYYYYYYYYYGGGGE............",
+  "............EGGGGYYYYYYYYYGGGGE............",
+  "............EEEGGYYYYYYYYYGGEEE............",
+  "............EGGGGGYYYYYYYGGGGGE............",
+  "............EGGGGGGYYYYYGGGGGGE............",
+  ".............EGGGEEEEYEEEEGGGE.............",
+  ".............EGGGEE..E..EEGGGE.............",
+  ".............EGGGGGE...EGGGGGE.............",
+  ".............EGGGGGE...EGGGGGE.............",
+  "..............EEEEE.....EEEEE..............",
+  "..........................................."
+ ]
+}

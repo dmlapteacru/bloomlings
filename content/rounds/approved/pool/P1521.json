@@ -1,0 +1,111 @@
+{
+ "code": "P1521",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Кощей с яйцом",
+ "theme": "Сто картинок с отсылками",
+ "family": "Фольклор и легенды",
+ "subject": "кощей",
+ "source": "оригинал Bloomlings",
+ "reference": "русская сказка о Кощее Бессмертном",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 44,
+ "N": 883,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 213,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 196,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "H": {
+   "cells": 196,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "V": {
+   "cells": 97,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "Y": {
+   "cells": 79,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "S": {
+   "cells": 53,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "J": {
+   "cells": 40,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 9,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "..............................",
+  "...............E..............",
+  "........E..E..EYE..E..E.......",
+  ".......EYEEYE.EYE.EYEEYE......",
+  ".......EYEEYYEYYYEYYEEYE......",
+  ".......EYYYYYYYYYYYYYYYE......",
+  "........EYYYYYYYYYYYYYE.......",
+  "........EYYYYYYYYYYYYYE.......",
+  "........EYYRRYRRRYRRYYE.......",
+  "........EYYYYYYYYYYYYYE.......",
+  ".......EWEEWWWWWWWWWEEWE......",
+  "......EWWWWWWWWWWWWWWWWWE.....",
+  "......EWWWWWWWWWWWWWWWWWE.....",
+  "......EWWWJJJWWWWWJJJWWWE.....",
+  ".....EWWWJJJJJWWWJJJJJWWWE....",
+  ".....EWWWJJRJJWWWJJRJJWWWE....",
+  ".....EWWWJJJJJWWWJJJJJWWWE....",
+  "......EWWWJJJWWWWWJJJWWWEE....",
+  "..EEEEEWWWWWWWWWWWWWWWWWEHE...",
+  ".EHHHHHEWWWWWWEWEWWWWWWEHHE...",
+  ".EHHHHHEWWWWWWWWWWWWWWWEHHHE..",
+  "..EHHHHVEWWWWWWWWWWWWWEHHHHE..",
+  "..EHHVVVHEWWEEEEEEEWWEEVHHHHE.",
+  "..EHVVEEHEWWWEWEWEWWWEVEEEEE..",
+  "...EVEHHEHEEWWWWWWWEEVEHHE....",
+  "...EEHHHHEHHHHHHHHHHVVHHHVE...",
+  "...EEHHHHHHHHHEEEHHHVEHHHVVE..",
+  "....EHHHHHHHHESSSEEEEHHHVVE...",
+  "....EHHHHHVHESSSSSSEEHHHVVE...",
+  ".....EHHHHVESSSSSSSEHHHVVE....",
+  ".....EVHHHVSSSSYSSSSHHHVVE....",
+  ".....EEVHHEESSSYSSSEEEVVEE....",
+  "....EHHEVEWWSSSYSSSWWWEEVVE...",
+  "....EHHEEWWWWSSYSSWWWWEEVVE...",
+  "....EHHHEWWWWSSSSSWWWWEVVVE...",
+  "...EHHHHHEWWESSSSSEWWEVVVVVE..",
+  "...EHHHHHHEEHESSSEEEEVVVVVVE..",
+  "...EHHHHHHHHHHHHHHHHVVVVVVVE..",
+  "..EHHHHHHHHHHHHHHHHHHVVVVVVVE.",
+  "..EHHHHHHHHHHHHHHHHHHHVVVVVVE.",
+  "..EHHHHHHHHHHHHHHHHHHHVVVVVVE.",
+  "...EEVVVVVVVVVVVVVVVVVVVVVEE..",
+  ".....EEEEEEEEEEEEEEEEEEEEE....",
+  ".............................."
+ ]
+}

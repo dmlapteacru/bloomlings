@@ -1,0 +1,110 @@
+{
+ "code": "P1518",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Червячок-гурман в яблоке",
+ "theme": "Сто картинок с отсылками",
+ "family": "Фрукты и ягоды",
+ "subject": "червячок-гурман",
+ "source": "оригинал Bloomlings",
+ "reference": "поговорка «заморить червячка»",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 1117,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 299,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 290,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "G": {
+   "cells": 155,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "W": {
+   "cells": 153,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "F": {
+   "cells": 94,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "X": {
+   "cells": 63,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "M": {
+   "cells": 35,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".......................................",
+  ".................EEEEE.................",
+  "................EWWWWWE................",
+  ".............EEEWWWWWWWEEE.............",
+  "............EWWWWWWWWWWWWWE............",
+  "............EWWWWWWWWWWWWWE............",
+  "...........EWWWWWWWWWWWWWWWE...........",
+  "...........EWWWWWWWWWWWWWWWE...........",
+  "...........EWWWWWEEEEEWWWWWE...........",
+  "............EWWEWWWWWWWEWWE............",
+  ".......E.....EEWWWWWWWWWEE...EEEE......",
+  "......EXE.....EWWWWWWWWWE...EXXXXE.....",
+  "......EXXE....EWWWWWWWWWE...EXXXXE.....",
+  "......EXXE...EGGGGGGGGGGGE..EXXXXE.....",
+  "......EXXE..EGGGGGGGGGGGGGE.EXXXXE.....",
+  "......EXXE.EGGGJJGGGGGJJGGMEEXXXXE.....",
+  "......EXXE.EGGJWJJGGGJWJJGME.EXXE......",
+  "......EXXE.EGGJWJJGGGJWJJGME.EXXE......",
+  "......EXXEEEGGJJJJGGGJJJJMMEEEXXE......",
+  "......EXXERREGGJJGGGGGJJMMERREXXE......",
+  ".....EEXXERREEGGGGEGEGMMMMERRREXEE.....",
+  "....EREXXEEEREEEGGGEGGGEMEREEEEXERE....",
+  "...ERREXXGGGEEEGGGGGGGGGEEEGGGXXERRE...",
+  "...ERREXXGGGGGGEEGGGGGEEGGGGGGGXERRE...",
+  "..ERRRWWXGGGGGEWWWWWWWWWEGGGGGXXERRRE..",
+  "..ERRRWWXEEEGGGEWWWWWWWEMMMEEEEXERRRE..",
+  ".ERRRRWEERRREEEGERWWWRWEEEERRRRERRRRRE.",
+  ".ERRRRRRRRRRREEGEWWRWWEMEEERRRRRRRRRRE.",
+  ".ERRRRRRRRRREEEGGEWWWEGMEEERRRRRRRRRRE.",
+  ".ERRRRRRRRRREEEGGGEWEGMMEEERRRRRRRRRRE.",
+  ".ERRRRRRRRRREEEGGGGEGMMMEEERRRRRRRRRRE.",
+  ".ERRRRRRRRRREEEGGGGGGMMMEEERRRRRRRRRFE.",
+  ".ERRRRRRRRRREEEGGGGGGMMMEEERRRRRRRRFFE.",
+  ".ERRRRRRRRRRREEEGGGGGMMMEERRRRRRRRFFFE.",
+  ".ERRRRRRRRRRREEEGGGGGMMEEERRRRRRRFFFFE.",
+  "..ERRRRRRRRRRREEEGGGMMEEERRRRRRFFFFFE..",
+  "..ERRRRRRRRRRRREEEEEEEEERRRRRRFFFFFFE..",
+  "...ERRRRRRRRRRRRREEEEERRRRRFFFFFFFFE...",
+  "....ERRRRRRRRRRRRFFFFFFFFFFFFFFFFFE....",
+  ".....ERRRRRRRRRRRFFFFFFFFFFFFFFFFE.....",
+  "......ERRRRRRRFFFFFFFFFFFFFFFFFFE......",
+  ".......EEEFFFFFFFEEEEEFFFFFFFEEE.......",
+  "..........EEEEEEE.....EEEEEEE..........",
+  "......................................."
+ ]
+}

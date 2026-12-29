@@ -1,0 +1,116 @@
+{
+ "code": "P1436",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Портрет из овощей",
+ "theme": "Сто картинок с отсылками",
+ "family": "Овощи и урожай",
+ "subject": "портрет из овощей",
+ "source": "оригинал Bloomlings",
+ "reference": "«Вертумн», Джузеппе Арчимбольдо, 1591",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 969,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 221,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 212,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "H": {
+   "cells": 131,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "R": {
+   "cells": 110,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "V": {
+   "cells": 87,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "M": {
+   "cells": 79,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "W": {
+   "cells": 60,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 39,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Y": {
+   "cells": 30,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".................................",
+  ".........EEEE.......EEEE.........",
+  "........EGGGGEEE.EEEGGGGE........",
+  "........EGGGEEEEEEEEEEGGE........",
+  ".........EGEHHHHEHHHHHEE.........",
+  ".......EEEEHHHHHVHHHHHVEEE.......",
+  "......EHHHEHHWHHVHWHHVVHHHE......",
+  ".....EHHHHVHHHVVVHHHVVHHHHVE.....",
+  ".....EHHWHVVVVVVHHVVVVHWHHVE.....",
+  ".....EHHHVVHVVHWHHHVVHHHHVVE.....",
+  ".....EVVVVWHHVHHHHVVWHHVVVVE.....",
+  "....EHHHVHHHHVHHVVVHHHHVVHHHE....",
+  "....EHWHHVHVVOOVVVOOHVVVHHHHVE...",
+  "...EHHHHHVGGGGOOOOOGGGGHHWHHVE...",
+  "....EHHVVVOGGGGOOOGGGGOVHHVVVE...",
+  "....EVVVVOOWWWOOEEOWWWOEVVVVEE...",
+  "...EHHHVOOWEEWWEYYWWEEWEEHHHHE...",
+  "..EHHHHVOOWEEWWYYYWWEEWEEHHHHVE..",
+  "...EHHVVOEOWWWEYYYEWWWEEEVHHVE...",
+  "....EVVEERROOOEYYYEEORRREEVVE....",
+  ".....EERRRRRROEYYYEERRRRRREE.....",
+  ".....ERRWWRRREYYYYYERRRWWRRE.....",
+  ".....ERRWRRRREYYYYYERRRWRRRE.....",
+  ".....ERRRRRRREYYYYOORRRRRRRE.....",
+  ".....ERRRRRRREYYOOOERRRRRRRE.....",
+  ".....ERRRRRRREEOOOEERRRRRRRE.....",
+  "......ERRRRRRRREEERRRRRRRRE......",
+  ".......EERREREEEEEEERERREE.......",
+  ".........EEEERRRRRRREEEE.........",
+  ".......EEEEEWEEEEEEEWMMEEE.......",
+  ".....EEGGGGGGWWWWWWWMGGGGGEE.....",
+  "....EGGGGGGGGWWWWWWWGGGGGGGGE....",
+  "...EGGGGGGGGGMWWWWWGGGGGGGGGGE...",
+  "..EGGGGGGGGGMGGGGGGGGGGGGGGGGGE..",
+  ".EGGGGGGGGMMGGGGGGGGGGGGGGGGGGGE.",
+  ".EGGGGGGMMMGGGGGGGGGGGGGGGGGGGGE.",
+  ".EGGGGMMMMGGGGGGGGGGGGGMMMMMMMME.",
+  ".EMMMMMMEGGGGGGGGGGGGGGGEMMMMMME.",
+  "..EEMMEEGGGGGGGGGGGGGGGGMEEMMEE..",
+  "....EEMMMGGGGGGGGGMMMMMMMMMEE....",
+  "......EEMMMMMMMMMMMMMMMMMEE......",
+  "........EEEMMMMMMMMMMMEEE........",
+  "...........EEEEEEEEEEE...........",
+  "................................."
+ ]
+}

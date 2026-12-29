@@ -1,0 +1,116 @@
+{
+ "code": "P1488",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Цветная капуста в парике Моцарта",
+ "theme": "Сто картинок с отсылками",
+ "family": "Музыка",
+ "subject": "капуста-моцарт",
+ "source": "оригинал Bloomlings",
+ "reference": "портреты Моцарта, XVIII век",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 989,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 315,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 191,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 160,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "C": {
+   "cells": 137,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "G": {
+   "cells": 68,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "X": {
+   "cells": 53,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 41,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 16,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".................................",
+  "...........EEEE...EEEE...........",
+  "..........EWWWWE.EWWWWE..........",
+  ".........EWWWWWEEEWWWWWE.........",
+  ".........EWWWWEWWWEWWWWE.........",
+  ".........EWWWWWWWWWWWWWE.........",
+  ".......EEWEWEWWWWWWWEWEWEE.......",
+  "......EWWWWEWWWWWWWWWEWWWWE......",
+  ".....EWWWWWWWWWWWWWWWWWWWWWE.....",
+  ".....EWWWWWWWWWWWWWWWWWWWWWE.....",
+  "....EWWWWWWWWWWWWWWXXWWWWWWXE....",
+  ".....EWWWWWWXWWWWXXXXWWWWWXE.....",
+  "....EEWWWWWXXXXXXXXXXWWWXXXEE....",
+  "...EWWWWWWXXCCCCCCCCCXXXXXWWWE...",
+  "...EWWWWWWCCCCCCCCCCCCCXWWWWWE...",
+  "..EWWWWWWCCCCCCCCCCCCCCCWWWWXXE..",
+  "...EWWWWWCCCJJCCCCCJJCCCWWWXXE...",
+  "..EWWWWWCCCJWJJCCCJWJJCCCWWXXWE..",
+  ".EWWWWWWCCCJWJJCCCJWJJCCCWWWWWWE.",
+  ".EWWWWWWCCCJJJJCCCJJJJCCCWWWWWWE.",
+  ".EWWWWWWCCCCJJCCCCCJJCCCCWWWWWXE.",
+  ".EWWWWWWCPPCCCCEEECCCCPPCWWWWXXE.",
+  "..EWWWWWEPPCCCCCCCCCCCPPEWWWXXE..",
+  "..EGWWWWWECCCCECCCECCCCEWWWWWXE..",
+  "..EGWWWWWGECCCCEEECCCCEGWWWWWXE..",
+  ".EGGWWWWXGGECCCCCCCCCEGGWWWWXXE..",
+  "..EGGXXXGGGGEWWEEEWWEGGGGXXXXE...",
+  "..EGGGGGGGGEWWJJWJJWWEGGGGGGGE...",
+  "...EGGGGGGEREWJJJJJWERRGGGGGE....",
+  "...EGGGGGGRREWJJWJJWERRGGGGE.....",
+  "....EGGGGRRREWWWWWWWERRGGGE......",
+  ".....EGGGRRRREWWWWWERRRRGE.......",
+  ".....EGEERRRRRRWWWRRRRRREE.......",
+  "......EERRYYRRRRRRRRRYYRRE.......",
+  "......ERRRYYRRRRRRRRRYYRRRE......",
+  "......ERRRRRRRRRRRRRRRRRRRE......",
+  "......ERRRRRRRRRRRRRRRRRRRE......",
+  ".....ERRRRYYRRRRRRRRRYYRRRRE.....",
+  ".....ERRRRYYRRRRRRRRRYYRRRRE.....",
+  ".....ERRRRRRRRRRRRRRRRRRRRRE.....",
+  ".....ERRRRRRRRRRRRRRRRRRRRRE.....",
+  "......EERRRRRRRRRRRRRRRRREE......",
+  "........EEEEEEEEEEEEEEEEE........",
+  "................................."
+ ]
+}

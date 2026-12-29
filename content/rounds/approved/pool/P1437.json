@@ -1,0 +1,113 @@
+{
+ "code": "P1437",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Три хомяка-богатыря",
+ "theme": "Сто картинок с отсылками",
+ "family": "Герои приключений",
+ "subject": "хомяки-богатыри",
+ "source": "оригинал Bloomlings",
+ "reference": "«Богатыри», Виктор Васнецов, 1898",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 1197,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 451,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 193,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "O": {
+   "cells": 138,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Y": {
+   "cells": 130,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 117,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 55,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "G": {
+   "cells": 43,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 41,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "D": {
+   "cells": 29,
+   "name": "Земля",
+   "hex": "#394D47"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "....................E....................",
+  "...................EYE...................",
+  "..................EYYYE..................",
+  "........E..........EYE..........E........",
+  ".......EYE........EXXXE........EYE.......",
+  "......EYYYE......EEEXEEE......EYYYE......",
+  ".......EYE......EXXXXXXXE......EYE.......",
+  "......EEXEE....EXXXXXXXXXE....EEXEE......",
+  ".....EXXXXXE..EXXXXXXXXXXDE..EXXXXXE.....",
+  "....EXXXXXXXEEXXXXXXXXXXDDDEEXXXXXXXE....",
+  "...EXXXXXXXDDEXXXXXXXXXXDDDEXXXXXXXXXE...",
+  "..EXXXXXXXXDDEXXXXXXXXDDDDDEXXXXXXXXXDE..",
+  "..EXXXXXXXXDEEEEEEEEEEEEEEEEEXXXXXXXDDE..",
+  ".EEEXXXXXXDDEYYYYYYYYYYYYYYYEXXXXXXDDEEE.",
+  ".EYYEEEEEEEEEYYYYYYYYYYYYYYYEEEEEEEEEYYE.",
+  ".EYYYYYYYYYYYEEEEEEEEEEEEEEEYYYYYYYYYYYE.",
+  "..EYYYYYYYYYYEOOEEEOOOEEEOOEYYYYYYYYYYE..",
+  "..EEEEEEEEEEEEOOEWEOOOEWEOOOEEEEEEEEEEE..",
+  ".EOOEEEOOOEEEOOOEEEOOOEEEOOOEEEOOOEEEOOE.",
+  ".EOOEWEOOOEWEOOOOOOEEEOOOOOOEWEOOOEWEOOE.",
+  ".EOOEEEOOOEEEEOEWWWWEWWWWEOEEEEOOOEEEOOE.",
+  ".EOOOOOEEEOOOEEWWWWWWWWWWWEEOOOEEEOOOOOE.",
+  ".EOEWWWWEWWWWEEWWWWEWEWWWWEEWWWWEWWWWEOE.",
+  "..EEWWWWWWWWWWEWWWWWWWWWWWEWWWWWWWWWWWE..",
+  "...EWWWEWEWWWE.EEWWWWWWWEE.EWWWEWEWWWE...",
+  "....EWWWWWWWE...EEEEEEEEE...EWWWWWWWE....",
+  "....EEEEEEEEE..EXXXXXXXXXE..EEEEEEEEE....",
+  "...EXXEEEEEXXEEXXXEEEEEXXXEEXXEEEEEXXE...",
+  "..EXXEBBBBBEXEEXXERRRRREXXEXXEGGGGGEXXE..",
+  "..EXEBBBBBBBEEXXERRRRRRREXDEEGGGGGGGEXE..",
+  "..EXEBBYYYBBEEXERRRYYYRRREDEEGGYYYGGEXE..",
+  "..EXEBYBBBYBBEXERRYRRRYRREDEGGYGGGYGGEE..",
+  "..EXEBYBYBYBBEXERRYRYRYRREDEGGYGYGYGGEE..",
+  "..EXEBYBBBYBEEXERRYRRRYRREDEEGYGGGYGEEE..",
+  "...EEBBYYYBBEEEXERRYYYRRREEEEGGYYYGGEE...",
+  "....EEBBBBBEE..EERRRRRRREE..EEGGGGGEE....",
+  "...EOOEEEEEOOE.EOERRRRREOE.EOOEEEEEOOE...",
+  "..EOOOOOEOOOOOEOOOEEEEEOOOEOOOOOEOOOOOE..",
+  "...EEOOE.EOOEE.EOOOOEOOOOE.EEOOE.EOOEE...",
+  ".....EE...EE....EEEE.EEEE....EE...EE.....",
+  "........................................."
+ ]
+}

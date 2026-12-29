@@ -1,0 +1,108 @@
+{
+ "code": "P1501",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Енот стирает сахарную вату",
+ "theme": "Сто картинок с отсылками",
+ "family": "Десерты и сладости",
+ "subject": "енот и сахарная вата",
+ "source": "оригинал Bloomlings",
+ "reference": "вирусная сценка: енот и сахарная вата",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 42,
+ "N": 1004,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 268,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 217,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "X": {
+   "cells": 165,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "P": {
+   "cells": 127,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 106,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 66,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "S": {
+   "cells": 40,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Y": {
+   "cells": 15,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".......................................",
+  "........EEEE...........EEEE............",
+  ".......EXXXXE.........EXXXXE...........",
+  "......EXXXXXXE..EEE..EXXEEXXE..........",
+  "......EEJJJJEEEEXXXEEEXEJJJEE..........",
+  "......EEJJJEEXXXXXXXXXEEJJJEE..........",
+  "......EXEJEXXXXXXXXXXXXXEJEXE..........",
+  ".......EXEXXEEXXXXXXXEEXXEXE...........",
+  "........EXEEWWWXXXXXWWWEEXE............",
+  ".......EXEWWWWWXXXXXWWWWWEXE...........",
+  ".......EEWWWWXXXXXXXXXWWWWEE...........",
+  "......EXXEJJJJXXXXXXXJJJJEXXE..........",
+  "......EXEJJJWWWXXXXXWWWJJJEXE..........",
+  ".......EEJJJWJJXXXXXWJJJJJEE...........",
+  ".......EEJJJWJJWWWWWWJJJJJEE...........",
+  "........EJJJWWWWEEEWWWWJJJE............",
+  "........EEEJEWWWWEWWWWEJEEE............",
+  ".........EEEEWWWWWWWWWEEEE.......EE....",
+  "..........EEEEEEEPEEEEEEE.......EXXE...",
+  "........EE..EEPPPEPPPEE..EE....EXXXXE..",
+  ".......EXXEEEPPPPPPPPPEEEXXE..EJXXXXXE.",
+  "......EXXXXEPPPPPPPPPPPPEXXXE.EJJJXXXE.",
+  "......EXXXEPPPPPPPPPPPPPPEXXE.EJJJJJJE.",
+  "......EXXEPPPPPPPPPPPPPPPEXXE.EXJJJJJE.",
+  ".......EXEPPPPPPWPPPPPPPPEXE..EXXXJJJE.",
+  ".......EXEPPPPPPPWPPPPPPPEXE..EXXXXXJE.",
+  ".......EXEPPPPPPPPPPPPPPEEXEEEJJXXXXXE.",
+  "...EEEESEJJJPPPPPPPPPPPJJJESEEEEJJXXXE.",
+  "..ESSSSSEJJJPPPPPPPPPPPJJJESSSSSEJJJE..",
+  "..ESSSSSSEJJEPPPEEEPPPJJJESSSSSSEJJJE..",
+  "..ESSSSSSSEEEEEESSSEEEEEESSSSSSEXJJJE..",
+  "..EEEOOOOOOOOOOOOOOOOOOOOOOOOOEOEXXE...",
+  ".EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOEE....",
+  ".EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOE.....",
+  ".EOOOOOOOOOOOYOOOYOOOYOOOOOOOOOOOE.....",
+  "..EOOOOOOOOOYYYOYYYOYYYOOOOOOOOOE......",
+  "...EOOOOOOOOOYOOOYOOOYOOOOOOOOOE.......",
+  "....EOOOOOOOOOOOOOOOOOOOOOOOOOE........",
+  ".....EEEOOOOOOOOOOOOOOOOOOOEEE.........",
+  "........EEEOOOOOOOOOOOOOEEE............",
+  "...........EEEEEEEEEEEEE...............",
+  "......................................."
+ ]
+}

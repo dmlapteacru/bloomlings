@@ -1,0 +1,106 @@
+{
+ "code": "P1460",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Дворец из зефира",
+ "theme": "Сто картинок с отсылками",
+ "family": "Дома и архитектура",
+ "subject": "дворец из зефира",
+ "source": "оригинал Bloomlings",
+ "reference": "Тадж-Махал, 1653",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 40,
+ "N": 1156,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 280,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 272,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "K": {
+   "cells": 217,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "G": {
+   "cells": 144,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "P": {
+   "cells": 122,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "S": {
+   "cells": 60,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "X": {
+   "cells": 51,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 10,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  "....................EEE....................",
+  "...................EGGGE...................",
+  "...................EGGGE...................",
+  "....................EGE....................",
+  "...................EWWWE...................",
+  "..................EWWWWWE..................",
+  "................EEWWWWWWWEE................",
+  "...............EWWWWWWWWWWWE...............",
+  "..............EWWWWWWWWWWWWWE..............",
+  ".....E.......EWWWWWWWWWWWWWWWE.......E.....",
+  "...EEKEE.....EWWWWWWWWWWWWWWWE.....EEKEE...",
+  "..EKKKKKE...EWWWWWWWWWWWWWWWWXE...EKKKKKE..",
+  "..EKKKKKE...EWWWWWWWWWWWWWWWXXE...EKKKKKE..",
+  ".EKKKKKPPE..EWWWWWWWWWWWWWWWXXE..EKKKKKPPE.",
+  "..EKKKPPE..EEWWWWWWWWWWWWWXXXXEE..EKKKPPE..",
+  "..EPPPPPE.EKKEWWWWWWWWWWWXXXXEKKE.EPPPPPE..",
+  "..EWWWWWEEKKKKEWWWWWWWWXXXXXEKKKKEEWWWWXE..",
+  "..EWWWWWEKKKKKKXXXXXXXXXXXXXKKKKKPEWWWWXE..",
+  "..EWWWWWEKKKKKKPXEEEEEEEEEXKKKKKKPEWWWWXE..",
+  "..EWWWWWEKKKKKKPWWWWWWWWWWWKKKKKKPEWWWWXE..",
+  "..EWWWWWEKKKPPPPWWWWWWWWWWWKKKKPPPEWWWWXE..",
+  "..EPPPPPEEKKKPPKWWWWWWWWWWKKKKKKPEEPPPPPE..",
+  "..EPPPPPEEKKKKKKKEXXXXXXXEKKKKKKPEEPPPPPE..",
+  "..EWWWWWEEKKKKKKKKEEEEEEEKKKKKKKPEEWWWWWE..",
+  "..EWWWWWEEKKKKKKKKKSSSSSKKKKKKKKPEEWWWWWE..",
+  "..EWWWWXEEKKKKKKKKSSSSSSSKKKKKKKPEEWWWWWE..",
+  "..EPPPPPEEKKPPKKKSSSSSSSSKKKKPPKPEEPPPPPE..",
+  "..EPPPPPEEKPPPPKKSSJJSJJSSKKPPPPPEEPPPPPE..",
+  "..EWWWWXEEKPPPPKESSJWSJWSSEKPPPPPEEWWWWWE..",
+  "..EWWWWXEEKPPPPKESSJJSJJSSEKPPPPPEEWWWWXE..",
+  "..EWWWWXEEKKKKKKESSSESESSSEKKKKKPEEWWWWXE..",
+  "..EPPPPPEEKKKKKKKSSSSESSSSKKKKKKPEEPPPPPE..",
+  ".EEEEEEEEEEKKKKKEESSSSSSSEKKKKKPEEEEEEEEEE.",
+  ".EGGGGGGGGGEEEEEEGEESSSEEGEEEEEEGGGGGGGGGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "..........................................."
+ ]
+}

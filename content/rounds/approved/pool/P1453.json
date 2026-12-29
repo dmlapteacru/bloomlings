@@ -1,0 +1,110 @@
+{
+ "code": "P1453",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Статуя надувает жвачку",
+ "theme": "Сто картинок с отсылками",
+ "family": "Десерты и сладости",
+ "subject": "статуя со жвачкой",
+ "source": "оригинал Bloomlings",
+ "reference": "«Давид», Микеланджело, 1504",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 28,
+ "h": 43,
+ "N": 790,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 309,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 194,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 87,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 61,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "K": {
+   "cells": 56,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "H": {
+   "cells": 39,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "P": {
+   "cells": 27,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "V": {
+   "cells": 17,
+   "name": "Слива",
+   "hex": "#6C489B"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "............................",
+  "..........EEEEEEEE..........",
+  ".........EWWWWWWWWE.........",
+  "......EEEWWWWWWWWWWEEE......",
+  ".....EWWWWWWWWWWWWWWWWE.....",
+  "....EWWWWWWWWWWWWWWWWWWE....",
+  "...EWWWWWWWEEEEWWWWWWWWE....",
+  "..EWEWWWWWWEWWWEWWWWWWWEE...",
+  ".EWWWWWEEEEWWWWWEWEEWWWWWE..",
+  ".EWWWWEWWWEWWWWWEWWWEWWWWE..",
+  ".EWWWEWWWWWWWWWWWWWWXEWWWXE.",
+  ".EWWWEWWWWXXWXXXWWWXXEWWXXE.",
+  ".EEWWWEWWXXEXXXEXWXXEXXXXE..",
+  ".EWWWWWEXXEWEEEWEXXEXXXXXE..",
+  ".EWWWWEWEEWWWWWWWEEWEXXXXE..",
+  ".EWWWXJJJJJJJWJJJJJJJXXXXE..",
+  "..EXXEJHHJJJJJJHHJJJJEXXE...",
+  "...EEEJHJJJJJWJHJJJJJXEE....",
+  "...EWEJJJJJJJWJJJJJJJXEE....",
+  "...EWEWJJJJJEEEJJJJJWEXE....",
+  "...EWEWWWWEEKKKEEWWWXEXE....",
+  "....EEWWWEKKKKKKKEXXXEE.....",
+  "......EWEKWWWKKKKKEXE.......",
+  "......EWEKWWKKKKKKEXE.......",
+  ".......EKKWKKKKKKKPE........",
+  ".......EKKKKKKKKKPPE........",
+  ".......EKKKKKKKKPPPE........",
+  "........EKKKKKPPPPE.........",
+  "......EEEPKKPPPPPPEEE.......",
+  "....EEWWWEPPPPPPPEWWWEE.....",
+  "...EWWWWWWEEPPPEEWWWWWWE....",
+  "..EWWWWWWWWWEEEWWWWWWWWWE...",
+  ".EWWWWWWWWWWWWWWWWWWWWWWXE..",
+  ".EWWWWWWWWWWWWWWWWWWWWXXXE..",
+  "..EWWWWWWWWWWWWWWXXXXXXXE...",
+  "...EWWWWWWWWWWXXXXXXXXXE....",
+  "....EXXXXXXEEEEEXXXXXXE.....",
+  ".....EEEHHHHHHHVVVVEEE......",
+  "......EHHHHHHHHHVVVVE.......",
+  "......EHHHHHHHHHVVVVE.......",
+  "......EHHHHHHHHVVVVVE.......",
+  ".......EEEEEEEEEEEEE........",
+  "............................"
+ ]
+}

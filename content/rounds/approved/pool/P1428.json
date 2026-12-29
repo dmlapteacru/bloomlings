@@ -1,0 +1,106 @@
+{
+ "code": "P1428",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Козы с вилами у дома",
+ "theme": "Сто картинок с отсылками",
+ "family": "Домашние животные",
+ "subject": "козы с вилами",
+ "source": "оригинал Bloomlings",
+ "reference": "«Американская готика», Грант Вуд, 1930",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 40,
+ "N": 1018,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 334,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 152,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "W": {
+   "cells": 124,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Z": {
+   "cells": 120,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "X": {
+   "cells": 114,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "D": {
+   "cells": 114,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "A": {
+   "cells": 51,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "B": {
+   "cells": 9,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  ".....................E.....................",
+  "....................EOE....................",
+  "...................EOOOE...................",
+  ".................EEOOOOOEE.................",
+  "................EOOOOOOOOOE................",
+  "...............EOOOOOEOOOOOE...............",
+  "..............EOOOOOEBEOOOOOE..............",
+  "......EEE....EOOEEOEBBBEOEEOOE....EEE......",
+  ".....EZZZE..EOOEZZEEBBBEEZZEOOE..EZZZE.....",
+  "......EZZZEEOOEZZEWWWWWWWEZZEOOEEZZZE......",
+  ".......EZZEOOEZZZEWWWWWWWEZZZEOOEZZE.......",
+  ".......EZZEEEEZZEWWWWWWWWWEZZEOOEZZE.......",
+  ".......EZZEEEEZZEWEWWEWWEWEZZEEEEZZE.......",
+  ".......EEEWWWWEEEEXEEXEEXEEEEXXXXEEE.......",
+  "....EEEEWWWWWWWWEEXXEXEEXEEXXXXXXXXEEEE....",
+  "...EWWWWWWWWWWWWWEXEEXEEXEXXXXXXXXXXXXXE...",
+  "..EWWWEWWEEWWWEEWEXEEXEEXEEEEXXXEEEXXXXXE..",
+  ".EWWWWEWWEWWWWEWXEXEEXEEXEXEWXXXEWXXXXXXXE.",
+  "..EWWEWWWEEWWWEEXEXEEXEEXEXEEXXXEEXXXEXXE..",
+  "...EEEWWWWWWWWWXXEXEEXEEXEXXXXXXXXXXXEEE...",
+  "......EWWEZZZZZXXEXXEXEXXEXXZZZZZXXXE......",
+  "......EWEZZZZZZZEXEXEXEXXEEZZZZZZZZEE......",
+  ".......EZZZEZEZZEEEXXXXXEEEZZEZEZZZE.......",
+  ".......EZZZEEEZZE..EXAXE..EZZEEEZZZE.......",
+  "........EZZZZZZEEE.EAAAE.EEEZZZZZZE........",
+  ".......EOEEEEEEAOOEEAAAEEDDDEWWWWEDE.......",
+  "......EOOWWWWWWWOOAEAAAEDDDDEWWWWEDDE......",
+  ".....EOOOOWWBWWOOAAEAAAEDDDDEWWWEDDDDE.....",
+  ".....EOOOOOOBOOOOOAEEEEEDDDDDEWWEDDDDE.....",
+  "....EOOOOOOOOOOOOOOEZZZZEDDDDDEEDDDDDDE....",
+  "....EOOOOOOOOOOOOOOEZZZZEDDDDWWWDDDDDDE....",
+  "....EOOOOOOOOOOOOOAEZZZZEDDDDDWDDDDDDDE....",
+  ".....EOOOOOOOOOOOAAEZZZEDDDDDDDDDDDDDE.....",
+  ".....EOOOOOOOOOOAAAEEEEEDDDDDDDDDDDDDE.....",
+  "......EOOOOOOOOAAAAEAAAEDDDDDDDDDDDDE......",
+  ".......EAAAAAAAAAAEEAAAEEDDDDDDDDDDE.......",
+  "........EEAAAAAAEE..EAE..EEDDDDDDEE........",
+  "..........EEEEEE.....E.....EEEEEE..........",
+  "..........................................."
+ ]
+}

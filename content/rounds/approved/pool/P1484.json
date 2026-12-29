@@ -1,0 +1,112 @@
+{
+ "code": "P1484",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Бобёр-Архимед в ванне",
+ "theme": "Сто картинок с отсылками",
+ "family": "Лаборатории и изобретения",
+ "subject": "бобёр-архимед",
+ "source": "оригинал Bloomlings",
+ "reference": "легенда об Архимеде, «Эврика!»",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 41,
+ "N": 1164,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 410,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 294,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 157,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "A": {
+   "cells": 88,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Z": {
+   "cells": 71,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "G": {
+   "cells": 64,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 44,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "............EEEEEEEEEEEEEEEEE............",
+  "...........EEEGGGGGGGGGGGGGEEE...........",
+  "......E...EGGGGGGGGGGGGGGGGGGGE..........",
+  ".....EZE.EGGGGEGGGEGGGEGGGEGGGGE.........",
+  "....EZZZEEEGGEGGGEGGGGGEGGGEGGEE.........",
+  "....EZZZE.EEEEAAAAAAAAAAAAAEEEE..........",
+  "....EZZZE..EAAAAAAAAAAAAAAAAAE...........",
+  "....EZZZE..EAAAJJAAAAAAAJJAAAE...........",
+  "...EZZZZZEEAAAJWJJAAAAAJWJJAAAE..........",
+  "...EZZZZZEEAAAJWJJAAAAAJWJJAAAE..........",
+  "...EZZZZZEEAPPJJJJZZZZZJJJJPPEE..........",
+  "...EZZZZAAEEPPEJJZEEEEEZJJEPPE...........",
+  "....EZEAAAAEAAEZZZZEEEZZZZEEEE.E.........",
+  ".....EEAAAAAEAEZZZZZZZZZZZEEEEESEE.......",
+  "......EEEAAAAEEZZZZWWWZZZZEEESSSSSEEEE...",
+  ".......EEEEAAAEEEZZWWWZZEESSSSSSSSSSSSE..",
+  "..EEEEESSSSEAEEEEEEWWWEEESSSSSSSSSSSSSE..",
+  ".EEEEESSSSSEESSSSSEEEEEESSSSSSSSSSSSSSSE.",
+  ".EWWWEESSSSEEEEEEEEEEEEEESSSSSSSSSEEEEEE.",
+  ".EWWWWWWWWWWWWWWWWWWWWWWWWSSSWWWWWWWWWWE.",
+  ".EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWE.",
+  ".EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWE.",
+  ".EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "...EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSSSE...",
+  "..EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSSSSE..",
+  "..EWWWWWWWWWWWWWSWWWSWWWSWWWWWWWWSSSSSE..",
+  "..EWWWWWWWWWWWWWWSWSWSWSWWWWWWWWWSSSSSE..",
+  "...EWWWWWWWWWWWWWWSWWWSWWWWWWWWWWWSSSE...",
+  "...EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSSSSE...",
+  "....EWWWWWWWWWWWWWWWWWWWWWWWWWWWSSSSE....",
+  ".....EWWWWWWWWWWWWWWWWWWWWWWWWSSSSSE.....",
+  "......EEEEWWWWWWWWWWWWWWWWWSSSSEEEE......",
+  "......EYYYYESWWWWWWWWWWSSSSSSEYYYYE......",
+  "......EYYYYYESSSSSSSSSSSSSSSEYYYYYE......",
+  "......EYYYYYEESSSSSSSSSSSSSEEYYYYYE......",
+  "......EYYYYYE.EEEEEEEEEEEEE.EYYYYYE......",
+  ".......EYYYE.................EYYYE.......",
+  "........EEE...................EEE........",
+  "........................................."
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "code": "P1489",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Король-Солнце в парике",
+ "theme": "Сто картинок с отсылками",
+ "family": "Космос",
+ "subject": "король-солнце",
+ "source": "оригинал Bloomlings",
+ "reference": "Людовик XIV, «Король-Солнце»",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 44,
+ "N": 1066,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 282,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 215,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 195,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 159,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 85,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 66,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 36,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 28,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".....................................",
+  "...............E.....E...............",
+  "..............EOE...EOE..............",
+  "..............EOE.E.EOE..............",
+  ".........EE.EEOEOEYEOEOEE.EE.........",
+  "........EOOEYEEYEEYEEYEEYEOOE........",
+  "........EOOEYEYYYYYYEYYEYEOOE........",
+  "........EOEAEYYYYYYYYYYYEEEOE........",
+  ".....EEE.EEAEYRRYRRRYRRYEEEE.EEE.....",
+  "....EOOOEEAAEYYYYYYYYYYYEEEEEOOOE....",
+  "....EOOEAAAAAAAEEEEEEEAAAEAAAEOOE....",
+  ".....EEAAAAAAAEEYYYYYEAAAAAAAAEE.....",
+  ".....EAAAAAAAEYYYYYYYYYAAAAAAAEE.....",
+  "....EEAAAAAAYYYYYYYYYYYYYAAAAAEEE....",
+  "..EEOOEAAAAYYYYYYYYYYYYYYAAAAAEOOEE..",
+  ".EOOOEAAAAYYYYJJYYYYYJJYYYAAAAAEOOOE.",
+  "..EEEAAAAAYYYJWJJYYYJWJJYYYAAAAAEEE..",
+  "....EAAAAAYYYJWJJYYYJWJJYYYAAAAAE....",
+  "....EAAAAAYYYJJJJYYYJJJJYYYAAAAEE....",
+  "....EAAAAAYYYYJJYYYYYJJYYYOAAAEEE....",
+  "...EEAAAAEYRRYYYYEEEYYYYRROAAAAEEE...",
+  "..EEEAAAAAERRYYYYYYYYYYYRROAAAAAEEE..",
+  "...EAAAAAAEYYYYEYYYYYEYOOOEAAAAAEE...",
+  "...EAAAAAAAEYYYYEEEEEYOOOEAAAAAAEE...",
+  "....EAAAAAAEEYYYYYYOOOOOEEAAAAEEE....",
+  "....EAAAAAAEEEOOOOOOOOOEEEAAAAEEE....",
+  "....EAAAAAAEEEEEOOOOOEEEEAAAAAAAE....",
+  "....EAAAAAAEEWWWWWWWWWWWEAAAAAAAE....",
+  "....EAAAAAEEWWWWRRWRRWWWWWAAAAAEE....",
+  ".....EAAAEEWWWWWRRRRRWWWWWEAAEEE.....",
+  ".....EEEEEJWWWWWRRWRRWWWWWJEEEEE.....",
+  "......EEEWJWWJWWWWWWWWWJWWJWEEE......",
+  ".......EWWWWWJWWWWWWWWWJWWWWWE.......",
+  "........EEEEEEEEWWWWWEEEEEEEE........",
+  ".......EBBBBBBBBEEEEEBBBBBBBBE.......",
+  ".......EBYBBBBBBBBBBBBBBBBBYBE.......",
+  "......EBYYYBBBBYBBBBBYBBBBYYYBE......",
+  "......EBBYBBBBYYYBBBYYYBBBBYBBE......",
+  ".....EBBBBBBBBBYBBBBBYBBBBBBBBBE.....",
+  ".....EBBBBBBBBBBBBBBBBBBBBBBBBBE.....",
+  ".....EBBBBBBBBBBBBBBBBBBBBBBBBBE.....",
+  "......EEBBBBBBBBBBBBBBBBBBBBBEE......",
+  "........EEEEEEEEEEEEEEEEEEEEE........",
+  "....................................."
+ ]
+}

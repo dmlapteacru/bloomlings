@@ -1,0 +1,107 @@
+{
+ "code": "P1492",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Броненосец-археолог с идолом",
+ "theme": "Сто картинок с отсылками",
+ "family": "Багаж и навигация",
+ "subject": "броненосец-археолог",
+ "source": "оригинал Bloomlings",
+ "reference": "жанр приключений об археологах",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 40,
+ "N": 894,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 272,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 164,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "Z": {
+   "cells": 140,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "B": {
+   "cells": 107,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "X": {
+   "cells": 103,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "A": {
+   "cells": 85,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 15,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 8,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "..........................................",
+  ".........................EEEEE............",
+  "........................EYYYYYE...........",
+  ".......................EYRRYRRYE..........",
+  "......................EYYRRYRRYE..........",
+  "......................EYYYYYYYYYE.........",
+  ".......................EYYEEEYYE..........",
+  ".......................EYYYYYYYE..........",
+  "........................EEYYYEE...........",
+  ".......................EYYYYYYYE..........",
+  ".......................EYEYYYEYE..........",
+  ".......................EYYEYEYYE..........",
+  ".......................EEEYYYEEE..........",
+  "......................EAAAAAAAAAE.........",
+  "............EEEEEE....EAAAAAAAAAE.........",
+  "...........EAAAAAAE..EEAAAAAAAAAE.........",
+  "..........EAAAAAAAAEEBXEEEEEEEEEE.........",
+  "..........EAAAAAAAAAEBBXXBXBBXXXBE........",
+  ".........EAAAAAAAAAAEBBXXXBBBXXBBXE.......",
+  ".......EEAEEEEEEEEEAXXBBXXBBXXBBBXXE......",
+  "......EAAAEEEEEEEEEEEXBBBXBBXXBBXXBE......",
+  ".......EEAAAAAAAAAAAAEXBBXBXXBBBXXBBE.....",
+  "........EEEEEAAAAAAAAEXBBXXXXBBXXXBBE.....",
+  "........EZZJJEEEEEEEEXXBBBXXXBBXXBBBXE....",
+  ".......EZZZJYJZZZZZBBXXXBBXXXBBXXBBXXE....",
+  ".....EEZZZZJJJZZZZZBBBXXBBXXBBBXXBBXXE....",
+  "....EJZZZZZJJJZZZZZBBBXXBBXXBBBXXBBXXXE...",
+  "...EJJZZZZZZJZZZZZZBBXXXBBXXBBBXXBBXXXE...",
+  "....EJZZEZZZZZZZZZZBBXXXBBXXXBBXXBBBXXE...",
+  ".....EEZZEEEZZZZZZZBBXXBBBXXXBBXXBBBEZZE..",
+  ".......EEEEEEZZEEEEEEEEEEEEEEEEEEEEEEZZZE.",
+  ".............EE.EZZZZEZZZZEZZZZZZZZEEZZZE.",
+  "................EZZZZEZZZZEZZZZZZZZE.EZZE.",
+  "..EEEEEEEEEEEEEEEZZZZEZZZZEZZZZZZZZEEEZZE.",
+  ".EEEEEEEEEEEEEEEEZZZZEZZEEEZZZZZZZZEEEEE..",
+  ".EYYYYYYYYYYYYYYYYZYYYYEYYYYZYYYYYYYYYYE..",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE..",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE..",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  ".........................................."
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "code": "P1456",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Носорог-атлант держит Землю",
+ "theme": "Сто картинок с отсылками",
+ "family": "Саванна и джунгли",
+ "subject": "носорог-атлант",
+ "source": "оригинал Bloomlings",
+ "reference": "миф об Атланте",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 43,
+ "N": 939,
+ "colours": 9,
+ "volumes": {
+  "X": {
+   "cells": 377,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "E": {
+   "cells": 240,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 100,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "D": {
+   "cells": 66,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "G": {
+   "cells": 45,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "N": {
+   "cells": 32,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "R": {
+   "cells": 30,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 27,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 22,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...................................",
+  "...............EEEEE...............",
+  ".............EEBBBBBEE.............",
+  "............EBBBBBBBBBE............",
+  "...........EBBBBBBBBBBBE...........",
+  "..........EBBGGGBBBBBGGGE..........",
+  ".........EBBGGGGGBBBGGGGBE.........",
+  ".........EBGGGGGGBBBGGGGBE.........",
+  ".........EBGGGGGBBBBBGGGNE.........",
+  "........EBBBGGGBBBBBBBGGNNE........",
+  "......EEEEBBBBBBBBBBBBBNNEEEE......",
+  ".....EXXXXBBBBBBBBBBBBNNNXXXXE.....",
+  ".....EXXXXBBBBBBBBBBNNNNXXXXXE.....",
+  "....EXXXXXDNBBBBGGGGNNNNXXXXXXE....",
+  "....EXXXXDDENBBNNGGGNNNEDXXXXXE....",
+  "...EXXXXDDXXENNNNNNNNNEXXDXXXXXE...",
+  "...EXXXEDEXXXEEEEEEEEEXXXEDEXXXE...",
+  "...EXXXDEEXXEEXXXXXXXEEXEEEXXXXE...",
+  "..EXXXDDEEEEXXXXXXXXXXXEEEEXXXXXE..",
+  "..EXXXDDEEXXXXXXXEXXXXXXXEEXXXXXE..",
+  ".EXXXXDE.EXJJJXXEWEXXJJJXE.EXXXXXE.",
+  ".EXXXDDEEXXJWJXXEWEXXJWJXXEEXXXXXE.",
+  ".EXXXDDEEXXJJJXEWWWEXJJJXXEEXXXXXE.",
+  ".EXXXXE.EXXJJJXEWWWEXJJJXDE.EXXXXE.",
+  ".EXXXXE..EXXXEEEWWWEEEDDDE..EXXXXE.",
+  ".EXXXXXE..EEXXXEWWWEXXXEE..EXXXXXE.",
+  ".EXXXXXXE.EXXXEWWWWWEXXXE.EXXXXXDE.",
+  ".EXXXXXXXEEXXEEWWWWWEEXXEEXXXXXDDE.",
+  "..EXXXXXXXEXXEEEEWEEEEXXEXXXXXXDE..",
+  "...EXXXXXXXEXXXEXEXEXXXEXXXXXDDE...",
+  "....EDDXXXXEEXXXEEEXXXEXDDDDDDE....",
+  ".....EDDXXXXXEEEEEEEEEXXDDDDDE.....",
+  "......EDDXEXXXXXXXXXXXXXDDDDE......",
+  ".......EEEXXXXXXXXXXXXDDDEEE.......",
+  ".........EXXXXXXXXXXDDDDDE.........",
+  ".........EXXXXXXXXXXDDDDDE.........",
+  ".........ERRRRRRRRRRRRRRRE.........",
+  ".........EXRRRRRRRRRRRRXXE.........",
+  "........EXXXXXXERRREXXXXXXE........",
+  "........EXXXXXXXEEEXXXXXXDE........",
+  ".........EXXXXXXE.EXXXXDDE.........",
+  "..........EEEEEE...EEEEEE..........",
+  "..................................."
+ ]
+}

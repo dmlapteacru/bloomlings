@@ -1,0 +1,110 @@
+{
+ "code": "P1463",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Биг-Бен в котелке",
+ "theme": "Сто картинок с отсылками",
+ "family": "Городские пространства",
+ "subject": "биг-бен в котелке",
+ "source": "оригинал Bloomlings",
+ "reference": "Биг-Бен, 1859",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 25,
+ "h": 43,
+ "N": 699,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 227,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 165,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "D": {
+   "cells": 67,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "R": {
+   "cells": 60,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 53,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 51,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 46,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 30,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................",
+  "..........EEEEE..........",
+  "........EEDDDDDEE........",
+  ".......EDDDDDDDDJE.......",
+  "......EDDDDDDDDDJJE......",
+  ".....EDDDDDDDDDJJJJE.....",
+  ".....EDDDDDDDDJJJJJE.....",
+  "..EEERRRRRRRRRRRRRRREEE..",
+  ".EDDDRRRRRRRRRRRRRRRJJJE.",
+  ".EDDDDDDDDDDDDDJJJJJJJJE.",
+  "..EDDDDDDDDDDDDJJJJJJJE..",
+  "...EOEEEEEEEEEEEEEEEAE...",
+  "...EOOOOYYYWWWYYYAAAAE...",
+  "...EOOOYYWWWWWWWYYAAAE...",
+  "...EOOEYWWWWWWWWWYEOOE...",
+  "...EOEYYWJJJWJJJWYYEOE...",
+  "...EOEYWWJWJWJWJWWYEOE...",
+  "...EOEYWWJJJWJJJWWYEOE...",
+  "...EOEYWWEEWWWEEWWYEOE...",
+  "...EOOEYEEEEEEEEEYEOOE...",
+  "...EOOEYEWEEWEEWEYEOOE...",
+  "...EOOOEYWWWWWWWYEOOOE...",
+  "...EOOOOEYYEEEYYEOOOOE...",
+  "...EOOOORRRYYYRRROOOEE...",
+  "....EEEERRRRRRRRREEEE....",
+  ".....EOORRRRRRRRROAE.....",
+  ".....EOORRROOORRROAE.....",
+  ".....EOOOOOOOOOOOOAE.....",
+  ".....EOEEEOEEEOEEEAE.....",
+  ".....EOEYEOEYEOEYEAE.....",
+  ".....EOEYEOEYEOEYEAE.....",
+  ".....EOEYEOEYEOEYEAE.....",
+  ".....EOEEEOEEEOEEEAE.....",
+  ".....EOEYEOEYEOEYEAE.....",
+  ".....EOEYEOEYEOEYEAE.....",
+  "....EEOEYEOEYEOEYEAEE....",
+  "...EOOEAAAAAAAAAAAEOOE...",
+  "...EOOOOOOOOOOOOOOOOOE...",
+  "...EOOOOOOOOOOOOOOOOOE...",
+  "...EOOOOOOOOOOOOOOOOOE...",
+  "...EOOOOOOOOOOOOOOOOEE...",
+  "....EEEEEEEEEEEEEEEEE....",
+  "........................."
+ ]
+}

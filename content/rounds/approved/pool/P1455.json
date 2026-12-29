@@ -1,0 +1,111 @@
+{
+ "code": "P1455",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Сфинкс с пластырем на носу",
+ "theme": "Сто картинок с отсылками",
+ "family": "Дома и архитектура",
+ "subject": "сфинкс с пластырем",
+ "source": "оригинал Bloomlings",
+ "reference": "Большой сфинкс в Гизе",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 40,
+ "N": 1094,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 301,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 249,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "Y": {
+   "cells": 164,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 157,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "B": {
+   "cells": 95,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "A": {
+   "cells": 50,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 25,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "W": {
+   "cells": 11,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  "..................EEEEEEE..................",
+  "...............EEEYYYYYYYEEE...............",
+  ".............EEBBBBBYYYBBBBBEE.............",
+  "............EYYBBBBBBBBBBBBBYYE............",
+  "...........EYYYYEEEEEPEEEEEYYYYE...........",
+  "..........EEEEEEYYYYPPPYYYYEEEEEE..........",
+  "..........EEYYYYYYYYYPYYYYYYYYYEE..........",
+  ".........EYEYYYYYYYYYYYYYYYYYYYEYE.........",
+  ".........EYYEEEEYYYYYYYYYYYEEEEYYE.........",
+  ".........EYYYEZZZZZZZZZZZZZZEEYYYE.........",
+  ".........EBBEZZJJJZZZZZZZJJJZEEBBE.........",
+  ".........EBBEZJWWJJZZZZZJWWJJZEBBE.........",
+  ".........EYEZZJWWJJZZZZZJWWJJZZEYE.........",
+  "........EYYEZZJJJJJZZZZZJJJJJZZEYYE........",
+  "........EBYEZZJJJWJZZZZZJJJWJZAEYBE........",
+  "........EBBEZZZJJJZPPZPPZJJJZAAEBBE........",
+  ".......EYBBBEZZZZZZPPPPPZZZZZAEBBBYE.......",
+  ".......EYYYYEZZZZZZZPWPZZZZZAAEYYYYE.......",
+  ".......EYYYYYEZZZZZPPPPPZZAAAEYYYYYE.......",
+  ".......EBBBYYYEZZZZPPZPPZAAAEYYYBBBE.......",
+  "......EBBBBBBBBEZZEZZZAAEAAEBBBBBBBBE......",
+  "......EYYBBBBBBBEEAEEEEEAEEBBBBBBBYYE......",
+  "......EYYYYYYBBZZZEEEEEEEZZZBBYYYYYYE......",
+  ".....EBYYYYYYYYZZZZZZZZZZZZZYYYYYYYYBE.....",
+  ".....EBBBBBYYYYZZZZZZZZZZZZZYYYYBBBBBE.....",
+  "......EEEEEEEEZZZZZZZZZZZZZAAEEEEEEEE......",
+  ".........EZZZZEEZZZZZZZZZZAEEZZZZE.........",
+  "........EZEEEEEEEZZZZZZZZZEZEEEEEEE........",
+  ".......EEEZZZZZEEZZZZZZZZAEEZZZZZEEE.......",
+  ".......EZZZZZZZZEEZZZZZAAEEZZZZZZZZE.......",
+  "..EEEEEEZZZZZZZZAEAAAAAAAEZZZZZZZZZEEEEEE..",
+  ".EOEEEEEZZZEZEZAAEEEEEEEEEZZZEZEZAAEEEEEOE.",
+  ".EOOOOOOEZZEAEAAEOOOOOOOOOEZZEAEAAEOOOOOOE.",
+  ".EOOOOOOOEAAAAEEOOOOOOOOOOOEEAAAAEOOOOOOOE.",
+  ".EOOOOOOOOEEEEOOOOOOOOOOOOOOOEEEEOOOOOOOOE.",
+  ".EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOE.",
+  ".EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "..........................................."
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "code": "P1472",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Сшитый плюшевый слонёнок",
+ "theme": "Сто картинок с отсылками",
+ "family": "Игрушки и настольные игры",
+ "subject": "сшитый слонёнок",
+ "source": "оригинал Bloomlings",
+ "reference": "«Франкенштейн», Мэри Шелли, 1818",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 32,
+ "N": 731,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 252,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 152,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "H": {
+   "cells": 108,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "P": {
+   "cells": 68,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "Y": {
+   "cells": 58,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "G": {
+   "cells": 51,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 34,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".....................................",
+  ".....EEEEEE...............EEEEEE.....",
+  "....EHHHHHHE...EEEEEEE...EGGGGGGE....",
+  "...EHHHEEHHHEEESSSEEEHEEEGGGEEGGGE...",
+  "..EHHHEPPEHHESSSSSSEHHHHEGGEYYEGGGE..",
+  "..EHEPPPPPPESSSSSSEEEHHHHEYYYYYYEGE..",
+  "..EHEPPPPPPESSSSSSSEHHHHHEYYYYYYEGE..",
+  ".EHHEPPPPPESSSSSSSEEEHHHHHEYYYYYEGGE.",
+  ".EHHEPPPPPESSJJJSSSEHJJJHHEYYYYYYEGE.",
+  "..EHEPPPPPESJWWJJSSEJWWJJSEYYYYYEGE..",
+  "..EHEPPPPPESJWWJJESEJWWJJSEYYYYYEGE..",
+  "..EHHEPPPPESJJJJJSSSJJJJJSEYYYYEGGE..",
+  "...EHHEPPPEESJJJSSSSSJJJSEEYYYEGGE...",
+  "....EHHEEEEESSSESSSSSESSSEEEEEGGE....",
+  ".....EEEEEEEESSSEEEESESSEEEEEEEE.....",
+  "........EEYYEEESESSSSEEEEYYEE........",
+  "........EYYYYEEESEEESEEEYYYYE........",
+  "........EYYEHHSSESSSSEEGGEYYE........",
+  ".........EEHHHSSESSSSEEGGGEE.........",
+  ".........EHHHHSSESSSSSSEGGGE.........",
+  "........EHHHHHSSESSSSSSSEGGGE........",
+  "........EHHHHSSSPPSPPSSSEGGGE........",
+  "........EHHHHSSPPPPPPPSEGGGGE........",
+  "........EHHHESSPPPPPPPESEGGGE........",
+  ".........EEEHEESPPPPPSEESEEE.........",
+  ".........EHHHHHHEPPPESSSSSSE.........",
+  "........EHHEHEHHHEPSESSESESSE........",
+  "........EHHHEHHHHESESSSSESSSE........",
+  "........EHHEHEHHEEEEESSESESSE........",
+  ".........EHHHHHE.....ESSSSSE.........",
+  "..........EEEEE.......EEEEE..........",
+  "....................................."
+ ]
+}

@@ -69,7 +69,7 @@
   "W": 27,
   "R": 30
  },
- "status": "draft",
+ "status": "approved",
  "batch": "batch-1449",
  "createdAt": "2026-12-28",
  "history": [
@@ -125,5 +125,7 @@
     "..................................."
    ]
   }
- ]
+ ],
+ "note": null,
+ "decidedAt": "2026-12-29"
 }

@@ -1,0 +1,111 @@
+{
+ "code": "P1483",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Хорёк-Ньютон и яблоко",
+ "theme": "Сто картинок с отсылками",
+ "family": "Книги, учёба и открытия",
+ "subject": "хорёк-ньютон",
+ "source": "оригинал Bloomlings",
+ "reference": "легенда о яблоке Ньютона",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 44,
+ "N": 830,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 273,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 245,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 74,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "Z": {
+   "cells": 74,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "R": {
+   "cells": 70,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "A": {
+   "cells": 37,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "B": {
+   "cells": 29,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...............................",
+  "................E..EE..........",
+  "...............EEEEYYE.........",
+  ".............EEEEEYYYE.........",
+  "............ERRRRRRYE..........",
+  "...........ERRRRRRRRE..........",
+  "...........ERRWWRRRRRE.........",
+  "..........ERRRWRRRRRRE.........",
+  "..........ERRRRRRRRRRE.........",
+  "...........ERRRRRRRRRE.........",
+  "........EEEERRRRRRRREEE........",
+  "......EEWWWWWWWWWRREWWWEE......",
+  ".....EEWWWWWWWWWWWWWWWWWEE.....",
+  ".....EEWWWWWWWWWWWWWWWWWEE.....",
+  "....EWEWWWWWZZWWWZZWWWWWEWE....",
+  "...EWWWWWWZZZZZZZZZZZWWWWWWE...",
+  "...EWWWEAAAZZZZZZZZZAAAEWWWE...",
+  "...EWWWEAAJJAAAAAAAJJAAEWWWE...",
+  "...EWWWEAJWJJAAAAAJWJJAEWWWE...",
+  "..EWWWWEAJWJJAAAAAJWJJAEWWWWE..",
+  ".EWWWWWEAJJJJWEEEWJJJJAEWWWWWE.",
+  ".EWWWWWEAAJJWWWEWWWJJAAEWWWWWE.",
+  "..EWWWWZEEEWWWWWWWWWEEEZWWWWE..",
+  ".EWWWWWEZZZEWWEEEWWEZZZEWWWWWE.",
+  ".EWWWWWWEZZZEWWWWWEZZZEWWWWWWE.",
+  ".EWWWWWWEEZZZEEEEEZZZEEWWWWWWE.",
+  ".EWWWWWEEEEEZEEEEEZEEEEEWWWWWE.",
+  "..EWWWWWEBBBEWWWWWEBBBEWWWWWE..",
+  "..EWWWWWWEBBEWWWWWEBBEWWWWWWE..",
+  "..EWWWWWWBBBEWWWWWEBBBEWWWWWE..",
+  "...EWWWWEBBBEWWWWWEBBBEWWWWE...",
+  "....EEEEBEEEEWWWWWEEEEBEEEE....",
+  ".......EEEYYYYWWWYYYYEEE.......",
+  ".......EZZEYYYYYYYYYEZZE.......",
+  "......EZZZEYYYRRRYYYEZZZE......",
+  "......EZZZZEYRRRRRYEZZZZE......",
+  "......EZZZEYYYRRRYYYEZZZE......",
+  "......EEZZYYYYYYYYYYYZZEE......",
+  "......EEEYYYYYYYYYYYYYEEE......",
+  "......EEEYYYYYYYYYYYYYEEE......",
+  ".......EEEEEEBBBBBEEEEEE.......",
+  "........EEEEEEEEEEEEEEE........",
+  ".........EEEEE...EEEEE.........",
+  "..............................."
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "code": "P1482",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Ворон-Гамлет с черепом",
+ "theme": "Сто картинок с отсылками",
+ "family": "Книги, учёба и открытия",
+ "subject": "ворон-гамлет",
+ "source": "оригинал Bloomlings",
+ "reference": "«Гамлет», Уильям Шекспир, 1603",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 859,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 244,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 174,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "D": {
+   "cells": 171,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "J": {
+   "cells": 100,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "H": {
+   "cells": 78,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "O": {
+   "cells": 44,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 28,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "X": {
+   "cells": 20,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".................................",
+  "........................EEEE.....",
+  ".......................ERRRRE....",
+  "......................ERRRRRREE..",
+  ".....................ERRRRRRRRRE.",
+  "..........EEEEEEEEEEEERRRREERRRE.",
+  ".......EEEHHHHHHHHHHHHERRE..EEE..",
+  ".....EEHHHHHHHHHHHHHHHHHHE.......",
+  "....EHHHHHHHHHHHHHHHHHHHE........",
+  "...EHHHHHHHHHHHHHHHHHHHE.........",
+  "....EHHHHHHHHHHDDDDDDEE..........",
+  ".....EEDDDDDDDDDDDDDDDJE.........",
+  ".....EDDDWWWDDDDDWWWDDJE.........",
+  "....EDDDWJJWWDDDWWJJWDJJE........",
+  "....EDDDWJJWWDDDWWJJWDJJE........",
+  "....EDDDDWWWDDEDDWWWDJJJE........",
+  ".....EDDDDDDEEOEEDDJJJJE.........",
+  ".....EDDDDDEOOOOOEJJJJJE.........",
+  "......EJJJJEOOOOOEJJJJE..........",
+  ".....EEEEEEEOOOOOEEEEEEE.........",
+  "....EWWWWWWWWOOWWWWWWWWWE........",
+  "...EWWWWXWWXWWXWWXWWXWWWWE.......",
+  "...EWWWWXWWXWWXWWXWWXWWWWE.......",
+  "....EWWWXWWXWWXWWXWWXWWWE........",
+  "...EEEWWXWWXWWXWWXWWXWEJJE.......",
+  "..EDDJEEEEEEEEEEEEEEEEJJJJE......",
+  "..EDDDJDDDDEEEEDDDDDDJJJJJE......",
+  ".EDDDDJJDEEWWWWEEDDDDJJDDJE......",
+  "..EDDDDJEWWWWWWWWEDDDDDDDJE......",
+  "..EDDDDEWWWWWWWWWWEDDDDDDJE......",
+  "..EDDDDEWWWWWWWWWWEDDDDDDJE......",
+  "...EDDDEWEEWWWEEWWEEDDDDDEE......",
+  "...EDDDEWEEWWWEEWWEEDDDDDEEE.....",
+  "...EEDDEWWWWWWWWWWEEDDDDJEEE.....",
+  "...EEDDDEWWWEWWWWEJEJDDJJEDDE....",
+  "....EJDDJJWWWWWWWEJEJJJJEJDDDE...",
+  ".....EJJJJEWEWEWEJJJEEEEJDDDDE...",
+  ".....EJJJJWWWWWEJJJJJJJEJDDDDDE..",
+  "......EEJEEEEEEJJJJJJEEEEEDDDDE..",
+  ".......EEOEEEJJJEEEOEE....EEEEEE.",
+  "......EOOOOOOOEOOOOOOOE.......E..",
+  ".......EOOOOOEEEOOOOOE...........",
+  "........EEEEE...EEEEE............",
+  "................................."
+ ]
+}

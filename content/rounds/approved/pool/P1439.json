@@ -1,0 +1,112 @@
+{
+ "code": "P1439",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Белочка с персиками за столом",
+ "theme": "Сто картинок с отсылками",
+ "family": "Мебель и уютные уголки",
+ "subject": "белочка с персиками",
+ "source": "оригинал Bloomlings",
+ "reference": "«Девочка с персиками», Валентин Серов, 1887",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 41,
+ "N": 1053,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 311,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 245,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 152,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 150,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "X": {
+   "cells": 50,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "K": {
+   "cells": 46,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 39,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "G": {
+   "cells": 18,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "..............................EEEE.......",
+  "............................EEAAAAE......",
+  "...........................EAAAAAAAE.....",
+  "...............E...........EAAAAAAAAE....",
+  "..............EOE.........EOEAAAAAAAE....",
+  "..............EOOE.......EOOEAAAAAAEE....",
+  "..............EOOOEEEEEEEOOOEAAAAAEEE....",
+  ".............EOOEEOOOOOOOEEOAAAAAEEE.....",
+  ".............EOEOOOOOOOOOOOEAAAAAEEE.....",
+  ".............EEOOOOOOOOOOOOOEAAAAAAAE....",
+  ".............EOOJJJOOOOOJJJOOEAAAAAAAE...",
+  "............EOOJWWJJOOOJWWJJOAEAAAAAAE...",
+  "............EOOJWWJJOOOJWWJJOAEAAAAAAAE..",
+  "............EOOJJJJJOOOJJJJJAAEEAAAAAAE..",
+  "............EOOJJJWJOOOJJJWJAAEEAAAAAAEE.",
+  "............EOOOJJJOOOOOJJJAAAEEAAAAAAEE.",
+  "............EOEWWWWWEEEWWWWWEAEEEAAAAAEE.",
+  ".............EWWWWWWWEWWWWWWWEEEEAAAAAEE.",
+  "..............EWWWWWWWWWWWWWE.EEEAAAAAEE.",
+  "..............EWWWWWWWWWWWWWE.EEEAAAAEEE.",
+  "...............EEEEEEEEEEEEE..EEAAAAAEEE.",
+  "................EEEEEREEEEEEEEEAAAAAAEE..",
+  "..............EEEEEEKKKEEEEEEAAAAAAAAEE..",
+  ".............EKKKEKKKKKKKEKKEEAAAAAAEEE..",
+  ".............EKKKKKKKEGGGKKKKEEAAEAAEEE..",
+  "........EEGGGEKKKKEEEGGGEKKKKEEEEEEEEE...",
+  ".......EOGGG.EKKKKEOOOOOEKKKKEEEEEGGG....",
+  "....EEEEOOOOE.EKKEOOOOOOREKKEEEEOGGGE....",
+  "...EOOOOOOORE.EEEEOOOOOOREEEEEEOOOOOE....",
+  "..EOOOOORORRREEEOEOOOOORREEEEEOOOOORREE..",
+  ".EEOOOOORRREEWWEOOERRRRREEEEWWEOORRREWWE.",
+  ".EEOOOORRWWWWWWWWEEERRREEEXWWWWWRRRRWWWE.",
+  ".EWWRRRRWWWWWWWWWWWWEEEXXXXWWWWWWWWWWWWE.",
+  ".EWWRRRWWWWWWWWWWWWWWXXXXXXWWWWWWWWWWWWE.",
+  ".EWWWWWWWWWWWWWWWWWWWWXXXXXWWWWWWWWWWWWE.",
+  ".EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWXE.",
+  ".EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWXE.",
+  ".EWWWWWXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "........................................."
+ ]
+}

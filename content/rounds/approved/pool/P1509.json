@@ -1,0 +1,111 @@
+{
+ "code": "P1509",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Черепаха обогнала зайца",
+ "theme": "Сто картинок с отсылками",
+ "family": "Спорт и активные игры",
+ "subject": "черепаха и заяц",
+ "source": "оригинал Bloomlings",
+ "reference": "«Заяц и черепаха», Эзоп",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 43,
+ "h": 41,
+ "N": 1221,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 333,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 210,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "R": {
+   "cells": 207,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "G": {
+   "cells": 198,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 94,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 60,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 43,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 38,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 38,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  "..........EEEE.............................",
+  "........EEGGGGEEE..........................",
+  ".......ERRRRRRRRRE.......EE................",
+  "......EGRRRRRRRRRGE.....EZZE...............",
+  ".....EGGGGGGGGGGGGGE....EZZZE.......EEEE...",
+  "....EGGGGGGGGGGGGGGE...EZZZZZE.....EZZZZE..",
+  "....EGGGGJJGGGJJGGGGE...EZZZZE.....EZZZZE..",
+  "....EGGGJWJJGJWJJGGGE...EZZZZE....EZZZZZE..",
+  "...EEGGGJWJJGJWJJGGGE....EZZZZE...EZZZZE...",
+  "..EGGGGGJJJJGJJJJGGGE....EZZZZE..EZZZZZE...",
+  ".EGGGGRRGJJGGGJJGRRE.....EZZZZE..EZZZZE....",
+  ".EGGGGRRGGEGGGEGGRRE......EZZZZE.EZZZZE....",
+  ".EGGGGGGGGGEEEGGGGE.......EZZEEEEEEZZE.....",
+  "..EGGGGEGGGGGGGGGEAE......EEEZZZZZZEEE.....",
+  "..EGGGGGEEGGGGGEEAAAE.....EZZZZZZZZZZE.....",
+  "..EGGGGGEEEEEEEAAAAAAE...EZZZZZZZZZZZZE....",
+  "..EEGGGGGYYYYYYAEEEAAE...EZZZZZZZZZZZZE....",
+  "..EEGGGGGYYYYYYYGGGEAAE..EZZZEEEZEEEZZZE...",
+  "..EAEGGGGYYYYYYYGGGEAAE..EZZZJWJZJWJZZZE...",
+  "..EAEGGGYYRYYYRYGGGEAAE..EZZZJJJEJJJZZE....",
+  "..EAAEEYYYYRYRYYGGGGEAE..EZZEWWWWWWEZZE....",
+  "..EAAAEYYYYYRYYYGGGGEAE...EZZEWWEWWEZE.....",
+  "..EAAAEYYYYWWWYEGGGGEAE...EEZZEEEEEZE......",
+  "..EAAAEYYYWWWWWEGGGGEE...EZZZZEEEZEEZE.....",
+  "...EAAEYYYWWWWWEGGGGEE...EZZZZZZZEEZZE.....",
+  "....EAEEYYYWWWYEGGGEE....EZZZZZZZZZEZE.....",
+  ".....EEGEEEYYYEEEEEE......EEZZZZZZZZEZE....",
+  "..EEEEGGGGGEYGGGGGGEEE....EZEEZZZZZZEE.....",
+  ".ERRREGGGGGRERGGGGERRRE...EZZZEEEZZZEE.....",
+  ".ERRRRRRRRRRRRRRRRRRRRE...EZEZZZZEEEEE.....",
+  ".ERRRRRRRRRRRRRRRRRRRRE....EZEEEZEEEZE.....",
+  ".ERRRRRRRRRRWRRRRRRRRRE.EEEZZZZZEZZZZZEEE..",
+  ".ERRRRRRRRWWWWWRRRRRRREEBBEZZZZEEZZZZEBBBE.",
+  ".ERRRRRRRRRWWWRRRRRRRREBBBBBBBBBBBBBBBBBBE.",
+  ".ERRRRRRRRRWRWRRRRRRRREBBBBBBBBBBBBBBBBBBE.",
+  ".ERRRRRRRRRRRRRRRRRRRREBBBBBBBBBBBBBBBBBBE.",
+  ".ERRRRRRRRRRRRRRRRRRRREBBBBBBBBBBBBBBBBBBE.",
+  "..ERRRRRRRRRRRRRRRRRRREEBBBBBBBBBBBBBBBBBE.",
+  "...EEEEEEEEEEEEEEEEEEE..EEEEEEEEEEEEEEEEE..",
+  "..........................................."
+ ]
+}

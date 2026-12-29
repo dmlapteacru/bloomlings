@@ -1,0 +1,116 @@
+{
+ "code": "P1522",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Замок на бобовом стебле",
+ "theme": "Сто картинок с отсылками",
+ "family": "Сказочные жилища",
+ "subject": "замок на стебле",
+ "source": "оригинал Bloomlings",
+ "reference": "«Джек и бобовый стебель», английская сказка",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 891,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 263,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 194,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "G": {
+   "cells": 152,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Z": {
+   "cells": 131,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "R": {
+   "cells": 62,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 35,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "M": {
+   "cells": 32,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "Y": {
+   "cells": 11,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "S": {
+   "cells": 11,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...................................",
+  ".................E.................",
+  "................EBE................",
+  "...............EBBBE...............",
+  "...............EBBBE...............",
+  "........E.....EBBBBBE.....E........",
+  ".......ERE...EBBBBBBBE...ERE.......",
+  ".......ERRE..EBBBBBBBE..ERRE.......",
+  "......ERRRE.EBBBBBBBBBE.ERRRE......",
+  ".....ERRRRRE.EEEZZZEEE.ERRRRRE.....",
+  ".....ERRRRRREEZZZEZZZEERRRRRRE.....",
+  "....ERRRRRRREEZZEYEZZEERRRRRRRE....",
+  "....ERRRRRRREEZZEYEZZEERRRRRRRE....",
+  ".....EEEEEEEEEEZZZZZEEEEEEEEEE.....",
+  ".....EZZEEZZZZZZZZZZZZZZZEEZZE.....",
+  ".....EZZYYZZZZEZEZEZEZZZZYYZZE.....",
+  ".....EZZYYZZZZZZZZZZZZZZZYYZZE.....",
+  ".....EZZZZZZZZZZEEEZZZZZZZZZZE.....",
+  ".....EZZZZZZZZZEEEEEZZZZZZZZZE.....",
+  "...EEEEZZZZZZZZEEYEEZZZZZZZZEEEE...",
+  "..EWWWWZEEEEEEEEEEEEEEEEEEEZWWWWE..",
+  ".EWWWWWWWWWWWEWWWWWWWEWWWWWWWWWWWE.",
+  ".EWWWWWWWWWWWEWWWWWWWWWWWWWWWWWWWE.",
+  ".EWWWWWWWWWWWEWWWWWWWWWWWWWWWWWWWE.",
+  ".EWWWSSSWWWWWEWWWWWWWWWWWWWWWWWWWE.",
+  ".EWWWWWWWWWWWWWWWWWWWWWWWWSSSWWWWE.",
+  "..EWWWWWWWWWWWWSSSSSWWWWWWWWWWWWE..",
+  "...EEEEEWWWWWWEWWWWWWEWWWWWEEEEE...",
+  "........EEEEEE.EEWEEEEEEEEEGE......",
+  ".......EE.......EEMMMGGGGGGEE......",
+  "......EGGEEE....EMGGMGGGGGEE.......",
+  ".....EGGGGGGE..EEGGGMMMEEEEEE......",
+  ".....EGGGGGGGEEGGGGGMEEEEGGGGE.....",
+  "......EGGGGGGGGGGGGGMEEGGGGGGE.....",
+  ".......EGGGGGMGGGGGGEEGGGGGGME.....",
+  "........EEMMMMGGGGGEEGGGGGMME......",
+  "..........EEEGGGGGEEGGGGGMME.......",
+  "........EEGGEGGGGGGEEGGGMEE........",
+  ".......EGGGGGGGGGGGGEEEEE..........",
+  ".......EGGGGGGGGGGGGGE.............",
+  "........EGGGGGGGGGGGGE.............",
+  ".........EMMMMGMMGGGGEE............",
+  "..........EEEMMMMMGGEE.............",
+  "..................................."
+ ]
+}

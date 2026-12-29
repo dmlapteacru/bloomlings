@@ -1,0 +1,104 @@
+{
+ "code": "P1458",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Стоунхендж из тостов",
+ "theme": "Сто картинок с отсылками",
+ "family": "Хлеб и выпечка",
+ "subject": "стоунхендж из тостов",
+ "source": "оригинал Bloomlings",
+ "reference": "Стоунхендж",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 32,
+ "N": 939,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 237,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "C": {
+   "cells": 197,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "G": {
+   "cells": 190,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "O": {
+   "cells": 166,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "P": {
+   "cells": 48,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 46,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 15,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 12,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  ".............EEEE..........................",
+  "............EYYYYE.........................",
+  ".........EEEEYYYYEEEE.EEEEEEEEEEEE.........",
+  "........ERRREYYYYERRREPPPPPPPPPPPPE........",
+  ".......ERRRRRRRRRRRRRRPPPPPPPPPPPPPE.......",
+  ".......EERRRRRRRRRRRRRPPPPPPPPPPPPPE.......",
+  ".......EOORRROOORROOOOOOPPOOOPPOOOOAE......",
+  ".......EOOORROOORROOOOOOPPOOOPPOOOOAE......",
+  "......EEOOORAAAARROOOOOOEEOOOPPOOOAEE......",
+  "....EEOOEEEEEEEEEEEEEEEEEEEEEEEEEEEOOEE....",
+  "...EOOOOOOOAAE..EOOOOOOOOOE..EOOOOOOOOOE...",
+  "..EOOOOCCCOAAAEEOOOOOCOOOOOEEOOOOCCCOOOOE..",
+  ".EOOOCCCCCCCAAEEOOCCCCCCCOEEEOOCCCCCCCOOEE.",
+  "..EECCCCCCCCEE.EECCCCCCCCCEE.EECCCCCCCCEE..",
+  "..EOECCCCCCCEE..EECCCCCCCEE..EECCCCCCCEEE..",
+  "...EOCJJCJJCEE..EOCJJCJJCOE..EOOJJCJJCOE...",
+  "...EOCJCCJCCOE..EOCJCCJCCOE..EOCJCCJCCOE...",
+  "...EOCJJCJJCOE..EOCJEEEJCOE..EOCJJCJJCOE...",
+  "...EOCCECECCOE..EOCCERECCOE..EOCCECECCOE...",
+  "...EOCCCECCCOE..EOCCCECCCOE..EOCCCECCCOE...",
+  "...EOCCCCCCCOE..EOCCCCCCCOE..EOCCCCCCCOE...",
+  "...EOCCCCCCCOEEEEOCCCCCCCOEEEEOCCCCCCCOE...",
+  "...EOOCCCCCCEEGGEOCCCCCCCOEGGEEOCCCCCOOE...",
+  "..EEOOAEGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGEE..",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  "..EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE..",
+  "...EEEEGGGGGGGGGGGGGGGGGGGGGGGGGGGGGEEEE...",
+  ".......EEEEEEEEEGGGGGGGGGGGEEEEEEEEE.......",
+  "................EEEEEEEEEEE................",
+  "..........................................."
+ ]
+}

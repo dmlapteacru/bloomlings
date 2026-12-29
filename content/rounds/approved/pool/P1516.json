@@ -1,0 +1,111 @@
+{
+ "code": "P1516",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Свинья в апельсинах",
+ "theme": "Сто картинок с отсылками",
+ "family": "Фрукты и ягоды",
+ "subject": "свинья в апельсинах",
+ "source": "оригинал Bloomlings",
+ "reference": "поговорка «как свинья в апельсинах», Крылов",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 39,
+ "N": 916,
+ "colours": 9,
+ "volumes": {
+  "O": {
+   "cells": 381,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 234,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "P": {
+   "cells": 127,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "A": {
+   "cells": 52,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 40,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "F": {
+   "cells": 33,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "W": {
+   "cells": 22,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "G": {
+   "cells": 19,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "R": {
+   "cells": 8,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  ".........................E.................",
+  ".......................EEGE................",
+  "...................EEEEGGGGE...............",
+  "..................EOOOOEGGE................",
+  ".................EOOOOOOOE.................",
+  ".................EOOOOOOOE.................",
+  ".............E...EOOOOOOOE...E.............",
+  "............EPE..EOOOOOOOE..EPE............",
+  "............EPPEEEEOOOOOEEEEPPE............",
+  "............EPPEPPPPPOPPPPPEPPE............",
+  "............EPEPPPPPPPPPPPPPEEE............",
+  "............EEPPPPPPPPPPPPPPPEE............",
+  "............EPPJJJPPPPPPPJJJPPE............",
+  "...........EPPJWWJJPPPPPJWWJJPPE...........",
+  "...........EPPJWWJJPPPPPJWWJJPPE...........",
+  "...........EPPJJJJJPEEEPJJJJJPPE...........",
+  "...........EPPJJJWJFFFFFJJJWJPPE...........",
+  "...........EPPRRJJFFFFFFFJJRRPPE...........",
+  "..........EEEPRRPEFEFFFEFEPRRPEEE..........",
+  ".........EOOEPPPPEFEFFFEFEPPFFEOOE.........",
+  "........EOOOOEPPPPEFFFFFEFFFFEOOOOE........",
+  ".......EOOOOOOEEEEEEEEEEEEEEEOOOOOOE.......",
+  ".....EEEOOOOOEPPPPEEEEEEEPPPPEOOOOOEEE.....",
+  "....EOOOOOOEEEPPPPEEOOOEEPPPPEEEOOOOOOE....",
+  "...EOOOOOOEOOGGPPEEOOOOOEPPPEOOOEOOOOOOE...",
+  "...EOOOOOOEOOOGGEEOOOOOOOEEWWOOOEWWOOOOE...",
+  "...EOOOOOEOOOOOOOAOOOOOOOOOWOOOOOWOOOOOE...",
+  "...EOOOOOEOOOOOOOAOOOOOOAOOOOOOOAEOOOOAE...",
+  "....EAAAOOEOOOOOAOOOOOOAOOOOOOOAEOOAAAE....",
+  "...EOOEOOOEOOOOOOOOOAAAOOOOOAAAGGOOOEOOE...",
+  "..EOOOEOWWOOEEOOWWOOOEOOGGOOOEAOGGOOEOOOE..",
+  ".EOOOOEOWOOOEEOOWOOOOEOOOGGOOEEOOOOOEOOOOE.",
+  ".EOOOOOOOOOOAEOOOOOOOEOOOOOOOEOOOOOOOOOOOE.",
+  ".EOOOOOOOOOOAEOOOOOOAEOOOOOOAEAOOOOOOOOOOE.",
+  ".EOOOOAEOOOAAEOOOOOAAEOOOOAAAEAAOOOEOOOOAE.",
+  "..EAAAAEEEEEE.EOOOAAE.EAAAAAE.EEEEEEAAAAE..",
+  "...EEEE........EEEEE...EEEEE........EEEE...",
+  "..........................................."
+ ]
+}

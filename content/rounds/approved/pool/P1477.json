@@ -1,0 +1,116 @@
+{
+ "code": "P1477",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Звериная пирамида поёт",
+ "theme": "Сто картинок с отсылками",
+ "family": "Ярмарки и праздники",
+ "subject": "звериная пирамида",
+ "source": "оригинал Bloomlings",
+ "reference": "«Бременские музыканты», братья Гримм, 1819",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 44,
+ "N": 848,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 262,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 175,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 108,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "D": {
+   "cells": 81,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "A": {
+   "cells": 72,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "O": {
+   "cells": 64,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 34,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 27,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 25,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "...................EEE...................",
+  ".................EERRREE.................",
+  "................ERRRRRRRE................",
+  "...............ERRRWWWRRRE...............",
+  "...........EEE..EWWWWWWWE..EEE...........",
+  "..........EWWWEEWWWWWWWWWEEWWWE..........",
+  ".........EWWWWWEWJJWWWJJWEWWWWWE.........",
+  ".........EWWWWWEWJJYYYJJWWWWWWWE.........",
+  "..........EWWWWEWWYYYYYWWEWWWWE..........",
+  "...........EWEDEWWEEEEEWWEDEWE...........",
+  "............EEDDEWWYYYWWEDDEE............",
+  ".............EDDDDDRRRDDDDDE.............",
+  ".............EDDDDDDRDDDDDDE.............",
+  "............EDDYYYDDDDDYYYDDE............",
+  "............EDDYJYDDDDDYJYDDE............",
+  "............EDDYYYDDDDDYYYDDE............",
+  "............EDDDDDDEEEDDDDDDE............",
+  ".............EDDDWWWEWWWDDDE.............",
+  ".............EDDEWWEREWWEDDE.............",
+  "..............EDDEWWWWWEDDE..............",
+  "............EEEOOOEEEEEOOOEEE............",
+  "...........EAAOOOOOOOOOOOOOAAE...........",
+  "..........EAAAOJJOOOOOOOJJOAAAE..........",
+  ".........EAAAAOJWOOOOOOOJWOAAAAE.........",
+  ".........EAAAAOJJOOOOOOOJJOAAAAE.........",
+  ".........EAAAAOOOOOJJJOOOOOAAAAE.........",
+  ".........EAAAAOEWWWWJWWWWEOAAAAE.........",
+  ".........EAAAAOEWWWEREWWWEOAAAAE.........",
+  "..........EAAEOEWWWWEWWWWEOEAAE..........",
+  "..EEEEE....EE.EOEEWWWWWEEOE.EE....EEEEE..",
+  ".EXXXXXEE...EEXXXXEEEEEXXXXEE...EEXXXXXE.",
+  ".EXXXEEEEEEEXXXXXXXXXXXXXXXXXEEEEEEEXXXE.",
+  ".EXEAAAAEEEXXXJJXXXXXXXXXJJXXXEEEAAAAEXE.",
+  "..EEEEAAAAEXXXJWXXXXXXXXXJWXXXEAAAAEEEE..",
+  "....EEEEAEXXXXJJXXXXXXXXXJJXXXXEAEEEE....",
+  ".....EEEEEXXXXXEEEEEEEEEEEXXXXXEEEEE.....",
+  ".......EEEXXXEWWWWWEEEWWWWWEXXXEEE.......",
+  "..........EXEWWWWWERRREWWWWWEXE..........",
+  "...........EEWWWWWWEEEWWWWWWEE...........",
+  "............EEWWWWWWWWWWWWWEE............",
+  "..............EEWWWWWWWWWEE..............",
+  "................EEEEEEEEE................",
+  "........................................."
+ ]
+}

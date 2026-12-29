@@ -1,0 +1,112 @@
+{
+ "code": "P1432",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Резиновый утёнок под большой волной",
+ "theme": "Сто картинок с отсылками",
+ "family": "Времена года и погода",
+ "subject": "утёнок и большая волна",
+ "source": "оригинал Bloomlings",
+ "reference": "«Большая волна в Канагаве», Хокусай, 1831",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 41,
+ "N": 1123,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 317,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 266,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 166,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "N": {
+   "cells": 126,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "S": {
+   "cells": 96,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Y": {
+   "cells": 77,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 46,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 15,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 14,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "............................................",
+  "..................E.........................",
+  "..............EEEEEEEEE..E..................",
+  "..........EEEEWWWWEEEEEEEWEE................",
+  ".........EWWEWWWWWEWWWWWWWWWEEE.............",
+  "........EWWWEWWWWWWWWWWWWWWWEWWE............",
+  ".......EEWWWEWWWSSEWWWWWWWWWWWWWE...........",
+  "......EBEWWWWESSSESWWSSWWWWWWWWWE...........",
+  ".....EBBBBBBBBEEENESSSSWWWWWWWWSE...........",
+  ".....EBBBBBBBNNNNEEEEEWWWWWWWWESE...........",
+  "....EBBBBBBBNNNEESSSSEWWWWWWWWSEWE..........",
+  "...EBBBBBBBNNNESSSSSEEWWWWWWWSSWWE..........",
+  "...EBBBBBBBNNESSSEEE..EWWEWSSSESWE..........",
+  "...EBBBBBBNNESSEE......EEEESSESSSWE.........",
+  "..EBBBBBBBNESSSE..........ESSSEEWWE.........",
+  "..EBBBBBBBNESSE.......EEEEESSSESWWE.........",
+  "..EBBBBBBNESSSE......EYYYYYEEE.ESSE.........",
+  ".EBBBBBBBNESSEE.....EYYJJYYYE...EE..........",
+  ".EBBBBBBBNSSSE.....EYYJWJJYYYE..............",
+  ".EBBBBBBBNSSSE....EEYYJWJJYYYE..............",
+  ".EBBBBBBBBSSEE...ERRRYJJJJYYYE..............",
+  ".EBBBBBBBBSSEEE.ERRRRYYJJYYYOE.....E........",
+  ".EBBBBBBBBSSSEE.ERRRRRYYYYOOOEE..EEYE.......",
+  ".EBBBBBBBBBSSEE..ERRREYYYOOOEYYEEYYYE.......",
+  ".EBBBBBBBBBSSSEE..EEEEOOOOEEEEYYYYYE........",
+  ".EBBBBBBBBBBSSEE.....EEEYYEOOOEEYYEE........",
+  ".EBBBBBBBBBBSSSEEEEEEYYYYEOOOOOOEYYE........",
+  "..EBBBBBBBBBBSSEBBBBEYYYYEOOOOOOEYOE........",
+  "..EBBBBBBBBBBSSSEBBBEYYYYYOOOOOOEOOEEEE.....",
+  "..EBBBBBBBBBNNSEBBBBBEYYYYYEOOOEOOEEEEBEE...",
+  "...EBBBBBBBNNEEWEEEBBBEYYYYYEEEOOWWWWWEBBE..",
+  "..EBEBBBBBBNEWWWWWWEEEEEEOOOOWWWEWWWWWWEBBE.",
+  "..EBBEBBBBBNEWWWWWWWWWWWWWWWWWWWWESSSSEBBBE.",
+  "..EBBEBBBBBNNEEEEEEEWWWWWEEESSSSEBEEEEBBBNE.",
+  "...EBEBBBNNNNNNBBBBBEEEEEBBBEEEEBBBBNNNNNE..",
+  "....EENNNNNNNNBBBBBBBBBBBBBBBBNNNNNNNNNNE...",
+  ".....ENNNNNNNNBBBNNNNBNNNNNNNNNNNNNNNEEE....",
+  "......ENNNNNNNNNNNNNNNNNNNNNNNNNNNEEE.......",
+  ".......ENNNNNNEEEEENNNNNNNEEEEEEEE..........",
+  "........EEEEEE.....EEEEEEE..................",
+  "............................................"
+ ]
+}

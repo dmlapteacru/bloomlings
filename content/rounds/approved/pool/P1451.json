@@ -1,0 +1,116 @@
+{
+ "code": "P1451",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Статуя метает пиццу",
+ "theme": "Сто картинок с отсылками",
+ "family": "Спорт и активные игры",
+ "subject": "дискобол с пиццей",
+ "source": "оригинал Bloomlings",
+ "reference": "«Дискобол», Мирон, V век до н. э.",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 912,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 309,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 252,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 131,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Y": {
+   "cells": 60,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 53,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "D": {
+   "cells": 42,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "G": {
+   "cells": 29,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "R": {
+   "cells": 20,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 16,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...................................",
+  "........................EEEEE......",
+  "......................EEOOOOOEE....",
+  ".....................EOOOOOOOOOE...",
+  "........EEE.EEE.....EOOYYYYYYYOOE..",
+  ".......EWWWEWWWE....EOYRRYGYYYYOE..",
+  "....EEEWWWWEWWWWEEEEOOYRRYYYRRYOOE.",
+  "...EWWWWWWEWEWWWWWWEOOYYYYYYRRYYOE.",
+  "...EWWWEEEWWWWEEWWWEOYYGYYYYYYYYOE.",
+  "..EWWWWWWWWWWWEWEWXXOYYYYYRRYGYYOE.",
+  "...EWEWWWWWWXXWWXEXXOOYRRYRRYYYOOE.",
+  "..EWWEWWWWWXXXWWXEXXOOYRRYYYRRYOE..",
+  "..EWWEEWWWWWWWXXXEXXXOOYYGGYRROOE..",
+  "..EWWWWWWWWWWWWWWWXXEEOOOYYYOOOE...",
+  "..EEEWWJJJWWWJJJWWEXE.EEOOOOOEE....",
+  "...EEWWJWJWWWJWJWWXE....EEEWEE.....",
+  "....EWWJJJWWWJJJWXE.....EWWWEE.....",
+  "....EWWWWWWWWWWWXXEE...EWWWWEE.....",
+  ".....EWWWWEEEWWXXEWWEEEWWWWWE......",
+  "......EWWEWWXEXXEWWWWWWWWWWXE......",
+  "......EWWXEEEXXXXWWWWWWWWWXE.......",
+  ".....EWWWXXWWWWWWXWWWWWWWXE........",
+  "....EWWWXXWWWWWWWWXXXXXXEE.........",
+  "...EWWWWXWWWWWWWWWXEEEEE...........",
+  "...EWWWWEWWWWWWWWWXE...............",
+  "..EWWWWWEWWWWWWWWWXE...............",
+  "...EWWWWEWWWWWWWWXXE...............",
+  "...EWWWWWEWWWWWWWWXE...............",
+  "....EWWWWWEWWWWWWEEE...............",
+  ".....EWWWXEGGGGGGGGGE..............",
+  ".....EWWXXEGGGGGGGGEWE.............",
+  ".....EEEXEXGGGGGGGEWWWE............",
+  "....EWWWEXXEEEEEEEWWWWE............",
+  ".....EWWWWE.EEEEEEWWWWE............",
+  ".....EWWWWEEEEE..EWWWWE............",
+  "...EEEWWWEEEEEEEEEEEEEEE...........",
+  "..EXEEEEEEEEEEEEEEEEEEEEE..........",
+  ".EXXXXXXXXXXXXXXXDDDDDDDE..........",
+  ".EXXXXXXXXXXXXXXDDDDDDDDE..........",
+  ".EXXXXXXXXXXXXXDDDDDDDDDE..........",
+  ".EXXXXXXXXXXXXXDDDDDDDDDE..........",
+  "..EXXXXXXXXXXXDDDDDDDDDE...........",
+  "...EEEEEEEEEEEEEEEEEEEE............",
+  "..................................."
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "code": "P1454",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Черепашка-Нефертити",
+ "theme": "Сто картинок с отсылками",
+ "family": "Морские и пресноводные обитатели",
+ "subject": "черепашка-нефертити",
+ "source": "оригинал Bloomlings",
+ "reference": "бюст Нефертити, XIV век до н. э.",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 43,
+ "N": 919,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 226,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 157,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 139,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 139,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 117,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "N": {
+   "cells": 46,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "R": {
+   "cells": 45,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...............................",
+  "......EEEEEEEEEEEEEEEEEEE......",
+  ".....EBEEEEEEEEEEEEEEEEEBE.....",
+  "....EBBBBBBBBBBBBBBBBBBBBNE....",
+  ".....EBBBBBBBBBBBBBNNNNNNE.....",
+  ".....EBBBBBBBBBYBBBNNNNNNE.....",
+  ".....EBBBBBBBBYYYBNNNNNNNE.....",
+  ".....EBBBBBBBBYRYBNNNNNNNE.....",
+  "......EBBBBBBBYYYBNNNNNNE......",
+  "......EBBBBBBBBYBBNNNNNNE......",
+  "......EBBBBBBBBBBNNNNNNNE......",
+  "......EEEEEEEEEEEEEEEEEEE......",
+  "......EYYYYYYYYYYYYYYYYYE......",
+  "......EYYBBYYYRRRYYYBBYYE......",
+  "......EYYBBYYYRRRYYYBBYYE......",
+  ".......EEEEEEEEEEEEEEEEE.......",
+  "......EGGGGGGGGGGGGGGGGGE......",
+  ".....EGGGGGGGGGGGGGGGGGGGE.....",
+  ".....JJGJJJJJGGGGGJJJJJGJJ.....",
+  "....EGGGJWWJJGGGGGJWWJJGGGE....",
+  "....EGGGJWWJJGGGGGJWWJJGGGE....",
+  "....EGGGJJJJJGGGGGJJJJJGGGE....",
+  "....EEGGGJJJGGEGEGGJJJGGGEE....",
+  "...EAEGGGGGGGGGGGGGGGGGGGEAE...",
+  "...EAAEGGGGGGRRRRRGGGGGGEAAE...",
+  "..EAAAAEGGGGGGRRRGGGGGGEAAAAE..",
+  "..EAAAAAEGGGGGGGGGGGGGEAAAAAE..",
+  "..EAAAAAAEEEGEEEEEGEEEAAAAAAE..",
+  ".EAAAAAAAAAEEGGGGGEEAAAAAAAAAE.",
+  ".EAAAAAAAAEEGGGGGGGEEAAAAAAAAE.",
+  "..EAAAAAAEYYEEEEEEEYYEAAAAAAE..",
+  "..EAAAAAEYYYYYYYYYYYYYEAAAAAE..",
+  "..EAAAAERRRYYYYYYYYYRRREAAAAE..",
+  "..EAAAEYRRRRRRRRRRRRRRRYEAAAE..",
+  "...EAEBBYYYRRRRRRRRRYYYBBEAE...",
+  "...EEYBBBBBYYYYYYYYYBBBBBYEE...",
+  "...EYYYYBBBBBBBBBBBBBBBYYYYE...",
+  "..EYYYYYYYYBBBBBBBBBYYYYYYYYE..",
+  "...EYYYYYYYYYYYYYYYYYYYYYYYE...",
+  "....EEEEEEEEEEEEEEEEEEEEEEE....",
+  ".........EEAAAAAAAAAEE.........",
+  "...........EEEEEEEEE...........",
+  "..............................."
+ ]
+}

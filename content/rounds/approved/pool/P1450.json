@@ -1,0 +1,105 @@
+{
+ "code": "P1450",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Картофелина-мыслитель",
+ "theme": "Сто картинок с отсылками",
+ "family": "Овощи и урожай",
+ "subject": "картофелина-мыслитель",
+ "source": "оригинал Bloomlings",
+ "reference": "«Мыслитель», Огюст Роден, 1882",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 25,
+ "h": 38,
+ "N": 643,
+ "colours": 8,
+ "volumes": {
+  "Z": {
+   "cells": 236,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "E": {
+   "cells": 166,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 76,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "X": {
+   "cells": 55,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "G": {
+   "cells": 42,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "D": {
+   "cells": 32,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "W": {
+   "cells": 28,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 8,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................",
+  "........EEEEEEEE.........",
+  ".......EGGGGGGGGE........",
+  "......EGGGGGGGGGGE.......",
+  ".....EGGGGGGGGGGGGE......",
+  ".....EGGGGGGGGGGGGE......",
+  "......EEEZZZZZZEEE.......",
+  "......EZZZZZZZZZZE.......",
+  ".....AAZZZZZZZZZZZE......",
+  "....EZAZZZZZZZZZZAAE.....",
+  "....EEEEEEZZZEEEEEAE.....",
+  "...EZWWWWWZZZWWWWWZE.....",
+  "...EZWJJWWZZZWWJJWAAE....",
+  "...EZWJJWWZZZWWJJWAAE....",
+  "...EZZWWWZZZZZWWWZAAE....",
+  "...EZZZZZZZZZZZZZZAAE....",
+  "...EZAAZZZZZZZZZZZZAAE...",
+  "...EZZAZZZEEEZZZZZZZZE...",
+  "...EZZZZZEZZZEEEZZZZZAE..",
+  "...EEZZZZZZZEZZZEZZZAAE..",
+  "..EZZZAAZZZEZZZZZEZZAEE..",
+  ".EZZZZZAZZZEZZZZAEAAZZE..",
+  ".EZZZZZZZZZZEZZAZZEEZZZE.",
+  ".EZZZAZZZZZZZEAEZZZZZZZE.",
+  ".EZZAEZZZAAZZAEEZZZZZZZE.",
+  "..EAEAAAAAAAAAAAEZZZZZAE.",
+  "...EEEAAAAAAAAAAAEAAAAE..",
+  "...EXXEEEEEAAAEEEEEEAE...",
+  "..EXXEZZZZZEXEZZZZZEEE...",
+  ".EXXXEZZZZZEXEZZZZZEXXE..",
+  ".EXXXEZZZZAEXEZZZZAEXXXE.",
+  ".EXXXXEAAAEXXXEAAAEXXXDE.",
+  ".EXXXXXEEEXXXXXEEEXDDDDE.",
+  "..EXXXXXXXXXDXXXDDDDDDE..",
+  "...EEXXXXDDDDDDDDDDDEE...",
+  ".....EEEDDDDDDDDDEEE.....",
+  "........EEEEEEEEE........",
+  "........................."
+ ]
+}

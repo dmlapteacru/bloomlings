@@ -1,0 +1,112 @@
+{
+ "code": "P1435",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Хрюшка-инфанта в пышном платье",
+ "theme": "Сто картинок с отсылками",
+ "family": "Маски и костюмы",
+ "subject": "хрюшка-инфанта",
+ "source": "оригинал Bloomlings",
+ "reference": "«Менины», Диего Веласкес, 1656",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 1243,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 304,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 222,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 222,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "K": {
+   "cells": 144,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "R": {
+   "cells": 129,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "X": {
+   "cells": 88,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "O": {
+   "cells": 54,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "P": {
+   "cells": 52,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "...............EEEEE.EEEEE...............",
+  "............EEEYYYYYEYYYYYEEE............",
+  ".........EEEYYYYYYYYEYYYYYYYYEEE.........",
+  "........EYYYYEEYYYYYYYYYYYYEEYYYE........",
+  ".......EYYYYEKKYYYYEEEYYYYYKEEYYYE.......",
+  "......EYYYYYYKKKYEEKKKEEYYKKEYYYYYE......",
+  ".....EYYYYYYYKKKKKKKKKKKKKKKYYYYYYYE.....",
+  ".....EYYYYYYYKKKKKKKKKKKKKKKYYYYYYYE.....",
+  "....EYYYYYYOOKKKKKKKKKKKKKKKYYYYYYYOE....",
+  "....EYYYYYOOEKKKKKKKKKKKKKKKKYYYYYYOE....",
+  "....EYYYYYOEKKKJJKKKKKKKJJKKKYYYYYYOE....",
+  "....EYYYYYOEKKJWJJKKKKKJWJJKKYYYYYYOE....",
+  "....EYYYYYOEKKJWJJKEEEKJWJJKKYYYYYYOE....",
+  "....EYYYYYOEKKJJJJPPPPPJJJJKKYYYYYYOE....",
+  "...EYYRRYYOEKKKJJPPPPPPPJJKKKEOYYRROOE...",
+  "...EYYRRROOEKKKKEPPEPEPPPEKKPEOYRRRYOE...",
+  "...EYYYRROOOEKKKEPPEPEPPEPKPEOOYRRYOOE...",
+  "....EYYOOOOEEKKKEPPPPPPPEPPPEEOOYOOOE....",
+  "....EOOOOOOEEEKKKEEPPPEEPPPEEEOOOOOOE....",
+  ".....EEOOEEEWWWWEPPEEEPPEXWWWEEEOOEE.....",
+  ".......EE.EWWWWWWWWWWWXXXWWWWWE.EE.......",
+  ".........EWWWWWWWRRWWWRRXXWWWWWE.........",
+  "........EWWWWWWXXRRRWRRRXXWWWWWWE........",
+  ".......EWWWWWXXXWRRRWRRRXXXWWWWWWE.......",
+  "......EWWWWWXXXEWRRRWRRRXEXWWWWWWWE......",
+  "......EWWWWXXEEXWRRWWWRRXXEEWWWWWWE......",
+  ".....EEWWWXXEXWWWWWWWWWWWWWEEWWWWWEE.....",
+  ".....EKKKXXEXWWWWWWWWWWWWWWWWEWWKKKE.....",
+  "....EKKKKPEWWWWWWWXWWWXWWWWWWWEKKKKPE....",
+  "....EEKKPEWWWWWWWWXWWWXWWWWWWWWEKKPEE....",
+  "...EWWEPRRWWWRRWWXWWWWWXWWRRWWWRRPEXXE...",
+  "...EWWWERRRWRRRWWXWWWWWXWWRRRWRRREXXXE...",
+  "..EWWWWWRRRRRRRWXWWWWWWWXWRRRRRRRXXXXXE..",
+  "..EWWWWWRRRWRRRWXWWWWWWWXWRRRWRRRXXXXXE..",
+  "..EWWWWWRRWWWRRXWWWWWWWWWXRRWWWRRXXXXXE..",
+  ".EWWWWWWWWWWWWWXWWWWWWWWWXWWWWXXXXXXXXXE.",
+  ".EWWWWWWWWWWWWWWWWWWWWWWWWWWXXXXXXXXXXXE.",
+  "..ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE..",
+  "...EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE...",
+  "....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE....",
+  "........................................."
+ ]
+}

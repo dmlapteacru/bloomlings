@@ -1,0 +1,94 @@
+{
+ "code": "P1461",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Гора с каменными мордами",
+ "theme": "Сто картинок с отсылками",
+ "family": "Камни, минералы и кристаллы",
+ "subject": "гора с каменными мордами",
+ "source": "оригинал Bloomlings",
+ "reference": "гора Рашмор, 1941",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 38,
+ "N": 1007,
+ "colours": 6,
+ "volumes": {
+  "E": {
+   "cells": 358,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 226,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 223,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "G": {
+   "cells": 81,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "D": {
+   "cells": 68,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "M": {
+   "cells": 51,
+   "name": "Мох",
+   "hex": "#2B793D"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "........................................",
+  "................EE.....EE...............",
+  "...............EWWE...EWWE..............",
+  "...............EWWWE.EWWWE..............",
+  "...............EWWWE.EWWWE..............",
+  "...............EWWWE.EWWWE..............",
+  "...............EWWWE.EWWWE..............",
+  "...............EWWXE.EWWXE..............",
+  "...............EWXXEEEXXXE..............",
+  ".....E........E.EEEWWWEEE...............",
+  "....EWE......EWEWWWWWWWWWEEE......EEE...",
+  "....EWWE.....EEWWWWWWWWWWWEWEEE..EWWWE..",
+  "....EWWWEEEEEWEWWWWWWWWWWWWEWEEEEWWWWWE.",
+  "....EWWWEWWWEEWWWWWWWWWWWWWEEEEEEEWWWXE.",
+  "....EWWWWWWWWEWWEEEEWEEEEWWEWWWWWWEXXXE.",
+  "....EWWWWWWWWEWWWEEWWWEEWWXEWWWWWWWEXXE.",
+  "....EWWWWWWWWWWWWEEWWWEEWXXWWWWWWWWWEE..",
+  "...EWWEEEEWEEEEWWWWEEEWWXXEEEEWEEEEWE...",
+  "...EWWWEEWWWEEWWWWWWEWWXXXWEEWWWEEWWWE..",
+  "..EEWWWEEEEEEEXXWWEWWXEXXXWEEEXXEEWWWE..",
+  "..EEWWWEXXXXXEXEXXXEEEXXXEWEXEEEXXEWXE..",
+  "..EXEWEXXEXEXEXXEXXXXXXXEXWEXXEXXXEXXE..",
+  ".EXXEXEXXEXEXEXEDEEXXXEEDEWEXEEEXXEXEE..",
+  ".EXXXEXEXXXXEXEDDXEEEEDDDEXXEXXXXEXEDE..",
+  "..EXXXEEEEEEXEDDXXXXDDDDXDEXXEEEEXEDDE..",
+  "..EXXXXXEEEEEDDXXXXXXXXXXXXEEEEEEEDDDE..",
+  "..EXXXXXXXXDDDDDXXXXXXXXXXXXXXDDDDDDDE..",
+  "..EXXXXXXXXDDDDDDXXXXXXXXXXXXXXDDDDDDE..",
+  "...EXXXXXXXXDEDDDXXXEXXXXXXEXXXXDDDDDE..",
+  "...EXXEEXXXXEGEDXXXEGEXXXXEGEXXXDEEDE...",
+  "....EEGMEXXXEGMEXXXEGEXXXXEGEXXDEGMEE...",
+  "....EGGMEEXEGGMEDDEGGMEXDEGGMEDDEGGME...",
+  "....EGGMMEEEGGMMEDEGGMEDDEGGMEDEGGGME...",
+  "...EGGGGMEEGGGGMEEGGGMMEEGGGMMEEGGGMME..",
+  "...EGGGGMMEGGGGMMEGGGGMMGGGGMMEGGGGMME..",
+  "...EGGGMMMMGGGMMMMGGGMMMMGGGMMMMGGGMME..",
+  "....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "........................................"
+ ]
+}

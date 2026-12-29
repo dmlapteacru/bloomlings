@@ -1,0 +1,115 @@
+{
+ "code": "P1519",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Влюблённый кенгуру с бабочками в животе",
+ "theme": "Сто картинок с отсылками",
+ "family": "Насекомые и маленькие существа",
+ "subject": "кенгуру с бабочками в животе",
+ "source": "оригинал Bloomlings",
+ "reference": "выражение «бабочки в животе»",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 34,
+ "h": 43,
+ "N": 829,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 257,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 236,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "S": {
+   "cells": 145,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "P": {
+   "cells": 43,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 36,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Z": {
+   "cells": 36,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "A": {
+   "cells": 28,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "V": {
+   "cells": 24,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "Y": {
+   "cells": 24,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "..................................",
+  "......EE...........EE.............",
+  ".....EOOE.........EOOE............",
+  "....EOOOOE.......EOOOOE...........",
+  "....EOOOOOE.....EOOOOOE...........",
+  "....EOEPPEE.....EOOPEOE...........",
+  ".....EEPPEEE...EOEPPEE............",
+  ".....EEPPPEE...EEPPPEE............",
+  ".....EEPPPEEEEEEEPPPEE............",
+  "......EEPPEOOOOOEPPEE.............",
+  "......EEEOOOOOOOOOEEE.............",
+  "......EOOOOOOOOOOOOOE.............",
+  ".....EORRORROOORRORROE............",
+  ".....EORRRRROOORRRRROE............",
+  "....EOORRRRROOORRRRROOE...........",
+  "....EOOORRROOOOORRROOAE...........",
+  "....EOOOOROOOOOOOROOAAE...........",
+  "....EOPPOEZEEEEEZEOPPAE...........",
+  ".....EPPEZZZEEEZZZEPPE............",
+  ".....EEOEZZZZZZZZZZEAE............",
+  "......EEEZZZZZZZZZEAE.............",
+  "....EEEEEZZEZZZEZZEEEEE...........",
+  "...EOOOEEEEZEEEZEEEEOOOE..........",
+  "...EOOOEESSSSSSSSSEEOOOE..........",
+  "..EOOOOESSSSSSSSSSSEOOOOE.........",
+  "..EOOOESSSSSSSSSSSSSEOOOE.........",
+  "..EOOESVVSSSVVSSSSSSSEOOE.........",
+  ".EOOOESVVVEVVVSSSSSSSEOOOE........",
+  ".EOOOESSVVEVVSSSSSSSSSOOOE........",
+  ".EOOOSSVVVEVVVYYSSSYYSOOOE........",
+  ".EOOESSVVSESVVYYYEYYYSEOEE...EEE..",
+  "..EEESSSSSSSSSSYYEYYSSEEE...EOOOE.",
+  "..EOOESSSSSSSSYYYEYYYSEEE...EOOOE.",
+  "..EOOESSPPSPPSYYSESYYEEAEE.EOOOOE.",
+  "...EOESSPPEPPSSSSSSSSEAEOOEEOOOOE.",
+  "...EOOESPPSPPSSSSSSSEAAEOOOOOOOOE.",
+  "....EEEESSSSSSSSSSSEEEEOOOOOOOOE..",
+  "...EOOOOESSSSSSSSSEOOOOEOOOOOOAE..",
+  "..EOOOOOOOOSSSSSOOOOOOOOEAOAAAE...",
+  "..EOOOOOOOOEEEEEOOOOOOOEEAAAEE....",
+  "...EEAAAAAEEEEEEEAAAAAEEEEEE......",
+  ".....EEEEE.......EEEEE............",
+  ".................................."
+ ]
+}

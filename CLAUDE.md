@@ -48,7 +48,8 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   hand): on 2026-12-25 the owner accepted 155 free pool pictures redrawn so and thirty new heroes, P1186–P1215; heroes are of old
   tales or our own, the 129 free pictures of others' characters and memes were
   removed on the owner's word of that day (`pictures.mjs remove`), so 237 free ones were left (137 after the wave L301–L350, 87 after L351–L400, 45 after L401–L450 with the eight drawn for it, P1216–P1223; 245 since
-  2026-12-28 with the two hundreds P1224–P1323 and P1324–P1423, 195 after L451–L500; a new subject is compared with every picture there ever was, `screen.mjs`, `removed.json`); quality layers A mandatory, B `content/rounds/quality.json`, C the owner's sample of ~10; the owner's
+  2026-12-28 with the two hundreds P1224–P1323 and P1324–P1423, 195 after L451–L500, 295 since 2026-12-29 with
+  the hundred homages P1424–P1523, `h300/README.md`; a new subject is compared with every picture there ever was, `screen.mjs`, `removed.json`); quality layers A mandatory, B `content/rounds/quality.json`, C the owner's sample of ~10; the owner's
   notes log `content/rounds/owner-notes.md`).
   `bloomlings-round-levels` builds approved pictures into solved levels, measures the class with the §5 random test
   (100 runs, 400 when the Wilson interval crosses a border) and places them by the calendar: every 15th level Super

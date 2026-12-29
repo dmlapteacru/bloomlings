@@ -1,0 +1,108 @@
+{
+ "code": "P1475",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Кокос-Робинзон на острове",
+ "theme": "Сто картинок с отсылками",
+ "family": "Походы и отдых на природе",
+ "subject": "кокос-робинзон",
+ "source": "оригинал Bloomlings",
+ "reference": "«Робинзон Крузо», Даниель Дефо, 1719",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 36,
+ "h": 36,
+ "N": 684,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 252,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 86,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Y": {
+   "cells": 85,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 72,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "G": {
+   "cells": 65,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "A": {
+   "cells": 44,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 33,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 19,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "....................................",
+  "..........................E.........",
+  ".........................EGE........",
+  ".........................EGGE.......",
+  "......................EEEGGGE..EE...",
+  ".....................EGGGGGGEEEGGE..",
+  "....................EGGGGGGGEGGGGE..",
+  "...................EGGGGGGGGGGGGE...",
+  "...................EGGGEEEGGGGGE....",
+  "..................EGGGGGGEEEEGGGE...",
+  "...........EEEEE...EGGGGEAEAAEGGGE..",
+  "..........EYYYYYEE..EEGEAAEAAEEGGGE.",
+  ".........EYYYYYYYYE...EEEEEEEEEEEE..",
+  "........EYYYYYYYYYYE....EEOEE.......",
+  "......RRRRRRRRRRRRRRR...EOOE........",
+  ".....ERRRRRRRRRRRRRRREE.EOOE........",
+  "....EYYYYYYYYYYYYYYYYYYEEOOOE.......",
+  ".....EEEYYYYYYYYYYYEEEE.EOOOE.......",
+  "......EAEEEEEEEEEEEEE...EOOOE.......",
+  "......EAAJJAAAAAJJEEEE..EOOOE.......",
+  "......EAJWJJAAAJWJJEEE..EOOOOE......",
+  ".....EAAJWJJAAAJWJJAEE...EOOOE......",
+  ".....EAAJJJJEEEJJJJAEE...EOOOE......",
+  ".....EEAAJJERRREJJEEEEE.EOOOOE......",
+  ".....EAEEOOOEEEOOOOEAAE.EOOOE.......",
+  "....EAAEOOOOOOOOOOOEAAEEEOOOE.......",
+  "....EAAEOOOOOOOOOOOEAAAEEEEEE.......",
+  "....EAEEEOOOOOOOOOEEEAEEYYYYEE......",
+  "....EEEYYEOOOOOOOEYYYEYYYYYYYYE.....",
+  "....EEEYYYEEOOOEEYYYYYYYYYYYYYE.....",
+  "..EEBBBBBEEEEOEEEEEEEEEEEEEEBBBEE...",
+  ".EBBWWWBBBBBBBBBBBWWWBBBBBBWWWBBBE..",
+  "..EBBBWWBBBBBBBBBBBBWWBBBBBBBWWBE...",
+  "...EEEEEBBBBBBBBBBBBBBBBBBBEEEEE....",
+  "........EEEEEEEEEEEEEEEEEEE.........",
+  "...................................."
+ ]
+}

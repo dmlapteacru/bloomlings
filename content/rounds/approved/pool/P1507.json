@@ -1,0 +1,109 @@
+{
+ "code": "P1507",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Бык-тореадор",
+ "theme": "Сто картинок с отсылками",
+ "family": "Спорт и активные игры",
+ "subject": "бык-тореадор",
+ "source": "оригинал Bloomlings",
+ "reference": "«Кармен», Жорж Бизе, 1875",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 43,
+ "N": 1128,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 308,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 207,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 183,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 132,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 124,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "W": {
+   "cells": 69,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Z": {
+   "cells": 60,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "F": {
+   "cells": 45,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "...E........................E............",
+  "..EWE......................EWE...........",
+  "..EWWE......EEEEEEEE......EWWE...........",
+  "..EWWE...EEEJJJJJJJJEEE...EWWE...........",
+  ".EWWWE..EJJJJJJJJJJJJJJE..EWWWE..........",
+  ".EWWWEEEJJJJJJJJJJJJJJJJEEEWWWE..........",
+  "..EWWWWEJJJJJJJJJJJJJJJJEWWWWE...........",
+  "..EWWWWWEJJJJJJJJJJJJJJEWWWWWE...........",
+  "...EWWWWWEEEEJJJJJJEEEEWWWWWE............",
+  "....EEWWEAAAAAAAAAAAAAAEWWEE.............",
+  "......EEAAAAAAAAAAAAAAAAEE...............",
+  ".....EEAAAAAJJAAAAAJJAAAEEE..............",
+  "..EEEAEAAAAJWJJAAAJWJJAAEEAEEE...........",
+  ".EAAAAEAAAAJWJJAAAJWJJAEEEAAAAE..........",
+  ".EAAAAEAAAAJJJJAAAJJJJAEEEAAAAEEEEEEE....",
+  ".EAAAEEAAAAAJJAAAAAJJEEEEEEAAAERRRRRRE...",
+  "..EEEEEAAAEZZZZZZZZZZEEEEEEEEERRRRRRRE...",
+  "...EE..EAEZZZZZZZZZZZZZEEFFEEERRRRRRRE...",
+  ".......EEZZZZEEZZZEEZZZEEFEEEERRRRRRRE...",
+  "........EZZZZEEZZZEEZZZEEEAAAAERRRRRRE...",
+  ".........EZZZEZZZZZEZZEEYEAAAAERRRRRRE...",
+  "........EEEZZZEEEEEZZEYYYYYAAEERRRRRRE...",
+  ".......EYYYEEZRRZRREEYYYYYYEEEERRRRRRE...",
+  "......EYYYYYYERRRRRYYYYYYYYEEEFFRRRRRE...",
+  "......EYYYYYYERRWRRYYYYYYYYEEFFFFRRRRRE..",
+  ".....EYYYYYYYEWWWWEYYYYYYEEFFFFFFRRRRRE..",
+  ".....EYYYYYRYYYWWYYYYREEEFFFFFFFRRRRRRE..",
+  ".....EYYYYYYYYYWWYYYYYYYEFFFFFRRRRRRRRE..",
+  "....EYYYYYERYYYWWYYYYRYYEFFFRRRRRRRRRRE..",
+  "....EYYYYYEYYYYYYYYYYYYEFFFRRRRRRRRRRRE..",
+  "....EAAAYEYRYYYYYYYYYRYEFFFRRRRRRRRRRRE..",
+  "....EAAAEEYYYYYYYYYYYYEFFFRRRRRRRRRRRRE..",
+  "....EAAEEEYYYYYYYYYYYYEFFRRRRRRRRRRRRRE..",
+  ".....EEEEEYYYYYYYYYYYYEFRRRRRRRRRRRRRRRE.",
+  ".........EYYYYYEEYYYYYEFRRRRRRRRRRRRRRRE.",
+  ".........EYYYYYEEYYYYYEFRRRRRRREEEERRRRE.",
+  ".........EEEEEEEEEEEEEEFRRRRREE....EERRE.",
+  ".........EJJJJJEEJJJJJEEERRRE........EE..",
+  "........EJJJJJJEEJJJJJJE.EEE.............",
+  ".........EJJJJE..EJJJJE..................",
+  "..........EEEE....EEEE...................",
+  "........................................."
+ ]
+}

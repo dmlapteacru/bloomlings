@@ -1,0 +1,108 @@
+{
+ "code": "P1457",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Троянский конь с мышатами",
+ "theme": "Сто картинок с отсылками",
+ "family": "Игрушки и настольные игры",
+ "subject": "троянский конь",
+ "source": "оригинал Bloomlings",
+ "reference": "«Илиада» и «Одиссея», Троянский конь",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 42,
+ "N": 1055,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 389,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 258,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 139,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 120,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "X": {
+   "cells": 100,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 20,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 19,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 10,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "..........................................",
+  ".............E............................",
+  "............EOE...........................",
+  "...........EOEEEE.........................",
+  ".......EEEEOOEEEEE........................",
+  ".....EEOOOOOOEEEEEE.......................",
+  "....EOOOOOOOOOEEEEEEEEE...EEEE............",
+  "...EOOOOJYJOOOAEEEEEEEEE.EEEEEE...........",
+  "..EOOOOOJJJOOOAEEEEEPPEEEEEPPEE...EEE.....",
+  ".EOOOOOOJJJOOAAEEEEEPPXXXXEPPEEE.EEEEE....",
+  ".EOEOOOOOOOOOAAAEEEEEXXXXXXEPPEEEEPPEE....",
+  ".EOOOAAAAOOOOOOAEEEEEXXXXXXXPPXXXXPPEE....",
+  "..EAAAAAAOOOOOOAAEEEEXJXXXJXXXXXXXXEE.....",
+  "...EEAAAAOOOOOOAAEEEEXJXXXJXXXJXXXJXE.....",
+  ".....EEEOOOOOOOOAEEEEXXXPXXXXXJXXXJXE.....",
+  ".......EOOOOOOOOAAEEEEXXXXXEEXXXXXXXE.....",
+  ".......EOOOOOOOOAAOOOOOOOOOOEXXXPXXE......",
+  ".......EOOOOOOOOOAOOOOOOOOOOOOXXXXEEE.....",
+  "........EOOOOOOOOOOOOOOOOOOOOOOOEEEEEEE...",
+  "........EOOOOOOOOOOOOOOOOOOOOOOOEEEEEEEE..",
+  "........EOOOOOOOOOOOEEEEEEEEOOOOOEEEEEEE..",
+  "........EOOOOOOOAOOEEEEEEEEEEOAOOOEEEEEEE.",
+  "........EOOOOOAAAOOEEEXXXXEEEOAOOOEEEEEEE.",
+  ".........EAAAAAOAOOEEXXJXJXEEAAOOAEEEEEEE.",
+  "..........EAAAOOAOOEEXXJXJXXEAAAAE.EEEEEE.",
+  "..........EEEOOOAOOEEXXXPXXEEAAAAE.EEEEEE.",
+  "...........EOOOOAOOEEEXXXXXEEAAAE..EEEEEE.",
+  "...........EOOOOAOOOEEEEEEEEAEAE...EEEEEE.",
+  "...........EOOOOAAAAAAAAAAAEOOAE...EEEEE..",
+  "...........EOOOOEEAAAAAAAAEOOOEE....EEEE..",
+  ".......EEEEEEOOEEEEEEEEEEEEOOEEEEEEE.EE...",
+  "......EEEYYYYEEEEAAAAAAAAAEEEEYYYYEEE.....",
+  "......EEYYYYYYYEAAAAAAAAAAAAEYYYYYYEE.....",
+  "......EYYYYYYYYEAAAAAAAAAAAEYYYYYYYYE.....",
+  "......EYYYYRYYYEAAAAAAAAAAAEYYYRYYYYE.....",
+  "......EYYYRRRYYYEAAAAAAAAAEYYYRRRYYYE.....",
+  "......EYYYYRYYYYEEEEEEEEEEEYYYYRYYYYE.....",
+  "......EYYYYYYYYE...........EYYYYYYYYE.....",
+  ".......EYYYYYYYE...........EYYYYYYYE......",
+  "........EYYYYYE.............EYYYYYE.......",
+  ".........EEEEE...............EEEEE........",
+  ".........................................."
+ ]
+}

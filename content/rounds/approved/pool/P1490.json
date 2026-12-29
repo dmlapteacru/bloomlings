@@ -1,0 +1,116 @@
+{
+ "code": "P1490",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Гигантская коала на небоскрёбе",
+ "theme": "Сто картинок с отсылками",
+ "family": "Городские пространства",
+ "subject": "коала на небоскрёбе",
+ "source": "оригинал Bloomlings",
+ "reference": "кинообраз «чудовище на небоскрёбе», без персонажей",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 44,
+ "N": 985,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 239,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 228,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "B": {
+   "cells": 124,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "A": {
+   "cells": 121,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 104,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "G": {
+   "cells": 70,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 40,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 36,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 23,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...............................",
+  ".....EEEE.............EEEE.....",
+  "....EXXXXE..EEEEEEE..EXXXXE....",
+  "...EXXXXXXEEXXXXXXXEEXXXXXXE...",
+  "...EXXPPPEXXXXXXXXXXXEPPPPXE...",
+  "..EXEPPPPXXXXXXXXXXXXXPPPPEXE..",
+  "..EXEPPPEXXJJXXXXXJJXXEPPPEXE..",
+  "...EXEPEXXJWJJXXXJWJJXXEPEXE...",
+  "....EXEEXXJWJJXXXJWJJXXEEXE....",
+  ".....EEEXXJJJJJJJJJJJXXEEE.....",
+  ".......EXXXJJXJJJXJJXXXE.......",
+  ".......EXXXXXXJJJXXXXXXE.......",
+  "........EXXXXXJJJXXXXXE........",
+  "........EXXXXEXXXEXXXXE........",
+  ".......EXXXXXEEEEEXXXXXE.......",
+  ".......EXXXXEWWWWWEXXXXE.......",
+  ".......EXXXEWWWWWWWEXXXE.......",
+  "......EXXXXEWWWWWWWEXXXXE......",
+  "......EXXXXEWWWWWWWEXXXXE......",
+  "......EXXXEEEWWWWWEEEXXXE......",
+  "......EXXXXXXEEWEEXXXXXXE......",
+  "......EXXXXXXEEEEEXXXXXXE......",
+  ".....EXXXXXXXEBBBEXXXXXXXE.....",
+  ".....EXXXXEEEBBBBBEEEXXXXEEEE..",
+  "......EXXXEYYBYYYBYYEXXXEAAAAE.",
+  ".......EEEBYYBYYYBYYBEEEAAAAAE.",
+  "........EBBYYBYYYBYYBBEAAAAAAE.",
+  "..EEEEEEEBBBBBBBBBBBBBEAYAYAAE.",
+  ".EAAAAAAEBBYYBYYYBYYBBEAYAYAAE.",
+  ".EAAAAAAEBBYYBYYYBYYBBEAAAAAAE.",
+  ".EAAAAAAEBBYYBYYYBYYBBEAAAAAAE.",
+  ".EAAYAYAEBBBBBBBBBBBBBEAYAYAAE.",
+  ".EAAYAYAEBBYYBYYYBYYBBEAYAYAAE.",
+  ".EAAAAAAEBBYYBYYYBYYBBEAAAAAAE.",
+  ".EAAAAAAEBBYYBYYYBYYBBEAAAAAAE.",
+  ".EAAYAYAEBBBBBBBBBBBBBEAYAYAAE.",
+  ".EAAYAYAEBBYYBYYYBYYBBEAYAYAAE.",
+  ".EAAAAAAEBBYYBYYYBYYBBEAAAAAAE.",
+  ".EEEEEEEEBBYYBYYYBYYBBEEEEEEEE.",
+  ".EGGGGGGGGBBBBBBBBBBBGGGGGGGGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "..............................."
+ ]
+}

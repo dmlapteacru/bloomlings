@@ -1,0 +1,115 @@
+{
+ "code": "P1449",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Фламинго на качелях",
+ "theme": "Сто картинок с отсылками",
+ "family": "Городские пространства",
+ "subject": "фламинго на качелях",
+ "source": "оригинал Bloomlings",
+ "reference": "«Качели», Жан-Оноре Фрагонар, 1767",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 43,
+ "N": 883,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 271,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 158,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "P": {
+   "cells": 112,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "K": {
+   "cells": 111,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "Y": {
+   "cells": 93,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "M": {
+   "cells": 78,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "B": {
+   "cells": 31,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 17,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 12,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".......................................",
+  "..........EEEE....EE...EEEEE...........",
+  ".....E..EEGGGGE.EEGGEEEGGGGGE..E.......",
+  "...EEGEEGGGGGGGEGGGGGMGGGGGGGEEGEE.....",
+  "..EGGGGGGGGGGGGGGGGGGMGGGGGGGEGGGGE....",
+  ".EGGGGGGGGGGGGGGGGGGGMGGGGGGMGGGGGGE...",
+  ".EGGGGGGMGGGGGMGGGGGGMGGGGGMMGGGGGGME..",
+  ".EGGGGGGMGGGGMMGGGGMMMMGGGMMMGGGGGGME..",
+  ".EGGGGGMMMMMMMMMMEEEEEEMMMMMMGGGGGMME..",
+  ".EMGGMMMMMMMMMMMEYYYYYYEEMMMMGGGMMME...",
+  "..EMMMMMMEMMMEEEYYYEEEEYYEEYEMMMMMME...",
+  "...EEMMEEYEEE.EBBBBBBBBBYEYYEEMMMEE....",
+  ".....EE.EYE..EYYYYYYYYYYEEYYE.EEE......",
+  "........EYE...EYYEEEEJEEEEEEE..........",
+  "........EYE....EEKKKJWJKWWWWE..........",
+  "........EYYE...EKKKKJJJKWWWWWE.........",
+  "........EYYE...EKPPKKJKPWWWWWE.........",
+  "........EYYE....EKKKKKPPEEWJJE.........",
+  "........EYYE.....EKKPPPEPPEJJE.........",
+  "........EYYE....EEEEPPEPPPPJWE.........",
+  "........EYYE...EKKKKEEPPPPPEE..........",
+  "........EYYE..EEEEKKKKPPPPPEE..........",
+  "........EYYE.EKKKKEKKKKPPPEYE..........",
+  "........EYYEEKKKKKPKKKKPPEYYE..........",
+  "........EYYEKKKKPPPKKKKKKEYYE......E...",
+  "........EYEKKKPPPPKKKKKKKKEE......EBE..",
+  "........EYYEPPPPPKKKKKKKKKKE.....EBBBE.",
+  "........EYYEEEEEKKKKKKKKKKKE....EBBBBE.",
+  "........EYYEKKKKKKKKKKKKKPPE....EBBBE..",
+  ".........EYEKKKKKKKKKKKPPPPE.....EEE...",
+  "........EEEEEPPPPPPPPPPPPPEEEE.........",
+  ".......EYYYYYYPPPPPPPPPPYYYYYYE........",
+  ".......EYYYYYYYYEEEEEEEYYYYYYYEEE......",
+  "........EEEEEEEEEPPEEEEPPPPEEEEPPE.....",
+  "................EPPPE..EPPPEEPPPPE.....",
+  "................EPPPE...EPPPPPPPE......",
+  "................EPPPE....EPPPPEE.......",
+  "................EPPEE.....EEEE.........",
+  "................EPPBBE.................",
+  "................EBBBBBE................",
+  ".................EBBBBE................",
+  "..................EEEE.................",
+  "......................................."
+ ]
+}

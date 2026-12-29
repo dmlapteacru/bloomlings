@@ -1,0 +1,112 @@
+{
+ "code": "P1470",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Несси в клетчатом шарфе",
+ "theme": "Сто картинок с отсылками",
+ "family": "Подводные экспедиции",
+ "subject": "несси",
+ "source": "оригинал Bloomlings",
+ "reference": "легенда о Лох-Несском чудовище",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 40,
+ "N": 826,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 236,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 233,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 87,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "R": {
+   "cells": 74,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "N": {
+   "cells": 58,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "Y": {
+   "cells": 46,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "M": {
+   "cells": 41,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "W": {
+   "cells": 30,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 21,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "............................................",
+  ".................EE.........................",
+  "................EYYE........................",
+  "...........EEEEEEYYE........................",
+  "..........EYRRRRYEEEE.......................",
+  "..........EWYYYYWYYYYEE.....................",
+  "..........EYRRRRYRRRRYRE....................",
+  ".........EGGGGRRYRRRRYRE....................",
+  "........EGGGGGJJJGRRRYRE....................",
+  ".......EGGGGGJWWJJGGEEE.....................",
+  "......EGGGGGGJWWJJGGGME.....................",
+  ".....EGGGGGGGJJJJJGGGME.....................",
+  "....EGEGEGGGGJJJWJGGGME.....................",
+  "....EGGGGGGGGGJJJGGGME......................",
+  "....EGGEGGGGGGGGGGGMME......................",
+  ".....EGGEEEEEGGGMMMME.......................",
+  "......EEMMMMMMMMMMEE........................",
+  "........EEEEEMMMMEEE........................",
+  ".........EMMMEEEEERRE.......................",
+  ".........EEERRRRYRRRRE......................",
+  "........ERRYRRRRYRRERE......................",
+  "........EYYWYYYYWYYYE..E..E.................",
+  ".........ERYRRRRYRRRREEEEEEE................",
+  ".........EEEEEEEYRRRREEEEGEEE..........E....",
+  "..........EGGGGGYRRRREGGGGGGE....E.E..EGE...",
+  "..........EGGGGGGYYYYEGGGGGGGE..EEEEE.EGGE..",
+  "..........EGGGGGGRRRREGGGGGGGGEEGGGGGEEGGE..",
+  "..........EGGGGGGRRRRYEGGGGGGGEGGGGGGEEGGGE.",
+  ".........EGGGGGGGRRRRYEGGGGGGGEGGGGGGGEGGE..",
+  ".........EGGGGGGGYYYYWEMGGGGGGEGGGGGGGEGGE..",
+  ".........EGGGGGGGGRREEMMGGGGGEEGGGGGGMMGME..",
+  ".........EGGGGGGGGEEEEEMGGGGEEEGGGGGMMEME...",
+  "....EEEEEEEGGGGGMMMEEEEEEEEEEBBEEEEEEEEME...",
+  "..EEBBBBBBBBBEEEEBBBBBBBBBBBBBBBBBBBBBBEE...",
+  ".EBBBWWWBBBBBBBBBBBBBBBBBBBBWWWBBBBWWWBBBE..",
+  ".EBBBBBWWBBBBBBBBBBWWWBBBBBBBBWWBNNNNWWNNE..",
+  "..EEENNNNNNNNNNNNNNNNWWNNNNNNNNNNNNNNNEEE...",
+  ".....EEEEEENNNNNNNNNNNNNNNNNNNNNEEEEEE......",
+  "...........EEEEEEEEEEEEEEEEEEEEE............",
+  "............................................"
+ ]
+}

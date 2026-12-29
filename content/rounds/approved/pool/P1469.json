@@ -1,0 +1,99 @@
+{
+ "code": "P1469",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Шмель-Амур с луком",
+ "theme": "Сто картинок с отсылками",
+ "family": "Насекомые и маленькие существа",
+ "subject": "шмель-амур",
+ "source": "оригинал Bloomlings",
+ "reference": "миф об Амуре",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 32,
+ "N": 753,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 233,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 153,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 134,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 101,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 49,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 30,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 27,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "S": {
+   "cells": 26,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "............................................",
+  ".......EEE.....EEEE.........................",
+  "......EWWWE...EWWWWE........................",
+  ".....EWWWWWE.EWWWWWE........................",
+  "....EWWWWWWWEWWWWWWSEEE....EE...............",
+  "....EWWWWWWWSWWWWWWSEJJE..EJJE..............",
+  "....EWWWWWWWSWWWWWWSEJJJEEJJJE.EE...........",
+  "....EWWWWWWWSWWWWWWEEEJE.EEJE.EAAE..........",
+  ".....EWWWWWWSWWWWWSEEEE..EEE..EAAAE.........",
+  ".....EWWWWWWSWWWWWSEEE..EEEE...EEAAE........",
+  ".....ESSWSSSSWWWWWSEEEEEEEEE....EEAAE.......",
+  "......ESSSSSEEESSSSEYYYYYYEE....EEAAE.......",
+  ".......EEEEEYYYEEEEYYYYYYYYYE...E.EAAE......",
+  ".......EJJJJYYYYJEYYYYYYYYYYYE..E.EAAE......",
+  "......EYYJJJYYYYJYYYJJYYYJJYYYE.E.EAAE......",
+  ".....EYYYJJJYYYYJYYJWJJYJWJJYYE.E.EAAEEEE...",
+  ".....EYYYJJJYYYYJYYJWJJYJWJJYYE.E.EAAERRRE..",
+  "....EYYYYJJJYYYYJJYJJJJYJJJJYYE.E.EAERRRRE..",
+  "..EEEYYYYJJJYYYYJRRYJJYYYJJYRRE.EEEEERRRE...",
+  ".EEEEYYYYJJJYYYYJRRYYEYYYEYYRREEJJJARRRRRE..",
+  "..EEEYYYYJJJYYYYJJYYYYEEEYYEEAAAJJJAERRRRRE.",
+  "...EEYYYYJJJYYYYJJJYYYYYYEEEAAAEJJJEAEERRE..",
+  "....EYYYYJJJYYYYJJJYYYYOOEJJJJE.EEEAAE.EE...",
+  ".....EOOYJJJOOOOJJJEOOOOOEJJJE..E.EAAE......",
+  "......EOOJJJOOOOJJJOEEEEEEEEE...E.EAAE......",
+  ".......EJJJJOOOOJJJEE...........EEAAE.......",
+  "........EJJJOOOEJJE.............EEAAE.......",
+  "........EJJJEEEJJJJE............EAAAE.......",
+  ".........EEE...EEEE............EAAAE........",
+  "..............................EAAEE.........",
+  "...............................EE...........",
+  "............................................"
+ ]
+}

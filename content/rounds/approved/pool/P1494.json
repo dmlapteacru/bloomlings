@@ -1,0 +1,105 @@
+{
+ "code": "P1494",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Орлан в цилиндре показывает пальцем",
+ "theme": "Сто картинок с отсылками",
+ "family": "Профессии и увлечения",
+ "subject": "орлан в цилиндре",
+ "source": "оригинал Bloomlings",
+ "reference": "плакат «Ты нужен», 1914–1917",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 43,
+ "N": 907,
+ "colours": 7,
+ "volumes": {
+  "W": {
+   "cells": 275,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "N": {
+   "cells": 264,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "E": {
+   "cells": 234,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 61,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 32,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "X": {
+   "cells": 23,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 18,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "........................................",
+  ".................EEEEEEEEEEEEEE.........",
+  "................ERRWEEEEEEEEERRE........",
+  "................ERRWWWRRRRWWWRRRE.......",
+  "................ERRWWWRRRRWWWRRRE.......",
+  "................ERRWWWRRRRWWWRRRE.......",
+  "................ERRWWWRRRRWWWRRRE.......",
+  "................ERRWWWRRRRWWWRRE........",
+  "................ERRWWWRRRRWWWRRE........",
+  "................ENNNNNNNNNNNNNNN........",
+  "..............EEENWNNNWNNNWNNNWNEEE.....",
+  ".............EWWWNNNNNNNNNNNNNNNWWWE....",
+  ".............EWWWWWWWWWWWWWWWWWWWWWE....",
+  "..............EEEEEWWWWWWWWWWWEEEEE.....",
+  "................EWWEEEEEEEEEEEWWE.......",
+  "...............EWWEEEEEYYYEEEEEWWE......",
+  "...............EWWWWJJEYYYYWJJEWWE......",
+  "...............EWWWJJJYYYYYJJJWWWE......",
+  "...............EWWWJJJYYYYYJJJWWWE......",
+  "...............EWWWWJEYYYYYEJWWWXE......",
+  "...............EWWWWWWEYYYEWWWWXE.......",
+  "................EWWWWWEYYYEXXXXXE.......",
+  ".................EWWWWEYYYEXXXXE........",
+  ".................EWWWWWEYEWWXXXE........",
+  ".................EWWWWWWEWWWWXXE........",
+  "...........EE..EEWWWWWWWWWWWWXXE........",
+  "..........EWWEENNWWWWWWWWWWWWXXXEEE.....",
+  ".........EWWWWENNEWWWWWWRWWWWXXEENNE....",
+  "...EE....EWWWENNNNEEEEEEREEEEEEENNNNE...",
+  "..EWWEEEEEWWWENNNNNNNEWWWWEENNNNNNNNNE..",
+  ".EWWWWWWWWWWWWENNNNNNNEWRWENNNNNNNNNNE..",
+  ".EWWWWWWWWWWWWWENNNNNNEWRWENNNNENNNNNE..",
+  "..EWWWWWWWWWWWWENENNNNNWWNNNNNNENNNNNE..",
+  "...EEEEWWWWWWWWENENNNNNNRNNNNNNENNNNNE..",
+  "......EWWWWWWWWEENNNNNNNNNNNNNNENNNNNE..",
+  "...EEEEWWWWWWWWENNNNNNNNNNNNNNNENNNNNNE.",
+  "......EWWWWWWWENNNNNNNNNNNNNNNNENNNNNNE.",
+  ".......EEEEEEEENNNNNNNNNNNNNNNNENNNNNE..",
+  "...............ENNNNNNNNNNNNNNNNENNNNE..",
+  "................ENNNNNNNNNNNNNNEEEEEE...",
+  ".................EEENNNNNNNNNEE.........",
+  "....................EEEEEEEEE...........",
+  "........................................"
+ ]
+}
