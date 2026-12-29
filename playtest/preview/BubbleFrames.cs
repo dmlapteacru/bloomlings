@@ -23,7 +23,7 @@ namespace Bloomlings.Playtest.Preview
             "bubble-heartweek", "bubble-slingshot", "bubble-garden", "bubble-nectar", "bubble-droplet", "bubble-ladybug",
             "bubble-butterfly", "bubble-flowerpop", "promo-challenge-board", "bubble-noads", "bubble-daily", "bubble-lucky",
             "bubble-rooftop", "bubble-treasure", "bubble-bloompass", "bubble-gardenrace", "bubble-balloonbattle", "bubble-offer-bloom-chest",
-            "bubble-earthday", "bubble-easter", "bubble-summer-fest", "bubble-looks",
+            "bubble-earthday", "bubble-easter", "bubble-summer-fest", "bubble-looks", "bubble-luckycatch", "bubble-movienight",
         };
 
         /// <summary>The board: every bubble on its disc, about twice its size on Home, <paramref name="t"/> seconds into its act.</summary>
@@ -155,7 +155,7 @@ namespace Bloomlings.Playtest.Preview
                 using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
                 DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
                 CloseAll(app);
-                for (int n = 0; n < 18 * 30; n++)
+                for (int n = 0; n < 21 * 30; n++)
                 {
                     Run(app, p, Frame);
                     Save(p, home, n);
