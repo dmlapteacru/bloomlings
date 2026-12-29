@@ -1,0 +1,105 @@
+{
+ "code": "P1505",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Тюлень ест попкорн",
+ "theme": "Сто картинок с отсылками",
+ "family": "Ярмарки и праздники",
+ "subject": "тюлень с попкорном",
+ "source": "оригинал Bloomlings",
+ "reference": "реакция «ем попкорн и смотрю»",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 43,
+ "N": 979,
+ "colours": 7,
+ "volumes": {
+  "X": {
+   "cells": 317,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "E": {
+   "cells": 240,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 168,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 110,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 58,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 50,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "D": {
+   "cells": 36,
+   "name": "Земля",
+   "hex": "#394D47"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "........................................",
+  ".............EEEEE......................",
+  "..........EEEXXXXXEEE...................",
+  "........EEXXXXXXXXXXXEE.................",
+  ".......EXXXXXXXXXXXXXXXE................",
+  "......EXXXXXXXXXXXXXXXXXE...............",
+  ".....EXXXXXXXXXXXXXXXXXXXE..............",
+  "....EXXXJJJXXXXXXXXXJJJXXXE.............",
+  "....EXXJWWJJXXXXXXXJWWJJXXE.............",
+  "...EXXXJWWJJXXXXXXXJWWJJXXXE............",
+  "...EXXXJJJJJXXXXXXXJJJJJXXXE............",
+  "...EXXXJJJWJXXXXXXXJJJWJXXXE............",
+  "...EXXXXJJJXXXXXXXXXJJJXXXDE............",
+  "...EXXXXEEWWWJJJJJWWWEEXXDDE............",
+  "....EXXEWWWWWWJJJWWWWWWEDDE.............",
+  "....EXXEWWWWWWWWWWWWWWWEDDE.............",
+  ".....EXEWEWEWWWWWWWEWEWEDE..............",
+  "......EEWWWWWWWEWWWWWWWEE...............",
+  ".......EEWWWWWWEWWWWWWEE................",
+  "........EEEEEEEEEEEEEEE.................",
+  ".......EXXEWWWEEEWWWEXXE................",
+  "......EXEEWWWEYYYEWWWEEXE...............",
+  ".....EXEYYWWWYYYYYWWWYYEXE..............",
+  "...EEEEYYYYWEYYYYYEWYYYYEEEE............",
+  "..EXXEEYYYYYEYYYYYEYYYYYEEXXE...........",
+  "..EXXXEYYEEEEEEEEEEEEEYYEXXXE...........",
+  ".EXXXXEEWWRRRRWWWRRRRWWEEXXXXE..EEEEE...",
+  ".EXXXXXEWWRRRRWWWRRRRWWEXXXXXE.EXXXXXE..",
+  "..EXXXXEWWRRRRWWWRRRRWWEXXXXE..EXXXXXEE.",
+  "..EXXXXXWWRRRRWWWRRRRWWXXXXXE..EXXXXXE..",
+  "..EXXXXXEWRRRRWWWRRRRWWXXXXDE..EXXXXXE..",
+  "...EXXXXEWRRRRWWWRRRRWEXXXDE...EXXXXXXE.",
+  "....EXXDEWRRRRWWWRRRRWEXXDE...EXXXDXXXE.",
+  ".....EDDEWRRYYYYYYYRRWEDDEXEEEXXXXDDXXE.",
+  ".....EEEEWRRYYYYYYYRRWEEEXXXXXXXXXDDDDE.",
+  "......EEEWRRRRWWWRRRRWEEXXXXXXXXXXEEEE..",
+  ".......EEERRRRWWWRRRREEXXXXXXXXXXE......",
+  "........EERRRRWWWRRRREXXXXXXXXXDDE......",
+  ".........ERRRRWWWRRRREDXXXXXXXDDE.......",
+  ".........ERRRRWWWRRRREDDDDDDDDEE........",
+  "..........ERRRWWWRRRE.EEEEEEEE..........",
+  "...........EEEEEEEEE....................",
+  "........................................"
+ ]
+}

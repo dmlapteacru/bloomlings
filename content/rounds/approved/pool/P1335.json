@@ -1,0 +1,110 @@
+{
+ "code": "P1335",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Бабушка на мотоцикле",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Наземный транспорт",
+ "subject": "бабушка на мотоцикле",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 44,
+ "N": 826,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 248,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 174,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 96,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "X": {
+   "cells": 88,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "V": {
+   "cells": 71,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "Y": {
+   "cells": 63,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 46,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Z": {
+   "cells": 40,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".....................................",
+  "................EEEEE................",
+  "..............EERRRRREE..............",
+  "............EERRRRRRRRREE............",
+  "...........ERRRRRRRRRRRRRE...........",
+  "...........ERRRRWWWWWRRRRE...........",
+  "..........ERRRRRWWWWWRRRRRE..........",
+  "..........ERRRRRRRRRRRRRRRE..........",
+  "..........EEEZJJJZZZJJJZEEE..........",
+  "..........EZZJWWWJZJWWWJZZE..........",
+  "..........EZJWJJWWJWWJJWJZE..........",
+  ".........EXZJWJJWWJWWJJWJZXE.........",
+  "........EXXXJWWWWWJWWWWWJXXXE........",
+  "........EXXXZJWWWJZJWWWJZXXXE........",
+  "........EXXXXZJJJEEEJJJZXXXXE........",
+  "........EXXXXEEEREEEREEEXXXXE........",
+  ".........EEXEYYYYRRRYYYYEXEE.........",
+  "........EEVVEYYYYYYYYYYYEVVEE........",
+  "......EEVVVVVEYYYYYYYYYEVVVVVEE......",
+  ".....EVVVVVVVVEEEEEEEEEVVVVVVVVE.....",
+  "...EEEEVVVVVVVVVVVVVVVVVVVVVVVEEEE...",
+  "..EJZZZEVVVVVVVVVEEEVVVVVVVVVEZZZJE..",
+  ".EJJZZZZEEEEEEEEEEEEEEEEEEEEEJZZZJJE.",
+  ".EJJZZZJXXXXXXEEEYYYEEEXXXXXXJZZZJJE.",
+  ".EJJEZJJXXXXXXEEYYYYYEEXXXXXXJJZEJJE.",
+  "..EEEEEEEEEEEEEYYWWYYYEEEEEEEEEEEEE..",
+  "..........EEEEEYYYYYYYEEEEE..........",
+  "........EERREEEYYYYYYYEEERREE........",
+  ".......ERRRREXEEYYYYYEEXERRRRE.......",
+  "......ERRRRRREREEYYYEEREERRRRRE......",
+  "......ERRRRRRERREEEEERREERRRRRE......",
+  "......ERRRRRRERRRRRRRRREERRRRRE......",
+  "......ERRRRRREERRRRRRREERRRRRRE......",
+  "......ERRRRRREXERRRRJEXERRRRRRE......",
+  ".......ERRRRREXXXXXJJXXERRRRRE.......",
+  "........EERREEXXXXXJJXXEERREE........",
+  "..........EE.EXXXXXJJXXE.EE..........",
+  ".............EXXXXXJJXXE.............",
+  "..............EJJJJJJJE..............",
+  "...............JJJJJJJ...............",
+  "...............JJJJJJJ...............",
+  "................JJJJJ................",
+  ".................JJJ.................",
+  "....................................."
+ ]
+}

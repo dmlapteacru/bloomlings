@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using System.Text;
 
 namespace Bloomlings.Core.Rounds
 {
@@ -25,11 +27,16 @@ namespace Bloomlings.Core.Rounds
     /// <summary>
     /// The patient full-information search of the reference (<c>idle-rules.cjs</c> step, <c>level-stats/solve.mjs</c>
     /// route and winnable): after each action the player waits until all work has settled, so a position is a settled
-    /// state and is memoized by its signature. It finds sound winning witnesses, not every timed strategy; a search that
+    /// state and is memoized by its signature. One choice comes while others still work: a seed's planting (17 §8 «Bloom
+    /// Семечко»), for which the time stands still. A state that rests on one keeps its timeline here, never in the state itself,
+    /// so the planting goes on from the couriers where they are, and its key tells what is on the way too. It finds sound winning witnesses, not every timed strategy; a search that
     /// runs out of its node budget answers "unknown", never "lost". Shuffle uses it to keep a winning continuation.
     /// </summary>
     public sealed class RoundSolver
     {
+        // The timelines of the states that rest on an open planting (reference idle-rules.cjs lives).
+        private static readonly ConditionalWeakTable<RoundState, RoundTimeline> Lives = new ConditionalWeakTable<RoundState, RoundTimeline>();
+
         private readonly Dictionary<string, bool> _memo = new Dictionary<string, bool>(StringComparer.Ordinal);
 
         public RoundSolver(int budget = 60000)
@@ -46,18 +53,62 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>
         /// The patient step (reference <c>idle-rules.cjs step</c>): a fresh timeline on <paramref name="state"/>, the
-        /// action committed, then every step run until nothing is pending. Null when the action is refused.
+        /// action committed, then every step run until nothing is pending. A state resting on an open planting goes on from its
+        /// own timeline. Null when the action is refused.
         /// </summary>
         public static RoundState? Step(RoundState state, RoundAction action, RoundProfile? profile = null)
         {
-            var t = new RoundTimeline(state, profile) { CheckInvariants = false };
-            if (!t.Commit(action).Accepted)
+            RoundTimeline t = Lives.TryGetValue(state, out RoundTimeline? live) ? live.Copy() : new RoundTimeline(state, profile);
+            t.CheckInvariants = false;
+            return t.Commit(action).Accepted ? Rest(t) : null;
+        }
+
+        /// <summary>
+        /// Runs <paramref name="timeline"/> to its next rest (nothing pending, or a planting open) and gives its state in the
+        /// form <see cref="Step"/> goes on from (reference <c>rest</c>).
+        /// </summary>
+        public static RoundState Rest(RoundTimeline timeline)
+        {
+            timeline.AdvanceUntilIdle();
+            if (timeline.Choosing && timeline.Steps.Count > 0)
             {
-                return null;
+                Lives.Remove(timeline.State);
+                Lives.Add(timeline.State, timeline);
             }
 
-            t.AdvanceUntilIdle();
-            return t.State;
+            return timeline.State;
+        }
+
+        // The memo's key: the signature, and for a state resting on a planting what is on the way (reference signature).
+        private static string Key(RoundState state)
+        {
+            string key = state.Signature();
+            if (!Lives.TryGetValue(state, out RoundTimeline? t))
+            {
+                return key;
+            }
+
+            var sb = new StringBuilder(key).Append('|');
+            foreach (RoundStep e in t.Steps)
+            {
+                sb.Append(RoundStep.TypeText(e.Type)).Append(e.At - t.Now).Append('.');
+                if (e.Type == RoundStepType.Release || e.Type == RoundStepType.Check)
+                {
+                    sb.Append(e.Key).Append(',');
+                    continue;
+                }
+
+                foreach (RoundCourier j in t.Couriers)
+                {
+                    if (j.Id == e.Key)
+                    {
+                        sb.Append(j.Pod).Append('.').Append(j.Cell).Append(',');
+                        break;
+                    }
+                }
+            }
+
+            return sb.ToString();
         }
 
         /// <summary>
@@ -80,7 +131,7 @@ namespace Bloomlings.Core.Rounds
                     return null;
                 }
 
-                string key = s.Signature();
+                string key = Key(s);
                 if (memo.TryGetValue(key, out List<RoundAction>? known))
                 {
                     return known;
@@ -137,7 +188,7 @@ namespace Bloomlings.Core.Rounds
                     return false;
                 }
 
-                string key = s.Signature();
+                string key = Key(s);
                 if (_memo.TryGetValue(key, out bool known))
                 {
                     return known;
@@ -179,8 +230,7 @@ namespace Bloomlings.Core.Rounds
         {
             RoundTimeline copy = timeline.Copy();
             copy.CheckInvariants = false;
-            copy.AdvanceUntilIdle();
-            return Winnable(copy.State);
+            return Winnable(Rest(copy));
         }
 
         private sealed class BudgetExceeded : Exception

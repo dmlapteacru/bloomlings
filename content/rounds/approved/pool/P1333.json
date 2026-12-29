@@ -1,0 +1,102 @@
+{
+ "code": "P1333",
+ "state": "used",
+ "usedBy": "L0496",
+ "version": 1,
+ "title": "Сатурн крутит обруч",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Космос",
+ "subject": "сатурн",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 36,
+ "N": 937,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 275,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 227,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "H": {
+   "cells": 137,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "V": {
+   "cells": 100,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "O": {
+   "cells": 60,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "B": {
+   "cells": 48,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 46,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 44,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  ".................EEEEEEEEE..................",
+  "...............EEYYYOOOYYYEE................",
+  "...EEE........EYYYYYYYYYYYYYE........EEE....",
+  "..EWWWE......EYYYYOOOOOOOYYYYE......EWWWE...",
+  ".EWWWWWE....EYYYYYYYYYYYYYYYYYE....EWWWWWE..",
+  ".EWWWWWE...EYYYYJJJYYYYYJJJYYYYE...EWWWWWE..",
+  ".EWWWWEE..EYYYYJWWJJYYYJWWJJYYYYE..EEWWWWE..",
+  "..EWWYYYE.EYYYYJWWJJYYYJWWJJYYYYE.EYYYWWE...",
+  "...EEYYYYEYYYYYJJJJJYYYJJJJJYYYYOEYYYYEE....",
+  ".....EYYYEYYYYYJJJJJYYYJJJJJYYYYOEYYYE......",
+  "......EYYEYYYYYYJJJYYYYYJJJYYYYYOEYYE.......",
+  ".......EYEYYEEYYYYEYYYYYEYYYYEEYOOEE........",
+  "........EYYYYYYYYYYEEEEEYYYYYYOOOEEEEE......",
+  "........EYYYYYYYYYYYEEEYYYYYEEEEEHHHHHEEE...",
+  "........EYYYYYYYYYYYYYYYEEEEHHHHHHHHHHHHHE..",
+  ".........EYYYYYYYYYEEEEEHHHHHHHHHHHHHHHHHHE.",
+  ".........EYYYYYEEEEHHHHHHHHHHHHHHHHHHHHHHE..",
+  ".........EEEEEEHHHHHHHHHEEEEEEEEEEHHHHVVVE..",
+  "........EEHHHHHHHHHHEEEEOOOOOOOOEHHVVVVVE...",
+  "......EEHHHHHHHHEEEEOOOOOOOOOEEEVVVVVVEE....",
+  "....EEHHHHHHHEEEOOOOOOOOOOEEEVVVVVVVVE......",
+  "...EHHHHHHHEEOOOOOOOOOOEEEVVVVVVVVVEE.......",
+  "..EHHHHHHEE..EOOOOOEEEEVVVVVVVVVVEE.........",
+  ".EHHHHHHHEEEEEEEEEEVVVVVVVVVVVEEE...........",
+  ".EHHHHHHHHEVVVVVVVVVVVVVVVVEEE..............",
+  ".EHHHHHHHHVVVVVVVVVVVEEEEEEE................",
+  ".EHHHVVVVVVVVVVVVVVEEEEEEYYYE...............",
+  "..EEEVVVVEVVVEEEEEE.....EYYYE...............",
+  ".....EEEEEEEEEEEEEE.....EEEEEE..............",
+  "............EBBBBBE.....EBBBBBE.............",
+  "...........EBBBBBBBE...EBBBBBBBE............",
+  "...........EBBBBBBBE...EBBBBBBBE............",
+  "............EBBBBBE.....EBBBBBE.............",
+  ".............EEEEE.......EEEEE..............",
+  "............................................"
+ ]
+}

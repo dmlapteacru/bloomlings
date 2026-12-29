@@ -1,0 +1,283 @@
+{
+ "format": "round-proof.v1",
+ "number": 455,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 17625000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 17625000
+   },
+   {
+    "type": "plant",
+    "seed": 0,
+    "column": 0,
+    "atUs": 52775000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 105500000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 105500000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 145025000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 210575000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 222525000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 261125000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 261125000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 290850000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 322825000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 334350000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 357100000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 376050000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 458600000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 476950000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 492950000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 527825000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 566800000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 587175000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 609000000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 622350000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 642000000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 658200000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 35,
+  "share": 0.35,
+  "wilson95": [
+   0.264,
+   0.447
+  ],
+  "classOfShare": "Hard",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.27,
+  "opening": {
+   "first": {
+    "openings": 4,
+    "wins": 0
+   },
+   "three": {
+    "openings": 38,
+    "wins": 4,
+    "share": 0.11
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.84,
+   "tight": 0.96
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 99,
+   "share": 0.248,
+   "wilson95": [
+    0.208,
+    0.292
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 5,
+   "traps": 5,
+   "top": 3
+  },
+  "seeds": {
+   "seeds": [
+    {
+     "seed": 0,
+     "parent": 29,
+     "child": 15,
+     "material": "B",
+     "count": 19,
+     "columns": [
+      0,
+      4
+     ],
+     "ripeAtW": 0.148,
+     "command": 4,
+     "column": 0,
+     "behind": [
+      5,
+      4
+     ],
+     "after": 0
+    }
+   ],
+   "lastRipeAtW": 0.148,
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "columns": [
+    {
+     "seed": 0,
+     "each": [
+      {
+       "column": 0,
+       "win": true,
+       "share": 0.43
+      },
+      {
+       "column": 4,
+       "win": true,
+       "share": 0.27
+      }
+     ],
+     "gap": 0.16,
+     "better": 0
+    }
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "G",
+     "cells": 2,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 23,
+       "count": 2,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 2,
+   "pressure": {
+    "with": 1.84,
+    "without": 1.18
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0451-L0500.md",
+  "notes": [
+   "опасных развилок 7 (ориентир 2–5, §5)",
+   "последний запуск при 95 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 275.5 с (ориентир 100–210 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

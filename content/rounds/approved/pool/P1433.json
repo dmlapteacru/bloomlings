@@ -1,0 +1,115 @@
+{
+ "code": "P1433",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Жирафы в золотом плаще",
+ "theme": "Сто картинок с отсылками",
+ "family": "Саванна и джунгли",
+ "subject": "жирафы в золотом плаще",
+ "source": "оригинал Bloomlings",
+ "reference": "«Поцелуй», Густав Климт, 1908",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 43,
+ "N": 885,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 248,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 186,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 160,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "G": {
+   "cells": 95,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Z": {
+   "cells": 55,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "A": {
+   "cells": 52,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 37,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 28,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 24,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...................................",
+  "........EE...EERR.RREE...EE........",
+  ".......EAAE.EAARRRRRAAE.EAAE.......",
+  ".......EAAE.EAAERRREAAE.EAAE.......",
+  "........EEEEEEE..R..EEEEEEE........",
+  "...EEEEEEOOOOOE.....EOOOOOEEEEEE...",
+  "..EOOOEOOOOOOOOE...EOOOOOOOOEOOOE..",
+  "...EOOEOOOOOOOOOE.EOOOOOOOOOEOOE...",
+  "....EEOOEEOOOEEOOEOOEEOOOEEOOEE....",
+  ".....EOEOOEOEOOEOEOEOOEOEOOEOE.....",
+  "......EOOOZZZZEEE.EEEZZZOOOOE......",
+  "......EOEZZEZEZZE.EZZEZEZZEOE......",
+  ".......EZZZZZZZZE.EZZZZZZZZE.......",
+  ".......EZZZEEEZZE.EZZEEEZZZE.......",
+  "........EZZZZZZEE.EEZZZZZZE........",
+  ".........EEAAAEOE.EOEAAAEE.........",
+  "..........EAAAOOOEOOOAAAE..........",
+  "..........EOOOAAAEAAAOOOE..........",
+  "..........EOOOAAAEAAAOOOE..........",
+  "..........EOAAAOOYOOAAAOE..........",
+  ".........EYEAAAOYYYOAAAOEE.........",
+  "........EYYEOOOYYYYYOOOEYEE........",
+  "........EYYYYOYYYYYYYOYYYYE........",
+  "........EYYYYYYYYYYYYYYYYYE........",
+  ".......EYYYYYYYYYYYYYYYYYOOE.......",
+  ".......EYYEEYYYYYYYYYYRRYOOE.......",
+  ".......EYYEEYYYYYYYYYRWWROOE.......",
+  ".......EYYWWYYYYYYYYYRWWROOE.......",
+  ".......EYYYYYYEEYYYBBYRRYYOE.......",
+  ".......EYYYYYYEEYYBWWBYYYYOE.......",
+  "......EYYWWYYYWWYYBWWBYYBBOOE......",
+  "......EYYEEYYYYYYYYBBYYBWWBOE......",
+  "......EYYEEYYYYYYYYYYYYBWWBOE......",
+  ".....EYYYYYYYWWYYYYYYRRYBBOOOE.....",
+  "......EYYYYYYEEYYYYYRWWROOOOE......",
+  ".....EEEEOOOOEEOOOOORWWROOEEEE.....",
+  "...EEGGGGGGGGGEEEEEEERRGGGGGGGEE...",
+  "..EGGBGGGGRGGGGGGBGGGGGRGGGGGBGGE..",
+  ".EGGBYBGGRYRGGGGBYBGGGRYRGGGBYBGGE.",
+  "..EEGBGGGGRGGGGGGBGGGGGRGGGGGBGEE..",
+  "....EEEEEGGGGGGGGGGGGGGGGGEEEEE....",
+  ".........EEEEEEEEEEEEEEEEE.........",
+  "..................................."
+ ]
+}

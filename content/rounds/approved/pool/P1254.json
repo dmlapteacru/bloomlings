@@ -1,0 +1,110 @@
+{
+ "code": "P1254",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Зелёный трактор",
+ "theme": "Сто картинок на разные темы",
+ "family": "Наземный транспорт",
+ "subject": "трактор",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 40,
+ "N": 1150,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 301,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "E": {
+   "cells": 274,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 224,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 140,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "S": {
+   "cells": 84,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "M": {
+   "cells": 78,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "R": {
+   "cells": 27,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "X": {
+   "cells": 12,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "W": {
+   "cells": 10,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  ".....................EEEEEEEEEEEEEEEEEE.....",
+  "....................EEEEEEEEEEEEEEEEEEEE....",
+  "...................EGGGGGGGGGGGGGGGGGGGGE...",
+  "...................EGGGGGGGGGGGGGGGGGGGME...",
+  "........EEEE.......EGGGGMMMMMMMMMMMMMMMME...",
+  ".......ERRRRE.......EEEEEEEEEEEEEEEEEEEE....",
+  "......ERRRRRE........EGEEEEEEEEEEEEGGME.....",
+  ".......ERRRRE........EGEWWWSSSSSSSEGGME.....",
+  ".......EEEEE.........EGEWWSSSSSSSSEGGME.....",
+  ".......EXXXE.........EGEWSSSSSSSSSEGGME.....",
+  ".......EXXXE.........EGESSSSSSSSSSEGGME.....",
+  ".......EXXXE.........EGESSSSSSSSSSEGGME.....",
+  "...EEEEEXXXEEEEEEEEEEEGESSSSSSSSSSEGGME.....",
+  "..EGGGGGEEEEGGGGGGGGGEGESSSSSSSSSSEGGME.....",
+  ".EGGGGGGGGGGGGGGGGGGGGGESSSSSSSSSSEGGME.....",
+  ".EWWGGGGGGGGGGGGGGGGGGGESSSSSSSSSSEGGME.....",
+  ".EWWGGGGGGGGGGGGGGGGGGGEEEEEEEEEEEEMMME.....",
+  ".EGGYYYYYYYYYYYYYYGGGGGGGGGMEEEEEEEEEME.....",
+  ".EGGYYYYYYYYYYYYYYGGGMGGGMMEJJJJJJJJJEJE....",
+  ".EGGGGGGGGGGGGGGGGGGGMMMMMEJJJJJJJJJJJJEE...",
+  ".EGEGEGEGGGGGGGGGGGGGGGGGEJJJJJJJJJJJJJJJ...",
+  ".EGEGEMEMMMMGGGGGGGMGGGGEJJJJJEEEEEJJJJJJJ..",
+  ".EGEMEMEMMMMMMMMMMMMGGGEJJJJEEYYYYYEEJJJJJ..",
+  ".EMMMMMMMMMMMMMMMMMMGGGEJJJEEYYYYYYYEEJJJJJ.",
+  "..EEEJJJJJJJJEEEEEEEGGEJJJJEYYYYYYYYYEJJJJJ.",
+  "....JJJJJJJJJJ......EEJJJJEYYYYYYYYYYYEJJJJ.",
+  "...JJJJJJJJJJJJ.......JJJJEYYYYRRRYYYYEJJJJ.",
+  "...JJJEEYEEJJJJ.......JJJJEYYYYRRRYYYYEJJJJ.",
+  "..JJJEYYYYYEJJJJ......JJJJEYYYYRRRYYYYEJJJJ.",
+  "..JJJEYYRYYEJJJJ......JJJJEYYYYYYYYYYYEJJJJ.",
+  "..JJJYYRRRYYJJJJ.......JJJJEYYYYYYYYYEJJJJJ.",
+  "..JJJEYYRYYEJJJJ.......JJJJEEYYYYYYYEEJJJJ..",
+  "..JJJEYYYYYEJJJJ........JJJJEEYYYYYEEJJJJJ..",
+  "...JJJEEYEEJJJJ..........JJJJJEEEEEJJJJJJ...",
+  "...JJJJJJJJJJJJ...........JJJJJJJJJJJJJJ....",
+  "....JJJJJJJJJJ.............JJJJJJJJJJJJ.....",
+  ".....JJJJJJJJ...............JJJJJJJJJ.......",
+  "........JJ.....................JJJ..........",
+  "............................................"
+ ]
+}

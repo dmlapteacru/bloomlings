@@ -1,0 +1,42 @@
+{
+ "picture": "P1349",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+repair+hidden||tune|2026-12-28",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.07,
+    "attempts": 20,
+    "quick": 57,
+    "evaluated": 13,
+    "seconds": 133
+   },
+   "tried": 20,
+   "found": 1,
+   "reasons": {
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 2,
+    "evaluate: жадная стратегия выигрывает (§5)": 5,
+    "связки: доза снижена до минимума (вынужденные решения)": 2,
+    "быстрая оценка вне зоны после поправок": 7,
+    "evaluate: спокойная игра: Super Hard выигрывается в 31 % (не больше 25 %, §5)": 1,
+    "evaluate: дозы не подходят фактическому классу: связанных 8 вне 4–4 для Normal": 2,
+    "evaluate: ниже 5 %": 1,
+    "evaluate: дебют + цвета: больше 35 % после трёх запусков (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+repair+hidden|Hard": {
+   "t": 0.07,
+   "cols": 4,
+   "offset": -1.85,
+   "quick": 0.25,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1349-Hlinks+repair+hidden-g1228-a-19"
+ ]
+}

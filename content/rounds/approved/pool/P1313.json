@@ -1,0 +1,113 @@
+{
+ "code": "P1313",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Паровая машина",
+ "theme": "Сто картинок на разные темы",
+ "family": "Роботы и механизмы",
+ "subject": "паровая машина",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 42,
+ "N": 852,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 207,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 127,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "D": {
+   "cells": 126,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "W": {
+   "cells": 86,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 84,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 63,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 56,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 55,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "C": {
+   "cells": 48,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "......................................",
+  "...........EEEE.EE....................",
+  "..........EWWWWEWWEE..................",
+  ".......EEEWWWWWWWWWWE.................",
+  "......EWWEWWWWWWWWWWE.................",
+  ".....EWWWWWWWWWWWWWWE.................",
+  ".....EWWWWWWWWWWWWWWE.................",
+  ".....EWWWWWWWWWWWWWE..................",
+  "......EWWWWWWWEEEEE...................",
+  ".......EWWEEEE........................",
+  "......EEEEEEE.........................",
+  ".....EYYYYYYYE........................",
+  ".....EYYYYYYE.........................",
+  ".....EYYYYYYE.........................",
+  "......EYYYYE..........................",
+  "......EDEEEE..........................",
+  "......EDDDDE..........................",
+  "......EDDDDE..........................",
+  "......EDDDDE..........................",
+  "......EDDDDE...EEEE.....JJJJJJJJ......",
+  "......EDDDDE..EYYYYE...JDDJJJJJDJ.....",
+  "......EDDDDE..EYYYYYE.JDJJDDDDDJJJ....",
+  "......EDDDDEEEEYYYYYEJJJDDDDDDDDDJJ...",
+  "......EPEEEPPPPEYYYPEDJDDDEEEEEDDDJJ..",
+  ".....EPPPPPPPPPPPPPPEJDDDECCYCCEDDDJJ.",
+  ".....EPPPPPPPPPPPPPPDJDDECCCYCCCEDDJJ.",
+  ".....EPPPPPWWWWWWWWPJDDECCCCYCCCCEDDJ.",
+  ".....EPPPPPPPPPPPPPPJDDECCCYYYCCCEDDJ.",
+  ".....EPRRRRRRRRRRRRRJDDEYYYYRYYYYEDDJ.",
+  ".....ERRRYYYYYYYYYYYYDDECCCYYYCCCEDDJ.",
+  ".....ERRRYYYYYYYYYYYYDDECCCCYCCCCEDDJ.",
+  ".....ERRRRRRRRRRRRRRRJDDECCCYCCCEDDJJ.",
+  ".....ERRRRRRRRRRRRRRRJDDDECCYCCEDDDJ..",
+  "......EEDDDERRRRRREDDEJDDDEEEEEDDDJ...",
+  "...EEEEEDDDEEEEEEEEDDDJJDDDDDDDDDJJ...",
+  "..EEEEEEEEEEEEEEEEEEEEEEJJDDDDDJJEE...",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAJJJJJAAAAE..",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE..",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE..",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE..",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "......................................"
+ ]
+}

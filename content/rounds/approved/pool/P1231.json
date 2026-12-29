@@ -1,0 +1,108 @@
+{
+ "code": "P1231",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Золотой кубок чемпиона",
+ "theme": "Сто картинок на разные темы",
+ "family": "Спорт и активные игры",
+ "subject": "кубок",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 926,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 299,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 253,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 145,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 114,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 53,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 35,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "N": {
+   "cells": 19,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "C": {
+   "cells": 8,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "..................EEEEE..................",
+  "............EEEEEEEEEEEEEEEEE............",
+  "..........EEEAAAAAAAAAAAAAAAEEE..........",
+  ".........EEEAAAAAAAAAAAAAAAAAEEE.........",
+  ".....EEEEYYYEEEEAAAAAAAAAEEEEYYYEEEE.....",
+  "...EEYYYEYYYYYYYEEEEEEEEEYYYYYYYEYYYEE...",
+  "..EYYYYYOEYYYYYYYYYYYYYYYYYYYYYEEYYYYYE..",
+  "..EYYYYOOEEEEEYYYYYYYYYYYYYEEEEEEYYYYYE..",
+  ".EYYYYAAAEYYCCEEEEEEEEEEEEEOOAAEEEYYYYOE.",
+  ".EYYYAEEEEYYCCYYYYYYYYYYOOOOOAAEEEEYYYOE.",
+  ".EYYYE...EYYCCYYYYYYRYYYYOOOOAAE...EYYOE.",
+  ".EYYOE...EYYCCYYYYYRRRYYYOOOOAAE...EYYOE.",
+  ".EYYOOE...EYYYYYYYYRRRYYOOOOAAE...EYYYOE.",
+  ".EOOOOE...EYYYYRRRRRRRRRRROOAAE...EOYYOE.",
+  "..EOOOYEE.EYYYYYRRRRRRRRROOOAAE.EEOOOOE..",
+  "..EOOOYYYEEYYYYYYRRRRRRROOOOAAEEOOOOOEE..",
+  "...EOOYYYOEYYYYYYRRRRRRROOOAAAEOOOOOEE...",
+  "....EEAAOOOEYYYYRRRRYRRRROOAAAEOOOOEE....",
+  "......EEAOOEOYYYRRYYYYYRROOAAEAAAEE......",
+  "........EEEEEOOOOOOOOOOOAAAAEAEEE........",
+  "...........EEOOOOOOOOOOAAAAAEE...........",
+  ".............EOOOOOOOOAAAAAE.............",
+  "..............EOOOOOOOAAAAE..............",
+  "...............EOOOOOAAAAE...............",
+  "................EEOOAAAEE................",
+  ".................EOOOAAE.................",
+  "................EEOOOOOEE................",
+  "..............EEEEEEOOOEEEE..............",
+  ".............EYYEEEEEEEEEAEE.............",
+  "............EEYYYYYYYYYAAAAEE............",
+  "...........EBEYYYYYYYYYAAAAEEE...........",
+  "...........EBEEEYYYYOOOAAEEEBE...........",
+  "...........EBBBBBBBOOOBBBBBBBE...........",
+  "...........EBBEEEEEEEEEEEEEBBE...........",
+  "...........EBBEYYYYYYYYYYYEBBE...........",
+  "...........EBBEYYYYYYYYYYYEBBE...........",
+  "...........EBBEYYYYYYYYYYYEBNE...........",
+  "...........EBBEEEEEEEEEEEEEBNE...........",
+  "...........ENNNNNNNNNNNNNNNNNE...........",
+  "............EEEEEEEEEEEEEEEEE............",
+  "........................................."
+ ]
+}

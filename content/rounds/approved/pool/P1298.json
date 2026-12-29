@@ -1,0 +1,87 @@
+{
+ "code": "P1298",
+ "state": "used",
+ "usedBy": "L0482",
+ "version": 2,
+ "title": "Тарелка борща",
+ "theme": "Сто картинок на разные темы",
+ "family": "Блюда и напитки",
+ "subject": "борщ",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 31,
+ "N": 821,
+ "colours": 6,
+ "volumes": {
+  "W": {
+   "cells": 327,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 217,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 187,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 57,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "G": {
+   "cells": 20,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 13,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "..................EEEEE..................",
+  ".............EEEEEWWWWWEEEEE.............",
+  "..........EEEWWWWWWWWWWWWWWWEEE..........",
+  ".......EEEWWWWEWEEEEEEEEEWEWWWWEEE.......",
+  "......EWWWWEEERRRRRRRRRRRRREEEWWWWE......",
+  ".....EWWWEERRRRRRRRRRRRRRRRRRREEWWWE.....",
+  "....EWWWERRRRRRRGGRRRRRRGRRRRERREWWWE....",
+  "...EWWWEREEERRRRRGRRRRRRGGRREOEEEEWWWE...",
+  "..EWWWEREOOOERRRREEEEEEERRREOOOOOEEWWWE..",
+  ".EWWWEREOOOOOERREWWWWWWWEREOOOOOOEREWWWE.",
+  ".EWWWRRREOOOOEREWWWWWWWWWEREOOOOERRRWWWE.",
+  ".EWWWERRREOERREWWWGGWWWWWWERRRERRRREWWWE.",
+  ".EWWWERGGRREEREWWWWGGGWWWWERRERRGGREWWWE.",
+  ".EWWWERRREEOOEREWWWWWGGWWEREEOEERRREWWWE.",
+  "..EWWWEREOOOOOERRWWWWWWWRREOOOOOEREWWWE..",
+  "..EWWWERREOOOOOERRRRRRRRRREOOOOOEREWWWE..",
+  "...EWWWEEREOORRRRRRRRRRRRRREOOOEEEWWWE...",
+  "...EWWWWWERRRRRRRRRGGGRRRRRRRRREWWWWWE...",
+  "....EWWWWWEEERRRRRRRRRRRRRRREEEWWWWWE....",
+  "....EWWWWWWWWEEEEERRRRREEEEEWWWWWWWWE....",
+  ".....EWWWWWWWWWWWWEEEEEWWWWWWWWWWWWE.....",
+  "......EWWWWWWWWWWWWWWWWWWWWWWWWWWWE......",
+  ".......EEWWWWWWWWWWWWWWWWWWWWWWWEE.......",
+  ".........EWWWWWWWWWWWWWWWWWWWWWE.........",
+  "..........EWWBWBWWWWWWWWWBWBWWE..........",
+  "...........EWWBWWWWBWBWWWWBWWE...........",
+  "............EEWBWWWWBWWWWBWEE............",
+  "..............EEEEEBWBEEEEE..............",
+  "...................EEE...................",
+  "........................................."
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "code": "P1383",
+ "state": "used",
+ "usedBy": "L0500",
+ "version": 1,
+ "title": "Горгона с весёлыми змейками",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Фольклор и легенды",
+ "subject": "горгона",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 43,
+ "N": 1169,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 375,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 252,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "M": {
+   "cells": 235,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "W": {
+   "cells": 115,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Z": {
+   "cells": 101,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 50,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 41,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "..............E....EEE......E..............",
+  "............EEGE..EMMME....EGEE............",
+  "...........EGGGGEEMMMMME..EGGGGE...........",
+  "..........EGGJGJGEMJMJME.EGJGJGGE..........",
+  "...........EGGGGGEMMMMME.EGGGGGE...........",
+  ".....EEE...EGGGGE.EEEEME..EGGGGE...EEE.....",
+  "....EMMME..EGGEE...EMMMME..EEGGE..EMMME....",
+  "...EMMMMME.EGGGE....EMMME..EGGGE.EMMMMME...",
+  "...EMJMJME.EGGGE....EMMME..EGGGE.EMJMJME...",
+  "...EMMMMME.EGGGGEEEEMMMMEEEGGGGE.EMMMMME...",
+  "....EEEEMME.EGGGGMMMMMMMMMGGGGE.EMMEEEE....",
+  ".....EMMMMEEEGGGGMMMMMMMMMGGGGEEEMMMME.....",
+  "....EEEMMMMMEEGGGMMMEEEMMMGGGEEMMMMMEEE....",
+  "..EEGGEEMMMMMMEMMMEEZZZEEMMMEMMMMMMEEGGEE..",
+  ".EGGGGGEEMMMMMMMEEZZZZZZZEEMMMMMMMEEGGGGGE.",
+  ".EGJGJGGEEMMMMMEZZZZZZZZZZZEMMMMMEEGGJGJGE.",
+  ".EGGGGGEGEEEMMMEZZZZZZZZZZZEMMMEEEGEGGGGGE.",
+  "..EEGGEGGGGGGGEZZEEEZZZEEEZZEGGGGGGGEGGEE..",
+  "....EEGGGGGGGGEZZJJJJZJJJJZZEGGGGGGGGEE....",
+  "......EGGGGGGGEZJJJWJZJWJJJZEGGGGGGGE......",
+  "....EEEEEEEEGMEZZJJJJZJJJJZZEMGEEEEEEEE....",
+  "...EMMME..EEMMEZZZJJZZZJJZZZEMMEE..EMMME...",
+  "..EMMMMMEEMMMMEZZZZZZZZZZZZZEMMMMEEMMMMME..",
+  "..EMJMJMEMMMMMGEZZZEZZZEZZZEGMMMMMEMJMJME..",
+  "..EMMMMMMMMMMGGGEZZZEEEZZZEGGGMMMMMMMMMME..",
+  "...EEMMEMMMMEGGGGEZZZZZZZEGGGGEMMMMEMMEE...",
+  ".....EEEEEEEGGGGE.EEZZZEE.EGGGGEEEEEEE.....",
+  "......EEEEGGGGGGEEEZEEEZEEEGGGGGGEEEE......",
+  ".....EGGGEGGGGGEEYEEEEEEEYEEGGGGGEGGGE.....",
+  "....EGJGJGGGGGEEYYYYYYYYYYYEEGGGGGJGJGE....",
+  "....EGGGGGEGEEEEYYYYYYYYYYYEEEEGEGGGGGE....",
+  ".....EGGGGEE.EWWEYYYYYYYYYEWWE.EEGGGGE.....",
+  "......EEEE..EWWWWEEEEEEEEEWWWWE..EEEE......",
+  "...........EWWWWWWYWWWWWYWWWWWWE...........",
+  "...........EWWWWWWWYWWWYWWWWWWWE...........",
+  "...........EWWWWWWWWYYYWWWWWWWWE...........",
+  "............EWWWWWWWWYWWWWWWWWE............",
+  ".............EWWWWWWWWWWWWWWWE.............",
+  "..............EWWWWWWWWWWWWWE..............",
+  "...............EEEWWWWWWWEEE...............",
+  "..................EEEEEEE..................",
+  "..........................................."
+ ]
+}

@@ -91,3 +91,44 @@ export function wellCases(){return [
  {name:'well jam',definition:wellJam(),route:[tap(0),tap(4),tap(1),tap(5),tap(2),tap(6),tap(3),tap(7)]},
  {name:'well all',definition:wellAll(),route:[tap(0),tap(1),tap(2),tap(3)]},
  {name:'well latch',definition:wellLatch(),route:[tap(0),tap(1),tap(2),tap(3)]}];}
+
+// Small hand-made levels with Bloom's seed (17 §8 «Bloom Семечко», the owner, 2026-12-28; README «Seed»), shared the same way
+// by test/seed.test.mjs, verify.mjs --fixtures and the C# conformance fixture's seed cases. A seed is {parent, child,
+// columns}: the parent stands in the tray, the child in no column of it.
+export const plant=(seed,column)=>({type:'plant',seed,column});
+// the bud toys' board without a bud; the R pod carries a G capsule for the first or the second column
+export function seedToy(){const {b}=budBoard();
+ return {...base(b),capacity:5,pods:[{color:'R',count:7},{color:'B',count:7},{color:'A',count:4},{color:'G',count:4},{color:'G',count:6}],tray:[[0,3],[1],[2]],seeds:[{parent:0,child:4,columns:[0,1]}]};}
+// two parents of equal work on both sides of the entry (A left, D right): tapped at one moment, their seeds ripen at one
+// moment, and both capsules may go to either column
+export function seedPair(){const {b}=wellBoard(['RRRRRRR','BBBBBBB','AGGGGGD','AGGGGGD']);
+ return {...base(b),capacity:5,pods:[{color:'A',count:2},{color:'D',count:2},{color:'R',count:7},{color:'B',count:7},{color:'G',count:4},{color:'G',count:6}],tray:[[0,2],[1,3]],
+  seeds:[{parent:0,child:4,columns:[0,1]},{parent:1,child:5,columns:[0,1]}]};}
+// a closed latch on top of the second column (its key inside G, closed in at the start): the A pod's capsule may stand before it
+export function seedLatch(){const {b,at}=wellBoard(['RRRRRRR','BBBBBBB','AGG.GGA','AGGGGGA']);
+ return {...base(b),capacity:5,pods:[{color:'A',count:4},{color:'G',count:4},{color:'R',count:7},{color:'B',count:7},{color:'G',count:5}],tray:[[0],[2,3],[1]],
+  latches:[{column:1,depth:0,key:at(3,2)}],seeds:[{parent:0,child:4,columns:[1,2]}]};}
+// a linked pair (R, B) under both parents' row: the capsule stands before one of its members
+export function seedLink(){const {b}=budBoard();
+ return {...base(b),capacity:5,pods:[{color:'A',count:4},{color:'G',count:4},{color:'R',count:7,group:'x'},{color:'B',count:7,group:'x'},{color:'G',count:6}],tray:[[0,2],[1,3]],seeds:[{parent:0,child:4,columns:[0,1]}]};}
+// four places, three of them held by pods closed in by B: the capsule (closed in as well) before the B pod is a jam, in the
+// other column the level wins
+export function seedJam(){const {b}=wellBoard(['BBBBBBB','BGGDDRB','BGGDDRB','BBBBBBB','AAAAAAA']);
+ return {...base(b),capacity:4,pods:[{color:'A',count:7},{color:'B',count:18},{color:'G',count:4},{color:'D',count:4},{color:'R',count:1},{color:'R',count:1}],tray:[[0,1],[2,3,4]],seeds:[{parent:0,child:5,columns:[0,1]}]};}
+// the parent's last clear also opens a shutter, a bud and the fifth place (budAll with the G work split)
+export function seedAll(){const lv=budAll();
+ return {...lv,pods:[{color:'G',count:4},...lv.pods.slice(1),{color:'G',count:6}],seeds:[{parent:1,child:4,columns:[1,2]}]};}
+// a parent whose whole work is deliveries to a well (wellOnly with the G work split); the D 4 pod shares the well with it
+export function seedWell(){const lv=wellOnly();
+ return {...lv,pods:[...lv.pods.slice(0,4),{color:'G',count:3},lv.pods[5],{color:'G',count:4}],seeds:[{parent:1,child:6,columns:[0,3]}]};}
+// each toy with a winning route
+export function seedCases(){return [
+ {name:'seed',definition:seedToy(),route:[tap(0),plant(0,0),tap(4),tap(3),tap(1),tap(2)]},
+ {name:'seed right',definition:seedToy(),route:[tap(2),tap(0),plant(0,1),tap(3),tap(4),tap(1)]},
+ {name:'seed pair',definition:seedPair(),route:[tap(0),plant(0,0),tap(1),plant(1,0),tap(5),tap(4),tap(2),tap(3)]},
+ {name:'seed latch',definition:seedLatch(),route:[tap(0),plant(0,1),tap(1),tap(4),tap(2),tap(3)]},
+ {name:'seed open latch',definition:seedLatch(),route:[tap(1),tap(0),plant(0,1),tap(4),tap(2),tap(3)]},
+ {name:'seed link',definition:seedLink(),route:[tap(0),plant(0,0),tap(1),tap(4),tap(2)]},
+ {name:'seed jam',definition:seedJam(),route:[tap(2),tap(3),tap(4),tap(0),plant(0,1),tap(1),tap(5)]},
+ {name:'seed all',definition:seedAll(),route:[tap(1),plant(0,2),tap(0),tap(4),tap(2),tap(3)]},
+ {name:'seed well',definition:seedWell(),route:[tap(2),tap(0),tap(1),plant(0,3),tap(6),tap(3),tap(4),tap(5)]}];}

@@ -47,6 +47,15 @@ export const MOTIFS=[['рыбы',re('рыб(?!ак)|кит$|клоун')],['по
  ['воздушные шары',re('воздушн[а-яё]* шар')],['корабли и лодки',re('корабл|лодк|парусник')],['облака с лицом',re('облако спит|облачко')],['цветок в горшке',re('в горшке|горшок')],['домики-сказки',re('домик|дом в|дом на')]];
 // the motifs of one picture (title and subject)
 export const motifsOf=p=>{const text=`${p.title} ${p.subject||''}`.toLowerCase();return MOTIFS.filter(([,re])=>re.test(text)).map(([m])=>m);};
+// every picture there ever was, by its title: approved, rejected and draft (the manifest), removed (removed.json) and the event series; for
+// repeats() (the owner, 2026-12-28: «сильное ощущение что некоторые картинки у нас были и мы либо их использовали, либо отклонили раньше»)
+export function everShown(){const out=manifest().pictures.map(e=>({id:e.id,title:e.title,was:{approved:'в пуле или уровне',rejected:'отклонена',draft:'черновик'}[e.status]||e.status}));
+ const read=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'));}catch{return null;}},ev=path.join(ROUNDS,'../events');
+ for(const p of read(path.join(PICTURES,'removed.json'))?.pictures||[])out.push({id:p.id,title:p.title,was:'удалена'});
+ for(const e of fs.existsSync(ev)?fs.readdirSync(ev):[])for(const l of read(path.join(ev,e,'series.json'))?.levels||[])out.push({id:l.picture,title:l.title,was:'событие '+e});return out;}
+// the earlier pictures whose title has every word of this one's subject (words of four letters and more, by their stems): a hint, a person decides
+const long=t=>t.toLowerCase().match(/[а-яё]{4,}/g)||[],stem=w=>w.length>6?w.slice(0,-2):w.replace(/[аеёиоуыэюяйь]+$/,'');
+export function repeats(p,shown){const q=long(p.subject||p.title).map(stem);return q.length?shown.filter(o=>o.id!==p.id&&q.every(k=>long(o.title).some(w=>w.startsWith(k)))):[];}
 
 // ---- picture measures (§2): N = coloured coordinates, colours and their volumes ----
 export function measure(pic){const vol={};let n=0;for(const r of pic.rows)for(const c of r)if(CODES.includes(c)){vol[c]=(vol[c]||0)+1;n++;}
@@ -76,15 +85,17 @@ export function columnsFor(N){return N<700?[3]:N<1000?[3,4]:[4,5];}
 export const classOf=n=>(n>100?n%10===0:n%15===0)?'Super Hard':n%5===0?'Hard':'Normal';
 // hidden cells ('cells') at 51/53 (the owner's amendment of 2026-11-01) and latch + acorn key ('latch') at 61/63 (the
 // owner's second amendment of 2026-11-01, wave plan v2: both new mechanics in the wave L51–L100; 17 §9)
-// (Bloom's seed, once 301 and 303, is put off with no number yet: the owner, 2026-12-26, 17 §9)
-export const INTRO=[['hidden',6,8],['links',11,13],['bridge',16,18],['cells',51,53],['latch',61,63],['canal',101,103],['shutters',121,123],['repair',201,203],['bud',251,253],['well',351,353],['stacks',451,453]];
+// Bloom's seed ('seed') at 451/453 (the owner, 2026-12-28; once 301 and 303, put off on 2026-12-26); the stacks of one
+// material ('stacks'), planned there before, wait for a number of the owner's (17 §9)
+export const INTRO=[['hidden',6,8],['links',11,13],['bridge',16,18],['cells',51,53],['latch',61,63],['canal',101,103],['shutters',121,123],['repair',201,203],['bud',251,253],['well',351,353],['seed',451,453]];
 export const MECH_RU={hidden:'скрытые поды',links:'связки',bridge:'мост Sprig',latch:'засов и ключ',canal:'водный канал Drop',shutters:'деревянные створки Twig',repair:'ремонт пятого места Twig',bud:'закрытый бутон Bloom',seed:'семечко Bloom',well:'колодец Drop',cells:'скрытые клетки',stacks:'стопки одного материала'};
 // what the round engine (tools/rounds/engine.mjs) really plays and the builder can place today; the rest waits for an
 // engine change (§14). The Drop water channel ('canal') and the Twig wooden shutters ('shutters') since 2026-11-05
 // (levels.mjs placeChannel, placeShutters; README «Channel», «Shutters»); Twig's repair of the fifth place ('repair') since 2026-12-13
 // (levels.mjs pickRepair; README «Repair»); Bloom's closed bud ('bud') since 2026-12-24 (levels.mjs placeBuds; README «Bud»);
-// Drop's well ('well') since 2026-12-27 (levels.mjs placeWells; README «Well»)
-export const SUPPORTED=new Set(['hidden','links','bridge','cells','latch','canal','shutters','repair','bud','well']);
+// Drop's well ('well') since 2026-12-27 (levels.mjs placeWells; README «Well»); Bloom's seed ('seed') since 2026-12-28
+// (levels.mjs pickSeeds; README «Seed»)
+export const SUPPORTED=new Set(['hidden','links','bridge','cells','latch','canal','shutters','repair','bud','well','seed']);
 // hidden pods and hidden cells are interchangeable unknowns and never on one level (17 §8, the owner, 2026-11-01)
 export const EXCLUSIVE=[['hidden','cells']];
 export const recipeAllowed=recipe=>{const t=(recipe||'none').split('+');return !EXCLUSIVE.some(g=>g.every(m=>t.includes(m)));};

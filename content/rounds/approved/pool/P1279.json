@@ -1,0 +1,108 @@
+{
+ "code": "P1279",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Ручная кофемолка",
+ "theme": "Сто картинок на разные темы",
+ "family": "Посуда и кухонные вещи",
+ "subject": "кофемолка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 42,
+ "N": 743,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 225,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 180,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 125,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 99,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "X": {
+   "cells": 49,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "O": {
+   "cells": 31,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Z": {
+   "cells": 26,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..............................",
+  "........................EEEE..",
+  ".......................ERRRRE.",
+  "......................ERRRRRE.",
+  "......................ERRRRRE.",
+  "......................ERRRRRE.",
+  "......................ERRRRRE.",
+  "......................ERRRRRE.",
+  "............EEEEEEEEEEERRRRRE.",
+  "...........EXXXXXXXXXXXXERRE..",
+  "...........EXXXXXXXXXXXXXEEE..",
+  "...........EXXXXXXXXXXXXXXE...",
+  "...........EXXXXXEEEEEEEEE....",
+  "..........EEXXXXXEE...........",
+  ".........EYYYYYYYYOE..........",
+  "........EYYYYYYYYYYOE.........",
+  ".......EYWWWYYYYYYYYOE........",
+  "......EYWWWYYYYYYYYYOOE.......",
+  "......EYWWYYYYYYYYYOOOE.......",
+  "...EEEYYYYYYYYYYYYOOOOOEEE....",
+  "..EAAEYYYYYYYYYYYOOOOOOEAAE...",
+  "..EAAEEEYYYYYYYYOOOOOEEEAAE...",
+  "..EAAAAAEEYYYYYOOOOEEAAAAAE...",
+  "..EAAAAAAAAAAOOOAAAAAAAAAAE...",
+  "..EAAAAAAAAAAAAAAAAAAAAAAAE...",
+  "..EAAAAAAAAAAAAAAAAAAAAAAAE...",
+  "...EEEEEEEEEEEEEEEEEEEEEEE....",
+  "....EZZZZZZZZZZZZZZZZZZAE.....",
+  "....EZEEEEEEEEEEEEEEEEEAE.....",
+  "....EZERRRRRRRRRRRRRRREAE.....",
+  "....EZERRRRRRYYYRRRRRREAE.....",
+  "....EZERRRRRYYYYYRRRRREAE.....",
+  "....EZERRRRRYYYYYRRRRREAE.....",
+  "..EEEZERRRRRRYYYRRRRRREAEEE...",
+  ".EAAEZERRRRRRRRRRRRRRREAEAAE..",
+  ".EAAEZERRRRRRRRRRRRRRREAEAAE..",
+  ".EAAEEEEEEEEEEEEEEEEEEEEEAAE..",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAE..",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAE..",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAE..",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEE...",
+  ".............................."
+ ]
+}

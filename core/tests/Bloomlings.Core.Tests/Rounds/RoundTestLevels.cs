@@ -62,6 +62,11 @@ namespace Bloomlings.Core.Tests.Rounds
 
         public static JsonElement ReferenceWellCase(string name) => ReferenceWellCases.First(c => c.GetProperty("name").GetString() == name);
 
+        /// <summary>The fixture's seed cases (17 §8 «Bloom Семечко»): the hand-made toy levels and placed levels given a seed.</summary>
+        public static IEnumerable<JsonElement> ReferenceSeedCases => Reference.GetProperty("seeds").EnumerateArray();
+
+        public static JsonElement ReferenceSeedCase(string name) => ReferenceSeedCases.First(c => c.GetProperty("name").GetString() == name);
+
         /// <summary>A placed level from <c>content/rounds/levels/L####.json</c>, with its class, introduction and mechanics.</summary>
         public static RoundLevel Content(int number)
         {
@@ -193,6 +198,15 @@ namespace Bloomlings.Core.Tests.Rounds
                 mechanics.Add("well");
             }
 
+            RoundSeed[]? seeds = d.TryGetProperty("seeds", out JsonElement sd)
+                ? sd.EnumerateArray().Select(x => new RoundSeed(x.GetProperty("parent").GetInt32(), x.GetProperty("child").GetInt32(),
+                    x.GetProperty("columns").EnumerateArray().Select(c => c.GetInt32()).ToArray())).ToArray()
+                : null;
+            if (seeds != null && seeds.Length > 0)
+            {
+                mechanics.Add("seed");
+            }
+
             RoundIntroduction? introduction = null;
             if (intro != null)
             {
@@ -203,7 +217,7 @@ namespace Bloomlings.Core.Tests.Rounds
             int capacity = d.TryGetProperty("capacity", out JsonElement cap) ? cap.GetInt32() : 5;
             return new RoundLevel(number, d.GetProperty("w").GetInt32(), d.GetProperty("h").GetInt32(), rows, pods, tray, entries, bridge, capacity,
                 ClassOf(cls), introduction: introduction, mechanics: mechanics, exception: exception, hiddenCells: hiddenCells, latches: latches,
-                channel: channel, shutters: shutters, repair: repair, buds: buds, wells: wells);
+                channel: channel, shutters: shutters, repair: repair, buds: buds, wells: wells, seeds: seeds);
         }
 
         public static RoundClass ClassOf(string cls) => cls switch
@@ -217,6 +231,7 @@ namespace Bloomlings.Core.Tests.Rounds
         {
             "tap" => RoundAction.Tap(a.GetProperty("pod").GetInt32()),
             "channel" => RoundAction.ChooseExit(a.GetProperty("exit").GetInt32()),
+            "plant" => RoundAction.Plant(a.GetProperty("seed").GetInt32(), a.GetProperty("column").GetInt32()),
             _ => RoundAction.BuildBridge(a.GetProperty("choice").GetInt32()),
         };
 

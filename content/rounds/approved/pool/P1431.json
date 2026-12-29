@@ -1,0 +1,102 @@
+{
+ "code": "P1431",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Львёнок и мышонок почти коснулись лапками",
+ "theme": "Сто картинок с отсылками",
+ "family": "Саванна и джунгли",
+ "subject": "львёнок и мышонок касаются лапками",
+ "source": "оригинал Bloomlings",
+ "reference": "«Сотворение Адама», Микеланджело, ок. 1511",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 30,
+ "N": 871,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 254,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 132,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 127,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "G": {
+   "cells": 88,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "A": {
+   "cells": 85,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "X": {
+   "cells": 78,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "P": {
+   "cells": 66,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 21,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 20,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "............................................",
+  "........EEEEEE..............................",
+  "......EEAAAAAAEEE..........EEE.......EE.....",
+  ".....EYYEAAAAEYYYE........EXXXE....EEXXE....",
+  "....EYYYYAAAAEYYYE.......EXXXXXE..EXXXXXE...",
+  "...EEYYYAAAAAAYYEEE....R.EXPPPPEEEEEPPPPXE..",
+  "...EAEAAAAEEEAAEEAAE.R.R.RXPPPEXXXXXEPPPEE..",
+  "..EAAAAAYYYYYYAAAAAE..RRREXXPEXXXXXXXEPXXE..",
+  "..EAAAEYYYYYYYYEAAAERRRRRRRXEXXJJXJJXXEXE...",
+  "..EAAAEYJJYYYJJYEAAE..RRR..EEXXJWXJWXXEE....",
+  "..EAAAEYJWYYYJWAEAAE.R.R.R..EXXJJXJJXXE.....",
+  "...EAAEYJJEEEJJAEAAE...R....EXEWWWXXXXE.....",
+  "...EAAEYEWWEWWEEAAE.....EE...EEWEEEEXE......",
+  "..EAEAAEEWEWEWEAAEEEE..EXXEEEEEWWWEXEE......",
+  ".EAAAEAAEEWWWEAEEYYYYE.EXXXXXEEEEEPPPPE.....",
+  ".EAAAEEEYYEEEEEYYYYYYE..EXXXXXXPPPPPPPE.....",
+  ".EAAAEYYYYYYYEYYYYYYE....EEXXXXXPPPPPPPE....",
+  "..EEEYYYYYYYYYYYYYEE.......EEXXPPPPPPPPE....",
+  "..EEYYYYYYYYYYYYEE..........EEPPPPPPPPE.....",
+  "...EYYYYYYYYYYEEEEEE........EPPPPPPPPPEEE...",
+  "...EYYYYYYYYYAAYYYYYE.....EEWWWPPPPPWWWWWE..",
+  "...EEYYYYYYYAGGYYYYYEE...EWWWWWWPPWWWWWWWWE.",
+  "..EGGGGGGGGGGGGYYYYEEGE.EWWWWWWWWWWWWWWWWWE.",
+  "..EGGGGGGGGGGGGGEEEEGGE.EWWWWWWWWWWWWWWWWWE.",
+  "..EGGGGGGGGGGGGGGGGGGGE.EWWWWWWWWWWWWWWWWWE.",
+  "...EGGGGGGGGGGGGGGGGGE...EWWWWWWWWWWWWWWWE..",
+  "....EGGGGGGGGGGGGGGEE.....EWWWWWWWWWWWWEE...",
+  ".....EEEGGGGGGGGEEE........EEEWWWWEWWEE.....",
+  "........EEEEEEEE..............EEEE.EE.......",
+  "............................................"
+ ]
+}

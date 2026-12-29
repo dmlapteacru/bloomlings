@@ -1,0 +1,98 @@
+{
+ "code": "P1243",
+ "state": "used",
+ "usedBy": "L0487",
+ "version": 2,
+ "title": "Каменный голем",
+ "theme": "Сто картинок на разные темы",
+ "family": "Камни, минералы и кристаллы",
+ "subject": "голем",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 43,
+ "h": 44,
+ "N": 1251,
+ "colours": 6,
+ "volumes": {
+  "X": {
+   "cells": 634,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "E": {
+   "cells": 256,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "D": {
+   "cells": 225,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "G": {
+   "cells": 73,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 49,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "S": {
+   "cells": 14,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "...............EEEEEEEEEEEEE...............",
+  ".............EEGGGGGGGGGGGGGEE.............",
+  "............EGGGGGGGGGGGGGGGGGE............",
+  "...........EGGGGGGGGGGGGGGGGGGGE...........",
+  "............EEEXXXXXXXXXXXXXEGE............",
+  ".............EXXXXXXXXXXXXXXDE.............",
+  ".............EXXXXXXXXXXXXXXDE.............",
+  ".............EXXBBBXXXXXBBBDDE.............",
+  ".............EXBSSBBXXXBSSBBDE.............",
+  ".............EXBSSBBXXXBSSBBDE.............",
+  ".............EXBBBBBXXXBBBBBDE.............",
+  "......EEEE...EXXBBBXXXXXBBBXDE.............",
+  "....EEGGGGEE.EXXXXXXXXXXXXXXDE....E........",
+  "...EGGGGGGGGEEXXXXXXXXXXXXXXDE.EEEEEEE.....",
+  "...EGGGGGGGGGEXXXXEEEEEEEXXDDEEEXXEEXXE....",
+  "...EEGGXXXXXXEDDDDESESESEDDDDEEXXXXXXXXE...",
+  "...EXXXXXXXXEEEEDDDDDDDDDDDEEEEXXXXXXXXE...",
+  "..EXXXXXXXXXXXXDEEEEEEEEEEEDDDDXXXXXXXXDE..",
+  "..EXXXXXXXXXXXXXXXXXXXXXXXXXXXDXXXXXXXXDE..",
+  "..EXXXXXXXXXXXXXXXXXXXXXXXXXXXDDXXXXXXDDE..",
+  "..EXXXXXXXDXXXXXXXXXXXXXXXXXXDDDXXXXXDDDE..",
+  "..EDDXXDDDDXXXXXXXXXXEXXXXXXXDDDXXXDDDDDE..",
+  "..EEEDDDDDDXXXXXXXXXEBEXXXXXXDDDDDDDDDEEE..",
+  ".EXXXXXXXDEXXXXXXXXEBBBEXXXXXDDDEXXXXXXXEE.",
+  ".EXXXXXXXXEXXXXXXXEBSSBBEXXXXDDDEXXXXXXXXE.",
+  ".EXXXXXXXXEXXXXXXXEBSBBBEXXXXDDDEXXXXXXXXE.",
+  ".EXXXXXXXDEXXXXXXXXEBBBEXXXXXXDDEXXXXXXXXE.",
+  ".EXXEXXXXDEDXXXXXXXXEBEXXXXXXXDDEXXXEXXXXE.",
+  ".EXXEEXXXDEDXXXXXXXXXEXXXXXXXXDDEXXXEEXXDE.",
+  ".EXXXEXXXDEDXXXXXXXXXXXXXXEEXXDDEXXXXEXXDE.",
+  ".EXXXXXXXDEDXXXXXXXXXXXXXXXEEDDDEXXXXXXXDE.",
+  ".EXXXXXXXDDDDDDDDDDDDDDDDDDDDDDDDXXXXXXXDE.",
+  ".EXXDDDDDDDEDDDDDDDDDDDDDDDDDDDEDXXXDDDDDE.",
+  "..EDDDDDDDEDXXXXXXXDEEEXXXXXXXDDEDDDDDDDE..",
+  "...EEEEEEEEXXXXEXXXXDEXXXXEXXXDDEEEEEEEE...",
+  "..........EXXXXEEXXDDEXXXXEEXXDDE..........",
+  "..........EXXXXXEXXDDEXXXXXEXXDDE..........",
+  "..........EXXXXXXXXDDEXXXXXXXXDDE..........",
+  "..........EXXXXXXXXDDEXXXXXXXXDDE..........",
+  "...........EXXXXXXXDDEXXXXXXXXDE...........",
+  "...........EDDDDDDDDE.EDDDDDDDDE...........",
+  "............EEEEEEEE...EEEEEEEE............",
+  "..........................................."
+ ]
+}

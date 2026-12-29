@@ -46,4 +46,6 @@ A script ends with `run('P0906', s, W, H, art=ART)`; rows of ART may carry the r
 - What a thing is made of (straw, wool, wicker, stone) needs its own marks that bend with the form, and must stay visible under icing or snow.
 - The subject a third smaller than the grid, or a scene of small things: one big thing is better.
 - A fruit or vehicle cut by a strange edge (a melon slice like a sail, a squash like a pile): keep the known silhouette first, the idea second.
+- Drawn straight in cells, a hero comes out flat and stretched, like cut paper (a whole hundred was refused for it on 2026-12-28: «слишком вытянута,
+  плоская овечка»): model it first, the head big and wider than it is tall, a plump body under it, never a narrow face on a trapezoid.
 `ex/good.png` shows forty finished ones: the bar for every new picture.

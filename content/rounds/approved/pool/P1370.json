@@ -1,0 +1,110 @@
+{
+ "code": "P1370",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Дымковская барыня",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Игрушки и настольные игры",
+ "subject": "дымковская барыня",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 44,
+ "N": 876,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 240,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 229,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 188,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 89,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "G": {
+   "cells": 40,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "O": {
+   "cells": 40,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "B": {
+   "cells": 38,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 12,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  "............EEEEEEE............",
+  "..........EEYYYYYYYEE..........",
+  ".........EYYYYYYYYYYYE.........",
+  "........EYYYYYYYYYYYYYE........",
+  ".......EYYYYYBYRYBYYYYYE.......",
+  "......EYYYYRYBYRYBYRYYYYE......",
+  "......EYYBYREEEEEEERYBYYE......",
+  ".....EYYRBYEEEEEEEEEYBRYYE.....",
+  ".....EYYRYEEEEEEEEEEEYRYYE.....",
+  ".....EYYYEEEEEEEEEEEEEYYYE.....",
+  "......EEEEWEEEWWWEEEWEEEE......",
+  "........EWWWWWWWWWWWWWE........",
+  "........EWWWJJWWWJJWWWE........",
+  "........EWWWJJWWWJJWWWE........",
+  ".........ERRJJWWWJJRRE.........",
+  ".........ERRWWRWRWWRRE.........",
+  ".........EEWWWWRWWWWEE.........",
+  "......EEERREEWWWWWEERREEE......",
+  "....EERRRRRRRRRRRRRRRRRRREE....",
+  "...ERRRRRRRRRRRRRRRRRRRRRRRE...",
+  "..ERRRRRRRRRRRRYRRRRRRRRRRRRE..",
+  "..ERRRRRRRRRRRRRRRRRRRRRRRRRE..",
+  ".ERRRRRRRERRRRRYRRRRRERRRRRRRE.",
+  "..ERRRRRREWWWWWWWWWWWERRRRRRE..",
+  "..ERRRRRREEWWWWWWWWWEERRRRRRE..",
+  "...ERRRRRWEWWWWWWWWWEWRRRRRE...",
+  "....ERRRWWWWWWWWWWWWWWWRRRE....",
+  ".....ERRWWWWWWWWWWWWWWWRRE.....",
+  "......EEWWWWWWWWWWWWWWWEE......",
+  ".....EWWGGGWWWRRRWWWGGGWWE.....",
+  ".....EWGGGGGWRRRRRWGGGGGWE.....",
+  "....EWWGGYGGWRRYRRWGGYGGWWE....",
+  "....EWWGGGGGWRRRRRWGGGGGWWE....",
+  "...EWWWWGGGWWWRRRWWWGGGWWWWE...",
+  "...ERWWWWOOOWWBBBWWOOOWWWWRE...",
+  "...ERRWWOOOOOBBBBBOOOOOWWRRE...",
+  "..EWYRWWOOYOOBBYBBOOYOOWWRYWE..",
+  "..EWRRWWOOOOOBBBBBOOOOOWWRRWE..",
+  "..EWRWWWWOOOWWBBBWWOOOWWWWRWE..",
+  "..EWWWWWWWWWWWWWWWWWWWWWWWWWE..",
+  "...EEBRRBBRRBBRRRBBRRBBRRBEE...",
+  ".....EEEEEEEEEEEEEEEEEEEEE.....",
+  "..............................."
+ ]
+}

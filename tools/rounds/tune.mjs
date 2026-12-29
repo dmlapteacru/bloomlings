@@ -69,6 +69,8 @@ export async function greedyReach(level,cls){const E=await engine(),{R,T}=E;let 
  return best;}
 // the pods a link may take: not hidden, not at or behind a latch of its column (a group behind a latch waits for its key)
 function linkable(level){const ok=new Array(level.pods.length).fill(true);level.pods.forEach((p,i)=>{if(p.mystery||p.group)ok[i]=false;});
+ // (nor a seed's parent and capsule, 17 §8)
+ for(const p of LV.seedPods(level))ok[p]=false;
  for(const l of level.latches||[])for(const p of level.tray[l.column].slice(l.depth))ok[p]=false;return ok;}
 // the access key of each pod (its slice of its colour's cells, shallow first, over the deepest) and each colour's
 // shallowest depth (> 0: the colour has no cell on the start front — a member of such a pair makes a trap link, 17 §8)
@@ -122,7 +124,8 @@ export async function chooseLinks(level,want,cls,r,{limit=.35,quick=10,K=5,exact
 export function addInfo(level,recipe,cls,{intro=false,pos=null,r=rnd(1)}={}){const types=recipe==='none'?[]:recipe.split('+'),pods=level.pods.map(p=>({...p})),N=[...level.rowsBottomFirst.join('')].filter(ch=>CODES.includes(ch)).length;
  const dz=LV.doses(recipe,cls,pods.length,intro,N);if(dz.error)return {error:dz.error};let hiddenCells=level.hiddenCells||null;
  if(types.includes('hidden')){const [a,b]=dz.hidden,lead0=types.filter(m=>m!=='bridge')[0]==='hidden',want=pos===null||intro||!lead0?a+Math.floor(r()*(b-a+1)):a+Math.round(pos*(b-a));
-  const behind=new Set((level.latches||[]).flatMap(l=>level.tray[l.column].slice(l.depth)));
+  // (nor a seed's pods, nor in its two columns: the player plants by what he sees there, 17 §7, §8)
+  const behind=new Set([...(level.latches||[]).flatMap(l=>level.tray[l.column].slice(l.depth)),...LV.seedPods(level),...(level.seeds||[]).flatMap(s=>s.columns.flatMap(c=>level.tray[c]))]);
   let opts=level.tray.flatMap(st=>st.map((p,row)=>[p,row])).filter(([p,row])=>row>=1&&!pods[p].group&&!behind.has(p)).sort(()=>r()-.5);
   if(intro){const k=opts.findIndex(([,row])=>row===1);if(k<0)return {error:'нет подходящего места во втором ряду для скрытого'};opts=[opts[k],...opts.filter((_,i)=>i!==k)];}
   if(opts.length<want)return {error:'не хватило подов для скрытых'};opts.slice(0,want).forEach(([p])=>pods[p].mystery='depth');}
@@ -148,7 +151,7 @@ export function slotProblems(e,level,cls,slot,pic,planRecipe=null){const k=e.che
 // pic, cls, recipe, slot (regular | after-hard | breather | intro | Hard | Super Hard), want (levels in the zone that pass
 // the slot's filters), wantLoss (a regular Normal keeps going until one that "most work now" loses, 17 §5), attempts and
 // minutes (the budget; 17 §13.5: at most 64 candidates), maxColours (accents never take the level beyond), memory (the picture's bank.tune, read and written), seed,
-// accentMode (levels.mjs build --accents), face (picture cells [x,y], y from the top, no well, shutter or bud covers: the
+// accentMode (levels.mjs build --accents), face (picture cells [x,y], y from the top, no well, shutter, bud or key covers: the
 // hero's face, levels.mjs build --face), save() after each attempt, log. Returns {banked, accepted, stats, memory}:
 // banked = every candidate that passed evaluate (any measured class, for the bank), accepted = those in the zone that
 // pass the slot's filters.
@@ -173,8 +176,8 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   const n=Math.min(most,D>LV.WELL.most?2:dz0.well[0]+Math.floor(wr()*(most-dz0.well[0]+1)));
   for(const k of n>1?[n,1]:[1]){wellAt=LV.placeWells(pic,overlay,{n:k,cls,role,intro,half,pos,r:wr,avoid:[...LV.channelSpots(channelAt),...face]});if(wellAt)break;}
   if(!wellAt)return fail('колодец: на картинке нет места под него среди одного цвета (17 §8)');overlay=wellAt.overlay;}
- if(types.includes('latch')){const tries=intro||cls==='Normal'?[1]:cls==='Hard'?[3,2]:[3];
-  for(const n of tries){const ov=LV.carveKeySpots(pic,overlay,n,rnd(seed*7+n),{avoid:[...LV.channelSpots(channelAt),...(wellAt?LV.wellSpots(wellAt.at):[])]});if(ov!==false){overlay=ov;latchWant=n;break;}}
+ if(types.includes('latch')){const tries=intro||cls==='Normal'||types.length>=4?[1]:cls==='Hard'?[3,2]:[3];
+  for(const n of tries){const ov=LV.carveKeySpots(pic,overlay,n,rnd(seed*7+n),{avoid:[...LV.channelSpots(channelAt),...(wellAt?LV.wellSpots(wellAt.at):[]),...face]});if(ov!==false){overlay=ov;latchWant=n;break;}}
   if(latchWant==null)return fail(`засов: нет места для ${tries[tries.length-1]} ключей и не вырезать (17 §8)`);}
  let board=boardOf(pic,overlay);if(wellAt)board=LV.withObjects(board,{wells:LV.wellsOf(board,wellAt.at)});
  const m=LV.withWork(measure(overlaid(pic,overlay)),board.wells),f=pictureFeatures(pic),base=LV.splitPods(m.volumes,m.W??m.N,null);
@@ -186,7 +189,7 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
  if(types.includes('shutters')){const roles=types.filter(t=>t!=='bridge'),role=roles.indexOf('shutters')>0?'add':'lead',dz0=LV.doses(recipe,cls,base.pods?base.pods.length:24,intro,m.N);
   const sr=rnd(seed*31+5),n=dz0.shutters?dz0.shutters[0]+Math.floor(sr()*(dz0.shutters[1]-dz0.shutters[0]+1)):1;
   const avoid=[...(board.channel?new Set([board.channel.spring,...board.channel.exits.flatMap(e=>[e.cell,...e.route])]):[]),...faceAt];
-  const sh=LV.placeShutters(board,{n,cls,role,intro,r:sr,avoid});if(!sh)return fail(`створки: нет прямоугольника ${n>1?'для '+n+' створок ':''}с материалом счётчика (17 §8)`);
+  const sh=LV.placeShutters(board,{n,cls,role,intro,r:sr,avoid,special:types.length>=4});if(!sh)return fail(`створки: нет прямоугольника ${n>1?'для '+n+' створок ':''}с материалом счётчика (17 §8)`);
   board=LV.withObjects(board,{shutters:LV.shuttersOf(sh)});}
  // Bloom's closed buds (17 §7, §8, §9, the owner, 2026-12-24): after the shutters, as they are (an introduction one at
  // Normal's minimum, the lead its dose, an additional one 1 at the class's lower bound), never over the channel's cells
@@ -227,7 +230,7 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   const budsAt=buds,jobBoard=buds===board.buds?board:LV.withObjects(board,{buds});
   if(av&&shut){const under=new Set(LV.shutterCells(board));
    if(av.recolor.some(([x,y])=>under.has((board.h-1-(y+2))*board.w+x+2))){no('акценты: под створками (строим без них)');av=null;}
-   else{shut=LV.refitShutters(av.board,shut,intro?'Normal':cls,{also:LV.budCells(board)});if(!shut){no('акценты: счётчик створок не подогнать (строим без них)');av=null;shut=board.shutters;}}}
+   else{shut=LV.refitShutters(av.board,shut,intro?'Normal':cls,{also:LV.budCells(board),special:types.length>=4});if(!shut){no('акценты: счётчик створок не подогнать (строим без них)');av=null;shut=board.shutters;}}}
   // (an accent never under a bud either; a bud's counter, of all the work, is fitted again on the accent's board: levels.mjs refitBuds)
   if(av&&buds){const under=new Set(LV.budCells(board));
    if(av.recolor.some(([x,y])=>under.has((board.h-1-(y+2))*board.w+x+2))){no('акценты: под бутоном (строим без них)');av=null;shut=board.shutters;}
@@ -269,6 +272,8 @@ export async function tuneJob({pic,cls,recipe,slot=null,intro=false,channelKind=
   if(!level)continue;
   log(`#${k} кол ${cols} связ ${linkWant} замеры ${steps.map(s=>`t ${s.t}: ${Math.round(s.q*100)} %`).join(', ')}${links&&links.forced!=null?` · вынужд. ${Math.round(links.forced*100)} %`:''}`);
   if(q<lo-.15||q>hi+.15){no('быстрая оценка вне зоны после поправок');continue;}
+  // a seed's two columns: the pair that matters most with the class still in its zone (17 §8; measure.mjs spreadSeeds)
+  if(level.seeds&&!intro)level=await M.spreadSeeds(level,[lo,hi]);
   // the class is set by the queue and its links: now the information overlays, without re-tuning
   const info=addInfo(level,rc,cls,{intro,pos,r:rnd(cseed^0x9e37)});if(info.error){no(info.error);continue;}level=info.level;
   // --refine (refine.mjs): the queue goes on by a local search before the full checks

@@ -1,0 +1,101 @@
+{
+ "code": "P1344",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Выдра плывёт на спине",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Морские и пресноводные обитатели",
+ "subject": "выдра",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 30,
+ "N": 916,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 252,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 222,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "S": {
+   "cells": 147,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Z": {
+   "cells": 94,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "B": {
+   "cells": 93,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "P": {
+   "cells": 35,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 28,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 17,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "...EEE..........EEE....EEEEE...............",
+  "..EAAAE.EEEEEEEEAAAE..EPRPRPE..............",
+  "..EAAAEEAAAAAAAEAAAAEEPRPRPRPE.............",
+  ".EAAAEAAAAAAAAAAEAAEEPPRPRPRPPE............",
+  "..EEEAAAAAAAAAAAAEEEEPPRPRPRPPE............",
+  "...EAAAAAAAAAAAAAAEE.EPPRPRPPE.............",
+  "...EAAAJJAAAAAJJAAEE.EEPPRPPEE..EEE..EEE...",
+  "..EAAAJWJJAAAJWJJAEEEAAEPPPEAAEEAAAEEAAAE..",
+  "..EAAAJWJJAAAJWJJAEEAAAERRREAAAEAAAAAAAAE..",
+  "..EAAAJJJJAAAJJJJEEEAAAEEEEAAAAEAAAAAAAAEE.",
+  "..EAAAAJJZZZZZJJEEEAAAEEEZZEAAEEEAAEAAAAEE.",
+  "..EAAEPPZZEEEZZPPEEEAEEZZZZZEEEEEAEEAAAEEE.",
+  "...EAEZZZZZEZZZZZEZZZZZZZZZZZZZZZEEEAAEEE..",
+  "...EEEZZZEZEZEZZZEZZZZZZZZZZZZZZZEAEEEEEE..",
+  "....EEZZZZEZEZZZEAAAAAZZZZZZZZZAAAAAEEEE...",
+  ".....EEZZZZZZZZEEAAAAAAAAAAAAAAAAAAEE......",
+  "......EEEZZZZZEEEAAAAAAAAAAAAAAAAAEEE......",
+  "......EEEEEEEEEEEEEAAAAAAAAAAAAAEEEEE......",
+  "....EESSSBBBBBBBBBEEAAAAAAAAEEEEEEEEEEE....",
+  "...ESSSSSSBBBBBSSSSSSSSSSSSSSSSSSSSSSSSE...",
+  "..ESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSBE..",
+  "..ESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSBBE..",
+  "..EBSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSBBBBBBE..",
+  "...EBWWBBWWSSSSSSSSSSSSSWWBBWWBWWBBWWBBE...",
+  "....EEBWWBBBBBWWBBWWBBBBBBWWBBBBBWWBBEE....",
+  "......EEEBBBBBBBWWBBBBBBBBBBBBBBBBEEE......",
+  ".........EEEEEBBBBBBBBBBBBBBBEEEEE.........",
+  "..............EEEEEEEEEEEEEEE..............",
+  "..........................................."
+ ]
+}

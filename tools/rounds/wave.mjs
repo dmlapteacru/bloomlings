@@ -12,20 +12,24 @@ export const BREATHER_N=550;
 // compact pictures under 400, 17 §2)
 export const bandsOf=N=>SIZE_MIX.filter(b=>N>=b.lo&&N<=b.hi).map(b=>b.band);
 // how many positions of n take each band: per50 × n / 50, rounded by largest remainders so they add up to n
-export function bandCounts(n){const raw=SIZE_MIX.map(b=>({band:b.band,x:b.per50*n/50})),out=Object.fromEntries(raw.map(r=>[r.band,Math.floor(r.x)]));
+// (a wave plan the owner approved with other sizes carries its own numbers per 50, mechanics.json `sizeMix`: mixOf)
+export const mixOf=sizes=>sizes?SIZE_MIX.map(b=>({...b,per50:sizes[b.band]??0})):SIZE_MIX;
+export function bandCounts(n,mix=SIZE_MIX){const raw=mix.map(b=>({band:b.band,x:b.per50*n/50})),out=Object.fromEntries(raw.map(r=>[r.band,Math.floor(r.x)]));
  let rest=n-Object.values(out).reduce((a,b)=>a+b,0);for(const r of raw.slice().sort((a,b)=>(b.x%1)-(a.x%1)||SIZE_MIX.findIndex(m=>m.band===a.band)-SIZE_MIX.findIndex(m=>m.band===b.band))){if(rest<=0)break;out[r.band]++;rest--;}
  return out;}
 // a position is a breather when its plan marks it (plan.breather) or, for a Normal that is no introduction, its picture
 // has at most BREATHER_N cells
 export const isBreather=(pos,N=null)=>pos.cls==='Normal'&&!pos.intro&&pos.level>3&&(!!pos.breather||(N!=null&&N<=BREATHER_N));
-// the pods of a recipe (17 §7): a queue under 16 pods takes one mechanic type only
-export const recipeFitsPods=(recipe,P)=>P>=16||(recipe||'none').split('+').filter(t=>t!=='none').length<=1;
+// the pods of a recipe (17 §7): a queue under 16 pods takes one mechanic type only, four types 28–48 pods (a Super Hard's; a
+// Normal's and a Hard's from 24: levels.mjs QUARTET)
+export const recipeFitsPods=(recipe,P)=>{const n=(recipe||'none').split('+').filter(t=>t!=='none').length;return n<=1||P>=(n>=4?28:16)&&(n<4||P<=48);};
 // a latch (17 §8) stands at a depth of its class's range (Normal 3–6, Hard 2–6, Super Hard 2–8 pods before it) with at
 // least 2 pods behind (levels.mjs pickLatches): its column needs that many pods, so the queue at least cols × that
 export const LATCH_MIN={Normal:3,Hard:2,'Super Hard':2};
 export const latchFits=(recipe,cls,P,cols=3)=>!(recipe||'none').split('+').includes('latch')||P>=cols*(LATCH_MIN[cls]+2);
 // the generator's revision (README «The generator»): banked candidates and placed levels carry it as `gen`; the wave's
-// rebuild (rebuildSet) leaves levels built under it alone. 2026-12-27: Drop's well ('well') in the builder (levels.mjs
+// rebuild (rebuildSet) leaves levels built under it alone. 2026-12-28: Bloom's seed ('seed') in the builder (levels.mjs
+// pickSeeds; measure.mjs seedCheck, seedColumns). 2026-12-27: Drop's well ('well') in the builder (levels.mjs
 // placeWells, wellTotals; W = N + D in the pods and the counters; measure.mjs wellCheck). 2026-12-24: Bloom's closed bud ('bud') in the builder
 // (levels.mjs placeBuds, budCounts, the combined closed area with shutters; measure.mjs budCheck: every bud open before
 // 80 % W on the saved solution). 2026-12-13: Twig's repair of the fifth place ('repair') in the
@@ -40,7 +44,7 @@ export const latchFits=(recipe,cls,P,cols=3)=>!(recipe||'none').split('+').inclu
 // zone 50–65 % (out of it only as a fallback; the dry placement leaves such a position open to build). 2026-11-02b: the owner's decisions of 2026-11-02 (families
 // twice a wave 10 apart, breathers 75–90 % with one light mechanic, accents outside the 10+ window, the regular Normal
 // aimed at the middle of its zone)
-export const GEN='2026-12-27';
+export const GEN='2026-12-28';
 // a breather's light mechanics (17 §5 «Передышка», the owner, 2026-11-02): hidden pods or hidden cells by default (never
 // both), one plain link pair when the share stays above the zone; a recipe of at most one of them
 // (the owner, 2026-12-25: one closed bud too, where the wave plan gives the breather a bud; never a links pair in its place)
@@ -179,9 +183,9 @@ export function eligible(p,q){if(!p.fits.has(q.level))return false;const t=types
 // Normal avoids one: it would become a breather); a pack already used in the wave costs a little. Returns {assign:
 // [{level, picture, band, N, relaxed}], missing: [{level, reason}]}.
 // waveStart, waveEnd: the wave's first and last level (the repeat rule counts appearances in the wave)
-export function assignPictures(positions,pool,{pinned=new Map(),before=[],picOf=null,seed=1,waveStart=null,waveEnd=null}={}){
+export function assignPictures(positions,pool,{pinned=new Map(),before=[],picOf=null,seed=1,waveStart=null,waveEnd=null,sizeMix=null}={}){
  const byId=new Map(pool.map(p=>[p.id,p])),info=id=>byId.get(id)||(picOf&&picOf(id))||{id},used=new Set(before.map(x=>x.picture)),at=new Map(before.map(x=>[x.level,x.picture]));
- const out=new Map(),bandAt=new Map(),n=positions.length,quota=bandCounts(n),count=Object.fromEntries(SIZE_MIX.map(b=>[b.band,0]));
+ const out=new Map(),bandAt=new Map(),n=positions.length,quota=bandCounts(n,mixOf(sizeMix)),count=Object.fromEntries(SIZE_MIX.map(b=>[b.band,0]));
  const bandFor=(N,prefer)=>{const bs=bandsOf(N);return bs.find(b=>b===prefer)||bs.find(b=>count[b]<quota[b])||bs[0]||SIZE_MIX[0].band;};
  // pins first: on their positions, their band counted
  for(const q of positions){const id=pinned.get(q.level);if(!id||!byId.has(id))continue;const p=byId.get(id),b=bandFor(p.N);out.set(q.level,{level:q.level,picture:id,band:b,N:p.N,pinned:true});bandAt.set(q.level,b);count[b]++;used.add(id);at.set(q.level,id);}

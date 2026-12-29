@@ -70,7 +70,9 @@ namespace Bloomlings.Core.Rounds
     /// current model time, reveals tops and dispatches. <see cref="Advance"/> moves model time on and processes the due
     /// steps moment by moment (clear, arrive, return, release, check; then courier id or pod), dispatching after each
     /// moment. A courier sent to one of Drop's wells takes a delivery nobody walks to yet, jumps in at its clear and is home
-    /// at once (17 §8 «Drop Колодец»). Model time stands still while nothing is pending, as in the reference; a client that records commands on
+    /// at once (17 §8 «Drop Колодец»). The clear that ends a parent's work ripens its seed (17 §8 «Bloom Семечко»): everything due
+    /// at that moment still happens and its couriers leave, then model time stands still (<see cref="Choosing"/>), with the
+    /// couriers where they are, until the capsule is planted. Model time stands still too while nothing is pending, as in the reference; a client that records commands on
     /// a running clock keeps that idle time itself (see <see cref="RoundReplay"/>).
     ///
     /// Display speed is not a rules input: a client advances by real elapsed time × its display speed. The events of the
@@ -88,6 +90,7 @@ namespace Bloomlings.Core.Rounds
         private int[] _inFlight;
         private long[] _departReady;
         private int[]? _wellOut;
+        private int[]? _outbound;
 
         /// <summary>Starts a timeline on a copy of <paramref name="state"/> at model time 0.</summary>
         public RoundTimeline(RoundState state, RoundProfile? profile = null)
@@ -103,6 +106,7 @@ namespace Bloomlings.Core.Rounds
             _inFlight = new int[State.Level.Pods.Count];
             _departReady = new long[State.Level.Pods.Count];
             _wellOut = State.Well == null ? null : new int[State.Well.Length];
+            _outbound = State.Seed == null ? null : new int[State.Level.Pods.Count];
             UpdateStatus();
             Assert();
         }
@@ -145,8 +149,14 @@ namespace Bloomlings.Core.Rounds
         /// <summary>Check the reference's invariants after every transition (on by default).</summary>
         public bool CheckInvariants { get; set; } = true;
 
-        /// <summary>True while any step is scheduled.</summary>
-        public bool Pending => _steps.Count > 0;
+        /// <summary>
+        /// Whether time moves on by itself: a step is scheduled and no planting is open (the choice stops the time, 17 §8
+        /// «Bloom Семечко»).
+        /// </summary>
+        public bool Pending => _steps.Count > 0 && !Choosing;
+
+        /// <summary>Whether a ripe seed waits for its planting (<see cref="RoundState.RipeSeed"/>): time stands still and nothing else may be done.</summary>
+        public bool Choosing => State.RipeSeed >= 0;
 
         /// <summary>The scheduled steps in the order they will run.</summary>
         public IReadOnlyList<RoundStep> Steps => _steps;
@@ -192,7 +202,7 @@ namespace Bloomlings.Core.Rounds
         public List<RoundAction> Legal() => RoundRules.Legal(State);
 
         /// <summary>
-        /// Applies a tap, a bridge or a channel exit at the current model time (reference <c>commit</c>): a link admission
+        /// Applies a tap, a bridge, a channel exit or a seed's planting at the current model time (reference <c>commit</c>): a link admission
         /// compacts the places first; each member takes the first free place and its column's head moves down; a sealed pod
         /// reveals on commit; a bridge or the chosen exit reveals the hidden cells it opens; a latch now on top with its key
         /// reached opens; a bridge that reached the spring readies the channel; then every hidden top pod in depth mode
@@ -234,7 +244,7 @@ namespace Bloomlings.Core.Rounds
                     }
 
                     int slot = Array.IndexOf(s.Slots, -1);
-                    s.Heads[column]++;
+                    RoundRules.Launch(s, column);
                     s.Slots[slot] = pod;
                     s.Ages[pod] = ++s.Serial;
                     _events.Add(RoundEvent.Commit(Now, pod, slot));
@@ -244,6 +254,11 @@ namespace Bloomlings.Core.Rounds
                         _events.Add(RoundEvent.Reveal(Now, pod, RoundMystery.Sealed));
                     }
                 }
+            }
+            else if (action.Type == RoundActionType.Plant)
+            {
+                // Bloom's seed (17 §8): the capsule stands on top of its column; after the last ripe one the time goes on.
+                RoundRules.Plant(s, action.Seed, action.Column, _events, Now);
             }
             else if (action.Type == RoundActionType.Channel)
             {
@@ -306,7 +321,7 @@ namespace Bloomlings.Core.Rounds
             bool changed = false;
             RoundState s = State;
             var due = new List<RoundStep>();
-            while (_steps.Count > 0 && _steps[0].At <= end)
+            while (Pending && _steps[0].At <= end)
             {
                 Now = _steps[0].At;
                 int k = 0;
@@ -418,6 +433,14 @@ namespace Bloomlings.Core.Rounds
 
                         // Water channel (17 §8): the clear that reached the spring makes the channel ready at its time.
                         RoundRules.ReadyChannel(s, _events, Now);
+
+                        // Bloom's seeds (17 §8): the clear that ended a parent's work ripens its seed, last of all; after
+                        // everything of this moment the time stands still until it is planted.
+                        if (_outbound != null)
+                        {
+                            _outbound[j.Pod]--;
+                            RoundRules.Ripen(s, _outbound, _events, Now);
+                        }
                     }
                     else
                     {
@@ -521,6 +544,11 @@ namespace Bloomlings.Core.Rounds
                     }
 
                     _inFlight[pod]++;
+                    if (_outbound != null)
+                    {
+                        _outbound[pod]++;
+                    }
+
                     s.Remaining[pod]--;
                     _departReady[pod] = start + gap;
                     _events.Add(RoundEvent.Depart(job));
@@ -625,10 +653,10 @@ namespace Bloomlings.Core.Rounds
 
         internal void RemoveSteps(RoundStepType type, int key) => _steps.RemoveAll(e => e.Type == type && e.Key == key);
 
-        /// <summary>The reference's status rule, with Playing while steps are pending.</summary>
+        /// <summary>The reference's status rule, with Playing while steps are pending or a planting is open.</summary>
         internal void UpdateStatus()
         {
-            State.Status = Pending ? RoundStatus.Playing : RoundRules.StatusOf(State);
+            State.Status = Pending || Choosing ? RoundStatus.Playing : RoundRules.StatusOf(State);
         }
 
         internal void ClearLogs()
@@ -642,6 +670,8 @@ namespace Bloomlings.Core.Rounds
         internal int[] ReservedArray => _reserved;
 
         internal int[] InFlightArray => _inFlight;
+
+        internal int[]? OutboundArray => _outbound;
 
         internal void CountClear(int cell)
         {
@@ -688,7 +718,8 @@ namespace Bloomlings.Core.Rounds
         /// <summary>
         /// The reference's invariants (<c>assert</c>): cells and deliveries of each material = unsent work + outbound walkers;
         /// flight counts match the couriers; no more walkers to a well than its number; no orphan reservation; every live pod is in exactly one column or place, and
-        /// every pod with unsent work is live; nothing is scheduled or reserved when nothing is pending.
+        /// every pod with unsent work is live (a seed's capsule in its seed until it is planted); nothing is scheduled or reserved
+        /// when nothing is pending.
         /// </summary>
         public void Assert()
         {
@@ -729,6 +760,7 @@ namespace Bloomlings.Core.Rounds
             }
 
             var flights = new int[s.Remaining.Length];
+            int[]? outbound = _outbound == null ? null : new int[s.Remaining.Length];
             var owner = Filled(s.Board.Length, -1);
             foreach (RoundCourier j in _jobs.Values)
             {
@@ -750,6 +782,10 @@ namespace Bloomlings.Core.Rounds
                     }
 
                     work[s.Prepared.Colours[j.Pod]]++;
+                    if (outbound != null)
+                    {
+                        outbound[j.Pod]++;
+                    }
                 }
             }
 
@@ -763,7 +799,7 @@ namespace Bloomlings.Core.Rounds
 
             for (int p = 0; p < flights.Length; p++)
             {
-                if (_inFlight[p] < 0 || _inFlight[p] != flights[p])
+                if (_inFlight[p] < 0 || _inFlight[p] != flights[p] || (outbound != null && outbound[p] != _outbound![p]))
                 {
                     throw new InvalidOperationException("Flight count mismatch.");
                 }
@@ -788,10 +824,17 @@ namespace Bloomlings.Core.Rounds
             var live = new int[s.Remaining.Length];
             for (int c = 0; c < s.Columns.Length; c++)
             {
-                List<int> stack = s.Columns[c];
-                for (int k = s.Heads[c]; k < stack.Count; k++)
+                foreach (int p in s.Waiting(c))
                 {
-                    live[stack[k]]++;
+                    live[p]++;
+                }
+            }
+
+            for (int k = 0; s.Seed != null && k < s.Seed.Length; k++)
+            {
+                if (s.Seed[k] != RoundSeedStage.Planted)
+                {
+                    live[s.Level.Seeds[k].Child]++;
                 }
             }
 
@@ -811,7 +854,7 @@ namespace Bloomlings.Core.Rounds
                 }
             }
 
-            if (!Pending)
+            if (_steps.Count == 0)
             {
                 if (_jobs.Count > 0)
                 {
@@ -869,7 +912,9 @@ namespace Bloomlings.Core.Rounds
                 (long[])_departReady.Clone(),
                 ExtraSlotUsed,
                 ShufflesUsed,
-                s.Well == null ? null : (int[])s.Well.Clone());
+                s.Well == null ? null : (int[])s.Well.Clone(),
+                s.Seed == null ? null : (RoundSeedStage[])s.Seed.Clone(),
+                s.Front == null ? null : Array.ConvertAll(s.Front, f => f.ToArray()));
         }
 
         /// <summary>Replaces everything with a snapshot of a timeline of the same level (reference checkpoint load).</summary>
@@ -885,7 +930,9 @@ namespace Bloomlings.Core.Rounds
             if (snapshot.Board.Length != fresh.Board.Length || snapshot.Remaining.Length != pods || snapshot.Columns.Length != fresh.Columns.Length
                 || snapshot.Ages.Length != pods || snapshot.Revealed.Length != pods || snapshot.InFlight.Length != pods
                 || snapshot.DepartReady.Length != pods || snapshot.Reserved.Length != fresh.Board.Length || snapshot.Now < 0
-                || (snapshot.Well == null ? 0 : snapshot.Well.Length) != fresh.Level.Wells.Count)
+                || (snapshot.Well == null ? 0 : snapshot.Well.Length) != fresh.Level.Wells.Count
+                || (snapshot.Seed == null ? 0 : snapshot.Seed.Length) != fresh.Level.Seeds.Count
+                || (snapshot.Front == null ? 0 : snapshot.Front.Length) != (fresh.Front == null ? 0 : fresh.Front.Length))
             {
                 throw new ArgumentException("The snapshot does not belong to this level.", nameof(snapshot));
             }
@@ -904,6 +951,29 @@ namespace Bloomlings.Core.Rounds
             {
                 fresh.Columns[c].Clear();
                 fresh.Columns[c].AddRange(snapshot.Columns[c]);
+            }
+
+            // Bloom's seeds (17 §8): their stages and the planted capsules before each column; Assert refuses a pod in two places.
+            if (snapshot.Seed != null)
+            {
+                if (Array.Exists(snapshot.Seed, k => k < RoundSeedStage.Growing || k > RoundSeedStage.Planted))
+                {
+                    throw new ArgumentException("The snapshot's seeds have no such stage.", nameof(snapshot));
+                }
+
+                fresh.Seed = (RoundSeedStage[])snapshot.Seed.Clone();
+                for (int c = 0; c < fresh.Front!.Length; c++)
+                {
+                    foreach (int p in snapshot.Front![c])
+                    {
+                        if (p < 0 || p >= pods)
+                        {
+                            throw new ArgumentException("The snapshot's planted capsules do not belong to this level.", nameof(snapshot));
+                        }
+
+                        fresh.Front[c].Add(p);
+                    }
+                }
             }
 
             Array.Copy(snapshot.ColumnOf, fresh.ColumnOf, pods);
@@ -978,12 +1048,18 @@ namespace Bloomlings.Core.Rounds
             ProcessedCells = snapshot.ProcessedCells;
             _jobs.Clear();
             _wellOut = fresh.Well == null ? null : new int[fresh.Well.Length];
+            _outbound = fresh.Seed == null ? null : new int[pods];
             foreach (RoundCourier j in snapshot.Couriers)
             {
                 _jobs.Add(j.Id, j.Copy());
                 if (j.Well >= 0 && j.Clear > Now)
                 {
                     _wellOut![j.Well]++;
+                }
+
+                if (_outbound != null && j.Clear > Now)
+                {
+                    _outbound[j.Pod]++;
                 }
             }
 
@@ -1027,7 +1103,7 @@ namespace Bloomlings.Core.Rounds
         internal RoundSnapshot(sbyte[] board, int[] remaining, int[][] columns, int[] columnOf, bool columnsChanged, int[] heads, int[] slots,
             int[] ages, bool[] revealed, bool[]? latched, int serial, int bridge, int channel, RoundStatus status, RoundStep[] steps, long now, int courierSerial,
             int processedCells, RoundCourier[] couriers, int[] reserved, int[] inFlight, long[] departReady, bool extraSlotUsed, int shufflesUsed,
-            int[]? well)
+            int[]? well, RoundSeedStage[]? seed, int[][]? front)
         {
             Board = board;
             Remaining = remaining;
@@ -1054,6 +1130,8 @@ namespace Bloomlings.Core.Rounds
             ExtraSlotUsed = extraSlotUsed;
             ShufflesUsed = shufflesUsed;
             Well = well;
+            Seed = seed;
+            Front = front;
         }
 
         public sbyte[] Board { get; }
@@ -1111,5 +1189,11 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>Per well, the deliveries still to come (null without wells; 17 §8 «Drop Колодец»); the walkers on their way are counted from the couriers.</summary>
         public int[]? Well { get; }
+
+        /// <summary>Per seed, its stage (null without seeds; 17 §8 «Bloom Семечко»); a parent's walkers on their way are counted from the couriers.</summary>
+        public RoundSeedStage[]? Seed { get; }
+
+        /// <summary>Per column, the planted capsules before its head, the top one first (null without seeds).</summary>
+        public int[][]? Front { get; }
     }
 }

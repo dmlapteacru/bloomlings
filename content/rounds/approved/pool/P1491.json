@@ -1,0 +1,111 @@
+{
+ "code": "P1491",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Тукан — секретный агент",
+ "theme": "Сто картинок с отсылками",
+ "family": "Профессии и увлечения",
+ "subject": "тукан-агент",
+ "source": "оригинал Bloomlings",
+ "reference": "жанр шпионских историй",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 36,
+ "h": 44,
+ "N": 940,
+ "colours": 8,
+ "volumes": {
+  "J": {
+   "cells": 252,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "E": {
+   "cells": 214,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 150,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "D": {
+   "cells": 88,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "W": {
+   "cells": 87,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 64,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "R": {
+   "cells": 55,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "S": {
+   "cells": 30,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "....................................",
+  ".......EEEEEEE......................",
+  "......EXXXXXXXEE....................",
+  ".....EXXXXXXXXXXE...................",
+  "....EXXXXXXXXXXXXE..................",
+  "...EXXXXXXXXXXXXXE..................",
+  "..EEEEEXXXXXXXEEEEE.................",
+  ".EXXJJJJJJJJJJJJJXXE................",
+  ".EXXJJJJJJJJJJJJJEEEEEEEE...........",
+  "..EEEXXXXXXXXXEEOOOOOOOOOEEE........",
+  "...EJEEEEEEEEEEEOOOOOOOOOOOOE.......",
+  "..EJJJJJJJJJJJJOOOOOOOOOOOOOOEE.....",
+  "..EJJJJWJJJJWJJOOOOOOOOOOOOOOOOE....",
+  "..EJJJJJJJWJJJJOOOOOOOOOOOOOOOOOE...",
+  "..EJJJJJJWWWJJOOOOOOOOOOOOOOOOOOE...",
+  "..EJJJJJJWWWOOOOOOOOOOOOOOOOOOOOOE..",
+  "...EDDDDDWWWWOOOOOOOOOOOOOOOOOOOOE..",
+  "...EDDDDEWWWWEOOOOOORRRRRRROOOOOOE..",
+  "....EDDDEWWWWWEERRRRRRRRRRRRROOOOOE.",
+  ".....EDDEWWWWWWRRRRRRRRRRRRRRROOOOE.",
+  "......EDDEERRWRREEEEEEEEEEERREOJJOE.",
+  ".......EEEERRRRREEE........EE.EJJE..",
+  "......EEEWWRRRRRWWWEE..........EJ...",
+  "....EEJEJEWRRWRRWWEEEEE.............",
+  "...EJJJJJEWWWWWWWWEDDDDE............",
+  "...EJJJJJEWWWJWWWWEDDJDE............",
+  "..EJJJJJJJEWWWWWWEDDJJJDE...........",
+  "..EJJJJJJJEWWWWWWEDDJJJJE...........",
+  ".EJJJJJJJJEWWJWWWEJJJJJJE...........",
+  ".EJJJJJJJJJJWWWWEJJJJJJJDE..........",
+  ".EJJJJDJJJJJWWWWJJJJJJJJDE..........",
+  ".EJJJDDJJJJJWJWWJJJJJJJJDE..........",
+  ".EJJJDDJJJJJJWWJJJJJJJJJDE..........",
+  ".EJJJDDJJJJJJWWEJJJJJJJJDE..........",
+  ".EJJDDEJJJJJEWWEJJJDEJJJDE..........",
+  ".EJDDDEJJJJJJEEDJJDDEJJDDE..........",
+  ".EDDDDEJJJJJJJDDDDDDEDDDDE..........",
+  "..EDDEEDJJJJJJDDDDDDEEDDE...........",
+  "...EE..EDDDDDDDDDDEE..EE............",
+  ".......EESEEEEDEESSSEE..............",
+  "......ESSSSSSSESSSSSSSE.............",
+  ".......ESSSSSSESSSSSSE..............",
+  "........EEEEEE.EEEEEE...............",
+  "...................................."
+ ]
+}

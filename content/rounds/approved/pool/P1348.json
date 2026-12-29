@@ -1,0 +1,115 @@
+{
+ "code": "P1348",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Лепрекон с горшком золота",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Фольклор и легенды",
+ "subject": "лепрекон",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 44,
+ "N": 852,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 189,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 163,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "O": {
+   "cells": 112,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "D": {
+   "cells": 110,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "J": {
+   "cells": 97,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 75,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "Z": {
+   "cells": 54,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "M": {
+   "cells": 44,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  "..........EEEEEEEEEEE..........",
+  ".........EGGGGGGGGGGGE.........",
+  ".........EGGGGGGGGGMME.........",
+  ".........EGGGGGGGMMMME.........",
+  "........EGGGGGGGGMMMMME........",
+  "........EGGGGGGGGMMMMME........",
+  "........EEEGGGGGMMMMEEE........",
+  ".....EEEEJJJYYYYYYYJJJEEEE.....",
+  "....EGEEEEEEYYJJJYYEEEEEEGE....",
+  "...EGGGGGGGGYYYYYYYGGMMGGGME...",
+  "...EGGGGGGGGGGGGGGGGGMMMMMME...",
+  "....EEGGGGGGGGGGGGMMMMMMMEE....",
+  "......EEEEJJJJEEEJJJJEEEE......",
+  ".......EOEJWWJZZZJWWJZEE.......",
+  ".......EOOJWWJZZZJWWJOOE.......",
+  "......EOOOJJJJZZZJJJJOOOE......",
+  "......EOOOOZZZZZZZZZOOOOE......",
+  "......EOOOOOEZZZZZEOOOOOE......",
+  "......EOOOOOOEEEEEOOOOOOE......",
+  "......EOOOOOOOOOOOOOOOOOE......",
+  ".......EOOOOOOOOOOOOOOOE.......",
+  "......EGGOOOOOOOOOOOOOMME......",
+  ".....EGGGGEOOOOOOOOOEMGGGE.....",
+  "....EGGGGMEEEEEYEEEEEMGGGGE....",
+  "...EGGGGMEYYYYYYYYYYYEGGGGGE...",
+  "..EGGGGMEYYYYYYYYYYYYYEGGGGGE..",
+  ".EGGGGMEYYYYYYYYYYYYYYYEGGGGGE.",
+  ".EEZZZEYYYYYYYYYYYYYYYYYEZZZEE.",
+  ".EZZZZEOOOOOOOOOOOOOOOOOEZZZZE.",
+  ".EZZZZDDDDDDDDDDDDDDDDDDDZZZZE.",
+  "..EZZZDDDDDDDDDDDDDDDDDDDZZZE..",
+  "...EZEEEDDDDDDDDDDDDDDDEEEZE...",
+  "....EDDDEEEEEEGGGEEEEEEJJJE....",
+  "....EDDDDDDDDDGGGDDDJJJJJJE....",
+  "....EDDDDDDDGGGGGGGJJJJJJJE....",
+  "....EDDDDDDDGGGEGGGJJJJJJJE....",
+  "....EDDDDDDDGGDGDGGJJJJJJJE....",
+  ".....EDDDDDDDDDGDDJJJJJJJE.....",
+  "......EDDDDDDDDGGJJJJJJJE......",
+  ".......EEJJJJJJJJJJJJJEE.......",
+  ".........EEEJJJJJJJEEE.........",
+  "............EEEEEEE............",
+  "..............................."
+ ]
+}

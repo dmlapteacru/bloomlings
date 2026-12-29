@@ -1,0 +1,110 @@
+{
+ "code": "P1362",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Статуя Свободы с мороженым",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Городские пространства",
+ "subject": "статуя свободы",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 44,
+ "N": 801,
+ "colours": 8,
+ "volumes": {
+  "T": {
+   "cells": 341,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "E": {
+   "cells": 214,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "M": {
+   "cells": 97,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "W": {
+   "cells": 50,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "K": {
+   "cells": 46,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "O": {
+   "cells": 22,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "P": {
+   "cells": 21,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 10,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  "....EEE........................",
+  "...EKKKE.......................",
+  "..EKKKKKE.........E............",
+  "..EKWWKKKE.......ETE...........",
+  "..EKWKKKKE...E...ETE...E.......",
+  ".EKKKKKKKE..ETE..ETE..ETE......",
+  ".EKKKKKKKPE.ETTE.ETTEETTE......",
+  ".EKKKKKKPPE.ETTTETTTETTTE......",
+  ".EKKKKKPPPE..ETTTTTTETTE..EE...",
+  ".EKKKKPPPPEEEETTTTTTTTEEEETTE..",
+  ".EPPPPPPPEEEETTTTTTTEETTEETE...",
+  "..EEOOOOEEEETTTTTTTTTTTTTME....",
+  "..EOOOOOOEEETTTTMTMTMTTTTME....",
+  "..EOOOOOE..ETTTTTTTTTTTTMME....",
+  "...EOOOOE..EEEEEEETTEEEEEEE....",
+  "...EOOOE..EEETTTTTTTTTTEEME....",
+  "...ETTTTE.EEETTJJTTTJJTTEME....",
+  "...ETTTTME.EETTJWTTTJWTTME.....",
+  "...ETTTMEEEEETTJJTTTJJTTEE.....",
+  "...ETTMTTTTEEPPTTTTTTTPPE......",
+  "....EETTTTTTEETTETTTETME.......",
+  ".....ETTTTTTTTETTEEETMMEE......",
+  "......EMMTTTTTTTTTTTTMMMEE.....",
+  ".......EMMTTTTTTEEEEETMEEEEE...",
+  "........EEMMTTTTTTTTTTEWWWWWE..",
+  "..........EMMTTTTTTTTTEWMMMWWE.",
+  "...........EETTTTTTTTTWWWWWWWE.",
+  "...........ETTTTTTTTTTWWMMWWWE.",
+  "...........ETMTTTTMTTTWWWWWWWE.",
+  "...........ETMTTTTMTTTWWWWTTTE.",
+  "...........ETMTTTTMTTTWWWWTTME.",
+  "...........ETTMTTTTMTTWWWWTMME.",
+  "..........ETTTMTTTTMTTMWWWWWE..",
+  "..........ETTTMTTTTMTTMMEEWE...",
+  "..........ETTTTMTTTTMTMMMME....",
+  "..........ETTTTMTTTTMTMMMME....",
+  "..........ETTTTTTTTTTTMMMME....",
+  ".........ETTTTTTTTTTTTMMMMME...",
+  ".........ETTTTTTTTTTTTMMMMME...",
+  ".........ETTTTTTTTTTTTMMMMME...",
+  "..........EMMMMMMMMMMMMMMME....",
+  "...........EEEEEEEEEEEEEEE.....",
+  "..............................."
+ ]
+}

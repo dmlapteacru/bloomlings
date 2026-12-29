@@ -1,0 +1,115 @@
+{
+ "code": "P1445",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Красный конь в пене",
+ "theme": "Сто картинок с отсылками",
+ "family": "Домашние животные",
+ "subject": "красный конь в пене",
+ "source": "оригинал Bloomlings",
+ "reference": "«Купание красного коня», Кузьма Петров-Водкин, 1912",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 44,
+ "N": 1160,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 288,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 268,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 196,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 179,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "S": {
+   "cells": 114,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "K": {
+   "cells": 50,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "B": {
+   "cells": 36,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "F": {
+   "cells": 19,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "P": {
+   "cells": 10,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  ".............EE.............EE.............",
+  "............ERRE....EEE....ERRE............",
+  "............ERRRE..EWWWE..ERRRE............",
+  "...........ERRRRREEWWWWWEERRRRRE...........",
+  "...........ERRRRREEWWWWWEERRRRRE...........",
+  "...........ERRRREWWWWWWWWWERRRRE...........",
+  "............ERRREWWWWWWWWSERRRE............",
+  "............ERREWWWWWWWSSSSERRE............",
+  "............ERERRRWWWWSSSRRREEE......BBB...",
+  "...........EJERRRRRRSSSRRRRRREJE....BWSSB..",
+  "..........EJERRRRRRRRRRRRRRRRREJE...BSSSB..",
+  ".........EJJERRJJJRRRRRRRJJJRREJJE..BSSSB..",
+  "........EJJJERJWWJJRRRRRJWWJJFEJJJE..BBB...",
+  "........EJJJERJWWJJRRRRRJWWJJFEJJJE........",
+  "........EJJJERJJJJJRRRRRJJJJJFEJJJE........",
+  "...BBB.EJJJJERJJJWJRRRRRJJJWJFEJJJJE.......",
+  "..BWSSBEJJJJJERJJJRRRRRRRJJJFEJJJJJE.......",
+  "..BSSSB.EJJJJERRRRRRRRRRRRFFFEJJJJE........",
+  "..BSSSB.EJJJJEERRRRRRRRRRRFFEEJJJJE........",
+  "...BBB..EJJJJEERRRRRRRRRRRFFEEJJJJE.BBB....",
+  "........EJJJJJERRRRRRRRRRRFFEJJJJJEBWSSB...",
+  "........EJJJJJERRRRRRRRRRRFFEJJJJJEBSSSB...",
+  "........EJJJJEEEKKKKKKKKKKKEEEJJJJEBSSSB...",
+  "........EJJJJEEKKKEEKKKEEKKKEEJJJJE.BBB....",
+  "........EJJJJEEKKKEEKKKEEKKKEEJJJJE........",
+  "........EJJJJEEKKKKKKKKKKKKPEEJJJJE........",
+  ".......EJJJJEEREKKEKKKKKEPPEREEJJJJE.......",
+  ".......EJJJJERRREKKEEEEEPPERRFEJJJJE.......",
+  ".......EEEEEEERRREEPPPPPEERRFEEEEEJE.......",
+  "....EEEEWWWWWWEREEEEEEEEEEEFEWWWWWEEEEE....",
+  "...EWWEWWWWWWWWEWWWEEEEWWWWEWWWWWWWEWWWE...",
+  "..EWWWEWWWWWWWEWWWWWWEWWWWWWWWWWWWWWWWWWE..",
+  "..EWWWEWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWE..",
+  ".EWWWWEWWWWWWWWWWWWWWWWWWWWWWWWWWWSSWWWSSE.",
+  "..EWWWEWWWWWWWWWWWWWWWWWWWWWWWWWWSSSWWSSE..",
+  "..EWWWSESSSWWWWWWWWWWWWWWWSWWWWSSSSESSSSE..",
+  "...ESSSESSSWWWWWSSSWWWWWSSSWWWWSESESSSSE...",
+  "....EEEEEEEWWWWWSSSWWWWWSSSWWWSSEEEEEEE....",
+  "..........EWWWWSSEWWWWWSSESWWSSSE..........",
+  "...........ESSSSSESWSSSSSESSSSSE...........",
+  "............EESEE.ESSSSSE.EESEE............",
+  "..............E....EEEEE....E..............",
+  "..........................................."
+ ]
+}

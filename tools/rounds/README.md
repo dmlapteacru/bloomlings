@@ -37,7 +37,7 @@ node tools/rounds/levels.mjs build P0012 --overlay up,left --recipes bridge,brid
 node tools/rounds/levels.mjs build P0042 --classes Hard --recipes links --accents on   # accents (17 §6): auto (default) | on | off
 node tools/rounds/levels.mjs build P0165 --classes Hard --recipes links+hidden --pairs Hard:links+hidden --want 1 --minutes 15   # the generator (tune.mjs)
 node tools/rounds/levels.mjs build P0341 --classes Normal --recipes none --slot breather --want 1   # a breather (17 §5)
-python3 tools/rounds/boards.py out.png 351-400            # after a wave: the levels with a well, a bud or shutters, to see that none covers a face
+python3 tools/rounds/boards.py out.png 351-400            # after a wave: the levels with a well, a bud, shutters or a key, to see that none covers a face
 node tools/rounds/levels.mjs build P0937 --classes Normal --recipes bud+shutters --want 1 --fresh --seed 2 --face 11,13,24,22   # … and one built again off the face
 node tools/rounds/levels.mjs bank
 node tools/rounds/levels.mjs place 1 30
@@ -122,7 +122,8 @@ breathers and a picture-first wave. `levels.mjs build` runs it for every non-bri
   link (`breather: true` on the level). A small picture never takes a Normal position whose recipe is not light.
 - **Picture-first wave** (the owner's principle 17): `rounds.mjs plan` gives each open non-bridge, non-hand position of a
   planned wave one free picture (`plan.json` `assign`, the table «Картинки волны»; `wave.mjs assignPictures`): the size
-  mix per 50 (30 × 800–1200, 10 × 700–900, 5 × 400–700, 5 × 1200–1500, scaled), each free position the band furthest
+  mix per 50 (30 × 800–1200, 10 × 700–900, 5 × 400–700, 5 × 1200–1500, scaled; a wave whose plan the owner
+  approved with other sizes carries them as `sizeMix` in its `mechanics.json`, as 451–500: 8 / 15 / 25 / 2), each free position the band furthest
   behind its even share and never three of one band in a row, pins on their reserved positions, breathers the small
   band (pictures up to ~550 cells, 3–4 colours hidden at the start and the larger first), Hard and Super Hard pictures with 3+ colours hidden at the start
   (more first), a regular Normal 2–4 colours hidden at the start (a weaker picture stays near 100 % with any queue), a
@@ -246,6 +247,20 @@ place` accepts a candidate on a planned position only with that recipe and, for 
 `bridge+cells`, `bridge+links+cells`, `bridge+cells+links` (never `hidden` and `cells` together), and with the latch
 `latch`, `links+latch`, `latch+links`, `latch+cells`, `links+latch+cells`, `links+cells+latch` …; doses by §7 (the lead its range with the dose place cycle,
 an additional one its minimum admissible dose, three types the lead in its lower half).
+
+**Four types at once** (17 §7 «Редкие сочетания четырёх типов»; `levels.mjs` `QUARTET`, `quartetOf`, `quartetErrors`, built
+since 2026-12-28). Of the six compositions of 17 §7 the builder makes one, `links+hidden+latch+shutters`; any other recipe of
+four types is refused until a wave plan asks for it.
+
+- *Doses* (they go before every other range and before the limit of two or three types): 2 pairs, 1–2 hidden pods, one latch
+  with its key, one shutter on 2–4 % of N with the class's lowest counter, 24–48 pods. A Super Hard takes the stronger form:
+  28–48 pods, 20–30 % of them linked, one hidden pod.
+- *Neither waits for the other*: the key has a way with the shutter closed, and the pods outside the latch's back hold the
+  shutter's whole counter (`pickLatches` `special`). The hidden pod is not behind the latch. At most nine materials.
+- `dosesOk` and the audit refuse a level that breaks any of these; the audit also refuses two such levels within 20
+  (`QUARTET.window`). `recipeFitsPods` gives the recipe only a picture of 28–48 pods.
+- *By eye, not by script*: 17 §7 also asks that no single choice hangs on three or four of the mechanics at once. Look at that
+  in the owner's sample.
 
 **Hidden cells** (17 §8 «Скрытые клетки», the owner's amendment of 2026-11-01; recipe and mechanic name `cells`,
 «скрытые клетки»). The exact contract, which the C# port follows:
@@ -597,6 +612,49 @@ Drop»; spec 006 FR-073). The engine's contract, which the C# port follows:
   (`specs/006-round-levels-in-game/contracts/presentation.md`).
 - *Builder*: «Well in the builder» below.
 
+**Seed** (17 §8 «Bloom Семечко», §9: introductions on 451 and 453; the owner's word of 2026-12-28: «Берём росток и грядки,
+начинай правила в движке»; mechanic name `seed`, «семечко Bloom»; spec 006 FR-074). The engine's contract, which the C# port
+follows:
+
+- *Level data.* `definition.seeds` (the same in `round-level.v1`) = `[{parent, child, columns: [a, b]}, …]`: `parent` a pod of
+  a column, `child` (the capsule) a pod of `pods` that stands in no column of `tray`, `a < b` the two columns it may go to.
+  Neither is hidden or linked, no pod is in two seeds. Index `i` is seed `i` of the events. A level without seeds has no
+  `seeds` key. The capsule's units are in the balance and it counts in P; the start heights (17 §6) do not count it.
+- *State.* `state.seed` (0 growing, 1 ripe, 2 planted) and `state.front[c]` (the planted capsules not launched yet before
+  column `c`, the top one first; the arrays are never changed in place); both `null` without seeds. `heads` stays an index
+  into `level.tray[c]`, so a latch's depth keeps its meaning. `R.firstOf(state, c)` is the pod on top of a column (a planted
+  capsule, else the head's), `R.queued(state)` every pod not launched yet, capsules in their seeds with them.
+- *Ripe* when the parent's work is **done** (its last clear or delivery, not its last departure; nobody has to be home): the
+  event `{type:'seedRipe', seed}` comes after everything else that clear causes. Several at one moment in increasing order.
+- *The choice.* While a seed is ripe the only legal command is `{type:'plant', seed, column}` of the first ripe one
+  (`R.plantChoices`: its columns in order); others are refused as `plant-first`, `seed-not-ripe`, `seed-column`. The
+  timeline stands still at that moment: `pending` is false with couriers under way (`choosing` tells it), `advance` does not
+  pass it, and nothing can be waited for (17 §5, the random bot takes one of the two columns). The planting's event is
+  `{type:'plant', seed, pod, column}`; then the clock goes on.
+- *In the column* the capsule is the top pod: it is tapped, takes a place and works as any other. It may put off a linked
+  member under it and stand before a closed latch; a latch already open stays open under it, a closed one opens only once it
+  is on top again (so on a level with seeds the signature and a checkpoint keep `latched`).
+- *The end.* No column is empty and no level won while a capsule grows, waits for its planting or stands in a column.
+- *Signature*, only on a level with seeds, after the wells' numbers: the stages (`012…`), the planted capsules by column
+  (`5.7,,` pods joined by `.`, columns by `,`) and, with latches, `latched`.
+- *The patient model* (`idle-rules.cjs`): a state that rests on a choice keeps its timeline, so its couriers go on after the
+  planting; `rest(timeline)` gives such a state, its `signature` tells the work under way too.
+- *Validation* (`R.validate`): `seeds` (an empty list), `seed` (pods or columns out of range, a hidden or linked pod, a pod in
+  two seeds, a parent in no column, a capsule in one, columns not two ascending). `R.objectsBlocked` takes a capsule's
+  material as free once its parent's is.
+- *Conformance lines*: `<µs> seedRipe seed=<i>` at the clear's time, after every other line of the change; `<µs> plant
+  seed=<i> pod=<p> column=<c>`, the command's own line.
+- *Tests*: `test/seed.test.mjs` on the toys of `perf/toys.mjs` (`seedCases`, also played by `perf/verify.mjs --fixtures`) and
+  on placed levels given a seed.
+- *C#* (2026-12-28, spec 006 FR-074): `RoundSeed` / `RoundLevel.Seeds`, `RoundState.Seed` (`RoundSeedStage`) / `RipeSeed` / `Front` /
+  `Waiting`, `RoundRules.Ripen` / `PlantChoices`, `RoundAction.Plant`, `RoundTimeline.Choosing`, `RoundSolver.Rest` (a state on a
+  choice keeps its timeline), the events' lines, `RoundLevelValidator` (`Seed`, introduction 451/453), `RoundJson` (`seeds`, the
+  command `{type: "plant", seed, column}`). The reference fixture's `seeds` (the nine toys of `perf/toys.mjs seedCases` and L5, L13, L28
+  given a seed by a fixed rule) are replayed by `RoundSeedTests`. *Boosters* (C# only): none while a planting is open; Return puts a
+  pod on top of what its column holds, a planted capsule back where it was planted; Shuffle moves planted capsules too; Bloom
+  Burst settles a capsule in its seed last, and ripens the seed of a parent whose work it ends.
+- *Builder*: «Seed in the builder» below.
+
 **Channel and shutters in the builder** (2026-11-05; `lib.mjs` `SUPPORTED` lists `canal` and `shutters`; generator
 revision `wave.mjs` `GEN` 2026-11-05). Both are placed once per job in `tune.mjs` `tuneJob`, before the queue is tuned,
 so the quick tests and every check see them; `levels.mjs candidate` copies the board's `channel` / `shutters` into the
@@ -737,6 +795,27 @@ keep off it; `levels.mjs candidate` copies the board's `wells` into the level an
   that alone leads on to colour cells before 80 % W (17 §8, `measure.mjs wellCheck`, `WELL_BY`; recorded as `checks.wells`:
   `reachedAtW`, `atW`, `command`, `opens`); a well filled later without leading on is a note.
 
+**Seed in the builder** (2026-12-28; `lib.mjs` `SUPPORTED` lists `seed`, generator revision `wave.mjs` `GEN` 2026-12-28). Picked in
+`levels.mjs candidate` from the dealt queue, before the links, the hidden pods and the latches.
+
+- *Number* (`doses`, `SEED_T`; 17 §7): Normal and Hard 1, Super Hard 1–2, an additional one 1, an introduction 1, a queue
+  under 16 pods 1.
+- *Pods* (`pickSeeds`, `SEED`). On a patient game of the queue (`queueTiming`) the parent is a pod of the upper half whose work
+  is done in the first half of the launches; the capsule a pod of 10–30 (the four-type recipe 10–25; smaller only for a
+  material of less than 20 units), of another material, from the third row down, that this game launched some launches later
+  (`SEED.late`: 1–5 on an introduction, up to 18 on a Super Hard; the later, the longer it lies on its column without work).
+  It leaves its column; the heights stay within 2.
+- *Columns*: two that still hold two pods at that moment, rather those whose tops the game wants at different times. Once the
+  class is set (`tune.mjs`), `measure.mjs spreadSeeds` plays the capsule in every column and takes the pair with the widest
+  gap of the random games whose mean stays in the class's zone.
+- *Off it*: no link, no hidden pod and no latch takes a seed's pods, no latch stands before a parent, and no hidden pod stands
+  in the two columns (17 §7: the choice rests on what the player sees).
+- *Checks* (`dosesOk`, `seedErrors`, `evaluate`, `audit.mjs`): the recipe and the seeds agree; number and quota; on the saved
+  solution (which launches a parent as soon as it is on top) every seed is ripe before 80 % W with pods left in both of its
+  columns (`measure.mjs seedCheck`, recorded as `checks.seeds`: `ripeAtW`, `command`, `column`, `behind`, `after`); each
+  column alone solved and played 60 times (`seedColumns`, `checks.seeds.columns`), on both introductions each winning. A
+  planting is no launch: not in the launches after 80 % W nor in the forced decisions.
+
 **Picture selection** (the owner, 2026-11-01).
 
 - *Pins.* `mechanics.json` may carry `pin: ['P0317', …]`: pictures the wave must use. `rounds.mjs plan` reserves each
@@ -800,7 +879,7 @@ keep off it; `levels.mjs candidate` copies the board's `wells` into the level an
 | `engine.mjs`, `engine/` | the round engine, our own code grown from the pilot: rules, timeline, palette, clock with the §1 slot positions, the §8 link rule, boards up to 48×48, 4–5 places; the pilot v10 embeds the same files |
 | `measure.mjs` | saved solution (search + live replay), §5 random test with waiting and Wilson 100 → 400, hidden-pod fairness, the latch rules on the saved solution (`latchCheck`), §11 strategies, §10 rhythm, the bridge measures (`bridgeChoicesWin` with a fresh solver per bridge, `bridgeChoices`, `bridgeSingle`, `bridgeLoss`) |
 | `rounds.mjs` | the wave runner: `plan` (positions and picture order), `run` (resumable, parallel build of what is open, checks, placement, audit, summary, the owner's sample pilot), `review` (owner results vs metrics, notes draft) |
-| `screen.mjs` | the screen of pictures before the contact sheet: §2 rules, strength, quick queue test, readability, similarity to approved, motifs |
+| `screen.mjs` | the screen of pictures before the contact sheet: §2 rules, strength, quick queue test, readability, similarity to approved, a subject drawn before (approved, rejected, removed, of an event; by titles, so a person decides), motifs |
 | `svg2cells.mjs`, `svg-palette.mjs` | flat SVG drafts in the palette → cell pictures sized to a target cell count, small patches folded |
 | `audit.mjs` | every placed level recomputed against 17 (layer A) with the layer B notes of `content/rounds/quality.json` |
 | `analysis/` | one-off measures behind the pilot reviews (opening + colours on CF models, forced decisions, slot pressure) |

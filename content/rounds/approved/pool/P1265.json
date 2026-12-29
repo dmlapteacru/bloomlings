@@ -1,0 +1,104 @@
+{
+ "code": "P1265",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Мишень с дротиками",
+ "theme": "Сто картинок на разные темы",
+ "family": "Спорт и активные игры",
+ "subject": "мишень",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 43,
+ "N": 990,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 415,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 303,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 144,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 64,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 37,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 18,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "G": {
+   "cells": 9,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  ".............EEEEEEEEE.............",
+  "...........EEEEEEEEEEEEE...........",
+  ".........EEEEEEEEEEEEEEEEE.........",
+  ".......EEEEEEERRRRRRREEEEEEE.......",
+  "......EEEEERRRRRRRRRRRRREEEEE......",
+  ".....EEEEERRRRRRRRRRRRRRREEEEE.....",
+  "....EEEERRRRRRWWWWWWWRRRRRREEEE....",
+  "....EEEREEERWWWWWWWWWWWRRRRREEE....",
+  "...EEEEREBBEWWWWWWWWWWWWRRRREEEE...",
+  "..EEEERREBBBEWWRRREEEWWWWRRRREEEE..",
+  "..EEERRRREBBBEERRREBBEWWWWRRRREEE..",
+  "..EEERRRWWEBYYERRREBBBEWWWWRRREEE..",
+  ".EEEERRRWWWEYYYEWWWEBBBEEWWRRREEEE.",
+  ".EEERRRWWWWREYYYERRWEBYYEWWWRRREEE.",
+  ".EEERRRWWWRRREYYERRRWEYYYEWWRRREEE.",
+  ".EEERRRWWWRRRWEEEYYRRWEYYYEWRRREEE.",
+  ".EEERRRWWWRRRWRRYEYRRWREYYEWRRREEE.",
+  ".EEERRREEERRRWRRYYYRRWRREEEWRRREEE.",
+  ".EEERRREGGERRWWRRRRRWWRRRWWERRREEE.",
+  ".EEERRREGGGERRWWRRRWWRRRWWWWRRREEE.",
+  ".EEEERRREGGGEERWWWWWRRRRWWWRRREEEE.",
+  ".EEEERRRWEGYYERRRRRRRRRWWWWRRREEEE.",
+  "..EEERRRRWEYYYERRRRRRRWWWWRRRREEE..",
+  "..EEEERRRRWEYYYERRRRWWWWWRRRREEEE..",
+  "...EEEERRRRWEYYEWWWWWWWWRRRREEEE...",
+  "...EEEERRRRRWEEEWWWWWWWRRRRREEEE...",
+  "....EEEERRRRRRWWEWWWWRRRRRREEEE....",
+  ".....EEEEERRRRRRRRRRRRRRREEEEE.....",
+  "......EEEEERRRRRRRRRRRRREEEEE......",
+  "......EEEEEEEERRRRRRREEEEEEEE......",
+  "......EAEEEEEEEEEEEEEEEEEEEAE......",
+  "......EAAEEEEEEEEEEEEEEEEEAAE......",
+  ".....EAAAAEEEEEEEEEEEEEEEAAAAE.....",
+  ".....EAAAAE....EEEEE....EAAAAE.....",
+  "....EAAAAE...............EAAAAE....",
+  "....EAAAAE...............EAAAAE....",
+  "....EAAAE.................EAAAE....",
+  "...EAAAAE.................EAAAAE...",
+  "...EAAAAE.................EAAAAE...",
+  "....EAAE...................EAAE....",
+  ".....EE.....................EE.....",
+  "..................................."
+ ]
+}

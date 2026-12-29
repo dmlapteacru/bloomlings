@@ -1,0 +1,115 @@
+{
+ "code": "P1280",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Торнадо",
+ "theme": "Сто картинок на разные темы",
+ "family": "Времена года и погода",
+ "subject": "торнадо",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 830,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 209,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 169,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "W": {
+   "cells": 166,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "B": {
+   "cells": 94,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "X": {
+   "cells": 78,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Z": {
+   "cells": 50,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 24,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "P": {
+   "cells": 12,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  "........EEEEEEEEEEEEEEEEEEE........",
+  "....EEEESSSSSSSSSSSSSSSSSSSEEEE....",
+  "..EESSSSSSSSSSSSSSSSSSSSSSSSSSSEE..",
+  ".ESSSSSSSSSSSSSSSSSSSSSSSSSSSSSBBE.",
+  ".EBSSSSSSSSSSSSSSSSSSSSSSSSSSBBBBE.",
+  "..EBBBBBBBBBBBSBBBBBBBBBBBBBBBBBE..",
+  "...EEEEBBBBBBBBBBBBBBBBBBBBBEEEE...",
+  "......EEEEEEEEEEEEEEEEEEEEEEE......",
+  ".....EWWWWWWWWWWWWWWWWWWWXXXXE.....",
+  "....EWWWWWWWJJWWWWWWWJJWWWWWWWE....",
+  "...EWWWWWWWJWJJWWWWWJWJJWWWWWXXE...",
+  "...EWWWWWWWJWJJWWWWWJWJJWWWWXXXE...",
+  "...EWWWWWWWJJJJWWWWWJJJJWWWWXXXE...",
+  "....EWWWPPPWJJWWWWWWWJJWPPPXXXE....",
+  ".....EWWPPPWWWWEWWWEWXXXPPPXXE.....",
+  "......EXXXXXXXXXEEEXXXXXXXXXE......",
+  ".......EEEXXXXXXXXXXXXXXXEEE.......",
+  "......ESSSSSSSSEEEEEEEEEEBE........",
+  "......ESSSSSSSSSSSSSSSBBBBE........",
+  ".......ESSSSSSSSSSSSBBBBBE.........",
+  "........EEEBBBBBBBBBBBEEEE.........",
+  "..........EEEEEEEWWWWWWWXXE........",
+  "..........EWWWWWWWWWWWWWXXE........",
+  "..........EWWWWWWWWWWWXXXE.........",
+  "...........EEXXXXXXXXXXXE..........",
+  "..........ESSSSSEEEEEEEE...........",
+  "..........ESSSSSSSSSBBBE...........",
+  "...........ESSSSSSSSBBE............",
+  "............EBBBBBBBEEE............",
+  ".............EEEEWWWWWE............",
+  ".............EWWWWWWWXE............",
+  "..............EWWWWXXXE............",
+  "..............ESSSXXXE.............",
+  "..............ESSSSBE..............",
+  "..............ESSSBBE..............",
+  "..............EWWBBE...............",
+  "..........EEEEEWWZZEEEEEE..........",
+  ".......EEEZZZZZZZZZZZZZZZEEE.......",
+  "......EZZZZZZZZZZZZZZZZZZAAAE......",
+  "......EZZZZZZZZZZZZZZZAAAAAAE......",
+  ".......EEEAAAAAAAAAAAAAAAEEE.......",
+  "..........EEEEEEEEEEEEEEE..........",
+  "..................................."
+ ]
+}

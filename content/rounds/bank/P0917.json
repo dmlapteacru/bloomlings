@@ -28,6 +28,22 @@
     "evaluate: канал: выходы различаются на 8 пунктов, нужно 10+ (better)": 1,
     "evaluate: вынужденных решений больше 35 % (§5)": 1
    }
+  },
+  {
+   "combo": "Normal|cells||tune|after-hard|2026-12-28",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.26,
+    "attempts": 2,
+    "quick": 3,
+    "evaluated": 2,
+    "seconds": 5
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 1
+   }
   }
  ],
  "tune": {
@@ -37,6 +53,16 @@
    "offset": -2.06,
    "quick": 0.15,
    "at": "2026-12-26"
+  },
+  "Normal|cells|after-hard": {
+   "t": 0.26,
+   "cols": 4,
+   "offset": 1.51,
+   "quick": 0.875,
+   "at": "2026-12-28"
   }
- }
+ },
+ "placed": [
+  "P0917-Ncells-g1228-a-1"
+ ]
 }

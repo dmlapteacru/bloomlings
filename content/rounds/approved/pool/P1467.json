@@ -1,0 +1,111 @@
+{
+ "code": "P1467",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Ёжик-Сизиф катит яблоко в гору",
+ "theme": "Сто картинок с отсылками",
+ "family": "Деревья, листья и плоды",
+ "subject": "ёжик-сизиф",
+ "source": "оригинал Bloomlings",
+ "reference": "миф о Сизифе",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 40,
+ "N": 1077,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 318,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 231,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "R": {
+   "cells": 185,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "G": {
+   "cells": 162,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Z": {
+   "cells": 61,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "F": {
+   "cells": 51,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "A": {
+   "cells": 49,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 11,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 9,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  "..............................EEEEE........",
+  "...........................EEEGGGGGE.......",
+  "..........................EEEGGGGGGE.......",
+  "..........................EEGGGGGGE........",
+  "........................EEEEEGGGEE.........",
+  "......................EERRRRRREE...........",
+  "....................EERRRRRRRRRREE.........",
+  "...................ERRRRRRRRRRRRRRE........",
+  "..................ERRRRRRRRRRRRRRRRE.......",
+  ".................ERRRRWWWRRRRRRRRRRRE......",
+  ".................ERRRWWWRRRRRRRRRRRRE......",
+  "................ERRRRWWRRRRRRRRRRRRRRE.....",
+  "............E...ERRRRRRRRRRRRRRRRRRRRE.....",
+  ".......E.EEEEE..ERRRRRRRRRRRRRRRRRRRFE.....",
+  "......EEEEEEEEE.ERRRRRRRRRRRRRRRRRRFFE.....",
+  ".....EEEEEEAEEEEEERRRRRRRRRRRRRRRFFFFE.....",
+  "....EAEAAAAAAAAEEEEERRRRRRRRRRRRFFFFE......",
+  "....EEAAAAAAEEEEEEZZEFRRRRRRRFFFFFFFE......",
+  "...EEAAAAAAEZZZZEZZZZEFFFFFFFFFFFFFE...EE..",
+  "...EEAAAAAAZJJJZZZZZEFFFFFFFFFFFFEE.EEEGGE.",
+  "...EAAAAAAZZJWJZZZZE.EEEFFFFFFFEE.EEGGGGGE.",
+  "..EAEAAAAAZZJJJZZZZEE...EEEEEEEEEEGGGGGGGE.",
+  "...EAAAAAAZZJJJZZZZEE........EEGGGGGGGGGGE.",
+  "...EEAAAEEEZZZZZZZEE......EEEGGGGGGGGGEEEE.",
+  "....EEEEEEEZZZZEEE.....EEEGGGGGGGGGEEEXXXE.",
+  "....EEEEEEEEEZZZE....EEGGGGGGGGGGEEEEXXXXE.",
+  "....EEEEEEEEEEEE..EEEGGGGGGGGGEEEXXXXEXXXE.",
+  ".....EEEZZZZEEE.EEGGGGGGGGGGEEXXXXXXXXXXXE.",
+  "......EZZZZZEEEEGGGGGGGGGEEXEEXXXXXXXXXXXE.",
+  "......EZZZZEEGGGGGGGGGEEEXXXXXEXXXXXXXXXXE.",
+  ".......EEEEGGGGGGGGGEEXXXXXXXXXXXXXXXXXXXE.",
+  ".....EEEGGGGGGGGGEEEXXXXXXXXXXXXXXXXXXXXXE.",
+  "...EEGGGGGGGGGGEEXXEEXXXXXXXXXXXEEXXXXXXXE.",
+  "..EGGGGGGGGGEEXXXXXXXEXXXXXXXXXXXXEXXXXXXE.",
+  ".EGGGGGGGGEEXXXXXXXXXXXXXXXXXXXXXXXXXXXXXE.",
+  ".EGGGGGEEXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXE.",
+  ".EGGGEEXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXE..",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "..........................................."
+ ]
+}

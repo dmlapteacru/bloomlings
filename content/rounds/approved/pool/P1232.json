@@ -1,0 +1,109 @@
+{
+ "code": "P1232",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Венерина мухоловка",
+ "theme": "Сто картинок на разные темы",
+ "family": "Цветы и букеты",
+ "subject": "мухоловка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 1104,
+ "colours": 8,
+ "volumes": {
+  "G": {
+   "cells": 392,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "E": {
+   "cells": 275,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 202,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "M": {
+   "cells": 113,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "R": {
+   "cells": 46,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 44,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 18,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 14,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................................",
+  "...............EEEEEEEEE...............",
+  ".............EEGGGGGGGGGEE.............",
+  "............EGGGGGGGGGGGGGE............",
+  "...........EGGGGGGGGGGGGGGGE...........",
+  "..........EGGGJJJGGGGGJJJGGGE..........",
+  ".........EGGGJWWJJGGGJWWJJGGGE.........",
+  "........EGGGGJWWJJGGGJWWJJGGGGE........",
+  ".......EGGGGGJJJJJGGGJJJJJGGGGGE.......",
+  ".......EGGGGGJJJJJGGGJJJJJGGGGGE.......",
+  ".......EGGGGGGJJJGGGGGJJJGGGGGGE.......",
+  ".......EGGGGGGGGGGGGGGGGGGGGGGGE.......",
+  ".......EGGGGGGGGGGGGGGGGGGGGGGME.......",
+  "...EEEEEGGGGGGGGGGGGGGGGGGGGGMMEEEEE...",
+  "..EGGGGEGGGEEEEEEEEEEEEEEEEEMMMEGGGGE..",
+  ".EGGGGGEGGGEWWRWWRRRRRWWRWWEMMMEGGGGGE.",
+  ".EGGRRRREGGERRRRRRRRRRRRRRREMMERRRRGGE.",
+  ".EGGRRRREGGGERRRPPPPPPPRRREMMMERRRRGGE.",
+  ".EGGGGMMMEGGGEWRPPPPPPPRWEMMMEMMGGGMME.",
+  "..EMMMMMEEEMMGEEEEEEEEEEEMMMEEEMMMMME..",
+  "...EEEEGGGEEMMMMMMMMMMMMMMMEEGGGEEEE...",
+  "......EGGGGGEMMMMMMMMMMMMMEGGGGEE......",
+  ".......EGGGGGEEEMMMMMMMEEEGGGGEE.......",
+  "........EEGGGGGEEEEEEEEEGGGGGEE........",
+  "......EEE.EGGGGGEGGGMMEGGGGGE.EEE......",
+  ".....EGGGEEEEGGGGEGGGMEGGGEEEEGGGE.....",
+  "....EGGGGGGGEEEGGEGGGMEEEEEGGGGGGME....",
+  "....EGGGGGGGGGEEEGGGGMEEEGGGGGGGMME....",
+  ".....EGGGGGGGGGEEGGGGMEEGGGGGGGMME.....",
+  "......EGGGGGGGGGEGGGGMEGGGGGGMMME......",
+  ".......EEMMMGGGGGEGGGEGGGGGGMMEE.......",
+  ".........EMMMMMMMMGGGGGGGMMMME.........",
+  "..........EEEMMMMMGGGGGGMMEEE..........",
+  ".........EEEEEEEEEEEEEEEEEEEEE.........",
+  "......EEEAAAAAAAAAAAAAAAAAAAAAEEE......",
+  ".....EAAAAAAAAAAAAAAAAAAAAAAAAAAAE.....",
+  "....EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE....",
+  "...EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE...",
+  "....EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE....",
+  ".....EAAAAAAAAAAAAAAAAAAAAAAAAAAAE.....",
+  "......EEAAAAAAAAAAAAAAAAAAAAAAAEE......",
+  "........EEEEAAAAAAAAAAAAAAAEEEE........",
+  "............EEEEEEEEEEEEEEE............",
+  "......................................."
+ ]
+}

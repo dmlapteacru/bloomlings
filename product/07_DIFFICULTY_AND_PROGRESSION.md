@@ -223,8 +223,8 @@ Rules: [`17_LEVEL_GENERATION_RULES.md`](17_LEVEL_GENERATION_RULES.md) §5, §9, 
   without work per class are tuning guides, not hard filters.
 - **Mechanic introduction (§9).** Two first meetings on Normal, alone, with a random-test target of 90–100 %: hidden
   pods 6/8, links 11/13, Sprig bridge 16/18, consolidation 19–50, Twig latch + acorn key 51/53, Drop canal 101/103,
-  Twig shutters 151/153, Twig repair of the fifth slot 201/203, Bloom bud 251/253, Bloom seed 301/303, Drop well
-  351/353, Drop hidden cells 401/403, stacks 451/453; after 453 the full set and its combinations. A new mechanic never
+  Twig shutters 151/153, Twig repair of the fifth slot 201/203, Bloom bud 251/253, Drop well
+  351/353, Bloom seed 451/453 (the owner, 2026-12-28), stacks put off; after 453 the full set and its combinations. A new mechanic never
   first appears on Hard or Super Hard; three types need two separate meetings with each; four types only by the six
   recipes of §7.
 - **Rhythm (§10).** Five segments of done work W (0–20 … 80–100 %); after 80 % W, 1–4 remaining launches (up to 6 on a

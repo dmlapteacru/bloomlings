@@ -1,0 +1,115 @@
+{
+ "code": "P1304",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Чернильница с пером",
+ "theme": "Сто картинок на разные темы",
+ "family": "Книги, учёба и открытия",
+ "subject": "чернильница",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 636,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 200,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "P": {
+   "cells": 85,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "B": {
+   "cells": 81,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "C": {
+   "cells": 80,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "A": {
+   "cells": 67,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 43,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 35,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "N": {
+   "cells": 35,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "O": {
+   "cells": 10,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  ".............................EE..",
+  ".........................EEEEPPE.",
+  "........................EPPPCPRE.",
+  "........................EPPCCRRE.",
+  ".......................EPPPCPRRE.",
+  "......................EPPPCCPRRE.",
+  ".....................EPPPPCPPRRE.",
+  "....................EPPPPPCPPRRE.",
+  "....................EPPPPCPPPRE..",
+  "...................EPPPPCPPPRRE..",
+  "...................EPPPPCPPPRRE..",
+  "..................EPPPPCPPPRRE...",
+  "..................EPPPPCPPPRE....",
+  "..................EPPPCPPPRRE....",
+  "..................EPPPCPPRRE.....",
+  "..................EPPCCPRRE......",
+  "..................EPPCPRRE.......",
+  ".................EPPCCRRE........",
+  ".................EPPCRRE.........",
+  ".................ECCREE..........",
+  "..............EEECCEE............",
+  "...........EEEYEEEEEEE...........",
+  "..........EYYYYYYYYYYYE..........",
+  ".........EYYYYYYYYYYOOOE.........",
+  "..........EYYYYYYYYOOOE..........",
+  "..........EEYYYYYOOOOEE..........",
+  ".........EBBBBBBBBBBBBBE.........",
+  "........EBBBBBBBBBBBBBBBE........",
+  ".......EBBBBBBBBBBBBBBBBBE.......",
+  "......EBBBBEEEEEEEEEEEEBNNE......",
+  "......EBBBECCCCCCCCCCCENNNE......",
+  "......EBBBECCCCRCRCCCCENNNE......",
+  "......EBBBECCCRRRRRCCCENNNE......",
+  "......EBBBECCCCRRRCCCCENNNE......",
+  "......EBBBECCCCCRCCCCCENNNE......",
+  "......EBBBECCCCCCCCCCCENNNE......",
+  "..EEEEEEBBEEEEEEEEEEEEENNEEEEEE..",
+  ".EAEEEEEBBBBBBBBNNNNNNNNNEEEEEAE.",
+  ".EAAAAAAAEEEEBBBNNNNEEEEAAAAAAAE.",
+  ".EAAAAAAAAAAAEEEEEEEAAAAAAAAAAAE.",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "................................."
+ ]
+}

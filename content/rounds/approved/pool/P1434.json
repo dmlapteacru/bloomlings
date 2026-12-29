@@ -1,0 +1,116 @@
+{
+ "code": "P1434",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Воробей-Наполеон в треуголке",
+ "theme": "Сто картинок с отсылками",
+ "family": "Маски и костюмы",
+ "subject": "воробей-наполеон",
+ "source": "оригинал Bloomlings",
+ "reference": "Наполеон Бонапарт, портреты XIX века",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 44,
+ "N": 953,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 196,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "D": {
+   "cells": 193,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "B": {
+   "cells": 138,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 127,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 111,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 67,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 60,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "N": {
+   "cells": 49,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "R": {
+   "cells": 12,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".....................................",
+  "................EEEEE................",
+  "............EEEEDDDDDEEEE............",
+  "...........EDDDDDDDDDDDDDE...........",
+  ".........EEDDDDDDDDDDDDDDDEE.........",
+  "........EDDDDDDDDRRRDDDDDDDDE........",
+  ".......EDDDDDDDDRWWWRDDDDDDDDE.......",
+  ".....EEDDDDDDDDDRWBWRDDDDDDDDDEE.....",
+  "....EDDDDDDDDDDDRWWWRDDDDDDDDDDJE....",
+  "...EDDDDDDDDDDDDDRRRDDDDDDDDDDDDJE...",
+  "..EDDDDDDDDDDDDDDDDDDDDDDDDDDDDDJJE..",
+  "..EDDDDDDDDDDDDJJJJJJJDDDDDDDDDDJJE..",
+  ".EDDDJDYYDDDDJJJJJJJJJJJDDDDYYDJJJJE.",
+  ".EJJYYYYJJJYYYYYAYYYAYYYYYJJJYYYYJJE.",
+  "..EEEEEEJJJEAAAAAAAAAAAAAEJJJEEEEEE..",
+  "........EEEAAAAAAAAAAAAAAAEEE........",
+  "........EAAAAJJJAAAAAJJJAAAAE........",
+  "........EAAAAJWJAAAAAJWJAAAAE........",
+  "........EAEWWJJJAEEEAJJJWWEAE........",
+  "........EEWWWJJJEYYYEJJJWWWEE........",
+  ".........EWWWWWWYYYYYWWWWWWE.........",
+  ".........EWWWWWWYYYYYWWWWWWE.........",
+  ".........EEWWWWWEYYYEWWWWWEEE........",
+  "........EYYEEWWEEEEEEEWWEEYEEE.......",
+  ".......EYYYYYEEEEWWWENEEYYYYYE.......",
+  "......EYYYYYYBBBWWWWWNNNYYYYYYE......",
+  ".......EYYYYYBBBWWWWWBNNYBYBYBE......",
+  "......EBEBBBBBBWWWWWWWBBBBBBBBE......",
+  "......EBBBBBBBBWWWEWWWBBBBBBBBE......",
+  "......EBBBBBBBBWWWWWEEEEEEBBBBNE.....",
+  ".....EBBBBBBBBBWWWWEBBBBBBBBBBNE.....",
+  ".....EBBBBBBBBBWWWEBBBBBBBBBBNNE.....",
+  ".....EBBBBBBBBBWWWEBBBBBBBBBNNE......",
+  ".....EBBBBBBBBBWWWEBBNNNNNNNNE.......",
+  ".....EBBBBBBBBBWWWWENNNNNNNEE........",
+  ".....EBBBNNBBBBWWWEWEEEEEEEE.........",
+  "......EBNNNNNNNWWWWWWWNNNNE..........",
+  "......ENNNEENNNEWWWWWENNNE...........",
+  ".......EEE..EEEEWWWWWEEEE............",
+  "...........EYYYYYEEEYYYYYE...........",
+  "..........EYYYYYYYYYYYYYYYE..........",
+  "...........EYYYYYYEYYYYYYE...........",
+  "............EEEEEE.EEEEEE............",
+  "....................................."
+ ]
+}

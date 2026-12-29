@@ -1,0 +1,98 @@
+{
+ "code": "P1506",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Шимпанзе закрывает лицо рукой",
+ "theme": "Сто картинок с отсылками",
+ "family": "Саванна и джунгли",
+ "subject": "шимпанзе-фейспалм",
+ "source": "оригинал Bloomlings",
+ "reference": "реакция «рука-лицо»",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 42,
+ "N": 1032,
+ "colours": 6,
+ "volumes": {
+  "Z": {
+   "cells": 374,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "E": {
+   "cells": 355,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 222,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 44,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "P": {
+   "cells": 24,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 13,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "......................................",
+  "...............EEEEEEE................",
+  ".............EEAAAAAAAEE..............",
+  "...........EEAAAAAAAAAAAEE............",
+  "..........EAAAAAAAEEEEEEEEE...........",
+  ".........EAAAAAAAEZZZZZZZZEE..........",
+  "........EAAAEEEEAEZZZZZZZZZEE.........",
+  "....EEEEAAAEZZZZAEZZZZZZZZZZEEEEE.....",
+  "...EAAAEAAEZZZZZZEZZZZZZZZZZEEAAAE....",
+  "..EAAEEEAEZZZZZZZZEZZZZZZZZZZEEEAAE...",
+  "..EAEPPEAEZZJJJJJZEZZZZZZZZZZEPPEAE...",
+  "..EEPPPEAEZZZZZZZZEEZZZZZZZZZEPPPEE...",
+  ".EEEPPPEAEZZJJJJJZEZEZZZZZZEEEPPPEEE..",
+  "..EEPPPEAAEZZJJJZZEZZZZZZZZZEEEPPEE...",
+  "..EEEPPEAAEZZZZZZZZEZZZZZZZEAAAEEEE...",
+  "...EEEPEEEEZZZZZZZZZEZZZZZEAAAAAEE....",
+  "....EEEEEEZZZZZZZEZEZEEEEEEAAAAAE.....",
+  ".....EEEEEZZZZZZZZZZZZZZZZEAAAAAAE....",
+  ".........EZZZZZZZZZZZZZZZZEAAAAAAAE...",
+  "..........EZZZZZZEEEZZZZZZEEAAAAAAE...",
+  "...........EZZZZEZZZEZZZZE.EAAAAAAAE..",
+  "............EEZZZZZZZZZEE...EAAAAAAEE.",
+  ".........EEEEAEEEEZEEEEAE.EEEEAAAAAEE.",
+  "........EAAAEAAAAAEAAAAAAEAAAAAAAAEEE.",
+  ".......EAAAAAAAAAAAAAAAAEAAAAAAAAAEEE.",
+  "......EAAAAAAAAAAZZZAAAAEAAAAAAAAEEEE.",
+  "......EEEAAAAAAZZZZZZZAAAAAAAAAAAEEEE.",
+  "......EYYEAEAAZZZZZZZZZAAEAAAAAEEEEE..",
+  ".....EEYYEEEAZZZZZZZZZZAAAEEEEEEEEE...",
+  ".....EEYYEEEAZZZZZZZZZZZAAEEEEEEE.....",
+  ".....EEYYYEEEZZZZZZZZZZZEAAEE.........",
+  "....EEEYYYEEEZZZZZZZZZZZEAAEE.........",
+  "....EEEYYYEEEZZZZZZZZZZZEAEE..........",
+  "....EEYYYYEEEEZZZZZZZZZEEEEE..........",
+  "...EEEYYYEEEEEZZZZZZZZZEEEE...........",
+  "..EYYYYYYEEEEEEZZZZZZZEEEE............",
+  ".EYYYYYYEEEZZZZEEZZZEEZZZZEE..........",
+  ".EYYYYYYEZZZZZZZZEEEZZZZZZZZE.........",
+  ".EYYYYEEEZZZZZZZZZEZZZZZZZZZE.........",
+  "..EEEE...EEZZZZZEE.EEZZZZZEE..........",
+  "...........EEEEE.....EEEEE............",
+  "......................................"
+ ]
+}

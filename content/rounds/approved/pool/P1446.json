@@ -1,0 +1,107 @@
+{
+ "code": "P1446",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Уточка в царском кокошнике",
+ "theme": "Сто картинок с отсылками",
+ "family": "Фольклор и легенды",
+ "subject": "уточка в кокошнике",
+ "source": "оригинал Bloomlings",
+ "reference": "«Царевна-Лебедь», Михаил Врубель, 1900",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 41,
+ "N": 1023,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 380,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 309,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 101,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "X": {
+   "cells": 90,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "B": {
+   "cells": 53,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 25,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 23,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  ".................EEEEEEE.................",
+  "..............EEEYYYYYYYEEE..............",
+  ".............EYYYYYEEEYYYYYE.............",
+  "............EYYEEEEWWWEEEEYYE............",
+  "...........EYYEWWEEWWWEEWWEYYE...........",
+  "..........EYYEWWWWEWWWEEWWWEYYE..........",
+  ".........EYEEEEWWEBEREBEWWEEEEYE.........",
+  "........EYEWWWEEEBBRRRBBEEEWWWEYE........",
+  ".......EYYEWWWEBBBBBRBBBBBEWWWWEYE.......",
+  ".......EYEEWWWEBBBBBBBBBBBEWWWEEYE.......",
+  ".......EYEEEEEBEEEEEEEEEEEBEEEEEYE.......",
+  "......EYEWWEBBEYYYYYYYYYYYEBBEWWEYE......",
+  "......EYEWWWEEYYRYYYRYYYRYYEEWWWEYE......",
+  "......EYEWWWEYYYYYYYYYYYYYYYEWWWEYE......",
+  "......EYEEEEEWWJJJWYYYWJJJWWEEEEEYE......",
+  "......EYEBBEWWJWWJJWWWJWWJJWWEBBEYE......",
+  "......EYEBBEWWJWWJJWWWJWWJJWWEBBEYE......",
+  "......EYEBBEWWJJJJJWWWJJJJJWWEBBEYE......",
+  "......EYEBBEWWJJJWJEEEJJJWJWWEBBEYE......",
+  ".......EYEBEWWWJJJOOOOOJJJWWWEBEYE.......",
+  ".......EYEBEERREOEOOOOOEOERREEBEYE.......",
+  "........EYEWERREOOEEEEEOOERREWEYE........",
+  "........EEWWWEWWEOOOOOOOEXXEWWWEE........",
+  "........EWWWWWEEWEEEEEEEXEEWWWWWE........",
+  "........EWWWWWXEEEEXXXEEEEWWWWWWE........",
+  ".......EWWWWWWXEERWRWRWREEWWWWWWWE.......",
+  "......EEWWWWWXEWWWRWRWRWWWEWWWWWWEE......",
+  ".....EWEWWWWXXWWWWWRWRWWWWWXWWWWWEWE.....",
+  ".....EWWWWWWXEWWWWWWWWWWWWWXXWWWWWWE.....",
+  "....EWWWWWWXEWWWWWWWWWWWWWXXXXWWWWWWE....",
+  "....EWWWWWXXEWWWWWWWWWWWWWXXXXXXWWWWE....",
+  "...EEWWWWWXXWWWWWWWWWWWWWWWXXXXXXWWWEE...",
+  "..EWWWXXXXXEWWWWWWWWWWWWWWWXXEXXXXWXWWE..",
+  ".EWWWXXXXEEEEWWWWWWWWWWWWWXXEEEEXXXXWWWE.",
+  ".EWWWWWWXXE.EWWWWWWWWWWWWXXXE.EXXWWWWWWE.",
+  ".EWWWWWWXE...EWWWWWWWWXXXXXE...EXXWWWWWE.",
+  "..EWWWWEE.....EXXXXXXXXXXXE.....EEXWWWE..",
+  "...EEEE........EEEXXXXXEEE........EEEE...",
+  "..................EEEEE..................",
+  "........................................."
+ ]
+}

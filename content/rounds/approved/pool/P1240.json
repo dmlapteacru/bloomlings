@@ -1,0 +1,112 @@
+{
+ "code": "P1240",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Цирковая пушка со звёздами",
+ "theme": "Сто картинок на разные темы",
+ "family": "Ярмарки и праздники",
+ "subject": "цирковая пушка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 41,
+ "N": 805,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 218,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 184,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "R": {
+   "cells": 153,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 77,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "N": {
+   "cells": 70,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "C": {
+   "cells": 40,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "A": {
+   "cells": 37,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "O": {
+   "cells": 16,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "W": {
+   "cells": 10,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..........................................",
+  "...............................EE.........",
+  "..............................EYYE........",
+  ".............................EYYYYE.......",
+  "............................EYYYYYE.......",
+  "...........................EBEYYYYYE......",
+  "..........................EBBBEYYYYEE.....",
+  "........................EEBBBBEYYYYYE.....",
+  ".......................EBBBBBBBEYYYYEE....",
+  ".....................EEBBBBBBBBBEYYYYE....",
+  "....................EBBBBBBBBBBBEYYYYEE...",
+  "...................EBBBBBBBBBBBBBEYYYYEE..",
+  ".................EEBBBBBBBBBBBBBBEYYYYOE..",
+  "................EBBBBBBBBBBYBBBNNNEOOOOOE.",
+  "..............EEBBBBBBBBBYYYYYNNNNNEOOOOE.",
+  ".............EBBBBBBBBBBBBYYYNNNNNNEOOOOE.",
+  "............EBBBBBBBBBBBBBYNYNNNNNNNEOOE..",
+  "..........EEBBBBBBBWBBBBBNNNNNNNNNNE.EE...",
+  "........EEBBBBBBBBWWWBBNNNNNNNNNNEE.......",
+  ".......EBEBBBBBBBBBWBNNNNNNNNNNEE.........",
+  "......EBBBBBWBBBEEEEEEENNNNNNEE...........",
+  ".....EBBBBBWWWEEERRRRREEENNEE.............",
+  "....EBBBBBBBWEERRRRRRRRREEE...............",
+  "....EBBBBBBBERRRRRRRRRRRRRE...............",
+  "....EBBBBBBEERRRREEREERRRREE..............",
+  "...EEBBBBBBERRRRECCRCCERRRRE..............",
+  "..ERREBBBNEERRRECCCRCCCERRREE.............",
+  ".ERRRRNNNNERRRECCCYYYCCCERRRE.............",
+  ".ERRRRENNNERRRECCYYYYYCCERRRE.............",
+  "..ERRREENNERRRRRRYYYYYRRRRRRE.............",
+  "...EEE..EEERRRECCYYYYYCCERRRE.............",
+  "..........ERRRECCCYYYCCCERRREE............",
+  "..........EERRRECCCRCCCERRREEAEEE.........",
+  "..........EERRRRECCRCCERRRREEAAAAEE.......",
+  "...........EERRRREEREERRRREEAAAAAAAEEE....",
+  "...........EERRRRRRRRRRRRREEAAAAAAAAAAE...",
+  "............EEERRRRRRRRREE..EEEAAAAAAAAE..",
+  ".............EEEERRRRREEE......EEEAAAAAE..",
+  "...............EEEEEEEEE..........EEAAE...",
+  ".................EEEEE..............EE....",
+  ".........................................."
+ ]
+}

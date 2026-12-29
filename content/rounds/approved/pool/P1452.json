@@ -1,0 +1,114 @@
+{
+ "code": "P1452",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Альпака Милосская",
+ "theme": "Сто картинок с отсылками",
+ "family": "Камни, минералы и кристаллы",
+ "subject": "альпака-статуя",
+ "source": "оригинал Bloomlings",
+ "reference": "Венера Милосская, II век до н. э.",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 42,
+ "N": 779,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 331,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 190,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "V": {
+   "cells": 80,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "X": {
+   "cells": 49,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 40,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "S": {
+   "cells": 32,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "H": {
+   "cells": 31,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "Y": {
+   "cells": 18,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".............................",
+  ".......EE...........EE.......",
+  "......EWWE....E....EWWE......",
+  ".....EWWWEE.EEWEE.EWWWWE.....",
+  ".....EWWEEEEWWWWWEEEWWEE.....",
+  ".....EWEEWEWWWWWWWEWEEEE.....",
+  "......EWWWWWWWWWWWWWWWE......",
+  "......EWWWWWWWWWWWWWWWE......",
+  "......EWWWWWWWWWWWWWWXE......",
+  "......EWWWWWWWWWWWWWXXE......",
+  "......EXXXXWWWWWXWXXXXE......",
+  ".....EWWWWWWWWWXXWWWWWWE.....",
+  ".....EWWWJJJWWXWWJJJWWWE.....",
+  "....EWWWJWWJJWWWJWWJJWWWE....",
+  "....EWWWJWWJJWWWJWWJJWWWE....",
+  ".....EWWJJJJJWWWJJJJJWWE.....",
+  ".....EWWJJJWEEWEEJJWJWXE.....",
+  "......EPPJJJEWWWEJJJPPE......",
+  ".....EWPPWEWWEEEWWEXPPWE.....",
+  "....EWWWEWWEWWWWWEXXEWWWE....",
+  "....EWWWWWWWEEEEEWWWWWWWE....",
+  "....EWWWWWWWWWWWWWWXWWWWE....",
+  ".....EWWWWWWWWWWWXXXXXXE.....",
+  ".....EWWWWWWWWWWXXXXXXXE.....",
+  "......EWWWWWWWWWWWWSSSE......",
+  ".....EWWWWWWWWWWWWWWSSSE.....",
+  ".....EWXXWWWWXXWWWWSSSSE.....",
+  ".....EWWWXWWWWXWWWWSSSSE.....",
+  ".....EWWWWWXWWWXWWWSSSSE.....",
+  ".....EWWWWWWXWWXWWWSSSSE.....",
+  ".....EWWWWWWWXWWXWWSSSSE.....",
+  "....EEWWWWWWWWXWWXWSSSSEE....",
+  "...EHEEEEWWWWWWXWXSSEEEEHE...",
+  "...EHHHHHEEEEEEEEEEEHHHHHE...",
+  "..EEEHHHHHHHHHHHHHHHHHHHEEE..",
+  ".EVVVEEEEEEEEEEEEEEEEEEEVVVE.",
+  ".EVVVVVVVVVVVVVVVVVVVVVVVVVE.",
+  ".EVVVVVVVVYYYYYYYYYVVVVVVVVE.",
+  "..EVVVVVVVYYYYYYYYYVVVVVVVE..",
+  "...EEVVVVVVVVVVVVVVVVVVVEE...",
+  ".....EEEEEEEEEEEEEEEEEEE.....",
+  "............................."
+ ]
+}

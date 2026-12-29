@@ -473,13 +473,12 @@ namespace Bloomlings.Playtest.Preview
                 bool onProof = inputs.Count < commands.Count;
                 for (int i = 0; i < inputs.Count && onProof; i++)
                 {
-                    onProof = inputs[i].Value == commands[i].Index && (inputs[i].Type == RoundInputType.Tap) == (commands[i].Type == RoundCommandType.Tap);
+                    onProof = inputs[i].Action.Equals(commands[i].Action);
                 }
 
                 if (onProof)
                 {
-                    RoundCommand c = commands[inputs.Count];
-                    next = c.Type == RoundCommandType.Tap ? RoundAction.Tap(c.Index) : c.Type == RoundCommandType.Channel ? RoundAction.ChooseExit(c.Index) : RoundAction.BuildBridge(c.Index);
+                    next = commands[inputs.Count].Action;
                 }
                 else
                 {

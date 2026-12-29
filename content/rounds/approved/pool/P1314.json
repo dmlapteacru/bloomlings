@@ -1,0 +1,83 @@
+{
+ "code": "P1314",
+ "state": "used",
+ "usedBy": "L0474",
+ "version": 2,
+ "title": "Жёлтое такси",
+ "theme": "Сто картинок на разные темы",
+ "family": "Наземный транспорт",
+ "subject": "такси",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 27,
+ "N": 657,
+ "colours": 6,
+ "volumes": {
+  "Y": {
+   "cells": 230,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "E": {
+   "cells": 167,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "J": {
+   "cells": 110,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 73,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "S": {
+   "cells": 45,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "X": {
+   "cells": 32,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "................EEEEEEEEEE...............",
+  "...............EWWWWWWWWWWE..............",
+  "...............EWWWWWWWWWWE..............",
+  "..............EEWJJWJJWJJWEEE............",
+  ".............EYEEEEEEEEEEEEYYE...........",
+  "............EYYYYYYYYYYYYYYYYE...........",
+  "...........EYYYEEEEEEEEEEEEYYYE..........",
+  "...........EYYESSSSSEESSSSSEYYYE.........",
+  "..........EYYEWWSSSSEEWWSSSSEYYE.........",
+  "..........EYEWWSSSSSEEWSSSSSSEYYE........",
+  ".........EYESSSSSSSSEESSSSSSSSEYE........",
+  "...EEEEEEEYEEEEEEEEEEEEEEEEEEEEYYEEEEE...",
+  "..YYYYYYYYEEEEEEEEEEEEEEEEEEEEEEEYYYYEE..",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYEEE.",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE.",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE.",
+  ".EYYYYWJJWWJJWWJJWWJJWWJJWWJJWWJJWWJJWYE.",
+  ".EYYYYJWWJJWWJJWWJJWWJJWWJJWWJJWWJJWWJYE.",
+  ".EYYYJJJXXXJJJYYYYYYYYYYYYYJJJXXXJJJYYYE.",
+  ".EYYYJJXXWXXJJYYYYYYYYYYYYYJJXXWXXJJYYYE.",
+  ".EYYYJJXWWWXJJYYYYYYYYYYYYYJJXWWWXJJYYYE.",
+  "..EEEJJXXWXXJJEEEEEEEEEEEEEJJXXWXXJJEEE..",
+  ".....JJJXXXJJJ.............JJJXXXJJJ.....",
+  "......JJJJJJJ...............JJJJJJJ......",
+  ".......JJJJJ.................JJJJJ.......",
+  "........................................."
+ ]
+}

@@ -71,6 +71,9 @@ namespace Bloomlings.Playtest.Design
 
             public int[] BudFrames = Array.Empty<int>();
 
+            /// <summary>Bloom's seeds' looks in this tray (17 §8 «Bloom Семечко», FR-074).</summary>
+            public List<SeedLook> Seeds = new List<SeedLook>();
+
             /// <summary>Drop's wells' looks on this board (17 §8, FR-073), and this frame's Bloomlings jumping into one.</summary>
             public List<WellLook> Wells = new List<WellLook>();
 
@@ -103,6 +106,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Look mocks only: drawn over the pod places (their plate boxes), under the columns. Null in the game.</summary>
         public static Action<IPainter, RoundLevelScreen, IReadOnlyList<Box>>? MockOverPlaces { get; set; }
 
+
         /// <summary>The variant a round material's family is drawn with by hosts that know only variants.</summary>
         public static VariantId FamilyVariant(int material) => RoundLook.WalkerVariant(RoundMaterial.All[material].Family);
 
@@ -127,6 +131,7 @@ namespace Bloomlings.Playtest.Design
                 cache.Buds = BudLook.For(board, s.Round);
                 cache.BudFrames = new int[cache.Buds.Count];
                 cache.Wells = WellLook.For(board, s.Round);
+                cache.Seeds = SeedLook.For(cache.Regions, s.Round);
                 Array.Fill(cache.BudFrames, -1);
             }
 
@@ -208,6 +213,7 @@ namespace Bloomlings.Playtest.Design
             if (hud > 0.001f)
             {
                 p.PushAlpha(hud);
+                Kit.Seeds(p, cache.Seeds, s.Animator, r.Slots, SeedLayer.Behind);
                 LevelScreen.TrayPanel(p, r);
                 Places(p, s, cache);
                 RepairOver(p, s, cache);
@@ -220,6 +226,7 @@ namespace Bloomlings.Playtest.Design
                 Columns(p, s, cache);
                 Flights(p, s, cache);
                 KeyFlights(p, s, cache);
+                Seeds(p, s, cache);
                 p.PopAlpha();
             }
 
@@ -895,6 +902,10 @@ namespace Bloomlings.Playtest.Design
                 {
                     p.PopAlpha();
                 }
+                else
+                {
+                    Kit.SeedOnPod(p, cache.Seeds, a, pod, ReferenceGameplayRegions.SlotTile(plate));
+                }
 
                 if (target)
                 {
@@ -1077,6 +1088,7 @@ namespace Bloomlings.Playtest.Design
                 float rest = to.Width;
                 p.PushTransform(0f, 0f, size / Math.Max(1f, rest), x, y);
                 Kit.PlacedCube(p, Box.FromCenter(x, y, rest, rest), RoundMaterial.All[a.MaterialOf(pod)], null, false);
+                Kit.SeedOnPod(p, cache.Seeds, a, pod, Box.FromCenter(x, y, rest, rest));
                 p.PopTransform();
             }
         }
@@ -1112,6 +1124,7 @@ namespace Bloomlings.Playtest.Design
             latches.Clear();
             cache.Locked.Clear();
             cache.LatchLocks.Clear();
+            Kit.Seeds(p, cache.Seeds, a, r.Slots, SeedLayer.Under);
             for (int st = 0; st < columns; st++)
             {
                 int waiting = a.Waiting(st);
@@ -1127,6 +1140,12 @@ namespace Bloomlings.Playtest.Design
                 {
                     RoundQueueItem item = cache.Items[k];
                     int row = item.Row;
+                    if (!item.IsLatch && a.SeedOfCapsule(item.Id) is int seed && seed >= 0 && a.SeedFlies(seed))
+                    {
+                        // A capsule on its way from Bloom's hands: the seed's look draws it until it has settled (17 §8, FR-074).
+                        continue;
+                    }
+
                     bool shown = r.Shows(row);
                     Box layout = shown ? r.Pod(st, row) : r.Pod(st, r.PodRows - 1);
                     Box target = shown ? layout : new Box(layout.Left, layout.Bottom, layout.Right, layout.Bottom);
@@ -1206,7 +1225,7 @@ namespace Bloomlings.Playtest.Design
             {
                 bool exposed = depth == 0;
                 Box touch = Kit.Touch(p, layout);
-                if (exposed && interactive)
+                if (exposed && interactive && a.RoomIn(st) == 0)
                 {
                     int tapped = pod;
                     p.Hit(touch, () => s.Tap(tapped));
@@ -1230,7 +1249,8 @@ namespace Bloomlings.Playtest.Design
                 p.PushSquash(drawn.Width / Math.Max(1f, layout.Width), drawn.Height / Math.Max(1f, layout.Height), layout.Left, layout.Top);
                 Kit.Squash(p, layout, press, tile: true);
                 RoundMaterial? material = a.Revealed(pod) ? RoundMaterial.All[a.MaterialOf(pod)] : null;
-                Kit.RoundPod(p, chip, material, a.Remaining(pod), look, depth > 0);
+                Box cube = Kit.RoundPod(p, chip, material, a.Remaining(pod), look, depth > 0);
+                Kit.SeedOnPod(p, cache.Seeds, a, pod, cube);
                 p.PopTransform();
                 p.PopTransform();
                 p.PopTransform();
@@ -1277,6 +1297,50 @@ namespace Bloomlings.Playtest.Design
                 Box cell = board.CellBox(l.Key);
                 float turns = RoundLook.KeyTurns(KeySeconds(s.ShowSeconds - since, latch));
                 Kit.FlyingKey(p, RoundLook.KeyBox(cell, board.Surface), padlock, RoundLook.KeyMetal(a.KeyMaterial(latch)), a.LatchPips(latch), since, turns);
+            }
+        }
+
+        private static (IPainter Painter, RoundAnimator Animator, LayoutCache Cache) s_covered;
+
+        /// <summary>The first pods of the columns a new pod may be planted in, as they look once it stands before them: asked for ahead.</summary>
+        private static readonly Action WarmCovered = () =>
+        {
+            (IPainter p, RoundAnimator a, LayoutCache cache) = s_covered;
+            foreach ((int pod, int column, int depth, Box layout, _, _) in cache.Pods)
+            {
+                foreach (SeedLook look in cache.Seeds)
+                {
+                    IReadOnlyList<int> columns = a.Level.Seeds[look.Index].Columns;
+                    if (depth == 0 && (columns[0] == column || columns[1] == column) && a.SeedPlantedAt(look.Index) >= RoundAnimator.NotYet)
+                    {
+                        Kit.RoundPod(p, PodChip.Cube(layout, true), a.Revealed(pod) ? RoundMaterial.All[a.MaterialOf(pod)] : null, a.Remaining(pod), PodLook.Exposed, true);
+                    }
+                }
+            }
+        };
+
+        /// <summary>The bed of <paramref name="seed"/>'s left (0) or right (1) column on the screen last drawn.</summary>
+        public static Box SeedBed(RoundLevelScreen s, int seed, int side) => Caches.GetValue(s, _ => new LayoutCache()).Seeds[seed].Bed(side);
+
+        /// <summary>
+        /// Bloom's seeds over the tray (17 §8 «Bloom Семечко», FR-074; the owner's look A of 2026-12-28): the new pod in her hands and,
+        /// while the player chooses, its two columns, each whole bed taking the tap that plants it there.
+        /// </summary>
+        private static void Seeds(IPainter p, RoundLevelScreen s, LayoutCache cache)
+        {
+            RoundAnimator a = s.Animator;
+            Kit.Seeds(p, cache.Seeds, a, cache.Regions.Slots, SeedLayer.Over);
+            if (cache.Seeds.Count > 0 && p is IPictureWarmer warmer && warmer.WarmsPictures)
+            {
+                s_covered = (p, a, cache);
+                warmer.Warm(WarmCovered);
+            }
+
+            int seed = a.ChoosingSeed;
+            for (int side = 0; seed >= 0 && s.HudAlpha >= 1f && side < 2; side++)
+            {
+                int column = a.Level.Seeds[seed].Columns[side];
+                p.Hit(Kit.Touch(p, cache.Seeds[seed].Bed(side)), () => s.Plant(seed, column));
             }
         }
 
@@ -1489,6 +1553,10 @@ namespace Bloomlings.Playtest.Design
 
         private static bool SameBox(Box a, Box b) => Math.Abs(a.Left - b.Left) < 0.01f && Math.Abs(a.Top - b.Top) < 0.01f && Math.Abs(a.Right - b.Right) < 0.01f && Math.Abs(a.Bottom - b.Bottom) < 0.01f;
 
+        private static readonly SeedLook[] IntroSeedLook = new SeedLook[1];
+        private static readonly SeedMoment[] IntroSeedMoment = new SeedMoment[1];
+        private static readonly List<RoundIntroPod> IntroSeedPods = new List<RoundIntroPod>();
+
         /// <summary>
         /// The introduction card's picture, made of the level's own pieces (pods, tube, water, plank, cubes; the latch's hero
         /// <see cref="RoundIntroLatch.Hero"/>).
@@ -1636,6 +1704,35 @@ namespace Bloomlings.Playtest.Design
                     p.PushClip(area);
                     Kit.Well(p, look, since);
                     p.PopClip();
+                    break;
+                }
+
+                case RoundIntroPicture.Seed:
+                {
+                    // Bloom's seed (17 §8, FR-074; the owner's look A of 2026-12-28): the pod with the sprout does its work, the sprout
+                    // hops into Bloom's hands, both columns show where the new pod may stand and it is planted, in a loop.
+                    RoundIntroSeed look = RoundIntroSeed.In(area);
+                    IntroSeedLook[0] = look.Look;
+                    IntroSeedMoment[0] = look.Moment(since);
+                    int left = RoundIntroSeed.Left(since);
+                    Kit.Seeds(p, IntroSeedLook, IntroSeedMoment, SeedLayer.Behind);
+                    Kit.SlotPlate(p, look.Plate, left > 0 ? SlotPlateState.Working : SlotPlateState.Empty, null, left, tile: (box, stuck) =>
+                        Kit.PlacedCube(p, box, RoundMaterial.All[RoundIntroSeed.Material], left, stuck));
+                    if (left > 0)
+                    {
+                        Kit.SeedOnPod(p, look.Look, ReferenceGameplayRegions.SlotTile(look.Plate));
+                    }
+
+                    Kit.Seeds(p, IntroSeedLook, IntroSeedMoment, SeedLayer.Under);
+                    look.Pods(since, IntroSeedPods);
+                    foreach (RoundIntroPod pod in IntroSeedPods)
+                    {
+                        p.PushAlpha(pod.Alpha);
+                        Kit.RoundPod(p, PodChip.Cube(pod.Place, pod.Waiting), RoundMaterial.All[pod.Material], pod.Count, PodLook.Exposed, pod.Waiting);
+                        p.PopAlpha();
+                    }
+
+                    Kit.Seeds(p, IntroSeedLook, IntroSeedMoment, SeedLayer.Over);
                     break;
                 }
 

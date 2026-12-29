@@ -1,0 +1,113 @@
+{
+ "code": "P1382",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Зверята на аттракционе",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Ярмарки и праздники",
+ "subject": "вагонетка аттракциона",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 43,
+ "h": 44,
+ "N": 1212,
+ "colours": 9,
+ "volumes": {
+  "R": {
+   "cells": 393,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 362,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "P": {
+   "cells": 123,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "A": {
+   "cells": 120,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "G": {
+   "cells": 94,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "X": {
+   "cells": 42,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Y": {
+   "cells": 33,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 25,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 20,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  ".............EE.............EE.............",
+  "............EPPE...........EPPE............",
+  "............EPPPE.........EPPPE............",
+  "............EPPPE.........EPPPE............",
+  "...EE.......EPPPE.........EPPPE.......EE...",
+  "..EGGE......EPPPEEEE...EEEEPPPE......EAAE..",
+  ".EGGGGE.....EPPPEPPPEEEPPPEPPPE.....EAAAAE.",
+  "..EGGGEE....EEPEPPPPEPEPPPPEPE......EAAAE..",
+  "..EGGEEGE..EGGEPEPPPPPPPPPEPPE......EAAAE..",
+  "..EGEGGGGEEGGGGEEPPPPPPPPPEEEE.....EEEAAE..",
+  "..EGEGGWWGGGWWGEEPPPPPPPPPEAAAEEEEEAAAAEE..",
+  "..EGEGGJJGGGJJGEPPJJPPPJJPPAAAAAAAAAAAAEE..",
+  "..EGGEGGGGGGGGGEPPJJPPPJJPPAAAAAAAAAAAAEE..",
+  "...EEGGGGGGGGGGEPPPPEPEPPPPEAJJAAAJJAAEE...",
+  "...EEGGGGGGGGGGEEPPPPPPPPPEEAJJAAAJJAAEE...",
+  "...EEGGGEEEEEGGEEPPEEEEEPPEEAAAWWWAAAAEE...",
+  "...EEGGEWWWWWEGEPEERRRRREEPEAEWEEEWWEAEE...",
+  "...EEGGERRRRREGEPPERRRRREPPEAEWWWWWWEAEE...",
+  "...EGEGGEEEEEGGEEE.EEEEE.EEEAEERRREWEEAE...",
+  "....EGEGGGGGGGE.............EAEEEEWEEAE....",
+  "....EGGEEEEEEEEEEEEEEEEEEEEEEEEEEEEEAAE....",
+  ".....EERRRRRRRRRRRRRRRRRRRRRRRRRRRRREE.....",
+  ".....ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.....",
+  "....ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE....",
+  "....ERRRRRRRRRRRRRRRRRYYRRRRRRRRRRRRRRE....",
+  "....ERRRRRRRRRRRRRRRRYYRRRRRRRRRRRRRRRE....",
+  "....ERRRYYYRRRRRRRRRYYYYYRRRRRRRYYYRRRE....",
+  "....ERRRYWYRRRRRRRRRRYYYRRRRRRRRYWYRRRE....",
+  "....ERRRYYYRRRRRRRRRRYYRRRRRRRRRYYYRRRE....",
+  "....ERRRRRRRRRRRRRRRYYRRRRRRRRRRRRRRRRE....",
+  "....ERRRRRRRRRRRRRRRYRRRRRRRRRRRRRRRRRE....",
+  ".....ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.....",
+  "......ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRE......",
+  ".......EEEEEERRRRRRRRRRRRRRRRREEEEEE.......",
+  "..........EXXEEEERRRRRRRRREEEEXXE..........",
+  ".........EXXXEAAAEEEEEEEEEAAAEXXXE.........",
+  "........EXXXEEEEEEEEEEEEEEEEEEEXXXE........",
+  ".......EXXXEAAAAAAAAAAAAAAAAAAAEXXXE.......",
+  "......EXXXEAAAAAAAAAAAAAAAAAAAAAEXXXE......",
+  ".....EXXXXEEEEEEEEEEEEEEEEEEEEEEEXXXXE.....",
+  ".....EXXXE.......................EXXXE.....",
+  "......EEE.........................EEE......",
+  "..........................................."
+ ]
+}

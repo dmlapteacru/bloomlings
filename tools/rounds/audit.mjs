@@ -7,7 +7,7 @@ import fs from 'node:fs';import path from 'node:path';
 import {franchiseBlocked,LEVELS,CODES,readJSON,lid,arg,picture,measure,fitsStage,stageOf,budget,columnsFor,slotOf,SUPPORTED,FIXED_VOLUMES,motifsOf,boardOf,overlaid,recolorErrors} from './lib.mjs';
 import {engine} from './engine.mjs';
 import {run} from '../level-stats/trace.mjs';
-import {channelExits,channelCheck,shutterCheck,budCheck,wellCheck,repairCheck,latchCheck,cellsHiddenAtStart,bridgeChoicesWin,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
+import {channelExits,channelCheck,shutterCheck,budCheck,wellCheck,seedCheck,repairCheck,latchCheck,cellsHiddenAtStart,bridgeChoicesWin,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
 import {INTRO,planOf,repeatWindow} from './lib.mjs';
 import {fitness} from './fitness.mjs';
 import {breatherRecipeOk,BREATHER_ZONE,repeatClash,REPEAT_GAP,REPEAT_PER_WAVE,medianWindows,median,greedyQuota} from './wave.mjs';
@@ -53,11 +53,12 @@ for(let n=from;n<=to;n++){const L=levels[n],bad=[],soft=[];
    else if(ps.length>2)bad.push(`${c}: объём ${v} < 20, подов ${ps.length}`);
    const mean=v/ps.length;if(ps.some(p=>Math.abs(p.count-mean)>Math.max(1,.25*mean)+1e-9))soft.push(`${c}: разброс подов больше ±25 % (§3)`);}
   const [lo,hi]=budget(W);if(P<lo||P>hi)bad.push(`подов ${P} вне бюджета ${lo}–${hi} по W=${W} (§3)`);}
- // queue (§1, §6): 5 places, 3–4 columns (3 on L1–3), the columns by N, start heights within 2, every pod once
+ // queue (§1, §6): 5 places, 3–4 columns (3 on L1–3), the columns by N, start heights within 2, every pod once (a seed's
+ // capsule waits in its parent, 17 §8: it stands in no column at the start)
  if((d.capacity||5)!==5)bad.push(`мест ${d.capacity}, нужно 5 (§1)`);
  const cols=d.tray.length;if(n<=3?cols!==3:!columnsFor(N).includes(cols))bad.push(`колонок ${cols} (§1, §3: ${n<=3?3:columnsFor(N).join(' или ')})`);
  const hs=d.tray.map(t=>t.length);if(Math.max(...hs)-Math.min(...hs)>2)bad.push(`высоты колонок ${hs.join('/')} — перепад больше 2 (§6)`);
- const flat=d.tray.flat().sort((a,b)=>a-b);if(flat.length!==P||flat.some((x,i)=>x!==i))bad.push('очередь не содержит каждый под ровно один раз');
+ const flat=[...d.tray.flat(),...(d.seeds||[]).map(s=>s.child)].sort((a,b)=>a-b);if(flat.length!==P||flat.some((x,i)=>x!==i))bad.push('очередь не содержит каждый под ровно один раз');
  const errs=R.validate(d);if(errs&&errs.length)bad.push('движок: '+errs.join('; '));
  // start (§6): at least one visible launch with reachable work
  const s0=R.create(d,5),g=d.rowsBottomFirst.join(''),seen=new Set(d.entries),q=[...d.entries],front=new Set();
@@ -121,8 +122,10 @@ for(let n=from;n<=to;n++){const L=levels[n],bad=[],soft=[];
  {const sh=d.shutters||[];if(types.includes('shutters')!==(sh.length>0))bad.push('рецепт и створки не совпадают');
   if(sh.length){if(slot.intro==='shutters'){if(sh.length!==1)bad.push(`знакомство: створок ${sh.length}, нужны одни (§9)`);}
    else{const dz=LV.doses(L.recipe,L.cls,P,false,N);if(dz.shutters&&(sh.length<dz.shutters[0]||sh.length>Math.max(...dz.shutters)))bad.push(`створок ${sh.length} вне ${dz.shutters.join('–')} для ${L.cls} (§7)`);}
-   bad.push(...LV.shutterCountErrors(d,slot.intro==='shutters'?'Normal':L.cls));
+   bad.push(...LV.shutterCountErrors(d,slot.intro==='shutters'?'Normal':L.cls,{special:LV.quartetOf(types)}));
    const sc=await shutterCheck(d,L.solution.route);L._shutters=sc;bad.push(...sc.problems);soft.push(...sc.notes);}}
+ // four types at once (17 §7 «Редкие сочетания четырёх типов»): one of the built compositions, its own rules
+ if(types.length>=4)bad.push(...(LV.quartetOf(types)?LV.quartetErrors(d):[`типов ${types.length}: такого состава нет среди собираемых (§7)`]));
  // Bloom's closed bud (17 §7, §8, §9, the owner, 2026-12-24): the recipe and the buds agree, an introduction has one at the
  // lowest counter of Normal and its minimum area, the number, the counters and the area for class and role (three types:
  // the lead's lower half; levels.mjs budCountErrors, budAreaErrors), with shutters the
@@ -146,6 +149,15 @@ for(let n=from;n<=to;n++){const L=levels[n],bad=[],soft=[];
    bad.push(...LV.wellErrors(d,intro?'Normal':L.cls,role,{intro,half:!intro&&LV.wellHalf(types)}));
    {const s=R.create(d,d.capacity||5);if(R.reach(s).targets.some(t=>R.wellAt(s,t)>=0))bad.push('колодец доступен сразу: нужен расчищенный подход (§8)');}
    const wk=await wellCheck(d,L.solution.route);L._wells=wk;bad.push(...wk.problems);soft.push(...wk.notes);}}
+ // Bloom's seed (17 §7, §8, §9, the owner, 2026-12-28): the recipe and the seeds agree, an introduction has one, their number
+ // for class and role, the capsules' quotas (levels.mjs seedErrors), each planted on the saved solution, ripe before 80 % W
+ // (measure.mjs seedCheck), and on an introduction each column with a winning continuation (measured, checks.seeds.columns)
+ {const sd=d.seeds||[];if(types.includes('seed')!==(sd.length>0))bad.push('рецепт и семечки не совпадают');
+  if(sd.length){if(slot.intro==='seed'){if(sd.length!==1)bad.push(`знакомство: семечек ${sd.length}, нужно одно (§9)`);
+    const sk=L.checks&&L.checks.seeds&&L.checks.seeds.columns;if(!sk||!sk.every(x=>x.each.every(y=>y.win===true)))bad.push('знакомство с семечком: не каждая колонка ведёт к победе (§9)');}
+   else{const dz=LV.doses(L.recipe,L.cls,P,false,N);if(dz.seed&&(sd.length<dz.seed[0]||sd.length>Math.max(...dz.seed)))bad.push(`семечек ${sd.length} вне ${dz.seed.join('–')} для ${L.cls} (§7)`);}
+   bad.push(...LV.seedErrors(d,{special:types.length>=4}));
+   const sc=await seedCheck(d,L.solution.route);L._seeds=sc;bad.push(...sc.problems);soft.push(...sc.notes);}}
  // Twig's repair of the fifth place (17 §8, §9, the owner, 2026-12-13): the recipe and the repair agree, never beside a
  // fixed capacity, the count for class and role (an introduction Normal's lowest; levels.mjs repairCountErrors), and on the
  // saved solution the fifth place repaired by 60 % W (measure.mjs repairCheck; no use of the fifth place after it is a note)
@@ -254,6 +266,9 @@ const placedAt=k=>k>=from&&k<=to?levels[k]:readJSON(path.join(LEVELS,lid(k)+'.js
 {const own=k=>{const L=placedAt(k),p=L&&picture(L.picture);return p?measure(p).colours:0;},wide=[];for(let k=Math.max(1,from-19);k<=to;k++)if(own(k)>=10)wide.push(k);
  const hit=[];for(let s0=from-19;s0<=to;s0++){const w=wide.filter(k=>k>=s0&&k<s0+20);if(w.length>2&&w.some(k=>k>=from))hit.push(w.join(','));}
  for(const w of [...new Set(hit)])seq.push(`картинок на 10+ цветов (без акцентов) ${w.split(',').length} в 20 уровнях: L${w.split(',').join(', L')} (§2)`);}
+// §7: at most one level of four types in any 20 consecutive ones
+{const four=[];for(let k=Math.max(1,from-LV.QUARTET.window+1);k<=to;k++){const L=placedAt(k);if(L&&(L.recipe||'none').split('+').length>=4)four.push(k);}
+ for(let i=1;i<four.length;i++)if(four[i]>=from&&four[i]-four[i-1]<LV.QUARTET.window)seq.push(`L${four[i-1]} и L${four[i]}: четыре типа ближе ${LV.QUARTET.window} уровней (§7)`);}
 const pics=Object.values(levels).filter(Boolean).map(L=>L.picture);if(new Set(pics).size!==pics.length)seq.push('одна картинка на двух уровнях');
 // report
 const lines=[`# Проверка уровней ${from}–${to} по правилам 17`,'',`| Уровень | Класс | Картинка | Вынужденных | «По цветам» | Дебют + цвета (1 / 3 запуска) | Стоят без работы | Спокойно | Обязательные правила | Замечания (мягкие ориентиры) |`,'|---|---|---|---|---|---|---|---|---|---|'];

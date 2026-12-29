@@ -1,0 +1,345 @@
+{
+ "level": 489,
+ "cls": "Normal",
+ "intro": null,
+ "breather": true,
+ "gen": "2026-12-28",
+ "picture": "P1300",
+ "candidate": "P1300-Nlinks-g1228-br-8",
+ "recipe": "links",
+ "N": 608,
+ "W": 608,
+ "colours": 7,
+ "P": 18,
+ "columns": 3,
+ "linked": 2,
+ "hidden": 0,
+ "random": {
+  "runs": 100,
+  "wins": 83,
+  "share": 0.83,
+  "wilson95": [
+   0.745,
+   0.891
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 14
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 15
+   },
+   {
+    "type": "tap",
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   }
+  ],
+  "forks": 6,
+  "singleSafe": 6,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 157.5
+  }
+ },
+ "fairness": {
+  "fair": true,
+  "checked": 0
+ },
+ "strategies": {},
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 3.91,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 2.18,
+    "minFree": 1,
+    "fullShare": 0,
+    "maxWaiting": 3
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 1.19,
+    "minFree": 0,
+    "fullShare": 0.06,
+    "maxWaiting": 4
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 0.35,
+    "minFree": 0,
+    "fullShare": 0.65,
+    "maxWaiting": 4
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 2.61,
+    "minFree": 0,
+    "fullShare": 0.13,
+    "maxWaiting": 4
+   }
+  ],
+  "launchesAfter80": 2,
+  "lastLaunchAtW": 89,
+  "seconds": 306.9
+ },
+ "dosePos": null,
+ "checks": {
+  "breather": true,
+  "forced": 0.08,
+  "opening": null,
+  "hold": null,
+  "greedyLoses": null,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.93,
+   "tight": 0.87
+  },
+  "traps": {
+   "links": 1,
+   "traps": 0,
+   "top": 0
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 489,
+  "title": "Шахматный ферзь",
+  "subject": "P1300",
+  "w": 29,
+  "h": 46,
+  "rowsBottomFirst": [
+   "##############.##############",
+   "#...........................#",
+   "#...........................#",
+   "#....EEEEEEEEEEEEEEEEEEE....#",
+   "#...EHHHHHHHHHHHVVVVVVVVE...#",
+   "#..EHHHHHHHHHHHHVVVVVVVVVE..#",
+   "#..EHHHHHHHHHHHHHHVVVVVVVE..#",
+   "#..EHHEEEEEEEEEEEEEEEEEVVE..#",
+   "#...EYYYYYYYYYYYYYYYYYYYE...#",
+   "#...EYYYEEEEEEEEEEEEEYYYE...#",
+   "#....EEEHHHHHHHHHHHHVEEE....#",
+   "#......EHHHHHHHHHHHHVE......#",
+   "#......EHHHHHHHHHHHVVE......#",
+   "#.......EHHHHHHHVVVVE.......#",
+   "#.......EHHHHHHHVVVVE.......#",
+   "#.......EHHHHHRHVVVVE.......#",
+   "#.......EHHHHRRRVVVVE.......#",
+   "#........EHHHRRRVVVE........#",
+   "#........EHHHHRHVVVE........#",
+   "#........EHHHHHVVVVE........#",
+   "#........EHHHVVVVVVE........#",
+   "#........EHHHVVVVVVE........#",
+   "#........EHHHVVVVVVE........#",
+   "#........EVVVVVVVVVE........#",
+   "#.......EEEEEEEEEEEEE.......#",
+   "#......EYYYYYYYYYYYYYE......#",
+   "#.....EYYYYYYYYYYYYYYYE.....#",
+   "#......EEEEEEEEEEEEEEE......#",
+   "#......EHHHHHHEVVVVVVE......#",
+   "#......EHHJJHEHEVJJVVE......#",
+   "#.....EHHJJJJHHHJJJJVVE.....#",
+   "#.....EHHJWJJHHHJWJJVVE.....#",
+   "#.....EHHJWJJHHHJWJJVVE.....#",
+   "#....EEHHHJJHHHHHJJVVVEE....#",
+   "#...EWWEHEEEHHEHHEEEEEWWE...#",
+   "#...EWWWEWWWEEWEEWWWEWWWE...#",
+   "#...EWWWWWWWWWWWWWWWWWWWE...#",
+   "#....EWWEEWWEWWWEWWEEWWE....#",
+   "#.....EE..EEREEEREE..EE.....#",
+   "#.........ERRRRRRRE.........#",
+   "#..........ERRRRRE..........#",
+   "#...........ERRRE...........#",
+   "#............EEE............#",
+   "#...........................#",
+   "#...........................#",
+   "#############################"
+  ],
+  "entries": [
+   14
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "E",
+    "count": 48,
+    "group": "A"
+   },
+   {
+    "color": "E",
+    "count": 48,
+    "group": "A"
+   },
+   {
+    "color": "E",
+    "count": 48
+   },
+   {
+    "color": "E",
+    "count": 48
+   },
+   {
+    "color": "R",
+    "count": 13
+   },
+   {
+    "color": "R",
+    "count": 12
+   },
+   {
+    "color": "W",
+    "count": 26
+   },
+   {
+    "color": "W",
+    "count": 25
+   },
+   {
+    "color": "H",
+    "count": 53
+   },
+   {
+    "color": "H",
+    "count": 53
+   },
+   {
+    "color": "H",
+    "count": 52
+   },
+   {
+    "color": "J",
+    "count": 14
+   },
+   {
+    "color": "J",
+    "count": 14
+   },
+   {
+    "color": "V",
+    "count": 34
+   },
+   {
+    "color": "V",
+    "count": 34
+   },
+   {
+    "color": "V",
+    "count": 33
+   },
+   {
+    "color": "Y",
+    "count": 27
+   },
+   {
+    "color": "Y",
+    "count": 26
+   }
+  ],
+  "tray": [
+   [
+    1,
+    8,
+    4,
+    11,
+    7,
+    12
+   ],
+   [
+    0,
+    14,
+    16,
+    9,
+    5,
+    3
+   ],
+   [
+    13,
+    6,
+    2,
+    15,
+    17,
+    10
+   ]
+  ],
+  "recipe": "links",
+  "difficulty": "Normal"
+ }
+}

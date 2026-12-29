@@ -1,0 +1,38 @@
+{
+ "picture": "P1317",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+seed+shutters||tune|2026-12-28",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.19,
+    "attempts": 5,
+    "quick": 10,
+    "evaluated": 3,
+    "seconds": 173
+   },
+   "tried": 5,
+   "found": 1,
+   "reasons": {
+    "связки: доза снижена до минимума (вынужденные решения)": 1,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 2,
+    "evaluate: ниже 5 %": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+seed+shutters|Super Hard": {
+   "t": 0.19,
+   "cols": 4,
+   "offset": -0.31,
+   "quick": 0.05,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1317-Slinks+seed+shutters-g1228-a-4"
+ ]
+}

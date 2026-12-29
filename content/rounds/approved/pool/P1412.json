@@ -1,0 +1,104 @@
+{
+ "code": "P1412",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Красная кукла дарума",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Игрушки и настольные игры",
+ "subject": "дарума",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 44,
+ "N": 1146,
+ "colours": 7,
+ "volumes": {
+  "R": {
+   "cells": 492,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Z": {
+   "cells": 188,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "E": {
+   "cells": 186,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "F": {
+   "cells": 133,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "Y": {
+   "cells": 61,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 49,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 37,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".....................................",
+  "...............EEEEEEE...............",
+  "............EEERRRRRRREEE............",
+  "..........EERRRRRRRRRRRRREE..........",
+  ".........ERRRRRRRRRRRRRRRRRE.........",
+  "........ERRRRRRRYRYRYRRRRRRRE........",
+  ".......ERRRRRRRYYYYYYYRRRRRRRE.......",
+  "......ERRRRRRREEEEEEEEERRRRRRRE......",
+  ".....ERRRRRREEZZZZZZZZZEERRRRRRE.....",
+  "....ERRRRJJJJJZZZZZZZZZJJJJJRRRRE....",
+  "....ERRRREJJJJJJZZZZZJJJJJJERRRRE....",
+  "....ERRREZZZZZJJJZZZJJJZZZZZERRRE....",
+  "...ERRREZZZZZZZZZZZZZZZZZZZZZERRFE...",
+  "...ERRREZZZZZZZZZZZZZZZZZZZZZERRFE...",
+  "...ERRREZZZZEEEZZZZZZZEEEZZZZZERFE...",
+  "...ERREZZZZEWWWEZZZZZEWWWEZZZZEFFE...",
+  "...ERREZZZEWWJWWEZZZEWWWWWEZZZEFFE...",
+  "...ERREZZZEWJJJWEZZZEWWWWWEZZZEFFE...",
+  "....EREZZZEWWJWWEZZZEWWWWWEZZZEFE....",
+  "....ERREZZZEWWWEZZZZZEWWWEZZZEFFE....",
+  "...ERRREZZZZEEEZZEZEZZEEEZZZZEFFFE...",
+  "...ERRRREZZJJJJZZZZZZZJJJJZZEFFFFE...",
+  "...ERRRRREJJJZZZZZZZZZZZJJJEFRFFFE...",
+  "..ERRRRRRRJRZZZZEEEEEZZZZRJRRRRFFFE..",
+  "..ERRRRRRRRRRRRRRRRRRRRRRRRRRRRFFFE..",
+  "..ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRFFE..",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRFFFE.",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRFFE.",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRFFE.",
+  ".ERRRRRYYYYRRRRRRRRRRRRRRRYYYYRRFFFE.",
+  "..ERRRYRRRRRRRRRRYYYRRRRRRRRRRYRFFE..",
+  "..ERRYRRYYRRRRRRYRRRYRRRRRRYYRRYFFE..",
+  "..ERRYRYRRYRRRRYRRYRRYRRRRYRRYFYFFE..",
+  "...ERRYRRYRRRRRYRYYYRYRRRRRYRFYFFE...",
+  "...ERRRYYRRRRRRYRRYRRYRRRRRFYYFFFE...",
+  "....ERRRRRRRRRRRYRRRYRRRRRFFFFFFE....",
+  ".....ERRRRRRRRRRRYYYRRRRFFFFFFFE.....",
+  "......ERRRRRRRRRRRRRRFFFFFFFFFE......",
+  ".......ERRRRRRRRRRFFFFFFFFFFFE.......",
+  "........EFFFFFFFFFFFFFFFFFFFE........",
+  ".........EEFFFFFFFFFFFFFFFEE.........",
+  "...........EEFFFFFFFFFFFEE...........",
+  ".............EEEEEEEEEEE.............",
+  "....................................."
+ ]
+}

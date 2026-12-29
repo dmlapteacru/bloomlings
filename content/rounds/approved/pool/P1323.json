@@ -1,0 +1,107 @@
+{
+ "code": "P1323",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Солонка и перечница",
+ "theme": "Сто картинок на разные темы",
+ "family": "Посуда и кухонные вещи",
+ "subject": "солонка и перечница",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 37,
+ "N": 1196,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 285,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 276,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 224,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 100,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "A": {
+   "cells": 74,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "X": {
+   "cells": 73,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "R": {
+   "cells": 70,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 56,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 38,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "...........E...................E...........",
+  ".......EEEEBEEE.............EEEPEEEE.......",
+  "......EBBBBBBBBE...........EPPPPPRRRE......",
+  ".....EBBBBBBBBBBE.........EPPPPPPRRRRE.....",
+  "....EBBBBBBBBBBBBE.......EPPPPPPRRRRRRE....",
+  "...EBBBBBEBEBEBBBBE.....EPPPPEPERERRRRRE...",
+  "...EBBBBBBBBBBBBBBE.....EPPPPPRRRRRRRRRE...",
+  "...EBBBBBBEBEBBBBBBE...ERRPPRRERERRRRRRE...",
+  "..EBBBBBBBBBBBBBBBBE...ERRRRRRRRRRRRRRRRE..",
+  "...EBBBBBBBBBBBBBBBE...ERRRRRRRRRRRRRRRE...",
+  "...EEEEEEEEEEEEEEEE.....EEEEEEEEEEEEEEEE...",
+  "...EWWWWWWWWWWWXXXXE...EOOOOOOOOOOOOAAAE...",
+  "..EWWWWWWWWWWWWWWXXE...EOOOOOOOOOOOOOOAAE..",
+  "..EWWWWWWWWWWWWWWXXE...EOOOOOOOOOOOOOOAAE..",
+  "..EWWWWWWWWWWWWWWXXE...EOOOOOOOOOOOOOAAAE..",
+  "..EWWWWWWWWWWWWWWXXE...EOOOOOOOOOOOOOAAAE..",
+  "..EWWWWWWWWWWWWWWXXE...EOOOOOOOOOOOOOAAAE..",
+  "..EWWWWJJWWWWWJJWXXXE.EOOOOJJOOOOOJJOAAAE..",
+  "..EWWWJWJJWWWJWJJXXXE.EOOOJWJJOOOJWJJAAAE..",
+  "..EWWWJWJJWWWJWJJXXXE.EOOOJWJJOOOJWJJAAAE..",
+  "..EWWWJJJJWWWJJJJXXXE.EOOOJJJJOOOJJJJAAAE..",
+  "..EWWWWJJWWWWWJJWXXXE.EOOOOJJOOOOOJJOAAAE..",
+  "..EWWWWWWWWWWWWWWXXXE.EOOOOOOOOOOOOOOOAAE..",
+  "..EWWPPWWEWWWEWWPPXXE.EOOPPOOEOOOEOOPPAAE..",
+  ".EWWWWWWWWEEEWWWWXXXE.EOOOOOOOEEEOOOOOAAAE.",
+  ".EWWWWWWWWWWWWWWWXXXE.EOOOOOOOOOOOOOOOAAAE.",
+  ".EWWWWWWWWWWWWWWWXXXE.EOOOOOOOOOOOOOOOAAAE.",
+  ".EWWWWWWWWWWWWWWWXXXE.EOOOOOOOOOOOOOOOAAAE.",
+  ".EWWWWWWWWWWWWWWWXXXE.EOOOOOOOOOOOOOOOAAAE.",
+  ".EWWWWWWWWWWWWWWWXXXE.EOOOOOOOOOOOOOOOAAAE.",
+  ".EWWWWWWWWWWWWWWWXXXE.EOOOOOOOOOOOOOOOAAAE.",
+  ".EWWWWWWWWWWWWWWWXXXE.EOOOOOOOOOOOOOOAAAAE.",
+  "..EWWWWWWWWWXXXXXXXXE.EOOOOOOOOOOAAAAAAAE..",
+  "..EWWWWWWWWWXXXXXXXE...EOOOOOOOOOAAAAAAAE..",
+  "...EEEEEEEEEEEEEEEE.....EEEEEEEEEEEEEEEE...",
+  "..........................................."
+ ]
+}

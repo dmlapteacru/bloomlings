@@ -1,0 +1,103 @@
+{
+ "code": "P1269",
+ "state": "free",
+ "usedBy": null,
+ "version": 3,
+ "title": "Весёлый чеснок",
+ "theme": "Сто картинок на разные темы",
+ "family": "Овощи и урожай",
+ "subject": "чеснок",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 42,
+ "N": 625,
+ "colours": 7,
+ "volumes": {
+  "W": {
+   "cells": 260,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 126,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "H": {
+   "cells": 119,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "G": {
+   "cells": 55,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 44,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 13,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "A": {
+   "cells": 8,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".............................",
+  "...............EE............",
+  "..............EGGE...........",
+  ".............EGGGGE..........",
+  ".............EGGGE...........",
+  ".............EGGGE...........",
+  "............EGGGGE...........",
+  "........EE..EGGGGE.EE........",
+  ".......EGGEEEGGGGEEGGE.......",
+  ".......EGGGGEWWWEGGGGE.......",
+  "........EGGGGWWWGGGGE........",
+  ".........EGGGGWWGGGE.........",
+  "..........EGGWWWGGE..........",
+  "..........EEWWWWWEE..........",
+  "..........EWWWWWWWE..........",
+  ".........EWWWWWWWWWE.........",
+  ".........EWWWWWWWWWE.........",
+  ".......EEWWWWWWWWWWWEE.......",
+  "......EWWWWWWWWWWWWWWWE......",
+  ".....EWWWWWWWWWWWWWWWWWE.....",
+  "....EWWWWHWWWWWWWWWHWWWWE....",
+  "...EWWWWHWWWWWWWWWWWHWWWWE...",
+  "..EWWWWHWWWWWWWWWWWWWHWWWWE..",
+  "..EWWWHWWWWWWWWWWWWWWWHWWWE..",
+  ".EWWWHWWWJJJWWWWWJJJWWWHWWHE.",
+  ".EWWWHWWJWWJJWWWJWWJJWWHHHHE.",
+  ".EWWWHWWJWWJJWWWJWWJJWWHHHHE.",
+  ".EWWWHWWJJJJJWWWJJJJJWWHHHHE.",
+  ".EWWWWWWJJJJJWWWJJJJJWWHHHHE.",
+  ".EWWWPPPWJJJEWWWEJJJWPPPHHHE.",
+  "..EWWPPPWWWWEEEEEWWHHPPPHHE..",
+  "..EWWWHWWWWWWEPEWHHHHHHHHHE..",
+  "...EWHHHWWWWWWHHHHHHHHHHHE...",
+  "....EHHHHHHHHHHHHHHHHHHHE....",
+  ".....EHHHHHHHHHHHHHHHHHE.....",
+  "......EEHHHHHHHHHHHHHEE......",
+  "........EEHHHHHHHHHEE........",
+  ".........EAEEEEEEEAE.........",
+  "........EAAE.EEE.EAAE........",
+  "........EAE..EEE..EAE........",
+  ".........E....E....E.........",
+  "............................."
+ ]
+}

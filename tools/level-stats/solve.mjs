@@ -33,7 +33,7 @@ export function solver(E,budget=60000,keep=null,prefer=null){
   return {min,provenBelow:min!=null&&res[min-1]===false,tried:res};}
  // a recorded attempt on the live timeline: after each tap, settle a copy (the patient continuation) and search
  function fatal(level,capacity,commands){const {R:RR,T}=E,t=new T.Timeline(RR.create(level,capacity));const wins=[];
-  const settled=()=>{const c=new T.Timeline(RR.create(level,capacity),t.snapshot());c.advance(1e9);return winnable(c.state);};
+  const settled=()=>{const c=new T.Timeline(RR.create(level,capacity),t.snapshot());if(R0.rest)return winnable(R0.rest(c));c.advance(1e9);return winnable(c.state);};
   wins.push(settled());let lastAt=0,idle=0;
   // one clock with the recording: while nothing is pending the engine's clock stands still and the time goes to idle
   for(const c of commands){if(c.t>t.now+idle){if(t.pending){t.advance(c.t-t.now-idle);if(!t.pending&&t.now<c.t-idle)idle+=c.t-idle-t.now;}else idle+=c.t-t.now-idle;}if(c.action.type==='unlock'){if(t.forceUnlock)t.forceUnlock(c.action.column);continue;}let g=0;while(t.check(c.action)&&t.pending&&g++<2000)t.advance(100);const r=t.commit(c.action);if(!r.accepted)return {error:r.reason,wins};lastAt=t.now;wins.push(settled());}

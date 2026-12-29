@@ -1,0 +1,115 @@
+{
+ "code": "P1371",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Кобра из кувшина",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Саванна и джунгли",
+ "subject": "кобра",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 27,
+ "h": 44,
+ "N": 808,
+ "colours": 9,
+ "volumes": {
+  "O": {
+   "cells": 163,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 161,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 136,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 127,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 97,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 48,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "M": {
+   "cells": 42,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "R": {
+   "cells": 26,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................",
+  "...........EEEEE...........",
+  ".........EEGGGGGEE.........",
+  "........EGGGGGGGGGE........",
+  ".......EGGGGGGGGGGGE.......",
+  "......EGJJJJGGGJJJJGE......",
+  "......EGJWWJGGGJWWJGE......",
+  ".....EEGJWWJGGGJWWJMEE.....",
+  "....EGEGJJEJGGGJEJJMEGE....",
+  "...EGGGEGGGEEEEEGMMEGGGE...",
+  "..EGGGGGEGGGGRMMMMEGGGGGE..",
+  ".EGGGGGGGEMMMRMMMEMGGGGGGE.",
+  ".EGGJJJGGGEEREREEMGGJJJGGE.",
+  ".EGJYYYJGGYYYYYYYMGJYYYJGE.",
+  ".EGJYJYJGYYYYYYYYMMJYJYJGE.",
+  ".EGJYYYJGYYYYYYYYYMJYYYJME.",
+  ".EGGJJJGGYAAAAAAAYMMJJJMME.",
+  "..EGGGGGGYYYYYYYYYGGMMMME..",
+  "...EGGGGEYAAAAAAAYEGMMME...",
+  "....EGGGEYYYYYYYYYEGMME....",
+  ".....EGGEYAAAAAAAYEMME.....",
+  "......EGGEYYYYYYYYEME......",
+  "......EGGEYAAAAAYEEME......",
+  ".......EGEYYYYYGGMEE.......",
+  ".......EGEYYYYGGGMEE.......",
+  ".....EEOEGEAAAAAMMEEEE.....",
+  "....EOOOOEEEEEEEEEOOOOE....",
+  "....EOOOOOOOOOOOOOOOAAE....",
+  ".....EOOOOOOOOOOOAAAAE.....",
+  "...EEOEEAAAAAAAAAAAEEAEE...",
+  "..EOOOOOOOOOOOOOOOOOOOOEE..",
+  "..EOOOOOOOOOOOOOOOOOOOOOE..",
+  ".EOOOOOOOOOOOOOOOOOOOOOOAE.",
+  ".EOOOOOOOOOOOOOOOOOOOOOOAE.",
+  ".EOOOOOOOOOOOOOOOOOOOOOOAE.",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYE.",
+  ".EOORROORROORRROORROARRAAE.",
+  "..EORROORROARRRAARRAARRAE..",
+  "..EYYYYYYYYYYYYYYYYYYYYYE..",
+  "...EOOOOOOOAAAAAAAAAAAAE...",
+  "....EEAAAAAAAAAAAAAAAEE....",
+  "......EEEAAAAAAAAAEEE......",
+  ".........EEEEEEEEE.........",
+  "..........................."
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "code": "P1427",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Львята вместо подсолнухов в вазе",
+ "theme": "Сто картинок с отсылками",
+ "family": "Цветы и букеты",
+ "subject": "львята-подсолнухи",
+ "source": "оригинал Bloomlings",
+ "reference": "«Подсолнухи», Винсент Ван Гог, 1888",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 41,
+ "N": 971,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 366,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 226,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 97,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "B": {
+   "cells": 91,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "G": {
+   "cells": 82,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "N": {
+   "cells": 34,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "J": {
+   "cells": 30,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 29,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 16,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  ".....................E.....................",
+  "....................EYE....................",
+  "................EE.EYYYE.EE................",
+  "...............EYYEEYYYEEYYE...............",
+  "...............EYYYYYYYYYYYE...............",
+  "...............EYYYEEEEEYYYE...............",
+  ".............EEEYYEOOOOOEYYEEE.............",
+  "............EYYYYEOOOOOOOEYYYYE............",
+  ".........EE..EYYEOJWOOOJWOEYYE..EE.........",
+  ".....E..EYYE..EYEOJJOOOJJOEYE..EYYE..E.....",
+  "....EYEEEYYYEEEYEOJJOOOJJOEYEEEYYYEEEYE....",
+  "....EYYYEYYYEEYYEOOEEEEEOAEYYEEYYYEYYYE....",
+  "....EYYYEEEEEYYYEOEWWEWWEAEYYYEEEEEYYYE....",
+  "..EEEYYEOOOOEEYYYEEEWWWEAEYYYEEOOOOEYYEEE..",
+  ".EYYYYEOOOOOOOEEYYEEEEEEEYYEEOOOOOOOEYYYYE.",
+  ".EYYYEOOJWOJWOOEYYYYEEEYYYYEOJWOOOJWOEYYYE.",
+  "..EYYEOOJJOJJOOEYYYEYYYEYYYEOJJOOOJJOEYYE..",
+  "...EYEOOJJOJJOOEYEEEYYYEEEYEOJJOOOJJOAEE...",
+  "..EYYEOOOEEEOOAEEYEEEYEEEYEEOOOEEEOOOAEYE..",
+  ".EYYYEOEWWEWEAAEYYYEGEGEYYYEAOEWEWWEAEYYYE.",
+  ".EYYYEOEWWWWEAEYYYYEGGGEYYYYEAEWWWWEAEYYYE.",
+  "..EEEYEEEEWEAEYEEEEEGGGEEEEEYEAEWEEAEYEEE..",
+  "....EYYEEEEEEYYYEE.EGGGE.EEYYYEEEEEEYYE....",
+  "....EYYYEYYYEEEEEGEEGGGEEGEEEEEYYYEYYYE....",
+  "....EYYEEYYEEGGGGEEEEEEEEEGGGGEEYYEEYYE....",
+  ".....EE.EYEGGGGGGEBBBBBBBEGGGGGGEYE.EE.....",
+  ".........EGGGGGGEBBBBBBBBBEGGGGGGE.........",
+  "........EGGGGGGGBBBBBBBBBBBGGGGGGGE........",
+  ".......EGGGGGGGEEEEEEEEEEEEEGGGGGGGE.......",
+  "........EGGGEEEEBBBBBBBBBBNEEEEGGGE........",
+  ".........EEE..EBBBBBBBBBBBBNE..EEE.........",
+  ".............EBBBYBBBYBBBYBBNE.............",
+  ".............EBBYYYBYYYBYYYBNE.............",
+  ".............EBBBYBBBYBBBYNNNE.............",
+  "..............EBBBBBBBBBBNNNE..............",
+  "..............EBBBBBBBNNNNNNE..............",
+  "...............ENNNNNNNNNNNE...............",
+  "................EENNNNNNNEE................",
+  "..................EEEEEEE..................",
+  "..........................................."
+ ]
+}

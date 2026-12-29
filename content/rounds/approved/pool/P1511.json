@@ -1,0 +1,103 @@
+{
+ "code": "P1511",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Волк в овечьей шкуре",
+ "theme": "Сто картинок с отсылками",
+ "family": "Лесные и горные животные",
+ "subject": "волк в овечьей шкуре",
+ "source": "оригинал Bloomlings",
+ "reference": "поговорка «волк в овечьей шкуре», Эзоп",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 1085,
+ "colours": 7,
+ "volumes": {
+  "W": {
+   "cells": 534,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 217,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 138,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "D": {
+   "cells": 136,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "Z": {
+   "cells": 30,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "Y": {
+   "cells": 18,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 12,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "................EEEEE....................",
+  "...............EWWWWWE...................",
+  "..........EEEEEWWWWWWWEEEEE..............",
+  ".........EWWWWEWWWWWWWWWWWWE.............",
+  "........EWWWWWEWWWWWWWWWWWWWE............",
+  "........EWWWWWWWWWWWWWWWWWWWE............",
+  ".......EWWWWWWWWWWWWWWWWWWWWXE...........",
+  ".......EWWWWWWWWWWWWXXWWWWWXXE...........",
+  "......EWEWWWWWWWWWWXXXWWWWXXEWE..........",
+  ".....EWWWWWWWWDDDDDDDDDXXXXWWWWE.........",
+  "...EEEWWWWWWDDDDDDDDDDDDXXWWWWWEEE.......",
+  "..EZZZWWWWWDEEDDDDDDEEDDDDWWWWXZZZE......",
+  ".EZZZZWWWWWDEEEEDDDDEEEEDDWWWXXZZZZE.....",
+  ".EZZZZZWWWWDYYJEEDDDYYJEEDXXXXZZZZZE.....",
+  "..EZZZEEWWDDYYJYYDDDYYJYYDDWXEEZZZE......",
+  "...EEEEWWWWDDYYYJJJJJYYYDDWWWWEEEE.......",
+  ".....EWWWWWDDEXXXJJJXXXEDDWWWWXE.........",
+  "......EWWWWEEXXXXXXXXXXXEEWWWXE..........",
+  "......EWWWWWEXXXXXXXXXXXEWWWWXE..........",
+  ".....EWEWWWWEXXEXXXXXEXXEWWWWEXE.........",
+  ".....EWEWWWWWEEXEEEEEXEEXWWWWEWE.........",
+  ".....EWEWWWWWXWEEEEEEEXXXXWWXEWE.........",
+  "....EWWWWWWWXWWWWWWWWWXXXXXXWWWEE........",
+  ".....EWWWWXXEWWWWWWWWWWXXXXWWWWE.........",
+  "....EWWWWWWEEWWWWWWWWWWXXXXWWWWWE...EEE..",
+  "...EWWWWWWWWWWWWWWWWWWWWWXXWWWWWWE.EDDDE.",
+  "...EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWEEDDDDE.",
+  "..EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWXEDDDE..",
+  "..EWWWWWWEWWWWWWWWWWWWWWWWWEWWWWXXEDDDE..",
+  "...EWWWWWEWWWWWWWWWWWWWWWWWEWWWXXEDDDDE..",
+  "...EWWWWWEWWWWWWWWWWWWWWWXXEWWXXXEDDDDE..",
+  "....EWEWWWEWWWWWWWWWWWWWXXEWWWEXEDDDDDE..",
+  ".....EWWWWWWWWWWWWWWWWXXXXWWWWXEDDDDDE...",
+  ".....EWWWWWWWWWWWWWWWWXXXWWWWWXEDDDDDE...",
+  "......EWWWWWWWWWWWWWWXXXXWWWXXXEDDDEE....",
+  "......EWWWWWEEEWWWWWXXEEEXXXXXEEEEE......",
+  ".......EEEDDDDDDXXXXXDDDDDDEXE...........",
+  "........EEDDDDDDDXXXDDDDDDDEE............",
+  "..........EDDDDDDEEEDDDDDDE..............",
+  "...........EEEEEE...EEEEEE...............",
+  "........................................."
+ ]
+}

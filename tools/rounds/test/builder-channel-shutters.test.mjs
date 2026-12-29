@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';import fs from 'node:fs';import {fileURLToPath} from 'node:url';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,'../../..');
 process.argv.splice(2,0,'noop');const LV=await import('../levels.mjs');process.argv.splice(2,1);
-const L=await import('../lib.mjs');const M=await import('../measure.mjs');const X=await import('../export.mjs');const {validate}=await import('../schema.mjs');
+const {recipeFitsPods}=await import('../wave.mjs');const L=await import('../lib.mjs');const M=await import('../measure.mjs');const X=await import('../export.mjs');const {validate}=await import('../schema.mjs');
 const {engine}=await import('../engine.mjs');const {R,T}=await engine();
 const rnd=s=>{s=s>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296;};};
 // a filled 20 × 18 picture of four materials (quadrants), deep enough for a channel (access depth up to 9)
@@ -49,7 +49,10 @@ test('placeIsland: an island of 25–40 % ringed by water, both exits on it on d
  const [p,q]=at.exits,cx=10.5,cy=7;let da=Math.abs(Math.atan2(p[1]-cy,p[0]-cx)-Math.atan2(q[1]-cy,q[0]-cx));if(da>Math.PI)da=2*Math.PI-da;assert.ok(da*180/Math.PI>=90);
  // the key holes never take the channel's cells; carved key spots keep the water and keep away from the channel
  assert.deepEqual(LV.keyHoles(b0),[]);const ks=LV.carveKeySpots(ISL,overlay,1,rnd(3),{avoid:LV.channelSpots(at)});
- if(ks){assert.deepEqual(ks.water,overlay.water,'the water stays');const kb=LV.withObjects(L.boardOf(ISL,ks),{channel:ch});const holes=LV.keyHoles(kb);assert.equal(holes.length,1);assert.ok(!LV.channelCells(kb).has(holes[0].key));}
+ if(ks){assert.deepEqual(ks.water,overlay.water,'the water stays');const kb=LV.withObjects(L.boardOf(ISL,ks),{channel:ch});const holes=LV.keyHoles(kb);assert.equal(holes.length,1);assert.ok(!LV.channelCells(kb).has(holes[0].key));
+  // nor a hero's face (build --face, tune.mjs): with the first spot forbidden the key stands elsewhere or nowhere
+  const had=new Set((overlay.keys||[]).map(String)),mine=o=>o.keys.map(String).filter(k=>!had.has(k)),first=mine(ks);assert.equal(first.length,4);
+  const off=LV.carveKeySpots(ISL,overlay,1,rnd(3),{avoid:[...LV.channelSpots(at),...first.map(k=>k.split(',').map(Number))]});assert.ok(!off||mine(off).length===4&&mine(off).every(k=>!first.includes(k)));}
  // a picture without depth or without an inner part has no island
  assert.equal(LV.placeIsland({id:'S',title:'s',rows:['GGGG','GGGG','GGGG']},null,rnd(1)),null);
  // a picture of few big areas touching its edges has no island of whole areas (a blob cut through them only on request)
@@ -86,6 +89,27 @@ test('candidate: the board\'s channel and shutters go into the level; the recipe
  // the export carries both (round-level.v1, the schema)
  const out=X.levelV1({level:101,cls:'Normal',picture:'ISL',recipe:'canal+shutters',definition:c.level},{});assert.ok(out.board.channel&&out.board.shutters);assert.deepEqual(out.mechanics,['canal','shutters']);
  assert.deepEqual(out.board.overlay.keys,pc.overlay.keys);assert.deepEqual(out.board.overlay.water,pc.overlay.water,'the export carries the water');});
+
+test('four types at once (17 §7): one built composition with its small doses, neither the key nor the shutter waits for the other, the rest refused',()=>{const four='links+hidden+latch+shutters';
+ for(const c of ['Normal','Hard'])assert.deepEqual(LV.doses(four,c,24,false),{links:[4,4],hidden:[1,2],latch:[1,1],shutters:[1,1]});
+ assert.deepEqual(LV.doses(four,'Super Hard',32,false),{links:[8,8],hidden:[1,1],latch:[1,1],shutters:[1,1]},'the stronger form: 20–30 % linked');
+ assert.match(LV.doses(four,'Super Hard',24,false).error,/28–48/);assert.match(LV.doses(four,'Normal',49,false).error,/24–48/);assert.match(LV.doses('links+seed+hidden+bud','Hard',30,false).error,/не строит/);
+ assert.ok(recipeFitsPods(four,28)&&!recipeFitsPods(four,27)&&!recipeFitsPods(four,49)&&recipeFitsPods('links+hidden',16)&&!recipeFitsPods('links+hidden',15)&&recipeFitsPods('none',8));
+ // a round picture of six colours in rings with two key holes
+ const RING={id:'RING4',title:'rings',rows:Array.from({length:38},(_,y)=>Array.from({length:40},(_,x)=>{const d=Math.hypot((x-19.5)/20,(y-18.5)/19);return (y===15||y===16)&&(x===12||x===13||x===27||x===28)?'.':d>1?'.':'GRBYPA'[Math.min(5,Math.floor((1-d)*6.5))];}).join(''))};
+ const b0=L.boardOf(RING),m=L.measure(RING),ps=LV.splitPods(m.volumes,m.N,null).pods;let made=0;
+ for(const seed of [1,2,3,4,5,6]){const sh=LV.placeShutters(b0,{cls:'Super Hard',role:'add',special:true,r:rnd(seed)});assert.ok(sh);const b=LV.withObjects(b0,{shutters:LV.shuttersOf(sh)}),A=sh[0].cells.length;
+  assert.ok(A>=.02*m.N&&A<=.04*m.N,`${A} of ${m.N}`);assert.equal(sh[0].count,LV.shutterCounts('Super Hard',m.volumes[sh[0].material])[0]);
+  const c=LV.candidate(RING,b,ps,4,four,'Super Hard',seed,false,.5,{latchWant:1});if(c.error)continue;const lv=c.level;if(lv.pods.some((p,i)=>p.mystery&&lv.latches.some(l=>lv.tray[l.column].slice(l.depth).includes(i))))continue;made++;
+  assert.deepEqual(R.validate(lv),[]);assert.deepEqual(LV.quartetErrors(lv),[]);assert.equal(LV.dosesOk(lv,'Super Hard'),null);
+  // what it refuses: a hidden pod behind the latch, the shutter's material locked up, the key walled in by the shutter
+  const l=lv.latches[0],back=lv.tray[l.column].slice(l.depth),mat=lv.shutters[0].material,by=(f,q)=>({...lv,pods:lv.pods.map((p,i)=>f(i)?{...p,...q}:p)});
+  assert.match(LV.dosesOk(by(i=>i===back[0],{mystery:'depth',group:undefined}),'Super Hard')||'',/скрыт/);
+  assert.match(LV.quartetErrors(by(i=>!back.includes(i)&&lv.pods[i].color===mat,{color:mat==='G'?'R':'G'})).join(),/заперт за засовом/);
+  assert.match(LV.quartetErrors({...lv,shutters:[{...lv.shutters[0],cells:[-1,1,-lv.w,lv.w].map(k=>l.key+k).concat([0,1,2,3].flatMap(k=>[l.key-2+k-2*lv.w,l.key-2+k+2*lv.w,l.key-2+(k-1)*lv.w,l.key+2+(k-1)*lv.w]))}]}).join(),/к ключу не пройти/);
+  assert.match(LV.shutterCountErrors({...lv,shutters:[{...lv.shutters[0],count:lv.shutters[0].count+5}]},'Super Hard',{special:true})[0],/наименьший/);
+  assert.match(LV.dosesOk({...lv,recipe:'links+hidden+latch'},'Super Hard'),/не совпадают|вне/);}
+ assert.ok(made>=2,`${made} of 6`);});
 
 test('the saved solution shows the exit choice, each exit is solved alone, the shutters open on the solution, the strategies take the exit',async()=>{
  const pc=LV.placeChannel(ISL,null,rnd(5));let b=L.boardOf(ISL,pc.overlay);b=LV.withObjects(b,{channel:LV.channelOf(b,pc.at)});

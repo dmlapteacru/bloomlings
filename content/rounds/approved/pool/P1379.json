@@ -1,0 +1,113 @@
+{
+ "code": "P1379",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Печь Емели",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Фольклор и легенды",
+ "subject": "печь емели",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 43,
+ "N": 1087,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 314,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 239,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 205,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 87,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 70,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "X": {
+   "cells": 60,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Z": {
+   "cells": 52,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "Y": {
+   "cells": 36,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 24,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  ".....................EEEEEEEEE...",
+  "....................ERRRRRRRRRE..",
+  "...................ERRRRRRRRRRE..",
+  "......EEEEEEEEE....ERRRRRRRRRRE..",
+  "....EERRRRRRRRRE....ERRRRRRRRRE..",
+  "...ERRRRRRRRRRRRE...EEWWWWWWEE...",
+  "...ERRRRRRRRRRRRE...EWWWWWWWXE...",
+  "...ERRRRRRRRRRRRE...EWWWWWWWXE...",
+  "...EYYYYYYYYYYYYE...EWWWWWWWXE...",
+  "....EYYYYYYYYYYYE...EWWWWWWWXE...",
+  "....EZZZZZZZZZZEE...EWWWWWWWXE...",
+  "....EZZZJJZJJZZZEEE.EWWWWWWWXE...",
+  "....EZZZJJZJJZZEBBBEEWWWWWWWXE...",
+  "....EZRRJJZJJRRBBBBBBEWWWWWWXE...",
+  ".....EZZEZZZEBBBBBBBBBEWWWWWXE...",
+  "....EEEEEEEEBBBBBEEBBBEWWWWWXE...",
+  "...EEEZZEBBBBBBBEZZEBBEWWWWWXE...",
+  "..EWEZZZZEBBBBBEZZZZEEEWWWWWEEE..",
+  ".EWWEZZZZEEEEEEEZZZZEEEEEEEEWWWE.",
+  ".EWWWWZWWWWWWWWWWWZWWWWWWWWWWWWE.",
+  ".EWWWWWWWWWWWWWWWWWWWWWWWWWWWWWE.",
+  ".EWWWWWWWWWXXXXXWWWWWWWWWWWWWWEE.",
+  "..EEXXXXXXXXXXXXXXXXXXXXXXXXXEE..",
+  "..EBBRRBBRRBBRRBBBRRBBRRBBRRBBE..",
+  "..EWWWWWWWWWWWWWWWWWWWWWWWWWWXE..",
+  "..EWWWWWWWWWWWWWWWWWWWWWWWWWWXE..",
+  "..EWWRWRWWWWWWWWWWWWWWWWWRWRWXE..",
+  "..EWRRRRRWWWWEEEEEEEWWWWRRRRRXE..",
+  "..EWWRYRWWWWEJJJJJJJEWWWWRYRWXE..",
+  "..EWRRRRRWWEJJJJJJJJJEWWRRRRRXE..",
+  "..EWWRWRWWEJJJJJJJJJJJEWWRWRWXE..",
+  "..EWWWWWWWEJJJJOJJJJJJEWWWWWWXE..",
+  "..EWWBWBWWEJJJJOOJOJJJEWWBWBWXE..",
+  "..EWBBBBBWEJJOJOOOOJJJEWBBBBBXE..",
+  "..EWWBYBWWEJOOOOYOOOJJEWWBYBWXE..",
+  ".EEWBBBBBWEJOOYYYYOOOJEWBBBBBXEE.",
+  ".EEWWBWBXXEJOYYWWYYOOJEXXBXBXXEE.",
+  ".ERRRRRRRREEEEEEEEEEEEERRRRRRRRE.",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "................................."
+ ]
+}

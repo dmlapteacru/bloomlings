@@ -1,0 +1,111 @@
+{
+ "code": "P1351",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Зебра с радужными полосками",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Саванна и джунгли",
+ "subject": "зебра",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 40,
+ "N": 763,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 231,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 187,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "J": {
+   "cells": 79,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "G": {
+   "cells": 61,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "R": {
+   "cells": 47,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 47,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "O": {
+   "cells": 46,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Y": {
+   "cells": 41,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "X": {
+   "cells": 24,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "..............................EE............",
+  "............................EEEWE...........",
+  "...........................EREWWWE..........",
+  "..........................ERRREWWE..........",
+  "..........................ERRRRWWEE.........",
+  ".........................EYRRRRWWWWEE.......",
+  "........................EYYYRWWWWWWWWE......",
+  "........................EYYYWWWWWJJJWE......",
+  ".......................EGYYYWWWWWJWJWWEE....",
+  "......................EGGGGWWWWWWJJJWWWWE...",
+  "......................EGGGGWWWWWWJJJWWWWJE..",
+  "......................EBGGGWWWWWWWWWWWWJJJE.",
+  ".....................EBBBBGWWWGGGWWWWWJJWJE.",
+  ".....................EBBBBGGGGGGWWWWWWJJJJE.",
+  "....................EOOBBBGGGWWWWYEEWWWWJJE.",
+  "...............EEEEEEOOOOGWWWWWYYYE.EEEEEE..",
+  "............EEEWWRWWWOOOWWWWYYYYWWE.........",
+  "....EEEEE.EEWWOWWRWWWWGOWYYYYYWWWE..........",
+  "...EJJJJJEBBWOOWRRWWWWGYYYYYWWWWRE..........",
+  "..EJJJJJJWBBWOOWRRWYWWGGYWWWWRRRE...........",
+  "..EJJJEEWWBBWOOWRRWYYWGGWWWRRRRE............",
+  "..EJJJEEWWBWWOOWRRWYYWGGWRRRRWWE............",
+  "..EJJJEEWWBWWOOWRRWYYWGGWBWWWWEE............",
+  ".EJJJJEEWWBWWOOWRRWYYWGGWBBEEEWE............",
+  ".EJJJJE.EWBBWOOWRRWYYWGGWBBWEEE.............",
+  "..EJJE.EXEEWOOOWRRWYWWGGWBWEWWE.............",
+  "...EE..EXXEOOOOERRWWWWGWWOOOOOE.............",
+  ".......EXXEOOOOERRWWWWGWEOOOOOE.............",
+  ".......EXXEWWWWEEEEEEEEEEWWWWWE.............",
+  ".......EXXEBBBBE......EXEBBBBBE.............",
+  ".......EXXEBBBBE......EXEBBBBBE.............",
+  ".......EXXEWWWWE......EXEWWWWWE.............",
+  ".......EXXEGGGGE......EXEGGGGGE.............",
+  ".......EXXEGGGGE......EXXEGGGGE.............",
+  ".......EJXEWWWWE......EJEWWWWWE.............",
+  ".......EJJEJJJJE......EJEJJJJJE.............",
+  "........EJEJJJJE......EJEJJJJJE.............",
+  ".........EEEEEE........EEEEEEE..............",
+  "............................................"
+ ]
+}

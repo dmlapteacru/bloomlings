@@ -1,0 +1,93 @@
+{
+ "code": "P1284",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Паучок в шляпе",
+ "theme": "Сто картинок на разные темы",
+ "family": "Насекомые и маленькие существа",
+ "subject": "паучок",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 32,
+ "N": 789,
+ "colours": 7,
+ "volumes": {
+  "V": {
+   "cells": 326,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "J": {
+   "cells": 283,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 62,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 44,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "H": {
+   "cells": 38,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "R": {
+   "cells": 27,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 9,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "..................JJJJJJJ..................",
+  ".................JPPPPPPPJ.................",
+  ".........JJJ....JPPPPPPPRRJ....JJJ.........",
+  "........JVVVJ...JPPPPWRRRRJ...JVVVJ........",
+  ".......JVVVVVJ..JPPPWYWRRRJ..JVVVVVJ.......",
+  "......JVVVJVVVJ.JPPPPWRRRRJ.JVVVJVVVJ......",
+  ".....JVVVJ.JVVJJYYYYRRRYYYYJJVVJ.JVVVJ.....",
+  "....JVVVJ..JVVVPPJJJJJJJJJJJVVVJ..JVVVJ....",
+  "....JVVJJJJJJVJPPPPPPPRRRRRRJVJJJJJJVVJ....",
+  "...JVVJVVVVVJVVJPPPPPPRRRRRJVVJVVVVVJVVJ...",
+  "..JVVVVVVVVVVJVJJJJJJJJJJJJJVJVVVVVVVVVVJ..",
+  ".JVVVVVVJJJVVVJHHHHHHHHVVVVVJVVVJJJVVVVVVJ.",
+  "..JVJVVJ...JVVHHWWWWHHHWWWWHVVVJ...JVVJVJ..",
+  "...JVVVJ..JJJJHWWWWWWHWWWWWWVJJJJ..JVVVJ...",
+  "...JVVJ.JJVVVHHWWJJWWHWWJJWWVVVVVJJ.JVVJ...",
+  "..JVVVJJVVVVVJHWWJJWWHWWJJWWVVVVVVVJJVVVJ..",
+  "..JVVJ.JVVVVVJHWWWWWWHWWWWWWVVVVVVVJ.JVVJ..",
+  ".JVVVJJVVVJJJHHHWWWWHHHWWWWVVVJJJVVVJJVVVJ.",
+  ".JVVJ.JVVJ..JVPPHHHHHHVVVVVPPVJ..JVVJ.JVVJ.",
+  ".JVJ.JVVVJ.JVVVHHHJVVVVVJVVVVVVJ.JVVVJ.JVJ.",
+  "..J..JVVJ..JVVVVVVVJJJJJVVVVVVVJ..JVVJ..J..",
+  ".....JVVJ..JVVJJVVVVWVWVVVVJJVVJ..JVVJ.....",
+  "....JVVVJ.JVVJ..JVVVVVVVVVJ..JVVJ.JVVVJ....",
+  "....JVVJ..JVVJ...JJJJVJJJJ...JVVJ..JVVJ....",
+  "....JVVJ..JVVJ.......J.......JVVJ..JVVJ....",
+  "....JVJ..JVVVJ...............JVVVJ..JVJ....",
+  ".....J...JVVJ.................JVVJ...J.....",
+  ".........JVVJ.................JVVJ.........",
+  ".........JVVJ.................JVVJ.........",
+  "..........JJ...................JJ..........",
+  "..........................................."
+ ]
+}

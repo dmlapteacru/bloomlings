@@ -1,0 +1,95 @@
+{
+ "code": "P1447",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Цыплята-ангелочки",
+ "theme": "Сто картинок с отсылками",
+ "family": "Птицы",
+ "subject": "цыплята-ангелочки",
+ "source": "оригинал Bloomlings",
+ "reference": "ангелы «Сикстинской мадонны», Рафаэль, 1512",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 28,
+ "N": 804,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 260,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 210,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "Z": {
+   "cells": 107,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "W": {
+   "cells": 79,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 64,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "O": {
+   "cells": 45,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 23,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "P": {
+   "cells": 16,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  "............E.................E.E..........",
+  "...........EEEE..............EYEYE.........",
+  "..........EEEEYE.............EYEYEE........",
+  "........EEYYYYEE...........EEYYYEYE........",
+  ".......EYYYYYYYYE.........EYYYYYYYYE.......",
+  "......EYYYYYYYYYYE.......EYYYYYYYYYYE......",
+  ".....EYYJJJYYYJJJYE.....EYJJJYYYJJJYYE.....",
+  "...EEEYJWWJJYJWWJJEEEEEEEJWWJJYJWWJJYEEE...",
+  "..EWWEYJWWJJYJWWJJYEWWWEYJWWJJYJWWJJYEWWE..",
+  ".EWWWEYJJJJJYJJJJJYEWWWEYJJJJJYJJJJJYEWWWE.",
+  ".EWWWEYPPJJOOYJJPPOEWWWEYPPJJYOOJJPPEEWWWE.",
+  "..EWWWEPPYEOOOYYPPEWWWWWEPPYYOOOEEPPEEWWE..",
+  "..EWWWEYYYEOOEOOOOEWWWWWEYYYYEOOEYYYEWWWE..",
+  "...EWWWEYYYEEOOOOEWWWEWWWEOOOOEEEYYYYEWE...",
+  "...EWWEEEEEEOEEEEOEWE.EWEEEEEEOEEYYYYYEE...",
+  "....EWEYEEYYYYYEEEEWE.EWEEEEYYYYYEYYYYOE...",
+  ".....EYYYYEEYEEYYYYE...EYYYYEYYYYYEYYYOE...",
+  ".....EYYYYYYEEYYYYEE...EYYYYYEEYYYEYYYOE...",
+  ".....EEYYEEEYYEEYEE.....EYYYYYYEEYEYYYE....",
+  "....EEEEEYYYYYYYEEEEEEEEEEYYYYYYYEYYYYE....",
+  "...EZZZZEYYYYYYOEZZZZZZZZZZEYYYYOEEYYEEE...",
+  "...EZZZZZEOOOOOOEZZZZZZZZZZZEOOOOEZZZZZE...",
+  "...EZZZZZZEEEEEEAAZZZZZZZZZZZEEEEAZZZZZE...",
+  "...EZZZZZZZZZAAAAZZZZZZZZZZZZZAAAAZZZZAE...",
+  "...EZZZZZZZZZAAAAAZZZZZZZZZZZZAAAAZZZAAE...",
+  "....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE....",
+  "..........................................."
+ ]
+}

@@ -26,6 +26,10 @@
 //   shutterOpen lines and before its repair and cellReveal lines; several buds in increasing order;
 // - well (17 §8, 2026-12-27): a delivery is a clear line whose cell is the well's nearest cell, then a wellFill line with the
 //   number left and, with its last delivery, a wellOpen line, both at the clear's time and before every other line of it;
+// - seed (17 §8, 2026-12-28): a seedRipe line the time of the clear that did the last of its parent's work, after every other
+//   line of that change; a plant line the commit's time (it is the command's own line, followed by the reveal and latchOpen
+//   lines it causes). A planting command is {type:'plant', seed, column, atUs}; while a seed is ripe the clock stands still, no
+//   other command is accepted, and `nothing pending` below is the engine's `pending` (false until the planting);
 // - depart `route=` is the route's cell count (entry … target, both included), the pilot's routeLength;
 // - a step line's time is the step's own time; complete carries the release time;
 // - `steps` in the signature are `atUs:type:idOrPod`, check steps included, in the timeline's step order;
@@ -54,12 +58,15 @@ export function engineLevel(def){return {id:def.number,w:def.board.w,h:def.board
  // water channel and shutters (17 §8, 2026-11-05): board.channel, board.shutters of round-level.v1
  ...(def.board.channel?{channel:{spring:def.board.channel.spring,exits:def.board.channel.exits.map(e=>({cell:e.cell,route:e.route.slice(),rideUs:e.rideUs}))}}:{}),
  ...(def.board.shutters?{shutters:def.board.shutters.map(s=>({cells:s.cells.slice(),material:s.code,count:s.count}))}:{}),
+ // Bloom's seeds (17 §8, 2026-12-28): seeds of round-level.v1
+ ...(def.seeds?{seeds:def.seeds.map(s=>({parent:s.parent,child:s.child,columns:s.columns.slice()}))}:{}),
  // Bloom's closed buds (17 §8, 2026-12-24): board.buds of round-level.v1
  ...(def.board.buds?{buds:def.board.buds.map(b=>({cells:b.cells.slice(),count:b.count}))}:{}),
  // Drop's wells (17 §8, 2026-12-27): board.wells of round-level.v1
  ...(def.board.wells?{wells:def.board.wells.map(o=>({cells:o.cells.slice(),material:o.code,count:o.count}))}:{})};}
-// a command of a fixture or a route ({type:'tap',pod} | {type:'bridge',choice} | {type:'channel',exit}) as the engine's action
-export const actionOf=a=>a.type==='bridge'?{type:'bridge',choice:a.choice}:a.type==='channel'?{type:'channel',exit:a.exit}:{type:'tap',pod:a.pod};
+// a command of a fixture or a route ({type:'tap',pod} | {type:'bridge',choice} | {type:'channel',exit} |
+// {type:'plant',seed,column}) as the engine's action
+export const actionOf=a=>a.type==='bridge'?{type:'bridge',choice:a.choice}:a.type==='channel'?{type:'channel',exit:a.exit}:a.type==='plant'?{type:'plant',seed:a.seed,column:a.column}:{type:'tap',pod:a.pod};
 
 // ---- canonical event log (contract table) ----
 // commit, reveal and bridge come from Timeline.commit's result; depart, arrive, clear, return and complete from the
@@ -84,6 +91,9 @@ export function lineOf(e,nowUs){
   // Drop's well (17 §8, 2026-12-27): a delivery and the number left; the well full, at the time of its last delivery
   case 'wellFill':return `${e.at!=null?us(e.at):nowUs} wellFill well=${e.well} left=${e.left}`;
   case 'wellOpen':return `${e.at!=null?us(e.at):nowUs} wellOpen well=${e.well}`;
+  // Bloom's seed (17 §8, 2026-12-28): ripe at the time of the clear that did its parent's last work; planted (the commit's time)
+  case 'seedRipe':return `${e.at!=null?us(e.at):nowUs} seedRipe seed=${e.seed}`;
+  case 'plant':return `${nowUs} plant seed=${e.seed} pod=${e.pod} column=${e.column}`;
   // Twig's repair of the fifth place (17 §8, 2026-12-13): the fifth place added at the time of the clear that reached its count
   case 'repair':return `${e.at!=null?us(e.at):nowUs} repair slot=${e.slot}`;
   case 'depart':{const [id,pod,cell,,start,arrive,clear,done,routeLength]=e.plan;return `${us(start)} depart id=${id} pod=${pod} cell=${cell} arrive=${us(arrive)} clear=${us(clear)} done=${us(done)} route=${routeLength}`;}
@@ -139,14 +149,15 @@ export async function solutionFixture(def,route){const X=await recorder(def),{t}
 // loop: settle the moment (process every step due at now); Won → stop; moves = R.legal (for each column in order its
 // top pod if tappable, given as its group's first member, each group once; then every buildable bridge by choice
 // index; with `bridge` set, only that bridge's choice; then every channel exit while ready, with `exit` set only that
-// exit); canWait = some pending step is not arrive/return; no move: wait if anything is pending, else stop;
+// exit; a ripe seed's two columns alone while it waits); canWait = the timeline is pending (it is not while a seed waits for
+// its planting) and some step is not arrive/return; no move: wait if anything is pending, else stop;
 // k = floor(r × (moves + canWait)); k = moves.length means wait: repeat { e = first pending step; advance to e.at
 // (that whole moment); stop if e is not arrive/return }, then settle the moment.
 export async function randomGameFixture(def,seed,bridge=null,exit=null){const X=await recorder(def),{R,t}=X,r=rng(seed);let guard=0;
  const settleNow=()=>{while(t.pending&&t.steps[0].at<=t.now+1e-7)X.advance(0);};
  const waitEvent=()=>{while(t.pending){const e=t.steps[0];X.advance(Math.max(0,e.at-t.now));if(isStateStep(e))break;}settleNow();};
  while(guard++<200000){settleNow();if(t.state.status==='Won')break;
-  const moves=R.legal(t.state).filter(a=>!t.check(a)&&(bridge===null||a.type!=='bridge'||a.choice===bridge)&&(exit===null||a.type!=='channel'||a.exit===exit)),canWait=t.steps.some(isStateStep);
+  const moves=R.legal(t.state).filter(a=>!t.check(a)&&(bridge===null||a.type!=='bridge'||a.choice===bridge)&&(exit===null||a.type!=='channel'||a.exit===exit)),canWait=t.pending&&t.steps.some(isStateStep);
   if(!moves.length){if(t.pending){waitEvent();continue;}break;}
   const k=Math.floor(r()*(moves.length+(canWait?1:0)));
   if(k===moves.length){waitEvent();continue;}

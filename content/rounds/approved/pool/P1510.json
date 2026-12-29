@@ -1,0 +1,115 @@
+{
+ "code": "P1510",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Ящерка видит в зеркале дракона",
+ "theme": "Сто картинок с отсылками",
+ "family": "Мебель и уютные уголки",
+ "subject": "ящерка и зеркало",
+ "source": "оригинал Bloomlings",
+ "reference": "мотивирующая картинка «кем ты себя видишь»",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 36,
+ "h": 43,
+ "N": 996,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 272,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 245,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "N": {
+   "cells": 205,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "Y": {
+   "cells": 127,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "L": {
+   "cells": 43,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "R": {
+   "cells": 40,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 26,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 25,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 13,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "....................................",
+  "...................EE...............",
+  "..................ERRE..............",
+  ".................ERRRRE.............",
+  "................ERRRRREE............",
+  "..............EEERRRRREYEE..........",
+  "............EEYYYERRRREYYYEE........",
+  "...........EYYYYYNNNNNNYYYYYE.......",
+  "..........EYYYENNNNNNNNNEYYYYE......",
+  ".........EYYYEWWNNNNNNNNWEYYYYE.....",
+  "........EYYYNEWNNNNNNNNNWWENYYE.....",
+  "........EYYNEWWNNNNNNNNNWWENYYYE....",
+  ".......EYYYNNEWWEEEEEEENWWENNYYYE...",
+  ".......EYYNNNNWWGGGGGGGWWWNNNNYYE...",
+  "......EYYYNNNNEGGGGGGGGGGENNNNYYE...",
+  "......EYYNNNNEGGGGGGGGGGGGENNNEYYE..",
+  "......EYERRREGGEEEGGGEEEGGGERRREYE..",
+  "......EYERRREEEYYGGGGGYYEEGRRRREYE..",
+  ".....EYYYERREGYJYGGGGGYJYGGRRREYYE..",
+  ".....EYYENNREGYYYGGGGGYYYGGERNNYYYE.",
+  ".....EYYENNNEGGGGGGGGGGGGGGENNNEYYE.",
+  ".....EYYENNNNEELLLLLLLLLEEENNNNEYYE.",
+  ".....EEYENNNNELLEELLLEELLLENNNNEYYE.",
+  "....EEGEGEENNELLLLLLLLLLLLENNNNYYE..",
+  "...EGGGGGGGENEEEEEEEEEEEELENNNNYYE..",
+  "..EGGGGGJJJGENEWWLLLLLWWLENNNNNYYE..",
+  ".EGGGGGGJWJGGENWLLLLLLLWENNNNNYYYE..",
+  ".EGGGGGGJJJGGENNEEEEEEEENNNNNNYYE...",
+  ".EGGGGGGJJJGGENNNNNNNNNNNNNNNNYYE...",
+  ".EGGGGGGGEGGEENNNNNNNNNNNNNNNYYE....",
+  "..EGGGGGGGEEEEEENNNNNNNNNNNNYYYE....",
+  "..EEGGGGGGGGGGGGENNNNNNNNNNEYYE.....",
+  "..EGGGGGGGGGGGGENNNNNNNNNNEYYE......",
+  "..EGGGGGGGGGEEENNNNNNNEENEYYE.......",
+  "..EGGGGGGGEEEEEEENNNNEGGEYYE........",
+  "..EGGGGGGGGEEEEEEEEEEGGEYYE.........",
+  "..EGGGGGGGGGGGGGEEEGGGGEEEE.........",
+  "...EEGGGGGGGGGGGGGGGGGEAAAAE........",
+  "...EGGGGGGGEGGGGGGGGGEAAAAAAE.......",
+  "..EGGGGGGGGGEGGGGGGEEAAAAAAAE.......",
+  "...EEEEEEEEEEEEEEEEAAAAAAAAE........",
+  "............EEEEEEEEEEEEEEE.........",
+  "...................................."
+ ]
+}

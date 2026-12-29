@@ -1,0 +1,98 @@
+{
+ "code": "P1503",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Огурец на скотче",
+ "theme": "Сто картинок с отсылками",
+ "family": "Свет и домашний декор",
+ "subject": "огурец на скотче",
+ "source": "оригинал Bloomlings",
+ "reference": "шутка про фрукт, приклеенный к стене",
+ "locked": null,
+ "stages": [
+  "4–9",
+  "61+"
+ ],
+ "w": 30,
+ "h": 37,
+ "N": 517,
+ "colours": 7,
+ "volumes": {
+  "G": {
+   "cells": 148,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "E": {
+   "cells": 137,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 113,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "M": {
+   "cells": 55,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "L": {
+   "cells": 28,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "..............................",
+  ".....................EE.......",
+  "....................EEEE......",
+  "...............EEEEEEEEE......",
+  "..............EGGGGGGEE.......",
+  ".............EGGGGGGGGE.......",
+  ".............EGGGGGGGGGE......",
+  "............EGGGGLLGGGGE......",
+  "...........EGLLGGLLGGGGME.....",
+  "..........EGGLLGGGGGGGMME.....",
+  ".........EGGGGGGGGGGGMME......",
+  ".........EGGGGGGGGJJMMME......",
+  "........EGGGJJGGGJWJJME.......",
+  "........EGGJWJJGGJWJJE........",
+  "........EGGJWJJGGJJJJE........",
+  ".......EGGGJJJJGGGJJE.........",
+  ".......EGGGGJJGEEMMME.........",
+  ".......EGGGGGGEEEEME..........",
+  ".......EGLLGGGEEEEME..........",
+  ".......EGLLGGGGEEMME..EEEEE...",
+  "......EGGGGGGGLLMMMEEEXXXXXE..",
+  "......EGGGGGGGLLEEEXXXXXXWXE..",
+  "......EGGGGGEEEXXXXXXXXXWXXE..",
+  "......EGEEEEXXXXXXXXXXXXXXXXE.",
+  ".....EEEXXXXXXXXXXXXXXXXXEEE..",
+  "..EEEXXXXXXXXXXXXXXXXEEEE.....",
+  ".EXXXXXXXXXXXXXXXXEEE.........",
+  ".EXXXWXXXXXXXXEEEEME..........",
+  ".EXXWXXXXXXEEGGGMMMME.........",
+  "..EXXXXXELLGGGGGLLMME.........",
+  "..EXEEEEMLLGGGGGLLMME.........",
+  "...E...EMMGGGGGGMMME..........",
+  ".......EMMGGLLGMMMME..........",
+  "........EMMMLLMMMME...........",
+  ".........EMMMMMMME............",
+  "..........EEEMEEE.............",
+  ".............................."
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "code": "P1499",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Земля на трёх слонах и черепахе",
+ "theme": "Сто картинок с отсылками",
+ "family": "Доисторический мир",
+ "subject": "плоская земля",
+ "source": "оригинал Bloomlings",
+ "reference": "древний миф о плоской Земле",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 44,
+ "N": 1188,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 378,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 226,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "B": {
+   "cells": 209,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "A": {
+   "cells": 141,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "G": {
+   "cells": 111,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 47,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 40,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 36,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "........EEE..............................",
+  ".......EYYYE.........E...................",
+  "......EYYYYYE.......EXE..................",
+  ".....EYYYYYYE.......EWE..................",
+  "......EYYYYYE......EWWW..................",
+  "......EYYYYYE......EXXXE.................",
+  ".......EYYYEWE.....EXXXE.....EE..........",
+  "........EEEWWW....EXXXXE....EWXE.........",
+  "..........EXXXE...EXXXXXE...WWWE.........",
+  "..........EXXXE...EXXXXXE..EXXXXE........",
+  ".........EXXXXXEEEXXXXXXEEEEXXXXE........",
+  "......EEEEXXXXXEEEEXXXXXEEEXXXXXXEE......",
+  "...EEEEGEEXXXXEEEGGEEEEEGGEEEEEEEEEEEE...",
+  "..EEEEGGGGEEEEGGGGGGGGGGGGGGGGGGGGGEEEE..",
+  ".EBBBBEEEEEEEEEEEEEEEEEEEEEEEEEEEEEBBBBE.",
+  ".EBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBE.",
+  ".EBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBE.",
+  ".EBBWWBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBE.",
+  ".EBBBBWWBBBWWBBBBBBBBBBBWWBBBBBWWBBBBBBE.",
+  "..EBBBBBBBBBBWWBBBWWBBBBBBWWBBBBBWWBBBE..",
+  "..EEEEEBBBBBBBBBBBBBWWBBBBBBBBBBBBEEEEE..",
+  "..EXEXXEEEEEEEEBBBBBBBBBBBEEEEEEEEXXEXE..",
+  ".EXXEJWXXXJWXEXEEJWEEEJWEEXEXJWXXXJWEXXE.",
+  ".EXEXJJXXXJJXEXEXJJXXXJJXEXEXJJXXXJJXEXE.",
+  ".EXEXJJXEEJJXEXEXJJXXXJJXEXEXJJEEXJJXEXE.",
+  "..EEXXEXXXEXXEXEXXEXXXEXXEXEXXEXXXEXXEE..",
+  "..EXEXEXXXEXXEEEXXEXXXEXXEEEXXEXXXEXEXE..",
+  "...EEXEXXXEXEE.EEXEXXXEXEE.EEXEXXXEXEE...",
+  ".....EEXXXEXE...EXEXXXEXE...EXEXXXEE.....",
+  "......EXXXEE.....EEXXXEEEEEE.EEXXXE......",
+  "......EXXXE..EEEEAEXXXEAAAAAEEEXXXE......",
+  ".....EEEXXXEEAAAAAAEXXEAAAAAAAEXXXE......",
+  "....EGGEXXXEAAAAAAAEXXEAAAAAAAAEXXE......",
+  "...EGGGGEEEEAAAAAAAAEEAAAAAAAAAAEEE......",
+  "..EGGGGGGGGEAAAYYAAAAAAYYAAAAAYYAAAE.....",
+  "..EJWGGGJWGGEAAYYAAAAAAYYAAAAAYYAAAE.....",
+  ".EGJJGGGJJGGEAAAAAAAAAAAAAAAAAAAAAAE.....",
+  "..EGGEGEGGGGEEAAAAAYYAAAAAYYAAAEEEE......",
+  "..EGGGEGGGGGGGGAAAAYYAAAAAYYAGGGGGE......",
+  "...EGGGGGGGGGGGGEAAAAAAAAAAEGGGGGGGE.....",
+  "....EEGGEEGGGGGGEEEEEEAEEEEEGGGGGGE......",
+  "......EE..EEEEEE......E.....EEEEEE.......",
+  "........................................."
+ ]
+}

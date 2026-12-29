@@ -1,0 +1,98 @@
+{
+ "code": "P1411",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Расписные валенки",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Одежда и аксессуары",
+ "subject": "валенки",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 37,
+ "N": 998,
+ "colours": 7,
+ "volumes": {
+  "W": {
+   "cells": 393,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 200,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "J": {
+   "cells": 126,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 108,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "X": {
+   "cells": 105,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "B": {
+   "cells": 48,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "G": {
+   "cells": 18,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  ".........EEEEEEEEEE.....EEEEEEEEEE.........",
+  "........EREEEEEEEERE...EREEEEEEEERE........",
+  ".......ERRRRRRRRRRRRE.ERRRRRRRRRRRRE.......",
+  "......ERRRRRRRRRRRRRE.ERRRRRRRRRRRRRE......",
+  ".......ERRRRRRRRRRREE.EERRRRRRRRRRRE.......",
+  ".......EEWWWWWWWWXXXE.EWWWWWWWWWXXEE.......",
+  ".......EWWBWWBWWBXXXE.EWWWBWWBWWBXXE.......",
+  ".......EWWWBWBWBWWXXE.EWWWWBWBWBWXXE.......",
+  ".......EWWWWBBBWWWXXE.EWWWWWBBBWWXXE.......",
+  ".......EWWBBBWBBBWXXE.EWWWBBBWBBBXXE.......",
+  ".......EWWWWBBBWWWXXE.EWWWWWBBBWXXXE.......",
+  ".......EWWWBWBWBWWXXE.EWWWWBWBWBXXXE.......",
+  ".......EWWBWWBWWBWXXE.EWWWBWWBWWBXXE.......",
+  ".......EWWWWWWWWWWXXE.EWWWWWWWWWXXXE.......",
+  ".......EWWWWWWWWWWXXE.EWWWWWWWWWXXXE.......",
+  ".......EWWWWWWWWWXXXE.EWWWWWWWWWXXXE.......",
+  ".......EWWWWWWWWWXXXE.EWWWWWWWWWXXXE.......",
+  ".......EWWWWRWRWWXXXE.EWWWWWRWRWXXXE.......",
+  ".......EWWWRRRRRWXXXE.EWWWWRRRRRXXXE.......",
+  ".......EWWWWRGRWWXXXE.EWWWWWRGRWXXXE.......",
+  ".......EWWWRRRRRWXXXE.EWWWWRRRRRXXXE.......",
+  ".......EWWWWRWRWWXXXE.EWWWWWRWRWXXXE.......",
+  "......EEWWGGWWWWGGXE...EWGGWWWWGGWWEE......",
+  ".....EWWWWWGGWWGGEE.....EEGGWWGGWWWWWE.....",
+  "....EWWWWWWWWWWXXE.......EWWWWWWWWWWWWE....",
+  "...EWWWWWWWWWWWWWXE.....EWWWWWWWWWWWWWWE...",
+  "..EWWWWWWWWWWWWWWWE.....EWWWWWWWWWWWWWWXE..",
+  "..EWWWWWWWWWWWWWWXXE...EWWWWWWWWWWWWWWXXE..",
+  "..EEEWWWWWWWWWWWXXXE...EWWWWWWWWWWWWWXEEE..",
+  ".EJJJJJXXJJJJJJJJJJE...EJJJJJJJJJJXXJJJJJE.",
+  "..EJJJJJJJJJJJJJJJJE...EJJJJJJJJJJJJJJJJE..",
+  "...EJJJJJJJJJJJJJJE.....EJJJJJJJJJJJJJJE...",
+  "....EJJJJJJJJJJJJE.......EJJJJJJJJJJJJE....",
+  ".....EEEJJJJJJEEE.........EEEJJJJJJEEE.....",
+  "........EEEEEE...............EEEEEE........",
+  "..........................................."
+ ]
+}

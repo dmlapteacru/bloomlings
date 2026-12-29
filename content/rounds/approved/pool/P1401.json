@@ -1,0 +1,99 @@
+{
+ "code": "P1401",
+ "state": "used",
+ "usedBy": "L0483",
+ "version": 1,
+ "title": "Каменная гаргулья с голубем",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Дома и архитектура",
+ "subject": "гаргулья",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 1031,
+ "colours": 6,
+ "volumes": {
+  "X": {
+   "cells": 396,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "E": {
+   "cells": 299,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "D": {
+   "cells": 226,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "B": {
+   "cells": 62,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "G": {
+   "cells": 32,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "N": {
+   "cells": 16,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................................",
+  "....................EEE................",
+  "...................EBBBE...............",
+  "..................EBBBBBE..............",
+  "..................EBBBDGBEE............",
+  ".................EEBBBDDBEEE...........",
+  "...........EEEEEEBBBBBBBBEE............",
+  "..........ENNNNBBBBBBBBBE..............",
+  "..........ENNNNBBBBBEEBBE..............",
+  "..E........EENEBBBBBBBBBBEE.........E..",
+  ".EXEE......EXEBBNNNNBBBBEEXE......EEXE.",
+  ".EXXXEE....EXXEBBNNNBBBBEXXE....EEXXEE.",
+  ".EXXXXXEE...EXXEEEEEEEEEXXE...EEXXXXEE.",
+  "..EXXXXXXE..EXEXXXXXXXXXEEE..EXXXXXXE..",
+  "..EXXXXXXXE.EEXXXXXXXXXXXEE.EXXXXXXXE..",
+  "..EXXXXXXDDEEXXXXXXXXXXXXDEEXXXXXXXXE..",
+  "..EXXXXXXDDEEXXEEEEXEEEEXDEEXXXXXXXXE..",
+  "..EXXXXXXDDDEXEDGGEXEGGDEDEDDXXXXXXXE..",
+  ".EXXXXXXXDDDEXXEEEEEEEEEDDEDDXXXXXXXDE.",
+  ".EXXXXXXXXDDEXXEXXXXXXXEDDEDDXXXXXXXDE.",
+  ".EXXXXXXXXDDDEDEXXEXEXXXEEDDDXXXXXXXDE.",
+  ".EXXXXXXXXDDDDEEXEEEEEXEEDDDDXXXXXXDDE.",
+  "..EEXXXXXXXDDDEEEGEEEGEEEDDDDXXXXXXEE..",
+  "....EXXXXXXDDDDXEEEEEEEDDDDDDDXXXXE....",
+  "....EXXXXXXDDDEXXXXXDDDDEDDDDDXXXXE....",
+  "....EXXXXXDDDDEEEXXXXXEEEDDDDXXXXDE....",
+  "....EXXXXXDDDEXXXXXXXXXXDEDDDDXXXDE....",
+  ".....EDDDDDDDEXXXXXXXXXXDEDDDDDDDE.....",
+  "......EEEEEDDEXXXXXXXXXXDEDDEEEEE......",
+  "...........EEEXXXXXXXXXXDEEE...........",
+  "...........EXXEXXXXXXXXXEXXE...........",
+  "..........EXXXEXXXEXEXXXEXXXE..........",
+  ".........EXXXXXXXXEXEXXXXXXXDE.........",
+  ".........EXXXXDXXXEDEXXXXXXXDE.........",
+  ".........EXXXDDXXXDEXXXXXXXDDE.........",
+  ".........EDDDDDXXXDEXXXDXXDEEE.........",
+  "......EEEGEEXXDDDDDEXXDDDXEGGEEE.......",
+  ".....EGGGGGGXXDEEEEEEEEEXXGGGGGGE......",
+  "......EGGGGGDDDDDDDDDDDDDDGGGGGE.......",
+  ".......EEEDDDDDDDDDDDDDDDDDDDDDE.......",
+  ".......EDDDDDDDDDDDDDDDDDDDDDDDE.......",
+  ".......EDDDDDDDDDDDDDDDDDDDDDDDE.......",
+  "........EEEEEEEEEEEEEEEEEEEEEEE........",
+  "......................................."
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "code": "P1375",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Бегемот чистит зубы",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Саванна и джунгли",
+ "subject": "бегемот",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 42,
+ "N": 872,
+ "colours": 9,
+ "volumes": {
+  "H": {
+   "cells": 330,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "E": {
+   "cells": 243,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "V": {
+   "cells": 83,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "W": {
+   "cells": 50,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "B": {
+   "cells": 50,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "P": {
+   "cells": 44,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 25,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "S": {
+   "cells": 19,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "......................................",
+  "......EE...........EE.................",
+  ".....EHHE.........EHHE................",
+  "....EHHHHE.......EHHHHE...............",
+  "....EHHHHEEEEEEEEEHHHHE...............",
+  "....EHHHEHHHHHHHHHEHHEE...............",
+  ".....EEHHHHHHHHHHHHHEE................",
+  ".....EHHJJHHHHHHHJJHHE................",
+  "....EHHJWJJHHHHHJWJJHHE...............",
+  "....EHHJWJJHHHHHJWJJHHE...............",
+  "...EHHHJJJJHHHHHJJJJHVVE..............",
+  "...EHHHHJJHHHHHHHJJHVVVE..............",
+  "...EHHHHHHHHHHHHHHHHHVVE..............",
+  "...EHHEEEEHHHHHHHEEEEHHE..............",
+  "..EHHEHHHHEHHHHHEHHHHEHHE.............",
+  ".EHHEHHEEHHHHHHHEHEEHHEHHE............",
+  ".EHHEHHEEHHHHHHHHHEEHHEHHE............",
+  ".EHHHEHHEEEEHHHHEEEHHEVVVE............",
+  ".EVHHHEEWWEWEEEEEWWEEVVVVE............",
+  "..EVVVVEWWEWWWWWWEWWEVVVE.............",
+  "...ESSESSEWWWWWWWWEWEEEE..............",
+  "...SSWSSWSWWWWWWWWEERRRE..............",
+  "...SWSSSSSWWWWWWWWEEEERE..............",
+  "..EESSRSSREEEEWWWBBBBBEEEE............",
+  ".EHERRRRRRRRRREEBBBBBBBBBBEEEEE.......",
+  ".EHERRRRRRPPPPPPEBBBBBBBBBBBBBBEEEE...",
+  ".EHHERREPPPPPPPPPEEEEBBBBBBBBBBBBBBE..",
+  ".EHHHHREPPPPPPPPPPPEEEEEEEBBBHHHHBBBE.",
+  "..EHHHHEPPPPPPPPPPPEHHVVE.EEHHHHHHBE..",
+  "...EHHHHEEPPPPPPPEEHVVVE...EHHHHHHVE..",
+  "....EHHHHHEEEEEEEVVVVVE....EHHHHVVE...",
+  "...EHEEHHHHHVVVVVVVVEEHE....EVVVVE....",
+  "...EHHHEEEEEVVVEEEEEHHHE.....EEEE.....",
+  "..EHHHHHHHHHHHHHHHHHHHHVE.............",
+  "..EHHHHHHHHHHHHHHHHHHVVVE.............",
+  "...EHHHHHHHHHHHHHHHVVVVE..............",
+  "...EHHHHHHHHHHHHVVVVVVVE..............",
+  "....EHHHHHHHHHHHVVVVVVE...............",
+  ".....EEHHHHHHHHVVVVVEE................",
+  ".......EEEVVVVVVVEEE..................",
+  "..........EEEEEEE.....................",
+  "......................................"
+ ]
+}

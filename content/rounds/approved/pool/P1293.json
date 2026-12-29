@@ -1,0 +1,91 @@
+{
+ "code": "P1293",
+ "state": "used",
+ "usedBy": "L0477",
+ "version": 2,
+ "title": "Аксолотль",
+ "theme": "Сто картинок на разные темы",
+ "family": "Морские и пресноводные обитатели",
+ "subject": "аксолотль",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 35,
+ "N": 961,
+ "colours": 6,
+ "volumes": {
+  "K": {
+   "cells": 396,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "E": {
+   "cells": 236,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 116,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 111,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "W": {
+   "cells": 70,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 32,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "...EEE...........EEEEEEEEE...........EEE....",
+  "..ERRREE......EEEKKKKKKKKKEEE......EERRRE...",
+  "..ERRRRRE....EKKKKKKKKKKKKKKKE....ERRRRRE...",
+  "...ERRRRRE.EEKKKKKKKKKKKKKKKKKEE.ERRRRRE....",
+  "....ERRRRREKKKKKKKKPKKKPKKKKKKKKERRRRRE.....",
+  ".....ERRREKKKKKKKKKKKKKKKKKKKKKKKERRRE......",
+  "..EEEEERREKKKKKKKKKKKKKKKKKKKKKKKERREEEEE...",
+  ".ERRRRRREKKKKKKKKKKKKKKKKKKKKKKKKKERRRRRRE..",
+  ".ERRRRRREKKKJJJJKKKKKKKKKKKJJJJKKKERRRRRRE..",
+  "..EERRRREKKKJWWJKKKKKKKKKKKJWWJKKKERRRREE...",
+  "....EEEREKKKJWWJKKKKKKKKKKKJWWJKKPEREEE.....",
+  "....ERRREKKKJJJJKKKKKKKKKKKJJJJKPPERRRE.....",
+  "...ERRRREKKKJJJJKEKKKKKKKEKJJJJPPPERRRRE....",
+  "..ERRRRRREPPPKKKKKEEKKKEEKKKKPPPPERRRRRRE...",
+  ".ERRRRREEEPPPKKKKKKKEEEKKKPPPPPPPEEERRRRRE..",
+  "..EEEEE....EPPKKKKKKKKPPPPPPPPPE....EEEEEE..",
+  "............EPPPPPPPPPPPPPPPPPE......EKKEE..",
+  ".............EEPPPPPPPPPPPPPEE.......EKKKE..",
+  "...............EEEEPPPPPEEEE.........EKKKKE.",
+  "..............EKKKKKEEEKKKKKE........EKKKKE.",
+  ".............EKKKKKEWWWEKKKKKE.......EKKKKE.",
+  ".............EKKKKWWWWWWWKKKKEE.....EKKKKKE.",
+  "............EKKKEWWWWWWWWWEKKPEEEEEEEKKKKKE.",
+  "............EKKKEWWWWWWWWWEKKPEKKKKKKKKKKKE.",
+  "............EKKEEWWWWWWWWWWEKPEKKKKKKKKKKE..",
+  "............EKEKKKWWWWWWWKKKEPEKKKKKKKKKPE..",
+  "............EKEKKKWWWWWWWKKKEEKKKKKKKKKPE...",
+  ".............EKKKKPWWWWWKKKKPEPKKKKKKPPE....",
+  ".............EKKKKPWWWWWKKKKPEPPKKKPPPE.....",
+  ".............EKKKPPEEEEEKKKKPEPPPPPPEE......",
+  ".............EKKKPEPPPPPEKKPPEEEEEEE........",
+  "..............EPPEEEEPEEEEPPE...............",
+  "...............EE....E....EE................",
+  "............................................"
+ ]
+}

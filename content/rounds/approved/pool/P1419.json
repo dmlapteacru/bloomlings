@@ -1,0 +1,110 @@
+{
+ "code": "P1419",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Богатырь с булавой",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Герои приключений",
+ "subject": "богатырь",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 872,
+ "colours": 8,
+ "volumes": {
+  "R": {
+   "cells": 221,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 219,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 132,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "A": {
+   "cells": 102,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 89,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "D": {
+   "cells": 63,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "Z": {
+   "cells": 36,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 10,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................................",
+  "..................EEE..................",
+  ".................ERRRE.................",
+  ".................ERRRE.................",
+  ".................EXRDE.................",
+  ".................EXXDE.................",
+  "................EXXXXDE................",
+  "................EXXXXXE................",
+  "...............EXXXXXXXE...............",
+  "..............EXXXXXXXXDE..............",
+  ".............EXXXXXXXXXDDE.............",
+  ".............EXXXXXXXXXDDE.............",
+  "............EXXXXXXXXXXDDDE............",
+  "............EXXXXXXXXXXDDDE...EE..E....",
+  "............EEXXXXXXXXXDDEE..EXXEEXE...",
+  "...........EYYXXXXXXXXXDDYYE.EXXDDXXE..",
+  "...........EYYYYYYYYYYYYYYYE.EDDDDDDE..",
+  "...........EYYYYJJYYYJJYYYYEEDDDDDDDXE.",
+  "............EEEEJYEEEJYEEEEEEEDDDDDDXE.",
+  "............EZZZJJZZZJJZZZE.EDDDDDDDXE.",
+  "............EEEZZZZZZZZZEEE..EDDDDDDE..",
+  "............EAAAAAZZZAAAAAE..EEDDDXXE..",
+  "............EAAAAEAAAEAAAAE..EEEEEXE...",
+  "............EAAAAAEEEAAAAAE...EAAEE....",
+  "...........EEAAAAAAAAAAAAAEE..EAAE.....",
+  "......EEEEEEEEAAAAAAAAAAAEDDE.EAAE.....",
+  "....EEYYYYYEEEEAAAAAAAAAEDXXXEAAAE.....",
+  "...EYYRRRRRYYEEEAAAAAAAEDXXXXEAAAE.....",
+  "..EYYRRRRRRRYYEEAAAAAAAEXXXXXEAAE......",
+  "..EYRRRRYRRRRYEXXAAAAXXXXXXXXEAAE......",
+  ".EYRRRRRYRRRRRYEXXXXXXXXXDXXXEEEE......",
+  ".EYRRRRYYYRRRRYERRRRRRRXDDDXEZZZE......",
+  ".EYRRYYYYYYYRRYERRRRRRRRRREEZZZZZE.....",
+  ".EYRRRRYYYRRRRYERRRRRRRRRRREEZZZZE.....",
+  "..YRRRRRYRRRRRYERRRRRRRRRRRREZZZE......",
+  "..EYRRRRYRRRRYERRRRRRRRRRRRREEEEE......",
+  "...YYRRRRRRRYYERRRRRRRRRRRRREAAAE......",
+  "....YYRRRRRYYERRRRRRRRRRRRRRREAE.......",
+  ".....EYYYYYEERRRRRRRRRRRRRRRRRE........",
+  "......EEEEERRRRRRRRRRRRRRRRRRRE........",
+  ".........EERRRRRRRRRRRRRRRRREE.........",
+  "...........EEEEEEEEEEEEEEEEE...........",
+  "..............EEEE...EEEE..............",
+  "......................................."
+ ]
+}

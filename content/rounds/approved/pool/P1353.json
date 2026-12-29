@@ -1,0 +1,110 @@
+{
+ "code": "P1353",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Королевский гвардеец",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Профессии и увлечения",
+ "subject": "гвардеец",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 25,
+ "h": 44,
+ "N": 679,
+ "colours": 8,
+ "volumes": {
+  "J": {
+   "cells": 166,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "E": {
+   "cells": 145,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 139,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "D": {
+   "cells": 86,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "Z": {
+   "cells": 49,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "Y": {
+   "cells": 41,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 41,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "B": {
+   "cells": 12,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................",
+  "..........EEEEE..........",
+  "........EEDDDDDEE........",
+  ".......EDDDDDDDDDE.......",
+  "......EDDDDDDDDDDJE......",
+  ".....EDDDDDDDDDDDJJE.....",
+  "....EDDDDDDDDDDDJJJJE....",
+  "....EDDDDDDDDDDJJJJJE....",
+  "....EDDDDDDDDDJJJJJJE....",
+  "....EDDDDDDDJJJJJJJJE....",
+  "....EDDDDDJJJJJJJJJJE....",
+  "....EJJJJJJJJJJJJJJJE....",
+  "....EJJJJJJJJJJJJJJJE....",
+  "....EJDDDDJJJJJJJJJJE....",
+  "....EDDDDDJJJJJJJJJJE....",
+  "....EJJJJJJJJJJJJJJJE....",
+  ".....EJJJJJJJJJJJJJE.....",
+  ".....EJJJJJJJJJJJJJE.....",
+  "......EZZZZZZZZZZZE......",
+  "......EZZJJZZZJJZZE......",
+  "......EZZJJZZZJJZZE......",
+  "......EZZZZZZZZZZZE......",
+  "......ERRZZEEEZZRRE......",
+  "....EEYYZZZZZZZZZYYEE....",
+  "...EYYYYRYYYYYYYRYYYYE...",
+  "...EYYYRRRRRRRRRRRYYYE...",
+  "...ERRRRRYYRYRYYRRRRRE...",
+  "...ERRERRRRRRRRRRRERRE...",
+  "...ERRERRYYRYRYYRRERRE...",
+  "..ERRRERRRRRRRRRRRERRRE..",
+  "..ERRRERRYYRYRYYRRERRRE..",
+  ".ERRRREWWWWWWWWWWWRRRRRE.",
+  ".ERRRRRWWWWWYWWWWWRRRRRE.",
+  ".EWWWRRRRRRRRRRRRRRRWWWE.",
+  ".EWWWWRRRRRRRRRRRRRWWWWE.",
+  "..EWWWEERRRRRRRRREEWWWE..",
+  "...EEEEBEEEEEEEEEBEEEE...",
+  "......EBBBBBEBBBBBE......",
+  "......EEEEEEEEEEEEE......",
+  "......EJJJJJEJJJJJE......",
+  ".....EJJJJJJEJJJJJJE.....",
+  "......EJJJJEEEJJJJE......",
+  ".......EEEE...EEEE.......",
+  "........................."
+ ]
+}

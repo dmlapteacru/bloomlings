@@ -1,0 +1,107 @@
+{
+ "code": "P1305",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Колибри у цветка",
+ "theme": "Сто картинок на разные темы",
+ "family": "Птицы",
+ "subject": "колибри",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 36,
+ "N": 705,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 212,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 123,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "M": {
+   "cells": 119,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "T": {
+   "cells": 92,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "P": {
+   "cells": 83,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 29,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 22,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 15,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 10,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "................................EEEE........",
+  "...............................ESSSSE.......",
+  "..............................ESSSSSSE......",
+  ".............................ESSSSSSSE......",
+  "............................ESSSSSSSSE......",
+  ".......................E...ESSSSSSSSE.......",
+  "........EEE.........EEETEEEESSSSSSSSE.......",
+  ".......EPPPE.......ETTTTTTTESSSSSSSE........",
+  "......EPPPPPE.....ETTJJTTTTTESSSSSSE........",
+  ".....EEPPPPPEE...JJTJWJJTTTTESSSSSEEEEEEE...",
+  "...EEPEPPPPPEEJJJJJTJWJJTTTMESSSSSSSSSSSSE..",
+  "..EPPPPPEEEEEJJJJJJTJJJJTTMMESSSSSSSSSSSSSE.",
+  ".EPPPPPEYYYJJEEEEEETTJJTTMMMEESSSSSSSSSSSSE.",
+  "..EPPPPEYYYEEPPPE..EMMMRRRREETEESSSSSSSSSSE.",
+  "..EPPPEYYYYYEPPPE...EERRRRRETTTTESSSSSSSSE..",
+  "...EEPPEYYYEPPEE.....ERRRRRETTTTESSSSSSEE...",
+  "....EPPPEYEPPPE......ERRRRRETTTTTESSSEE.....",
+  "...EPPPPPEPPPPPE......ERRRTTTTTTTEEEE.......",
+  "...EPPPPPPPPPPPE......EEEETTTTTTTE..........",
+  "....EPPPPMPPPPE.......ETTTTTTTTTME..........",
+  ".....EPEEMMEPE........ETTTWWWTTMME..........",
+  "......E.EMMEE.........ETTTWWWTMME...........",
+  "........EMME..........ETTTTWWMMME...........",
+  "........EMME..EEE.....ETTTTTTMMEEE..........",
+  "........EMMMEEMMME....ETTTTMMMEEMME.........",
+  "........EMMMMMMMME.....ETMMMMMMMMMME........",
+  "........EMMMMMMME.......EMMMEEMMMMME........",
+  "........EMMMMMME.........EEE.EMMMMMME.......",
+  "........EMMMMEE...............EMMMMMME......",
+  "........EMMEE.................EMMMMMMME.....",
+  "........EMME..................EMMMMMMME.....",
+  "........EMME...................EMMEEEE......",
+  "........EMME...................EME..........",
+  ".........EE.....................E...........",
+  "............................................"
+ ]
+}

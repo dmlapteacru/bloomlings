@@ -1,0 +1,109 @@
+{
+ "code": "P1443",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Пеликан танцует «Лебединое озеро»",
+ "theme": "Сто картинок с отсылками",
+ "family": "Музыка",
+ "subject": "пеликан в пачке",
+ "source": "оригинал Bloomlings",
+ "reference": "«Лебединое озеро», Пётр Чайковский, 1877",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 42,
+ "N": 913,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 262,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 251,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "K": {
+   "cells": 130,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "Y": {
+   "cells": 72,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 62,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "P": {
+   "cells": 56,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "X": {
+   "cells": 50,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 30,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".......................................",
+  ".........EEE...............EEE.........",
+  "........EWWWE......E......EWWWE........",
+  ".......EWWWWXE...EEYEE...EWWWWWE.......",
+  "......EWWWWXE...EYEYEYE...EWWWWWE......",
+  ".....EWWWWXXE..EYYYYYYYE..EWWWWWWE.....",
+  "....EWWWWXXE...EYEPEPEYE...EWWWWWWE....",
+  "...EWWWWXXE...EWWWWWWWWWE...EWWWWWWE...",
+  "...EWWWXXE...EWWWWWWWWWWWE...EWWWWWE...",
+  "..EWWWWXE...EWWJJWWWWWJJWWE...EWWWWWE..",
+  "..EWWWXXE..EWWJWJJWWWJWJJWWE..EWWWWWE..",
+  "..EWWWXXE..EWWJJJJWWWJJJJWWE..EWWWWWE..",
+  "..EWWWWXE..EWWJJJJWWWJJJJWXE..EWWWWWE..",
+  "..EWWWWWE..EWWWJJWEEEWJJWXXE..EWWWWWE..",
+  "..EWWWWWE..EWWWWWEYYYEWWXXXE..EWWWWWE..",
+  "..EWWWWWWEE.EPPWEYYYYYEXPPE.EEWWWWWEE..",
+  "...EWWWWWWWEEEEEYYYYYYYEXEEEWWWWWWWE...",
+  "...EWWWWWWWWWWEYYEYYYEYOEXWWWWWWWWXE...",
+  "...EWWWWWWWWWWEYYYEEEYYOEXWWWWWWWXXE...",
+  "....EWWWWWWWWWEYYYYYYYYOEXWWWWWXXXE....",
+  ".....EEXXXWWWWEYYYYYYYOOEXXWWXXXEE.....",
+  ".......EEXXXXWEYYYYYYYOOEXXXXXEE.......",
+  "........EEEEEEEYYYYYYOOOEEEEEEE........",
+  ".......EKKKKKKEYYYYYOOOOEKKKKKKE.......",
+  "....EEEEKKKKKKKEOOOOOOOEKKKKKKKEEEE....",
+  "..EEKKKKEEKKKKKKKOOOOOKKKKKKKEEKKKKEE..",
+  ".EKKKKKKKKKKKKKKKKKOKKKKKKKKKKKKKKKKKE.",
+  ".EKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKEE.",
+  "..EEPPPPPKPKKKKPKKKKKKKPKKPPPPPPPPPEE..",
+  "....EEEEPPPPPPPPPPPPPPPPPPPPPPPEEEE....",
+  "........EEEEEEEEEEEEEPEEEEEEEEE........",
+  ".................EOOOEEEEOOOE..........",
+  ".................EOOOEEEOOOOE..........",
+  ".................EOOEEOOOOOE...........",
+  ".................EOOOOOOOOE............",
+  ".................EOOOOOEEE.............",
+  ".................EPOPOE................",
+  ".................EPPPE.................",
+  ".................EPPPE.................",
+  "..................EPE..................",
+  "...................E...................",
+  "......................................."
+ ]
+}

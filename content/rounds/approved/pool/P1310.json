@@ -1,0 +1,105 @@
+{
+ "code": "P1310",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Верблюд с ковром",
+ "theme": "Сто картинок на разные темы",
+ "family": "Саванна и джунгли",
+ "subject": "верблюд",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 39,
+ "N": 909,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 295,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 290,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "C": {
+   "cells": 168,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "A": {
+   "cells": 69,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 48,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 19,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 11,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 9,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..........................................",
+  "..........EE..............................",
+  ".........EEEEE............................",
+  "........EEEEYYE...........................",
+  "......EEYYYYYAE...........................",
+  ".....EYYYYYYAE............................",
+  "....EEYYYJJJAE.............EEE............",
+  "...EYYYYYJWJAAE...EEE.....EYYYE...........",
+  "..EYYYYYYJJJAE...EYYYE...EYYYYYE..........",
+  "..EYYYYYYJJJEE..EYYYYYE..EYYYYYYE.........",
+  "..EYEEYAAAEAAE..EYYYYYYEEYYYYYYYE.........",
+  "...EAAARREYYAE.EYYYYYYYEEEEEEEYYE.........",
+  "....EEEEEYYYYE.EYYYYYYEERRREEEEEE..EEE....",
+  "......EYYYYYYE.EYYYYYYRERRRRRRREEEEYYYE...",
+  "......EYYYYYYE.EYYYYYERRRRRRRRREAEYYYYYE..",
+  "......EYYYYYYE.EYYYYYYEBBBBBBBBEAEYYYYYE..",
+  ".......EYYYYYYEEYYYYYYEBBBRWRRREAEEEEYYE..",
+  ".......EYYYYYYYYYYYYYYERRRWRWRREAAE.EYAE..",
+  ".......EYYYYYYYYYYYYYYERRWRRRWREAAE.EAAAE.",
+  ".......EYYYYYYYYYYYYYYERRRWRWRREEEE.EAAAE.",
+  ".......EYYYYYYYYYYYYYYERRRRWBBBEYEE.EAAAE.",
+  "........EYYYYYYYYAYYYEEBBBBBEEEYYEE..EEE..",
+  "........EYYYYYYAAYYYYEAEEEEEAYYYYEE.......",
+  ".........EAAAAAAEYYYYEAAAAAAEYYYYEE.......",
+  "..........EEAAEEEYYYYEAAEEEEEYYYAEE.......",
+  "............EE..EYYYAEEE....EYYYAEE.......",
+  "................EYYYAEE.....EYYYAEE.......",
+  "................EYYYAEE.....EYYYAEE.......",
+  "................EYYYAEE.....EYYYAEE.......",
+  "...............EEYYYAEEEEEEEEYYYAEEEE.....",
+  ".........EEEEEECEYYAAECCCCCCEYYYAECCCEEE..",
+  ".....EEEECCCCCCCEYYAAECCCCCCCEEEEECCCCCCE.",
+  "...EECCCCCCCCCCEEEEECCCCCCCCCCCCCCCCCCCCE.",
+  "..ECCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCEE..",
+  ".ECCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCEEE....",
+  "..ECCCCCCCCCCCCCCCCCCCCCCCCCCCEEEEE.......",
+  "...EEEEECCCCCCCCCCCCCEEEEEEEEE............",
+  "........EEEEEEEEEEEEE.....................",
+  ".........................................."
+ ]
+}

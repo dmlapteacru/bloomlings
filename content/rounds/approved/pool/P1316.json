@@ -1,0 +1,109 @@
+{
+ "code": "P1316",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Домовой с веником",
+ "theme": "Сто картинок на разные темы",
+ "family": "Фольклор и легенды",
+ "subject": "домовой",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 1032,
+ "colours": 8,
+ "volumes": {
+  "O": {
+   "cells": 308,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 266,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 187,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "A": {
+   "cells": 92,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Z": {
+   "cells": 76,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "Y": {
+   "cells": 56,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 19,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  ".............EEEEE.................",
+  ".........EEEEOOOOOEEEE.............",
+  "........EOOOOOOOOOOOOOE............",
+  ".......EOOOOOOOOOOOOOOOE...........",
+  "......EOOOOOOOOOOOOOOOOOE..........",
+  ".....EOOOOOOOOOOOOOOOOOOOE.........",
+  "....EOOOOOOOOOOOOOOOOOOOOAE........",
+  "....EOOOOOOOOOOOOOOOOOOOAAE........",
+  "....EOOOOOOOOOOOOOOOOOOOAAE........",
+  "...EOOOOOOOOOOOOOOOOOOOOOAAE.......",
+  "...EOOOOOOOOZZZZZZOOOOOOOAAEEE.....",
+  "...EOOOOOOOZZZZZZZZZOOOOAAAEAAE....",
+  "...EOOOOOEZJJZZZZZJJZEAAAAAEAAE....",
+  "...EOOOOEZJWJJZZZJWJJZEAAAAEAAE....",
+  "....EOOOEZJWJJZZZJWJJZEAAAEEAAE....",
+  "....EOOOEZJJJJZZZJJJJZEAAAEEAAE....",
+  ".....EOOEZZJJZZZZZJJZZEAAE.EAAE....",
+  ".....EAAEZZZZZRRRZZZZZEAAE.EAAE....",
+  "......EAEEEZZZRRRZZZEEEAE..EAAE....",
+  ".......EOOOOOOOOOOOOOOAE...EAAE....",
+  ".......EOOOOOOOOOOOOOOAE...EAAE....",
+  "......EEOOOOOOEEEOOOOAAEE..EAAE....",
+  "....EERREOOOOOOOOOOOOAAEREEEAAE....",
+  "...ERRRREOOOOOOOOOOOOAERRRREAAE....",
+  "..ERRRRREOOOOOOOOOOOOAERRRREAAE....",
+  "..ERRRRREOOOOOOOOOOOOAERRRREAAE....",
+  ".ERRRRRREOOOOOOOOOOOAAERRRREAAE....",
+  ".ERRRRREREOOOOOOOOOAAERERRREAAE....",
+  ".ERRRRRERREOOOOOOOAAERRERRRRAAE....",
+  ".EZRRRRERRREOOOROAAERRRERRRRAAE....",
+  ".EZZZZERRRRRRRRRRRRRRRRREZZZAAE....",
+  ".EZZZZERRRRRRRRRRRRRRRRREZEYYYYE...",
+  "..EZEEERRRRRRRRRRRRRRRRREEYEEEEE...",
+  "...E..ERRRRRRRRRRRRRRRRREEYYYYYYE..",
+  "......ERRRRRRRRRRRRRRRRREEYYYYYYE..",
+  "......ERRRRRRRRRRRRRRRRREEYYYYYYE..",
+  "......ERWWWWWWWWWWWWWWWREYYEYEYYE..",
+  "......EEEEEEEEEEEEEEEEEEEYYEYEYYYE.",
+  "......EEEEEEEEEEEEEEEEEEEYYEYEYYYE.",
+  ".......EEEEEEEE.EEEEEEEEEYYYYYYYYE.",
+  "........EEEEEE...EEEEEE.EYYYYYYYYE.",
+  ".........................EEEEEEEE..",
+  "..................................."
+ ]
+}

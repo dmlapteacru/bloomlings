@@ -51,6 +51,13 @@ namespace Bloomlings.Core.Rounds
     /// Drop's well (rules 17 §8, 2026-12-27; spec 006 FR-073): no booster fills a well, for a delivery is a unit of a pod's
     /// quota and a well no cell to burst. Bloom Burst clears the material's cells and leaves its deliveries (the material's
     /// pods keep that many unsent); a material with nothing left but deliveries has no cell to burst.
+    ///
+    /// Bloom's seed (rules 17 §8, 2026-12-28; spec 006 FR-074): while a planting is open nothing else may be done, so every
+    /// booster is refused (<see cref="RoundRefusal.PlantFirst"/>); none plants a capsule. Return puts a pod back on top of
+    /// everything its column holds, planted capsules included (a planted capsule goes back to the column it was planted in).
+    /// Shuffle moves planted capsules as the other revealed single pods; a parent moved keeps its seed. Bloom Burst settles a
+    /// capsule still in its seed after the columns: one with nothing left to do is spent and never planted; a parent whose
+    /// whole work the burst did ripens its seed at once, last of all the burst's consequences.
     /// </summary>
     public static class RoundBoosters
     {
@@ -68,6 +75,11 @@ namespace Bloomlings.Core.Rounds
             if (t.State.Status == RoundStatus.Won)
             {
                 return RoundRefusal.LevelWon;
+            }
+
+            if (t.Choosing)
+            {
+                return RoundRefusal.PlantFirst;
             }
 
             return t.ExtraSlotUsed || t.State.Slots.Length >= ExtraCapacity ? RoundRefusal.AlreadyUsed : RoundRefusal.None;
@@ -101,6 +113,11 @@ namespace Bloomlings.Core.Rounds
             if (s.Status == RoundStatus.Won)
             {
                 return RoundRefusal.LevelWon;
+            }
+
+            if (t.Choosing)
+            {
+                return RoundRefusal.PlantFirst;
             }
 
             if (pod < 0 || pod >= s.Level.Pods.Count)
@@ -142,15 +159,24 @@ namespace Bloomlings.Core.Rounds
                 int column = s.ColumnOf[member];
                 List<int> stack = s.Columns[column];
                 int at = stack.IndexOf(member);
-                if (at < 0 || at >= s.Heads[column])
+                if (s.Front != null && (s.Covered(column) || at < 0))
                 {
-                    throw new InvalidOperationException("A pod in a place is not among its column's taken pods.");
+                    // On top of the planted capsules there, or a planted capsule itself (17 §8 «Bloom Семечко»).
+                    s.Front[column].Insert(0, member);
+                }
+                else
+                {
+                    if (at < 0 || at >= s.Heads[column])
+                    {
+                        throw new InvalidOperationException("A pod in a place is not among its column's taken pods.");
+                    }
+
+                    // The taken pods stay before the head; the returned one becomes the new top.
+                    stack.RemoveAt(at);
+                    s.Heads[column]--;
+                    stack.Insert(s.Heads[column], member);
                 }
 
-                // The taken pods stay before the head; the returned one becomes the new top.
-                stack.RemoveAt(at);
-                s.Heads[column]--;
-                stack.Insert(s.Heads[column], member);
                 t.RemoveSteps(RoundStepType.Check, member);
                 t.EventLog.Add(RoundEvent.Recall(t.Now, member, slot, column));
             }
@@ -163,13 +189,22 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>
         /// The positions (column, index) of the pods a Shuffle may move: revealed single pods in the columns, before the
-        /// column's first closed latch (the pods a latch holds keep their places, as hidden pods do).
+        /// column's first closed latch (the pods a latch holds keep their places, as hidden pods do). A planted capsule's index
+        /// is <c>~k</c>, the k-th pod before the column (17 §8 «Bloom Семечко»).
         /// </summary>
         private static List<(int Column, int Index)> Movable(RoundState s)
         {
             var positions = new List<(int, int)>();
             for (int c = 0; c < s.Columns.Length; c++)
             {
+                for (int k = 0; s.Front != null && k < s.Front[c].Count; k++)
+                {
+                    if (s.Prepared.Groups[s.Front[c][k]].Length == 1)
+                    {
+                        positions.Add((c, ~k));
+                    }
+                }
+
                 List<int> stack = s.Columns[c];
                 int end = Math.Min(stack.Count, s.BlockAt(c));
                 for (int k = s.Heads[c]; k < end; k++)
@@ -190,6 +225,11 @@ namespace Bloomlings.Core.Rounds
             if (t.State.Status == RoundStatus.Won)
             {
                 return RoundRefusal.LevelWon;
+            }
+
+            if (t.Choosing)
+            {
+                return RoundRefusal.PlantFirst;
             }
 
             return Movable(t.State).Count < 2 ? RoundRefusal.NothingToShuffle : RoundRefusal.None;
@@ -226,7 +266,8 @@ namespace Bloomlings.Core.Rounds
             var original = new int[positions.Count];
             for (int i = 0; i < original.Length; i++)
             {
-                original[i] = s.Columns[positions[i].Column][positions[i].Index];
+                (int column, int index) = positions[i];
+                original[i] = index < 0 ? s.Front![column][~index] : s.Columns[column][index];
             }
 
             var rng = new Xoshiro256StarStar(seed);
@@ -289,8 +330,17 @@ namespace Bloomlings.Core.Rounds
         {
             for (int i = 0; i < order.Length; i++)
             {
-                s.Columns[positions[i].Column][positions[i].Index] = order[i];
-                s.ColumnOf[order[i]] = positions[i].Column;
+                (int column, int index) = positions[i];
+                if (index < 0)
+                {
+                    s.Front![column][~index] = order[i];
+                }
+                else
+                {
+                    s.Columns[column][index] = order[i];
+                }
+
+                s.ColumnOf[order[i]] = column;
             }
         }
 
@@ -300,6 +350,11 @@ namespace Bloomlings.Core.Rounds
             if (s.Status == RoundStatus.Won)
             {
                 return RoundRefusal.LevelWon;
+            }
+
+            if (t.Choosing)
+            {
+                return RoundRefusal.PlantFirst;
             }
 
             int material = RoundMaterial.IndexOf(code);
@@ -320,7 +375,7 @@ namespace Bloomlings.Core.Rounds
             return RoundRefusal.NoFreeCells;
         }
 
-        // A revealed pod of the material with unsent work, in a place or still in a column.
+        // A revealed pod of the material with unsent work, in a place, still in a column or a capsule still in its seed.
         private static bool HasRevealedLivePod(RoundState s, int material)
         {
             for (int p = 0; p < s.Remaining.Length; p++)
@@ -395,7 +450,8 @@ namespace Bloomlings.Core.Rounds
             // Water channel (17 §8): a burst that opened the way to the spring readies the channel.
             RoundRules.ReadyChannel(s, t.EventLog, t.Now);
 
-            // Settle the material's unsent counts: places by age first, then the columns from the top.
+            // Settle the material's unsent counts: places by age first, then the columns from the top, then the capsules still in
+            // their seeds.
             int left = cells.Count;
             foreach (int pod in s.ActiveByAge())
             {
@@ -404,17 +460,24 @@ namespace Bloomlings.Core.Rounds
 
             for (int c = 0; c < s.Columns.Length; c++)
             {
-                List<int> stack = s.Columns[c];
-                for (int k = s.Heads[c]; k < stack.Count; k++)
+                foreach (int pod in s.Waiting(c))
                 {
-                    left = Take(s, stack[k], material, left);
+                    left = Take(s, pod, material, left);
                 }
+            }
+
+            foreach (RoundSeed seed in s.Level.Seeds)
+            {
+                left = Take(s, seed.Child, material, left);
             }
 
             if (left != 0)
             {
                 throw new InvalidOperationException("Bloom Burst: work was created or lost.");
             }
+
+            // Bloom's seeds (17 §8): a parent whose whole work is done now ripens its seed, last of all.
+            RoundRules.Ripen(s, t.OutboundArray, t.EventLog, t.Now);
 
             t.Dispatch();
             t.Assert();

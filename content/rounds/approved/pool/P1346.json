@@ -1,0 +1,108 @@
+{
+ "code": "P1346",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Як с косичками",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Лесные и горные животные",
+ "subject": "як",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 42,
+ "N": 953,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 342,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 211,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 184,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Z": {
+   "cells": 76,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "W": {
+   "cells": 62,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 26,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "D": {
+   "cells": 24,
+   "name": "Земля",
+   "hex": "#394D47"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  "..E...........................E..",
+  ".EWE.........................EWE.",
+  ".EWWE.......................EWWE.",
+  ".EWWE.......................EWWE.",
+  ".EWWE.......................EWWE.",
+  ".EWWWEEEEEE....EEE....EEEEEEWWWE.",
+  ".EWWWWWWWWWEEEEOOOEEEEWWWWWWWWZE.",
+  "..EWWWWWWWEOOOOOOOOOOOEWWWWWWZE..",
+  "..EZZWWWWEOOOOOOOOOOOOOEWWWWZZE..",
+  "...EZZZZZEOOOOOOOOOOOOOEZZZZZE...",
+  "....EEAZZEOOOOOOOOOOOOOEZZAEE....",
+  "....EAAAAEOOOOAAAAAOOOOEAAAAE....",
+  "...EAAAAEAEOJJAAAAAJJOEEEAAAAE...",
+  "...EAAEEEAAJWJJAAAJWJJAEEEEAEE...",
+  "....EEOOOEAJWJJAAAJWJJAEOOOEE....",
+  "....EOOOOOEJJJJAAAJJJJEOOOOOE....",
+  "....EOOOOOOAJJAAAAAJJEEOOOOOE....",
+  "....EOOOOOEAAZZZZZZZAEEOOOOOE....",
+  "....EOOOOOEZZZZZZZZZZZEOOOOOE....",
+  "...EOOOOOOEZZZEEZEEZZZEOOOOOOE...",
+  "...EEOOOOOEZZZZZZZZZZZEOOOOOEE...",
+  "...EEOOOEEEZZZEZZZEZZZEEEOOOEE...",
+  "..EEOOOOOEAEZZZEEEZZZEEEOOOOOEE..",
+  "..EEEOOOOEAAEEZZZZZEEEEEOOOOOEE..",
+  "..EEEOOOEEAAAAEEEEEAAAEEEOOOEEE..",
+  "..EEOOOOOEAAAAAAAAAAAAEEOOOOOEE..",
+  "..EEOOOOOEAAAAAAAAAAAAEEOOOOOEE..",
+  "..EEEEOEEEAAAAAAAAAAAAAEEEOEEEE..",
+  "..EEPPEPPEAAAAAAAAAAAAAEPPEPPEE..",
+  "..EEPPPPPEEAAAAAAAAAAAAEPPPPPEE..",
+  "..EEPPEPPEEAAAAAAAEAAAEEPPEPPEE..",
+  "..EEEEOEEEAAAAAAAAEAAAEEEEOEEEE..",
+  "..EEOOOOEAAAAAAAAAEAAAEAEOOOOEE..",
+  "..EEOOOOEAAAAAAAAEEAAAEAEOOOOEE..",
+  "..EEOOOOEEAAAEAAAEEAAEAAEOOOOEE..",
+  "...EEEEEEEDEEEEEEEEEEEDAEEEEEE...",
+  "....EEEEEDDDEEEEEEEEEDDDEEEEE....",
+  ".....E.EEDDDEE.EEE.EEDDDEE.E.....",
+  ".......EDDDDDE.....EDDDDDE.......",
+  "........EEEEE.......EEEEE........",
+  "................................."
+ ]
+}

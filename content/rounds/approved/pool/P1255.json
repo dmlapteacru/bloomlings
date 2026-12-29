@@ -1,0 +1,109 @@
+{
+ "code": "P1255",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Обезьянка с бананом",
+ "theme": "Сто картинок на разные темы",
+ "family": "Саванна и джунгли",
+ "subject": "обезьянка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 44,
+ "N": 1130,
+ "colours": 8,
+ "volumes": {
+  "A": {
+   "cells": 352,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "E": {
+   "cells": 324,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "C": {
+   "cells": 187,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "Y": {
+   "cells": 139,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "Z": {
+   "cells": 54,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 46,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 20,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..........................................",
+  "...............EEEEEEE....................",
+  "............EEEAAAAAAAEEE.................",
+  "...........EAAAAAAAAAAAAAE................",
+  "..........EAAAAAAAAAAAAAAAE...............",
+  ".........EAAEEEEAAAAAEEEEAAE..............",
+  "....EEEEEAAECCCCAAAAACCCCEAAEEEEE.........",
+  "...EZZZEAAECCCCCCAAACCCCCCEAAEZZZE........",
+  "..EZZZZEAECCCJJJCAAACJJJCCCEAEZZZZE.......",
+  ".EZZZZEAAECCJWWJJCAAJWWJJCCEAAEZZZZE......",
+  ".EZZPPEAAECCJWWJJAAAJWWJJCCEAAEPPZZE......",
+  ".EZZPPEAAECCJJJJJAAAJJJJJCCEAAEPPZZE......",
+  ".EZZPPEAAECCJJJJJAAAJJJJJCCEAAEPPZZE......",
+  ".EZZZZEAAAECCJJJAAAAAJJJCCEAAAEZZZZE......",
+  "..EZZZEAAAAECCCCCCCCCCCCCEAAAAEZZZE.......",
+  "...EZZZEAAAECCCCCCCCCCCCCEAAAEZZZE........",
+  "....EEEEAAPPCCCCCJCJCCCCCPPAAEEEE.........",
+  "........EAPPCCCCCCCCCCCCCPPAE.............",
+  ".........EAECCCCECCCECCCCCEE..............",
+  "..........EECCCCCEEECCCCCEE...............",
+  "............EECCCCCCCCCEE.......EEE.......",
+  ".......EEEEEEAEEECCCEEEAEEE....EAAAE......",
+  "......EYYYYEAAAAAEEEAAAAAAAE...EAAAAE.....",
+  ".....EYYYYYEAAAAEEEEEAAAAAAAE..EAAAAAE....",
+  ".....EYYYYYYEAAECCCCCEAAAAAEEE..EAAAAAE...",
+  ".....EYYYYYYEACCCCCCCCCAAAEYYYE..EAAAAAE..",
+  ".....EEYYYYYYECCCCCCCCCEAEYYYYEE..EAAAAE..",
+  "....EAEYYYYYYECCCCCCCCCEEYYYYYEAE..EAAAE..",
+  "....EAAEYYYYYYEECCCCCCEEYYYYYYEAE..EAAAAE.",
+  "....EAAEYYYYYYYYEEEEEEYYYYYYYEAAE..EAAAAE.",
+  ".....EAAEYYYYYYYYYYYYYYYYYYYEAAE...EAAAE..",
+  "......EAAEYYYYYYYYYYYYYYYYYEAAE...EAAAAE..",
+  ".......EEEEYYYYYYYYYYYYYYYEEEE....EAAAAE..",
+  ".........EAEEYYYYYYYYYYYEEAEAAEEEEEAAAAE..",
+  ".........EAAEEEEYYYYYEEEEAAEAAAAAAAAAAE...",
+  ".........EAAAECCEEEEECCEAAAEAAAAAAAAAE....",
+  "..........EEEEECCCCCCCEEEEEAAAAAAAAAAE....",
+  "........EEAAAAAECCCCCEAAAAAEEEEAAAEEE.....",
+  ".......EAAAAAAAAAEEEAAAAAAAAAE.EEE........",
+  ".......EAAAAAAAAAAEAAAAAAAAAAE............",
+  ".......EAAAAAAAAAEEEAAAAAAAAAE............",
+  "........EEAAAAAEE...EEAAAAAEE.............",
+  "..........EEEEE.......EEEEE...............",
+  ".........................................."
+ ]
+}

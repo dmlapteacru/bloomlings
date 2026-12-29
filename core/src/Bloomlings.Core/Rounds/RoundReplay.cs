@@ -12,6 +12,9 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>Choosing an exit of the water channel (rules 17 §8, 2026-11-05).</summary>
         Channel,
+
+        /// <summary>Planting a ripe seed's capsule (rules 17 §8 «Bloom Семечко», 2026-12-28).</summary>
+        Plant,
         ExtraSlot,
         Return,
         Shuffle,
@@ -20,13 +23,14 @@ namespace Bloomlings.Core.Rounds
 
     /// <summary>
     /// A recorded command with its model time in µs (constitution III: a command carries its time as an integer). Its
-    /// text is <c>tap pod=3 at=0</c>, <c>bridge choice=1 at=…</c>, <c>channel exit=0 at=…</c>, <c>extra-slot at=…</c>, <c>return pod=4 at=…</c>,
+    /// text is <c>tap pod=3 at=0</c>, <c>bridge choice=1 at=…</c>, <c>channel exit=0 at=…</c>, <c>plant seed=0 column=2 at=…</c>, <c>extra-slot at=…</c>, <c>return pod=4 at=…</c>,
     /// <c>shuffle at=…</c> or <c>burst code=G at=…</c>.
     /// </summary>
     public readonly struct RoundInput
     {
-        private RoundInput(RoundInputType type, long atUs, int value = -1, char code = '\0')
+        private RoundInput(RoundInputType type, long atUs, int value = -1, char code = '\0', int seed = -1)
         {
+            Seed = seed;
             Type = type;
             AtUs = atUs;
             Value = value;
@@ -37,8 +41,11 @@ namespace Bloomlings.Core.Rounds
 
         public long AtUs { get; }
 
-        /// <summary>The pod of a tap or return, the site of a bridge, the exit of a channel choice, else -1.</summary>
+        /// <summary>The pod of a tap or return, the site of a bridge, the exit of a channel choice, the column of a planting, else -1.</summary>
         public int Value { get; }
+
+        /// <summary>The seed of a planting, else -1.</summary>
+        public int Seed { get; }
 
         /// <summary>The material of a Bloom Burst.</summary>
         public char Code { get; }
@@ -49,6 +56,8 @@ namespace Bloomlings.Core.Rounds
 
         public static RoundInput Channel(int exit, long atUs) => new RoundInput(RoundInputType.Channel, atUs, exit);
 
+        public static RoundInput Plant(int seed, int column, long atUs) => new RoundInput(RoundInputType.Plant, atUs, column, seed: seed);
+
         public static RoundInput ExtraSlot(long atUs) => new RoundInput(RoundInputType.ExtraSlot, atUs);
 
         public static RoundInput Return(int pod, long atUs) => new RoundInput(RoundInputType.Return, atUs, pod);
@@ -58,11 +67,26 @@ namespace Bloomlings.Core.Rounds
         public static RoundInput BloomBurst(char code, long atUs) => new RoundInput(RoundInputType.BloomBurst, atUs, code: code);
 
         /// <summary>The command of a player action at a time.</summary>
-        public static RoundInput Of(RoundAction action, long atUs) =>
-            action.Type == RoundActionType.Tap ? Tap(action.Pod, atUs) : action.Type == RoundActionType.Channel ? Channel(action.Exit, atUs) : Bridge(action.Choice, atUs);
+        public static RoundInput Of(RoundAction action, long atUs) => action.Type switch
+        {
+            RoundActionType.Tap => Tap(action.Pod, atUs),
+            RoundActionType.Channel => Channel(action.Exit, atUs),
+            RoundActionType.Plant => Plant(action.Seed, action.Column, atUs),
+            _ => Bridge(action.Choice, atUs),
+        };
+
+        /// <summary>The player action of this command (a tap, a bridge, a channel exit or a planting), or null for a booster.</summary>
+        public RoundAction? Action => Type switch
+        {
+            RoundInputType.Tap => RoundAction.Tap(Value),
+            RoundInputType.Bridge => RoundAction.BuildBridge(Value),
+            RoundInputType.Channel => RoundAction.ChooseExit(Value),
+            RoundInputType.Plant => RoundAction.Plant(Seed, Value),
+            _ => null,
+        };
 
         /// <summary>The same command at another time.</summary>
-        public RoundInput At(long atUs) => new RoundInput(Type, atUs, Value, Code);
+        public RoundInput At(long atUs) => new RoundInput(Type, atUs, Value, Code, Seed);
 
         public override string ToString()
         {
@@ -73,6 +97,7 @@ namespace Bloomlings.Core.Rounds
                 RoundInputType.Tap => "tap pod=" + value + at,
                 RoundInputType.Bridge => "bridge choice=" + value + at,
                 RoundInputType.Channel => "channel exit=" + value + at,
+                RoundInputType.Plant => "plant seed=" + Seed.ToString(CultureInfo.InvariantCulture) + " column=" + value + at,
                 RoundInputType.ExtraSlot => "extra-slot" + at,
                 RoundInputType.Return => "return pod=" + value + at,
                 RoundInputType.Shuffle => "shuffle" + at,
@@ -111,6 +136,8 @@ namespace Bloomlings.Core.Rounds
                     return Bridge(Int("choice"), at);
                 case "channel":
                     return Channel(Int("exit"), at);
+                case "plant":
+                    return Plant(Int("seed"), Int("column"), at);
                 case "extra-slot":
                     return ExtraSlot(at);
                 case "return":
@@ -229,10 +256,8 @@ namespace Bloomlings.Core.Rounds
                 Finish();
             }
 
-            if (waitUntilAccepted && (command.Type == RoundInputType.Tap || command.Type == RoundInputType.Bridge || command.Type == RoundInputType.Channel))
+            if (waitUntilAccepted && command.Action is RoundAction action)
             {
-                RoundAction action = command.Type == RoundInputType.Tap ? RoundAction.Tap(command.Value)
-                    : command.Type == RoundInputType.Channel ? RoundAction.ChooseExit(command.Value) : RoundAction.BuildBridge(command.Value);
                 for (int guard = 0; guard < WaitGuard && Timeline.Check(action) != RoundRefusal.None && Timeline.Pending; guard++)
                 {
                     AdvanceTo(Math.Min(NextAtUs, ClockUs + WaitChunkUs));
@@ -251,9 +276,7 @@ namespace Bloomlings.Core.Rounds
         /// <summary>Applies a command at the timeline's current model time (no clock movement).</summary>
         public static RoundCommitResult Apply(RoundTimeline timeline, RoundInput command) => command.Type switch
         {
-            RoundInputType.Tap => timeline.Commit(RoundAction.Tap(command.Value)),
-            RoundInputType.Bridge => timeline.Commit(RoundAction.BuildBridge(command.Value)),
-            RoundInputType.Channel => timeline.Commit(RoundAction.ChooseExit(command.Value)),
+            RoundInputType.Tap or RoundInputType.Bridge or RoundInputType.Channel or RoundInputType.Plant => timeline.Commit(command.Action!.Value),
             RoundInputType.ExtraSlot => RoundBoosters.ExtraSlot(timeline),
             RoundInputType.Return => RoundBoosters.Return(timeline, command.Value),
             RoundInputType.Shuffle => RoundBoosters.Shuffle(timeline),

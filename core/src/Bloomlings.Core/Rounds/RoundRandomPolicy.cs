@@ -104,7 +104,8 @@ namespace Bloomlings.Core.Rounds
     /// <c>randomTest</c> (spec 006 FR-031, research R5). Before each choice the events of the moment are processed; the
     /// bot picks uniformly among all accepted legal actions (a pod, a whole link, each bridge site) and, when a
     /// state-changing step is scheduled (any step but arrive and return), one extra option: wait until that step. With no
-    /// action and a scheduled step, time moves on by itself; with neither the game is lost. Game <c>n</c> of a test uses
+    /// action and a scheduled step, time moves on by itself; with neither the game is lost. While a seed's planting is open
+    /// (17 §8 «Bloom Семечко») its two columns are the only actions and there is nothing to wait for. Game <c>n</c> of a test uses
     /// the seed <c>seedBase × 7919 + n × 104729 + 1</c>; a test plays 100 games and widens to 400 in total when the
     /// 95 % Wilson interval crosses a class border.
     /// </summary>
@@ -144,7 +145,7 @@ namespace Bloomlings.Core.Rounds
                     moves.RemoveAll(a => !keep(a));
                 }
 
-                bool canWait = HasStateStep(t);
+                bool canWait = t.Pending && HasStateStep(t);
                 if (moves.Count == 0)
                 {
                     if (t.Pending)

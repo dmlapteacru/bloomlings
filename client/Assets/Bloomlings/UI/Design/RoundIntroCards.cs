@@ -69,6 +69,13 @@ namespace Bloomlings.Client.UI.Design
         /// zero Drop bobs up, the stones hop off and the place is free.
         /// </summary>
         Well,
+
+        /// <summary>
+        /// A place between two columns on green beds, and Bloom (17 §8 «Bloom Семечко», FR-074; the owner's look A of 2026-12-28, laid
+        /// out by <see cref="RoundIntroSeed"/>): in a loop the pod with the sprout does its work, its sprout hops into Bloom's hands,
+        /// both columns show where the new pod may stand and it is planted on one.
+        /// </summary>
+        Seed,
     }
 
     /// <summary>
@@ -636,6 +643,138 @@ namespace Bloomlings.Client.UI.Design
         }
     }
 
+    /// <summary>One pod of the seed card's columns: its place, material, number, whether it is drawn as a waiting one, and how clear it is.</summary>
+    public readonly struct RoundIntroPod
+    {
+        public RoundIntroPod(Box place, int material, int count, bool waiting, float alpha)
+        {
+            Place = place;
+            Material = material;
+            Count = count;
+            Waiting = waiting;
+            Alpha = alpha;
+        }
+
+        public Box Place { get; }
+
+        public int Material { get; }
+
+        public int Count { get; }
+
+        public bool Waiting { get; }
+
+        public float Alpha { get; }
+    }
+
+    /// <summary>
+    /// The seed card's picture (<see cref="RoundIntroPicture.Seed"/>), the same in both builds: the pod with the sprout in a waiting
+    /// place (<see cref="Plate"/>), a column on a green bed at each side of it and Bloom at the right (<see cref="Look"/>); in a loop its
+    /// number falls to nothing, the sprout hops into her hands and grows, the columns make room, and it is planted on the left one.
+    /// </summary>
+    public sealed class RoundIntroSeed
+    {
+        /// <summary>The first pod's number at the loop's start; one goes every <see cref="CountStep"/> from <see cref="FirstCount"/> on.</summary>
+        public const int Count = 4;
+
+        public const float FirstCount = 0.6f, CountStep = 0.35f;
+
+        /// <summary>When its work is done and the sprout leaves it (seconds into the loop), when the planting opens and when it is planted.</summary>
+        public const float DoneAt = FirstCount + ((Count - 1) * CountStep);
+
+        public const float ChooseAt = DoneAt + SeedLook.HopSeconds + 0.05f;
+
+        public const float PlantAt = ChooseAt + 1.5f;
+
+        /// <summary>One loop of the card's picture, in seconds.</summary>
+        public const float LoopSeconds = PlantAt + SeedLook.FlySeconds + SeedLook.SettleSeconds + 1.2f;
+
+        private const int Rows = 2;
+        private const float Gap = 0.12f, RoomSeconds = 0.3f;
+
+        private static readonly (char Code, int Count)[][] Columns =
+        {
+            new[] { ('G', 18), ('Y', 12) },
+            new[] { ('V', 16), ('A', 20) },
+        };
+
+        private readonly Box[] _tops;
+
+        private RoundIntroSeed(Box area, Box plate, Box[] tops, SeedLook look)
+        {
+            Area = area;
+            Plate = plate;
+            Look = look;
+            _tops = tops;
+        }
+
+        /// <summary>The card's picture area it is laid out in.</summary>
+        public Box Area { get; }
+
+        /// <summary>The waiting place the first pod works in.</summary>
+        public Box Plate { get; }
+
+        public SeedLook Look { get; }
+
+        /// <summary>The first pod's material: what it carries is another colour.</summary>
+        public static int Material { get; } = RoundMaterial.IndexOf('E');
+
+        /// <summary>The picture laid out in <paramref name="area"/>.</summary>
+        public static RoundIntroSeed In(Box area)
+        {
+            // In pods: two columns and the place between them, Bloom beside them; the beds' leaves over the top row.
+            float u = Math.Min(area.Width / 6.6f, area.Height / 2.75f);
+            float left = area.CenterX - (3.3f * u), top = area.CenterY - (((2f + Gap) * u) / 2f) + (0.12f * u);
+            Box Top(float x) => new Box(left + (x * u), top, left + ((x + 1f) * u), top + u);
+            Box[] tops = { Top(0.2f), Top(3.1f) };
+            float bottom = top + ((Rows + ((Rows - 1) * Gap)) * u);
+            Box plate = Box.FromCenter(left + (2.15f * u), top + (((2f + Gap) * u) / 2f), 1.3f * u, 1.3f * u);
+            float hero = 2.05f * u;
+            Box cell = RoundLook.HeroCell(new Box(left + (5.5f * u) - (hero * 0.5f), bottom + (0.12f * u) - hero, left + (5.5f * u) + (hero * 0.5f), bottom + (0.12f * u)));
+            var look = new SeedLook(0, RoundMaterial.IndexOf('P'), 9, tops[0], tops[1], bottom, cell, area.Bottom + u);
+            return new RoundIntroSeed(area, plate, tops, look);
+        }
+
+        /// <summary>What the first pod still has to do <paramref name="seconds"/> into the card: 0 once it is gone.</summary>
+        public static int Left(float seconds)
+        {
+            float t = seconds % LoopSeconds;
+            return t < FirstCount ? Count : Math.Max(0, Count - 1 - (int)((t - FirstCount) / CountStep));
+        }
+
+        /// <summary>Where its seed is in its story then; Bloom stands there all along.</summary>
+        public SeedMoment Moment(float seconds)
+        {
+            float t = seconds % LoopSeconds;
+            return new SeedMoment(t - DoneAt, t < PlantAt ? t - ChooseAt : -1f, t - PlantAt, 0, ReferenceGameplayRegions.SlotTile(Plate), 0f, 1f);
+        }
+
+        /// <summary>The columns' pods then, the lower ones first: a row down while there is room for the new one, which stands on the left ones at the end.</summary>
+        public void Pods(float seconds, List<RoundIntroPod> into)
+        {
+            into.Clear();
+            float t = seconds % LoopSeconds, u = _tops[0].Height, planted = t - PlantAt;
+            bool stands = planted >= SeedLook.FlySeconds + SeedLook.SettleSeconds;
+            for (int c = 0; c < 2; c++)
+            {
+                float room = Motion.Glide(t, ChooseAt, RoomSeconds) * (c == 0 ? 1f : 1f - Motion.Glide(planted, 0.15f, RoomSeconds));
+                for (int k = Rows - 1; k >= 0; k--)
+                {
+                    float row = k + room, clear = Motion.Clamp01(1f - ((row - (Rows - 1)) * 4f)); // gone before it leaves the picture
+                    if (clear > 0f)
+                    {
+                        bool under = k > 0 || (c == 0 && planted >= SeedLook.FlySeconds * 0.8f);
+                        into.Add(new RoundIntroPod(_tops[c].Offset(0f, row * (1f + Gap) * u), RoundMaterial.IndexOf(Columns[c][k].Code), Columns[c][k].Count, under, clear));
+                    }
+                }
+            }
+
+            if (stands)
+            {
+                into.Add(new RoundIntroPod(_tops[0], Look.Material, Look.Count, false, 1f));
+            }
+        }
+    }
+
     /// <summary>
     /// The latch card's picture (<see cref="RoundIntroPicture.Latch"/>), the same in both builds: the held pod's place at the
     /// left with the hero of its colour and his padlock in it, a patch of the board at the right with cubes round an empty cell in its
@@ -779,8 +918,8 @@ namespace Bloomlings.Client.UI.Design
     /// The introduction cards of the round levels' six mechanics with a card (spec 006 FR-045, FR-066, FR-069, FR-070,
     /// contracts/presentation.md, rules 17 §9): a level whose <c>introduction</c> names a mechanic opens with that mechanic's
     /// explanation card at its first meeting (L6 hidden pods, L11 links, L16 the bridge, L61 the latch, L101 the water
-    /// channel, L121 the wooden shutters, L201 Twig's repair, L251 Bloom's closed bud, L351 Drop's well) and with a short reminder card at its second
-    /// (<c>second: true</c>; L8, L13, L18, L63, L103, L123, L203, L253, L353). Hidden cells (L51, L53) open with no card (the owner, 2026-11-01). Each card shows once (<see cref="ToShow"/> with the save's seen ids, as the
+    /// channel, L121 the wooden shutters, L201 Twig's repair, L251 Bloom's closed bud, L351 Drop's well, L451 Bloom's seed) and with a short reminder card at its second
+    /// (<c>second: true</c>; L8, L13, L18, L63, L103, L123, L203, L253, L353, L453). Hidden cells (L51, L53) open with no card (the owner, 2026-11-01). Each card shows once (<see cref="ToShow"/> with the save's seen ids, as the
     /// game's demo cards). Content only: the level screen draws the card and records <see cref="RoundIntroCard.Id"/>.
     /// Engine-free.
     /// </summary>
@@ -814,11 +953,14 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Drop's well (17 §8 «Drop Колодец», introduced on L351 and L353; FR-073).</summary>
         public const string Well = "well";
 
+        /// <summary>Bloom's seed (17 §8 «Bloom Семечко», introduced on L451 and L453; FR-074).</summary>
+        public const string Seed = "seed";
+
         /// <summary>The cards' button.</summary>
         public const string ButtonKey = "round.intro.got_it";
 
         /// <summary>The mechanics with a card, in the order the levels meet them.</summary>
-        public static IReadOnlyList<string> Mechanics { get; } = new[] { Hidden, Links, Bridge, Latch, Canal, Shutters, Repair, Bud, Well };
+        public static IReadOnlyList<string> Mechanics { get; } = new[] { Hidden, Links, Bridge, Latch, Canal, Shutters, Repair, Bud, Well, Seed };
 
         private static readonly Dictionary<string, RoundIntroCard> Explanations = new Dictionary<string, RoundIntroCard>(StringComparer.Ordinal)
         {
@@ -831,6 +973,7 @@ namespace Bloomlings.Client.UI.Design
             [Repair] = new RoundIntroCard(Repair, RoundIntroKind.Explanation, RoundIntroPicture.Repair, "round.intro.repair.title", new[] { "round.intro.repair.1", "round.intro.repair.2", "round.intro.repair.3" }),
             [Bud] = new RoundIntroCard(Bud, RoundIntroKind.Explanation, RoundIntroPicture.Bud, "round.intro.bud.title", new[] { "round.intro.bud.1", "round.intro.bud.2", "round.intro.bud.3" }),
             [Well] = new RoundIntroCard(Well, RoundIntroKind.Explanation, RoundIntroPicture.Well, "round.intro.well.title", new[] { "round.intro.well.1", "round.intro.well.2", "round.intro.well.3" }),
+            [Seed] = new RoundIntroCard(Seed, RoundIntroKind.Explanation, RoundIntroPicture.Seed, "round.intro.seed.title", new[] { "round.intro.seed.1", "round.intro.seed.2", "round.intro.seed.3" }),
         };
 
         private static readonly Dictionary<string, RoundIntroCard> Reminders = new Dictionary<string, RoundIntroCard>(StringComparer.Ordinal)
@@ -844,6 +987,7 @@ namespace Bloomlings.Client.UI.Design
             [Repair] = new RoundIntroCard(Repair, RoundIntroKind.Reminder, RoundIntroPicture.Repair, "round.intro.repair.title", new[] { "round.intro.repair.reminder" }),
             [Bud] = new RoundIntroCard(Bud, RoundIntroKind.Reminder, RoundIntroPicture.Bud, "round.intro.bud.title", new[] { "round.intro.bud.reminder" }),
             [Well] = new RoundIntroCard(Well, RoundIntroKind.Reminder, RoundIntroPicture.Well, "round.intro.well.title", new[] { "round.intro.well.reminder" }),
+            [Seed] = new RoundIntroCard(Seed, RoundIntroKind.Reminder, RoundIntroPicture.Seed, "round.intro.seed.title", new[] { "round.intro.seed.reminder" }),
         };
 
         /// <summary>The id a card is remembered by: <c>round.intro.{mechanic}</c>, <c>round.intro.{mechanic}.reminder</c>.</summary>

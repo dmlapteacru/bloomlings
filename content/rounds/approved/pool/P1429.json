@@ -1,0 +1,113 @@
+{
+ "code": "P1429",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Бегемотик в морской ракушке",
+ "theme": "Сто картинок с отсылками",
+ "family": "Морские и пресноводные обитатели",
+ "subject": "бегемотик в ракушке",
+ "source": "оригинал Bloomlings",
+ "reference": "«Рождение Венеры», Сандро Боттичелли, ок. 1485",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 43,
+ "h": 43,
+ "N": 1266,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 382,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "H": {
+   "cells": 266,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "O": {
+   "cells": 165,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "S": {
+   "cells": 139,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "K": {
+   "cells": 116,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "B": {
+   "cells": 69,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "P": {
+   "cells": 59,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "V": {
+   "cells": 42,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  "..................EEEEEEE..................",
+  "................EEOOEEEOOEEE...............",
+  "............EEEEOOOOOEOOOPOPEEE............",
+  "...........EEEOOOOEEEOEEPPPPPOEE...........",
+  "..........EEOOEEOEOOOOOOOPSPOOOOE..........",
+  "..........EOOEHHEOOOOOOOPPPPPOOOOE.........",
+  ".........EOOOHHHEEEOOOOOEPEPHHOOOE.........",
+  ".........EOOOOHEHHHHHHHHHHHEEEOOOOE........",
+  ".......EEEOOOOEHHJJHHHHHJJHHEOOOOOEE.......",
+  "......EKKEOOOEHHJSJJHHHJSJJHHEOOOOEKE......",
+  ".....EKKKEOOEHHHJSJJHHHJSJJHVVEOOOEKKE.....",
+  "....EKKKKEOOEHHHJJJJHHHJJJJVVVEOOOOEKKE....",
+  "....EKKKKEOOEHHHHJJHHHHHJJVVVVEOOOOEKKE....",
+  "....EKKKKEOOEEPPHHHHHHHHHHHPPVEOOOOEKKE....",
+  "...EEKKKKEOOOEHHHHEEHHHEEHHHHEOOOOOEPPEE...",
+  "..EKKKKKKEOOEHHHHHEEHHHEEHHHHHEOOOOEPKKKE..",
+  ".EKKKKKKKEOOEHHHHHHHHHHHHHHHHHEOOOOEKKKKKE.",
+  ".EKKKKKKEOOOEHHHHEHHHHHHHEHHVVEOOOEKKKKKKE.",
+  ".EKKKKKKKEOOEEHHHHEEEEEEEVVVVEOOOOEKKKKKKE.",
+  ".EKKKKKKKKEEPPEEEVVVVVVVVVEEEEOOOOEKKKKKKE.",
+  ".EKKKKKKKKKPPPPPPEEEEEEEEEEEEOOOOOEKKKKKPE.",
+  "..EPPPKKKKKKPEEEEHHHHHHHHHEEEOOOOOEPKKPPE..",
+  "...EPPPPPKKKEHHHHEEEEHHHHHHEEEOOOEPPPPPE...",
+  "....EEEPPPPKEHHHHHHHHEHHHHEHHHEOOEPPEEE....",
+  ".......EEPPPEHHHHHHHHHEHHHEHHHHEOEEE.......",
+  ".........EEEPEHHHHHHHVEHHHHHHHHEOE.........",
+  "............EEEEHHHHVVEHHHHHHHHEOOE........",
+  ".............EHHEEEVVEHHHHHEHHHHEOE........",
+  ".............EHHHHHEEHHHHHHEHHHHEOOE.......",
+  ".............EHHHHHHHHHHHHHEHHHVEOOE.......",
+  "......E.......EHHHHHHHHHHHVEVVVVEOE.E......",
+  "....EESE..EE..EHHHHHHHHVVVVVEEEEEE.ESEE....",
+  "...ESSSSEESSEEEEEEHHEEEEVEEEEEESSEESSSSE...",
+  "...ESSSSESSSSEESSSEESSSSESSSEESSSSESSSSE...",
+  "..EESSSSSSSSSSSSSSESSSSSESSSSSSSSSSSSSSEE..",
+  ".EBBESSSSSSSSESSSSSSSSSSSSSSSESSSSSSSSEBBE.",
+  ".EBBBEEBESSSSESSSSESSSSSESSSSESSSSEBEEBBBE.",
+  "..EBBBBBBEEEEBESSSBESSSEBSSSEBEEEEBBBBBBE..",
+  "...EEEBBBBBBBBBEEEBBEEEBBEEEBBBBBBBBBEEE...",
+  "......EEEEEEBBBBBBBBBBBBBBBBBBBEEEEEE......",
+  "............EEEEEEEEEEEEEEEEEEE............",
+  "..........................................."
+ ]
+}

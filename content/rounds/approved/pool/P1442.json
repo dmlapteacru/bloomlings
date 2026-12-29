@@ -1,0 +1,116 @@
+{
+ "code": "P1442",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Заяц с перевязанным ухом",
+ "theme": "Сто картинок с отсылками",
+ "family": "Домашние животные",
+ "subject": "заяц с перевязанным ухом",
+ "source": "оригинал Bloomlings",
+ "reference": "«Автопортрет с перевязанным ухом», Винсент Ван Гог, 1889",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 980,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 236,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 219,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 160,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 102,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "N": {
+   "cells": 87,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "X": {
+   "cells": 76,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "M": {
+   "cells": 58,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "A": {
+   "cells": 24,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "P": {
+   "cells": 18,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...................................",
+  "......EEE...............E..........",
+  ".....EXXXE...........EEEWEEE.......",
+  "....EXXXXXE.........EWWWWWWWEE.....",
+  "...EXXXPXXE........EWWWWWWWWWWE....",
+  "...EXEPPPEE.......EWWWWWWWWWWWWE...",
+  "....EEPPPEEE......EWWXWWWXWWWWWE...",
+  "....EXEPPPEEEEEEEEWWWWXWWWXWWWWWE..",
+  "....EXEPPPENNNNNNNEEWWWWWWWWWWWWE..",
+  "....EXEPEENNNNNNNNNNEEWWWWWWWWWWE..",
+  ".....EENNNNNNNNNNNNNNNEEEWWWWWWWE..",
+  "....ENNNNNNNNNNNNNNNNNNNEEWWXXWWWE.",
+  "....ENNNNNNNNNNNNNNNNNNNEEWWWWWWE..",
+  "....EENNNNNNNNNNNNNNNNNEEEWWWWWWE..",
+  "...EJJJJJJJJJJJJJJJJJJJJEEEWWWWE...",
+  "..EJJJJJJJJJJJJJJJJJJJJJWEEEEEE....",
+  "...EJJJJJJJJJJJJJJJJJJJWWWE........",
+  "...EEXXXJJJEEEEEEEJJJXXWWWE........",
+  "...EXXXJWWJJXXXXXJWWJJXWWWWE.......",
+  "...EXXXJWWJJXXXXXJWWJJXXWWWE.......",
+  "..EXXXXJJJJJXXXXXJJJJJXXWWWE.......",
+  "...EXXXJJJWJXXXXXJJJWJXXWWWE.......",
+  "...EXXEWJJJWXPPPXWJJJWEXWWWE.......",
+  "...EXXEWWWWWWWPWWWWWWWEEWWWE.......",
+  "....EXEWWWWWWWWWWWWWWWWEWWWE.......",
+  "....EEEEWWWWWWWWWWWWWWEWWWWE.......",
+  "...EAAAAEWWWEEEEWWWWWWEWWWE........",
+  "...EAAAAEEEEAEEEWWWWEEWWWE.........",
+  "...EAAAAAAAAAEEEEWWWWWWWWE.........",
+  "...EAAAAAAEEEGGEWWWWWWWWE..........",
+  "....EEEEEEGGEGGEEWWWWWEEE..........",
+  "...EGGGGGGGEGGGGEEEEEEGGGE.........",
+  "..EGGGGGGGEGGGWGGEEMMGGGGME........",
+  "..EGGGGGGGGGGGGGGGGGGGGGMME........",
+  "..EGGGGGGGGGGGGGGGGGGGGGGME........",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGMME.......",
+  "..EGGGGGGGGGGGWGGGGGGGGGMME........",
+  "..EGGGGGGGGGGGGGGGGGGGMMMME........",
+  "...EGGGGGGGGGGGGGGGGMMMMME.........",
+  "....EMMMGGGMMMWMMMMMMMMME..........",
+  ".....EEMMMMMMMMMMMMMMMEE...........",
+  ".......EEEMMMMMMMMMEEE.............",
+  "..........EEEEEEEEE................",
+  "..................................."
+ ]
+}

@@ -11,24 +11,32 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>Choosing an exit of the water channel (rules 17 §8 «Drop Водный канал», 2026-11-05).</summary>
         Channel,
+
+        /// <summary>Planting a ripe seed's capsule in one of its two columns (rules 17 §8 «Bloom Семечко», 2026-12-28).</summary>
+        Plant,
     }
 
     /// <summary>
     /// A player action of the round rules: a tap on a pod (for a link, any member launches the whole link; legal moves
-    /// name its first member), building the Sprig bridge at one of its sites, or choosing an exit of the Drop water channel.
+    /// name its first member), building the Sprig bridge at one of its sites, choosing an exit of the Drop water channel, or
+    /// planting the capsule of a ripe seed in a column.
     /// </summary>
     public readonly struct RoundAction : IEquatable<RoundAction>
     {
-        private RoundAction(RoundActionType type, int value)
+        private RoundAction(RoundActionType type, int value, int seed = -1)
         {
             Type = type;
             Value = value;
+            Seed = seed;
         }
 
         public RoundActionType Type { get; }
 
-        /// <summary>The pod of a tap, the site index of a bridge or the exit index of a channel choice.</summary>
+        /// <summary>The pod of a tap, the site index of a bridge, the exit index of a channel choice or the column of a planting.</summary>
         public int Value { get; }
+
+        /// <summary>The seed of a planting, else -1.</summary>
+        public int Seed { get; }
 
         public int Pod => Type == RoundActionType.Tap ? Value : -1;
 
@@ -37,6 +45,9 @@ namespace Bloomlings.Core.Rounds
         /// <summary>The exit of a channel choice, else -1.</summary>
         public int Exit => Type == RoundActionType.Channel ? Value : -1;
 
+        /// <summary>The column of a planting, else -1.</summary>
+        public int Column => Type == RoundActionType.Plant ? Value : -1;
+
         public static RoundAction Tap(int pod) => new RoundAction(RoundActionType.Tap, pod);
 
         public static RoundAction BuildBridge(int choice) => new RoundAction(RoundActionType.Bridge, choice);
@@ -44,13 +55,22 @@ namespace Bloomlings.Core.Rounds
         /// <summary>Choosing exit <paramref name="exit"/> of the water channel (reference <c>{type:'channel', exit}</c>).</summary>
         public static RoundAction ChooseExit(int exit) => new RoundAction(RoundActionType.Channel, exit);
 
-        public bool Equals(RoundAction other) => Type == other.Type && Value == other.Value;
+        /// <summary>Planting seed <paramref name="seed"/> in column <paramref name="column"/> (reference <c>{type:'plant', seed, column}</c>).</summary>
+        public static RoundAction Plant(int seed, int column) => new RoundAction(RoundActionType.Plant, column, seed);
+
+        public bool Equals(RoundAction other) => Type == other.Type && Value == other.Value && Seed == other.Seed;
 
         public override bool Equals(object? obj) => obj is RoundAction other && Equals(other);
 
-        public override int GetHashCode() => ((int)Type * 397) ^ Value;
+        public override int GetHashCode() => ((int)Type * 397) ^ Value ^ ((Seed + 1) << 16);
 
-        public override string ToString() => Type == RoundActionType.Tap ? "tap pod=" + Value : Type == RoundActionType.Bridge ? "bridge choice=" + Value : "channel exit=" + Value;
+        public override string ToString() => Type switch
+        {
+            RoundActionType.Tap => "tap pod=" + Value,
+            RoundActionType.Bridge => "bridge choice=" + Value,
+            RoundActionType.Channel => "channel exit=" + Value,
+            _ => "plant seed=" + Seed + " column=" + Value,
+        };
     }
 
     /// <summary>
@@ -71,6 +91,15 @@ namespace Bloomlings.Core.Rounds
         PartnerNotExposed,
         PairNeedsTwoSlots,
         NoSlot,
+
+        /// <summary>A seed is ripe: its capsule must be planted before anything else, boosters included.</summary>
+        PlantFirst,
+
+        /// <summary>That seed's planting is not open.</summary>
+        SeedNotRipe,
+
+        /// <summary>The seed may not be planted in that column.</summary>
+        SeedColumn,
 
         /// <summary>A booster: the level is won.</summary>
         LevelWon,
@@ -258,7 +287,7 @@ namespace Bloomlings.Core.Rounds
             for (int i = 0; i < latches.Count; i++)
             {
                 RoundLatch latch = latches[i];
-                if (!latched[i] || state.Heads[latch.Column] != latch.Depth)
+                if (!latched[i] || state.Heads[latch.Column] != latch.Depth || state.Covered(latch.Column))
                 {
                     continue;
                 }
@@ -579,6 +608,95 @@ namespace Bloomlings.Core.Rounds
         }
 
         /// <summary>
+        /// Ripens every growing seed whose parent's work is done (reference <c>ripen</c>, rules 17 §8 «Bloom Семечко»,
+        /// 2026-12-28): nothing of its quota left to send and none of its walkers before their clear
+        /// (<paramref name="outbound"/> per pod; the returns are not awaited), in seed order, each as a
+        /// <see cref="RoundEventType.SeedRipe"/> at <paramref name="at"/>. Called after every clear, last of all its
+        /// consequences. A capsule whose whole work a Bloom Burst has done is spent: nothing is left to plant. Returns how many
+        /// ripened.
+        /// </summary>
+        public static int Ripen(RoundState state, int[]? outbound, List<RoundEvent>? events, long at = 0)
+        {
+            RoundSeedStage[]? seed = state.Seed;
+            if (seed == null)
+            {
+                return 0;
+            }
+
+            int ripe = 0;
+            for (int k = 0; k < seed.Length; k++)
+            {
+                RoundSeed s = state.Level.Seeds[k];
+                if (seed[k] != RoundSeedStage.Growing)
+                {
+                    continue;
+                }
+
+                if (state.Remaining[s.Child] == 0)
+                {
+                    seed[k] = RoundSeedStage.Planted;
+                    continue;
+                }
+
+                if (state.Remaining[s.Parent] > 0 || (outbound != null && outbound[s.Parent] > 0))
+                {
+                    continue;
+                }
+
+                seed[k] = RoundSeedStage.Ripe;
+                ripe++;
+                events?.Add(RoundEvent.SeedRipened(at, k, s.Child));
+            }
+
+            return ripe;
+        }
+
+        /// <summary>
+        /// The open planting as actions (reference <c>plantChoices</c>): the first ripe seed in each of its two columns, the
+        /// left one first; empty while no seed is ripe.
+        /// </summary>
+        public static List<RoundAction> PlantChoices(RoundState state)
+        {
+            var result = new List<RoundAction>();
+            int k = state.RipeSeed;
+            if (k >= 0)
+            {
+                foreach (int column in state.Level.Seeds[k].Columns)
+                {
+                    result.Add(RoundAction.Plant(k, column));
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Plants seed <paramref name="seed"/>'s capsule before everything column <paramref name="column"/> holds now, a closed
+        /// latch and earlier capsules included (reference <c>plant</c>).
+        /// </summary>
+        internal static void Plant(RoundState state, int seed, int column, List<RoundEvent>? events, long at)
+        {
+            int child = state.Level.Seeds[seed].Child;
+            state.Front![column].Insert(0, child);
+            state.ColumnOf[child] = column;
+            state.Seed![seed] = RoundSeedStage.Planted;
+            events?.Add(RoundEvent.Planted(at, seed, child, column));
+        }
+
+        /// <summary>The top pod of column <paramref name="column"/> leaves it for its place (reference <c>launch</c>).</summary>
+        internal static void Launch(RoundState state, int column)
+        {
+            if (state.Covered(column))
+            {
+                state.Front![column].RemoveAt(0);
+            }
+            else
+            {
+                state.Heads[column]++;
+            }
+        }
+
+        /// <summary>
         /// The exits that can be chosen now (reference <c>channelChoices</c>, rules 17 §8 «Drop Водный канал»): both, once
         /// the spring is reached by an open path from an active entry and no exit is chosen yet; else none.
         /// </summary>
@@ -799,8 +917,8 @@ namespace Bloomlings.Core.Rounds
         }
 
         /// <summary>
-        /// The settled status (reference <c>status</c>): Won when no material cell and no delivery remains; Playing while a bridge can be
-        /// built or a channel exit chosen; Jammed when no place is free; else Playing when some top pod can be tapped, else Stuck. The timeline
+        /// The settled status (reference <c>status</c>): Won when no material cell and no delivery remains; Playing while a planting is
+        /// open, a bridge can be built or a channel exit chosen; Jammed when no place is free; else Playing when some top pod can be tapped, else Stuck. The timeline
         /// reports Playing while steps are pending.
         /// </summary>
         public static RoundStatus StatusOf(RoundState state)
@@ -808,6 +926,11 @@ namespace Bloomlings.Core.Rounds
             if (!state.WorkLeft)
             {
                 return RoundStatus.Won;
+            }
+
+            if (state.RipeSeed >= 0)
+            {
+                return RoundStatus.Playing;
             }
 
             if (AnyBridgeChoice(state))
@@ -893,11 +1016,27 @@ namespace Bloomlings.Core.Rounds
             return RoundRefusal.None;
         }
 
-        // Some column holds the member at or below its head with only members of the group between the head and it.
+        // Some column holds the member at or below its head with only members of the group between the head and it. A planted
+        // capsule before the column puts it off (17 §8 «Bloom Семечко»), a member Return sent back on top of one does not.
         private static bool UnderOwnGroup(RoundState state, int member, int[] group)
         {
             for (int c = 0; c < state.Columns.Length; c++)
             {
+                if (state.Covered(c))
+                {
+                    List<int> front = state.Front![c];
+                    int before = front.IndexOf(member);
+                    if (front.GetRange(0, before < 0 ? front.Count : before).Exists(p => Array.IndexOf(group, p) < 0))
+                    {
+                        continue;
+                    }
+
+                    if (before >= 0)
+                    {
+                        return true;
+                    }
+                }
+
                 List<int> stack = state.Columns[c];
                 int at = stack.IndexOf(member);
                 int head = state.Heads[c];
@@ -928,8 +1067,8 @@ namespace Bloomlings.Core.Rounds
         }
 
         /// <summary>
-        /// The legal actions (reference <c>legal</c>): none unless Playing; one tap per tappable link, named by its first
-        /// member, in top-pod order; then each buildable bridge site; then each channel exit once the channel is ready.
+        /// The legal actions (reference <c>legal</c>): none unless Playing; while a planting is open only its two columns; else one
+        /// tap per tappable link, named by its first member, in top-pod order; then each buildable bridge site; then each channel exit once the channel is ready.
         /// </summary>
         public static List<RoundAction> Legal(RoundState state)
         {
@@ -937,6 +1076,12 @@ namespace Bloomlings.Core.Rounds
             if (state.Status != RoundStatus.Playing)
             {
                 return moves;
+            }
+
+            // An open planting comes before everything else (17 §8 «Bloom Семечко»).
+            if (state.RipeSeed >= 0)
+            {
+                return PlantChoices(state);
             }
 
             var seen = new List<int>();
@@ -974,6 +1119,18 @@ namespace Bloomlings.Core.Rounds
                 return RoundRefusal.Finished;
             }
 
+            int ripe = state.RipeSeed;
+            if (action.Type == RoundActionType.Plant)
+            {
+                return ripe < 0 || action.Seed != ripe ? RoundRefusal.SeedNotRipe
+                    : PlantChoices(state).Contains(action) ? RoundRefusal.None : RoundRefusal.SeedColumn;
+            }
+
+            if (ripe >= 0)
+            {
+                return RoundRefusal.PlantFirst;
+            }
+
             if (action.Type == RoundActionType.Bridge)
             {
                 return BridgeChoices(state).Contains(action.Choice) ? RoundRefusal.None : RoundRefusal.BridgeNotReady;
@@ -1005,6 +1162,9 @@ namespace Bloomlings.Core.Rounds
             RoundRefusal.PartnerNotExposed => "partner-not-exposed",
             RoundRefusal.PairNeedsTwoSlots => "pair-needs-two-slots",
             RoundRefusal.NoSlot => "no-slot",
+            RoundRefusal.PlantFirst => "plant-first",
+            RoundRefusal.SeedNotRipe => "seed-not-ripe",
+            RoundRefusal.SeedColumn => "seed-column",
             RoundRefusal.LevelWon => "level-won",
             RoundRefusal.AlreadyUsed => "already-used",
             RoundRefusal.NotReturnable => "not-returnable",

@@ -1,0 +1,109 @@
+{
+ "code": "P1328",
+ "state": "used",
+ "usedBy": "L0473",
+ "version": 1,
+ "title": "Тигр прыгает сквозь огненное кольцо",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Ярмарки и праздники",
+ "subject": "тигр",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 44,
+ "N": 1130,
+ "colours": 8,
+ "volumes": {
+  "O": {
+   "cells": 336,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 274,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 222,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 166,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 45,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 38,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 21,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  ".............E...............E.............",
+  "............ERE......E......ERE............",
+  "............ERRE....ERE....ERRE............",
+  "............ERRRE..ERRRE..ERRRE............",
+  "............ERRRRRRRERERRRRRRRE............",
+  "............ERRRYYYYYYYYYYYRRRE............",
+  "........E...RERYYYYYYYYYYYYYRER...E........",
+  ".......EREERYYRRYYYYYYYYYYYRRYYREERE.......",
+  ".......ERREYYROOROOOOOOOOOROORYYERRE.......",
+  ".......ERRYYROOOORORRRRROROOOORYYRRE.......",
+  ".......EEYYROOPPOEEEEEEEEOOPPOORYYEE.......",
+  ".......YYYYROEPPPEOOOOOOOEPPPPERYYYY.......",
+  "..EEEEEYYYYROEPPPEOOOEOOOEPPPEEROYYYEEEEE..",
+  ".ERRRREYYYOOREEOOEEOEEEOEEOOEEEOOOYYERRRRE.",
+  "..ERRRRYYYOR.EOOOOEOOEOOEOOOOE.ROOYYRRRRE..",
+  "...ERRYYYOOREOOOOOOOOOOOOOOOOOEROOOYYRRE...",
+  "....RYYYYOR.EOOOJJOOOOOOOJJOOOE.ROOYYOR....",
+  "....RYYYOOR.EOOJWJJOOOOOJWJJOOE.ROOYYOR....",
+  "....RYYYOOREOOOJWJJOOOOOJWJJOOAEROOYYOR....",
+  "...EEYYYOOREOEEJJJJOOOOOJJJJOOEEROOYYOEE...",
+  "..EREYYYOOREOOOOJJOWPPPOOJJOOAAEROYYYOERE..",
+  "..ERRYYYOOR.EEEOOEWWEPEWWEOOAEEEROOYYORRE..",
+  "...EEYYYOOR.EOOOEWWWWEWWWWEAAAE.ROOYYOEE...",
+  "....YYYYYOR.EOOOEWWEWEWEWWWEAAE.ROOYYOO....",
+  "....YYYYYYR..EOOEWWWEWEWWWEAAE..ROOOOOO....",
+  "....EYYYYYR...EEEWWWWWWWWWEEE...ROOOOOE....",
+  "...EREYYYYYR.EOOOEEWWWWWEEOOOE.ROOOOOERE...",
+  "..ERRRRYYYYREOOOOOEEEEEEEOOOOOEROOOORRRRE..",
+  ".ERRRRRYYYYROOOOOOEEEEEEEOOOOOOROOOORRRRRE.",
+  ".ERRRERYYYYROOOOOOE.....EOOOOOOROOOORERRRE.",
+  "..EEE..RYYROOOOOOAAE...EOOOOOOOAROOR..EEE..",
+  ".......RYYROOOOOAAE.....EOOOOOAAROOR.......",
+  ".......EREROOOOOAARRRRRRROOOOOAARRRE.......",
+  ".......ERREOEOEAEARYYYYYROEOEAEARRRE.......",
+  ".......ERREOEOEAEROOYYYYOREAEAEAERRE.......",
+  "........EE.EAAAAROOOOOOOOORAAAAE.EE........",
+  "............EEEEOOOOOOOOOOOEEEE............",
+  "............ERRREEOOOOOOOOERRRE............",
+  "............ERRRE.EEEEEEO.ERRRE............",
+  "............ERRE....EEE....ERRE............",
+  "............ERE......E......ERE............",
+  ".............E...............E.............",
+  "..........................................."
+ ]
+}

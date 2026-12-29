@@ -8,12 +8,13 @@
 //     of the 116 approved pictures of 2026-10-27), neighbouring colours too close
 //     (ΔE under 15 along a long shared edge), a colour of under 8 cells;
 //   similarity — the closest approved picture by a 12×12 reduction (share of equal reduced cells);
+//   repeats — an earlier picture of the same subject by its title: approved, rejected, removed or of an event (the owner, 2026-12-28);
 //   motifs — a motif the pool already has 3 or more times.
 // node tools/rounds/screen.mjs <batch.mjs | ids… | --status draft> [--level N] [--games 20] [--no-potential] [--out report.md]
 //   a module is screened straight from its matrices (before render); --level sets the stage checked (default: each
 //   picture's forLevel, else 30). Exit code 1 when a picture fails.
 import fs from 'node:fs';import path from 'node:path';import {pathToFileURL} from 'node:url';
-import {CODES,PALETTE,manifest,picture,measure,boardOf,columnsFor,arg,flag,motifsOf,rgbOf} from './lib.mjs';
+import {CODES,PALETTE,manifest,picture,measure,boardOf,columnsFor,arg,flag,motifsOf,rgbOf,everShown,repeats} from './lib.mjs';
 import {fitness} from './fitness.mjs';
 process.argv.splice(2,0,'noop');const {check}=await import('./pictures.mjs');const {splitPods,candidate}=await import('./levels.mjs');process.argv.splice(2,1);
 import {quickShare} from './measure.mjs';
@@ -52,12 +53,12 @@ if(mod){const b=(await import(pathToFileURL(path.resolve(mod)).href)).default;pi
 else{const st=arg('--status'),ids=st?manifest().pictures.filter(e=>e.status===st).map(e=>e.id):process.argv.slice(2).filter(a=>/^P\d+$/.test(a));pics=ids.map(id=>{const p=picture(id);return levelArg?{...p,forLevel:levelArg}:p;});}
 const pool=manifest().pictures.filter(e=>e.status==='approved').map(e=>picture(e.id)),poolRed=pool.map(p=>({id:p.id,title:p.title,r:reduce(p)})),motifCount={};
 for(const p of pool)for(const m of motifsOf(p))motifCount[m]=(motifCount[m]||0)+1;
-const rows=[];let failed=0;
+const shown=everShown(),rows=[];let failed=0;
 for(const p of pics){const rc=check(p),f=fitness(p),weak=f.hiddenColours<=1||f.visible>=6,strong=f.hiddenColours>=3&&!weak,rd=readability(p),red=reduce(p);
  const near=poolRed.filter(x=>x.id!==p.id).map(x=>({...x,s:sim(red,x.r)})).sort((a,b)=>b.s-a.s)[0],motifs=motifsOf(p).filter(m=>(motifCount[m]||0)-(pool.some(x=>x.id===p.id)?1:0)>=3);
  const pot=rc.ok&&!flag('--no-potential')?await potential(p,games):null,stop=[],warn=[];
  if(!rc.ok)stop.push(...rc.issues);if(rd.tinyShare>.07)warn.push(`мелкие обрывки ${rd.tinyCells} кл. (${Math.round(rd.tinyShare*100)} %)`);if(rd.close.length)warn.push('близкие соседи: '+rd.close.join(', '));if(rd.small.length)warn.push('маленькие цвета: '+rd.small.join(', '));
- if(near&&near.s>=.85)warn.push(`похожа на ${near.id} «${near.title}» (${Math.round(near.s*100)} %)`);if(motifs.length)warn.push('мотив уже 3+ раз: '+motifs.join(', '));
+ if(near&&near.s>=.85)warn.push(`похожа на ${near.id} «${near.title}» (${Math.round(near.s*100)} %)`);const was=repeats(p,shown).filter(o=>o.title!==p.title||o.was!=='черновик');if(was.length)warn.push('сюжет уже был: '+was.slice(0,4).map(o=>`${o.id} «${o.title}» (${o.was})`).join(', '));if(motifs.length)warn.push('мотив уже 3+ раз: '+motifs.join(', '));
  if(pot&&!pot.error&&!pot.normalZone&&!pot.hard)warn.push('быстрый замер: без механик очередь не дала ни Normal 50–75 %, ни Hard (подсказка, не приговор)');
  if(stop.length)failed++;
  rows.push({id:p.id,title:p.title,N:measure(p).N,colours:measure(p).colours,strength:weak?'слабая':strong?'сильная':'средняя',hidden:f.hiddenColours,visible:f.visible,pot,near,verdict:stop.length?'НЕТ':warn.length?'внимание':'OK',stop,warn});}

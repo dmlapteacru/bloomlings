@@ -1,0 +1,105 @@
+{
+ "code": "P1247",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Самурай",
+ "theme": "Сто картинок на разные темы",
+ "family": "Герои приключений",
+ "subject": "самурай",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 889,
+ "colours": 7,
+ "volumes": {
+  "R": {
+   "cells": 291,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 234,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 117,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "D": {
+   "cells": 110,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "Z": {
+   "cells": 71,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "W": {
+   "cells": 38,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  ".....EE...................EE.....",
+  "....EYYE.................EYYE....",
+  "...EYYYE.................EYYYE...",
+  "....EYYYE.....EEEEE.....EYYYE....",
+  "....EYYYE...EEDDDDDEE...EYYYE....",
+  ".....EYYYEEEDDDDDDDDDEEEYYYE.....",
+  ".....EYYYYEEDDDDDDDDDEEYYYYE.....",
+  "......EYYYYYEEERRREEEYYYYYE......",
+  ".......EYYYYYYRRRRRYYYYYYE.......",
+  ".......EEEYYYYRRRRRYYYYEEE.......",
+  "......EEDDEEYYRRRRRYYEEDDEE......",
+  ".....EDDEEEEEEERRREEEEEEEDDE.....",
+  "....EDDDDDDDDDDDDDDDDDDDDDDDE....",
+  ".....EDDDDDDDDDDDDDDDDDDDDDE.....",
+  "......EEEEDDJJDDDDDJJDDEEEE......",
+  "........EZEJWJJEEEJWJJEZE........",
+  "........EZZJWJJZZZJWJJZZE........",
+  "........EZZJJJJZZZJJJJZZE........",
+  "........EZZZJJZZZZZJJZZZE........",
+  ".....E...ERRZZEZZZEZZRRE...E.....",
+  "....EREEEEEZZZZEEEZZZZEEEEERE....",
+  "....ERRRRREEEEZZZZZEEEERRRRRE....",
+  "...ERRRRRRRRRRRRRRRRRRRRRRRRRE...",
+  "...ERYYYYRRRRRRRRRRRRRRRYYYYRE...",
+  "...ERRRRRRYYYYYYYYYYYYYRRRRRRE...",
+  "..ERRRRRRRRRRRRRRRRRRRRRRRRRRRE..",
+  "..ERRYYYYRRRRRRRRRRRRRRRYYYYRRE..",
+  "..ERRRRRRRRRRRRRRRRRRRRRRRRRRRE..",
+  ".ERRRRRRRRYYYYYYYYYYYYYRRRRRRRRE.",
+  "..ERRRRRRRWWWWWWWWWWWWWRRRRRRRE..",
+  "...EZZZRREWWWWYYYYYWWWWERRZZZE...",
+  "...EZZZZERWWWWWWWWWWWWWREZZZZE...",
+  "...EZZZZERRRRRRRERRRRRRREZZZZE...",
+  "....EZEERRRERRRRERRRRERRREEZE....",
+  ".....E.ERRRERRRRERRRRERRRE.E.....",
+  ".......ERRRERRRRERRRRERRRE.......",
+  "......ERRRRERRRRERRRRERRRRE......",
+  "......ERRRRRRRRRRRRRRRRRRRE......",
+  ".......EEEEEEEEEEEEEEEEEEE.......",
+  "........EDDDDDDDEDDDDDDDE........",
+  "........EDDDDDDE.EDDDDDDE........",
+  ".........EEEEEE...EEEEEE.........",
+  "................................."
+ ]
+}

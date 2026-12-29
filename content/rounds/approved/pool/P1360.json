@@ -1,0 +1,106 @@
+{
+ "code": "P1360",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Петух с мегафоном",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Домашние животные",
+ "subject": "петух",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 40,
+ "N": 889,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 235,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 207,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 146,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "T": {
+   "cells": 94,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "Y": {
+   "cells": 83,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "X": {
+   "cells": 53,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "O": {
+   "cells": 43,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  "......................EE....................",
+  ".....................ERRE...................",
+  ".................EE.ERRRREEE................",
+  "................ERREERRRRERRE...............",
+  "................ERRRERRRRRRRRE..............",
+  "................ERRRRRRRRRRRRE..............",
+  "..............EEERRRREEEERRRRE........E.....",
+  ".............ERRERREWWWWWWRRRE......EERE....",
+  ".........EEEERRRREEEEWWWEEEEE......EYYRRE...",
+  "........ETTTERRREWJJWWWWWJJWE.....EYYYERE...",
+  ".......ETTTTTRRREJWJJWWWJWJJWE..EEYYYYYEE...",
+  ".....EEETTTTTRRREJWJJWWWJWJJWE.EYYYYYYYERE..",
+  "....ERRRRTTTTTRREJJJJEEEJJJJXEEYYYYYYYYERE..",
+  "...ERRRRRRTTTTRREWJJEOOOOJJXXEYYWWWYYYYERE..",
+  "....ERRRRRTTTTRREWWWEOOOOOEXEYYYYYYYYYYERRE.",
+  "...EERRRRRRTTTTRREWWEEEEEEEXEYYYYYYYYYYYERE.",
+  "..ETTTRRRRRRTTTRREWWEOOOOOEEEYYYYYYYYYYYERE.",
+  ".ETTTTTTRRRRRTTRREEWEEEEEEXE.EYYYYYYYYYYERE.",
+  ".ETTTTTTTTRRRRTTREWWERRRREXE..EEEYYYYYYYERE.",
+  "..ETTTTTTTTTRRRTREWWERRRREXXEEWWWEEEEYYYRRE.",
+  "...ETTTTTTTTTTRREEWWERRREWWEWWWWWWE..EEEEE..",
+  "....ETTTTTTTTTTEWWWWWEEEWWWEWWWWWXE.........",
+  ".....EEETTTTTTTEWWWWWWWWWWEWWWWWXE..........",
+  "........EEETTTEWWWWWWWWWWWEWWWWXE...........",
+  "...........EEEEWWWWWWWWWWWWWWWXE............",
+  ".............EWWWWWXWWXWWXWEEEEE............",
+  ".............EWWWWWWXXWXXWWWWXXXE...........",
+  ".............EWWWWWWWWWWWWWWWWXXE...........",
+  ".............EWWWWWWWWWWWWWWWWXE............",
+  "..............EWWWWXWWXWWXWWWWXE............",
+  "..............EWWWWWXXWXXWWWXXXE............",
+  "...............EWWWWWWWWWWWXXXE.............",
+  "................EWWWWWWWXXXXXE..............",
+  ".................EEXXXXXXXEEE...............",
+  "................EEOOOEXEEOOOEE..............",
+  "...............EOOOOOOEOOOOOOOE.............",
+  "................EOOOOOEEOOOOOE..............",
+  ".................EEEEE..EEEEE...............",
+  "............................................"
+ ]
+}

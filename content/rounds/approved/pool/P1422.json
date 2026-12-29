@@ -1,0 +1,115 @@
+{
+ "code": "P1422",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Газировка фонтаном",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Блюда и напитки",
+ "subject": "газировка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 867,
+ "colours": 9,
+ "volumes": {
+  "W": {
+   "cells": 251,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 152,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "S": {
+   "cells": 116,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "B": {
+   "cells": 109,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "E": {
+   "cells": 101,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "F": {
+   "cells": 51,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "X": {
+   "cells": 49,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 26,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 12,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  ".............BBB...BBB.............",
+  "............BWWWBBBWWWB............",
+  "...........BWWWWWWWWWWWB...........",
+  "...........BWWWWWWWWWWWWB....BB....",
+  "..........BBWWWWWWWWWWWWB...BSSB...",
+  "...BBB...BWWWWWWWWWWWWWWWB.BSSSSB..",
+  "..BSSSB.BWWWWWWWWWWWWWWWWWBBSSSSB..",
+  "..BSSSBBWWWWWWWWWWWWWWWWWWSBBSSSB..",
+  "..BSSSBBWWWWWWWWWWWWWWWWWWSB.BBB...",
+  "...BBBBWWWWWWWWWWWSSWWWWWSSSB......",
+  ".....BWWWWWWWWWWWWSSWWWWSSSWWB.....",
+  ".....BWWWWWSSSWWWWWSSSSSSSWWWB.....",
+  "....BWWWWWSSSSSWWWWSSSSSSWWWWSB....",
+  "....BWWWWSSSSSWWWWWSSSSSSWWWSSB....",
+  ".....BWWSSSBBSWWWWWSSSBBSSSSSB.....",
+  "...BB.BSSSB..BWWWWSSSB..BSSSB.BB...",
+  "..BSSB.BBB..EEWWWWSSSEE..BBB.BSSB..",
+  ".BSSSSB...EEXEBBWSSBBEXEE...BSSSSB.",
+  ".BSSSSB..EXXXXXXBBBXXXXXXE...BSSSB.",
+  "..BSSB...EXXXXXXXXXXXXXXXE....BBB..",
+  "...BB...EREEEXXXXXXXXXEEEFE........",
+  "........ERRRRRRRRRRRRRRRFFE........",
+  "........ERRRRRRRRRRRRRRFFFE........",
+  "........ERRRRRRRRRRRRRFFFFE........",
+  "........ERRRRJJRRRRRJJFFFFE........",
+  "........ERRRJWJJRRRJWJJFFFE........",
+  "........ERRRJWJJRRRJWJJFFFE........",
+  "........ERRRJJJJRRRJJJJFFFE........",
+  "........ERRRRJEEEEEEEJFFFFE........",
+  "........ERRPPREPPPPPERPPFFE........",
+  "........ERRRRRREPPPERRFFFFE........",
+  "........ERRRRRRREEERRRFFFFE........",
+  "........ERRRRRRRRRRRRRRFFFE........",
+  "........ERRRRRRRRRRRRRRFFFE........",
+  "........ERRWWWWWWRRRRRRFFWE........",
+  "........ERWWWWWWWWRRRRRFWWE........",
+  "........EWWWWWWWWWWWWWWWWWE........",
+  "........EWWRRRRRRWWWWWWWWFE........",
+  ".........ERRRRRRRRWWWWWWFE.........",
+  ".........EEEEEEEFFFEEEEEEE.........",
+  "..........EEXXXXXXXXXXXEE..........",
+  "............EEEEEEEEEEE............",
+  "..................................."
+ ]
+}

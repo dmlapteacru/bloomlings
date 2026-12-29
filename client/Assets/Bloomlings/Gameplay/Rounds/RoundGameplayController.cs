@@ -65,6 +65,8 @@ namespace Bloomlings.Client.Gameplay.Rounds
         private TrayView _tray = null!;
         private RoundFlightsView _flights = null!;
         private RepairView _repair = null!;
+        private SeedView _seeds = null!;
+        private Func<int, Box?> _cubeOf = null!;
         private BoosterBar _boosters = null!;
         private WinScreen _win = null!;
         private MilestoneCard _milestoneCard = null!;
@@ -201,6 +203,16 @@ namespace Bloomlings.Client.Gameplay.Rounds
             // Over the places: Twig's repair of the fifth place (17 §8, FR-071).
             _repair = RepairView.Create(UiFactory.Stretch(UiFactory.CreateRect("RoundRepair", _root)));
 
+            // Bloom's seeds (17 §8, FR-074): she stands behind the places' panel, the beds lie under the columns' pods, the rest over the tray.
+            RectTransform seedsBehind = UiFactory.Stretch(UiFactory.CreateRect("RoundSeedsBehind", hudRoot));
+            seedsBehind.SetSiblingIndex(boardLayer.GetSiblingIndex() + 1);
+            RectTransform seedsUnder = UiFactory.Stretch(UiFactory.CreateRect("RoundSeedsUnder", hudRoot));
+            seedsUnder.SetSiblingIndex(_hud.TrayArea.GetSiblingIndex());
+            RectTransform seedsOver = UiFactory.Stretch(UiFactory.CreateRect("RoundSeeds", _root));
+            _seeds = SeedView.Create(seedsBehind, seedsUnder, seedsOver);
+            _seeds.BedTapped += OnBedTapped;
+            _cubeOf = CubeScreenBox;
+
             // Over the slots and the tray: the committed pods' flights, then the clearing style's items flying to the places.
             _flights = RoundFlightsView.Create(UiFactory.Stretch(UiFactory.CreateRect("RoundFlights", _root)));
             _fxOver = ClearFxView.Create(_root, "ClearFxOver");
@@ -311,12 +323,19 @@ namespace Bloomlings.Client.Gameplay.Rounds
                 _layout = board;
                 _board.Build(core.Round, board);
                 _fx.Reset();
+                _seeds.Lay(SeedLook.For(_regions, core.Round), UiKit.ScreenBox());
             }
             else if (resized)
             {
                 _layout = board;
                 _board.Relayout(board);
                 _fx.Reset();
+                _seeds.Lay(SeedLook.For(_regions, core.Round), UiKit.ScreenBox());
+            }
+            else if (core.Round.Seeds.Count > 0)
+            {
+                // A place more: Bloom stands by the row's new end.
+                _seeds.Lay(SeedLook.For(_regions, core.Round), UiKit.ScreenBox());
             }
         }
 
@@ -393,6 +412,19 @@ namespace Bloomlings.Client.Gameplay.Rounds
             _tray.ShowRound(core, _podGrid!, core.HudLive && !core.Targeting.HasValue);
             _flights.Show(core, _placeTiles, _launch);
             _flights.ShowKeys(core, _board.KeyRestBox, LatchLockScreenBox);
+            _seeds.Show(core.Animator, _regions!.Slots, _cubeOf, core.HudLive && !core.Targeting.HasValue && !_pause.IsOpen);
+        }
+
+        /// <summary>Where a pod's cube is drawn now in screen pixels: on its way to its place, in it, or in its column; null when it is not shown.</summary>
+        private Box? CubeScreenBox(int pod)
+        {
+            if (_flights.FlightOf(pod) is { } flying)
+            {
+                return flying;
+            }
+
+            int place = _core!.Animator.PlaceOf(pod);
+            return place >= 0 && place < _placeTiles.Count ? _placeTiles[place] : OnScreen(_tray.RoundCubeBox(pod));
         }
 
         /// <summary>
@@ -750,10 +782,12 @@ namespace Bloomlings.Client.Gameplay.Rounds
             }
         }
 
-        /// <summary>A shown pod's tile box in screen pixels, from the tray's own units.</summary>
-        private Box? TileScreenBox(int pod)
+        /// <summary>A shown pod's tile box in screen pixels.</summary>
+        private Box? TileScreenBox(int pod) => OnScreen(_tray.RoundTileBox(pod));
+
+        /// <summary>A box of the tray's own units in screen pixels.</summary>
+        private Box? OnScreen(Box? local)
         {
-            Box? local = _tray.RoundTileBox(pod);
             ReferenceGameplayRegions? hud = _hud.Regions;
             if (!local.HasValue || hud == null)
             {
@@ -780,6 +814,15 @@ namespace Bloomlings.Client.Gameplay.Rounds
             if (_core != null && !_pause.IsOpen)
             {
                 _core.ChooseExit(exit);
+            }
+        }
+
+        // A tap on a bed while a seed waits to be planted (17 §8, FR-074): the plant command.
+        private void OnBedTapped(int seed, int side)
+        {
+            if (_core != null && !_pause.IsOpen)
+            {
+                _core.Plant(seed, _core.Round.Seeds[seed].Columns[side]);
             }
         }
 
@@ -1178,6 +1221,8 @@ namespace Bloomlings.Client.Gameplay.Rounds
 
         /// <summary>Pauses with the app and resumes exactly where the clock stopped.</summary>
         private void OnApplicationPause(bool paused) => _appPaused = paused;
+
+        private void OnDestroy() => _seeds?.Dispose();
 
         // ---- Analytics ----
 

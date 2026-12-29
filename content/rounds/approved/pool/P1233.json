@@ -1,0 +1,94 @@
+{
+ "code": "P1233",
+ "state": "used",
+ "usedBy": "L0452",
+ "version": 2,
+ "title": "Корабельный штурвал",
+ "theme": "Сто картинок на разные темы",
+ "family": "Водный транспорт",
+ "subject": "штурвал",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 43,
+ "N": 849,
+ "colours": 5,
+ "volumes": {
+  "O": {
+   "cells": 358,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 246,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 144,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Y": {
+   "cells": 88,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 13,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "....................EEE....................",
+  "...................EOOOE...................",
+  "...................EOOOE...................",
+  "...................EOOOE...................",
+  "...................EOOOE...................",
+  "........EE.........EOOAE.........EE........",
+  ".......EOOE........EAAAE........EOOE.......",
+  "......EOOOOE....EEEOOOOOEEE....EOOOAE......",
+  "......EOOOOOE.EEOOOOOOOOOOOEE.EOOOAAE......",
+  ".......EOOOOAEOOYYOOOOOOOYYOOEOOOOAE.......",
+  "........EOOAAOOOYYOAAAAAOYYOOOOOOAE........",
+  ".........EAAOOOOAAAAAAAAAAOOOOOAAE.........",
+  "..........EOOOOAAAEEOOAEEAOOOOOOE..........",
+  ".........EOOOOAAEE.EOOAE.EEOOOOOOE.........",
+  ".........EOOOAAOAE.EOOAE.EOAOOOOOE.........",
+  "........EOYYAAEAOOEEEEEEEOOAEOOYYOE........",
+  "........EOYYAAEEAOEYYYYYEOAEEOOYYOE........",
+  "........EOOOAE..EEYYYYYYYEE..EOOOOE........",
+  "..EEEEEEOOOOAEEEEYYYYRYYYYEEEEOOOOAEEEEEE..",
+  ".EOOOOOOOOOAAOOOEYYYRRRYYYEOOOOOOOAOOOOOOE.",
+  ".EOOOOOOOOOAAOOOEYYRRRRRYYEOOOOOOOAOOOOOOE.",
+  ".EAAAAAAOOOOAAAAEYYYRRRYYYEAAAOOOAAAAAAAAE.",
+  "..EEEEEEOOOOOEEEEYYYYRYYYYEEEEOOOAAEEEEEE..",
+  "........EOOOOE..EEYYYYYYYEE..EOOOAE........",
+  "........EOYYOOEEOOEYYYYYEEOEEOOYYAE........",
+  "........EOYYOOEOOAEEEEEEEEOOEOOYYAE........",
+  ".........EOOOOOAAE.EOOAE.EOOOOOOAE.........",
+  ".........EAOOOOOEE.EOOAE.EEOOOOAAE.........",
+  "..........EAOOOOOOEEOOAEEOOOOOAAE..........",
+  ".........EOOAOOOOOOOOOOOOOOOOAAOOE.........",
+  "........EOOOAAAOYYOOOOOOOYYAAAOOOOE........",
+  ".......EOOOOAEAAYYOOOOOOOYYAAEOOOOOE.......",
+  "......EOOOOAE.EEAAAAAAAAAAAEE.EOOOOAE......",
+  "......EOOAAE....EEEAAAAAEEE....EOOAAE......",
+  ".......EAAE........EOOOE........EAAE.......",
+  "........EE.........EOOOE.........EE........",
+  "...................EOOOE...................",
+  "...................EOOOE...................",
+  "...................EOOAE...................",
+  "...................EAAAE...................",
+  "....................EEE....................",
+  "..........................................."
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "code": "P1517",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Курица пишет лапой",
+ "theme": "Сто картинок с отсылками",
+ "family": "Книги, учёба и открытия",
+ "subject": "курица пишет",
+ "source": "оригинал Bloomlings",
+ "reference": "поговорка «пишет как курица лапой»",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 38,
+ "N": 854,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 273,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 231,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 132,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "B": {
+   "cells": 57,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "R": {
+   "cells": 44,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 36,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "X": {
+   "cells": 34,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "C": {
+   "cells": 31,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "J": {
+   "cells": 16,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...........................................",
+  "....................EE.....................",
+  ".................EEERREEE..................",
+  "................ERRRRRRRRE.................",
+  "...............ERRRRRRRRRRE................",
+  "...............ERRRRRRRRRRE................",
+  "...............ERRRWWWWRRRE................",
+  "...............EWWWWWWWWWE.................",
+  "..............EWEEEEEWWWWWE................",
+  "..............EWEJWJEWWEEWE................",
+  "..............EEEJJJEWWWWWE................",
+  "............EEOOEEEEEWWWWXE................",
+  "...........EOOOOOWWWWWWWXXE................",
+  "............EEEOEWWWWWWXXEE................",
+  "...............ERRWWWWWWWXE................",
+  "...............ERREWWWWWWWE..........EEE...",
+  "...............ERREWWWWWWWXEEEE.....EWWWE..",
+  "...............ERREWWWWWWWXEWWWEE..EWWWWE..",
+  "..........EE....EEEWWWWWWWXWWWWWWEEWWWWWEE.",
+  ".........EBBE....EEWWWWWWWXWWWWWWWEWWWWWE..",
+  ".........EBBE.....EWWWWWWWWEEEEWWWWEWWWWE..",
+  ".........EBBBE....EWWWWWWWEWWWWEEWWWEWWE...",
+  ".........EBBBBE...EWWWWWWWWWWWWWWEWWEWEE...",
+  ".........EBBBBE..EWEWWWWWWWWWWWWWEWWEEE....",
+  "..........EBBBE..EEEWWWWWWWWWWWWWXEWWE.....",
+  "..........EBBBBE.EOOEEWWWWWWWWWXXXEWEEE....",
+  "...........EBBBEEOOOOOEWWWWWWXXXXEWEJJJE...",
+  "...........EBBEOOOOEOOOEWWEXXXXXXEEEEEEEE..",
+  "............EOOOOOEEEOOOEWWEEXXEEXEBBBBBBE.",
+  ".....EEEEEEEEOOOEEEEEEOEWWWWWEEXXXEBBBBBBE.",
+  "..EEECCCCCCCCEOOECCCEEEEEWWWWXXXXEEBBBBBBE.",
+  ".EEEECJCJCJJCJEECCCCEEEEEEEEEEEEEEEBBBBBBE.",
+  ".EAAECCJCJCCJCCCCCCCEAAAAAAAAAAAAAEBBBBBBE.",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE.",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE.",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "..........................................."
+ ]
+}

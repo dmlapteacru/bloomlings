@@ -1,0 +1,116 @@
+{
+ "code": "P1444",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Страусиха в шляпке с пером",
+ "theme": "Сто картинок с отсылками",
+ "family": "Одежда и аксессуары",
+ "subject": "страусиха в шляпке",
+ "source": "оригинал Bloomlings",
+ "reference": "«Неизвестная», Иван Крамской, 1883",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 34,
+ "h": 44,
+ "N": 790,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 213,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 195,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 100,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "N": {
+   "cells": 88,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "D": {
+   "cells": 77,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "K": {
+   "cells": 47,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "Y": {
+   "cells": 34,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 23,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "P": {
+   "cells": 13,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "..................................",
+  ".......................EEEEE......",
+  "......................EWWWWWEE....",
+  ".....................EWWWWWWWWE...",
+  "............EEEEEEEEEWWWWWWWWWWE..",
+  "..........EENNEEEEENEWWWWWWWWWWE..",
+  ".........ENNNNNNNNNNNWWWWWEWWWWE..",
+  ".........ENNNNNNNNNNNWWWWEEWWWWE..",
+  "........EENNNNNNNNNNWWWWWE.EWWWWE.",
+  "......EEEEEEENNNNNNNEWWEEEEEWWWWE.",
+  ".....ENNNNYYYYYYYYYYYYYNNNNEWWWE..",
+  ".....ENNNNNNNNNNNNNNNNNNNNNEEEE...",
+  "......EENNNNNNNNNNNNNNNNNEE.......",
+  "........EJEEJJEEEEEJJEEJE.........",
+  "........EKJJWJJKKKJWJJJKE.........",
+  "........EKKJWJJKKKJWJJKKE.........",
+  "........EKKJJJJEEEJJJJKPE.........",
+  "........EPPKJJOOOOOJJPPPE.........",
+  ".........PPEOOOOOOOOOEPP..........",
+  ".........EKEOEOOOOOEOYEE..........",
+  "..........EEOOEEEEEYYEE...........",
+  "...........EEEYYYYYEEE............",
+  ".............EEEEEEE..............",
+  ".............EKKKKPE..............",
+  ".............EKKKKPE..............",
+  "............EEKKKKPEE.............",
+  "...EEEE....EWWEEEEEWWE....EEEE....",
+  "..EWWWWE..EWWWWWWWWWWWE..EWWWWE...",
+  "..EWWWWWEEEWWWWWWWWWWWEEEWWWWWE...",
+  ".EWWWWWWWDEWWWYYWYYWWWEEWWWWWWWE..",
+  ".EWWWWWWWDDDWWYYYYYWJJDDWWWWWWWE..",
+  "..EWWWWWDDDDDDYYEYYJJDDDDWWWWWE...",
+  "..EWWWWWDDDDDDDDDDDDDDDDDWWWWWE...",
+  "..EWWWWWDDDDJJDDDDDJJDDDDWWWWWE...",
+  "...EWWWWDJJJDDDDDDDDDJJJJJWWWE....",
+  "....EWWDDDDDDDDDDDDDDDJJJJWWE.....",
+  ".....EEJJDDDDDJJDJJJJJJJJJEE......",
+  ".......EJJJJJJJJJJJJJJJJJE........",
+  "........EEJJJJJJJJJJJJJEE.........",
+  "..........EEEEJJJJJEEEE...........",
+  ".........EKKKKKEEEKKKKKE..........",
+  ".........EKKKKEE.EKKKKEE..........",
+  "..........EEEEE...EEEEE...........",
+  ".................................."
+ ]
+}

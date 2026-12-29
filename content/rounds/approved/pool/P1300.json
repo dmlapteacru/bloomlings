@@ -1,0 +1,103 @@
+{
+ "code": "P1300",
+ "state": "used",
+ "usedBy": "L0489",
+ "version": 2,
+ "title": "Шахматный ферзь",
+ "theme": "Сто картинок на разные темы",
+ "family": "Игрушки и настольные игры",
+ "subject": "ферзь",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 25,
+ "h": 42,
+ "N": 608,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 192,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "H": {
+   "cells": 158,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "V": {
+   "cells": 101,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "Y": {
+   "cells": 53,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 51,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 25,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................",
+  "...........EEE...........",
+  "..........ERRRE..........",
+  ".........ERRRRRE.........",
+  "........ERRRRRRRE........",
+  "....EE..EEREEEREE..EE....",
+  "...EWWEEWWEWWWEWWEEWWE...",
+  "..EWWWWWWWWWWWWWWWWWWWE..",
+  "..EWWWEWWWEEWEEWWWEWWWE..",
+  "..EWWEHEEEHHEHHEEEEEWWE..",
+  "...EEHHHJJHHHHHJJVVVEE...",
+  "....EHHJWJJHHHJWJJVVE....",
+  "....EHHJWJJHHHJWJJVVE....",
+  "....EHHJJJJHHHJJJJVVE....",
+  ".....EHHJJHEHEVJJVVE.....",
+  ".....EHHHHHHEVVVVVVE.....",
+  ".....EEEEEEEEEEEEEEE.....",
+  "....EYYYYYYYYYYYYYYYE....",
+  ".....EYYYYYYYYYYYYYE.....",
+  "......EEEEEEEEEEEEE......",
+  ".......EVVVVVVVVVE.......",
+  ".......EHHHVVVVVVE.......",
+  ".......EHHHVVVVVVE.......",
+  ".......EHHHVVVVVVE.......",
+  ".......EHHHHHVVVVE.......",
+  ".......EHHHHRHVVVE.......",
+  ".......EHHHRRRVVVE.......",
+  "......EHHHHRRRVVVVE......",
+  "......EHHHHHRHVVVVE......",
+  "......EHHHHHHHVVVVE......",
+  "......EHHHHHHHVVVVE......",
+  ".....EHHHHHHHHHHHVVE.....",
+  ".....EHHHHHHHHHHHHVE.....",
+  "...EEEHHHHHHHHHHHHVEEE...",
+  "..EYYYEEEEEEEEEEEEEYYYE..",
+  "..EYYYYYYYYYYYYYYYYYYYE..",
+  ".EHHEEEEEEEEEEEEEEEEEVVE.",
+  ".EHHHHHHHHHHHHHHVVVVVVVE.",
+  ".EHHHHHHHHHHHHVVVVVVVVVE.",
+  "..EHHHHHHHHHHHVVVVVVVVE..",
+  "...EEEEEEEEEEEEEEEEEEE...",
+  "........................."
+ ]
+}

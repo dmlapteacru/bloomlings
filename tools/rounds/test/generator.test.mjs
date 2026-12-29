@@ -10,6 +10,8 @@ process.argv.splice(2,0,'noop');const LV=await import('../levels.mjs');const T=a
 test('size mix: 30 / 10 / 5 / 5 per 50, scaled by largest remainders',()=>{
  assert.deepEqual(W.bandCounts(50),{'800–1200':30,'700–900':10,'400–700':5,'1200–1500':5});
  for(const n of [10,20,47,100]){const c=W.bandCounts(n);assert.equal(Object.values(c).reduce((a,b)=>a+b,0),n);for(const b of W.SIZE_MIX)assert.ok(Math.abs(c[b.band]-b.per50*n/50)<1,`${n} ${b.band}`);}
+ // a wave plan's own sizes (mechanics.json sizeMix; L451–L500, the owner, 2026-12-28)
+ const own={'800–1200':25,'700–900':15,'400–700':8,'1200–1500':2};assert.deepEqual(W.bandCounts(50,W.mixOf(own)),own);assert.deepEqual(W.assignPictures(positions,pool,{sizeMix:own}).quota,own);assert.equal(W.mixOf(null),W.SIZE_MIX);
  assert.deepEqual(W.bandsOf(850),['800–1200','700–900']);assert.deepEqual(W.bandsOf(375),['400–700']);assert.deepEqual(W.bandsOf(1300),['1200–1500']);assert.deepEqual(W.bandsOf(1600),[]);});
 
 // a synthetic pool: N spread over 380–1500, ten packs, a family each, colours hidden at the start 0–7

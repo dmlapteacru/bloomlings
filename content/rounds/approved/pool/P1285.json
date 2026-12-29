@@ -1,0 +1,109 @@
+{
+ "code": "P1285",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Хоккейные клюшки и шайба",
+ "theme": "Сто картинок на разные темы",
+ "family": "Спорт и активные игры",
+ "subject": "хоккейные клюшки",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 43,
+ "N": 664,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 186,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 127,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "B": {
+   "cells": 116,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "R": {
+   "cells": 116,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 66,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "D": {
+   "cells": 29,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "W": {
+   "cells": 16,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 8,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "......EE...........................EE......",
+  ".....EBBE.........................ERRE.....",
+  "....EBBBBE.......................ERRRRE....",
+  "....EBBBBBE.....................ERRRRRE....",
+  "....EBBBBBE.....................ERRRRRE....",
+  ".....EBBBBBE...................ERRRRRE.....",
+  "......EBBBBBE.................ERRRRRE......",
+  ".......EBBBBBE...............ERRRRRE.......",
+  ".......EBBBBBE...............ERRRRRE.......",
+  "........EBBBBZE.............EZRRRRE........",
+  ".........EBBZZZE............EZZRRE.........",
+  "..........EEZZZE...........EZZZEE..........",
+  "...........EZZZZE.........EZZZZE...........",
+  "............EZZZZE.......EZZZZE............",
+  "............EZZZZZE......EZZZZE............",
+  ".............EZZZZE.....EZZZZE.............",
+  "..............EZZZZE...EZZZZE..............",
+  "...............EZZZZE.EZZZZE...............",
+  "................EZZZZEEZZZZE...............",
+  "................EZZZZEZZZZE................",
+  ".................EZZEZZZZE.................",
+  "..................EEZZZZE..................",
+  "..................EZZZZEE..................",
+  "..................EZZZZEE..................",
+  ".................EZZZZEAAE.................",
+  "................EZZZZEAAZZE................",
+  "...............EZZZZAEEZZZZE...............",
+  "..............EEZZZAE.EZZZZEE..............",
+  ".............EREZZAE...EZZZBBE.............",
+  "............ERRRRAE.....EZBBBBE............",
+  "............ERRRRRE.....EBBBBBE............",
+  "...........ERRRRRRE.....EBBBBBBE...........",
+  "...EEEEEEEEEWWRRREJJJJJJJEBBBWWEEEEEEEEE...",
+  "..ERRRRRRRRRWWRREJDDDDDDDJEBBWWBBBBBBBBBE..",
+  ".ERRRRRRRRRRRRREDDDDDDDDDDJEBBBBBBBBBBBBBE.",
+  ".ERRRRRWWRRRRRREDDDDDDDDDDJJBBBBBBWWBBBBBE.",
+  ".ERRRRRWWRRRRRREJJJJDDJJJJJJEBBBBBWWBBBBBE.",
+  "..EERRRRRRRRREEJJJJJJJJJJJJJ.EBBBBBBBBBEE..",
+  "....EEEEEEEEE..JJJJJJJJJJJJJ..EEEEEEEEE....",
+  "................JJJJJJJJJJJ................",
+  "..................JJJJJJJ..................",
+  "..........................................."
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "code": "P1430",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Витрувианский лягушонок",
+ "theme": "Сто картинок с отсылками",
+ "family": "Фигуры, знаки и эмблемы",
+ "subject": "витрувианский лягушонок",
+ "source": "оригинал Bloomlings",
+ "reference": "«Витрувианский человек», Леонардо да Винчи, ок. 1490",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 41,
+ "h": 41,
+ "N": 1279,
+ "colours": 9,
+ "volumes": {
+  "G": {
+   "cells": 363,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "E": {
+   "cells": 308,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "C": {
+   "cells": 281,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "A": {
+   "cells": 112,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "M": {
+   "cells": 86,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "L": {
+   "cells": 59,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "R": {
+   "cells": 38,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 24,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 8,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "...............AAAAAAAAAAA...............",
+  ".............AAACCCCCCCCCAAA.............",
+  "...........AACCEECCCCCCCEECCAA...........",
+  ".........AACCCEGGECCCCCEGGECCCAA.........",
+  "......EEAACCCEWWWGEEEEEGWWWECCCAAEE......",
+  ".....EGGECCCEWJJWWEEGEEWWJJWECCCEGGE.....",
+  "....EGGGGECCEWJJWWGGGGGWWJJWECCEGGGGE....",
+  "...EGGGGGEAAEGWWWGGGGGGGWWWMEAAEGGGGME...",
+  "....EGGMMECCEGGGGGGGGGGGGGGGECCEGGGME....",
+  "....EMMMGGEEGGGGGGGGGGGGGGGGGEEGGMMME....",
+  "...ACEEEGGGEGGGGGGGEGEGGGGGGGEGGGEEECA...",
+  "...ACACEGGGEGGGGGGGGGGGGGGGGGEGGGECACA...",
+  "..AACACCEGGEGRRGEGGGGGGGEGRRMEGGECCACAA..",
+  "..ACCACCCEGEGGGGGEEEEEEEGGMMMEGECCCACCA..",
+  "..ACCACCCCEGEGGGGGGGGGGGMMMMEMECCCCACCA..",
+  "..AEEECCCCCEGEGGGGGGGMMMMMMEMECCCCCEEEA..",
+  ".AEGGGEEEEEEEMEMMMMMMMMMMMEMEEEEEEEGGGEA.",
+  ".EGGGGGGGGGGGGMEEEEMMMEEEEMGGGGGGGGGGGGE.",
+  ".EGGGGGGGGGGGGGEGGELLLEGEEGGGGGGGGEGGGGE.",
+  ".EGGGMMGGGGGGGEGGELLLLLEGEEGGGGGGGEGGGME.",
+  ".AEMMMEMGGGGGGEGELLLLLLLEGEMMMMMMMEMMMEA.",
+  ".ACEEEEEEEEEEEEGELLLLLLLEGEEEEEEEEEEEECA.",
+  "..ACCACCCCCCCEGGELLLLLLLLEMECCCCCCCACCA..",
+  "..ACCACCCCCCCEGGELLLLLLLLEMECCCCCCCACCA..",
+  "..ACCACCCCCCCCEGELLLLLLLEMECCCCCCCCACCA..",
+  "..ACCACCCCCCCCEGELLLLLLLEMECCCCCCCCACCA..",
+  "...ACACCCCCCCEEGELLLLLLLEMEECCCCCCCACA...",
+  "...ACACCCCCCEGERRRRRRRRRRREGECCCCCCACA...",
+  "....AACCCCEEGGERRRRRRRRRRREGGEECCCCAA....",
+  "....AACCCEGGGGGERRRRRRRRREMGGGGECCCAA....",
+  ".....ACCEGGGGMMEEEERRREEEEMMGGGGECCA.....",
+  ".....AEEGGGGMMEEGGEEEEGGEEEMGGGGGEEA.....",
+  ".....EGGEGGMEECEGGGEEGGGGECEEGGGEGGE.....",
+  "....EGGGGGEECCEGGGGECEGGGEECCEEGGGGEE....",
+  ".....EGGGGMECCEEEEEECEEEEEECCEGGGGEE.....",
+  ".....AEEMMEAAEGGGGGECEGGGGGEAAEEEEEA.....",
+  ".....ACCEECCAEGGGGGEEGGGGGMEACCEECCA.....",
+  ".....ACCCCCCCCEMMMEEAEEMMMECCCCCCCCA.....",
+  ".....ACCCCCCCCCEEECCCCCEEECCCCCCCCCA.....",
+  "........................................."
+ ]
+}

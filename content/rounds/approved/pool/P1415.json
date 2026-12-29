@@ -1,0 +1,103 @@
+{
+ "code": "P1415",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Утконос в надувном круге",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Морские и пресноводные обитатели",
+ "subject": "утконос",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 860,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 253,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 187,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "W": {
+   "cells": 136,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "S": {
+   "cells": 102,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "R": {
+   "cells": 100,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 54,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  ".......................E.................",
+  ".....................EEAE................",
+  "....................EAAEE................",
+  "...................EAAAE.................",
+  "...................EAAE..................",
+  "................EEEAEEAEE................",
+  "...............EAAAAAAAAAE...............",
+  "..............EAAAAAAAAAAAE..............",
+  ".............EAAAAAAAAAAAAAE.............",
+  "............EAAAJJAAAAAJJAAAE............",
+  "............EAAJWJJAAAJWJJAAE............",
+  "...........EAAAJWJJAAAJWJJAEEE...........",
+  "...........EAAAJJJJAAAJJJJEEEE...........",
+  "...........EAAAAJJAAAAAJJEEEEE...........",
+  "............ERREEEEEEEEEEERRE............",
+  "............EOOOOOOOOOOOOOOOE............",
+  "...........EOOOOOOEOOOEOOOOOOE...........",
+  "...........EOOOOOOOOOOOOOOOOAE...........",
+  "............EOOEOOOOOOAAAEAAE............",
+  ".............EEEEEEEEEEEEEEE.............",
+  ".............EAAEEEEEEEEEAAE.............",
+  ".............EAAAAAAAAAAAAAE.............",
+  ".......EEEEEEAAAAAAAAAAAAAEEEEEEEE.......",
+  "......EAAAAAEAAAAAAAAAAAAEEEEAAAAAE......",
+  "......EAAAAAAEAAAAAAAAAAEEEEAAAAAAE......",
+  "......EEAAAAAAEAAAAAAEEEEEEAAAAAAEE......",
+  "......EEEEEEEEEAAAAAAEEEEEEEEEEEEEE......",
+  ".....ERRWWWWWWEEEEEEEEEEEEEWWWWWWRRE.....",
+  ".....ERWWWWWWWWWRRRRRRRRRWWWWWWWWWRE.....",
+  "....ERRWWWWWWWWRRRRRRRRRRRWWWWWWWWRRE....",
+  ".....ERWWWWWWWWRRRRRRRRRRRWWWWWWWWRE.....",
+  ".....ERWWWWWWWWRRRRRRRRRRRWWWWWWWWRE.....",
+  "...EEEEWWWWWWWWRRRRRRRRRRRWWWWWWWWEEEE...",
+  "..ESSSSEWWWWWWWRRRRRRRRRRRWWWWWWWESSSSE..",
+  ".ESSSSSSEEEWWWWRRRRRRRRRRRWWWWEEESSSSSSE.",
+  ".ESSSSSSSSSEEEEEERRRRRRREEEEEESSSSSSSSSE.",
+  "..ESSSSSSSSSSSSSSEEEEEEESSSSSSSSSSSSSSE..",
+  "...EEESSSSSSSSSSSSSSSSSSSSSSSSSSSSSEEE...",
+  ".....WWWWEEEESWWWWSSSSSSWWWWEEEEWWWW.....",
+  ".............EEEEEEEEEEEEEEE.............",
+  "........................................."
+ ]
+}

@@ -267,30 +267,37 @@ namespace Bloomlings.Client.Tests
                 for (int i = 0; i < count; i++)
                 {
                     (string key, Func<int, int, byte[]> render) = look.Picture(piece, i);
-                    byte[] rgba = render(pw, ph);
-                    bytes += rgba.Length;
-                    Assert.That(rgba.Length, Is.EqualTo(pw * ph * 4));
-                    Assert.That(rgba.Where((_, k) => k % 4 == 3).Any(alpha => alpha > 0), Is.True, key + " shows something");
-                    if (i == 0)
-                    {
-                        Assert.That(UiRaster.OnOneThread(() => render(pw, ph)), Is.EqualTo(rgba), key + " is the same on a worker's one thread");
-                    }
-
-                    for (int x = 0; x < pw; x++)
-                    {
-                        Assert.That(rgba[(x * 4) + 3], Is.LessThan(40), key + " is cut at its top");
-                        Assert.That(rgba[((((ph - 1) * pw) + x) * 4) + 3], Is.LessThan(40), key + " is cut at its bottom");
-                    }
-
-                    for (int y = 0; y < ph; y++)
-                    {
-                        Assert.That(rgba[(y * pw * 4) + 3], Is.LessThan(40), key + " is cut at its left");
-                        Assert.That(rgba[(((y * pw) + pw - 1) * 4) + 3], Is.LessThan(40), key + " is cut at its right");
-                    }
+                    bytes += AssertWhole(key, render, pw, ph, oneThread: i == 0);
                 }
             }
 
             Assert.That(bytes, Is.LessThan(6L * 1024 * 1024), "all of a well's pictures together");
+        }
+
+        /// <summary>A look's still picture: it shows something, nothing of it is cut at an edge, and a worker's one thread makes the same bytes. Returns how many.</summary>
+        internal static long AssertWhole(string key, Func<int, int, byte[]> render, int pw, int ph, bool oneThread = true)
+        {
+            byte[] rgba = render(pw, ph);
+            Assert.That(rgba.Length, Is.EqualTo(pw * ph * 4));
+            Assert.That(rgba.Where((_, k) => k % 4 == 3).Any(alpha => alpha > 0), Is.True, key + " shows something");
+            if (oneThread)
+            {
+                Assert.That(UiRaster.OnOneThread(() => render(pw, ph)), Is.EqualTo(rgba), key + " is the same on a worker's one thread");
+            }
+
+            for (int x = 0; x < pw; x++)
+            {
+                Assert.That(rgba[(x * 4) + 3], Is.LessThan(40), key + " is cut at its top");
+                Assert.That(rgba[((((ph - 1) * pw) + x) * 4) + 3], Is.LessThan(40), key + " is cut at its bottom");
+            }
+
+            for (int y = 0; y < ph; y++)
+            {
+                Assert.That(rgba[(y * pw * 4) + 3], Is.LessThan(40), key + " is cut at its left");
+                Assert.That(rgba[(((y * pw) + pw - 1) * 4) + 3], Is.LessThan(40), key + " is cut at its right");
+            }
+
+            return rgba.Length;
         }
 
         [Test]

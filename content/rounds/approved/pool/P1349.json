@@ -1,0 +1,115 @@
+{
+ "code": "P1349",
+ "state": "used",
+ "usedBy": "L0495",
+ "version": 1,
+ "title": "Муравей несёт огромную клубнику",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Насекомые и маленькие существа",
+ "subject": "муравей",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 888,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 238,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 236,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 196,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "F": {
+   "cells": 60,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "O": {
+   "cells": 60,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "G": {
+   "cells": 32,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 16,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  "................E................",
+  "............EE.EGE.EE............",
+  "...........EGGEGGGEGGE...........",
+  ".........EEEGGGGGGGGGEEE.........",
+  "........EGGGGGGGGGGGGGGGE........",
+  "........EEEEEEEEEEEEEEEEE........",
+  ".......ERRRRRRRRRRRRRRRRRE.......",
+  "......ERRRRRRRRRRRRRRRRRRRE......",
+  "......ERRRRRRRRRRRRRRRRRRRE......",
+  ".....ERRRRRRRRRRRRRRRRRRRRRE.....",
+  ".....ERRRRRRRRRRRRRRRRRRRFFE.....",
+  ".....ERRRYRRRRRRYRRRRRRYFFFE.....",
+  ".....ERRRYRRRRRRYRRRRRRYFFFE.....",
+  "......ERRRRRRRRRRRRRRRRFFFE......",
+  "......ERRRRRRRRRRRRRRRFFFFE......",
+  ".......ERRRRYRRRRRFFYFFFFE.......",
+  ".....EEEERRRYRRRRRFFYFFFEEEE.....",
+  "...EEAAAEYRRRRRRRFFFFFFYEAAAEE...",
+  "..EAAAAAEYRRRRRRRFFFFFFYEAAAAAE..",
+  "..EAAAAE..ERRRRRYFFFFFE..EAAAAE..",
+  ".EAAAAE....EFFFFYFFFFE....EAAAAE.",
+  ".EAAAE......EFFFFFFFE......EAAAE.",
+  ".EAAAE.......EFEEEFE.......EAAAE.",
+  ".EAAAE......EEEOOOEEE......EAAAE.",
+  ".EAAAE.....EOOOOOOOOOE.....EAAAE.",
+  ".EAAAE....EOOOOOOOOOOOE....EAAAE.",
+  ".EAAAE...EOOJJJOOOJJJOOE...EAAAE.",
+  ".EAAAAEEEEOJWWJJOJWWJJOEEEEAAAAE.",
+  ".EAAAAAAAEOJWWJJOJWWJJOEAAAAAAAE.",
+  "..EAAAAAAEOJJJJJOJJJJJAEAAAAAAE..",
+  "...EEAAAAEOJJJJJOJJJJJAEAAAAEE...",
+  ".....EEAAERRJEJOOOJEJRREAAEE.....",
+  ".....EAAAAEOOOEEEEEAAAEAAAAE.....",
+  ".....EAAAAAEAAAAAAAAAEAAAAAE.....",
+  "....EAAAAAAAEEEAAAEEEAAAAAAAE....",
+  "...EAAAAEEEEOOOEEEOOAEEEEAAAAE...",
+  "...EAAAE.EAAAOOOOOOAAAAE.EAAAE...",
+  "..EAAAAE.EAAAAOOOAAAAAAE.EAAAAE..",
+  "..EAAAE.EAAAAAAAAAAAAAAAE.EAAAE..",
+  "...EAE..EAAAEEEEEEEEEAAAE..EAE...",
+  "....E...EAAE.........EAAE...E....",
+  ".........EE...........EE.........",
+  "................................."
+ ]
+}

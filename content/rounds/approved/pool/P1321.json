@@ -1,0 +1,115 @@
+{
+ "code": "P1321",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Тупик на скале",
+ "theme": "Сто картинок на разные темы",
+ "family": "Птицы",
+ "subject": "тупик",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 44,
+ "N": 908,
+ "colours": 9,
+ "volumes": {
+  "J": {
+   "cells": 196,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 195,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 173,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "D": {
+   "cells": 166,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "E": {
+   "cells": 101,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 24,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "O": {
+   "cells": 21,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 18,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 14,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "......................................",
+  ".............JJJJJJJ..................",
+  "............JJJJJJJJJ.................",
+  "...........EJJJJJJJJJJ................",
+  ".........EEBBJJJJJJJJJJ...............",
+  ".......EEBBBBBWWWJJJJJJJ..............",
+  "......EYYYBBBWWWRRRJJJJJ..............",
+  ".....EOOOYBBWWWRJJJRJJJJJ.............",
+  "....EOOOOYBBWWWRJWJRJJJJJ.............",
+  "....EOOOOYBBWWWRJJJRJJJJJ.............",
+  "...EOOOOOYBBWWWWRRRWJJJJ..............",
+  "...EOOOOOYBBWWWWWWWWJJJJ..............",
+  "....ERRRRYBBWWWWWWWWJJJJ..............",
+  ".....EEERYBBJWWWWWWJJJJJ..............",
+  "........EEEEJJJWWJJJJJJJJJJ...........",
+  "...........JJJWJJWJDDDJJJJJJ..........",
+  "..........JJJWWWWWWDDDDJJDDJJ.........",
+  "..........JJWWWWWWWWDDDDJDDJJ.........",
+  "..........JWWWWWWWWWDDDDDDDJJ.........",
+  ".........JJWWWWWWWWWDDDDDDDJJ.........",
+  ".........JJWWWWWWWWWWDDDDDDJJ.........",
+  ".........JJWWWWWWWWWWDDDDDDJJ.........",
+  ".........JWWWWWWWWWWWDDDDDDJJ.........",
+  ".........JWWWWWWWWWWWDDDDDJJJ.........",
+  ".........JWWWWWWWWWWWJDJDDJJJ.........",
+  ".........JWWWWWWWWWWWJJJDDJJJ.........",
+  ".........JWWWWWWWWWWWJJJDJJJ..........",
+  "..........JWWWWWWWWWWJJJJJJJ..........",
+  "..........JWWWWWWWWWWJJJJJJEEEE.......",
+  "...........JWWWWWWWWJJJJJEDDDXXEEE....",
+  "..........EEJWWWWWWWJJJEEDDDXXYXXEE...",
+  ".......EEEXXXWWWWWWJJJEEDXXXXYRYXXEE..",
+  ".....EEXXXXXXXXEEEDDDEEEEEXXXXYXXXXE..",
+  "...EEXXXXXXXXXXEEEXXXXEEEXEXXXXXXXDDE.",
+  "..EXXXXXXXXXXXXXXXXXXXXXXXXXXXXDDDDE..",
+  ".EXXXXXXXXXXXXXXXXXXXXXXXXXXXXXDDDDE..",
+  ".EXXXXXXXXXXXXXXXXXXXXXXXXXXXDDDDEE...",
+  ".EXXXXXXXXXXXXXXXXXXXXXXXDDDDDDDDE....",
+  "..EDDXXXXXXXXXXXXXDDDDDDDDDDDDDDE.....",
+  "...EDDDDDDDDDDDDDDDDDDDDDDDDDDEE......",
+  "....EEDDDDDDDDDDDDDDDDDDDDDEEE........",
+  "......EEEEDDDDDDDDDDDDDEEEE...........",
+  "..........EEEEEEEEEEEEE...............",
+  "......................................"
+ ]
+}

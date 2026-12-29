@@ -1,0 +1,114 @@
+{
+ "code": "P1391",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Удивлённая розетка",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Свет и домашний декор",
+ "subject": "розетка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 1002,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 276,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 275,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "T": {
+   "cells": 229,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "O": {
+   "cells": 73,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 66,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "X": {
+   "cells": 38,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Y": {
+   "cells": 28,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 9,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  "........EEEEEEEEEEEEEEEEEEEEEEE....",
+  ".......ETTTTTTTTTTTTTTTTTTTTTTTE...",
+  "......ETTTTTTTTTEEEEEEETTTTTTTTTE..",
+  ".....ETTTTTTTTEEWWWWWWWEETTTTTTTTE.",
+  ".....ETTTTTTEEWWWWWWWWWWWEETTTTTTE.",
+  ".....ETTTTTEWWWWWWWWWWWWWWWETTTTTE.",
+  ".....ETTTTEWWWEEEWWWWWEEEWWWETTTTE.",
+  ".....ETTTTEWWEWWWWWWWWWWWEWWWETTTE.",
+  ".....ETTTEWWWWWWWWWWWWWWWWWWWETTTE.",
+  ".....ETTEWWWWWEEEWWWWWEEEWWWWWETTE.",
+  ".....ETTEWWWWEJJJEWWWEJJJEWWWWETTE.",
+  ".....ETTEWWWWEWWJEWWWEWWJEWWWWETTE.",
+  ".....ETTEWWWWEJJJEWWWEJJJEWWWWXETE.",
+  ".....ETTEWWWWEJJJEWWWEJJJEWWWWXETE.",
+  ".....ETTEWWWWWEEEWWWWWEEEWWWWWXETE.",
+  ".....ETTEWWWWWWWWWWWWWWWWWWWWWXETE.",
+  ".....ETTEWWPPWWWWWWWWWWWWWPPWWETTE.",
+  ".....ETTEWWPPWWWWWEEEWWWWWPPWWETTE.",
+  ".....ETTEXWWWWWWWERRREWWWWWWWXETTE.",
+  ".....ETTTEXWWWWWWERRREWWWWWWXETTTE.",
+  ".....ETTTTEXWWWWWERRREWWWWWXXETTTE.",
+  ".....ETTTTEXXWWWWWEEEWWWWWXXETTTTE.",
+  ".....ETTTTTEXXWWWWWWWWWWWXXETTTTTE.",
+  ".....ETTTTTTEEXWWWWWWWWWXEETTTTTTE.",
+  ".....ETTTTTTTTEEXXXXXXXEETTTTTTTTE.",
+  "......ETTTTTTTTTEEEEEEETTTTTTTTTE..",
+  ".......ETTTTTTTTTTEXEEEXETTTTTTE...",
+  "........EEEEEEEEEEXXEEXXEEEEEEE....",
+  "...........YY....EXXEEXXE.......YY.",
+  "............YY..EOOEOOOEOE.....YY..",
+  "...........YYYYEOOOOOOOOOOE...YYYY.",
+  "...........YY..EOOOOOOOOOOOE....YY.",
+  "............YY.EOOOJJOJJOOOE...YY..",
+  ".............YYEOOOJJOJJOOOE..YY...",
+  "..............EOOOOOEOEOOOOE.......",
+  "..............EOOOOOOEOOOOE........",
+  "...EE........EJEOOOOOOOOOOE........",
+  "..EJJEEEEEEEEJJJEOOEEEEEEE.........",
+  ".EJJJJJJJJJJJJJJEEE................",
+  "..EJJJJJJJJJJJJE...................",
+  "...EEEEJJJJJJEE....................",
+  ".......EEEEEE......................",
+  "..................................."
+ ]
+}

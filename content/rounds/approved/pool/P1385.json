@@ -1,0 +1,107 @@
+{
+ "code": "P1385",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Монстр-трак",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Наземный транспорт",
+ "subject": "монстр-трак",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 1126,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 351,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 235,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "R": {
+   "cells": 210,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 122,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "D": {
+   "cells": 109,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "S": {
+   "cells": 52,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "W": {
+   "cells": 25,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 22,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  ".............YYYEEEEEEEEEYYY.............",
+  "............EYYYEEEEEEEEEYYYE............",
+  "...........ERRRRRRRRRRRRRRRRRE...........",
+  "...........ERRRRRRRRRRRRRRRRRE...........",
+  "..........ERRRRRRRRRRRRRRRRRRRE..........",
+  "..........ERRREEEEEEEEEEEEERRRE..........",
+  "..........ERRESSSSSSSSSSSSSERRE..........",
+  ".........ERRRESSWWSSSSSSSSSERRRE.........",
+  ".........ERRESSWWSSSSSSSSSSSERRE.........",
+  ".........ERRESSSSSSSSSSSSSSSERRE.........",
+  "........EERREEEEEEEEEEEEEEEEERREE........",
+  ".......EREEERRRRRRRRRRRRRRRRREEERE.......",
+  "......ERRRRRRRRRRRRRRRRRRRRRRRRRRRE......",
+  "......ERRRRRRRREEEEEEEEEEERRRRRRRRE......",
+  "......ERREEEEERRRRRRRRRRRRREEEEERRE......",
+  "......ERREYYYEREEEEEEEEEEEREYYYERRE......",
+  "......ERREYWYEREWEWEWEWEWEREYWYERRE......",
+  "......ERREEEEEREWWWWWWWWWEREEEEERRE......",
+  "......ERRRRRRRREWEWEWEWEWERRRRRRRRE......",
+  "....EEERRRRRRRREEEEEEEEEEERRRRRRRREEE....",
+  "..EEDDEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  ".EDDDDEXXXXXXXXXXXXXXXXXXXXXXXXXXXEDDDJE.",
+  ".EDDDEXXXXXXXXXXXXXXXXXXXXXXXXXXXXXEDDJE.",
+  ".EDDDDEXXXXXXXXXXXXXXXXXXXXXXXXXXXXEDDJE.",
+  ".EDDDDDXXXXXXXXXXXXXXXXXXXXXXXXXXXDDDDJE.",
+  ".EDDXXXDDXXEEEEEEEEEEEEEEEEEEEXXDDXXXDJE.",
+  ".EDDDDDDDDJEXXE...........EXXEDDDDDDDDJE.",
+  ".EDDDDDDDDJEXEEEEEEEEEEEEEEEXEDDDDDDDDJE.",
+  ".EDDXXXDDXXEXXXXXXXXXXXXXXXXXEXXDDXXXDJE.",
+  ".EDDDDDDDJJEXXXXXXXXXXXXXXXXXEDDDDDDDDJE.",
+  ".EDDDDDDJJJEXXXXXXXXXXXXXXXXXEDDDDDDDJJE.",
+  ".EDDXXXJJXXEXXXXXXXXXXXXXXXXXEXXJJXXXJJE.",
+  ".EDJJJJJJJJEEEEEEEEEEEEEEEEEEEDDJJJJJJJE.",
+  ".EJJJJJJJJJE.................EDJJJJJJJJE.",
+  ".EJJXXXJJXXE.................EXXJJXXXJJE.",
+  ".EJJJJJJJJJE.................EJJJJJJJJJE.",
+  ".EJJJJJJJJJE.................EJJJJJJJJJE.",
+  ".EJJXXXJJXXE.................EXXJJXXXJJE.",
+  "..EJJJJJJJE...................EJJJJJJJE..",
+  "...EEEEEEE.....................EEEEEEE...",
+  "........................................."
+ ]
+}

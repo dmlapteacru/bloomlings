@@ -19,6 +19,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
     {
         private readonly List<Image> _tiles = new List<Image>();
         private readonly List<(Image Key, Image Ring, string? Shown)> _keys = new List<(Image, Image, string?)>();
+        private readonly Dictionary<int, Box> _flying = new Dictionary<int, Box>();
         private RectTransform _layer = null!;
 
         public static RoundFlightsView Create(RectTransform layer)
@@ -27,6 +28,9 @@ namespace Bloomlings.Client.Gameplay.Rounds
             view._layer = layer;
             return view;
         }
+
+        /// <summary>Where a pod on its way to its place is drawn now (screen pixels), or null.</summary>
+        public Box? FlightOf(int pod) => _flying.TryGetValue(pod, out Box box) ? box : (Box?)null;
 
         /// <summary>
         /// Shows the flights now: each pod in a place that has a <paramref name="launch"/> box (screen pixels) and is still on
@@ -37,6 +41,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             RoundAnimator a = core.Animator;
             long now = core.Play.ClockUs;
             int used = 0;
+            _flying.Clear();
             for (int k = 0; k < Math.Min(a.PlaceCount, placeTiles.Count); k++)
             {
                 int pod = a.PodIn(k);
@@ -67,7 +72,8 @@ namespace Bloomlings.Client.Gameplay.Rounds
                 }
 
                 Image tile = _tiles[used++];
-                UiKit.PlaceScreen(tile.rectTransform, Box.FromCenter(x, y, size, size));
+                _flying[pod] = Box.FromCenter(x, y, size, size);
+                UiKit.PlaceScreen(tile.rectTransform, _flying[pod]);
                 tile.sprite = RoundSprites.PodCube(a.MaterialOf(pod), RoundPodLook.Placed, UiRaster.Quantize(Mathf.Max(8f, to.Width)));
                 tile.gameObject.SetActive(true);
             }

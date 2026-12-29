@@ -1,0 +1,112 @@
+{
+ "code": "P1515",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Ослик и морковка на удочке",
+ "theme": "Сто картинок с отсылками",
+ "family": "Домашние животные",
+ "subject": "ослик и морковка",
+ "source": "оригинал Bloomlings",
+ "reference": "метафора «морковка на верёвочке»",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 40,
+ "N": 797,
+ "colours": 9,
+ "volumes": {
+  "X": {
+   "cells": 270,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "E": {
+   "cells": 248,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "J": {
+   "cells": 67,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "D": {
+   "cells": 63,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "W": {
+   "cells": 51,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 33,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "A": {
+   "cells": 27,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "O": {
+   "cells": 20,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "G": {
+   "cells": 18,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "............................................",
+  ".......EE...................................",
+  "......EAAE........E.........................",
+  "....EEEEAAE......EXEEE......................",
+  "....E...EAAEE...EXXEXXE.....................",
+  "....E....EAAAE..EXXEXXXE....................",
+  "....E.....EEAAEEEWWEXWXE....................",
+  "....E.......EAAEEWWEEWWEE...................",
+  "....E........EAAEWEEEWWEE...................",
+  "....E.........EAAEJJJEWEE...................",
+  "....E........EEXXEJJJJEWE...................",
+  "....E.......EXXXXXJJJJEDDE..................",
+  "...EEE.....EXXXXXXXJJJEDE...................",
+  "..EGGGE....EXXXJJXXXXXEDE...................",
+  ".EGGGGGE..EEXXJWJJXXXXDAE...................",
+  ".EGGGGGE.EWWXXJWJJXXXXDAAEE.................",
+  ".EGGGGGEEWWWWWJJJJXXXXDEAAAE................",
+  ".EOOOOEEWWWWWWWJJXXXDDE.EEAAE...............",
+  ".EOOOOEWWEWWWWWXXXXDDDE...EAAEE.............",
+  "..EOOOEEWWWWWWWWDDDDDDEEEEREEEEEE...........",
+  "..EEEOEEWEWWWWWWEXXXXDDERRRRRRRRRE..........",
+  "..EOOOE.EWEEEEEEXXXXXXDRRRORORORRRE.........",
+  "..EEEE...EEEEEEEXXXXXXXRRRRRRRRRREXEE.......",
+  "...EOE.........EXXXXXXXXXRRRRRXXXXXXXE......",
+  "...EOE.........EXXXXXXXXXXXXXXXXXXXXXEE.....",
+  "....E..........EXXXXXXXXXXXXXXXXXXXXXXXE....",
+  "...............EXXXXXDXXXXXXXXXXXXXXXXEXE...",
+  "................EXXDDXXXXXXXXXXXXXXXXDEXXE..",
+  ".................EDDXXXXXXXXXXXXXXXDDDEXXE..",
+  ".................EXXXXXXXXXXXXXXXXDDDEEXXE..",
+  ".................EXXXDXXXXXXXDDDXXEDEDEXXE..",
+  ".................EXXXDEDDDDDDDDXXXDEXXEJJE..",
+  ".................EXXXDEEDDDDDEXXXXDEXEJJJJE.",
+  ".................EXXXDEXEEEEEEXXXXDEXXEJJE..",
+  ".................EXXXDEXXEE..EXXXXDEXXEJJE..",
+  ".................EXXXDEXJJE..EXXXDDEJJEEE...",
+  ".................EJJJJJEJJE..EJJJJJEJJE.....",
+  ".................EJJJJJEJE...EJJJJJEEE......",
+  "..................EEEEEEE.....EEEEEE........",
+  "............................................"
+ ]
+}

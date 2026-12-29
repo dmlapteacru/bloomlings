@@ -12,11 +12,12 @@ const REF=path.join(__dirname,'..','engine');
 // repair of the fifth place; L1–L60 and the fixture's cases, 0 differences, and the repair cases of test/repair.test.mjs;
 // 2026-12-24: Bloom's closed bud; L1–L60 (40 random games each), the fixture's cases and the bud toys of toys.mjs and
 // test/bud.test.mjs, 0 differences; 2026-12-27: Drop's well; L1–L60 (40 random games each), the fixture's cases, the well
-// toys of toys.mjs and test/well.test.mjs, 0 differences)
+// toys of toys.mjs and test/well.test.mjs, 0 differences; 2026-12-28: Bloom's seed; L1–L60 (40 random games each), L201–L206
+// and L351–L358 (20 each), the fixture's cases, the bud, well and seed toys of toys.mjs and test/seed.test.mjs, 0 differences)
 const VERIFIED={
- 'rules.cjs':'e61d0e233fdb4a3abb5142f635370c6687461fdf910cf0c6cdbecdf12aedc198',
- 'timeline.cjs':'888a74d4a6a9f31a19b7aab2da7882faab574769ad704f78f3c5f1069fb3db62',
- 'idle-rules.cjs':'f72b5310ac4be2e475a2e225f2557ca1d242442a302719852d8fbeb12883eeca'};
+ 'rules.cjs':'427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f',
+ 'timeline.cjs':'953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff',
+ 'idle-rules.cjs':'1722e2197eddb9fb698de3293554be722da314cd7d7c19d2d4cd74549d4f7afb'};
 const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(REF,f))).digest('hex');
 // the reference files whose fingerprints differ from VERIFIED (empty: the twin may be used)
 function stale(){return Object.keys(VERIFIED).filter(f=>sha(f)!==VERIFIED[f]);}

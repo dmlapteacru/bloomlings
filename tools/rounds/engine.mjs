@@ -16,7 +16,8 @@
 // its count, 17 §8; rules.cjs openShutters, README «Shutters»), Bloom's closed bud (petals that open when the work of
 // any material reaches its count, 17 §8, 2026-12-24; rules.cjs openBuds, README «Bud») and
 // Drop's well (an area that takes deliveries of one material and then opens, 17 §8, 2026-12-27; rules.cjs deliver, README
-// «Well»). Others are listed in
+// «Well») and Bloom's seed (a capsule its parent carries, planted before one of two columns once the parent's work is done,
+// 17 §8, 2026-12-28; rules.cjs ripen, plant, README «Seed»). Others are listed in
 // lib.mjs SUPPORTED and refused by the level builder until the engine plays them. The playable pilot
 // (tools/gameplay-pilot-v10) embeds these same files.
 import {createRequire} from 'node:module';

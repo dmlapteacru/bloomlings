@@ -1,0 +1,106 @@
+{
+ "code": "P1290",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Кассовый аппарат",
+ "theme": "Сто картинок на разные темы",
+ "family": "Магазины и витрины",
+ "subject": "кассовый аппарат",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 40,
+ "N": 892,
+ "colours": 8,
+ "volumes": {
+  "T": {
+   "cells": 340,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "E": {
+   "cells": 232,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "M": {
+   "cells": 113,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "W": {
+   "cells": 70,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 42,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "C": {
+   "cells": 39,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "R": {
+   "cells": 32,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 24,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  "..............EEEEEEE..............",
+  ".............ECCCCCCCE.............",
+  ".............ECCCCCCCE.............",
+  ".............ECEEEEECE.............",
+  ".............ECCCCCCCE.............",
+  ".............ECEEEEECE.............",
+  ".............ECCCCCCCE.............",
+  "........EEEEEECCCCCCCEEEEEE........",
+  ".......ETTTTTTTEEEEETTTTTTTE.......",
+  "......ETTEEEEEEEEEEEEEEEEETME......",
+  "......ETTEWWWWWWWWWWWWWWWEMME......",
+  "......ETTEWWWWWWWWWWWWWWWEMME......",
+  "......ETTEWWRRWWYYYWWRRWWEMME......",
+  "......ETTEWWRRWWYYYWWRRWWEMME......",
+  "......ETTEEEEEEEEEEEEEEEEEMME......",
+  ".......EMMMMMMMMMMMMMMMMMMME.......",
+  "......ETEEEEEEEEEEEEEEEEEEEME......",
+  "......ETTMMMMMMMMMMMMMMMMMMME......",
+  ".....ETTTTTTTTTTTTTTTTTTTTTTME.....",
+  ".....ETTTTTTTTTTTTTTTTTTTTTTTE.....",
+  ".....ETTWWWTWWWTWWWTWWWTYYYTTE.....",
+  ".....ETTWWWTWWWTWWWTWWWTYYYTTE.....",
+  ".....ETTTTTTTTTTTTTTTTTTTTTTTE.....",
+  "....ETTTTTTTTTTTTTTTTTTTTTTTTEE....",
+  "....ETTTBBBTBBBTBBBTBBBTYYYTTTE....",
+  "....ETTTBBBTBBBTBBBTBBBTYYYTTTE....",
+  "....ETTTTTTTTTTTTTTTTTTTTTTTTTE....",
+  "....ETTTRRRTRRRTRRRTRRRTYYYTTTE....",
+  "..EETTTTRRRTRRRTRRRTRRRTYYYTTTEEE..",
+  ".EEEETTTTTTTTTTTTTTTTTTTTTTTTTEEEE.",
+  ".ETTTMMMMMMMMMMMMMMMMMMMMMMMMMTTME.",
+  ".ETTTTTTTTTTEEEEEEEEEEETTTTTTTTTME.",
+  ".ETTTTTTTTTTEYYYYYYYYYETTTTTTTTTME.",
+  ".ETTTTTTTTTTEYYYYYYYYYETTTTTTTTTME.",
+  ".ETTTTTTTTTTEEEEEEEEEEETTTTTTTTTME.",
+  ".ETTTTTTTTTTTTTTTTTTTTTTTTTTTTTTME.",
+  ".EMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMME.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "..................................."
+ ]
+}

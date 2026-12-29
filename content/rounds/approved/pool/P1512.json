@@ -1,0 +1,110 @@
+{
+ "code": "P1512",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Слон в посудной лавке",
+ "theme": "Сто картинок с отсылками",
+ "family": "Магазины и витрины",
+ "subject": "слон в посудной лавке",
+ "source": "оригинал Bloomlings",
+ "reference": "поговорка «слон в посудной лавке»",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 44,
+ "N": 1060,
+ "colours": 8,
+ "volumes": {
+  "X": {
+   "cells": 383,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "E": {
+   "cells": 317,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 103,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 94,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "D": {
+   "cells": 55,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "B": {
+   "cells": 34,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 32,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  ".................EEEEEEEEEE..............",
+  "................EYYYYYYYEYYE.............",
+  "................EYYYYYYYEEYYE............",
+  "................EYWYWYWYEEYYE............",
+  "................EYYWYWYYYYYE.............",
+  "................EEEEEEEEEBBBE............",
+  "...............EBBBBBBBBBEBBE............",
+  "...............EBBWBWBWBEEEBBE...........",
+  "................EBBWBWBBEEEBBE...........",
+  "............EEEEEEEEEEEEEEEEE............",
+  ".....EEEEEEEWWWWWWWWWWWWWWWWWEEEEEEE.....",
+  "....EXXXXXXEEWWWWWWWWWWWWWWWEEXXXXXXE....",
+  "...EXXXXXXXXXEEEEEEEEEEEEEEEXXXXXXXXXE...",
+  "..EXXXXEEEXXEXXXXXXXXXXXXXXXEXXEEEXXXXE..",
+  "..EXXXPPPPPEXXJJJXXXXXXXJJJXXEPPPPPXXXE..",
+  ".EXXEPPPPPPEXJWWJJXXXXXJWWJJXEPPPPPPEXXE.",
+  ".EXXEPPPPPPXXJWWJJXXXXXJWWJJXXPPPPPPEXXE.",
+  ".EXXEPPPPPEXXJJJJJXXXXXJJJJJXXEPPPPPPEXE.",
+  ".EXXEPPPPPEXXJJJWJXXXXXJJJWJXXEPPPPPPEXE.",
+  ".EXXEPPPPPEXXXJJJEXXXXXEJJJXXDEPPPPPEXXE.",
+  ".EXXEPPPPPPEXXXXXEXXXXXEXXXXDEPPPPPPEXXE.",
+  "..EXXEPPPPEEXPPXXEXXXXXEXXPPDEEPPPPEXXE..",
+  "...EXXEEEEDDEPPXXEXXXXXEDDPPEDDEEEEDDE...",
+  "....EDDDDDDE.EXXXEXXXXXEDDDE.EDDDEEDE....",
+  ".....EEEEEE.EXXXEEXXXXXEEXXXEEEEEEEE.....",
+  "...........EXXXXXEXXXXXEXXXXEXXE.........",
+  "..........EXXXXXXEXXXXXXEXXEXXXDE........",
+  "..........EXXXXXXXEXXXXXEEEXXXXDE........",
+  "..........EXXXXXXXEXXXXXXXXXXXDE.........",
+  "..........EXXXXXXXXEXXXXXXXXXDDE.........",
+  "..........EXXXXXXXXXEDDXXXXXDDE..........",
+  "..........EXXXXXXXXXXEDDDDDDEEE..........",
+  "..........EXXXXXXXXXXXEEEEEEDDE..........",
+  "...........EEXXXXXXXXXXDDDDDEE...........",
+  "....EEEE...EXXXXXXXXXXDDXXXXXE...........",
+  "...EWWWWEEEXXXXXXXXXXDXXXXXXXXE.EEEE.....",
+  "..EWWBWWEWEXXXXXXXXEDEXXXXXXDDEEWWWWE....",
+  "..EWBWWWWWWWXXXXXXEEDEXXXXXDDE.EWWBWE....",
+  "..EWWWWWWWBWWEEEEEEEEEEEEEEEE..EWBWWE....",
+  "..EWEEWWWBWWE..E.........E....EWWWWWE....",
+  "...E..EEEWWE..................EWWEEE.....",
+  ".........EE....................EE........",
+  "........................................."
+ ]
+}

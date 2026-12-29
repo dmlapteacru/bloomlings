@@ -1,0 +1,113 @@
+{
+ "code": "P1225",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Белка с большим орехом",
+ "theme": "Сто картинок на разные темы",
+ "family": "Лесные и горные животные",
+ "subject": "белка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 43,
+ "N": 1099,
+ "colours": 9,
+ "volumes": {
+  "O": {
+   "cells": 358,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 251,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 222,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 89,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "Z": {
+   "cells": 71,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 48,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "C": {
+   "cells": 38,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "P": {
+   "cells": 14,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "......................................",
+  "............................EEEE......",
+  "...........................EYYYYEE....",
+  "..........................EYYYYYYYE...",
+  ".........................EYYYYYYYYYE..",
+  "......EE...........EE....EYYYYYYYYYE..",
+  ".....EOOE.........EOOE..EYYYYYYYYYYOE.",
+  "....EOOOOE.......EOOOOE.EYYYYYYYYYOOE.",
+  "....EOOOOEE.....EOOOOOE.EYYYYYYYYOOOE.",
+  "....EOOPOEE..E..EOOPOOEEYYYYYYYYYOOE..",
+  "....EOOPOEEEEOEEEEOPOAEEYYYYYYYYYOOE..",
+  "....EOOPEOOOOOOOOOEPAAEEYYYYYYYYOOOE..",
+  ".....EEEOOOOOOOOOOOEEE.EYYYYYYYYOOE...",
+  ".....EOOOOOOOOOOOOOOOEEOOYYYYYYYOOE...",
+  ".....EOJJJOOOOOOOJJJOEEOOYYYYYYYOOE...",
+  "....EOJWWJJOOOOOJWWJJOEOOYYYYYYYOOE...",
+  "....EOJWWJJOOOOOJWWJJOEOOYYYYYYYOOE...",
+  "....EOJJJJJOOOOOJJJJJAEOOYYYYYYYYOE...",
+  "....EOJJJJJOOOOOJJJJJAEEOYYYYYYYYYE...",
+  "....EOOJJJCCJJJCCJJJAAEEOOYYYYYYYYE...",
+  "....EPPECCCCCJCCCCCEPPEEOOYYYYYYYYOE..",
+  ".....PPECCCCCCCCCCCEPP.EOOYYYYYYYYOE..",
+  "......EEECCCECECCCEAE...EOOYYYYYYYOE..",
+  ".....EEEEECCCECCCEAEEE..EOOYYYYYYOOE..",
+  "....EOOEEEEEEEEEEEEEOOE.EOOYYYYYYOOE..",
+  "...EOOOEEAAAAAAAAAEEOOOEOOOYYYYYYOOE..",
+  "..EOOOEAAAAAAAAAAAAAEOOOEOOYYYYYYOOE..",
+  "..EOOOEAAAAAAAAAAAAAEOOOEOOYYYYYYOOE..",
+  ".EOOOOEAAAAAAAAAAAAAEOOOOEOYYYYYOOE...",
+  ".EOOOOOEAAAAAAAAAAAEOOOOOEYYYYYYOOE...",
+  ".EOOOOOOZZZZZZZZZZZOOOOOOEOYYYYYOOE...",
+  ".EOOOOOOOZZZZZZZZZOOOOOAAEOYYYYYOOE...",
+  "..EOOOOOAZZZZZZZZZOOOOAAEOOOYYYOOE....",
+  "...EEEAAAZZZZZZZZZZAAEEEOOOOOYYOOE....",
+  "....EOEEZZZZZZZZZZZEEAEOOOOOOOOOOE....",
+  ".....EOOEZZZZZZZZZEEAEOOOOOOOOOOE.....",
+  ".....EEEEEZZZZZZZEEEEEOOOOOOOOOE......",
+  ".....EOOOOEZZZZZEOOOOEOOOOOOOOE.......",
+  "....EOOOOOOEEEEEOOOOOOEOOOOOOE........",
+  "....EOOOOOOOAEOOOOOOOOEEOOEEE.........",
+  ".....EOOOOAAEEEAAAAAAEEEEE............",
+  "......EEEEEE...EEEEEE.................",
+  "......................................"
+ ]
+}

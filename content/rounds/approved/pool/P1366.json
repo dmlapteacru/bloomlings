@@ -1,0 +1,115 @@
+{
+ "code": "P1366",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Сварщик в маске",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Профессии и увлечения",
+ "subject": "сварщик",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 909,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 263,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 164,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "A": {
+   "cells": 152,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "D": {
+   "cells": 113,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "O": {
+   "cells": 79,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "B": {
+   "cells": 66,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "G": {
+   "cells": 33,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 27,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 12,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................................",
+  ".............EEEEEEE...................",
+  "...........EEBBBBBBBEE.................",
+  "..........EBBBBBBBBBBBE................",
+  ".........EEEEEEEEEEEEEEE...............",
+  "........EEXXXXXXXXXXXXXEE..............",
+  ".......EEXXXXXXXXXXXXXXXEE.............",
+  "......EEXXXXXXXXXXXXXXXXDEE............",
+  "......EEXXXXXXXXXXXXXXXXDEE............",
+  "......EEXXXEEEEEEEEEEEXDDEE............",
+  "......EEXXXEGGGGGGGGGEXDDEE............",
+  "......EEXXXEGWWGGGGGGEXDDEE............",
+  "......EEXXXEGWGGGGGGGEXDDEE............",
+  "......EEXXXEGGGGGGGGGEXDDEE............",
+  ".......EXXXEEEEEEEEEEEXDDE.............",
+  ".......EXXXXXXXXXXXXXXXDDE.............",
+  ".......EXXXXXXXXXXXXXXXDDE.............",
+  ".......EXXXXXXXXXXXXXXXDDE.............",
+  ".......EXXXXXXXXXXXXXXXDDE.............",
+  ".......EXXXXXXEXEXEXXXDDDE.............",
+  "........EDDDXXEXEXEXDDDDE..............",
+  ".......EBEDDDXXXXDDDDDDEBE.............",
+  "......EBBBEDDDDDDDDDDDEBBBE............",
+  ".....EBBBBEAADDDDDDDAAEBBBBE...........",
+  "....EBBBBEAAAAAAAAAAAAAEBBBBE..........",
+  "...EEBBEBEAAAAAAAAAAAAAEBEBBEE.........",
+  "..EOOEEOEEAAAAAAAAAAAAAEEOEEOOE........",
+  ".EOOOOOOOEAAAAAAAAAAAAAEOOOOOOOE.......",
+  ".EOOOOOOOEAAAAAAAAAAAAAEOOOOOOOE.......",
+  ".EOOOOOOOEAAAEAAAAAEAAAEOOOOOOOE.......",
+  ".EOOOOOOOEAAAAEEEEEAAAAEEOODDOEE.......",
+  ".EOOOOOOEEAAAAAAAAAAAAAEEOODDDDE.......",
+  "..EOOOOOEEAAAAAAAAAAAAAEEOOODDDDE.Y....",
+  "...EOOOEEEAAAAAAAAAAAAAEEEOOEDDYDEY..Y.",
+  "....EEE.EEAAAAAAAAAAAAAEE.EEEEDDYYYYY..",
+  "........EBEAAAAAAAAAAAAEE.....EDYWWWY..",
+  "........EBBEEEEEEEEEEEEBE.....YYYWWWYY.",
+  "........EBBBBBBBEBBBBBBBE.......YWWWY..",
+  "........EEEEEEEE.EEEEEEEE.......YYYYY..",
+  "........EDDDDDDDEDDDDDDDE......Y..Y..Y.",
+  "........EDDDDDDDEDDDDDDDE.........Y....",
+  ".........EDDDDDE.EDDDDDE...............",
+  "..........EEEEE...EEEEE................",
+  "......................................."
+ ]
+}

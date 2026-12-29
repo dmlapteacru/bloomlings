@@ -1,0 +1,115 @@
+{
+ "code": "P1327",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Плачущий лук",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Овощи и урожай",
+ "subject": "лук",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 44,
+ "N": 829,
+ "colours": 9,
+ "volumes": {
+  "O": {
+   "cells": 191,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 163,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 120,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Y": {
+   "cells": 115,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 90,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "G": {
+   "cells": 75,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 36,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "B": {
+   "cells": 31,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 8,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  "...............EE..............",
+  "..............EGGE.............",
+  "........EE....EGGE...EE........",
+  ".......EGGEE.EGGGE.EEGGE.......",
+  ".......EGGGGEEGGGEEGGGGE.......",
+  "........EGGGGEGGGEGGGGE........",
+  ".........EGGGGGGGGGGGE.........",
+  "..........EGGGGGGGGGE..........",
+  "...........EGGGGGGGE...........",
+  "...........EGGGGGGGE...........",
+  "............EGGGGGE............",
+  "............EGYGOGE............",
+  "............EYYOOOE............",
+  "...........EYYYOOOOE...........",
+  "..........EYYYYOOOOOE..........",
+  "........EEYYYYYYYOOOOEE........",
+  ".......EYYYYYYYYYYOOOOOE.......",
+  "......EYYYYYYYYYYYYOOOOOE......",
+  ".....EYYYYYYYYYYYYOOOOOOOE.....",
+  "....EYYYYYYYYYYYYYOOOOOOOOE....",
+  "...EYYYYYYEEEYYYYYEEEOOOOOOE...",
+  "..EYYYYYEEYYYYYYYYYOOEEOOOOOE..",
+  "..EOOYYYYYYYYYYYYYYOOOOOOOAAE..",
+  "..EOOYYYOJJJJOOOOOJJJJOOOOAAE..",
+  "..EOOYYYJWWJJJOOOJWWJJJOOOOAE..",
+  ".EOOOYYYJWWJJJOOOJWWJJJOOOOAAE.",
+  ".EOOOYYYJJJJJJOOOJJJJJJOOOOAAE.",
+  ".EOOOOOOSSSSSSOOOSSSSSSOOOOAAE.",
+  ".EOOOOOOOOOOOOOOOOOOOOOOOOAAAE.",
+  ".EOOESSOOOOOOOOOOOOOOAAASSEAAE.",
+  "..EESSSOOOOOOEEEEEOOAAAASSSEE..",
+  "..EESSSSOOOOEAAAAAEOAAASSSSEE..",
+  "..EESSSSOOOOEEOOOEEOAAASSSSEE..",
+  "...EESSSOOOOOOOOOOOOAAASSSEE...",
+  "...BBSSSAAAAAAAAAAAAAAASSSBB...",
+  "..BSSBBEAAAAAAAAAAAAAAAEBBSSB..",
+  "..BSSSSEAAAAAAAAAAAAAAAESSSSB..",
+  "..ESSSSESSSAAAAAAAASSSSESSSSE..",
+  ".ESESSESSSSSSSSSSSSSSSSSESSESE.",
+  "..ESEESSSSSSSSSSSSSSSSSSSEEEE..",
+  "...EEEBBBBBBBBBBBBBBBBBBBEEE...",
+  "......EEEEEEEEEEEEEEEEEEE......",
+  "..............................."
+ ]
+}

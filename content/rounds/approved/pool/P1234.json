@@ -1,0 +1,100 @@
+{
+ "code": "P1234",
+ "state": "used",
+ "usedBy": "L0472",
+ "version": 2,
+ "title": "Ослик",
+ "theme": "Сто картинок на разные темы",
+ "family": "Домашние животные",
+ "subject": "ослик",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 44,
+ "N": 777,
+ "colours": 6,
+ "volumes": {
+  "E": {
+   "cells": 237,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 204,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "J": {
+   "cells": 131,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 123,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 44,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "D": {
+   "cells": 38,
+   "name": "Земля",
+   "hex": "#394D47"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  "......EE.......EE..............",
+  ".....EXXE.....EXXE.............",
+  "....EXXXE.....EXXXE............",
+  "...EXXXXXE...EXXXXXE...........",
+  "...EXXPXXE...EXXPPXE...........",
+  "..EXXPPXXE...EXXPPXXE..........",
+  "..EXXPPXE..E..EXPPXXE..........",
+  "..EXPPPEE.EJE.EEPPPXE..........",
+  ".EXXPPPEEEJJJEEEPPPXXE.........",
+  ".EXXPPEEEJJJJJEEEPPXXE.........",
+  ".EXXPPEEEJJJJJEEEPPPEE.........",
+  ".EEPPPEEEJJJJJEEXEPPEE.........",
+  ".EXXPEEEEJJJJJEEEXPPEE.........",
+  ".EXXEEXXEJJJJJEXXEEDDE.........",
+  "..EXEXXXEJJJJJEXXXEDE..........",
+  "...EEXXXXXJJJXXXXXEE...........",
+  "...EXXJJJXXXXXJJJXDE...........",
+  "...EXJWWJJXXXJWWJJDE...........",
+  "...EXJWWJJXXXJWWJJDE...........",
+  "...EXJJJJJXXXJJJJJDE...........",
+  "...EXJJJJJXXXJJJJJDE...........",
+  "...EPPJJJWWWWWJJJPPE...........",
+  "...EEEWWEEWWWEEWWEDE...........",
+  "....EWWWEEWWWEEWWWE............",
+  "....EWWWWWWWWWWWWWE......EEE...",
+  ".....EWWEWWWWWEWWE......EJJJE..",
+  "....EXEWWEEEEEWWEXE....EJJJJJE.",
+  "...EXXXEEWWWWWEEXXXE...EJJJJJE.",
+  "...EXXXXWWWWWWWXXXXE...EJJJJJE.",
+  "..EXXXXXWWWWWWWXXXDDE..EJJJJJE.",
+  "..EXXXXWWWWWWWWWXXDDE...EJJJE..",
+  "..EXXXXWWWWWWWWWXXXDE...EXXE...",
+  "..EXXEEWWWWWWWWWEEDDE..EXXXE...",
+  "..EXEXXXWWWWWWWXXXEDEE.EXXE....",
+  "...EEXXXDWWWWWXXXXDEXXEEXXE....",
+  "...EXXXXDWWWWWXXXXDEXXXXXDE....",
+  "...EXXXXDWWWWWXXXDDEDDDDDE.....",
+  "...EXXXXDDEEEXXXXDDEEEEEE......",
+  "...EXXXXDDEEEXXXXDDE...........",
+  "...EJJJJJJEEEJJJJJJE...........",
+  "...EJJJJJJEEEJJJJJJE...........",
+  "....EEEEEE...EEEEEE............",
+  "..............................."
+ ]
+}

@@ -89,6 +89,9 @@ full playtest also compiles the designed screens of `playtest/design/` and the h
   - Drop's well on a round level (spec 006 FR-073; the owner's look B1 of 2026-12-27; the kit's `WellLook`, `design/KitWell.cs`; frames 299-307 on dev levels;
     the wave L351-L400 has the first): `--well-motion <dir>` films it from its first Bloomlings to the way through its place, at the true
     speed; `--well-loading` plays it alone on a slow phone (`WellLoadingCheck` on every preview run);
+  - Bloom's seed on a round level (spec 006 FR-074; the owner's look A of 2026-12-28; the kit's `SeedLook`, `design/KitSeed.cs`; frames 920-929 on dev levels until
+    the wave L451-L500 is built): `--seed-motion <dir>` films it from its pod's tap to the new pod's first tap, at the true speed; `--seed-loading` plays it
+    alone on a slow phone (`SeedLoadingCheck` on every preview run);
   - Summer Bingo, Summer Fest's page (the owner's word of 2026-12-26, `contracts/look.md` §6.33; frames 900-918; `BingoScreen`, `BingoSession`, pictures and cards by `tools/summer-bingo`):
     `--summer-bingo-motion <dir> 1` films a picture chosen, its level, the win coming back with two lines, the other cards and a full card's chest, `2` the last picture and the grand prize, `3` "Pick for me!", at the
     true speed; `--bingo-loading` plays it alone on a slow phone (`BingoLoadingCheck` on every preview run).
@@ -224,7 +227,7 @@ fixture plays many frames to reach its moment (a level solved to its win runs th
 (`SKPictureRecorder`) and the last one drawn onto the surface when its PNG is written, so a level's win takes seconds. It fails
 when a drawn shape or slot is not registered, a touch target is too small or overlaps another, or text leaves the
 safe area. It also checks that every animated hero frame is embedded and decodes to its size in the kit, and prints
-how many frames it decoded. `-- --inventory` also writes `specs/002-ux-design-board/asset-inventory.md` from the asset
+how many frames it decoded. `-- --inventory` only writes `specs/002-ux-design-board/asset-inventory.md` (at once, no screen drawn) from the asset
 slot registry.
 `-- --check` draws and checks every frame without writing a picture, `--shard i/n` every n-th frame from the i-th (the
 checks after the frames are shard 0's), `--slots <file>` and then `--coverage <files>` the slot check over all shards:

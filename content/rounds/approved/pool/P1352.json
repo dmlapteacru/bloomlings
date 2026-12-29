@@ -1,0 +1,114 @@
+{
+ "code": "P1352",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Сердитая кастрюля",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Посуда и кухонные вещи",
+ "subject": "кастрюля",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 1073,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 262,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 190,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "X": {
+   "cells": 158,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "W": {
+   "cells": 139,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "S": {
+   "cells": 115,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "O": {
+   "cells": 69,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "B": {
+   "cells": 61,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 37,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................................",
+  "....BBB..BB............................",
+  "...BSSSBBSSBB..........................",
+  "..BSSSSSSSSSSB.........................",
+  "..BSSSSSSSSSSB...................BB....",
+  "..BSSSSSSSSSSSB......E..........BSSBB..",
+  "...BSSSSSSSSSSB.....EREE.......BSSSSSB.",
+  "....BBBSSSSSSB.....ERRRRE......BSSSSSB.",
+  "....BSSSSSSSSEEEEEERRRRRE......BSSSSSB.",
+  "....BSSSSBBWWWWWWWEERRRREEE....BBSSSB..",
+  "...BSSSSSBWWWWWWWWWWWWWWWWWEE.BSSSBB...",
+  "....BSSSBWWWWWWWWWWWWWWWWWWWWEBSSSSSB..",
+  "....BSSSBWWWWWWWWWWWWWWWWWWWWWBBSSSSB..",
+  ".....BBSBEWWWWWWWWWWWWWWWWWWWWWXSSSSB..",
+  ".......B..EWWWWWWWWWWWWWWWWWWWWXSSSB...",
+  "........EEEEXXXXWWWWWWWWWWWWWWXXXEB....",
+  ".......EXXEEEEXXXXXXXXXXXXXXXXXXE......",
+  ".....EEXXEEXXXEEEXXXXXXXXXXXXXXEEE.....",
+  "....EXEXXXXEEEEEEEEEEEEEEEEEXXXXEXE....",
+  "...EXXEXXXXXXXXXXXEEEXXXXXXXXXXXEXXE...",
+  "..EXXXXEEXXXXXXXXXXXXXXXXXXXXXEEXXXXE..",
+  ".EXXXEEEREEEEXXXXXXXXXXXXXEEEEREEEXXXE.",
+  ".EXXXE.ERRRREEEEEEEEEEEEEEERRRRE.EXXXE.",
+  ".EXXXEEERRRRREEEERRRRREEEERRRRREEEXXXE.",
+  "..EXXXXERRRRRJJEEERRREEEJJRRRRREXXXXE..",
+  "...EXXXERRRRJWWJJRRRRRJWWJJRRRREXXXE...",
+  "....EEEERRRRJWWJJRRRRRJWWJJRRRREEEE....",
+  ".......ERRRRJJJJJRRRRRJJJJJRRRRE.......",
+  ".......ERRRRJJJJJRRRRRJJJJJRRRRE.......",
+  ".......ERRRRRJJJEEEEEEEJJJRRRRRE.......",
+  ".......ERRRRRRREWWWWWWWERRRRRRRE.......",
+  ".......ERRRRRRREWEWEWEWERRRRRRRE.......",
+  "........ERRRRRRREEEEEEERRRRRRRE........",
+  "........ERRRRRRRRRRRRRRRRRRRRRE........",
+  "........EEEEERRRRRRRRRRRRREEEEE........",
+  "........EOOE.EEEEEEEEEEEEE.EOOE........",
+  ".......EOOOEEOOOEEOOOEEOOOEEOOOE.......",
+  ".......EOOOOEOOOEEOOOEEOOOEOOOOE.......",
+  "......EOOYYOOOYOOOOYOOOOYOOOOYOOE......",
+  "......EOOYYOOOYYOOYYYOOYYYOOYYYOE......",
+  ".......EOYYEEOYYEEYYYEEYYYEEYYYE.......",
+  "........EYE..EYE..EYE..EYE..EYE........",
+  ".........E....E....E....E....E.........",
+  "......................................."
+ ]
+}

@@ -428,7 +428,7 @@ The exact Hard/Super Hard cadence should be irregular enough not to feel mechani
 
 Mechanic introductions (two meetings each, on Normal, alone): hidden pods 6/8, links 11/13, Sprig bridge 16/18,
 Twig latch + acorn key 51/53, Drop canal 101/103, Twig shutters 151/153, Twig repair of the fifth slot 201/203, Bloom
-bud 251/253, Bloom seed 301/303, Drop well 351/353, Drop hidden cells 401/403, stacks 451/453 ([`17_LEVEL_GENERATION_RULES.md`](17_LEVEL_GENERATION_RULES.md) §9).
+bud 251/253, Drop well 351/353, Bloom seed 451/453 (the owner, 2026-12-28), stacks put off ([`17_LEVEL_GENERATION_RULES.md`](17_LEVEL_GENERATION_RULES.md) §9).
 
 The roadmap entries for Key (L14), Locked Source Pod (L16), Connected Pair (L18), Layered Tile (L28), Garden Gate
 (L35), Fountain (L60), Locked Waiting Slot (L80), Mystery Tile (L90), Depth-3 Layers (L125), Chest (L150) and the

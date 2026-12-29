@@ -1,0 +1,106 @@
+{
+ "code": "P1462",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Терракотовый воин делает селфи",
+ "theme": "Сто картинок с отсылками",
+ "family": "Ретро-техника и ностальгия",
+ "subject": "терракотовый воин",
+ "source": "оригинал Bloomlings",
+ "reference": "Терракотовая армия, III век до н. э.",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 906,
+ "colours": 7,
+ "volumes": {
+  "A": {
+   "cells": 252,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "E": {
+   "cells": 240,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 226,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 69,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "S": {
+   "cells": 52,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "R": {
+   "cells": 50,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 17,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...................................",
+  "..............EEE..................",
+  ".............EAAAEE................",
+  "............EAAAAAAE...............",
+  "...........EAAAAAAAE...............",
+  "...........EAAAAAAAE...............",
+  "...........EAAAAAAAE...............",
+  "........EEEEEAAAAAAE....EEEEEEEE...",
+  ".......EAAAAAAAAAAEE...EJJJJJJJJE..",
+  "......EAAAAAAAAAAAAAE..EJSSJJJJJJE.",
+  ".....EAAAAAAAAAAAAAAAE.EJSSSSSSSJE.",
+  "....EAAAAAAAAAAAAAAAAAEEJSWWSSSSJE.",
+  "....EAAAAAAAAAAAAAAAAAEJJSWWSSSJJE.",
+  "....EAAAAAAAAAAAAAAAAAEJJSWSSSSJJE.",
+  "....EEOOEEEEOOOEEEEOOEEJJSSSSSSJE..",
+  "....EOOOOJJOOOOOJJOOOOEJSSSSSSSJE..",
+  "...EEOOOJWJJOOOJWJJOOOEJSSSSSSSJE..",
+  "..EEEOOOJWJJOOOJWJJOOOEJSSSSSSSJE..",
+  "..EEEOOOJJJJOOOJJJJOOOEJSEEEEESJE..",
+  "..EEEOOOOJJOOAOOJJOOOAEJEOOOOOEJE..",
+  "...EEOOOOOOOOOOOOOOOAAEEEOOOOAEJE..",
+  ".....EOOOOEEEOEEEOOAAE..EOOOAAEE...",
+  "......EOOOEOOOOOEAAAE...EEEEEE.....",
+  ".......EOOOWWWWWAAAE....EOOOOE.....",
+  "........EEEEWWWEEEEEE...EOOOOE.....",
+  ".......ERRRRRRRRRRRRREEEEOOOOE.....",
+  ".....EEERRRRRRRRRRRRREOOOOOOOE.....",
+  "....EOOERRRRRRRRRRRRREOOOOOOAE.....",
+  "...EOOOOERRRRRRRRRRREAOOOOOAAE.....",
+  "..EOOOOAOOOOOOOOOOAAAEAOOOAAE......",
+  "..EOOOAAOOOOOOOOOOOAAAAAAAAE.......",
+  ".EOOOOEAEEEAAAEAAAEAAAEEEEE........",
+  "..EOOOOEOOEOOOOOOOOOAAE............",
+  "..EAAOEAEAAAEAAAEAAAAAAE...........",
+  "...EAAEOOOOOOOOOOOOOAAAE...........",
+  "....EEEOOOAOOOOOOOOOAAAE...........",
+  ".....EEAAAEAAAEAAAEAAAAE...........",
+  ".....EOEEEOOOOOOOOOOAAAE...........",
+  ".....EAAEAAAEAAAEAAAAAAE...........",
+  "......EEAAAAAAAAAAAAAEE............",
+  ".......EEEEEEEEEEEEEEE.............",
+  ".......EAAAAAAEAAAAAAE.............",
+  "........EEEEEE.EEEEEE..............",
+  "..................................."
+ ]
+}

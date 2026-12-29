@@ -99,7 +99,10 @@
     // tray), the board's byte codes for signature()
     const places = level.pods.map(() => []);
     level.tray.forEach((stack, c) => stack.forEach((p, k) => { if (Number.isInteger(p) && p >= 0 && p < places.length) places[p].push(c, k); }));
-    const result = { board, neighbours, colours, entries, entrySet, groups, hidden, latches, latchCols, channel, shutters, shutCell, shutStart, repair, repairStart, buds, budCell, budStart, wells, wellCell, entryMask, places, shared };
+    // Bloom's seeds (17 §8 «Bloom Семечко», the owner, 2026-12-28), as in the reference
+    let seeds = null;
+    if (level.seeds && level.seeds.length) seeds = level.seeds.map(s => ({ parent: s.parent, child: s.child, columns: s.columns.slice() }));
+    const result = { board, neighbours, colours, entries, entrySet, groups, hidden, latches, latchCols, channel, shutters, shutCell, shutStart, repair, repairStart, buds, budCell, budStart, wells, wellCell, seeds, entryMask, places, shared };
     prepared.set(level, result);
     return result;
   }
@@ -137,6 +140,55 @@
     state._reach = null;
   }
 
+  // Bloom's seed (17 §8 «Bloom Семечко», the owner, 2026-12-28: «Берём росток и грядки, начинай правила в движке»). A parent
+  // pod does its ordinary work and carries one capsule fixed in the level: its material, its quota and both columns it may
+  // go to are known from the start. state.seed[k] is 0 while seed k grows, 1 once it is ripe (its choice is open or next),
+  // 2 once planted; state.front[c] lists the planted capsules not launched yet that stand before column c, the top first
+  // (both null on a level without seeds). A column's own queue and heads never change by a planting: heads[c] stays an
+  // index into level.tray[c], and a latch keeps its depth.
+  // A seed ripens at the clear that ends its parent's work: nothing of its quota left to send and nobody of it on the way
+  // to a target (`out`, the timeline's walkers before their clears; the returns are not awaited). While a seed is ripe
+  // nothing else may be done and the simulation stands still (timeline.cjs). Several ripe ones are planted one after
+  // another in seed order. ripeSeed(state): the seed whose choice is open, or -1.
+  function ripeSeed(state) { return state.seed ? state.seed.indexOf(1) : -1; }
+  // after every clear, last of all its consequences: each growing seed whose parent's work is done ripens, in seed order,
+  // each as {type:'seedRipe', seed} (with `at` when the caller gives the model time). Returns how many ripened.
+  function ripen(state,out,events,at) {
+    if (!state.seed) return 0;
+    let ripe = 0;
+    state.meta.seeds.forEach((s, k) => {
+      if (state.seed[k] || state.remaining[s.parent] > 0 || (out && out[s.parent] > 0)) return;
+      state.seed[k] = 1; ripe++;
+      if (events) events.push(at === undefined ? { type: 'seedRipe', seed: k } : { type: 'seedRipe', at, seed: k });
+    });
+    return ripe;
+  }
+  // the open choice as actions: both columns, the left one first (empty while no seed is ripe)
+  function plantChoices(state) {
+    const k = ripeSeed(state);
+    return k < 0 ? [] : state.meta.seeds[k].columns.map(column => ({ type: 'plant', seed: k, column }));
+  }
+  // the capsule goes before everything the column holds now, a closed latch and earlier capsules included
+  function plant(state,k,column,events) {
+    const pod = state.meta.seeds[k].child;
+    state.front[column] = [pod, ...state.front[column]]; state.seed[k] = 2;
+    if (events) events.push({ type: 'plant', seed: k, pod, column });
+  }
+  // the pod on top of column c as far as its own order goes (a planted capsule first), or undefined for an empty column;
+  // a closed latch before it is topPods' matter
+  function firstOf(state,c) { return state.front && state.front[c].length ? state.front[c][0] : state.level.tray[c][state.heads[c]]; }
+  // a top pod leaves its column for its place
+  function launch(state,pod) {
+    const c = state.level.tray.findIndex((_, i) => firstOf(state, i) === pod);
+    if (state.front && state.front[c].length) state.front[c] = state.front[c].slice(1); else state.heads[c]++;
+  }
+  // every pod not launched yet: the columns' rest, the planted capsules before it and the capsules still in their seeds
+  function queued(state) {
+    const pods = state.level.tray.flatMap((stack, c) => [...(state.front ? state.front[c] : []), ...stack.slice(state.heads[c])]);
+    if (state.seed) state.meta.seeds.forEach((s, k) => { if (state.seed[k] < 2) pods.push(s.child); });
+    return pods;
+  }
+
   // Latch + acorn key (17 §8 «Засов и жёлудь-ключ», the owner, 2026-11-01). A latch is an element of its column's queue,
   // not a pod: no quota, no place. It stands after the first `depth` pods of its column and blocks every pod behind it
   // (they are not top, cannot be tapped, a partner behind it is not exposed, depth mysteries behind it stay hidden).
@@ -159,7 +211,7 @@
     if (!state.latched || !state.latchedLeft) return 0;
     const ls = state.meta.latches;let opened = 0, distance = null;
     for (let i = 0; i < ls.length; i++) {
-      if (!state.latched[i] || state.heads[ls[i].column] !== ls[i].depth) continue;
+      if (!state.latched[i] || state.heads[ls[i].column] !== ls[i].depth || (state.front && state.front[ls[i].column].length)) continue;
       distance = distance || reach(state).distance;
       if (distance[ls[i].key] > 0) {
         state.latched[i] = 0; state.latchedLeft--; opened++;
@@ -180,7 +232,7 @@
   // the columns whose top is a closed latch (17 §8: with 3 columns at most one at a time, with 4 at most two)
   function blockedColumns(state) {
     if (!state.latched || !state.latchedLeft) return [];
-    return state.level.tray.map((_, c) => c).filter(c => state.heads[c] === blockAt(state, c));
+    return state.level.tray.map((_, c) => c).filter(c => state.heads[c] === blockAt(state, c) && !(state.front && state.front[c].length));
   }
 
   // Wooden shutters (17 §8 «Twig Деревянные створки», the owner, 2026-11-05). A shutter lies over a rectangle of colour
@@ -366,6 +418,9 @@
     if (meta.channel) { state.channel = -1; state.springReached = 0; }
     // Drop's wells (17 §8, 2026-12-27): every one with all its deliveries to come
     state.well = meta.wells ? Int16Array.from(meta.wells, w => w.count) : null;
+    // Bloom's seeds (17 §8, 2026-12-28): every one growing, no capsule planted
+    state.seed = meta.seeds ? new Uint8Array(meta.seeds.length) : null;
+    state.front = meta.seeds ? level.tray.map(() => []) : null;
     syncShutters(state);
     // Bloom's closed buds (17 §8, 2026-12-24): every bud closed (each counts at least 1)
     syncBuds(state);
@@ -385,7 +440,8 @@
 
   function clone(state) {
     return { ...state, board: state.board.slice(), remaining: state.remaining.slice(),
-      heads: state.heads.slice(), slots: state.slots.slice(), ages: state.ages.slice(), revealed: state.revealed.slice(), veiled: state.veiled ? state.veiled.slice() : null, latched: state.latched ? state.latched.slice() : null, ...(state.shut ? { shut: state.shut.slice() } : {}), ...(state.bud ? { bud: state.bud.slice() } : {}), well: state.well ? state.well.slice() : null, _reach: lend(state._reach, 3) };
+      heads: state.heads.slice(), slots: state.slots.slice(), ages: state.ages.slice(), revealed: state.revealed.slice(), veiled: state.veiled ? state.veiled.slice() : null, latched: state.latched ? state.latched.slice() : null, ...(state.shut ? { shut: state.shut.slice() } : {}), ...(state.bud ? { bud: state.bud.slice() } : {}), well: state.well ? state.well.slice() : null,
+      seed: state.seed ? state.seed.slice() : null, front: state.front ? state.front.slice() : null, _reach: lend(state._reach, 3) };
   }
   // fast twin: a reach shared with a clone (or a courier's route) is never changed in place by openCell
   function lend(r, bits) { if (r) r.lent = (r.lent || 0) | bits; return r; }
@@ -578,12 +634,14 @@
   }
 
   function topPods(state) {
+    if (state.front) return state.level.tray.map((_, c) => state.front[c].length || state.heads[c] < blockAt(state, c) ? firstOf(state, c) : undefined).filter(p => p !== undefined);
     if (state.latched && state.latchedLeft) return state.level.tray.map((stack, c) => state.heads[c] < blockAt(state, c) ? stack[state.heads[c]] : undefined).filter(p => p !== undefined);
     return state.level.tray.map((stack, c) => stack[state.heads[c]]).filter(p => p !== undefined);
   }
 
   function status(state) {
     if (!workLeft(state)) return 'Won';
+    if (ripeSeed(state) >= 0) return 'Playing';
     if (bridgeChoices(state).length) return 'Playing';
     if (channelChoices(state).length) return 'Playing';
     if (!state.slots.includes(-1)) return 'Jammed';
@@ -599,8 +657,9 @@
   // fast twin: "pod is one of topPods" tested on the pod's own places (a pod is a top when its column's head is its index,
   // before the column's first closed latch); a single pod has no partner to test
   function isTop(state,pod) {
-    const pl = state.meta.places[pod];
-    for (let k = 0; k < pl.length; k += 2) { const c = pl[k], at = pl[k + 1]; if (state.heads[c] === at && at < blockAt(state, c)) return true; }
+    const pl = state.meta.places[pod], front = state.front;
+    if (front) for (const f of front) if (f.length && f[0] === pod) return true;
+    for (let k = 0; k < pl.length; k += 2) { const c = pl[k], at = pl[k + 1]; if (state.heads[c] === at && at < blockAt(state, c) && !(front && front[c].length)) return true; }
     return false;
   }
   function canTap(state,pod) {
@@ -608,7 +667,7 @@
     const group=state.meta.groups[pod];
     if(!isTop(state,pod))return 'not-exposed';
     if(group.length>1){const heads=topPods(state);
-     if(group.some(p=>!heads.includes(p)&&!state.level.tray.some((stack,c)=>{const at=stack.indexOf(p);return at>=state.heads[c]&&at<blockAt(state,c)&&stack.slice(state.heads[c],at).every(q=>group.includes(q));})))return 'partner-not-exposed';}
+     if(group.some(p=>!heads.includes(p)&&!state.level.tray.some((stack,c)=>{if(state.front&&state.front[c].length)return false;const at=stack.indexOf(p);return at>=state.heads[c]&&at<blockAt(state,c)&&stack.slice(state.heads[c],at).every(q=>group.includes(q));})))return 'partner-not-exposed';}
     let free=0;const sl=state.slots;for(let i=0;i<sl.length;i++)if(sl[i]<0)free++;
     if(free<group.length)return group.length>1?'pair-needs-two-slots':'no-slot';
     return null;
@@ -616,6 +675,8 @@
 
   function legal(state) {
     if (state.status !== 'Playing') return [];
+    // an open planting comes before everything else (17 §8 «Bloom Семечко»)
+    if (ripeSeed(state) >= 0) return plantChoices(state);
     const moves = [],seen=new Set();
     for(const pod of topPods(state))if(canTap(state,pod)===null){const first=state.meta.groups[pod][0];if(!seen.has(first)){seen.add(first);moves.push({type:'tap',pod:first});}}
     for (const choice of bridgeChoices(state)) moves.push({ type: 'bridge', choice: choice.choice });
@@ -625,6 +686,9 @@
 
   function check(state, action) {
     if (!action || state.status !== 'Playing') return 'finished';
+    const ripe = ripeSeed(state);
+    if (action.type === 'plant') return ripe < 0 || action.seed !== ripe ? 'seed-not-ripe' : state.meta.seeds[ripe].columns.includes(action.column) ? null : 'seed-column';
+    if (ripe >= 0) return 'plant-first';
     if (action.type === 'bridge') return bridgeChoices(state).some(c => c.choice === action.choice) ? null : 'bridge-not-ready';
     if (action.type === 'channel') return channelChoices(state).some(c => c.exit === action.exit) ? null : 'channel-not-ready';
     if (action.type !== 'tap' || !Number.isInteger(action.pod)) return 'unknown-action';
@@ -632,7 +696,8 @@
   }
 
   function settle(state, events) {
-    for (let round = 1; ; round++) {
+    // an open planting stops everything until it is made (17 §8 «Bloom Семечко»)
+    for (let round = 1; ripeSeed(state) < 0; round++) {
       const available = reach(state).targets;
       const claims = [], claimed = new Uint8Array(state.board.length), poured = state.well ? new Int16Array(state.well.length) : null;
       const occupied = Array.from(state.slots).filter(p => p >= 0).sort((a, b) => state.ages[a] - state.ages[b]);
@@ -671,6 +736,8 @@
         if(group.some(p=>state.remaining[p]>0))continue;
         for(const member of group){const slot=state.slots.indexOf(member);if(slot>=0){state.slots[slot]=-1;if(events)events.push({type:'complete',round,pod:member,slot});}}
       }
+      // the seeds whose parent's work this round ended (its place is free already, as on the timeline)
+      ripen(state, null, events);
     }
     state.status = status(state);
   }
@@ -682,14 +749,15 @@
     if (action.type === 'tap') {
       if(next.meta.groups[action.pod].length>1)compactSlots(next);
       for(const pod of next.meta.groups[action.pod]){
-        const column=next.level.tray.findIndex((stack,c)=>stack[next.heads[c]]===pod);
-        next.heads[column]++;const slot=next.slots.indexOf(-1);
+        launch(next,pod);const slot=next.slots.indexOf(-1);
         next.slots[slot]=pod;next.ages[pod]=++next.serial;
         if(events)events.push({type:'commit',pod,slot});
         if(!next.revealed[pod]){next.revealed[pod]=1;if(events)events.push({type:'reveal',pod});}
       }
       // a latch the tap brought to its column's top with its key already reached
       openLatches(next, events);
+    } else if (action.type === 'plant') {
+      plant(next, action.seed, action.column, events);
     } else if (action.type === 'channel') {
       // the chosen exit becomes an active entry (17 §8 «Drop Водный канал»)
       next.channel = action.exit; next._reach = null;
@@ -720,7 +788,10 @@
       // the chosen channel exit, only on a channel level (17 §8, 2026-11-05)
       ...(state.meta.channel ? [String(state.channel)] : []),
       // the wells' numbers, only on a level with wells (17 §8, 2026-12-27)
-      ...(state.well ? [Array.from(state.well).join(',')] : []), state.status].join('|');
+      ...(state.well ? [Array.from(state.well).join(',')] : []),
+      // the seeds' stages, the planted capsules before each column and the latches they may cover, only on a level with
+      // seeds (17 §8, 2026-12-28)
+      ...(state.seed ? [Array.from(state.seed).join(''), state.front.map(f => f.join('.')).join(','), ...(state.latched ? [Array.from(state.latched).join('')] : [])] : []), state.status].join('|');
   }
 
   // Public observation: never exposes a hidden colour, including for bots.
@@ -728,10 +799,10 @@
     return {board:state.veiled?Array.from(state.board,(c,i)=>state.veiled[i]?HIDDEN:c):Array.from(state.board),heads:Array.from(state.heads),slots:Array.from(state.slots),remaining:Array.from(state.remaining),
       colours:state.level.pods.map((p,i)=>state.revealed[i]?p.color:null),groups:state.level.pods.map(p=>p.group||null),
       bridge:state.bridge,status:state.status,...(state.latched?{latched:Array.from(state.latched)}:{}),
-      ...(state.meta.channel?{channel:state.channel,channelReady:channelChoices(state).length>0}:{}),...(state.shut?{shutters:state.meta.shutters.map((_,i)=>shutterLeft(state,i))}:{}),...(state.meta.repair?{repair:repairLeft(state)}:{}),...(state.bud?{buds:state.meta.buds.map((_,i)=>budLeft(state,i))}:{}),...(state.well?{wells:Array.from(state.well)}:{})};
+      ...(state.meta.channel?{channel:state.channel,channelReady:channelChoices(state).length>0}:{}),...(state.shut?{shutters:state.meta.shutters.map((_,i)=>shutterLeft(state,i))}:{}),...(state.meta.repair?{repair:repairLeft(state)}:{}),...(state.bud?{buds:state.meta.buds.map((_,i)=>budLeft(state,i))}:{}),...(state.well?{wells:Array.from(state.well)}:{}),...(state.seed?{seeds:Array.from(state.seed),front:state.front.map(f=>f.slice())}:{})};
   }
   function observation(state){return JSON.stringify(view(state));}
-  function queueEmpty(state){return state.level.tray.every((s,c)=>state.heads[c]===s.length);}
+  function queueEmpty(state){return state.level.tray.every((s,c)=>state.heads[c]===s.length)&&(!state.seed||(state.seed.every(k=>k===2)&&state.front.every(f=>!f.length)));}
 
   function validate(level) {
     const errors = [];
@@ -745,7 +816,25 @@
       const r = level.repair, have = typeof (r && r.material) === 'string' && r.material.length === 1 && CHANNELS.includes(r.material) ? level.rowsBottomFirst.join('').split(r.material).length - 1 + wellWork(level, r.material) : 0;
       if (!r || !have || !Number.isInteger(r.count) || r.count < 1 || r.count > have || level.capacity !== undefined) errors.push('repair');
     }
-    const seen = level.tray.flat();
+    // Bloom's seeds (17 §8, 2026-12-28): each {parent, child, columns}: the parent a pod of a column, the child a pod of none
+    // (so columns and children together hold every pod once), both single and shown from the start, no pod in two seeds (a
+    // child carries none), and two different existing columns, the left one first
+    let children = [];
+    if (level.seeds !== undefined) {
+      const sd = level.seeds, queue = level.tray.flat(), used = [];
+      if (!Array.isArray(sd) || !sd.length) errors.push('seeds');
+      else {
+        children = sd.map(s => s && s.child);
+        for (const s of sd) {
+          const pods = s ? [s.parent, s.child] : [], cs = s && s.columns;
+          if (pods.length !== 2 || pods.some(p => !Number.isInteger(p) || p < 0 || p >= level.pods.length || used.includes(p) || level.pods[p].group || level.pods[p].mystery)
+            || pods[0] === pods[1] || !queue.includes(pods[0]) || queue.includes(pods[1])
+            || !Array.isArray(cs) || cs.length !== 2 || cs.some(c => !Number.isInteger(c) || c < 0 || c >= level.tray.length) || cs[0] >= cs[1]) errors.push('seed');
+          used.push(...pods);
+        }
+      }
+    }
+    const seen = level.tray.flat().concat(children);
     if (seen.length !== level.pods.length || new Set(seen).size !== seen.length || seen.some(p => !Number.isInteger(p) || p < 0 || p >= level.pods.length)) errors.push('tray partition');
     const cells = new Array(CHANNELS.length).fill(0), counts = cells.slice();
     for (const c of level.rowsBottomFirst.join('')) if (CHANNELS.includes(c)) cells[CHANNELS.indexOf(c)]++;
@@ -923,6 +1012,8 @@
     for (;;) {
       const first = level.tray.map((_, c) => Math.min(Infinity, ...ls.filter((l, i) => !open[i] && l.column === c).map(l => l.depth)));
       const free = new Set();level.tray.forEach((stack, c) => stack.forEach((p, k) => { if (k < first[c]) free.add(level.pods[p].color); }));
+      // a seed's capsule may be had once its parent may (17 §8 «Bloom Семечко»): it is planted before every closed latch
+      for (const s of level.seeds || []) if (level.tray.some((stack, c) => { const k = stack.indexOf(s.parent); return k >= 0 && k < first[c]; })) free.add(level.pods[s.child].color);
       const pass = i => (cover[i] < 0 || opened[cover[i]]) && (budCover[i] < 0 || bloomed[budCover[i]]) && (wellCover[i] < 0 || filled[wellCover[i]]) && (grid[i] === '.' || sites.has(i) || (CHANNELS.includes(grid[i]) && grid[i] !== '.' && grid[i] !== '#' && free.has(grid[i])));
       const seen = new Uint8Array(n), q = [];
       const sources = ch && spring ? [...entries, ...ch.exits.map(e => e.cell)] : entries;
@@ -959,14 +1050,13 @@
     if (state.well) state.well.forEach((k, i) => { cells[state.meta.wells[i].material] += k; });
     state.remaining.forEach((n, p) => pods[state.meta.colours[p]] += n);
     if (cells.some((n, c) => n !== pods[c])) throw new Error('Work was created or lost.');
-    const live = []; // full tray, not only the exposed heads
-    state.level.tray.forEach((stack, c) => live.push(...stack.slice(state.heads[c])));
+    const live = queued(state); // full tray, not only the exposed heads
     live.push(...Array.from(state.slots).filter(p => p >= 0));
     if(new Set(live).size!==live.length||live.some(p=>state.remaining[p]<0||state.remaining[p]===0&&(!state.slots.includes(p)||(!allowReturning&&state.meta.groups[p].every(q=>state.remaining[q]===0))))||state.remaining.some((n,p)=>n>0&&!live.includes(p)))throw new Error('Pod location invariant failed.');
     return true;
   }
 
   return { CHANNELS, CAPACITY, OPEN, WALL, HIDDEN, openCell, routeLength, lend, targetsByColour, revealCells, syncCells, known, blockAt, openLatches, syncLatches, blockedColumns, latchKeysBlocked, objectsBlocked,
-    openShutters, syncShutters, shutterLeft, shutAt, openBuds, syncBuds, budLeft, budAt, wellAt, targetColour, wellLeft, workLeft, deliver, syncWells, repairPlace, syncRepair, repairLeft, repairDue, broken, channelChoices, readyChannel, syncChannel, rideOf, create, clone, reach, routeTo, bridgeChoices, topPods,
+    openShutters, syncShutters, shutterLeft, shutAt, openBuds, syncBuds, budLeft, budAt, wellAt, targetColour, wellLeft, workLeft, deliver, syncWells, repairPlace, syncRepair, repairLeft, repairDue, broken, channelChoices, readyChannel, syncChannel, rideOf, ripeSeed, ripen, plantChoices, plant, firstOf, launch, queued, create, clone, reach, routeTo, bridgeChoices, topPods,
     legal, check, canTap, compactSlots, step, signature, observation, view, queueEmpty, validate, assertAccounting, settle };
 });

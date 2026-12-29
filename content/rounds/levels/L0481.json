@@ -1,0 +1,490 @@
+{
+ "level": 481,
+ "cls": "Normal",
+ "intro": null,
+ "gen": "2026-12-28",
+ "picture": "P1381",
+ "candidate": "P1381-Nseed-g1228-0",
+ "recipe": "seed",
+ "N": 908,
+ "W": 908,
+ "colours": 8,
+ "P": 24,
+ "columns": 3,
+ "linked": 0,
+ "hidden": 0,
+ "random": {
+  "runs": 100,
+  "wins": 88,
+  "share": 0.88,
+  "wilson95": [
+   0.802,
+   0.93
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "plant",
+    "seed": 0,
+    "column": 1
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 21
+   },
+   {
+    "type": "tap",
+    "pod": 23
+   },
+   {
+    "type": "tap",
+    "pod": 14
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 15
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 22
+   },
+   {
+    "type": "tap",
+    "pod": 19
+   },
+   {
+    "type": "tap",
+    "pod": 18
+   },
+   {
+    "type": "tap",
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 20
+   }
+  ],
+  "forks": 6,
+  "singleSafe": 6,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 148.4
+  }
+ },
+ "fairness": {
+  "fair": true,
+  "checked": 0
+ },
+ "strategies": {
+  "left-to-right|left": false,
+  "left-to-right|right": false,
+  "right-to-left|left": true,
+  "right-to-left|right": true,
+  "top-down|left": true,
+  "top-down|right": true,
+  "bottom-up|left": true,
+  "bottom-up|right": false,
+  "diagonal|left": true,
+  "diagonal|right": true,
+  "small-first|left": true,
+  "small-first|right": true,
+  "most-now|left": true,
+  "most-now|right": true,
+  "fast-release|left": true,
+  "fast-release|right": true
+ },
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 3.74,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 0.96,
+    "minFree": 0,
+    "fullShare": 0.25,
+    "maxWaiting": 4
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 1.97,
+    "minFree": 1,
+    "fullShare": 0,
+    "maxWaiting": 3
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 1.47,
+    "minFree": 0,
+    "fullShare": 0.22,
+    "maxWaiting": 4
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 3.26,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 2
+   }
+  ],
+  "launchesAfter80": 6,
+  "lastLaunchAtW": 98,
+  "seconds": 444
+ },
+ "dosePos": 0.5,
+ "checks": {
+  "forced": 0.1,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.81,
+   "tight": 0.88
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 154,
+   "share": 0.77,
+   "wilson95": [
+    0.707,
+    0.823
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "seeds": {
+   "seeds": [
+    {
+     "seed": 0,
+     "parent": 9,
+     "child": 14,
+     "material": "R",
+     "count": 26,
+     "columns": [
+      1,
+      2
+     ],
+     "ripeAtW": 0.154,
+     "command": 3,
+     "column": 1,
+     "behind": [
+      8,
+      8
+     ],
+     "after": 4
+    }
+   ],
+   "lastRipeAtW": 0.154,
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "columns": [
+    {
+     "seed": 0,
+     "each": [
+      {
+       "column": 1,
+       "win": true,
+       "share": 0.92
+      },
+      {
+       "column": 2,
+       "win": true,
+       "share": 0.83
+      }
+     ],
+     "gap": 0.09,
+     "better": 0
+    }
+   ]
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 481,
+  "title": "Арахис-близнецы в скорлупе",
+  "subject": "P1381",
+  "w": 35,
+  "h": 48,
+  "rowsBottomFirst": [
+   "#################.#################",
+   "#.................................#",
+   "#.................................#",
+   "#............EEEEEEEEE............#",
+   "#.........EEEAAAAAAAAAEEE.........#",
+   "#........EZZAZZZZAAAAAAAAE........#",
+   "#.......EZZZZZZEEEEEAAAAAAE.......#",
+   "#......EZZAZZEEAAAAAEEZAAAAE......#",
+   "#.....EZZAZZEOOOOOAAAAEZZAAAE.....#",
+   "#....EZZZZZEOOOOEEEOAAAEZZZZAE....#",
+   "#...EZZAZZERROOOEREOOORREZZAZAE...#",
+   "#...EZAZZEORROOOEEEOOORRAEZZAZE...#",
+   "#..EZZZZZEOOOOOOOOOOOOOOAEZZZZZE..#",
+   "#..EAZZZAEOOOJJJOOOJJJOOOEZZZZAE..#",
+   "#..EZZZZAEOOJOOOJOJOOOJOOEEZZZZE..#",
+   "#..EZZZAAEOOOOOOOOOOOOOOOEZAZZZE..#",
+   "#..EZZZZAEOOOOOOOOOOOOOOAEZZZZZE..#",
+   "#...EAZZZEOOOOOOOOOOOOOAAEZZZAE...#",
+   "#...EZZZZEEOOEEEBBBEEEAAEAZZZZE...#",
+   "#...EZZZAZEEEBBBBBBBBBEEAZAZZZE...#",
+   "#....EZZZZZEBBBBBBBBBBBEZZZZZE....#",
+   "#.....EZZZZEBBBBBBBBBBBEZZZZE.....#",
+   "#......EZZAZEEBBBBBBBEEZAZZE......#",
+   "#.......EAZZZZEEWWWEEZZZZAE.......#",
+   "#.......EZZZZAZEWWWEZAZZAAE.......#",
+   "#......EZZZZZEEAEEEAEEZAAAAE......#",
+   "#......EZZZAEOOOAAAAAAEAAAAE......#",
+   "#.....EZZZAEOOOOEEEOAAAEAZAAE.....#",
+   "#....EZZZZERROOEOOOEOORREZZAAE....#",
+   "#....EZZAZERROJJOOOJJORREZAAAE....#",
+   "#....EZAZZEOOJJJJOJJJJOOEZZAAE....#",
+   "#....EZZZZEOOJWJJOJWJJOOEEZZZE....#",
+   "#....EZZZZEOOJWJJOJWJJOOEZZZZE....#",
+   "#....EZZZAEOOOJJOOOJJOOOEAZZZE....#",
+   "#....EZZAZEOOOEOOOOOEOOOEZAZZE....#",
+   "#....EZZZZZEEEREEEEEREEEZZZZZE....#",
+   "#.....EZZZZERRRRERERRRREZZZZE.....#",
+   "#......EZZAERRRRRRRRRRREAZZE......#",
+   "#......EZAZZERRRRRRRRRREZAZE......#",
+   "#.......EEZZZERREEERREEZZEE.......#",
+   "#.........EZZZEEZAZEEZZZE.........#",
+   "#..........EEEZZEEEZZEEE..........#",
+   "#.............EEAAAEE.............#",
+   "#..............EAAAE..............#",
+   "#...............EEE...............#",
+   "#.................................#",
+   "#.................................#",
+   "###################################"
+  ],
+  "entries": [
+   17
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "E",
+    "count": 47
+   },
+   {
+    "color": "E",
+    "count": 47
+   },
+   {
+    "color": "E",
+    "count": 47
+   },
+   {
+    "color": "E",
+    "count": 47
+   },
+   {
+    "color": "E",
+    "count": 47
+   },
+   {
+    "color": "A",
+    "count": 43
+   },
+   {
+    "color": "A",
+    "count": 43
+   },
+   {
+    "color": "A",
+    "count": 42
+   },
+   {
+    "color": "Z",
+    "count": 50
+   },
+   {
+    "color": "Z",
+    "count": 50
+   },
+   {
+    "color": "Z",
+    "count": 49
+   },
+   {
+    "color": "Z",
+    "count": 49
+   },
+   {
+    "color": "Z",
+    "count": 49
+   },
+   {
+    "color": "R",
+    "count": 27
+   },
+   {
+    "color": "R",
+    "count": 26
+   },
+   {
+    "color": "O",
+    "count": 39
+   },
+   {
+    "color": "O",
+    "count": 39
+   },
+   {
+    "color": "O",
+    "count": 39
+   },
+   {
+    "color": "O",
+    "count": 39
+   },
+   {
+    "color": "J",
+    "count": 19
+   },
+   {
+    "color": "J",
+    "count": 19
+   },
+   {
+    "color": "W",
+    "count": 10
+   },
+   {
+    "color": "B",
+    "count": 21
+   },
+   {
+    "color": "B",
+    "count": 20
+   }
+  ],
+  "tray": [
+   [
+    5,
+    3,
+    9,
+    6,
+    16,
+    21,
+    23
+   ],
+   [
+    0,
+    8,
+    11,
+    2,
+    13,
+    22,
+    19,
+    18
+   ],
+   [
+    1,
+    10,
+    12,
+    7,
+    15,
+    4,
+    17,
+    20
+   ]
+  ],
+  "recipe": "seed",
+  "seeds": [
+   {
+    "parent": 9,
+    "child": 14,
+    "columns": [
+     1,
+     2
+    ]
+   }
+  ],
+  "difficulty": "Normal"
+ }
+}

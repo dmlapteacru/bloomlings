@@ -1,0 +1,104 @@
+{
+ "code": "P1409",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Тук-тук с кисточками",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Наземный транспорт",
+ "subject": "тук-тук",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 44,
+ "N": 1100,
+ "colours": 7,
+ "volumes": {
+  "Y": {
+   "cells": 374,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "E": {
+   "cells": 249,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 163,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "S": {
+   "cells": 142,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "R": {
+   "cells": 90,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 51,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 31,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...................................",
+  ".........EEEEEEEEEEEEEEEEE.........",
+  "......EEEYYYYYYYYYYYYYYYYYEEE......",
+  "....EEYYYYYYYYYYYYYYYYYYYYYYYEE....",
+  "...EYYYYYYYYYYYYRYRYYYYYYYYYYYYE...",
+  "..EYYYYYYYYYYYYRRRRRYYYYYYYYYYYYE..",
+  ".EYYYYYYYYYYYYYYRRRYYYYYYYYYYYYYYE.",
+  "..EYYYYYYYYYYYYYYRYYYYYYYYYYYYYYE..",
+  "...EYYYYYYYYYYYYYYYYYYYYYYYYYYYE...",
+  "....EEYYYYYYYYYYYYYYYYYYYYYYYEE....",
+  "....RRRRRRRRRRRRRRRRRRRRRRRRRRR....",
+  "....RRRRRRRRRRRRRRRRRRRRRRRRRRR....",
+  "....RRYERRSSRWWSRRRSSRRSSRREYRR....",
+  "....ERYESRSSWWSSSRSSSRSSSRSEYRE....",
+  "....EYYESSSWWSSSSSSSSSSSSSSEYYE....",
+  "....EYYESSSSSSSSSSSSSSSSSSSEYYE....",
+  "....EYYESSSSSSSSSSSSSSSSSSSEYYE....",
+  "....EYYESSSSSSSSSSSSSSSSSSSEYYE....",
+  "....EYYESSSSSSSSSSSSSSSSSSSEYYE....",
+  "....EYYESSSSSSSSSSSSSSSSSSSEYYE....",
+  "....EYYESSSSSEEEEEEEEESSSSSEYYE....",
+  "....EEEEEEEEEYYYYYYYYYEEEEEEEEE....",
+  "....EGGGGGGEYYYYYYYYYYYYEGGGGGE....",
+  "...EGGGGGGEYYYYYYYYYYYYYEGGGGGGE...",
+  "...EGGGGGGEYYYYYEEEYYYYYEGGGGGGE...",
+  "...EGGWWWGEYYYYEWWWEYYYYEGWWWGGE...",
+  "...EGGWYWGEYYYYEWWWEYYYYEGWYWGGE...",
+  "...EGGWWWGGEYYYEWWWEYYYYEGWWWGGE...",
+  "...EGGGGGGGEYYYYEEEYYYYYEGGGGGGE...",
+  "...EGGGGGGGEYYYYYYYYYYYYEGGGGGGE...",
+  "...EGGGGGGGEYYYYYYYYYYYYEGGGGGGE...",
+  "...EGGEEEGGEYYYRRRRRYYYYEGEEEGGE...",
+  "...EGGGGGGGEYYYYYYYYYYYYEGGGGGGE...",
+  "...EGGEEEGGEYYYYYYYYYYYEGGEEEGGE...",
+  "...EGGGGGGGEYYYYYYYYYYYEGGGGGGGE...",
+  "...EEGGGGGGGEYYEJJJEYYEGGGGGGGEE...",
+  "...EJEGGGGGGGEEEJJJEEEGGGGGGGEJE...",
+  "...EJJEEEEEEEEEEJJJEEEEEEEEEEJJE...",
+  "...EJJJJE......EJJJE......EJJJJE...",
+  "...EJJJJE......EJJJE......EJJJJE...",
+  "...EJJJJE......EJJJE......EJJJJE...",
+  "....EEEE.......EJJJE.......EEEE....",
+  "................EEE................",
+  "..................................."
+ ]
+}

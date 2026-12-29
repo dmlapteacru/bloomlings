@@ -1,0 +1,110 @@
+{
+ "code": "P1341",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Мим за невидимой стеной",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Профессии и увлечения",
+ "subject": "мим",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 44,
+ "N": 791,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 275,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 196,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "D": {
+   "cells": 113,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "R": {
+   "cells": 56,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "A": {
+   "cells": 52,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 52,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "B": {
+   "cells": 39,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".....................................",
+  "...................EE................",
+  "...............EEEEDDE...............",
+  "............EEEDDDDEEEEEE............",
+  "...........EDDDDDDDDDDDDDEE..........",
+  "...........EDDDDDDDDDDDDDDDE.........",
+  "...........EDDDDDDDDDDDDDDDDE........",
+  "...........EEDDDDDDDDDDDDDDDE........",
+  "..........EAAAAAAAADDDDDDDDE.........",
+  "..........EAAAAAAAAAAAAAAEE..........",
+  ".........EAAAAAAAAAAAAAAAAAE.........",
+  "..........EAAAAJAAAAAJAAAAE..........",
+  "..........EWWWJJJWWWJJJWWWE..........",
+  "....EE....EWWWJWJWWWJWJWWWE....EE....",
+  "...EWEEE..EWWWJJJWWWJJJWWWE..EEEWE...",
+  "..EEWEWE..EWWWWJWWWWWJWWWWE..EWEWEE..",
+  ".EWWWWWWE.EWPPWWWWWWWWWPPWE.EWWWWWWE.",
+  ".EWWWWWWE..EPPWWRRRRRWWPPE..EWWWWWWE.",
+  ".EWWWWWWE..EWWWWWRRRWWWWWE..EWWWWWWE.",
+  ".EWWWWWWEE..EWWEEEEEEEWWE..EEWWWWWWE.",
+  ".EWWWWWWWWE.ERRRRRRRRRRRE.EWWWWWWWWE.",
+  "..EWWWWWWWWEERRRRRRRRRRREEWWWWWWWWE..",
+  "...EEEWWWWWWWRRRRRRRRRRRWWWWWWWEEE...",
+  ".....EEWWWWWWERERRRRREREWWWWWWEE.....",
+  ".......EWWWWWWEERRRRREEWWWWWWE.......",
+  "........EEWWWWWWERRREWWWWWWEE........",
+  "..........EBBBBBBEEEBBBBBBE..........",
+  "...........EWWWWWWWWWWWWWE...........",
+  "...........EWWWWWWWWWWWWWE...........",
+  "...........EBBBBBBBBBBBBBE...........",
+  "...........EWWWWWWWWWWWWWE...........",
+  "...........EWWWWWWWWWWWWWE...........",
+  "............EBBBBBBBBBBBE............",
+  "............EWWWWWWWWWWWE............",
+  "............EDDDWWWWWDDDE............",
+  "...........EDDDDDBBBDDDDDE...........",
+  "...........EDDDDDDEDDDDDDE...........",
+  "...........EDDDDDDEDDDDDDE...........",
+  "...........EEEEEEEEEEEEEEE...........",
+  "...........EJJJJJJEJJJJJJE...........",
+  "...........EJJJJJJEJJJJJJE...........",
+  "............EJJJJE.EJJJJE............",
+  ".............EEEE...EEEE.............",
+  "....................................."
+ ]
+}

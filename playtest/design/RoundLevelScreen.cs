@@ -219,10 +219,11 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The slow motion of a level at rest: the introduction card's picture, which plays in a loop, a closed bud's breath and
-        /// twinkles (<see cref="BudLook"/>) and a well's water (<see cref="WellLook"/>; their clock runs on while nothing moves).
+        /// twinkles (<see cref="BudLook"/>), a well's water (<see cref="WellLook"/>) and the beds a new pod may be planted in
+        /// (<see cref="SeedLook"/>; their clock runs on while nothing moves).
         /// Drawn at the calm rate.
         /// </summary>
-        private bool Idling => Intro != null || (!Paused && (ClosedBud || OpenWater));
+        private bool Idling => Intro != null || (!Paused && (ClosedBud || OpenWater || Play.Timeline.Choosing));
 
         private bool OpenWater
         {
@@ -519,6 +520,28 @@ namespace Bloomlings.Playtest.Design
             }
 
             Play.Commit(RoundAction.ChooseExit(exit));
+            _app.Sound.Play(SoundCue.Special);
+            AfterCommand();
+        }
+
+        /// <summary>
+        /// A tap on one of the two beds while a seed's planting is open (17 §8 «Bloom Семечко», FR-074): its new pod goes on top of
+        /// that column, and the game goes on.
+        /// </summary>
+        public void Plant(int seed, int column)
+        {
+            if (Targeting != null || Intro != null || Guide != null)
+            {
+                return;
+            }
+
+            if (Play.Check(RoundAction.Plant(seed, column)) != RoundRefusal.None)
+            {
+                _app.Sound.Play(SoundCue.Refused);
+                return;
+            }
+
+            Play.Commit(RoundAction.Plant(seed, column));
             _app.Sound.Play(SoundCue.Special);
             AfterCommand();
         }
@@ -849,6 +872,7 @@ namespace Bloomlings.Playtest.Design
             RoundRefusal.PairNeedsTwoSlots => PlaytestText.T("refusal.group"),
             RoundRefusal.BridgeNotReady => PlaytestText.T("round.bridge_not_ready"),
             RoundRefusal.ChannelNotReady => PlaytestText.T("round.channel_not_ready"),
+            RoundRefusal.PlantFirst => PlaytestText.T("round.plant_first"),
             _ => PlaytestText.T("refusal.no_free_slot"),
         };
 

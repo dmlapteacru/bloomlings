@@ -1,0 +1,91 @@
+{
+ "code": "P1480",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Крокодил проглотил будильник",
+ "theme": "Сто картинок с отсылками",
+ "family": "Саванна и джунгли",
+ "subject": "крокодил с будильником",
+ "source": "оригинал Bloomlings",
+ "reference": "«Питер Пэн», Джеймс Барри, 1904",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 32,
+ "h": 34,
+ "N": 646,
+ "colours": 6,
+ "volumes": {
+  "E": {
+   "cells": 244,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "G": {
+   "cells": 222,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "W": {
+   "cells": 101,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "M": {
+   "cells": 48,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "R": {
+   "cells": 23,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 8,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "................................",
+  ".......EEE.....EEE..............",
+  "......EGGGE...EGGGE.............",
+  ".....EGWWWGEEEGWWWGE............",
+  ".....EWJJWWEGEWWJJWE............",
+  "....EGWJJWWGGGWWJJWME...........",
+  ".....EGWWWGGGGGWWWME............",
+  "....EGGGGGGGGGGGGGMME...........",
+  "....EGGGGGGGGGGGGGMME...........",
+  "...EGGEEEEEEEEEEEEEMME..........",
+  "....EEGGGGGGGGGGGGGEE...........",
+  "...EGGGGGEEGGGEEGGGGGE..........",
+  "..EGGGGGGGGGGGGGGGGGGGE.........",
+  "...EEEEEEEEEEEEEEEEEEE..........",
+  "....EWMMWGGWMWMMWMMWE...........",
+  "...EGEEEMMMMMMMMMEEEGE..........",
+  "..EGGGEEEEEEEEEEEEEGGGE....E....",
+  ".EGGGGEERRRRRRRRREEGGGEE..EGE...",
+  "..EGGGERRRWWWWWRRREGGGE..EGGGE..",
+  "..EGGGEREWWWWWWWEREGGGE..EGGGE..",
+  "..EGGGREWWWWEWWWWERGGGE..EGGGE..",
+  "..EGGGREWWWWEWWWWERGGGE...EGGGE.",
+  "..EGGGREWWWWEWWWWWRGGGE..EGGGGE.",
+  "..EGMMEEWWWWEEEWWEEGGME..EGGGGE.",
+  "...EMMEEWWWWWWWWWEEMMEGEEGGGGE..",
+  "...EEEEEWWWWWWWWWEEEEEGGGGGGME..",
+  "....EEEEEWWWWWWWEEEEEGGGGGGME...",
+  ".....EEEEEEWWWEEEEEEGGGGGGMME...",
+  "....EEGGEEEEEEEEEGGEEMGGMMME....",
+  "...EGGGGGGEEEEEGGGGGGEMMMEE.....",
+  "...EGGGGGGEEEEGGGGGGMEEEE.......",
+  "....EGGGGEE...EMMMMME...........",
+  ".....EEEEE.....EEEEE............",
+  "................................"
+ ]
+}

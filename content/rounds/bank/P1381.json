@@ -1,0 +1,33 @@
+{
+ "picture": "P1381",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|seed||tune|after-hard|2026-12-28",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.2,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 6
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|seed|after-hard": {
+   "t": 0.2,
+   "cols": 3,
+   "offset": -0.14,
+   "quick": 0.875,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1381-Nseed-g1228-0"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "picture": "P1264",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+seed+hidden||tune|2026-12-28",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.12,
+    "attempts": 16,
+    "quick": 39,
+    "evaluated": 12,
+    "seconds": 348
+   },
+   "tried": 16,
+   "found": 1,
+   "reasons": {
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 2,
+    "evaluate: нет решения": 3,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 4,
+    "evaluate: ниже 5 %": 4,
+    "связки: доза снижена до минимума (вынужденные решения)": 3,
+    "evaluate: дебют + цвета: больше 35 % после трёх запусков (§5)": 1,
+    "evaluate: семечко 1 (J 10): при посадке на сохранённом решении одна из двух колонок пуста (§8: выбор колонки)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+seed+hidden|Super Hard": {
+   "t": 0.12,
+   "cols": 4,
+   "offset": -2.36,
+   "quick": 0.1,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1264-Slinks+seed+hidden-g1228-a-15"
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "format": "round-proof.v1",
+ "number": 457,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 13175000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 30150000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 43650000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 43650000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 43650000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 48925000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 71300000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 92625000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 99750000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 160975000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 194500000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 210300000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 223000000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 233125000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 251700000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 258100000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 274350000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 300725000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 65,
+  "share": 0.65,
+  "wilson95": [
+   0.553,
+   0.736
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.1,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.37,
+   "tight": 0.87
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 128,
+   "share": 0.64,
+   "wilson95": [
+    0.571,
+    0.703
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 1,
+   "traps": 1,
+   "top": 1
+  },
+  "buds": {
+   "buds": [
+    {
+     "bud": 0,
+     "count": 125,
+     "cells": 24,
+     "held": {
+      "material": "R",
+      "under": 16,
+      "share": 0.533
+     },
+     "atW": 0.205,
+     "command": 3,
+     "front": 10
+    }
+   ],
+   "lastOpenAtW": 0.205,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "бутон 1 (125): под ним 53 % материала R (16 клеток; §8: раскрытие меняет полезность лотов)"
+   ]
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0451-L0500.md",
+  "notes": [
+   "бутон 1 (125): под ним 53 % материала R (16 клеток; §8: раскрытие меняет полезность лотов)",
+   "опасных развилок 5 (ориентир 0–2, §5)",
+   "время быстрых нажатий 119.3 с (ориентир 40–100 с, §12)"
+  ]
+ },
+ "engine": {
+  "rules": "427f413a8d7d4627fd402741a343cd3961bc0f5db0621f4304090576a18af15f",
+  "timeline": "953a103ba6633bea22073d47083723f8dcda84508dcb486f818f64afb77aa0ff",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

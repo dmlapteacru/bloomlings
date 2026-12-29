@@ -1,0 +1,105 @@
+{
+ "code": "P1397",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Минотавр с клубком",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Фольклор и легенды",
+ "subject": "минотавр",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 36,
+ "h": 44,
+ "N": 889,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 328,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 219,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 157,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 68,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Z": {
+   "cells": 68,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "J": {
+   "cells": 28,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "F": {
+   "cells": 21,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "....................................",
+  "..EE.........................EE.....",
+  ".EWEE.......................EWWE....",
+  ".EWWE.......................EWWE....",
+  ".EWWE.......................EWWE....",
+  ".EWWWE.........EEE.........EWWWE....",
+  ".EWWWEEEEEEEEEEAAAEEEEEEEEEEWWZE....",
+  ".EWWWWWWWWWEAAAAAAAAAEWWWWWWWWZE....",
+  "..EWWWWWWWWAEEEAAAEEEAWWWWWWWZE.....",
+  "..EZZZWWWZEEEAAAAAAAEEEWWWWZZZE.....",
+  "...EZZZZZEAAJJAAAAAJJAAEZZZZZE......",
+  "....EEAAEAAJWJJAAAJWJJAEEAAEE.......",
+  "....EAAAAAAJWJJAAAJWJJEEAAAAE.......",
+  "...EAAAAEAAJJJJAAAJJJJEEEAAAAE......",
+  "....EEEEEAAAJJAAAAAJJEEEEEEEE.......",
+  ".....EEEEAAAAAAZZZEEEEEEEEEE........",
+  ".........EAEZZZZZZZZZEEE............",
+  ".........EEZZEEZZZEEZZEE............",
+  "..........EZZZZZZZZZZZE.............",
+  "..........EZZZZAZAZZZZE.............",
+  "......EEEEEEZZZAZAZZZEEEEEE.........",
+  ".....EAAAEAAEEZAAAZEEAAEAAAE........",
+  "....EAAAAEAAAAEEEEEEAAAAAAAAE.......",
+  "....EAAAAEAAAAEEEEEAAAAAAAAAE.......",
+  "....EAAAAEAAEERRRRREEAAAAAAAE.......",
+  "....EAAAAEAERRRRRRRRREAAAAAAE.......",
+  "....EAAAAEERRRRRRRRRRREAAAAAE.......",
+  "...EAAAAEERRRRRRRRRRRRREAAAAEE......",
+  "...EAAAEEAERRFFRRRRFFREAEEAAEE......",
+  "...EAAEAAAARRRRFFRRRRRAAAAEAEE......",
+  "...EAAEAAAARRRRRRFFRRRAAAAEEEE......",
+  "....EEEAAAARFFRRRRRFFRAAAAEEE.......",
+  ".....EEAAAERRRFFFRRRRRAAAEEE........",
+  ".......EAEERRRRRRFFFRREAEE..........",
+  "........EEERRFFRRRRRFREEE...........",
+  "........EWWERRRRRRRRREEEE....E......",
+  ".........EEWERRRRRRERREE...EEREE....",
+  ".........EEEEEERRRERRRRREEERRRRRE...",
+  ".........EEEEEEEEEEERRRRRRRRRRRRRE..",
+  ".........EEEEEEE.EEEEERRRRRRRERRRRE.",
+  ".........EEEEEEE.EEEEEEERRREE.ERRRE.",
+  "..........EEEEE...EEEEE.EEE....ERRE.",
+  "............EE.....EE...........EE..",
+  "...................................."
+ ]
+}

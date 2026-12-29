@@ -110,6 +110,20 @@ namespace Bloomlings.Core.Rounds
         /// <see cref="WellFill"/> and before that change's shutters, buds, repair and cell reveals. Its whole area is open.
         /// </summary>
         WellOpen,
+
+        /// <summary>
+        /// Seed <see cref="RoundEvent.Seed"/> is ripe (rules 17 §8 «Bloom Семечко», 2026-12-28): its parent's work is done, at
+        /// the time of its last clear or delivery (or of the burst that finished it), after everything else that change
+        /// caused; several in increasing order. The time stands still until the first ripe one is planted.
+        /// <see cref="RoundEvent.Pod"/> is its capsule.
+        /// </summary>
+        SeedRipe,
+
+        /// <summary>
+        /// The player planted the capsule <see cref="RoundEvent.Pod"/> of seed <see cref="RoundEvent.Seed"/> on top of column
+        /// <see cref="RoundEvent.Column"/> (the command's own event).
+        /// </summary>
+        Plant,
     }
 
     /// <summary>
@@ -121,7 +135,7 @@ namespace Bloomlings.Core.Rounds
     {
         private RoundEvent(RoundEventType type, long at, int pod = -1, int slot = -1, int cell = -1, int id = -1,
             RoundMystery mode = RoundMystery.None, long arrive = -1, long clear = -1, long done = -1, int[]? route = null,
-            int column = -1, char code = '\0', int count = -1, int latch = -1, int exit = -1, int shutter = -1, long ride = 0, int bud = -1, int well = -1)
+            int column = -1, char code = '\0', int count = -1, int latch = -1, int exit = -1, int shutter = -1, long ride = 0, int bud = -1, int well = -1, int seed = -1)
         {
             Type = type;
             At = at;
@@ -143,6 +157,7 @@ namespace Bloomlings.Core.Rounds
             RideUs = ride;
             Bud = bud;
             Well = well;
+            Seed = seed;
         }
 
         public RoundEventType Type { get; }
@@ -189,10 +204,13 @@ namespace Bloomlings.Core.Rounds
         /// </summary>
         public int Well { get; }
 
+        /// <summary>The seed of a seed-ripe or a plant (its index in <see cref="RoundLevel.Seeds"/>).</summary>
+        public int Seed { get; }
+
         /// <summary>A depart's channel ride in µs (0 unless its route starts at the chosen channel exit).</summary>
         public long RideUs { get; }
 
-        /// <summary>The column of a recall or a latch-open.</summary>
+        /// <summary>The column of a recall, a latch-open or a plant.</summary>
         public int Column { get; }
 
         /// <summary>The material of a burst.</summary>
@@ -246,6 +264,10 @@ namespace Bloomlings.Core.Rounds
         internal static RoundEvent WellFilled(long at, int well, int left) => new RoundEvent(RoundEventType.WellFill, at, count: left, well: well);
 
         internal static RoundEvent WellOpened(long at, int well) => new RoundEvent(RoundEventType.WellOpen, at, well: well);
+
+        internal static RoundEvent SeedRipened(long at, int seed, int child) => new RoundEvent(RoundEventType.SeedRipe, at, pod: child, seed: seed);
+
+        internal static RoundEvent Planted(long at, int seed, int child, int column) => new RoundEvent(RoundEventType.Plant, at, pod: child, column: column, seed: seed);
 
         /// <summary>The canonical line of this event (<see cref="RoundEvents.Line"/>).</summary>
         public override string ToString() => RoundEvents.Line(this);

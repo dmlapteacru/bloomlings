@@ -1,0 +1,108 @@
+{
+ "code": "P1466",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Панда в ящике Пандоры",
+ "theme": "Сто картинок с отсылками",
+ "family": "Магические предметы",
+ "subject": "панда в ящике пандоры",
+ "source": "оригинал Bloomlings",
+ "reference": "миф о ящике Пандоры",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 42,
+ "N": 1174,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 339,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 197,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "H": {
+   "cells": 176,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "J": {
+   "cells": 140,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "W": {
+   "cells": 136,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "N": {
+   "cells": 89,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "V": {
+   "cells": 75,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "X": {
+   "cells": 22,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".................................",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "..EHHHHHHHHHHHHHHHHHHHHHHHHHHHE..",
+  ".EHHHEEEEEEEEEEEEEEEEEEEEEEEHHVE.",
+  ".EHHENNNNNYNNNNNNNNNNNYNNNNNEHVE.",
+  ".EHHENNNNYYYNNNNNNNNNYYYNNNNNEVE.",
+  ".EHHENYEEEYNNNNNNNNNNNYEEEYNNEVE.",
+  ".EHHEYYYJJENNNNNNNNNNNEJJYYYNEVE.",
+  ".EHHEEYJJJJENNEEEEENNEJJJJYENEVE.",
+  ".EHHEEJJJJJEEEWWWWWEEEJJJJJENEVE.",
+  ".EHHEEJJJJEWWWWWWWWWWWEJJJJENEVE.",
+  ".EHHEEJJJEWWWWWWWWWWWWWEJJJENEVE.",
+  ".EHHENEJEWWWWWWWWWWWWWWWEJENNEVE.",
+  ".EHHENNEWWWWWWWWWWWWWWWWWENNNEVE.",
+  ".EHHENEWWWJJJJWWWWWJJJJWWWENNEVE.",
+  ".EHHENEWWJJJJJJWWWJJJJJJWWENNEVE.",
+  ".EHHENEWWJWWJJJWWWJWWJJJWWENEVVE.",
+  "..EEEEEWWJWWJJJWWWJWWJJJWWEEVVE..",
+  "...EEEEWWJJJJJJWWWJJJJJJWXEEEE...",
+  "......EWWWJJJJWWWWWJJJJWXXE......",
+  ".......EWWWJJJWJJJWWJJJXXE.......",
+  "........EWWWWWWWJWWWXXXXE........",
+  "........EEXXXWEWWWEXXXXEE........",
+  "..EEEEEEEEEEXXXEEEXXXEEEEEEEEEE..",
+  ".EEEEEEJJJJEEEEEEEEEEEJJJJEEEEEE.",
+  ".EYYYYEJJJJJEEEEEEEEEJJJJJEYYYYE.",
+  ".EYYYYEJJJJJEYYYYYYYEJJJJJEYYYYE.",
+  ".EYYYYEJJJJEYYYYYYYYYEJJJJEYYYYE.",
+  ".EYYYYYEEEEYYYYYYYYYYYEEEEYYYYYE.",
+  ".EEEEEEEEEEEEYYYYYYYEEEEEEEEEEEE.",
+  ".EHHHHHHHVVVVYYYEYYYHHHHVVVVVVVE.",
+  ".EHHHHHHHHVVVYYEEEYYHHHHHVVVVVVE.",
+  ".EHHHYYYYYHHHYYYEYYYHHHYYYYYVVVE.",
+  ".EHHHYHHHYHHHHYYYYYHHHHYHHHYHVVE.",
+  ".EHHHYHYHYHHHHHHHHHHHHHYHYHYHVVE.",
+  ".EHHHYHYYYHHHHHHHHHHHHHYHYYYHVVE.",
+  ".EEHHHHHHHHHHHHHHHHHHHHHHHHHHVVE.",
+  ".EYVVVVVVVVVVVVVVVVVVVVVVVVVVVYE.",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE.",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "................................."
+ ]
+}

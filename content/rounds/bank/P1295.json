@@ -1,0 +1,33 @@
+{
+ "picture": "P1295",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|seed|intro|tune|2026-12-28",
+   "tune": {
+    "slot": "intro",
+    "t": 0.4,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 4
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|seed|intro": {
+   "t": 0.4,
+   "cols": 3,
+   "offset": -1.63,
+   "quick": 0.95,
+   "at": "2026-12-28"
+  }
+ },
+ "placed": [
+  "P1295-Nseed-g1228-0-intro"
+ ]
+}

@@ -5,7 +5,7 @@ using Newtonsoft.Json.Linq;
 
 namespace Bloomlings.Content.Rounds
 {
-    /// <summary>The kind of a recorded round command: a pod tap, the choice of a Sprig bridge site or of a channel exit.</summary>
+    /// <summary>The kind of a recorded round command: a pod tap, the choice of a Sprig bridge site or of a channel exit, a seed's planting.</summary>
     public enum RoundCommandType
     {
         Tap,
@@ -13,17 +13,22 @@ namespace Bloomlings.Content.Rounds
 
         /// <summary>The choice of a Drop water channel exit (rules 17 §8, 2026-11-05; <c>{"type": "channel", "exit": i}</c>).</summary>
         Channel,
+
+        /// <summary>The planting of a ripe seed (rules 17 §8, 2026-12-28; <c>{"type": "plant", "seed": k, "column": c}</c>).</summary>
+        Plant,
     }
 
     /// <summary>
     /// One recorded command with its model time in microseconds (constitution III): a tap of pod <see cref="Index"/>, the
-    /// bridge choice <see cref="Index"/> (an index into the level's <c>hero.choices</c>) or the channel exit
-    /// <see cref="Index"/> (an index into <c>board.channel.exits</c>).
+    /// bridge choice <see cref="Index"/> (an index into the level's <c>hero.choices</c>), the channel exit
+    /// <see cref="Index"/> (an index into <c>board.channel.exits</c>) or the planting of seed <see cref="Seed"/> in column
+    /// <see cref="Index"/>.
     /// </summary>
     public sealed class RoundCommand : IEquatable<RoundCommand>
     {
-        public RoundCommand(RoundCommandType type, int index, long atUs)
+        public RoundCommand(RoundCommandType type, int index, long atUs, int seed = -1)
         {
+            Seed = seed;
             Type = type;
             Index = index;
             AtUs = atUs;
@@ -31,34 +36,39 @@ namespace Bloomlings.Content.Rounds
 
         public RoundCommandType Type { get; }
 
-        /// <summary>The pod index of a tap, the choice index of a bridge or the exit index of a channel choice.</summary>
+        /// <summary>The pod index of a tap, the choice index of a bridge, the exit index of a channel choice or the column of a planting.</summary>
         public int Index { get; }
+
+        /// <summary>The seed of a planting (its index in the level's <c>seeds</c>), else -1.</summary>
+        public int Seed { get; }
 
         public long AtUs { get; }
 
-        public bool Equals(RoundCommand? other) => other != null && other.Type == Type && other.Index == Index && other.AtUs == AtUs;
+        public bool Equals(RoundCommand? other) => other != null && other.Type == Type && other.Index == Index && other.Seed == Seed && other.AtUs == AtUs;
 
         public override bool Equals(object? obj) => Equals(obj as RoundCommand);
 
-        public override int GetHashCode() => ((int)Type * 397) ^ (Index * 31) ^ AtUs.GetHashCode();
+        public override int GetHashCode() => ((int)Type * 397) ^ (Index * 31) ^ (Seed * 7) ^ AtUs.GetHashCode();
 
         /// <summary>The replay command of this record (<see cref="RoundInput"/> at <see cref="AtUs"/>).</summary>
-        public RoundInput Input => Type switch
-        {
-            RoundCommandType.Tap => RoundInput.Tap(Index, AtUs),
-            RoundCommandType.Bridge => RoundInput.Bridge(Index, AtUs),
-            _ => RoundInput.Channel(Index, AtUs),
-        };
+        public RoundInput Input => RoundInput.Of(Action, AtUs);
 
         /// <summary>The player action of this record.</summary>
         public RoundAction Action => Type switch
         {
             RoundCommandType.Tap => RoundAction.Tap(Index),
             RoundCommandType.Bridge => RoundAction.BuildBridge(Index),
-            _ => RoundAction.ChooseExit(Index),
+            RoundCommandType.Channel => RoundAction.ChooseExit(Index),
+            _ => RoundAction.Plant(Seed, Index),
         };
 
-        public override string ToString() => Type == RoundCommandType.Tap ? $"tap pod {Index} at {AtUs} µs" : Type == RoundCommandType.Bridge ? $"bridge {Index} at {AtUs} µs" : $"channel exit {Index} at {AtUs} µs";
+        public override string ToString() => Type switch
+        {
+            RoundCommandType.Tap => $"tap pod {Index} at {AtUs} µs",
+            RoundCommandType.Bridge => $"bridge {Index} at {AtUs} µs",
+            RoundCommandType.Channel => $"channel exit {Index} at {AtUs} µs",
+            _ => $"plant seed {Seed} in column {Index} at {AtUs} µs",
+        };
     }
 
     /// <summary>The saved solution: the reference's patient replay, each command when all prior work has settled.</summary>

@@ -1,0 +1,85 @@
+{
+ "code": "P1278",
+ "state": "free",
+ "usedBy": null,
+ "version": 3,
+ "title": "Бизон",
+ "theme": "Сто картинок на разные темы",
+ "family": "Лесные и горные животные",
+ "subject": "бизон",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 29,
+ "N": 763,
+ "colours": 6,
+ "volumes": {
+  "E": {
+   "cells": 290,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 274,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "J": {
+   "cells": 77,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Z": {
+   "cells": 69,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "C": {
+   "cells": 29,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "W": {
+   "cells": 24,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  ".................JJJJJ......................",
+  "...............JJEEEEEJJ....................",
+  ".............JJEEEEEEEEEJ...................",
+  "............JEEEEEEEEEEEEJEEEEEE............",
+  "...E......EEJJEEEEEEJEEEEEEZZZZZEEE.........",
+  "..ECE...EEAAAAJEEEEJCJEAAAZZZZZZZZAE........",
+  ".ECCE..EAAAAAAAAEEEJCJEEAAZZZZZZZZZAE.......",
+  ".ECCE.EAAAAAAAAAEEEJCJEEEEZZZZZZZZAAAEE.....",
+  ".ECCCEEAAAAAAAAAEEECCCJEEEZZZZZZAAAAAAAE....",
+  "..ECCCCCEEEEEEEEEECCCJEEEEZZZZAAAAAAAAEAE...",
+  "..ECCCCWWWEEEWWWECCCJEEEEEAAAAAAAAAAAAAAAE..",
+  "...EEJWJJWWEWWJJWEEAAEEEEEAAAAAAAAAAAAAEAAE.",
+  ".....JWJJWWEWWJJWEEEAAEEEAAAAAAAAAAAAAEEAAE.",
+  ".....JEWWWEEEWWWEEEEEEEAAAAAAAAAAAAAAAEEAAE.",
+  ".....JEEEEEEEEEEEEEEEEEEAAAAAAAAAAAAAAEEAAE.",
+  ".....JEEEEEEEEEEEEEEEEEEEAAAAAAAAAAAAAEEAEJ.",
+  ".....JEEZZZZZEEEEEEEEEEEEAAAAAAAAAAAAAEEEEJ.",
+  ".....JEZZJZZZJZJEJEEEEEEAAAAAAAAAAAAAAEEEEJ.",
+  "......EZZJZZZJZJEJEEEEEAAAAAAAAAAAAAAAEJEEJ.",
+  ".......EZZZZZZZJJEEAAAAAAAEEEEEEAAAAAAE.JJ..",
+  "........EZZZZZJJ.EAAAAAAAAE....EAAAAAAE.....",
+  "........JJJJJJJ..EAAAAAAAAE....EAAAAAAE.....",
+  ".........JEEEJ...EAAAAAAAAE....EAAAAAAE.....",
+  ".........JEEEJ....EAAAAAAAE....EAAAAAAE.....",
+  "..........JEJ.....EAAAEAAAE....EAAAAAAE.....",
+  "..........JEJ......EEE.EEE......EEEEEE......",
+  "...........J................................",
+  "............................................"
+ ]
+}

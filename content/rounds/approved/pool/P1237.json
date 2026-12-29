@@ -1,0 +1,99 @@
+{
+ "code": "P1237",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Кусок пиццы",
+ "theme": "Сто картинок на разные темы",
+ "family": "Блюда и напитки",
+ "subject": "пицца",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 38,
+ "N": 844,
+ "colours": 7,
+ "volumes": {
+  "O": {
+   "cells": 210,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 198,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 174,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 149,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "A": {
+   "cells": 84,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "M": {
+   "cells": 17,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "P": {
+   "cells": 12,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "......EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE......",
+  "....EEOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOEE....",
+  "...EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOE...",
+  "..EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOE..",
+  ".EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOAAE.",
+  ".EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOAAAE.",
+  ".EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOAAAAAE.",
+  "..EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE..",
+  "...EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE...",
+  "....EEAEEEEEEEEEEEEEEEEEEEEEEEEEEEEEAEE....",
+  "......EYYYERRRRREYYYYYYERRRRRRREMMYEE......",
+  ".......EYERRRRRRREYYYYERRPPRRRREYMYE.......",
+  ".......EYERRPPRRRREYMMERRPPRRRRREYYE.......",
+  "........EERRPPRRRREMMMERRRRRRRREYYE........",
+  "........ERRRRRRRRREMMYERRRRRRRREYYE........",
+  ".........ERRRRRRRREYYYYERRRRRREYYE.........",
+  ".........ERRRRRRREYYYYYYERRRREYYYE.........",
+  "..........ERRRRREYYYYYYYYEEEEYYYE..........",
+  "..........EEEEEEYYYYYYYYYYYYYYYYE..........",
+  "...........EYYYYYYEEEEEYYYMMYYYE...........",
+  "...........EYYYYYERRRRREYMMMYYYE...........",
+  "............EYYYERRRRRRREMMYYYE............",
+  "............EYYYERRPPRRRREYYYYE............",
+  ".............EYYERRPPRRRREYYYE.............",
+  ".............EYYERRRRRRRREYYYE.............",
+  "..............EYERRRRRRRREYYE..............",
+  "..............EYYERRRRRREYYYE..............",
+  "...............EYYERRRREYYYE...............",
+  "...............EYYYEEEEYYYYE...............",
+  "................EYYYYYYYYYE................",
+  "................EYYYYYYYYYE................",
+  ".................EYYYYYYYE.................",
+  ".................EYYYYYYYE.................",
+  "..................EYYYYYE..................",
+  "..................EYYYYYE..................",
+  "...................EEEEE...................",
+  "..........................................."
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "code": "P1228",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Онигири с улыбкой",
+ "theme": "Сто картинок на разные темы",
+ "family": "Блюда и напитки",
+ "subject": "онигири",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 33,
+ "N": 719,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 228,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "M": {
+   "cells": 154,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "S": {
+   "cells": 113,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "E": {
+   "cells": 87,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 65,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 44,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "R": {
+   "cells": 16,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 12,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  ".................EEEEEEE.................",
+  "................EWWWWWWWE................",
+  "................EWRRWRRWE................",
+  "...............EWRRRRRRRWE...............",
+  "..............EWWWRRRRRWWWE..............",
+  "..............EWWWWWWWWWWWE..............",
+  ".............EWWWWWWWWWWWWWE.............",
+  ".............EWJJJWWWWWJJJWE.............",
+  "............EWJWWJJWWWJWWJJWE............",
+  "............EWJWWJJWWWJWWJJWE............",
+  "...........EWWJJJJJWWWJJJJJWWE...........",
+  "...........EWWJJJJJWWWJJJJJWWE...........",
+  "..........EWWWWJJJWWWWWJJJWWWWE..........",
+  "..........EPPPWWWWWWWWWWWWWPPPE..........",
+  ".........EWPPPWWWWEWWWEWWWWPPPWE.........",
+  ".........EWWWWWWWWWEEEWWWWWWWWWE.........",
+  "........EWWWWWMMMMMMMMMMMMMWWWWWE........",
+  "........EWWWWMMMMMMMMMMMMMMMWWWWE........",
+  ".......EWWWWWMMMMMMMMMMMMMMMWWWWWE.......",
+  ".......EWWWWWMMMMMMMMMMMMMMMWWWWWE.......",
+  "......EWWWWWWMMMMMMMMMMMMMMMWWWWWWE......",
+  ".....EWWWWWWWMMMMMMMMMMMMMMMWWWWWWWE.....",
+  ".....EWWWWWWEMMMMMMMMMMMMMMMEWWWWWWE.....",
+  "....EWWWWWWWEMMMMMMMMMMMMMMMEWWWWWWWE....",
+  ".....EEEEEEEEMMMMMMMMMMMMMMMEEEEEEEE.....",
+  "......BBBBBBBMMMMMMMMMMMMMMMBBBBBBB......",
+  "..BBBBSSSSSSBMMMEEEEEEEEEMMMBSSSSSSBBBB..",
+  ".BSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSB.",
+  ".BSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSB.",
+  "..BBBBBSSSSSSSSSSSSSSSSSSSSSSSSSSSBBBBB..",
+  ".......BBBBBBBBBBBBBBBBBBBBBBBBBBB.......",
+  "........................................."
+ ]
+}

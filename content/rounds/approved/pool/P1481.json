@@ -1,0 +1,112 @@
+{
+ "code": "P1481",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Голуби — Ромео и Джульетта",
+ "theme": "Сто картинок с отсылками",
+ "family": "Дома и архитектура",
+ "subject": "голуби на балконе",
+ "source": "оригинал Bloomlings",
+ "reference": "«Ромео и Джульетта», Уильям Шекспир, 1597",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 41,
+ "N": 1116,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 310,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 266,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "G": {
+   "cells": 147,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "W": {
+   "cells": 134,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "B": {
+   "cells": 113,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "R": {
+   "cells": 62,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 50,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 20,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "O": {
+   "cells": 14,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "..........................EEEE...........",
+  "........................EEPPPPEEEE.......",
+  ".......................EPPPPPPPPPPE......",
+  ".......................EPPPPPPPPPPPE.....",
+  ".......................EWWWPPPPPPPPE.....",
+  "......................EWWWWWWWWWWWWE.....",
+  "......E...............EWWJWWWWJWWWWWE....",
+  "....EERE..............EWWJJWWWJJWWWWE....",
+  "...ERRRE..............EWWJJWWWJJWWWWE....",
+  "..ERRRE...............EWWEOEWWWWWWWWE....",
+  ".ERRRE................EPPEOOWWWWPPWE.....",
+  "..ERRE..........EEEE...EWWEOWWWWWWWE.....",
+  "..ERRREEEEEEEEEERRRRE..EEWWPPWPPWWE......",
+  "...ERRRERRRRRRRERRERRE.EWWWPPPPPWWWE.....",
+  "...ERRRRRRRRRRRERERRREEEWWWPPWPPWWWEEE...",
+  "...EERRRRRRRRREERRREZZZZEEEEEEEEEEEZZZE..",
+  "...EERBBBBBBBBBEEREZZZZZZZZZZZZZZZZZZZZE.",
+  "...EBBBBBBBBBBBBEEEEZZZZZZZZZZZZZZZZZZZE.",
+  "..EBBBBJWBBBJWBBEGGEEZZEEEZZEEEZZEEEZZE..",
+  "..EBBBBJJBBBJJBBEGGEZZZEEZZZEEEZZEEZZZE..",
+  "..EBBBBJJBBBJJEBEGGEZZZEEZZZEEEZZEEZZZE..",
+  "...EBBBBBBBBOOEBEGGEZZZEEZZZEEEZZEEZZZEE.",
+  "...EBBBBBBBBOEBEGGEZZZZZZZZZZZZZZZZZZZZE.",
+  "....EBBBBBBBEBBEGGEZZZZZZZZZZZZZZZZZZZZE.",
+  "...EBBBBBBBBEBEGGEEZZZZZZZZZZZZZZZZZZZZE.",
+  "...EBBBBWWWWWBGGE..EEEEEEEZZZZZZZEEEEEE..",
+  "..EBBBBWWWWWWWGGE....EZZZZZZZZZZZZZZZE...",
+  "..EBBBBWWWWWWWEEBE...EZZZZZZZZZZZZZZZE...",
+  "..EBBBEWWWWWWWEBBE...EZZZZZZZZZZZZZZE....",
+  "..EBBBEWWWWWWWEBE....EZZZZZZZZZZZZZZE....",
+  "...EBBEWWWWWWWEBE.....EZZZZZZZZZZZZZE....",
+  "....EBBEWWWWWEBE......EZZZZZZZZZZZZZE....",
+  ".....EEBEEWEEEE.......EZZZZZZZZZZZZZE....",
+  "..EEEOOOOEEOOOEEEEEEEEEEZZZZZZZZZZEEEEE..",
+  ".EGGGEEEEGGEEEGGGGGGGGGGEEEZZZZZEEGGGGGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  "..EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE..",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "........................................."
+ ]
+}

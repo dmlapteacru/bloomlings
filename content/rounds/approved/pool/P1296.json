@@ -1,0 +1,109 @@
+{
+ "code": "P1296",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Морской буй с колоколом",
+ "theme": "Сто картинок на разные темы",
+ "family": "Водный транспорт",
+ "subject": "буй",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 43,
+ "N": 826,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 216,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 216,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "R": {
+   "cells": 131,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "N": {
+   "cells": 102,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "B": {
+   "cells": 81,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 34,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 23,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "S": {
+   "cells": 23,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  ".................EEEEEEE.................",
+  "................EXXXXXXXE................",
+  "................EXXXXXXXE................",
+  "................EEXXXXXEE................",
+  "................ERRRRRRRE................",
+  "................ERRRRRRRE................",
+  ".............EEEERRRRRRREEEE.............",
+  "............EXXXXEEEEEEEXXXXE............",
+  "...........EXXXXXXXXXXXXXXXXXE...........",
+  "...........EEXXXXXXXXXXXXXXXXE...........",
+  "...........EXEXXXXXXEXXXXXXEXE...........",
+  "...........EXXEEEEEEEEEEEEEXXE...........",
+  "...........EXXXE.EYYYYYE.EXXXE...........",
+  "...........EXXXE.EWYYYYE.EXXXE...........",
+  "...........EXXXE.EWYYYYE.EXXXE...........",
+  "...........EXXXE.EYYYYYE.EXXXE...........",
+  "...........EXXXEEYYYYYYYEEXXXE...........",
+  "..........EXXXEEYYYYYYYYYEEXXXE..........",
+  "..........EXXXEEEEEEEEEEEEEXXXE..........",
+  "..........EXXXEEEEEEREEEEEEXXXE..........",
+  "..........EXXXEXXXXXXXXXXXEXXXE..........",
+  "..........EEXXXXXXXXXXXXXXXXXEE..........",
+  "..........EEXXXXXXXXXXXXXXXXXXE..........",
+  "..........EXXEEEEEEEEEEEEEEEXXE..........",
+  "..........EXXXE...........EXXXE..........",
+  "..........EXXXE...........EXXXE..........",
+  ".........EXXXE.............EXXXE.........",
+  ".........EXXXEEEEEEEEEEEEEEEXXXE.........",
+  ".........EXXXEEEEEEEEEEEEEEEXXXE.........",
+  ".........EXXEERRRRRRRRRRRRREEXXE.........",
+  ".........EEWWRRRRRRRRRRRRRRRWWEE.........",
+  ".........EREWWWWWWWWWWWWWWWWWERE.........",
+  ".........ERRRRRRRRRRRRRRRRRRRRRE.........",
+  "......NNNNRRRRRRRRRRRRRRRRRRRRRNNNN......",
+  "...NNNBBBNRRRRRRRRRRRRRRRRRRRRRNBBBNNN...",
+  "..NBBBBBBBBBRRRRRRRRRRRRRRRRBBBBBBBBBBN..",
+  ".NBBBSSSSBBBBBBNNNNNNNNNNNBBBBBBSSSSBBBN.",
+  "..NBBBSSBBBBBBBBBBBBBBBBBBBBBBBBBSSBBBN..",
+  "...NNNNNNNNNBBBBBSSSBSSSBNNNNNNNNNNNNN...",
+  ".....NNNNNNNNNNNNNSSSSSNNNNNNNNNNNNN.....",
+  "..........NNNNNNNNNNNNNNNNNNNNN..........",
+  "........................................."
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "code": "P1459",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Храм из шариков мороженого",
+ "theme": "Сто картинок с отсылками",
+ "family": "Десерты и сладости",
+ "subject": "храм из мороженого",
+ "source": "оригинал Bloomlings",
+ "reference": "храм Василия Блаженного, 1561",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 43,
+ "N": 1023,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 276,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 227,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Y": {
+   "cells": 184,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 124,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 92,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "G": {
+   "cells": 51,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "H": {
+   "cells": 27,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "B": {
+   "cells": 25,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "R": {
+   "cells": 17,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".....................................",
+  ".................EEE.................",
+  "................ERRRE................",
+  "................ERRRE................",
+  "................ERRRE................",
+  "................EPPPE................",
+  "...............EPPWWWE...............",
+  "..............EEEEEEEEE..............",
+  ".............EPPWWPPPPPE.............",
+  "............EPPWWPPPPPWWE............",
+  "............EPWWPPPPPWWPE............",
+  ".......EE..EPWWPPPPPWWPPPE..EE.......",
+  "......ERRE.EWWPPPPWWWPPPPE.ERRE......",
+  "......ERRE.EWPPPPWWPPPPPWE.ERRE......",
+  "......EGGE.EPPPPWWPPPPPWWE.EYYE......",
+  ".....EGGWWEEPPPWWPPPPPWWPEEYWWWE.....",
+  "....EGEEEEGEPPWWPPPPPWWPPEYEEEEYE....",
+  "...EGGWWGGGGEWWPPPPPWWPPEYWWYYYYYE...",
+  "..EGGWWGGGGGWEPPPPWWWPPEYWWYYYYYWWE..",
+  "..EGWWGGGGGWWEEOOYOYOOEEWWYYYYYWWYE..",
+  "..EWWGGGGGWWGEOOOOYOOOOEWYYYYYWWYYE..",
+  ".EWWGGGGWWWGEEYOOYOYOOYEEYYYWWWYYYYE.",
+  "..EGGGGWWWGEBEOYYOOOYYOEHEYWWYYYYYE..",
+  "..EGGGWWGGGEBWEYYOOOYYEHHEWWYYYYYWE..",
+  "..EEGWWGGGEEEEEEOYOYOEEEEEEYYYYYWEE..",
+  "..EYOOOOYEBWWBBBEOYOEHHHWWHEYOOOOYE..",
+  "...EYOOYEBWWBBBBEYOYEHHWWHHHEYOOYE...",
+  "...EOYYOEWWBBBBWWEOEHHWWHHHHEOYYOE...",
+  "...EOYYOEWBBBBWWBEOEHWWHHHHWWEYYOE...",
+  "...EYOOYEBBBBWWBEYOYEWHHHHWWEYOOYE...",
+  "...EOOOOEOOOOYOOEOYOEOOYOOOOEOOOOE...",
+  "...EYOOYEYOOYOYOEYOYEOYOYOOYEYOOYE...",
+  "...EOYYOEOYYOOOYEOOOEYOOOYYOEOYYOE...",
+  "...EOYYOEOYYOOOYEOOOEYOOOYYOEOYYOE...",
+  "...EYOOYOEOOYOYOEYOYEOYOYOOYEYOOYE...",
+  "...EEEEEEEOOOYOOEEEEEOOYOOOEEEEEEE...",
+  "..EOYOOYOYOOYOYEEEEEEEYOYOOYOYOOYOE..",
+  "..EOOYYOOOYEEEOEEEEEEEOEEEYOOOYYOOE..",
+  "..EOOYYOOOYYOOOEEEEEEEOOOYYOOOYYOOE..",
+  "..EOYOOYOYOOYOYEEEEEEEYOYOOYOYOOYOE..",
+  "..EYOOOOYOOOOYOOOOYOOOOYOOOOYOOOOYE..",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "....................................."
+ ]
+}

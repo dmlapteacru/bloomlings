@@ -43,7 +43,7 @@ namespace Bloomlings.Content.Rounds
 
         private static readonly Regex Date = new Regex("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", RegexOptions.CultureInvariant);
 
-        private static readonly string[] Mechanics = { "hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair", "bud", "well" };
+        private static readonly string[] Mechanics = { "hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair", "bud", "well", "seed" };
 
         // ---------------------------------------------------------------- round-level.v1
 
@@ -51,7 +51,7 @@ namespace Bloomlings.Content.Rounds
 
         public static RoundLevel ReadLevel(JObject root, string path)
         {
-            JsonDoc.AllowOnly(root, path, "format", "number", "definitionVersion", "class", "introduction", "picture", "board", "capacity", "pods", "tray", "latches", "repair", "mechanics", "exception", "engine");
+            JsonDoc.AllowOnly(root, path, "format", "number", "definitionVersion", "class", "introduction", "picture", "board", "capacity", "pods", "tray", "seeds", "latches", "repair", "mechanics", "exception", "engine");
             Const(JsonDoc.Required(root, path, "format"), JsonDoc.Join(path, "format"), LevelFormat);
             int number = JsonDoc.Int(JsonDoc.Required(root, path, "number"), JsonDoc.Join(path, "number"), min: 1);
             int definitionVersion = JsonDoc.Int(JsonDoc.Required(root, path, "definitionVersion"), JsonDoc.Join(path, "definitionVersion"), min: 1);
@@ -376,6 +376,29 @@ namespace Bloomlings.Content.Rounds
                 tray.Add(indices);
             }
 
+            // Bloom's seeds (rules 17 §8, 2026-12-28): {parent, child, columns: [a, b]} each; absent means none. That the parent stands
+            // in a column, the child in none and both are single and shown is the validator's.
+            List<RoundSeed>? seeds = null;
+            JToken? seedsToken = JsonDoc.Optional(root, "seeds");
+            if (seedsToken != null)
+            {
+                string seedsPath = JsonDoc.Join(path, "seeds");
+                JArray seedArray = JsonDoc.Array(seedsToken, seedsPath, minItems: 1);
+                seeds = new List<RoundSeed>(seedArray.Count);
+                for (int i = 0; i < seedArray.Count; i++)
+                {
+                    string at = JsonDoc.Index(seedsPath, i);
+                    JObject seed = JsonDoc.Object(seedArray[i], at);
+                    JsonDoc.AllowOnly(seed, at, "parent", "child", "columns");
+                    string columnsPath = JsonDoc.Join(at, "columns");
+                    JArray columns = JsonDoc.Array(JsonDoc.Required(seed, at, "columns"), columnsPath, minItems: 2, maxItems: 2);
+                    seeds.Add(new RoundSeed(
+                        JsonDoc.Int(JsonDoc.Required(seed, at, "parent"), JsonDoc.Join(at, "parent"), 0, pods.Count - 1),
+                        JsonDoc.Int(JsonDoc.Required(seed, at, "child"), JsonDoc.Join(at, "child"), 0, pods.Count - 1),
+                        new[] { JsonDoc.Int(columns[0], JsonDoc.Index(columnsPath, 0), 0, tray.Count - 1), JsonDoc.Int(columns[1], JsonDoc.Index(columnsPath, 1), 0, tray.Count - 1) }));
+                }
+            }
+
             // Latch + acorn key (rules 17 §8, 2026-11-01): {column, depth, key} each; absent means none. That each column
             // exists, a pod stands behind it, the key is an empty non-entry cell and can be reached is the validator's.
             List<RoundLatch>? latches = null;
@@ -453,7 +476,8 @@ namespace Bloomlings.Content.Rounds
                 shutters,
                 repair,
                 buds,
-                wells);
+                wells,
+                seeds);
         }
 
         public static string WriteLevel(RoundLevel level, bool indented = true) => CanonicalJson.Write(ToJObject(level), indented);
@@ -620,6 +644,17 @@ namespace Bloomlings.Content.Rounds
                 ["mechanics"] = new JArray(ToArray(level.Mechanics)),
                 ["engine"] = WriteEngine(level.Engine),
             };
+            if (level.Seeds.Count > 0)
+            {
+                var seeds = new JArray();
+                foreach (RoundSeed seed in level.Seeds)
+                {
+                    seeds.Add(new JObject { ["parent"] = seed.Parent, ["child"] = seed.Child, ["columns"] = new JArray(ToArray(seed.Columns)) });
+                }
+
+                root["seeds"] = seeds;
+            }
+
             if (level.Latches.Count > 0)
             {
                 var latches = new JArray();
@@ -972,11 +1007,13 @@ namespace Bloomlings.Content.Rounds
             var array = new JArray();
             foreach (RoundCommand command in commands)
             {
-                array.Add(command.Type == RoundCommandType.Tap
-                    ? new JObject { ["type"] = "tap", ["pod"] = command.Index, ["atUs"] = command.AtUs }
-                    : command.Type == RoundCommandType.Bridge
-                        ? new JObject { ["type"] = "bridge", ["choice"] = command.Index, ["atUs"] = command.AtUs }
-                        : new JObject { ["type"] = "channel", ["exit"] = command.Index, ["atUs"] = command.AtUs });
+                array.Add(command.Type switch
+                {
+                    RoundCommandType.Tap => new JObject { ["type"] = "tap", ["pod"] = command.Index, ["atUs"] = command.AtUs },
+                    RoundCommandType.Bridge => new JObject { ["type"] = "bridge", ["choice"] = command.Index, ["atUs"] = command.AtUs },
+                    RoundCommandType.Channel => new JObject { ["type"] = "channel", ["exit"] = command.Index, ["atUs"] = command.AtUs },
+                    _ => new JObject { ["type"] = "plant", ["seed"] = command.Seed, ["column"] = command.Index, ["atUs"] = command.AtUs },
+                });
             }
 
             return array;
@@ -996,7 +1033,17 @@ namespace Bloomlings.Content.Rounds
         private static RoundCommand ReadCommand(JToken token, string path)
         {
             JObject command = JsonDoc.Object(token, path);
-            string type = OneOf(JsonDoc.Required(command, path, "type"), JsonDoc.Join(path, "type"), new[] { "tap", "bridge", "channel" });
+            string type = OneOf(JsonDoc.Required(command, path, "type"), JsonDoc.Join(path, "type"), new[] { "tap", "bridge", "channel", "plant" });
+            if (type == "plant")
+            {
+                JsonDoc.AllowOnly(command, path, "type", "seed", "column", "atUs");
+                return new RoundCommand(
+                    RoundCommandType.Plant,
+                    JsonDoc.Int(JsonDoc.Required(command, path, "column"), JsonDoc.Join(path, "column"), min: 0),
+                    Long(JsonDoc.Required(command, path, "atUs"), JsonDoc.Join(path, "atUs"), min: 0),
+                    JsonDoc.Int(JsonDoc.Required(command, path, "seed"), JsonDoc.Join(path, "seed"), min: 0));
+            }
+
             string indexName = type == "tap" ? "pod" : type == "bridge" ? "choice" : "exit";
             JsonDoc.AllowOnly(command, path, "type", indexName, "atUs");
             return new RoundCommand(

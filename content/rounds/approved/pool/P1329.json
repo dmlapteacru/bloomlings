@@ -1,0 +1,110 @@
+{
+ "code": "P1329",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Эйфелева башня в берете",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Городские пространства",
+ "subject": "эйфелева башня",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 44,
+ "N": 663,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 186,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 148,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 148,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 109,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "W": {
+   "cells": 27,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "B": {
+   "cells": 23,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "J": {
+   "cells": 14,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...............................",
+  ".................EE............",
+  "................ERRE...........",
+  "...........EEEEEERRE...........",
+  "........EEERRRRRREEEEE.........",
+  ".......ERRRRRRRRRRRRRREE.......",
+  "......ERRRRRRRRRRRRRRRRREE.....",
+  "......ERRPPPPRRRRRRRRRRRRRE....",
+  ".......ERPPRRRRRRRRRRRRRRRRE...",
+  "........ERRRRRRRRRRRRRRRRRRE...",
+  ".........EERRRRRRRRRRRRRRRE....",
+  "..........EOOOOORRRRRRRRRE.....",
+  "..........EOOOOOOOAAEEEEE......",
+  "..........EOJJOOOJJAE..........",
+  "..........EOJWOOOJWOE..........",
+  "..........EOJJOOOJJOE..........",
+  "..........EOJJOOOJJOE..........",
+  "..........EOPOOOOOPOE..........",
+  "..........EOOEOOOEOOE..........",
+  ".........EEEEEEEEEEEEE.........",
+  "........ERWBBWRRWBBWRRE........",
+  "........ERWBBWRRWBBWREE........",
+  "........ERWBBWRRWBBWRRE........",
+  "........ERWBBWRRWEBWRRE........",
+  "........EEEEEEEEEBBWRRE........",
+  "........EOAOOOAOEEBWRRE........",
+  "........EOOAOAOOOEBWRRE........",
+  "........EOOOAOOOOEBWRRE........",
+  ".......EOOOAOAOOOEBWRRWE.......",
+  ".......EAOAOOOAOAEBWRRWE.......",
+  ".......EOAOOOOOAOEBWRREE.......",
+  "......EEAOAOOOAOAAEEEEAEE......",
+  ".....EAAAAAAAAAAAAAAAAAAAE.....",
+  ".....EAAAAAAAAAAAAAAAAAAAE.....",
+  ".....EEAAAAAAAAAAAAAAAAAEE.....",
+  "....EOOEEEEEEEEEEEEEEEEEOEE....",
+  "....EOOOOAOOOOEEEOOOOAOOOOE....",
+  "...EAOOOAOAOEE...EEOAOAOOOAE...",
+  "...EOAOAOOOE.......EOOOAOAOE...",
+  "..EOOOAOOOE.........EOOOAOOOE..",
+  ".EOOOAOAOE...........EOAOAOAAE.",
+  ".EAOAOAAAE...........EAAAAAAAE.",
+  "..EEEEEEE.............EEEEEEE..",
+  "..............................."
+ ]
+}

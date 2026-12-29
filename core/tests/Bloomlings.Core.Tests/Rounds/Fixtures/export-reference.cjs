@@ -53,6 +53,12 @@
 // placed levels L5, L13 and L28 given a well by a fixed rule (the empty rectangle nearest the board's middle, 3×2 or else
 // smaller; the material with the most cells, a sixth of them, added in fives to its smallest pods) with the solver's route.
 // The same entries; its marks are the lines of a full well (wellOpen) and of the other objects with the line before each.
+// Bloom's seed (17 §8 «Bloom Семечко», 2026-12-28), under `seeds`: the hand-made levels of tools/rounds/perf/toys.mjs seedCases
+// (one seed planted in either column, two that ripen at one moment, a capsule before a closed and an open latch, before a
+// linked pair, a jam in one of the columns, a clear that also opens a shutter, a bud and the fifth place, a parent whose work
+// is a well's) with their routes and whole logs, and placed levels L5, L13 and L28 given a seed by a fixed rule (the first
+// column's shown single top pod carries the deepest shown single pod that leaves a level the solver wins, for the two longest
+// columns) with the solver's route. The same entries; its marks are the seedRipe and plant lines too, with the line before each.
 // Times are the reference's milliseconds × 1000, rounded (all of them are whole milliseconds here).
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -80,6 +86,7 @@ class Log {
       else if (e.type === 'latchOpen') this.lines.push(`${e.at != null ? us(e.at) : at} latchOpen latch=${e.latch}`);
       else if (e.type === 'channelOpen') this.lines.push(`${at} channelOpen exit=${e.exit}`);
       else if (e.type === 'channelReady') this.lines.push(`${e.at != null ? us(e.at) : at} channelReady`);
+      else if (e.type === 'plant') this.lines.push(`${at} plant seed=${e.seed} pod=${e.pod} column=${e.column}`);
       else throw Error('unknown commit event ' + e.type);
     }
     this.timeline(t);
@@ -107,6 +114,8 @@ class Log {
       // Drop's well (17 §8, 2026-12-27)
       else if (e.type === 'wellFill') this.lines.push(`${at} wellFill well=${e.well} left=${e.left}`);
       else if (e.type === 'wellOpen') this.lines.push(`${at} wellOpen well=${e.well}`);
+      // Bloom's seed (17 §8, 2026-12-28)
+      else if (e.type === 'seedRipe') this.lines.push(`${at} seedRipe seed=${e.seed}`);
       else throw Error('unknown event ' + e.type);
     }
   }
@@ -114,7 +123,8 @@ class Log {
 }
 // The extended signature: signature(state)|now|steps (at:type:id-or-pod).
 const signature = t => R.signature(t.state) + '|' + us(t.now) + '|' + t.steps.map(e => `${us(e.at)}:${e.type}:${e.id ?? e.pod}`).join(',');
-const command = (a, atUs) => a.type === 'tap' ? { type: 'tap', pod: a.pod, atUs } : a.type === 'channel' ? { type: 'channel', exit: a.exit, atUs } : { type: 'bridge', choice: a.choice, atUs };
+const command = (a, atUs) => a.type === 'tap' ? { type: 'tap', pod: a.pod, atUs } : a.type === 'channel' ? { type: 'channel', exit: a.exit, atUs }
+  : a.type === 'plant' ? { type: 'plant', seed: a.seed, column: a.column, atUs } : { type: 'bridge', choice: a.choice, atUs };
 
 function solution(level, route) {
   const t = new Timeline(R.create(level, level.capacity || 5)), log = new Log(), windows = [];
@@ -162,7 +172,7 @@ function randomGame(level, seed) {
   const waitEvent = () => { while (t.pending) { const e = t.steps[0]; t.advance(Math.max(0, e.at - t.now)); if (isStateEvent(e)) break; } settleNow(); };
   while (guard++ < 200000) {
     settleNow(); if (t.state.status === 'Won') { won = true; break; }
-    const moves = R.legal(t.state).filter(a => !t.check(a)), canWait = t.steps.some(isStateEvent);
+    const moves = R.legal(t.state).filter(a => !t.check(a)), canWait = t.pending && t.steps.some(isStateEvent);
     if (!moves.length) { if (t.pending) { waitEvent(); continue; } break; }
     const k = Math.floor(r() * (moves.length + (canWait ? 1 : 0)));
     if (k === moves.length) { waitEvent(); continue; }
@@ -189,7 +199,8 @@ const definitionOf = d => ({ w: d.w, h: d.h, rowsBottomFirst: d.rowsBottomFirst,
   ...(d.channel ? { channel: { spring: d.channel.spring, exits: d.channel.exits.map(e => ({ cell: e.cell, route: e.route.slice(), rideUs: e.rideUs })) } } : {}),
   ...(d.shutters ? { shutters: d.shutters.map(x => ({ cells: x.cells.slice(), material: x.material, count: x.count })) } : {}),
   ...(d.buds ? { buds: d.buds.map(x => ({ cells: x.cells.slice(), count: x.count })) } : {}),
-  ...(d.wells ? { wells: d.wells.map(x => ({ cells: x.cells.slice(), material: x.material, count: x.count })) } : {}) });
+  ...(d.wells ? { wells: d.wells.map(x => ({ cells: x.cells.slice(), material: x.material, count: x.count })) } : {}),
+  ...(d.seeds ? { seeds: d.seeds.map(x => ({ parent: x.parent, child: x.child, columns: x.columns.slice() })) } : {}) });
 // hidden cells by a fixed rule: every colour cell whose index hashes to 0 mod 7
 const pickCells = d => { const grid = d.rowsBottomFirst.join(''), out = [];
   for (let i = 0; i < grid.length; i++) if (R.CHANNELS.includes(grid[i]) && (Math.imul(i, 40503) >>> 0) % 7 === 0) out.push(i);
@@ -319,7 +330,7 @@ function objectCase(name, d, route, full) {
   route = route || sv.route;
   const sol = solution(d, route), games = [];
   for (let i = 0; i < 40; i++) games.push(randomGame(d, 1 * 7919 + i * 104729 + 1));
-  const marks = []; sol.lines.forEach((l, i) => { if (/ (channelReady|channelOpen|shutterOpen|budOpen|repair|wellOpen)( |$)/.test(l)) marks.push(sol.lines[i - 1] || '', l); });
+  const marks = []; sol.lines.forEach((l, i) => { if (/ (channelReady|channelOpen|shutterOpen|budOpen|repair|wellOpen|seedRipe|plant)( |$)/.test(l)) marks.push(sol.lines[i - 1] || '', l); });
   return { name, definition: d, route, marks, ...(full ? { lines: sol.lines } : {}),
     solution: { windows: sol.windows, outcome: sol.outcome, endUs: sol.endUs, finalSignature: sol.finalSignature },
     timed: timed(d, route), random: { seedBase: 1, runs: games.length, wins: games.reduce((a, g) => a + g[1], 0), games },
@@ -432,6 +443,25 @@ async function wellCases() {
   for (const n of [5, 13, 28]) { const base = definitionOf(placedDefinition(n)); cases.push(objectCase(`L${String(n).padStart(4, '0')}+well`, withWell(base), null, false)); }
   return cases;
 }
+// a seed by a fixed rule: the parent the first column's top pod that is shown and single, the capsule the deepest shown single
+// pod whose taking out leaves two pods in its column and a level the patient solver wins, for the two longest columns left
+function withSeed(d) {
+  const single = p => !d.pods[p].group && !d.pods[p].mystery, parent = d.tray.map(c => c[0]).find(single);
+  const spots = d.tray.flatMap((c, i) => c.map((p, k) => ({ p, i, k }))).filter(s => s.k > 1 && single(s.p) && s.p !== parent).sort((a, b) => b.k - a.k || a.i - b.i);
+  for (const { p } of spots) {
+    const tray = d.tray.map(c => c.filter(q => q !== p));
+    const columns = tray.map((c, i) => i).sort((a, b) => tray[b].length - tray[a].length || a - b).slice(0, 2).sort((a, b) => a - b);
+    const made = { ...d, tray, seeds: [{ parent, child: p, columns }] };
+    if (!R.validate({ id: 1, ...made }).length && solverRoute(made, 200000).win) return made;
+  }
+  throw Error('no capsule');
+}
+async function seedCases() {
+  const T = await import(path.join(repo, 'tools/rounds/perf/toys.mjs'));
+  const cases = T.seedCases().map(c => objectCase(c.name, definitionOf(c.definition), c.route, true));
+  for (const n of [5, 13, 28]) { const base = definitionOf(placedDefinition(n)); cases.push(objectCase(`L${String(n).padStart(4, '0')}+seed`, withSeed(base), null, false)); }
+  return cases;
+}
 
 const out = {
   format: 'bloomlings-round-reference-1',
@@ -465,6 +495,7 @@ cellCases().then(async cases => {
   out.repairs = await repairCases();
   out.buds = await budCases();
   out.wells = await wellCases();
-  for (const c of [...out.channels, ...out.shutters, ...out.repairs, ...out.buds, ...out.wells]) console.error(`${c.name}: ${c.marks.length / 2} channel/shutter lines, ${c.solution.outcome}, random ${c.random.wins}/${c.random.runs}, solver ${c.solver.win} ${c.solver.nodes} nodes`);
+  out.seeds = await seedCases();
+  for (const c of [...out.channels, ...out.shutters, ...out.repairs, ...out.buds, ...out.wells, ...out.seeds]) console.error(`${c.name}: ${c.marks.length / 2} channel/shutter lines, ${c.solution.outcome}, random ${c.random.wins}/${c.random.runs}, solver ${c.solver.win} ${c.solver.nodes} nodes`);
   fs.writeFileSync(path.join(__dirname, 'reference-rounds.json'), JSON.stringify(out) + '\n');
 });

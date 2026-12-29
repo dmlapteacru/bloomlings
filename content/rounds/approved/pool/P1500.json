@@ -1,0 +1,101 @@
+{
+ "code": "P1500",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Вавилонская башня из кубиков",
+ "theme": "Сто картинок с отсылками",
+ "family": "Игрушки и настольные игры",
+ "subject": "вавилонская башня из кубиков",
+ "source": "оригинал Bloomlings",
+ "reference": "«Вавилонская башня», Питер Брейгель, 1563",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 44,
+ "N": 883,
+ "colours": 6,
+ "volumes": {
+  "E": {
+   "cells": 196,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 192,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "G": {
+   "cells": 155,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 145,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 101,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 94,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".......................................",
+  "...................EE..................",
+  "..................EEYEEE...............",
+  "..................EEYYYYE..............",
+  "..................EEYYYYYE.............",
+  "..................EEYYYEE..............",
+  "..................EEEEE................",
+  "..................ERE..................",
+  ".................ERRRE.................",
+  "................ERRRRRE................",
+  "................ERRRRRE................",
+  "...............ERRRRRRRE...............",
+  "..............ERRRRRRRRRE..............",
+  ".............EERRRRRRRREEE.............",
+  "............EGGGGGGRRRRRRRE............",
+  "............EGGGGGGGRRRRRRE............",
+  "............EGGWWWGGRWWWRRE............",
+  "............EGGWEWGGRWEWRRE............",
+  "............EGGWEWGGRWEWRRE............",
+  "..........EEEGGGGGGGRRRRRREEE..........",
+  ".........EYYEGGGGEEERRRRRREGGE.........",
+  "........EYYYYYYYBBBBBBBGGGGGGGE........",
+  "........EYYYYYYYBBBBBBBGGGGGGGE........",
+  "........EYYYWYYYBBWWWBBGGGWGGGE........",
+  "........EYYWWWYYBWEEEWBGGWWWGGE........",
+  "........EYYYWYYYBWEEEWBGGGWGGGE........",
+  "......EEEYYYYYYYBWEEEWBGGGGGGGEEE......",
+  ".....EBBEYYYYYYYBBBBBBBGGGGEEEEYYE.....",
+  ".....EBBBBBBEGGGGGGGRRRRRREYYYYYYE.....",
+  ".....EBBBBBBEGGGGGGGRRRRRRYYYYYYYE.....",
+  ".....EBBWBWBEGGWWGGGRRWWRRYYWYWYYE.....",
+  ".....EBBBWBBEGWEEWGGRWEEWRYYYWYYYE.....",
+  ".....EBBWBWBEGWEEWGGRWEEWRYYWYWYYE.....",
+  "...EEEBBBBBBEGWEEWGGRWEEWRYYYYYYYEEE...",
+  "..ERREBBBBBBEGGGGGGGRRRRRRYYYYYYYERRE..",
+  ".ERRRRRRRYYYYYYYBBBBBBBGGGGGGGRRRRRRRE.",
+  ".ERRRRRRRYYYYYYYBBBBBBBGGGGGGGRRRRRRRE.",
+  ".ERRRWRRRYYWWWYYBBBBBBBGGWWWGGRRRWRRRE.",
+  ".ERRWWWRRYYWYWYYBBWWWBBGGWGWGGRRWWWRRE.",
+  ".ERRRWRRRYYWWWYYBWEEEWBGGWWWGGRRRWRRRE.",
+  ".ERRRRRRRYYYYYYYBWEEEWBGGGGGGGRRRRRRRE.",
+  ".ERRRRRRRYYYYYYYBWEEEWBGGGGGGGRRRRRRRE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "......................................."
+ ]
+}

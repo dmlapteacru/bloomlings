@@ -1,0 +1,115 @@
+{
+ "code": "P1356",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Нарвал с кольцами на роге",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Морские и пресноводные обитатели",
+ "subject": "нарвал",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 44,
+ "N": 864,
+ "colours": 9,
+ "volumes": {
+  "B": {
+   "cells": 253,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "E": {
+   "cells": 148,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 135,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "S": {
+   "cells": 122,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "R": {
+   "cells": 49,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "N": {
+   "cells": 48,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "J": {
+   "cells": 42,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "G": {
+   "cells": 35,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 32,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "....................E....................",
+  "...................EWE...................",
+  "...................EWE...................",
+  "...................EWE...................",
+  "...................EWE...................",
+  "...................EWE...................",
+  "..................EWWWEE.................",
+  "................EEEWWWEGEE...............",
+  "...............EGGEEEEEGGGE..............",
+  "..............EGGGGGGGGGGGE..............",
+  "..............EGGGGGGGGGGE...............",
+  "..............EEGGGGGGGGEE...............",
+  "..............EYYEEEEEEEYYE..............",
+  "..............EYYYYYYYYYYYE..............",
+  "...............EYYYYYYYYYYE..............",
+  "...............EEEYYYYYYYEE..............",
+  "..............ERREEEEEEERRRE.............",
+  ".............ERRRRRRRRRRRRRE.............",
+  ".............ERRRRRRRRRRRREE.............",
+  "...........EEBEERRRRRRREEENNEE...........",
+  "..........EBBBBBEEEEEEENNNNNNNE..........",
+  ".........EBBBBBBBBBBNNNNNNBBBBBE.........",
+  "........EBBBBBBBBBBBBBBBBBBBBBBBE........",
+  "........EBBBBBBBBBBBBBBBBBBBBBBBE........",
+  ".......EBBBBBJJJBBBBBBBBBJJJBBBNNE.......",
+  ".......EBBBBJWWJJBBBBBBBJWWJJBBNNE.......",
+  "..EEEE.EBBBBJWWJJBBBBBBBJWWJJBNNNE.EEEE..",
+  ".EBBBBEEBBBBJJJJJBBBBBBBJJJJJNNNNEEBBBBE.",
+  ".EBBBBBBBBBBJJJJJBBBBBBBJJJJJNNNNBBBBBBE.",
+  ".EBBBBBBBBBRRRJJBEBBBBBEBJJRRRNNBBBBBBEE.",
+  "..EBBBBBBBBRRRWWWWEEEEEWWWWRRRNNBBBBBEE..",
+  "...EENNNNNBEWWWWWWWWWWWWWWWWWENBBBBBEE...",
+  ".....EENNNEWWWWWWWWWWWWWWWWWWWENNNEE.....",
+  ".......EEENEWWWWWWWWWWWWWWWWWENEEE.......",
+  "..........BEWWWWWWWWWWWWWWWWWEB..........",
+  ".....BBBBBSBBWWWWWWWWWWWWWWWBBSBBBBB.....",
+  "...BBSSSSSSSSBBWWWWWWWWWWWBBSSSSSSSSBB...",
+  "..BSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSB..",
+  "...BSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSB...",
+  "....BBSSWWWSSSSWWWSSSSSWWWSSSSSWWWSBB....",
+  "......BBBBBSSSSSSSSSSSSSSSSSSSBBBBB......",
+  "...........BBBBBBBBBBBBBBBBBBB...........",
+  "........................................."
+ ]
+}

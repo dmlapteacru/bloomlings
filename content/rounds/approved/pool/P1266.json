@@ -1,0 +1,97 @@
+{
+ "code": "P1266",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Ящик с инструментами",
+ "theme": "Сто картинок на разные темы",
+ "family": "Профессии и увлечения",
+ "subject": "ящик с инструментами",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 37,
+ "N": 1111,
+ "colours": 7,
+ "volumes": {
+  "P": {
+   "cells": 289,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "E": {
+   "cells": 286,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 221,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "W": {
+   "cells": 104,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "X": {
+   "cells": 75,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "Y": {
+   "cells": 69,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "B": {
+   "cells": 67,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "............................EE...EE......",
+  "....................E......EWWE.EWWE.....",
+  "...EEEEEEEEEEEEE..EEBEE...EWWWE.EWWWE....",
+  "..EWWWWWWWWWWWWWEEBBBBBE..EWWWE.EWWWE....",
+  "..EWWWWWWWWWWWWWEBBBBBBBE.EWWWE.EWWWXE...",
+  "..EWWWWWWWWWWWWWEBBBBBBBE.EWWWEEEWWWXE...",
+  "..EWWWWWWWWWWWWWEBBBBBBBE.EWWXXXWWWWXE...",
+  "..EWWWWWWWWWWWWXEBBBBBBBE.EXXXXXWWWXE....",
+  "..EXXXXXXXXXXXXXEBBBBBBBE..EXXXXXXXXE....",
+  "...EEEEEEEEEEEEEEBBBBBBBE...EXXXXXXE.....",
+  "......EYYYYE....EBBBBBBBE....EXXXXE......",
+  "......EYYYYE....EBBBBBBBE....EXXXXE......",
+  "......EYYYYE.....EBBBBBE.....EXXXXE......",
+  "......EYYYYE......EEEEE......EXXXXE......",
+  "......EYYYYE......EXXXE......EXXXXE......",
+  "...EEEEYYYYEEEEEEEEXXXEEEEEEEEXXXXEEEE...",
+  "..ERRREYYYYERRRRRREEXEERRRRRREXXXXERRRE..",
+  ".ERRRRRREEERRRRRRRRRERRRRRRRRREEERRRRRRE.",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.",
+  ".ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE.",
+  ".ERRRRRRRRRRRRRREEEEEEEEERRRRRRRRRRRRRRE.",
+  ".ERRRRRRRRRRRRRREYYYYYYYERRRRRRRRRRRRRRE.",
+  "..EEEEEEEEEEEEEEEYYYEYYYEEEEEEEEEEEEEEE..",
+  "..EPPPPPPPPPPPPPEYYEEEYYEPPPPPPPPPPPPRE..",
+  "..EPWWWPPPPPPPPPEYYYEYYYEPPPPPPPPPPPPRE..",
+  "..EPPPPPPPPPPPPPEYYYEYYYEPPPPPPPPPPPPRE..",
+  "..EPPPPPPPPPPPPPEEEEEEEEEPPPPPPPPPPPPRE..",
+  "..EPPPPYYYPPPPPPPPPPPPPPPPPPPPPYYYPPPRE..",
+  "..EPPPPYYYPPPPPPPPPPPPPPPPPPPPPYYYPPPRE..",
+  "..EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRE..",
+  "..EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRE..",
+  "..EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRE..",
+  "..EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRE..",
+  "...ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE...",
+  "....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE....",
+  "........................................."
+ ]
+}

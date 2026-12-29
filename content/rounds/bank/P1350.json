@@ -1,0 +1,32 @@
+{
+ "picture": "P1350",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|latch+links+cells||tune|2026-12-28",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 5,
+    "quick": 12,
+    "evaluated": 1,
+    "seconds": 12
+   },
+   "tried": 5,
+   "found": 0,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "evaluate: засов: засов 1 (колонка 4): открылся при 82 % W на сохранённом решении, нужно до 80 % (§8)": 1,
+    "быстрая оценка вне зоны после поправок": 3,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|latch+links+cells|regular": {
+   "trap": true,
+   "offset": 1.93
+  }
+ }
+}

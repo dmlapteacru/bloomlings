@@ -1,0 +1,97 @@
+{
+ "code": "P1497",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Комар в янтаре",
+ "theme": "Сто картинок с отсылками",
+ "family": "Доисторический мир",
+ "subject": "комар в янтаре",
+ "source": "оригинал Bloomlings",
+ "reference": "янтарь с доисторическим комаром",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 40,
+ "N": 923,
+ "colours": 6,
+ "volumes": {
+  "Y": {
+   "cells": 335,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "E": {
+   "cells": 214,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 191,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "A": {
+   "cells": 121,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "W": {
+   "cells": 51,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "J": {
+   "cells": 11,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".................................",
+  "...............EEEEEEE...........",
+  "............EEEYYYYYYYEEE........",
+  "...........EYYYYYYYYYYYYYE.......",
+  "..........EYYYYYYYYYYYYYYYE......",
+  ".........EYYYYYYYYYYYYYYYYYE.....",
+  "........EYYYYYYYYYYYYYYYYYYYE....",
+  ".......EYYYYYYYYYYYYYYYYYYYYOE...",
+  "......EYYWWYYYYYYYYYYYYYYYYYOE...",
+  ".....EYYWWYYYYYYYYYYYYYYYYYOOE...",
+  ".....EYWWYYYYYYYYYYYYYYYYYYOOOE..",
+  "....EYYYYYYYYYYYYYYYYYYYYYYOOOE..",
+  "...EYYYYYYYYYYYYWWWWWWYYYYOOOOE..",
+  "...EYYYYYYYYYYWWWWWWWWWWYYOOOOE..",
+  "..EYYYYYYYYYYWWWWWWWWWWWWOOOOOE..",
+  "..EYYYYYYYYEEWWWWWWWWWWYYOOOOOE..",
+  ".EYYYYYJJYEEEEWWWWWWYYYYYOOOOOOE.",
+  ".EYYYYJWJJEEEEEEEYYYYYYYOOOOOOOE.",
+  ".EYYYYJJJJEEEEEAEEEEYYYYOOOOOOOE.",
+  ".EYYYYEJJYEEEEEEAEEAEEEYOOOOOOOE.",
+  ".EYYYYEYYYEYEYEYYEEAEEAEEOOOOOOE.",
+  ".EYYYYEYYEYYEYYEYYYEEAEEEOOOOOE..",
+  ".EYYYYEYEYYYEYYYEYYYEOEEOOOOOOE..",
+  "..EYYYYEEYYEYYYYYEYYOEOOOOOOOOE..",
+  "..EYYYYYEYYEYYYYYEYOOOEOOOOOOE...",
+  "..EYYYYEEYEEYYYYEEOOOEEOOOOOE....",
+  "..EOOYYYYYYYYOOOOOOOOOOOOOOE.....",
+  "...EOOOOOOOOOOOOOOOOOOOOOOE......",
+  "....EOOOOOOOOOOOOOOOOOOOOE.......",
+  ".....EOOOOOOOOOOOOOOOOOEE........",
+  "......EEOOOOOOOOOOOOOEE..........",
+  "........EEEEOOOOAAEEE............",
+  ".....EEEEEEEEAAAAAAAEEEEEEEE.....",
+  "....EAAAAAAAEEEEEEEEEAAAAAAAE....",
+  "....EAAAAAAAAAAAAAAAAAAAAAAAE....",
+  "....EAAAAAAAAAAAAAAAAAAAAAAAE....",
+  "....EAAAAAAAAAAAAAAAAAAAAAAAE....",
+  "....EAAAAAAAAAAAAAAAAAAAAAAAE....",
+  ".....EEEEEEEEEEEEEEEEEEEEEEE.....",
+  "................................."
+ ]
+}

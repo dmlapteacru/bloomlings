@@ -1,0 +1,98 @@
+{
+ "code": "P1473",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Летучая мышь — призрак оперы",
+ "theme": "Сто картинок с отсылками",
+ "family": "Маски и костюмы",
+ "subject": "летучая мышь-призрак оперы",
+ "source": "оригинал Bloomlings",
+ "reference": "«Призрак оперы», Гастон Леру, 1910",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 42,
+ "N": 1114,
+ "colours": 6,
+ "volumes": {
+  "J": {
+   "cells": 303,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "E": {
+   "cells": 255,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 229,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "H": {
+   "cells": 180,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "W": {
+   "cells": 129,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 18,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "..........EE.................EE..........",
+  ".........EHHE...............EHHE.........",
+  ".........EHHHE.............EHHHE.........",
+  ".........EHHHHE...........EHHHHE.........",
+  ".........EHHPHHE.........EHHPHHE.........",
+  ".........EHHPPHHE..EEE..EHHPPHHE.........",
+  ".........EHHPPPEEEEHHHEEEHPPPHHE.........",
+  "..........EHPPPEHHHHHHHHHEPPPHE..........",
+  "..........EHEEHHHHHHHEEEEEEEEHE..........",
+  "..........EHEHHHHHHHEWWWWWEEEEE..........",
+  "..........EEHHHHHHHHHWWWWWWWWWE..........",
+  "..........EHHHHHHHHHHWWWWWWWWWWE.........",
+  "..........EHHHHJJHHHWWWWJJWWWWWE.........",
+  ".........EHHHHJWJJHHWWWJWJJWWWWE.........",
+  ".........EHHHHJWJJHEWWWJWJJWWWWE.........",
+  "......E..EHHHHJJJJHEWWWJJJJWWWWE..E......",
+  ".....EJEEEEHHHHJJHHEWWWWJJWWWWWEEEJE.....",
+  "....EJJJJJEHHHHHHHHJJJWWWWWWWWWEJJJJE....",
+  "....EJJJJJJEHHHHHHHHJEWWWWWWEEEJJJJJE....",
+  "...EJJJJJJJJEHHHHHHHHHWWWWWWEJJJJJJJJE...",
+  "...EJJJRRRRRJEHHHHEHHEEWWWWEJRRRRRJJJE...",
+  "...EJJRRRRRRRJEHEEEEEEEEEEEJRRRRRRRJJE...",
+  "..EJJRRRRRRRRRJEWWWWWWWWWEJRRRRRRRRRJJE..",
+  "..EJRRRRRRRRRREJEWRRWRRWEJERRRRRRRRRRJE..",
+  "..EJRRRRRRRRREJJEWRRRRRWEJJERRRRRRRRRJE..",
+  ".EJERRRRRRRRREJJJERRWRRWEJJERRRRRRRRREJE.",
+  ".EJERRRRRRRRREJJJEWWWWWEJJJERRRRRRRRRRJE.",
+  ".EJERRRRRRRREJJJJEWWWWWEJJJJERRRRRRRRRJE.",
+  ".EJERRRRRRRREJJJJJEWWWEJJJJJERRRRRRRRRJE.",
+  ".EJJRRRRRRRREJJJJJEWWWEJJJJJERRRRRRRRJJE.",
+  ".EJJRRRRRRRREJJJJJEWWWEJJJJJERRRRRRRRJJE.",
+  ".EJJJRRRRRRREJJJJJJEWEJJJJJJERRRRRRRJJJE.",
+  "..EJJRRRRRRRJEJJJJJEWEJJJJJEJRRRRRRJJJE..",
+  "..EJJJJRRRJJJEJJJJJJEJJJJJJEJJJRRRJJJJE..",
+  "..EJJJJJJJJJJJEJJJJJJJJJJJEJJJJJJJJJJJE..",
+  "..EJJJEEJJJJJJJEEEJJJJJEEEJJJJJJJEEJJJE..",
+  "..EJJE..EJJJJJEHHHHEJEHHHHEJJJJJE..EJJE..",
+  "...EE....EJJEEHHHHHHEHHHHHHEEJJE....EE...",
+  "..........EE.EHHHHHEEHHHHHEE.EE..........",
+  "..............EEEEEE.EEEEEE..............",
+  "........................................."
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "code": "P1267",
+ "state": "free",
+ "usedBy": null,
+ "version": 3,
+ "title": "Телескоп на треноге",
+ "theme": "Сто картинок на разные темы",
+ "family": "Книги, учёба и открытия",
+ "subject": "телескоп",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 34,
+ "h": 42,
+ "N": 650,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 217,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 130,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 108,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "B": {
+   "cells": 85,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "O": {
+   "cells": 36,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "N": {
+   "cells": 35,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "D": {
+   "cells": 30,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "S": {
+   "cells": 9,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "..................................",
+  ".........EE.................E.....",
+  "........EYYE...............EYE....",
+  ".......EYYYEE..............EYE....",
+  "......EEYYYEEE...........EEYYYEE..",
+  ".....EEYYYEBBBE.........EYYYYYYYE.",
+  ".....EYYYYEBBBBE.........EYYYYYE..",
+  "....EEYYYEBBBBBBEE.......EYYYYYE..",
+  "...EEYYSSSSBBBBBEYE......EYYEYYE..",
+  "..EEYYOSSSBBBBBBYYEE......EE.EYE..",
+  "..EYOOOEBBBBBBBYYYE...........E...",
+  ".EYOOOENBBBBBBBYYENEE.............",
+  ".EOOOENNNBBBBBYYYENBBE............",
+  ".EOOENNNNNBBBYYYENBBBBEE..........",
+  "..EEENNNNNNBBYYSSBBBBBBYE.........",
+  ".....ENNNNNNYYOENBBBBBYYYE........",
+  "......ENNNNOOOENBBBBBBYYYE........",
+  ".......EEEOOOENNBBBBBBYYEEE.......",
+  ".........EOOENNNBBBBBYYOEYYE......",
+  "..........EEEEEYYBBBYYOEYYYYE.....",
+  ".............EYYYYYYYOEOYYYYE.....",
+  ".............EYYYYYOOEOYYYYYEE....",
+  ".............EYYYYYOEOOOYYYEDE....",
+  "............EEYYYYYEEOOOYYEDDE....",
+  "............EAEYYYEEEEEOYEDDE.....",
+  "...........EAAAEEEAAAE.EEEDE......",
+  "...........EAAAEAEAAAE....E.......",
+  "..........EAAAAEAEAAAAE...........",
+  "..........EAAAEAAAEAAAE...........",
+  ".........EAAAAEAAAEAAAAE..........",
+  ".........EAAAEEAAAEEAAAE..........",
+  ".........EAAAEEAAAEEAAAE..........",
+  "........EAAAE.EAAAE.EAAAE.........",
+  "........EAAAE.EAAAE.EAAAE.........",
+  ".......EAAAE..EAAAE..EAAAE........",
+  ".......EAAAE..EAAAE..EAAAE........",
+  "......EAAAE...EAAAE...EAAAE.......",
+  ".....EDDDAE...EDDDE...EADDDE......",
+  ".....EDDDDE...EDDDE...EDDDDE......",
+  "......EDDE.....EEE.....EDDE.......",
+  ".......EE...............EE........",
+  ".................................."
+ ]
+}

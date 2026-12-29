@@ -13,7 +13,7 @@
     "class": {"enum": ["Normal", "Hard", "Super Hard"]},
     "introduction": {
       "type": "object", "additionalProperties": false, "required": ["mechanic", "second"],
-      "properties": {"mechanic": {"enum": ["hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair", "bud", "well"]}, "second": {"type": "boolean"}}
+      "properties": {"mechanic": {"enum": ["hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair", "bud", "well", "seed"]}, "second": {"type": "boolean"}}
     },
     "picture": {
       "type": "object", "additionalProperties": false, "required": ["id", "version"],
@@ -102,6 +102,14 @@
       }
     }},
     "tray": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0}}},
+    "seeds": {"type": "array", "minItems": 1, "items": {
+        "type": "object", "additionalProperties": false, "required": ["parent", "child", "columns"],
+        "properties": {
+          "parent": {"type": "integer", "minimum": 0, "description": "the pod that carries the seed: an ordinary pod of a column, neither hidden nor linked"},
+          "child": {"type": "integer", "minimum": 0, "description": "the capsule: a pod of `pods` that stands in no column of `tray`, neither hidden nor linked, and carries no seed itself"},
+          "columns": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"type": "integer", "minimum": 0}, "description": "the two tray columns it may be planted in, ascending"}
+        }},
+      "description": "Bloom's seeds (rules 17 §8 «Bloom Семечко», the owner, 2026-12-28; spec 006 FR-074; tools/rounds/README.md «Seed»): when the parent's work is done (its last clear) the seed is ripe (event seedRipe, after every other event of the change); until the player plants it (command plant, event plant) the clock stands still and nothing else is accepted; the capsule stands before the column's top pod, also before a closed latch; index i is the seed of the events; absent means none"},
     "latches": {"type": "array", "minItems": 1, "items": {
         "type": "object", "additionalProperties": false, "required": ["column", "depth", "key"],
         "properties": {
@@ -116,7 +124,7 @@
         "count": {"type": "integer", "minimum": 1, "description": "the units of that material's work done (its cells on the start board minus its cells now) that repair the fifth place"}
       },
       "description": "Twig's repair of the fifth place (rules 17 §8 «Twig Ремонт пятого места», the owner's wave plan of 2026-12-13; tools/rounds/README.md «Repair»): the level starts with four places (capacity stays the full row, 5); when the count is reached the fifth place is added at the right (event repair slot=4), no tap, nothing moves; absent means none"},
-    "mechanics": {"type": "array", "uniqueItems": true, "items": {"enum": ["hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair", "bud", "well"]}},
+    "mechanics": {"type": "array", "uniqueItems": true, "items": {"enum": ["hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair", "bud", "well", "seed"]}},
     "exception": {
       "type": "object", "additionalProperties": false, "required": ["rule", "reason", "decidedBy", "decidedAt"],
       "properties": {"rule": {"type": "string"}, "reason": {"type": "string"}, "decidedBy": {"const": "owner"}, "decidedAt": {"type": "string", "format": "date"}}

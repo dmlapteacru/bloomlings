@@ -1,0 +1,98 @@
+{
+ "code": "P1252",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Морская звезда в очках",
+ "theme": "Сто картинок на разные темы",
+ "family": "Морские и пресноводные обитатели",
+ "subject": "морская звезда",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 43,
+ "h": 42,
+ "N": 906,
+ "colours": 6,
+ "volumes": {
+  "Y": {
+   "cells": 424,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 244,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "E": {
+   "cells": 173,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "R": {
+   "cells": 33,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "N": {
+   "cells": 24,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "...........................................",
+  "....................EEE....................",
+  "...................EYYYE...................",
+  "..................EYYYYYE..................",
+  ".................EYYYYYYEE.................",
+  ".................EYYYYYYYE.................",
+  ".................EYYYRYYYE.................",
+  ".................EYYRRRYYE.................",
+  "................EYYYYRYYYEE................",
+  "................EYYYYYYYYYE................",
+  "................EYYYYRYYYYE................",
+  "................EYYYRRRYYYE................",
+  "...............EYYYYYRYYYYYE...............",
+  "...EEEEEEEEEEEEYYYYYYYYYYYYYEE..EEEEEEEE...",
+  "..EYYYYYYYYYYYYYYYYYYYYYYYYYYYEEYYYYYYYYE..",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE.",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE.",
+  ".EYYYYRYYYYYYYYYYYYYYYYYYYYYYYYYYYYYRYYYOE.",
+  ".EYYYRRRYYYYYEEEEEEEYYYEEEEEEEYYYYYRRROOOE.",
+  ".EOOOYRYYYYYYENYNNNEEENYNNNEYYYYYYYYROOOOE.",
+  "..EEOOYYYYYYYENNNNNEYENNNNNEYYYYYOOOOOOEE..",
+  "....EOOOYYYYYYENNNEYYYENNNEYYYOOOOOOOOE....",
+  ".....EEOOYYYYYYEEEYYYYYEEEYYOOOOOOOOEE.....",
+  ".......EOOYYYYYYYYYYYYYYYYYOOOOOOOOE.......",
+  "........EOYYYYPPYYYYYYYYYOOPPOOOOEE........",
+  ".........EYYYYPPYYEYYYYOEOOPPOOOOE.........",
+  ".........EYYYYYYYYYEEEEEOOOOOOOOE..........",
+  "..........EYYYYYYYYYRRROOOOOOOOOE..........",
+  "..........EYYYYYYYOOOOOOOOOOOOOOE..........",
+  "..........EYYYYYOOOOOOOOOOOOOOOOE..........",
+  ".........EYYYYYYOOOOOOOOOOOOOOOOOE.........",
+  ".........EYYYYYYOOOOOOOOOOOOOOOOOE.........",
+  ".........EYYYYYOOOOOOOOOOOOOOOOOOE.........",
+  "........EYYYYRYOOOOOOOOOOOOOOROOOOE........",
+  "........EYYYRRROOOOOOOOOOOOORRRYOOE........",
+  ".......EYYYYYROOOOEEEEEEEOOOORYYYOOE.......",
+  ".......EYYYYYOOOOE.......EOOOOOYYYOE.......",
+  ".......EYYYYOOOOE.........EOOOOYYOOE.......",
+  ".......EYYOOOOEE...........EEOOOOOOE.......",
+  "........EOOOOE...............EOOOOE........",
+  ".........EEEE.................EEEE.........",
+  "..........................................."
+ ]
+}

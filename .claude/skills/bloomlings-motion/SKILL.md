@@ -96,6 +96,8 @@ right rate. (`Fixtures.Run` steps at least 1/30 s whatever it is asked: three vi
       dotnet run -c Release --no-build --project playtest/preview -- --<feature>-motion <dir>             # seconds
       python3 tools/artkit/strip.py <dir> <strip.png> --at 1.65 --step 2 --count 8 --crop .1,.3,.9,.8     # one a turning point
 
+- A long film is shared between processes, each writing its own frames into the same (emptied) folder: `BLOOMLINGS_FRAME_FROM=300 BLOOMLINGS_FRAME_UNTIL=600`
+  before the command; the frames left out cost almost nothing. Three or four side by side on four cores.
 - In a worktree the preview builds and runs with `client playtest core tools/slingshot-physics` and of `content` `curated catalog events game pictures profiles readability
   roadmap showcase` (without `curated` it stops at "must contain 2500 levels"); leave out `tools/heroanim` (900 MB).
 

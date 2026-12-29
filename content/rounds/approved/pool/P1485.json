@@ -1,0 +1,109 @@
+{
+ "code": "P1485",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Корова-Клеопатра",
+ "theme": "Сто картинок с отсылками",
+ "family": "Домашние животные",
+ "subject": "корова-клеопатра",
+ "source": "оригинал Bloomlings",
+ "reference": "царица Клеопатра",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 37,
+ "h": 42,
+ "N": 977,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 295,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "J": {
+   "cells": 198,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 157,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 138,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "P": {
+   "cells": 82,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "B": {
+   "cells": 61,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "R": {
+   "cells": 32,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Z": {
+   "cells": 14,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".....................................",
+  "...........E.............E...........",
+  "..........EZE...........EZE..........",
+  "..........EZE...........EZE..........",
+  "..........EZZE..EEEEE..EZZE..........",
+  "..........EZZEEEJJJJJEEEZZE..........",
+  "..........EZEJJJJJJJJJJJEZE..........",
+  "...EE.....EJJJJJJEEEJJJJJJE.....EE...",
+  "..EWWEEEEEJJJJJJERRREJJJJJJEEEEEWWE..",
+  ".EWWWWWWEEJJJJJERRRRREJJJJJEEEWWWWWE.",
+  ".EWPPPPEYYEEEJJERRRRREJJEEEYYYEPPPWE.",
+  ".EWWPPEYYYYYYEEEERRREEEEYYYYYYEPPWWE.",
+  "..EWEPPEYYYYYYYYYYYYYYYYYYYYYEPPEWE..",
+  "...EEEEEEYYYYYYYYYYYYYYYYYYYEEEEEE...",
+  ".....EJJJEEEJJJJJYYYJJJJJEEEJJJE.....",
+  ".....EJJJJJEJWWJEEEEJWWJEEJJJJJE.....",
+  ".....EJJJJJEJWWJWWWWJWWJWEJJJJJE.....",
+  ".....EJJJJJEJJJJWWWWJJJJWEJJJJJE.....",
+  ".....EJJJJJEWJJWWWWWWJJWWEJJJJJE.....",
+  ".....EJJJJJEWWWWWWWWWWWWWEJJJJJE.....",
+  ".....EJJJJJEEEPPPPPPPPPEEEJJJJJE.....",
+  ".....EJJJJJEPPPPPPPPPPPPPEJJJJJE.....",
+  ".....EYJJJJEPPPEEPPPEEPPPPJJJJYE.....",
+  ".....EYYYYYPPPPEEPPPEEPPPPYYYYYE.....",
+  ".....EYYYYYEPPPPPPPPPPPPPEYYYYYE.....",
+  ".....EJJJJJEEPPEPPPPPEPPEEJJJJJE.....",
+  ".....EJJJJJEEEEPEEEEEPEEEEJJJJJE.....",
+  ".....EYYYYYEEEEEEEEEEEEEEEYYYYYE.....",
+  ".....EYYYYYEEBBBBBBBBBBBEEYYYYYE.....",
+  ".....EJJJJJEBBBBBBBBBBBBBEJJJJJE.....",
+  "......EEEEEBBBBBBBBBBBBBBBEEEEE......",
+  ".........EEEEBBBBBBBBBBBEEEE.........",
+  "........EYYYYBBBBBBBBBBBYYYYE........",
+  ".......EYYYRRYYRRYYYRRYYRRYYYE.......",
+  "......EYYYYRRYYRRYYYRRYYRRYYYYE......",
+  ".......EEYYYYYYYYYYYYYYYYYYYEE.......",
+  "......EWWEEEEEEEEEEEEEEEEEEEWWE......",
+  ".....EWWWWWWWWWWWWWWWWWWWWWWWWWE.....",
+  ".....EWWWWWWWWWWWWWWWWWWWWWWWWWE.....",
+  "......EEWWWWWWWWWWWWWWWWWWWWWEE......",
+  "........EEEEEEEEEEEEEEEEEEEEE........",
+  "....................................."
+ ]
+}

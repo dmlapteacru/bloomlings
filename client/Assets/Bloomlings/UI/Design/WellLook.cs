@@ -651,7 +651,8 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        private static byte[] Raster(Box box, int width, int height, Action<IVectorCanvas> draw)
+        /// <summary>A small still picture of <paramref name="box"/> of a drawing in screen pixels, at the size a painter asks for.</summary>
+        internal static byte[] Raster(Box box, int width, int height, Action<IVectorCanvas> draw)
         {
             float sx = width / Math.Max(1f, box.Width), sy = height / Math.Max(1f, box.Height);
             var raster = new VectorRaster(width, height, box.Left, box.Top, sx);

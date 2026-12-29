@@ -1,0 +1,106 @@
+{
+ "code": "P1478",
+ "state": "free",
+ "usedBy": null,
+ "version": 3,
+ "title": "Паровоз-сыщик с усами и моноклем",
+ "theme": "Сто картинок с отсылками",
+ "family": "Наземный транспорт",
+ "subject": "паровоз-сыщик",
+ "source": "оригинал Bloomlings",
+ "reference": "Восточный экспресс, 1883, и детективы XIX века",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 40,
+ "N": 1189,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 363,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "H": {
+   "cells": 245,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "Y": {
+   "cells": 218,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 105,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "S": {
+   "cells": 71,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "D": {
+   "cells": 68,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "A": {
+   "cells": 64,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "V": {
+   "cells": 55,
+   "name": "Слива",
+   "hex": "#6C489B"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "............................................",
+  "........EEEE................................",
+  ".......EDDDDEE..............................",
+  "......EDDDDDDDE.............................",
+  ".....EDDDDDDDDDE............................",
+  ".....EDDDDDDDDDE............................",
+  ".....EDDDDDDDDDE.........EEEEEEEEEEEEEEEEE..",
+  ".....EDRRRRRRRDE........EEEEEEEEEEEEEEEEEEE.",
+  "....EDDRRRRRRRDDE.......ERRRRRRRRRRRRRRRRRE.",
+  "...EDDDDDDDDDDDDDE......ERRRRRRRRRRRRRRRRRE.",
+  "....EDDDDDDDDDDDE.......ERRRRRRRRRRRRRRRRRE.",
+  ".....EEEEEEEEEEE.........EEEEEEEEEEEEEEEEE..",
+  "......EYYYYYYYE...........EHHHVVVHHHHHHVE...",
+  "...E..EYYYYYYYE..........EEHHHSSSSSSSHHVE...",
+  "..EYEEEYYYYYYYEEEEEEEEEEEYEHHHSSSSSSSHHVE...",
+  "..EYYEHHYYYYHHHHHHHHHHHHEYEHHHSSSSSSSHHVE...",
+  "..EYYHHHHHHHHHHHYYYYHHHHHYEHHHSSSSSSSHHVE...",
+  "..EYYHHHHHHHHHHYSSSSYHHHHYYHHHSSSSSSSVVVE...",
+  "..EYYHHHHHHHHHHYSSSSYHHHHYYHHHSSSSSSSVVVE...",
+  "..EYYHHEEEEEHHHYSSSSYHHHHYYHHHSSSSSSSHHVE...",
+  "..EYYHHHHHHHHHHYSSSSYHHHHYYEHHSSSSSSHHHVE...",
+  "..EYYHHHHHHHHHHHYYYYHHHHHYYEHHHHHHHHHHHVE...",
+  "..EYYAHHHHHHEEEEHHHHHHAHHYYEHHHHHHHHHHHVE...",
+  "..EYYAVVVVVEAAAAEVVVVAAVVYYEHHHHHHHHHHHVE...",
+  "..EYYAAEEEEAAAAAAEEEEAAEVYYEHHHHHHHHHHHVE...",
+  "..EYEAAAAAAAAAAAAAAAAAAEVYYEHHHHHHHHHHHVE...",
+  "..EYYEAAAAAAAAAAAAAAAAEVVYYHHHHHHHHHHHHVE...",
+  "..EYYVEAAAAAEEEAAAAAAEVVVYYHHHHHHHHHHHHVE...",
+  ".EEYYVVEEEEEVVVEEEEEEVVVVYYHHYYYYYYHHHHVEE..",
+  ".EEYEEEYYEEEEEEEEYYEEEEEEYEHYYYYYYYYHHHVEE..",
+  ".EEEEYYYYYYEEEEEYYYYYEEEEEEYYYEEEEYYYVVEEE..",
+  ".EEEEYYEEYYYEEEYYEEYYYEEEEEYYERRRREYYEEEEE..",
+  ".EEEYYERREYYEEYYERREYYEEEEEYYERRRREYYEEEEE..",
+  "..EEYERRRREYEEYERRRREYEEEEEYYERRRREYYEEEE...",
+  "...EYERRRREYEEYERRRREYE...EYYERRRREYYE......",
+  "...EYYERREYYEEYYERREYYE...EYYYEEEEYYYE......",
+  "....EYYEEYYE..EYYEEYYE.....EYYYYYYYYE.......",
+  ".....EYYYYE....EYYYYE.......EEYYYYYE........",
+  "......EEEE......EEEE..........EEEEE.........",
+  "............................................"
+ ]
+}

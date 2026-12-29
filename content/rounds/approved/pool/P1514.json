@@ -1,0 +1,100 @@
+{
+ "code": "P1514",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Муха-слон",
+ "theme": "Сто картинок с отсылками",
+ "family": "Насекомые и маленькие существа",
+ "subject": "муха-слон",
+ "source": "оригинал Bloomlings",
+ "reference": "поговорка «делать из мухи слона»",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 38,
+ "N": 928,
+ "colours": 7,
+ "volumes": {
+  "E": {
+   "cells": 298,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 246,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "S": {
+   "cells": 226,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "R": {
+   "cells": 61,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 48,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "D": {
+   "cells": 29,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "W": {
+   "cells": 20,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "....EEEEE.......................EEEEE....",
+  "...ESSSSSEEE.................EEESSSSSE...",
+  "..ESSSSSSSSSE.EE.........EE.ESSSSSSSSSE..",
+  ".ESSSSSSSSSSSEEEE.......EEEESSSSSSSSSSSE.",
+  ".ESSSSSSSSSSSSEEEE.....EEEESSSSSSSSSSSSE.",
+  ".ESSSSSSSSSSSSSEEEE...EEEESSSSSSSSSSSSSE.",
+  ".ESSSSWWSSSSSSSSEEE...EEESSSSSSSSWWSSSSE.",
+  ".ESSSSSSWWSSSSSSEEEE.EEEESSSSSSWWSSSSSSE.",
+  "..ESSSSSSSSSSSSSSEEEEEEESSSSSSSSSSSSSSE..",
+  "...ESSSSSSSSSSSEEEEXXXEEEESSSSSSSSSSSE...",
+  "....ESSSSSSSSEERRREXXXERRREESSSSSSSSE....",
+  ".....ESSSSSSERRRRRRXXXRRRRRRESSSSSSE.....",
+  "......EEEEEEERRWWRRXXXRRWWRREEEEEEE......",
+  ".......EXXXXERWWWRRXXXRWWWRRREXXXE.......",
+  "......EXXXXERRWRRRRXXXRWRRRRREXXXXE......",
+  ".....EXXXPPPERRRRRXEEEXRRRRREPPPXXXE.....",
+  ".....EXXPPPPXERRRXEXXXXXRRREEPPPPXXE.....",
+  ".....EXEPPPPEXEEXEXXXXXEXEEEEPPPPEXE.....",
+  ".....EXEPPPPPXXXXEXXXXXEXXDDPPPPPEXE.....",
+  ".....EXEPPPPPEXXXEXXXXXEXDDEPPPPPEXE.....",
+  "......EXEPPPEEEXXEXXXXXEDDEDEPPPEXE......",
+  ".......EEEEEEEEEEEXEEEXEEEEEDEEEEE.......",
+  "........EEEEEEXEXEXXXXXEXEXXEEEEE........",
+  "............EXXXXEXEEEXEEXXXE............",
+  "...........EXXXXXXEXXXXXEXXXEE...........",
+  "..........EXXXXXXXEXXXXXXXXXEXE..........",
+  ".........EXXXXDXXXXEXXXXXXXXEXXE.........",
+  "........EXXXXDXXXXXXEXXXXXXEXXXXE........",
+  "........EXXXDEXXXXXXXEEXEEEEXXXDE........",
+  "........EDDDEEXXXXXXXXXEDDDEEDDDE........",
+  ".........EEE..EEEXXXXXXDEEE..EEE.........",
+  ".............EXXXXEXXEEXXXXE.............",
+  "............EXXXXXXEEEXXXXXXE............",
+  "............EXXXXXDEEEXXXXXEE............",
+  ".............EEDDDE...EDDDEE.............",
+  "...............EEE.....EEE...............",
+  "........................................."
+ ]
+}

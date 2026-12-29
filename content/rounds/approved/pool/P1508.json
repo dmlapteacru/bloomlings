@@ -1,0 +1,102 @@
+{
+ "code": "P1508",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Краб танцует со светящимися палочками",
+ "theme": "Сто картинок с отсылками",
+ "family": "Ярмарки и праздники",
+ "subject": "танцующий краб",
+ "source": "оригинал Bloomlings",
+ "reference": "реакция «крабы танцуют»",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 35,
+ "h": 35,
+ "N": 649,
+ "colours": 8,
+ "volumes": {
+  "R": {
+   "cells": 268,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "E": {
+   "cells": 219,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 54,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "F": {
+   "cells": 44,
+   "name": "Фуксия",
+   "hex": "#D902AA"
+  },
+  "L": {
+   "cells": 22,
+   "name": "Лайм",
+   "hex": "#C3EF2F"
+  },
+  "S": {
+   "cells": 22,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "J": {
+   "cells": 12,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "...................................",
+  "..EE...........................EE..",
+  ".ELLE.........................ESSE.",
+  ".ELLE.........................ESSE.",
+  ".ELLE.........................ESSE.",
+  ".ELLE.........................ESSE.",
+  ".ELLLE.......................ESSSE.",
+  "..ELLE.......................ESSE..",
+  "..ELLE......EEE.....EEE......ESSE..",
+  "..ELLLEE...EWWWE...EWWWE...EESSSE..",
+  "..ERLLRRE..EWWWWE.EWWWWE..ERRSSRE..",
+  ".ERRRLRRREEWWJJWWEWWJJWWEERRRSRRRE.",
+  ".ERRRLRRREEWWJJWWEWWJJWWEERRRSRRRE.",
+  ".ERRRRRRRE.EWJJWE.EWJJWE.ERRRRRRRE.",
+  ".ERRRRRRFE..EWWE...EWWE..ERRRRRRFE.",
+  ".ERRRRRFFE..EEEE...EEEE..ERRRRRFFE.",
+  "..ERRFFFFE..ERRE...ERRE..ERRRFFFE..",
+  "...EFFFRREE.ERREEEEERRE.EERRFFFE...",
+  "....EERRRRREEEERRRRREEEERRRRREE....",
+  ".....ERRRRRERRRRRRRRRRRERRRRRE.....",
+  "......EERRRRRRRRRRRRRRRRRRREE......",
+  "........ERPPRRRRRRRRRRRPPRE........",
+  "......EERRPPERRRRRRRRREPPRREE......",
+  ".....ERRRRRREWWWWWWWWWERRRRRRE.....",
+  ".....ERERRRRREWWWWWWWERRRRRERE.....",
+  "....ERRERRRRRREEEEEEERRRRRFERRE....",
+  "....ERRRERRRRRRRRRRRRRRRRFERRRE....",
+  ".....EERERRRRRRRRRRRRRRFFFEREE.....",
+  "......EREERRRRRRRRRRRFFFFEERE......",
+  "......EREEERRRRRRFFFFFFFEEERE......",
+  ".......E.EREEFFFFFFFFFEERE.E.......",
+  ".........ERE.EEEEEEEEE.ERE.........",
+  ".........ERE...........ERE.........",
+  "..........E.............E..........",
+  "..................................."
+ ]
+}

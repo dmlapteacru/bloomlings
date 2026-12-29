@@ -114,7 +114,7 @@ Pictures are not tied to levels (except the locked levels 1–3).
 - Mechanic introductions are two Normal levels each, alone, with a random-test target of 90–100 %: hidden pods 6/8,
   links 11/13, Sprig bridge 16/18, hidden cells 51/53 (the owner's amendment of 2026-11-01), latch + acorn key 61/63
   (the owner's second amendment of 2026-11-01, wave plan v2), canal 101/103, shutters 151/153, repair 201/203, bud
-  251/253, seed 301/303, well 351/353, stacks 451/453.
+  251/253, well 351/353, Bloom's seed 451/453 (the owner, 2026-12-28); stacks are put off, their number is the owner's.
 - A type is not used before its first introduction, nor between its two introductions. From the third appearance it
   may combine with known types.
 - L1–L5 have no extras. L1 must have no losing choice; L2–L3 aim at 90–100 %.
@@ -127,7 +127,9 @@ Pictures are not tied to levels (except the locked levels 1–3).
 - **It plays:** hidden pods, linked pairs, Sprig's bridge, hidden cells (recipe `cells`; never on a level with hidden
   pods), the latch with its acorn key (recipe `latch`: a picture needs an empty area closed in by work for the key); the
   data and event specs in `tools/rounds/README.md` («Hidden cells», «Latch and key»).
-- **It does not play yet:** canal, shutters, repair, bud, seed, well, stacks
+- **It plays too:** the canal, the shutters, the repair, the bud, the well and Bloom's seed (each its own section there and
+  «… in the builder»).
+- **It does not play yet:** stacks
   (`SUPPORTED` in `tools/rounds/lib.mjs`).
 
 The builder only uses supported types. For a position that needs an unsupported type, stop and tell the owner:

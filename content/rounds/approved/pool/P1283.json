@@ -1,0 +1,101 @@
+{
+ "code": "P1283",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Юрта",
+ "theme": "Сто картинок на разные темы",
+ "family": "Дома и архитектура",
+ "subject": "юрта",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 30,
+ "N": 738,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 190,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "C": {
+   "cells": 176,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "W": {
+   "cells": 96,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "O": {
+   "cells": 76,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 71,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "G": {
+   "cells": 53,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 48,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 20,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "M": {
+   "cells": 8,
+   "name": "Мох",
+   "hex": "#2B793D"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  ".................EEEEEEE.................",
+  "................ERRRRRRRE................",
+  "................ERRRRRRRE................",
+  "...............EEEEEEEEEEE...............",
+  ".............EECCCCCCCCCCCEE.............",
+  "............ECCCCOCOCOCOCCCCE............",
+  "...........ECCCCOCOCCCOCOCCCCE...........",
+  "..........ECCCCOCOCCCCCOCOCCCCE..........",
+  "........EECCCCOCCOCCCCCOCCOCCCCEE........",
+  ".......ECCCCOOCCOCCCCCCCOCCOOCCCCE.......",
+  "......ECCCCOCCCCOCCCCCCCOCCCCOCCCCE......",
+  ".....ECCCCOCCCCOCCCCCCCCCOCCCCOCCCCE.....",
+  ".....ECCCOOCCCOOCCCCCCCCCOOCCCOOCCCE.....",
+  ".....EEEOCCCCCOCCCCCCCCCCCOCCCCCOEEE.....",
+  ".....EEEEERRRRRREEEEEEEEERRRRRREEEEE.....",
+  ".....EWWEEWWWWWWEOOOEOOOEWWWWWWEEWWE.....",
+  ".....EWWBWWWWBWWEOYOEOYOEWWBWWWWBWWE.....",
+  ".....EWBBBWWBBBWEYYYEYYYEWBBBWWBBBWE.....",
+  ".....EBBWBBBBWBBEOYOEOYOEBBWBBBBWBBE.....",
+  ".....EWBBBWWBBBWEOOOEOOOEWBBBWWBBBWE.....",
+  ".....EWWBWWWWBWWEOYOEOYOEWWBWWWWBWWE.....",
+  ".....EEEWWWWWWWWEYYYEYYYEWWWWWWWWEEE.....",
+  "....EERRRRWWWWWWEOYOEOYOEWWWWWWRRRREE....",
+  "..EEGGERRRRRRRRREOOOEOOOERRRRRRRRREGGEE..",
+  ".EGGGGGGEEERRRRRRRRRRRRRRRRRRREEEGGGGGGE.",
+  "..EGGGGGGGGGEEEEEEEEEEEEEEEEEMMMGGGGGGE..",
+  "...EEEEGGGGGGGGGGGGGGGGGGGGGGMMMMMEEEE...",
+  ".......EEEEEEEEEEEEEEEEEEEEEEEEEEE.......",
+  "........................................."
+ ]
+}

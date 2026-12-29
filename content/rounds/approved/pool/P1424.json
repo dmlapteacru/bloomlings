@@ -1,0 +1,111 @@
+{
+ "code": "P1424",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Барашек в роли Моны Лизы",
+ "theme": "Сто картинок с отсылками",
+ "family": "Рисование и ремёсла",
+ "subject": "барашек-мона лиза",
+ "source": "оригинал Bloomlings",
+ "reference": "«Мона Лиза», Леонардо да Винчи, ок. 1503",
+ "locked": null,
+ "stages": [
+  "61+"
+ ],
+ "w": 37,
+ "h": 41,
+ "N": 1365,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 418,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 168,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "G": {
+   "cells": 160,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "Y": {
+   "cells": 150,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 143,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "S": {
+   "cells": 134,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "A": {
+   "cells": 113,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "X": {
+   "cells": 57,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "P": {
+   "cells": 22,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".....................................",
+  ".YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.",
+  ".YEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEY.",
+  ".YESSSSSSSSSSSSSSEEESSSSSSSSSSSSSSEY.",
+  ".YESSSSSSSSSSSSSEWWWESSSSSSSSSSSSSEY.",
+  ".YESSSSSSSSEEEEEWWWWWEEEEESSSSSSSSEY.",
+  ".YESSSSSSSEWWWEWWWWWWWEWWWESSSSSSSEY.",
+  ".YESSSSSSEWWWWWWWWWWWWWWWWWESSSSSSEY.",
+  ".YESSSSSSEWWWWWWXWWWXWWWWWWESSSSSSEY.",
+  ".YESSSSSSEWWWWXWWXXXWWXWWWWESSSSSSEY.",
+  ".YESSSSEEEWXXXZZZZZZZZZXXXWEEESSSSEY.",
+  ".YESSEEEEWWWZZZZZZZZZZZZWWWWEEEESSEY.",
+  ".YESEZZPPWWWZZZZZZZZZZZZZWWWPPZZESEY.",
+  ".YEEZZPPPWWZZEEEEEZEEEEEZWWWPPPZZEEY.",
+  ".YEEZZPPEWXZZEWWEEZEWWEEZZXWEPPZZEEY.",
+  ".YEGEEEEEXXZZEWEEEZEWEEEZZXXEEEEEGEY.",
+  ".YEGGEEWXXWZZZEEEZZZEEEZZZWXXWEEGGEY.",
+  ".YEGGEWWWWWZPPZZZEEEZZZPPAWWWWXEGGEY.",
+  ".YEGGGEWWWWEPPZZZZEZZZZPPEXWWXEGGGEY.",
+  ".YEGGYEWWXXEZZZEZZZZZEZAAEXXXXEGGGEY.",
+  ".YEGYYEWXXWWEZZZEEEEEAAAEXWXXWEGGGEY.",
+  ".YEGYYEWWWWWXEZZZZAAAAAEXWWWWWEGGGEY.",
+  ".YEGGYEWWWWWXEEEAAAAAEEEXWWWWXEGGGEY.",
+  ".YEGGGEWWWWXXEEZZZZZZZEEXXWXXXEGGGEY.",
+  ".YEGGGGEXXXXEEEZZZZZZZEEEXXXXEGGGGEY.",
+  ".YEGGGGGEEEEEAEZZZZZZZEAEEEEEGGGGGEY.",
+  ".YEGGGGGEEEEAAEZZZZZZZEAAEEEEGGGGGEY.",
+  ".YEGGGGEAAAEAAAAZZZZAAAAAEAAAEGGGGEY.",
+  ".YEGGGEAAAAAEAAAAAAAAAAAEAAAAEEGGGEY.",
+  ".YEGGGEAAAAAAEAAAAAAAAAEAAAAEEEGGGEY.",
+  ".YEGGGEEAAAAAAEAEEEEEAEAAAAEEEEGGGEY.",
+  ".YEGGGEEEAAAAAAEZZZZZEEAAAEEEEEGGGEY.",
+  ".YEGGGGEEEAAAAAEZZZZZZZEAEEEEEGGGGEY.",
+  ".YEGGGGEEEEAAAEEZZZZZZZZEEEEEEGGGGEY.",
+  ".YEGGGGEAEEEEEZZEEEZZZZEEEEEEEGGGGEY.",
+  ".YEGGGGGEAAEEZZZZZZEEEEEEEEEEGGGGGEY.",
+  ".YEGGGGGGEAAEEEZZZZEEEEEEEEEGGGGGGEY.",
+  ".YEGGGGGGGEEAAEEEEEEEEEEEEEGGGGGGGEY.",
+  ".YEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEY.",
+  ".YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.",
+  "....................................."
+ ]
+}

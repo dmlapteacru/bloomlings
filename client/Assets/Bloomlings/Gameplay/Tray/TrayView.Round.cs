@@ -61,6 +61,9 @@ namespace Bloomlings.Client.Gameplay.Tray
                 ? PodChip.Cube(view.Visual).Tile
                 : (Box?)null;
 
+        /// <summary>A shown round pod's cube in the tray area's top-down canvas units, where it is drawn now (its sprout grows on it, FR-074).</summary>
+        public Box? RoundCubeBox(int pod) => _roundFrames.TryGetValue(pod, out Box frame) ? frame : (Box?)null;
+
         /// <summary>The rect of a shown round pod (the guided first tap's hole), or null.</summary>
         public RectTransform? RoundRectOf(int pod) => RectOf(Key(pod));
 
@@ -145,25 +148,32 @@ namespace Bloomlings.Client.Gameplay.Tray
                         continue;
                     }
 
+                    int seed = a.SeedOfCapsule(pod);
+                    if (seed >= 0 && a.SeedFlies(seed))
+                    {
+                        // a new pod on its way from Bloom's hands: the seed's view draws it until it has settled (17 §8, FR-074)
+                        continue;
+                    }
+
                     PodView view = Get(Key(pod));
                     bool wasShown = view.IsShown;
                     int material = a.Revealed(pod) ? a.MaterialOf(pod) : -1;
                     bool exposed = item.Depth == 0 && !held;
-                    view.ShowRound(pod, material, a.Remaining(pod), interactive && exposed, !exposed, RoundSide(grid, s));
+                    view.ShowRound(pod, material, a.Remaining(pod), interactive && exposed && a.RoomIn(s) == 0, !exposed, RoundSide(grid, s));
                     Box box = grid.Pod(s, depth);
                     bool moved = !_roundPlaced.TryGetValue(pod, out (int Stack, int Depth, Box Box) placed) || placed.Stack != s || placed.Depth != depth;
                     if (force || moved || !wasShown)
                     {
                         // A pod still in its column slides from where it is drawn; one coming into the last row rises from
                         // under it, fading in; one put back on top (Return) fades in at its place; a pod that changed columns
-                        // (Shuffle) is placed at once.
+                        // (Shuffle) is placed at once, and so is a new pod that has just landed from Bloom's hands.
                         Box? from = null;
                         bool fadeIn = false;
                         if (!force && wasShown && view.Stack == s)
                         {
                             from = view.Visual;
                         }
-                        else if (!force && !wasShown && (depth == 0 || depth == rows - 1))
+                        else if (!force && !wasShown && (depth == 0 || depth == rows - 1) && !(seed >= 0 && a.SecondsSince(a.SeedPlantedAt(seed)) < 2f))
                         {
                             from = depth == 0 ? box : grid.Pod(s, depth + 1);
                             fadeIn = true;

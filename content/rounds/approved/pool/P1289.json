@@ -1,0 +1,110 @@
+{
+ "code": "P1289",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Бородатый пират",
+ "theme": "Сто картинок на разные темы",
+ "family": "Герои приключений",
+ "subject": "пират",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 33,
+ "h": 44,
+ "N": 903,
+ "colours": 8,
+ "volumes": {
+  "J": {
+   "cells": 305,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "E": {
+   "cells": 192,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "W": {
+   "cells": 143,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Z": {
+   "cells": 97,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "O": {
+   "cells": 77,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "R": {
+   "cells": 50,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "N": {
+   "cells": 27,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "Y": {
+   "cells": 12,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".................................",
+  "............EEEEEEEEE............",
+  "...........EJJJJJJJJJE...........",
+  "...........EJJJJJJJJJE...........",
+  "..........EJJJJWWWJJJJE..........",
+  ".......EEEEJJJWWWWWJJJEEEE.......",
+  ".....EEJJJJJJJWJWJWJJJJJJJEE.....",
+  "....EJJJJJJJJJJWWWJJJJJJJJJJE....",
+  "...EJJJJJJJJJJJWJWJJJJJJJJJJJE...",
+  "..EJJJJJJJJJJJJJJJJJJJJJJJJJJJE..",
+  "..EJJJJJJJJJJJJJJJJJJJJJJJJJJJE..",
+  ".EJJJJJJJJJJJJJJJJJJJJJJJJJJJJJE.",
+  ".EJJJJJJJJJJJJJJJJJJJJJJJJJJJJJE.",
+  "..EEEEEEEEEEEZZZZZZZEEEEEEEEEEE..",
+  ".......EZZJJJJZZZZZZJJZZZE.......",
+  ".......EZZJJJJJZZZZJWJJZZE.......",
+  "......EZZZJJJJJZZZZJWJJZZZE......",
+  "......EZZZJJJJJZZZZJJJJZZZE......",
+  ".......EZZZJJJZRRRZZJJZZZE.......",
+  ".......EZZZZZZZRRRZZZZZZZE.......",
+  ".......EZEOOOOOOOOOOOOOEZE.......",
+  "........EOOOOOOOOOOOOOOOE........",
+  "........EOOOOOEEEEEOOOOOE........",
+  ".......EEOOOOOOOOOOOOOOOEE.......",
+  ".....EEWWEOOOOOOOOOOOOOEWWEE.....",
+  "....EWWWWWEOOOOOOOOOOOEWWWWWE....",
+  "...EWWWWWWWRRRRRRRRRRRWWWWWWWE...",
+  "...EWWWWWEWRRRRRRRRRRRWEWWWWWE...",
+  "..EWWWWWWEWWWWWWWWWWWWWEWWWWWWE..",
+  "..EWWWWWEEWRRRRRRRRRRRWEEWWWWWE..",
+  "..EWWWWWEEWRRRRRRRRRRRWEEWWWWWE..",
+  "..EWWWWWEEWWWWWWWWWWWWWEEWWWWWE..",
+  "..EZZZZZEEWWWWWWWWWWWWWEEZZZZZE..",
+  "..EZZZZZEEJJJJYYYYYJJJJEEZZZZZE..",
+  "...EZZZE.EJJJJYJJJYJJJJE.EZZZE...",
+  "....EEE..EEEEEYYYYYEEEEE..EEE....",
+  ".........ENNNNNNENNNNNNE.........",
+  ".........ENNNNNNENNNNNNE.........",
+  ".........EJJJJNNENJJJJJE.........",
+  "........EJJJJJJJEJJJJJJJE........",
+  "........EJJJJJJJEJJJJJJJE........",
+  ".........EJJJJJEEEJJJJJE.........",
+  "..........EEEEE...EEEEE..........",
+  "................................."
+ ]
+}

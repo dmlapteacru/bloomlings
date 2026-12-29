@@ -1,0 +1,115 @@
+{
+ "code": "P1416",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Пизанская башня на костыле",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Дома и архитектура",
+ "subject": "пизанская башня",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 36,
+ "h": 44,
+ "N": 893,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 290,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Z": {
+   "cells": 165,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "W": {
+   "cells": 155,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "G": {
+   "cells": 73,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 52,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "A": {
+   "cells": 46,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 45,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "X": {
+   "cells": 42,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "O": {
+   "cells": 25,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "....................................",
+  "..............EEEEEEE...............",
+  ".............ERRRRRRREEE............",
+  "............EERRRRRRRRRRE...........",
+  "...........EZERRRRRRRRRRE...........",
+  "..........EZZEERRRRRRRRRE...........",
+  ".........EZZZZZEEEERRRRREE..........",
+  "..........EZZZZZZZZEEEEEZZE.........",
+  "..........EEEEZZZZZZZZZZZZZE........",
+  "..........EWWWEEEZZZZZZZZZE.........",
+  "..........EWWWWWWEEEEEEEEE..........",
+  ".........EWWWWWWWWWWWXXXXE..........",
+  ".........EWWJJWWJJWWWWXXXE..........",
+  ".........EWWJJWWJJWWJJXXE...........",
+  "........EEEWJJWWJJWWJJXXE...........",
+  ".......EZZZEEWWWWWWWJJXXE...........",
+  ".......EZZZZZEEEWWWWWWXXE...........",
+  "........EEZZZZZZZEEEEEEEEE..........",
+  "........EWEEEZZZZZZZZZZZEEEEE.......",
+  "........EWWWWEEEEZZZZZZZOOOOOEEE....",
+  ".......EWWWWJJJWWEEEEEEOOOOOOOOOE...",
+  ".......EWWWWJWJWWJJJXXXEOOOOOOOOE...",
+  ".......EWWWWJJJWWJWJXXXEEEAAAOOOE...",
+  "......EEWWWWWWWWWJJJXXXE..EAAEEE....",
+  ".....EZEERRWWWWWWWWWXXE...EAAE......",
+  ".....EZZZEEEWEWWEWWWXXE...EAAAE.....",
+  "......EZZZZZZEEEEWWRRXE...EAAAE.....",
+  "......EEEZZZZZZZZZEEEEZE..EAAAE.....",
+  "......EWWEEEEZZZZZZZZZZE...EAAE.....",
+  ".....EWWWWWWWEEEEEZZZZE....EAAE.....",
+  ".....EWWWWWWWWWWWXEEEEE....EAAAE....",
+  ".....EWWWJJWWWWWWWXXXE.....EAAAE....",
+  "....EEWWWJJWWJJWWJJXXE.....EAAAE....",
+  "...EZEEWWJJWWJJWWJJXXE......EAAE....",
+  "...EZZZEEEWWWJJWWJJXXE......EAAE....",
+  "...EZZZZZZEEEEWWWWXXXE......EAAAE...",
+  "...EZZZZZZZZZZEEEEEEEZEE....EAAAE...",
+  "....EZZZZZZZZZZZZZZZZZEGEEEEEAAAE...",
+  "..EEEEEEZZZZZZZZZZZZEEGGGGGGGEAAEE..",
+  ".EGGGGGGEEEZZZZZZZZEGGGGGGGGGGAAEGE.",
+  "..EGGGGGGGGEEEEEEGGGGGGGGGGGGGGGGGE.",
+  "...EEEEGGGGGGGGGGGGGGGGGGGGGGGEEEE..",
+  ".......EEEEEEEEEEEEEEEEEEEEEEE......",
+  "...................................."
+ ]
+}

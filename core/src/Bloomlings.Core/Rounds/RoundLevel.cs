@@ -282,6 +282,33 @@ namespace Bloomlings.Core.Rounds
         public int Count { get; }
     }
 
+    /// <summary>
+    /// Bloom's seed (rules 17 §8 «Bloom Семечко», the owner, 2026-12-28: «Берём росток и грядки, начинай правила в движке»; an
+    /// item of <c>seeds</c> of <c>round-level.v1</c>; spec 006 FR-074; <c>tools/rounds/README.md</c> «Seed»): the pod
+    /// <see cref="Parent"/> does its ordinary work and carries one capsule, the pod <see cref="Child"/>, which stands in no
+    /// column at the start. When the parent's work is done the seed is ripe (<see cref="RoundEventType.SeedRipe"/>): the time
+    /// stands still until the player plants the capsule on top of one of the two <see cref="Columns"/>
+    /// (<see cref="RoundEventType.Plant"/>). Everything about it is known from the start.
+    /// </summary>
+    public sealed class RoundSeed
+    {
+        public RoundSeed(int parent, int child, IReadOnlyList<int> columns)
+        {
+            Parent = parent;
+            Child = child;
+            Columns = columns ?? throw new ArgumentNullException(nameof(columns));
+        }
+
+        /// <summary>The pod of a column that carries the seed.</summary>
+        public int Parent { get; }
+
+        /// <summary>The capsule: a pod of <see cref="RoundLevel.Pods"/> that stands in no column of the tray.</summary>
+        public int Child { get; }
+
+        /// <summary>The two columns it may be planted in, the left one first.</summary>
+        public IReadOnlyList<int> Columns { get; }
+    }
+
     /// <summary>The mechanic a level introduces, and whether it is its second meeting (spec 006 FR-045).</summary>
     public sealed class RoundIntroduction
     {
@@ -380,7 +407,8 @@ namespace Bloomlings.Core.Rounds
             IReadOnlyList<RoundShutter>? shutters = null,
             RoundRepair? repair = null,
             IReadOnlyList<RoundBud>? buds = null,
-            IReadOnlyList<RoundWell>? wells = null)
+            IReadOnlyList<RoundWell>? wells = null,
+            IReadOnlyList<RoundSeed>? seeds = null)
         {
             Number = number;
             Width = width;
@@ -408,6 +436,7 @@ namespace Bloomlings.Core.Rounds
             Repair = repair;
             Buds = buds ?? Array.Empty<RoundBud>();
             Wells = wells ?? Array.Empty<RoundWell>();
+            Seeds = seeds ?? Array.Empty<RoundSeed>();
         }
 
         public int Number { get; }
@@ -420,7 +449,7 @@ namespace Bloomlings.Core.Rounds
 
         public IReadOnlyList<RoundPod> Pods { get; }
 
-        /// <summary>Columns of pod indices, top (exposed) pod first.</summary>
+        /// <summary>Columns of pod indices, top (exposed) pod first; a seed's capsule (<see cref="Seeds"/>) stands in none.</summary>
         public IReadOnlyList<IReadOnlyList<int>> Tray { get; }
 
         /// <summary>Entry (gate) cell indices; one gate in the middle of the bottom row by default.</summary>
@@ -499,6 +528,12 @@ namespace Bloomlings.Core.Rounds
         /// level without wells.
         /// </summary>
         public IReadOnlyList<RoundWell> Wells { get; }
+
+        /// <summary>
+        /// Bloom's seeds (rules 17 §8, 2026-12-28; <c>seeds</c>): index <c>i</c> is seed <c>i</c> of the events. Empty on a
+        /// level without seeds.
+        /// </summary>
+        public IReadOnlyList<RoundSeed> Seeds { get; }
 
         /// <summary>The deliveries of material <paramref name="code"/> over all wells (reference <c>wellWork</c>); of every material without one.</summary>
         public int WellWork(char? code = null)

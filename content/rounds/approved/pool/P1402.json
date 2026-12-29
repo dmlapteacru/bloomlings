@@ -1,0 +1,99 @@
+{
+ "code": "P1402",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Хамелеон ловит муху",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Саванна и джунгли",
+ "subject": "хамелеон",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 44,
+ "h": 28,
+ "N": 644,
+ "colours": 9,
+ "volumes": {
+  "G": {
+   "cells": 240,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "E": {
+   "cells": 196,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "A": {
+   "cells": 62,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "T": {
+   "cells": 39,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "Y": {
+   "cells": 34,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "R": {
+   "cells": 24,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 19,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 17,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "S": {
+   "cells": 13,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "............................................",
+  ".......EEEE.................................",
+  ".....EEGGGGEE...............................",
+  "....EGGGGGGGGE.........E....................",
+  "...EGGGGGGGGGE........EGEE..................",
+  "...EGGGGEEGGGGE.......EGGGEE................",
+  "..EGGGGE..EGGGE.......EGGGGGEE.......SS.SS..",
+  "..EGGGGE.EEGGGE.......EGGGGEYYEE....SSS.SSS.",
+  "..EGGGGEEGGGGE...EEE..EGGGEYYYYYE....SJJJS..",
+  ".EGGGGGEEGGGE.EEETGGEEEGGEYYJJJYEE....JJJ...",
+  "..EGGGGE.EEEEEGGTTTGGOEGGEYYJSJYEE....JJJ...",
+  "..EGGGGGE..EYYGGTTTGGOOGGGEYJJJYEGE.........",
+  "..EGGGGGGEEGYYGGGTTGGGOGGGGYYYYEGGE....RRR..",
+  "...EGGGGGGGGYYGGGTTGGGOOGGGGEEEGGRRRRRRRRR..",
+  "....EGGGGGGGYYGGGTTGGGOOGGGGGGGGGRRRRRRRRR..",
+  ".....EGGGGGGYYGGGTTGGGOOGEGGEEEEE......RRR..",
+  "......EGGGGGYYGGGTTGGGOOGGEGGEEE............",
+  ".......EGGGGYYGGTTTGGOOGGEEEE...............",
+  "........EEEYEGGGTTGGGOOGGEE.................",
+  "...........EEGGGETGGOOEGGGE.................",
+  "............EGGGGEGGOEGGGGE.................",
+  "........EEEEEEGGGEEEEEEGGGEEEEEEE...........",
+  "...EEEEEAAAAAEGGGEAAAAEGGEEAAAAAAE..........",
+  "..EAAAAAAAAAAETTTTEAAAETTTTEAAAAAE..........",
+  "..EAAAAAAAAAAETTTTEAAAETTTTEAAAAAE..........",
+  "..EAAAAAAAAAAAEEEEEEEEEEEEEEEEEEE...........",
+  "...EEEEEEEEEEEEE............................",
+  "............................................"
+ ]
+}

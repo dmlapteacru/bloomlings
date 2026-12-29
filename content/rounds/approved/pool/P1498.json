@@ -1,0 +1,114 @@
+{
+ "code": "P1498",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Летающая тарелка уносит корову",
+ "theme": "Сто картинок с отсылками",
+ "family": "Космос",
+ "subject": "тарелка и корова",
+ "source": "оригинал Bloomlings",
+ "reference": "городская легенда об НЛО и коровах",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 43,
+ "N": 1035,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 322,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 176,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 137,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "G": {
+   "cells": 136,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "H": {
+   "cells": 113,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "S": {
+   "cells": 61,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "V": {
+   "cells": 36,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "J": {
+   "cells": 35,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "P": {
+   "cells": 19,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".......................................",
+  ".................EEEEE.................",
+  "...............EESSSSSEE...............",
+  "..............ESSSSSSSSSE..............",
+  ".............ESSSSSSSSSSSE.............",
+  "............ESSSSSSSSSSSSSE............",
+  "...........EESSSSWWSSSSSSSEE...........",
+  "......EEEEEHEESSWWSSSSSSSEEHEEEEE......",
+  "....EEHHHHHHHHHEWESSSEEEHHHHHHHHHEE....",
+  "...EHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHE...",
+  "..EHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHE..",
+  "..EHHHHYHHHHHYHHHHHHHHHHHYHHHHHYVVVVE..",
+  "...EVVYYYVVVYYYHHHHYVVVVYYYVVVYYYVVE...",
+  "....EEEYVVVVVYVVVVYYYVVVVYVVVVVYEEE....",
+  ".......EEEEEEEEEEEEYEEEEEEEEEEEE.......",
+  "...........EEEEYYYYYYYYYEEEE...........",
+  "............EYYEEEEEEEEEYYE............",
+  "...........EEYYEYYYYYYYYYYE............",
+  ".......EE.EEEEEEEEEYYYYYYYE....E.......",
+  "......EWWEEWWWWEEWWEYYYYYYYE..EEE......",
+  "......EWWEWWWWWWEWWEYYYYYYYE..EEE......",
+  ".......EEWWJWWJWWEEEEEEEEEYYE.EEE......",
+  "........EWWJJWJJWWEWWWWWWWEEEEEEE......",
+  "........EWWJJWJJWEWWJJJWWWWWEEEEE......",
+  "........EWEPPPPPEEWJJJJWJJJWWEEE.......",
+  ".........EPPEPEPPEWJJJWWJJJJWEE........",
+  "........EEPPEPEPPEWWWWWWWJJWWEE........",
+  "........EYEPPPPEEWWWWWWWWWWWWEE........",
+  ".......EYYYEEEEEWWWWWWJJJWWWWEYE.......",
+  ".......EYYYYYYYEWWWWWWJJJWWWWEYE.......",
+  "......EYYYYYYYYEWWEEEEWEEWWWWEYYE......",
+  "......EYYYYYYYYEWWWEWWEEWWWWWEYYE......",
+  "......EYYYYYYYYEWWWEWWEEWWWWWEYYE......",
+  ".....EYYYYYYYYYEWWEEWWEEWWEWWEYYYE.....",
+  ".....EYYYYYYYYYYEEYYEEYYEEYEEYYYYE.....",
+  "....EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE....",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "..EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE..",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  ".EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE.",
+  "..EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE..",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "......................................."
+ ]
+}

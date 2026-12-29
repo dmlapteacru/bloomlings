@@ -1,0 +1,110 @@
+{
+ "code": "P1404",
+ "state": "used",
+ "usedBy": "L0498",
+ "version": 1,
+ "title": "Ведьмочка на метле",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Волшебные существа",
+ "subject": "ведьмочка",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 44,
+ "N": 745,
+ "colours": 8,
+ "volumes": {
+  "E": {
+   "cells": 250,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "V": {
+   "cells": 220,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "Y": {
+   "cells": 96,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "J": {
+   "cells": 54,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Z": {
+   "cells": 46,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "R": {
+   "cells": 34,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 31,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "W": {
+   "cells": 14,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  "......................................",
+  "....................EEE...............",
+  ".................EEEVVVE..............",
+  "................EVVVVVVE..............",
+  "...............EVVVVVVE...............",
+  "...............EVVVVVE................",
+  "....Y.........EEVVVVE.................",
+  "....Y........EVVVVVVVE................",
+  "..YYYYY......EVVVVVVVE................",
+  "...YYY......EVVVVVVVVVE...............",
+  "...Y.Y.....EEVVVVVVVVVEE..............",
+  ".........EEREEEEEEEEEEEREE............",
+  ".......EEEEERRRYYYYYRRREEEEE..........",
+  "......EVVVVVEEEYRRRYEEEVVVVVE.........",
+  ".....EVVVVVVVVVYYYYYVVVVVVVVVE........",
+  "......EEVVVVVVVVVVVVVVVVVVVEE.........",
+  "........EEEEEEEEEEEEEEEEEEE...........",
+  ".........EOEEZJJZZZJJZEEOE............",
+  ".........EOEZJWJJZJWJJZEOE....Y.......",
+  ".........EOEZJWJJZJWJJZEOE....Y.......",
+  "...Y.....EOEZJJJJZJJJJZEOE..YYYYY.....",
+  "...Y.....EOERRJJZZZJJRREOE...YYY......",
+  ".YYYYY....EOEZZEZZZEZZEOE....Y.Y......",
+  "..YYY.....EOOEZZEEEZZEOOE.............",
+  "..Y.Y......EVEVVVVVVVEVE..............",
+  "..........EVVEVVVVVVVEVVE.............",
+  "..........EVVVVVVVVVVVVVE.............",
+  ".........EVVVVVVVVVVVVVVVE.........E..",
+  ".........EVVVVVVVVVVVVVVVE......EEEYE.",
+  ".........EVVVVVVVVVVVVVVVE...EEEYYYYE.",
+  "........EVVVVVVVVVVVVVVVVVEEEYYYYYYYE.",
+  "..EEEEEEEZZZVVVVVVVVVVVZZZERYYYYYYYYE.",
+  ".EOOOOOOEZZZVVVVVVVVVVVZZZERYYYYYYYYE.",
+  ".EOOOOOOEZZZEEEEEEEEEEEZZZEROYOYOYYYE.",
+  "..EEEEEEEEEEERRREEERRREEEERRYYYYYYYYE.",
+  "............EWRWE.EWRWE...EEEEEYYYYYE.",
+  "............EWWWE.EWWWE........EEEYYE.",
+  "............ERRRE.ERRRE...........EE..",
+  "............EEEEE.EEEEE...............",
+  "...........EJJJJE.EJJJJE..............",
+  "..........EJJJJJE.EJJJJJE.............",
+  "...........EJJJJE.EJJJJE..............",
+  "............EEEE...EEEE...............",
+  "......................................"
+ ]
+}

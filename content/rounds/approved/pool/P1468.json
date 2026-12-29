@@ -1,0 +1,110 @@
+{
+ "code": "P1468",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Баран-Зевс с молнией",
+ "theme": "Сто картинок с отсылками",
+ "family": "Фольклор и легенды",
+ "subject": "баран-зевс",
+ "source": "оригинал Bloomlings",
+ "reference": "миф о Зевсе",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 44,
+ "N": 1147,
+ "colours": 8,
+ "volumes": {
+  "W": {
+   "cells": 395,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "E": {
+   "cells": 342,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "S": {
+   "cells": 119,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Z": {
+   "cells": 103,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "O": {
+   "cells": 75,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Y": {
+   "cells": 57,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "V": {
+   "cells": 35,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "A": {
+   "cells": 21,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  ".........................................",
+  "..................................EEEE...",
+  ".................................EYYYYE..",
+  ".................................EYYYYYE.",
+  "..........EEE...............EEE.EYYYYYE..",
+  "........EEOOOEEEEE.EEE.EEEEEOOOEEYYYYYE..",
+  ".......EOOOOOOOOOOEWWWEOOOOOOOOEYYYYYE...",
+  ".......EOOOOOEEEEEWWWWWEEEEEOOOEYYYYEEE..",
+  "......EOOEAAOEWWWWWWWWWWWWWEAAEEYYYYYYYE.",
+  "......EOOEAAAEWWWWWWWWWWWWWEAAEEYYYYYYYE.",
+  "......EOOOAEEEWWWWZWWWZWWWSEEEOEYYYYYYE..",
+  "......EOOAAE.EWWWZZZZZZZSSSE.EOOEYYYYE...",
+  "......EOEAAE.EZZZZZZZZZZZZZE.EOOEYYYE....",
+  "......EOEOAEEEZEEEEZZZEEEEZEEEOEEYYE.....",
+  "......EOOOOEOEZEEWEZZZEWEEZEOEOEZZZE.....",
+  "......EOOOEOOEZEEEEZZZEEEEZEOOEZZZZZE....",
+  ".......EOOEOOEZZEEZZZZZEEZZEOOEZZZZZE....",
+  "........EOOOAEZZZZZEEEZZZZZEAOAEZZZE.....",
+  ".........EAAEWWZZZZZEZZZZZWWEAEWWWWE.....",
+  "..........EEEWWWWZZZZZZZWWWWEEEWWWWE.....",
+  "...........EWWWWWWEEEEEWWWWWSEEWWWWE.....",
+  "............EWWWWWWWWWWWWWSSEWWWWWWE.....",
+  "...........EEVEWWWWWWWWWWSESEWWWWWWE.....",
+  "..........EWEVEWWWWWWWWWWSEEWWWWWWE......",
+  ".........EWWEVVEWWWWWWWSSSEWWWWWWSE......",
+  "........EWWWWEVVVWWWWWSSSEWSSSSSSE.......",
+  ".......EWWWWSSEEVVVWWSSEEWWWEEEEE........",
+  "......EEWWWWSWWWEEVVVVVEEWWWEE...........",
+  "......EZZWWSSWWWWWEVVVVVVEEEE............",
+  ".....EZZZZZEEWWWWWWEEVVVVVVEE............",
+  ".....EEZZZZEEWWWWWWWWEEVVVVVE....EEEE....",
+  "....EWEZZZEEEEEWWWWWWWEEEVVVEEEEEWWWWE...",
+  "...EWWWEEEWWWWWEEEEEEEEEEEEEEWWWWEWWWWE..",
+  "..EWWWWWEWWWWWWEWWWWWEWWWWWWWWWWWWEWWWSE.",
+  "..EWWWWEWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSE.",
+  ".EWWWWWEWWWWWWWWWWWWWWWWWWWWWWWWWWSEWSSE.",
+  "..EWWWWEWWWWWWWWWWWWWWWWWWWWWWWWWSSESSSE.",
+  "..ESWSSEWWWWWWWWWWWWWWWWWWWSSWWWSSSESSE..",
+  "...ESSSEWWWWSSEWWWWWSSWWWWSSSSSSSSSESE...",
+  "....EESESSSSSSEWWWSSSSSWSSSSSSSSSSEEE....",
+  "......EEESSSSSESSSSSSSSSSSSSESSSEE.......",
+  ".........EEEEEEESSSSSEESSSSE.EEE.........",
+  "................EEEEE..EEEE..............",
+  "........................................."
+ ]
+}

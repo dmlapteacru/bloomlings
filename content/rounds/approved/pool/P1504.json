@@ -1,0 +1,104 @@
+{
+ "code": "P1504",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Крыса тащит кусок пиццы",
+ "theme": "Сто картинок с отсылками",
+ "family": "Блюда и напитки",
+ "subject": "крыса с пиццей",
+ "source": "оригинал Bloomlings",
+ "reference": "вирусная сценка: крыса с пиццей",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 38,
+ "h": 32,
+ "N": 615,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 201,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "O": {
+   "cells": 115,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "X": {
+   "cells": 111,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "R": {
+   "cells": 54,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 49,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "P": {
+   "cells": 37,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "D": {
+   "cells": 21,
+   "name": "Земля",
+   "hex": "#394D47"
+  },
+  "G": {
+   "cells": 16,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "J": {
+   "cells": 11,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "......................................",
+  "..............................EEE.....",
+  ".............................EOOOE....",
+  ".............................EOOOOE...",
+  "............................EOOOOOE...",
+  "............................EOOOOOE...",
+  "............................EEOOOOE...",
+  "...........................EEEOOOOE...",
+  "...E.....EE...............EEEEEOOOOE..",
+  "..EPE...EXXE............EERRRREOOOOE..",
+  "..EPPE.EXEEXE..........EYERRRRROOOOE..",
+  "...EPEEXEPPEEEE.......EYGGRRRREOOOOE..",
+  "...EPPEEEPEXXXXE.....EYYGGRRRREOOOOOE.",
+  "...EPPEEEXXXJJJXE..EEEEEYYEEEEYOOOOOE.",
+  "...EPPEEXXXXJYJXXEEEERRREYYYYYYEOOOOE.",
+  "..EPPEEEXXXXJJJXXXEEERRRREYYYGGEOOOOE.",
+  "..EPPEXEXXXXJJJXXXPPERRRREYYYGGEOOOOE.",
+  ".EPPEXXEXXXXXXXXXXPPERRRREYYYYYEOOOOE.",
+  ".EPEXXXXEXXXXXDDDDEEERRREYYEEYYEOOOOE.",
+  ".EPEXXXXXXDDDDDEYYYYYEEEYYERREYEOOOOE.",
+  ".EEXXXXXXXXXXXXXXXEEYYYYGGRRRREYOOOOE.",
+  "..EXXXXXXXXXXXXXXEE.EEYYGGRRRRREOOOOE.",
+  "..EXXXXXXXXXEDDDEE....EEYERRRREYOOOOE.",
+  "..EXXXXXXXXDDEEE........EERRRREYOOOOE.",
+  "...EXXXXDDDDDDE...........EEEEYYOOOOE.",
+  "....EEPPEDEPPE..............EEGGOOOOE.",
+  "....EPPPPEPPPPE...............GGOOOOE.",
+  ".....EEEEEEEEE................EOOOOOE.",
+  "..............................EOOOOE..",
+  "...............................EOOOE..",
+  "................................EEE...",
+  "......................................"
+ ]
+}

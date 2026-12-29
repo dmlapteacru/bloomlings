@@ -1,0 +1,110 @@
+{
+ "code": "P1359",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Тотемный столб",
+ "theme": "Ещё сто: герои с характером и маленькие истории",
+ "family": "Фольклор и легенды",
+ "subject": "тотемный столб",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 39,
+ "h": 39,
+ "N": 716,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 259,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "B": {
+   "cells": 114,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 99,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "W": {
+   "cells": 78,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "T": {
+   "cells": 58,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "A": {
+   "cells": 36,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "R": {
+   "cells": 33,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "J": {
+   "cells": 26,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "O": {
+   "cells": 13,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".......................................",
+  "...............E.......E...............",
+  "..............EYE.....EYE..............",
+  "..............EYYE...EYYE..............",
+  "..............EYYEEEEEYYE..............",
+  "..EE..........EEEYYYYYEEE..........EE..",
+  ".EBBEEEEEE...EYYYYYYYYYYYE...EEEEEEBBE.",
+  ".EBBBWBBBBEEEYEEEEYYYEEEEYEEEBBBBWBBBE.",
+  ".EBBBWBWBBWBEYWWWWYYYWWWWYEBWBBWBWBBBE.",
+  ".EBBBWBWBBWBEYWJJWYYYWJJWYEBWBBWBWBBBE.",
+  "..EBBBBWBBWBEYWJJWEEEWJJWYEBWBBWBBBBE..",
+  "...EEBBBBBBBEYWWWWOOOWWWWYEBBBBBBBEE...",
+  "....EBBBBBBBEYYYEOOOOOEYYYEBBBBBBBE....",
+  ".....EBBBBBBEYYYEOEEEOEYYYEBBBBBBE.....",
+  "......EEBBBBEYYYYEOOOEYYYYEBBBBEE......",
+  "........EBBBTEEYYYEEEYYYEETBBBE........",
+  ".........EETTETEEEEEEEEETETTEE.........",
+  "..........ETETTWWWTTTWWWTTETE..........",
+  "..........ETETWJJWWTWWJJWTETE..........",
+  "...........EETWJJWWTWWJJWTEE...........",
+  "............ETTWWWEEEWWWTTE............",
+  "............ETTTTTTETTTTTTE............",
+  "............ETEEEEEEEEEEETE............",
+  "............ETEWEWEWEWEWETE............",
+  "............ETEEEEEEEEEEETE............",
+  "............EETTTTTTTTTTTEE............",
+  "............ERYYYYYRYYYYYRE............",
+  "............ERYJJJYRYJJJYRE............",
+  "............ERYJWJYRYJWJYRE............",
+  "............ERYYYYYRYYYYYRE............",
+  "............ERRRRRERERRRRRE............",
+  "............ERREEEEEEEEERRE............",
+  "............ERREWWEWEWWERRE............",
+  "............EEREEEEEEEEEREE............",
+  "...........EAAEEEEEEEEEEEAAE...........",
+  "..........EAAAAAAAAAAAAAAAAAE..........",
+  "...........EAAAAAAAAAAAAAAAE...........",
+  "............EEEEEEEEEEEEEEE............",
+  "......................................."
+ ]
+}

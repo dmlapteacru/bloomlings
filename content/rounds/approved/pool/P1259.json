@@ -1,0 +1,94 @@
+{
+ "code": "P1259",
+ "state": "used",
+ "usedBy": "L0485",
+ "version": 2,
+ "title": "Диван с подушками",
+ "theme": "Сто картинок на разные темы",
+ "family": "Мебель и уютные уголки",
+ "subject": "диван",
+ "source": "оригинал Bloomlings",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 41,
+ "h": 28,
+ "N": 831,
+ "colours": 8,
+ "volumes": {
+  "T": {
+   "cells": 429,
+   "name": "Мята",
+   "hex": "#06A796"
+  },
+  "E": {
+   "cells": 213,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "M": {
+   "cells": 69,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "Y": {
+   "cells": 40,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "P": {
+   "cells": 38,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "R": {
+   "cells": 15,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "A": {
+   "cells": 14,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "W": {
+   "cells": 13,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-28",
+ "rows": [
+  ".........................................",
+  "........EEEEEEEEEEEEEEEEEEEEEEEEE........",
+  ".......ETTTTTTTTTTTTTTTTTTTTTTTTTE.......",
+  "......ETTTTTTTTTTTTTTTTTTTTTTTTTTTE......",
+  "......ETTTTTTTTTTTTTTTTTTTTTTTTTTTE......",
+  "......ETTEEEEEEEETTTTTTTEEEEEEEETTE......",
+  "......ETEYYYYYYYYETTTTTEPPPPPPPPEME......",
+  "......ETEYYYYYYYYETTTTTEPPPPWPPPEME......",
+  "...EEEETEYYRYRYYYETTTTTEPPPWWWPPEMEEEE...",
+  "..ETTTTEEYRRRRRYYEMTTTTEPPWWWWWPEETTTTE..",
+  ".ETTTTTTEYYRRRYYYEMMTTTEPPPWWWPPETTTTTME.",
+  ".ETTTTTTMYYYRYYYYEMMMTTEPPPPWPPPTTTTTTME.",
+  ".ETTTTTTMEYYYAAAAEEEEEEERRRRPPPETTTTTTME.",
+  ".ETTTTTTMEEEEEEETTTTETTTTEEEEEEETTTTTTME.",
+  ".ETTTTTMTTTTTTTTTTTTETTTTTTTTTTTTTTTTMME.",
+  ".ETTTTMMTTTTTTTTTTTTETTTTTTTTTTTTTTTMMME.",
+  ".ETTTMTMTTTTTTTTTTTTETTTTTTTTTTTTTTMTTME.",
+  ".ETTTTTMTTTTTTTTTTTMETTTTTTTTTTTTTTTTTME.",
+  ".ETTTTTTEEEEEEEEEEEEEEEEEEEEEEEEETTTTTME.",
+  ".ETTTTTTTTTTTTTTTTTTTTTTTTTTTTTTMTTTTTME.",
+  ".ETTTTTTTTTTTTTTTTTTTTTTTTTTTTTTMTTTTTME.",
+  ".ETTTTTTTTTTTTTTTTTTTTTTTTTTTTTTMTTTTTME.",
+  "..EMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMTTTTME..",
+  "...EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...",
+  "....EAAAE.......................EAAAE....",
+  ".....EAAE.......................EAAE.....",
+  "......EE.........................EE......",
+  "........................................."
+ ]
+}

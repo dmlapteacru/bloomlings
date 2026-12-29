@@ -1,0 +1,113 @@
+{
+ "code": "P1471",
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
+ "title": "Всадник с тыквой вместо головы",
+ "theme": "Сто картинок с отсылками",
+ "family": "Герои приключений",
+ "subject": "всадник с тыквой",
+ "source": "оригинал Bloomlings",
+ "reference": "«Легенда о Сонной Лощине», Вашингтон Ирвинг, 1820",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 42,
+ "h": 41,
+ "N": 955,
+ "colours": 9,
+ "volumes": {
+  "E": {
+   "cells": 246,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "X": {
+   "cells": 211,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "H": {
+   "cells": 144,
+   "name": "Лаванда",
+   "hex": "#AE9BE6"
+  },
+  "O": {
+   "cells": 134,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "J": {
+   "cells": 100,
+   "name": "Уголь",
+   "hex": "#1E181E"
+  },
+  "Y": {
+   "cells": 63,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "A": {
+   "cells": 34,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "G": {
+   "cells": 12,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "W": {
+   "cells": 11,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  }
+ },
+ "approvedAt": "2026-12-29",
+ "rows": [
+  "..........................................",
+  ".........................EEEE.............",
+  "........................EGGGGE............",
+  ".......................EGGGGGE............",
+  "..................EE...EGGGEE.EE..........",
+  ".................EOOEEEEEEEEEEOOE.........",
+  "................EOOEOOOOOOOOOOEOOE........",
+  "...............EOOOEOOOOOOOOOOEOOOE.......",
+  "...............EOOOOOOOOOOOOOOOOOOE.......",
+  "..............EOOOOOOYYYOOOYYYOOOOOE......",
+  "..............EOOOOOYYYYOOOYYYYOOOOE......",
+  "..............EOOOOYYYYYOOOYYYYYOOOE......",
+  "..............EOOOOYYYYOOYOOYYYYOOOE......",
+  "..............EOOOOOOOOOYYYOOOOOOOOE......",
+  "...........E.EEAOOOOYYOOOOOAOYYOOOAE......",
+  "..........EXEEEEAOAOYYYYYOYYYYYOOAE.......",
+  "........EEXEJJJEAAAAAYYYYYYYYYAAAAE.......",
+  ".....EEEXXEEJJJEEAAEAAAYYAYYAAEAAE........",
+  "....EXXJWXXXJJJJEEEEEAAAAAAAAEAEE.........",
+  "...EXXXJJXXXXJJJE..EHHHHHHHHHHHE..........",
+  "..EXXXXJJXXXXJJJJE.EHEEHHHHHHHHE..........",
+  ".EXXXXXXXXXXXJJJJE.EEHHHHHHHHHHE..........",
+  ".EXEXXXXXXXXXXJJJEEHHHHHHHHHHHHHE.........",
+  ".EXXXXXXXXXXXXEEEEHHHHHHHHHHHHHHE.........",
+  "..EXXEEEXXXXXXEWWWHHHHHHHHHHHHHHHEEEEEE...",
+  "...EEEEEEXXXXXEWWWHHHHHHHHHHHHHHHEJJJJJE..",
+  "........EXXXXXEWWWEEHHHHHHHHHHHHHEJJJJJJE.",
+  ".........EXXXXXEWEEEHHHHHHHHHHHHHHEJJJJJE.",
+  ".........EXXXXXXEXXHHHHHHHHHHHHHHHEJJJJJE.",
+  "..........EXXXXXXXEHHHHHHHHHHHHHHHEEEJJJE.",
+  "...........EXXXXXXXEEEEEEEEEEEEEEEXEEJJJE.",
+  "...........EXXXXXXXXXXXXXXXXXXXXXXEEEJJJE.",
+  "...........EXXXXXXXXXXXXXXXXXXXEEEXEEJJJE.",
+  "...........EXXXXXEXXXXXXXXXXXXXEXXXE.EJJE.",
+  "...........EXXXXXEEEEEEXXEEXXXXEXXXE.EJJE.",
+  "...........EXXXXXEXXXE.EE.EXXXXEXXXE..EE..",
+  "...........EXXXXXEXXXE....EXXXXEXXXE......",
+  "...........EJJJJJEJJJJE..EJJJJJJEJJJE.....",
+  "...........EJJJJJEJJJE...EJJJJJJEJJE......",
+  "............EEEEEEEEE.....EEEEEEEEE.......",
+  ".........................................."
+ ]
+}
